@@ -32,6 +32,13 @@ namespace Snowballs.Network
 			}
 		}
 
+		public void SetAccessInfoURL(string url)
+		{
+			if(string.IsNullOrEmpty(url)) return;
+
+			this.AccessInfoURL = url;
+		}
+
 		private AccessDto accessData;
 
 		public async void TestAssetLoader(Action callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
