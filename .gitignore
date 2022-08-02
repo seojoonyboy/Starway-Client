@@ -60,3 +60,6 @@ crashlytics-build.properties
 
 # Unity Editor UserSettings
 UserSettings/
+
+# Jetbrain Rider IDE Directory
+.idea/
