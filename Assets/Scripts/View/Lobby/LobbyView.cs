@@ -1,0 +1,103 @@
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Network.Dto;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class LobbyView : View
+    {
+        [SerializeField] private Button profileButton, startButton;
+        
+        [SerializeField] private TMPro.TextMeshProUGUI stageLevelText;
+        public InfiniteModeButtonView infiniteModeButtonView;
+
+        [SerializeField] private GameObject[] targetToHideUIs;
+        
+        public LobbySubMenu leftSubMenu;
+        public LobbySubMenu rightSubMenu;
+        
+        public enum EVENT
+        {
+            IngameBtnClicked = 0,
+            MailBoxBtnClicked = 1,
+            ProfileBtnClicked = 2,
+            PassBtnClicked = 3,
+            AttendanceBtnClicked= 4,
+            RankingBtnClicked = 5
+        }
+
+        public override void Refresh() { }
+
+        public void OnIngameBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.IngameBtnClicked);
+        }
+
+
+        private Vector2 prevGoodsViewAnchoredPosition;
+        //UI 감추기
+        public void HideUI()
+        {
+            LoadingIndicator.Show();
+            RectTransform goodsRect = GameScene.Instance.GoodsView.GetComponent<RectTransform>();
+            prevGoodsViewAnchoredPosition = goodsRect.anchoredPosition;
+            goodsRect.anchoredPosition = new Vector2(1000000.0f, 0f);
+            GameScene.Instance.GoodsView.gameObject.SetActive(false);
+            foreach (GameObject uiObj in this.targetToHideUIs)
+            {
+                uiObj.SetActive(false);
+            }
+        }
+
+        //UI 보이기
+        public void ShowUI()
+        {
+            LoadingIndicator.Hide();
+            RectTransform goodsRect = GameScene.Instance.GoodsView.GetComponent<RectTransform>();
+            goodsRect.anchoredPosition = this.prevGoodsViewAnchoredPosition;
+            GameScene.Instance.GoodsView.gameObject.SetActive(true);
+            foreach (GameObject uiObj in this.targetToHideUIs)
+            {
+                uiObj.SetActive(true);
+            }
+        }
+
+        public void OnMailBoxBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.MailBoxBtnClicked);
+        }
+
+        public void OnProfileBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.ProfileBtnClicked);
+        }
+
+        public void OnTestMaskBtn()
+        {
+            GameScene.Instance.MaskController.OnFadeIn(true);
+        }
+
+        public void OnPassBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.PassBtnClicked);
+        }
+
+        public void OnAttendanceBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.AttendanceBtnClicked);
+        }
+
+        public void OnRankingBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.RankingBtnClicked);
+        }
+    }
+}

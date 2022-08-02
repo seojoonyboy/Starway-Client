@@ -1,0 +1,115 @@
+namespace com.snowballs.SWHJ.type
+{
+	// 카드 등급.
+	public enum CardGradeType
+	{
+		None = 0,
+		Emerald = 1,
+		Sapphire = 2,
+		Ruby = 3,
+		Gold = 4,
+		Opal = 5,
+	}
+
+	// 카드 파츠 타입.
+	public enum CardPartsType
+    {
+		None = 0,
+		UpperLeft = 1,       // 좌상단
+		UpperRight = 2,     //우상단
+		BottomLeft = 3,     //좌하단
+		BottomRight = 4,   //우하단
+		Decoration = 5,		//장식
+		Border = 6,			//테두리
+		Background = 7,	//배경
+		Effect = 8,             //이펙트
+	}
+	
+
+	// 언어.
+	public enum Language
+	{
+		None = 0,
+		ko = 1,
+		en = 2,
+	}
+
+	// 재화나 아이템. UsableItemInfo
+	public enum PaymentItem
+	{
+		None = 0,
+		Gold = 1,
+		FreeDiamond = 2,
+		Mileage = 3,
+		Heart = 4,
+		SlotItem1 = 5,          //십자가 아이템 고정
+		SlotItem2 = 6,          //폭탄 아이템 고정
+		SlotItem3 = 7,          //미러볼 아이템 고정
+		NormalTicket = 8,       //일반 뽑기 티켓
+		EventTicket = 9,        //이벤트 뽑기 티켓
+		DecoTicket = 10,   //꾸미기 티켓
+        
+		InfiniteModeTicket = 12,
+		
+		SubscriptionGachaTicket = 41, //구독자 무료 뽑기 티켓
+	}
+
+	public enum GachaType
+	{
+		None = 0,
+		Basic = 1,
+		Event = 2,
+    }
+
+	public enum ItemDataItemType
+    {
+		UsableItem = 1,
+		ActiveItem = 2,
+		ItemBox = 3,
+		ItemRandomBox = 4,
+		Card = 5,
+		CardFrameParts = 6,
+		CardFrameSet = 7,
+		Profile = 8,
+	}
+
+	// 추천상점 상품 타입.
+	public enum RecommendProductType
+	{
+		None = 0,
+		Subscription = 1,
+		Pass = 2,
+		Package = 3,
+	}
+
+	public enum RecommendAccessType
+	{
+		None = 0,
+		All = 1,
+		Subscription = 2,
+		Level = 3,
+	}
+
+
+	public enum ShopPageType
+    {
+		Recommend = 1,
+		Resource = 2,
+		Mileage = 3,
+	}
+
+	public enum RecommendInPopupType
+	{
+		InGame_Fail = 1,
+		InGame_Continue_1 = 2,
+		InGame_Continue_2 = 3,
+		InGame_Continue_3 = 4,
+		BuyHeart = 5,                     // 완료.
+		NotEnoughGold = 6,            // 완료.
+		BuyGold = 7,                      // 완료.
+		BuySlotItem1 = 8,              // 완료.
+		BuySlotItem2 = 9,              // 완료.
+		BuySlotItem3 = 10,              // 완료.
+	}
+
+}

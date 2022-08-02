@@ -1,0 +1,158 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using DG.Tweening;
+using com.snowballs.SWHJ.presenter;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class MenuView : View
+    {
+        public enum EVENT
+        {
+            ArtBook,
+            MyCard,
+            Lobby,
+            SelectCard,
+            Shop,
+        }
+
+
+        [SerializeField] private MenuItemView artBookItem;
+        [SerializeField] private MenuItemView myCardItem;
+        [SerializeField] private MenuItemView lobbyItem;
+        [SerializeField] private MenuItemView selectCardItem;
+        [SerializeField] private MenuItemView shopItem;
+
+        public void SceneChangeRefresh(SceneController.Scene scene)
+        {
+            switch (scene)
+            {
+                case SceneController.Scene.ArtBook:
+                    if (!this.gameObject.activeInHierarchy)
+                        this.gameObject.SetActive(true);
+                    this.artBookItem.RefreshState(MenuItemView.STATE.On);
+                    this.myCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
+                    this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.shopItem.RefreshState(MenuItemView.STATE.Off);
+                    break;
+
+                case SceneController.Scene.MyCard:
+                    if (!this.gameObject.activeInHierarchy)
+                        this.gameObject.SetActive(true);
+                    this.artBookItem.RefreshState(MenuItemView.STATE.Off);
+                    this.myCardItem.RefreshState(MenuItemView.STATE.On);
+                    this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
+                    this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.shopItem.RefreshState(MenuItemView.STATE.Off);
+                    break;
+
+                case SceneController.Scene.Lobby:
+                    this.gameObject.SetActive(true);
+                    this.artBookItem.RefreshState(MenuItemView.STATE.Off);
+                    this.myCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.lobbyItem.RefreshState(MenuItemView.STATE.On);
+                    this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.shopItem.RefreshState(MenuItemView.STATE.Off);
+                    break;
+
+                case SceneController.Scene.SelectCard:
+                    if(!this.gameObject.activeInHierarchy)
+                        this.gameObject.SetActive(true);
+                    this.artBookItem.RefreshState(MenuItemView.STATE.Off);
+                    this.myCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
+                    this.selectCardItem.RefreshState(MenuItemView.STATE.On);
+                    this.shopItem.RefreshState(MenuItemView.STATE.Off);
+                    break;
+
+                case SceneController.Scene.Shop:
+                    if (!this.gameObject.activeInHierarchy)
+                        this.gameObject.SetActive(true);
+                    this.artBookItem.RefreshState(MenuItemView.STATE.Off);
+                    this.myCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
+                    this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.shopItem.RefreshState(MenuItemView.STATE.On);
+                    break;
+
+                case SceneController.Scene.InGame:
+                    this.gameObject.SetActive(false);
+                    break;
+            }
+        }
+
+        public void SetText()
+        {
+            this.artBookItem.SetText(LocaleController.GetSystemLocale(4));
+            this.myCardItem.SetText(LocaleController.GetSystemLocale(5));
+            this.lobbyItem.SetText(LocaleController.GetSystemLocale(6));
+            this.selectCardItem.SetText(LocaleController.GetSystemLocale(7));
+            this.shopItem.SetText(LocaleController.GetSystemLocale(8));
+        }
+
+
+        public void OnCollection(GameObject go)
+        {
+            this.DoEvent(EVENT.ArtBook, go);
+
+            CommonProcessController.PlayButtonSound();
+
+            artBookItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
+            {
+
+            });
+        }
+
+        public void OnMyCard(GameObject go)
+        {
+            this.DoEvent(EVENT.MyCard, go);
+
+            CommonProcessController.PlayButtonSound();
+
+            myCardItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
+            {
+
+            });
+        }
+
+        public void OnLobby(GameObject go)
+        {
+            this.DoEvent(EVENT.Lobby, go);
+
+            CommonProcessController.PlayButtonSound();
+
+            lobbyItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
+            {
+
+            });
+        }
+
+        public void OnSelectCard(GameObject go)
+        {
+            this.DoEvent(EVENT.SelectCard, go);
+
+            CommonProcessController.PlayButtonSound();
+
+            selectCardItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
+            {
+             
+            });
+        }
+
+        public void OnShop(GameObject go)
+        {
+            this.DoEvent(EVENT.Shop, go);
+
+            CommonProcessController.PlayButtonSound();
+
+            shopItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
+            {
+
+            });
+        }
+    }
+}
+

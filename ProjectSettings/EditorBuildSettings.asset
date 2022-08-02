@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/EntryScene.unity
+    guid: 94c337492d63c90448c763ba70468844
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: c2507b5cf311a734fa1774d0a82b4431
+  - enabled: 1
+    path: Assets/Scenes/Title.unity
+    guid: e7db33d68f732844ca83e6059c54c9e9
+  - enabled: 1
+    path: Assets/Scenes/Login.unity
+    guid: d21ecff48db0e45328d9c3b045511021
+  - enabled: 1
+    path: Assets/Scenes/Lobby.unity
+    guid: 3f76c05070da74ae8af3cba02168752d
+  - enabled: 1
+    path: Assets/Scenes/ArtBook.unity
+    guid: 2649a4012c355e44e8f42ae1c210dc23
+  - enabled: 1
+    path: Assets/Scenes/MyCard.unity
+    guid: eba1b5faca3257149abc66f221f5009e
+  - enabled: 1
+    path: Assets/Scenes/SelectCard.unity
+    guid: d83fa11962ecba44da6df89ff92f6559
+  - enabled: 1
+    path: Assets/Scenes/Shop.unity
+    guid: bca5001ec81a75d42847976691360a1e
+  - enabled: 1
+    path: Assets/Scenes/InGame.unity
+    guid: 8568d21ba484741dd95299a57f4f4f67
+  - enabled: 1
+    path: Assets/Scenes/EnjoyCard.unity
+    guid: 04aad8093e4e2854d9fe4a182511b128
+  - enabled: 0
+    path: Assets/Scenes/CardWork.unity
+    guid: 3131b6a68e86c45649ee157266e04cb4
+  - enabled: 0
+    path: Assets/Scenes/TestNetwork.unity
+    guid: 6ecbd99c598764543bd2cc595d37c9e0
+  m_configObjects: {}

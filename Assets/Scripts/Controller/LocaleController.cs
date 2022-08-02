@@ -1,0 +1,254 @@
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.presenter;
+using com.snowballs.SWHJ.type;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class LocaleController : MonoBehaviour
+{
+    public static string GetLanguageString(Language lang)
+    {
+        switch(lang)
+        {
+            case Language.ko:
+                return "한국어";
+
+            case Language.en:
+                return "ENGLISH";
+
+            default:
+                return string.Empty;
+        }
+    }
+
+    public static string GetSystemLocale(SystemLocale locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+            else
+            {
+                if (Application.systemLanguage == SystemLanguage.Korean)
+                {
+                    result = locale.KoKR;
+                }
+                else
+                {
+                    result = locale.EnUS;
+                }
+            }         
+        }
+
+        return result;
+    }
+
+    public static string GetSystemLocale(int code)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.SystemLocale.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.SystemLocale[code].KoKR;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.SystemLocale[code].EnUS;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetExtraLocale(int code)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.ExtraLocale.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.ExtraLocale[code].KoKR;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.ExtraLocale[code].EnUS;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
+
+
+    public static string GetLocale(CardProfileLocale locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetLocale(CardFrameLocale locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetLocale(ProductLocale locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetLocale(ItemLocale locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetLocale(MagazineLocale locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetPlayerLocale()
+    {
+        return GameStorage.PlayerStorage.Locale;
+    }
+
+    public static string GetBuiltInLocale(int code)
+    {
+        List<Dictionary<string, object>> data = CSVReader.Read("Locale");
+
+        if (GameStorage.UserAccountLanguage == Language.ko)
+        {
+            string text = data.Find(x => x["code"].ToString() == code.ToString())["ko"].ToString();
+
+            text = text.Replace("\"\"", "\"");
+
+            return text;
+        }
+        else
+        {
+            return data.Find(x => x["code"].ToString() == code.ToString())["en"].ToString();
+        }
+    }
+}

@@ -1,0 +1,198 @@
+using com.snowballs.SWHJ.view;
+using System.Collections;
+using System.Collections.Generic;
+using com.snowballs.SWHJ.client.view;
+using EnhancedUI.EnhancedScroller;
+using UnityEngine;
+using UnityEngine.Video;
+using com.snowballs.SWHJ.type;
+using UnityEngine.UI;
+using com.snowballs.SWHJ.Foundation;
+using TMPro;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class SelectCardView : View
+    {
+        [SerializeField] private Image oneImage;
+        [SerializeField] private SpriteMulti oneImageSprites;
+
+        [SerializeField] private GameObject oneGacha;
+        [SerializeField] private Image goodsOne;
+        [SerializeField] private SpriteMulti goodsOneSprites;
+        [SerializeField] private TMP_Text valueOneTitle;
+        [SerializeField] private TMP_Text valueOne;
+
+        [SerializeField] private GameObject subscriptionGacha;
+        [SerializeField] private TMP_Text subscriptionTitle;
+        [SerializeField] private TMP_Text subscriptionText;
+
+
+        [SerializeField] private Image addOneImage;
+        [SerializeField] private SpriteMulti addOneSprites;
+        [SerializeField] private GameObject addOneObj;
+        [SerializeField] private TMP_Text addOneValue;
+
+
+        [SerializeField] private Image tenImage;
+        [SerializeField] private SpriteMulti tenImageSprites;
+
+        [SerializeField] private Image goodsTen;
+        [SerializeField] private SpriteMulti goodsTenSprites;
+        [SerializeField] private TMP_Text valueTenTitle;
+        [SerializeField] private TMP_Text valueTenSubTitle;
+        [SerializeField] private TMP_Text valueTen;
+
+        [SerializeField] private Image addTenImage;
+        [SerializeField] private SpriteMulti addTenSprites;
+        [SerializeField] private GameObject addTenObj;
+        [SerializeField] private TMP_Text addTenValue;
+
+        [SerializeField] private TMP_Text detailText;
+
+        [SerializeField] private SelectCardScrollView scrollerView;
+
+
+        public SelectCardScrollView ScrollerView
+        {
+            get
+            {
+                return this.scrollerView;
+            }
+        }
+
+        public class Param
+        {
+            public GachaType type;
+
+            public PaymentItem oneAddItem;
+            public string valueOne;
+            public string addValueOne;
+
+            public PaymentItem tenAddItem;
+            public string valueTen;
+            public string addValueTen;
+
+            public bool isTicketOne;
+            public bool isTicketTen;
+
+            public string valueOneTitle;
+            public string valueTenTitle;
+
+            public string valueTenSubTitle;
+
+            public string detailText;
+
+            public string subscriptionText;
+            public bool isSubscriptionGacha;
+        }
+
+        const int Diamond = 0;
+        const int NormalTicket = 1;
+        const int EventTicket = 2;
+
+        [SerializeField] VideoPlayer videoPlayer = null;
+
+        public VideoPlayer VideoPlayer
+        {
+            get
+            {
+                return this.videoPlayer;
+            }
+        }
+        public enum EVENT
+        {
+            GachaBasic,
+            GachaPremium,
+            Probability,
+            SubscriptionGacha,
+        }
+
+        public override void Refresh()
+        {
+         
+        }
+
+        public void Refresh(Param param)
+        {
+            if (param.type == GachaType.Event)
+            {
+                this.oneImage.sprite = this.oneImageSprites.GetSprite(1);
+                this.tenImage.sprite = this.tenImageSprites.GetSprite(1);
+
+                this.goodsOne.sprite = (param.isTicketOne) ? this.goodsOneSprites.GetSprite(EventTicket) : this.goodsOneSprites.GetSprite(Diamond);
+                this.goodsTen.sprite = (param.isTicketTen) ? this.goodsTenSprites.GetSprite(EventTicket) : this.goodsTenSprites.GetSprite(Diamond);
+
+                this.oneGacha.SetActive(true);
+                this.subscriptionGacha.SetActive(false);
+
+            }
+            else if (param.type == GachaType.Basic)
+            {
+                this.oneImage.sprite = this.oneImageSprites.GetSprite(0);
+                this.tenImage.sprite = this.tenImageSprites.GetSprite(0);
+
+                this.goodsOne.sprite = (param.isTicketOne) ? this.goodsOneSprites.GetSprite(NormalTicket) : this.goodsOneSprites.GetSprite(Diamond);
+                this.goodsTen.sprite = (param.isTicketTen) ? this.goodsTenSprites.GetSprite(NormalTicket) : this.goodsTenSprites.GetSprite(Diamond);
+
+                if(param.isSubscriptionGacha)
+                {
+                    this.oneGacha.SetActive(false);
+                    this.subscriptionGacha.SetActive(true);
+                }
+                else
+                {
+                    this.oneGacha.SetActive(true);
+                    this.subscriptionGacha.SetActive(false);
+                }
+            }
+
+            this.subscriptionTitle.text = param.valueOneTitle;
+            this.subscriptionText.text = param.subscriptionText;
+
+            this.valueOneTitle.text = param.valueOneTitle;
+            this.valueTenTitle.text = param.valueTenTitle;
+            this.valueTenSubTitle.text = param.valueTenSubTitle;
+            this.detailText.text = param.detailText;
+
+            this.addOneObj.gameObject.SetActive(!param.isTicketOne);
+            this.addTenObj.gameObject.SetActive(!param.isTicketTen);
+
+            this.valueOne.text = param.valueOne;
+            this.valueTen.text = param.valueTen;
+
+            this.addOneValue.text = param.addValueOne;
+            this.addTenValue.text = param.addValueTen;
+        }
+
+        public void OnClickGachaBasic(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.GachaBasic, go);
+        }
+
+        public void OnClickGachaPremium(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.GachaPremium, go);
+        }
+
+        public void OnClickProbability(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Probability, go);
+        }
+
+        public void OnClickSubscriptionGacha(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.SubscriptionGacha, go);
+        }
+
+
+        public void SetRect(Vector2 rect)
+        {
+            scrollerView.gameObject.GetComponent<RectTransform>().sizeDelta = rect;
+        }
+    }
+}

@@ -1,0 +1,448 @@
+{
+  "header": {
+    "name": "T006",
+    "description": "퍼즐워커 테스트",
+    "stageNo": 0,
+    "collectionNo": 0,
+    "rowCount": 5,
+    "colCount": 7,
+    "totalTurn": 10,
+    "skillFeverMax": 40
+  },
+  "clears": [
+    {
+      "type": "Weeds",
+      "total": 21
+    },
+    {
+      "type": 200,
+      "total": 5
+    }
+  ],
+  "components": {
+    "ALL": [
+      {
+        "type": 101,
+        "normalPoint": 1
+      },
+      {
+        "type": 102,
+        "normalPoint": 1
+      },
+      {
+        "type": 103,
+        "normalPoint": 1
+      },
+      {
+        "type": 104,
+        "normalPoint": 1
+      }
+    ],
+    "A": [
+      {
+        "type": 101,
+        "normalPoint": 1
+      },
+      {
+        "type": 102,
+        "normalPoint": 1
+      },
+      {
+        "type": 103,
+        "normalPoint": 1
+      },
+      {
+        "type": 104,
+        "normalPoint": 1
+      }
+    ],
+    "B": [
+      {
+        "type": 101,
+        "normalPoint": 1
+      },
+      {
+        "type": 102,
+        "normalPoint": 1
+      },
+      {
+        "type": 103,
+        "normalPoint": 1
+      },
+      {
+        "type": 104,
+        "normalPoint": 1
+      }
+    ],
+    "C": [
+      {
+        "type": 101,
+        "normalPoint": 1
+      },
+      {
+        "type": 102,
+        "normalPoint": 1
+      },
+      {
+        "type": 103,
+        "normalPoint": 1
+      },
+      {
+        "type": 104,
+        "normalPoint": 1
+      }
+    ],
+    "D": [
+      {
+        "type": 101,
+        "normalPoint": 1
+      },
+      {
+        "type": 102,
+        "normalPoint": 1
+      },
+      {
+        "type": 103,
+        "normalPoint": 1
+      },
+      {
+        "type": 104,
+        "normalPoint": 1
+      }
+    ]
+  },
+  "genesises": [
+    {
+      "row": 0,
+      "col": 2,
+      "type": 1,
+      "blocks": [
+        {
+          "type": 101,
+          "normalPoint": 1
+        },
+        {
+          "type": 102,
+          "normalPoint": 1
+        },
+        {
+          "type": 103,
+          "normalPoint": 1
+        },
+        {
+          "type": 104,
+          "normalPoint": 1
+        }
+      ]
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "type": 1,
+      "blocks": [
+        {
+          "type": 101,
+          "normalPoint": 1
+        },
+        {
+          "type": 102,
+          "normalPoint": 1
+        },
+        {
+          "type": 103,
+          "normalPoint": 1
+        },
+        {
+          "type": 104,
+          "normalPoint": 1
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "left": 0,
+      "top": 0,
+      "right": 6,
+      "bottom": 4
+    }
+  ],
+  "cells": [
+    [
+      {},
+      {},
+      {
+        "attr": 1,
+        "block": {
+          "type": 102,
+          "normalPoint": 1
+        }
+      },
+      {},
+      {},
+      {
+        "attr": 1,
+        "block": {
+          "type": 101,
+          "normalPoint": 1
+        }
+      },
+      {}
+    ],
+    [
+      {},
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        }
+      }
+    ],
+    [
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 101,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      }
+    ],
+    [
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 101,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 101,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 102,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 101,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      }
+    ],
+    [
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 102,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 101,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 104,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 103,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      },
+      {
+        "block": {
+          "type": 101,
+          "normalPoint": 1
+        },
+        "bottomBlock": {
+          "type": "Weeds",
+          "normalPoint": 1
+        }
+      }
+    ]
+  ]
+}

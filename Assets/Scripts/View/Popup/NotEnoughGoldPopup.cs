@@ -1,0 +1,239 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+using UnityEngine;
+using UnityEngine.UI;
+
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using Snowballs.Util;
+
+using TMPro;
+using com.snowballs.SWHJ.type;
+using com.snowballs.SWHJ.client.view;
+using Snowballs.Network.Dto;
+
+public class NotEnoughGoldPopup : Popup
+{
+    [SerializeField] private RawImage gold;
+
+    [SerializeField] private TMP_Text confirmButtonText;
+
+    [SerializeField] private PackageItemView packageItem;
+
+    [SerializeField] private TMP_Text revokeText;
+
+    public new class Params : Popup.Params
+    {
+        public StoreStorage.RecommendStoreData  recommendStoreData;
+        public PackageItemView.Params packageParam;
+
+        public WWWFile.DownloadPath goldPath;
+        public string confirmButtonText;
+
+        public GoGoldType goGoldType;
+
+        public string revokeText;
+    }
+    
+    public override void OnOpen()
+    {
+        base.OnOpen();
+
+        Params param = (Params)this.paramBuffer;
+
+        this.gold.SetTexture(param.goldPath);
+        this.confirmButtonText.text = param.confirmButtonText;
+
+        this.revokeText.text = param.revokeText;
+
+        if (param.recommendStoreData != null)
+        {
+            this.packageItem.gameObject.SetActive(true);
+            this.packageItem.Refresh(param.packageParam);
+        }
+        else
+        {
+            this.packageItem.gameObject.SetActive(false);
+        }
+    }
+
+    public enum GoGoldType
+    {
+        Shop = 1,
+        GoldPopup = 2,
+    }
+
+    public void OnClickGoGold()
+    {
+        SBDebug.Log("OnClickGoGold!");
+
+        Params param = (Params)this.paramBuffer;
+       
+        switch(param.goGoldType)
+        {
+            case GoGoldType.Shop:
+
+                PopupRoot.Instance.CloseForcedAllPopup();
+
+                GameStorage.ShopPageType = ShopPageType.Resource;
+
+                LoadingIndicator.Show();
+                SceneController.OpenScene(SceneController.Scene.Shop, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
+
+                break;
+
+            case GoGoldType.GoldPopup:
+
+                this.result.isOnOk = true;
+                this.Close();
+
+                break;
+        }   
+    }
+
+
+    public void OnClickBuyRecommend()
+    {
+        SBDebug.Log("OnClickBuyHeart!");
+
+        Params param = (Params)this.paramBuffer;
+
+        var data = param.recommendStoreData;
+
+        var currencyItem = (PaymentItem)data.GoodsPrice;
+
+        // 재화 부족.
+        if (GameStorage.PlayerStorage.GetCurrencyItemValue(currencyItem) < data.GoodsPrice)
+        {
+            int popupCode = 0;
+            switch (currencyItem)
+            {
+                case PaymentItem.Gold:
+                    popupCode = 40;
+                    break;
+                case PaymentItem.FreeDiamond:
+                    popupCode = 41;
+                    break;
+                case PaymentItem.Mileage:
+                    popupCode = 42;
+                    break;
+            }
+
+            this.Hide();
+            ViewController.OpenNotEnoughPopup(popupCode, (isOk) =>
+            {
+                if (isOk)
+                {
+                    this.Show();
+                }
+            });
+            return;
+        }
+
+#if UNITY_EDITOR
+        if (data.InAppBool)
+        {
+            Debug.LogWarning("UNITY_EDITOR 에서는 인앱상품을 지원하지 않습니다.");
+            return;
+        }
+#endif
+
+        LoadingIndicator.Show();
+
+        // 인앱상품일때.
+        if (data.InAppBool)
+        {
+            string sku = data.Sku;
+
+            PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+            {
+                // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
+            }, (buyNo, dataCode, cb) =>
+            {
+                // Ack 처리.
+                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+            }, (result) =>
+            {
+                // BuyDiamond, Ack 결과에 따라 처리.
+                if (result.ResponseCode == ResponseCode.OK)
+                {
+                    if (result.AckResponseCode == ResponseCode.OK)
+                    {
+                        LoadingIndicator.Hide();
+
+                        List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
+
+                        this.Hide();
+                        ViewController.OpenRewardPopup(items, () =>
+                        {
+                            GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                            this.packageItem.gameObject.SetActive(false);
+
+                            this.Show();
+                        });
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        // Ack Fail.
+                    }
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // BuyDiamond Fail.
+                }
+            });
+        }
+        // 일반 상품일때.
+        else
+        {
+            CommonProcessController.BuyFromRecommend(data, currencyItem, string.Empty, string.Empty, string.Empty, (response, buyNo, dataCode) =>
+            {
+                // BuyFromRecommend 성공.
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, (ackResponse) =>
+                    {
+                        // Ack 성공.
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            LoadingIndicator.Hide();
+
+                            List<VariationItemDto> items = response.data.acquiredItems.ToList();
+
+                            this.Hide();
+                            ViewController.OpenRewardPopup(items, () =>
+                            {
+                                // 얻은 상품을 셋팅한다.
+                                GameStorage.ItemStorage.GetReward(response.data);
+                                this.packageItem.gameObject.SetActive(false);
+                                this.Show();
+                            });
+                        }
+                        // Ack 실패.
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                        }
+                    });
+                }
+                //  BuyFromRecommend 실패.
+                else
+                {
+                    LoadingIndicator.Hide();
+                }
+            });
+        }
+    }
+}

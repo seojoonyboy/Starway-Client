@@ -1,0 +1,132 @@
+using System;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+using UnityEngine;
+
+namespace Snowballs.Network.API
+{
+	/// <summary>
+	/// GamePlayer
+	/// </summary>
+	public static class GamePlayer
+	{
+
+		/// 플레이어 정보 요청
+		/// <summary>
+		/// <para>게임 진입 시 필요한 플레이어 정보를 요청한다.</para>
+		/// </summary>
+		/// <param name="cb">응답 결과</param>
+		public static void GetPlayerInfo(Action<ResponseDto<PlayerDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player]</color> ");
+#endif
+			SBHttp.RequestAPI<PlayerDto>(BestHTTP.HTTPMethods.Get, "/api/player", (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 플레이어 계정 조회
+		/// <summary>
+		/// <para>지정한 플레이어의 정보를 조회한다</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void FindPlayerInfo(RequestDto<CodeDto> data, Action<ResponseDto<PlayerShortDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, PlayerShortDto>(BestHTTP.HTTPMethods.Post, "/api/player", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 플레이어 계정 초기화
+		/// <summary>
+		/// <para>최초 접속 시 플레이어 닉네임을 설정하거나 초기 설정 값을 지정 함</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void Init(RequestDto<String> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/init]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<String, String>(BestHTTP.HTTPMethods.Post, "/api/player/init", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 플레이어 닉네임 설정
+		/// <summary>
+		/// <para>비용을 지불하고 플레이어 닉네임을 변경할 수 있음</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ChangeNickname(RequestDto<String> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/nickname]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<String, String>(BestHTTP.HTTPMethods.Post, "/api/player/nickname", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 플레이어 대표 화보 사진 변경
+		/// <summary>
+		/// <para>지정한 대표 화보 사진으로 변경</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ChangeDelegatePhoto(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/delegate/photo]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, String>(BestHTTP.HTTPMethods.Post, "/api/player/delegate/photo", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 플레이어 프로필 변경
+		/// <summary>
+		/// <para>지정한 프로필로 변경</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ChangeProfile(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/profile]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, String>(BestHTTP.HTTPMethods.Post, "/api/player/profile", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 플레이어 설정 변경
+		/// <summary>
+		/// <para>설정 값을 변경함</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ChangeSetting(RequestDto<SettingDto> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/setting]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<SettingDto, String>(BestHTTP.HTTPMethods.Post, "/api/player/setting", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+	}
+}

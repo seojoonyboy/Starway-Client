@@ -1,0 +1,209 @@
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Network.API;
+using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Util;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PassBuyPopup : Popup
+{
+    [SerializeField] private RawImage image;
+
+
+    [SerializeField] private TMP_Text remainingTime;
+
+    [SerializeField] private TMP_Text price;
+
+    [SerializeField] private TMP_Text infomation;
+
+    [SerializeField] private Button buyButton;
+
+    public new class Params : Popup.Params
+    {
+        public StoreStorage.RecommendStoreData data;
+
+        public WWWFile.DownloadPath imagePath;
+
+        public Func<DateTime> timeFunc;
+        public DateTime endTime;
+
+     //   public Action<PassBuyPopup> OnClickBuy;
+
+        public bool isBuyAvaliable;
+
+        public string price;
+        public string alreadyActiveText;
+
+        public string infomationText;
+        //     public int recommendStoreCode;
+    }
+
+    public override void OnOpen()
+    {
+        base.OnOpen();
+
+        Params param = (Params)this.paramBuffer;
+
+        this.image.SetTexture(param.imagePath);
+
+        this.price.text = (param.isBuyAvaliable) ? param.price : param.alreadyActiveText;
+
+        this.infomation.text = param.infomationText;
+
+        this.buyButton.interactable = param.isBuyAvaliable;
+
+        var now = param.timeFunc();
+        var remainingTime = param.endTime - now;
+
+        var signal = new CancellableSignal(() =>
+        {
+            return this == null;
+        });
+
+        CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+
+    }
+
+
+    IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)
+    {
+        var wfef = new WaitForEndOfFrame();
+
+        DateTime now;
+        TimeSpan remainingTime;
+        do
+        {
+            now = param.timeFunc();
+
+            if (now <= param.endTime)
+            {
+                remainingTime = param.endTime - now;
+                this.UpdateSeasonRemainingTime(remainingTime);
+            }
+            else
+            {
+                //this.SetEndTime();
+            }
+            yield return wfef;
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (now <= param.endTime);
+
+        // this.SetEndTime();
+    }
+
+    void UpdateSeasonRemainingTime(TimeSpan time)
+    {
+        if (time.Days >= 1)
+        {
+            this.remainingTime.text = string.Format("{0}일 {1}시간 {2}분 {3}초", time.Days, time.Hours, time.Minutes, time.Seconds);
+        }
+        else if (time.Hours >= 1)
+        {
+            this.remainingTime.text = string.Format("{0}시간 {1}분 {2}초", time.Hours, time.Minutes, time.Seconds);
+        }
+        else
+        {
+            if (time.Minutes >= 1)
+            {
+                this.remainingTime.text = string.Format("{0}분 {1}초", time.Minutes, time.Seconds);
+            }
+            else
+            {
+                this.remainingTime.text = string.Format("{0}초 남음", time.Seconds);
+            }
+        }
+    }
+
+
+    public void OnClickBuy()
+    {
+        Params param = (Params)this.paramBuffer;
+
+        // 패스는 현금만 존재!! 테스트하기 위해. 삭제되어야 할 코드.///////////////
+        // param.OnClickBuy(this);
+        //return;
+#if UNITY_EDITOR
+        if (param.data.InAppBool)
+        {
+            Debug.LogWarning("UNITY_EDITOR 에서는 인앱상품을 지원하지 않습니다.");
+            return;
+        }
+#endif
+        ////////////////////////////////////////////////////////////////////////////
+
+        //   var data = SBDataSheet.Instance.RecommendStore[param.recommendStoreCode];
+
+        string sku = param.data.Sku;
+/*#if UNITY_ANDROID
+        sku = data.GoogleSku;
+#elif UNITY_IOS
+        sku = data.AppleSku;
+#endif*/
+
+
+        this.BuyPassProduct(sku);
+    }
+
+
+    public void BuyPassProduct(string sku)
+    {
+        Params param = (Params)this.paramBuffer;
+
+        LoadingIndicator.Show();
+
+        PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+        {
+            // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+            CommonProcessController.BuyFromRecommend(param.data, 0, sku, purchaseData, appAccountToken, cb);
+        }, (buyNo, dataCode, cb) =>
+        {
+            // Ack 처리.
+            CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+        }, (result) =>
+        {
+            // BuyDiamond, Ack 결과에 따라 처리.
+            if (result.ResponseCode == ResponseCode.OK)
+            {
+                if (result.AckResponseCode == ResponseCode.OK)
+                {
+                    LoadingIndicator.Hide();
+
+                    List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
+
+                    this.Hide();
+                    ViewController.OpenRewardPopup(items, () =>
+                    {
+                        GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                        param.isBuyAvaliable = false;
+                        this.price.text = (param.isBuyAvaliable) ? param.price : param.alreadyActiveText;
+                        this.buyButton.interactable = param.isBuyAvaliable;
+
+                        this.result.isOnOk = true;
+                        this.Close();
+                    });
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // Ack Fail.
+                }
+            }
+            else
+            {
+                LoadingIndicator.Hide();
+                // BuyDiamond Fail.
+            }
+        });
+    }
+
+}

@@ -1,0 +1,409 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Data.Common;
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
+using com.snowballs.SWHJ.type;
+using EnhancedUI.EnhancedScroller;
+using Snowballs.Network.API;
+using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using Snowballs.Util;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+
+public class PassItemView : EnhancedScrollerCellView
+{
+    [SerializeField] private Image normalIcon, premiumIcon;
+    
+    [SerializeField] private TextMeshProUGUI normalAmountText, premiumAmountText;
+    [SerializeField] private TextMeshProUGUI levelText;
+
+    [SerializeField] private GameObject bgOn;
+    [SerializeField] private GameObject bgOff;
+    [SerializeField] private Image bgOnImage;
+    [SerializeField] private Image bgOffImage;
+    [SerializeField] private Image infiniteGoldAreaImage;
+    
+    [SerializeField] private GameObject premiumUnlockStateObj, premiumLockStateObj;
+    
+    [SerializeField] private GameObject premiumReceivedStateObj, premiumUnreceivedStateObj;
+    [SerializeField] private GameObject normalReceivedStateObj, normalUnreceivedStateObj;
+    
+    [SerializeField] private Button normalReceiveButton, premiumReceiveButton;
+
+    [SerializeField] private Image gauge;
+
+    [SerializeField] private GameObject rewardArea, infiniteGoldArea;
+    [SerializeField] private Slider goldGauge;
+    [SerializeField] private GameObject goldReceiveButtonObj;
+    
+    private STATE normalRewardState;        //현재 일반 보상 버튼 상태
+    private STATE premiumRewardState;       //프리미엄 보상 버튼 상태
+
+    private PassRewardDto passRewardDto;
+    private PassReward passReward;
+    private PassPopup passPopup;
+    private int passCode;
+    private Texture2D goldInfiniteTexture;
+    private Action onClickGoldReceive;
+    public class Params
+    {
+        public string focusedTextureFilePath;
+        public string goldAreaTextureFilePath;
+        
+        public int passCode;
+        
+        public PassPopup passPopup;
+        public int itemIndex;               //현재 Item의 Index 값
+        
+        public PassRewardDto passRewardDto;
+        public PassReward passReward;
+        public int currentPassLevel;
+
+        public Action onClickGoldReceive;
+        
+        public int lastIndex;
+    }
+
+    private bool isGoldTextureInit = false;
+    
+    public void SetData(Params data)
+    {
+        //마지막 아이템 [골드 보상 영역]
+        if (data.itemIndex > data.lastIndex)
+        {
+            this.infiniteGoldArea.gameObject.SetActive(true);
+            this.rewardArea.gameObject.SetActive(false);
+
+            if (!isGoldTextureInit)
+            {
+                Image image = this.infiniteGoldAreaImage.GetComponent<Image>();
+                image.sprite = Sprite.Create(
+                    this.passPopup.goldInfiniteTexture, 
+                    new Rect(0.0f, 0.0f, this.passPopup.goldInfiniteTexture.width, this.passPopup.goldInfiniteTexture.height), 
+                    new Vector2(0.5f, 0.5f), 
+                    100f
+                );
+                
+                image.SetNativeSize();
+                isGoldTextureInit = true;
+            }
+
+            this.onClickGoldReceive = data.onClickGoldReceive;
+            this.CheckCanGoldReceiveCondition();
+        }
+        else
+        {
+            this.infiniteGoldArea.gameObject.SetActive(false);
+            this.rewardArea.gameObject.SetActive(true);
+            
+            this.Reset(true);
+            this.Reset(false);
+            
+            this.passRewardDto = data.passRewardDto;
+            this.passReward = data.passReward;
+            this.levelText.text = data.itemIndex.ToString();
+            this.passPopup = data.passPopup;
+            this.passCode = data.passCode;
+            
+            //focus 되었을 때 배경 텍스쳐 세팅
+            {
+                WWWFile.DownloadPath downloadPath =
+                    new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, data.focusedTextureFilePath);
+                
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    this.bgOn.GetComponent<Image>().sprite = Sprite.Create(
+                        texture, 
+                        new Rect(0.0f, 0.0f, texture.width, texture.height), 
+                        new Vector2(0.5f, 0.5f), 
+                        100f
+                    );
+                });
+            }
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            //노말 보상 아이콘 세팅
+            {
+                int normalRewardItemCode = this.passReward.NormalReward;
+                int normalRewardIconImageCode = SBDataSheet.Instance.ItemProduction[normalRewardItemCode].IconImage;
+                string normalRewardIconAddress = String.Empty;
+                if (playerStorage.Locale == "ko")
+                {
+                    normalRewardIconAddress = SBDataSheet.Instance.ItemResource[normalRewardIconImageCode].KoKRAddress;
+                }
+                else
+                {
+                    normalRewardIconAddress = SBDataSheet.Instance.ItemResource[normalRewardIconImageCode].EnUSAddress;
+                }
+                
+                string normalIconFilePath = AssetPathController.PATH_FOLDER_ASSETS + normalRewardIconAddress;
+
+
+                WWWFile.DownloadPath downloadPath =
+                    new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, normalIconFilePath);
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    this.normalIcon.sprite = Sprite.Create(
+                        texture, 
+                        new Rect(0, 0, texture.width, texture.height), 
+                        new Vector2(0.5f, 0.5f), 
+                        100f
+                    );
+                });
+                
+                this.normalAmountText.text = this.passReward.NormalRewardValue.ToString();
+            }
+
+            //프리미엄 보상 아이콘 세팅
+            {
+                int premiumRewardItemCode = this.passReward.NormalReward;
+                int premiumRewardIconImageCode = SBDataSheet.Instance.ItemProduction[premiumRewardItemCode].IconImage;
+                string premiumRewardIconAddress = String.Empty;
+                if (playerStorage.Locale == "ko")
+                {
+                    premiumRewardIconAddress = SBDataSheet.Instance.ItemResource[premiumRewardIconImageCode].KoKRAddress;
+                }
+                else
+                {
+                    premiumRewardIconAddress = SBDataSheet.Instance.ItemResource[premiumRewardIconImageCode].EnUSAddress;
+                }
+
+                string premiumRewardIconFilePath = AssetPathController.PATH_FOLDER_ASSETS + premiumRewardIconAddress;
+                
+                WWWFile.DownloadPath downloadPath =
+                    new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, premiumRewardIconFilePath);
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    this.premiumIcon.sprite = Sprite.Create(
+                        texture, 
+                        new Rect(0, 0, texture.width, texture.height), 
+                        new Vector2(0.5f, 0.5f), 
+                        100f
+                    );
+                });
+
+                this.premiumAmountText.text = this.passReward.PremiumRewardValue.ToString();
+            }
+
+            this.ToggleMiddleGauge(data.itemIndex <= data.currentPassLevel);
+
+            //프리미엄 보상 Lock/Unlock 유무
+            bool isPremium = playerStorage.PlayerDto.pass.isPremium;
+            Debug.Log("SJW PlayerDto IsPremium : " + isPremium);
+            //test code
+            //isPremium = true;
+            //end test code
+            
+            //프리미엄 구매 여부에 따라 Lock/Unlock 처리
+            this.premiumLockStateObj.SetActive(!isPremium);
+            this.premiumUnlockStateObj.SetActive(isPremium);
+
+            //다음 목표 UI 포커싱
+            if (data.itemIndex == 0)
+            {
+                this.bgOn.SetActive(true);
+            }
+            else
+            {
+                this.bgOn.SetActive(data.itemIndex == data.currentPassLevel + 1);
+            }
+
+            //보상 받지 않은 상태
+            if (this.passRewardDto == null)
+            {
+                //보상을 받을 수 있는 레벨에 도달한 경우
+                if (data.itemIndex <= data.currentPassLevel)
+                {
+                    SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
+                    this.SetNormalRewardsState(STATE.UnReceived);
+
+                    if (isPremium)
+                    {
+                        SBDebug.Log(data.itemIndex + "보상 수령 대기 상태");
+                        this.SetPremiumRewardsState(STATE.UnReceived);
+                    }
+                }
+                //보상을 받을 수 있는 레벨이 아직 아님
+                else
+                {
+                    SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨이 아님");
+                    this.SetPremiumRewardsState(STATE.None);
+                    this.SetNormalRewardsState(STATE.None);
+                }
+            }
+            //보상 이미 받은 상태
+            else
+            {
+                SBDebug.Log(data.itemIndex + " 보상 이미 받은 상태");
+                SBDebug.Log("일반 보상 : " + this.passRewardDto.normal);
+                SBDebug.Log("프리미엄 보상 : " + this.passRewardDto.premium);
+                this.SetNormalRewardsState(this.passRewardDto.normal ? 
+                    STATE.Received : STATE.UnReceived);
+
+                this.SetPremiumRewardsState(this.passRewardDto.premium ? 
+                    STATE.Received : STATE.UnReceived);
+            }
+        }
+    }
+
+    private void Reset(bool isPremium)
+    {
+        if (isPremium)
+        {
+            this.premiumReceivedStateObj.SetActive(false);
+            this.premiumUnreceivedStateObj.SetActive(false);
+        }
+        else
+        {
+            this.normalReceivedStateObj.SetActive(false);
+            this.normalUnreceivedStateObj.SetActive(false);
+        }
+    }
+
+    private void ToggleMiddleGauge(bool isOn)
+    {
+        if (isOn)
+        {
+            this.gauge.GetComponent<Image>().fillAmount = 1;
+        }
+        else
+        {
+            this.gauge.GetComponent<Image>().fillAmount = 0;
+        }
+    }
+
+    private void SetPremiumRewardsState(STATE state)
+    {
+        this.Reset(true);
+        this.premiumReceiveButton.onClick.RemoveAllListeners();
+        switch (state)
+        {
+            case STATE.None:
+                this.premiumReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                break;
+            case STATE.Received:
+                this.premiumReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                this.premiumReceivedStateObj.SetActive(true);
+                break;
+            case STATE.UnReceived:
+                this.premiumReceiveButton.onClick
+                    .AddListener(() => this.OnClickRequestRewardButton(true));
+                this.premiumUnreceivedStateObj.SetActive(true);
+                break;
+        }
+    }
+
+    private void SetNormalRewardsState(STATE state)
+    {
+        this.Reset(false);
+        this.normalReceiveButton.onClick.RemoveAllListeners();
+        switch (state)
+        {
+            case STATE.None:
+                this.normalReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(false));
+                break;
+            case STATE.Received:
+                this.normalReceivedStateObj.SetActive(true);
+                this.normalReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(false));
+                break;
+            case STATE.UnReceived:
+                this.normalUnreceivedStateObj.SetActive(true);
+                this.normalReceiveButton.onClick
+                    .AddListener(() => this.OnClickRequestRewardButton(false));
+                break;
+        }
+    }
+
+    public void OnClickRequestRewardButton(bool isPremium)
+    {
+        SBDebug.Log("OnClickRequestRewardButton " + isPremium);
+        
+        //요청 완료시 toast message를 띄운다
+        //Received 상태로 변경한다.
+        PassReceiveDto passReceiveDto = new PassReceiveDto(this.passCode, false);
+        passReceiveDto.rewardCode = this.passReward.Code;
+        if (isPremium) passReceiveDto.isPremium = true;
+        RequestDto<PassReceiveDto> requestDto =
+            new RequestDto<PassReceiveDto>(
+                0, 
+                passReceiveDto, 
+                Guid.NewGuid().ToString(), 
+                SBTime.Instance.ISOServerTime
+            );
+        GamePass.Receive(requestDto, (responseDto) =>
+        {
+            if (responseDto.code == (int)ResponseCode.OK)
+            {
+                //GameHistory Ack 체크
+                int passAckCode = this.passCode;        //해당 Pass의 시트코드
+                HistoryDto dto = new HistoryDto("PassInfo", passAckCode);
+                RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                GameHistory.Ack(historyReqDto, ackResponse =>
+                {
+                    if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                    {
+                        SBDebug.Log("<color=green>수령 Ack 완료</color>");
+                        Toast.Active("보상을 수령하였습니다.", 0.8f);
+                        this.passPopup.RefreshForce();
+                    }
+                    else
+                    {
+                        SBDebug.Log("<color=red>수령 Ack 실패</color>");
+                    }
+                });
+            }
+            else
+            {
+                SBDebug.Log("<color=red>수령 요청 실패</color>");
+            }
+        });
+    }
+
+    public void OnClickToDescriptionModal(bool isPremium)
+    {
+        SBDebug.Log("OnClickToDescriptionModal " + isPremium);
+        if (this.passReward.NormalReward != 5000)
+        {
+            passPopup.OnOpenRewardDescriptionModal(
+                this.passReward.NormalReward, 
+                this.passReward.NormalRewardValue
+            );
+        }
+        //박스 아이콘을 클릭한 경우 (5000 코드) 박스의 Bundle 아이템들을 보여줘야 한다.
+        else
+        {
+            var boxBundle = SBDataSheet.Instance.ItemProduction[5000].GetBoxBundle();
+            passPopup.OnOpenRewardDescriptionModal(boxBundle);
+        }
+        
+    }
+
+    public void CheckCanGoldReceiveCondition()
+    {
+        
+    }
+
+    public void OnClickGoldReceiveButton()
+    {
+        this.onClickGoldReceive?.Invoke();
+    }
+    
+    public enum STATE
+    {
+        None,
+        Received,
+        UnReceived
+    }
+}

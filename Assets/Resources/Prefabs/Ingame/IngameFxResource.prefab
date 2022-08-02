@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6477099316221851980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9124404873801306760}
+  - component: {fileID: 1405843054436344437}
+  m_Layer: 0
+  m_Name: IngameFxResource
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &9124404873801306760
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6477099316221851980}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1405843054436344437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6477099316221851980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a28522a7666f7142b85b5b3c50a637c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blockCombinePrefab: {fileID: 5687494419819012683, guid: 5eaa405af776f4b47a3a6475b9d4de3d, type: 3}
+  createBombPrefab: {fileID: 6918089407073030049, guid: 1937a77ca9add434eb965662402a9e54, type: 3}
+  createRocketPrefab: {fileID: 7913991358801228207, guid: 9aa0ade91dda1b94db6a4c622d12b41c, type: 3}
+  createMirrorBallPrefab: {fileID: 1283330985382419070, guid: becddafaf5e6fc34a905852dd7e5e543, type: 3}
+  createAirplanePrefab: {fileID: 4102848675620165871, guid: 3ab4dd9092628734d8158557ac90ef69, type: 3}
+  createStarRayPrefab: {fileID: 2050374841974931133, guid: 1108598f4f37495419b646da1745de2a, type: 3}
+  rocketMovePrefab: {fileID: 178159794279833219, guid: b067bb099c4e7114da45d36d7bef7ac1, type: 3}
+  mirrorBallRays: {fileID: 6101852429922118437, guid: e381c74770aa2e74ebfee4aabc6e2092, type: 3}
+  fxBlockExplosionRed: {fileID: 5524013091401969235, guid: 6ace161a9d459f5458393d5e3ff7c76f, type: 3}
+  fxBlockExplosionYellow: {fileID: 3487209263593797451, guid: d07f3eeb7a161714abf0085656e07448, type: 3}
+  fxBlockExplosionGreen: {fileID: 5239825541196930702, guid: 6619411065c90ad4f94e5ae56551d3c5, type: 3}
+  fxBlockExplosionBlue: {fileID: 5830037419536863557, guid: eee259099ccdf8244babfe7d556ba962, type: 3}
+  fxBlockExplosionPurple: {fileID: 5343953745188903169, guid: 46f27f34154ef5c479dcd0fb66bc6321, type: 3}
+  fxBlockExplosionPink: {fileID: 2404332457686205112, guid: 708530427ecd8bd4d897ca2ca1a52f2c, type: 3}
+  fxBlockExplosionBrown: {fileID: 1552555703500194668, guid: 2a3d34bb73b34b548887c8d969224aab, type: 3}
+  fxBombSingleActPrefab: {fileID: 7395461825209601517, guid: 5f9b8daffb1bbd04cb34c807dc2e917f, type: 3}
+  fxBombMultiActPrefab: {fileID: 1760096420017986301, guid: 4826b0b9b2756484dbce5cd80ae4ce67, type: 3}
+  fxBlockPang01Prefab: {fileID: 2269173055594825847, guid: 61078dff50e94d343b16ce96a664415f, type: 3}
+  fxStarRayActPrefab: {fileID: 4659139443945172612, guid: e627aabe49675b9438dcead67360fcef, type: 3}
+  fxTouchRed: {fileID: 246473891551826908, guid: b1bd3fa5c9e065046ab5514674d45fd1, type: 3}
+  fxTouchYellow: {fileID: 5601487247278140948, guid: 76f50a454e8e7a940a025457606ddc28, type: 3}
+  fxTouchGreen: {fileID: 5406864494153973690, guid: f6f3c997f633f404e9a930ac59d88742, type: 3}
+  fxTouchBlue: {fileID: 4647595890682176568, guid: 8d729eef3f44bd7419b4d7cc9ed8f579, type: 3}
+  fxTouchPurple: {fileID: 6912495657681982257, guid: 62f42ddc3c5b3d943ad4bfdd36b7044e, type: 3}
+  fxTouchPink: {fileID: 6912495657681982257, guid: 62f42ddc3c5b3d943ad4bfdd36b7044e, type: 3}
+  fxTouchBrown: {fileID: 5924508789190285703, guid: 9e122fe2f73b515429d49c957608e63f, type: 3}
+  fxBlockPang_LuckyBall: {fileID: 2269173055594825847, guid: 747068ae2e513024383624ca68a895c5, type: 3}
+  fxBlockPang_WoodBox: {fileID: 2269173055594825847, guid: 4f5f8365a9d51114ebe74f821c3d86f0, type: 3}
+  fxBlockPang_GemStone: {fileID: 2269173055594825847, guid: 55173e6aa02114b40b5e8cfb2bd5ffbc, type: 3}
+  fxBlockPang_Stand: {fileID: 2269173055594825847, guid: 842ddf66820000f46b33f80396f3b796, type: 3}
+  fxBlockPang_Grass: {fileID: 2269173055594825847, guid: e3b825fd12c48154c92ce2cb372c0103, type: 3}
+  fxBlockPang_Barricade: {fileID: 2269173055594825847, guid: d5327d1599905ad4699b10038b12121c, type: 3}
+  missionTailEffectPrefab: {fileID: 4486568041972163414, guid: 7f97f1dfde5c04642b97dac4c044cca7, type: 3}

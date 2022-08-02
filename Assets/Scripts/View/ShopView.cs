@@ -1,0 +1,127 @@
+using System.Collections;
+using System.Collections.Generic;
+using com.snowballs.SWHJ.view;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class ShopView : View
+    {
+        [SerializeField] private ShopMileagePanelView mileagePanelView;
+        public ShopMileagePanelView MileagePanelView
+        {
+            get
+            {
+                return this.mileagePanelView;
+            }
+        }
+
+        [SerializeField] private ShopResourcePanelView resourcePanelView;
+        public ShopResourcePanelView ResourcePanelView
+        {
+            get
+            {
+                return this.resourcePanelView;
+            }
+        }
+
+
+        [SerializeField] private ShopRecommendPanelView recommendPanelView;
+        public ShopRecommendPanelView RecommendPanelView
+        {
+            get
+            {
+                return this.recommendPanelView;
+            }
+        }
+
+        [SerializeField] private Button mileageToggleBtn, resourcePanelBtn, recommendPanelBtn;
+        
+        private ToggleType currentToggleType;
+
+        [SerializeField] private TMP_Text recommendTextOn, recommendTextOff;
+        [SerializeField] private TMP_Text resourceTextOn, resourceTextOff;
+        [SerializeField] private TMP_Text mileageTextOn, mileageTextOff;
+
+        public void SetText(string recommendText, string resourceText, string mileageText)
+        {
+            this.recommendTextOff.text = this.recommendTextOn.text = recommendText;
+            this.resourceTextOff.text = this.resourceTextOn.text = resourceText;
+            this.mileageTextOff.text = this.mileageTextOn.text = mileageText;
+        }
+
+        public void OnClickRecommendPanelBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this._Toggle(ToggleType.Recommend);
+            this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
+        }
+        
+        public void OnClickResourcePanelBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this._Toggle(ToggleType.Resource);
+            this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
+        }
+
+        public void OnClickMileagePanelBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this._Toggle(ToggleType.Mileage);
+            this.DoEvent(ToggleType.Mileage, this.mileageToggleBtn.gameObject);
+        }
+
+        public void _Toggle(ToggleType type)
+        {
+            if(this.currentToggleType == type) return;
+            
+            this.mileagePanelView.gameObject.SetActive(type == ToggleType.Mileage);
+            this.resourcePanelView.gameObject.SetActive(type == ToggleType.Resource);
+            this.recommendPanelView.gameObject.SetActive(type == ToggleType.Recommend);
+
+            this.mileageToggleBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Mileage);
+            this.mileageToggleBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Mileage);
+            
+            this.resourcePanelBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Resource);
+            this.resourcePanelBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Resource);
+            
+            this.recommendPanelBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Recommend);
+            this.recommendPanelBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Recommend);
+            
+            switch (type)
+            {
+                case ToggleType.Mileage:
+                    this.mileagePanelView.Refresh();
+                    break;
+                case ToggleType.Recommend:
+                    this.recommendPanelView.Refresh();
+                    break;
+                case ToggleType.Resource:
+                    this.resourcePanelView.Refresh();
+                    break;
+            }
+            
+            this.currentToggleType = type;
+        }
+        
+        public enum ToggleType
+        {
+            Recommend,
+            Resource,
+            Mileage
+        }
+        
+        public enum EVENT
+        {
+
+        }
+
+        public override void Refresh()
+        {
+         
+        }
+    }
+}

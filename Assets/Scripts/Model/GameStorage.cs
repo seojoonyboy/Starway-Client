@@ -1,0 +1,4709 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using com.snowballs.SWHJ.type;
+using Snowballs.Network.API;
+using Snowballs.Util;
+using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.presenter;
+using Random = UnityEngine.Random;
+
+namespace com.snowballs.SWHJ.client.model
+{
+    /// <summary>
+    /// GameStorage는 Resource Data 에 대한 Storage 개념이다.
+    /// Asset Data는 SBSheet를 참고한다!
+    /// </summary>
+    public class GameStorage : MonoBehaviour
+    {
+        public static GameStorage Instance = null;
+        private Dictionary<string, Storage> storages;
+
+        private bool isOpened = false;
+        public bool IsOpened => isOpened;
+
+        public static PlayerStorage PlayerStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<PlayerStorage>();
+            }
+        }
+        public static CardStorage CardStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<CardStorage>();
+            }
+        }
+        public static MyCardStorage MyCardStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<MyCardStorage>();
+            }
+        }
+
+        public static StoreStorage StoreStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<StoreStorage>();
+            }
+        }
+        public static ItemStorage ItemStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ItemStorage>();
+            }
+        }
+        public static MagazineStorage MagazineStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<MagazineStorage>();
+            }
+        }
+
+        public static EventStorage EventStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<EventStorage>();
+            }
+        }
+
+        public static string CardGachaTodayDate
+        {
+            get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
+            set { PlayerPrefs.SetString("CardGachaTodayDate", value); }
+        }
+
+
+        public static string FrameGachaTodayDate
+        {
+            get { return PlayerPrefs.GetString("FrameGachaTodayDate", "0"); }
+            set { PlayerPrefs.SetString("FrameGachaTodayDate", value); }
+        }
+
+        public static int MyCardOrderType
+        {
+            get { return PlayerPrefs.GetInt("MyCardOrderType", 1); }
+            set { PlayerPrefs.SetInt("MyCardOrderType", value); }
+        }
+
+        public static int UID
+        {
+            get { return PlayerPrefs.GetInt("UID", 0); }
+            set { PlayerPrefs.SetInt("UID", value); }
+        }
+
+
+        // 웹뷰등 한/영 으로만 구분되어있는것을 가져올때 사용.
+        public static Language UserAccountLanguage
+        {
+            get { return (Language)PlayerPrefs.GetInt("UserAccountLanguage", (Application.systemLanguage == SystemLanguage.Korean) ? 1: 2); }
+            set { PlayerPrefs.SetInt("UserAccountLanguage", (int)value); }
+        }
+
+
+        public static bool IsPushNotification
+        {
+            get { return PlayerPrefs.GetInt("IsPushNotification", 1) == 1; }
+            set { PlayerPrefs.SetInt("IsPushNotification", value ? 1 : 0); }
+        }
+
+
+        public static string SubscriptionExpireDate
+        {
+            get { return PlayerPrefs.GetString(GameStorage.PlayerStorage.PlayerUID + "_SubscriptionExpireDate", "0"); }
+            set { PlayerPrefs.SetString(GameStorage.PlayerStorage.PlayerUID + "_SubscriptionExpireDate", value); }
+        }
+
+        public static int SelectedMagazineCode = 0;
+        public static int SelectedPictureDataIndex = 0;
+
+        public static ShopPageType ShopPageType = ShopPageType.Recommend;
+
+        
+
+        private void Start()
+        {
+            this.Open();
+            this.OpenSubStorage(new TitleStorage());
+        }
+
+        public void Open()
+        {
+            this.Close();
+            Instance = this;
+            isOpened = true;
+        }
+
+        public void OpenSubStorage<T>(T storage) where T : Storage
+        {
+            if (!IsValidCondition()) return;
+
+            string key = typeof(T).Name;
+            if (storages.ContainsKey(key)) storages[key] = storage;
+            else storages.Add(key, storage);
+        }
+
+        public T GetStorage<T>() where T : Storage
+        {
+            if (!IsValidCondition()) return default(T);
+            if (!storages.ContainsKey(typeof(T).Name)) return default(T);
+
+            return storages[typeof(T).Name] as T;
+        }
+
+        private bool IsValidCondition()
+        {
+            if (!this.IsOpened) return false;
+            if (storages == null) return false;
+
+            return true;
+        }
+
+        public void Close()
+        {
+            if (storages == null)
+                storages = new Dictionary<string, Storage>();
+            else
+                storages.Clear();
+        }
+    }
+
+    /// <summary>
+    /// 새로운 Storage는 여기로 추가합니다.
+    /// </summary>
+    public class Storage { }
+
+    public class CardStorage : Storage
+    {
+        private Dictionary<string, List<string>> frames;
+        private Dictionary<string, string> portraits;
+        private Dictionary<string, string> backBoards;
+        private Dictionary<string, string> backgrounds;
+
+        public CardStorage()
+        {
+            this.InitPortraits();
+            this.InitBackBoards();
+            this.InitBackgrounds();
+            this.InitFrames();
+        }
+
+        private void InitPortraits()
+        {
+            this.portraits = new Dictionary<string, string>();
+
+            DirectoryInfo portraitsDirInfo =
+                new DirectoryInfo(AssetPathController.PATH_FOLDER_ASSET_PORTRAITS.ToString());
+
+            foreach (FileInfo fileInfo in portraitsDirInfo.GetFiles())
+            {
+                string key = Path.GetFileNameWithoutExtension(fileInfo.Name);
+                string path = fileInfo.FullName;
+
+                this.portraits.Add(key, path);
+            }
+        }
+
+        private void InitBackBoards()
+        {
+            this.backBoards = new Dictionary<string, string>();
+
+            DirectoryInfo backboardsDirInfo =
+                new DirectoryInfo(AssetPathController.PATH_FOLDER_ASSET_BACKBOARDS.ToString());
+
+            foreach (FileInfo fileInfo in backboardsDirInfo.GetFiles())
+            {
+                string key = Path.GetFileNameWithoutExtension(fileInfo.Name);
+                string path = fileInfo.FullName;
+
+                this.backBoards.Add(key, path);
+            }
+        }
+
+        private void InitBackgrounds()
+        {
+            this.backgrounds = new Dictionary<string, string>();
+
+            DirectoryInfo backgroundsDirInfo =
+                new DirectoryInfo(AssetPathController.PATH_FOLDER_ASSET_BACKGROUNDS.ToString());
+
+            foreach (FileInfo fileInfo in backgroundsDirInfo.GetFiles())
+            {
+                string key = Path.GetFileNameWithoutExtension(fileInfo.Name);
+                string path = fileInfo.FullName;
+
+                this.backgrounds.Add(key, path);
+            }
+        }
+
+        private void InitFrames()
+        {
+            this.frames = new Dictionary<string, List<string>>();
+
+            DirectoryInfo framesDirInfo =
+                new DirectoryInfo(AssetPathController.PATH_FOLDER_ASSET_FRAMES_PARTS.ToString());
+
+            foreach (DirectoryInfo subDirInfo in framesDirInfo.GetDirectories())
+            {
+                string subFolerName = subDirInfo.Name;
+
+                foreach (FileInfo fileInfo in subDirInfo.GetFiles())
+                {
+                    if (!this.frames.ContainsKey(subFolerName))
+                        this.frames[subFolerName] = new List<string>();
+
+                    this.frames[subFolerName].Add(fileInfo.FullName);
+                }
+            }
+        }
+
+        public string GetPortraitPath(int cardId, int size)
+        {
+            string imageName;
+
+            if (size == 0)
+            {
+                imageName = string.Format("{0}", cardId);
+            }
+            else
+            {
+                imageName = string.Format("{0}-{1}", cardId, size);
+            }
+
+            return this.portraits[imageName];
+        }
+
+        public List<string> GetFrames(string key)
+        {
+            return this.frames[key];
+        }
+
+        public string GetFrame(int partsId, int cardId, int size)
+        {
+            string imageName = string.Format("{0}-{1}.{2}", cardId, size, "png");
+            //Debug.Log("ImageName : " + imageName);
+            //Debug.Log("PartsId : " + partsId);
+            return this.frames[partsId.ToString()].Find(x => x.Contains(imageName));
+        }
+
+
+        public string GetBackground(string key, string size)
+        {
+            string imageName = string.Format("{0}-{1}.{2}", key, size, "png");
+            return this.frames[key].Find(x => x.Contains(imageName));
+        }
+
+        public string GetBackBoards(string key)
+        {
+            return this.backBoards[key];
+        }
+    }
+
+    public class TitleStorage : Storage
+    {
+        private Dictionary<string, string> backgrounds;
+
+        public TitleStorage()
+        {
+            this.backgrounds = new Dictionary<string, string>();
+
+            DirectoryInfo dirInfo = new DirectoryInfo(AssetPathController.PATH_FOLDER_TITLE_IMAGE.ToString());
+            FileInfo[] fileInfo = dirInfo.GetFiles();
+            foreach (var info in fileInfo)
+            {
+                this.backgrounds.Add(info.Name, info.FullName);
+            }
+        }
+
+        public int BackgroundCount()
+        {
+            return this.backgrounds.Count;
+        }
+
+        public List<string> GetBackgrounds()
+        {
+            List<string> filePaths = new List<string>();
+            foreach (var pair in backgrounds)
+            {
+                filePaths.Add(pair.Value);
+            }
+            return filePaths;
+        }
+    }
+
+    public class StageStorage : Storage { }
+
+    public class IngameEventStackStorage : Storage
+    {
+        private List<EventInfo> eventList;
+
+        public IngameEventStackStorage()
+        {
+            this.eventList = new List<EventInfo>();
+        }
+
+        public void AddEvent(EventInfo eventInfo)
+        {
+            this.eventList.Add(eventInfo);
+        }
+        
+        public void RemoveEvent(EventInfo eventInfo)
+        {
+            this.eventList.Remove(eventInfo);
+        }
+
+        public EventInfo GetEvent(EventType eventType)
+        {
+            switch (eventType)
+            {
+                case EventType.StageClear:
+                    return this.eventList.Find(x => x.GetType() == typeof(StageClearEventInfo));
+                case EventType.StageModeChange:
+                    return this.eventList.Find(x => x.GetType() == typeof(OpenNewStageModeEventInfo));
+            }
+
+            return null;
+        }
+
+        public enum EventType
+        {
+            StageClear,
+            StageModeChange,
+        }
+
+        public class StageClearEventInfo : EventInfo
+        {
+            public int stageNum;
+            public StageMode stageMode;
+
+            public StageClearEventInfo(int stageNum, StageMode stageMode)
+            {
+                this.stageNum = stageNum;
+                this.stageMode = stageMode;
+            }
+        }
+
+        public class OpenNewStageModeEventInfo : EventInfo
+        {
+            public StageMode newStageMode;
+
+            public OpenNewStageModeEventInfo(StageMode stageMode)
+            {
+                this.newStageMode = stageMode;
+            }
+        }
+        
+        public class EventInfo
+        {
+            
+        }
+    }
+
+    public class PlayerStorage : Storage
+    {
+        private PlayerDto playerDto;
+        public PlayerDto PlayerDto => this.playerDto;
+
+        private UsableItemDto gold;
+        private UsableItemDto diamond;
+        private UsableItemDto heart;
+        private UsableItemDto mileage;
+        
+        private UsableItemDto eventTicket;            //이벤트 뽑기 티켓
+        private UsableItemDto normalTicket;           //일반 뽑기 티켓
+        private UsableItemDto decoTicket;             //꾸미기 티켓
+
+        private UsableItemDto slotItem1;
+        private UsableItemDto slotItem2;
+        private UsableItemDto slotItem3;
+
+        private UsableItemDto infiniteModeTicket;
+        
+        private UsableItemDto subscriptionGachaTicket;             //꾸미기 티켓
+
+        private Dictionary<int, CountingDto> cardGacha;
+        private Dictionary<int, CountingDto> diaStore;
+        private Dictionary<int, CountingDto> goldStore;
+        private Dictionary<int, CountingDto> mileageStore;
+        private Dictionary<int, CountingDto> recommendStore;
+        private Dictionary<int, CountingDto> stagePurchase;     //스테이지 관련 구매
+        private Dictionary<int, CountingDto> passInfo;          //패스 관련 구매
+        
+        private TweenEffectController tweenEffectController;
+
+        public long Gold
+        {
+            get
+            {
+                return this.gold.value;
+            }
+            set
+            {
+                this.gold.value = value;
+            }
+        }
+
+        public long Diamond
+        {
+            get
+            {
+                return this.diamond.value;
+            }
+            set
+            {
+                this.diamond.value = value;
+            }
+        }
+
+        public long Heart
+        {
+            get
+            {
+                return this.heart.value;
+            }
+            set
+            {
+                this.heart.value = value;
+                Debug.Log(string.Format("<color=red>하트 변경 {0}개</color>", value));
+            }
+        }
+
+        public UsableItemDto HeartDto => this.heart;
+        
+        public long Mileage => this.mileage.value;
+
+        public StageDto[] StageInfo => this.playerDto.stages;
+        
+        public Int32 EquipedProfile => this.playerDto.profile;
+        public Int32[] Profiles => this.playerDto.profiles;
+        
+        public string Locale => this.PlayerDto.locale;
+
+        public CardDto[] DelegateCards => this.playerDto.delegateCards;
+        public UInt32 DelegatePhoto => this.playerDto.delegatePhoto;
+        public UInt32 CollectCard => this.playerDto.collectCount;
+
+        public ActiveItemDto[] ActiveItems => this.playerDto.activeItems;
+
+        // 구독 정보.
+        public SubscriptionDto Subscription => this.playerDto.subscription;
+
+
+        public int StageClearGoldCount = 0;
+
+        public int EventTicket
+        {
+            get
+            {
+                if (this.eventTicket != null)
+                {
+                    return (int)this.eventTicket.value;
+                }
+                Debug.LogWarning("Event Ticket 정보가 없습니다.");
+                return 0;
+            }
+        }
+
+        public int NormalTicket
+        {
+            get
+            {
+                if (this.normalTicket != null)
+                {
+                    return (int)this.normalTicket.value;
+                }
+                Debug.LogWarning("Normal Ticket 정보가 없습니다.");
+                return 0;
+            }
+        }
+        
+        public int DecoTicket
+        {
+            get
+            {
+                if (this.decoTicket != null)
+                {
+                    return (int)this.decoTicket.value;
+                }
+                Debug.LogWarning("Deco Ticket 정보가 없습니다.");
+                return 0;
+            }
+        }
+
+        public int SlotItem1
+        {
+            get
+            {
+                return this.slotItem1 != null ? (int)this.slotItem1.value : 0;
+            }
+        }
+
+        public int SlotItem2
+        {
+            get
+            {
+                return this.slotItem2 != null ? (int)this.slotItem2.value : 0;
+            }
+        }
+        
+        public int SlotItem3
+        {
+            get
+            {
+                return this.slotItem3 != null ? (int)this.slotItem3.value : 0;
+            }
+        }
+
+        public int InfiniteModeTicket
+        {
+            get
+            {
+                return this.infiniteModeTicket != null ? (int)this.infiniteModeTicket.value : 0;
+            }
+            set
+            {
+                this.infiniteModeTicket.value = value;
+            }
+        }
+
+        public int SubscriptionGachaTicket
+        {
+            get
+            {
+                if (this.subscriptionGachaTicket != null)
+                {
+                    return (int)this.subscriptionGachaTicket.value;
+                }
+
+                return 0;
+            }
+        }
+
+
+        public CountingDto GetCardGachaCounting(int code)
+        {
+            if (!this.cardGacha.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("CardGacha", code, 0, 0, 0);
+
+                this.cardGacha.Add(code, dto);
+            }
+
+            return this.cardGacha[code];
+        }
+
+        public CountingDto GetDiaStoreCounting(int code)
+        {
+            if (!this.diaStore.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("DiaStore", code, 0, 0, 0);
+
+                this.diaStore.Add(code, dto);
+            }
+
+            return this.diaStore[code];
+        }
+
+        public CountingDto GetGoldStoreCounting(int code)
+        {
+            if (!this.goldStore.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("GoldStore", code, 0, 0, 0);
+
+                this.goldStore.Add(code, dto);
+            }
+
+            return this.goldStore[code];
+        }
+
+        public CountingDto GetStagePurchaseCounting(int code)
+        {
+            if (!this.stagePurchase.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("StagePurchase", code, 0, 0, 0);
+                
+                this.stagePurchase.Add(code, dto);
+            }
+
+            return this.stagePurchase[code];
+        }
+
+        public CountingDto GetMileageStoreCounting(int code)
+        {
+            if (!this.mileageStore.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("MileageStore", code, 0, 0, 0);
+
+                this.mileageStore.Add(code, dto);
+            }
+
+            return this.mileageStore[code];
+        }
+
+        public CountingDto GetRecommendStoreCounting(int code)
+        {
+            if (!this.recommendStore.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("RecommendStore", code, 0, 0, 0);
+
+                this.recommendStore.Add(code, dto);
+            }
+
+            return this.recommendStore[code];
+        }
+
+        public CountingDto GetPassInfoStoreCounting(int code)
+        {
+            if (!this.passInfo.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("PassInfo", code, 0, 0, 0);
+                
+                this.passInfo.Add(code, dto);
+            }
+
+            return this.passInfo[code];
+        }
+
+        public PlayerStorage(PlayerDto playerDto)
+        {
+            this.playerDto = playerDto;
+            this.LoadPlayerResource(this.playerDto.usableItems);
+            this.LoadActiveItemInfo(this.playerDto.activeItems);
+            this.LoadCountings(this.playerDto.countings);
+
+            this.tweenEffectController = GameScene.Instance.TweenEffectController;
+        }
+
+        //Note.
+        //Response Error가 sync가 의심되는 경우에만 api를 통해 player 정보를 갱신한다.
+        //그 전까지는 playerStorage 단계에서(클라 side) 처리한다.
+        public void UpdatePlayerInfo(Action callback = null)
+        {
+            GamePlayer.GetPlayerInfo((response) =>
+            {
+                if ((ResponseCode)response.code == ResponseCode.OK)
+                {
+                    this.playerDto = response.data;
+                    this.LoadPlayerResource(response.data.usableItems);
+                    this.LoadActiveItemInfo(response.data.activeItems);
+                    
+                    this.BroadCastConsumeEvent(PaymentItem.None);
+                    
+                    callback?.Invoke();
+                }
+            });
+        }
+
+        public void UpdateMissionInfo(PlayerDto playerDto)
+        {
+            Debug.Log("Update Mission Info");
+            this.playerDto.collectCount = playerDto.collectCount;
+            this.playerDto.delegateCards = playerDto.delegateCards;
+            this.playerDto.usableItems = playerDto.usableItems;
+
+            this.playerDto.stages = playerDto.stages;
+        }
+
+        public void UpdateUsableItems(UsableItemDto[] items)
+        {
+            this.LoadPlayerResource(items);
+        }
+        public void UpdateActiveItems(ActiveItemDto[] items)
+        {
+            this.LoadActiveItemInfo(items);
+        }
+
+        public void AddProfile(int profileCode)
+        {
+           var profileList = this.playerDto.profiles.ToList();
+            profileList.Add(profileCode);
+
+            this.playerDto.profiles = profileList.ToArray();
+        }
+
+        private const int UnlimitedHeart = 1;
+        
+        //하트 무제한 아이템 목록 가져오기
+        public ActiveItemDto GetHeartUnlimitedItems()
+        {
+            if (this.playerDto == null) return null;
+            
+            var query =
+                from itemDto in this.ActiveItems
+                where (SBDataSheet.Instance.ActiveItemInfo[itemDto.code].InfiniteTargetType == (int)PaymentItem.Heart) 
+                      && SBTime.Instance.dtoTimeToServerTime(itemDto.endedAt) >= SBTime.Instance.ServerTime
+                select itemDto;
+            
+            if(query != null && query.ToList().Count > 0)
+                return query.ToList().First();
+            return null;
+        }
+
+        public ActiveItemInfo GetActiveItemInfo(PaymentItem item)
+        {
+            ActiveItemInfo data = null;
+            foreach (ActiveItemInfo info in SBDataSheet.Instance.ActiveItemInfo.Values)
+            {
+                if (info.InfiniteTargetType == (int)item)
+                {
+                    data = info;
+                    break;
+                }
+            }
+
+            return data;
+        }
+
+
+
+            public bool IsUnlimitedState(PaymentItem item)
+        {
+            ActiveItemInfo data = null;
+            foreach (ActiveItemInfo info in SBDataSheet.Instance.ActiveItemInfo.Values)
+            {
+                if(info.InfiniteTargetType == (int)item)
+                {
+                    data = info;
+                }
+            }
+
+            if (data != null && this.ActiveItems != null)
+            {
+                if (Array.Exists(this.ActiveItems, x => x.code == data.Code))
+                {
+                    return SBTime.Instance.dtoTimeToServerTime(Array.Find(this.ActiveItems, x => x.code == data.Code).endedAt) > SBTime.Instance.ServerTime;
+                }
+            }
+
+            return false;
+        }
+
+        public DateTime GetUnlimitedDateTime(PaymentItem item)
+        {
+            ActiveItemInfo data = null;
+            foreach (ActiveItemInfo info in SBDataSheet.Instance.ActiveItemInfo.Values)
+            {
+                if (info.InfiniteTargetType == (int)item)
+                {
+                    data = info;
+                }
+            }
+
+            if (data != null && this.ActiveItems != null)
+            {
+                if (Array.Exists(this.ActiveItems, x => x.code == data.Code))
+                {
+                    return SBTime.Instance.dtoTimeToServerTime(Array.Find(this.ActiveItems, x => x.code == data.Code).endedAt);
+                }
+            }
+
+            return DateTime.MinValue;
+        }
+
+
+        public string PlayerUID
+        {
+            get
+            {
+                if (this.playerDto == null) return String.Empty;
+                return this.playerDto.uid.ToString();
+            }
+        }
+
+        public string PlayerName
+        {
+            get
+            {
+                if (this.playerDto == null) return string.Empty;
+                return this.playerDto.name;
+            }
+        }
+
+        private void ConsumeGold(int amount, Action<bool> callback)
+        {
+            this.gold.value -= amount;
+            this.BroadCastConsumeEvent(PaymentItem.Gold);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeHeart(int amount, Action<bool> callback)
+        {
+            this.heart.value -= amount;
+            this.BroadCastConsumeEvent(PaymentItem.Heart);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeDiamond(int amount, Action<bool> callback)
+        {
+            this.diamond.value -= amount;
+            this.BroadCastConsumeEvent(PaymentItem.FreeDiamond);
+            
+            callback?.Invoke(true);
+        }
+        private void ConsumeMileage(int amount, Action<bool> callback)
+        {
+            this.mileage.value -= amount;
+            
+            this.BroadCastConsumeEvent(PaymentItem.Mileage);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeNormalTicket(int amount, Action<bool> callback)
+        {
+            this.normalTicket.value -= amount;
+            
+            this.BroadCastConsumeEvent(PaymentItem.NormalTicket);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeEventTicket(int amount, Action<bool> callback)
+        {
+            this.eventTicket.value -= amount;
+            
+            this.BroadCastConsumeEvent(PaymentItem.EventTicket);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeDecoTicket(int amount, Action<bool> callback)
+        {
+            this.decoTicket.value -= amount;
+            
+            this.BroadCastConsumeEvent(PaymentItem.DecoTicket);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeSlotItem1(int amount, Action<bool> callback)
+        {
+            this.slotItem1.value -= amount;
+
+            this.BroadCastConsumeEvent(PaymentItem.SlotItem1);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeSlotItem2(int amount, Action<bool> callback)
+        {
+            this.slotItem2.value -= amount;
+
+            this.BroadCastConsumeEvent(PaymentItem.SlotItem2);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeSlotItem3(int amount, Action<bool> callback)
+        {
+            this.slotItem3.value -= amount;
+
+            this.BroadCastConsumeEvent(PaymentItem.SlotItem3);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeSubscriptionGachaTicket(int amount, Action<bool> callback)
+        {
+            this.subscriptionGachaTicket.value -= amount;
+
+        //    this.BroadCastConsumeEvent(PaymentItem.SubscriptionGachaTicket);
+            callback?.Invoke(true);
+        }
+
+        private void ConsumeInfiniteModeTicket(int amount, Action<bool> callback)
+        {
+            this.infiniteModeTicket.value -= amount;
+            
+            callback?.Invoke(true);
+        }
+
+
+        private void BroadCastConsumeEvent(PaymentItem itemType)
+        {
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ConsumeItem", (int)itemType);
+        }
+
+        public void ConsumeGoods(PaymentItem type, int amount, Action<bool> callback = null)
+        {
+            switch (type)
+            {
+                case PaymentItem.Gold:
+                    ConsumeGold(amount, callback);
+                    break;
+
+                case PaymentItem.FreeDiamond:
+                    ConsumeDiamond(amount, callback);
+                    break;
+
+                case PaymentItem.Mileage:
+                    ConsumeMileage(amount, callback);
+                    break;
+
+                case PaymentItem.Heart:
+                    ConsumeHeart(amount, callback);
+                    break;
+
+                case PaymentItem.NormalTicket:
+                    ConsumeNormalTicket(amount, callback);
+                    break;
+
+                case PaymentItem.EventTicket:
+                    ConsumeEventTicket(amount, callback);
+                    break;
+
+                case PaymentItem.DecoTicket:
+                    ConsumeDecoTicket(amount, callback);
+                    break;
+
+                case PaymentItem.SlotItem1:
+                    ConsumeSlotItem1(amount, callback);
+                    break;
+
+                case PaymentItem.SlotItem2:
+                    ConsumeSlotItem2(amount, callback);
+                    break;
+
+                case PaymentItem.SlotItem3:
+                    ConsumeSlotItem3(amount, callback);
+                    break;
+
+                case PaymentItem.InfiniteModeTicket:
+                    this.ConsumeInfiniteModeTicket(amount, callback);
+                    break;
+                
+                case PaymentItem.SubscriptionGachaTicket:
+                    ConsumeSubscriptionGachaTicket(amount, callback);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 파티클 연출을 포함한 처리
+        /// </summary>
+        /// <param name="type">PaymentItem enum 값</param>
+        /// <param name="amount">수량</param>
+        /// <param name="from">Effect 시작점</param>
+        /// <param name="to">Effect 종료점</param>
+        /// <param name="callback">Effect 완료 이후 callback</param>
+        public void ConsumeGoods(
+            PaymentItem type, int amount, Transform from, Transform to,
+            Action<bool> callback = null)
+        {
+            this.tweenEffectController.ResourceAddEffect(
+                type, 
+                new Vector2(100, 100), 
+                amount, 
+                from.position, 
+                to.position,
+                () =>
+                {
+                    this.ConsumeGoods(type, amount, callback);
+                }
+            );
+        }
+
+        private void LoadPlayerResource(UsableItemDto[] itemDtos)
+        {
+            foreach (var itemDto in itemDtos)
+            {
+                switch (itemDto.code)
+                {
+                    case (int)PaymentItem.Gold:
+                        this.gold = itemDto;
+                        break;
+                    case (int)PaymentItem.FreeDiamond:
+                        this.diamond = itemDto;
+                        break;
+                    case (int)PaymentItem.Heart:
+                        this.heart = itemDto;
+                        break;
+                    
+                    case (int)PaymentItem.SlotItem1:
+                        this.slotItem1 = itemDto;
+                        break;
+                    case (int)PaymentItem.SlotItem2:
+                        this.slotItem2 = itemDto;
+                        break;
+                    case (int)PaymentItem.SlotItem3:
+                        this.slotItem3 = itemDto;
+                        break;
+                    
+                    case (int)PaymentItem.Mileage:
+                        this.mileage = itemDto;
+                        break;
+                    case (int)PaymentItem.EventTicket:
+                        this.eventTicket = itemDto;
+                        break;
+                    case (int)PaymentItem.NormalTicket:
+                        this.normalTicket = itemDto;
+                        break;
+                    case (int)PaymentItem.DecoTicket:
+                        this.decoTicket = itemDto;
+                        break;
+                    case (int)PaymentItem.InfiniteModeTicket:
+                        this.infiniteModeTicket = itemDto;
+                        break;
+                    case (int)PaymentItem.SubscriptionGachaTicket:
+                        this.subscriptionGachaTicket = itemDto;
+                        break;
+                }
+            }
+        }
+
+        private void LoadActiveItemInfo(ActiveItemDto[] itemDtos)
+        {
+            foreach (ActiveItemDto activeItemDto in itemDtos)
+            {
+                var targetList = this.playerDto.activeItems.ToList();
+                int index = targetList.FindIndex(x => x.code == activeItemDto.code);
+
+                if (index != -1)
+                {
+                    this.playerDto.activeItems[index].endedAt = activeItemDto.endedAt;
+                }
+                else
+                {
+                    if (targetList.Count == 0)
+                    {
+                        this.playerDto.activeItems = new[] { activeItemDto };
+                    }
+                    else
+                    {
+                        this.playerDto.activeItems = this.playerDto.activeItems
+                            .Append(activeItemDto)
+                            .ToArray();
+                    }
+                }
+            }
+        }
+
+        private void LoadCountings(CountingDto[] countingDto)
+        {
+            this.cardGacha = new Dictionary<int, CountingDto>();
+            this.diaStore = new Dictionary<int, CountingDto>();
+            this.goldStore = new Dictionary<int, CountingDto>();
+            this.mileageStore = new Dictionary<int, CountingDto>();
+            this.recommendStore = new Dictionary<int, CountingDto>();
+            this.stagePurchase = new Dictionary<int, CountingDto>();
+            this.passInfo = new Dictionary<int, CountingDto>();
+
+            foreach (var itemDto in countingDto)
+            {
+                switch (itemDto.resource)
+                {
+                    case "CardGacha":
+                        this.cardGacha.Add(itemDto.code, itemDto);
+                        break;
+
+                    case "DiaStore":
+                        this.diaStore.Add(itemDto.code, itemDto);
+
+                        Debug.Log("diaStore!!!!!");
+                        Debug.Log("itemDto.code = " + itemDto.code);
+                        Debug.Log("itemDto.daily = " + itemDto.daily);
+                        Debug.Log("itemDto.inResetCycle = " + itemDto.inResetCycle);
+                        Debug.Log("itemDto.total = " + itemDto.total);
+
+                        break;
+
+                    case "GoldStore":
+                        this.goldStore.Add(itemDto.code, itemDto);
+                        break;
+
+                    case "MileageStore":
+                        this.mileageStore.Add(itemDto.code, itemDto);
+                        break;
+
+                    case "RecommendStore":
+                        this.recommendStore.Add(itemDto.code, itemDto);
+                        break;
+                    
+                    case "StagePurchaseInfo":
+                        this.stagePurchase.Add(itemDto.code, itemDto);
+                        break;
+                    
+                    case "PassInfo":
+                        this.passInfo.Add(itemDto.code, itemDto);
+                        break;
+                }
+            }
+        }
+
+        private List<PaymentItem> ingameSelectedItems;
+
+        /// <summary>
+        /// 인게임 진입 직전 팝업에서 선택한 정보 가져오기
+        /// </summary>
+        /// <returns></returns>
+        public List<PaymentItem> GetIngameSelectedItems()
+        {
+            return this.ingameSelectedItems;
+        }
+
+        /// <summary>
+        /// 인게임 진입 직전 팝업에서 선택한 정보 설정하기
+        /// </summary>
+        /// <param name="selectedResources"></param>
+        public void SetIngameSelectedItems(List<PaymentItem> selectedResources)
+        {
+            this.ingameSelectedItems = selectedResources;
+        }
+
+        public void UpdateGachaCount(int code)
+        {
+            this.cardGacha[code].total += 1;
+            this.cardGacha[code].inResetCycle += 1;
+        }
+        public void UpdateDiaCount(int code)
+        {
+            this.diaStore[code].total += 1;
+            this.diaStore[code].inResetCycle += 1;
+        }
+        public void UpdateGoldCount(int code)
+        {
+            this.goldStore[code].total += 1;
+            this.goldStore[code].inResetCycle += 1;
+        }
+
+        public void UpdateMileageCount(int code)
+        {
+            this.mileageStore[code].total += 1;
+            this.mileageStore[code].inResetCycle += 1;
+        }
+
+        public void UpdateRecommendCount(int code)
+        {
+            this.recommendStore[code].total += 1;
+            this.recommendStore[code].inResetCycle += 1;
+            this.recommendStore[code].daily += 1;
+        }
+
+        public void UpdateStagePurchaseCount(int code)
+        {
+            this.stagePurchase[code].total += 1;
+        }
+
+        public void UpdatePassInfoCount(int code)
+        {
+            this.passInfo[code].total += 1;
+        }
+
+        public int GetCurrencyItemValue(PaymentItem item)
+        {
+            switch(item)
+            {
+                case PaymentItem.Gold:
+                    return (int)this.gold.value;
+
+                case PaymentItem.FreeDiamond:
+                    return (int)this.diamond.value;
+
+                case PaymentItem.Mileage:
+                    return (int)this.mileage.value;
+
+                case PaymentItem.Heart:
+                    return (int)this.heart.value;
+                
+                case PaymentItem.InfiniteModeTicket:
+                    return (int)this.infiniteModeTicket.value;
+
+                default:
+                    return 0;
+            }
+        }
+
+        public class LoadNextPlayInfoResult
+        {
+            public StageMode stageMode;
+            public int stageLevel;
+
+            public LoadNextPlayInfoResult(StageMode stageMode, int stageLevel)
+            {
+                this.stageLevel = stageLevel;
+                this.stageMode = stageMode;
+            }
+        }
+        
+        public LoadNextPlayInfoResult LoadNextPlayInfo()
+        {
+            string strLastPlayMode = PlayerPrefs.GetString("NextWantPlayMode", string.Empty);
+            StageMode stageMode;
+            bool isSuccess = Enum.TryParse<StageMode>(strLastPlayMode, out stageMode);
+
+            int nextLevel = 1;
+            //다음 스테이지 정보가 없으면 (첫 진입이라고 판단)
+            if (!isSuccess)
+            {
+                //노말 모드로 1레벨로 세팅
+                stageMode = StageMode.NORMAL;
+                nextLevel = 1;
+            }
+            
+            //1. 노말모드 신규 스테이지 확인
+            if (GetNextNormalStage.HasValue)
+            {
+                nextLevel = GetNextNormalStage.Value;
+                stageMode = StageMode.NORMAL;
+            }
+            else
+            {
+                //일반 모드인 경우
+                if (stageMode == StageMode.NORMAL)
+                {
+                    //다음 스테이지 정보가 있는 경우
+                    if (GetNextNormalStage.HasValue)
+                    {
+                        nextLevel = GetNextNormalStage.Value;
+                    }
+                    //다음 스테이지 정보가 없는 경우
+                    else
+                    {
+                        nextLevel = 1;
+                        stageMode = StageMode.CHALLENGE;
+                    }
+                }
+                //도전 모드 + 무한 모드
+                else
+                {
+                    //도전모드 다음 스테이지가 있으면 도전모드로
+                    if (this.GetNextChallengeStage.HasValue)
+                    {
+                        stageMode = StageMode.CHALLENGE;
+                        nextLevel = this.GetNextChallengeStage.Value;
+
+                        //도전모드 팝업 등장시킴
+                        this.OpenChallengeModeOpenPopup();
+                    }
+                    //도전모드 다음 스테이지가 없으면 무한모드로
+                    else
+                    {
+                        stageMode = StageMode.INFINITE;
+                        nextLevel = PlayerPrefs.GetInt("NextInfiniteModeStage", 1);    //이 기록이 사라진다면..?
+
+                        //무한모드 팝업 등장시킴
+                        this.OpenInfiniteModeOpenPopup();
+                    }
+                }
+            }
+
+            LoadNextPlayInfoResult result = new LoadNextPlayInfoResult(
+                stageMode, 
+                nextLevel
+            );
+            return result;
+        }
+        
+        private void OpenChallengeModeOpenPopup()
+        {
+            var isPopupAppeared = PlayerPrefs.GetInt("ChallengePopupAppeared", 0);
+            if (isPopupAppeared == 1) { return; }
+            
+            PlayerPrefs.SetInt("ChallengePopupAppeared", 1);
+            ChallengeModeOpenPopup.Params p = new ChallengeModeOpenPopup.Params();
+            p.Code = 69;
+            p.isCloseBtnNeed = true;
+
+            int desImageCode = SBDataSheet.Instance.PopupInfo[p.Code].DesImage;
+            string desImageAddress = String.Empty;
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            if (playerStorage.Locale == "ko")
+            {
+                desImageAddress = SBDataSheet.Instance.SystemResource[desImageCode].KoKRAddress;
+            }
+            else
+            {
+                desImageAddress = SBDataSheet.Instance.SystemResource[desImageCode].EnUSAddress;
+            }
+
+            string imageFilePath = AssetPathController.PATH_FOLDER_ASSETS + desImageAddress;
+
+            WWWFile.DownloadPath downloadPath =
+                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, imageFilePath);
+
+            TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+            {
+                p.texture = texture;
+
+                Popup.Load(
+                    "Event/StageOpen/ChallengeModeOpenPopup",
+                    p,
+                    (popup, result) => { }
+                );
+            });
+        }
+
+        private void OpenInfiniteModeOpenPopup()
+        {
+            var isPopupAppeared = PlayerPrefs.GetInt("InfiniteModePopupAppeared", 0);
+            if (isPopupAppeared == 1) { return; }
+            
+            PlayerPrefs.SetInt("InfiniteModePopupAppeared", 1);
+            
+            InfiniteModeOpenPopup.Params p = new InfiniteModeOpenPopup.Params();
+            p.Code = 70;
+            p.isCloseBtnNeed = true;
+
+            int desImageCode = SBDataSheet.Instance.PopupInfo[p.Code].DesImage;
+            string desImageAddress = String.Empty;
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            if (playerStorage.Locale == "ko")
+            {
+                desImageAddress = SBDataSheet.Instance.SystemResource[desImageCode].KoKRAddress;
+            }
+            else
+            {
+                desImageAddress = SBDataSheet.Instance.SystemResource[desImageCode].EnUSAddress;
+            }
+
+            string imageFilePath = AssetPathController.PATH_FOLDER_ASSETS + desImageAddress;
+
+            WWWFile.DownloadPath downloadPath =
+                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, imageFilePath);
+
+            TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+            {
+                p.texture = texture;
+
+                Popup.Load(
+                    "Event/StageOpen/InfiniteModeOpenPopup",
+                    p,
+                    (popup, result) => { }
+                );
+            });
+        }
+
+        public int? GetNextNormalStage
+        {
+            get
+            {
+                try
+                {
+                    int playerStageLevel = Array
+                        .Find(this.playerDto.stages, x => x.mode == StageMode.NORMAL)
+                        .level;
+
+                    var nextStage = SBDataSheet.Instance.StageInfo.Values
+                        .FirstOrDefault(x => x.Code > playerStageLevel - 1);
+                    
+                    return nextStage.Code;
+                }
+                catch (Exception ex)
+                {
+                    Debug.Log(ex.Message);
+                    return null;
+                }
+            }
+        }
+
+        public int? GetNextChallengeStage
+        {
+            get
+            {
+                try
+                {
+                    int playerLevel = Array
+                        .Find(this.playerDto.stages, x => x.mode == StageMode.CHALLENGE)
+                        .level;
+                    var nextStage = SBDataSheet.Instance.ChallengeStage.Values
+                        .FirstOrDefault(x => x.Code > playerLevel - 1);
+                    
+                    return nextStage.Code;
+                }
+                catch (Exception ex)
+                {
+                    Debug.Log(ex.Message);
+                    return null;
+                }
+            }
+        }
+
+        // 현재 내 Normal 스테이지 레벨
+        public int GetCurrentNormalStageLevel
+        {
+            get
+            {
+                if (this.playerDto.stages != null)
+                {
+                    if (this.playerDto.stages.Length > 0)
+                    {
+                        return Array.Find(this.playerDto.stages, x => x.mode == StageMode.NORMAL).level;
+                    }
+                }
+                return -1;
+            }
+        }
+
+        // 현재 내 도전 스테이지 레벨
+        public int? GetCurrentChallengeStageLevel
+        {
+            get
+            {
+                if (this.playerDto.stages != null)
+                {
+                    if (this.playerDto.stages.Length > 0)
+                    {
+                        return Array.Find(this.playerDto.stages, x => x.mode == StageMode.CHALLENGE).level;
+                    }
+                }
+                return 1;
+            }
+        }
+        
+        // 현재 내 무한 스테이지 레벨
+        public int? GetCurrentInfiniteStageLevel
+        {
+            get
+            {
+                if (this.playerDto.stages != null)
+                {
+                    if (this.playerDto.stages.Length > 0)
+                    {
+                        return Array.Find(this.playerDto.stages, x => x.mode == StageMode.INFINITE).level;
+                    }
+                }
+                return 1;
+            }
+        }
+
+        // 대표 사진.
+        public int GetDelegatePicture
+        {
+            get
+            {
+                return (int)this.playerDto.delegatePhoto;
+            }
+        }
+
+        public void SetDelegatePicture(int pictureCode)
+        {
+            this.playerDto.delegatePhoto = (uint)pictureCode;
+        }
+
+        public void SetPlayerLocale(string locale)
+        {
+            this.playerDto.locale = locale;
+        }
+
+        public Language PlayerLocale
+        {
+            get
+            {
+                if (this.playerDto.locale.Equals("ko"))
+                {
+                    return Language.ko;
+                }
+                else if (this.playerDto.locale.Equals("en"))
+                {
+                    return Language.en;
+                }
+
+                return Language.en;
+            }
+        }
+
+
+        // 구독쪽 내 정보.
+
+        // 구독 중인지.
+        public bool IsSubscription
+        {
+            get
+            {
+                if(this.Subscription != null)
+                {
+                    if (this.Subscription.isMembership)
+                    {
+                        if (SBTime.Instance.ServerTime <= SubscriptionExpireTime)
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        public DateTime SubscriptionExpireTime
+        {
+            get
+            {
+                if (this.Subscription != null)
+                {
+                    return SBTime.Instance.dtoTimeToServerTime(this.Subscription.expiredAt);
+               }
+
+                return DateTime.MinValue;
+            }
+        }
+
+
+
+        public bool IsReceived1Month
+        {
+            get
+            {
+                if (this.Subscription != null)
+                {
+                    return this.Subscription.isReceived1Month;
+                }
+
+                return false;
+            }
+        }
+
+        public bool IsReceived12Month
+        {
+            get
+            {
+                if (this.Subscription != null)
+                {
+                    return this.Subscription.isReceived12Month;
+                }
+
+                return false;
+            }
+        }
+
+        public int SubscriptionCumMonth
+        {
+            get
+            {
+                if (this.Subscription != null)
+                {
+                    return this.Subscription.cumMonth;
+                }
+
+                return 0;
+            }
+        }
+
+        public int[] SubscriptionRewards
+        {
+            get
+            {
+                if (this.Subscription != null)
+                {
+                    return this.Subscription.rewards;
+                }
+
+                return null;
+            }
+        }
+
+        public void SetSubscriptionData(SubscriptionDto dto)
+        {
+            this.playerDto.subscription = dto;
+        }
+
+
+        // 구독 갱신 팝업 띄울지 말지 체크.
+        public bool IsRenewSubscription
+        {
+            get
+            {
+                if (IsSubscription && GameStorage.SubscriptionExpireDate != "0")
+                {
+                    if (!GameStorage.SubscriptionExpireDate.Equals(this.Subscription.expiredAt))
+                    {
+                        GameStorage.SubscriptionExpireDate = this.Subscription.expiredAt;
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+
+        public bool IsRevokeSubscription
+        {
+            get
+            {
+                if (!IsSubscription && GameStorage.SubscriptionExpireDate != "0")
+                {
+                    GameStorage.SubscriptionExpireDate = "0";
+                    return true;
+                }
+                return false;
+            }
+        }
+
+    }
+
+    public class MyCardStorage : Storage
+    {
+        private List<CardItem> myCardResource;
+
+        public List<CardItem> MyCardrResources => this.myCardResource;
+
+        public Dictionary<int, CardItem> MyCardDictionary { get; private set; }
+
+        private List<CardItem> futureCardResource;
+
+        public List<CardItem> FutureCardResource => this.futureCardResource;
+
+        public List<CardItem> PreLeaderCards { get; private set; }
+
+        public List<CardItem> LeaderCards { get; private set; }
+
+        public CardItem selectedCard { get; private set; }
+
+        public enum SizeType
+        {
+            None = 0,
+            Small = 1,
+            Large = 2,
+        }
+
+        public const string SmallImage = "-256.png";
+        public const string LargeImage = "";
+        public const string Basic = ".png";
+
+        public class CardItem
+        {
+            public CardDto Raw { get; private set; }
+
+            public CardInfo CardData { get; private set; }
+
+            public CardGradeType grade
+            {
+                get
+                {
+                    return (CardGradeType)this.Raw.grade;
+                }
+                set
+                {
+                    this.Raw.grade = (int)value;
+                }
+            }
+
+            public int cardID
+            {
+                get
+                {
+                    return this.CardData.Code;
+                }
+            }
+
+            public int Exp
+            {
+                get
+                {
+                    return (int)this.Raw.exp - this.UpgradeExp();
+                }
+                set
+                {
+                    this.Raw.exp =value;
+                }
+            }
+
+            public string Message
+            {
+                get
+                {
+                    return this.Raw.message;
+                }
+                set
+                {
+                    this.Raw.message = value;
+                }
+            }
+
+            public string AcquiredAt
+            {
+                get
+                {
+                    var acquiredAt = SBTime.Instance.dtoTimeToServerTime(this.Raw.acquiredAt);
+                    return acquiredAt.ToString("yyyy.MM.dd");
+                }
+            }
+            public string UniqueNo
+            {
+                get
+                {
+                    return this.Raw.uniqueNo;
+                }
+            }
+
+            public string CardName
+            {
+                get
+                {
+                    return LocaleController.GetLocale(this.CardData.GetCardProfileLocaleByNameLocale());
+                }
+            }
+
+            public bool IsRedDot
+            {
+                get
+                {
+                    return DotController.ContainsCard(this.cardID);
+                }
+            }
+
+            public bool IsFullSet
+            {
+                get
+                {
+                    bool isFullSet = true;
+
+                    if(Raw.parts != null)
+                    {
+                        if (Raw.parts.Length >= SBDataSheet.Instance.CardPartsInfo.Values.Count)
+                        {
+                            int bundle = 0;
+                            foreach(PartDto part in Raw.parts)
+                            {
+                                if (bundle == 0)
+                                {
+                                    bundle = SBDataSheet.Instance.CardFrameBundle[part.code].Bundle;
+                                }
+                                else
+                                {
+                                    if(bundle != SBDataSheet.Instance.CardFrameBundle[part.code].Bundle)
+                                    {
+                                        isFullSet = false;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            isFullSet = false;
+                        }
+                    }
+                    else
+                    {
+                        isFullSet = false;
+                    }
+
+                    return isFullSet;
+                }
+            }
+
+            public void SetCard(CardDto card)
+            {
+                //Raw = card;
+                if (Raw == null)
+                {
+                    Raw = card;
+                }
+                else
+                {
+                    Raw.exp = card.exp;
+                    Raw.grade = card.grade;
+                    //Raw.parts = card.parts;
+                    if (Raw.parts != null)
+                    {
+                        if (card.parts.Length >= Raw.parts.Length)
+                        {
+                            Raw.parts = card.parts;
+                        }
+                    }
+                    else
+                    {
+                        Raw.parts = card.parts;
+                    }
+                    Raw.message = card.message;
+                    Raw.acquiredAt = card.acquiredAt;
+                    Raw.uniqueNo = card.uniqueNo;
+                    Raw.delegatePos = card.delegatePos;
+                    if (Raw.rewards != null)
+                    {
+                        if(card.rewards.Length >= Raw.rewards.Length)
+                        {
+                            Raw.rewards = card.rewards;
+                        }
+                    }
+                    else
+                    {
+                        Raw.rewards = card.rewards;
+                    }
+                }
+            }
+
+            public void SetUpgradeCard(CardGradeType grade)
+            {
+                //eowls.
+                DotController.AddCard(this.cardID);
+                Raw.grade = (int)grade;
+            }
+            public void SetPartsCard(PartDto[] parts)
+            {
+                Raw.parts = parts;
+            }
+            public int UpgradeExp()
+            {
+                int exp = 0;
+                if (this.grade > CardGradeType.Emerald)
+                {
+                    exp = SBDataSheet.Instance.CardGrade[(int)this.grade].CumExp;
+                }
+          
+                return exp;
+            }
+
+
+            public string GradeText
+            {
+                get
+                {
+                    return LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[(int)this.grade].GetCardProfileLocaleByNameLocle());
+                }
+            }
+
+            public bool IsSkillRewardCheck()
+            {
+                bool isReward = false;
+
+                for (int i = 0; i < SBDataSheet.Instance.CardGrade.Values.Count; i++)
+                {
+                    if (this.Raw.rewards != null)
+                    {
+                        if (i > (int)this.grade - 1)
+                        {
+                           
+                        }              
+                        else
+                        {
+                            if (this.CheckSkillRewardState((CardGradeType)(i + 1)))
+                            {
+             
+                            }
+                            else
+                            {
+                                isReward = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                return isReward;
+            }
+
+            public bool CheckSkillRewardState(CardGradeType type)
+            {
+                if (this.Raw.rewards != null)
+                {
+                    return Array.Exists(this.Raw.rewards, x => x.Equals((int)type));
+                }
+                return false;
+            }
+
+            public void ReceiveSkillReward(CardGradeType type)
+            {
+                if (this.Raw.rewards != null)
+                {
+                    int origianlLength = this.Raw.rewards.Length;
+
+                    List<int> reward = new List<int>();
+                    for (int i = 0; i < origianlLength; i++)
+                    {
+                        reward.Add(this.Raw.rewards[i]);
+                    }
+
+                    reward.Add((int)type);
+
+                    this.Raw.rewards = reward.ToArray();
+                }
+                else
+                {
+                    this.Raw.rewards = new int[] {(int)type };
+                }
+        
+            }
+
+
+
+            public WWWFile.DownloadPath GetSkillIconPath(CardGradeType grade)
+            {
+                string stringPath = CardData.GetCardSkillSet().Find(x => x.GradeType == (int)grade).GetCardSkillBySkillType().GetCardExtraResourceByIconImage().Address;
+                string path = string.Empty;
+
+                path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
+
+                return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+            }
+
+            public string GetSkillLocale(CardGradeType grade)
+            {
+                string locale = LocaleController.GetLocale(CardData.GetCardSkillSet().Find(x => x.GradeType == (int)grade).GetCardSkillBySkillType().GetCardProfileLocaleByDesLocale());
+
+                return locale;
+            }
+
+            public WWWFile.DownloadPath GetSkillRewardPath(CardGradeType grade)
+            {
+                return TextureController.GetTexturePath(CardData.GetGradeRewardBundle().Find(x => x.GradeType == (int)grade).GetItemProductionByItem().GetItemResourceByIconImage());
+
+                /*if(String.IsNullOrEmpty(stringPath))
+                {
+                    return null;
+                }
+
+                string path = string.Empty;
+
+                path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
+
+                return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);*/
+            }
+
+            public int GetSkillRewardValue(CardGradeType grade)
+            {
+                int value = CardData.GetGradeRewardBundle().Find(x => x.GradeType == (int)grade).Value;
+
+                return value;
+            }
+
+            public string GetSkillRewardLocale(CardGradeType grade)
+            {
+                string locale = LocaleController.GetLocale(CardData.GetGradeRewardBundle().Find(x => x.GradeType == (int)grade).GetItemProductionByItem().GetItemLocaleByNameLocale());
+
+                return locale;
+            }
+
+            public WWWFile.DownloadPath GetArtistPath(SizeType type)
+            {
+                string stringPath = this.CardData.GetCardResourceByImage().Address;
+                string path = string.Empty;
+
+                switch (type)
+                {
+                    case SizeType.Small:
+                        stringPath.Replace(".png", SmallImage);
+                        path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                        break;
+
+                    case SizeType.Large:
+                        path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                        break;
+                }
+
+                return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+            }
+
+
+            public int GetPartPackageId(CardPartsType type)
+            {
+                if (Raw.parts == null)
+                    return -1;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)type);
+                if (parts == null)
+                {
+                    return -1;
+                }
+                else
+                    return (int)parts.code;
+            }
+
+            public bool GetPartEquip(CardPartsType type)
+            {
+                if (Raw.parts == null)
+                    return false;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)type);
+                if (parts == null)
+                {
+                    return false;
+                }
+                else
+                    return true;
+            }
+
+            public WWWFile.DownloadPath GetBackgroundPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Background);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Background).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                   // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Background);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+
+            public WWWFile.DownloadPath GetUpperLeftPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperLeft);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperLeft).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                   // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.UpperLeft);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+
+            public WWWFile.DownloadPath GetUpperRightPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperRight);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperRight).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                   // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.UpperRight);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+            public WWWFile.DownloadPath GetBottomLeftPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomLeft);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomLeft).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                //    var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.BottomLeft);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+
+            public WWWFile.DownloadPath GetBottomRightPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomRight);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomRight).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                 //   var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.BottomRight);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+
+            public WWWFile.DownloadPath GetDecorationPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Decoration);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Decoration).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                   // var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                  //  var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Decoration);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+
+
+            public WWWFile.DownloadPath GetBorderPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Border);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Border).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                //    var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                 //   var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Border);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+
+            public WWWFile.DownloadPath GetEffectPath()
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                //    var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                  //  var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectScriptAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
+                    string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
+
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            
+            public List<WWWFile.DownloadPath> GetEffectTexturePath()
+            {
+                List<WWWFile.DownloadPath> list = new List<WWWFile.DownloadPath>();
+                if (Raw.parts != null)
+                {
+                    var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect);
+
+                    if (parts != null)
+                    {
+                        // 카드 프레임 셋트 코드.
+                        int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect).code;
+                                       // 해당 셋트의 카드 프레임 코드들.
+                                       //      var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                                       //배경 카드 프레임.
+                                       //     var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
+
+                        var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectTexture1Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
+                        if (!String.IsNullOrEmpty(stringPath))
+                        {
+                            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
+
+                            list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
+                        }
+
+                        stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectTexture2Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
+                        if (!String.IsNullOrEmpty(stringPath))
+                        {
+                            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
+
+                            list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
+                        }
+
+                        stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectTexture3Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
+                        if (!String.IsNullOrEmpty(stringPath))
+                        {
+                            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
+
+                            list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
+                        }
+                    }
+                }
+                return list;
+            }
+
+            /*public int GetPartsCode(CardPartsType type)
+            {
+                int value;
+                switch(type)
+                {
+                    case CardPartsType.UpperLeft:
+
+                        value = (int)Array.Find(Raw.parts, p => p.code == (ulong)CardPartsType.UpperLeft).value;
+
+                        break;
+                }
+            }*/
+
+            // 아직 에셋데이터에 없는듯? 그래서 임의로 정의함.
+            public int MaxPartsCount
+            {
+                get
+                {
+                    int count = 0;
+
+                    foreach (CardPartsInfo info in SBDataSheet.Instance.CardPartsInfo.Values)
+                    {
+                        if ((int)this.grade >= info.Grade)
+                        {
+                            count += 1;
+                        }
+                    }
+
+                    return count;
+                }
+            }
+
+
+            public CardItem(CardDto card)
+            {
+                this.Raw = card;
+                this.CardData = SBDataSheet.Instance.CardInfo[(int)card.code];
+            }
+        }
+
+
+        // 카드 획득해서 추가할때 호출.
+        public void AddCard(CardDto cardDto)
+        {
+            // 해당 딕셔너리에 해당카드의 코드가 없으면 추가.
+            if (!this.MyCardDictionary.ContainsKey(cardDto.code))
+            {
+                CardItem newCard = new CardItem(cardDto);
+                this.MyCardDictionary.Add(cardDto.code, newCard);
+            }
+            else
+            {
+                this.MyCardDictionary[cardDto.code].SetCard(cardDto);
+            }
+        }
+
+        public void AddCard(CardDto[] cardDto)
+        {
+            for (int i = 0; i < cardDto.Length; i++)
+            {
+                // 해당 딕셔너리에 해당카드의 코드가 없으면 추가.
+                if (!this.MyCardDictionary.ContainsKey(cardDto[i].code))
+                {
+                    CardItem newCard = new CardItem(cardDto[i]);
+                    this.MyCardDictionary.Add(cardDto[i].code, newCard);
+                }
+                else
+                {
+                    // 새로 얻었을때.
+                    if (this.MyCardDictionary[cardDto[i].code].grade == CardGradeType.None)
+                    {
+                        //eowls.
+                        DotController.AddCard(cardDto[i].code);
+                    }
+                    this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i]);
+                }
+            }
+        }
+
+        public int GetCardPreExp(int cardCode)
+        {
+            if (!this.MyCardDictionary.ContainsKey(cardCode))
+            {
+                return 0;
+            }
+            else
+            {
+                return this.MyCardDictionary[cardCode].Exp;
+            }
+        }
+
+
+        public void SetLeaderCard()
+        {
+            #region 카드 테스트로 넣어놓은 코드 
+
+            /*GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.delegateCards = new CardDto[]
+            {
+                new CardDto(1, 2, 1 , null, string.Empty, string.Empty, string.Empty),
+            };*/
+
+            #endregion
+
+            this.LeaderCards = new List<CardItem>(new CardItem[3]);
+
+            if (GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards != null)
+            {
+                for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards.Length; i++)
+                {
+                    this.LeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].delegatePos - 1] = (myCardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code));
+                    /*if (GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code == -1)
+                    {
+                        this.LeaderCards[i] = null;
+                    }
+                    else
+                    {
+                        this.LeaderCards[i] = (myCardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code));
+                    }*/
+                }
+            }
+        }
+
+        public MyCardStorage(CardDto[] cardDto)
+        {
+            // 마음대로 소팅하고 가지고노는 DisplayList
+            this.myCardResource = new List<CardItem>();
+
+            // 편하게 클라이언트에서 사용할수있게 만들어놓은 딕셔너리.
+            this.MyCardDictionary = new Dictionary<int, CardItem>();
+
+            // 미래에 나와야 할 카드
+            this.futureCardResource = new List<CardItem>();
+
+            #region 카드 테스트로 넣어놓은 코드 
+
+            // TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.
+            // 1장.
+            /*PartDto[] part = new PartDto[]
+            {
+                new PartDto(6, 2),
+                new PartDto(7, 2),
+            };
+
+            Int32[] aw = new int[]
+                {
+                };
+
+            CardDto card = new CardDto(1, 2, (int)CardGradeType.Emerald, aw, part, string.Empty, string.Empty, string.Empty);
+
+            // 2장.
+            part = new PartDto[]
+            {
+                new PartDto(1, 1),
+                new PartDto(2, 2),
+                new PartDto(3, 1),
+                new PartDto(4, 2),
+                new PartDto(5, 2),
+                new PartDto(6, 2),
+                new PartDto(7, 2),
+                new PartDto(8, 3),
+            };
+
+            CardDto card2 = new CardDto(2, 9, (int)CardGradeType.Gold, aw,part, string.Empty, string.Empty, string.Empty);
+
+
+            // 2장.
+            part = new PartDto[]
+            {
+                new PartDto(1, 3),
+                new PartDto(2, 3),
+                new PartDto(3, 3),
+                new PartDto(4, 3),
+                new PartDto(6, 3),
+                new PartDto(7, 3),
+            };
+
+            CardDto card3 = new CardDto(3, 13, (int)CardGradeType.Ruby, aw, part, string.Empty, string.Empty, string.Empty);
+
+            cardDto = new CardDto[]
+            {
+                card,
+                card2,
+                card3,
+            };
+            */
+            ////////////TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.
+            #endregion
+
+
+
+            Dictionary<int, CardDto> dic = new Dictionary<int, CardDto>();
+
+            if (cardDto != null)
+            {
+                dic = cardDto.ToDictionary(x => x.code);
+            }
+
+            foreach (var item in SBDataSheet.Instance.CardInfo.Values)
+            {
+                CardItem cardItem = null;
+
+                if (dic.ContainsKey(item.Code))
+                {
+                    cardItem = new CardItem(dic[item.Code]);
+                }
+                else
+                {
+                    PartDto[] parts = new PartDto[]
+                   {
+                   };
+
+                    int[] reward = new int[]
+                    {
+
+                    };
+
+                    CardDto newCard = new CardDto((int)item.Code, 0, (int)CardGradeType.None, reward, parts, string.Empty, string.Empty, string.Empty);
+                    cardItem = new CardItem(newCard);
+                }
+
+                this.MyCardDictionary.Add(item.Code, cardItem);
+            }
+
+            var enumerator = this.MyCardDictionary.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var cardItem = enumerator.Current.Value;
+
+                    if (SBTime.Instance.ServerTime >= cardItem.CardData.DT_CardOpen)
+                    {
+                        this.myCardResource.Add(cardItem);
+                    }
+                    else
+                    {
+                        this.futureCardResource.Add(cardItem);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            this.SetLeaderCard();
+        }
+
+
+        public void CheckFutureCard()
+        {
+            if (this.futureCardResource.Count > 0)
+            {
+                List<CardItem> newCard = new List<CardItem>();
+
+                for (int i = 0; i < this.futureCardResource.Count; i++)
+                {
+                    if (SBTime.Instance.ServerTime >= this.futureCardResource[i].CardData.DT_CardOpen)
+                    {
+                        var item = this.futureCardResource[i];
+                        this.myCardResource.Add(item);
+
+                        newCard.Add(item);
+                    }
+                }
+                for (int i = 0; i < newCard.Count; i++)
+                {
+                    this.futureCardResource.Remove(newCard[i]);
+                }
+
+            }
+        }
+
+
+        public bool IsEquipCard(CardItem card)
+        {
+            bool isEquip = false;
+            for (int i = 0; i < GameStorage.Instance.GetStorage<MyCardStorage>().LeaderCards.Count; i++)
+            {
+                if (GameStorage.Instance.GetStorage<MyCardStorage>().LeaderCards[i] == card)
+                {
+                    isEquip = true;
+                }
+            }
+
+            return isEquip;
+        }
+
+        public bool IsAllEquip()
+        {
+            bool isAllEquip = true;
+
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] == null)
+                {
+                    isAllEquip = false;
+                    break;
+                }
+            }
+
+            return isAllEquip;
+        }
+
+        /*public void SetLeaderCard(CardItem card)
+        {
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] == null)
+                {
+                    this.LeaderCards[i] = card;
+                    break;
+                }
+            }
+        }*/
+        public void PreSetLeaderCard(CardItem card)
+        {
+            this.PreLeaderCards = this.LeaderCards.ToList();
+
+            for (int i = 0; i < this.PreLeaderCards.Count; i++)
+            {
+                if (this.PreLeaderCards[i] == null)
+                {
+                    this.PreLeaderCards[i] = card;
+                    break;
+                }
+            }
+        }
+
+        public void SetLeaderCard(CardItem card)
+        {
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] == null)
+                {
+                    this.LeaderCards[i] = card;
+                    break;
+                }
+            }
+        }
+
+        public int GetLeaderCardEmptyIndex()
+        {
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] == null)
+                {
+                    return i + 1;
+                }
+            }
+
+            return -1;
+        }
+
+        public int GetLeaderCardCount()
+        {
+            int count = 0;
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] != null)
+                {
+                    count += 1;
+                }
+            }
+
+            return count;
+        }
+
+        public int GetLeaderCardIndex(CardItem card)
+        {
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] == null)
+                {
+                    if (this.LeaderCards[i] == card)
+                    {
+                        return i + 1;
+                    }
+                }
+            }
+
+            return -1;
+        }
+        public void PreReleaseLeaderCard(CardItem card)
+        {
+            this.PreLeaderCards = this.LeaderCards.ToList();
+
+            for (int i = 0; i < this.PreLeaderCards.Count; i++)
+            {
+                if (this.PreLeaderCards[i] != null)
+                {
+                    if (this.PreLeaderCards[i] == card)
+                    {
+                        this.PreLeaderCards[i] = null;
+                        break;
+                    }
+                }
+            }
+        }
+
+
+        public void ReleaseLeaderCard(CardItem card)
+        {
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] != null)
+                {
+                    if (this.LeaderCards[i] == card)
+                    {
+                        this.LeaderCards[i] = null;
+                        break;
+                    }
+                }
+            }
+        }
+
+        public void ReleaseAllLeader()
+        {
+            this.LeaderCards = new List<CardItem>(new CardItem[3]);
+        }
+
+        public void PreAutoEuqip()
+        {
+            this.PreLeaderCards = this.LeaderCards.ToList();
+
+            List<CardItem> list = new List<CardItem>();
+
+            foreach (CardItem card in MyCardDictionary.Values)
+            {
+                list.Add(card);
+            }
+
+            list.Sort((l, r) =>
+            {
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+            });
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].grade > CardGradeType.None)
+                {
+                    if (!IsEquipCard(list[i]))
+                    {
+                        if (this.PreLeaderCards != null)
+                        {
+                            for (int j = 0; j < this.PreLeaderCards.Count; j++)
+                            {
+                                if (this.PreLeaderCards[j] == null)
+                                {
+                                    this.PreLeaderCards[j] = list[i];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        public void AutoEuqip()
+        {
+            List<CardItem> list = new List<CardItem>();
+
+            foreach (CardItem card in MyCardDictionary.Values)
+            {
+                list.Add(card);
+            }
+
+             list.Sort((l, r) =>
+             {
+                 return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+             });
+
+             for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].grade > CardGradeType.None)
+                {
+                    if (!IsEquipCard(list[i]))
+                    {
+                        if (this.LeaderCards != null)
+                        {
+                            for (int j = 0; j < this.LeaderCards.Count; j++)
+                            {
+                                if (this.LeaderCards[j] == null)
+                                {
+                                    this.LeaderCards[j] = list[i];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+             }
+        }
+
+        public CardDelegateListDto GetAutoEuqipBestCardList()
+        {
+            List<CardItem> list = new List<CardItem>();
+
+            foreach (CardItem card in MyCardDictionary.Values)
+            {
+                list.Add(card);
+            }
+
+            list.Sort((l, r) =>
+            {
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+            });
+
+            List<int> emptyIndex = new List<int>();
+
+            for (int i = 0; i < this.LeaderCards.Count; i++)
+            {
+                if (this.LeaderCards[i] == null)
+                {
+                    emptyIndex.Add(i + 1);
+                }
+            }
+
+            List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].grade > CardGradeType.None)
+                {
+                    if (!IsEquipCard(list[i]))
+                    {
+
+                        CardDelegateDto dto = new CardDelegateDto(list[i].cardID, emptyIndex[0]);
+                        delegateDto.Add(dto);
+
+                        emptyIndex.RemoveAt(0);
+
+                        if(emptyIndex.Count == 0)
+                        {
+                            break;
+                        }
+                    }
+                }
+            }
+
+            CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+            return listDto;
+
+        }
+
+
+
+        public CardDelegateListDto GetCardDelegateListDto()
+        {
+            CardDelegateDto[] dto = new CardDelegateDto[3]
+            {
+                new CardDelegateDto((LeaderCards[0] == null) ? -1 : LeaderCards[0].cardID, 1),
+                new CardDelegateDto((LeaderCards[1] == null) ? -1 : LeaderCards[1].cardID, 2),
+                new CardDelegateDto((LeaderCards[2] == null) ? -1 : LeaderCards[2].cardID, 3)
+            };
+
+            CardDelegateListDto listDto = new CardDelegateListDto(dto);
+
+            return listDto;
+        }
+
+        public CardDelegateListDto GetCurrnetDelegateListDto()
+        {
+            List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+            for (int i = 0; i < PreLeaderCards.Count; i++)
+            {
+                if (PreLeaderCards[i] != null)
+                {
+                    CardDelegateDto dtd = new CardDelegateDto(PreLeaderCards[i].cardID, i + 1);
+
+                    delegateDto.Add(dtd);
+                }
+            }
+
+            CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+            return listDto;
+        }
+
+        public CardDelegateListDto AllReleaseDelegateListDto()
+        {
+            List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+            for (int i = 0; i < LeaderCards.Count; i++)
+            {
+                if(LeaderCards[i] !=null)
+                {
+                    CardDelegateDto dtd = new CardDelegateDto(LeaderCards[i].cardID, -1);
+
+                    delegateDto.Add(dtd);
+                }       
+            }
+
+            CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+            return listDto;
+        }
+
+        public void SetSelectedCard(CardItem card)
+        {
+            this.selectedCard = card;
+        }
+
+        public void OnOrderUpdateAsc()
+        {
+            this.myCardResource.Sort((l, r) =>
+            {
+                return (l.CardData.UpdateIndex - r.CardData.UpdateIndex);
+            });
+        }
+
+        public void OnOrderUpdateDesc()
+        {
+            this.myCardResource.Sort((l, r) =>
+            {
+                return (r.CardData.UpdateIndex - l.CardData.UpdateIndex);
+            });
+        }
+
+        public void OnOrderGradeAsc()
+        {
+            this.myCardResource.Sort((l, r) =>
+            {
+                return (l.Raw.grade > r.Raw.grade) ? 1 : (l.Raw.grade < r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+            });
+        }
+
+        public void OnOrderGradeDesc()
+        {
+            this.myCardResource.Sort((l, r) =>
+            {
+                return (l.Raw.grade < r.Raw.grade) ? 1 : (l.Raw.grade > r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+            });
+        }
+
+
+
+        public WWWFile.DownloadPath GetPartsPath(int bundleId, CardPartsType parts, SizeType type)
+        {
+            if (bundleId == -1)
+            {
+                return null;
+            }
+
+            // 해당 셋트의 카드 프레임 코드들.
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+
+            //배경 카드 프레임.
+            var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
+            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+            string path = string.Empty;
+            switch (type)
+            {
+                case SizeType.Small:
+                    path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                    break;
+
+                case SizeType.Large:
+                    path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                    break;
+            }
+            return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+        }
+
+
+        public WWWFile.DownloadPath GetPartsEffectPath(int bundleId)
+        {
+            if (bundleId == -1)
+            {
+                return null;
+            }
+
+            // 해당 셋트의 카드 프레임 코드들.
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            //배경 카드 프레임.
+            var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
+            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
+            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
+
+            return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+        }
+        public List<WWWFile.DownloadPath> GetPartsEffectTexturePath(int bundleId)
+        {
+            if (bundleId == -1)
+            {
+                return null;
+            }
+
+            List<WWWFile.DownloadPath> list = new List<WWWFile.DownloadPath>();
+
+            // 해당 셋트의 카드 프레임 코드들.
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            //배경 카드 프레임.
+            var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
+
+            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
+            if (!String.IsNullOrEmpty(stringPath))
+            {
+                string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
+
+                list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
+            }
+
+            stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
+            if (!String.IsNullOrEmpty(stringPath))
+            {
+                string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
+
+                list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
+            }
+
+            stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
+            if (!String.IsNullOrEmpty(stringPath))
+            {
+                string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
+
+                list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
+            }
+        
+            return list;
+        }
+
+
+        public WWWFile.DownloadPath GetPartsIconPathByBundleId(int bundleId, CardPartsType parts)
+        {
+            if (bundleId == -1)
+            {
+                return null;
+            }
+
+            // 해당 셋트의 카드 프레임 코드들.
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+
+            //배경 카드 프레임.
+            var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
+
+            if (cardFrame == null)
+                return null;
+
+            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardExtraResourceByIconImage().Address;
+            string path = string.Empty;
+
+            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+            return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+        }
+
+        public WWWFile.DownloadPath GetPartsIconPathByCode(int code, CardPartsType parts)
+        {
+            var stringPath = SBDataSheet.Instance.CardFrameParts[code].GetCardExtraResourceByIconImage().Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardExtraResourceByIconImage().Address;
+            string path = string.Empty;
+
+            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); // stringPath + SmallImage;
+
+            return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+        }
+
+        public CardFrameParts GetCardFramePartsData(int bundleId, CardPartsType parts)
+        {
+            if (bundleId == -1)
+            {
+                return null;
+            }
+
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+
+            var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
+
+            if (cardFrame == null)
+                return null;
+
+            var data = cardFrame.GetCardFramePartsByPartsCode();
+
+            return data;
+        }
+
+
+        public bool IsPartOpen(CardGradeType grade, CardPartsType type)
+        {
+            return (grade >= (CardGradeType)SBDataSheet.Instance.CardPartsInfo[(int)type].GetCardGradeByGrade().Code);
+        }
+
+        public CardPartsInfo GetCardPartsInfoByIndex(int orderIndex)
+        {
+            foreach (CardPartsInfo info in SBDataSheet.Instance.CardPartsInfo.Values)
+            {
+                if (info.OrderIndex == orderIndex)
+                {
+                    return info;
+                }
+            }
+            return null;
+        }
+
+        public CardGradeType HighestGrade
+        {
+            get
+            {
+                return (CardGradeType)SBDataSheet.Instance.CardGrade.Values.Last().Code;
+            }
+        }
+
+        public int AllCardCount
+        {
+            get
+            {
+               return this.myCardResource.Count;
+            }
+        }
+
+        public int MyCardCount
+        {
+            get
+            {
+                int count = 0;
+                for(int i = 0; i < this.myCardResource.Count; i++)
+                {
+                    if(this.myCardResource[i].grade > CardGradeType.None)
+                    {
+                        count += 1;
+                    }
+                }
+                return count;
+            }
+        }
+    }
+
+    public class ProfileStorage : Storage
+    {
+        public ProfileStorage() { }
+
+        public Profile GetProfileData(Int32 playerDtoProfileCode)
+        {
+            try
+            {
+                return SBDataSheet.Instance.Profile[playerDtoProfileCode];
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public ProfileResource GetProfileResourceData(Int32 playerDtoProfileCode)
+        {
+            try
+            {
+                int connectionCode = SBDataSheet.Instance.ItemProduction[playerDtoProfileCode].ConnectCode;
+                return SBDataSheet.Instance.Profile[connectionCode].GetProfileResourceByImage();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public List<ProfileResource> GetProfilePoolResources()
+        {
+            var list = SBDataSheet.Instance.ProfileResource.Values.ToList();
+            return list;
+        }
+
+        public string GetProfileImagePath(Int32 playerDtoProfileCode)
+        {
+            try
+            {
+                var imageResourceData = SBDataSheet.Instance
+                    .Profile[playerDtoProfileCode]
+                    .GetProfileResourceByImage();
+
+                string path = AssetPathController.PATH_FOLDER_ASSETS + imageResourceData.Address;// + ".png";
+                return path;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public string GetProfileImagePath(ProfileResource profileResource)
+        {
+            string path = AssetPathController.PATH_FOLDER_ASSETS + profileResource.Address;// + ".png";
+            return path;
+        }
+    }
+
+
+    public class StoreStorage : Storage
+    {
+        public Dictionary<int, RecommendStoreData> RecommendStoreMap { get; private set; }
+        public List<RecommendStoreData> RecommendStoreDisplayList { get; private set; }
+        public List<RecommendStoreData> RecommendStoreHideList { get; private set; }
+
+
+        public Dictionary<int, GoldStoreData> GoldStoreMap { get; private set; }
+        public List<GoldStoreData> GoldStoreDisplayList { get; private set; }
+
+
+        public Dictionary<int, DiamondStoreData> DiamondStoreMap { get; private set; }
+        public List<DiamondStoreData> DiamondStoreDisplayList { get; private set; }
+
+
+
+        public Dictionary<int, MileageStoreData> MileageStoreMap { get; private set; }
+        public List<MileageStoreData> MileageStoreDisplayList { get; private set; }
+
+        public int CurrentMileageStoreCode = 0;
+
+
+        public Dictionary<int, CardFrameGachaData> CardFrameGachaMap { get; private set; }
+        public List<CardFrameGachaData> CardFrameGachaDisplayList { get; private set; }
+
+
+        public Dictionary<int, CardGachaData> CardGachaMap { get; private set; }
+        public List<CardGachaData> CardGachaDisplayList { get; private set; }
+
+
+        public StoreStorage()
+        {
+            //////////////////////// 추천 상점.
+            var recommendStoreSheetData = SBDataSheet.Instance.RecommendStore;
+
+            RecommendStoreMap = new Dictionary<int, RecommendStoreData>();
+
+            foreach (RecommendStore data in recommendStoreSheetData.Values)
+            {
+                RecommendStoreData storeData = new RecommendStoreData(data);
+                RecommendStoreMap.Add(data.Code, storeData);
+
+                if (data.InAppBool)
+                {
+                    // 구독 상품이 아니면.
+                    if ((RecommendProductType)data.GoodsType != RecommendProductType.Subscription)
+                    {
+                        if (Application.platform == RuntimePlatform.Android)
+                        {
+                            PurchaseController.AddProduct(data.GoogleSku, UnityEngine.Purchasing.ProductType.Consumable, data.InAppPriceKo);
+                        }
+                        else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                        {
+                            PurchaseController.AddProduct(data.AppleSku, UnityEngine.Purchasing.ProductType.Consumable, data.InAppPriceKo);
+                        }
+                    }
+                    // 구독 상품이면.
+                    else
+                    {
+                        if (Application.platform == RuntimePlatform.Android)
+                        {
+                            string skuMonth = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.MembershipCode).Find(x => x.BillingCycleMonth.Equals(1)).GoogleSku;
+                            string skuYear = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.MembershipCode).Find(x => x.BillingCycleMonth.Equals(12)).GoogleSku;
+
+                            PurchaseController.AddProduct(skuMonth, UnityEngine.Purchasing.ProductType.Subscription, data.InAppPriceKo);
+                            PurchaseController.AddProduct(skuYear, UnityEngine.Purchasing.ProductType.Subscription, data.InAppPriceKo);
+                        }
+                        else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                        {
+                            string skuMonth = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.MembershipCode).Find(x => x.BillingCycleMonth.Equals(1)).AppleSku;
+                            string skuYear = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.MembershipCode).Find(x => x.BillingCycleMonth.Equals(12)).AppleSku;
+
+                            PurchaseController.AddProduct(skuMonth, UnityEngine.Purchasing.ProductType.Subscription, data.InAppPriceKo);
+                            PurchaseController.AddProduct(skuYear, UnityEngine.Purchasing.ProductType.Subscription, data.InAppPriceKo);
+                        }
+                    }
+                }
+
+            }
+
+            UpdateRecommendStoreDataList();
+
+
+            ///////////////////// 골드.
+            var goldStoreSheetData = SBDataSheet.Instance.GoldStore;
+
+            GoldStoreMap = new Dictionary<int, GoldStoreData>();
+
+            foreach (GoldStore data in goldStoreSheetData.Values)
+            {
+                GoldStoreData storeData = new GoldStoreData(data);
+                GoldStoreMap.Add(data.Code, storeData);
+            }
+
+            UpdateGoldStoreDataList();
+
+
+            ///////////////////// 다이아몬드.
+            var diamondStoreSheetData = SBDataSheet.Instance.DiaStore;
+
+            DiamondStoreMap = new Dictionary<int, DiamondStoreData>();
+
+            foreach (DiaStore data in diamondStoreSheetData.Values)
+            {
+                DiamondStoreData storeData = new DiamondStoreData(data);
+                DiamondStoreMap.Add(data.Code, storeData);
+
+                if (data.InAppBool)
+                {
+                    if (Application.platform == RuntimePlatform.Android)
+                    {
+                        PurchaseController.AddProduct(data.GoogleSku, UnityEngine.Purchasing.ProductType.Consumable, data.InAppPriceKo);
+                    }
+                    else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                    {
+                        PurchaseController.AddProduct(data.AppleSku, UnityEngine.Purchasing.ProductType.Consumable, data.InAppPriceKo);
+                    }
+                }
+            }
+
+            UpdateDiamondStoreDataList();
+
+
+            ///////////////////// 마일리지
+            var mileageStoreSheetData = SBDataSheet.Instance.MileageStore;
+
+            MileageStoreMap = new Dictionary<int, MileageStoreData>();
+
+            foreach (MileageStore data in mileageStoreSheetData.Values)
+            {
+                MileageStoreData storeData = new MileageStoreData(data);
+                MileageStoreMap.Add(data.Code, storeData);
+            }
+
+            UpdateMileageStoreDataList();
+
+
+            //////////////////// 프레임 가차.
+            ///
+            var cardFrameGachaSheetData = SBDataSheet.Instance.CardFrameGacha;
+
+            CardFrameGachaMap = new Dictionary<int, CardFrameGachaData>();
+
+            foreach (CardFrameGacha data in cardFrameGachaSheetData.Values)
+            {
+                CardFrameGachaData storeData = new CardFrameGachaData(data);
+                CardFrameGachaMap.Add(data.Code, storeData);
+            }
+
+            UpdateCardFrameGachaDataList();
+
+            ////////////////////카드 가차.
+
+            var cardGachaSheetData = SBDataSheet.Instance.CardGacha;
+
+            CardGachaMap = new Dictionary<int, CardGachaData>();
+
+            foreach (CardGacha data in cardGachaSheetData.Values)
+            {
+                CardGachaData storeData = new CardGachaData(data);
+                CardGachaMap.Add(data.Code, storeData);
+            }
+
+            UpdateCardGachaDataList();
+        }
+
+
+
+        public class RecommendStoreData
+        {
+            public RecommendStore StoreData;
+
+            public int Code { get { return this.StoreData.Code; } }
+
+            public int OrderIndex { get { return this.StoreData.OrderIndex; } }
+
+            public int GoodsType { get { return this.StoreData.GoodsType; } }
+
+            public int CurrencyItem { get { return this.StoreData.CurrencyItem; } }
+
+            public int GoodsPrice { get { return this.StoreData.GoodsPrice; } }
+            // 더 추가하면 된다.....
+
+            public DateTime SellStartAt { get { return this.StoreData.DT_SellStartAt; } }
+
+            public DateTime SellEndAt { get { return IsMaxValueDateTime(this.StoreData.DT_SellEndAt) ? DateTime.MaxValue : this.StoreData.DT_SellEndAt; } }
+
+            // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
+            bool IsMaxValueDateTime(DateTime date)
+            {
+                bool isMaxValue = false;
+
+                if (date.Year == 1970 && date.Month == 1 && date.Day == 1)
+                {
+                    isMaxValue = true;
+                }
+
+                return isMaxValue;
+            }
+
+
+            public WWWFile.DownloadPath ProductImagePath
+            {
+                get
+                {
+                     return TextureController.GetTexturePath(this.StoreData.GetStoreResourceByBannerImage());
+                }
+            }
+
+
+            public bool InAppBool { get { return this.StoreData.InAppBool; } }
+
+            public string Sku
+            {
+                get
+                {
+                    if (Application.platform == RuntimePlatform.Android)
+                    {
+                        return this.StoreData.GoogleSku;
+                    }
+                    else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                    {
+                        return this.StoreData.AppleSku;
+                    }
+                    else
+                    {
+                        return string.Empty;
+                    }
+                }
+            }
+
+            public RecommendStoreData(RecommendStore data)
+            {
+                this.StoreData = data;
+            }
+
+            public bool IsDisplayed(DateTime now)
+            {
+                bool isDisplayed = false;
+
+                if(now >= this.SellStartAt && now < this.SellEndAt)
+                {
+                    isDisplayed = true;
+                }
+
+                return isDisplayed;
+            }
+
+            public bool IsFuture(DateTime now)
+            {
+                bool isFuture = false;
+
+                if (now < this.SellStartAt && now < this.SellEndAt)
+                {
+                    isFuture = true;
+                }
+
+                return isFuture;
+            }
+        }
+
+        public class GoldStoreData
+        {
+            public GoldStore StoreData;
+
+            public GoldStoreData(GoldStore data)
+            {
+                this.StoreData = data;
+            }
+
+            public int Code { get { return this.StoreData.Code; } }
+
+            public int OrderIndex { get { return this.StoreData.OrderIndex; } }
+
+            public int CurrencyItem { get { return this.StoreData.CurrencyItem; } }
+
+            public int GoodsPrice { get { return this.StoreData.GoodsPrice; } }
+
+            public WWWFile.DownloadPath ProductImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.StoreData.GetStoreResourceByGoodsImage()); 
+                }
+            }
+        }
+
+        public class DiamondStoreData
+        {
+            public DiaStore StoreData;
+
+            public DiamondStoreData(DiaStore data)
+            {
+                this.StoreData = data;
+            }
+
+            public int Code { get { return this.StoreData.Code; } }
+
+            public int OrderIndex { get { return this.StoreData.OrderIndex; } }
+
+            public int InAppPriceKo { get { return this.StoreData.InAppPriceKo; } }
+
+            public int InAppPriceEn { get { return this.StoreData.InAppPriceEn; } }
+
+            public bool InAppBool { get { return this.StoreData.InAppBool; } }
+
+            public string Sku
+            {
+                get
+                {
+                    if(Application.platform == RuntimePlatform.Android)
+                    {
+                        return this.StoreData.GoogleSku;
+                    }
+                    else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                    {
+                        return this.StoreData.AppleSku;
+                    }
+                    else
+                    {
+                        return string.Empty;
+                    }
+                }
+            }
+
+            public WWWFile.DownloadPath ProductImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.StoreData.GetStoreResourceByGoodsImage());    
+                }
+            }
+
+        }
+
+
+        public class MileageStoreData
+        {
+            public MileageStore StoreData;
+
+            public MileageStoreData(MileageStore data)
+            {
+                this.StoreData = data;
+            }
+
+            public int Code { get { return this.StoreData.Code; } }
+
+            public int Bundle { get { return this.StoreData.Bundle; } }
+
+            public int OrderIndex { get { return this.StoreData.OrderIndex; } }
+
+            public int CurrencyItem { get { return this.StoreData.CurrencyItem; } }
+
+            public int GoodsPrice { get { return this.StoreData.GoodsPrice; } }
+
+            public string Title { get { return LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[this.StoreData.ProvideItem].GetItemLocaleByNameLocale()); } }
+
+            public WWWFile.DownloadPath ProductImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.StoreData.GetStoreResourceByGoodsImage());
+                }
+            }
+
+            public WWWFile.DownloadPath ItemIconPath
+            {            
+                get
+                {
+                    return TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[this.StoreData.ProvideItem].GetItemResourceByIconImage());    
+                }
+            }
+
+
+        }
+
+        public class CardFrameGachaData
+        {
+            public CardFrameGacha StoreData;
+
+            public CardFrameGachaData(CardFrameGacha data)
+            {
+                this.StoreData = data;
+            }
+
+            public int Code { get { return this.StoreData.Code; } }
+
+            public int OrderIndex { get { return this.StoreData.OrderIndex; } }
+
+            public DateTime SellStartAt { get { return this.StoreData.DT_SellStartAt; } }
+
+            public DateTime SellEndAt { get { return IsMaxValueDateTime(this.StoreData.DT_SellEndAt)  ? DateTime.MaxValue : this.StoreData.DT_SellEndAt; } }
+
+
+            public bool IsRedDot
+            {
+                get
+                {
+                    return !DotController.ContainsPackage(this.Code);
+                }
+            }
+
+            // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
+            bool IsMaxValueDateTime(DateTime date)
+            {
+                bool isMaxValue = false;
+                
+                if(date.Year == 1970 && date.Month == 1 && date.Day == 1)
+                {
+                    isMaxValue = true;
+                }
+
+                return isMaxValue;
+            }
+
+            public WWWFile.DownloadPath ProductBannerImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.StoreData.GetGachaResourceByBannerImage());    
+                }
+            }
+
+            public WWWFile.DownloadPath ProductMainImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.StoreData.GetGachaResourceByMainImage());
+                }
+            }
+
+        }
+
+        public class CardGachaData
+        {
+            public CardGacha StoreData;
+
+            public CardGachaData(CardGacha data)
+            {
+                this.StoreData = data;
+            }
+
+            public int Code { get { return this.StoreData.Code; } }
+
+            public int OrderIndex { get { return this.StoreData.OrderIndex; } }
+
+            public DateTime SellStartAt { get { return this.StoreData.DT_SellStartAt; } }
+
+            public DateTime SellEndAt { get { return IsMaxValueDateTime(this.StoreData.DT_SellEndAt) ? DateTime.MaxValue : this.StoreData.DT_SellEndAt; } }
+
+            // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
+            bool IsMaxValueDateTime(DateTime date)
+            {
+                bool isMaxValue = false;
+
+                if (date.Year == 1970 && date.Month == 1 && date.Day == 1)
+                {
+                    isMaxValue = true;
+                }
+
+                return isMaxValue;
+            }
+
+            public WWWFile.DownloadPath ProductImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.StoreData.GetGachaResourceByMainImage()); 
+                }
+            }
+
+        }
+
+        public void UpdateRecommendStoreDataList()
+        {
+            List<RecommendStoreData> datas = new List<RecommendStoreData>();
+
+            var enumerator = RecommendStoreMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            DateTime now = SBTime.Instance.ServerTime;
+
+            RecommendStoreDisplayList = new List<RecommendStoreData>();
+            RecommendStoreHideList = new List<RecommendStoreData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    if (data.IsDisplayed(now))
+                    {
+                        bool access = false;
+
+                        switch((RecommendAccessType)data.StoreData.GoodsAccessType)
+                        {
+                            case RecommendAccessType.All:
+                                access = true;
+                                break;
+
+                            case RecommendAccessType.Subscription:
+                                //access = true;
+
+                                // 구독자면 True, False 처리 해야함.
+                                break;
+
+                            case RecommendAccessType.Level:
+
+                                if( GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= data.StoreData.GoodsAccessMin)
+                                {
+                                    access = true;
+                                }
+                                break;
+                        }
+
+                        if (access)
+                        {
+                            bool isSoldOut = false;
+
+                            // 하루 구매제한.
+                            if (data.StoreData.BuyLimitPerDay > 0)
+                            {
+                                int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(data.Code).daily;
+
+                                if ((data.StoreData.BuyLimitPerDay - buyCount) <= 0)
+                                {
+                                    isSoldOut = true;
+                                }
+
+                            }
+
+                            // 계정당 횟수 제한.
+                            if (data.StoreData.BuyLimitPerAccount > 0)
+                            {
+                                // 쿨타임이 있음.
+                                if (data.StoreData.GoodsCoolTime > 0)
+                                {
+                                    int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(data.Code).inResetCycle;
+
+                                    if ((data.StoreData.BuyLimitPerAccount - buyCount) <= 0)
+                                    {
+                                        isSoldOut = true;
+                                    }
+                                }
+                                else
+                                {
+                                    int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(data.Code).total;
+
+                                    if ((data.StoreData.BuyLimitPerAccount - buyCount) <= 0)
+                                    {
+                                        isSoldOut = true;
+                                    }
+                                }                               
+                            }
+
+                            if (!isSoldOut)
+                            {
+                                RecommendStoreDisplayList.Add(data);
+                            }
+                        }
+                    }
+                    else if(data.IsFuture(now))
+                    {
+                        RecommendStoreHideList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+        public void UpdateGoldStoreDataList()
+        {
+            List<GoldStoreData> datas = new List<GoldStoreData>();
+
+            var enumerator = GoldStoreMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            GoldStoreDisplayList = new List<GoldStoreData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    GoldStoreDisplayList.Add(data);
+
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+        public void UpdateDiamondStoreDataList()
+        {
+            List<DiamondStoreData> datas = new List<DiamondStoreData>();
+
+            var enumerator = DiamondStoreMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            DiamondStoreDisplayList = new List<DiamondStoreData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    DiamondStoreDisplayList.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+
+        public void UpdateMileageStoreDataList()
+        {
+            List<MileageStoreData> datas = new List<MileageStoreData>();
+
+            var enumerator = MileageStoreMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            MileageStoreDisplayList = new List<MileageStoreData>();
+
+            DateTime now = SBTime.Instance.ServerTime;
+
+            CurrentMileageStoreCode = 0;
+
+            var mileageStoreInfoSheetData = SBDataSheet.Instance.MileageStoreInfo;
+
+            foreach(MileageStoreInfo data in mileageStoreInfoSheetData.Values)
+            {
+                // 무제한.
+                if (data.DT_SellEndAt.Year == 1970 && data.DT_SellEndAt.Month == 1 && data.DT_SellEndAt.Day == 1)
+                {
+                    CurrentMileageStoreCode = data.Code;
+                    break;
+                }
+
+                if (now >= data.DT_SellStartAt && (data.DT_SellEndAt == null || now < data.DT_SellEndAt))
+                {
+                    CurrentMileageStoreCode = data.Code;
+                    break;
+                }
+            }
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    if (data.Bundle == CurrentMileageStoreCode)
+                    {
+                        MileageStoreDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+
+        public void UpdateCardFrameGachaDataList()
+        {
+            List<CardFrameGachaData> datas = new List<CardFrameGachaData>();
+
+            var enumerator = CardFrameGachaMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            CardFrameGachaDisplayList = new List<CardFrameGachaData>();
+
+            DateTime now = SBTime.Instance.ServerTime;
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    if (now >= data.SellStartAt && now < data.SellEndAt)
+                    {
+                        CardFrameGachaDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+        public void UpdateCardGachaDataList()
+        {
+            List<CardGachaData> datas = new List<CardGachaData>();
+
+            var enumerator = CardGachaMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            CardGachaDisplayList = new List<CardGachaData>();
+
+            DateTime now = SBTime.Instance.ServerTime;
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    if (now >= data.SellStartAt && now < data.SellEndAt)
+                    {
+                        CardGachaDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+
+        public bool IsFrameGachaRedDot()
+        {
+            bool isRedDot = false;
+
+            for(int i = 0; i < CardFrameGachaDisplayList.Count; i++)
+            {
+                if(CardFrameGachaDisplayList[i].IsRedDot == true)
+                {
+                    isRedDot = true;
+                    break;
+                }
+            }
+
+            return isRedDot;
+        }
+
+
+        public DiamondStoreData GetDiamondProductBySku(string sku)
+        {
+            DiamondStoreData data = null;
+            foreach (DiamondStoreData storeData in DiamondStoreMap.Values)
+            {
+                if (storeData.InAppBool)     
+                {
+                    if (storeData.Sku != null && storeData.Sku.Equals(sku))
+                    return storeData;
+                }
+            }
+            return data;
+        }
+
+        public RecommendStoreData GetRecommendProductBySku(string sku)
+        {
+            RecommendStoreData data = null;
+
+            foreach (RecommendStoreData storeData in RecommendStoreMap.Values)
+            {
+                if (storeData.InAppBool)
+                {
+                    if (storeData.Sku != null && storeData.Sku.Equals(sku))
+                    {
+                        return storeData;
+                    }
+                    else if (storeData.StoreData.GoodsType == 1)
+                    {
+                        var memberShipList = SBDataSheet.Instance.GetMembershipInfoListByBundle(storeData.StoreData.MembershipCode);
+
+                        foreach (MembershipInfo mebership in memberShipList)
+                        {
+                            if (Application.platform == RuntimePlatform.Android)
+                            {
+                                if (mebership.GoogleSku.Equals(sku))
+                                {
+                                    return storeData;
+                                }
+                            }
+                            else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                            {
+                                if (mebership.AppleSku.Equals(sku))
+                                {
+                                    return storeData;
+                                }
+                            }  
+                        }
+                    }
+                }
+            }
+            return data;
+        }
+
+        // 팝업 타입으로 해당 밑에 보여줄 추천상품을 가져온다.
+        public RecommendStoreData GetRecommendProductData(RecommendInPopupType type)
+        {
+            UpdateRecommendStoreDataList();
+
+            int bundle = SBDataSheet.Instance.PackagePopUp[(int)type].Bundle;
+
+
+            List<RecommendStoreData> newList = new List<RecommendStoreData>();
+            
+            for(int i = 0; i < RecommendStoreDisplayList.Count; i++)
+            {
+                if(RecommendStoreDisplayList[i].StoreData.AppearPopUp == bundle)
+                {
+                    newList.Add(RecommendStoreDisplayList[i]);
+                }
+            }
+
+            if (newList.Count == 0)
+            {
+                return null;
+            }
+            else
+            {
+                int randomIndex = Random.Range(0, newList.Count);
+
+                return newList[randomIndex];
+            }
+        }
+
+
+    }
+
+
+    public class MagazineStorage : Storage
+    {
+        // 메거진 메시지 저장하는 딕셔너리.
+        // int = 매거진 픽쳐 코드
+        // string = 매거진 메시지.
+        Dictionary<int, string> MagazineMessageDictionary;
+
+        public List<int> MagazineRewards = new List<int>();
+        public List<int> PictureRewards = new List<int>();
+
+        public MagazineStorage(MagazineMessageListDto magazines)
+        {
+            MagazineMessageDictionary = new Dictionary<int, string>();
+
+            if (magazines != null)
+            {
+                if (magazines.list.Length > 0)
+                {
+                    for (int i = 0; i < magazines.list.Length; i++)
+                    {
+                        MagazineMessageDictionary.Add(magazines.list[i].code, magazines.list[i].message);
+                    }
+                }
+            }
+        }
+
+        public string GetMagazinePictureMessage(int code)
+        {
+            string message = string.Empty;
+
+            if (MagazineMessageDictionary.TryGetValue(code, out message))
+            {
+
+            }
+
+            return message;
+        }
+
+        public void SetMagazinePictureMessage(int code, string message)
+        {
+            if (MagazineMessageDictionary.ContainsKey(code))
+            {
+                MagazineMessageDictionary[code] = message;
+            }
+            else
+            {
+                MagazineMessageDictionary.Add(code, message);
+            }
+        }
+
+
+        // 스테이지 깬후에 체크하는 로직.
+        public bool CheckMagazineReward(int level)
+        {
+            bool isReward = false;
+            var datas = SBDataSheet.Instance.StageMagazineInfo.Values.ToList()
+                .Where(x => x.OpenLevel.Equals(level))
+                .ToList();
+
+            if (datas != null)
+            {
+                for (int i = 0; i < datas.Count; i++)
+                {
+                    MagazineRewards.Add(datas[i].Code);
+                    DotController.AddMagazine(datas[i].Code);
+                }
+            }
+
+            return isReward;
+        }
+
+        // 스테이지 깬후에 체크하는 로직.
+        public bool CheckPictureReward(int level)
+        {
+            bool isReward = false;
+
+            var datas = SBDataSheet.Instance.StageMagazinePicture.Values.ToList()
+                .Where(x => x.OpenLevel.Equals(level))
+                .ToList();
+
+            if (datas != null)
+            {
+                for (int i = 0; i < datas.Count; i++)
+                {
+                    PictureRewards.Add(datas[i].Code);
+                    DotController.AddPicture(datas[i].Code);
+                }
+            }
+            return isReward;
+        }
+
+        public int CurrentMagazineIndex
+        {
+            get
+            {
+                int index = -1;
+
+                foreach (StageMagazineInfo info in SBDataSheet.Instance.StageMagazineInfo.Values)
+                {
+                    if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= info.OpenLevel)
+                    {
+                        index += 1;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+
+                return (index == -1) ? 0 : index;
+            }
+        }
+    }
+
+
+
+    public class EventStorage : Storage
+    {
+        public Dictionary<int, LobbyBannerData> LobbyBannerMap { get; private set; }
+        public List<LobbyBannerData> LobbyBannerDisplayList { get; private set; }
+
+        public EventStorage()
+        {
+            LobbyBannerMap = new Dictionary<int, LobbyBannerData>();
+
+            var lobbyBannerSheetData = SBDataSheet.Instance.LobbyBanner;
+
+            foreach (LobbyBanner data in lobbyBannerSheetData.Values)
+            {
+                LobbyBannerData lobbyBannerData = new LobbyBannerData(data);
+                LobbyBannerMap.Add(data.Code, lobbyBannerData);
+            }
+
+            UpdateLobbyBannerDataList();
+        }
+
+        public class LobbyBannerData
+        {
+            public LobbyBanner LobbyBanner;
+
+            public LobbyBannerData(LobbyBanner data)
+            {
+                this.LobbyBanner = data;      
+            }
+
+            public int Code { get { return this.LobbyBanner.Code; } }
+
+            public int OrderIndex { get { return this.LobbyBanner.OrderIndex; } }
+
+            public DateTime SellStartAt { get { return this.LobbyBanner.DT_StartAt; } }
+
+            public DateTime SellEndAt { get { return IsMaxValueDateTime(this.LobbyBanner.DT_EndAt) ? DateTime.MaxValue : this.LobbyBanner.DT_EndAt; } }
+
+            // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
+            bool IsMaxValueDateTime(DateTime date)
+            {
+                bool isMaxValue = false;
+
+                if (date.Year == 1970 && date.Month == 1 && date.Day == 1)
+                {
+                    isMaxValue = true;
+                }
+
+                return isMaxValue;
+            }
+
+            public bool IsDisplayed(DateTime now)
+            {
+                bool isDisplayed = false;
+
+                if (now >= this.SellStartAt && now < this.SellEndAt)
+                {
+                    isDisplayed = true;
+                }
+
+                return isDisplayed;
+            }
+
+            public WWWFile.DownloadPath BannerImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.LobbyBanner.GetBannerResourceByImage());
+                }
+            }
+
+        }
+
+        public void UpdateLobbyBannerDataList()
+        {
+            List<LobbyBannerData> datas = new List<LobbyBannerData>();
+
+            var enumerator = LobbyBannerMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            DateTime now = SBTime.Instance.ServerTime;
+
+            LobbyBannerDisplayList = new List<LobbyBannerData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+                    if (data.IsDisplayed(now))
+                    {
+                        LobbyBannerDisplayList.Add(data);
+                    }
+
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+
+
+
+    }
+
+
+        public class ItemStorage : Storage
+        {
+        public void GetReward(AcquiredItemDto acquiredDto)
+        {
+            for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
+            {
+                var data = SBDataSheet.Instance.ItemProduction[acquiredDto.acquiredItems[i].code];
+
+                switch ((ItemDataItemType)data.ItemType)
+                {
+                    case ItemDataItemType.UsableItem:
+                        AddUsableItem(acquiredDto.usableItems);
+                        if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
+                        {
+                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);   
+                        }
+                        break;
+
+                    case ItemDataItemType.ActiveItem:
+                        AddActiveItem(acquiredDto.activeItems);
+                        break;
+
+                    case ItemDataItemType.Card:
+                        AddCardItem(acquiredDto.cards);
+                        break;
+
+                    case ItemDataItemType.Profile:
+                        AddProfileItem(acquiredDto.acquiredItems[i].code);
+                        break;
+                }
+            }
+        }
+
+        private void AddUsableItem(UsableItemDto[] items)
+        {
+            GameStorage.PlayerStorage.UpdateUsableItems(items);
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                BroadcastTunnel<string, int>
+                    .Notify("com.snowballs.SWHJ.ConsumeItem", items[i].code);
+            }
+        }
+
+        private void AddActiveItem(ActiveItemDto[] items)
+        {
+            SBDebug.Log("<color=red>AddActiveItem 이벤트 발생</color>");
+            GameStorage.PlayerStorage.UpdateActiveItems(items);
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                BroadcastTunnel<string, int>
+                    .Notify("com.snowballs.SWHJ.AddActiveItem", items[i].code);
+            }
+        }
+
+        private void AddCardItem(CardDto[] items)
+        {
+            GameStorage.MyCardStorage.AddCard(items);
+        }
+
+        private void AddProfileItem(int profileCode)
+        {
+            GameStorage.PlayerStorage.AddProfile(profileCode);
+        }
+
+        public bool IsMaxCount(PaymentItem item, int count)
+        {
+            bool isMax = false;
+
+            switch(item)
+            {
+                case PaymentItem.Heart:
+
+                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.Heart].MaxValue)
+                    {
+                        return true;
+                    }
+                    break;
+
+                case PaymentItem.SlotItem1:
+
+                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem1].MaxValue)
+                    {
+                        return true;
+                    }
+                    break;
+
+                case PaymentItem.SlotItem2:
+
+                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem2].MaxValue)
+                    {
+                        return true;
+                    }
+                    break;
+
+                case PaymentItem.SlotItem3:
+
+                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem3].MaxValue)
+                    {
+                        return true;
+                    }
+                    break;
+            }
+
+            return isMax;
+        }
+    }
+
+        /// <summary>
+        /// 플레이어가 갖고있는 Sheet 목록 관리
+        /// </summary>
+        public class PlayerSheetStorage : Storage
+    {
+        private List<Data> playerSheetDatas;
+        public PlayerSheetStorage()
+        {
+            this.playerSheetDatas = this.Init();
+        }
+
+        private List<Data> Init()
+        {
+            string fileName = AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json";
+            
+            List<Data> files = new List<Data>();
+            if (File.Exists(fileName))
+            {
+                string json = File.ReadAllText(
+                        AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json"
+                );
+
+                JObject jobj = JObject.Parse(json);
+                foreach(JObject innerObj in jobj["files"])
+                {
+                    //Note. 통째로 Deserialize 하면 filename이 담기지 않는 이슈가 있어
+                    //각 요소별로 직접 담음
+                    string filename = innerObj["filename"].ToObject<string>();
+                    string name = innerObj["name"].ToObject<string>();
+                    long size = innerObj["size"].ToObject<long>();
+                    string filePath = innerObj["filePath"].ToObject<string>();
+                    string createdAt = innerObj["createdAt"].ToObject<string>();
+
+                    Data data = new Data(
+                        filename: name, 
+                        hashName: filename, 
+                        size: size, 
+                        filePath: filePath, 
+                        createdAt: createdAt
+                    );
+                    files.Add(data);
+                }
+            }
+            
+            return files;
+        }
+
+        public List<Data> PlayerSheetDatas()
+        {
+            return this.playerSheetDatas;
+        }
+
+        public byte[] GetFileData(string fileName)
+        {
+            if (this.playerSheetDatas == null) return null;
+
+            var targetFile = this.playerSheetDatas.Find(x => x.filename == fileName).filePath;
+            if (File.Exists(targetFile))
+            {
+                byte[] data = File.ReadAllBytes(
+                this.playerSheetDatas.Find(x => x.filename == fileName).filePath);
+
+                return data;
+            }
+            return null;
+        }
+
+        public bool FileEquals(string fileName1, string fileName2)
+        {
+            // Check the file size and CRC equality here.. if they are equal...    
+            using (var file1 = new FileStream(fileName1, FileMode.Open))
+            using (var file2 = new FileStream(fileName2, FileMode.Open))
+                return FileStreamEquals(file1, file2);
+        }
+
+        public bool FileStreamEquals(Stream stream1, Stream stream2)
+        {
+            const int bufferSize = 2048;
+            byte[] buffer1 = new byte[bufferSize]; //buffer size
+            byte[] buffer2 = new byte[bufferSize];
+            while (true)
+            {
+                int count1 = stream1.Read(buffer1, 0, bufferSize);
+                int count2 = stream2.Read(buffer2, 0, bufferSize);
+
+                if (count1 != count2)
+                    return false;
+
+                if (count1 == 0)
+                    return true;
+
+                // You might replace the following with an efficient "memcmp"
+                if (!buffer1.Take(count1).SequenceEqual(buffer2.Take(count2)))
+                    return false;
+            }
+        }
+
+        public void WriteFile(string fileName, string hashName, string createdAt, byte[] data, long size)
+        {
+            string newFilePath = AssetPathController.PATH_ASSETDATA_FOLDER + hashName;
+
+            if (this.playerSheetDatas == null) 
+                this.playerSheetDatas = new List<Data>();
+
+            Data prevData = this.playerSheetDatas.Find(x => x.filename == fileName);
+            if(prevData != null)
+            {
+                //이전 파일 지우고
+                //새로운 파일 경로로 수정
+                if (File.Exists(prevData.filePath))
+                {
+                    File.Delete(prevData.filePath);
+                    prevData.filePath = newFilePath;
+                }
+            }
+            else
+            {
+                this.playerSheetDatas.Add(
+                    new Data(fileName, hashName, createdAt, newFilePath, size)
+                );
+            }
+            File.WriteAllBytes(newFilePath, data);
+        }
+
+        public bool IsFileExist(string fileName, string createdAt)
+        {
+            if (this.playerSheetDatas == null) return false;
+            
+            var selectData = this.playerSheetDatas.Find(x => x.filename == fileName);
+            return selectData != null && File.Exists(selectData.filePath);
+        }
+
+        public void WritePlayerSheetInfo(FileDto[] files)
+        {
+            foreach (FileDto file in files)
+            {
+                string filePath = AssetPathController.PATH_ASSETDATA_FOLDER + file.filename;
+                Data data = new Data(
+                    file.name, 
+                    file.filename, 
+                    file.createdAt, 
+                    filePath, 
+                    file.size
+                );
+                
+                if (this.playerSheetDatas == null) 
+                    this.playerSheetDatas = new List<Data>();
+                
+                this.playerSheetDatas.Add(data);
+            }
+
+            string jsonStr = "{files:" + JsonConvert.SerializeObject(this.playerSheetDatas) + "}";
+
+
+            File.WriteAllText(
+                AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json", 
+                jsonStr
+            );
+        }
+
+        [Serializable]
+        public class Data
+        {
+            public string name;
+            public string filename;
+            public long size;
+            public string filePath;
+            public string createdAt;
+
+            public Data(string filename, string hashName, string createdAt, string filePath, long size)
+            {
+                this.name = filename;
+                this.filename = hashName;
+
+                this.size = size;
+                
+                this.filePath = filePath;
+                this.createdAt = createdAt;
+            }
+        }
+    }
+}

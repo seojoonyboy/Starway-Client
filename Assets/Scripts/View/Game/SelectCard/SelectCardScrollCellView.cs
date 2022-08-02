@@ -1,0 +1,145 @@
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.type;
+using com.snowballs.SWHJ.view;
+using EnhancedUI.EnhancedScroller;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class SelectCardScrollCellView : EnhancedScrollerCellView
+{
+
+    [SerializeField] private RawImage background;
+
+    [SerializeField] private TMP_Text title;
+    [SerializeField] private TMP_Text desc;
+
+    [SerializeField] private GameObject timeObj;
+
+    [SerializeField] private TMP_Text remainingTime;
+
+    public delegate Param OnGetParamDelegate(SelectCardScrollCellView view, int dataIndex);
+    OnGetParamDelegate onGetParamDelegate;
+
+    public class Param
+    {
+        public string index;
+        public WWWFile.DownloadPath background;
+
+        public string title;
+        public string desc;
+
+        public Func<DateTime> timeFunc;
+        public DateTime endTime;
+
+        public RectTransform trans;
+
+
+    }
+    public override void RefreshCellView()
+    {
+        if (this.onGetParamDelegate != null)
+        {
+            var p = this.onGetParamDelegate(this, this.dataIndex);
+
+            this.background.SetTexture(p.background, true);
+          //  this.background.rectTransform.anchoredPosition = p.trans.anchoredPosition;
+          //  this.background.rectTransform.sizeDelta = p.trans.rect.size ;
+
+            this.title.text = p.title;
+            this.desc.text = p.desc;
+
+            var now = p.timeFunc();
+            var remainingTime = p.endTime - now;
+
+            if (p.endTime == DateTime.MaxValue)
+            {
+                this.timeObj.SetActive(false);
+                this.remainingTime.text = string.Empty;
+            }
+            else if (remainingTime.Days > 0)
+            {
+                this.timeObj.SetActive(true);
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+            }
+            else
+            {
+                var signal = new CancellableSignal(() =>
+                {
+                    return this == null;
+                });
+
+                this.timeObj.SetActive(true);
+
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, p));
+            }
+        }
+    }
+
+    IEnumerator RemainingTimeTask(CancellableSignal signal, Param param)
+    {
+        var wfef = new WaitForEndOfFrame();
+
+        DateTime now;
+        TimeSpan remainingTime;
+        do
+        {
+            now = param.timeFunc();
+
+            if (now <= param.endTime)
+            {
+                remainingTime = param.endTime - now;
+                this.UpdateSeasonRemainingTime(remainingTime);
+            }
+            else
+            {
+                //this.SetEndTime();
+            }
+            yield return wfef;
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (now <= param.endTime);
+
+        // this.SetEndTime();
+    }
+
+    void UpdateSeasonRemainingTime(TimeSpan time)
+    {
+        if (time.Hours > 1)
+        {
+            this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
+        }
+        else
+        {
+            if (time.Minutes > 1)
+            {
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Minute), time.Minutes);
+            }
+            else
+            {
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
+            }
+        }
+    }
+
+    bool isInstantiate;
+
+    public void SetData(OnGetParamDelegate onGetParamDelegate)
+    {
+        if (this.isInstantiate)
+        {
+            this.RefreshCellView();
+            return;
+        }
+
+        this.onGetParamDelegate = onGetParamDelegate;
+
+        this.isInstantiate = true;
+        this.RefreshCellView();
+
+    }
+
+}

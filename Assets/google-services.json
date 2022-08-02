@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "12336587601",
+    "project_id": "starway-kimhojoong",
+    "storage_bucket": "starway-kimhojoong.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12336587601:android:924b5d909d7ce57f1ea970",
+        "android_client_info": {
+          "package_name": "com.snowballs.sbswkimhj"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12336587601-t6rlero3qpg9or7m1o9a89ssnjnra9ku.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDz2qs6XEAimp50uRccE0hc0YW3sbAc7JA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12336587601-t6rlero3qpg9or7m1o9a89ssnjnra9ku.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

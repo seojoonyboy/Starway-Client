@@ -1,0 +1,621 @@
+using com.snowballs.SWHJ.client.view;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using com.snowballs.SWHJ.client.model;
+using Snowballs.Sheets;
+using com.snowballs.SWHJ.type;
+using Snowballs.Network.Dto;
+using System;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Util;
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.view;
+
+public static class ViewController
+{
+
+    public static CardSmallView.Params GetSmallCardView(MyCardStorage.CardItem cardItem)
+    {
+        var param = new CardSmallView.Params();
+
+        param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Small);
+
+        if (cardItem.grade == CardGradeType.None)
+        {
+            return param;
+        }
+
+        param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Small);
+
+        param.LTPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Small);
+
+        param.RTPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Small);
+
+        param.LBPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Small);
+
+        param.RBPath = cardItem.GetBottomRightPath(MyCardStorage.SizeType.Small);
+
+        param.decorationPath = cardItem.GetDecorationPath(MyCardStorage.SizeType.Small);
+
+        param.borderPath = cardItem.GetBorderPath(MyCardStorage.SizeType.Small);
+
+        return param;
+    }
+
+
+
+    public static CardLargeView.Params GetLargeCardView(MyCardStorage.CardItem cardItem)
+    {
+        var param = new CardLargeView.Params();
+
+        param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Large);
+
+        if (cardItem.grade == CardGradeType.None)
+        {
+            return param;
+        }
+
+        param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Large);
+
+        param.LTPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Large);
+
+        param.RTPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Large);
+
+        param.LBPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Large);
+
+        param.RBPath = cardItem.GetBottomRightPath(MyCardStorage.SizeType.Large);
+
+        param.decorationPath = cardItem.GetDecorationPath(MyCardStorage.SizeType.Large);
+
+        param.borderPath = cardItem.GetBorderPath(MyCardStorage.SizeType.Large);
+
+        param.effectPath = cardItem.GetEffectPath();
+
+        param.texturePaths = cardItem.GetEffectTexturePath();
+
+        return param;
+    }
+
+
+    public static PackageItemView.Params GetPackageParam(StoreStorage.RecommendStoreData data)
+    {
+        PackageItemView.Params param = new PackageItemView.Params();
+
+        param.background = data.ProductImagePath;
+        param.endTime = data.SellEndAt;
+        param.timeFunc = () => { return SBTime.Instance.ServerTime; };
+
+        param.background = data.ProductImagePath;
+        param.payment = (data.InAppBool) ? 0 : (PaymentItem)data.CurrencyItem;
+
+        param.price = string.Empty;
+
+        if (data.InAppBool)
+        {
+            if (PurchaseController.GetProductInfo(data.Sku) != null)
+            {
+                param.price = PurchaseController.GetProductInfo(data.Sku).CurrencyString;
+            }
+            else
+            {
+                param.price = "￦ " + data.StoreData.InAppPriceKo.ConvertCommaString();
+            }
+        }
+        else
+        {
+            param.price = data.GoodsPrice.ConvertCommaString();
+        }
+
+        param.isDetailPopup = data.StoreData.PopUpBool;
+
+        param.isSoldOut = false;
+        param.soldOutText = "구매완료";
+
+        param.remainingCount = string.Empty;
+
+        // 하루 구매제한.
+        if (data.StoreData.BuyLimitPerDay > 0)
+        {
+            int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(data.Code).daily;
+            param.remainingCount = string.Format(LocaleController.GetSystemLocale(204), data.StoreData.BuyLimitPerDay - buyCount, data.StoreData.BuyLimitPerDay);
+
+            if ((data.StoreData.BuyLimitPerDay - buyCount) <= 0)
+            {
+                param.isSoldOut = true;
+            }
+        }
+
+        // 계정당 횟수 제한.
+        if (data.StoreData.BuyLimitPerAccount > 0)
+        {
+            // 쿨타임이 있음.
+            if (data.StoreData.GoodsCoolTime > 0)
+            {
+                int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(data.Code).inResetCycle;
+                param.remainingCount = string.Format(LocaleController.GetSystemLocale(203), data.StoreData.BuyLimitPerAccount - buyCount);
+
+                if ((data.StoreData.BuyLimitPerAccount - buyCount) <= 0)
+                {
+                    param.isSoldOut = true;
+                }
+            }
+            else
+            {
+                int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(data.Code).total;
+                param.remainingCount = string.Format(LocaleController.GetSystemLocale(203), data.StoreData.BuyLimitPerAccount - buyCount);
+
+                if ((data.StoreData.BuyLimitPerAccount - buyCount) <= 0)
+                {
+                    param.isSoldOut = true;
+                }
+            }
+        }
+
+        return param;
+    }
+
+
+    public static List<ShopGoodsItemView.Param> GetShopGoldParam()
+    {
+        List<ShopGoodsItemView.Param> param = new List<ShopGoodsItemView.Param>();
+
+
+        for (int i = 0; i < GameStorage.StoreStorage.GoldStoreDisplayList.Count; i++)
+        {
+            ShopGoodsItemView.Param itemParam = new ShopGoodsItemView.Param();
+
+            var data = GameStorage.StoreStorage.GoldStoreDisplayList[i];
+
+            itemParam.background = data.ProductImagePath;
+            itemParam.payment = (PaymentItem)data.CurrencyItem;
+            itemParam.price = data.GoodsPrice.ConvertCommaString();
+
+            itemParam.bouns = (data.StoreData.BonusItemValue > 0) ? string.Format("+{0}", data.StoreData.BonusItemValue.ConvertCommaString()) : string.Empty;
+            itemParam.count = data.StoreData.ProvideItemValue.ConvertCommaString();
+
+            param.Add(itemParam);
+        }
+
+        return param;
+    }
+
+
+
+
+    public static void OpenBuyHeartPopup(Action callback = null)
+    {
+        BuyHeartPopup.Params popup = new BuyHeartPopup.Params();
+        popup.Code = 16;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.heartPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+        popup.buyButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
+
+        popup.data = SBDataSheet.Instance.StagePurchaseInfo[4];
+        popup.price = SBDataSheet.Instance.StagePurchaseInfo[4].PriceValue.ConvertCommaString();
+
+        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.BuyHeart);
+
+        popup.revokeText = LocaleController.GetSystemLocale(26);
+
+        if (recommendData != null)
+        {
+            popup.recommendStoreData = recommendData;
+            popup.packageParam = ViewController.GetPackageParam(recommendData);
+        }
+        else
+        {
+            popup.packageParam = null;
+        }
+
+        Popup.Load("BuyHeartPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback();
+        });
+    }
+
+
+    public static void OpenBuyGoldPopup(Action callback = null)
+    {
+        BuyGoldPopup.Params popup = new BuyGoldPopup.Params();
+        popup.Code = 34;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+       // popup.contextLocaleCode = data[0].DesLocale;
+        popup.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+
+        popup.goldSoreDataParams = GameStorage.StoreStorage.GoldStoreDisplayList;
+        popup.goldviewParams = ViewController.GetShopGoldParam();
+
+        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.BuyGold);
+
+        popup.revokeText = LocaleController.GetSystemLocale(26);
+
+        if (recommendData != null)
+        {
+            popup.recommendStoreData = recommendData;
+            popup.packageParam = ViewController.GetPackageParam(recommendData);
+        }
+        else
+        {
+            popup.packageParam = null;
+        }
+
+        Popup.Load("BuyGoldPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback();
+        });
+    }
+
+    public static void OpenBuyUnlimitedPopup(PaymentItem item, Action<bool> callback = null)
+    {
+        BuyUnlimitedPopup.Params popup = new BuyUnlimitedPopup.Params();
+
+        RecommendInPopupType recommendInPopupType = RecommendInPopupType.BuySlotItem1;
+
+        switch (item)
+        {
+            case PaymentItem.SlotItem1:
+                popup.Code = 35;
+                popup.data = SBDataSheet.Instance.StagePurchaseInfo[5];
+                popup.price = SBDataSheet.Instance.StagePurchaseInfo[5].PriceValue.ConvertCommaString();
+                recommendInPopupType = RecommendInPopupType.BuySlotItem1;
+                break;
+
+            case PaymentItem.SlotItem2:
+                popup.Code = 36;
+                popup.data = SBDataSheet.Instance.StagePurchaseInfo[6];
+                popup.price = SBDataSheet.Instance.StagePurchaseInfo[6].PriceValue.ConvertCommaString();
+                recommendInPopupType = RecommendInPopupType.BuySlotItem2;
+                break;
+
+            case PaymentItem.SlotItem3:
+                popup.Code = 37;
+                popup.data = SBDataSheet.Instance.StagePurchaseInfo[7];
+                popup.price = SBDataSheet.Instance.StagePurchaseInfo[7].PriceValue.ConvertCommaString();
+                recommendInPopupType = RecommendInPopupType.BuySlotItem3;
+                break;
+        }
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+        popup.buyButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
+
+        popup.revokeText = LocaleController.GetSystemLocale(26);
+
+        // 수정해야함.
+        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
+
+        if (recommendData != null)
+        {
+            popup.recommendStoreData = recommendData;
+            popup.packageParam = ViewController.GetPackageParam(recommendData);
+        }
+        else
+        {
+            popup.packageParam = null;
+        }
+
+        Popup.Load("BuyUnlimitedPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+
+    public static void OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType type ,Action<bool> callback = null)
+    {
+        NotEnoughGoldPopup.Params popup = new NotEnoughGoldPopup.Params();
+        popup.Code = 33;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.goldPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+        popup.confirmButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
+
+        popup.goGoldType = type;
+
+        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.NotEnoughGold);
+
+        popup.revokeText = LocaleController.GetSystemLocale(26);
+
+        if (recommendData != null)
+        {
+            popup.recommendStoreData = recommendData;
+            popup.packageParam = ViewController.GetPackageParam(recommendData);
+        }
+        else
+        {
+            popup.packageParam = null;
+        }
+
+        Popup.Load("NotEnoughGoldPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+
+    public static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null)
+    {
+        RewardReceivePopup.Params param = new RewardReceivePopup.Params();
+        param.Code = 38;
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.contextLocaleCode = data[0].DesLocale;
+        param.sideContextLocaleCode = data[1].DesLocale;
+
+        param.rewardParams = new List<RewardItemView.Param>();
+
+        items = items.FindAll(x => x.code != 5000);
+        for (int i = 0; i < items.Count; i++)
+        {
+            RewardItemView.Param item = new RewardItemView.Param();
+
+            item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage()); 
+            item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemLocaleByNameLocale());
+            item.count = items[i].count.ConvertCommaString();
+
+            param.rewardParams.Add(item);
+        }
+
+        var rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
+        {
+                if (callback != null)
+                    callback();
+        });
+    }
+    public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
+    {
+        NotEnoughPopup.Params popup = new NotEnoughPopup.Params();
+        popup.Code = popupCode;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.yesBtnLocaleCode = data[1].DesLocale;
+        popup.isCloseBtnNeed = true;
+
+        popup.iconPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+
+        Popup.Load("System/NotEnoughPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+    public static Popup OpenYesNoPopup(int popupCode, Action<bool> callback = null)
+    {
+        YesNoPopup.Params popupParams = new YesNoPopup.Params();
+        popupParams.Code = popupCode;
+
+        var data = SBDataSheet.Instance.PopupInfo[popupParams.Code].GetPopUpLocale();
+
+        popupParams.contextLocaleCode = data[0].DesLocale;
+        popupParams.noBtnLocaleCode = data[1].DesLocale;
+        popupParams.yesBtnLocaleCode = data[2].DesLocale;
+
+        popupParams.isCloseBtnNeed = true;
+
+        var popup = Popup.Load("System/YesNoPopup", popupParams, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);           
+        });
+
+        return popup;
+    }
+
+    public static void OpenBuyConfirmPopup(Action<bool> callback = null)
+    {
+        YesNoPopup.Params popup = new YesNoPopup.Params();
+        popup.Code = 39;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.noBtnLocaleCode = data[1].DesLocale;
+        popup.yesBtnLocaleCode = data[2].DesLocale;
+
+        popup.isCloseBtnNeed = true;
+
+        Popup.Load("System/YesNoPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+    public static void OpenApiRetryPopup(Action<bool> callback = null)
+    {
+        YesNoPopup.Params popup = new YesNoPopup.Params();
+        popup.Code = 39;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.noBtnLocaleCode = data[1].DesLocale;
+        popup.yesBtnLocaleCode = data[2].DesLocale;
+
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/YesNoPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+    public static void OpenApiErrorPopup( Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        if (SBDataSheet.Instance.SystemLocale == null)
+        {
+            popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
+            popup.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(9);
+        }
+        else
+        {
+            popup.Code = 91;
+
+            var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+            popup.contextLocaleCode = data[0].DesLocale;
+            popup.yesBtnLocaleCode = data[1].DesLocale;
+        }
+
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+    public static void OpenRestartGamePopup(Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        if (SBDataSheet.Instance.SystemLocale == null)
+        {
+            popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
+            popup.dummyContext = LocaleController.GetBuiltInLocale(13);
+
+            popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
+        }
+        else
+        {
+            popup.Code = 92;
+
+            var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+            popup.contextLocaleCode = data[0].DesLocale;
+            popup.yesBtnLocaleCode = data[1].DesLocale;
+        }
+
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+
+    public static void OpenWebView(string url, Action closeCallback)
+    {
+        GameScene.Instance.OpenWebView(url, closeCallback);
+    }
+
+    public static void OpenApplicationUpdatePopup(Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
+        popup.dummyContext = LocaleController.GetBuiltInLocale(10);
+
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+    public static void OpenConfirmPopup(int code,  Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        popup.Code = code;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.yesBtnLocaleCode = data[1].DesLocale;
+
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+    public static void OpenConfirmPopup(string title, string message, Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        popup.dummyHeaderText = title;
+        popup.dummyContext = message;
+
+        popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
+
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+    public static void OpenAppGuardKillPopup(Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
+        popup.dummyContext = LocaleController.GetBuiltInLocale(14);
+        popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+    public static void OpenFullImagePopup(WWWFile.DownloadPath path, Action<bool> callback = null)
+    {
+        FullImagePopup.Params popup = new FullImagePopup.Params();
+
+        //popup.Code = 1;
+
+        popup.imagePath = path;
+
+        Popup.Load("FullImagePopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+
+}

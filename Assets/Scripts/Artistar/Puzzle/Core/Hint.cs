@@ -1,0 +1,235 @@
+using System.Collections.Generic;
+using System.Threading;
+
+using Newtonsoft.Json.Linq;
+
+namespace Artistar.Puzzle.Core
+{
+    public enum HintType
+    {
+        None = 0,           // 매칭이 하나도 없다.
+        TouchSpecial = 1,   // 특수블록 하나를 터치
+        MoveNormal = 2,     // 노말블럭을 이동한다.
+    }
+
+    public class HintResult 
+    {
+        public Cell from = null;
+        public Cell to = null;
+        public HintType type = HintType.None;
+        public NormalMatchResult matchResult;
+        public HintResult(Cell from, Cell to, HintType type, NormalMatchResult matchResult) {
+            this.from = from;
+            this.to = to;
+            this.type = type;
+            this.matchResult = matchResult;
+        }
+    }
+
+    public class SwapBlock 
+    {
+        public Cell cell = null;
+        public Block beforeBlock = null;
+        public Block afterBlock = null;
+        public SwapBlock(Cell cell, Block beforeBlock, Block afterBlock)
+        {
+            this.cell = cell;
+            this.beforeBlock = beforeBlock;
+            this.afterBlock = afterBlock;
+        }
+    }
+
+    public class Hint
+    {
+        public bool isCalcing = false;
+        public bool isRefreshing = false;
+        public List<HintResult> hints = new List<HintResult>();
+        public List<SwapBlock> swaps = null;
+
+        private Stage stage = null;
+        private System.Random Random = new System.Random();
+
+        public Hint(Stage stage)
+        {
+            // Stage 객체를 하나 복사해서 저장 후 계산해준다.
+            JObject obj = stage.ToJObject();
+            this.stage = Stage.Factory(obj);
+        }
+
+        public void CalcInThread()
+        {
+            // 쓰레드로 처리하도록 하였음
+            Thread th = new Thread(_Calc);
+            th.IsBackground = true;
+            this.hints.Clear();
+            this.isCalcing = true;
+            th.Start();
+        }
+
+        public void Calc()
+        {
+            this.hints.Clear();
+            this.isCalcing = true;
+            this._Calc();
+        }
+
+        private void _Calc()
+        {
+            try {
+                // 일반블록 매칭을 구한다.
+                this.GetMatchNormalBlocks();
+                // 특수블록이 있으면 해당 블록 터치를 얻고
+                if (0 == this.hints.Count)
+                    this.GetSpecialBlocks();
+                // 가중치 정렬을 하고
+                hints.Sort(delegate (HintResult a, HintResult b) {
+                    int aw = (HintType.TouchSpecial == a.type) ? (int)(a.from.block.type) : (int)(a.matchResult.type);
+                    int bw = (HintType.TouchSpecial == b.type) ? (int)(b.from.block.type) : (int)(b.matchResult.type);
+                    return bw.CompareTo(aw); // 내림차순 정렬
+                });
+            } finally {
+                isCalcing = false;
+            }
+        }
+
+        private void GetSpecialBlocks(int count = 9999)
+        {
+            int n = 0;
+            // 특수블록이 있으면 해당 블록 터치를 얻고
+            for (int r = 0; r < this.stage.rowCount; r++)
+                for (int c = 0; c < this.stage.colCount; c++) {
+                    Cell cell = this.stage.cells[r, c];
+                    if (CellType.Alive == cell.type && null != cell.block && cell.block.IsSpecial) {
+                        this.hints.Add(new HintResult(cell, null, HintType.TouchSpecial, null));
+                        n++;
+                        if (count <= n)
+                            return;
+                    }
+                }
+        }
+
+        private void GetMatchNormalBlocks(int count = 9999)
+        {
+            NormalMatch match = new NormalMatch(this.stage);
+            for (int r = 0; r < this.stage.rowCount; r++) {
+                for (int c = 0; c < this.stage.colCount; c++) {
+                    Cell from = this.stage.cells[r, c];
+                    if (CellType.Alive == from.type && 
+                        null != from.block && 
+                        from.block.IsNormal &&
+                        BlockAttr.Movable == from.block.attr)
+                    {
+                        // 4방향 움직임으로 부터 매칭 결과를 얻는다.
+                        Cell[] cells4 = new Cell[] {
+                            this.stage.GetCellSafely(r-1, c),
+                            this.stage.GetCellSafely(r, c+1),
+                            this.stage.GetCellSafely(r+1, c),
+                            this.stage.GetCellSafely(r, c-1),
+                        };
+                        foreach (Cell to in cells4) {
+                            if (null != to) {
+                                // 벽유무를 검사해서 교환가능한지 체크해야 한다.
+                                if (this.stage.IsDefancedByWall(from, to))
+                                    continue;
+                                if (null != to.block && BlockAttr.Movable != to.block.attr)
+                                    continue;
+                                // 교환하고
+                                this.stage.ChangeBlocks(from, to);
+                                List<NormalMatchResult> matchResults = match.Analyse(new Cell[] { to });
+                                // 원복한다.
+                                this.stage.ChangeBlocks(from, to);
+                                if (null != matchResults && 0 < matchResults.Count)
+                                    foreach (NormalMatchResult matchResult in matchResults)
+                                        this.hints.Add(new HintResult(from, to, HintType.MoveNormal, matchResult));
+                                match.Clear();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 노말 블럭을 새로 장전한다.
+        public void RefreshInThread()
+        {
+            Thread th = new Thread(_Refresh);
+            th.IsBackground = true;
+            this.isRefreshing = true;
+            th.Start();
+        }
+
+        public void Refresh()
+        {
+            this.isRefreshing = true;
+            this._Refresh();
+        }
+
+        private void _Refresh()
+        {
+            try {
+                // int n = 0;
+                // 맞춤 블럭이 하나 이상 나올 때까지 계속 놓는다.
+                do {
+                    this.swaps = this.RefreshNormalBlock();
+                    this._Calc();
+                    // n++;
+                    // Debug.Log("RECALC n = " + n);
+                } while (0 == this.hints.Count);
+            } finally {
+                isRefreshing = false;
+            }
+        }
+
+        // 노말블럭을 재설정한다.
+        public List<SwapBlock> RefreshNormalBlock()
+        {
+            List<SwapBlock> swaps = new List<SwapBlock>();
+            // 컴포넌트를 얻고
+            List<Block> blocks = this.stage.components["ALL"];
+            if (null == blocks)
+                return null;
+            // 맞춤이 하나도 없는 상태로 깔아주고
+            for (int r = 0; r < this.stage.rowCount; r++)
+                for (int c = 0; c < this.stage.colCount; c++) {
+                    Cell cell = this.stage.cells[r, c];
+                    if (CellType.Alive == cell.type && 
+                        CellAttr.NoRefresh != cell.attr &&
+                        null != cell.block && 
+                        cell.block.IsNormal)
+                    {
+                        Block beforeBlock = cell.block;
+                        Block afterBlock = Block.Factory(_Exclude(r, c));
+                        cell.block = afterBlock;
+                        swaps.Add(new SwapBlock(cell, beforeBlock, afterBlock));
+                    }
+                }
+            return swaps;
+            Block _Exclude(int row, int col) {
+                Cell upCell = this.stage.GetCellSafely(row - 1, col);
+                Cell leftCell = this.stage.GetCellSafely(row, col - 1);
+                Block upBlock = 
+                    null != upCell && CellType.Alive == upCell.type &&
+                    null != upCell.block && upCell.block.IsNormal
+                        ? upCell.block : null;
+                Block leftBlock =
+                    null != leftCell && CellType.Alive == leftCell.type &&
+                    null != leftCell.block && leftCell.block.IsNormal
+                        ? leftCell.block : null;
+                Block block = null;
+                for (;;) {
+                    block = blocks[this.Random.Next(0, blocks.Count)];
+                    if (null == upBlock && null == leftBlock)
+                        break;
+                    else if (null != upBlock && null == leftBlock && upBlock.type != block.type)
+                        break;
+                    else if (null == upBlock && null != leftBlock && leftBlock.type != block.type)
+                        break;
+                    else if (null != upBlock && null != leftBlock && upBlock.type != block.type && leftBlock.type != block.type)
+                        break;
+                }
+                return block;
+            }
+        }
+
+    }
+}

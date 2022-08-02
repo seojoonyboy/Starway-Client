@@ -1,0 +1,47 @@
+{
+    "header": {
+    	"name":"T007",
+    	"description":"퍼즐워커 테스트",
+    	"stageNo":0,
+    	"collectionNo":0,
+        "rowCount":4,
+        "colCount":4,
+        "totalTurn": 12,
+        "skillFeverMax": 40
+    },
+
+	"clears": [
+		{"type":"Normal", "total": 3},
+		{"type":"Special", "total": 3},
+	],
+
+    "components": {
+    	"ALL": [{"type":101}, {"type":102}, {"type":103}, {"type":104}],
+        "A": [{"type":101}, {"type":102}, {"type":103}, {"type":104}],
+        "B": [{"type":101}, {"type":102}, {"type":103}, {"type":104}],
+        "C": [{"type":101}, {"type":102}, {"type":103}, {"type":104}],
+        "D": [{"type":101}, {"type":102}, {"type":103}, {"type":104}]
+    },
+
+    "genesises": [
+        {"row":0, "col":0, "type":"Randomable", "blocks":[{"type":"Normal1"}, {"type":"Normal2"}]},
+        {"row":0, "col":1, "type":"Randomable", "blocks":[{"type":"Normal2"}, {"type":"Normal3"}]},
+        {"row":0, "col":2, "type":"Randomable", "blocks":[{"type":"Normal3"}, {"type":"Normal4"}]},
+        {"row":0, "col":3, "type":"Randomable", "blocks":[{"type":"Random","componentName":"A"}, {"type":"Normal5"}]}
+    ],
+
+    "zones": [
+        {"left":0, "top":0, "right":3, "bottom":3}
+    ],
+
+    "cells": [
+        [{"block":{"type":"Random","componentName":"B"}}, {"type":1,"block":{"type":"Flowerpot","normalPoint":999}}, {}, {}],
+ 
+        [{"block":{"type":"Normal2"}}, {"block":{"type":"Normal2"}}, {"block":{"type":"Normal1"}}, {}],
+ 
+        [{"block":{"type":"Normal4"}}, {"block":{"type":"Mirrorball"}}, {}, {}],
+ 
+        [{"block":{"type":"Bomb"}}, {}, {"block":{"type":"Bomb"}}, {"block":{"type":"Normal4"}}]
+
+    ]
+}

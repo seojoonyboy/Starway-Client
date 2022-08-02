@@ -1,0 +1,1398 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
+using DG.Tweening;
+using System;
+using Snowballs.Sheets;
+using com.snowballs.SWHJ.type;
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.client.model;
+using System.Collections.Generic;
+using Snowballs.Sheets.Data;
+using Snowballs.Util;
+using Snowballs.Network.Dto;
+using Snowballs.Network.API;
+using System.Linq;
+
+namespace com.snowballs.SWHJ.presenter
+{
+    public class SelectCardScene : Scene
+    {
+        [SerializeField] private ResolutionControllerBase resolutionController;
+
+        SelectCardView selectCardView;
+
+
+        // 현재 선택된 가챠 패키지 Index.
+        int selectedGachaIndex = 0;
+
+
+        public class CardExP
+        {
+            public int preExp;
+            public int reulstExp;
+        }
+
+        // 다회 뽑기를 위해 카드 경험치값을 저장해놓는 딕셔너리
+        Dictionary<int, CardExP> resultExp;
+
+
+        public class GachaResultInfo
+        {
+            public int cardCode;
+            public int preExp;
+            public int currentExp;
+            public bool isNew;
+        }
+
+        // 한회차회차 값을 저장해 놓는 리스트. 뽑기 수량이랑 동일.
+        public List<GachaResultInfo> gachaResult;
+
+
+        public enum STATE
+        {
+            None = 0,
+            ResizingCanvas = 1,  //runtime 캔버스 해상도 대응
+            ResizingCanvasFinished = 2,
+            Main = 3,
+        }
+
+        private void Awake()
+        {
+            this.selectCardView = (SelectCardView)this.mainSceneView;
+
+            SceneController.SetSceneInstance(this);
+
+            this.StateChange(STATE.ResizingCanvas);
+            Application.targetFrameRate = 60;
+        }
+
+        private void Start()
+        {
+            this.BindMainViewEvents();
+        }
+
+        private void BindMainViewEvents()
+        {
+            this.selectCardView.BindEvent(SelectCardView.EVENT.GachaBasic, (evt, arg) => { this.OnGachaBasic((GameObject)arg); });
+            this.selectCardView.BindEvent(SelectCardView.EVENT.GachaPremium, (evt, arg) => { this.OnGachaPremium((GameObject)arg); });
+
+            this.selectCardView.BindEvent(SelectCardView.EVENT.Probability, (evt, arg) => { this.OnProbability((GameObject)arg); });
+
+            this.selectCardView.BindEvent(SelectCardView.EVENT.SubscriptionGacha, (evt, arg) => { this.OnSubscriptionGacha((GameObject)arg); });
+        }
+
+        private void RemoveMainViewEvents()
+        {
+
+        }
+
+        protected override void OnBack()
+        {
+            switch ((STATE)this.State)
+            {
+                case STATE.Main:
+                    LoadingIndicator.Show();
+                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    break;
+            }
+        }
+
+        private void StateChange(STATE to)
+        {
+            this.SetState(to);
+
+            switch (to)
+            {
+                case STATE.ResizingCanvas:
+                    resolutionController.Open(() =>
+                    {
+                        this.StateChange(STATE.ResizingCanvasFinished);
+                    });
+                    break;
+
+                case STATE.ResizingCanvasFinished:
+                    var idleFrame = 0;
+
+                    ((SelectCardView)this.mainSceneView).Refresh();
+
+                    this.selectCardView.ScrollerView.Refresh();
+
+                    this.SetState(STATE.Main);
+
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntrySelectCard);
+
+                    StartCoroutine(SetMain());
+                    break;
+            }
+        }
+        IEnumerator SetMain()
+        {
+            // 한 프레임 이후 시작.
+            yield return new WaitForEndOfFrame();
+
+            var displayList = GameStorage.StoreStorage.CardGachaDisplayList;
+
+            // 이 값때 문에 한프레임 뒤늦게 시작하게 구현.
+            float width = this.selectCardView.ScrollerView.transform.parent.GetComponent<RectTransform>().rect.width;//resolutionController.FixedBgRect.rect.width;
+
+            this.selectCardView.ScrollerView.SetData(displayList.Count, width, (cell, dataIndex) =>
+            {
+                return this.GetSelectCardParam(dataIndex);
+            }, (dataIndex) =>
+            {
+                selectedGachaIndex = dataIndex;
+                this.ScrollViewChanged();
+                this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
+            });
+
+            this.ScrollViewChanged();
+            this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
+        }
+
+        private void ScrollViewChanged()
+        {
+            BroadcastTunnel<string, int>.Notify(
+                "com.snowballs.SWHJ.SelectCard.pageChanged",
+                GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type
+            );
+        }
+
+        protected override void OnClose()
+        {
+            this.RemoveMainViewEvents();
+        }
+
+        SelectCardScrollCellView.Param GetSelectCardParam(int dataIndex)
+        {
+            SelectCardScrollCellView.Param param = new SelectCardScrollCellView.Param();
+
+            var data = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex];
+
+            param.background = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex].ProductImagePath;
+            // param.trans = resolutionController.FixedBgRect;
+            param.title = LocaleController.GetLocale(data.StoreData.GetProductLocaleByNameLocale());
+            param.desc = LocaleController.GetLocale(data.StoreData.GetProductLocaleByDesLocale());
+
+            param.endTime = data.SellEndAt;
+            param.timeFunc = () => { return SBTime.Instance.ServerTime; };
+
+            return param;
+        }
+
+        SelectCardView.Param GetSelectCardViewParam(int dataIndex)
+        {
+            SelectCardView.Param param = new SelectCardView.Param();
+
+            param.type = (GachaType)(GameStorage.StoreStorage.CardGachaDisplayList[dataIndex].StoreData.Type);
+
+            var data = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex];
+
+            if (param.type == GachaType.Basic)
+            {
+                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
+                {
+                    param.isTicketOne = true;
+                    param.valueOne = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value.ConvertCommaString();
+                }
+                else
+                {
+                    param.isTicketOne = false;
+                    param.valueOne = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
+                }
+
+                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
+                {
+                    param.isTicketTen = true;
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value.ConvertCommaString();
+                }
+                else
+                {
+                    param.isTicketTen = false;
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
+                }
+
+                param.isSubscriptionGacha = (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.SubscriptionGachaTicket > 0); // 날짜 계산해야함.
+            }
+            else
+            {
+                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
+                {
+                    param.isTicketOne = true;
+                    param.valueOne = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value.ConvertCommaString();
+                }
+                else
+                {
+                    param.isTicketOne = false;
+                    param.valueOne = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
+                }
+
+                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
+                {
+                    param.isTicketTen = true;
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value.ConvertCommaString();
+                }
+                else
+                {
+                    param.isTicketTen = false;
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
+                }
+            }
+
+            param.oneAddItem = (PaymentItem)data.StoreData.N1BonusItem;
+            param.addValueOne = string.Format("x{0}", data.StoreData.N1BonusValue);
+
+            param.tenAddItem = (PaymentItem)data.StoreData.N11BonusItem;
+            param.addValueTen = string.Format("x{0}", data.StoreData.N11BonusValue);
+
+            param.subscriptionText = "무료";
+            param.valueOneTitle = LocaleController.GetSystemLocale(100);
+            param.valueTenTitle = LocaleController.GetSystemLocale(101);
+            param.valueTenSubTitle = "";
+            param.detailText = LocaleController.GetSystemLocale(102);
+
+            return param;
+        }
+
+        public void OnGachaBasic(GameObject go)
+        {
+            Action<Action> action = (reward) =>
+            {
+                GachaPopup.Params p = GetGachaPopupParam();
+
+                p.videoPlayer = this.selectCardView.VideoPlayer;
+
+                p.skipVideoText = LocaleController.GetSystemLocale(103);
+                p.skipGachaText = LocaleController.GetSystemLocale(104);
+                p.confirmText = LocaleController.GetSystemLocale(105);
+                p.bonusText = LocaleController.GetSystemLocale(106);
+
+                GameScene.Instance.LockBackButton();
+                var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+                        GameScene.Instance.UnLockBackButton();
+                        reward();
+                        this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
+                    }
+                });
+            };
+
+            var networkManager = GameScene.Instance.NetworkManager;
+            var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
+
+            // 현재 선택된 카드 가차 코드.
+            int storeDataCode = storeData.Code;
+            // 기본이라 1.
+            int gachaCount = 1;
+            // 플레어의 카드 가차 토탈 카운트.
+            int playerGachaTotalCount = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetCardGachaCounting(storeDataCode).total;
+            // 사용할 재화 
+            PaymentItem currencyItem = PaymentItem.None;
+            //구매 시도할 때 유저가 소지하고 있던 지불할 아이템 수량
+            int beforeCurrency = 0;
+            //소비할 재화 가격
+            int price = 0;
+
+            var type = (GachaType)(GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type);
+
+            if (type == GachaType.Basic)
+            {
+                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
+                {
+                    currencyItem = PaymentItem.NormalTicket;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.NormalTicket;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value;
+                }
+                else
+                {
+                    currencyItem = PaymentItem.FreeDiamond;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.Diamond;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
+                }
+            }
+            else
+            {
+                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
+                {
+                    currencyItem = PaymentItem.EventTicket;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.EventTicket;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value;
+                }
+                else
+                {
+                    currencyItem = PaymentItem.FreeDiamond;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.Diamond;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
+                }
+            }
+
+
+            if (currencyItem == PaymentItem.FreeDiamond)
+            {
+                if (GameStorage.PlayerStorage.Diamond < price)
+                {
+                    ViewController.OpenNotEnoughPopup(59, (isOk) =>
+                    {
+                        if (isOk)
+                        {
+                            LoadingIndicator.Show();
+                            GameStorage.ShopPageType = ShopPageType.Resource;
+                            SceneController.OpenScene(SceneController.Scene.Shop, () =>
+                            {
+                                LoadingIndicator.Hide();
+                            });
+                        }
+                    });
+
+                    return;
+             
+                }
+            }
+
+
+            Action apiAction = () =>
+            {
+                GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItem, beforeCurrency);
+
+                RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                LoadingIndicator.Show();
+                networkManager.CardGacha(requestDto, (gachaResponse) =>
+                {
+                    if ((ResponseCode)gachaResponse.code == ResponseCode.OK)
+                    {
+                        // 재화 소비.
+                        GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
+
+                        //GameHistory Ack 체크
+                        HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
+                        RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                        GameHistory.Ack(requestDto, ackResponse =>
+                        {
+                            if ((ResponseCode)gachaResponse.code == ResponseCode.OK)
+                            {
+                                // playerGachaTotalCount 증가.
+                                GameStorage.PlayerStorage.UpdateGachaCount(storeDataCode);
+
+                                var acquiredItems = gachaResponse.data.acquiredItems;
+
+                                gachaResult = new List<GachaResultInfo>();
+
+                                Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+
+                                int cardCount = 0;
+                                for (int i = 0; i < acquiredItems.Length; i++)
+                                {
+                                    if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
+                                    {
+                                        cardCount += 1;
+                                    }
+                                }
+
+                                for (int i = 0; i < cardCount; i++)
+                                {
+                                    if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType != (int)ItemDataItemType.Card)
+                                    {
+                                        continue;
+                                    }
+
+                                    GachaResultInfo info = new GachaResultInfo();
+
+                                    info.cardCode = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ConnectCode;
+
+                                    int current = (GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade].CumExp;
+
+                                    int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
+
+
+                                    if (chargeExp.ContainsKey(info.cardCode))
+                                    {
+                                        info.preExp = (chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode)) > max ? max : chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+
+                                    }
+                                    else
+                                    {
+                                        info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                    }
+
+                                    info.isNew = GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None;
+
+                                    info.currentExp = info.preExp + (int)acquiredItems[i].count;
+
+                                    gachaResult.Add(info);
+                                }
+
+                                if (this.selectCardView.VideoPlayer.isPrepared)
+                                {
+                                    LoadingIndicator.Hide();
+                                    this.selectCardView.VideoPlayer.time = 0;
+                                    action(() =>
+                                    {
+                                        // 얻은 상품을 보여준다.
+                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
+
+                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
+
+                                        // 카드는 보여줄필요 없으니까 빼준다.
+                                        for (int i = 0; i < items.Count; i++)
+                                        {
+                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
+                                            {
+                                                showItems.Add(items[i]);
+                                            }
+                                        }
+
+                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        {
+                                            // 얻은 상품을 셋팅한다.
+                                            GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                        });
+                                    });
+                                }
+                                else
+                                {
+                                    StartCoroutine(PrepareVideo(() =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                        action(() =>
+                                        {
+                                            // 얻은 상품을 보여준다.
+                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
+
+                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
+                                            // 카드는 보여줄필요 없으니까 빼준다.
+                                            for (int i = 0; i < items.Count; i++)
+                                            {
+                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
+                                                {
+                                                    showItems.Add(items[i]);
+                                                }
+                                            }
+
+                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            {
+                                                // 얻은 상품을 셋팅한다.
+                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                            });
+                                        });
+                                    }));
+                                }
+                            }
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                                // 예외 처리 필요. 
+                                // 팝업을 띄우던가
+                            }
+                        });
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        // 예외 처리 필요. 
+                        // 팝업을 띄우던가
+                    }
+                });
+            };
+
+
+
+
+            if (GameStorage.CardGachaTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+            {
+                apiAction();
+            }
+            else
+            {
+                TodayCheckPopup.Params popup = new TodayCheckPopup.Params();
+                popup.Code = (currencyItem == PaymentItem.FreeDiamond) ? 57 : 58;
+
+                var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+                popup.contextLocaleCode = data[0].DesLocale;
+                popup.contextArgs = new string[] { price.ConvertCommaString() };
+                popup.sideContextLocaleCode = data[1].DesLocale;
+                popup.noBtnLocaleCode = data[2].DesLocale;
+                popup.yesBtnLocaleCode = data[3].DesLocale;
+
+                Popup.Load("System/TodayCheckPopup", popup, (pop, result) =>
+                {
+                    TodayCheckPopup todayCheckPopup = (TodayCheckPopup)pop;
+
+                    if (result.isOnOk)
+                    {
+                        if (todayCheckPopup.Today.isOn)
+                        {
+                            GameStorage.CardGachaTodayDate = SBTime.Instance.ServerTime.ToString("yyyyMMdd");
+                        }
+
+                        apiAction();
+                    }
+                });
+            }
+        }
+
+        public void OnSubscriptionGacha(GameObject go)
+        {
+            SBDebug.Log("OnSubscriptionGacha");
+
+            Action<Action> action = (reward) =>
+            {
+                GachaPopup.Params p = GetGachaPopupParam();
+
+                p.videoPlayer = this.selectCardView.VideoPlayer;
+
+                p.skipVideoText = LocaleController.GetSystemLocale(103);
+                p.skipGachaText = LocaleController.GetSystemLocale(104);
+                p.confirmText = LocaleController.GetSystemLocale(105);
+                p.bonusText = LocaleController.GetSystemLocale(106);
+
+                GameScene.Instance.LockBackButton();
+                var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+                        GameScene.Instance.UnLockBackButton();
+                        reward();
+                        this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
+                    }
+                });
+            };
+
+            var networkManager = GameScene.Instance.NetworkManager;
+            var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
+
+            // 현재 선택된 카드 가차 코드.
+            int storeDataCode = storeData.Code;
+            // 기본이라 1.
+            int gachaCount = 1;
+            // 플레어의 카드 가차 토탈 카운트.
+            int playerGachaTotalCount = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetCardGachaCounting(storeDataCode).total;
+            // 사용할 재화 
+            PaymentItem currencyItem = PaymentItem.SubscriptionGachaTicket;
+            //구매 시도할 때 유저가 소지하고 있던 지불할 아이템 수량
+            int beforeCurrency = GameStorage.PlayerStorage.SubscriptionGachaTicket;
+            //소비할 재화 가격
+            int price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.SubscriptionGachaTicket).Value;
+
+
+            Action apiAction = () =>
+            {
+                GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItem, beforeCurrency);
+
+                RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                LoadingIndicator.Show();
+                networkManager.CardGacha(requestDto, (gachaResponse) =>
+                {
+                    if ((ResponseCode)gachaResponse.code == ResponseCode.OK)
+                    {
+                        // 재화 소비.
+                        GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
+
+                        //GameHistory Ack 체크
+                        HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
+                        RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                        GameHistory.Ack(requestDto, ackResponse =>
+                        {
+                            if ((ResponseCode)gachaResponse.code == ResponseCode.OK)
+                            {
+                                // playerGachaTotalCount 증가.
+                                GameStorage.PlayerStorage.UpdateGachaCount(storeDataCode);
+
+                                var acquiredItems = gachaResponse.data.acquiredItems;
+
+                                gachaResult = new List<GachaResultInfo>();
+
+                                Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+
+                                int cardCount = 0;
+                                for (int i = 0; i < acquiredItems.Length; i++)
+                                {
+                                    if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
+                                    {
+                                        cardCount += 1;
+                                    }
+                                }
+
+                                for (int i = 0; i < cardCount; i++)
+                                {
+                                    if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType != (int)ItemDataItemType.Card)
+                                    {
+                                        continue;
+                                    }
+
+                                    GachaResultInfo info = new GachaResultInfo();
+
+                                    info.cardCode = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ConnectCode;
+
+                                    int current = (GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade].CumExp;
+
+                                    int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
+
+
+                                    if (chargeExp.ContainsKey(info.cardCode))
+                                    {
+                                        info.preExp = (chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode)) > max ? max : chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+
+                                    }
+                                    else
+                                    {
+                                        info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                    }
+
+                                    info.isNew = GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None;
+
+                                    info.currentExp = info.preExp + (int)acquiredItems[i].count;
+
+                                    gachaResult.Add(info);
+                                }
+
+                                if (this.selectCardView.VideoPlayer.isPrepared)
+                                {
+                                    LoadingIndicator.Hide();
+                                    this.selectCardView.VideoPlayer.time = 0;
+                                    action(() =>
+                                    {
+                                        // 얻은 상품을 보여준다.
+                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
+
+                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
+
+                                        // 카드는 보여줄필요 없으니까 빼준다.
+                                        for (int i = 0; i < items.Count; i++)
+                                        {
+                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
+                                            {
+                                                showItems.Add(items[i]);
+                                            }
+                                        }
+
+                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        {
+                                            // 얻은 상품을 셋팅한다.
+                                            GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                        });
+                                    });
+                                }
+                                else
+                                {
+                                    StartCoroutine(PrepareVideo(() =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                        action(() =>
+                                        {
+                                            // 얻은 상품을 보여준다.
+                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
+
+                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
+                                            // 카드는 보여줄필요 없으니까 빼준다.
+                                            for (int i = 0; i < items.Count; i++)
+                                            {
+                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
+                                                {
+                                                    showItems.Add(items[i]);
+                                                }
+                                            }
+
+                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            {
+                                                // 얻은 상품을 셋팅한다.
+                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                            });
+                                        });
+                                    }));
+                                }
+                            }
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                                // 예외 처리 필요. 
+                                // 팝업을 띄우던가
+                            }
+                        });
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        // 예외 처리 필요. 
+                        // 팝업을 띄우던가
+                    }
+                });
+            };
+
+            apiAction();
+
+            /*
+            if (GameStorage.CardGachaTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+            {
+                apiAction();
+            }
+            else
+            {
+                TodayCheckPopup.Params popup = new TodayCheckPopup.Params();
+                popup.Code = (currencyItem == PaymentItem.FreeDiamond) ? 57 : 58;
+
+                var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+                popup.contextLocaleCode = data[0].DesLocale;
+                popup.contextArgs = new string[] { price.ConvertCommaString() };
+                popup.sideContextLocaleCode = data[1].DesLocale;
+                popup.noBtnLocaleCode = data[2].DesLocale;
+                popup.yesBtnLocaleCode = data[3].DesLocale;
+
+                Popup.Load("System/TodayCheckPopup", popup, (pop, result) =>
+                {
+                    TodayCheckPopup todayCheckPopup = (TodayCheckPopup)pop;
+
+                    if (result.isOnOk)
+                    {
+                        if (todayCheckPopup.Today.isOn)
+                        {
+                            GameStorage.CardGachaTodayDate = SBTime.Instance.ServerTime.ToString("yyyyMMdd");
+                        }
+
+                        apiAction();
+                    }
+                });
+            }*/
+        }
+
+
+        public void OnGachaPremium(GameObject go)
+        {
+
+
+            Action<Action> action = (reward) =>
+            {
+                GachaPopup.Params p = GetGachaPopupParamTen();
+
+                p.videoPlayer = this.selectCardView.VideoPlayer;
+
+                p.skipVideoText = LocaleController.GetSystemLocale(103);
+                p.skipGachaText = LocaleController.GetSystemLocale(104);
+                p.confirmText = LocaleController.GetSystemLocale(105);
+                p.bonusText = LocaleController.GetSystemLocale(106);
+
+                GameScene.Instance.LockBackButton();
+                var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+                        GameScene.Instance.UnLockBackButton();
+                        reward();
+                        this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
+                    }
+                });
+            };
+
+
+            var networkManager = GameScene.Instance.NetworkManager;
+            var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
+
+            // 현재 선택된 카드 가차 코드.
+            int storeDataCode = storeData.Code;
+            // 기본이라 11.
+            int gachaCount = 11;
+            // 플레어의 카드 가차 토탈 카운트.
+            int playerGachaTotalCount = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetCardGachaCounting(storeDataCode).total;
+            // 사용할 재화 
+            PaymentItem currencyItem = PaymentItem.None;
+            //구매 시도할 때 유저가 소지하고 있던 지불할 아이템 수량
+            int beforeCurrency = 0;
+            //소비할 재화 가격
+            int price = 0;
+
+            var type = (GachaType)(GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type);
+
+            if (type == GachaType.Basic)
+            {
+                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
+                {
+                    currencyItem = PaymentItem.NormalTicket;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.NormalTicket;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value;
+                }
+                else
+                {
+                    currencyItem = PaymentItem.FreeDiamond;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.Diamond;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
+                }
+            }
+            else
+            {
+                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
+                {
+                    currencyItem = PaymentItem.EventTicket;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.EventTicket;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value;
+                }
+                else
+                {
+                    currencyItem = PaymentItem.FreeDiamond;
+                    beforeCurrency = (int)GameStorage.PlayerStorage.Diamond;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
+                }
+            }
+
+
+            if (currencyItem == PaymentItem.FreeDiamond)
+            {
+                if (GameStorage.PlayerStorage.Diamond < price)
+                {
+                    ViewController.OpenNotEnoughPopup(59, (isOk) =>
+                    {
+                        if (isOk)
+                        {
+                            LoadingIndicator.Show();
+                            GameStorage.ShopPageType = ShopPageType.Resource;
+                            SceneController.OpenScene(SceneController.Scene.Shop, () =>
+                            {
+                                LoadingIndicator.Hide();
+                            });
+                        }
+                    });
+
+                    return;
+                }
+            }
+
+            Action apiAction = () =>
+            {
+                GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItem, beforeCurrency);
+
+                RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                LoadingIndicator.Show();
+                networkManager.CardGacha(requestDto, (gachaResponse) =>
+                {
+                    if (gachaResponse != null && (ResponseCode)gachaResponse.code == ResponseCode.OK)
+                    {
+                        // 재화 소비.
+                        GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
+
+                        //GameHistory Ack 체크
+                        HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
+                        RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                        GameHistory.Ack(requestDto, ackResponse =>
+                        {
+                            if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                            {
+                                // playerGachaTotalCount 증가.
+                                GameStorage.PlayerStorage.UpdateGachaCount(storeDataCode);
+
+                                var acquiredItems = gachaResponse.data.acquiredItems;
+
+                                gachaResult = new List<GachaResultInfo>();
+
+                                Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+
+                                int cardCount = 0;
+                                for (int i = 0; i < acquiredItems.Length; i++)
+                                {
+                                    if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
+                                    {
+                                        cardCount += 1;
+                                    }
+                                }
+
+                                resultExp = new Dictionary<int, CardExP>();
+
+                                for (int i = 0; i < gachaResponse.data.cards.Length; i++)
+                                {
+                                    int current = (GameStorage.MyCardStorage.MyCardDictionary[gachaResponse.data.cards[i].code].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[gachaResponse.data.cards[i].code].grade].CumExp;
+                                    int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
+
+                                    CardExP exp = new CardExP();
+                                    exp.preExp = GameStorage.MyCardStorage.GetCardPreExp(gachaResponse.data.cards[i].code);
+                                    exp.reulstExp = (gachaResponse.data.cards[i].exp - current > max) ? max : gachaResponse.data.cards[i].exp - current;
+                                    resultExp.Add(gachaResponse.data.cards[i].code, exp);
+                                }
+
+                                for (int i = 0; i < cardCount; i++)
+                                {
+                                    if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType != (int)ItemDataItemType.Card)
+                                    {
+                                        continue;
+                                    }
+
+                                    GachaResultInfo info = new GachaResultInfo();
+
+                                    info.cardCode = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ConnectCode;
+
+                                    int current = (GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade].CumExp;
+
+                                    int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
+
+
+                                    if (chargeExp.ContainsKey(info.cardCode))
+                                    {
+                                        info.preExp = (chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode)) > max ? max : chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                    }
+                                    else
+                                    {
+                                        info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                    }
+
+                                    info.isNew = GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None;
+                                    info.currentExp = info.preExp + (int)acquiredItems[i].count;
+
+                                    gachaResult.Add(info);
+
+                                    if (chargeExp.ContainsKey(info.cardCode))
+                                    {
+                                        chargeExp[info.cardCode] += (int)acquiredItems[i].count;
+                                    }
+                                    else
+                                    {
+                                        chargeExp.Add(info.cardCode, (int)acquiredItems[i].count);
+                                    }
+                                }
+
+                                if (this.selectCardView.VideoPlayer.isPrepared)
+                                {
+                                    LoadingIndicator.Hide();
+                                    this.selectCardView.VideoPlayer.time = 0;
+                                    action(() =>
+                                    {
+                                        // 얻은 상품을 보여준다.
+                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
+
+                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
+                                        // 카드는 보여줄필요 없으니까 빼준다.
+                                        for (int i = 0; i < items.Count; i++)
+                                        {
+                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
+                                            {
+                                                showItems.Add(items[i]);
+                                            }
+                                        }
+
+                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        {
+                                            // 얻은 상품을 셋팅한다.
+                                            GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                        });
+                                    });
+                                }
+                                else
+                                {
+                                    StartCoroutine(PrepareVideo(() =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                        action(() =>
+                                        {
+                                            // 얻은 상품을 보여준다.
+                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
+
+                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
+                                            // 카드는 보여줄필요 없으니까 빼준다.
+                                            for (int i = 0; i < items.Count; i++)
+                                            {
+                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
+                                                {
+                                                    showItems.Add(items[i]);
+                                                }
+                                            }
+
+                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            {
+                                                // 얻은 상품을 셋팅한다.
+                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                            });
+                                        });
+                                    }));
+                                }
+                            }
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                                // 예외 처리 필요. 
+                                // 팝업을 띄우던가
+                            }
+                        });
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        // 예외 처리 필요. 
+                        // 팝업을 띄우던가
+                    }
+                });
+            };
+
+
+            if (GameStorage.CardGachaTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+            {
+                apiAction();
+            }
+            else
+            {
+                TodayCheckPopup.Params popup = new TodayCheckPopup.Params();
+                popup.Code = (currencyItem == PaymentItem.FreeDiamond) ? 57 : 58;
+
+                var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+                popup.contextLocaleCode = data[0].DesLocale;
+                popup.contextArgs = new string[] { price.ConvertCommaString() };
+                popup.sideContextLocaleCode = data[1].DesLocale;
+                popup.noBtnLocaleCode = data[2].DesLocale;
+                popup.yesBtnLocaleCode = data[3].DesLocale;
+
+                Popup.Load("System/TodayCheckPopup", popup, (pop, result) =>
+                {
+                    TodayCheckPopup todayCheckPopup = (TodayCheckPopup)pop;
+
+                    if (result.isOnOk)
+                    {
+                        if (todayCheckPopup.Today.isOn)
+                        {
+                            GameStorage.CardGachaTodayDate = SBTime.Instance.ServerTime.ToString("yyyyMMdd");
+                        }
+
+                        apiAction();
+                    }
+                });
+            }
+
+        }
+
+
+
+        protected IEnumerator PrepareVideo(Action callback)
+        {
+            this.selectCardView.VideoPlayer.Prepare();
+
+            while (!this.selectCardView.VideoPlayer.isPrepared)
+            {
+                yield return null;
+            }
+
+            callback();
+        }
+
+        GachaPopup.Params GetGachaPopupParam()
+        {
+            GachaPopup.Params param = new GachaPopup.Params();
+            param.gachaParams = new List<GachaPopup.GachaParam>();
+
+            GachaPopup.GachaParam gachaParam = new GachaPopup.GachaParam();
+
+            var data = GameStorage.MyCardStorage.MyCardDictionary[gachaResult[0].cardCode];
+
+            gachaParam.artistPath = data.GetArtistPath(MyCardStorage.SizeType.Large);
+            gachaParam.grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
+            gachaParam.title = LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
+            gachaParam.isNew = gachaResult[0].isNew;
+            gachaParam.isMaxGrade = data.grade == GameStorage.MyCardStorage.HighestGrade;
+            gachaParam.isBonus = false;
+            gachaParam.maxCount = (data.grade == CardGradeType.None) ? SBDataSheet.Instance.CardGrade[(int)CardGradeType.Emerald].NeedExp : SBDataSheet.Instance.CardGrade[(int)data.grade].NeedExp;
+            gachaParam.firstCount = gachaResult[0].preExp;
+            gachaParam.getCount = gachaResult[0].currentExp - gachaResult[0].preExp;
+            gachaParam.finalCount = gachaResult[0].currentExp;
+
+            if (data.grade == GameStorage.MyCardStorage.HighestGrade)
+            {
+                gachaParam.isMileage = true;
+                gachaParam.mileageCount = gachaParam.getCount;
+            }
+            else
+            {
+
+                CardGradeType grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
+                int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - SBDataSheet.Instance.CardGrade[(int)grade].CumExp;
+
+                if (gachaParam.finalCount > max)
+                {
+                    gachaParam.isMileage = true;
+                    gachaParam.mileageCount = gachaParam.finalCount - max;
+                    gachaParam.finalCount = max;
+                }
+
+                if (gachaParam.firstCount < max)
+                {
+                    gachaParam.isMileageUp = true;
+                }
+            }
+
+            param.gachaParams.Add(gachaParam);
+
+            return param;
+        }
+
+
+        GachaPopup.Params GetGachaPopupParamTen()
+        {
+            GachaPopup.Params param = new GachaPopup.Params();
+            param.gachaParams = new List<GachaPopup.GachaParam>();
+
+            for (int i = 0; i < 11; i++)
+            {
+                GachaPopup.GachaParam gachaParam = new GachaPopup.GachaParam();
+
+                var data = GameStorage.MyCardStorage.MyCardDictionary[gachaResult[i].cardCode];
+
+                gachaParam.artistPath = data.GetArtistPath(MyCardStorage.SizeType.Large);
+                gachaParam.grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
+                gachaParam.title = LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
+                gachaParam.isNew = gachaResult[i].isNew;
+                gachaParam.isMaxGrade = data.grade == GameStorage.MyCardStorage.HighestGrade;
+                gachaParam.isBonus = (i == 10) ? true : false;
+                gachaParam.maxCount = (data.grade == CardGradeType.None) ? SBDataSheet.Instance.CardGrade[(int)CardGradeType.Emerald].NeedExp : SBDataSheet.Instance.CardGrade[(int)data.grade].NeedExp; //SBDataSheet.Instance.CardGrade[(int)data.grade].NeedExp;
+                gachaParam.firstCount = gachaResult[i].preExp;
+                gachaParam.getCount = gachaResult[i].currentExp - gachaResult[i].preExp;
+                gachaParam.finalCount = gachaResult[i].currentExp;
+
+                gachaParam.resultFirstCount = resultExp[gachaResult[i].cardCode].preExp;
+                gachaParam.resultFinalCount = resultExp[gachaResult[i].cardCode].reulstExp;
+
+                if (data.grade == GameStorage.MyCardStorage.HighestGrade)
+                {
+                    gachaParam.isMileage = true;
+                    gachaParam.mileageCount = gachaParam.getCount;
+                }
+                else
+                {
+                    CardGradeType grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
+
+                    int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - SBDataSheet.Instance.CardGrade[(int)grade].CumExp;
+                    if (gachaParam.finalCount > max)
+                    {
+                        gachaParam.isMileage = true;
+                        gachaParam.mileageCount = gachaParam.finalCount - max;
+                        gachaParam.resultFinalCount = gachaParam.finalCount = max;
+                    }
+
+                    if (gachaParam.firstCount < max)
+                    {
+                        gachaParam.isMileageUp = true;
+                    }
+                }
+
+                param.gachaParams.Add(gachaParam);
+            }
+
+            return param;
+        }
+
+        /*public void OnGachaPremium2(GameObject go)
+        {
+            Action action = () =>
+            {
+                GachaPopup.Params p = GetGachaPopupParamTen();
+                p.videoPlayer = this.selectCardView.VideoPlayer;
+                var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+
+                    }
+                });
+            };
+
+            string langHash = Guid.NewGuid().ToString();
+
+            int code = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Code;
+            int gachaCount = 11;
+
+            GachaCardBuyDto dto = new GachaCardBuyDto(code, gachaCount, (int)GameStorage.Instance.GetStorage<PlayerStorage>().CardGacha.total + 1, 2, (int)GameStorage.Instance.GetStorage<PlayerStorage>().Diamond);
+            RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, langHash, SBTime.Instance.ISOServerTime);
+            GameGacha.CardGacha(requestDto, response =>
+            {
+                Debug.Log("111111111");
+                if ((Snowballs.Network.Dto.ResponseCode)response.code == Snowballs.Network.Dto.ResponseCode.OK)
+                {
+                    string langHash = Guid.NewGuid().ToString();
+                    HistoryDto dto = new HistoryDto("CardGacha", (int)GameStorage.Instance.GetStorage<PlayerStorage>().CardGacha.total + 1);
+                    RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, langHash, SBTime.Instance.ISOServerTime);
+                    GameHistory.Ack(requestDto, response2 =>
+                    {
+                        Debug.Log("AAAAAAAAAAAAA");
+                        if ((Snowballs.Network.Dto.ResponseCode)response2.code == Snowballs.Network.Dto.ResponseCode.OK)
+                        {
+                            Debug.Log("BBBBBBBBBBBBBB");
+
+                            GameStorage.PlayerStorage.UpdateGachaCount();
+
+                            gachaResult = new List<GachaResultInfo>();
+
+
+                            Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+
+                            int cardCount = 0;
+                            for (int i = 0; i < response.data.acquiredItems.Length; i++)
+                            {
+                                Debug.Log(SBDataSheet.Instance.ItemProduction[response.data.acquiredItems[i].code].ItemType);
+                                if (SBDataSheet.Instance.ItemProduction[response.data.acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
+                                {
+                                    cardCount += 1;
+                                }
+                            }
+
+                            resultExp = new Dictionary<int, CardExP>();
+
+                            for (int i = 0; i < response.data.cards.Length; i++)
+                            {
+                                CardExP exp = new CardExP();
+                                exp.preExp = GameStorage.MyCardStorage.GetCardPreExp(response.data.cards[i].code);
+                                exp.reulstExp = response.data.cards[i].exp;
+                                resultExp.Add(response.data.cards[i].code, exp);
+                            }
+
+                            for (int i = 0; i < cardCount; i++)
+                            {
+                                GachaResultInfo info = new GachaResultInfo();
+
+                                info.cardCode = SBDataSheet.Instance.ItemProduction[response.data.acquiredItems[i].code].ConnectCode;
+
+                                if (chargeExp.ContainsKey(info.cardCode))
+                                {
+                                    info.preExp = chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                }
+                                else
+                                {
+                                    info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                }
+
+                                info.currentExp = info.preExp + (int)response.data.acquiredItems[i].count;
+
+                                gachaResult.Add(info);
+
+                                if (chargeExp.ContainsKey(info.cardCode))
+                                {
+                                    chargeExp[info.cardCode] += (int)response.data.acquiredItems[i].count;
+                                }
+                                else
+                                {
+                                    chargeExp.Add(info.cardCode, (int)response.data.acquiredItems[i].count);
+                                }
+                            }
+
+                            for (int i = 0; i < response.data.cards.Length; i++)
+                            {
+                                GameStorage.MyCardStorage.AddCard(response.data.cards[i]);
+                            }
+
+                            if (this.selectCardView.VideoPlayer.isPrepared)
+                            {
+                                this.selectCardView.VideoPlayer.time = 0;
+                                action();
+                            }
+                            else
+                            {
+                                LoadingIndicator.Show();
+                                StartCoroutine(PrepareVideo(() =>
+                                {
+                                    LoadingIndicator.Hide();
+                                    action();
+                                }));
+                            }
+                        }
+                        else
+                        {
+                            Debug.Log("CCCCCCCCCCCCC");
+                        }
+                    });
+                }
+                else
+                {
+                    Debug.Log("33333333333");
+                }
+            });
+        }*/
+
+        public void OnProbability(GameObject go)
+        {
+            ProbabilityPopup.Params param = new ProbabilityPopup.Params();
+
+            param.Code = (GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type == 1) ? 56 : 55;
+
+            var localeData = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+
+            if (GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type == 1)
+            {
+                param.countTitleText = LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale());
+                param.detailProbabilityText = LocaleController.GetSystemLocale(localeData[1].GetSystemLocaleByDesLocale());
+            }
+            else
+            {
+                param.countTitleText = LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale());
+                param.eventText = LocaleController.GetSystemLocale(localeData[1].GetSystemLocaleByDesLocale());
+                param.detailProbabilityText = LocaleController.GetSystemLocale(localeData[2].GetSystemLocaleByDesLocale());
+            }
+
+
+            param.isCloseBtnNeed = true;
+
+            List<ProbabilityPopup.GachaInfo> gachaInfo = new List<ProbabilityPopup.GachaInfo>();
+
+            var gachaInfoData = SBDataSheet.Instance.CardGachaInfo;
+            for (int i = 0; i < gachaInfoData.Values.Count; i++)
+            {
+                ProbabilityPopup.GachaInfo item = new ProbabilityPopup.GachaInfo();
+                item.count = string.Format("X {0}", gachaInfoData[i + 1].CardCount);
+                item.percentage = string.Format("{0}%", gachaInfoData[i + 1].Probability);
+
+                gachaInfo.Add(item);
+            }
+            param.gachaInfo = gachaInfo;
+
+
+
+            var gachaPackageData = SBDataSheet.Instance.CardGachaPackage;
+
+            List<ProbabilityPopup.EventCardInfo> gachaPackageInfo = new List<ProbabilityPopup.EventCardInfo>();
+
+            var cardList = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.GetPackageCode();
+
+            // 가챠 가중치 총합.
+            int allProbability = 0;
+
+            for (int i = 0; i < cardList.Count; i++)
+            {
+                allProbability += cardList[i].Probability;
+
+                if (cardList[i].EventBoolean)
+                {
+                    ProbabilityPopup.EventCardInfo item = new ProbabilityPopup.EventCardInfo();
+                    item.artist = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].GetArtistPath(MyCardStorage.SizeType.Small);
+                    item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].CardName;
+
+                    gachaPackageInfo.Add(item);
+                }
+            }
+            param.eventCardInfo = gachaPackageInfo;
+
+
+            List<ProbabilityPopup.ProbabilityInfo> probabilityInfo = new List<ProbabilityPopup.ProbabilityInfo>();
+            for (int i = 0; i < cardList.Count; i++)
+            {
+                ProbabilityPopup.ProbabilityInfo item = new ProbabilityPopup.ProbabilityInfo();
+
+                item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].CardName;
+
+                //  double percentage =  ((double)allProbability / (double)cardList[i].Probability)
+
+                item.probability = string.Format("{0:0.##}%", (100d / (double)allProbability) * (double)cardList[i].Probability);
+
+                probabilityInfo.Add(item);
+            }
+
+            param.probabilityInfo = probabilityInfo;
+
+
+            var popup = Popup.Load("ProbabilityPopup", param, (popup, result) =>
+        {
+            if (result.isOnOk)
+            {
+
+            }
+        });
+        }
+    }
+}

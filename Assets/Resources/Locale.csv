@@ -1,0 +1,16 @@
+﻿code,ko,en
+1,추가 리소스 다운로드 ,Additional resource download
+2,{0}[MB] 크기의 파일을\n다운로드를 진행하려고 합니다.\n진행하시겠습니까?,Additional resource download required.\n\nDownload Size : {0}[MB]\n\nAdditional resource download required.\nRecommended to download under a Wi-Fi connection.
+3,다운로드,Download
+4,로그인,Sign In
+5,© 2022 SNOWBALLS Inc. All Rights Reserved.,© 2022 SNOWBALLS Inc. All Rights Reserved.
+6,알림,INFO
+7,확인,OK
+8,취소,Cancel
+9,재시도,Retry
+10,최신버전 앱으로 업데이트를 위해\n스토어로 이동합니다.,Being redirected to the store\nfor an update to the latest version.
+11,서버 점검 중입니다. ,The server is under maintenance.
+12,네트워크 연결이 끊어졌습니다.\n디바이스의 인터넷 연결 상태를 확인해주세요.,Network connection lost.\nPlease check your internet connection status.
+13,서버와의 연결이 원활하지 않습니다.\n게임을 재시작합니다.,The connection to the server is unstable.\nGame is being restarted.
+14,보안 정책 위반이 탐지되어 게임을 종료합니다. ,The game is being aborted due to a security breach detected.
+15,새로운 버전이 업데이트 되었습니다.\n {0}[MB] 크기의 파일을 다운로드를 진행하려고 합니다.\n진행하시겠습니까?,새로운 버전이 업데이트 되었습니다.\n {0}[MB] 크기의 파일을 다운로드를 진행하려고 합니다.\n진행하시겠습니까?

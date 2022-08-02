@@ -1,0 +1,275 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+using System.IO;
+using UnityEditor.Callbacks;
+#if UNITY_IPHONE || UNITY_IOS
+using UnityEditor.iOS.Xcode;
+#endif
+public static class PostBuildTrigger
+{
+    [PostProcessBuild(100)]
+    public static void OnPostProcessBuild(BuildTarget target, string path)
+    {
+#if UNITY_IPHONE || UNITY_IOS
+        string projPath = PBXProject.GetPBXProjectPath(path);
+        PBXProject proj = new PBXProject();
+        proj.ReadFromString(File.ReadAllText(projPath));
+
+        //https://forum.unity.com/threads/2019-3-validation-on-upload-to-store-gives-unityframework-framework-contains-disallowed-file.751112/ 참고
+        string unityFrameworkTarget = proj.GetUnityFrameworkTargetGuid();
+        proj.SetBuildProperty(unityFrameworkTarget, "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES", "NO");
+
+        string projectTarget = proj.GetUnityMainTargetGuid();
+
+        proj.AddFrameworkToProject(projectTarget, "Security.framework", false);
+        proj.AddFrameworkToProject(projectTarget, "UserNotifications.framework", false);
+#if APP_GUARD
+        proj.AddBuildProperty(projectTarget, "OTHER_LDFLAGS", "-lstdc++");
+        proj.AddBuildProperty(projectTarget, "OTHER_LDFLAGS", "-lz");
+#endif
+        proj.AddCapability(projectTarget, PBXCapabilityType.PushNotifications);
+
+        File.WriteAllText(projPath, proj.WriteToString());
+
+
+        string plistPath = path + "/Info.plist";
+        PlistDocument plist = new PlistDocument();
+        plist.ReadFromString(File.ReadAllText(plistPath));
+
+        var appTransportSecurity = plist.root.CreateDict("NSAppTransportSecurity");
+        if (appTransportSecurity != null)
+        { 
+            appTransportSecurity.SetBoolean("NSAllowsArbitraryLoads", true);   
+        }
+
+        plist.root.CreateArray("UIBackgroundModes").AddString("remote-notification");
+
+        plist.root.SetString("NSUserTrackingUsageDescription", "사용자 또는 장치를 추적하기 위해, 앱 관련 데이터에 액세스하기 위해 사용자 권한을 요청합니다.");
+
+        plist.WriteToFile(plistPath);
+
+
+#if APP_GUARD
+        PostBuildTrigger.AddAppGuardFile(target, path);
+#endif
+#endif
+    }
+
+    public static void AddAppGuardFile(BuildTarget target, string path)
+    {
+#if UNITY_IPHONE || UNITY_IOS
+        if (target == BuildTarget.iOS)
+        {
+           string projPath = PBXProject.GetPBXProjectPath(path);
+
+            PBXProject proj = new PBXProject();
+
+			proj.ReadFromString (File.ReadAllText (projPath));
+
+            string targetProject = proj.GetUnityMainTargetGuid ();
+
+			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard106000" , path + "/" + "appguard106000");
+			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard106000", "appguard106000", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
+
+            
+			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard" , path + "/" + "appguard");
+			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard", "appguard", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
+
+            
+			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard.crt" , path + "/" + "appguard.crt");
+			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard.crt", "appguard.crt", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
+
+            
+			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard.mf" , path + "/" + "appguard.mf");
+			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard.mf", "appguard.mf", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
+
+			File.WriteAllText (projPath, proj.WriteToString ());
+        }
+#endif
+    }
+
+
+
+    enum Position { Begin, End, Pause, Return };
+    static string rn = "\n";
+
+    private static void InsertIntoControllerClass(string projectPath)
+    {
+        string filepath = projectPath + "/Classes/UnityAppController.mm";
+
+        string[] import = { "#import <AppGuardCore/AppGuard.h>" + rn + "#import <AppGuardCore/AppGuardDefine.h>" };
+        var methodSignatures = new string[]
+        {
+            "- (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:(NSDictionary*)launchOptions",
+        };
+        var valuesToAppend = new string[]
+        {
+            rn + "     APPGUARD_INIT(APPGUARDAPPCALLBACK);" + rn
+        };
+        var positionsInMethod = new Position[]
+        {
+            Position.Begin,
+        };
+
+        PostBuildTrigger.InsertCodeIntoClass(filepath, import, methodSignatures, valuesToAppend, positionsInMethod);
+    }
+
+    private static void InsertIntoControllerClass2(string projectPath)
+    {
+        string filepath = projectPath + "/Classes/UnityAppController.mm";
+
+        string[] import = { };
+        var methodSignatures = new string[]
+        {
+            "- (void)applicationDidEnterBackground:(UIApplication*)application",
+        };
+        var valuesToAppend = new string[]
+        {
+            rn + "     APPGUARD_DIDENTERBACKGROUND;" + rn
+        };
+        var positionsInMethod = new Position[]
+        {
+            Position.Begin,
+        };
+
+        PostBuildTrigger.InsertCodeIntoClass(filepath, import, methodSignatures, valuesToAppend, positionsInMethod);
+    }
+
+
+    private static void UserAddmethods(string projectPath)
+    {
+        string filepath = projectPath + "/Classes/UnityAppController.mm";
+
+        var beforeCode = new string[]
+        {
+            "- (void)applicationDidEnterBackground:(UIApplication*)application",
+        };
+        var afterCode = new string[]
+        {
+            "static void APPGUARDAPPCALLBACK(int type,  int code,  const char *desc) {" + rn + "if (type == APPGUARD_TYPE_KILL) {" + rn + "}" + rn +
+            "}" + rn +rn +
+
+             "- (void) applicationDidEnterBackground:(UIApplication*) application"
+         };
+
+        PostBuildTrigger.ReplaceCode(filepath, beforeCode, afterCode);
+    }
+
+
+    private static void InsertCodeIntoClass(string filePath, string[] imports, string[] methodSignatures, string[] valuesToAppend, Position[] positionsInMethod)
+    {
+        if (!File.Exists(filePath))
+            return;
+
+        string fileContent = File.ReadAllText(filePath);
+        List<int> ignoredIndices = new List<int>();
+
+        for (int n = 0; n < valuesToAppend.Length; ++n)
+        {
+            string val = valuesToAppend[n];
+
+            if (fileContent.Contains(val))
+                ignoredIndices.Add(n);
+        }
+
+        string[] fileLines = File.ReadAllLines(filePath);
+        List<string> newContents = new List<string>();
+        bool found = false;
+        int foundIndex = -1;
+        int braceCount = 0;
+
+        if (imports != null)
+        {
+            for (int i = 0; i < imports.Length; i++)
+                newContents.Add(imports[i]);
+        }
+
+        foreach (string line in fileLines)
+        {
+            if (imports != null)
+            {
+                string targetSTR = line.Trim();
+                bool isContinue = false;
+                for (int i = 0; i < imports.Length; i++)
+                {
+                    if (targetSTR.Contains(imports[i].Trim()))
+                    {
+                        isContinue = true;
+                        break;
+                    }
+                }
+
+                if (isContinue)
+                    continue;
+            }
+
+            newContents.Add(line + rn);
+            for (int n = 0; n < methodSignatures.Length; ++n)
+            {
+                if ((line.Trim().Equals(methodSignatures[n])) && !ignoredIndices.Contains(n))
+                {
+                    foundIndex = n;
+                    found = true;
+                    braceCount = 0;
+                }
+            }
+
+            if (found)
+            {
+                if (line.Trim().Equals("{"))
+                    braceCount += 1;
+
+                if ((positionsInMethod[foundIndex] == Position.Begin) && line.Trim().Equals("{"))
+                {
+                    newContents.Add(valuesToAppend[foundIndex] + rn);
+                    found = false;
+                }
+                else if ((positionsInMethod[foundIndex] == Position.End) && line.Trim().Equals("}"))
+                {
+                    if (1 < braceCount)
+                    {
+                        braceCount -= 1;
+                    }
+                    else
+                    {
+                        newContents = newContents.GetRange(0, newContents.Count - 1);
+                        newContents.Add(valuesToAppend[foundIndex] + rn + "}" + rn);
+                        found = false;
+                    }
+                }
+                else if ((positionsInMethod[foundIndex] == Position.Pause) && line.Trim().Equals("UnitySetPlayerFocus(1);"))
+                {
+                    newContents.Add(valuesToAppend[foundIndex] + rn);
+                    found = false;
+                }
+                else if ((positionsInMethod[foundIndex] == Position.Return) && (line.Trim().Equals("return;") || line.Trim().Equals("return YES;") || line.Trim().Equals("return NO;")))
+                {
+                    newContents = newContents.GetRange(0, newContents.Count - 1);
+                    newContents.Add(valuesToAppend[foundIndex] + rn + line + rn);
+                    found = false;
+                }
+            }
+        }
+
+        string output = string.Join("", newContents.ToArray());
+        File.WriteAllText(filePath, output);
+    }
+
+
+    private static void ReplaceCode(string filePath, string[] beforeString, string[] afterString)
+    {
+        if (!File.Exists(filePath))
+            return;
+
+        string fileContent = File.ReadAllText(filePath);
+
+        for (int i = 0; i < beforeString.Length; i++)
+        {
+            fileContent = fileContent.Replace(beforeString[i], afterString[i]);
+        }
+
+        File.WriteAllText(filePath, fileContent);
+    }
+}

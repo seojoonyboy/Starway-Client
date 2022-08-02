@@ -1,0 +1,130 @@
+{
+  "header": {
+    "name": "default",
+    "description": "21",
+    "collectionNo": 0,
+    "stageNo": 0,
+    "rowCount": 9,
+    "colCount": 9,
+    "totalTurn": "25",
+    "skillFeverMax": 400,
+    "isAutoOneZone": true,
+    "version": "1.0.22",
+    "createdAt": "2022-07-13T13:40:38.545Z"
+  },
+  "clears": [
+    {"type":205,"total":50},
+    {"type":0,"total":0},
+    {"type":0,"total":0}
+  ],
+  "components": {
+    "ALL": [{"type":101},{"type":102},{"type":103},{"type":105},{"type":104,"normalPoint":1}]
+  },
+  "genesises": [
+    {"row":0,"col":0,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":1,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":2,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":3,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":4,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":5,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":6,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":7,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]},
+    {"row":0,"col":8,"type":1,"blocks":[{"type":902,"componentName":"ALL"}]}
+  ],
+  "zones": [
+    {"left":0,"top":0,"right":8,"bottom":8}
+  ],
+  "cells": [
+    [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"bottomBlock":{"type":711,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":103,"normalPoint":1}},
+      {"block":{"type":101,"normalPoint":1}},
+      {"block":{"type":103,"normalPoint":1}},
+      {"block":{"type":102,"normalPoint":1}},
+      {"block":{"type":105,"normalPoint":1}},
+      {"block":{"type":102,"normalPoint":1}},
+      {"block":{"type":102,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":103,"normalPoint":1}},
+      {"block":{"type":105,"normalPoint":1}},
+      {"block":{"type":104,"normalPoint":1}},
+      {"block":{"type":104,"normalPoint":1}},
+      {"block":{"type":103,"normalPoint":1}},
+      {"block":{"type":105,"normalPoint":1}},
+      {"block":{"type":101,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":104,"normalPoint":1}},
+      {"block":{"type":101,"normalPoint":1}},
+      {"block":{"type":103,"normalPoint":1}},
+      {"block":{"type":102,"normalPoint":1}},
+      {"block":{"type":105,"normalPoint":1}},
+      {"block":{"type":102,"normalPoint":1}},
+      {"block":{"type":104,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":105,"normalPoint":1}},
+      {"block":{"type":102,"normalPoint":1}},
+      {"block":{"type":105,"normalPoint":1}},
+      {"block":{"type":101,"normalPoint":1}},
+      {"block":{"type":101,"normalPoint":1}},
+      {"block":{"type":103,"normalPoint":1}},
+      {"block":{"type":105,"normalPoint":1}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ], [
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}},
+      {"block":{"type":705,"normalSidePoint":9999,"attr":2}}
+    ]
+  ]
+}

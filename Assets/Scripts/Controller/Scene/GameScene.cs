@@ -1,0 +1,782 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.type;
+using Snowballs.Network;
+using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using Snowballs.Util;
+using UnityEngine.UI;
+using UnityEngine.Video;
+using Random = UnityEngine.Random;
+using com.snowballs.SWHJ.Foundation;
+using Unity.VisualScripting;
+
+namespace com.snowballs.SWHJ.presenter
+{
+    public partial class GameScene : Scene
+    {
+        [SerializeField] private NetworkManager networkManager;
+        
+        [SerializeField] private GameSceneResolutionController resolutionController;
+        [SerializeField] private PopupRootResolutionController popupResolutionController;
+        [SerializeField] private TweenEffectController effectController;
+        [SerializeField] private MaskController maskController;
+        [SerializeField] private FirebaseManager firebaseManager;
+        [SerializeField] private TutorialManager _tutorialManager;
+        public TutorialManager TutorialManager => this._tutorialManager;
+        
+        [SerializeField] private VideoPlayer _videoPlayer;
+        public VideoPlayer VideoPlayer => this._videoPlayer;
+
+        [SerializeField] private IconResource _iconResource;
+        public IconResource IconResource => this._iconResource;
+        
+        public TweenEffectController TweenEffectController => this.effectController;
+        public NetworkManager NetworkManager => this.networkManager;
+        public MaskController MaskController => this.maskController;
+        public GoodsView GoodsView => this.goodsView;
+        
+        public static GameScene Instance = null;
+        
+        [SerializeField] private GameObject bgCanvasObj;
+
+        [SerializeField] private GoodsView goodsView;
+        [SerializeField] private MenuView menuView;
+
+        [SerializeField] private AudioController audioController;
+
+        [SerializeField] private HeartAutoCharger _heartAutoCharger;
+        public HeartAutoCharger HeartAutoCharger => this._heartAutoCharger;
+        
+        public GameSceneResolutionController ResolutionController => this.resolutionController;
+        public Camera sceneCam;
+
+        [Header("재화 아이콘 이미지")]
+        [SerializeField] private Sprite goldIcon;
+        [SerializeField] private Sprite heartIcon;
+        [SerializeField] private Sprite diamondIcon;
+
+        [SerializeField] private GameObject black;
+
+        [SerializeField] private SystemController systemController;
+
+        // 로비에 사용할 배경 텍스쳐.
+        private Texture lobbyTexture;
+        public Texture LobbyTexture
+        {
+            get
+            {
+                return this.lobbyTexture;
+            }
+        }
+        //=> this.lobbyTexture;
+
+
+        [SerializeField] private GameObject webViewTop;
+        
+        public GameObject WebViewTop
+        {
+            get { return this.webViewTop; }
+        }
+
+        void Start()
+        {
+            Instance = this;
+            DontDestroyOnLoad(this);
+
+            this.menuView.BindEvent(MenuView.EVENT.ArtBook, this.OnArtBookBtnClicked);
+            this.menuView.BindEvent(MenuView.EVENT.MyCard, this.OnMyCardBtnClicked);
+            this.menuView.BindEvent(MenuView.EVENT.Lobby, this.OnLobbyBtnClicked);
+            this.menuView.BindEvent(MenuView.EVENT.SelectCard, this.OnSelectCardBtnClicked);
+            this.menuView.BindEvent(MenuView.EVENT.Shop, this.OnShopBtnClicked);
+
+            this.goodsView.BindEvent(GoodsView.EVENT.Heart, this.OnHeartBtnClicked);
+            this.goodsView.BindEvent(GoodsView.EVENT.Gold, this.OnGoldBtnClicked);
+            this.goodsView.BindEvent(GoodsView.EVENT.Diamond, this.OnDiamondBtnClicked);
+
+            this.goodsView.gameObject.SetActive(false);
+            this.menuView.gameObject.SetActive(false);
+            
+            resolutionController.Open(() => { });
+            
+            popupResolutionController.Open((success) => { });
+
+            BroadcastTunnel<string, int>.Add(
+                "com.snowballs.SWHJ.SelectCard.pageChanged",
+                this.OnSelectCardPageChanged);
+
+            BroadcastTunnel<string, int>.Add(
+                "com.snowballs.SWHJ.ConsumeItem", 
+                this.RefreshGoodsView);
+
+            this.firebaseManager.Open();
+            
+#if UNITY_EDITOR
+            this.systemController.OnOpenDebugErrorPopup();
+#else
+            if (Debug.isDebugBuild)
+            {
+                this.systemController.OnOpenDebugErrorPopup();
+            }
+#endif
+        }
+
+        private bool isLockBackButton = false;
+
+        public void LockBackButton()
+        {
+            isLockBackButton = true;
+        }
+
+        public void UnLockBackButton()
+        {
+            isLockBackButton = false;
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.F1))
+            {
+                Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
+            }
+
+            if (Input.GetKeyDown(KeyCode.F12))
+            {
+                this.OnRestart();
+            }
+
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                if (isWebViewOpen)
+                    return;
+
+                if (isLockBackButton)
+                    return;
+
+                if (PopupRoot.Instance != null)
+                {
+                    if (PopupRoot.Instance.IsPopupExist())
+                    {
+                        PopupRoot.Instance.LastPopup.OnBack();
+                    }
+                    else
+                    {
+                        if (SceneController.SceneInstance != null)
+                        {
+                            SceneController.SceneInstance.Back();
+                        }
+                    }
+                }
+            }
+        }
+
+        private List<WWWFile.DownloadPath> backgroundPaths;
+        public IEnumerator DownloadTitleImage()
+        {
+            List<WWWFile.DownloadPath> needToDownloadList = new List<WWWFile.DownloadPath>();
+            this.backgroundPaths = new List<WWWFile.DownloadPath>();
+            
+            foreach (string imageUrl in SBConfigs.Instance.BgImages)
+            {
+                string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(imageUrl);
+                WWWFile.DownloadPath path = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, 
+                    imageUrl, 
+                    filePath
+                );
+                
+                if (!File.Exists(filePath)) needToDownloadList.Add(path);
+                this.backgroundPaths.Add(path);
+            }
+            
+            foreach (string videoUrl in SBConfigs.Instance.BgVideos)
+            {
+                string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(videoUrl);
+                WWWFile.DownloadPath path = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, 
+                    videoUrl, 
+                    filePath
+                );
+                
+                if (!File.Exists(filePath)) needToDownloadList.Add(path);
+                this.backgroundPaths.Add(path);
+            }
+            
+            CancellableSignal signal = new CancellableSignal();
+            yield return AssetController.OnDownloadFiles(
+                signal,
+                backgroundPaths,
+                null
+            );
+            
+            this.UpdateBg();
+            yield return null;
+        }
+
+
+        public void SetVoiceAudio()
+        {
+            this.audioController.SetVoiceAudio();
+        }
+
+        public Sprite GoldIcon()
+        {
+            return this.goldIcon;
+        }
+
+        public Sprite DiaIcon()
+        {
+            return this.diamondIcon;
+        }
+
+        public Sprite HeartIcon()
+        {
+            return this.heartIcon;
+        }
+
+        public void UpdateBg()
+        {
+            if (this.backgroundPaths.Count > 0)
+            {
+                int rndIndex = Random.Range(0, this.backgroundPaths.Count - 1);
+                var selectPath = backgroundPaths[rndIndex];
+                
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, String.Empty, selectPath.GetFilePath());
+                TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                {
+                    resolutionController.SetBackground(texture);
+                });
+            }
+        }
+
+        public void LoadLobbyBackground(Action callback = null)
+        {
+            int picture = GameStorage.PlayerStorage.GetDelegatePicture;         
+
+            if (GameStorage.PlayerStorage.GetDelegatePicture != 0)
+            {
+                WWWFile.DownloadPath path = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.StageMagazinePicture[picture].GetMagazineResourceByLargeImage().KoKRAddress);
+
+                TextureController.GetTexture(path, false, (isSuccess, texture) =>
+                {
+                    this.lobbyTexture = (Texture)texture;
+                    if(callback != null)
+                        callback();
+                });
+            }
+            else
+            {
+                this.lobbyTexture = Resources.Load<Texture2D>("Wallpaper/Lobby");
+                if (callback != null)
+                    callback();
+            }
+        }
+
+        protected override void OnClose()
+        {
+            this.RemoveMainViewEvents();
+            
+            BroadcastTunnel<string, int>.Remove(
+                "com.snowballs.SWHJ.SelectCard.pageChanged", 
+                this.OnSelectCardPageChanged
+            );
+
+            BroadcastTunnel<string, int>.Remove(
+                "com.snowballs.SWHJ.ConsumeItem", 
+                this.RefreshGoodsView
+            );
+        }
+
+        public void OnRestart()
+        {
+            Debug.Log("<color=#00FF22>========= R E S T A R T =========</color>");
+
+            StartCoroutine(OnReStart());
+        }
+
+        IEnumerator OnReStart()
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            PopupRoot.Instance.CloseForcedAllPopup();
+            this.OnClose();
+
+            PurchaseController.Close();
+
+            SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
+            {
+                 Destroy(this.gameObject);
+            });
+        }
+
+        public void SetMenuViewText()
+        {
+            this.menuView.SetText();
+        }
+
+        private void RemoveMainViewEvents()
+        {
+            this.menuView.RemoveEvent(MenuView.EVENT.ArtBook);
+            this.menuView.RemoveEvent(MenuView.EVENT.MyCard);
+            this.menuView.RemoveEvent(MenuView.EVENT.Lobby);
+            this.menuView.RemoveEvent(MenuView.EVENT.SelectCard);
+            this.menuView.RemoveEvent(MenuView.EVENT.Shop);
+        }
+
+        public void RefreshMenuUI(bool isActive)
+        {
+            if (this.menuView.gameObject.activeSelf != isActive)
+            {
+                this.menuView.gameObject.SetActive(isActive);
+            }
+        }
+
+        public void OnArtBookBtnClicked(int evt, object go)
+        {
+            LoadingIndicator.Show();
+
+            TextureController.ClearTextures();
+
+            SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+
+        public void OnMyCardBtnClicked(int evt, object go)
+        {
+            LoadingIndicator.Show();
+
+            TextureController.ClearTextures();
+
+            SceneController.OpenScene(SceneController.Scene.MyCard, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+        public void OnLobbyBtnClicked(int evt, object go)
+        {
+            LoadingIndicator.Show();
+
+            TextureController.ClearTextures();
+
+            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+        }
+
+        public void OnSelectCardBtnClicked(int evt, object go)
+        {
+            LoadingIndicator.Show();
+
+            TextureController.ClearTextures();
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+            pathList.Add(GameStorage.StoreStorage.CardGachaDisplayList[0].ProductImagePath);
+            TextureController.PreloadTexture(pathList, (result) =>
+            {
+                SceneController.OpenScene(SceneController.Scene.SelectCard, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
+            });
+
+         
+        }
+
+        public void OnShopBtnClicked(int evt, object go)
+        {
+            LoadingIndicator.Show();
+
+            TextureController.ClearTextures();
+
+            SceneController.OpenScene(SceneController.Scene.Shop, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+
+        public void OnHeartBtnClicked(int evt, object go)
+        {
+            if(GameStorage.PlayerStorage.Heart >= ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
+            {
+                Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[18].MsgLocale), 0.8f);
+                return;
+            }
+
+            ViewController.OpenBuyHeartPopup(() =>
+            {
+
+            });
+         }
+
+        public void OnGoldBtnClicked(int evt, object go)
+        {
+            if (SceneController.currentSceneSceneId == SceneController.Scene.Shop)
+            {
+                return;
+            }
+
+            LoadingIndicator.Show();
+            GameStorage.ShopPageType = ShopPageType.Resource;
+            SceneController.OpenScene(SceneController.Scene.Shop, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+
+        public void OnDiamondBtnClicked(int evt, object go)
+        {
+            if(SceneController.currentSceneSceneId == SceneController.Scene.Shop)
+            {
+                return;
+            }
+
+            LoadingIndicator.Show();
+            GameStorage.ShopPageType = ShopPageType.Resource;
+            SceneController.OpenScene(SceneController.Scene.Shop, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+
+
+        private void OnSelectCardPageChanged(int pageIndex)
+        {
+            this.goodsView.OnDiaTicketMileageMode(pageIndex);
+        }
+    }
+    
+#if UNITY_EDITOR
+    [UnityEditor.CustomEditor(typeof(GameScene))]
+    public class GameSceneExtend : UnityEditor.Editor
+    {
+        public override void OnInspectorGUI()
+        {
+            base.OnInspectorGUI();
+            this.DeleteAllPlayerPrefsBtn();
+        }
+        
+        private void DeleteAllPlayerPrefsBtn()
+        {
+            GUILayout.BeginHorizontal();
+            //NOTE : 계정정보 삭제
+            GUILayout.Label("Delete All Player Prefs");
+            using (new BackGroundColorScope(Color.green))
+            {
+                if (GUILayout.Button("Delete", GUILayout.Width(100)))
+                {
+                    PlayerPrefs.DeleteAll();
+                    Directory.Delete(AssetPathController.PATH_FOLDER_DOCUMENT.ToString(), true);
+                    UnityEditor.EditorUtility.DisplayDialog("Succeed", "Delete all Player Information succeed.", "OK");
+                }
+            }
+            GUILayout.EndHorizontal();
+        }
+    }
+    
+    public class BackGroundColorScope : GUI.Scope
+    {
+        private Color color;
+        public BackGroundColorScope(Color color)
+        {
+            this.color = GUI.backgroundColor;
+            GUI.backgroundColor = color;
+        }
+
+        protected override void CloseScope()
+        {
+            GUI.backgroundColor = color;
+        }
+    }
+#endif
+
+    /// <summary>
+    /// 재화 관련 제어
+    /// </summary>
+    public partial class GameScene : Scene
+    {
+        private Coroutine goldAutoCharge;
+        
+        public int? GoldMaxValue
+        {
+            get
+            {
+                try
+                {
+                    int usableItemInfoCode = (int)PaymentItem.Gold;
+                    return SBDataSheet.Instance.UsableItemInfo[usableItemInfoCode].MaxValue;
+                }
+                catch (Exception ex)
+                {
+                    return null;
+                }
+            }
+        }
+        
+        public int? FreeDiaMaxValue
+        {
+            get
+            {
+                try
+                {
+                    int usableItemInfoCode = (int)PaymentItem.FreeDiamond;
+                    return SBDataSheet.Instance.UsableItemInfo[usableItemInfoCode].MaxValue;
+                }
+                catch (Exception ex)
+                {
+                    return null;
+                }
+            }
+        }
+        
+        public int? MileageMaxValue
+        {
+            get
+            {
+                try
+                {
+                    int usableItemInfoCode = (int)PaymentItem.Mileage;
+                    return SBDataSheet.Instance.UsableItemInfo[usableItemInfoCode].MaxValue;
+                }
+                catch (Exception ex)
+                {
+                    return null;
+                }
+            }
+        }
+        
+        public int? NormalTicketMaxValue
+        {
+            get
+            {
+                try
+                {
+                    int usableItemInfoCode = (int)PaymentItem.NormalTicket;
+                    return SBDataSheet.Instance.UsableItemInfo[usableItemInfoCode].MaxValue;
+                }
+                catch (Exception ex)
+                {
+                    return null;
+                }
+            }
+        }
+        
+        public int? EventTicketMaxValue
+        {
+            get
+            {
+                try
+                {
+                    int usableItemInfoCode = (int)PaymentItem.EventTicket;
+                    return SBDataSheet.Instance.UsableItemInfo[usableItemInfoCode].MaxValue;
+                }
+                catch (Exception ex)
+                {
+                    return null;
+                }
+            }
+        }
+        
+        public int? DecoTicketMaxValue
+        {
+            get
+            {
+                try
+                {
+                    int usableItemInfoCode = (int)PaymentItem.DecoTicket;
+                    return SBDataSheet.Instance.UsableItemInfo[usableItemInfoCode].MaxValue;
+                }
+                catch (Exception ex)
+                {
+                    return null;
+                }
+            }
+        }
+
+        private TimeChargeItemInfo timeChargeItemInfo;
+
+        public void RefreshGoodsView()
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var playerGold = (int)playerStorage.Gold;
+            var playerDia = (int)playerStorage.Diamond;
+            var playerHeart = (int)playerStorage.Heart;
+            var playerMileage = (int)playerStorage.Mileage;
+            var playerNormalTicket = (int)playerStorage.NormalTicket;
+            var playerEventTicket = (int)playerStorage.EventTicket;
+            var playerDecoTicket = (int)playerStorage.DecoTicket;
+            Debug.Log(string.Format(
+                "<color=green>Gold : {0}, Dia : {1}, Heart : {2}</color>", playerGold, playerDia, playerHeart)
+            );
+            
+            this.goodsView.RefreshDiamondCount(playerDia, this.FreeDiaMaxValue);
+            this.goodsView.RefreshGoldCount(playerGold, this.GoldMaxValue);
+
+            this.goodsView.RefreshMileageCount(playerMileage, this.MileageMaxValue);
+            this.goodsView.RefreshNormalTicketCount(playerNormalTicket, this.NormalTicketMaxValue);
+            this.goodsView.RefreshEventTicketCount(playerEventTicket, this.EventTicketMaxValue);
+            this.goodsView.RefreshDecoTicketCount(playerDecoTicket, this.DecoTicketMaxValue);
+        }
+
+        public void RefreshGoodsView(int itemType)
+        {
+            this.RefreshGoodsView();
+        }
+
+        public void InActiveGoodsView()
+        {
+            this.goodsView.gameObject.SetActive(false);
+        }
+
+        public void RefreshGameUI(SceneController.Scene scene)
+        {
+            this.goodsView.SceneChangeRefresh(scene);
+            this.menuView.SceneChangeRefresh(scene);
+        }
+
+        public void RefreshAudio(SceneController.Scene scene)
+        {
+            this.audioController.SceneChangePlay(scene);
+        }
+
+        public void StopBGM()
+        {
+            this.audioController.StopBGM();
+        }
+
+        public void PlayBGM()
+        {
+            this.audioController.PlayBGM();
+        }
+        public void StopSoundEffect()
+        {
+            this.audioController.StopSoundEffect();
+        }
+
+        public void OnSoundEffect()
+        {
+            this.audioController.OnSoundEffect();
+        }
+
+        public void PlaySoundEffect(AudioController.SoundEffect se)
+        {
+            this.audioController.PlaySoundEffect(se);
+        }
+
+
+        public void PlayVoice(AudioController.VoiceBundle voice)
+        {
+            this.audioController.PlayVoice(voice);
+        }
+
+        public void AllStopCourutine()
+        {
+            this.audioController.AllStopCourutine();
+        }
+
+        public void SetBGMVolume(float value)
+        {
+            this.audioController.SetBGMVolume(value);
+        }
+
+
+        public void ShowBlack()
+        {
+            this.black.SetActive(true);
+        }
+
+        public void HideBlack()
+        {
+            this.black.SetActive(false);
+        }
+
+
+        //    UniWebView webView;
+
+        bool isWebViewOpen = false;
+        public void OpenWebView(string url, Action closeCallback = null)
+        {
+#if UNITY_EDITOR
+            Application.OpenURL(url);
+            return;
+#endif
+
+            var webViewGameObject = new GameObject("UniWebView");
+#if UNITY_ANDROID
+            //UniWebView.SetWebContentsDebuggingEnabled(true);
+#endif
+            UniWebView webView = webViewGameObject.AddComponent<UniWebView>();
+#if UNITY_IOS
+			var userAgent = System.Text.RegularExpressions.Regex.Replace(webView.GetUserAgent(), "(Mobile\\/[A-Za-z0-9]+)$", "Version/14.1.2 $1 Safari/604.1");
+			webView.SetUserAgent(userAgent);
+#endif
+            webView.SetShowToolbar(true, false, true, true);
+            webView.SetShowToolbarNavigationButtons(true);
+
+            webView.Load(url);
+#if UNITY_ANDROID
+            webView.Frame = new Rect(0, 120, Screen.width, Screen.height - 120f);
+#elif UNITY_IOS
+            webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
+#endif
+
+            LoadingIndicator.Show();
+            isWebViewOpen = true;
+            webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f, () =>
+            {
+#if UNITY_ANDROID
+                WebViewTop.gameObject.SetActive(true);
+#endif
+                isWebViewOpen = false;
+                LoadingIndicator.Hide();
+            });
+
+            webView.OnMessageReceived += (view, message) =>
+            {
+
+            };
+
+            action = () =>
+            {
+                if (webView != null)
+                {
+#if UNITY_ANDROID
+                    WebViewTop.gameObject.SetActive(false);
+#endif
+                    if (closeCallback != null)
+                        closeCallback();
+
+                    Destroy(webView);
+                    webView = null;
+                }
+            };
+
+            webView.OnShouldClose += (view) =>
+            {
+                action();
+                action = null;
+                return true;
+            };
+        }
+
+        Action action;
+
+        public void OnClickWebViewClose()
+        {
+            action();
+            action = null;
+        }
+
+    }
+
+}

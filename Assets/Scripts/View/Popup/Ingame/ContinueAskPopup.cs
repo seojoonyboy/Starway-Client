@@ -1,0 +1,393 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+using UnityEngine;
+using UnityEngine.UI;
+
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using Snowballs.Util;
+
+using TMPro;
+using Random = UnityEngine.Random;
+using com.snowballs.SWHJ.client.view;
+using Snowballs.Network.Dto;
+using com.snowballs.SWHJ.type;
+
+public class ContinueAskPopup : Popup
+{
+    [SerializeField] private TextMeshProUGUI resumeButtonHeaderText;
+    [SerializeField] private TextMeshProUGUI resumeButtonPriceText;     //이어하기 버튼 가격 텍스트
+
+    [SerializeField] private TextMeshProUGUI remainTimeText;
+    [SerializeField] private TextMeshProUGUI goodsPriceText;
+
+    [SerializeField] private RawImage mainImage;
+    [SerializeField] private RawImage packageBanner;
+    [SerializeField] private Sprite[] mainDescImagePools;
+
+    [SerializeField] private PackageItemView packageItem;
+
+    [SerializeField] private TMP_Text revokeText;
+
+    [SerializeField] private GameObject blockPanel;
+    public new class Params : Popup.Params
+    {
+        public StoreStorage.RecommendStoreData recommendStoreData;
+        public PackageItemView.Params packageParam;
+
+        public Int32? buttonLocaleCode;
+        public int currentRetryCount = 0;
+
+        public WWWFile.DownloadPath imagePath;
+
+        public Texture2D[] missionIcons;
+
+        public string revokeText;
+    }
+
+    public override void OnOpen()
+    {
+        base.OnOpen();
+
+        GameScene.Instance.GoodsView.gameObject.SetActive(true);
+
+        Params pB = (Params)this.paramBuffer;
+
+
+        this.revokeText.text = pB.revokeText;
+
+        this.mainImage.SetTexture(pB.imagePath);
+
+        if (pB.currentRetryCount == 0)
+        {
+            this.resumeButtonPriceText.text = SBDataSheet.Instance
+                .StagePurchaseInfo[1]
+                .PriceValue.ToString();
+            //    this.LoadStoreData(27, pB.currentRetryCount);
+        }
+        else if (pB.currentRetryCount == 1)
+        {
+            this.resumeButtonPriceText.text = SBDataSheet.Instance
+                .StagePurchaseInfo[2]
+                .PriceValue.ToString();
+            //    this.LoadStoreData(28, pB.currentRetryCount);
+        }
+        else
+        {
+            this.resumeButtonPriceText.text = SBDataSheet.Instance
+                .StagePurchaseInfo[3]
+                .PriceValue.ToString();
+            //    this.LoadStoreData(29, pB.currentRetryCount);
+        }
+
+        if (pB.recommendStoreData != null)
+        {
+            this.packageItem.gameObject.SetActive(true);
+            this.packageItem.Refresh(pB.packageParam);
+        }
+        else
+        {
+            this.packageItem.gameObject.SetActive(false);
+        }
+
+
+        this.SetMainUI(pB.currentRetryCount);
+    }
+
+    public override void OnTriggerOk()
+    {
+        this.blockPanel.SetActive(true);
+        
+        //하트가 부족한 경우
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+        //test code
+        // playerStorage.Heart = 0;
+        //end test code
+
+        var unlimitedItems = playerStorage.GetHeartUnlimitedItems();
+        if ((unlimitedItems == null) && (playerStorage.Heart <= 0))
+        {
+            ConfirmWithIconPopup.Params confirmPopupParams = new ConfirmWithIconPopup.Params();
+            confirmPopupParams.Code = 31;
+            confirmPopupParams.contextLocaleCode = 12026;
+            confirmPopupParams.yesBtnLocaleCode = 12027;
+            confirmPopupParams.isCloseBtnNeed = true;
+            confirmPopupParams.iconImage = GameScene.Instance.HeartIcon();
+            
+            this.blockPanel.SetActive(false);
+            Popup.Load("System/ConfirmWithIconPopup", confirmPopupParams, (_obj, _res) =>
+            {
+                //하트 구매하기 확인버튼 클릭시
+                if (_res.isOnOk)
+                {
+                    ViewController.OpenBuyHeartPopup(() =>
+                    {
+                        base.OnTriggerX();
+                    });
+                }
+                else
+                {
+                    base.OnTriggerX();
+                }
+            });
+        }
+        //하트가 있는 경우
+        else
+        {
+            base.OnTriggerOk();
+        }
+    }
+
+    private void SetMainUI(int retryCount)
+    {
+        /*if (retryCount == 0)
+            this.mainImage.sprite = this.mainDescImagePools[0];
+        else if (retryCount == 1)
+            this.mainImage.sprite = this.mainDescImagePools[1];
+        else
+            this.mainImage.sprite = this.mainDescImagePools[2];*/
+
+        //버튼 로케일 적용
+        var pB = this.paramBuffer as Params;
+        if (pB.buttonLocaleCode.HasValue)
+        {
+            this.resumeButtonHeaderText.text = this.GetSystemLocale(pB.buttonLocaleCode.Value);
+        }
+    }
+
+
+    public void OnClickBuyRecommend()
+    {
+        SBDebug.Log("OnClickBuyHeart!");
+
+        Params param = (Params)this.paramBuffer;
+
+        var data = param.recommendStoreData;
+
+        var currencyItem = (PaymentItem)data.GoodsPrice;
+
+        // 재화 부족.
+        if (GameStorage.PlayerStorage.GetCurrencyItemValue(currencyItem) < data.GoodsPrice)
+        {
+            int popupCode = 0;
+            switch (currencyItem)
+            {
+                case PaymentItem.Gold:
+                    popupCode = 40;
+                    break;
+                case PaymentItem.FreeDiamond:
+                    popupCode = 41;
+                    break;
+                case PaymentItem.Mileage:
+                    popupCode = 42;
+                    break;
+            }
+
+            this.Hide();
+            ViewController.OpenNotEnoughPopup(popupCode, (isOk) =>
+            {
+                if (isOk)
+                {
+                    this.Show();
+                }
+            });
+            return;
+        }
+
+#if UNITY_EDITOR
+        if (data.InAppBool)
+        {
+            Debug.LogWarning("UNITY_EDITOR 에서는 인앱상품을 지원하지 않습니다.");
+            return;
+        }
+#endif
+
+        LoadingIndicator.Show();
+
+        // 인앱상품일때.
+        if (data.InAppBool)
+        {
+            string sku = data.Sku;
+
+            PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+            {
+                // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
+            }, (buyNo, dataCode, cb) =>
+            {
+                // Ack 처리.
+                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+            }, (result) =>
+            {
+                // BuyDiamond, Ack 결과에 따라 처리.
+                if (result.ResponseCode == ResponseCode.OK)
+                {
+                    if (result.AckResponseCode == ResponseCode.OK)
+                    {
+                        LoadingIndicator.Hide();
+
+                        List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
+
+                        this.Hide();
+                        ViewController.OpenRewardPopup(items, () =>
+                        {
+                            GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                            this.packageItem.gameObject.SetActive(false);
+
+                            this.Show();
+                        });
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        // Ack Fail.
+                    }
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // BuyDiamond Fail.
+                }
+            });
+        }
+        // 일반 상품일때.
+        else
+        {
+            CommonProcessController.BuyFromRecommend(data, currencyItem, string.Empty, string.Empty, string.Empty, (response, buyNo, dataCode) =>
+            {
+                // BuyFromRecommend 성공.
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, (ackResponse) =>
+                    {
+                        // Ack 성공.
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            LoadingIndicator.Hide();
+
+                            List<VariationItemDto> items = response.data.acquiredItems.ToList();
+
+                            this.Hide();
+                            ViewController.OpenRewardPopup(items, () =>
+                            {
+                                // 얻은 상품을 셋팅한다.
+                                GameStorage.ItemStorage.GetReward(response.data);
+                                this.packageItem.gameObject.SetActive(false);
+                                this.Show();
+                            });
+                        }
+                        // Ack 실패.
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                        }
+                    });
+                }
+                //  BuyFromRecommend 실패.
+                else
+                {
+                    LoadingIndicator.Hide();
+                }
+            });
+        }
+    }
+
+
+
+
+
+
+
+    private void LoadStoreData(int popupType, int retryCount)
+    {
+        try
+        {
+            List<PackageInfo> targetPackageData = new List<PackageInfo>();
+            int targetBundleID = 1;
+
+            //Bundle ID가 1로 지정되어 있는 Raw들을 RecommendStore에서 추려낸다.
+            var result1 = SBDataSheet.Instance.RecommendStore
+                .Values.ToList()
+                .Where(x => x.AppearPopUp == targetBundleID)
+                .ToList();
+
+            foreach (RecommendStore recommendStore in result1)
+            {
+                //PopUpType이 전달받은 인자값과 동일한 값을 가진 Raw를 PackagePopup에서 찾는다.
+                List<PackagePopUp> appearPopups = recommendStore.GetAppearPopUp();
+                var targetPopup = appearPopups
+                    .Find(x => (x.Bundle == targetBundleID) && (x.PopUpType == popupType));
+
+                if (targetPopup != null)
+                {
+                    //대상 패키지 정보들을 묶어 리스트에 추가
+                    PackageInfo packageInfo = new PackageInfo();
+                    packageInfo.packagePopupData = targetPopup;
+                    packageInfo.recommendStoreData = recommendStore;
+                    targetPackageData.Add(packageInfo);
+                }
+            }
+
+            //대상 패키지 리스트 중 무작위 1개 추출
+            if (targetPackageData.Count == 0) return;
+            int rndIndex = Random.Range(0, targetPackageData.Count - 1);
+            var targetItem = targetPackageData[rndIndex];
+
+            //UI에 반영하기
+            this.SetPackageUI(targetItem);
+        }
+        catch (Exception ex)
+        {
+            Debug.Log("LoadStoreData Error : " + ex.Message);
+        }
+    }
+
+    private void SetPackageUI(PackageInfo data)
+    {
+        //남은 시간 표시
+        DateTime startTime = SBTime.Instance.ServerTime;
+        DateTime sellEndAt = data.recommendStoreData.DT_SellEndAt;
+        TimeSpan remainTime = sellEndAt.Subtract(startTime);
+        this.remainTimeText.text = string.Format("{0:mm\\:ss}", remainTime);
+
+        //상품 로케일 처리
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        string address = String.Empty;
+        if (playerStorage.Locale == "ko")
+        {
+            this.goodsPriceText.text = data.recommendStoreData.InAppPriceKo + "₩";
+            address = SBDataSheet.Instance.StoreResource[1].KoKRAddress;
+        }
+        else if (playerStorage.Locale == "en")
+        {
+            this.goodsPriceText.text = data.recommendStoreData.InAppPriceEn + "$";
+            address = SBDataSheet.Instance.StoreResource[1].EnUSAddress;
+        }
+        else
+        {
+            this.goodsPriceText.text = "???";
+        }
+
+        //해당 배너 이미지 처리 [현재 실제 해당 이미지가 없어 임시 배너 이미지로 대체]
+        byte[] bytes = File.ReadAllBytes(AssetPathController.PATH_FOLDER_ASSETS + address);
+        if ((address != string.Empty))
+        {
+            Texture2D texture2D = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+            texture2D.LoadImage(bytes);
+            this.packageBanner.texture = texture2D;
+        }
+    }
+
+    public class PackageInfo
+    {
+        public RecommendStore recommendStoreData;
+        public PackagePopUp packagePopupData;
+    }
+}

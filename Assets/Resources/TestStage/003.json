@@ -1,0 +1,43 @@
+{										
+	"header": {									
+		"name":	"T001",							
+		"description":	"퍼즐워커 테스트",							
+		"stageNo":	0,							
+		"collectionNo":	0,							
+		"rowCount":	9,							
+		"colCount":	9,							
+		"totalTurn":	30,							
+		"skillFeverMax":	40							
+	},									
+										
+	"clears": [									
+		{"type":	"Paperbox",	"total":	24},					
+		{"type":	"Flowerpot",	"total":	3}
+	],									
+										
+	    "components": {									
+		"ALL": [{"type":101}, {"type":102}, {"type":103}, {"type":104}, {"type":105}, {"type":106}, {"type":107}]								
+	},									
+										
+	"genesises": [									
+		{"row":0, "col":0, "type":1, "blocks":	[{"type":101}, {"type":102}, {"type":103}, {"type":104}]},							
+		{"row":0, "col":4, "type":1, "blocks":	[{"type":101}, {"type":102}, {"type":103}, {"type":104}]},							
+		{"row":0, "col":8, "type":1, "blocks":	[{"type":101}, {"type":102}, {"type":103}, {"type":104}]},							
+	],									
+										
+	"zones": [									
+		{"left":0, "top":0, "right":	8,	"bottom":	8}					
+	],									
+										
+	"cells": [										
+		[{"block":{"type":"Flowerpot","normalPoint":9999}},	{"type":2},	{"type":2},	{"type":2},	{"block":{"type":"Flowerpot","normalPoint":9999}},	{"type":2},	{"type":2},	{"type":2},	{"block":{"type":"Flowerpot","normalPoint":9999}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":102}},	{"block":{"type":103}},	{"block":{"type":102}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":101}},	{"block":{"type":103}},	{"block":{"type":102}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":103}},	{"block":{"type":101}},	{"block":{"type":102}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":102}},	{"block":{"type":101}},	{"block":{"type":103}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":102}},	{"block":{"type":103}},	{"block":{"type":101}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":101}},	{"block":{"type":102}},	{"block":{"type":101}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":103}},	{"block":{"type":104}},	{"block":{"type":103}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":102}},	{"block":{"type":104}},	{"block":{"type":103}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":101}},	{"block":{"type":104}},	{"block":{"type":101}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":101}},	{"block":{"type":104}},	{"block":{"type":101}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":103}},	{"block":{"type":103}},	{"block":{"type":102}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":102}},	{"block":{"type":102}},	{"block":{"type":103}},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":101}, "attr":"FlowerpotTerminal"},	{"block":{"type":104}, "attr":"FlowerpotTerminal"},	{"block":{"type":101}, "attr":"FlowerpotTerminal"},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}},	{"block":{"type":101}, "attr":"FlowerpotTerminal"},	{"block":{"type":104}, "attr":"FlowerpotTerminal"},	{"block":{"type":101}, "attr":"FlowerpotTerminal"},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}}],	
+		[{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}, "attr":"FlowerpotTerminal"},	{"type":2},	{"type":2},	{"type":2},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}, "attr":"FlowerpotTerminal"},	{"type":2},	{"type":2},	{"type":2},	{"block": {"type":"Paperbox","normalSidePoint":3, "attr":2}, "attr":"FlowerpotTerminal"}]	
+	]										
+}											

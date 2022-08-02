@@ -1,0 +1,574 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+using TMPro;
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
+using System.Collections;
+using Snowballs.Network.Dto;
+using com.snowballs.SWHJ.client.view;
+using System.Threading.Tasks;
+using Snowballs.Network;
+using com.snowballs.SWHJ.client.model;
+using Snowballs.Network.API;
+using Snowballs.Util;
+using com.snowballs.SWHJ.type;
+using Snowballs.Sheets;
+
+public class GameConfigPopup : Popup
+{
+    [SerializeField] private Button bgmToggleBtn;           //배경음 토글
+    [SerializeField] private Image bgmToggleBackground;
+    [SerializeField] private SpriteMulti bgmToggleSprites;
+
+    [SerializeField] private Button masterVolumeToggleBtn;  //마스터볼륨 토글
+    [SerializeField] private Image masterVolumeBackground;
+    [SerializeField] private SpriteMulti masterVolumeSprites;
+
+    [SerializeField] private Button vibeToggleBtn;          //진동 토글
+    [SerializeField] private Image vibeBackground;
+    [SerializeField] private SpriteMulti vibeSprites;
+
+    [SerializeField] private Button languageBtn;            //언어
+    [SerializeField] private Button notifyBtn;              //공지사항
+    [SerializeField] private Button serviceCenterBtn;       //고객센터
+    [SerializeField] private Button ruleBtn;                //약관,정책
+    [SerializeField] private Button couponBtn;
+
+    [SerializeField] private Button accountConnectBtn;      //계정연동센터
+    [SerializeField] private Button logoutBtn;              //로그아웃
+    [SerializeField] private Button leaveBtn;               //탈퇴
+
+    [SerializeField] private GameObject guest;
+    [SerializeField] private GameObject snowball;
+
+    [SerializeField] private GameObject needUpdate;
+
+    // [SerializeField] private Button closeBtn;               //닫기
+
+    [Header("로케일 대상 텍스트들")]
+    //  [SerializeField] private TextMeshProUGUI headerText;
+
+    [SerializeField] private TextMeshProUGUI languageBtnText;
+    [SerializeField] private TextMeshProUGUI notifyBtnText;
+    [SerializeField] private TextMeshProUGUI serviceBtnText;
+    [SerializeField] private TextMeshProUGUI ruleBtnText;
+
+    [SerializeField] private TextMeshProUGUI policyBtnText;
+
+    [SerializeField] private TextMeshProUGUI couponBtnText;
+
+    [SerializeField] private TextMeshProUGUI accountConnectBtnText;
+    [SerializeField] private TextMeshProUGUI logoutBtnText;
+    [SerializeField] private TextMeshProUGUI leaveBtnText;
+
+    [SerializeField] private TextMeshProUGUI currentVersionTitle;
+    [SerializeField] private TextMeshProUGUI currentVersionValue;
+    [SerializeField] private TextMeshProUGUI neeedUpdateText;
+
+
+    [SerializeField] private TextMeshProUGUI currentAccountTitleText;
+
+    [SerializeField] private TextMeshProUGUI guestText;
+    [SerializeField] private TextMeshProUGUI snowballText;
+
+    [SerializeField] private TextMeshProUGUI accountCenterTitleText;
+
+    public new class Params : Popup.Params
+    {
+        public Int32? languageBtnTextLocaleCode;
+        public Int32? notifyBtnTextLocaleCode;
+        public Int32? serviceBtnTextLocaleCode;
+        public Int32? ruleBtnTextLocaleCode;
+
+        public Int32? PolicyBtnTextLocaleCode;
+
+        public Int32? couponBtnTextLocaleCode;
+
+        public Int32? accountConnectBtnTextLocaleCode;
+        public Int32? logoutBtnTextLocaleCode;
+        public Int32? leaveBtnTextLocaleCode;
+
+        public Int32? gameConfigBtnLocaleCode;
+
+        public string currentVersionTitle;
+        public string currentVersionValue;
+        public string neeedUpdateText;
+        public bool isNeedUpdate;
+
+        public string currentAccountText;
+        public string guestText;
+        public string snowballText;
+
+        public bool isSnowballAccount;
+
+        public string accountCenterText;
+
+        public string noticeUrl;
+        public string termsUrl;
+        public string policyUrl;
+        public string serviceUrl;
+        public string accountUrl;
+    }
+
+    public override void OnOpen()
+    {
+        base.OnOpen();
+
+
+        //Debug.Log("DDD = " +  PlayerPrefs.GetString("GUEST"));
+
+        Params pB = (Params)this.paramBuffer;
+
+        /*string headerLocaleText = this.GetLocaleHeaderText();
+        if (!string.IsNullOrEmpty(headerLocaleText))
+        {
+            this.headerText.text = headerLocaleText;
+        }*/
+
+        if (pB.languageBtnTextLocaleCode.HasValue)
+        {
+            this.languageBtnText.text = this.GetSystemLocale(pB.languageBtnTextLocaleCode.Value);
+        }
+
+        if (pB.notifyBtnTextLocaleCode.HasValue)
+        {
+            this.notifyBtnText.text = this.GetSystemLocale(pB.notifyBtnTextLocaleCode.Value);
+        }
+
+        if (pB.ruleBtnTextLocaleCode.HasValue)
+        {
+            this.ruleBtnText.text = this.GetSystemLocale(pB.ruleBtnTextLocaleCode.Value);
+        }
+
+        if (pB.PolicyBtnTextLocaleCode.HasValue)
+        {
+            this.policyBtnText.text = this.GetSystemLocale(pB.PolicyBtnTextLocaleCode.Value);
+        }
+
+        if (pB.serviceBtnTextLocaleCode.HasValue)
+        {
+            this.serviceBtnText.text = this.GetSystemLocale(pB.serviceBtnTextLocaleCode.Value);
+        }
+
+        if (pB.couponBtnTextLocaleCode.HasValue)
+        {
+            this.couponBtnText.text = this.GetSystemLocale(pB.couponBtnTextLocaleCode.Value);
+        }
+
+        if (pB.logoutBtnTextLocaleCode.HasValue)
+        {
+            this.logoutBtnText.text = this.GetSystemLocale(pB.logoutBtnTextLocaleCode.Value);
+        }
+
+        if (pB.leaveBtnTextLocaleCode.HasValue)
+        {
+            this.leaveBtnText.text = this.GetSystemLocale(pB.leaveBtnTextLocaleCode.Value);
+        }
+
+        if (!string.IsNullOrEmpty(PlayerPrefs.GetString("GUEST")))
+        {
+            this.logoutBtn.gameObject.SetActive(false);
+            this.leaveBtn.transform.localPosition = new Vector3(0, -178f, 0);
+        }
+
+        this.currentVersionTitle.text = pB.currentVersionTitle;
+        this.currentVersionValue.text = pB.currentVersionValue;
+        this.neeedUpdateText.text = pB.neeedUpdateText;
+        this.needUpdate.gameObject.SetActive(pB.isNeedUpdate);
+
+        this.currentAccountTitleText.text = pB.currentAccountText;
+
+        this.guestText.text = pB.guestText;
+        this.snowballText.text = pB.snowballText;
+
+        this.accountCenterTitleText.text = pB.accountCenterText;
+
+        this.RefreshBGMButton();
+        this.RefreshMasterVolumeButton();
+        this.RefreshVibeButton();
+
+        this.RefreshAccount(pB.isSnowballAccount);
+
+    }
+
+    void RefreshAccount(bool isSnowballAccount)
+    {
+        if (isSnowballAccount)
+        {
+            this.guest.gameObject.SetActive(false);
+            this.snowball.gameObject.SetActive(true);
+        }
+        else
+        {
+            this.guest.gameObject.SetActive(true);
+            this.snowball.gameObject.SetActive(false);
+        }
+    }
+
+
+    void RefreshBGMButton()
+    {
+        int value = (AudioController.IsSoundBGM) ? 1 : 0;
+        this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(value);
+    }
+
+    void RefreshMasterVolumeButton()
+    {
+        int value = (AudioController.IsSoundEffect) ? 1 : 0;
+        this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(value);
+    }
+
+
+    void RefreshVibeButton()
+    {
+        int value = (GameStorage.IsPushNotification) ? 1 : 0;
+        this.vibeBackground.sprite = this.vibeSprites.GetSprite(value);
+    }
+
+
+    public void OnLanguageSettingsButton()
+    {
+        LanguageSettingsPopup.Params p = new LanguageSettingsPopup.Params();
+
+        p.Code = 15;
+        p.isCloseBtnNeed = true;
+
+        this.Hide();
+        Popup.Load("LanguageSettingsPopup", p, (popup, result1) =>
+        {
+            this.Show();
+        });
+    }
+
+    public void OnBGMButton()
+    {
+        if (AudioController.IsSoundBGM)
+        {
+            GameScene.Instance.StopBGM();
+        }
+        else
+        {
+            GameScene.Instance.PlayBGM();
+        }
+
+        this.RefreshBGMButton();
+    }
+
+    public void OnEffectSoundButton()
+    {
+        if (AudioController.IsSoundEffect)
+        {
+            GameScene.Instance.StopSoundEffect();
+        }
+        else
+        {
+            GameScene.Instance.OnSoundEffect();
+        }
+
+        this.RefreshMasterVolumeButton();
+    }
+
+    public void OnNotificationButton()
+    {
+        string hash = SBString.GetHash(SBTime.Instance.ISOServerTime);
+        SettingDto settingDto = new SettingDto(GameStorage.PlayerStorage.Locale, !GameStorage.IsPushNotification);
+        RequestDto<SettingDto> requestDto = new RequestDto<SettingDto>(
+            0,
+            settingDto,
+            hash,
+            SBTime.Instance.ISOServerTime
+        );
+
+        LoadingIndicator.Show();
+
+        GamePlayer.ChangeSetting(requestDto, dto =>
+        {
+            LoadingIndicator.Hide();
+
+            bool isSuccess = (ResponseCode)dto.code == ResponseCode.OK;
+            if (isSuccess)
+            {
+                if (GameStorage.IsPushNotification)
+                {
+                    GameStorage.IsPushNotification = false;
+                }
+                else
+                {
+                    GameStorage.IsPushNotification = true;
+                }
+
+                RefreshVibeButton();
+
+                this.Hide();
+                this.ShowPushNotificationNoticePopup(() =>
+                {
+                    this.Show();
+                });
+            }
+            else
+            {
+                LoadingIndicator.Hide();
+            }
+        });
+    }
+
+
+    public void ShowPushNotificationNoticePopup(Action callback)
+    {
+        Popup.Params popup = new Popup.Params();
+        popup.Code = (GameStorage.IsPushNotification) ? 13 : 14;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.dummyContext = SBTime.Instance.ServerTime.ToString(LocaleController.GetSystemLocale(data[0].DesLocale));
+        popup.sideContextLocaleCode = data[1].DesLocale;
+        popup.yesBtnLocaleCode = data[2].DesLocale;
+
+        Popup.Load("NotificationNoticePopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback();
+        });
+    }
+
+    public void OnNoticeButton()
+    {
+        Params param = (Params)this.paramBuffer;
+
+        string noticeUrl = GameScene.Instance.NetworkManager.GetNoticeUrl + "?lang=" + GameStorage.PlayerStorage.Locale;
+
+        GameScene.Instance.OpenWebView(noticeUrl);
+    }
+
+    public void OnTermButton()
+    {
+        Params param = (Params)this.paramBuffer;
+        GameScene.Instance.OpenWebView(param.termsUrl);
+    }
+
+    public void OnPolicyButton()
+    {
+        Params param = (Params)this.paramBuffer;
+        GameScene.Instance.OpenWebView(param.policyUrl);
+    }
+
+    public void OnServiceButton()
+    {
+        Params param = (Params)this.paramBuffer;
+        Debug.Log("OnServiceButton");
+        GameScene.Instance.OpenWebView(param.serviceUrl);
+    }
+
+    public void OnAccountCenterButton()
+    {
+        //Params param = (Params)this.paramBuffer;
+        Debug.Log("OnAccountCenterButton");
+        //GameScene.Instance.OpenWebView(param.accountUrl);
+
+        //게스트가 게스트면.
+        if (!string.IsNullOrEmpty(PlayerPrefs.GetString("GUEST")))
+        {
+            LoadingIndicator.Show();
+            var networkManager = GameScene.Instance.NetworkManager;
+            networkManager.GetConnectUrl((response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    Debug.Log(response.data);
+                    ConnectProcess(response.data);
+                }
+                else
+                {
+                    // 예외처리.
+                    LoadingIndicator.Hide();
+                }
+            });
+        }
+        else
+        {
+            LoadingIndicator.Show();
+            var networkManager = GameScene.Instance.NetworkManager;
+            networkManager.GetMyUrl((response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    Debug.Log(response.data);
+                    MyUrlProcess(response.data);
+                }
+                else
+                {
+                    // 예외처리.
+                    LoadingIndicator.Hide();
+                }
+            });
+        }
+    }
+
+    public void OnCouponButton()
+    {
+        Debug.Log("OnCouponButton");
+    }
+
+    public void OnLogoutButton()
+    {
+        CommonProcessController.DeleteUserPlayerPrefs();
+
+        GameScene.Instance.OnRestart();
+    }
+
+    public void OnLeaveButton()
+    {
+        this.Hide();
+        ViewController.OpenYesNoPopup(82, (isOk) =>
+        {
+            if (isOk)
+            {
+                ViewController.OpenYesNoPopup(83, (isOk) =>
+                    {
+                if (isOk)
+                {
+                    if (!string.IsNullOrEmpty(PlayerPrefs.GetString("GUEST")))
+                    {
+                        OnLogoutButton();
+                    }
+                    else
+                    {
+                        LoadingIndicator.Show();
+                        var networkManager = GameScene.Instance.NetworkManager;
+                        networkManager.GetLeaveUrl((response) =>
+                        {
+                            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                            {
+                                Debug.Log(response.data);
+                                LeaveProcess(response.data);
+                            }
+                            else
+                            {
+                                // 예외처리.
+                                LoadingIndicator.Hide();
+                            }
+                        });
+                    }
+                }
+                else
+                {
+                    this.Show();
+                }
+            });
+            }
+            else
+            {
+                this.Show();
+            }
+        });
+    }
+
+    public async void ConnectProcess(string url)
+    {
+        var webViewSrc = new TaskCompletionSource<SBHttp.SSOResultResponse>();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        bool isRestart = false;
+
+        networkManager.ShowConnectWebView(url, (responseCode, response) =>
+        {
+            if (responseCode == ResponseCode.OK)
+            {
+                isRestart = true;
+            }
+            webViewSrc.TrySetResult(null);
+        });
+
+        SBHttp.SSOResultResponse result = await webViewSrc.Task;       //웹뷰 처리하는 동안 대기
+
+        LoadingIndicator.Hide();
+
+        if (isRestart)
+        {
+            Debug.Log("isRestart");
+
+            this.Hide();
+            ViewController.OpenConfirmPopup(96, (isOk) =>
+            {
+                StartCoroutine(OnReStartWithOutAllDelete());
+            });
+        }
+        else
+        {
+            this.Show();
+        }
+    }
+
+
+    public async void MyUrlProcess(string url)
+    {
+        var webViewSrc = new TaskCompletionSource<SBHttp.SSOResultResponse>();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        networkManager.ShowMyWebView(url, (success) =>
+        {
+            webViewSrc.TrySetResult(null);
+        });
+
+        SBHttp.SSOResultResponse result = await webViewSrc.Task;       //웹뷰 처리하는 동안 대기
+
+        LoadingIndicator.Hide();
+
+        this.Show();
+    }
+
+
+    public async void LeaveProcess(string url)
+    {
+        var webViewSrc = new TaskCompletionSource<SBHttp.SSOResultResponse>();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        bool isDelete = false;
+
+        networkManager.ShowLeaveWebView(url, (delete) =>
+        {
+            isDelete = delete;
+            webViewSrc.TrySetResult(null);
+        });
+
+        SBHttp.SSOResultResponse result = await webViewSrc.Task;       //웹뷰 처리하는 동안 대기
+
+        LoadingIndicator.Hide();
+
+        if (isDelete)
+        {
+
+            StartCoroutine(OnReStart());
+        }
+        else
+        {
+            this.Show();
+        }
+    }
+
+
+
+    IEnumerator OnReStart()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        CommonProcessController.DeleteUserPlayerPrefs();
+
+        GameScene.Instance.OnRestart();
+    }
+
+    IEnumerator OnReStartWithOutAllDelete()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        PlayerPrefs.DeleteKey("GUEST");
+
+        GameScene.Instance.OnRestart();
+    }
+
+}

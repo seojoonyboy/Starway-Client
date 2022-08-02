@@ -1,0 +1,156 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using com.snowballs.SWHJ.client.view;
+using EnhancedScrollerDemos.FlickSnap;
+using EnhancedUI.EnhancedScroller;
+using Snowballs.Network.API;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+using TMPro;
+using UnityEngine;
+
+public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
+{
+    private List<Item> _data;
+    public float cellViewSize;
+    
+    [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
+    [SerializeField] private EnhancedScroller scroller;
+
+    [SerializeField] private TextMeshProUGUI footerText;
+
+    [SerializeField] private TextMeshProUGUI noMessageText;
+
+    public new class Params : Popup.Params
+    {
+        public PostDto[] posts;
+
+        public Int32? adRewardHeaderLocaleCode;
+        public Int32? adRewardDescLocaleCode;
+        
+        public Int32? viewBtnLocaleCode;
+        public Int32? receiveBtnLocaleCode;
+        public Int32? moveBtnLocaleCode;
+
+        public Int32? footerDescLocaleCode;
+    }
+
+    public override void OnOpen()
+    {
+        Params pB = this.paramBuffer as MailBoxPopup.Params;
+
+        base.OnOpen();
+
+        scroller.Delegate = this;
+
+        if (pB.posts != null) 
+            this.LoadData(pB.posts);
+
+        noMessageText.text = LocaleController.GetSystemLocale(10007);
+        footerText.text = LocaleController.GetSystemLocale((pB.footerDescLocaleCode.HasValue) ? pB.footerDescLocaleCode.Value : 10006);
+
+        if (pB.posts != null && pB.posts.Length != 0)
+        {
+            noMessageText.gameObject.SetActive(false);
+            footerText.gameObject.SetActive(true);
+        }
+        else
+        {
+            noMessageText.gameObject.SetActive(true);
+            footerText.gameObject.SetActive(false);
+        }
+    }
+
+    bool isRequesting = false;
+
+    public void RefreshData()
+    {
+        if (isRequesting)
+            return;
+
+        LoadingIndicator.Show();
+
+        isRequesting = true;
+        GamePost.GetList((response =>
+        {
+            isRequesting = false;
+            if (response.code == (int)ResponseCode.OK)
+            {
+                Params pB = this.paramBuffer as MailBoxPopup.Params;
+                pB.posts = response.data.posts;
+                this.OnOpen();
+
+                LoadingIndicator.Hide();
+            }
+            else
+            {
+                LoadingIndicator.Hide();
+            }
+        }));
+    }
+
+    private void LoadData(PostDto[] posts)
+    {
+        Params pB = this.paramBuffer as MailBoxPopup.Params;
+        
+        _data = new List<Item>();
+        
+        for (int i = 0; i < posts.Length; i++)
+        {
+            Item newItem = new Item();
+            newItem.data = posts[i];
+            newItem.parentPopup = this;
+            newItem.isPostItem = true;
+            newItem.timeFunc = () => { return SBTime.Instance.ServerTime; };
+            newItem.endTime = SBTime.Instance.dtoTimeToServerTime(posts[i].expiredAt);
+            _data.Add(newItem);
+        }
+    }
+
+    public int GetNumberOfCells(EnhancedScroller scroller)
+    {
+        return _data.Count;
+    }
+
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+    {
+        return cellViewSize;
+    }
+
+    public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
+    {
+        // first, we get a cell from the scroller by passing a prefab.
+        // if the scroller finds one it can recycle it will do so, otherwise
+        // it will create a new cell.
+        MailBoxItemView cellView = scroller.GetCellView(cellViewPrefab) as MailBoxItemView;
+        
+        // set the name of the game object to the cell's data index.
+        // this is optional, but it helps up debug the objects in
+        // the scene hierarchy.
+        cellView.name = "Cell " + dataIndex.ToString();
+
+        // in this example, we just pass the data to our cell's view which will update its UI
+        cellView.SetData(_data[dataIndex]);
+        // return the cell to the scroller
+        return cellView;
+    }
+
+    public void ShowRefreshToast()
+    {
+        if (isRequesting)
+            return;
+
+        Toast.Active(LocaleController.GetSystemLocale(322), 0.8f);
+    }
+
+    public class Item
+    {
+        public MailBoxPopup parentPopup;
+        public PostDto data;
+        public bool isPostItem;
+        
+        public Func<DateTime> timeFunc;
+        public DateTime endTime;
+    }
+}

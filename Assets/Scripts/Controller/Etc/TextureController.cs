@@ -1,0 +1,411 @@
+using com.snowballs.SWHJ.client.model;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.UI;
+
+public static class TextureController
+{
+    /// <summary>
+    ///  EnhancedScroller v2 에서 스크롤해서 아이템을 셋팅할때마다 Texture를 새로 생성하게 되어, 이때만이라도 사용하게끔 만들어 놓음.
+    /// </summary>
+
+    // 텍스쳐를 캐싱하기 위한 딕셔너리.
+    public static Dictionary<string, Texture2D> cachingTextures = new Dictionary<string, Texture2D>();
+
+
+    public static Texture2D AddTexture(string target, Texture2D texture)
+    {
+        var dict = TextureController.cachingTextures;
+
+        if (!dict.ContainsKey(target))
+        {
+            dict.Add(target, texture);
+        }
+
+        return texture;
+    }
+
+    public static Texture2D CheckTexture(string target)
+    {
+        var dict = TextureController.cachingTextures;
+
+        if (dict.ContainsKey(target))
+        {
+            return dict[target];
+        }
+
+        return null;
+    }
+
+    public static void ClearTextures()
+    {
+        var dict = TextureController.cachingTextures;
+        dict.Clear();
+    }
+
+
+    //public static bool IsDone;
+
+    public static int PathCount;
+    public static int PathDoneCount;
+    static Coroutine _Co;
+    public static void PreloadTexture(List<WWWFile.DownloadPath> paths, Action<bool> callback)
+    {
+        PathCount = paths.Count;
+        PathDoneCount = 0;
+
+        if (_Co != null)
+        {
+            CoroutineTaskManager.RemoveTask(_Co);
+        }
+
+        _Co = CoroutineTaskManager.AddTask(ResultTask(callback));
+
+        foreach (WWWFile.DownloadPath path in paths)
+        {
+            if (null != path)
+            {
+                CoroutineTaskManager.AddTask(Task(path));
+            }
+        }
+    }
+    public static IEnumerator Task(WWWFile.DownloadPath path)
+    {
+        string image = path.GetFilePath();
+#if (UNITY_ANDROID || UNITY_IOS) //&& !UNITY_EDITOR
+         image = string.Format("file://{0}", image);
+#endif
+        if (TextureController.CheckTexture(image) != null)
+        {
+            PathDoneCount++;
+            yield break;
+        }
+        
+        using (var webRequest = UnityWebRequestTexture.GetTexture(image))
+        {
+            yield return webRequest.SendWebRequest();
+
+            PathDoneCount++;
+
+            if (webRequest.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError("Failed to download image [" + image + "]: " + webRequest.error);
+            }
+            else
+            {
+                Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
+                TextureController.AddTexture(image, texture);
+            }
+        }
+    }
+
+    public static IEnumerator ResultTask(Action<bool> callback)
+    {
+        WaitForEndOfFrame wfef = new WaitForEndOfFrame();
+        while (PathCount != PathDoneCount)
+        {
+            yield return wfef;
+        }
+
+        callback(true);
+
+    }
+
+
+    /// <summary>
+    ///  RawImage를 간단하게 이미지를 셋팅하도록 만들어놓은 함수.
+    ///  이미지로드, texture 셋팅만 되게끔 1차적으로 로드기능만 만들어놓은거라 보완 및 수정 필요.
+    /// </summary>
+    /// <param name="target"></param>
+    /// <param name="path"></param>
+    public static void SetTexture(this RawImage target, WWWFile.DownloadPath path, bool isCaching = false, bool isStreamingAssetPath = false)
+    {
+        if (path == null)
+            return;
+
+        CoroutineTaskManager.AddTask(LoadRemoteImage(target, path, isCaching, isStreamingAssetPath));
+    }
+
+    private static IEnumerator LoadRemoteImage(RawImage target, WWWFile.DownloadPath path, bool isCaching = false, bool isStreamingAssetPath = false)
+    {
+        string image = path.GetFilePath();
+#if (UNITY_ANDROID || UNITY_IOS) //&& !UNITY_EDITOR
+        if(!isStreamingAssetPath)
+            image = string.Format("file://{0}", image);
+#endif
+        // 캐싱하면.
+        if (isCaching)
+        {
+            if (TextureController.CheckTexture(image) != null)
+            {
+                target.texture = TextureController.CheckTexture(image);
+                yield break;
+            }
+
+            using (var webRequest = UnityWebRequestTexture.GetTexture(image))
+            {
+                yield return webRequest.SendWebRequest();
+
+                if (webRequest.result != UnityWebRequest.Result.Success)
+                {
+                    Debug.LogError("Failed to download image [" + image + "]: " + webRequest.error);
+                }
+                else
+                {
+                    Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
+                    TextureController.AddTexture(image, texture);
+                    target.texture = texture;
+                }
+            }
+        }
+
+        // 캐싱하지 않으면.
+        else
+        {
+            using (var webRequest = UnityWebRequestTexture.GetTexture(image))
+            {
+                yield return webRequest.SendWebRequest();
+
+                if (webRequest.result != UnityWebRequest.Result.Success)
+                {
+                    Debug.LogError("Failed to download image [" + image + "]: " + webRequest.error);
+                }
+                else
+                {
+                    Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
+                    target.texture = texture;
+                }
+            }
+        }
+    }
+
+
+    public static void GetTexture(WWWFile.DownloadPath path, bool isCaching = false, Action<bool, Texture2D> handleResult = null)
+    {
+        string image = path.GetFilePath();
+#if (UNITY_ANDROID || UNITY_IOS) //&& !UNITY_EDITOR
+        image = string.Format("file://{0}", image);
+#endif
+        CoroutineTaskManager.AddTask(LoadRemoteImage(image, isCaching, handleResult));
+    }
+
+    private static IEnumerator LoadRemoteImage(string image, bool isCaching, Action<bool, Texture2D> handleResult = null)
+    {
+        if (isCaching)
+        {
+            if (TextureController.CheckTexture(image) != null)
+            {
+                Texture2D texture = TextureController.CheckTexture(image);
+                if (null != handleResult)
+                    handleResult(true, texture);
+
+                yield break;
+            }
+
+            using (var webRequest = UnityWebRequestTexture.GetTexture(image))
+            {
+                yield return webRequest.SendWebRequest();
+
+                if (webRequest.result != UnityWebRequest.Result.Success)
+                {
+                    if (null != handleResult)
+                        handleResult(false, null);
+                }
+                else
+                {
+                    Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
+                    TextureController.AddTexture(image, texture);
+
+                    if (null != handleResult)
+                        handleResult(true, texture);
+                }
+            }
+        }
+        else
+        {
+            using (var webRequest = UnityWebRequestTexture.GetTexture(image))
+            {
+                yield return webRequest.SendWebRequest();
+
+                if (webRequest.result != UnityWebRequest.Result.Success)
+                {
+                    if (null != handleResult)
+                        handleResult(false, null);
+                }
+                else
+                {
+                    Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
+                    //TextureController.AddTexture(image, texture);
+
+                    if (null != handleResult)
+                        handleResult(true, texture);
+                }
+            }
+        }
+    }
+
+
+
+    public static WWWFile.DownloadPath GetTexturePath(SystemResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if(Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+    public static WWWFile.DownloadPath GetTexturePath(ItemResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+    public static WWWFile.DownloadPath GetTexturePath(StoreResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+    public static WWWFile.DownloadPath GetTexturePath(MagazineResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+    public static WWWFile.DownloadPath GetTexturePath(GachaResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+    public static WWWFile.DownloadPath GetTexturePath(BannerResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+
+    public static WWWFile.DownloadPath GetTexturePath(TutorialResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+
+
+}

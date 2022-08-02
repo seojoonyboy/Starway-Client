@@ -1,0 +1,48 @@
+using System;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+using UnityEngine;
+
+namespace Snowballs.Network.API
+{
+	/// <summary>
+	/// GameGacha
+	/// </summary>
+	public static class GameGacha
+	{
+
+		/// 카드 뽑기
+		/// <summary>
+		/// <para>무작위로 카드를 뽑는다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void CardGacha(RequestDto<GachaCardBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/gacha/card]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<GachaCardBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/gacha/card", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 카드 꾸미기
+		/// <summary>
+		/// <para>무작위로 파츠를 뽑거나 교환한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void PartsGacha(RequestDto<GachaPartsBuyDto> data, Action<ResponseDto<GachaPartsResponseDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/gacha/parts]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<GachaPartsBuyDto, GachaPartsResponseDto>(BestHTTP.HTTPMethods.Post, "/api/gacha/parts", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+	}
+}

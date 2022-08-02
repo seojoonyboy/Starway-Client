@@ -1,0 +1,432 @@
+using System;
+using System.Collections.Generic;
+
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.type;
+using DG.Tweening;
+using System.Collections;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class GoodsView : View
+    {
+        public enum EVENT
+        {
+            Heart,
+            Gold,
+            Diamond,
+        }
+
+        [SerializeField] private HorizontalLayoutGroup horizontalLayoutGroup;
+
+        [SerializeField] private TextMeshProUGUI remainTime;
+        public TextMeshProUGUI RemainTimeText => this.remainTime;
+
+        [SerializeField] private GameObject heart;
+        [SerializeField] private TextMeshProUGUI heartCount;
+        [SerializeField] private GoodsItemView heartItemView;
+
+        public TextMeshProUGUI RemainHeartCountText => this.heartCount;
+
+        [SerializeField] private GameObject gold;
+        [SerializeField] private TMP_Text goldCount;
+        [SerializeField] private GoodsItemView goldItemView;
+
+        [SerializeField] private GameObject diamond;
+        [SerializeField] private TMP_Text diamondCount;
+        [SerializeField] private GoodsItemView diamondItemView;
+
+        [SerializeField] private GameObject decoTicket;
+        [SerializeField] private TMP_Text decoTicketCount;
+        [SerializeField] private GoodsItemView decoTicketItemView;
+
+        [SerializeField] private GameObject normalTicket;
+        [SerializeField] private TMP_Text normalTicketCount;
+        [SerializeField] private GoodsItemView normalTicketItemView;
+
+        [SerializeField] private GameObject eventTicket;
+        [SerializeField] private TMP_Text eventTicketCount;
+        [SerializeField] private GoodsItemView eventTicketItemView;
+
+        [SerializeField] private GameObject mileage;
+        [SerializeField] private TMP_Text mileageCount;
+        [SerializeField] private GoodsItemView mileageItemView;
+
+        [SerializeField] private Image heartIconImage;
+
+        [SerializeField] private CanvasGroup getGoldCanvas;
+        [SerializeField] private Animation getGoldAnim;
+        [SerializeField] private TMP_Text getGoldCount;
+
+
+        public Transform GoldIconPos => this.gold.transform;
+        public Transform HeartIconPos => this.heart.transform.Find("Icon");
+        public Image HeartIconImage => this.heartIconImage;
+        public void SceneChangeRefresh(SceneController.Scene scene)
+        {
+            switch (scene)
+            {
+                case SceneController.Scene.Lobby:
+                    this.gameObject.SetActive(true);
+                    this.OnHeartGoldDiaMode(new Vector2(-270, -10));
+                    break;
+
+                case SceneController.Scene.SelectCard:
+                    this.gameObject.SetActive(true);
+                    break;
+
+                // case SceneController.Scene.InGame:
+                case SceneController.Scene.MyCard:
+                case SceneController.Scene.ArtBook:
+                    this.gameObject.SetActive(false);
+                    break;
+
+                case SceneController.Scene.Shop:
+                    this.gameObject.SetActive(true);
+                    
+                    break;
+            }
+        }
+
+        public void ShowGetGold(string count)
+        {
+            this.getGoldCount.text = count;
+            this.getGoldAnim.Play();
+        }
+
+        public void HideGetGold()
+        {
+            if(getGoldAnim != null && this.getGoldAnim.isPlaying)
+                this.getGoldAnim.Stop();
+
+            if (getGoldCanvas != null)
+            {
+                this.getGoldCanvas.alpha = 0;
+            }
+        }
+
+      /*  public void HideGetGold()
+        {
+            StartCoroutine(HideGetGoldCo());
+        }
+
+        IEnumerator HideGetGoldCo()
+        {
+            yield return new WaitForSeconds(3f);
+            this.getGoldCanvas.alpha = 0;
+        }*/
+
+        /// <summary>
+        /// 다이아, 티켓, 마일리지
+        /// </summary>
+        /// <param name="type"></param>
+        public void OnDiaTicketMileageMode(int type)
+        {
+            this.horizontalLayoutGroup
+                .GetComponent<RectTransform>().anchoredPosition = new Vector2(-270, -10);
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            switch ((GachaType)type)
+            {
+                //TODO : AssetData와 연동하여 현재 페이지가 노말 뽑기인지 스페셜 뽑기인지 구분해야함.
+                //임의로 4번 페이지를 스페셜 뽑기로 가정하고 처리함
+                case GachaType.Event:
+                    this.OnDiaTicketMileageMode(PaymentItem.EventTicket);
+                    this.eventTicketCount.text = playerStorage.EventTicket.ConvertCommaString();
+                    break;
+                default:
+                    this.OnDiaTicketMileageMode(PaymentItem.NormalTicket);
+                    this.normalTicketCount.text = playerStorage.NormalTicket.ConvertCommaString();
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 하트,골드, 마일리지
+        /// </summary>
+        public void OnHeartGoldMileageMode()
+        {
+            this.horizontalLayoutGroup
+                .GetComponent<RectTransform>().anchoredPosition = new Vector2(-386, -10);
+            this.heartItemView.gameObject.SetActive(true);
+            this.goldItemView.gameObject.SetActive(true);
+            this.mileageItemView.gameObject.SetActive(true);
+            
+            this.diamond.gameObject.SetActive(false);
+            this.normalTicketItemView.gameObject.SetActive(false);
+            this.eventTicketItemView.gameObject.SetActive(false);
+            this.decoTicketItemView.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 카드뽑기 화면 [다이아, 티켓, 마일리지 표시]
+        /// </summary>
+        public void OnDiaTicketMileageMode(PaymentItem ticketType)
+        {
+            this.horizontalLayoutGroup
+                .GetComponent<RectTransform>().anchoredPosition = new Vector2(-358, -10);
+            this.diamondItemView.gameObject.SetActive(true);
+            this.mileageItemView.gameObject.SetActive(true);
+            
+            this.decoTicketItemView.gameObject.SetActive(PaymentItem.DecoTicket == ticketType);
+            this.eventTicket.gameObject.SetActive(PaymentItem.EventTicket == ticketType);
+            this.normalTicket.gameObject.SetActive(PaymentItem.NormalTicket == ticketType);
+            
+            this.heartItemView.gameObject.SetActive(false);
+            this.goldItemView.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 로비 화면 [하트, 골드, 다이아 표시]
+        /// </summary>
+        public void OnHeartGoldDiaMode(Vector2 panelPos)
+        {
+            this.horizontalLayoutGroup
+                .GetComponent<RectTransform>().anchoredPosition = panelPos;
+            this.ToggleAllCanvasOverridingSort(false);
+            
+            this.heartItemView.gameObject.SetActive(true);
+            this.goldItemView.gameObject.SetActive(true);
+            this.diamondItemView.gameObject.SetActive(true);
+            
+            this.heartItemView.ToggleGraphicRaycaster(true);
+            this.diamondItemView.ToggleGraphicRaycaster(true);
+            this.goldItemView.ToggleGraphicRaycaster(true);
+            
+            this.heartItemView.ToggleCanvasOverridingSort(false);
+            this.diamondItemView.ToggleCanvasOverridingSort(false);
+            this.goldItemView.ToggleCanvasOverridingSort(false);
+            
+            this.heartItemView.ToggleButton(true);
+            this.diamondItemView.ToggleButton(true);
+            this.goldItemView.ToggleButton(true);
+            
+            //티켓 비활성화
+            this.decoTicketItemView.gameObject.SetActive(false);
+            this.normalTicketItemView.gameObject.SetActive(false);
+            this.eventTicket.gameObject.SetActive(false);
+            
+            //마일리지 비활성화
+            this.mileage.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 팝업 등장 모드 [하트, 골드, 다이아 표시]
+        /// </summary>
+        public void OnPopupAppearMode()
+        {
+            this.ToggleCanvasOverridingSort(PaymentItem.Gold, true);
+            this.ToggleCanvasOverridingSort(PaymentItem.Heart, true);
+            this.ToggleCanvasOverridingSort(PaymentItem.FreeDiamond, true);
+            
+            this.ToggleButton(PaymentItem.Gold, false);
+            this.ToggleButton(PaymentItem.Heart, false);
+            this.ToggleButton(PaymentItem.FreeDiamond, false);
+            
+            this.decoTicketItemView.gameObject.SetActive(false);
+            this.normalTicketItemView.gameObject.SetActive(false);
+            this.eventTicket.gameObject.SetActive(false);
+            this.mileage.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 카드 꾸미기 모드 [골드, 꾸미기 티켓]
+        /// </summary>
+        public void OnGoldDecoMode()
+        {
+            this.horizontalLayoutGroup
+    .GetComponent<RectTransform>().anchoredPosition = new Vector2(-330, -10);
+
+            this.gameObject.SetActive(true);
+            
+            this.goldItemView.gameObject.SetActive(true);
+            this.decoTicketItemView.gameObject.SetActive(true);
+            
+            this.heartItemView.gameObject.SetActive(false);
+            this.diamondItemView.gameObject.SetActive(false);
+            this.normalTicketItemView.gameObject.SetActive(false);
+            this.eventTicketItemView.gameObject.SetActive(false);
+            this.mileage.gameObject.SetActive(false);
+        }
+
+        public void OffPopupAppearMode()
+        {
+            this.ToggleCanvasOverridingSort(PaymentItem.Gold, false);
+            this.ToggleCanvasOverridingSort(PaymentItem.Heart, false);
+            this.ToggleCanvasOverridingSort(PaymentItem.FreeDiamond, false);
+            
+            this.ToggleButton(PaymentItem.Gold, true);
+            this.ToggleButton(PaymentItem.Heart, true);
+            this.ToggleButton(PaymentItem.FreeDiamond, true);
+        }
+
+        public void ToggleAllCanvasOverridingSort(bool isOn)
+        {
+            this.heartItemView.ToggleCanvasOverridingSort(isOn);
+            this.goldItemView.ToggleCanvasOverridingSort(isOn);
+            this.diamondItemView.ToggleCanvasOverridingSort(isOn);
+            
+            this.mileageItemView.ToggleCanvasOverridingSort(isOn);
+            
+            this.decoTicketItemView.ToggleCanvasOverridingSort(isOn);
+            this.normalTicketItemView.ToggleCanvasOverridingSort(isOn);
+            this.eventTicketItemView.ToggleCanvasOverridingSort(isOn);
+        }
+
+        public void ToggleButton(PaymentItem paymentItem, bool isOn)
+        {
+            switch (paymentItem)
+            {
+                case PaymentItem.Heart:
+                    this.heartItemView.ToggleButton(isOn);
+                    break;
+                case PaymentItem.Gold:
+                    this.goldItemView.ToggleButton(isOn);
+                    break;
+                case PaymentItem.FreeDiamond:
+                    this.diamondItemView.ToggleButton(isOn);
+                    break;
+                
+                case PaymentItem.Mileage:
+                    this.mileageItemView.ToggleButton(isOn);
+                    break;
+                
+                case PaymentItem.NormalTicket:
+                    this.normalTicketItemView.ToggleButton(isOn);
+                    break;
+                case PaymentItem.DecoTicket:
+                    this.decoTicketItemView.ToggleButton(isOn);
+                    break;
+                case PaymentItem.EventTicket:
+                    this.eventTicketItemView.ToggleButton(isOn);
+                    break;
+            }
+        }
+
+        public void ToggleCanvasOverridingSort(PaymentItem paymentItem, bool isOn)
+        {
+            switch (paymentItem)
+            {
+                case PaymentItem.Gold:
+                    this.goldItemView.ToggleCanvasOverridingSort(isOn);
+                    break;
+                case PaymentItem.Heart:
+                    this.heartItemView.ToggleCanvasOverridingSort(isOn);
+                    break;
+                case PaymentItem.FreeDiamond:
+                    this.diamondItemView.ToggleCanvasOverridingSort(isOn);
+                    break;
+                
+                case PaymentItem.Mileage:
+                    this.mileageItemView.ToggleCanvasOverridingSort(isOn);
+                    break;
+                
+                case PaymentItem.DecoTicket:
+                    this.decoTicketItemView.ToggleCanvasOverridingSort(isOn);
+                    break;
+                case PaymentItem.NormalTicket:
+                    this.normalTicketItemView.ToggleCanvasOverridingSort(isOn);
+                    break;
+                case PaymentItem.EventTicket:
+                    this.eventTicketItemView.ToggleCanvasOverridingSort(isOn);
+                    break;
+            }
+        }
+
+        public void UpdateTimerText(string msg)
+        {
+            this.remainTime.text = msg;
+        }
+
+        public void RefreshGoldCount(int value, int? maxValue)
+        {
+            if (maxValue.HasValue)
+            {
+                if (value > maxValue.Value)
+                    value = maxValue.Value;
+            }
+
+            this.goldCount.text = value.ConvertCommaString();
+        }
+
+        public void RefreshDiamondCount(int value, int? maxValue)
+        {
+            if (maxValue.HasValue)
+            {
+                if (value > maxValue.Value)
+                    value = maxValue.Value;
+            }
+
+            this.diamondCount.text = value.ConvertCommaString();
+        }
+
+        public void RefreshMileageCount(int value, int? maxValue)
+        {
+            if (maxValue.HasValue)
+            {
+                if (value > maxValue.Value)
+                    value = maxValue.Value;
+            }
+
+            this.mileageCount.text = value.ConvertCommaString();
+        }
+
+        public void RefreshNormalTicketCount(int value, int? maxValue)
+        {
+            if (maxValue.HasValue)
+            {
+                if (value > maxValue.Value)
+                    value = maxValue.Value;
+            }
+
+            this.normalTicketCount.text = value.ConvertCommaString();
+        }
+
+        public void RefreshEventTicketCount(int value, int? maxValue)
+        {
+            if (maxValue.HasValue)
+            {
+                if (value > maxValue.Value)
+                    value = maxValue.Value;
+            }
+
+            this.eventTicketCount.text = value.ConvertCommaString();
+        }
+
+        public void RefreshDecoTicketCount(int value, int? maxValue)
+        {
+            if (maxValue.HasValue)
+            {
+                if (value > maxValue.Value)
+                    value = maxValue.Value;
+            }
+
+            this.decoTicketCount.text = value.ConvertCommaString();
+        }
+
+
+        public void OnHeart(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Heart, go);
+        }
+
+        public void OnGold(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Gold, go);
+        }
+
+        public void OnDiamond(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Diamond, go);
+        }
+
+    }
+}
+

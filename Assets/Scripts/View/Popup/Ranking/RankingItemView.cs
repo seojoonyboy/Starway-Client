@@ -1,0 +1,133 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.view;
+using UnityEngine;
+using EnhancedUI.EnhancedScroller;
+using Snowballs.Network.API;
+using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Util;
+using TMPro;
+using UnityEngine.UI;
+
+public class RankingItemView : EnhancedScrollerCellView
+{
+    [SerializeField] private TextMeshProUGUI nickNameText;
+    
+    [SerializeField] private RoundPortraitView portraitView;
+    [SerializeField] private RawImage normalRankIcon, top1Icon, top2Icon, top3Icon;
+    
+    [SerializeField] private TextMeshProUGUI normalRankNumText;
+    [SerializeField] private TextMeshProUGUI starWayRankText;
+    [SerializeField] private TextMeshProUGUI levelText;
+
+    private RankingPopup.Item _data;
+    public RankingPopup.Item Data => this._data;
+    public void SetData(RankingPopup.Item data)
+    {
+        this._data = data;
+        
+        this.nickNameText.text = this.Data.nickName;
+        this.starWayRankText.text = this.Data.starWayScore.HasValue ? this.Data.starWayScore.Value.ToString() : "-";
+        this.levelText.text = this.Data.level.ToString();
+        this.OnProfileChanged(data.profileCode);
+        this.ToggleRankIcon();
+    }
+    
+    private void OnProfileChanged(int profileCode)
+    {
+        RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
+        
+        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
+        if (File.Exists(profileImagePath))
+        {
+            var bytes = File.ReadAllBytes(profileImagePath);
+
+            Texture2D texture = new Texture2D(1, 1);
+            texture.LoadImage(bytes);
+            portraitViewParams.mainImage = texture;
+        }
+        
+        portraitView.Refresh(portraitViewParams);
+    }
+
+    private void ToggleRankIcon()
+    {
+        var rankNum = this.Data.rankNum;
+        
+        this.top1Icon.gameObject.SetActive(rankNum == 1);
+        this.top2Icon.gameObject.SetActive(rankNum == 2);
+        this.top3Icon.gameObject.SetActive(rankNum == 3);
+        this.normalRankIcon.gameObject.SetActive(rankNum >= 4);
+
+        if (rankNum < 4)
+        {
+            this.normalRankNumText.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.normalRankNumText.gameObject.SetActive(true);
+            this.normalRankNumText.text = rankNum.ToString();
+        }
+    }
+
+    public void Onclick()
+    {
+        LoadingIndicator.Show();
+        
+        CodeDto codeDto = new CodeDto((int)this.Data.no);
+        RequestDto<CodeDto> requestDto =
+            new RequestDto<CodeDto>(
+                0, 
+                codeDto, 
+                Guid.NewGuid().ToString(), 
+                SBTime.Instance.ISOServerTime
+            );
+        
+        GamePlayer.FindPlayerInfo(requestDto, (playerDto) =>
+        {
+            LoadingIndicator.Hide();
+            
+            if ((playerDto != null) && (playerDto.code == (int)ResponseCode.OK))
+            {
+                PlayerInfoPopup.Params p = new PlayerInfoPopup.Params();
+                p.Code = 3;
+                
+                p.nickNameHeaderLocaleCode = 10201;
+                p.levelHeaderLocaleCode = 10202;
+                p.starWayHeaderLocaleCode = 10203;
+                
+                p.leaderCardHeaderLocaleCode = 10204;
+                p.magazineHeaderLocaleCode = 10205;
+                p.cardInvenHeaderLocaleCode = 10206;
+                
+                p.haveCardNumberTextLocaleCode = 10207;
+                p.inventoryStatusTextLocaleCode = 10208;
+                p.uidHeaderLocaleCode = 10209;
+                
+                p.isCloseBtnNeed = true;
+                p.playerDto = playerDto.data;
+                
+                int magazineDelegateCode = (int)p.playerDto.delegatePhoto;
+                if (magazineDelegateCode != 0)
+                {
+                    var magazineResource = SBDataSheet.Instance
+                        .StageMagazinePicture[magazineDelegateCode]
+                        .GetMagazineResourceBySmallImage();
+            
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
+                else
+                {
+                    p.magazinePath = null;
+                }
+                
+                Popup.Load("PlayerInfo/PlayerInfoPopup", p, (popup, result) => { });
+            }
+        });
+    }
+}
