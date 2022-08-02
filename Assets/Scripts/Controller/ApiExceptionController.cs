@@ -24,9 +24,12 @@ public static class ApiExceptionController
                 // 우리게임 서버에서 api 200이 아닐때.
                 if (resData.code != (int)ResponseCode.OK)
                 {
-
-                    if(resData.code == (int)ResponseCode.NeedUpdateSheet)
+                    if (resData.code == (int)ResponseCode.NeedUpdateSheet)
                     {
+                        if (LoadingIndicator.IsShow)
+                        {
+                            LoadingIndicator.Hide();
+                        }
                         ViewController.OpenConfirmPopup(95, (isOk) =>
                         {
                             GameScene.Instance.OnRestart();
@@ -34,8 +37,12 @@ public static class ApiExceptionController
 
                         return;
                     }
-                    else if(resData.code == (int)ResponseCode.NeedUpdateStore)
+                    else if (resData.code == (int)ResponseCode.NeedUpdateStore)
                     {
+                        if (LoadingIndicator.IsShow)
+                        {
+                            LoadingIndicator.Hide();
+                        }
                         ViewController.OpenApplicationUpdatePopup((isOk) =>
                         {
 #if UNITY_IOS
@@ -55,9 +62,17 @@ public static class ApiExceptionController
 
                         return;
                     }
-                    else if ((ResponseCode)resData.code == ResponseCode.AuthNeedInit || (ResponseCode)resData.code == ResponseCode.AuthSuspendAccount ||
+                    else if ((ResponseCode)resData.code == ResponseCode.AuthNeedInit)
+                    {
+                        return;
+                    }
+                    else if ((ResponseCode)resData.code == ResponseCode.AuthSuspendAccount ||
                              (ResponseCode)resData.code == ResponseCode.AuthBlockAccount || (ResponseCode)resData.code == ResponseCode.AuthDropAccount)
                     {
+                        if (LoadingIndicator.IsShow)
+                        {
+                            LoadingIndicator.Hide();
+                        }
                         ViewController.OpenConfirmPopup(94, (isOk) =>
                         {
                             CommonProcessController.DeleteUserPlayerPrefs();

@@ -313,6 +313,8 @@ namespace com.snowballs.SWHJ.presenter
 
             PurchaseController.Close();
 
+            SBConfigs.Instance.ResetToken();
+
             SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
             {
                  Destroy(this.gameObject);

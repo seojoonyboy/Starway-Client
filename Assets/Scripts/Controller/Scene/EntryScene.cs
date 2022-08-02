@@ -36,6 +36,11 @@ namespace com.snowballs.SWHJ.presenter
         {
             this.SetState(STATE.None);
             this.ResizingCanvas();
+#if SBDebug
+
+#else
+            Debug.unityLogger.logEnabled = false;
+#endif
         }
 
         // Start is called before the first frame update

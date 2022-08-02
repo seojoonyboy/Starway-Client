@@ -560,8 +560,16 @@ namespace Snowballs.Network
 			else
 			{
 				Debug.Log("SJW #4 Not New Account");
-				GetPlayerInfo((response) => {
-					cb(response);
+				GetPlayerInfo((response) => 
+				{
+					if ((ResponseCode)response.code == ResponseCode.AuthNeedInit)
+					{
+						OpenNicknamePopup();
+					}
+					else
+					{
+						cb(response);
+					}
 				});
 			}
 
