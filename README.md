@@ -13,13 +13,15 @@ SVN 버전 관리 -> Git 이전
 
 ## 패턴
 MVP 패턴
+
   - Model (GameStorage.cs)
   - View ({...}View.cs)
   - Presenter ({...}Controller.cs)
+
 Observer 패턴
 
 ## 코드 컨벤션
 
-들여쓰기 : space와 tab을 섞어서 사용하지 않는다. (tap = space * 4)
-명명 규칙 : 카멜 케이스
-전역 변수 : 앞에 this를 붙인다. (예 : this.mainTexture)
+  - 들여쓰기 : space와 tab을 섞어서 사용하지 않는다. (tap = space * 4)
+  - 명명 규칙 : 카멜 케이스
+  - 전역 변수 : 앞에 this를 붙인다. (예 : this.mainTexture)
