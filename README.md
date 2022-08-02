@@ -4,9 +4,9 @@
 
 ## 환경
 
-Unity 2021.2.16f1 LTS
-SVN 버전 관리 -> Git 이전
-(Origin SVN Repository : svn://snowballsnas.local/SB_ArtistarPuzzle)
+  - Unity 2021.2.16f1 LTS
+  - SVN 버전 관리 -> Git 이전
+  - (Origin SVN Repository : svn://snowballsnas.local/SB_ArtistarPuzzle)
 
 ## 버전 관리 (구조)
   - 작성 예정
