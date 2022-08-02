@@ -102,46 +102,7 @@ public class ContinueAskPopup : Popup
     public override void OnTriggerOk()
     {
         this.blockPanel.SetActive(true);
-        
-        //하트가 부족한 경우
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-        //test code
-        // playerStorage.Heart = 0;
-        //end test code
-
-        var unlimitedItems = playerStorage.GetHeartUnlimitedItems();
-        if ((unlimitedItems == null) && (playerStorage.Heart <= 0))
-        {
-            ConfirmWithIconPopup.Params confirmPopupParams = new ConfirmWithIconPopup.Params();
-            confirmPopupParams.Code = 31;
-            confirmPopupParams.contextLocaleCode = 12026;
-            confirmPopupParams.yesBtnLocaleCode = 12027;
-            confirmPopupParams.isCloseBtnNeed = true;
-            confirmPopupParams.iconImage = GameScene.Instance.HeartIcon();
-            
-            this.blockPanel.SetActive(false);
-            Popup.Load("System/ConfirmWithIconPopup", confirmPopupParams, (_obj, _res) =>
-            {
-                //하트 구매하기 확인버튼 클릭시
-                if (_res.isOnOk)
-                {
-                    ViewController.OpenBuyHeartPopup(() =>
-                    {
-                        base.OnTriggerX();
-                    });
-                }
-                else
-                {
-                    base.OnTriggerX();
-                }
-            });
-        }
-        //하트가 있는 경우
-        else
-        {
-            base.OnTriggerOk();
-        }
+        base.OnTriggerOk();
     }
 
     private void SetMainUI(int retryCount)
