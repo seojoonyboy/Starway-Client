@@ -384,7 +384,7 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.borderPath = null;
         cardParam.cardViewBaseParam.decorationPath = null;
         cardParam.cardViewBaseParam.LBPath = null;
-        cardParam.cardViewBaseParam.RBPath = null;
+        cardParam.cardViewBaseParam.LTPath = null;
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
 
