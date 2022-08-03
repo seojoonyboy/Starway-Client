@@ -9,6 +9,19 @@
   - (Origin SVN Repository : svn://snowballsnas.local/SB_ArtistarPuzzle)
 
 ## 버전 관리
+  - master 브랜치
+    - develop
+    - release
+    - feature
+    - hotfix
+
+  - **feature, hotfix -> develop -> release** 순으로 병합됩니다.
+  - 예를 들어, 최초 작업은 **feature** 혹은 **hotfix** 브랜치를 새로 만들어 진행하고, 개발자들간의 공유 수준까지 올라온 뒤, **develop** 브랜치에 병합합니다.
+  - 병합 이후 이슈가 발생한 경우 새롭게 **feature** 브랜치를 만들어 해당 이슈를 대응합니다. 대응 이후 다시 **develop** 브랜치에 병합 (반복)
+  - 어느정도 안정성이 확보된 이후 **develop** 브랜치를 다시 **release** 브랜치에 병합하여 빌드를 공유합니다.
+
+![git_graph](https://user-images.githubusercontent.com/110382516/182572212-a39c47f8-a690-4514-9c4e-d98dc8c8238c.PNG)
+  
   - 주요 브랜치 2개는 항상 유지됩니다.
     - master (main)
     - develop
@@ -16,6 +29,7 @@
       + 예) develop/1.0.1.4 데브 빌드 1.0.1 의 4번째 빌드
 
   - 보조 브랜치
+  - feature, hotfix의 경우
     - feature : 새로운 기능을 추가할 때
       + feature/주제
       + 예) feature/addPassEvent 패스이벤트 시스템을 추가하는 feature 브랜치
