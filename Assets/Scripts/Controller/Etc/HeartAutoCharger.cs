@@ -92,7 +92,7 @@ public class HeartAutoCharger : MonoBehaviour
             {
                 //충전을 하기 시작한 서버 시간
                 var dtoChargeRefTime = SBTime.Instance
-                    .dtoTimeToServerTime(playerStorage.HeartDto.chargeReferenceTime);
+                    .stringToDateTime(playerStorage.HeartDto.chargeReferenceTime);
 
                 this.BeginHeartAutoChargeTimer(dtoChargeRefTime);
             }
@@ -175,7 +175,7 @@ public class HeartAutoCharger : MonoBehaviour
     {
         yield return null;
 
-        DateTime endTime = serverBeginTime.AddSeconds(this.chargeTime);
+        DateTime endTime = serverBeginTime;
         var wfef = new WaitForEndOfFrame();
         
         DateTime now = serverBeginTime;
@@ -198,7 +198,7 @@ public class HeartAutoCharger : MonoBehaviour
                 playerStorage.Heart += this.chargeAmount;
 
                 Debug.Log("AddSec : " + this.chargeTime);
-                DateTime nextDateTime = now.AddTicks(this.chargeTime);
+                DateTime nextDateTime = now.AddSeconds(this.chargeTime);
                 playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
                 this.heartAmountText.text = playerStorage.Heart.ToString();
                 
