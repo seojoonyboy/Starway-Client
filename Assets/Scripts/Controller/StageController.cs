@@ -1403,7 +1403,8 @@ public class StageController : BaseController
 
                             // 잔디가 있는 스테이지 이고, 지금 스테이지에서 잔디를 제거 못했다면,
                             // 잔디 하나를 추가해준다.
-                            if (this.stage.isWeeding && 0 == this.lastWeedsCount) {
+                            // 최초턴에는 늘리지 않는다. 시작이니까.
+                            if (this.stage.isWeeding && 0 == this.lastWeedsCount && 1 <= this.stage.turn) {
                                 Cell cell = this.stage.GetNewWeedsCell();
                                 if (null != cell) {
                                     cell.bottomBlock = Block.FactoryWeeds();
@@ -1469,6 +1470,7 @@ public class StageController : BaseController
         Hint hint = new Hint(this.stage);
 
         // 매칭이 있는지 분석하고
+        bool oldLockInput = this.lockInput;
         this.lockInput = true;
         try {
             // 힌트안의 stage는 다른 문맥이므로 참조 비교해서는 안된다.
@@ -1477,12 +1479,13 @@ public class StageController : BaseController
             while (hint.isCalcing)
                 yield return null;
         } finally {
-            this.lockInput = false;
+            this.lockInput = oldLockInput;
         }
 
         // 맞출 것이 하나도 없는 경우,
         if (0 == hint.hints.Count) {
             // 화면에 노말블럭을 재설정 해준다.
+            oldLockInput = this.lockInput;
             this.lockInput = true;
             try {
                 // 쓰레드모드로 계산하고
@@ -1519,7 +1522,7 @@ public class StageController : BaseController
                         this.FindBlockController(beforeBlock).SwapNewBlock(swap.afterBlock);
                     }
             } finally {
-                this.lockInput = false;
+                this.lockInput = oldLockInput;
             }
         }
 
