@@ -4296,21 +4296,35 @@ namespace com.snowballs.SWHJ.client.model
     public class EventStorage : Storage
     {
         public Dictionary<int, LobbyBannerData> LobbyBannerMap { get; private set; }
+        public Dictionary<int, PassEventData> PassEventDataMap { get; private set; }
+        
         public List<LobbyBannerData> LobbyBannerDisplayList { get; private set; }
+        public List<PassEventData> PassEventDisplayList { get; private set; }
 
         public EventStorage()
         {
-            LobbyBannerMap = new Dictionary<int, LobbyBannerData>();
-
+            #region BannerEvent
+            this.LobbyBannerMap = new Dictionary<int, LobbyBannerData>();
             var lobbyBannerSheetData = SBDataSheet.Instance.LobbyBanner;
-
             foreach (LobbyBanner data in lobbyBannerSheetData.Values)
             {
                 LobbyBannerData lobbyBannerData = new LobbyBannerData(data);
                 LobbyBannerMap.Add(data.Code, lobbyBannerData);
             }
+            
+            this.UpdateLobbyBannerDataList();
+            #endregion
 
-            UpdateLobbyBannerDataList();
+            #region PassEvent
+            this.PassEventDataMap = new Dictionary<int, PassEventData>();
+            var passSheetData = SBDataSheet.Instance.PassInfo;
+            foreach (PassInfo passInfo in passSheetData.Values)
+            {
+                PassEventData passEventData = new PassEventData(passInfo);
+                PassEventDataMap.Add(passInfo.Code, passEventData);
+            }
+            this.UpdatePassEventData();
+            #endregion
         }
 
         public class LobbyBannerData
@@ -4333,25 +4347,13 @@ namespace com.snowballs.SWHJ.client.model
             // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
             bool IsMaxValueDateTime(DateTime date)
             {
-                bool isMaxValue = false;
-
-                if (date.Year == 1970 && date.Month == 1 && date.Day == 1)
-                {
-                    isMaxValue = true;
-                }
-
+                bool isMaxValue = date.Year == 1970 && date.Month == 1 && date.Day == 1;
                 return isMaxValue;
             }
 
             public bool IsDisplayed(DateTime now)
             {
-                bool isDisplayed = false;
-
-                if (now >= this.SellStartAt && now < this.SellEndAt)
-                {
-                    isDisplayed = true;
-                }
-
+                bool isDisplayed = now >= this.SellStartAt && now < this.SellEndAt;
                 return isDisplayed;
             }
 
@@ -4410,9 +4412,78 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public class PassEventData
+        {
+            public PassInfo passInfo;
+            
+            public PassEventData(PassInfo data)
+            {
+                this.passInfo = data;
+            }
+            
+            public int Code { get { return this.passInfo.Code; } }
 
+            public DateTime SellStartAt { get { return this.passInfo.DT_StartAt; } }
 
+            public DateTime SellEndAt { get { return IsMaxValueDateTime(this.passInfo.DT_EndAt) ? DateTime.MaxValue : this.passInfo.DT_EndAt; } }
 
+            // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
+            bool IsMaxValueDateTime(DateTime date)
+            {
+                bool isMaxValue = date.Year == 1970 && date.Month == 1 && date.Day == 1;
+
+                return isMaxValue;
+            }
+
+            public bool IsDisplayed(PassEventData eventData, DateTime now)
+            {
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                var playerPassInfo = playerStorage.PlayerDto.pass;
+                if (playerPassInfo == null) return false;
+
+                if (playerPassInfo.code != eventData.Code) return false;
+                
+                bool isDisplayed = false || now >= this.SellStartAt && now < this.SellEndAt;
+                return isDisplayed;
+            }
+        }
+
+        public void UpdatePassEventData()
+        {
+            List<PassEventData> datas = new List<PassEventData>();
+            
+            var enumerator = PassEventDataMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            DateTime now = SBTime.Instance.ServerTime;
+            this.PassEventDisplayList = new List<PassEventData>();
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+                    if (data.IsDisplayed(data, now))
+                    {
+                        this.PassEventDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
     }
 
 
