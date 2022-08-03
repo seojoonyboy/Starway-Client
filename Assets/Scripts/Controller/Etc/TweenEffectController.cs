@@ -196,7 +196,7 @@ public class TweenEffectController : MonoBehaviour
                 selectedObj.transform.localPosition = new Vector3(targetPos.x, targetPos.y, 0);
             
                 time += Time.deltaTime;
-                Debug.Log(time);
+                // Debug.Log(time);
                 yield return null;
             }
             

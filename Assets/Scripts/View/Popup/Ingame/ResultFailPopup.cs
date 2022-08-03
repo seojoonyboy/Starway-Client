@@ -378,8 +378,12 @@ public class ResultFailPopup : Popup
 
     public override void OnTriggerX()
     {
-        base.OnTriggerX();
-        GameScene.Instance.UnLockBackButton();
+        Params pB = this.paramBuffer as Params;
+        pB.inGameController.SubmitResult((isSuccess) =>
+        {
+            base.OnTriggerX();
+            GameScene.Instance.UnLockBackButton();
+        }, StageState.CANCEL);
     }
 
     public void OnClickBuyRecommend()
