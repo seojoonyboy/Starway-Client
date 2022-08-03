@@ -8,8 +8,23 @@
   - SVN 버전 관리 -> Git 이전
   - (Origin SVN Repository : svn://snowballsnas.local/SB_ArtistarPuzzle)
 
-## 버전 관리 (구조)
-  - 작성 예정
+## 버전 관리
+  - 주요 브랜치 2개는 항상 유지됩니다.
+    - master (main)
+    - develop
+      + develop/버전
+      + 예) develop/1.0.1.4 데브 빌드 1.0.1 의 4번째 빌드
+
+  - 보조 브랜치
+    - feature : 새로운 기능을 추가할 때
+      + feature/주제
+      + 예) feature/addPassEvent 패스이벤트 시스템을 추가하는 feature 브랜치
+    - release : 배포용 빌드 (안정성 검증이 어느정도 끝난 브랜치)
+      + release/버전
+      + 예) release/1.0.2 릴리즈용 빌드 1.0.2
+    - hotfix : 긴급 수정 (버그 수정)
+      + /세부 내용
+      + 예) hotfix/issue03 깃헙 이슈 3번에 대한 긴급 수정
 
 ## 패턴
 MVP 패턴
