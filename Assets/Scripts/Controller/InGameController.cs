@@ -94,6 +94,8 @@ public class InGameController : BaseController
         // 인게임에 들어오면 중력효과 카운팅도 초기화 하여
         // 이전 강제 씬 전환에 카운트가 틀어진것을 맞춘다.
         BlockController.gravityCount = 0;
+
+        Input.multiTouchEnabled = false;
     }
 
     // Start is called before the first frame update
@@ -646,6 +648,7 @@ public class InGameController : BaseController
                                 {
                                     //로비로 이동
                                     SceneController.OpenScene(SceneController.Scene.Lobby);
+                                    Input.multiTouchEnabled = true;
                                 });
                             }
                         });
@@ -875,7 +878,10 @@ public class InGameController : BaseController
                         isPopupAppeared = false;
                     });
                     
-                    SceneController.OpenScene(SceneController.Scene.InGame, () => { });
+                    SceneController.OpenScene(SceneController.Scene.InGame, () =>
+                    {
+                        Input.multiTouchEnabled = true;
+                    });
                 });
             }
             //다시하기를 하지 않고 로비로 나가기
@@ -909,6 +915,7 @@ public class InGameController : BaseController
                         SceneController.OpenScene(SceneController.Scene.Lobby);
                         
                         GameScene.Instance.UnLockBackButton();
+                        Input.multiTouchEnabled = true;
                     });
                 });         
             }
@@ -1245,6 +1252,7 @@ public class InGameController : BaseController
                             //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
                             GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
                             SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                            Input.multiTouchEnabled = true;
                         });
                     });
                 }, StageState.COMPLETE);
