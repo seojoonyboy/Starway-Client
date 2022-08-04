@@ -108,6 +108,12 @@ public class PlayerInfoPopup : Popup
                     viewParams.cardParam = smallCardViewParams;
                     this.smallCardViews[i].Refresh(viewParams);
                 }
+                else
+                {
+                    MyCardMainLeaderView.Param viewParams = new MyCardMainLeaderView.Param();
+                    viewParams.isEquip = false;
+                    this.smallCardViews[i].Refresh(viewParams);
+                }
             }
         }
 
