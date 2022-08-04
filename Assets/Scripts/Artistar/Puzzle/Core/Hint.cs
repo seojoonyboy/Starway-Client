@@ -167,14 +167,14 @@ namespace Artistar.Puzzle.Core
         private void _Refresh()
         {
             try {
-                // int n = 0;
+                int n = 0;
                 // 맞춤 블럭이 하나 이상 나올 때까지 계속 놓는다.
                 do {
                     this.swaps = this.RefreshNormalBlock();
                     this._Calc();
-                    // n++;
+                    n++;
                     // Debug.Log("RECALC n = " + n);
-                } while (0 == this.hints.Count);
+                } while (0 == this.hints.Count && n < 200);
             } finally {
                 isRefreshing = false;
             }

@@ -238,6 +238,23 @@ public class StageController : BaseController
         this.stage.FromJObject(obj);
         this.InitOffset();
         this.InitStage(obj);
+
+        // 만약 시작할 때 매칭되는 것이 한개도 없다면 판을 새로 깔아준다.
+        Hint hint = new Hint(this.stage);
+        hint.Calc();
+        // 매칭이 하나도 없는 경우 새로 정렬한다.
+        if (0 == hint.hints.Count) {
+            hint.Refresh();
+            List<SwapBlock> swapCells = hint.swaps;
+            if (null != swapCells)
+                foreach (SwapBlock swap in swapCells) {
+                    Cell cell = this.stage.cells[swap.cell.row, swap.cell.col];
+                    Block beforeBlock = cell.block;
+                    cell.block = swap.afterBlock;
+                    this.FindBlockController(beforeBlock).SwapNewBlock(swap.afterBlock);
+                }
+        }
+
         // 중력효과 적용
         StartCoroutine(this.coMatchAndGravity = this.MatchAndGravity());
     }

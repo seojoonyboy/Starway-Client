@@ -42,6 +42,16 @@ namespace Snowballs.Util
                     .AddMilliseconds(timeOffset == long.MinValue ? 0 : timeOffset);
             }
         }
+        public DateTime UTCServerTime
+        {
+            get
+            {
+                return ServerTime
+                    .AddHours(timezone == int.MinValue ? 0 : -timezone)
+                    .AddMilliseconds(timeOffset == long.MinValue ? 0 : -timeOffset);
+            }
+        }
+
 
         public String ISOServerTime
         {
