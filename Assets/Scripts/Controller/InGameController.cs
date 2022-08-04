@@ -179,6 +179,7 @@ public class InGameController : BaseController
 #if UNITY_ANDROID
         this.BackKeyCheck();
 #endif
+        this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
     }
 
     public static bool isLocked = true;
@@ -1183,9 +1184,6 @@ public class InGameController : BaseController
         sr1.sprite = this.numbers[turn1];
         for (int i = 0; i<this.stage.clears.Count; i++)
             this.clears[i].text = this.stage.clears[i].remain.ToString();
-
-        // Skill Fever 바를 그린다.
-        this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
     }
 
     private void OpenStageClearPopup()
