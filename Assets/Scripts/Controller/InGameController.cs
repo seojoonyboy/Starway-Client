@@ -200,6 +200,7 @@ public class InGameController : BaseController
                     {
                         case STATE.LoadStageFinished:
                         case STATE.InGame:
+                            this.ActiveSettingMenu();
                             this.OnClickToLobby();
                             break;
 
