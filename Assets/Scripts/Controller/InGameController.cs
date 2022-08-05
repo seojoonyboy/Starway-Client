@@ -648,7 +648,6 @@ public class InGameController : BaseController
                                 Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
                                 {
                                     //로비로 이동
-                                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
                                     SceneController.OpenScene(SceneController.Scene.Lobby);
                                     Input.multiTouchEnabled = true;
                                 });
@@ -914,7 +913,6 @@ public class InGameController : BaseController
                     {
                         //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
                         GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
-                        GameScene.Instance.GoodsView.gameObject.SetActive(false);
                         SceneController.OpenScene(SceneController.Scene.Lobby);
                         
                         GameScene.Instance.UnLockBackButton();
@@ -1219,6 +1217,16 @@ public class InGameController : BaseController
                         SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
                     }
 
+                    /*IngameDesPopup.Params p = new IngameDesPopup.Params();
+                    p.interval = 2f;
+                    p.stageLevel = selectedStageDto.level;
+                    Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                    {
+                        //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
+                        GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
+                        SceneController.OpenScene(SceneController.Scene.Lobby);
+                    });*/
+
                     List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
                     int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
@@ -1239,7 +1247,6 @@ public class InGameController : BaseController
                         {
                             //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
                             GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
-                            GameScene.Instance.GoodsView.gameObject.SetActive(false);
                             SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
                             Input.multiTouchEnabled = true;
                         });
