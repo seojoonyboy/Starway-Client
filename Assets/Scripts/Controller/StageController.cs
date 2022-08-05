@@ -1594,6 +1594,10 @@ public class StageController : BaseController
 
             this.isIdling = false;
 
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
 
             // this.isMatching = true;
@@ -1620,6 +1624,9 @@ public class StageController : BaseController
                 this.Snap();
 
                 this.isIdling = false;
+                // 마지막턴이면 인풋락을 걸어준다.
+                if (1 == this.stage.remainTurn)
+                    this.lockInput = true;
 
                 // 제거전에 블럭타입목록을 얻어두고
                 BlockType[] blockTypes = new BlockType[] { cells[0].block.type, cells[1].block.type };
@@ -1694,6 +1701,11 @@ public class StageController : BaseController
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
+
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
 
@@ -1757,6 +1769,11 @@ public class StageController : BaseController
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
+
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
             // 교환효과음
@@ -1797,6 +1814,11 @@ public class StageController : BaseController
                 this.Snap();
                 this.stage.ChangeBlocks(cells[0], cells[1]);
                 #endif
+
+                // 마지막턴이면 인풋락을 걸어준다.
+                if (1 == this.stage.remainTurn)
+                    this.lockInput = true;
+
                 // 턴 감소
                 this.stage.TurnCountDown();
                 this.UpdateDashboard();
@@ -1816,7 +1838,9 @@ public class StageController : BaseController
                 // 매칭을 진행한다.
                 // this.isMatching = true;
                 StartCoroutine(this.coMatchAndGravity = this.MatchAndGravity(cells));
+
             } else {
+
                 // 매칭이 없다.
                 // 원복한다.
                 this.stage.ChangeBlocks(cells[0], cells[1]);
