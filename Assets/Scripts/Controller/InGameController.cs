@@ -1028,8 +1028,6 @@ public class InGameController : BaseController
                 {
                     GameScene.Instance.sceneCam.enabled = false;
                 }
-                
-                stageController.lockInput = false;
             });
         });
     }
