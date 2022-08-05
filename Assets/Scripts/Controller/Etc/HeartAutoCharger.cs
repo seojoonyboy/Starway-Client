@@ -78,7 +78,7 @@ public class HeartAutoCharger : MonoBehaviour
         if (unlimitedHeartItems.Count > 0)
         {
             DateTime endTimeDT = SBTime.Instance.dtoTimeToServerTime(unlimitedHeartItems[0].endedAt);
-            if(endTimeDT <= SBTime.Instance.ServerTime){ return; }
+            if(endTimeDT <= SBTime.Instance.UTCServerTime){ return; }
             Debug.Log("<color=yellow>HEART 무제한 하트 감지되었고, endedAt : " + endTimeDT + "</color>");
             
             this.BeginUnlimitedHeartRemainTimer(endTimeDT);
