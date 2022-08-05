@@ -134,10 +134,8 @@ public class HeartAutoCharger : MonoBehaviour
         this.StopTimer();
         
         CancellableSignal signal = new CancellableSignal(() => { return this == null; });
-        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
-        {
-            if (!gameObject.activeInHierarchy) return;
-        }
+        if (!gameObject.activeInHierarchy) return;
+
         
         this.timerCoroutine1 = StartCoroutine(HeartAutoChargeRemainingTimeTask(signal, serverBeginTime));
 
@@ -164,10 +162,7 @@ public class HeartAutoCharger : MonoBehaviour
         this.StopTimer();
         
         CancellableSignal signal = new CancellableSignal(() => { return this == null; });
-        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
-        {
-            if (!gameObject.activeInHierarchy) return;
-        }
+        if (!gameObject.activeInHierarchy) return;
         
         this.timerCoroutine2 = StartCoroutine(UnlimitedHeartRemainingTimeTask(signal, endTime));
         
@@ -188,10 +183,8 @@ public class HeartAutoCharger : MonoBehaviour
         TimeSpan remainingTime;
         do
         {
-            if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
-            {
-                if (!gameObject.activeInHierarchy) { yield break; }
-            }
+            if (!gameObject.activeInHierarchy) { yield break; }
+
             
             now = SBTime.Instance.ServerTime;
         
