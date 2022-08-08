@@ -82,6 +82,7 @@ namespace com.snowballs.SWHJ.presenter
             this.selectCardView.BindEvent(SelectCardView.EVENT.Probability, (evt, arg) => { this.OnProbability((GameObject)arg); });
 
             this.selectCardView.BindEvent(SelectCardView.EVENT.SubscriptionGacha, (evt, arg) => { this.OnSubscriptionGacha((GameObject)arg); });
+            this.selectCardView.BindEvent(SelectCardView.EVENT.ADGacha, (evt, arg) => { this.OnADGacha((GameObject)arg); });
         }
 
         private void RemoveMainViewEvents()
@@ -215,6 +216,8 @@ namespace com.snowballs.SWHJ.presenter
                 }
 
                 param.isSubscriptionGacha = (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.SubscriptionGachaTicket > 0); // 날짜 계산해야함.
+
+                param.isADGacha = true;
             }
             else
             {
@@ -763,7 +766,29 @@ namespace com.snowballs.SWHJ.presenter
         }
 
 
-        public void OnGachaPremium(GameObject go)
+
+        public void OnADGacha(GameObject go)
+        {
+            SBDebug.Log("OnADGacha!!!!!");
+
+            SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoAvailable = " + IronSourceManager.Instance.IsRewardedVideoAvailable);
+
+            if (IronSourceManager.Instance.IsRewardedVideoAvailable)
+            {
+                SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha));
+
+              //  if (IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha))
+             //   {
+                    IronSourceManager.Instance.ShowRewardedVideo(IronSourceManager.ADType.Gacha, (isReward) =>
+                    {
+                        SBDebug.Log("isReward!!!!!!!!!!!!");
+                    });
+           //     }
+            }
+        }
+
+
+            public void OnGachaPremium(GameObject go)
         {
 
 
