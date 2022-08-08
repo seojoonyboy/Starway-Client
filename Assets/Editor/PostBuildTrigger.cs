@@ -166,7 +166,7 @@ public static class PostBuildTrigger
         }
         else
         {
-            NotifyBuildFailure("SKAdNetworkItems element already exists in Info.plist, but is not an array.", false);
+            Debug.LogWarning("SKAdNetworkItems element already exists in Info.plist, but is not an array.");
         }
     }
 
@@ -195,7 +195,35 @@ public static class PostBuildTrigger
         }
         return array;
     }
+
+    private static bool ContainsSKAdNetworkIdentifier(PlistElementArray skAdNetworkItemsArray, string id)
+    {
+        foreach (PlistElement elem in skAdNetworkItemsArray.values)
+        {
+            try
+            {
+                PlistElementDict elemInDict = elem.AsDict();
+                PlistElement value;
+                bool identifierExists = elemInDict.values.TryGetValue(KEY_SK_ADNETWORK_ID, out value);
+
+                if (identifierExists && value.AsString().Equals(id))
+                {
+                    return true;
+                }
+            }
+#pragma warning disable 0168
+            catch (Exception e)
+#pragma warning restore 0168
+            {
+                // Do nothing
+            }
+        }
+
+        return false;
+    }
+
 #endif
+
 
 
     enum Position { Begin, End, Pause, Return };
