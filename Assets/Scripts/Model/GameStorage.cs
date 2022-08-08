@@ -1,8 +1,9 @@
 using System;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
-
+using System.Web.UI.HtmlControls;
 using UnityEngine;
 
 using Newtonsoft.Json;
@@ -16,6 +17,7 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
+using Unity.VisualScripting;
 using Random = UnityEngine.Random;
 
 namespace com.snowballs.SWHJ.client.model
@@ -4316,15 +4318,51 @@ namespace com.snowballs.SWHJ.client.model
             #endregion
 
             #region PassEvent
+            CoroutineTaskManager.AddTask(InitPassEventData());
+            #endregion
+        }
+
+        IEnumerator InitPassEventData()
+        {
+            yield return null;
+            
             this.PassEventDataMap = new Dictionary<int, PassEventData>();
             var passSheetData = SBDataSheet.Instance.PassInfo;
             foreach (PassInfo passInfo in passSheetData.Values)
             {
+                bool isRequestFinished = false;
                 PassEventData passEventData = new PassEventData(passInfo);
+                
+                CodeDto codeDto = new CodeDto(passInfo.Code);
+                ushort stageChangeRequestCount = 0;
+                string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
+                RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
+                    0, 
+                    codeDto, 
+                    Guid.NewGuid().ToString(), 
+                    timeHash
+                );
+                
+                GamePass.GetPass(requestDto, (responseDto) =>
+                {
+                    if (responseDto.code == (int)ResponseCode.OK)
+                    {
+                        passEventData.SetPassDto(responseDto.data);
+                    }
+
+                    isRequestFinished = true;
+                });
+                yield return new WaitUntil(() => isRequestFinished);
                 PassEventDataMap.Add(passInfo.Code, passEventData);
             }
-            this.UpdatePassEventData();
-            #endregion
+            this.UpdatePassEventDisplayList();
+        }
+
+        public PassEventData GetPassEventData(int code)
+        {
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return null;
+
+            return this.PassEventDisplayList.Find(x => x.Code == code);
         }
 
         public class LobbyBannerData
@@ -4415,10 +4453,21 @@ namespace com.snowballs.SWHJ.client.model
         public class PassEventData
         {
             public PassInfo passInfo;
+            public PassDto passDto;
             
             public PassEventData(PassInfo data)
             {
                 this.passInfo = data;
+            }
+
+            public void SetPassDto(PassDto passDto)
+            {
+                this.passDto = passDto;
+            }
+
+            public void UpdateReceiveInfo(bool isPremium, AcquiredItemDto itemDto)
+            {
+                //TODO ...
             }
             
             public int Code { get { return this.passInfo.Code; } }
@@ -4448,7 +4497,7 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        public void UpdatePassEventData()
+        public void UpdatePassEventDisplayList()
         {
             List<PassEventData> datas = new List<PassEventData>();
             

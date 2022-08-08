@@ -45,8 +45,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     public Texture2D goldInfiniteTexture;
     public new class Params : Popup.Params
     {
-        public string headerText = string.Empty;
-
         public int passCode;
         public PassDto passDto;
         public PassInfo passInfo;
@@ -634,34 +632,14 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         base.OnTriggerX();
     }
 
-    public void RefreshForce()
+    /// <param name="itemDto">획득한 item 정보</param>
+    public void RefreshForce(int passCode, AcquiredItemDto itemDto, bool isPremium)
     {
-        Params pB = this.paramBuffer as Params;
-        CodeDto codeDto = new CodeDto(pB.passCode);
+        //Storage 단에서 Data를 갱신한다. (EventStorage)
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var targetEventData = eventStorage.GetPassEventData(passCode);
         
-        ushort stageChangeRequestCount = 0;
-        string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
-        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
-            0, 
-            codeDto, 
-            Guid.NewGuid().ToString(), 
-            timeHash
-        );
-        
-        GamePass.GetPass(requestDto, (responseDto) =>
-        {
-            if (responseDto.code == (int)ResponseCode.OK)
-            {
-                var passInfo = SBDataSheet.Instance.PassInfo[pB.passCode];
-                
-                pB.passInfo = passInfo;
-                pB.passDto = responseDto.data;
-                if(passInfo != null)
-                    pB.passReward = SBDataSheet.Instance.GetPassRewardListByBundle(passInfo.Code);
-                
-                this.LoadData(pB);
-                this.scroller.ReloadData();
-            }
-        });
+        if(targetEventData == null) return;
+        targetEventData.UpdateReceiveInfo(isPremium, itemDto);
     }
 }

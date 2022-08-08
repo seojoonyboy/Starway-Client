@@ -356,7 +356,7 @@ public class PassItemView : EnhancedScrollerCellView
                     {
                         SBDebug.Log("<color=green>수령 Ack 완료</color>");
                         Toast.Active("보상을 수령하였습니다.", 0.8f);
-                        this.passPopup.RefreshForce();
+                        this.passPopup.RefreshForce(this.passCode, responseDto.data, isPremium);
                     }
                     else
                     {

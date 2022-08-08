@@ -207,7 +207,6 @@ namespace com.snowballs.SWHJ.presenter
             this.lobbyBannerView.gameObject.SetActive(true);
 
             GameStorage.EventStorage.UpdateLobbyBannerDataList();
-            GameStorage.EventStorage.UpdatePassEventData();
             
             var data = GameStorage.EventStorage.LobbyBannerDisplayList;
 
@@ -283,9 +282,13 @@ namespace com.snowballs.SWHJ.presenter
             LobbyIcon lobbyIcon = data as LobbyIcon;
             
             if(lobbyIcon == null) return;
-            
+
             PassPopup.Params p = new PassPopup.Params();
-            p.passInfo = lobbyIcon.GetPassInfoByPassID();
+
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            var eventData = eventStorage.GetPassEventData(lobbyIcon.PassID);
+            
+            SBDebug.Log(eventData);
             // p.passDto = responseDto.data;
             // p.passCode = passCode;
             // Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
