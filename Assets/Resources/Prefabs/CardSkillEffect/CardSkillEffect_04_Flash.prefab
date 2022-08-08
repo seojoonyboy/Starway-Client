@@ -4912,7 +4912,7 @@ GameObject:
   - component: {fileID: 198953159093309106}
   - component: {fileID: 199949108701482260}
   m_Layer: 6
-  m_Name: CardSkillEffect_04_Falsh
+  m_Name: CardSkillEffect_04_Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

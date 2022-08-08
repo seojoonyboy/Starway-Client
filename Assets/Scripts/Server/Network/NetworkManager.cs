@@ -1084,6 +1084,9 @@ namespace Snowballs.Network
 #else
 			webView.SetHeaderField("x-sb-device", "UNKNOWN");
 #endif
+
+			url = url + "?lang=" + GameStorage.PlayerStorage.Locale;
+
 			webView.Load(url);
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
 			webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f);
@@ -1103,6 +1106,18 @@ namespace Snowballs.Network
 					{
 						cb(false);
 						// 탈퇴 취소
+					}
+					else if (message.Path == "cancel")
+                    {
+						string code = message.Args["code"];
+
+						// 에러 코드 처리
+
+						cb(false);
+					}
+					else
+                    {
+						cb(false);
 					}
 
 					Destroy(webView);

@@ -238,6 +238,23 @@ public class StageController : BaseController
         this.stage.FromJObject(obj);
         this.InitOffset();
         this.InitStage(obj);
+
+        // 만약 시작할 때 매칭되는 것이 한개도 없다면 판을 새로 깔아준다.
+        Hint hint = new Hint(this.stage);
+        hint.Calc();
+        // 매칭이 하나도 없는 경우 새로 정렬한다.
+        if (0 == hint.hints.Count) {
+            hint.Refresh();
+            List<SwapBlock> swapCells = hint.swaps;
+            if (null != swapCells)
+                foreach (SwapBlock swap in swapCells) {
+                    Cell cell = this.stage.cells[swap.cell.row, swap.cell.col];
+                    Block beforeBlock = cell.block;
+                    cell.block = swap.afterBlock;
+                    this.FindBlockController(beforeBlock).SwapNewBlock(swap.afterBlock);
+                }
+        }
+
         // 중력효과 적용
         StartCoroutine(this.coMatchAndGravity = this.MatchAndGravity());
     }
@@ -1403,7 +1420,8 @@ public class StageController : BaseController
 
                             // 잔디가 있는 스테이지 이고, 지금 스테이지에서 잔디를 제거 못했다면,
                             // 잔디 하나를 추가해준다.
-                            if (this.stage.isWeeding && 0 == this.lastWeedsCount) {
+                            // 최초턴에는 늘리지 않는다. 시작이니까.
+                            if (this.stage.isWeeding && 0 == this.lastWeedsCount && 1 <= this.stage.turn) {
                                 Cell cell = this.stage.GetNewWeedsCell();
                                 if (null != cell) {
                                     cell.bottomBlock = Block.FactoryWeeds();
@@ -1469,6 +1487,7 @@ public class StageController : BaseController
         Hint hint = new Hint(this.stage);
 
         // 매칭이 있는지 분석하고
+        bool oldLockInput = this.lockInput;
         this.lockInput = true;
         try {
             // 힌트안의 stage는 다른 문맥이므로 참조 비교해서는 안된다.
@@ -1477,12 +1496,13 @@ public class StageController : BaseController
             while (hint.isCalcing)
                 yield return null;
         } finally {
-            this.lockInput = false;
+            this.lockInput = oldLockInput;
         }
 
         // 맞출 것이 하나도 없는 경우,
         if (0 == hint.hints.Count) {
             // 화면에 노말블럭을 재설정 해준다.
+            oldLockInput = this.lockInput;
             this.lockInput = true;
             try {
                 // 쓰레드모드로 계산하고
@@ -1519,7 +1539,7 @@ public class StageController : BaseController
                         this.FindBlockController(beforeBlock).SwapNewBlock(swap.afterBlock);
                     }
             } finally {
-                this.lockInput = false;
+                this.lockInput = oldLockInput;
             }
         }
 
@@ -1574,6 +1594,10 @@ public class StageController : BaseController
 
             this.isIdling = false;
 
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
 
             // this.isMatching = true;
@@ -1600,6 +1624,9 @@ public class StageController : BaseController
                 this.Snap();
 
                 this.isIdling = false;
+                // 마지막턴이면 인풋락을 걸어준다.
+                if (1 == this.stage.remainTurn)
+                    this.lockInput = true;
 
                 // 제거전에 블럭타입목록을 얻어두고
                 BlockType[] blockTypes = new BlockType[] { cells[0].block.type, cells[1].block.type };
@@ -1674,6 +1701,11 @@ public class StageController : BaseController
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
+
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
 
@@ -1737,6 +1769,11 @@ public class StageController : BaseController
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
+
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
             // 교환효과음
@@ -1777,6 +1814,11 @@ public class StageController : BaseController
                 this.Snap();
                 this.stage.ChangeBlocks(cells[0], cells[1]);
                 #endif
+
+                // 마지막턴이면 인풋락을 걸어준다.
+                if (1 == this.stage.remainTurn)
+                    this.lockInput = true;
+
                 // 턴 감소
                 this.stage.TurnCountDown();
                 this.UpdateDashboard();
@@ -1796,7 +1838,9 @@ public class StageController : BaseController
                 // 매칭을 진행한다.
                 // this.isMatching = true;
                 StartCoroutine(this.coMatchAndGravity = this.MatchAndGravity(cells));
+
             } else {
+
                 // 매칭이 없다.
                 // 원복한다.
                 this.stage.ChangeBlocks(cells[0], cells[1]);

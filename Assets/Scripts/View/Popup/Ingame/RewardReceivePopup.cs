@@ -40,9 +40,11 @@ public class RewardReceivePopup : Popup
 
                 items[4].transform.SetParent(row2.transform);
                 items[4].transform.SetAsFirstSibling();
+                items[4].transform.localScale = Vector3.one;
 
                 items[3].transform.SetParent(row2.transform);
                 items[3].transform.SetAsFirstSibling();
+                items[3].transform.localScale = Vector3.one;
 
                 break;
 
@@ -51,9 +53,11 @@ public class RewardReceivePopup : Popup
             case 8:
                 items[3].transform.SetParent(row1.transform);
                 items[3].transform.SetAsLastSibling();
+                items[3].transform.localScale = Vector3.one;
 
-                items[4].transform.SetParent(row1.transform);
+                items[4].transform.SetParent(row2.transform);
                 items[4].transform.SetAsLastSibling();
+                items[4].transform.localScale = Vector3.one;
                 break;
         }
 

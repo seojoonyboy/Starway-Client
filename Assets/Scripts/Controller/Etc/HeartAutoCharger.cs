@@ -78,7 +78,7 @@ public class HeartAutoCharger : MonoBehaviour
         if (unlimitedHeartItems.Count > 0)
         {
             DateTime endTimeDT = SBTime.Instance.dtoTimeToServerTime(unlimitedHeartItems[0].endedAt);
-            if(endTimeDT <= SBTime.Instance.ServerTime){ return; }
+            if(endTimeDT <= SBTime.Instance.UTCServerTime){ return; }
             Debug.Log("<color=yellow>HEART 무제한 하트 감지되었고, endedAt : " + endTimeDT + "</color>");
             
             this.BeginUnlimitedHeartRemainTimer(endTimeDT);
@@ -92,7 +92,7 @@ public class HeartAutoCharger : MonoBehaviour
             {
                 //충전을 하기 시작한 서버 시간
                 var dtoChargeRefTime = SBTime.Instance
-                    .stringToDateTime(playerStorage.HeartDto.chargeReferenceTime);
+                    .dtoTimeToServerTime(playerStorage.HeartDto.chargeReferenceTime);
 
                 this.BeginHeartAutoChargeTimer(dtoChargeRefTime);
             }
@@ -134,7 +134,8 @@ public class HeartAutoCharger : MonoBehaviour
         this.StopTimer();
         
         CancellableSignal signal = new CancellableSignal(() => { return this == null; });
-        if(!gameObject.activeInHierarchy) return;
+        if (!gameObject.activeInHierarchy) return;
+
         
         this.timerCoroutine1 = StartCoroutine(HeartAutoChargeRemainingTimeTask(signal, serverBeginTime));
 
@@ -161,7 +162,7 @@ public class HeartAutoCharger : MonoBehaviour
         this.StopTimer();
         
         CancellableSignal signal = new CancellableSignal(() => { return this == null; });
-        if(!gameObject.activeInHierarchy) return;
+        if (!gameObject.activeInHierarchy) return;
         
         this.timerCoroutine2 = StartCoroutine(UnlimitedHeartRemainingTimeTask(signal, endTime));
         
@@ -175,14 +176,15 @@ public class HeartAutoCharger : MonoBehaviour
     {
         yield return null;
 
-        DateTime endTime = serverBeginTime;
+        DateTime endTime = serverBeginTime.AddSeconds(this.chargeTime);
         var wfef = new WaitForEndOfFrame();
         
         DateTime now = serverBeginTime;
         TimeSpan remainingTime;
         do
         {
-            if(!gameObject.activeInHierarchy) { yield break; }
+            if (!gameObject.activeInHierarchy) { yield break; }
+
             
             now = SBTime.Instance.ServerTime;
         
@@ -198,7 +200,7 @@ public class HeartAutoCharger : MonoBehaviour
                 playerStorage.Heart += this.chargeAmount;
 
                 Debug.Log("AddSec : " + this.chargeTime);
-                DateTime nextDateTime = now.AddSeconds(this.chargeTime);
+                DateTime nextDateTime = SBTime.Instance.UTCServerTime;
                 playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
                 this.heartAmountText.text = playerStorage.Heart.ToString();
                 
