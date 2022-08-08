@@ -484,8 +484,10 @@ public class BeforeStartPopup : Popup
                     int heartItemProductionCode = (int)PaymentItem.Heart;
                     int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
                     int chargeTime = SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeTime;
-                    DateTime nextDateTime = SBTime.Instance.ServerTime.AddTicks(chargeTime);
-                    playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
+                    string dtoServerTime = SBTime.Instance.ISOServerTime;
+                    //DateTime nextDateTime = SBTime.Instance
+                  //      .stringToDateTime(dtoServerTime);
+                    playerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
                 }
                 playerStorage.Heart -= 1;
                     

@@ -42,6 +42,16 @@ namespace Snowballs.Util
                     .AddMilliseconds(timeOffset == long.MinValue ? 0 : timeOffset);
             }
         }
+        public DateTime UTCServerTime
+        {
+            get
+            {
+                return ServerTime
+                    .AddHours(timezone == int.MinValue ? 0 : -timezone)
+                    .AddMilliseconds(timeOffset == long.MinValue ? 0 : -timeOffset);
+            }
+        }
+
 
         public String ISOServerTime
         {
@@ -56,6 +66,12 @@ namespace Snowballs.Util
             var datetime = DateTime.Parse(_time, null, System.Globalization.DateTimeStyles.RoundtripKind);
             return datetime.AddHours(timezone == int.MinValue ? 0 : timezone);
         }
+        
+        public DateTime stringToDateTime(string time)
+        {
+            return DateTime.Parse(time, null, System.Globalization.DateTimeStyles.RoundtripKind);
+        }
+        
         public DateTime ecma262ToServerTime(UInt64 milliseconds)
         {
             var baseTime = this.dtoTimeToServerTime("1970-01-01T00:00:00");
