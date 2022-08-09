@@ -32,9 +32,12 @@ public class IronSourceManager : MonoBehaviour
         Shop = 4,
     }
 
-    public Action<bool> RewardedCallbak;
+    public Action<bool> ResultCallbak;
 
     public bool IsInitialize = false;
+
+    bool isRewarded = false;
+
 
     public void Initialize()
     {
@@ -74,7 +77,6 @@ public class IronSourceManager : MonoBehaviour
         IronSourceEvents.onRewardedVideoAdClickedEvent += RewardedVideoAdClickedEvent;
     }
 
-
     void OnApplicationPause(bool isPaused)
     {
         if (IsInitialize)
@@ -106,16 +108,26 @@ public class IronSourceManager : MonoBehaviour
         // 보상받는 함수.
 
         SBDebug.Log("unity-script: I got RewardedVideoAdRewardedEvent, amount = " + ssp.getRewardAmount() + " name = " + ssp.getRewardName());
-        if(this.RewardedCallbak != null)
-        {
-            this.RewardedCallbak(true);
-            this.RewardedCallbak = null;
-        }
+        this.isRewarded = true;
     }
 
     void RewardedVideoAdClosedEvent()
     {
         SBDebug.Log("unity-script: I got RewardedVideoAdClosedEvent");
+
+        StartCoroutine(ResultCallback());
+    }
+
+
+    IEnumerator ResultCallback()
+    {
+        yield return new WaitForSeconds(1f);
+
+        if (this.ResultCallbak != null)
+        {
+            this.ResultCallbak(this.isRewarded);
+            this.ResultCallbak = null;
+        }
     }
 
     void RewardedVideoAdStartedEvent()
@@ -172,12 +184,15 @@ public class IronSourceManager : MonoBehaviour
     {
         if (IsInitialize)
         {
-            this.RewardedCallbak = callback;
+            this.isRewarded = false;
+
+            this.ResultCallbak = callback;
             IronSource.Agent.showRewardedVideo(Enum.GetName(typeof(ADType), type));
         }
         else
-        {
+        {   
             SBDebug.Log("IronSource is not initialize...");
+            callback(false);
         }
     }
 

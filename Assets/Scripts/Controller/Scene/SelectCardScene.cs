@@ -777,11 +777,13 @@ namespace com.snowballs.SWHJ.presenter
             {
                 SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha));
 
-              //  if (IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha))
-             //   {
-                    IronSourceManager.Instance.ShowRewardedVideo(IronSourceManager.ADType.Gacha, (isReward) =>
+                //  if (IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha))
+                //   {
+                LoadingIndicator.Show();
+                IronSourceManager.Instance.ShowRewardedVideo(IronSourceManager.ADType.Gacha, (isReward) =>
                     {
-                        SBDebug.Log("isReward!!!!!!!!!!!!");
+                        LoadingIndicator.Hide();
+                        SBDebug.Log("isReward =" + isReward);
                     });
            //     }
             }
