@@ -96,6 +96,7 @@ public class InGameController : BaseController
         BlockController.gravityCount = 0;
 
         Input.multiTouchEnabled = false;
+        GameScene.Instance.LockBackButton();
     }
 
     // Start is called before the first frame update
@@ -190,18 +191,22 @@ public class InGameController : BaseController
         {
             if (PopupRoot.Instance != null)
             {
-                if (PopupRoot.Instance.IsPopupExist())
-                {
-                    PopupRoot.Instance.LastPopup.OnBack();
-                }
+                if (PopupRoot.Instance.IsPopupExist()) { }
                 else
                 {
                     switch (this.currentState)
                     {
                         case STATE.LoadStageFinished:
                         case STATE.InGame:
-                            this.ActiveSettingMenu();
-                            this.OnClickToLobby();
+                            if (this.settingMenu.activeSelf)
+                            {
+                                this.DeactiveSettingMenu(); 
+                            }
+                            else
+                            {
+                                this.ActiveSettingMenu();
+                                this.OnClickToLobby();
+                            }
                             break;
 
                         case STATE.GameOver:
@@ -646,11 +651,15 @@ public class InGameController : BaseController
 
                                 popup.dummyHeaderText = "Ack 실패!";
                                 popup.dummyContext = string.Format("에러 코드 : {0}", ackResponse.code);
+                                popup.isLockBackButton = true;
+                                
                                 Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
                                 {
                                     //로비로 이동
                                     GameScene.Instance.GoodsView.gameObject.SetActive(false);
                                     SceneController.OpenScene(SceneController.Scene.Lobby);
+                                    
+                                    GameScene.Instance.UnLockBackButton();
                                     Input.multiTouchEnabled = true;
                                 });
                             }
@@ -694,6 +703,8 @@ public class InGameController : BaseController
                     //네트워크 오류 팝업을 띄운다.
                     ConfirmPopup.Params networkErrorPopup = new ConfirmPopup.Params();
                     networkErrorPopup.dummyHeaderText = "Network Error";
+                    networkErrorPopup.isLockBackButton = true;
+                    
                     if (playerStorage.Locale == "ko")
                     {
                         networkErrorPopup.dummyContext = "'응답 시간이 초과되었습니다. ";
@@ -722,6 +733,7 @@ public class InGameController : BaseController
     private void OpenContinueAskPopup(ArrayList textures)
     {
         ContinueAskPopup.Params csParams = new ContinueAskPopup.Params();
+        csParams.isLockBackButton = true;
         csParams.missionIcons = textures.ToArray(typeof(Texture2D)) as Texture2D[];
 
         var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.InGame_Continue_1);
@@ -804,6 +816,7 @@ public class InGameController : BaseController
         //최종 실패
         ResultFailPopup.Params p = new ResultFailPopup.Params();
 
+        p.isLockBackButton = true;
         p.revokeText = LocaleController.GetSystemLocale(26);
 
         Texture2D[] missionTextures = new Texture2D[this.stage.clears.Count];
@@ -870,6 +883,7 @@ public class InGameController : BaseController
                 pathList.Add(imagePath);
 
                 IngameDesPopup.Params ingameDescParams = new IngameDesPopup.Params();
+                ingameDescParams.isLockBackButton = true;
                 ingameDescParams.imagePath = imagePath;
                 ingameDescParams.interval = 4f;
                 ingameDescParams.stageLevel = selectedStageDto.level;
@@ -890,7 +904,6 @@ public class InGameController : BaseController
             //다시하기를 하지 않고 로비로 나가기
             else
             {
-                GameScene.Instance.LockBackButton();
                 isLocked = true;
                 
                 GameScene.Instance.GoodsView.OffPopupAppearMode();
@@ -907,6 +920,7 @@ public class InGameController : BaseController
                 { 
                     //로비로 이동
                     IngameDesPopup.Params p = new IngameDesPopup.Params();
+                    p.isLockBackButton = true;
                     p.interval = 2f;
                     p.stageLevel = selectedStageDto.level;
                     p.imagePath = imagePath;
@@ -1189,7 +1203,6 @@ public class InGameController : BaseController
 
     private void OpenStageClearPopup()
     {
-        GameScene.Instance.LockBackButton();
         InGameController.isLocked = true;
         
         StartCoroutine(WaitSec(1.0f, () =>
@@ -1197,7 +1210,7 @@ public class InGameController : BaseController
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
-
+            p.isLockBackButton = true;
             p.Code = 26;
 
             var data = SBDataSheet.Instance.PopupInfo[p.Code].GetPopUpLocale();
@@ -1235,12 +1248,15 @@ public class InGameController : BaseController
                         p.interval = 2f;
                         p.stageLevel = selectedStageDto.level;
                         p.imagePath = imagePath;
+                        p.isLockBackButton = true;
 
                         Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                         {
                             //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
                             GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
                             SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                            
+                            GameScene.Instance.UnLockBackButton();
                             Input.multiTouchEnabled = true;
                         });
                     });
