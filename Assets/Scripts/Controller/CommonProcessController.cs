@@ -621,6 +621,66 @@ public static class CommonProcessController
         });
     }
 
+    public static void ShowRewardVideo(IronSourceManager.ADType type,  Action<bool> callback , Popup pop = null)
+    {
+        Action action = () =>
+        {
+            SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoAvailable = " + IronSourceManager.Instance.IsRewardedVideoAvailable);
+
+            if (IronSourceManager.Instance.IsRewardedVideoAvailable)
+            {
+                SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(type));
+
+                LoadingIndicator.Show();
+                IronSourceManager.Instance.ShowRewardedVideo(type, (isReward) =>
+                {
+                    LoadingIndicator.Hide();
+
+                    SBDebug.Log("isReward =" + isReward);
+
+                    if (callback != null)
+                        callback(isReward);
+                });
+            }
+            else
+            {
+                if (callback != null)
+                    callback(false);
+            }
+        };
+
+
+        if(!GameStorage.IsSetBirthDate)
+        {
+            if (pop != null)
+                pop.Hide();
+
+            ViewController.OpenBirthDatePopup((isOk) =>
+            {
+                if(isOk)
+                {
+                    if (pop != null)
+                        pop.Show();
+
+                    action();
+                }
+                else
+                {
+                    if (pop != null)
+                        pop.Show();
+
+                    if (callback != null)
+                        callback(false);
+                }
+            });
+        }
+        else
+        {
+            action();
+        }
+    }
+
+
 
     public static void DeleteUserPlayerPrefs()
     {

@@ -450,7 +450,15 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnAd(GameObject go)
         {
+            SBDebug.Log("ONAd !!!!");
 
+            CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Shop, (isRewarded) =>
+            {
+                if (isRewarded)
+                {
+                    Toast.Active("광고 보상 완료!!!!!!", 1.0f);
+                }
+            });
         }
 
         void OnGold(GameObject go)

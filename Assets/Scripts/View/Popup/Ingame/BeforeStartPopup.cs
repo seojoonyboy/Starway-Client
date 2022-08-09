@@ -283,7 +283,28 @@ public class BeforeStartPopup : Popup
 
     public void OnClickADConfirmButton()
     {
-        TweenEffectController effectController = GameScene.Instance.TweenEffectController;
+        if (GameStorage.PlayerStorage.Heart < 1)
+        {
+            this.Hide();
+            ViewController.OpenBuyHeartPopup(() =>
+            {
+                this.Show();
+            });
+        }
+        else
+        {
+            CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Move, (isRewarded) =>
+            {
+                if (isRewarded)
+                {
+                    Toast.Active("광고 보상 완료!!!!!!", 0.5f);
+
+                    this.OnClickNormalConfirmBtn();
+                }
+            }, this);
+        }
+
+        /*TweenEffectController effectController = GameScene.Instance.TweenEffectController;
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = adConfirmButton.transform;
         effectController.ResourceAddEffect(
@@ -295,7 +316,7 @@ public class BeforeStartPopup : Popup
             () =>
         {
             this.OnTriggerOk();
-        });
+        });*/
     }
     
     public void OnClickNormalConfirmBtn()

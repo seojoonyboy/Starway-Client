@@ -22,6 +22,8 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private TextMeshProUGUI noMessageText;
 
+    [SerializeField] private GameObject adItem;
+
     public new class Params : Popup.Params
     {
         public PostDto[] posts;
@@ -34,6 +36,8 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         public Int32? moveBtnLocaleCode;
 
         public Int32? footerDescLocaleCode;
+
+        public bool isADAvailable;
     }
 
     public override void OnOpen()
@@ -47,10 +51,28 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         if (pB.posts != null) 
             this.LoadData(pB.posts);
 
+        /// 테스트용.
+        /// 
+        pB.isADAvailable = true;
+
+
+        if (pB.isADAvailable)
+        {
+            this.adItem.gameObject.SetActive(true);
+            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1140f);
+            this.scroller.transform.localPosition = new Vector3(0, 410f, 0);
+        }
+        else
+        {
+            this.adItem.gameObject.SetActive(false);
+            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1388f);
+            this.scroller.transform.localPosition = new Vector3(0, 660f, 0);
+        }
+
         noMessageText.text = LocaleController.GetSystemLocale(10007);
         footerText.text = LocaleController.GetSystemLocale((pB.footerDescLocaleCode.HasValue) ? pB.footerDescLocaleCode.Value : 10006);
 
-        if (pB.posts != null && pB.posts.Length != 0)
+        if ((pB.posts != null && pB.posts.Length != 0) || pB.isADAvailable)
         {
             noMessageText.gameObject.SetActive(false);
             footerText.gameObject.SetActive(true);
@@ -142,6 +164,17 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
             return;
 
         Toast.Active(LocaleController.GetSystemLocale(322), 0.8f);
+    }
+
+    public void OnClickADShow()
+    {
+        CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Message, (isRewarded) =>
+        {
+            if (isRewarded)
+            {
+                Toast.Active("광고 보상 완료!!!!!!", 1.0f);
+            }
+        }, this);
     }
 
     public class Item

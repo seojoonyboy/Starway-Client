@@ -128,6 +128,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.goodsOne.sprite = (param.isTicketOne) ? this.goodsOneSprites.GetSprite(EventTicket) : this.goodsOneSprites.GetSprite(Diamond);
                 this.goodsTen.sprite = (param.isTicketTen) ? this.goodsTenSprites.GetSprite(EventTicket) : this.goodsTenSprites.GetSprite(Diamond);
 
+                this.adGacha.gameObject.SetActive(false);
                 this.oneGacha.SetActive(true);
                 this.subscriptionGacha.SetActive(false);
 

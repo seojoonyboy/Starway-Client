@@ -109,6 +109,12 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetInt("UID", value); }
         }
 
+        public static bool IsSetBirthDate
+        {
+            get { return PlayerPrefs.GetInt("IsSetBirthDate", 0) == 1; }
+            set { PlayerPrefs.SetInt("IsSetBirthDate", value ? 1 : 0); }
+        }
+
 
         // 웹뷰등 한/영 으로만 구분되어있는것을 가져올때 사용.
         public static Language UserAccountLanguage

@@ -771,22 +771,13 @@ namespace com.snowballs.SWHJ.presenter
         {
             SBDebug.Log("OnADGacha!!!!!");
 
-            SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoAvailable = " + IronSourceManager.Instance.IsRewardedVideoAvailable);
-
-            if (IronSourceManager.Instance.IsRewardedVideoAvailable)
+            CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Gacha, (isRewarded) =>
             {
-                SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha));
-
-                //  if (IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha))
-                //   {
-                LoadingIndicator.Show();
-                IronSourceManager.Instance.ShowRewardedVideo(IronSourceManager.ADType.Gacha, (isReward) =>
-                    {
-                        LoadingIndicator.Hide();
-                        SBDebug.Log("isReward =" + isReward);
-                    });
-           //     }
-            }
+                if(isRewarded)
+                {
+                    Toast.Active("광고 보상 완료!!!!!!", 1.0f);
+                }
+            });
         }
 
 

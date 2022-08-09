@@ -182,6 +182,62 @@ public static class ViewController
 
 
 
+    public static void OpenBirthDatePopup(Action<bool> callbak = null)
+    {
+        BirthDateInputPopup.Params param = new BirthDateInputPopup.Params();
+
+        param.Code = 67;
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.contextLocaleCode = data[0].DesLocale;
+        param.sideContextLocaleCode = data[2].DesLocale;
+        param.placeholderText = LocaleController.GetSystemLocale(data[1].GetSystemLocaleByDesLocale());
+        param.noBtnLocaleCode = data[3].DesLocale;
+        param.yesBtnLocaleCode = data[4].DesLocale;
+
+        param.LimitCount = 8;
+
+        Action<BirthDateInputPopup, string> action = (inputPopup, str) =>
+        {
+
+        };
+
+        param.tryConfirmCallback = (pop, message) =>
+        {
+            DateTime birthDate;
+          
+            if(DateTime.TryParseExact(message, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out birthDate))
+            {
+                if (birthDate.Year < 1900)
+                {
+                    Toast.Active("생년월일이 제대로 입력되지 않았습니다. 다시 입력해주세요.", 0.8f);
+                }
+                else if (birthDate >= DateTime.Now)
+                {
+                    Toast.Active("생년월일이 제대로 입력되지 않았습니다. 다시 입력해주세요.", 0.8f);
+                }
+                else
+                {
+                    GameStorage.IsSetBirthDate = true;
+                    SBDebug.Log("birthDate = " + birthDate);
+                    pop.OnTriggerOk();
+                }
+            }
+            else
+            {
+                Toast.Active("생년월일이 제대로 입력되지 않았습니다. 다시 입력해주세요.", 0.8f);
+            }
+        };
+
+        param.confirmCallback = action;
+
+        var popup = Popup.Load("BirthDateInputPopup", param, (popup, result) =>
+        {
+            callbak(result.isOnOk);          
+        });
+    }
+
+
 
     public static void OpenBuyHeartPopup(Action callback = null)
     {
@@ -226,7 +282,7 @@ public static class ViewController
 
         var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
-       // popup.contextLocaleCode = data[0].DesLocale;
+        // popup.contextLocaleCode = data[0].DesLocale;
         popup.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
 
         popup.goldSoreDataParams = GameStorage.StoreStorage.GoldStoreDisplayList;
@@ -313,7 +369,7 @@ public static class ViewController
 
 
 
-    public static void OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType type ,Action<bool> callback = null)
+    public static void OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType type, Action<bool> callback = null)
     {
         NotEnoughGoldPopup.Params popup = new NotEnoughGoldPopup.Params();
         popup.Code = 33;
@@ -365,7 +421,7 @@ public static class ViewController
         {
             RewardItemView.Param item = new RewardItemView.Param();
 
-            item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage()); 
+            item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage());
             item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemLocaleByNameLocale());
             item.count = items[i].count.ConvertCommaString();
 
@@ -374,8 +430,8 @@ public static class ViewController
 
         var rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
         {
-                if (callback != null)
-                    callback();
+            if (callback != null)
+                callback();
         });
     }
     public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
@@ -415,7 +471,7 @@ public static class ViewController
         var popup = Popup.Load("System/YesNoPopup", popupParams, (pop, result) =>
         {
             if (callback != null)
-                callback(result.isOnOk);           
+                callback(result.isOnOk);
         });
 
         return popup;
@@ -462,7 +518,7 @@ public static class ViewController
     }
 
 
-    public static void OpenApiErrorPopup( Action<bool> callback = null)
+    public static void OpenApiErrorPopup(Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
@@ -545,7 +601,7 @@ public static class ViewController
         });
     }
 
-    public static void OpenConfirmPopup(int code,  Action<bool> callback = null)
+    public static void OpenConfirmPopup(int code, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
