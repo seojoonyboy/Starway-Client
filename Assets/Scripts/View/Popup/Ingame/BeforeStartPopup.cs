@@ -297,7 +297,7 @@ public class BeforeStartPopup : Popup
             {
                 if (isRewarded)
                 {
-                    Toast.Active("광고 보상 완료!!!!!!", 0.5f);
+                    Toast.Active("광고 보상 완료!!!!!!!", 0.5f);
 
                     this.OnClickNormalConfirmBtn();
                 }
