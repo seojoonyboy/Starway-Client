@@ -77,6 +77,13 @@ namespace com.snowballs.SWHJ.presenter
                 Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
                 ATTrackingStatusBinding.RequestAuthorizationTracking(AuthorizationTrackingReceived);
             }
+            else
+            {
+                if(callback != null)
+                {
+                    callback();
+                }
+            }
         }
 
         public void AuthorizationTrackingReceived(int status)
