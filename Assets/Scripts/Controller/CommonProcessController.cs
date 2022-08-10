@@ -11,7 +11,7 @@ using com.snowballs.SWHJ.presenter;
 using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Sheets.Data;
-#if !UNITY_IOS
+#if UNITY_IOS
 using Unity.Advertisement.IosSupport;
 using UnityEngine.iOS;
 #endif
