@@ -9,7 +9,8 @@ using UnityEngine.SceneManagement;
 #if UNITY_ANDROID
 using UnityEngine.Android;
 #elif UNITY_IOS
- using UnityEngine.iOS;
+using Unity.Advertisement.IosSupport;
+using UnityEngine.iOS;
 #endif
 
 //1. SelectServerScene (서버선택)
@@ -48,10 +49,47 @@ namespace com.snowballs.SWHJ.presenter
         {
             AssetPathController.Open();
 #if UNITY_IOS
-            CommonProcessController.CheckAppTrackingTransparency();
-#endif
+            this.CheckAppTrackingTransparency(() =>
+            {
+                SceneManager.LoadScene("Game", LoadSceneMode.Additive);
+            });
+#else
             SceneManager.LoadScene("Game", LoadSceneMode.Additive);
+#endif
         }
+
+#if UNITY_IOS
+        public Action AppTrackingTransparencyCallback;
+
+        public void CheckAppTrackingTransparency(Action callback)
+        {
+            // check with iOS to see if the user has accepted or declined tracking
+            ATTrackingStatusBinding.AuthorizationTrackingStatus status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
+            Version currentVersion = new Version(Device.systemVersion);
+            Version ios14 = new Version("14.5");
+
+            SBDebug.Log("status : " + status);
+            SBDebug.Log("currentVersion : " + currentVersion.ToString());
+
+            if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED && currentVersion >= ios14)
+            {
+                this.AppTrackingTransparencyCallback = callback;
+                Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
+                ATTrackingStatusBinding.RequestAuthorizationTracking(AuthorizationTrackingReceived);
+            }
+        }
+
+        public void AuthorizationTrackingReceived(int status)
+        {
+            Debug.LogFormat("Tracking status received: {0}", status);
+            if (this.AppTrackingTransparencyCallback != null)
+            {
+                this.AppTrackingTransparencyCallback.Invoke();
+                this.AppTrackingTransparencyCallback = null;
+            }
+        }
+#endif
+
 
         private void ResizingCanvas()
         {

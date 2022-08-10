@@ -11,7 +11,7 @@ using com.snowballs.SWHJ.presenter;
 using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Sheets.Data;
-#if UNITY_IOS
+#if !UNITY_IOS
 using Unity.Advertisement.IosSupport;
 using UnityEngine.iOS;
 #endif
@@ -20,28 +20,33 @@ using UnityEngine.iOS;
 /// </summary>
 public static class CommonProcessController
 {
-#if  UNITY_IOS
-        public static void CheckAppTrackingTransparency()
+
+#if UNITY_IOS
+    public static void CheckAppTrackingTransparency(Action callback)
+    {
+        // check with iOS to see if the user has accepted or declined tracking
+        ATTrackingStatusBinding.AuthorizationTrackingStatus status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
+        Version currentVersion = new Version(Device.systemVersion);
+        Version ios14 = new Version("14.5");
+
+        Debug.Log("status : " + status);
+        Debug.Log("currentVersion : " + currentVersion.ToString());
+
+        if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED && currentVersion >= ios14)
         {
-            // check with iOS to see if the user has accepted or declined tracking
-            ATTrackingStatusBinding.AuthorizationTrackingStatus status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
-            Version currentVersion = new Version(Device.systemVersion);
-            Version ios14 = new Version("14.5");
-
-            Debug.Log("status : " + status);
-            Debug.Log("currentVersion : " + currentVersion.ToString());
-
-            if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED && currentVersion >= ios14)
-            {
-                Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
-                ATTrackingStatusBinding.RequestAuthorizationTracking();
-            }
+            Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
+            ATTrackingStatusBinding.RequestAuthorizationTracking(AuthorizationTrackingReceived);
         }
+        else
+        {
+            callback();
+        }
+    }
 
     public static void AuthorizationTrackingReceived(int status)
-        {
-            Debug.LogFormat("Tracking status received: {0}", status);
-        }
+    {
+        Debug.LogFormat("Tracking status received: {0}", status);
+    }
 
 #endif
 
