@@ -1269,14 +1269,18 @@ namespace com.snowballs.SWHJ.client.model
                     //다음 스테이지 정보가 없는 경우
                     else
                     {
-                        nextLevel = 1;
+                        if (GetNextChallengeStage.HasValue)
+                            nextLevel = GetNextChallengeStage.Value;
+                        else
+                            nextLevel = 1;
+                        
                         stageMode = StageMode.CHALLENGE;
                     }
                 }
-                //도전 모드 + 무한 모드
+                //도전 모드 또는 무한 모드
                 else
                 {
-                    //도전모드 다음 스테이지가 있으면 도전모드로
+                    //도전모드 다음 스테이지가 있으면 해당 도전모드 스테이지 레벨로 세팅
                     if (this.GetNextChallengeStage.HasValue)
                     {
                         stageMode = StageMode.CHALLENGE;
