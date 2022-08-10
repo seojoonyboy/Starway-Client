@@ -186,14 +186,14 @@ public static class ViewController
     {
         BirthDateInputPopup.Params param = new BirthDateInputPopup.Params();
 
-        param.Code = 67;
+        param.Code = 73;
 
         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
         param.contextLocaleCode = data[0].DesLocale;
-        param.sideContextLocaleCode = data[2].DesLocale;
-        param.placeholderText = LocaleController.GetSystemLocale(data[1].GetSystemLocaleByDesLocale());
-        param.noBtnLocaleCode = data[3].DesLocale;
-        param.yesBtnLocaleCode = data[4].DesLocale;
+        param.sideContextLocaleCode = data[1].DesLocale;
+        param.placeholderText = "";// LocaleController.GetSystemLocale(data[1].GetSystemLocaleByDesLocale());
+        param.noBtnLocaleCode = data[2].DesLocale;
+        param.yesBtnLocaleCode = data[3].DesLocale;
 
         param.LimitCount = 8;
 
@@ -452,6 +452,118 @@ public static class ViewController
             if (callback != null)
                 callback(result.isOnOk);
         });
+    }
+
+    public static void OpenRecommendPackagePopup(int code)
+    {
+        if (!GameStorage.StoreStorage.RecommendStoreMap.ContainsKey(code))
+        {
+            // 추천상품에 들어있지 않은 코드. return 해서 해당 버튼을 지우거나한다.
+            return;
+        }
+
+        var item = GameStorage.StoreStorage.RecommendStoreMap[code];
+
+        var now = SBTime.Instance.ServerTime;
+        if (!item.IsDisplayed(now))
+        {
+            // 판매중인 시간이 아님. return 해서 해당 버튼을 지우거나한다.
+            return;
+        }    
+
+        PackageBuyPopup.Params detailPopup = new PackageBuyPopup.Params();
+        detailPopup.Code = 89;
+
+        var passLocaleData = SBDataSheet.Instance.PopupInfo[detailPopup.Code].GetPopUpLocale();
+
+        detailPopup.isCloseBtnNeed = true;
+
+        detailPopup.imagePath = TextureController.GetTexturePath(item.StoreData.GetStoreResourceByDesImage());
+
+        detailPopup.timeFunc = () =>
+        {
+            return SBTime.Instance.ServerTime;
+        };
+
+        detailPopup.endTime = item.SellEndAt;
+
+        detailPopup.price = string.Empty;
+        if (item.InAppBool)
+        {
+            if (PurchaseController.GetProductInfo(item.Sku) != null)
+            {
+                detailPopup.price = PurchaseController.GetProductInfo(item.Sku).CurrencyString;
+            }
+            else
+            {
+                detailPopup.price = "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
+            }
+        }
+        else
+        {
+            detailPopup.price = item.GoodsPrice.ConvertCommaString();
+        }
+
+        detailPopup.data = item;
+
+        detailPopup.count = string.Empty;
+
+        // 하루 구매제한.
+        if (item.StoreData.BuyLimitPerDay > 0)
+        {
+            int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(item.Code).daily;
+            detailPopup.count = string.Format(LocaleController.GetSystemLocale(204), item.StoreData.BuyLimitPerDay - buyCount, item.StoreData.BuyLimitPerDay);
+
+            if ((item.StoreData.BuyLimitPerDay - buyCount) <= 0)
+            {
+                detailPopup.isSoldOut = true;
+            }
+        }
+        // 계정당 횟수 제한.
+        if (item.StoreData.BuyLimitPerAccount > 0)
+        {
+            // 쿨타임이 있음.
+            if (item.StoreData.GoodsCoolTime > 0)
+            {
+                int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(item.Code).inResetCycle;
+                detailPopup.count = string.Format(LocaleController.GetSystemLocale(203), item.StoreData.BuyLimitPerAccount - buyCount);
+
+                if ((item.StoreData.BuyLimitPerAccount - buyCount) <= 0)
+                {
+                    detailPopup.isSoldOut = true;
+                }
+            }
+            else
+            {
+                int buyCount = (int)GameStorage.PlayerStorage.GetRecommendStoreCounting(item.Code).total;
+                detailPopup.count = string.Format(LocaleController.GetSystemLocale(203), item.StoreData.BuyLimitPerAccount - buyCount);
+
+                if ((item.StoreData.BuyLimitPerAccount - buyCount) <= 0)
+                {
+                    detailPopup.isSoldOut = true;
+                }
+            }
+        }
+
+        if (item.InAppBool)
+        {
+            detailPopup.infomationText = LocaleController.GetSystemLocale(205);
+        }
+
+        detailPopup.soldOutText = LocaleController.GetSystemLocale(212);
+
+        Popup.Load("PackageBuyPopup", detailPopup, (pop, result) =>
+        {
+            if (result.isOnOk)
+            {
+                // 상품 구매 완료.
+            }
+            else
+            {
+
+            }
+        });
+
     }
 
 

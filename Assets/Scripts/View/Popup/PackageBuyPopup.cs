@@ -16,7 +16,8 @@ public class PackageBuyPopup : Popup
 {
     [SerializeField] private RawImage image;
 
-  
+    [SerializeField] private GameObject remainingTimeObj;
+
     [SerializeField] private TMP_Text remainingTime;
 
     [SerializeField] private TMP_Text price;
@@ -74,15 +75,23 @@ public class PackageBuyPopup : Popup
             this.buyButton.transform.localPosition = new Vector3(0f, -566f, 0f);
         }
 
-        var now = param.timeFunc();
-        var remainingTime = param.endTime - now;
-
-        var signal = new CancellableSignal(() =>
+        if (param.endTime == DateTime.MaxValue)
         {
-            return this == null;
-        });
+            this.remainingTimeObj.SetActive(false);
+        }
+        else
+        {
+            this.remainingTimeObj.SetActive(true);
+            var now = param.timeFunc();
+            var remainingTime = param.endTime - now;
 
-        CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
+
+            CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+        }
 
     }
 

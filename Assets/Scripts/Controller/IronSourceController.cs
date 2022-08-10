@@ -9,6 +9,7 @@ public class IronSourceController : MonoBehaviour
 
     private void Awake()
     {
+#if !UNITY_EDITOR
         if (GameObject.Find(IronSourceString) == null)
         {
             GameObject go = Instantiate(new GameObject());
@@ -24,5 +25,6 @@ public class IronSourceController : MonoBehaviour
         {
             SBDebug.Log("################## Already Exist [" + IronSourceString + "] GameObject ##################");
         }
+#endif
     }
 }

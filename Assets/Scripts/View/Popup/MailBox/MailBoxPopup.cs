@@ -23,6 +23,9 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI noMessageText;
 
     [SerializeField] private GameObject adItem;
+    [SerializeField] private TextMeshProUGUI adHeaderText;
+    [SerializeField] private TextMeshProUGUI adContext;
+    [SerializeField] private TextMeshProUGUI adViewText;
 
     public new class Params : Popup.Params
     {
@@ -59,6 +62,9 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         if (pB.isADAvailable)
         {
             this.adItem.gameObject.SetActive(true);
+            this.adHeaderText.text = LocaleController.GetSystemLocale(10001);
+            this.adContext.text = LocaleController.GetSystemLocale(10002);
+            this.adViewText.text = LocaleController.GetSystemLocale(10003);
             this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1140f);
             this.scroller.transform.localPosition = new Vector3(0, 410f, 0);
         }
