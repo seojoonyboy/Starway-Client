@@ -2229,7 +2229,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Live
+  m_text: 'Live
+
+    https://swhj-asset-live.snowballs.kr/access/live.json'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
@@ -2636,7 +2638,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Alpha
+  m_text: 'Alpha
+
+    https://swhj-alpha.snowballs.kr:9100/api/external/access'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}

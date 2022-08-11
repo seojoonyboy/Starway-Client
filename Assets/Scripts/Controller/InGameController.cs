@@ -1240,7 +1240,9 @@ public class InGameController : BaseController
                     var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
 
                     pathList.Add(imagePath);
-
+                    
+                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
+                    
                     TextureController.PreloadTexture(pathList, (result) =>
                     {
                         //로비로 이동
@@ -1252,8 +1254,6 @@ public class InGameController : BaseController
 
                         Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                         {
-                            //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
-                            GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
                             SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
                             
                             GameScene.Instance.UnLockBackButton();
