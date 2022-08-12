@@ -627,7 +627,9 @@ namespace Artistar.Puzzle.Core
                     for (int r=0; r<s.rowCount; r++) {
                         Cell cell = s.cells[r, c];
                         if (Check_MiddleBlock(me, cell) && type == cell.block.type) 
-                            cells.Add(cell);
+                            // 바리케이드에 갖쳐 있다면 넣지 않는다.
+                            if (null == cell.topBlock || BlockType.Barricade != cell.topBlock.type)
+                                cells.Add(cell);
                     }
                 if (null == result || result.Count < cells.Count)
                     result = cells;
