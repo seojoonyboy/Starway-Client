@@ -1222,6 +1222,9 @@ public class InGameController : BaseController
             {
                 if(!canClick) return;
                 canClick = false;
+                
+                GameScene.Instance.GoodsView.gameObject.SetActive(false);
+                
                 this.SubmitResult((isSuccess) =>
                 {
                     if (isSuccess)
@@ -1240,9 +1243,7 @@ public class InGameController : BaseController
                     var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
 
                     pathList.Add(imagePath);
-                    
-                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                    
+
                     TextureController.PreloadTexture(pathList, (result) =>
                     {
                         //로비로 이동
