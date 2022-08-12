@@ -893,6 +893,9 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
                         {
+                            var targetItem = LobbyScene.unreceivedStageReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) LobbyScene.unreceivedStageReward.Remove(targetItem);
+                            
                             List<VariationItemDto> items = responseDto.data.acquiredItems.ToList();
                             ViewController.OpenRewardPopup(items, () =>
                             {
@@ -1130,8 +1133,11 @@ namespace com.snowballs.SWHJ.presenter
 
         protected override void OnClose()
         {
-            if(GameScene.Instance.GoodsView !=null)
-                GameScene.Instance.GoodsView.HideGetGold();
+            if (GameScene.Instance != null)
+            {
+                if(GameScene.Instance.GoodsView !=null)
+                    GameScene.Instance.GoodsView.HideGetGold();
+            }
 
             this.RemoveMainViewEvents();
             this.RemoveNotify();
