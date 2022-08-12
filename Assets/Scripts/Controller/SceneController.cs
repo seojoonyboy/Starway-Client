@@ -47,9 +47,6 @@ public class SceneController : MonoBehaviour
     {
         SceneController.openCallback = callback;
 
-        SBDebug.Log("Scene Changed");
-        BroadcastTunnel<string, int>
-            .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
         CoroutineTaskManager.AddTask(LoadScene(scene));
     }
 
@@ -93,7 +90,9 @@ public class SceneController : MonoBehaviour
             GameScene.Instance.RefreshAudio(scene);
         }
 
-      
+        SBDebug.Log("Scene Changed");
+        BroadcastTunnel<string, int>
+            .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
 
         SceneController.currentSceneSceneId = scene;
 

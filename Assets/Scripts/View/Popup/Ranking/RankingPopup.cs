@@ -112,19 +112,4 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         public Int32 level;
         public Int32 profileCode;
     }
-    
-    private string[] dummyHeader = new string[]
-    {
-        "aavas",
-        "asdavr",
-        "sdaqwfq",
-        "sdqr1sadfasd",
-        "123",
-        "2314r",
-        "sf13rfq",
-        "g23tsa",
-        "ttt",
-        "aaa",
-        "atfws"
-    };
 }

@@ -411,18 +411,24 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnHeart(GameObject go)
         {
+            if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
+            
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Heart, go);
         }
 
         public void OnGold(GameObject go)
         {
+            if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
+            
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Gold, go);
         }
 
         public void OnDiamond(GameObject go)
         {
+            if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
+            
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Diamond, go);
         }
