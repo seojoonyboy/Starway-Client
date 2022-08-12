@@ -4306,6 +4306,7 @@ namespace com.snowballs.SWHJ.client.model
         public EventStorage()
         {
             #region BannerEvent
+
             this.LobbyBannerMap = new Dictionary<int, LobbyBannerData>();
             var lobbyBannerSheetData = SBDataSheet.Instance.LobbyBanner;
             foreach (LobbyBanner data in lobbyBannerSheetData.Values)
@@ -4313,16 +4314,18 @@ namespace com.snowballs.SWHJ.client.model
                 LobbyBannerData lobbyBannerData = new LobbyBannerData(data);
                 LobbyBannerMap.Add(data.Code, lobbyBannerData);
             }
-            
-            this.UpdateLobbyBannerDataList();
-            #endregion
 
-            #region PassEvent
-            CoroutineTaskManager.AddTask(InitPassEventData());
+            this.UpdateLobbyBannerDataList();
+
             #endregion
         }
 
-        IEnumerator InitPassEventData()
+        public void InitPassEventData(Action cb)
+        {
+            CoroutineTaskManager.AddTask(_InitPassEventData(cb));
+        }
+
+        IEnumerator _InitPassEventData(Action cb)
         {
             yield return null;
             
@@ -4356,12 +4359,17 @@ namespace com.snowballs.SWHJ.client.model
                 PassEventDataMap.Add(passInfo.Code, passEventData);
             }
             this.UpdatePassEventDisplayList();
+            cb?.Invoke();
         }
 
         public PassEventData GetPassEventData(int code)
         {
             if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return null;
 
+            //test code
+            code = 1;
+            //end test code
+            
             return this.PassEventDisplayList.Find(x => x.Code == code);
         }
 
@@ -4454,6 +4462,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             public PassInfo passInfo;
             public PassDto passDto;
+            public List<PassRewardDto> playerRewards;
             
             public PassEventData(PassInfo data)
             {
@@ -4463,11 +4472,14 @@ namespace com.snowballs.SWHJ.client.model
             public void SetPassDto(PassDto passDto)
             {
                 this.passDto = passDto;
+                this.playerRewards = passDto.rewards.ToList();
             }
 
-            public void UpdateReceiveInfo(bool isPremium, AcquiredItemDto itemDto)
+            public void UpdateReceiveInfo(int itemIndex, bool isPremium, AcquiredItemDto acquiredItemDto)
             {
-                //TODO ...
+                PassRewardDto passReward = new PassRewardDto(itemIndex + 1, !isPremium, isPremium);
+                this.playerRewards.Add(passReward);
+                this.passDto.rewards = this.playerRewards.ToArray();
             }
             
             public int Code { get { return this.passInfo.Code; } }

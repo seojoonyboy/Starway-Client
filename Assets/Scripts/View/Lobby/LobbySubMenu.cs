@@ -41,6 +41,9 @@ namespace com.snowballs.SWHJ.client.view
                         LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
                         LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
                         
+                        buttonViewParams.lobbyIconData = lobbyIconData;
+                        buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
+                        
                         var maxExp = storagePassInfo.passInfo.ExpPerLev;
                         var playerPassInfo = playerStorage.PlayerDto.pass;
 

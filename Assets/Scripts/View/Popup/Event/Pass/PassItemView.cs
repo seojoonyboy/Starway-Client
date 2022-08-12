@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
@@ -42,14 +43,22 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject rewardArea, infiniteGoldArea;
     [SerializeField] private Slider goldGauge;
     [SerializeField] private GameObject goldReceiveButtonObj;
+    [SerializeField] private GameObject goldLockObj;
+    
+    [SerializeField] private Material grayScale;
     
     private STATE normalRewardState;        //현재 일반 보상 버튼 상태
     private STATE premiumRewardState;       //프리미엄 보상 버튼 상태
 
+    private PassDto passDto;
     private PassRewardDto passRewardDto;
     private PassReward passReward;
+    
     private PassPopup passPopup;
+
+    private int itemIndex;
     private int passCode;
+    
     private Texture2D goldInfiniteTexture;
     private Action onClickGoldReceive;
     public class Params
@@ -62,8 +71,12 @@ public class PassItemView : EnhancedScrollerCellView
         public PassPopup passPopup;
         public int itemIndex;               //현재 Item의 Index 값
         
+        public PassDto passDto;
+        public int maxGoldValue;
+        
         public PassRewardDto passRewardDto;
         public PassReward passReward;
+        
         public int currentPassLevel;
 
         public Action onClickGoldReceive;
@@ -75,6 +88,15 @@ public class PassItemView : EnhancedScrollerCellView
     
     public void SetData(Params data)
     {
+        this.passDto = data.passDto;
+        this.passRewardDto = data.passRewardDto;
+        this.passReward = data.passReward;
+            
+        this.levelText.text = data.itemIndex.ToString();
+        this.itemIndex = data.itemIndex;
+        this.passPopup = data.passPopup;
+        this.passCode = data.passCode;
+        
         //마지막 아이템 [골드 보상 영역]
         if (data.itemIndex > data.lastIndex)
         {
@@ -94,9 +116,9 @@ public class PassItemView : EnhancedScrollerCellView
                 image.SetNativeSize();
                 isGoldTextureInit = true;
             }
-
+            
             this.onClickGoldReceive = data.onClickGoldReceive;
-            this.CheckCanGoldReceiveCondition();
+            this.InitBonusGold(data.passDto, data.maxGoldValue);
         }
         else
         {
@@ -105,13 +127,7 @@ public class PassItemView : EnhancedScrollerCellView
             
             this.Reset(true);
             this.Reset(false);
-            
-            this.passRewardDto = data.passRewardDto;
-            this.passReward = data.passReward;
-            this.levelText.text = data.itemIndex.ToString();
-            this.passPopup = data.passPopup;
-            this.passCode = data.passCode;
-            
+
             //focus 되었을 때 배경 텍스쳐 세팅
             {
                 WWWFile.DownloadPath downloadPath =
@@ -207,9 +223,10 @@ public class PassItemView : EnhancedScrollerCellView
             this.premiumUnlockStateObj.SetActive(isPremium);
 
             //다음 목표 UI 포커싱
-            if (data.itemIndex == 0)
+            if (data.currentPassLevel == 0)
             {
-                this.bgOn.SetActive(true);
+                if(data.itemIndex == 1) this.bgOn.SetActive(true);
+                else this.bgOn.SetActive(false);
             }
             else
             {
@@ -328,7 +345,14 @@ public class PassItemView : EnhancedScrollerCellView
 
     public void OnClickRequestRewardButton(bool isPremium)
     {
-        SBDebug.Log("OnClickRequestRewardButton " + isPremium);
+        if (isPremium)
+        {
+            if (this.premiumLockStateObj.activeSelf)
+            {
+                SBDebug.Log("Premium 이 lock 상태입니다!");
+                return;
+            }
+        }
         
         //요청 완료시 toast message를 띄운다
         //Received 상태로 변경한다.
@@ -356,7 +380,7 @@ public class PassItemView : EnhancedScrollerCellView
                     {
                         SBDebug.Log("<color=green>수령 Ack 완료</color>");
                         Toast.Active("보상을 수령하였습니다.", 0.8f);
-                        this.passPopup.RefreshForce(this.passCode, responseDto.data, isPremium);
+                        this.passPopup.RefreshForce(this.passCode, this.itemIndex, responseDto.data, isPremium);
                     }
                     else
                     {
@@ -390,14 +414,62 @@ public class PassItemView : EnhancedScrollerCellView
         
     }
 
-    public void CheckCanGoldReceiveCondition()
+    public void InitBonusGold(PassDto passDto, int maxGoldValue)
     {
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        bool isPremium = playerStorage.PlayerDto.pass.isPremium;
+
+        //프리미엄 미구독인 경우 Lock 처리
+        if (!isPremium)
+        {
+            this.goldLockObj.SetActive(true);
+            this.goldReceiveButtonObj.SetActive(true);
+            this.goldReceiveButtonObj.GetComponent<Image>().material = this.grayScale;
+            this.goldReceiveButtonObj.GetComponent<Button>().interactable = false;
+        }
+        //프리미엄 구독중인 경우
+        else
+        {
+            this.goldLockObj.SetActive(false);
+            this.goldReceiveButtonObj.SetActive(true);
+            
+            if (passDto.canReceiveBonus)
+            {
+                this.goldReceiveButtonObj.GetComponent<Image>().material = null;
+                this.goldReceiveButtonObj.GetComponent<Button>().interactable = true;
+            }
+            else
+            {
+                this.goldReceiveButtonObj.GetComponent<Image>().material = this.grayScale;
+                this.goldReceiveButtonObj.GetComponent<Button>().interactable = false;
+            }
+        }
         
+        this.goldGauge.maxValue = maxGoldValue;
+        this.goldGauge.value = passDto.bonus;
     }
 
     public void OnClickGoldReceiveButton()
     {
-        this.onClickGoldReceive?.Invoke();
+        CodeDto codeDto = new CodeDto(this.passCode);
+        string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
+            0, 
+            codeDto, 
+            timeHash, 
+            Guid.NewGuid().ToString()
+        );
+
+        GamePass.Bonus(requestDto, responseDto =>
+        {
+            List<VariationItemDto> items = responseDto.data.acquiredItems.ToList();
+            ViewController.OpenRewardPopup(items, () =>
+            {
+                this.onClickGoldReceive?.Invoke();
+                
+                //TODO 골드 게이지 갱신
+            });
+        });
     }
     
     public enum STATE

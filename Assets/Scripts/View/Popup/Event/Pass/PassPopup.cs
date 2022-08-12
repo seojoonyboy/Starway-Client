@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
@@ -50,7 +51,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         public PassInfo passInfo;
         public int currentPassLevel;
         
-        public List<PassReward> passReward;
+        public List<PassRewardDto> passReward;
     }
     
     public Func<DateTime> timeFunc;
@@ -89,49 +90,48 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     {
         _data = new List<PassItemView.Params>();
         
-        string focusedItemBgResAddress = string.Empty;
-        
-        var rewards = p.passReward;
+        var rewards = p.passInfo.GetLevReward();
         for (int i = 0; i < rewards.Count; i++)
         {
             PassItemView.Params item = new PassItemView.Params();
             item.itemIndex = i;
             item.focusedTextureFilePath = this.GetItemFocusedFilePath(p.passInfo);
+            item.maxGoldValue = p.passInfo.GoldBonusRewardMax;
+
+            item.passDto = p.passDto;
+            item.passReward = rewards[i];
+            item.passPopup = this;
+            item.passCode = p.passCode;
+            
+            item.lastIndex = rewards.Count - 1;
+            item.onClickGoldReceive = this.OnClickGoldReceiveButton;
+            item.currentPassLevel = p.passDto.level;
             
             if (p.passDto.rewards == null) item.passRewardDto = null;
             else
             {
-                if(p.passDto.rewards.Length - 1 >= i)
-                    item.passRewardDto = p.passDto.rewards[i];
-                else
-                {
-                    item.passRewardDto = null;
-                }
+                //code값이 pass level과 매칭됨
+                var targetPassReward = p.passDto.rewards
+                    .ToList()
+                    .Find(x => x.code == item.itemIndex + 1);
+                item.passRewardDto = targetPassReward;
             }
-            
-            item.passReward = p.passReward[i];
-            item.passPopup = this;
-            item.passCode = p.passCode;
-            item.lastIndex = p.passReward.Count - 1;
-            item.onClickGoldReceive = this.OnClickGoldReceiveButton;
-            item.currentPassLevel = p.currentPassLevel;
-            
-            _data.Add(item);
 
             var verticalLayoutGroup = this.scroller.Container.GetComponent<VerticalLayoutGroup>();
             if (verticalLayoutGroup != null)
             {
                 verticalLayoutGroup.padding.bottom = 200;
-                SBDebug.Log("!!!!");
             }
+            
+            _data.Add(item);
         }
         
         //골드 획득 영역
         PassItemView.Params lastItem = new PassItemView.Params();
         lastItem.passPopup = this;
         lastItem.passCode = p.passCode;
-        lastItem.itemIndex = p.passReward.Count;
-        lastItem.lastIndex = p.passReward.Count - 1;
+        lastItem.itemIndex = rewards.Count;
+        lastItem.lastIndex = rewards.Count - 1;
         _data.Add(lastItem);
     }
 
@@ -632,14 +632,25 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         base.OnTriggerX();
     }
 
-    /// <param name="itemDto">획득한 item 정보</param>
-    public void RefreshForce(int passCode, AcquiredItemDto itemDto, bool isPremium)
+    /// <param name="acquiredItemDto">획득한 item 정보</param>
+    public void RefreshForce(int passCode, int itemIndex, AcquiredItemDto acquiredItemDto, bool isPremium)
     {
         //Storage 단에서 Data를 갱신한다. (EventStorage)
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var targetEventData = eventStorage.GetPassEventData(passCode);
         
         if(targetEventData == null) return;
-        targetEventData.UpdateReceiveInfo(isPremium, itemDto);
+        targetEventData.UpdateReceiveInfo(itemIndex, isPremium, acquiredItemDto);
+
+        var pB = this.paramBuffer as Params;
+        if (pB != null)
+        {
+            pB.passDto.rewards = targetEventData.passDto.rewards;
+            this.paramBuffer = pB;
+
+            this.LoadData(pB);
+        }
+        
+        this.scroller.ReloadData();
     }
 }

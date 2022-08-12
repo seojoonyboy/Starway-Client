@@ -289,26 +289,15 @@ namespace com.snowballs.SWHJ.presenter
             var eventData = eventStorage.GetPassEventData(lobbyIcon.PassID);
             
             SBDebug.Log(eventData);
-            // p.passDto = responseDto.data;
-            // p.passCode = passCode;
-            // Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
-            // {
-            //     if (result.args != null)
-            //     {
-            //         bool needReOpen = (bool)result.args == true;
-            //         if (needReOpen)
-            //         {
-            //             //재귀 호출
-            //             OnPassBtnClicked(arg1, arg2);
-            //         }
-            //         else
-            //         {
-            //                 
-            //         }
-            //     }
-            //     GameStorage.Instance.GetStorage<PlayerStorage>()
-            //         .UpdatePlayerInfo();
-            // });
+            p.passDto = eventData.passDto;
+            p.passCode = eventData.Code;
+            p.passInfo = eventData.passInfo;
+            p.passReward = eventData.playerRewards;
+            
+            Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
+            {
+                
+            });
         }
         
         private void OnRankingBtnClicked(int arg1, object arg2)
@@ -1035,30 +1024,34 @@ namespace com.snowballs.SWHJ.presenter
         //서버에서 가져온 orderIndex와 texture 정보로 세팅한다.
         private void SetSideMenus()
         {
-            var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values;
-            List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
-            List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
-            foreach (LobbyIcon lobbyIcon in lobbyIconValues)
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            eventStorage.InitPassEventData(() =>
             {
-                //left side
-                if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
-                //right side
-                else if (lobbyIcon.SideSelect == 2) rightLobbyIcons.Add(lobbyIcon);
-            }
+                var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values;
+                List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
+                List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
+                foreach (LobbyIcon lobbyIcon in lobbyIconValues)
+                {
+                    //left side
+                    if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
+                    //right side
+                    else if (lobbyIcon.SideSelect == 2) rightLobbyIcons.Add(lobbyIcon);
+                }
             
-            LobbyView lobbyView = (LobbyView)this.mainSceneView;
+                LobbyView lobbyView = (LobbyView)this.mainSceneView;
 
-            LobbySubMenu.Params leftSubMenuParam = new LobbySubMenu.Params();
-            leftSubMenuParam.iconDatas = leftLobbyIcons
-                .OrderBy(x => x.SideSelect)
-                .ToList();
-            lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
+                LobbySubMenu.Params leftSubMenuParam = new LobbySubMenu.Params();
+                leftSubMenuParam.iconDatas = leftLobbyIcons
+                    .OrderBy(x => x.SideSelect)
+                    .ToList();
+                lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
 
-            LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
-            rightSubMenuParam.iconDatas = rightLobbyIcons
-                .OrderBy(x => x.OrderIndex)
-                .ToList();
-            lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
+                LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
+                rightSubMenuParam.iconDatas = rightLobbyIcons
+                    .OrderBy(x => x.OrderIndex)
+                    .ToList();
+                lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
+            });
         }
 
         private void OnClickSideBtn(int btnCode, LobbyIcon lobbyIconData)
