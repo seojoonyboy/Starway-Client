@@ -1141,6 +1141,8 @@ namespace com.snowballs.SWHJ.presenter
 
             this.RemoveMainViewEvents();
             this.RemoveNotify();
+            
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.UNCONFIRMED);
         }
 
         //좌측, 우측 사이드 메뉴 세팅
