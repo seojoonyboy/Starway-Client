@@ -1678,6 +1678,13 @@ namespace com.snowballs.SWHJ.presenter
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
+                        CommonProcessController.TrackEvent("Deco", "try_deco", frameGachaCode.ToString(), value: 1);
+
+                        if (currencyItem == PaymentItem.Gold)
+                        {
+                            CommonProcessController.TrackEvent("Economy", "use_gold", "try_deco", frameGachaCode.ToString(), price);
+                        }
+
                         // 카드 셋팅.
                         GameStorage.MyCardStorage.AddCard(gachaResponse.data.card);
 

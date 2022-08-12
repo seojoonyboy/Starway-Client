@@ -111,11 +111,14 @@ public class BuyGoldPopup : Popup
 
         CommonProcessController.BuyGold(data, currencyItem, (response, buyNo, dataCode) =>
         {
-            // BuyByMileage 성공.
+            // BuyGold 성공.
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
+                CommonProcessController.TrackEvent("Economy", "use_dia", "buy_gold", "Shop", data.GoodsPrice);
+
                 CommonProcessController.Ack(CommonProcessController.AckType.Gold, buyNo, dataCode, (ackResponse) =>
                 {
+                    CommonProcessController.TrackEvent("Economy", "earn_gold", "buy_gold", value: data.GoodsPrice);
                     // Ack 성공.
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
@@ -223,6 +226,26 @@ public class BuyGoldPopup : Popup
                         ViewController.OpenRewardPopup(items, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                            if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                            {
+                                for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                {
+                                    var data = result.AcquiredDto.acquiredItems[i];
+                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
+                                    }
+                                }
+                            }
 
                             this.packageItem.gameObject.SetActive(false);
 

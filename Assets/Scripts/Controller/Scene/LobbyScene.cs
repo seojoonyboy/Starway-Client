@@ -696,7 +696,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 p.magazinePath = null;
             }
-            
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
+
             Popup.Load("Profile/MyInfoPopup", p, (popup, result) =>
             {
                 
@@ -1228,6 +1230,8 @@ namespace com.snowballs.SWHJ.presenter
                         selectedStageDto = respDto.data.stage;
 
                         GameStorage.PlayerStorage.StageClearGoldCount = 0;
+
+                        CommonProcessController.TrackEvent("StagePlay", "try_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), 1);
 
                         isFinished = true;
                     }

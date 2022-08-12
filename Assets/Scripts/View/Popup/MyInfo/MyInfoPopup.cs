@@ -327,6 +327,9 @@ public class MyInfoPopup : Popup
         p.isCloseBtnNeed = true;
 
         this.Hide();
+
+        TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_setting", 1);
+
         Popup.Load("GameConfigPopup", p, (popup, result1) =>
         {
             this.Show();
@@ -463,7 +466,13 @@ public class MyInfoPopup : Popup
         {
             localeText = SBDataSheet.Instance.SystemLocale[12].KoKR;
         }
-        
+
+#if SBDebug
+        SBDebug.Log("G = " + PlayerPrefs.GetString("GUEST"));
+        SBDebug.Log("R = " + PlayerPrefs.GetString("REFRESH_TOKEN"));
+        SBDebug.Log("E = " + PlayerPrefs.GetString("REFRESH_TOKEN_EXPIRES_IN"));
+#endif
+
         Toast.Active(localeText, 0.8f);
     }
 

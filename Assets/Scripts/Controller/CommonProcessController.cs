@@ -61,11 +61,11 @@ public static class CommonProcessController
 
         Debug.Log("buyNo = " + buyNo);
 
-       // string appAccountToken = string.Empty;
+        // string appAccountToken = string.Empty;
 
 #if !UNITY_IOS
-     //    appAccountToken = Guid.NewGuid().ToString();
-     //    PurchaseController.SetApplicationUsername(appAccountToken);
+        //    appAccountToken = Guid.NewGuid().ToString();
+        //    PurchaseController.SetApplicationUsername(appAccountToken);
 #endif
         StoreBuyDto dto = new StoreBuyDto(data.Code, 0, buyNo, true, 0, 0, purchaseData, appAccountToken);
 
@@ -86,11 +86,11 @@ public static class CommonProcessController
     }
 
     public enum AckType
-    { 
+    {
         None = 0,
         Recommend = 1,
         Diamond = 2,
-        Gold =3,
+        Gold = 3,
         Mileage = 4,
         StagePurchase = 5
     }
@@ -103,7 +103,7 @@ public static class CommonProcessController
         {
             case AckType.Recommend:
                 resource = "RecommendStore";
-                break; 
+                break;
 
             case AckType.Diamond:
                 resource = "DiaStore";
@@ -116,7 +116,7 @@ public static class CommonProcessController
             case AckType.Mileage:
                 resource = "MileageStore";
                 break;
-            
+
             case AckType.StagePurchase:
                 resource = "StagePurchaseInfo";
                 break;
@@ -146,7 +146,7 @@ public static class CommonProcessController
                     case AckType.Mileage:
                         GameStorage.PlayerStorage.UpdateMileageCount(dataCode);
                         break;
-                    
+
                     case AckType.StagePurchase:
                         GameStorage.PlayerStorage.UpdateStagePurchaseCount(dataCode);
                         break;
@@ -272,7 +272,7 @@ public static class CommonProcessController
 
         int membershipCode = 0;
 
-        if((RecommendProductType)data.StoreData.GoodsType == RecommendProductType.Subscription)
+        if ((RecommendProductType)data.StoreData.GoodsType == RecommendProductType.Subscription)
         {
             var memberShipList = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.Code);
 
@@ -347,30 +347,30 @@ public static class CommonProcessController
     {
         string remaining = string.Empty;
 
-        switch(type)
+        switch (type)
         {
             case TimeStringType.Day:
-                    remaining = LocaleController.GetSystemLocale(300);// "{0}일 남음";
+                remaining = LocaleController.GetSystemLocale(300);// "{0}일 남음";
                 break;
 
-           case TimeStringType.DayHour:
-                    remaining = LocaleController.GetSystemLocale(301); //"{0}일 {1}시간 남음";
+            case TimeStringType.DayHour:
+                remaining = LocaleController.GetSystemLocale(301); //"{0}일 {1}시간 남음";
                 break;
 
             case TimeStringType.HourMinute:
-                    remaining = LocaleController.GetSystemLocale(302); //"{0}시간 {1}분 남음";
+                remaining = LocaleController.GetSystemLocale(302); //"{0}시간 {1}분 남음";
                 break;
 
             case TimeStringType.Minute:
-                    remaining = LocaleController.GetSystemLocale(303); //"{0}분 남음";
+                remaining = LocaleController.GetSystemLocale(303); //"{0}분 남음";
                 break;
 
             case TimeStringType.MinuteSecond:
-                    remaining = LocaleController.GetSystemLocale(304); ;// "{0}분 {1}초 남음";
+                remaining = LocaleController.GetSystemLocale(304); ;// "{0}분 {1}초 남음";
                 break;
 
             case TimeStringType.Second:
-                    remaining = LocaleController.GetSystemLocale(305);// "{0}초 남음";
+                remaining = LocaleController.GetSystemLocale(305);// "{0}초 남음";
                 break;
         }
 
@@ -415,7 +415,7 @@ public static class CommonProcessController
         if (Uri == null)
             return;
 
-        if(Uri.Contains("http://") || Uri.Contains("https://"))
+        if (Uri.Contains("http://") || Uri.Contains("https://"))
         {
             ViewController.OpenWebView(Uri, () =>
             {
@@ -615,18 +615,18 @@ public static class CommonProcessController
     {
         int code = int.Parse(subUri);
 
-        var path  = TextureController.GetTexturePath(SBDataSheet.Instance.BannerResource[code]);
+        var path = TextureController.GetTexturePath(SBDataSheet.Instance.BannerResource[code]);
 
         ViewController.OpenFullImagePopup(path, (isOk) =>
         {
-            if(callback != null)
+            if (callback != null)
             {
                 callback();
             }
         });
     }
 
-    public static void ShowRewardVideo(IronSourceManager.ADType type,  Action<bool> callback , Popup pop = null)
+    public static void ShowRewardVideo(IronSourceManager.ADType type, Action<bool> callback, Popup pop = null)
     {
         Action action = () =>
         {
@@ -655,14 +655,14 @@ public static class CommonProcessController
         };
 
 
-        if(!GameStorage.IsSetBirthDate)
+        if (!GameStorage.IsSetBirthDate)
         {
             if (pop != null)
                 pop.Hide();
 
             ViewController.OpenBirthDatePopup((isOk) =>
             {
-                if(isOk)
+                if (isOk)
                 {
                     if (pop != null)
                         pop.Show();
@@ -684,7 +684,52 @@ public static class CommonProcessController
             action();
         }
     }
+    
 
+    // 나중에 ! 붙여야함.
+    public static void TrackEvent(string category, string name, string parameter1, string parameter2, string value1Name, long value1, string value2Name = null, long value2 = 0, string value3Name = null, long value3 = 0)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2, value1Name, value1, value2Name = null, value2 = 0, value3Name = null, value3 = 0);
+#endif
+    }
+    public static void TrackEvent(string category, string name, string parameter1, string parameter2 = null, long value = 0)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2 = null, value = 0);
+#endif
+    }
+    public static void TrackEvent(string category, string name, long value)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(category, name, value);
+#endif
+    }
+    public static void TrackEvent(string name, long value = 0)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(name, value = 0);
+#endif
+    }
+
+
+    public static string GetModeString(StageMode mode)
+    {
+        switch(mode)
+        {
+            case StageMode.NORMAL:
+                return "Normal";
+
+            case StageMode.CHALLENGE:
+                return "Challenge";
+
+            case StageMode.INFINITE:
+                return "Infinite";
+
+            default:
+                return "Normal";
+        }
+    }
 
 
     public static void DeleteUserPlayerPrefs()

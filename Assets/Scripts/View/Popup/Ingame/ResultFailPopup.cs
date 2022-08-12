@@ -216,6 +216,9 @@ public class ResultFailPopup : Popup
             {
                 //보여주기용...(실제 갱신은 로비 돌아와서)
                 playerStorage.Heart -= 1;
+
+                CommonProcessController.TrackEvent("Economy", "use_heart", "FailPopup", value: 1);
+
                 BroadcastTunnel<string, int>
                     .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
             }
@@ -360,6 +363,8 @@ public class ResultFailPopup : Popup
 
                                 GameStorage.PlayerStorage.StageClearGoldCount = 0;
 
+                                CommonProcessController.TrackEvent("StagePlay", "try_stage", CommonProcessController.GetModeString(InGameController.selectedStageDto.mode), InGameController.selectedStageDto.level.ToString(), 1);
+
                                 //모달을 닫는다.
                                 base.OnTriggerOk();
                             }
@@ -462,6 +467,26 @@ public class ResultFailPopup : Popup
                         ViewController.OpenRewardPopup(items, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                            if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                            {
+                                for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                {
+                                    var data = result.AcquiredDto.acquiredItems[i];
+                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
+                                    }
+                                }
+                            }
 
                             this.packageItem.gameObject.SetActive(false);
 

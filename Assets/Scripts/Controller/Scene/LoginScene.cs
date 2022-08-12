@@ -7,6 +7,7 @@ using Snowballs.Network.Dto;
 using System.Collections.Generic;
 using System.Linq;
 using System.Collections;
+using com.snowballs.SWHJ.type;
 
 public class LoginScene : Scene
 {
@@ -239,6 +240,28 @@ public class LoginScene : Scene
                         ViewController.OpenRewardPopup(items, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                            // Tapjoy Custom Event.
+                            if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                            {
+                                for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                {
+                                    var data = result.AcquiredDto.acquiredItems[i];
+                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
+                                    }
+                                }
+                            }
+
                             LoadLobbyBackground();
                         });
                     }
