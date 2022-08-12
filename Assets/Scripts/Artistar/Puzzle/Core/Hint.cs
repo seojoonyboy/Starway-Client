@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
-
+using UnityEngine;
 using Newtonsoft.Json.Linq;
 
 namespace Artistar.Puzzle.Core
@@ -166,28 +166,63 @@ namespace Artistar.Puzzle.Core
 
         private void _Refresh()
         {
+            int limit = 200;
+            int mr = 0;
             try {
-                int n = 0;
+                int n;
+                List<NormalMatchResult> matchResults = null;
                 // 맞춤 블럭이 하나 이상 나올 때까지 계속 놓는다.
-                do {
+                for (n = 0; n < limit; n++) {
                     this.swaps = this.RefreshNormalBlock();
-                    this._Calc();
-                    n++;
-                    // Debug.Log("RECALC n = " + n);
-                } while (0 == this.hints.Count && n < 200);
+                    this.Calc();
+                    // Debug.Log("RECALC swaps.count = " + this.swaps.Count);
+                    // 노말매칭이 있다면 다시 하도록 처리
+                    NormalMatch match = new NormalMatch(this.stage);
+                    matchResults = match.AnalyseAll();
+                    mr = null != matchResults ? matchResults.Count : 0;
+                    // Debug.Log("RECALC MR=" + mr);
+                    if (limit <= n)
+                        break;
+                    if (0 == mr && 0 < this.hints.Count)
+                        break;
+                }
+                // Debug.Log("REDO MR=" + mr + ", H=" + this.hints.Count + ", N=" + n);
+
+            } catch (System.Exception e) {
+                Debug.Log(e);
             } finally {
                 isRefreshing = false;
             }
         }
 
+        // 바로 붙어 있는 셀을 동일한 ALL 블록으로 붙여준다.
+
+
         // 노말블럭을 재설정한다.
-        public List<SwapBlock> RefreshNormalBlock()
+        private List<SwapBlock> RefreshNormalBlock()
         {
             List<SwapBlock> swaps = new List<SwapBlock>();
             // 컴포넌트를 얻고
             List<Block> blocks = this.stage.components["ALL"];
             if (null == blocks)
                 return null;
+
+            // 연속하는 두 셀에 동일한 블록을 넣어주고
+            List<Cell> normalCells = this.getCellWithNormalBlock();
+            Cell[] twoCells = new Cell[3] { null, null, null };
+            if (3 < normalCells.Count) {
+                ShuffleHelper.Shuffle<Cell>(normalCells);
+                // 처음 두 개를 동일한 블록으로 넣어주고
+                Block firstBlock = blocks[this.Random.Next(0, blocks.Count)];
+                for (int i = 0; i < 3; i++) {
+                    Block beforeBlock = normalCells[i].block;
+                    Block newBlock = Block.Factory(firstBlock);
+                    normalCells[i].block = newBlock;
+                    swaps.Add(new SwapBlock(normalCells[i], beforeBlock, newBlock));
+                    twoCells[i] = normalCells[i];
+                }
+            }
+
             // 맞춤이 하나도 없는 상태로 깔아주고
             for (int r = 0; r < this.stage.rowCount; r++)
                 for (int c = 0; c < this.stage.colCount; c++) {
@@ -197,13 +232,18 @@ namespace Artistar.Puzzle.Core
                         null != cell.block && 
                         cell.block.IsNormal)
                     {
-                        Block beforeBlock = cell.block;
-                        Block afterBlock = Block.Factory(_Exclude(r, c));
-                        cell.block = afterBlock;
-                        swaps.Add(new SwapBlock(cell, beforeBlock, afterBlock));
+                        if (cell != twoCells[0] && cell != twoCells[1] && cell != twoCells[2]) {
+                            Block beforeBlock = cell.block;
+                            Block afterBlock = Block.Factory(_Exclude(r, c));
+                            cell.block = afterBlock;
+                            swaps.Add(new SwapBlock(cell, beforeBlock, afterBlock));
+                        }
                     }
                 }
+
+
             return swaps;
+
             Block _Exclude(int row, int col) {
                 Cell upCell = this.stage.GetCellSafely(row - 1, col);
                 Cell leftCell = this.stage.GetCellSafely(row, col - 1);
@@ -231,5 +271,41 @@ namespace Artistar.Puzzle.Core
             }
         }
 
+        private List<Cell> getCellWithNormalBlock() 
+        {
+            var result = new List<Cell>();
+            for (int r = 0; r < this.stage.rowCount; r++)
+                for (int c = 0; c < this.stage.colCount; c++) {
+                    Cell cell = this.stage.cells[r, c];
+                    if (CellType.Alive == cell.type && 
+                        CellAttr.NoRefresh != cell.attr &&
+                        null != cell.block && 
+                        cell.block.IsNormal)
+                    {
+                        result.Add(cell);
+                    }
+                }
+            return result;
+        }
+
+
     }
+
+    public static class ShuffleHelper 
+    {
+        private static System.Random Random = new System.Random();
+        // 사용방법 : Shuffle<Cell>(tmp);
+        public static void Shuffle<T>(this IList<T> list)  
+        {  
+            int n = list.Count;  
+            while (n > 1) {  
+                n--;  
+                int k = Random.Next(n + 1);  
+                T value = list[k];  
+                list[k] = list[n];  
+                list[n] = value;  
+            }  
+        }
+    }
+
 }
