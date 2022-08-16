@@ -174,6 +174,7 @@ public class TutorialManager : MonoBehaviour
         IngameTutorialPopup.Params popupParam = new IngameTutorialPopup.Params();
         popupParam.titleLocaleCode = targetStageInfo.TutorialPopupTitleLocale;
         popupParam.contextLocaleCode = targetStageInfo.TutorialPopupDesLocale;
+        popupParam.confirmButtonLocaleCode = SBDataSheet.Instance.SystemLocale[15510].Code;
         popupParam.videoLocaleCode = targetStageInfo.TutorialPopupRes;
         popupParam.playerLocale = GameStorage.Instance.GetStorage<PlayerStorage>().Locale;
         popupParam.onVideoFinished += () => { };
