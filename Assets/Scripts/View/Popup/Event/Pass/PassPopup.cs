@@ -633,7 +633,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     public void OnClickToBuyPremiumPass()
     {
-        var item = GameStorage.StoreStorage.RecommendStoreDisplayList[2];
+        var item = GameStorage.StoreStorage.RecommendStoreDisplayList.Find(x => x.GoodsType == 2);
+        // var item = GameStorage.StoreStorage.RecommendStoreDisplayList[2];
+        if(item == null) return;
         
         PassBuyPopup.Params passBuyPopup = new PassBuyPopup.Params();
         passBuyPopup.Code = 76;
@@ -677,10 +679,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         });
         
         //test code
-        //팝업 ReOpen
-        // this.result = new Result();
-        // this.result.args = true;
-        // base.OnTriggerX();
+        // this.ReOpenPopup();
         //end test code
     }
 
@@ -711,5 +710,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         }
         
         this.scroller.ReloadData();
+        
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        playerStorage.UpdatePlayerInfo();
     }
 }

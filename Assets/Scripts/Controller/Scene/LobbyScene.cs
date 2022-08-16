@@ -296,7 +296,18 @@ namespace com.snowballs.SWHJ.presenter
             
             Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
             {
-                
+                if (result.args != null)
+                {
+                    bool isReOpen = (bool)result.args;
+                    if (isReOpen)
+                    {
+                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                        playerStorage.UpdatePlayerInfo(() =>
+                        {
+                            OnPassBtnClicked(buttonIndex, data);
+                        });
+                    }
+                }
             });
         }
         
