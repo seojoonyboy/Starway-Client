@@ -265,6 +265,8 @@ public class BuildSettingEditor : EditorWindow
         if (BuildTargetGroup.iOS == an.buildData.buildTargetGroup)
         {
             PlayerSettings.iOS.buildNumber = string.Format("{0}.{1}", an.buildData.bundleVersion, an.buildData.buildNumber);
+            PlayerSettings.iOS.appleDeveloperTeamID = an.buildData.appleDeveloperTeamID;
+            PlayerSettings.iOS.iOSManualProvisioningProfileType = an.buildData.provisioningProfileType;
         }
     }
 
@@ -291,6 +293,9 @@ public class BuildSettingEditor : EditorWindow
             public string bundleVersion;
             public int bundleVersionCode;
             public int buildNumber;
+
+            public string appleDeveloperTeamID;
+            public ProvisioningProfileType provisioningProfileType;
 
             public string productName;
 
@@ -362,6 +367,22 @@ public class BuildSettingEditor : EditorWindow
                 buildData.buildNumber = bnum;
             }
 
+            if (BuildTargetGroup.iOS == buildData.buildTargetGroup)
+            {
+                string ateam = EditorGUILayout.TextField("TeamID : ", buildData.appleDeveloperTeamID);
+                if (buildData.appleDeveloperTeamID != ateam)
+                {
+                    buildData.appleDeveloperTeamID = ateam;
+                }
+
+                ProvisioningProfileType ppt = (ProvisioningProfileType)EditorGUILayout.EnumPopup("Profile Type : ", buildData.provisioningProfileType);
+                if (buildData.provisioningProfileType != ppt)
+                {
+                    buildData.provisioningProfileType = ppt;
+                }
+            }
+
+
             if (BuildTargetGroup.Android == buildData.buildTargetGroup)
             {
                 GUILayout.Space(14f);
@@ -399,6 +420,8 @@ public class BuildSettingEditor : EditorWindow
                     }
                 }
             }
+
+          
             GUILayout.Space(14f);
             GUILayout.Label("<color=white>[Script Compilation]</color>", bold2);
             EditorGUIUtility.labelWidth = 200f;

@@ -155,9 +155,10 @@ PlayerSettings:
   applicationIdentifier:
     Android: com.snowballs.sbswkimhj
     Standalone: com.DefaultCompany.2DProject
+    iPhone: com.snowballs.sbswkimhj
   buildNumber:
     Standalone: 0
-    iPhone: 0
+    iPhone: 1
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 5
