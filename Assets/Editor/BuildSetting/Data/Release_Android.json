@@ -1,0 +1,15 @@
+﻿{
+  "buildTargetGroup": 7,
+  "name": "BuildSetting",
+  "bundleIdentifier": "com.snowballs.sbswkimhj",
+  "bundleVersion": "1.0.3",
+  "bundleVersionCode": 6,
+  "buildNumber": 0,
+  "productName": "STARWAY KIM HOJOONG",
+  "keystoreName": "C:/keystore/snowballs.keystore",
+  "keystorePass": "SBUnity3D!$",
+  "keyaliasName": "sw.kimhj",
+  "keyaliasPass": "SBUnity3D!$",
+  "selectedDefineString": "APP_GUARD;",
+  "customBuildPiplineScriptPath": ""
+}
