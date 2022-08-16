@@ -205,7 +205,7 @@ public class InGameController : BaseController
                             else
                             {
                                 this.ActiveSettingMenu();
-                                this.OnClickToLobby();
+                                // this.OnClickToLobby();
                             }
                             break;
 
