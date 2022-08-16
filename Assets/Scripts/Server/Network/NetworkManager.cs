@@ -221,48 +221,9 @@ namespace Snowballs.Network
 					});
 #endif
 			}
-			//첫 로그인은 아니지만
-			//이용약관 버전이 달라졌을 때 약관동의 웹뷰를 활성화 시킨다.
 			else
 			{
-				try
-				{
-#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-					var termVersion = access.termsVersion;
-					string prevTermVersionStr = PlayerPrefs.GetString("termVersion", String.Empty);
-					UInt16 prevTermVersion = 0;
-
-					if (!string.IsNullOrEmpty(prevTermVersionStr))
-					{
-						prevTermVersion = Convert.ToUInt16(prevTermVersionStr);
-
-						if (prevTermVersion < termVersion)
-						{
-							Debug.Log("이용약관 버전 업데이트 감지");
-							string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
-							this.ShowTermsWebView(url, (isSucess) => {
-								callback?.Invoke();
-							});
-						}
-						else
-						{
-							Debug.Log("이용약관 버전 업데이트 감지 안됨");
-							callback?.Invoke();
-						}
-					}
-					else
-					{
-						Debug.Log("이전 이용약관 버전 정보가 없음");
-						callback?.Invoke();
-					}
-#else
-					callback?.Invoke();
-#endif
-				}
-				catch (Exception ex)
-				{
-					callback?.Invoke();
-				}
+				callback?.Invoke();
 			}
 		}
 

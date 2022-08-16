@@ -21,60 +21,45 @@ namespace com.snowballs.SWHJ.client.view
         }
 
         private Action<int> onClick;
-        public void Refresh(Params p, Action<int, LobbyIcon> onClick)
+        public void Refresh(Params p, Action<int> onClick)
         {
             foreach (LobbyIcon lobbyIconData in p.iconDatas)
             {
+                GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
+                LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
+                LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
+                buttonViewParams.lobbyIconData = lobbyIconData;
+                buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode); };
+                buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
+                
+                //timer 사용여부가 true이면 PassID가 부여되어 있을것임
+                if (lobbyIconData.TimerUseBool)
+                {
+                    //int passID = lobbyIconData.PassID;
+                    int passID = 1;
+                    buttonViewParams.startAt = SBDataSheet.Instance.PassInfo[passID].DT_StartAt;
+                    buttonViewParams.endAt = SBDataSheet.Instance.PassInfo[passID].DT_EndAt;
+                }
+                // buttonViewParams.endTime = lobbyIconData.
+                buttonView.Refresh(buttonViewParams);
+
                 //패스 아이콘인 경우
                 if (lobbyIconData.LobbyIconType == 4)
                 {
-                    //해당 아이콘에 대한 패스 정보가 Storage에 있는지 확인
-                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                    var storagePassInfo = eventStorage.PassEventDisplayList.Find(x => x.passInfo.Code == lobbyIconData.PassID);
+                    int assetPassID = lobbyIconData.PassID;
+                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-                    //있으면 보여준다.
-                    if (storagePassInfo != null)
+
+                    var maxExp = SBDataSheet.Instance.PassInfo[assetPassID].ExpPerLev;
+                    var playerPassInfo = playerStorage.PlayerDto.pass;
+                    //패스가 유효한 경우
+                    if (playerPassInfo.code == assetPassID)
                     {
-                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                        
-                        GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
-                        LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
-                        LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
-                        
-                        buttonViewParams.lobbyIconData = lobbyIconData;
-                        buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
-                        
-                        var maxExp = storagePassInfo.passInfo.ExpPerLev;
-                        var playerPassInfo = playerStorage.PlayerDto.pass;
-
-                        if (lobbyIconData.TimerUseBool)
-                        {
-                            buttonViewParams.startAt = SBDataSheet.Instance
-                                .PassInfo[storagePassInfo.passInfo.Code]
-                                .DT_StartAt;
-                            buttonViewParams.endAt = SBDataSheet.Instance
-                                .PassInfo[storagePassInfo.passInfo.Code]
-                                .DT_EndAt;
-                        }
-
                         buttonView.UpdateGauge(
                             playerPassInfo.exp, 
                             maxExp
                         );
-                        
-                        buttonView.Refresh(buttonViewParams);
                     }
-                }
-                else
-                {
-                    GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
-                    LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
-                    LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
-                    buttonViewParams.lobbyIconData = lobbyIconData;
-                    buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
-                    buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
-                    
-                    buttonView.Refresh(buttonViewParams);
                 }
             }
         }

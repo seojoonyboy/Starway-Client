@@ -207,7 +207,7 @@ namespace com.snowballs.SWHJ.presenter
             this.lobbyBannerView.gameObject.SetActive(true);
 
             GameStorage.EventStorage.UpdateLobbyBannerDataList();
-            
+
             var data = GameStorage.EventStorage.LobbyBannerDisplayList;
 
             this.lobbyBannerView.SetData(data.Count, 560f, (cell, dataIndex) =>
@@ -220,6 +220,16 @@ namespace com.snowballs.SWHJ.presenter
                 var data = GameStorage.EventStorage.LobbyBannerDisplayList[dataIndex];
                 CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
             });
+            
+          
+
+            /*List<LobbyBannerView.Item> dummyList = new List<LobbyBannerView.Item>();
+            LobbyBannerView.Item item1 = new LobbyBannerView.Item();
+            
+            dummyList.Add(item1);
+            
+            this.lobbyBannerView.gameObject.SetActive(true);
+            this.lobbyBannerView.Init(dummyList);*/
         }
 
         LobbyBannerItemView.Params GetLobbyBannerParam(int dataIndex)
@@ -277,38 +287,59 @@ namespace com.snowballs.SWHJ.presenter
             GameScene.Instance.RefreshGoodsView();
         }
         
-        public void OnPassBtnClicked(int buttonIndex, object data)
+        public void OnPassBtnClicked(int arg1, object arg2)
         {
-            LobbyIcon lobbyIcon = data as LobbyIcon;
-            
-            if(lobbyIcon == null) return;
-
             PassPopup.Params p = new PassPopup.Params();
-
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            var eventData = eventStorage.GetPassEventData(lobbyIcon.PassID);
             
-            SBDebug.Log(eventData);
-            p.passDto = eventData.passDto;
-            p.passCode = eventData.Code;
-            p.passInfo = eventData.passInfo;
-            p.passReward = eventData.playerRewards;
+            Int32 passCode = 1;
+            CodeDto codeDto = new CodeDto(passCode);
             
-            Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
+            ushort stageChangeRequestCount = 0;
+            string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
+            RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
+                0, 
+                codeDto, 
+                Guid.NewGuid().ToString(), 
+                timeHash
+            );
+            
+            GamePass.GetPass(requestDto, (responseDto) =>
             {
-                if (result.args != null)
+                if (responseDto.code == (int)ResponseCode.OK)
                 {
-                    bool isReOpen = (bool)result.args;
-                    if (isReOpen)
+                    var passInfo = SBDataSheet.Instance.PassInfo[passCode];
+                    p.passInfo = passInfo;
+                    p.passDto = responseDto.data;
+                    p.passCode = passCode;
+                    p.currentPassLevel = responseDto.data.level;
+                    if(passInfo != null)
+                        p.passReward = SBDataSheet.Instance.GetPassRewardListByBundle(passInfo.Code);
+
+                    Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
                     {
-                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                        playerStorage.UpdatePlayerInfo(() =>
+                        if (result.args != null)
                         {
-                            OnPassBtnClicked(buttonIndex, data);
-                        });
-                    }
+                            bool needReOpen = (bool)result.args == true;
+                            if (needReOpen)
+                            {
+                                //재귀 호출
+                                OnPassBtnClicked(arg1, arg2);
+                            }
+                            else
+                            {
+                            
+                            }
+                        }
+                        GameStorage.Instance.GetStorage<PlayerStorage>()
+                            .UpdatePlayerInfo();
+                    });
+                }
+                else
+                {
+                    
                 }
             });
+            
         }
         
         private void OnRankingBtnClicked(int arg1, object arg2)
@@ -767,6 +798,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.InitBanner();
                     this.PeekEvents();
 
+
                     this.OpenMagaZineRewardPopup();
 
                     break;
@@ -1117,59 +1149,33 @@ namespace com.snowballs.SWHJ.presenter
         //서버에서 가져온 orderIndex와 texture 정보로 세팅한다.
         private void SetSideMenus()
         {
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            eventStorage.InitPassEventData(() =>
+            var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values;
+            List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
+            List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
+            foreach (LobbyIcon lobbyIcon in lobbyIconValues)
             {
-                var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values.ToList();
-                
-                //test code
-                this.AddDummyEvent(ref lobbyIconValues);
-                
-                List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
-                List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
-                foreach (LobbyIcon lobbyIcon in lobbyIconValues)
-                {
-                    //left side
-                    if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
-                    //right side
-                    else if (lobbyIcon.SideSelect == 2) rightLobbyIcons.Add(lobbyIcon);
-                }
+                //left side
+                if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
+                //right side
+                else if (lobbyIcon.SideSelect == 2) rightLobbyIcons.Add(lobbyIcon);
+            }
             
-                LobbyView lobbyView = (LobbyView)this.mainSceneView;
+            LobbyView lobbyView = (LobbyView)this.mainSceneView;
 
-                LobbySubMenu.Params leftSubMenuParam = new LobbySubMenu.Params();
-                leftSubMenuParam.iconDatas = leftLobbyIcons
-                    .OrderBy(x => x.SideSelect)
-                    .ToList();
-                lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
+            LobbySubMenu.Params leftSubMenuParam = new LobbySubMenu.Params();
+            leftSubMenuParam.iconDatas = leftLobbyIcons
+                .OrderBy(x => x.SideSelect)
+                .ToList();
+            lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
 
-                LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
-                rightSubMenuParam.iconDatas = rightLobbyIcons
-                    .OrderBy(x => x.OrderIndex)
-                    .ToList();
-                lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
-            });
+            LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
+            rightSubMenuParam.iconDatas = rightLobbyIcons
+                .OrderBy(x => x.OrderIndex)
+                .ToList();
+            lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
         }
 
-        private void AddDummyEvent(ref List<LobbyIcon> iconList)
-        {
-            LobbyIcon lobbyIcon = new LobbyIcon();
-            lobbyIcon.Code = 10;
-            lobbyIcon.LobbyIconType = 4;
-            lobbyIcon.SideSelect = 2;
-            lobbyIcon.OrderIndex = 2;
-            lobbyIcon.IconBgImage = 1;
-            lobbyIcon.IconImage = 103;
-            lobbyIcon.TimerUseBool = false;
-            lobbyIcon.TimerImage = 0;
-            lobbyIcon.FxUseBool = true;
-            lobbyIcon.ExpUseBool = true;
-            lobbyIcon.RewardUseBool = true;
-            lobbyIcon.PassID = 1;
-            iconList.Add(lobbyIcon);
-        }
-
-        private void OnClickSideBtn(int btnCode, LobbyIcon lobbyIconData)
+        private void OnClickSideBtn(int btnCode)
         {
             LobbyView lobbyView = (LobbyView)this.mainSceneView;
             switch (btnCode)
@@ -1188,7 +1194,7 @@ namespace com.snowballs.SWHJ.presenter
                     break;
                 //패스
                 case 4:
-                    lobbyView.OnPassBtn(lobbyIconData);
+                    lobbyView.OnPassBtn();
                     break;
             }
         }

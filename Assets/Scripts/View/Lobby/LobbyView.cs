@@ -1,7 +1,6 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
 using Snowballs.Network.Dto;
-using Snowballs.Sheets.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -83,10 +82,10 @@ namespace com.snowballs.SWHJ.client.view
             GameScene.Instance.MaskController.OnFadeIn(true);
         }
 
-        public void OnPassBtn(LobbyIcon lobbyIcon)
+        public void OnPassBtn()
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.PassBtnClicked, lobbyIcon);
+            this.DoEvent(EVENT.PassBtnClicked);
         }
 
         public void OnAttendanceBtn()

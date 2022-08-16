@@ -96,10 +96,9 @@ namespace com.snowballs.SWHJ.client.view
                 if (isSuccess)
                 {
                     this.mainImage.gameObject.SetActive(true);
+                    this.gauge.gameObject.SetActive(this.lobbyIconData.ExpUseBool);
                     this.GetComponent<RawImage>().enabled = true;
                     this.mainImage.texture = texture;
-                    
-                    this.mainImage.SetNativeSize();
                 }
             }));
         }
@@ -142,7 +141,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnClick()
         {
-            callback?.Invoke(this.lobbyIconData.LobbyIconType);
+            callback?.Invoke(this.lobbyIconData.Code);
         }
 
         public void BeginTimer()
