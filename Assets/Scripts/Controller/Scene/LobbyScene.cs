@@ -1027,7 +1027,11 @@ namespace com.snowballs.SWHJ.presenter
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             eventStorage.InitPassEventData(() =>
             {
-                var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values;
+                var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values.ToList();
+                
+                //test code
+                this.AddDummyEvent(ref lobbyIconValues);
+                
                 List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
                 List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
                 foreach (LobbyIcon lobbyIcon in lobbyIconValues)
@@ -1052,6 +1056,24 @@ namespace com.snowballs.SWHJ.presenter
                     .ToList();
                 lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
             });
+        }
+
+        private void AddDummyEvent(ref List<LobbyIcon> iconList)
+        {
+            LobbyIcon lobbyIcon = new LobbyIcon();
+            lobbyIcon.Code = 10;
+            lobbyIcon.LobbyIconType = 4;
+            lobbyIcon.SideSelect = 2;
+            lobbyIcon.OrderIndex = 2;
+            lobbyIcon.IconBgImage = 1;
+            lobbyIcon.IconImage = 103;
+            lobbyIcon.TimerUseBool = false;
+            lobbyIcon.TimerImage = 0;
+            lobbyIcon.FxUseBool = true;
+            lobbyIcon.ExpUseBool = true;
+            lobbyIcon.RewardUseBool = true;
+            lobbyIcon.PassID = 1;
+            iconList.Add(lobbyIcon);
         }
 
         private void OnClickSideBtn(int btnCode, LobbyIcon lobbyIconData)

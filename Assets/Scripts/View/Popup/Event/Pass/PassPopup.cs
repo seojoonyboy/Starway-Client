@@ -129,15 +129,18 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         //골드 획득 영역
         PassItemView.Params lastItem = new PassItemView.Params();
         lastItem.passPopup = this;
+        lastItem.passDto = p.passDto;
         lastItem.passCode = p.passCode;
         lastItem.itemIndex = rewards.Count;
         lastItem.lastIndex = rewards.Count - 1;
+        lastItem.maxGoldValue = p.passInfo.GoldBonusRewardMax;
         _data.Add(lastItem);
     }
 
     private void OnClickGoldReceiveButton()
     {
-        //TODO. 골드 획득 요청
+        //scroll 갱신
+        
     }
 
     private void InitEventTime(PassInfo passInfo)

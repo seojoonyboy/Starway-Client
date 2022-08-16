@@ -4477,8 +4477,22 @@ namespace com.snowballs.SWHJ.client.model
 
             public void UpdateReceiveInfo(int itemIndex, bool isPremium, AcquiredItemDto acquiredItemDto)
             {
-                PassRewardDto passReward = new PassRewardDto(itemIndex + 1, !isPremium, isPremium);
-                this.playerRewards.Add(passReward);
+                var targetRewardInfo = this.playerRewards.Find(x => x.code == itemIndex + 1);
+                if (targetRewardInfo != null)
+                {
+                    if (isPremium) targetRewardInfo.premium = true;
+                    else targetRewardInfo.normal = true;
+                }
+                else
+                {
+                    PassRewardDto passReward = new PassRewardDto(
+                        itemIndex + 1, 
+                        !isPremium, 
+                        isPremium
+                    );
+                    this.playerRewards.Add(passReward);
+                }
+                
                 this.passDto.rewards = this.playerRewards.ToArray();
             }
             

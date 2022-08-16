@@ -44,6 +44,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private Slider goldGauge;
     [SerializeField] private GameObject goldReceiveButtonObj;
     [SerializeField] private GameObject goldLockObj;
+    [SerializeField] private TextMeshProUGUI gaugeLabel;
     
     [SerializeField] private Material grayScale;
     
@@ -58,6 +59,8 @@ public class PassItemView : EnhancedScrollerCellView
 
     private int itemIndex;
     private int passCode;
+
+    private int maxGoldValue;
     
     private Texture2D goldInfiniteTexture;
     private Action onClickGoldReceive;
@@ -96,6 +99,7 @@ public class PassItemView : EnhancedScrollerCellView
         this.itemIndex = data.itemIndex;
         this.passPopup = data.passPopup;
         this.passCode = data.passCode;
+        this.maxGoldValue = data.maxGoldValue;
         
         //마지막 아이템 [골드 보상 영역]
         if (data.itemIndex > data.lastIndex)
@@ -358,7 +362,8 @@ public class PassItemView : EnhancedScrollerCellView
         //Received 상태로 변경한다.
         PassReceiveDto passReceiveDto = new PassReceiveDto(this.passCode, false);
         passReceiveDto.rewardCode = this.passReward.Code;
-        if (isPremium) passReceiveDto.isPremium = true;
+        passReceiveDto.isPremium = isPremium;
+        
         RequestDto<PassReceiveDto> requestDto =
             new RequestDto<PassReceiveDto>(
                 0, 
@@ -447,10 +452,15 @@ public class PassItemView : EnhancedScrollerCellView
         
         this.goldGauge.maxValue = maxGoldValue;
         this.goldGauge.value = passDto.bonus;
+        
+        this.gaugeLabel.text = this.goldGauge.value + " / " + this.goldGauge.maxValue;
     }
 
     public void OnClickGoldReceiveButton()
     {
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var passEventData = eventStorage.GetPassEventData(this.passCode);
+        
         CodeDto codeDto = new CodeDto(this.passCode);
         string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
         RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
@@ -468,6 +478,10 @@ public class PassItemView : EnhancedScrollerCellView
                 this.onClickGoldReceive?.Invoke();
                 
                 //TODO 골드 게이지 갱신
+                passEventData.passDto.bonus = 0;
+                passEventData.passDto.canReceiveBonus = false;
+                passEventData.passDto.isBonusReceived = true;
+                this.InitBonusGold(this.passDto, this.maxGoldValue);
             });
         });
     }
