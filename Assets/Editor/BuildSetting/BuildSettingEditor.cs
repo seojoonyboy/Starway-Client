@@ -1,4 +1,4 @@
-using Newtonsoft.Json;
+ï»¿using Newtonsoft.Json;
 using System;
 using System.IO;
 using System.Text;
@@ -207,7 +207,7 @@ public class BuildSettingEditor : EditorWindow
         }
         if (GUILayout.Button("APPLY", GUILayout.Width(300), GUILayout.Height(50)))
         {
-            if (EditorUtility.DisplayDialog("", "ºôµå ¼ÂÆÃÀ» Àû¿ëÇÏ½Ã°Ú½À´Ï±î?", "È®ÀÎ", "Ãë¼Ò"))
+            if (EditorUtility.DisplayDialog("", "ë¹Œë“œ ì…‹íŒ…ì„ ì ìš©í•˜ì‹œê² ìŠµë‹ˆê¹Œ?", "í™•ì¸", "ì·¨ì†Œ"))
             {
                 OnApplyToCurrentSettings();
             }
@@ -403,7 +403,7 @@ public class BuildSettingEditor : EditorWindow
             GUILayout.Label("<color=white>[Script Compilation]</color>", bold2);
             EditorGUIUtility.labelWidth = 200f;
             string sds = EditorGUILayout.TextField("Scripting Define Symbols : ", buildData.selectedDefineString);
-            // NOTE : scriptingDefineSymbolsÀ» Á÷Á¢ ¼öÁ¤ÇÒ¶§ µé¾î¿È.
+            // NOTE : scriptingDefineSymbolsì„ ì§ì ‘ ìˆ˜ì •í• ë•Œ ë“¤ì–´ì˜´.
             if (buildData.selectedDefineString != sds)
             {
                 buildData.selectedDefineString = sds;
