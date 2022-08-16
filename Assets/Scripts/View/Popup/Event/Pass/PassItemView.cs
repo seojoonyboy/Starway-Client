@@ -184,7 +184,7 @@ public class PassItemView : EnhancedScrollerCellView
 
             //프리미엄 보상 아이콘 세팅
             {
-                int premiumRewardItemCode = this.passReward.NormalReward;
+                int premiumRewardItemCode = this.passReward.PremiumReward;
                 int premiumRewardIconImageCode = SBDataSheet.Instance.ItemProduction[premiumRewardItemCode].IconImage;
                 string premiumRewardIconAddress = String.Empty;
                 if (playerStorage.Locale == "ko")
@@ -403,20 +403,38 @@ public class PassItemView : EnhancedScrollerCellView
     public void OnClickToDescriptionModal(bool isPremium)
     {
         SBDebug.Log("OnClickToDescriptionModal " + isPremium);
-        if (this.passReward.NormalReward != 5000)
+        
+        if (isPremium)
         {
-            passPopup.OnOpenRewardDescriptionModal(
-                this.passReward.NormalReward, 
-                this.passReward.NormalRewardValue
-            );
+            if (this.passReward.PremiumReward != 5000)
+            {
+                passPopup.OnOpenRewardDescriptionModal(
+                    this.passReward.PremiumReward, 
+                    this.passReward.PremiumRewardValue
+                );
+            }
+            else
+            {
+                var boxBundle = SBDataSheet.Instance.ItemProduction[5000].GetBoxBundle();
+                passPopup.OnOpenRewardDescriptionModal(boxBundle);
+            }
         }
-        //박스 아이콘을 클릭한 경우 (5000 코드) 박스의 Bundle 아이템들을 보여줘야 한다.
         else
         {
-            var boxBundle = SBDataSheet.Instance.ItemProduction[5000].GetBoxBundle();
-            passPopup.OnOpenRewardDescriptionModal(boxBundle);
+            if (this.passReward.NormalReward != 5000)
+            {
+                passPopup.OnOpenRewardDescriptionModal(
+                    this.passReward.NormalReward, 
+                    this.passReward.NormalRewardValue
+                );
+            }
+            //박스 아이콘을 클릭한 경우 (5000 코드) 박스의 Bundle 아이템들을 보여줘야 한다.
+            else
+            {
+                var boxBundle = SBDataSheet.Instance.ItemProduction[5000].GetBoxBundle();
+                passPopup.OnOpenRewardDescriptionModal(boxBundle);
+            }
         }
-        
     }
 
     public void InitBonusGold(PassDto passDto, int maxGoldValue)
