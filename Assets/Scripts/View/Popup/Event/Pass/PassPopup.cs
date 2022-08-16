@@ -5,9 +5,7 @@ using System.Linq;
 using System.Text;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
-using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
-using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -40,10 +38,18 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private Button premiumAlreadyActivatedButton;
     [SerializeField] private Button waitPurchaseButton;
+    [SerializeField] private Button receiveAllButton;
+    
+    [SerializeField] private TextMeshProUGUI premiumAlreadyActivatedButtonText;
+    [SerializeField] private TextMeshProUGUI waitPurchaseButtonText;
+    [SerializeField] private TextMeshProUGUI receiveAllButtonText;
     
     [SerializeField] private PassDescriptionModal descriptionModal;
     
     public Texture2D goldInfiniteTexture;
+
+    [SerializeField] private Material greyScale;
+    
     public new class Params : Popup.Params
     {
         public int passCode;
@@ -156,10 +162,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             .Append(endAt.ToString("yyyy.MM.dd"));
 
         this.eventTermValueText.text = sb.ToString();
-        
-        //이벤트 남은 시간 표시
-        
-        
+
         var signal = new CancellableSignal(() =>
         {
             return this == null;
@@ -167,6 +170,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         TimerParam timerParam = new TimerParam();
         timerParam.endTime = this.endTime;
+        
+        //test code
+        //timerParam.endTime = DateTime.Now;
+        //this.endTime = timerParam.endTime;
+        //end test code
+
         timerParam.timeFunc = this.timeFunc;
         CoroutineTaskManager.AddTask(this.RemainTimeTask(signal, timerParam));
     }
@@ -229,15 +238,52 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerDto.pass.isPremium;    //프리미엄 구독중인가?
-        if (isPremium)
+        
+        //이벤트 기간이 끝난 경우
+        DateTime now = this.timeFunc();
+        if (now > this.endTime)
         {
-            this.premiumAlreadyActivatedButton.gameObject.SetActive(true);
+            this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
             this.waitPurchaseButton.gameObject.SetActive(false);
+            this.receiveAllButton.gameObject.SetActive(true);
+
+            if (!isPremium)
+            {
+                this.receiveAllButton.interactable = false;
+                this.receiveAllButton.image.material = this.greyScale;
+            }
+            else
+            {
+                this.receiveAllButton.interactable = true;
+                this.receiveAllButton.image.material = null;
+            }
         }
         else
         {
-            this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
-            this.waitPurchaseButton.gameObject.SetActive(true);
+            //이벤트 기간인 경우
+            if (isPremium)
+            {
+                this.premiumAlreadyActivatedButton.gameObject.SetActive(true);
+                this.waitPurchaseButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
+                this.waitPurchaseButton.gameObject.SetActive(true);
+            }
+        }
+
+        if (playerStorage.Locale == "ko")
+        {
+            this.premiumAlreadyActivatedButtonText.text = SBDataSheet.Instance.SystemLocale[81].KoKR;
+            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].KoKR;
+            this.receiveAllButtonText.text = "모두 받기";
+        }
+        else
+        {
+            this.premiumAlreadyActivatedButtonText.text = SBDataSheet.Instance.SystemLocale[81].EnUS;
+            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
+            this.receiveAllButtonText.text = "모두 받기";
         }
     }
     
@@ -450,7 +496,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             }
             else
             {
-                //this.SetEndTime();
+                //프리미엄 버튼을 모두 받기 버튼으로 변경
+                this.OnTimeEnd();
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -479,6 +526,15 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 this.remainTimeValueText.text = string.Format("{0}초 남음", time.Seconds);
             }
         }
+    }
+
+    private bool isTimeEndTaskCalled = false;
+    private void OnTimeEnd()
+    {
+        if(isTimeEndTaskCalled) return;
+        
+        this.TogglePremiumButton();
+        this.isTimeEndTaskCalled = true;
     }
 
     public void OnOpenRewardDescriptionModal(List<ItemBox> itemBoxes)
