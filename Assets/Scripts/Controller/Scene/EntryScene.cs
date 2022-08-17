@@ -34,23 +34,67 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            this.SetState(STATE.None);
-            this.ResizingCanvas();
 #if SBDebug
-
 #else
             Debug.unityLogger.logEnabled = false;
 #endif
         }
 
+        public void SelectServer(string accessUrl)
+        {
+            SBDebug.Log("<color=blue>SelectServer : " + accessUrl + "</color>");
+            GameScene.Instance.NetworkManager.SetAccessInfoURL(accessUrl);
+            PlayerPrefs.SetString("SelectServer", accessUrl);
+        }
+
         // Start is called before the first frame update
         void Start()
         {
+            this.mainSceneView.BindEvent(EntryView.EVENT.OnSelectServer, (evt, arg) =>
+            {
+                this.SelectServer((string)arg);
+                
+                this.SetState(STATE.ResizingCanvas);
+                this.ResizingCanvas();
+            });
+            
             AssetPathController.Open();
 #if UNITY_IOS
             CommonProcessController.CheckAppTrackingTransparency();
 #endif
             SceneManager.LoadScene("Game", LoadSceneMode.Additive);
+
+            StartCoroutine(LoadSceneWait());
+
+            IEnumerator LoadSceneWait()
+            {
+                yield return new WaitUntil(() => GameScene.Instance == null);
+                
+                this.SetState(STATE.SelectServer);
+                this.WaitSelectServer();
+            }
+        }
+
+        private void WaitSelectServer()
+        {
+#if ENABLE_SELECT_SERVER
+            string selectServer = PlayerPrefs.GetString("SelectServer", String.Empty);
+
+            if (string.IsNullOrEmpty(selectServer))
+            {
+                EntryView entryView = this.mainSceneView as EntryView;
+                entryView.ActiveSelectServerModal();
+            }
+            else
+            {
+                this.SelectServer(selectServer);
+                this.SetState(STATE.ResizingCanvas);
+                this.ResizingCanvas();
+            }
+#else       //서버 선택 창이 뜨지 않고 NetworkManager에 있는 값으로 AccessUrl을 세팅합니다...
+            this.SetState(STATE.ResizingCanvas);
+            this.ResizingCanvas();
+#endif
         }
 
         private void ResizingCanvas()

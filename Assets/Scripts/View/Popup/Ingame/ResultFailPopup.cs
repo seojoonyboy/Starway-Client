@@ -56,7 +56,6 @@ public class ResultFailPopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-        GameScene.Instance.LockBackButton();
         InGameController.isLocked = true;
         
         Params param = paramBuffer as Params;
@@ -382,7 +381,6 @@ public class ResultFailPopup : Popup
         pB.inGameController.SubmitResult((isSuccess) =>
         {
             base.OnTriggerX();
-            GameScene.Instance.UnLockBackButton();
         }, StageState.CANCEL);
     }
 

@@ -628,7 +628,6 @@ public static class CommonProcessController
         PlayerPrefs.DeleteKey("REFRESH_TOKEN");
         PlayerPrefs.DeleteKey("REFRESH_TOKEN_EXPIRES_IN");
         PlayerPrefs.DeleteKey("NextWantPlayMode");
-        PlayerPrefs.DeleteKey("NextInfiniteModeStage");
         PlayerPrefs.DeleteKey("UID");
         PlayerPrefs.DeleteKey("UserAccountLanguage");
         PlayerPrefs.DeleteKey("IsPushNotification");

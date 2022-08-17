@@ -777,6 +777,8 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.UpdatePlayerInfo:
+                    Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateStageUnreceivedReward);
+                    
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                     playerStorage.UpdatePlayerInfo(() =>
                     {
@@ -832,7 +834,82 @@ namespace com.snowballs.SWHJ.presenter
                     }
                     GameScene.Instance.UnLockBackButton();
                     BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+
+                    this.RequestUnreceivedRewards();
                     break;
+            }
+        }
+
+        public static List<InvokeDto> unreceivedStageReward;
+        private void AccumulateStageUnreceivedReward(InvokeDto invokeDto)
+        {
+            if (unreceivedStageReward == null)
+                unreceivedStageReward = new List<InvokeDto>();
+            
+            if (invokeDto.resource == "StageRewardInfo")
+            {
+                bool isAlreadyExist = unreceivedStageReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
+                    unreceivedStageReward.Add(invokeDto);
+                }
+            }
+        }
+
+        public void RequestUnreceivedRewards()
+        {
+            if(LobbyScene.unreceivedStageReward == null) 
+                return;
+
+            CoroutineTaskManager.AddTask(_Request());
+            
+            IEnumerator _Request()
+            {
+                //deep copy queue
+                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedStageReward);
+                
+                foreach (var invokeDto in copiedList)
+                {
+                    bool isFinished = false;
+                    SBDebug.Log("[INVOKE] Dequeue unreceivedStageReward : " + invokeDto.value);
+                
+                    HistoryDto dto = new HistoryDto("StageRewardInfo", invokeDto.value);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                
+                    GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            SBDebug.Log("[INVOKE] RequestUnreceivedRewards finished : " + invokeDto.value);
+                        }
+                    });
+                
+                    GameHistory.Check(historyRequestDto, responseDto =>
+                    {
+                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                        {
+                            var targetItem = LobbyScene.unreceivedStageReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) LobbyScene.unreceivedStageReward.Remove(targetItem);
+                            
+                            List<VariationItemDto> items = responseDto.data.acquiredItems.ToList();
+                            ViewController.OpenRewardPopup(items, () =>
+                            {
+                                GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                isFinished = true;
+                            });
+                    
+                            SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
+                        }
+                    });
+
+                    yield return new WaitUntil(() => isFinished);
+                }
             }
         }
 
@@ -1056,11 +1133,16 @@ namespace com.snowballs.SWHJ.presenter
 
         protected override void OnClose()
         {
-            if(GameScene.Instance.GoodsView !=null)
-                GameScene.Instance.GoodsView.HideGetGold();
+            if (GameScene.Instance != null)
+            {
+                if(GameScene.Instance.GoodsView !=null)
+                    GameScene.Instance.GoodsView.HideGetGold();
+            }
 
             this.RemoveMainViewEvents();
             this.RemoveNotify();
+            
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.UNCONFIRMED);
         }
 
         //좌측, 우측 사이드 메뉴 세팅

@@ -14,6 +14,9 @@ namespace Snowballs.Network.Dto
 		public String min;
 		/// <summary>적용되는 최대 버전(포함)</summary>
 		public String max;
+
+		public String asset;
+		
 		/// <summary>리소스를 받아올 주소의 기본 경로</summary>
 		public String resourcePath;
 		/// <summary>리소스 정보를 받아올 파일 이름</summary>

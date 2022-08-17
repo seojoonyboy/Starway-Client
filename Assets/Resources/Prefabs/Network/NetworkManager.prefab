@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e308b0a7d3ffc4eb48e126f665f78602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AccessInfoURL: https://swhj-alpha.snowballs.kr:9100/api/external/access
+  AccessInfoURL: https://swhj-asset-live.snowballs.kr/access/live.json
   LoginKey: d6bc5039b6b37c1f987788f88ec8cc36
