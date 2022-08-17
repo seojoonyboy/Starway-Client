@@ -46,6 +46,10 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.None);
             TitleView titleView = (TitleView)this.mainSceneView;
             titleView.SetCopyright(LocaleController.GetBuiltInLocale(5));
+            titleView.SetVersion(Application.version);
+#if ENABLE_SELECT_SERVER
+            titleView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
+#endif
             this.ResizingCanvas();
         }
         

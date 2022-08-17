@@ -24,6 +24,10 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private SpriteMulti logoSprites;
         [SerializeField] private TMP_Text copyright;
 
+        [SerializeField] private TMP_Text version;
+
+        [SerializeField] private TMP_Text server;
+
         public void UpdateLoadingText(string newMsg)
         {
             this.loadingText.text = newMsg;
@@ -32,6 +36,16 @@ namespace com.snowballs.SWHJ.client.view
         public void SetCopyright(string text)
         {
             this.copyright.text = text;
+        }
+
+        public void SetVersion(string text)
+        {
+            this.version.text = text;
+        }
+
+        public void SetServer(string text)
+        {
+            this.server.text = text;
         }
 
 
@@ -77,6 +91,10 @@ namespace com.snowballs.SWHJ.client.view
             }
             this.bi_logo.SetActive(true);
             this.copyright.gameObject.SetActive(true);
+            this.version.gameObject.SetActive(true);
+#if ENABLE_SELECT_SERVER
+            this.server.gameObject.SetActive(true);
+#endif
         }
     }
 }
