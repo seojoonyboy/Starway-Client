@@ -1348,8 +1348,8 @@ namespace com.snowballs.SWHJ.presenter
                
                             });
 
-                            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                            playerStorage.UpdatePlayerInfo();
+                            //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                            //playerStorage.UpdatePlayerInfo();
                         }
                         else
                         {
