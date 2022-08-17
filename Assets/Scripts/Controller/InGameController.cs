@@ -1436,7 +1436,7 @@ public class InGameController : BaseController
                                         responseDto.data.stage.level
                                     );
                                     playerStorage.UpdatePlayerStageInfo(stageDto);
-                                    playerStorage.UpdatePlayerResource(responseDto.data.item);
+                                    playerStorage.AddAcquiredItemToPlayerResource(responseDto.data.item);
                                     playerStorage.UpdatePlayerPassInfo(responseDto.data.pass);
                                 }
                                 

@@ -707,7 +707,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         //PlayerStorage 갱신
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        playerStorage.UpdatePlayerResource(acquiredItemDto);
+        playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
         
         var pB = this.paramBuffer as Params;
         if (pB != null)

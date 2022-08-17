@@ -1004,10 +1004,58 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        public void UpdatePlayerResource(AcquiredItemDto acquiredItemDto)
+        public void AddAcquiredItemToPlayerResource(AcquiredItemDto acquiredItemDto)
         {
-            this.UpdatePlayerResource(acquiredItemDto.usableItems);
-            this.UpdateActiveItemInfo(acquiredItemDto.activeItems);
+            var acquiredItems = acquiredItemDto.acquiredItems;
+            
+            if(acquiredItems == null) return;
+
+            foreach (var itemDto in acquiredItems)
+            {
+                switch (itemDto.code)
+                {
+                    case (int)PaymentItem.Gold:
+                        this.gold.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.FreeDiamond:
+                        this.diamond.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.Heart:
+                        this.heart.value += itemDto.count;
+                        break;
+                    
+                    case (int)PaymentItem.SlotItem1:
+                        this.slotItem1.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.SlotItem2:
+                        this.slotItem2.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.SlotItem3:
+                        this.slotItem3.value += itemDto.count;
+                        break;
+                    
+                    case (int)PaymentItem.Mileage:
+                        this.mileage.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.EventTicket:
+                        this.eventTicket.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.NormalTicket:
+                        this.normalTicket.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.DecoTicket:
+                        this.decoTicket.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.InfiniteModeTicket:
+                        this.infiniteModeTicket.value += itemDto.count;
+                        break;
+                    case (int)PaymentItem.SubscriptionGachaTicket:
+                        this.subscriptionGachaTicket.value += itemDto.count;
+                        break;
+                }
+            }
+            
+            BroadcastTunnel<string, bool>.Notify("com.snowballs.SWHJ.player.ConsumeItem", true);
         }
 
         private void UpdatePlayerResource(UsableItemDto[] itemDtos)
