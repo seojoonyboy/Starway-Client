@@ -1107,8 +1107,9 @@ namespace com.snowballs.SWHJ.presenter
             var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values.ToList();
             
             //test code
-            this.AddDummyEvent(ref lobbyIconValues);
-                
+            // this.AddDummyEvent(ref lobbyIconValues);
+            //end test code
+            
             List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
             List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
             foreach (LobbyIcon lobbyIcon in lobbyIconValues)

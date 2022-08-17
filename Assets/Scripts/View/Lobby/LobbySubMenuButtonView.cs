@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
+using Snowballs.Util;
 using Unity.VisualScripting;
 
 namespace com.snowballs.SWHJ.client.view
@@ -19,6 +20,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private RawImage mainImage;
         [SerializeField] private RawImage timerImage;
         [SerializeField] private GameObject particleEffectObj;
+        [SerializeField] private TextMeshProUGUI remainTimeText;
 
         private int code;
         private Action<int> callback = null;
@@ -111,6 +113,8 @@ namespace com.snowballs.SWHJ.client.view
             //code 0은 없는 경우라고 생각하면 됨
             if(timerIconResCode == 0) return;
             
+            this.timerImage.gameObject.SetActive(true);
+            
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             string iconResAddress = String.Empty;
             if (playerStorage.Locale == "ko")
@@ -132,7 +136,50 @@ namespace com.snowballs.SWHJ.client.view
                     this.timerImage.texture = texture;
                 }
             }));
+            
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
+
+            this.timerFunc = () =>
+            {
+                return SBTime.Instance.ServerTime;
+            };
+
+            //패스인 경우
+            if (this.lobbyIconData.LobbyIconType == 4)
+            {
+                int passID = this.lobbyIconData.PassID;
+                
+                if(SBDataSheet.Instance.PassInfo[passID] == null) return;
+                var endAt = SBDataSheet.Instance.PassInfo[passID].DT_EndAt;
+                
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
+            }
+            //패키지인 경우
+            else if (this.lobbyIconData.LobbyIconType == 6)
+            {
+                int packageID = this.lobbyIconData.ProductID;
+                
+                if(SBDataSheet.Instance.RecommendStore[packageID] == null) return;
+                var endAt = SBDataSheet.Instance.RecommendStore[packageID].DT_SellEndAt;
+                
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
+            }
+            //출석인 경우
+            else if (this.lobbyIconData.LobbyIconType == 3)
+            {
+                int dailyBonusID = this.lobbyIconData.DaillyBonusID;
+                
+                if(SBDataSheet.Instance.DailyBonusInfo[dailyBonusID] == null) return;
+                var endAt = SBDataSheet.Instance.DailyBonusInfo[dailyBonusID].DT_EndAt;
+                
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
+            }
         }
+
+        private Func<DateTime> timerFunc;
 
         private void ToggleGauge()
         {
@@ -144,10 +191,59 @@ namespace com.snowballs.SWHJ.client.view
         {
             callback?.Invoke(this.lobbyIconData.LobbyIconType);
         }
-
-        public void BeginTimer()
+        
+        private IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endAt)
         {
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
             
+            do
+            {
+                now = this.timerFunc();
+
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateSeasonRemainingTime(remainingTime);
+                }
+                else
+                {
+                    this.OnEndTime();
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
+        }
+        
+        private void UpdateSeasonRemainingTime(TimeSpan time)
+        {
+            if (time.Days >= 1)
+            {
+                this.remainTimeText.text = string.Format("{0}일 {1}시간", time.Days, time.Hours);
+            }
+            else if (time.Hours >= 1)
+            {
+                this.remainTimeText.text = string.Format("{0}시간 {1}분", time.Hours, time.Minutes);
+            }
+            else
+            {
+                if (time.Minutes >= 1)
+                {
+                    this.remainTimeText.text = string.Format("{0}분 {1}초", time.Minutes, time.Seconds);
+                }
+                else
+                {
+                    this.remainTimeText.text = string.Format("{0}초", time.Seconds);
+                }
+            }
+        }
+
+        private void OnEndTime()
+        {
+            this.gameObject.SetActive(false);
         }
 
         public void UpdateGauge(int currExp, int maxExp)
