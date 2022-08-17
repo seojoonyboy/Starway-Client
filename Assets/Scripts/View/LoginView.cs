@@ -19,6 +19,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text loginText;
 
         [SerializeField] private TMP_Text copyright;
+        [SerializeField] private TMP_Text version;
+
+        [SerializeField] private TMP_Text server;
 
         public void SetLoginText(string text)
         {
@@ -29,11 +32,23 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.copyright.text = text;
         }
+        public void SetVersion(string text)
+        {
+            this.version.text = text;
+        }
+        public void SetServer(string text)
+        {
+            this.server.text = text;
+        }
 
         public void HideGameObject()
         {
             this.logo.gameObject.SetActive(false);
             this.copyright.gameObject.SetActive(false);
+            this.version.gameObject.SetActive(false);
+#if ENABLE_SELECT_SERVER
+            this.server.gameObject.SetActive(false);
+#endif
         }
 
         public void ActiveBILogo(Language language)

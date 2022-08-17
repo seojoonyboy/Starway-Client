@@ -43,8 +43,11 @@ public class LoginScene : Scene
         LoginView loginView = (LoginView)this.mainSceneView;
         loginView.SetLoginText(LocaleController.GetBuiltInLocale(4));
         loginView.SetCopyright(LocaleController.GetBuiltInLocale(5));
+        loginView.SetVersion(Application.version);
         loginView.ActiveBILogo(GameStorage.UserAccountLanguage);
-
+#if ENABLE_SELECT_SERVER
+        loginView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
+#endif
         LoginCheck();
         
         loginView.loginButtontn.onClick.RemoveAllListeners();
