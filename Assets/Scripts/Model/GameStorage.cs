@@ -131,6 +131,19 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString(GameStorage.PlayerStorage.PlayerUID + "_SubscriptionExpireDate", value); }
         }
 
+
+        public static int TermsVersion
+        {
+            get { return PlayerPrefs.GetInt("TermsVersion", 1); }
+            set { PlayerPrefs.SetInt("TermsVersion", value); }
+        }
+
+        public static DateTime TermsAgreeDate
+        {
+            get { return DateTime.ParseExact(PlayerPrefs.GetString("TermsAgreeDate", "20220804000000"), "yyyyMMddhhmm", null); }
+            set { PlayerPrefs.SetString("TermsAgreeDate", value.ToString("yyyyMMddhhmm")); }
+        }
+
         public static int SelectedMagazineCode = 0;
         public static int SelectedPictureDataIndex = 0;
 

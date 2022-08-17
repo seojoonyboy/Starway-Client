@@ -212,13 +212,14 @@ namespace Snowballs.Network
 				Debug.Log("SJW #1 11111");
 #if UNITY_EDITOR
 				callback?.Invoke();
-
 #elif (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
 					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
 					Debug.Log("url = " + url);
 					this.ShowTermsWebView(url, (isSucess) => {
 						if (isSucess)
 						{
+							GameStorage.TermsVersion = access.termsVersion;
+							GameStorage.TermsAgreeDate = SBTime.Instance.ServerTime;
 							Debug.Log("Terms WebViewResult OK");
 						}
 						else
@@ -231,7 +232,34 @@ namespace Snowballs.Network
 			}
 			else
 			{
+#if UNITY_EDITOR
 				callback?.Invoke();
+#elif (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+				if ((GameStorage.TermsVersion < access.termsVersion) || (SBTime.Instance.ServerTime >= GameStorage.TermsAgreeDate.AddYears(2)))
+                {
+					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
+					Debug.Log("url = " + url);
+					this.ShowTermsWebView(url, (isSucess) => 
+					{
+						if (isSucess)
+						{
+							GameStorage.TermsVersion = access.termsVersion;
+							GameStorage.TermsAgreeDate = SBTime.Instance.ServerTime;
+
+							Debug.Log("Terms WebViewResult OK");
+						}
+						else
+						{
+							Debug.Log("Terms WebViewResult Failed");
+						}
+						callback?.Invoke();
+					});
+                }
+				else
+                {
+					callback?.Invoke();
+                }
+#endif
 			}
 		}
 
