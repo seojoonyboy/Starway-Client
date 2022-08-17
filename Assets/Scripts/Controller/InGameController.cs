@@ -1429,6 +1429,15 @@ public class InGameController : BaseController
                                             GameStorage.PlayerStorage.StageClearGoldCount = (int)Array.Find(responseDto.data.item.acquiredItems, x => x.code == 1).count;
                                         }
                                     }
+
+                                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                                    StageDto stageDto = new StageDto(
+                                        responseDto.data.stage.mode,
+                                        responseDto.data.stage.level
+                                    );
+                                    playerStorage.UpdatePlayerStageInfo(stageDto);
+                                    playerStorage.UpdatePlayerResource(responseDto.data.item);
+                                    playerStorage.UpdatePlayerPassInfo(responseDto.data.pass);
                                 }
                                 
                                 LoadingIndicator.Hide();

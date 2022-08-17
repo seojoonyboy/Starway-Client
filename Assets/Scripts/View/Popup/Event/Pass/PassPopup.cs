@@ -672,6 +672,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             if (result.isOnOk)
             {
+                //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                playerStorage.PlayerDto.pass.isPremium = true;
+                
                 //팝업 ReOpen
                 this.ReOpenPopup();
             }
@@ -697,9 +701,14 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var targetEventData = eventStorage.GetPassEventData(passCode);
         
+        //EventStorage 갱신
         if(targetEventData == null) return;
         targetEventData.UpdateReceiveInfo(itemIndex, isPremium, acquiredItemDto);
 
+        //PlayerStorage 갱신
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        playerStorage.UpdatePlayerResource(acquiredItemDto);
+        
         var pB = this.paramBuffer as Params;
         if (pB != null)
         {
@@ -710,8 +719,5 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         }
         
         this.scroller.ReloadData();
-        
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        playerStorage.UpdatePlayerInfo();
     }
 }

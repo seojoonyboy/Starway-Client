@@ -686,16 +686,13 @@ namespace com.snowballs.SWHJ.client.model
         public PlayerStorage(PlayerDto playerDto)
         {
             this.playerDto = playerDto;
-            this.LoadPlayerResource(this.playerDto.usableItems);
-            this.LoadActiveItemInfo(this.playerDto.activeItems);
+            this.UpdatePlayerResource(this.playerDto.usableItems);
+            this.UpdateActiveItemInfo(this.playerDto.activeItems);
             this.LoadCountings(this.playerDto.countings);
 
             this.tweenEffectController = GameScene.Instance.TweenEffectController;
         }
 
-        //Note.
-        //Response Error가 sync가 의심되는 경우에만 api를 통해 player 정보를 갱신한다.
-        //그 전까지는 playerStorage 단계에서(클라 side) 처리한다.
         public void UpdatePlayerInfo(Action callback = null)
         {
             GamePlayer.GetPlayerInfo((response) =>
@@ -703,8 +700,8 @@ namespace com.snowballs.SWHJ.client.model
                 if ((ResponseCode)response.code == ResponseCode.OK)
                 {
                     this.playerDto = response.data;
-                    this.LoadPlayerResource(response.data.usableItems);
-                    this.LoadActiveItemInfo(response.data.activeItems);
+                    this.UpdatePlayerResource(response.data.usableItems);
+                    this.UpdateActiveItemInfo(response.data.activeItems);
                     
                     this.BroadCastConsumeEvent(PaymentItem.None);
                     
@@ -713,23 +710,40 @@ namespace com.snowballs.SWHJ.client.model
             });
         }
 
-        public void UpdateMissionInfo(PlayerDto playerDto)
+        public void UpdatePlayerStageInfo(StageDto stageDto)
         {
-            Debug.Log("Update Mission Info");
-            this.playerDto.collectCount = playerDto.collectCount;
-            this.playerDto.delegateCards = playerDto.delegateCards;
-            this.playerDto.usableItems = playerDto.usableItems;
+            if (this.PlayerDto.stages != null)
+            {
+                var targetStageIndex = this.PlayerDto.stages.ToList().FindIndex(x => x.mode == stageDto.mode);
+                if (targetStageIndex != -1)
+                {
+                    SBDebug.Log(
+                        string.Format(
+                            "<color=orange>UpdatePlayerStageInfo...New Mode : {0}, New Level : {1}</color>", 
+                            stageDto.mode, 
+                            stageDto.level
+                        )
+                    );
+                    this.PlayerDto.stages[targetStageIndex] = stageDto;
+                }
+            }
+        }
 
-            this.playerDto.stages = playerDto.stages;
+        public void UpdatePlayerPassInfo(PassDto passDto)
+        {
+            this.PlayerDto.pass = passDto;
+            
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            eventStorage.UpdatePassEventData(passDto);
         }
 
         public void UpdateUsableItems(UsableItemDto[] items)
         {
-            this.LoadPlayerResource(items);
+            this.UpdatePlayerResource(items);
         }
         public void UpdateActiveItems(ActiveItemDto[] items)
         {
-            this.LoadActiveItemInfo(items);
+            this.UpdateActiveItemInfo(items);
         }
 
         public void AddProfile(int profileCode)
@@ -990,33 +1004,16 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        /// <summary>
-        /// 파티클 연출을 포함한 처리
-        /// </summary>
-        /// <param name="type">PaymentItem enum 값</param>
-        /// <param name="amount">수량</param>
-        /// <param name="from">Effect 시작점</param>
-        /// <param name="to">Effect 종료점</param>
-        /// <param name="callback">Effect 완료 이후 callback</param>
-        public void ConsumeGoods(
-            PaymentItem type, int amount, Transform from, Transform to,
-            Action<bool> callback = null)
+        public void UpdatePlayerResource(AcquiredItemDto acquiredItemDto)
         {
-            this.tweenEffectController.ResourceAddEffect(
-                type, 
-                new Vector2(100, 100), 
-                amount, 
-                from.position, 
-                to.position,
-                () =>
-                {
-                    this.ConsumeGoods(type, amount, callback);
-                }
-            );
+            this.UpdatePlayerResource(acquiredItemDto.usableItems);
+            this.UpdateActiveItemInfo(acquiredItemDto.activeItems);
         }
 
-        private void LoadPlayerResource(UsableItemDto[] itemDtos)
+        private void UpdatePlayerResource(UsableItemDto[] itemDtos)
         {
+            if(itemDtos == null) return;
+            
             foreach (var itemDto in itemDtos)
             {
                 switch (itemDto.code)
@@ -1061,10 +1058,14 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                 }
             }
+            
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.player.ConsumeItem", 0);
         }
 
-        private void LoadActiveItemInfo(ActiveItemDto[] itemDtos)
+        private void UpdateActiveItemInfo(ActiveItemDto[] itemDtos)
         {
+            if(itemDtos == null) return;
+            
             foreach (ActiveItemDto activeItemDto in itemDtos)
             {
                 var targetList = this.playerDto.activeItems.ToList();
@@ -1194,11 +1195,6 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdateStagePurchaseCount(int code)
         {
             this.stagePurchase[code].total += 1;
-        }
-
-        public void UpdatePassInfoCount(int code)
-        {
-            this.passInfo[code].total += 1;
         }
 
         public int GetCurrencyItemValue(PaymentItem item)
@@ -4293,46 +4289,50 @@ namespace com.snowballs.SWHJ.client.model
             #endregion
         }
 
-        public void InitPassEventData(Action cb)
+        /// <summary>
+        /// 프로토콜을 통한 플레이어 Pass 정보 호출
+        /// 앱 실행시 최초 한번 호출
+        /// </summary>
+        public void InitPlayerPassInfoFromProtocol(Action cb)
         {
-            CoroutineTaskManager.AddTask(_InitPassEventData(cb));
-        }
-
-        IEnumerator _InitPassEventData(Action cb)
-        {
-            yield return null;
-            
             this.PassEventDataMap = new Dictionary<int, PassEventData>();
+            
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var passID = playerStorage.PlayerDto.pass.code;
+            
             var passSheetData = SBDataSheet.Instance.PassInfo;
-            foreach (PassInfo passInfo in passSheetData.Values)
+
+            if (passSheetData.ContainsCode(passID))
             {
-                bool isRequestFinished = false;
-                PassEventData passEventData = new PassEventData(passInfo);
-                
-                CodeDto codeDto = new CodeDto(passInfo.Code);
-                ushort stageChangeRequestCount = 0;
+                PassEventData passEventData = new PassEventData(passSheetData[passID]);
                 string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
+
+                CodeDto codeDto = new CodeDto(passID);
+
                 RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
-                    0, 
-                    codeDto, 
-                    Guid.NewGuid().ToString(), 
+                    0,
+                    codeDto,
+                    Guid.NewGuid().ToString(),
                     timeHash
                 );
-                
+
                 GamePass.GetPass(requestDto, (responseDto) =>
                 {
                     if (responseDto.code == (int)ResponseCode.OK)
                     {
                         passEventData.SetPassDto(responseDto.data);
+                        PassEventDataMap.Add(passID, passEventData);
                     }
-
-                    isRequestFinished = true;
+                    
+                    this.UpdatePassEventDisplayList();
+                    cb?.Invoke();
                 });
-                yield return new WaitUntil(() => isRequestFinished);
-                PassEventDataMap.Add(passInfo.Code, passEventData);
             }
-            this.UpdatePassEventDisplayList();
-            cb?.Invoke();
+            else
+            {
+                this.UpdatePassEventDisplayList();
+                cb?.Invoke();
+            }
         }
 
         public PassEventData GetPassEventData(int code)
@@ -4340,10 +4340,27 @@ namespace com.snowballs.SWHJ.client.model
             if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return null;
 
             //test code
-            code = 1;
+            // code = 1;
             //end test code
             
             return this.PassEventDisplayList.Find(x => x.Code == code);
+        }
+
+        public void UpdatePassEventData(PassDto newPassDto)
+        {
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return;
+
+            var targetIndex = this.PassEventDisplayList.FindIndex(x => x.Code == newPassDto.code);
+            
+            if(targetIndex != -1)
+            {
+                this.PassEventDisplayList[targetIndex].passDto.level = newPassDto.level;
+                
+                this.PassEventDisplayList[targetIndex].passDto.totalExp = newPassDto.totalExp;
+                this.PassEventDisplayList[targetIndex].passDto.exp = newPassDto.exp;
+                
+                this.PassEventDisplayList[targetIndex].passDto.bonus = newPassDto.bonus;
+            }
         }
 
         public class LobbyBannerData
@@ -4510,7 +4527,8 @@ namespace com.snowballs.SWHJ.client.model
                 }
                 catch (Exception e)
                 {
-                    Debug.LogWarning(e);
+                    SBDebug.LogError("UpdatePassEventDisplayList Error");
+                    SBDebug.LogError(e.Message);
                 }
             }
 

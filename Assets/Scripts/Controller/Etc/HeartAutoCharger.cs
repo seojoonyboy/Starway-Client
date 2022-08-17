@@ -65,7 +65,7 @@ public class HeartAutoCharger : MonoBehaviour
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
-        Debug.Log("CheckCondition");
+        Debug.Log("<color=orange>HeartAutoCharger CheckCondition</color>");
         int heartItemProductionCode = (int)PaymentItem.Heart;
         int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
         this.chargeTime = SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeTime;

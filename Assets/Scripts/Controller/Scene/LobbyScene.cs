@@ -3,10 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using Artistar.Puzzle.Core;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 using Snowballs.Network.Dto;
 using Snowballs.Util;
@@ -16,7 +14,6 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
-using DG.Tweening;
 using Newtonsoft.Json.Linq;
 using Snowballs.Network.API;
 using Snowballs.Sheets;
@@ -62,9 +59,6 @@ namespace com.snowballs.SWHJ.presenter
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
-
-            LobbyView lobbyView = (LobbyView)mainSceneView;
-            lobbyView.HideUI();
         }
 
         private void Start()
@@ -301,11 +295,7 @@ namespace com.snowballs.SWHJ.presenter
                     bool isReOpen = (bool)result.args;
                     if (isReOpen)
                     {
-                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                        playerStorage.UpdatePlayerInfo(() =>
-                        {
-                            OnPassBtnClicked(buttonIndex, data);
-                        });
+                        OnPassBtnClicked(buttonIndex, data);
                     }
                 }
             });
@@ -734,6 +724,8 @@ namespace com.snowballs.SWHJ.presenter
             switch (to)
             {
                 case STATE.ResizingCanvas:
+                    lobbyView.HideUI();
+                    
                     GameScene.Instance.LockBackButton();
                     resolutionController.Open((() =>
                     {
@@ -748,18 +740,11 @@ namespace com.snowballs.SWHJ.presenter
                 case STATE.UpdatePlayerInfo:
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateStageUnreceivedReward);
                     
-                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    playerStorage.UpdatePlayerInfo(() =>
-                    {
-                        lobbyView.ShowUI();
-                        lobbyView.Refresh();
-                        this.ProfileInit();
-                        this.SetSideMenus();
+                    lobbyView.Refresh();
+                    this.ProfileInit();
+                    this.SetSideMenus();
                         
-                        this.StateChange(STATE.MagazineReceiveEvent);
-                        
-                        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
-                    });
+                    this.StateChange(STATE.MagazineReceiveEvent);
                     break;
 
                 case STATE.MagazineReceiveEvent:
@@ -788,22 +773,24 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.Done:
+                    lobbyView.ShowUI();
+                    
                     if (SceneController.previousSceneId == SceneController.Scene.Login)
                     {
                         CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
                     }
                     this.UpdateLobbySubIconGauge();
 
-                    //  this.CheckSubscriptionPopup();
-
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
                         StartCoroutine(ShowCoinEffect());
                     }
                     GameScene.Instance.UnLockBackButton();
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
 
                     this.RequestUnreceivedRewards();
+                    
+                    //GoodsView 갱신
+                    this.ResourceChanged();
                     break;
             }
         }
@@ -1117,38 +1104,34 @@ namespace com.snowballs.SWHJ.presenter
         //서버에서 가져온 orderIndex와 texture 정보로 세팅한다.
         private void SetSideMenus()
         {
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            eventStorage.InitPassEventData(() =>
-            {
-                var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values.ToList();
-                
-                //test code
-                this.AddDummyEvent(ref lobbyIconValues);
-                
-                List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
-                List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
-                foreach (LobbyIcon lobbyIcon in lobbyIconValues)
-                {
-                    //left side
-                    if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
-                    //right side
-                    else if (lobbyIcon.SideSelect == 2) rightLobbyIcons.Add(lobbyIcon);
-                }
+            var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values.ToList();
             
-                LobbyView lobbyView = (LobbyView)this.mainSceneView;
+            //test code
+            this.AddDummyEvent(ref lobbyIconValues);
+                
+            List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
+            List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
+            foreach (LobbyIcon lobbyIcon in lobbyIconValues)
+            {
+                //left side
+                if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
+                //right side
+                else if (lobbyIcon.SideSelect == 2) rightLobbyIcons.Add(lobbyIcon);
+            }
+            
+            LobbyView lobbyView = (LobbyView)this.mainSceneView;
 
-                LobbySubMenu.Params leftSubMenuParam = new LobbySubMenu.Params();
-                leftSubMenuParam.iconDatas = leftLobbyIcons
-                    .OrderBy(x => x.SideSelect)
-                    .ToList();
-                lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
+            LobbySubMenu.Params leftSubMenuParam = new LobbySubMenu.Params();
+            leftSubMenuParam.iconDatas = leftLobbyIcons
+                .OrderBy(x => x.SideSelect)
+                .ToList();
+            lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
 
-                LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
-                rightSubMenuParam.iconDatas = rightLobbyIcons
-                    .OrderBy(x => x.OrderIndex)
-                    .ToList();
-                lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
-            });
+            LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
+            rightSubMenuParam.iconDatas = rightLobbyIcons
+                .OrderBy(x => x.OrderIndex)
+                .ToList();
+            lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
         }
 
         private void AddDummyEvent(ref List<LobbyIcon> iconList)
@@ -1269,83 +1252,83 @@ namespace com.snowballs.SWHJ.presenter
         //test code
         public void OnTestSkipStageBtn()
         {
-            LoadingIndicator.Show();
-            StartCoroutine(RequestTask());
-            
-            IEnumerator RequestTask(float delay = 1.0f)
-            {
-                bool isFinished = false;
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                var targetStageInfo = playerStorage.PlayerDto.stages.ToList()
-                    .Find(x => x.mode == StageMode.NORMAL);
-
-                StageStartDto stageStartDto = new StageStartDto(
-                    StageMode.NORMAL, 
-                    targetStageInfo.level, 
-                    StartKind.HEART, 
-                    (Int32)playerStorage.Heart
-                );
-                
-                RequestDto<StageStartDto> requestDto = new RequestDto<StageStartDto>(
-                    0, 
-                    stageStartDto, 
-                    Guid.NewGuid().ToString(), 
-                    SBTime.Instance.ISOServerTime
-                );
-
-                Int32 stageStartNo = 0;
-                StageDto selectedStageDto = null;
-                
-                GameStage.Start(requestDto, respDto =>
-                {
-                    if (respDto.code == (int)ResponseCode.OK)
-                    {
-                        stageStartNo = respDto.data.stageStartNo;
-                        selectedStageDto = respDto.data.stage;
-
-                        GameStorage.PlayerStorage.StageClearGoldCount = 0;
-
-                        isFinished = true;
-                    }
-                });
-
-                yield return new WaitUntil(() => isFinished);
-                yield return new WaitForSeconds(delay);
-
-                isFinished = false;
-                
-                StageResultDto stageResultDto = new StageResultDto(
-                    stageStartNo,
-                    StageState.COMPLETE,
-                    0,
-                    0,
-                    0,
-                    null,
-                    0
-                );
-            
-                RequestDto<StageResultDto> requestDto2 = new RequestDto<StageResultDto>(
-                    0, 
-                    stageResultDto, 
-                    Guid.NewGuid().ToString(), 
-                    SBTime.Instance.ISOServerTime
-                );
-                
-                GameStage.Submit(requestDto2, responseDto =>
-                {
-                    LoadingIndicator.Hide();
-                    playerStorage.UpdatePlayerInfo((() =>
-                    {
-                        LobbyView lobbyView = this.mainSceneView as LobbyView;
-                        lobbyView.Refresh();
-                        
-                        isFinished = true;
-                    }));
-                });
-                
-                yield return new WaitUntil(() => isFinished);
-                Debug.Log("<color=green>스테이지 클리어 처리 완료</color>");
-            }
+            // LoadingIndicator.Show();
+            // StartCoroutine(RequestTask());
+            //
+            // IEnumerator RequestTask(float delay = 1.0f)
+            // {
+            //     bool isFinished = false;
+            //     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            //     var targetStageInfo = playerStorage.PlayerDto.stages.ToList()
+            //         .Find(x => x.mode == StageMode.NORMAL);
+            //
+            //     StageStartDto stageStartDto = new StageStartDto(
+            //         StageMode.NORMAL, 
+            //         targetStageInfo.level, 
+            //         StartKind.HEART, 
+            //         (Int32)playerStorage.Heart
+            //     );
+            //     
+            //     RequestDto<StageStartDto> requestDto = new RequestDto<StageStartDto>(
+            //         0, 
+            //         stageStartDto, 
+            //         Guid.NewGuid().ToString(), 
+            //         SBTime.Instance.ISOServerTime
+            //     );
+            //
+            //     Int32 stageStartNo = 0;
+            //     StageDto selectedStageDto = null;
+            //     
+            //     GameStage.Start(requestDto, respDto =>
+            //     {
+            //         if (respDto.code == (int)ResponseCode.OK)
+            //         {
+            //             stageStartNo = respDto.data.stageStartNo;
+            //             selectedStageDto = respDto.data.stage;
+            //
+            //             GameStorage.PlayerStorage.StageClearGoldCount = 0;
+            //
+            //             isFinished = true;
+            //         }
+            //     });
+            //
+            //     yield return new WaitUntil(() => isFinished);
+            //     yield return new WaitForSeconds(delay);
+            //
+            //     isFinished = false;
+            //     
+            //     StageResultDto stageResultDto = new StageResultDto(
+            //         stageStartNo,
+            //         StageState.COMPLETE,
+            //         0,
+            //         0,
+            //         0,
+            //         null,
+            //         0
+            //     );
+            //
+            //     RequestDto<StageResultDto> requestDto2 = new RequestDto<StageResultDto>(
+            //         0, 
+            //         stageResultDto, 
+            //         Guid.NewGuid().ToString(), 
+            //         SBTime.Instance.ISOServerTime
+            //     );
+            //     
+            //     GameStage.Submit(requestDto2, responseDto =>
+            //     {
+            //         LoadingIndicator.Hide();
+            //         playerStorage.UpdatePlayerInfo((() =>
+            //         {
+            //             LobbyView lobbyView = this.mainSceneView as LobbyView;
+            //             lobbyView.Refresh();
+            //             
+            //             isFinished = true;
+            //         }));
+            //     });
+            //     
+            //     yield return new WaitUntil(() => isFinished);
+            //     Debug.Log("<color=green>스테이지 클리어 처리 완료</color>");
+            // }
         }
         //end test code
     }

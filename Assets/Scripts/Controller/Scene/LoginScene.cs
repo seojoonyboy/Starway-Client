@@ -7,6 +7,8 @@ using Snowballs.Network.Dto;
 using System.Collections.Generic;
 using System.Linq;
 using System.Collections;
+using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.type;
 
 public class LoginScene : Scene
 {
@@ -116,18 +118,6 @@ public class LoginScene : Scene
                 GameScene.Instance.SetVoiceAudio();
                 this.GetCardList();
             }
-           /* else if((ResponseCode)response.code == ResponseCode.AuthNeedInit || (ResponseCode)response.code == ResponseCode.AuthSuspendAccount ||
-            (ResponseCode)response.code == ResponseCode.AuthBlockAccount || (ResponseCode)response.code == ResponseCode.AuthDropAccount)
-            {
-                ViewController.OpenConfirmPopup(94, (isOk) =>
-                {
-                    CommonProcessController.DeleteUserPlayerPrefs();
-                    GameScene.Instance.OnRestart();
-                });
-            }*/
-          //  this.LoadLobbyBackground();
-            //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
-            // SceneController.OpenScene(SceneController.Scene.Lobby);
         }, () =>
         {
             loginView.HideGameObject();
@@ -145,7 +135,6 @@ public class LoginScene : Scene
             {
                 GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
                 GetMagazineList();
-               // this.LoadLobbyBackground();
             }
             else
             {
@@ -266,7 +255,22 @@ public class LoginScene : Scene
     {
         GameScene.Instance.LoadLobbyBackground(() =>
         {
-            SceneController.OpenScene(SceneController.Scene.Lobby);
+            this.LoadLobbyScene();
+            this.LoadPlayerPassInfo();
         });
+    }
+
+    private void LoadLobbyScene()
+    {
+        SceneController.OpenScene(SceneController.Scene.Lobby, () =>
+        {
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+        });
+    }
+
+    private void LoadPlayerPassInfo()
+    {
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        eventStorage.InitPlayerPassInfoFromProtocol(() => { });
     }
 }
