@@ -409,9 +409,6 @@ public class MyInfoPopup : Popup
                                         SceneController.OpenScene(SceneController.Scene.Shop);
                                         OnTriggerX();
                                     });
-
-                                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                                    playerStorage.UpdatePlayerInfo();
                                 }
                                 if ((ResponseCode)_res.code == ResponseCode.GamePlayerNicknameNotAvailableWord)
                                 {

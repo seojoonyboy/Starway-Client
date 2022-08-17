@@ -17,7 +17,7 @@ namespace Snowballs.Network
 		public static string CP = "0";
 		private static bool isSetUpdateTime = false;
 
-		private static Dictionary<InvokeKind, Action<String>> invokeListener = new Dictionary<InvokeKind, Action<String>>();
+		private static Dictionary<InvokeKind, Action<InvokeDto>> invokeListener = new Dictionary<InvokeKind, Action<InvokeDto>>();
 
 		[SerializeField]
 		public class SSOAccessRequest
@@ -56,7 +56,7 @@ namespace Snowballs.Network
 		/// </summary>
 		/// <param name="kind">리스너에 등록할 invoke 종류</param>
 		/// <param name="action">invoke가 발생했을 때 처리할 callback</param>
-		public static void AddInvokeListener(InvokeKind kind, Action<String> action)
+		public static void AddInvokeListener(InvokeKind kind, Action<InvokeDto> invokeDto)
 		{
 			if (invokeListener.ContainsKey(kind))
 			{
@@ -64,7 +64,7 @@ namespace Snowballs.Network
 
 				return;
 			}
-			invokeListener.Add(kind, action);
+			invokeListener.Add(kind, invokeDto);
 		}
 
 		/// <summary>
@@ -96,7 +96,7 @@ namespace Snowballs.Network
 
 					return;
 				}
-				invokeListener[invoke.kind](invoke.value.ToString());
+				invokeListener[invoke.kind](invoke);
 			}
 		}
 

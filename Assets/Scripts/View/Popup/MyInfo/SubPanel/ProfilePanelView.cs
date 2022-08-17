@@ -129,12 +129,10 @@ namespace com.snowballs.SWHJ.view
                                     timeHash);
                                 GamePlayer.ChangeProfile(req, dto =>
                                 {
-                                    playerStorage.UpdatePlayerInfo(() =>
-                                    {
-                                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-
-                                        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", data.code);
-                                    });
+                                    playerStorage.PlayerDto.profile = data.profileCode.Value;
+                                    
+                                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+                                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", data.code);
                                 });
                             }
                         }

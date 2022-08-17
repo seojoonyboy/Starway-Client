@@ -205,7 +205,7 @@ public class InGameController : BaseController
                             else
                             {
                                 this.ActiveSettingMenu();
-                                this.OnClickToLobby();
+                                // this.OnClickToLobby();
                             }
                             break;
 
@@ -1222,6 +1222,9 @@ public class InGameController : BaseController
             {
                 if(!canClick) return;
                 canClick = false;
+                
+                GameScene.Instance.GoodsView.gameObject.SetActive(false);
+                
                 this.SubmitResult((isSuccess) =>
                 {
                     if (isSuccess)
@@ -1252,8 +1255,6 @@ public class InGameController : BaseController
 
                         Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                         {
-                            //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
-                            GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
                             SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
                             
                             GameScene.Instance.UnLockBackButton();
@@ -1428,6 +1429,15 @@ public class InGameController : BaseController
                                             GameStorage.PlayerStorage.StageClearGoldCount = (int)Array.Find(responseDto.data.item.acquiredItems, x => x.code == 1).count;
                                         }
                                     }
+
+                                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                                    StageDto stageDto = new StageDto(
+                                        responseDto.data.stage.mode,
+                                        responseDto.data.stage.level
+                                    );
+                                    playerStorage.UpdatePlayerStageInfo(stageDto);
+                                    playerStorage.UpdatePlayerResource(responseDto.data.item);
+                                    playerStorage.UpdatePlayerPassInfo(responseDto.data.pass);
                                 }
                                 
                                 LoadingIndicator.Hide();

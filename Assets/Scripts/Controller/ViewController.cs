@@ -346,9 +346,7 @@ public static class ViewController
                 callback(result.isOnOk);
         });
     }
-
-
-
+    
     public static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null)
     {
         RewardReceivePopup.Params param = new RewardReceivePopup.Params();
@@ -374,10 +372,10 @@ public static class ViewController
 
         var rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
         {
-                if (callback != null)
-                    callback();
+            if (callback != null) callback();
         });
     }
+    
     public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
     {
         NotEnoughPopup.Params popup = new NotEnoughPopup.Params();

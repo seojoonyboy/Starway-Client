@@ -1,8 +1,9 @@
 using System;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
-
+using System.Web.UI.HtmlControls;
 using UnityEngine;
 
 using Newtonsoft.Json;
@@ -16,6 +17,7 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
+using Unity.VisualScripting;
 using Random = UnityEngine.Random;
 
 namespace com.snowballs.SWHJ.client.model
@@ -697,16 +699,13 @@ namespace com.snowballs.SWHJ.client.model
         public PlayerStorage(PlayerDto playerDto)
         {
             this.playerDto = playerDto;
-            this.LoadPlayerResource(this.playerDto.usableItems);
-            this.LoadActiveItemInfo(this.playerDto.activeItems);
+            this.UpdatePlayerResource(this.playerDto.usableItems);
+            this.UpdateActiveItemInfo(this.playerDto.activeItems);
             this.LoadCountings(this.playerDto.countings);
 
             this.tweenEffectController = GameScene.Instance.TweenEffectController;
         }
 
-        //Note.
-        //Response Error가 sync가 의심되는 경우에만 api를 통해 player 정보를 갱신한다.
-        //그 전까지는 playerStorage 단계에서(클라 side) 처리한다.
         public void UpdatePlayerInfo(Action callback = null)
         {
             GamePlayer.GetPlayerInfo((response) =>
@@ -714,8 +713,8 @@ namespace com.snowballs.SWHJ.client.model
                 if ((ResponseCode)response.code == ResponseCode.OK)
                 {
                     this.playerDto = response.data;
-                    this.LoadPlayerResource(response.data.usableItems);
-                    this.LoadActiveItemInfo(response.data.activeItems);
+                    this.UpdatePlayerResource(response.data.usableItems);
+                    this.UpdateActiveItemInfo(response.data.activeItems);
                     
                     this.BroadCastConsumeEvent(PaymentItem.None);
                     
@@ -724,23 +723,40 @@ namespace com.snowballs.SWHJ.client.model
             });
         }
 
-        public void UpdateMissionInfo(PlayerDto playerDto)
+        public void UpdatePlayerStageInfo(StageDto stageDto)
         {
-            Debug.Log("Update Mission Info");
-            this.playerDto.collectCount = playerDto.collectCount;
-            this.playerDto.delegateCards = playerDto.delegateCards;
-            this.playerDto.usableItems = playerDto.usableItems;
+            if (this.PlayerDto.stages != null)
+            {
+                var targetStageIndex = this.PlayerDto.stages.ToList().FindIndex(x => x.mode == stageDto.mode);
+                if (targetStageIndex != -1)
+                {
+                    SBDebug.Log(
+                        string.Format(
+                            "<color=orange>UpdatePlayerStageInfo...New Mode : {0}, New Level : {1}</color>", 
+                            stageDto.mode, 
+                            stageDto.level
+                        )
+                    );
+                    this.PlayerDto.stages[targetStageIndex] = stageDto;
+                }
+            }
+        }
 
-            this.playerDto.stages = playerDto.stages;
+        public void UpdatePlayerPassInfo(PassDto passDto)
+        {
+            this.PlayerDto.pass = passDto;
+            
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            eventStorage.UpdatePassEventData(passDto);
         }
 
         public void UpdateUsableItems(UsableItemDto[] items)
         {
-            this.LoadPlayerResource(items);
+            this.UpdatePlayerResource(items);
         }
         public void UpdateActiveItems(ActiveItemDto[] items)
         {
-            this.LoadActiveItemInfo(items);
+            this.UpdateActiveItemInfo(items);
         }
 
         public void AddProfile(int profileCode)
@@ -1001,33 +1017,16 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        /// <summary>
-        /// 파티클 연출을 포함한 처리
-        /// </summary>
-        /// <param name="type">PaymentItem enum 값</param>
-        /// <param name="amount">수량</param>
-        /// <param name="from">Effect 시작점</param>
-        /// <param name="to">Effect 종료점</param>
-        /// <param name="callback">Effect 완료 이후 callback</param>
-        public void ConsumeGoods(
-            PaymentItem type, int amount, Transform from, Transform to,
-            Action<bool> callback = null)
+        public void UpdatePlayerResource(AcquiredItemDto acquiredItemDto)
         {
-            this.tweenEffectController.ResourceAddEffect(
-                type, 
-                new Vector2(100, 100), 
-                amount, 
-                from.position, 
-                to.position,
-                () =>
-                {
-                    this.ConsumeGoods(type, amount, callback);
-                }
-            );
+            this.UpdatePlayerResource(acquiredItemDto.usableItems);
+            this.UpdateActiveItemInfo(acquiredItemDto.activeItems);
         }
 
-        private void LoadPlayerResource(UsableItemDto[] itemDtos)
+        private void UpdatePlayerResource(UsableItemDto[] itemDtos)
         {
+            if(itemDtos == null) return;
+            
             foreach (var itemDto in itemDtos)
             {
                 switch (itemDto.code)
@@ -1072,10 +1071,14 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                 }
             }
+            
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.player.ConsumeItem", 0);
         }
 
-        private void LoadActiveItemInfo(ActiveItemDto[] itemDtos)
+        private void UpdateActiveItemInfo(ActiveItemDto[] itemDtos)
         {
+            if(itemDtos == null) return;
+            
             foreach (ActiveItemDto activeItemDto in itemDtos)
             {
                 var targetList = this.playerDto.activeItems.ToList();
@@ -1207,11 +1210,6 @@ namespace com.snowballs.SWHJ.client.model
             this.stagePurchase[code].total += 1;
         }
 
-        public void UpdatePassInfoCount(int code)
-        {
-            this.passInfo[code].total += 1;
-        }
-
         public int GetCurrencyItemValue(PaymentItem item)
         {
             switch(item)
@@ -1250,20 +1248,10 @@ namespace com.snowballs.SWHJ.client.model
         
         public LoadNextPlayInfoResult LoadNextPlayInfo()
         {
-            string strLastPlayMode = PlayerPrefs.GetString("NextWantPlayMode", string.Empty);
             StageMode stageMode;
-            bool isSuccess = Enum.TryParse<StageMode>(strLastPlayMode, out stageMode);
-
             int nextLevel = 1;
-            //다음 스테이지 정보가 없으면 (첫 진입이라고 판단)
-            if (!isSuccess)
-            {
-                //노말 모드로 1레벨로 세팅
-                stageMode = StageMode.NORMAL;
-                nextLevel = 1;
-            }
             
-            //1. 노말모드 신규 스테이지 확인
+            //1. 노말모드 남아있는 스테이지가 있는 경우
             if (GetNextNormalStage.HasValue)
             {
                 nextLevel = GetNextNormalStage.Value;
@@ -1271,46 +1259,25 @@ namespace com.snowballs.SWHJ.client.model
             }
             else
             {
-                //일반 모드인 경우
-                if (stageMode == StageMode.NORMAL)
+                //2. 도전모드가 존재하는 경우
+                if (GetNextChallengeStage.HasValue)
                 {
-                    //다음 스테이지 정보가 있는 경우
-                    if (GetNextNormalStage.HasValue)
-                    {
-                        nextLevel = GetNextNormalStage.Value;
-                    }
-                    //다음 스테이지 정보가 없는 경우
-                    else
-                    {
-                        if (GetNextChallengeStage.HasValue)
-                            nextLevel = GetNextChallengeStage.Value;
-                        else
-                            nextLevel = 1;
-                        
-                        stageMode = StageMode.CHALLENGE;
-                    }
+                    nextLevel = GetNextChallengeStage.Value;
+                    stageMode = StageMode.CHALLENGE;
+                
+                    this.OpenChallengeModeOpenPopup();
                 }
-                //도전 모드 또는 무한 모드
+                //3. 무한모드
                 else
                 {
-                    //도전모드 다음 스테이지가 있으면 해당 도전모드 스테이지 레벨로 세팅
-                    if (this.GetNextChallengeStage.HasValue)
-                    {
-                        stageMode = StageMode.CHALLENGE;
-                        nextLevel = this.GetNextChallengeStage.Value;
+                    stageMode = StageMode.INFINITE;
 
-                        //도전모드 팝업 등장시킴
-                        this.OpenChallengeModeOpenPopup();
-                    }
-                    //도전모드 다음 스테이지가 없으면 무한모드로
-                    else
-                    {
-                        stageMode = StageMode.INFINITE;
-                        nextLevel = PlayerPrefs.GetInt("NextInfiniteModeStage", 1);    //이 기록이 사라진다면..?
+                    int stageDtoLevelInfo =
+                        this.playerDto.stages.ToList().Find(x => x.mode == StageMode.INFINITE).level;
+                    nextLevel = PlayerPrefs.GetInt("NextInfiniteModeStage", stageDtoLevelInfo);
 
-                        //무한모드 팝업 등장시킴
-                        this.OpenInfiniteModeOpenPopup();
-                    }
+                    //무한모드 팝업 등장시킴
+                    this.OpenInfiniteModeOpenPopup();
                 }
             }
 
@@ -4313,21 +4280,100 @@ namespace com.snowballs.SWHJ.client.model
     public class EventStorage : Storage
     {
         public Dictionary<int, LobbyBannerData> LobbyBannerMap { get; private set; }
+        public Dictionary<int, PassEventData> PassEventDataMap { get; private set; }
+        
         public List<LobbyBannerData> LobbyBannerDisplayList { get; private set; }
+        public List<PassEventData> PassEventDisplayList { get; private set; }
 
         public EventStorage()
         {
-            LobbyBannerMap = new Dictionary<int, LobbyBannerData>();
+            #region BannerEvent
 
+            this.LobbyBannerMap = new Dictionary<int, LobbyBannerData>();
             var lobbyBannerSheetData = SBDataSheet.Instance.LobbyBanner;
-
             foreach (LobbyBanner data in lobbyBannerSheetData.Values)
             {
                 LobbyBannerData lobbyBannerData = new LobbyBannerData(data);
                 LobbyBannerMap.Add(data.Code, lobbyBannerData);
             }
 
-            UpdateLobbyBannerDataList();
+            this.UpdateLobbyBannerDataList();
+
+            #endregion
+        }
+
+        /// <summary>
+        /// 프로토콜을 통한 플레이어 Pass 정보 호출
+        /// 앱 실행시 최초 한번 호출
+        /// </summary>
+        public void InitPlayerPassInfoFromProtocol(Action cb)
+        {
+            this.PassEventDataMap = new Dictionary<int, PassEventData>();
+            
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var passID = playerStorage.PlayerDto.pass.code;
+            
+            var passSheetData = SBDataSheet.Instance.PassInfo;
+
+            if (passSheetData.ContainsCode(passID))
+            {
+                PassEventData passEventData = new PassEventData(passSheetData[passID]);
+                string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
+
+                CodeDto codeDto = new CodeDto(passID);
+
+                RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
+                    0,
+                    codeDto,
+                    Guid.NewGuid().ToString(),
+                    timeHash
+                );
+
+                GamePass.GetPass(requestDto, (responseDto) =>
+                {
+                    if (responseDto.code == (int)ResponseCode.OK)
+                    {
+                        passEventData.SetPassDto(responseDto.data);
+                        PassEventDataMap.Add(passID, passEventData);
+                    }
+                    
+                    this.UpdatePassEventDisplayList();
+                    cb?.Invoke();
+                });
+            }
+            else
+            {
+                this.UpdatePassEventDisplayList();
+                cb?.Invoke();
+            }
+        }
+
+        public PassEventData GetPassEventData(int code)
+        {
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return null;
+
+            //test code
+            // code = 1;
+            //end test code
+            
+            return this.PassEventDisplayList.Find(x => x.Code == code);
+        }
+
+        public void UpdatePassEventData(PassDto newPassDto)
+        {
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return;
+
+            var targetIndex = this.PassEventDisplayList.FindIndex(x => x.Code == newPassDto.code);
+            
+            if(targetIndex != -1)
+            {
+                this.PassEventDisplayList[targetIndex].passDto.level = newPassDto.level;
+                
+                this.PassEventDisplayList[targetIndex].passDto.totalExp = newPassDto.totalExp;
+                this.PassEventDisplayList[targetIndex].passDto.exp = newPassDto.exp;
+                
+                this.PassEventDisplayList[targetIndex].passDto.bonus = newPassDto.bonus;
+            }
         }
 
         public class LobbyBannerData
@@ -4350,25 +4396,13 @@ namespace com.snowballs.SWHJ.client.model
             // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
             bool IsMaxValueDateTime(DateTime date)
             {
-                bool isMaxValue = false;
-
-                if (date.Year == 1970 && date.Month == 1 && date.Day == 1)
-                {
-                    isMaxValue = true;
-                }
-
+                bool isMaxValue = date.Year == 1970 && date.Month == 1 && date.Day == 1;
                 return isMaxValue;
             }
 
             public bool IsDisplayed(DateTime now)
             {
-                bool isDisplayed = false;
-
-                if (now >= this.SellStartAt && now < this.SellEndAt)
-                {
-                    isDisplayed = true;
-                }
-
+                bool isDisplayed = now >= this.SellStartAt && now < this.SellEndAt;
                 return isDisplayed;
             }
 
@@ -4427,9 +4461,108 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public class PassEventData
+        {
+            public PassInfo passInfo;
+            public PassDto passDto;
+            public List<PassRewardDto> playerRewards;
+            
+            public PassEventData(PassInfo data)
+            {
+                this.passInfo = data;
+            }
 
+            public void SetPassDto(PassDto passDto)
+            {
+                this.passDto = passDto;
+                this.playerRewards = passDto.rewards.ToList();
+            }
 
+            public void UpdateReceiveInfo(int itemIndex, bool isPremium, AcquiredItemDto acquiredItemDto)
+            {
+                var targetRewardInfo = this.playerRewards.Find(x => x.code == itemIndex + 1);
+                if (targetRewardInfo != null)
+                {
+                    if (isPremium) targetRewardInfo.premium = true;
+                    else targetRewardInfo.normal = true;
+                }
+                else
+                {
+                    PassRewardDto passReward = new PassRewardDto(
+                        itemIndex + 1, 
+                        !isPremium, 
+                        isPremium
+                    );
+                    this.playerRewards.Add(passReward);
+                }
+                
+                this.passDto.rewards = this.playerRewards.ToArray();
+            }
+            
+            public int Code { get { return this.passInfo.Code; } }
 
+            public DateTime SellStartAt { get { return this.passInfo.DT_StartAt; } }
+
+            public DateTime SellEndAt { get { return IsMaxValueDateTime(this.passInfo.DT_EndAt) ? DateTime.MaxValue : this.passInfo.DT_EndAt; } }
+
+            // 에셋 데이터 에서 NULL 이면 1970.1.1 오전 9시로 온다. DateTime.UnixEpoch 는 1970.1.1 오전 0시라 비교하기 애매
+            bool IsMaxValueDateTime(DateTime date)
+            {
+                bool isMaxValue = date.Year == 1970 && date.Month == 1 && date.Day == 1;
+
+                return isMaxValue;
+            }
+
+            public bool IsDisplayed(PassEventData eventData, DateTime now)
+            {
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                var playerPassInfo = playerStorage.PlayerDto.pass;
+                if (playerPassInfo == null) return false;
+
+                if (playerPassInfo.code != eventData.Code) return false;
+                
+                bool isDisplayed = false || now >= this.SellStartAt && now < this.SellEndAt;
+                return isDisplayed;
+            }
+        }
+
+        public void UpdatePassEventDisplayList()
+        {
+            List<PassEventData> datas = new List<PassEventData>();
+            
+            var enumerator = PassEventDataMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    SBDebug.LogError("UpdatePassEventDisplayList Error");
+                    SBDebug.LogError(e.Message);
+                }
+            }
+
+            DateTime now = SBTime.Instance.ServerTime;
+            this.PassEventDisplayList = new List<PassEventData>();
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+                    if (data.IsDisplayed(data, now))
+                    {
+                        this.PassEventDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
     }
 
 
