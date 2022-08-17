@@ -17,7 +17,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
 #if UNITY_IOS
-using UnityEditor.iOS;
+//using UnityEditor.iOS;
 #endif
 public class MailBoxItemView : EnhancedScrollerCellView
 {

@@ -13,7 +13,7 @@ using UnityEngine.UI;
 using MatchType = Artistar.Puzzle.Core.MatchType;
 using TMPro;
 #if UNITY_IOS
-using UnityEditor.iOS;
+//using UnityEditor.iOS;
 #endif
 
 public class StageController : BaseController
