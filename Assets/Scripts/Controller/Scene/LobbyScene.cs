@@ -709,7 +709,7 @@ namespace com.snowballs.SWHJ.presenter
         private void OnAttendaceBtnClicked(int arg1, object arg2)
         {
             //test code
-            return;
+            // return;
             //end test code
             
             int eventCode = 1;
@@ -726,10 +726,7 @@ namespace com.snowballs.SWHJ.presenter
             p.dailyRewardData = targetEventData.dailyRewards;
             p.dailyCumRewardData = targetEventData.dailyCumRewards;
 
-            Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) =>
-            {
-                
-            });
+            Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) => { });
         }
 
         private void StateChange(STATE to)
@@ -758,7 +755,7 @@ namespace com.snowballs.SWHJ.presenter
                     lobbyView.Refresh();
                     this.ProfileInit();
                     this.SetSideMenus();
-                        
+                    
                     this.StateChange(STATE.MagazineReceiveEvent);
                     break;
 

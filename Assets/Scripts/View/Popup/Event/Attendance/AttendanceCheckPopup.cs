@@ -122,6 +122,8 @@ public class AttendanceCheckPopup : Popup
             StartCoroutine(this.UpdateRemainTime(pB.dailyBonusInfoData.DT_EndAt));
         
         this.SetLocales();
+        
+        this.SetState(STATE.LoadingDataDone);
     }
     
     IEnumerator UpdateRemainTime(DateTime endAt)

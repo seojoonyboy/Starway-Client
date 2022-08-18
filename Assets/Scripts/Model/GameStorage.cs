@@ -4619,6 +4619,13 @@ namespace com.snowballs.SWHJ.client.model
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             DailyDto[] playerDailyEvents = playerStorage.PlayerDto.dailyEvents;
 
+            //test code
+            if (playerDailyEvents.Length == 0)
+            {
+                this.AddDummyDailyDto(ref playerDailyEvents);
+            }
+            //end test code
+            
             foreach (DailyDto playerDailyDto in playerDailyEvents)
             {
                 if(SBDataSheet.Instance.DailyBonusInfo[playerDailyDto.code] == null) continue;
@@ -4635,6 +4642,19 @@ namespace com.snowballs.SWHJ.client.model
             }
             
             this.UpdateDailyEventDisplayList();
+        }
+
+        private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
+        {
+            dailyDtos = new DailyDto[]{
+                new DailyDto(
+                    1, 
+                    1, 
+                    1, 
+                    0, 
+                    new Int32[]{ (Int32)PaymentItem.Heart }
+                )
+            };
         }
 
         public void UpdateDailyEventDisplayList()
@@ -4657,7 +4677,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             DateTime now = SBTime.Instance.ServerTime;
-            this.PassEventDisplayList = new List<PassEventData>();
+            this.DailyEventDisplayList = new List<DailyEventData>();
             for (int i = 0; i < datas.Count; i++)
             {
                 try
