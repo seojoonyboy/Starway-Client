@@ -53,9 +53,10 @@ public class AttendanceCheckPopup : Popup
     public new class Params : Popup.Params
     {
         public int eventCode;
-        
-        public List<DailyReward> dailyRewardData;               //DailyReward 시트 데이터
+
+        public DailyDto dailyDto;
         public DailyBonusInfo dailyBonusInfoData;               //DailyBonusInfo 시트 데이터
+        public List<DailyReward> dailyRewardData;               //DailyReward 시트 데이터
         public List<DailyCumReward> dailyCumRewardData;         //DailyCumReward 시트 데이터
 
         public Int32? eventHeaderTextLocale;
@@ -105,64 +106,18 @@ public class AttendanceCheckPopup : Popup
 
         this.InitBackground(bgLocaleAddress);
         this.InitAccumulateRewardImage(pB.dailyCumRewardData, playerStorage.Locale);
+
+        DailyDto dailyDto = pB.dailyDto;
         
-        this.RequestDailyRewardInfo(eventCode, (dailyDto) =>
-        {
-            ResponseCode responseCode = (ResponseCode)dailyDto.code;
+        int[] receivedList = dailyDto.receivedCumRewards;
+        this.totalAccumulateCount = receivedList.Length;
 
-            if (responseCode == ResponseCode.OK)
-            {
-                //받은 누적 보상 리스트 (DailyReward 테이블의 Code 값임)
-                int[] receivedList = dailyDto.data.receivedCumRewards;
-                this.totalAccumulateCount = receivedList.Length;
-                
-                //받은 보상 수
-                int receiveCount = dailyDto.data.count;
-                this.totalRewardReceivedCount.text = receiveCount + "회";
-                
-                //오늘 받은 보상의 오픈 위치 (0이면 default)
-                int receivedPos = dailyDto.data.todayReceivedPos;
+        int receiveCount = dailyDto.count;
+        this.totalRewardReceivedCount.text = receiveCount + "회";
 
-                //오늘 받은 보상 (DailyReward 테이블의 Code 값임)
-                int toadyReceivedReward = dailyDto.data.todayReceivedReward;
-                
-                //오늘 받은 보상의 보상 시트 코드 (0이면 오늘 보상 받지 않음)
-                int todayReceivedReward = dailyDto.data.todayReceivedPos;
-
-                for (int i = 0; i < this.gridItems.Length; i++)
-                {
-                    AttendanceItem.Params itemParam = new AttendanceItem.Params();
-                    itemParam.frontCardTexture = GetCardImage(cardFrontImageLocaleAddress);
-                    itemParam.backCardTexture = GetCardImage(cardBackImageLocaleAddress);
-                    itemParam.slotIndex = i;
-
-                    bool isAlreadyReceived = (todayReceivedReward != 0) && (receivedPos == i);
-                    itemParam.onClick = this.OnClickReward;
-                    
-                    this.gridItems[i].Refresh(itemParam);
-                    if (isAlreadyReceived)
-                    {
-                        //보상 표시
-                        DailyReward select = pB.dailyRewardData.Find(x => x.Code == todayReceivedReward);
-                        if (select != null)
-                        {
-                            Texture2D rewardIconTexture = GameScene.Instance.IconResource.GetIcon(select.Code);
-
-                            int amount = SBDataSheet.Instance.DailyReward[toadyReceivedReward].Value;
-                            this.gridItems[i].SetOpenState(rewardIconTexture, amount);
-                        }
-                    }
-                }
-            }
-            else
-            {
-                if (dailyDto.error.needPrint) { }
-                if (dailyDto.error.needRestart) { }
-            }
-            
-            this.SetState(STATE.LoadingDataDone);
-        });
-
+        int receivedPos = dailyDto.todayReceivedPos;
+        int todayReceivedReward = dailyDto.todayReceivedReward;
+        
         this.remainTimeCoroutine =
             StartCoroutine(this.UpdateRemainTime(pB.dailyBonusInfoData.DT_EndAt));
         

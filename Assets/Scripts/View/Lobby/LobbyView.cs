@@ -26,7 +26,8 @@ namespace com.snowballs.SWHJ.client.view
             ProfileBtnClicked = 2,
             PassBtnClicked = 3,
             AttendanceBtnClicked= 4,
-            RankingBtnClicked = 5
+            RankingBtnClicked = 5,
+            PackageBtnClicked = 6
         }
 
         public override void Refresh() { }
@@ -99,6 +100,12 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.RankingBtnClicked);
+        }
+
+        public void OnPackageBtn(LobbyIcon lobbyIcon)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.PackageBtnClicked, lobbyIcon);
         }
     }
 }

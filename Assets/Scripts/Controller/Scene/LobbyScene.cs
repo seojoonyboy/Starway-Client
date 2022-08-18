@@ -237,6 +237,7 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(LobbyView.EVENT.AttendanceBtnClicked, this.OnAttendaceBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
         }
 
         //global event
@@ -258,6 +259,7 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.RemoveEvent(LobbyView.EVENT.ProfileBtnClicked);
             this.mainSceneView.RemoveEvent(LobbyView.EVENT.AttendanceBtnClicked);
             this.mainSceneView.RemoveEvent(LobbyView.EVENT.RankingBtnClicked);
+            this.mainSceneView.RemoveEvent(LobbyView.EVENT.PackageBtnClicked);
         }
 
         private void RemoveNotify()
@@ -316,7 +318,6 @@ namespace com.snowballs.SWHJ.presenter
                     
                 });
             });
-            
         }
 
         private void OnMailBoxBtnClicked(int arg1, object arg2)
@@ -344,6 +345,14 @@ namespace com.snowballs.SWHJ.presenter
                     //response error
                 }
             }));
+        }
+        
+        private void OnPackageBtnClicked(int evt, object data)
+        {
+            LobbyIcon lobbyIcon = data as LobbyIcon;
+            
+            int packageID = lobbyIcon.ProductID;
+            ViewController.OpenRecommendPackagePopup(packageID);
         }
 
         private void OnIngameBtnClicked(int evt, object go)
@@ -699,18 +708,24 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnAttendaceBtnClicked(int arg1, object arg2)
         {
-            //TODO EventCode 연동
-            //일일 event 동시에 여러개 존재할 수도 있음!
+            //test code
+            return;
+            //end test code
+            
             int eventCode = 1;
             
             AttendanceCheckPopup.Params p = new AttendanceCheckPopup.Params();
             p.eventHeaderTextLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].DesLocale;
             p.isCloseBtnNeed = true;
             p.eventCode = eventCode;
-            p.dailyBonusInfoData = SBDataSheet.Instance.DailyBonusInfo[eventCode];
-            p.dailyRewardData = SBDataSheet.Instance.DailyBonusInfo[eventCode].GetDailyReward();
-            p.dailyCumRewardData = SBDataSheet.Instance.DailyBonusInfo[eventCode].GetDailyCumReward();
-            
+
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            var targetEventData = eventStorage.GetDailyEventData(eventCode);
+            p.dailyDto = targetEventData.dailyDto;
+            p.dailyBonusInfoData = targetEventData.dailyBonusInfo;
+            p.dailyRewardData = targetEventData.dailyRewards;
+            p.dailyCumRewardData = targetEventData.dailyCumRewards;
+
             Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) =>
             {
                 
@@ -1173,6 +1188,10 @@ namespace com.snowballs.SWHJ.presenter
                 //패스
                 case 4:
                     lobbyView.OnPassBtn(lobbyIconData);
+                    break;
+                //패키지
+                case 6:
+                    lobbyView.OnPackageBtn(lobbyIconData);
                     break;
             }
         }

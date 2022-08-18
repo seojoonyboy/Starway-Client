@@ -165,6 +165,10 @@ namespace com.snowballs.SWHJ.client.view
                 if(SBDataSheet.Instance.RecommendStore[packageID] == null) return;
                 var endAt = SBDataSheet.Instance.RecommendStore[packageID].DT_SellEndAt;
                 
+                //test code
+                //endAt = DateTime.Now.AddSeconds(30);
+                //end test code
+                
                 CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
             }
             //출석인 경우
@@ -174,6 +178,10 @@ namespace com.snowballs.SWHJ.client.view
                 
                 if(SBDataSheet.Instance.DailyBonusInfo[dailyBonusID] == null) return;
                 var endAt = SBDataSheet.Instance.DailyBonusInfo[dailyBonusID].DT_EndAt;
+                
+                //test code
+                //endAt = DateTime.Now.AddSeconds(30);
+                //end test code
                 
                 CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
             }
@@ -194,6 +202,8 @@ namespace com.snowballs.SWHJ.client.view
         
         private IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endAt)
         {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
             var wfef = new WaitForEndOfFrame();
 
             DateTime now;
@@ -206,7 +216,7 @@ namespace com.snowballs.SWHJ.client.view
                 if (now <= endAt)
                 {
                     remainingTime = endAt - now;
-                    this.UpdateSeasonRemainingTime(remainingTime);
+                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
                 }
                 else
                 {
@@ -218,31 +228,84 @@ namespace com.snowballs.SWHJ.client.view
             while (now <= endAt);
         }
         
-        private void UpdateSeasonRemainingTime(TimeSpan time)
+        private void UpdateSeasonRemainingTime(TimeSpan time, string playerLocale = "ko")
         {
             if (time.Days >= 1)
             {
-                this.remainTimeText.text = string.Format("{0}일 {1}시간", time.Days, time.Hours);
+                int targetLocaleCode = 301;
+                string localeStr = string.Empty;
+                if (playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Days.ToString());
+                localeStr = localeStr.Replace("{1}", time.Hours.ToString());
+                this.remainTimeText.text = localeStr;
             }
             else if (time.Hours >= 1)
             {
-                this.remainTimeText.text = string.Format("{0}시간 {1}분", time.Hours, time.Minutes);
+                int targetLocaleCode = 302;
+                string localeStr = string.Empty;
+                if (playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Hours.ToString());
+                localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
+                this.remainTimeText.text = localeStr;
             }
             else
             {
                 if (time.Minutes >= 1)
                 {
-                    this.remainTimeText.text = string.Format("{0}분 {1}초", time.Minutes, time.Seconds);
+                    int targetLocaleCode = 304;
+                    string localeStr = string.Empty;
+                    if (playerLocale == "ko")
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                    }
+                    else
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                    }
+                    
+                    localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
+                    localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
+                    this.remainTimeText.text = localeStr;
                 }
                 else
                 {
-                    this.remainTimeText.text = string.Format("{0}초", time.Seconds);
+                    int targetLocaleCode = 305;
+                    string localeStr = string.Empty;
+                    if (playerLocale == "ko")
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                    }
+                    else
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                    }
+                    
+                    localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
+                    this.remainTimeText.text = localeStr;
                 }
             }
         }
 
         private void OnEndTime()
         {
+            SBDebug.Log(string.Format("<color=orange>OnEndTime code : {0}</color>", this.lobbyIconData.Code));
+            //기간이 끝나고 하루동안은 노출시킨다.
             this.gameObject.SetActive(false);
         }
 

@@ -275,5 +275,6 @@ public class LoginScene : Scene
     {
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         eventStorage.InitPlayerPassInfoFromProtocol(() => { });
+        eventStorage.InitPlayerDailyInfoFromProtocol(() => { });
     }
 }

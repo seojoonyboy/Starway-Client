@@ -4326,9 +4326,11 @@ namespace com.snowballs.SWHJ.client.model
     {
         public Dictionary<int, LobbyBannerData> LobbyBannerMap { get; private set; }
         public Dictionary<int, PassEventData> PassEventDataMap { get; private set; }
+        public Dictionary<int, DailyEventData> DailyEventDataMap { get; private set; }
         
         public List<LobbyBannerData> LobbyBannerDisplayList { get; private set; }
         public List<PassEventData> PassEventDisplayList { get; private set; }
+        public List<DailyEventData> DailyEventDisplayList { get; private set; }
 
         public EventStorage()
         {
@@ -4606,6 +4608,97 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     Debug.LogWarning(e);
                 }
+            }
+        }
+
+        //프로토콜을 통한 일일 보상[출석] 관련 정보 갱신
+        public void InitPlayerDailyInfoFromProtocol(Action cb)
+        {
+            this.DailyEventDataMap = new Dictionary<int, DailyEventData>();
+            
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            DailyDto[] playerDailyEvents = playerStorage.PlayerDto.dailyEvents;
+
+            foreach (DailyDto playerDailyDto in playerDailyEvents)
+            {
+                if(SBDataSheet.Instance.DailyBonusInfo[playerDailyDto.code] == null) continue;
+                
+                DailyEventData dailyEventData = new DailyEventData();
+                
+                dailyEventData.UpdateDailyDto(playerDailyDto);
+                
+                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[playerDailyDto.code];
+                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
+                dailyEventData.dailyCumRewards = dailyEventData.dailyBonusInfo.GetDailyCumReward();
+                
+                this.DailyEventDataMap.Add(playerDailyDto.code, dailyEventData);
+            }
+            
+            this.UpdateDailyEventDisplayList();
+        }
+
+        public void UpdateDailyEventDisplayList()
+        {
+            List<DailyEventData> datas = new List<DailyEventData>();
+            
+            var enumerator = this.DailyEventDataMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    SBDebug.LogError("UpdateDailyEventDisplayList Error");
+                    SBDebug.LogError(e.Message);
+                }
+            }
+
+            DateTime now = SBTime.Instance.ServerTime;
+            this.PassEventDisplayList = new List<PassEventData>();
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+                    if (data.IsDisplayed(data, now))
+                    {
+                        this.DailyEventDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+        public DailyEventData GetDailyEventData(int code)
+        {
+            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0) return null;
+
+            return this.DailyEventDisplayList.Find(x => x.dailyDto.code == code);
+        }
+
+        public class DailyEventData
+        {
+            public DailyBonusInfo dailyBonusInfo;
+            public List<DailyReward> dailyRewards;
+            public List<DailyCumReward> dailyCumRewards;
+            public DailyDto dailyDto;
+
+            public void UpdateDailyDto(DailyDto dailyDto)
+            {
+                this.dailyDto = dailyDto;
+            }
+            
+            public bool IsDisplayed(DailyEventData eventData, DateTime now)
+            {
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+                return true;
             }
         }
     }
