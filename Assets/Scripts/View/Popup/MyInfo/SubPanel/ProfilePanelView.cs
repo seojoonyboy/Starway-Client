@@ -46,11 +46,6 @@ namespace com.snowballs.SWHJ.view
             //프로필 전체 Pool
             foreach (Profile data in profilePools)
             {
-                if (data.Code == 30033)
-                {
-                    data.ProfileOpen = 1660828440000;
-                }
-
                 if (SBTime.Instance.ServerTime < data.DT_ProfileOpen)
                 {
                     continue;
