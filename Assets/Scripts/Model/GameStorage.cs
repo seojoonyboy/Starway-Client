@@ -96,6 +96,13 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString("FrameGachaTodayDate", value); }
         }
 
+        public static string EventNoticeTodayDate
+        {
+            get { return PlayerPrefs.GetString("EventNoticeTodayDate", "0"); }
+            set { PlayerPrefs.SetString("EventNoticeTodayDate", value); }
+        }
+
+
         public static int MyCardOrderType
         {
             get { return PlayerPrefs.GetInt("MyCardOrderType", 1); }
@@ -4325,10 +4332,14 @@ namespace com.snowballs.SWHJ.client.model
     public class EventStorage : Storage
     {
         public Dictionary<int, LobbyBannerData> LobbyBannerMap { get; private set; }
+
         public Dictionary<int, PassEventData> PassEventDataMap { get; private set; }
         public Dictionary<int, DailyEventData> DailyEventDataMap { get; private set; }
         
         public List<LobbyBannerData> LobbyBannerDisplayList { get; private set; }
+
+        public List<LobbyBannerData> EventNoticeDisplayList { get; private set; }
+
         public List<PassEventData> PassEventDisplayList { get; private set; }
         public List<DailyEventData> DailyEventDisplayList { get; private set; }
 
@@ -4489,6 +4500,7 @@ namespace com.snowballs.SWHJ.client.model
             DateTime now = SBTime.Instance.ServerTime;
 
             LobbyBannerDisplayList = new List<LobbyBannerData>();
+            EventNoticeDisplayList = new List<LobbyBannerData>();
 
             for (int i = 0; i < datas.Count; i++)
             {
@@ -4497,7 +4509,15 @@ namespace com.snowballs.SWHJ.client.model
                     var data = datas[i];
                     if (data.IsDisplayed(now))
                     {
-                        LobbyBannerDisplayList.Add(data);
+                        if (data.LobbyBanner.LobbyBool)
+                        {
+                            LobbyBannerDisplayList.Add(data);
+                        }
+
+                        if(data.LobbyBanner.EventPopBool)
+                        {
+                            EventNoticeDisplayList.Add(data);
+                        }
                     }
 
                 }

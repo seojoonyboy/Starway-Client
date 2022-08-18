@@ -807,6 +807,33 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
+
+        public void OpenEventNoticePopup()
+        {
+            if (GameStorage.EventNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+            {
+                return;
+            }
+            else
+            {
+                if (SceneController.previousSceneId == SceneController.Scene.Login)
+                {
+                    EventNoticePopup.Params param = new EventNoticePopup.Params();
+                    param.Code = 97;
+
+                    var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+
+                    param.contextLocaleCode = data[0].DesLocale;
+
+                    param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+                    Popup.Load("EventNoticePopup", param, (pop, result) =>
+                    {
+
+                    });
+                }
+            }
+        }
+
         public static List<InvokeDto> unreceivedStageReward;
         private void AccumulateStageUnreceivedReward(InvokeDto invokeDto)
         {
@@ -829,8 +856,11 @@ namespace com.snowballs.SWHJ.presenter
 
         public void RequestUnreceivedRewards()
         {
-            if(LobbyScene.unreceivedStageReward == null) 
+            if (LobbyScene.unreceivedStageReward == null)
+            {
+                this.OpenEventNoticePopup();
                 return;
+            }
 
             CoroutineTaskManager.AddTask(_Request());
             
@@ -877,6 +907,9 @@ namespace com.snowballs.SWHJ.presenter
 
                     yield return new WaitUntil(() => isFinished);
                 }
+
+                this.OpenEventNoticePopup();
+
             }
         }
 
