@@ -3255,6 +3255,18 @@ namespace com.snowballs.SWHJ.client.model
             return list;
         }
 
+        public List<Profile> GetProfileList()
+        {
+            var list = SBDataSheet.Instance.Profile.Values.ToList();
+
+            list.Sort((l, r) =>
+            {
+                return (l.OderIndex - r.OderIndex);
+            });
+
+            return list;
+        }
+
         public string GetProfileImagePath(Int32 playerDtoProfileCode)
         {
             try
@@ -4805,8 +4817,10 @@ namespace com.snowballs.SWHJ.client.model
             GameStorage.MyCardStorage.AddCard(items);
         }
 
-        private void AddProfileItem(int profileCode)
+        private void AddProfileItem(int itemCode)
         {
+            int profileCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+
             GameStorage.PlayerStorage.AddProfile(profileCode);
         }
 

@@ -1070,6 +1070,7 @@ namespace com.snowballs.SWHJ.presenter
                         GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(50, () =>
                         {
                             Debug.Log("50 Video Finished");
+                            this.StateChange(STATE.Done);
                         });
                     }
                     else this.StateChange(STATE.Done);

@@ -25,7 +25,7 @@ namespace com.snowballs.SWHJ.view
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
             
-            var profilePools = profileStorage.GetProfilePoolResources();
+            var profilePools = profileStorage.GetProfileList();
 
             foreach (Transform item in itemParent)
             {
@@ -40,10 +40,22 @@ namespace com.snowballs.SWHJ.view
                 var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
                 if(profileResourceData != null) myProfileResources.Add(profileResourceData);
             }
+
+            var profileList = profileStorage.GetProfileList();
             
             //프로필 전체 Pool
-            foreach (ProfileResource data in profilePools)
+            foreach (Profile data in profilePools)
             {
+                if (data.Code == 30033)
+                {
+                    data.ProfileOpen = 1660828440000;
+                }
+
+                if (SBTime.Instance.ServerTime < data.DT_ProfileOpen)
+                {
+                    continue;
+                }
+
                 GameObject obj = Instantiate(itemPrefab, itemParent);
                 ProfileView profileView = obj.GetComponent<ProfileView>();
             
@@ -55,7 +67,7 @@ namespace com.snowballs.SWHJ.view
                 
                 p.isHave = targetProfile != null;
                 p.profileCode = targetProfile != null ? targetProfile.Code : null;
-                p.imagePath = profileStorage.GetProfileImagePath(data);
+                p.imagePath = profileStorage.GetProfileImagePath(data.Code);
                 
                 profileView.Refresh(p, this.OnClickProfile);
             }
