@@ -57,6 +57,9 @@ namespace Snowballs.Sheets
 		private SheetData<ActiveItemInfo> _ActiveItemInfo;
 		public SheetData<ActiveItemInfo> ActiveItemInfo { get { return _ActiveItemInfo; } }
 
+		private SheetData<Advertisement> _Advertisement;
+		public SheetData<Advertisement> Advertisement { get { return _Advertisement; } }
+
 		private SheetData<ArtistVoice> _ArtistVoice;
 		public SheetData<ArtistVoice> ArtistVoice { get { return _ArtistVoice; } }
 
@@ -590,6 +593,11 @@ namespace Snowballs.Sheets
 				case "ActiveItemInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ActiveItemInfo>>(json);
 					_ActiveItemInfo = new SheetData<ActiveItemInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "Advertisement": {
+					var sheet = JsonUtility.FromJson<SheetInfo<Advertisement>>(json);
+					_Advertisement = new SheetData<Advertisement>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "ArtistVoice": {
