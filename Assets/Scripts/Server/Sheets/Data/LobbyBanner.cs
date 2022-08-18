@@ -22,6 +22,8 @@ namespace Snowballs.Sheets.Data
 			get { return SBTime.Instance.ecma262ToServerTime(EndAt); }
 		}
 		public String URI;
+		public Boolean LobbyBool;
+		public Boolean EventPopBool;
 
 		public BannerResource GetBannerResourceByImage()
 		{

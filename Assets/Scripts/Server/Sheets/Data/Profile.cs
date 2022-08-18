@@ -12,6 +12,11 @@ namespace Snowballs.Sheets.Data
 		public Int32 OderIndex;
 		public Int32 Image;
 		public Int32 DesLocale;
+		public UInt64 ProfileOpen;
+		public DateTime DT_ProfileOpen
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(ProfileOpen); }
+		}
 
 		public ProfileResource GetProfileResourceByImage()
 		{
