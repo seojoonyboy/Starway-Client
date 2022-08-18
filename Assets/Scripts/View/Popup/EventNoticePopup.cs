@@ -83,7 +83,7 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
 
         this.cellHeight = 298;
 
-        this.maxCount = noticeList.Count * 2;
+        this.maxCount = noticeList.Count;
 
         this.scroller.ReloadData();
     }
@@ -113,10 +113,7 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
     EventNoticeItemView.Params GetRewardParam(int index)
     {
         EventNoticeItemView.Params param = new EventNoticeItemView.Params();
-        if(index > 3)
-        {
-            index = index % 4;
-        }
+
         param.itemPath = noticeList[index].BannerImagePath;
          
         return param;
