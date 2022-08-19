@@ -551,9 +551,7 @@ namespace com.snowballs.SWHJ.presenter
                                 {
                                     LoadingIndicator.Hide();
 
-                                    List<VariationItemDto> items = response.data.acquiredItems.ToList();
-
-                                    ViewController.OpenRewardPopup(items, () =>
+                                    ViewController.OpenRewardPopup(response.data, () =>
                                     {
                                         // 얻은 상품을 셋팅한다.
                                         GameStorage.ItemStorage.GetReward(response.data);
@@ -646,9 +644,7 @@ namespace com.snowballs.SWHJ.presenter
 
                                  this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
 
-                                 List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
-
-                                 ViewController.OpenRewardPopup(items, () =>
+                                 ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                                  {
                                      GameStorage.ItemStorage.GetReward(result.AcquiredDto);
                                  });
@@ -726,13 +722,23 @@ namespace com.snowballs.SWHJ.presenter
 
                                     this.shopView.MileagePanelView.Refresh(GetMileagePanelViewParam());
 
-                                    List<VariationItemDto> items = response.data.acquiredItems.ToList();
-
-                                    ViewController.OpenRewardPopup(items, () =>
+                                    ViewController.OpenRewardPopup(response.data, () =>
                                     {
                                         // 얻은 상품을 셋팅한다.
                                         GameStorage.ItemStorage.GetReward(response.data);
                                     });
+                                    /*List<VariationItemDto> items = response.data.acquiredItems.ToList();
+
+                                    List<CardDto> cards = response.data.cards.ToList();
+
+                                    ViewController.OpenCardRewardPopup(cards, () =>
+                                    {
+                                        ViewController.OpenRewardPopup(items, () =>
+                                        {
+                                            // 얻은 상품을 셋팅한다.
+                                            GameStorage.ItemStorage.GetReward(response.data);
+                                        });
+                                    });*/
                                 }
                                 // Ack 실패.
                                 else
@@ -844,15 +850,13 @@ namespace com.snowballs.SWHJ.presenter
                             if (result.AckResponseCode == ResponseCode.OK)
                             {
                                 LoadingIndicator.Hide();
-  
-                                List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
 
                                 if(pop != null)
                                 {
                                     pop.Close();
                                 }
 
-                                ViewController.OpenRewardPopup(items, () =>
+                                ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                                 {
                                     GameStorage.ItemStorage.GetReward(result.AcquiredDto);
                                     OnRecommendView(null);
@@ -886,9 +890,7 @@ namespace com.snowballs.SWHJ.presenter
                                 {
                                     LoadingIndicator.Hide();
 
-                                    List<VariationItemDto> items = response.data.acquiredItems.ToList();
-
-                                    ViewController.OpenRewardPopup(items, () =>
+                                    ViewController.OpenRewardPopup(response.data, () =>
                                     {
                                         // 얻은 상품을 셋팅한다.
                                         GameStorage.ItemStorage.GetReward(response.data);

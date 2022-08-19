@@ -432,25 +432,11 @@ namespace com.snowballs.SWHJ.presenter
                                     this.selectCardView.VideoPlayer.time = 0;
                                     action(() =>
                                     {
-                                        // 얻은 상품을 보여준다.
-                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
-
-                                        // 카드는 보여줄필요 없으니까 빼준다.
-                                        for (int i = 0; i < items.Count; i++)
-                                        {
-                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                            {
-                                                showItems.Add(items[i]);
-                                            }
-                                        }
-
-                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
-                                        });
+                                        }, true);
                                     });
                                 }
                                 else
@@ -460,24 +446,11 @@ namespace com.snowballs.SWHJ.presenter
                                         LoadingIndicator.Hide();
                                         action(() =>
                                         {
-                                            // 얻은 상품을 보여준다.
-                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                            // 카드는 보여줄필요 없으니까 빼준다.
-                                            for (int i = 0; i < items.Count; i++)
-                                            {
-                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                                {
-                                                    showItems.Add(items[i]);
-                                                }
-                                            }
-
-                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
-                                            });
+                                            }, true);
                                         });
                                     }));
                                 }
@@ -658,25 +631,11 @@ namespace com.snowballs.SWHJ.presenter
                                     this.selectCardView.VideoPlayer.time = 0;
                                     action(() =>
                                     {
-                                        // 얻은 상품을 보여준다.
-                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
-
-                                        // 카드는 보여줄필요 없으니까 빼준다.
-                                        for (int i = 0; i < items.Count; i++)
-                                        {
-                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                            {
-                                                showItems.Add(items[i]);
-                                            }
-                                        }
-
-                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
-                                        });
+                                        }, true);
                                     });
                                 }
                                 else
@@ -686,24 +645,11 @@ namespace com.snowballs.SWHJ.presenter
                                         LoadingIndicator.Hide();
                                         action(() =>
                                         {
-                                            // 얻은 상품을 보여준다.
-                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                            // 카드는 보여줄필요 없으니까 빼준다.
-                                            for (int i = 0; i < items.Count; i++)
-                                            {
-                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                                {
-                                                    showItems.Add(items[i]);
-                                                }
-                                            }
-
-                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
-                                            });
+                                            }, true);
                                         });
                                     }));
                                 }
@@ -960,24 +906,11 @@ namespace com.snowballs.SWHJ.presenter
                                     this.selectCardView.VideoPlayer.time = 0;
                                     action(() =>
                                     {
-                                        // 얻은 상품을 보여준다.
-                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                        // 카드는 보여줄필요 없으니까 빼준다.
-                                        for (int i = 0; i < items.Count; i++)
-                                        {
-                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                            {
-                                                showItems.Add(items[i]);
-                                            }
-                                        }
-
-                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
-                                        });
+                                        }, true);
                                     });
                                 }
                                 else
@@ -987,24 +920,11 @@ namespace com.snowballs.SWHJ.presenter
                                         LoadingIndicator.Hide();
                                         action(() =>
                                         {
-                                            // 얻은 상품을 보여준다.
-                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                            // 카드는 보여줄필요 없으니까 빼준다.
-                                            for (int i = 0; i < items.Count; i++)
-                                            {
-                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                                {
-                                                    showItems.Add(items[i]);
-                                                }
-                                            }
-
-                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
-                                            });
+                                            }, true);
                                         });
                                     }));
                                 }

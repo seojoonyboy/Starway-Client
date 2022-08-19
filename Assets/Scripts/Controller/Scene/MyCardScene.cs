@@ -1338,18 +1338,10 @@ namespace com.snowballs.SWHJ.presenter
                             this.myCardView.MyCardMainView.Refresh(this.GetLeaderCardParam());
                             this.myCardView.MyCardMainView.RefreshScroll();
 
-                            // 얻은 상품을 셋팅한다.
-                            GameStorage.ItemStorage.GetReward(response.data);
-
-                            // 얻은 상품을 보여준다.
-                            List<VariationItemDto> items = response.data.acquiredItems.ToList();
-                            ViewController.OpenRewardPopup(items, () =>
+                            ViewController.OpenRewardPopup(response.data, () =>
                             {
-               
+                                GameStorage.ItemStorage.GetReward(response.data);
                             });
-
-                            //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                            //playerStorage.UpdatePlayerInfo();
                         }
                         else
                         {

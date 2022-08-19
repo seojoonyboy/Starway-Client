@@ -11,6 +11,7 @@ using com.snowballs.SWHJ.presenter;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.view;
+using System.Linq;
 
 public static class ViewController
 {
@@ -459,8 +460,47 @@ public static class ViewController
                 callback(result.isOnOk);
         });
     }
-    
-    public static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null)
+
+    public static void OpenRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false)
+    {
+        // 카드가 있을경우 카드 먼저 보여준다.
+        if(rewards.cards != null && rewards.cards.Length > 0 && !isSkipCard)
+        {
+            ViewController.OpenCardRewardPopup(rewards, () =>
+            {
+                List<VariationItemDto> items = rewards.acquiredItems.ToList();
+
+                // 카드는 보여줄필요 없으니까 빼준다.
+                var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.Card);
+
+                if (showItems == null || showItems.Count == 0)
+                {
+                    if (callback != null) callback();
+                }
+                else
+                {
+                    ViewController.OpenRewardPopup(showItems, () =>
+                    {
+                        if (callback != null) callback();
+                    });
+                }
+            });
+        }
+        else
+        {
+            List<VariationItemDto> items = rewards.acquiredItems.ToList();
+
+            // 카드는 보여줄필요 없으니까 빼준다.
+            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.Card);
+
+            ViewController.OpenRewardPopup(showItems, () =>
+            {
+                if (callback != null) callback();
+            });
+        }
+    }
+
+    private static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null)
     {
         RewardReceivePopup.Params param = new RewardReceivePopup.Params();
         param.Code = 38;
@@ -493,7 +533,107 @@ public static class ViewController
             if (callback != null) callback();
         });
     }
-    
+
+    private static void OpenCardRewardPopup(AcquiredItemDto rewards, Action callback = null)
+    {
+        CardReceivePopup.Params param = new CardReceivePopup.Params();
+        param.Code = 38;
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.contextLocaleCode = data[0].DesLocale;
+        param.sideContextLocaleCode = data[1].DesLocale;
+
+        param.rewardParams = new List<CardRewardItemView.Param>();
+
+        List<CardDto> cards = rewards.cards.ToList();
+
+        List<VariationItemDto> items = rewards.acquiredItems.ToList();
+
+        // 카드만 보여줘야하니깐 카드 아이템만 뽑아냄.
+        var cardItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType == ItemDataItemType.Card);
+
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[cards[i].code].ItemType == ItemDataItemType.ItemBox
+                || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[cards[i].code].ItemType == ItemDataItemType.ItemRandomBox)
+            {
+                continue;
+            }
+
+            var rewardCardData = GameStorage.MyCardStorage.MyCardDictionary[cards[i].code];
+
+            CardRewardItemView.Param item = new CardRewardItemView.Param();
+
+            item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
+            item.grade = (CardGradeType)cards[i].grade;
+            item.title = LocaleController.GetLocale(rewardCardData.CardData.GetCardProfileLocaleByNameLocale());
+            item.isNew = rewardCardData.grade == CardGradeType.None;
+            item.isMaxGrade = (CardGradeType)cards[i].grade == GameStorage.MyCardStorage.HighestGrade;
+
+            item.getCount = cards[i].exp - rewardCardData.Raw.exp;
+
+            item.maxCount = SBDataSheet.Instance.CardGrade[cards[i].grade].NeedExp;
+
+            int current = (rewardCardData.grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)rewardCardData.grade].CumExp;
+
+            item.currentCount = cards[i].exp - current;
+
+            if (item.grade == GameStorage.MyCardStorage.HighestGrade)
+            {
+                item.isMileage = true;
+
+                for (int j = 0; j < cardItems.Count; j++)
+                {
+                    if (cards[i].code == SBDataSheet.Instance.ItemProduction[cardItems[j].code].ConnectCode)
+                    {
+                        item.mileageCount = (int)cardItems[j].count;
+                    }
+                }
+            }
+            else
+            {
+                int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - SBDataSheet.Instance.CardGrade[cards[i].grade].CumExp;
+
+                // Max 상태.
+                if (item.getCount == 0)
+                {
+                    item.isMileage = true;
+
+                    for (int j = 0; j < cardItems.Count; j++)
+                    {
+                        if (cards[i].code == SBDataSheet.Instance.ItemProduction[cardItems[j].code].ConnectCode)
+                        {
+                            item.mileageCount = (int)cardItems[j].count;
+                        }
+                    }
+                }
+                else if (item.currentCount >= max && item.getCount > 0)
+                {
+                    for (int j = 0; j < cardItems.Count; j++)
+                    {
+                        if (cards[i].code == SBDataSheet.Instance.ItemProduction[cardItems[j].code].ConnectCode)
+                        {
+                            if ((int)cardItems[j].count - item.getCount != 0)
+                            {
+                                item.isMileage = true;
+                                item.mileageCount = (int)cardItems[j].count - item.getCount;
+                            }  
+                        }
+                    }
+                }
+            }
+
+            param.rewardParams.Add(item);
+        }
+
+        var rewardPopup = Popup.Load("CardReceivePopup", param, (popup, result) =>
+        {
+            if (callback != null) callback();
+        });
+    }
+
+
+
     public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
     {
         NotEnoughPopup.Params popup = new NotEnoughPopup.Params();

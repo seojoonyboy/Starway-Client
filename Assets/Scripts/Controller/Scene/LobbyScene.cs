@@ -903,8 +903,7 @@ namespace com.snowballs.SWHJ.presenter
                             var targetItem = LobbyScene.unreceivedStageReward.Find(x => x.value == invokeDto.value);
                             if (targetItem != null) LobbyScene.unreceivedStageReward.Remove(targetItem);
                             
-                            List<VariationItemDto> items = responseDto.data.acquiredItems.ToList();
-                            ViewController.OpenRewardPopup(items, () =>
+                            ViewController.OpenRewardPopup(responseDto.data, () =>
                             {
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
 

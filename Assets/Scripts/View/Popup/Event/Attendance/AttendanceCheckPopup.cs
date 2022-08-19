@@ -508,8 +508,7 @@ public class AttendanceCheckPopup : Popup
             {
                 if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                 {
-                    List<VariationItemDto> items = responseDto.data.acquiredItems.ToList().FindAll(x => x.parent != 0);
-                    ViewController.OpenRewardPopup(items, () =>
+                    ViewController.OpenRewardPopup(responseDto.data, () =>
                     {
                         GameStorage.ItemStorage.GetReward(responseDto.data);
                         cb?.Invoke(responseDto);

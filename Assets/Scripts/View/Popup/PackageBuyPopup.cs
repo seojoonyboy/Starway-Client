@@ -214,13 +214,8 @@ public class PackageBuyPopup : Popup
                     {
                         LoadingIndicator.Hide();
 
-                       // GameStorage.StoreStorage.UpdateRecommendStoreDataList();
-                      //  this.shopView.RecommendPanelView.Scroller.RefreshActiveCellViews();
-
-                        List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
-
                         this.Hide();
-                        ViewController.OpenRewardPopup(items, () =>
+                        ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
 
@@ -256,13 +251,8 @@ public class PackageBuyPopup : Popup
                         {
                             LoadingIndicator.Hide();
 
-                       //     GameStorage.StoreStorage.UpdateRecommendStoreDataList();
-                       //     this.shopView.RecommendPanelView.Scroller.RefreshActiveCellViews();
-
-                            List<VariationItemDto> items = response.data.acquiredItems.ToList();
-
                             this.Hide();
-                            ViewController.OpenRewardPopup(items, () =>
+                            ViewController.OpenRewardPopup(response.data, () =>
                             {
                                 // 얻은 상품을 셋팅한다.
                                 GameStorage.ItemStorage.GetReward(response.data);

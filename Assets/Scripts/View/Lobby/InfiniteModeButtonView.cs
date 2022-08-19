@@ -105,8 +105,7 @@ namespace com.snowballs.SWHJ.client.view
                             // Ack 성공.
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {
-                                List<VariationItemDto> items = response.data.acquiredItems.ToList().FindAll(x => x.parent != 0);
-                                ViewController.OpenRewardPopup(items, () =>
+                                ViewController.OpenRewardPopup(response.data, () =>
                                 {
                                     GameStorage.ItemStorage.GetReward(response.data);
                                 });

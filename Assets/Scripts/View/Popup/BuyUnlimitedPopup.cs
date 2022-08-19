@@ -140,10 +140,8 @@ public class BuyUnlimitedPopup : Popup
                     {
                         LoadingIndicator.Hide();
 
-                        List<VariationItemDto> items = response.data.acquiredItems.ToList();
-
                         this.Hide();
-                        ViewController.OpenRewardPopup(items, () =>
+                        ViewController.OpenRewardPopup(response.data, () =>
                         {
                             // 얻은 상품을 셋팅한다.
                             GameStorage.ItemStorage.GetReward(response.data);
@@ -238,10 +236,8 @@ public class BuyUnlimitedPopup : Popup
                     {
                         LoadingIndicator.Hide();
 
-                        List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
-
                         this.Hide();
-                        ViewController.OpenRewardPopup(items, () =>
+                        ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
 
@@ -278,10 +274,8 @@ public class BuyUnlimitedPopup : Popup
                         {
                             LoadingIndicator.Hide();
 
-                            List<VariationItemDto> items = response.data.acquiredItems.ToList();
-
                             this.Hide();
-                            ViewController.OpenRewardPopup(items, () =>
+                            ViewController.OpenRewardPopup(response.data, () =>
                             {
                                 // 얻은 상품을 셋팅한다.
                                 GameStorage.ItemStorage.GetReward(response.data);

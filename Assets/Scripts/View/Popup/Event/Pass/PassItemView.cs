@@ -490,8 +490,7 @@ public class PassItemView : EnhancedScrollerCellView
 
         GamePass.Bonus(requestDto, responseDto =>
         {
-            List<VariationItemDto> items = responseDto.data.acquiredItems.ToList();
-            ViewController.OpenRewardPopup(items, () =>
+            ViewController.OpenRewardPopup(responseDto.data, () =>
             {
                 this.onClickGoldReceive?.Invoke();
                 

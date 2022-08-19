@@ -304,11 +304,7 @@ public class SubscriptionPopup : Popup
                 {
                     LoadingIndicator.Hide();
 
-                    // GameStorage.StoreStorage.UpdateRecommendStoreDataList();
-
-                    List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
-
-                    ViewController.OpenRewardPopup(items, () =>
+                    ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                     {
                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
 
