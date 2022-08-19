@@ -1166,10 +1166,21 @@ namespace com.snowballs.SWHJ.presenter
             // this.AddDummyEvent(ref lobbyIconValues);
             //end test code
             
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var playerDailyDtoList = playerStorage.PlayerDto.dailyEvents.ToList();
+            
             List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
             List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
             foreach (LobbyIcon lobbyIcon in lobbyIconValues)
             {
+                //playerDto에 존재하지 않는 DailyEvents는 제외한다.
+                if (lobbyIcon.LobbyIconType == 3)
+                {
+                    int dailyEventID = lobbyIcon.DaillyBonusID;
+                    if(!playerDailyDtoList.Exists(x => x.code == dailyEventID))
+                        continue;
+                }
+                
                 //left side
                 if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
                 //right side
@@ -1182,6 +1193,7 @@ namespace com.snowballs.SWHJ.presenter
             leftSubMenuParam.iconDatas = leftLobbyIcons
                 .OrderBy(x => x.SideSelect)
                 .ToList();
+            
             lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
 
             LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
