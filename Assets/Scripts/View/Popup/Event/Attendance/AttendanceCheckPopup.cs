@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Network.API;
@@ -482,10 +483,10 @@ public class AttendanceCheckPopup : Popup
     }
 
     //보상 수령 요청 (보상 코드, 선택 포지션)
-    private void RequestReward(int targetCode, int slotIndex, Action<ResponseDto<AcquiredItemDto>> cb)
+    private void RequestReward(int targetItemCode, int slotIndex, Action<ResponseDto<AcquiredItemDto>> cb)
     {
         UInt16 requestCount = 0;
-        DailyReceiveDto receiveDto = new DailyReceiveDto(targetCode, slotIndex);
+        DailyReceiveDto receiveDto = new DailyReceiveDto(targetItemCode, slotIndex);
 
         RequestDto<DailyReceiveDto> requestDto = new RequestDto<DailyReceiveDto>(
             requestCount,
@@ -493,9 +494,30 @@ public class AttendanceCheckPopup : Popup
             Guid.NewGuid().ToString(),
             SBTime.Instance.ISOServerTime
         );
+        
         GameDaily.Receive(requestDto, (responseDto) =>
         {
-            cb?.Invoke(responseDto);
+            HistoryDto dto = new HistoryDto("DailyBonusInfo", targetItemCode);
+            RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            
+            GameHistory.Ack(historyRequestDto, (ackResponse) =>
+            {
+                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                {
+                    List<VariationItemDto> items = responseDto.data.acquiredItems.ToList().FindAll(x => x.parent != 0);
+                    ViewController.OpenRewardPopup(items, () =>
+                    {
+                        GameStorage.ItemStorage.GetReward(responseDto.data);
+                        cb?.Invoke(responseDto);
+                    });
+                }
+                else
+                {
+                    SBDebug.Log("ACK Error In AttendanceCheckPopup reward request");
+                    cb?.Invoke(responseDto);
+                }
+            });
         });
     }
     
