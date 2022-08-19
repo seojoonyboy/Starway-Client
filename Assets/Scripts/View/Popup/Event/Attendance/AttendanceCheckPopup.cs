@@ -23,9 +23,10 @@ public class AttendanceCheckPopup : Popup
     [SerializeField] private AccumulateRewardItemView[] accumulateRewardItemViews;
 
     [SerializeField] private TextMeshProUGUI totalRewardReceivedCount;
-
     [SerializeField] private TextMeshProUGUI bottomHeaderText, bottomContext;
 
+    [SerializeField] private AttendanceRewardDescriptionModal descriptionModal;
+    
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
     public STATE CurrentState => this._currentState;
@@ -418,6 +419,8 @@ public class AttendanceCheckPopup : Popup
             }
             rewardItemViewParams.number = dailyReward.DailyCumCount;
             rewardItemViewParams.isReceived = this.totalAccumulateCount >= dailyReward.DailyCumCount;
+            rewardItemViewParams.dailyCumReward = dailyReward;
+            rewardItemViewParams.descriptionModal = this.descriptionModal;
             
             this.accumulateRewardItemViews[i].Refresh(rewardItemViewParams);
         }
