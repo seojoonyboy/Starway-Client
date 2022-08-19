@@ -471,9 +471,14 @@ public static class ViewController
 
         param.rewardParams = new List<RewardItemView.Param>();
 
-        items = items.FindAll(x => x.code != 5000);
         for (int i = 0; i < items.Count; i++)
         {
+            if((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemBox 
+                || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemRandomBox)
+            {
+                continue;
+            }
+
             RewardItemView.Param item = new RewardItemView.Param();
 
             item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage()); 
