@@ -19,7 +19,7 @@ public class PreBuildTrigger : IPreprocessBuildWithReport
     public const string BridgePath = "/Plugins/iOS";
     public const string BridgeFileName = "AppGuardClientUnityBridge.mm";
 
-    public const string TempFolderPath = "/External/AppGuard";
+    public const string TempFolderPath = "/Editor";
 
     public void OnPreprocessBuild(BuildReport report)
     {
