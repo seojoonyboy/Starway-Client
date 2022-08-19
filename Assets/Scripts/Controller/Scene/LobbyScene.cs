@@ -1168,16 +1168,24 @@ namespace com.snowballs.SWHJ.presenter
             
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             var playerDailyDtoList = playerStorage.PlayerDto.dailyEvents.ToList();
+
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             
             List<LobbyIcon> leftLobbyIcons = new List<LobbyIcon>();
             List<LobbyIcon> rightLobbyIcons = new List<LobbyIcon>();
             foreach (LobbyIcon lobbyIcon in lobbyIconValues)
             {
-                //playerDto에 존재하지 않는 DailyEvents는 제외한다.
+                //일일 이벤트에 대한 필터링
                 if (lobbyIcon.LobbyIconType == 3)
                 {
+                    //1. playerDto에 존재하지 않는 DailyEvents는 제외한다.
                     int dailyEventID = lobbyIcon.DaillyBonusID;
                     if(!playerDailyDtoList.Exists(x => x.code == dailyEventID))
+                        continue;
+                    
+                    //2. eventStorage에 존재하지 않는 경우는 제외한다.
+                    var targetEventData = eventStorage.GetDailyEventData(dailyEventID);
+                    if(targetEventData == null)
                         continue;
                 }
                 
