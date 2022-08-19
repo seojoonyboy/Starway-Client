@@ -1060,7 +1060,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   entryView: {fileID: 545466937}
-  uri: https://swhj-alpha.snowballs.kr:9100/api/external/access
+  uri: https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-alpha.json
 --- !u!114 &686795006
 MonoBehaviour:
   m_ObjectHideFlags: 0
