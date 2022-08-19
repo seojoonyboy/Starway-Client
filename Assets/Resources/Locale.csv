@@ -8,7 +8,7 @@
 7,확인,OK
 8,취소,Cancel
 9,재시도,Retry
-10,최신버전 앱으로 업데이트를 위해\n스토어로 이동합니다.,Being redirected to the store\nfor an update to the latest version.
+10,<size=54>최신버전 앱으로 업데이트를 위해\n스토어로 이동합니다.</size>,Being redirected to the store\nfor an update to the latest version.
 11,서버 점검 중입니다. ,The server is under maintenance.
 12,네트워크 연결이 끊어졌습니다.\n디바이스의 인터넷 연결 상태를 확인해주세요.,Network connection lost.\nPlease check your internet connection status.
 13,서버와의 연결이 원활하지 않습니다.\n게임을 재시작합니다.,The connection to the server is unstable.\nGame is being restarted.
