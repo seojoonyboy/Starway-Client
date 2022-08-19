@@ -69,7 +69,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -350,7 +350,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -485,7 +485,7 @@ MonoBehaviour:
   m_text: "00\uC77C 00\uC2DC\uAC04 \uB0A8\uC74C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -509,7 +509,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.3
+  m_fontSize: 30.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -776,13 +776,12 @@ MonoBehaviour:
   - {fileID: 4048904203025681876}
   - {fileID: 3993479923669866765}
   - {fileID: 3632288595627924677}
-  remainTimeText: {fileID: 4745853612757599631}
+  remainingTime: {fileID: 4745853612757599631}
   background: {fileID: 4663220518980186094}
   accumulateRewardItemViews:
   - {fileID: 3631591372858508754}
   - {fileID: 7918494956419804517}
   - {fileID: 3717920600486001084}
-  remainTime: {fileID: 4745853612757599631}
   totalRewardReceivedCount: {fileID: 40772781194887365}
   bottomHeaderText: {fileID: 3440428035925336551}
   bottomContext: {fileID: 89392464748730112}
@@ -962,7 +961,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1440,7 +1439,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1617,8 +1616,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -64.13, y: -437.44}
-  m_SizeDelta: {x: 575.74, y: 80}
+  m_AnchoredPosition: {x: -64.13, y: -470}
+  m_SizeDelta: {x: 575.74, y: 128.71}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2173961085396956114
 CanvasRenderer:
@@ -1651,7 +1650,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1682,8 +1681,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 80
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -1808,6 +1807,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 8628423989818185293}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
       value: 4
@@ -1921,6 +1952,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 7610944434286090697}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
       value: 3
@@ -2033,6 +2096,38 @@ PrefabInstance:
     - target: {fileID: 5295304212553423109, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 6073387254919234332}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
@@ -2373,6 +2468,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 5369568396021987423}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
       value: 0
@@ -2485,6 +2612,38 @@ PrefabInstance:
     - target: {fileID: 5295304212553423109, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 3993479923669866765}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
@@ -2599,6 +2758,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 3586421659932067453}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
       value: 1
@@ -2711,6 +2902,38 @@ PrefabInstance:
     - target: {fileID: 5295304212553423109, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 3632288595627924677}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
@@ -2825,6 +3048,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 4048904203025681876}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name
       value: 6
@@ -2937,6 +3192,38 @@ PrefabInstance:
     - target: {fileID: 5295304212553423109, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6257193049862707977}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickReward
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AttendanceCheckPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 1504918594241186549}
+    - target: {fileID: 5394922818303374380, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AttendanceItem, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8896081339338764797, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Name

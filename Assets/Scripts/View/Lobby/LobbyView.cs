@@ -90,10 +90,10 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.PassBtnClicked, lobbyIcon);
         }
 
-        public void OnAttendanceBtn()
+        public void OnAttendanceBtn(LobbyIcon lobbyIcon)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.AttendanceBtnClicked);
+            this.DoEvent(EVENT.AttendanceBtnClicked, lobbyIcon);
         }
 
         public void OnRankingBtn()

@@ -1,5 +1,8 @@
 using System;
 using System.Collections;
+using com.snowballs.SWHJ.client.model;
+using Snowballs.Network.API;
+using Snowballs.Sheets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,98 +14,117 @@ public class AttendanceItem : MonoBehaviour
     [SerializeField] private Image rewardIcon;
     
     [SerializeField] private TextMeshProUGUI numberText;
-    
     [SerializeField] private Button btn;
     
     private Action<int> onClick = null;
+    
+    private Texture2D frontCardImageTexture;
+    private Texture2D backCardImageTexture;
+
+    private int itemIndex = 0;
 
     private bool isOpened = false;
-    private bool flag = false;
-
-    private int Code;
-
-    private Sprite frontCardImage;
-    private Sprite backCardImage;
+    public bool canOpen = true;
     
-    private int slotIndex = 0;
-    public class Params
+    public void Init(Param p)
     {
-        public int slotIndex = 0;
+        this.itemIndex = p.itemIndex;
+        
+        this.isOpened = p.isOpened;
+        
+        this.frontCardImageTexture = p.frontCardImageTexture;
+        this.backCardImageTexture = p.backCardImageTexture;
+
+        if (this.isOpened)
+        {
+            mainImage.sprite = Sprite.Create(
+                this.frontCardImageTexture, 
+                new Rect(0.0f, 0.0f, this.frontCardImageTexture.width, this.frontCardImageTexture.height), 
+                new Vector2(0.5f, 0.5f), 100f
+            );
+
+            if (p.todayReceivedReward.HasValue)
+            {
+                this.UpdateRewardedIcon(p.todayReceivedReward.Value);
+            }
+        }
+        else
+        {
+            mainImage.sprite = Sprite.Create(
+                this.backCardImageTexture, 
+                new Rect(0.0f, 0.0f, this.backCardImageTexture.width, this.backCardImageTexture.height), 
+                new Vector2(0.5f, 0.5f), 100f
+            );
+        }
+    }
+
+    public void UpdateRewardedIcon(int itemCode)
+    {
+        this.rewardIcon.gameObject.SetActive(true);
+        
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        string iconAddress = String.Empty;
+        if (playerStorage.Locale == "ko")
+        {
+            iconAddress = SBDataSheet.Instance.ItemResource[itemCode].KoKRAddress;
+        }
+        else
+        {
+            iconAddress = SBDataSheet.Instance.ItemResource[itemCode].EnUSAddress;
+        }
+
+        string iconPath = AssetPathController.PATH_FOLDER_ASSETS + iconAddress;
+
+        WWWFile.DownloadPath downloadPath =
+            new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, iconPath);
+
+        TextureController.GetTexture(downloadPath, false, (isSuccess, rewardIconTexture) =>
+        {
+            this.rewardIcon.sprite = Sprite.Create(
+                rewardIconTexture, 
+                new Rect(0.0f, 0.0f, rewardIconTexture.width, rewardIconTexture.height), 
+                new Vector2(0.5f, 0.5f), 
+                100f
+            );
+        });
+    }
+
+    public class Param
+    {
+        public int itemIndex;
+        public int? todayReceivedReward;
         
         public bool isOpened = false;
         
-        public Action<int> onClick;
-        public Texture2D frontCardTexture;
-        public Texture2D backCardTexture;
+        public Texture2D frontCardImageTexture;
+        public Texture2D backCardImageTexture;
     }
 
-    public void Refresh(Params p)
+    public bool CanClick()
     {
-        this.onClick = p.onClick;
-        this.isOpened = p.isOpened;
-        this.slotIndex = p.slotIndex;
+        if (this.isOpened) return false;
+        if (!this.canOpen) return false;
         
-        this.btn.onClick.AddListener(this.OnClick);
-
-        this.frontCardImage = Sprite.Create(
-            p.frontCardTexture,
-            new Rect(0.0f, 0.0f, p.frontCardTexture.width, p.frontCardTexture.height),
-            new Vector2(0.5f, 0.5f), 100.0f
-        );
-        
-        this.backCardImage = Sprite.Create(
-            p.backCardTexture,
-            new Rect(0.0f, 0.0f, p.backCardTexture.width, p.backCardTexture.height),
-            new Vector2(0.5f, 0.5f), 100.0f
-        );
-        
-        this.SetDefaultState();
+        return true;
     }
 
-    /// <summary>
-    /// 뒤집음 처리
-    /// </summary>
-    public void SetOpenState(Texture2D rewardIconTexture, int amount)
+    public void OnClick(Action<int> cb)
     {
-        this.mainImage.sprite = this.frontCardImage;
+        CoroutineTaskManager.AddTask(DoEffect(() => { cb?.Invoke(this.itemIndex); }));
         
-        this.rewardIcon.sprite = Sprite.Create(
-            rewardIconTexture,
-            new Rect(0.0f, 0.0f, rewardIconTexture.width, rewardIconTexture.height),
-            new Vector2(0.5f, 0.5f), 100.0f
-        );
-        this.numberText.text = "+ " + amount;
-    }
-
-    /// <summary>
-    /// 기본 상태
-    /// </summary>
-    public void SetDefaultState()
-    {
-        this.mainImage.sprite = this.backCardImage;
-    }
-
-    private void OnClick()
-    {
-        if(this.isOpened) return;
-        if(this.flag) return;
-
-        this.flag = true;
-        StartCoroutine(_Effect());
-
-        IEnumerator _Effect()
+        IEnumerator DoEffect(Action effectFinished)
         {
-            if(this != null)
-                this.openEffect.SetActive(true);
+            this.openEffect.SetActive(true);
+            
+            mainImage.sprite = Sprite.Create(
+                this.frontCardImageTexture, 
+                new Rect(0.0f, 0.0f, this.frontCardImageTexture.width, this.frontCardImageTexture.height), 
+                new Vector2(0.5f, 0.5f), 100f
+            );
             
             yield return new WaitForSeconds(1.5f);
-
-            if (this != null)
-            {
-                this.openEffect.SetActive(false);
-                this.onClick?.Invoke(this.slotIndex);
-            }
-            this.flag = false;
+            
+            effectFinished?.Invoke();
         }
     }
 }

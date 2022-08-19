@@ -706,27 +706,37 @@ namespace com.snowballs.SWHJ.presenter
             return param;
         }
 
-        private void OnAttendaceBtnClicked(int arg1, object arg2)
+        private void OnAttendaceBtnClicked(int arg1, object data)
         {
-            //test code
-            // return;
-            //end test code
-            
-            int eventCode = 1;
+            LobbyIcon lobbyIcon = data as LobbyIcon;
+            int eventCode = lobbyIcon.DaillyBonusID;
             
             AttendanceCheckPopup.Params p = new AttendanceCheckPopup.Params();
             p.eventHeaderTextLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].DesLocale;
+            p.bottomHeaderLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].CumRewardDesLocale;
             p.isCloseBtnNeed = true;
             p.eventCode = eventCode;
 
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             var targetEventData = eventStorage.GetDailyEventData(eventCode);
+            if(targetEventData == null) return;
+            
             p.dailyDto = targetEventData.dailyDto;
             p.dailyBonusInfoData = targetEventData.dailyBonusInfo;
             p.dailyRewardData = targetEventData.dailyRewards;
             p.dailyCumRewardData = targetEventData.dailyCumRewards;
 
-            Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) => { });
+            Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) =>
+            {
+                if (result.args != null)
+                {
+                    bool isReOpen = (bool)result.args;
+                    if (isReOpen)
+                    {
+                        OnAttendaceBtnClicked(arg1, data);
+                    }
+                }
+            });
         }
 
         private void StateChange(STATE to)
@@ -1214,7 +1224,7 @@ namespace com.snowballs.SWHJ.presenter
                     break;
                 //출석
                 case 3:
-                    lobbyView.OnAttendanceBtn();
+                    lobbyView.OnAttendanceBtn(lobbyIconData);
                     break;
                 //패스
                 case 4:

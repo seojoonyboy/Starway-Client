@@ -4683,7 +4683,7 @@ namespace com.snowballs.SWHJ.client.model
                     1, 
                     1, 
                     1, 
-                    0, 
+                    4, 
                     new Int32[]{ (Int32)PaymentItem.Heart }
                 )
             };

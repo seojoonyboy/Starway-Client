@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -18,36 +17,28 @@ using Random = System.Random;
 public class AttendanceCheckPopup : Popup
 {
     [SerializeField] private AttendanceItem[] gridItems;
-    [SerializeField] private TextMeshProUGUI remainTimeText;
+    [SerializeField] private TextMeshProUGUI remainingTime;
     [SerializeField] private Image background;
     [SerializeField] private AccumulateRewardItemView[] accumulateRewardItemViews;
 
-    [SerializeField] private TextMeshProUGUI remainTime;
     [SerializeField] private TextMeshProUGUI totalRewardReceivedCount;
 
     [SerializeField] private TextMeshProUGUI bottomHeaderText, bottomContext;
-    //팝업이 초기화된 상태인가?
-    private bool _isOpened = false;
-    public bool IsOpened => this._isOpened;
 
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
     public STATE CurrentState => this._currentState;
 
-    //보상 획득 이펙트 중인가?
-    private bool _isEffectDoing = false;
-    public bool IsEffectDoing => this._isEffectDoing;
-
     private int eventCode;
     
-    private Coroutine remainTimeCoroutine = null;
+    private List<DailyReward> dailyRewards;
     private int totalAccumulateCount;
+    private int todayReceivedReward;
+    
     public override void OnOpen()
     {
         base.OnOpen();
-        
         this.LoadingData();
-        this._isOpened = true;
     }
 
     public new class Params : Popup.Params
@@ -73,7 +64,7 @@ public class AttendanceCheckPopup : Popup
     {
         Params pB = this.paramBuffer as Params;
         this.eventCode = pB.eventCode;
-        
+        this.dailyRewards = pB.dailyRewardData;
         this.SetWeightDict(pB.dailyRewardData);
         
         int bgIndex = pB.dailyBonusInfoData.BGRes;
@@ -116,40 +107,194 @@ public class AttendanceCheckPopup : Popup
         this.totalRewardReceivedCount.text = receiveCount + "회";
 
         int receivedPos = dailyDto.todayReceivedPos;
-        int todayReceivedReward = dailyDto.todayReceivedReward;
+        this.todayReceivedReward = dailyDto.todayReceivedReward;
         
-        this.remainTimeCoroutine =
-            StartCoroutine(this.UpdateRemainTime(pB.dailyBonusInfoData.DT_EndAt));
+        var signal = new CancellableSignal(() => { return this == null; });
+
+        CoroutineTaskManager.AddTask(RemainingTimeTask(signal, pB.dailyBonusInfoData.DT_EndAt));
         
         this.SetLocales();
         
         this.SetState(STATE.LoadingDataDone);
-    }
-    
-    IEnumerator UpdateRemainTime(DateTime endAt)
-    {
-        var startTime = SBTime.Instance.dtoTimeToServerTime(SBTime.Instance.ISOServerTime);
-        while (true)
+
+        string cardFrontImagePath = AssetPathController.PATH_FOLDER_ASSETS + cardFrontImageLocaleAddress;
+        string cardBackImagePath = AssetPathController.PATH_FOLDER_ASSETS + cardBackImageLocaleAddress;
+        
+        for (int i = 0; i < this.gridItems.Length; i++)
         {
-            DateTime isoServerTime = SBTime.Instance.dtoTimeToServerTime(SBTime.Instance.ISOServerTime);
-            TimeSpan remainTime = endAt.Subtract(isoServerTime);
-            this.remainTimeText.text = remainTime.Days + "일 " + remainTime.Hours + "시간 " + remainTime.Minutes + "분 남음";
-            yield return new WaitForSeconds(60f);
-            
-            //호출하고 하루가 지났는지 확인
-            bool isDayChanged = isoServerTime.Day != startTime.Day;
-            if (isDayChanged)
-            {
-                ConfirmPopup.Params p = new ConfirmPopup.Params();
-                p.dummyHeaderText = "안내";
-                p.dummyContext = "밤 12시가 지나 화면이 새로고침 됩니다.";
-                p.isCloseBtnNeed = true;
-                var popup = 
-                    Popup.Load("System/ConfirmPopup", p, (popup, result) =>
+            AttendanceItem attendanceItem = this.gridItems[i];
+            var copiedIndex = i;
+            CoroutineTaskManager.AddTask(
+                DownloadCardImages(
+                    (cardFrontTexture, cardBackTexture) =>
                     {
-                        base.OnTriggerX();
-                    });
-                yield break;
+                        AttendanceItem.Param itemParam = new AttendanceItem.Param();
+                        itemParam.frontCardImageTexture = cardFrontTexture;
+                        itemParam.backCardImageTexture = cardBackTexture;
+                        itemParam.itemIndex = copiedIndex;
+
+                        if (copiedIndex == receivedPos)
+                        {
+                            itemParam.isOpened = true;
+                            itemParam.todayReceivedReward = this.todayReceivedReward;
+                        }
+                        else
+                        {
+                            itemParam.isOpened = false;
+                        }
+                        
+                        attendanceItem.Init(itemParam);
+                    }, cardFrontImagePath, cardBackImagePath
+                )
+            );
+        }
+        
+        //오늘 이미 보상을 받은 상태인 경우 하루가 지나기 전까지는 보상 요청을 할 수 없음
+        if (todayReceivedReward != 0)
+        {
+            foreach (AttendanceItem attendanceItem in this.gridItems)
+            {
+                attendanceItem.canOpen = false;
+            }
+        }
+        else
+        {
+            foreach (AttendanceItem attendanceItem in this.gridItems)
+            {
+                attendanceItem.canOpen = true;
+            }
+        }
+
+        // this.OnDayChanged();
+
+        IEnumerator DownloadCardImages(Action<Texture2D, Texture2D> cb, string cardFrontPath, string cardBackPath)
+        {
+            bool isFinished = false;
+
+            Texture2D cardFrontTexture = null;
+            Texture2D cardBackTexture = null;
+            
+            WWWFile.DownloadPath cardFrontDownloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes,
+                String.Empty, 
+                cardFrontPath
+            );
+            
+            TextureController.GetTexture(cardFrontDownloadPath, false, (isSuccess, texture) =>
+            {
+                cardFrontTexture = texture;
+                isFinished = true;
+            });
+
+            yield return new WaitUntil(() => isFinished);
+
+            isFinished = false;
+
+            WWWFile.DownloadPath cardBackDownloadPath = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, 
+                    String.Empty, 
+                    cardBackPath
+            );
+            
+            TextureController.GetTexture(cardBackDownloadPath, false, (isSuccess, texture) =>
+            {
+                cardBackTexture = texture;
+                isFinished = true;
+            });
+            
+            yield return new WaitUntil(() => isFinished);
+            
+            cb?.Invoke(cardFrontTexture, cardBackTexture);
+        }
+    }
+
+    private Func<DateTime> timeFunc = () => { return SBTime.Instance.ServerTime; };
+
+    IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endTime)
+    {
+        var wfef = new WaitForEndOfFrame();
+
+        DateTime now;
+        DateTime beginTime = this.timeFunc();
+        TimeSpan remainingTime;
+        do
+        {
+            now = this.timeFunc();
+
+            //날짜 변경됨 (팝업 다시 오픈)
+            if (beginTime.Day < now.Day)
+            {
+                this.OnDayChanged();
+                break;
+            }
+            
+            if (now <= endTime)
+            {
+                remainingTime = endTime - now;
+                this.UpdateSeasonRemainingTime(remainingTime);
+            }
+            else
+            {
+                //이벤트 시간 만료
+                this.OnEndTime();
+            }
+            yield return wfef;
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (now <= endTime);
+    }
+
+    private void OnDayChanged()
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+        
+        //TODO : 로컬라이즈 적용
+        popup.dummyHeaderText = "안내";
+        popup.dummyContext = string.Format("밤 12시가 지나 화면이 새로고침 됩니다.");
+        popup.isCloseBtnNeed = true;
+        
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            base.result.args = true;
+            base.OnTriggerX();
+        });
+    }
+
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
+    }
+
+    private void OnEndTime()
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+        
+        //TODO : 로컬라이즈 적용
+        popup.dummyHeaderText = "안내";
+        popup.dummyContext = string.Format("이벤트 기간이 종료되었습니다.");
+        popup.isCloseBtnNeed = true;
+        
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            base.OnTriggerX();
+        });
+    }
+
+    private void UpdateSeasonRemainingTime(TimeSpan time)
+    {
+        if (time.Hours > 1)
+        {
+            this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
+        }
+        else
+        {
+            if (time.Minutes > 1)
+            {
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Minute), time.Minutes);
+            }
+            else
+            {
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
             }
         }
     }
@@ -163,59 +308,47 @@ public class AttendanceCheckPopup : Popup
         {
             if (playerStorage.Locale == "ko")
             {
-                this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].KoKR;
+                if (this.todayReceivedReward == 0)
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].KoKR;
+                else
+                    this.headerText.text = "금일 보상을 이미 획득하였습니다.";
             }
             else if (playerStorage.Locale == "en")
             {
-                this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].EnUS;
+                if(this.todayReceivedReward == 0)
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].EnUS;
+                else
+                    this.headerText.text = "금일 보상을 이미 획득하였습니다.";
             }
             else
             {
-                this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].KoKR;
+                if(this.todayReceivedReward == 0)
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].KoKR;
+                else
+                    this.headerText.text = "금일 보상을 이미 획득하였습니다.";
             }
         }
         
         if (pB.bottomHeaderLocale.HasValue)
         {
-            this.bottomHeaderText.text = this.GetSystemLocale(pB.bottomHeaderLocale.Value);
+            if (playerStorage.Locale == "ko")
+            {
+                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].KoKR;
+            }
+            else if (playerStorage.Locale == "en")
+            {
+                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].EnUS;
+            }
+            else
+            {
+                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].KoKR;
+            }
         }
 
         if (pB.bottomContextLocale.HasValue)
         {
             this.bottomContext.text = this.GetSystemLocale(pB.bottomContextLocale.Value);
         }
-    }
-
-    private void OnClickReward(int slotIndex)
-    {
-        //가챠 가중치를 반영하여 Random Pick
-        var pB = this.paramBuffer as Params;
-        // var peekIndex = PeekRandomOne();
-        int peekIndex = this.eventCode;
-        
-        this.RequestReward(peekIndex, slotIndex, (responseDto) =>
-        {
-            ResponseCode responseCode = (ResponseCode)responseDto.code;
-
-            if (responseCode == ResponseCode.OK)
-            {
-                
-            }
-            else
-            {
-                if (responseDto.error.needPrint)
-                {
-                    ConfirmPopup.Params p = new ConfirmPopup.Params();
-                    p.dummyHeaderText = "요청 에러";
-                    p.dummyContext = "Response Error : " + responseDto.code;
-                    var popup = 
-                        Popup.Load("System/ConfirmPopup", p,  (popup, result) => { });
-                }
-                if (responseDto.error.needRestart) { }
-            }
-        });
-        
-        Debug.Log("peekIndex : " + peekIndex);
     }
 
     private void InitBackground(string localeAddress)
@@ -228,16 +361,6 @@ public class AttendanceCheckPopup : Popup
         this.background.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height),
             new Vector2(0.5f, 0.5f), 100.0f);
         this.background.SetNativeSize();
-    }
-
-    private Texture2D GetCardImage(string cardLocaleAddress)
-    {
-        string cardPath = AssetPathController.PATH_FOLDER_ASSETS + cardLocaleAddress;
-        if (!File.Exists(cardPath)) return null;
-        
-        Texture2D texture = new Texture2D(1, 1);
-        texture.LoadImage(File.ReadAllBytes(cardPath));
-        return texture;
     }
 
     private void InitAccumulateRewardImage(List<DailyCumReward> cumRewards, string playerLocale)
@@ -310,6 +433,30 @@ public class AttendanceCheckPopup : Popup
         }
     }
 
+    private bool isRewardTask = false;
+    /// <summary>
+    /// 보상 요청을 위한 클릭
+    /// </summary>
+    public void OnClickReward(AttendanceItem attendanceItem)
+    {
+        //이미 다른 보상을 요청중이면 차단
+        if(this.isRewardTask) return;
+        if(!attendanceItem.CanClick()) return;
+        
+        this.isRewardTask = true;
+
+        int targetCode = this._weightDict[PeekRandomOne()];
+        int targetItemCode = this.dailyRewards[targetCode].Item;
+        attendanceItem.OnClick((slotIndex) =>
+        {
+            this.RequestReward(targetItemCode, slotIndex, responseDto =>
+            {
+                attendanceItem.UpdateRewardedIcon(targetCode);
+                this.isRewardTask = false;
+            });
+        });
+    }
+
     private int PeekRandomOne()
     {
         Random random = new Random();
@@ -332,22 +479,6 @@ public class AttendanceCheckPopup : Popup
             rndIndex -= keyValuePair.Value;
         }
         return selectedIndex;
-    }
-
-    private void RequestDailyRewardInfo(Int32 eventCode, Action<ResponseDto<DailyDto>> cb)
-    {
-        UInt16 requestCount = 0;
-        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
-            requestCount, 
-            new CodeDto(eventCode), 
-            Guid.NewGuid().ToString(), 
-            SBTime.Instance.ISOServerTime
-        );
-        
-        GameDaily.GetDaily(requestDto, (dailyDto) =>
-        {
-            cb?.Invoke(dailyDto);
-        });
     }
 
     //보상 수령 요청 (보상 코드, 선택 포지션)
@@ -395,11 +526,5 @@ public class AttendanceCheckPopup : Popup
         LoadingData = 1,
         LoadingDataDone = 2,
         Done = 5
-    }
-
-    private void OnDestroy()
-    {
-        if(this.remainTimeCoroutine != null) 
-            StopCoroutine(this.remainTimeCoroutine);
     }
 }
