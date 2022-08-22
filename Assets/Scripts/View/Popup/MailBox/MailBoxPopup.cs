@@ -2,10 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.type;
 using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets;
 using Snowballs.Util;
 using TMPro;
 using UnityEngine;
@@ -63,7 +66,10 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         {
             this.adItem.gameObject.SetActive(true);
             this.adHeaderText.text = LocaleController.GetSystemLocale(10001);
-            this.adContext.text = LocaleController.GetSystemLocale(10002);
+
+            var data = SBDataSheet.Instance.Advertisement[(int)ADType.Message];
+
+            this.adContext.text = string.Format(LocaleController.GetSystemLocale(10002), LocaleController.GetLocale(data.GetItemProductionByItem().GetItemLocaleByNameLocale()), data.Quantity.ConvertCommaString());
             this.adViewText.text = LocaleController.GetSystemLocale(10003);
             this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1140f);
             this.scroller.transform.localPosition = new Vector3(0, 410f, 0);
@@ -174,11 +180,16 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
     public void OnClickADShow()
     {
-        CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Message, (isRewarded) =>
+        CommonProcessController.ShowRewardVideo(ADType.Message, (isRewarded) =>
         {
             if (isRewarded)
             {
+                // 서버 api 요청 추가 후. 정상적이면 .
+
                 Toast.Active("광고 보상 완료!!!!!!", 1.0f);
+
+                RefreshData();
+
             }
         }, this);
     }

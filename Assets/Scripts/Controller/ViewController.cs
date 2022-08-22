@@ -210,22 +210,34 @@ public static class ViewController
             {
                 if (birthDate.Year < 1900)
                 {
-                    Toast.Active("생년월일이 제대로 입력되지 않았습니다. 다시 입력해주세요.", 0.8f);
+                    pop.Hide();
+                    ViewController.OpenConfirmPopup(74, (isOk) =>
+                    {
+                        pop.Show();
+                    }); 
                 }
-                else if (birthDate >= DateTime.Now)
+                else if (birthDate >= SBTime.Instance.ServerTime)
                 {
-                    Toast.Active("생년월일이 제대로 입력되지 않았습니다. 다시 입력해주세요.", 0.8f);
+                    pop.Hide();
+                    ViewController.OpenConfirmPopup(74, (isOk) =>
+                    {
+                        pop.Show();
+                    }); 
                 }
                 else
                 {
-                    GameStorage.IsSetBirthDate = true;
+                    GameStorage.SetBirthDate = SBTime.Instance.ServerTime;
                     SBDebug.Log("birthDate = " + birthDate);
                     pop.OnTriggerOk();
                 }
             }
             else
             {
-                Toast.Active("생년월일이 제대로 입력되지 않았습니다. 다시 입력해주세요.", 0.8f);
+                pop.Hide();
+                ViewController.OpenConfirmPopup(74, (isOk) =>
+                {
+                    pop.Show();
+                });
             }
         };
 

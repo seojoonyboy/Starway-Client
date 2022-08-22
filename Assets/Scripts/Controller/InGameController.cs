@@ -505,9 +505,18 @@ public class InGameController : BaseController
             UndoManager.singleton.Clear();
             // 초기화 순서 중요함
             BaseController.stageController.LoadStage(obj);
+
             // 데쉬보드 초기 설정
             this.InitDashboard();
-            
+
+            if (GameStorage.StageStorage.IsADMoveCount)
+            {
+                this.stage.totalTurn += GameStorage.StageStorage.ADMoveCount;
+                BaseController.stageController.UpdateDashboard();
+
+                GameStorage.StageStorage.IsADMoveCount = false;
+            }
+
             this.ChangeState(STATE.LoadStageFinished);
         } catch (Exception e) {
             Debug.Log(e.ToString());

@@ -626,7 +626,7 @@ public static class CommonProcessController
         });
     }
 
-    public static void ShowRewardVideo(IronSourceManager.ADType type, Action<bool> callback, Popup pop = null)
+    public static void ShowRewardVideo(ADType type, Action<bool> callback, Popup pop = null)
     {
         Action action = () =>
         {
@@ -649,13 +649,21 @@ public static class CommonProcessController
             }
             else
             {
-                if (callback != null)
-                    callback(false);
+                if(pop != null)
+                    pop.Hide();
+                ViewController.OpenConfirmPopup(75, (isOk) =>
+                {
+                    if (pop != null)
+                        pop.Show();
+
+                    if (callback != null)
+                        callback(false);
+                });   
             }
         };
 
 
-        if (!GameStorage.IsSetBirthDate)
+        if (GameStorage.SetBirthDate.AddYears(1) < SBTime.Instance.ServerTime)
         {
             if (pop != null)
                 pop.Hide();

@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.type;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -24,14 +25,14 @@ public class IronSourceManager : MonoBehaviour
         }
     }
 
-    public enum ADType
+    /*public enum ADType
     {
-        Message = 1,
-        Gacha = 2,
+        Shop = 1,
+        Message = 2,
         Move = 3,
-        Shop = 4,
+        Gacha = 4,
     }
-
+    */
     public Action<bool> ResultCallbak;
 
     public bool IsInitialize = false;

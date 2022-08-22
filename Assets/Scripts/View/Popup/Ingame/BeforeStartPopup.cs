@@ -42,6 +42,8 @@ public class BeforeStartPopup : Popup
 
         public string playerLocale;
         public StageMode stageMode;
+
+        public bool isADAvailable;
     }
 
     public class MissionData
@@ -74,7 +76,7 @@ public class BeforeStartPopup : Popup
             plusButtonSubText.text = this.GetSystemLocale(12005);
             autoEquipText.text = this.GetSystemLocale(12007);
         }
-        
+
         this.GetSlotItems();
         this.InitLeaderCards();
 
@@ -93,7 +95,13 @@ public class BeforeStartPopup : Popup
                 this.headerText.text = this.headerText.text.Replace("{0}", "").Trim();
             }
         }
-        
+
+        this.adConfirmButton.gameObject.SetActive(pB.isADAvailable);
+        if(!this.adConfirmButton.gameObject.activeInHierarchy)
+        {
+            this.confirmButton.transform.localPosition = new Vector3(0f, this.confirmButton.transform.localPosition.y, 0f);
+        }
+
         int index = 0;
         for (int i = 0; i < pB.missionDatas.Length; i++)
         {
@@ -284,7 +292,10 @@ public class BeforeStartPopup : Popup
 
     public void OnClickADConfirmButton()
     {
-        if (GameStorage.PlayerStorage.Heart < 1)
+        ActiveItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
+         .GetHeartUnlimitedItems();
+
+        if (heartUnlimitedItem == null && GameStorage.PlayerStorage.Heart < 1)
         {
             this.Hide();
             ViewController.OpenBuyHeartPopup(() =>
@@ -294,11 +305,21 @@ public class BeforeStartPopup : Popup
         }
         else
         {
-            CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Move, (isRewarded) =>
+            CommonProcessController.ShowRewardVideo(ADType.Move, (isRewarded) =>
             {
                 if (isRewarded)
                 {
-                    Toast.Active("광고 보상 완료!!!!!!!", 0.5f);
+
+                    GameStorage.StageStorage.IsADMoveCount = true;
+
+                    if (heartUnlimitedItem == null && GameStorage.PlayerStorage.Heart < 1)
+                    {
+                        //게임 하트가 없어 게임 플레이가 불가 팝업 띄운다.
+                        return;
+
+                    }
+
+                     Toast.Active("광고 보상 완료!!!!!!!", 0.5f);
 
                     this.OnClickNormalConfirmBtn();
                 }

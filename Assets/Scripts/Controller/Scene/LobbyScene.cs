@@ -405,7 +405,9 @@ namespace com.snowballs.SWHJ.presenter
             p.stageMode = this._nextPlayInfo.stageMode;
             p.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
             p.isCloseBtnNeed = true;
-            
+
+            p.isADAvailable = true;
+
             string stageFilePath = String.Empty;
             if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
             {
@@ -430,6 +432,8 @@ namespace com.snowballs.SWHJ.presenter
                 stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
             }
             
+
+
             try {
                 string json = String.Empty;
                 if (File.Exists(stageFilePath))
@@ -511,6 +515,10 @@ namespace com.snowballs.SWHJ.presenter
                             });
                         });
                     });
+                }
+                else
+                {
+                    GameScene.Instance.UnLockBackButton();
                 }
             });
 

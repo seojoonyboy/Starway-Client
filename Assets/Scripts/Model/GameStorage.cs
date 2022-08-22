@@ -84,6 +84,14 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static StageStorage StageStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<StageStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -109,12 +117,11 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetInt("UID", value); }
         }
 
-        public static bool IsSetBirthDate
+        public static DateTime SetBirthDate
         {
-            get { return PlayerPrefs.GetInt("IsSetBirthDate", 0) == 1; }
-            set { PlayerPrefs.SetInt("IsSetBirthDate", value ? 1 : 0); }
+            get { return DateTime.ParseExact(PlayerPrefs.GetString("SetBirthDate", "197001010000"), "yyyyMMddhhmm", null); }
+            set { PlayerPrefs.SetString("SetBirthDate", value.ToString("yyyyMMddhhmm")); }
         }
-
 
         // 웹뷰등 한/영 으로만 구분되어있는것을 가져올때 사용.
         public static Language UserAccountLanguage
@@ -354,7 +361,18 @@ namespace com.snowballs.SWHJ.client.model
         }
     }
 
-    public class StageStorage : Storage { }
+    public class StageStorage : Storage 
+    {
+        public bool IsADMoveCount = false;
+
+        public int ADMoveCount
+        {
+            get
+            {
+                return (SBDataSheet.Instance.GameConfig[3] != null) ? SBDataSheet.Instance.GameConfig[3].integerValue : 0;
+            }
+        }
+    }
 
     public class IngameEventStackStorage : Storage
     {
@@ -1156,6 +1174,8 @@ namespace com.snowballs.SWHJ.client.model
         {
             return this.ingameSelectedItems;
         }
+
+        
 
         /// <summary>
         /// 인게임 진입 직전 팝업에서 선택한 정보 설정하기

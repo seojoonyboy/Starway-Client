@@ -250,7 +250,7 @@ namespace com.snowballs.SWHJ.presenter
             param.tenAddItem = (PaymentItem)data.StoreData.N11BonusItem;
             param.addValueTen = string.Format("x{0}", data.StoreData.N11BonusValue);
 
-            param.subscriptionText = "무료";
+            param.subscriptionText = LocaleController.GetSystemLocale(108);
             param.valueOneTitle = LocaleController.GetSystemLocale(100);
             param.valueTenTitle = LocaleController.GetSystemLocale(101);
             param.valueTenSubTitle = "";
@@ -844,7 +844,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             SBDebug.Log("OnADGacha!!!!!");
 
-            CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Gacha, (isRewarded) =>
+            CommonProcessController.ShowRewardVideo(ADType.Gacha, (isRewarded) =>
             {
                 if(isRewarded)
                 {

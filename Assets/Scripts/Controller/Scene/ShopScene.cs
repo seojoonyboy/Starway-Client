@@ -452,11 +452,14 @@ namespace com.snowballs.SWHJ.presenter
         {
             SBDebug.Log("ONAd !!!!");
 
-            CommonProcessController.ShowRewardVideo(IronSourceManager.ADType.Shop, (isRewarded) =>
+            CommonProcessController.ShowRewardVideo(ADType.Shop, (isRewarded) =>
             {
                 if (isRewarded)
                 {
+                    //서버와 api 통신 후 
                     Toast.Active("광고 보상 완료!!!!!!", 1.0f);
+
+                    this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
                 }
             });
         }
@@ -1012,10 +1015,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             ShopResourcePanelView.Param param = new ShopResourcePanelView.Param();
 
-            param.isAdAvailable = false;
+            param.isAdAvailable = true;
             param.revoke = LocaleController.GetSystemLocale(205);
             param.goldItemParams = this.GetShopGoldParam();
             param.diamondItemParams = this.GetShopDiamondParam();
+
+            param.adImagePath = TextureController.GetTexturePath(SBDataSheet.Instance.Advertisement[(int)ADType.Shop].GetSystemResourceByImage());
 
             return param;
         }
