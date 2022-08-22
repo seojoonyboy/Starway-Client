@@ -36,7 +36,7 @@ public class AutoplayController : BaseController
     }}
 
     private bool isInitilized = false;
-    private Text[] RecentFiles = new Text[30];
+    private Text[] RecentFiles = new Text[6*9];
     private string stageName;
     private DateTime lastWriteTime;
     private bool oldIsIdling;
@@ -165,7 +165,7 @@ public class AutoplayController : BaseController
             if (null == this.RecentFiles[0]) {
                 // Debug.Log("INIT RecentFiles");
                 GameObject root = GameObject.Find("UI").transform.Find("STAGES").gameObject;
-                for (int i=0; i<30 ;i++) {
+                for (int i=0; i<this.RecentFiles.Length ;i++) {
                     string caption = i.ToString("D3");
                     this.RecentFiles[i] = root.transform.Find(caption).Find(caption).gameObject.GetComponent<Text>();
                 }
@@ -364,7 +364,7 @@ public class AutoplayController : BaseController
             this.Init();
             if (null == this.RecentFiles[0]) {
                 GameObject root = GameObject.Find("UI").transform.Find("STAGES").gameObject;
-                for (int i=0; i<30 ;i++) {
+                for (int i=0; i<this.RecentFiles.Length ;i++) {
                     string caption = i.ToString("D3");
                     this.RecentFiles[i] = root.transform.Find(caption).Find(caption).gameObject.GetComponent<Text>();
                 }
@@ -384,13 +384,13 @@ public class AutoplayController : BaseController
             files.Sort(delegate (FileInfo a, FileInfo b) {
                 return -a.LastWriteTime.CompareTo(b.LastWriteTime);
             });
-            int count = Math.Min(30, files.Count);
+            int count = Math.Min(this.RecentFiles.Length, files.Count);
             for (int i = 0; i<count; i++) {
                 string fileNameOnly = files[i].Name.Substring(0, files[i].Name.Length - 5);
                 this.RecentFiles[i].text = fileNameOnly;
                 // Debug.Log(fileNameOnly);
             }
-            for (int i = count; i<30; i++)
+            for (int i = count; i<this.RecentFiles.Length; i++)
                 this.RecentFiles[i].text = "";
 	    }
     }

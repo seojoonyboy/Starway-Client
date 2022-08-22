@@ -9,8 +9,7 @@ using UnityEngine.SceneManagement;
 #if UNITY_ANDROID
 using UnityEngine.Android;
 #elif UNITY_IOS
-using Unity.Advertisement.IosSupport;
-using UnityEngine.iOS;
+ using UnityEngine.iOS;
 #endif
 
 //1. SelectServerScene (서버선택)
@@ -35,68 +34,68 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            this.SetState(STATE.None);
-            this.ResizingCanvas();
 #if SBDebug
-
 #else
             Debug.unityLogger.logEnabled = false;
 #endif
         }
 
+        public void SelectServer(string accessUrl)
+        {
+            SBDebug.Log("<color=blue>SelectServer : " + accessUrl + "</color>");
+            GameScene.Instance.NetworkManager.SetAccessInfoURL(accessUrl);
+            PlayerPrefs.SetString("SelectServer", accessUrl);
+        }
+
         // Start is called before the first frame update
         void Start()
         {
+            this.mainSceneView.BindEvent(EntryView.EVENT.OnSelectServer, (evt, arg) =>
+            {
+                this.SelectServer((string)arg);
+                
+                this.SetState(STATE.ResizingCanvas);
+                this.ResizingCanvas();
+            });
+            
             AssetPathController.Open();
 #if UNITY_IOS
-            this.CheckAppTrackingTransparency(() =>
-            {
-                SceneManager.LoadScene("Game", LoadSceneMode.Additive);
-            });
-#else
-            SceneManager.LoadScene("Game", LoadSceneMode.Additive);
+            CommonProcessController.CheckAppTrackingTransparency();
 #endif
+            SceneManager.LoadScene("Game", LoadSceneMode.Additive);
+
+            StartCoroutine(LoadSceneWait());
+
+            IEnumerator LoadSceneWait()
+            {
+                yield return new WaitUntil(() => GameScene.Instance == null);
+                
+                this.SetState(STATE.SelectServer);
+                this.WaitSelectServer();
+            }
         }
 
-#if UNITY_IOS
-        public Action AppTrackingTransparencyCallback;
-
-        public void CheckAppTrackingTransparency(Action callback)
+        private void WaitSelectServer()
         {
-            // check with iOS to see if the user has accepted or declined tracking
-            ATTrackingStatusBinding.AuthorizationTrackingStatus status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
-            Version currentVersion = new Version(Device.systemVersion);
-            Version ios14 = new Version("14.5");
+#if ENABLE_SELECT_SERVER
+            string selectServer = PlayerPrefs.GetString("SelectServer", String.Empty);
 
-            SBDebug.Log("status : " + status);
-            SBDebug.Log("currentVersion : " + currentVersion.ToString());
-
-            if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED && currentVersion >= ios14)
+            if (string.IsNullOrEmpty(selectServer))
             {
-                this.AppTrackingTransparencyCallback = callback;
-                Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
-                ATTrackingStatusBinding.RequestAuthorizationTracking(AuthorizationTrackingReceived);
+                EntryView entryView = this.mainSceneView as EntryView;
+                entryView.ActiveSelectServerModal();
             }
             else
             {
-                if(callback != null)
-                {
-                    callback();
-                }
+                this.SelectServer(selectServer);
+                this.SetState(STATE.ResizingCanvas);
+                this.ResizingCanvas();
             }
-        }
-
-        public void AuthorizationTrackingReceived(int status)
-        {
-            Debug.LogFormat("Tracking status received: {0}", status);
-            if (this.AppTrackingTransparencyCallback != null)
-            {
-                this.AppTrackingTransparencyCallback.Invoke();
-                this.AppTrackingTransparencyCallback = null;
-            }
-        }
+#else       //서버 선택 창이 뜨지 않고 NetworkManager에 있는 값으로 AccessUrl을 세팅합니다...
+            this.SetState(STATE.ResizingCanvas);
+            this.ResizingCanvas();
 #endif
-
+        }
 
         private void ResizingCanvas()
         {

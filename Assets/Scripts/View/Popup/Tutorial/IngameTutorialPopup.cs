@@ -12,6 +12,8 @@ public class IngameTutorialPopup : Popup
     [SerializeField] private GameObject videoTextureObj;
     [SerializeField] private GameObject imageTextureObj;
 
+    [SerializeField] private TextMeshProUGUI confirmButtonText;
+    
     private Action onVideoFinished;
     public new class Params : Popup.Params
     {
@@ -19,6 +21,7 @@ public class IngameTutorialPopup : Popup
 
         public Int32? videoLocaleCode;
         public Int32? titleLocaleCode;
+        public Int32? confirmButtonLocaleCode;
 
         public string playerLocale;
     }
@@ -42,6 +45,11 @@ public class IngameTutorialPopup : Popup
             {
                 this.context.text = SBDataSheet.Instance.TutorialLocale[pB.contextLocaleCode.Value].KoKR;
             }
+
+            if (pB.confirmButtonLocaleCode.HasValue)
+            {
+                this.confirmButtonText.text = SBDataSheet.Instance.SystemLocale[pB.confirmButtonLocaleCode.Value].KoKR;
+            }
         }
         else
         {
@@ -53,6 +61,11 @@ public class IngameTutorialPopup : Popup
             if (pB.contextLocaleCode.HasValue)
             {
                 this.context.text = SBDataSheet.Instance.TutorialLocale[pB.contextLocaleCode.Value].EnUS;
+            }
+            
+            if (pB.confirmButtonLocaleCode.HasValue)
+            {
+                this.confirmButtonText.text = SBDataSheet.Instance.SystemLocale[pB.confirmButtonLocaleCode.Value].EnUS;
             }
         }
 

@@ -304,7 +304,6 @@ namespace com.snowballs.SWHJ.presenter
         public void OnRestart()
         {
             Debug.Log("<color=#00FF22>========= R E S T A R T =========</color>");
-
             StartCoroutine(OnReStart());
         }
 
@@ -314,14 +313,15 @@ namespace com.snowballs.SWHJ.presenter
 
             PopupRoot.Instance.CloseForcedAllPopup();
             this.OnClose();
-
             PurchaseController.Close();
 
             SBConfigs.Instance.ResetToken();
 
+            GameScene.Instance = null;
+            
             SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
             {
-                 Destroy(this.gameObject);
+                Destroy(this.gameObject);
             });
         }
 

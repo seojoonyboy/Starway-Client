@@ -1380,6 +1380,7 @@ MonoBehaviour:
   videoPlayer: {fileID: 6559262208516866990}
   videoTextureObj: {fileID: 7006947380291582548}
   imageTextureObj: {fileID: 8302590408397230221}
+  confirmButtonText: {fileID: 7946323494036953413}
 --- !u!114 &3862783653749362393
 MonoBehaviour:
   m_ObjectHideFlags: 0

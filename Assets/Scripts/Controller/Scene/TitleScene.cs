@@ -16,6 +16,7 @@ using com.snowballs.SWHJ.client.model;
 
 using ICSharpCode.SharpZipLib.Zip;
 using BestHTTP;
+using Snowballs.Network;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -260,7 +261,12 @@ namespace com.snowballs.SWHJ.presenter
                 // currentVersion = 2;
                 
                 // 업데이트 해야할 에셋이 있는지 확인하고
-                this.assetList = await GetAssetsList.Request("SWHJ", "DEV2", currentVersion);
+                string assetServerName = GameScene.Instance.NetworkManager.AssetServerName;
+                if (string.IsNullOrEmpty(assetServerName)) assetServerName = "LIVE";
+                
+                Debug.Log("Select Asset Server Name : " + assetServerName);
+                
+                this.assetList = await GetAssetsList.Request("SWHJ", assetServerName, currentVersion);
                 if (null == this.assetList) {
                     Debug.Log("에셋 다운로드 정보를 얻을 수 없습니다.");
                     isSuccess(false);

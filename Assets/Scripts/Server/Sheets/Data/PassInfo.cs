@@ -27,6 +27,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 GoldBonusReward;
 		public Int32 GoldBonusRewardValue;
 		public Int32 GoldBonusRewardMax;
+		public Int32 OpenPopUpRes;
 		public Int32 IconRes;
 		public Int32 TopRes;
 		public Int32 Middle1Res;
@@ -55,6 +56,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (GoldBonusReward == default) return null;
 			return SBDataSheet.Instance.ItemProduction[GoldBonusReward];
+		}
+		public EventResource GetEventResourceByOpenPopUpRes()
+		{
+			if (OpenPopUpRes == default) return null;
+			return SBDataSheet.Instance.EventResource[OpenPopUpRes];
 		}
 		public EventResource GetEventResourceByIconRes()
 		{

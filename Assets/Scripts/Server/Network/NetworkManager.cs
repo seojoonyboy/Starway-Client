@@ -32,6 +32,13 @@ namespace Snowballs.Network
 			}
 		}
 
+		public void SetAccessInfoURL(string url)
+		{
+			if(string.IsNullOrEmpty(url)) return;
+
+			this.AccessInfoURL = url;
+		}
+
 		private AccessDto accessData;
 
 		public async void TestAssetLoader(Action callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
@@ -142,10 +149,11 @@ namespace Snowballs.Network
 
 			// 팝업웹뷰 체크.
 			yield return this.CheckPopupUrl(version);
-
-
+			
 			yield return this.CheckAllow(version);
 
+			yield return this.CheckResourceServerUrl(version);
+			
 			if (version.loginKey != null)
             {
 				LoginKey = version.loginKey;
@@ -354,6 +362,15 @@ namespace Snowballs.Network
 			}
 
 			yield return new WaitUntil(() => isFinished);
+		}
+
+		private string _assetServerName;
+		public string AssetServerName => this._assetServerName;
+		
+		private IEnumerator CheckResourceServerUrl(VersionDto versionDto)
+		{
+			this._assetServerName = versionDto.asset;
+			yield return null;
 		}
 
 		private IEnumerator CheckAppUpdate(VersionDto version)

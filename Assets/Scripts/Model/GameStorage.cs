@@ -1243,20 +1243,10 @@ namespace com.snowballs.SWHJ.client.model
         
         public LoadNextPlayInfoResult LoadNextPlayInfo()
         {
-            string strLastPlayMode = PlayerPrefs.GetString("NextWantPlayMode", string.Empty);
             StageMode stageMode;
-            bool isSuccess = Enum.TryParse<StageMode>(strLastPlayMode, out stageMode);
-
             int nextLevel = 1;
-            //다음 스테이지 정보가 없으면 (첫 진입이라고 판단)
-            if (!isSuccess)
-            {
-                //노말 모드로 1레벨로 세팅
-                stageMode = StageMode.NORMAL;
-                nextLevel = 1;
-            }
             
-            //1. 노말모드 신규 스테이지 확인
+            //1. 노말모드 남아있는 스테이지가 있는 경우
             if (GetNextNormalStage.HasValue)
             {
                 nextLevel = GetNextNormalStage.Value;
@@ -1264,42 +1254,25 @@ namespace com.snowballs.SWHJ.client.model
             }
             else
             {
-                //일반 모드인 경우
-                if (stageMode == StageMode.NORMAL)
+                //2. 도전모드가 존재하는 경우
+                if (GetNextChallengeStage.HasValue)
                 {
-                    //다음 스테이지 정보가 있는 경우
-                    if (GetNextNormalStage.HasValue)
-                    {
-                        nextLevel = GetNextNormalStage.Value;
-                    }
-                    //다음 스테이지 정보가 없는 경우
-                    else
-                    {
-                        nextLevel = 1;
-                        stageMode = StageMode.CHALLENGE;
-                    }
+                    nextLevel = GetNextChallengeStage.Value;
+                    stageMode = StageMode.CHALLENGE;
+                
+                    this.OpenChallengeModeOpenPopup();
                 }
-                //도전 모드 + 무한 모드
+                //3. 무한모드
                 else
                 {
-                    //도전모드 다음 스테이지가 있으면 도전모드로
-                    if (this.GetNextChallengeStage.HasValue)
-                    {
-                        stageMode = StageMode.CHALLENGE;
-                        nextLevel = this.GetNextChallengeStage.Value;
+                    stageMode = StageMode.INFINITE;
 
-                        //도전모드 팝업 등장시킴
-                        this.OpenChallengeModeOpenPopup();
-                    }
-                    //도전모드 다음 스테이지가 없으면 무한모드로
-                    else
-                    {
-                        stageMode = StageMode.INFINITE;
-                        nextLevel = PlayerPrefs.GetInt("NextInfiniteModeStage", 1);    //이 기록이 사라진다면..?
+                    int stageDtoLevelInfo =
+                        this.playerDto.stages.ToList().Find(x => x.mode == StageMode.INFINITE).level;
+                    nextLevel = PlayerPrefs.GetInt("NextInfiniteModeStage", stageDtoLevelInfo);
 
-                        //무한모드 팝업 등장시킴
-                        this.OpenInfiniteModeOpenPopup();
-                    }
+                    //무한모드 팝업 등장시킴
+                    this.OpenInfiniteModeOpenPopup();
                 }
             }
 
