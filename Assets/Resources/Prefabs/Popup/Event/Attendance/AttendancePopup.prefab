@@ -1954,6 +1954,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2637185526861737947, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -400
+      objectReference: {fileID: 0}
     - target: {fileID: 5402728109974444095, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
       propertyPath: m_Name
       value: DescriptionModal
@@ -1969,6 +1973,10 @@ PrefabInstance:
     - target: {fileID: 9115745329585387324, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
       propertyPath: m_SizeDelta.y
       value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 9115745329585387324, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -400
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
