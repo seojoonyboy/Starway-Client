@@ -88,13 +88,13 @@ namespace Snowballs.Network
 				if (invoke.kind == InvokeKind.CP)
 				{
 					CP = invoke.value.ToString();
-					return;
+					continue;
 				}
 				if (!invokeListener.ContainsKey(invoke.kind))
 				{
 					SBDebug.Log("<color=yellow>" + invoke.kind + "의 이벤트 처리가 누락되었습니다. 해당 이벤트 처리가 필요합니다.</color>");
 
-					return;
+					continue;
 				}
 				invokeListener[invoke.kind](invoke);
 			}
