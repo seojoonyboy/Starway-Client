@@ -69,6 +69,11 @@ public class AttendanceCheckPopup : Popup
         this.dailyRewards = pB.dailyRewardData;
         this.SetWeightDict(pB.dailyRewardData);
         
+        DailyDto dailyDto = pB.dailyDto;
+        
+        int[] receivedList = dailyDto.receivedCumRewards;
+        this.totalAccumulateCount = receivedList.Length;
+        
         int bgIndex = pB.dailyBonusInfoData.BGRes;
         int cardFrontImageIndex = pB.dailyBonusInfoData.CardFrontRes;
         int cardBackImageIndex = pB.dailyBonusInfoData.CardBackRes;
@@ -100,13 +105,8 @@ public class AttendanceCheckPopup : Popup
         this.InitBackground(bgLocaleAddress);
         this.InitAccumulateRewardImage(pB.dailyCumRewardData, playerStorage.Locale);
 
-        DailyDto dailyDto = pB.dailyDto;
-        
-        int[] receivedList = dailyDto.receivedCumRewards;
-        this.totalAccumulateCount = receivedList.Length;
-
         int receiveCount = dailyDto.count;
-        this.totalRewardReceivedCount.text = receiveCount + "회";
+        this.totalRewardReceivedCount.text = this.totalAccumulateCount + "회";
 
         int receivedPos = dailyDto.todayReceivedPos;
         this.todayReceivedReward = dailyDto.todayReceivedReward;
@@ -138,7 +138,9 @@ public class AttendanceCheckPopup : Popup
                         if (copiedIndex == receivedPos)
                         {
                             itemParam.isOpened = true;
-                            itemParam.todayReceivedReward = this.todayReceivedReward;
+                            
+                            if(this.todayReceivedReward != 0)
+                                itemParam.todayReceivedReward = this.todayReceivedReward;
                         }
                         else
                         {
@@ -238,7 +240,7 @@ public class AttendanceCheckPopup : Popup
             else
             {
                 //이벤트 시간 만료
-                this.OnEndTime();
+                // this.OnEndTime();
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -284,19 +286,77 @@ public class AttendanceCheckPopup : Popup
 
     private void UpdateSeasonRemainingTime(TimeSpan time)
     {
-        if (time.Hours > 1)
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        string playerLocale = playerStorage.Locale;
+        
+        if (time.Days >= 1)
         {
-            this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
-        }
-        else
-        {
-            if (time.Minutes > 1)
+            int targetLocaleCode = 301;
+            string localeStr = string.Empty;
+            if (playerLocale == "ko")
             {
-                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Minute), time.Minutes);
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
             }
             else
             {
-                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+            }
+            
+            localeStr = localeStr.Replace("{0}", time.Days.ToString());
+            localeStr = localeStr.Replace("{1}", time.Hours.ToString());
+            this.remainingTime.text = localeStr;
+        }
+        else if (time.Hours >= 1)
+        {
+            int targetLocaleCode = 302;
+            string localeStr = string.Empty;
+            if (playerLocale == "ko")
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+            }
+            else
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+            }
+            
+            localeStr = localeStr.Replace("{0}", time.Hours.ToString());
+            localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
+            this.remainingTime.text = localeStr;
+        }
+        else
+        {
+            if (time.Minutes >= 1)
+            {
+                int targetLocaleCode = 304;
+                string localeStr = string.Empty;
+                if (playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
+                localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
+                this.remainingTime.text = localeStr;
+            }
+            else
+            {
+                int targetLocaleCode = 305;
+                string localeStr = string.Empty;
+                if (playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
+                this.remainingTime.text = localeStr;
             }
         }
     }
@@ -407,15 +467,15 @@ public class AttendanceCheckPopup : Popup
                 var tex = new Texture2D(1, 1);
                 tex.LoadImage(File.ReadAllBytes(rewardBoxPath));
 
-                rewardItemViewParams.openImageTexture = tex;
+                rewardItemViewParams.defaultImageTexture = tex;
             }
 
             if (File.Exists(rewardBoxOpenPath))
             {
                 var tex = new Texture2D(1, 1);
-                tex.LoadImage(File.ReadAllBytes(rewardBoxPath));
+                tex.LoadImage(File.ReadAllBytes(rewardBoxOpenPath));
 
-                rewardItemViewParams.defaultImageTexture = tex;
+                rewardItemViewParams.openImageTexture = tex;
             }
             rewardItemViewParams.number = dailyReward.DailyCumCount;
             rewardItemViewParams.isReceived = this.totalAccumulateCount >= dailyReward.DailyCumCount;
@@ -455,7 +515,7 @@ public class AttendanceCheckPopup : Popup
         {
             this.RequestReward(targetItemCode, slotIndex, responseDto =>
             {
-                attendanceItem.UpdateRewardedIcon(targetCode);
+                attendanceItem.UpdateRewardedIcon(targetItemCode);
                 this.isRewardTask = false;
             });
         });
