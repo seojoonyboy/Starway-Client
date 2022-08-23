@@ -168,7 +168,7 @@ public class AttendanceCheckPopup : Popup
             }
         }
 
-        this.OpenDummyAccumReceivedPopup();
+        // this.OpenDummyAccumReceivedPopup();
 
         // this.OnDayChanged();
 
