@@ -12,6 +12,7 @@ using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.view;
 using System.Linq;
+using Unity.VisualScripting;
 
 public static class ViewController
 {
@@ -461,7 +462,12 @@ public static class ViewController
         });
     }
 
-    public static void OpenRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false)
+    public static void OpenRewardPopup(string headerText, AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false)
+    {
+        ViewController.OpenRewardPopup(rewards, callback, isSkipCard, headerText);
+    }
+
+    public static void OpenRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false, string headerText = null)
     {
         // 카드가 있을경우 카드 먼저 보여준다.
         if(rewards.cards != null && rewards.cards.Length > 0 && !isSkipCard)
@@ -496,11 +502,11 @@ public static class ViewController
             ViewController.OpenRewardPopup(showItems, () =>
             {
                 if (callback != null) callback();
-            });
+            }, headerText);
         }
     }
 
-    private static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null)
+    private static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null, string headerText = null)
     {
         RewardReceivePopup.Params param = new RewardReceivePopup.Params();
         param.Code = 38;
@@ -528,10 +534,15 @@ public static class ViewController
             param.rewardParams.Add(item);
         }
 
-        var rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
+        RewardReceivePopup rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
         {
             if (callback != null) callback();
-        });
+        }) as RewardReceivePopup;
+
+        if (!string.IsNullOrEmpty(headerText))
+        {
+            rewardPopup.UpdateContext(headerText);
+        }
     }
 
     private static void OpenCardRewardPopup(AcquiredItemDto rewards, Action callback = null)

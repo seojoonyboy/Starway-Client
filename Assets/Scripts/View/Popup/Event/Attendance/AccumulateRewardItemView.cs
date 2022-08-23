@@ -26,6 +26,8 @@ public class AccumulateRewardItemView : MonoBehaviour
     {
         public int number;
         public bool isReceived;
+
+        public string playerLocale;
         
         public Texture2D openImageTexture;
         public Texture2D defaultImageTexture;
@@ -58,7 +60,21 @@ public class AccumulateRewardItemView : MonoBehaviour
         else
         {
             this.SetStateClose();
-            this.numberText.text = p.number.ToString();
+            
+            if(string.IsNullOrEmpty(p.playerLocale))
+                this.numberText.text = p.number.ToString();
+            else
+            {
+                Int32 eventLocaleCode = 9999;
+                if (p.playerLocale == "ko")
+                {
+                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].KoKR;
+                }
+                else
+                {
+                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].EnUS;
+                }
+            }
         }
 
         this.dailyCumReward = p.dailyCumReward;
