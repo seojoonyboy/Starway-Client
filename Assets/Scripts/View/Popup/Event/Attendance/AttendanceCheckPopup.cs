@@ -62,6 +62,7 @@ public class AttendanceCheckPopup : Popup
         this.SetState(STATE.LoadingData);
     }
 
+    //Note. 하루가 지나면 9칸 모두 초기화 된다. (다시 9개 중 무작위 1개를 선택하게 됨)
     private void Init()
     {
         Params pB = this.paramBuffer as Params;
@@ -107,6 +108,7 @@ public class AttendanceCheckPopup : Popup
 
         int receiveCount = dailyDto.count;
 
+        //Note. Server에서 하루가 지나면 todayReceivedPos 값, todayReceivedReward 값이 초기화 될 것이다.
         int receivedPos = dailyDto.todayReceivedPos;
         this.todayReceivedReward = dailyDto.todayReceivedReward;
         
@@ -169,7 +171,6 @@ public class AttendanceCheckPopup : Popup
         }
 
         // this.OpenDummyAccumReceivedPopup();
-
         // this.OnDayChanged();
 
         IEnumerator DownloadCardImages(Action<Texture2D, Texture2D> cb, string cardFrontPath, string cardBackPath)
