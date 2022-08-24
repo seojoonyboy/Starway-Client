@@ -4653,11 +4653,11 @@ namespace com.snowballs.SWHJ.client.model
             DailyDto[] playerDailyEvents = playerStorage.PlayerDto.dailyEvents;
 
             //test code
-            playerDailyEvents = new DailyDto[0];
-            if (playerDailyEvents.Length == 0)
-            {
-                this.AddDummyDailyDto(ref playerDailyEvents);
-            }
+            // playerDailyEvents = new DailyDto[0];
+            // if (playerDailyEvents.Length == 0)
+            // {
+            //     this.AddDummyDailyDto(ref playerDailyEvents);
+            // }
             //end test code
             
             foreach (DailyDto playerDailyDto in playerDailyEvents)
@@ -4676,6 +4676,8 @@ namespace com.snowballs.SWHJ.client.model
             }
             
             this.UpdateDailyEventDisplayList();
+            
+            cb?.Invoke();
         }
 
         private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
@@ -4694,9 +4696,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void UpdateDailyEventDisplayList()
         {
-            List<DailyEventData> datas = new List<DailyEventData>();
-
-            CoroutineTaskManager.AddTask(RequestDailyEventInfo(() =>
+            CoroutineTaskManager.AddTask(RequestDailyEventInfo((datas) =>
             {
                 DateTime now = SBTime.Instance.ServerTime;
                 this.DailyEventDisplayList = new List<DailyEventData>();
@@ -4707,18 +4707,26 @@ namespace com.snowballs.SWHJ.client.model
                         var data = datas[i];
                         if (data.IsDisplayed(data, now))
                         {
+                            SBDebug.Log("IsDisplayed true");
                             this.DailyEventDisplayList.Add(data);
+                        }
+                        else
+                        {
+                            SBDebug.Log("IsDisplayed false");
                         }
                     }
                     catch (Exception e)
                     {
+                        SBDebug.Log("UpdateDailyEventDisplayList error");
                         Debug.LogWarning(e);
                     }
                 }
             }));
 
-            System.Collections.IEnumerator RequestDailyEventInfo(Action cb)
+            System.Collections.IEnumerator RequestDailyEventInfo(Action<List<DailyEventData>> cb)
             {
+                List<DailyEventData> datas = new List<DailyEventData>();
+                
                 foreach (var keyValuePair in this.DailyEventDataMap)
                 {
                     bool isRequestFinished = false;       
@@ -4742,8 +4750,7 @@ namespace com.snowballs.SWHJ.client.model
                     
                     yield return new WaitUntil(() => isRequestFinished);
                 }
-                
-                cb?.Invoke();
+                cb?.Invoke(datas);
             }
         }
 
