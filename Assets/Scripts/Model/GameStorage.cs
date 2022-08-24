@@ -15,6 +15,7 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
+using Unity.Services.Analytics.Internal;
 using Random = UnityEngine.Random;
 
 namespace com.snowballs.SWHJ.client.model
@@ -4694,51 +4695,55 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdateDailyEventDisplayList()
         {
             List<DailyEventData> datas = new List<DailyEventData>();
-            
-            var enumerator = this.DailyEventDataMap.GetEnumerator();
-            while (enumerator.MoveNext())
-            {
-                try
-                {
-                    var data = enumerator.Current.Value;
 
-                    CodeDto codeDto = new CodeDto(data.dailyDto.code);
+            CoroutineTaskManager.AddTask(RequestDailyEventInfo(() =>
+            {
+                DateTime now = SBTime.Instance.ServerTime;
+                this.DailyEventDisplayList = new List<DailyEventData>();
+                for (int i = 0; i < datas.Count; i++)
+                {
+                    try
+                    {
+                        var data = datas[i];
+                        if (data.IsDisplayed(data, now))
+                        {
+                            this.DailyEventDisplayList.Add(data);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogWarning(e);
+                    }
+                }
+            }));
+
+            System.Collections.IEnumerator RequestDailyEventInfo(Action cb)
+            {
+                foreach (var keyValuePair in this.DailyEventDataMap)
+                {
+                    bool isRequestFinished = false;       
+                    DailyEventData eventData = keyValuePair.Value;
+
+                    CodeDto codeDto = new CodeDto(eventData.dailyDto.code);
                     RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
                         0, 
                         codeDto, 
                         Guid.NewGuid().ToString(),
                         SBTime.Instance.ISOServerTime
                     );
+                    
                     GameDaily.GetDaily(requestDto, responseDto =>
                     {
-                        data.dailyDto = responseDto.data;
+                        eventData.dailyDto = responseDto.data;
+                        datas.Add(eventData);
+
+                        isRequestFinished = true;
                     });
                     
-                    datas.Add(data);
+                    yield return new WaitUntil(() => isRequestFinished);
                 }
-                catch (Exception e)
-                {
-                    SBDebug.LogError("UpdateDailyEventDisplayList Error");
-                    SBDebug.LogError(e.Message);
-                }
-            }
-
-            DateTime now = SBTime.Instance.ServerTime;
-            this.DailyEventDisplayList = new List<DailyEventData>();
-            for (int i = 0; i < datas.Count; i++)
-            {
-                try
-                {
-                    var data = datas[i];
-                    if (data.IsDisplayed(data, now))
-                    {
-                        this.DailyEventDisplayList.Add(data);
-                    }
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning(e);
-                }
+                
+                cb?.Invoke();
             }
         }
 

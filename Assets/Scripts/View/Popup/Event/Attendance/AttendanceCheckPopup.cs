@@ -526,12 +526,10 @@ public class AttendanceCheckPopup : Popup
         if(!attendanceItem.CanClick()) return;
         
         this.isRewardTask = true;
-
-        int targetCode = this._weightDict[PeekRandomOne()];
-        int targetItemCode = this.dailyRewards[targetCode].Item;
+        
         attendanceItem.OnClick((slotIndex) =>
         {
-            this.RequestReward(targetItemCode, slotIndex, responseDto =>
+            this.RequestReward(slotIndex, responseDto =>
             {
                 var acquiredItemDto = responseDto.data;
                 attendanceItem.UpdateRewardedIconWithAcquiredItems(acquiredItemDto);
@@ -539,6 +537,14 @@ public class AttendanceCheckPopup : Popup
                 //Player 재화 Storage 클라단 refresh
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
+
+                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                var eventData = eventStorage.GetDailyEventData(this.eventCode);
+                eventData.dailyDto.todayReceivedPos = slotIndex;
+
+                var targetReward = this.dailyRewards.Find(x => x.Item == acquiredItemDto.acquiredItems[0].code);
+                if(targetReward != null)
+                    eventData.dailyDto.todayReceivedReward = targetReward.Code;
                 
                 this.isRewardTask = false;
             });
@@ -570,7 +576,7 @@ public class AttendanceCheckPopup : Popup
     }
 
     //보상 수령 요청 (보상 코드, 선택 포지션)
-    private void RequestReward(int targetItemCode, int slotIndex, Action<ResponseDto<AcquiredItemDto>> cb)
+    private void RequestReward(int slotIndex, Action<ResponseDto<AcquiredItemDto>> cb)
     {
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var eventData = eventStorage.GetDailyEventData(this.eventCode);
