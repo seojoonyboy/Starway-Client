@@ -156,7 +156,8 @@ namespace com.snowballs.SWHJ.client.model
 
         public static ShopPageType ShopPageType = ShopPageType.Recommend;
 
-        
+        public static MagazineType MagazinePageType = MagazineType.Level;
+
 
         private void Start()
         {
@@ -4237,6 +4238,7 @@ namespace com.snowballs.SWHJ.client.model
         public List<int> PictureRewards = new List<int>();
 
         // 임시용
+        public List<int> SpecialMagazineRewards = new List<int>();
         public List<int> SpecialPicture = new List<int>()
         {
             100 ,101, 102, 103, 104
@@ -4832,6 +4834,10 @@ namespace com.snowballs.SWHJ.client.model
                     case ItemDataItemType.Profile:
                         AddProfileItem(acquiredDto.acquiredItems[i].code);
                         break;
+
+                    case ItemDataItemType.SpecialMagazinePicture:
+                        AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
+                        break;
                 }
             }
         }
@@ -4869,6 +4875,18 @@ namespace com.snowballs.SWHJ.client.model
             int profileCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
 
             GameStorage.PlayerStorage.AddProfile(profileCode);
+        }
+
+        private void AddSpecialMagazinePicture(int itemCode)
+        {
+            int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+
+
+            if (!GameStorage.MagazineStorage.SpecialPicture.Contains(specialPictureCode))
+            {
+                GameStorage.MagazineStorage.SpecialPicture.Add(specialPictureCode);
+            }
+            //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 아직 유저데이터에 없어서 추가 불가능. 추가 필요. !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         }
 
         public bool IsMaxCount(PaymentItem item, int count)

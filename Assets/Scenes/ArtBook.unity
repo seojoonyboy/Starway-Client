@@ -1153,7 +1153,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Special
+  m_text: "Special  \u3009"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
@@ -1911,7 +1911,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level
+  m_text: "Level  \u3009"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_sharedMaterial: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
@@ -5886,7 +5886,7 @@ RectTransform:
   m_GameObject: {fileID: 1832462115}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1578928391}
@@ -7592,7 +7592,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   artBookMainView: {fileID: 2007519313}
-  artBookSpecialView: {fileID: 2075930704}
   artBookEnjoyView: {fileID: 588324781}
   artBookAllView: {fileID: 160378621}
   top: {fileID: 1578928390}

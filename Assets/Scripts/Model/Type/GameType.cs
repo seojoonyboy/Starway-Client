@@ -71,6 +71,7 @@ namespace com.snowballs.SWHJ.type
 		CardFrameParts = 6,
 		CardFrameSet = 7,
 		Profile = 8,
+		SpecialMagazinePicture = 9,
 	}
 
 	// 추천상점 상품 타입.

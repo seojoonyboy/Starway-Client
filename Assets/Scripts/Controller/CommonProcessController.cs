@@ -446,6 +446,10 @@ public static class CommonProcessController
                 OnMagazineUri(subUri);
                 break;
 
+            case "SpecialMagazine":
+                OnSpecialMagazineUri(subUri);
+                break;
+
             case "MyCard":
                 OnMyCardUri(subUri);
                 break;
@@ -499,6 +503,7 @@ public static class CommonProcessController
         {
             case "Store":
             case "Magazine":
+            case "SpecialMagazine":
             case "MyCard":
             case "CardGacha":
                 isClose = true;
@@ -537,6 +542,17 @@ public static class CommonProcessController
     {
         LoadingIndicator.Show();
 
+        SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
+        {
+            LoadingIndicator.Hide();
+        });
+    }
+
+    public static void OnSpecialMagazineUri(string subUri)
+    {
+        LoadingIndicator.Show();
+
+        GameStorage.MagazinePageType = MagazineType.Special;
         SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
         {
             LoadingIndicator.Hide();

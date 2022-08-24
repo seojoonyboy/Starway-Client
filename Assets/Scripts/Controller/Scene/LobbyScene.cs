@@ -157,6 +157,9 @@ namespace com.snowballs.SWHJ.presenter
                     GameStorage.MagazineStorage.PictureRewards.RemoveAt(0);
 
                     pop.Close();
+
+                    GameStorage.MagazinePageType = MagazineType.Level;
+
                     SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                     {
                         LoadingIndicator.Hide();
