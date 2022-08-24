@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Network.API;
+using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using TMPro;
 using UnityEngine;
@@ -56,6 +57,44 @@ public class AttendanceItem : MonoBehaviour
                 new Vector2(0.5f, 0.5f), 100f
             );
         }
+    }
+
+    public void UpdateRewardedIconWithAcquiredItems(AcquiredItemDto acquiredItemDto)
+    {
+        //Note. 여러개인 가능성은 없다고 가정..
+        var acquiredItem = acquiredItemDto.acquiredItems[0];
+        
+        int itemCode = acquiredItem.code;
+        int amount = (int)acquiredItem.count;
+        
+        this.rewardIcon.gameObject.SetActive(true);
+        this.numberText.text = "+" + amount;
+        
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        string iconAddress = String.Empty;
+        if (playerStorage.Locale == "ko")
+        {
+            iconAddress = SBDataSheet.Instance.ItemResource[acquiredItem.code].KoKRAddress;
+        }
+        else
+        {
+            iconAddress = SBDataSheet.Instance.ItemResource[acquiredItem.code].EnUSAddress;
+        }
+        
+        string iconPath = AssetPathController.PATH_FOLDER_ASSETS + iconAddress;
+
+        WWWFile.DownloadPath downloadPath =
+            new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, iconPath);
+
+        TextureController.GetTexture(downloadPath, false, (isSuccess, rewardIconTexture) =>
+        {
+            this.rewardIcon.sprite = Sprite.Create(
+                rewardIconTexture, 
+                new Rect(0.0f, 0.0f, rewardIconTexture.width, rewardIconTexture.height), 
+                new Vector2(0.5f, 0.5f), 
+                100f
+            );
+        });
     }
 
     public void UpdateRewardedIcon(int dailyRewardCode)

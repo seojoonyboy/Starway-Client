@@ -1179,13 +1179,17 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     //1. playerDto에 존재하지 않는 DailyEvents는 제외한다.
                     int dailyEventID = lobbyIcon.DaillyBonusID;
-                    if(!playerDailyDtoList.Exists(x => x.code == dailyEventID))
-                        continue;
+                    // if(!playerDailyDtoList.Exists(x => x.code == dailyEventID))
+                    //     continue;
                     
                     //2. eventStorage에 존재하지 않는 경우는 제외한다.
                     var targetEventData = eventStorage.GetDailyEventData(dailyEventID);
-                    if(targetEventData == null)
+                    if (targetEventData == null)
+                    {
+                        SBDebug.Log(string.Format("targetEventData를 찾을 수 없음!! : {0}", dailyEventID));
                         continue;
+                    }
+                        
                 }
                 
                 //left side

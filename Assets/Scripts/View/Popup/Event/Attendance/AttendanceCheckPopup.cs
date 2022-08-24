@@ -126,7 +126,7 @@ public class AttendanceCheckPopup : Popup
         for (int i = 0; i < this.gridItems.Length; i++)
         {
             AttendanceItem attendanceItem = this.gridItems[i];
-            var copiedIndex = i;
+            var copiedIndex = i + 1;
             CoroutineTaskManager.AddTask(
                 DownloadCardImages(
                     (cardFrontTexture, cardBackTexture) =>
@@ -526,14 +526,26 @@ public class AttendanceCheckPopup : Popup
         if(!attendanceItem.CanClick()) return;
         
         this.isRewardTask = true;
-
-        int targetCode = this._weightDict[PeekRandomOne()];
-        int targetItemCode = this.dailyRewards[targetCode].Item;
+        
         attendanceItem.OnClick((slotIndex) =>
         {
-            this.RequestReward(targetItemCode, slotIndex, responseDto =>
+            this.RequestReward(slotIndex, responseDto =>
             {
-                attendanceItem.UpdateRewardedIcon(targetItemCode);
+                var acquiredItemDto = responseDto.data;
+                attendanceItem.UpdateRewardedIconWithAcquiredItems(acquiredItemDto);
+
+                //Player 재화 Storage 클라단 refresh
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
+
+                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                var eventData = eventStorage.GetDailyEventData(this.eventCode);
+                eventData.dailyDto.todayReceivedPos = slotIndex;
+
+                var targetReward = this.dailyRewards.Find(x => x.Item == acquiredItemDto.acquiredItems[0].code);
+                if(targetReward != null)
+                    eventData.dailyDto.todayReceivedReward = targetReward.Code;
+                
                 this.isRewardTask = false;
             });
         });
@@ -564,10 +576,14 @@ public class AttendanceCheckPopup : Popup
     }
 
     //보상 수령 요청 (보상 코드, 선택 포지션)
-    private void RequestReward(int targetItemCode, int slotIndex, Action<ResponseDto<AcquiredItemDto>> cb)
+    private void RequestReward(int slotIndex, Action<ResponseDto<AcquiredItemDto>> cb)
     {
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var eventData = eventStorage.GetDailyEventData(this.eventCode);
+        
         UInt16 requestCount = 0;
-        DailyReceiveDto receiveDto = new DailyReceiveDto(targetItemCode, slotIndex);
+        //code값은 DailyInfo의 Code값을 전달한다!
+        DailyReceiveDto receiveDto = new DailyReceiveDto(this.eventCode, slotIndex);
 
         RequestDto<DailyReceiveDto> requestDto = new RequestDto<DailyReceiveDto>(
             requestCount,
@@ -578,7 +594,7 @@ public class AttendanceCheckPopup : Popup
         
         GameDaily.Receive(requestDto, (responseDto) =>
         {
-            HistoryDto dto = new HistoryDto("DailyBonusInfo", targetItemCode);
+            HistoryDto dto = new HistoryDto("DailyBonusInfo", this.eventCode);
             RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
                 Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
             

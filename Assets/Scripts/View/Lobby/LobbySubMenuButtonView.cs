@@ -174,6 +174,7 @@ namespace com.snowballs.SWHJ.client.view
             //출석인 경우
             else if (this.lobbyIconData.LobbyIconType == 3)
             {
+                SBDebug.Log(string.Format("출석 활성화 DaillyBonusID : {0}", this.lobbyIconData.DaillyBonusID));
                 int dailyBonusID = this.lobbyIconData.DaillyBonusID;
                 
                 if(SBDataSheet.Instance.DailyBonusInfo[dailyBonusID] == null) return;
