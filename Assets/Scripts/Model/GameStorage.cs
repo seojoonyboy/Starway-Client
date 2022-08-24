@@ -4652,6 +4652,7 @@ namespace com.snowballs.SWHJ.client.model
             DailyDto[] playerDailyEvents = playerStorage.PlayerDto.dailyEvents;
 
             //test code
+            playerDailyEvents = new DailyDto[0];
             if (playerDailyEvents.Length == 0)
             {
                 this.AddDummyDailyDto(ref playerDailyEvents);
@@ -4678,13 +4679,14 @@ namespace com.snowballs.SWHJ.client.model
 
         private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
         {
+            SBDebug.Log("<color=yellow>Dummy 출석 Data로 대체합니다..</color>");
             dailyDtos = new DailyDto[]{
                 new DailyDto(
                     1, 
-                    1, 
-                    1, 
-                    4, 
-                    new Int32[]{ (Int32)PaymentItem.Heart }
+                    0, 
+                    0, 
+                    0, 
+                    new Int32[]{}
                 )
             };
         }
@@ -4699,6 +4701,19 @@ namespace com.snowballs.SWHJ.client.model
                 try
                 {
                     var data = enumerator.Current.Value;
+
+                    CodeDto codeDto = new CodeDto(data.dailyDto.code);
+                    RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
+                        0, 
+                        codeDto, 
+                        Guid.NewGuid().ToString(),
+                        SBTime.Instance.ISOServerTime
+                    );
+                    GameDaily.GetDaily(requestDto, responseDto =>
+                    {
+                        data.dailyDto = responseDto.data;
+                    });
+                    
                     datas.Add(data);
                 }
                 catch (Exception e)
