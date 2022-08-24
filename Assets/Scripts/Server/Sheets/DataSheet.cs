@@ -518,6 +518,25 @@ namespace Snowballs.Sheets
 		private SheetData<SlotItem> _SlotItem;
 		public SheetData<SlotItem> SlotItem { get { return _SlotItem; } }
 
+		private SheetData<SpecialMagazineInfo> _SpecialMagazineInfo;
+		public SheetData<SpecialMagazineInfo> SpecialMagazineInfo { get { return _SpecialMagazineInfo; } }
+
+		private SheetData<SpecialMagazinePicture> _SpecialMagazinePicture;
+		public SheetData<SpecialMagazinePicture> SpecialMagazinePicture { get { return _SpecialMagazinePicture; } }
+		public List<SpecialMagazinePicture> GetSpecialMagazinePictureListByGroup(Int32 key)
+		{
+			var list = new Dictionary<Int32, SpecialMagazinePicture>();
+			foreach (SpecialMagazinePicture data in SpecialMagazinePicture.Values)
+			{
+				if (data.Group == key)
+				{
+					if (SpecialMagazinePicture.ContainsCode(data.Code))
+						list.Add(data.Code, SpecialMagazinePicture[data.Code]);
+				}
+			}
+			return new List<SpecialMagazinePicture>(list.Values);
+		}
+
 		private SheetData<StageInfo> _StageInfo;
 		public SheetData<StageInfo> StageInfo { get { return _StageInfo; } }
 
@@ -928,6 +947,16 @@ namespace Snowballs.Sheets
 				case "SlotItem": {
 					var sheet = JsonUtility.FromJson<SheetInfo<SlotItem>>(json);
 					_SlotItem = new SheetData<SlotItem>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "SpecialMagazineInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<SpecialMagazineInfo>>(json);
+					_SpecialMagazineInfo = new SheetData<SpecialMagazineInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "SpecialMagazinePicture": {
+					var sheet = JsonUtility.FromJson<SheetInfo<SpecialMagazinePicture>>(json);
+					_SpecialMagazinePicture = new SheetData<SpecialMagazinePicture>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "StageInfo": {
