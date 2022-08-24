@@ -1,3 +1,5 @@
+using com.snowballs.SWHJ.type;
+using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,6 +24,11 @@ namespace com.snowballs.SWHJ.client.view
                 return this.scroller;
             }
         }
+
+        [SerializeField] private GameObject specialButton;
+        [SerializeField] private GameObject levelButton;
+
+        [SerializeField] private DOTweenAnimation tween;
 
         // 스크롤에서 생성되어지는 프리팹
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
@@ -61,6 +68,11 @@ namespace com.snowballs.SWHJ.client.view
             this.scroller.ReloadData();
         }
 
+        public void ClearData()
+        {
+            this.scroller.ClearAll();
+        }
+
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
             return this.maxCount;
@@ -87,6 +99,28 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Help, go);
+        }
+
+
+        public void ChangeState(MagazineType type)
+        {
+            if(type == MagazineType.Level)
+            {
+                this.levelButton.gameObject.SetActive(false);
+                this.specialButton.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.levelButton.gameObject.SetActive(true);
+                this.specialButton.gameObject.SetActive(false);
+
+            }
+        }
+
+        public void OnHide()
+        {
+            this.tween.endValueV3 = new Vector3(-3000f, 0f, 0f);
+            this.tween.RewindThenRecreateTweenAndPlay();
         }
 
     }

@@ -300,7 +300,7 @@ namespace Snowballs.Network
 		{
 			bool isFinished = false;
 
-			if (version.popupMessage != null)
+			if (version.popupMessage != null && version.popupMessage.Length > 0)
 			{
 				// 팝업 메시지 로케일 구분 했습니다.
 				string lang = ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");

@@ -4236,6 +4236,13 @@ namespace com.snowballs.SWHJ.client.model
         public List<int> MagazineRewards = new List<int>();
         public List<int> PictureRewards = new List<int>();
 
+        // 임시용
+        public List<int> SpecialPicture = new List<int>()
+        {
+            100 ,101, 102, 103, 104
+        };
+         
+
         public MagazineStorage(MagazineMessageListDto magazines)
         {
             MagazineMessageDictionary = new Dictionary<int, string>();
@@ -4337,6 +4344,19 @@ namespace com.snowballs.SWHJ.client.model
 
                 return (index == -1) ? 0 : index;
             }
+        }
+
+
+        public List<SpecialMagazinePicture> SpecialPictureListByOrderIndex(int specialMagazineCode)
+        {
+            var pictures = SBDataSheet.Instance.GetSpecialMagazinePictureListByGroup(specialMagazineCode);
+
+            pictures.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            return pictures;
         }
     }
 

@@ -112,4 +112,9 @@ namespace com.snowballs.SWHJ.type
 		BuySlotItem3 = 10,              // 완료.
 	}
 
+	public enum MagazineType
+    {
+		Level = 1,
+		Special = 2,
+    }
 }
