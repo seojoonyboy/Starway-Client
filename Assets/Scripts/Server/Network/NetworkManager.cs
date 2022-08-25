@@ -300,7 +300,7 @@ namespace Snowballs.Network
 		{
 			bool isFinished = false;
 
-			if (version.popupMessage != null)
+			if (version.popupMessage != null && version.popupMessage.Length > 0)
 			{
 				// 팝업 메시지 로케일 구분 했습니다.
 				string lang = ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
@@ -1138,7 +1138,7 @@ namespace Snowballs.Network
 			webView.SetHeaderField("x-sb-device", "UNKNOWN");
 #endif
 
-			url = url + "?lang=" + GameStorage.PlayerStorage.Locale;
+			url = url + "&lang=" + GameStorage.PlayerStorage.Locale;
 
 			webView.Load(url);
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
@@ -1160,7 +1160,7 @@ namespace Snowballs.Network
 						cb(false);
 						// 탈퇴 취소
 					}
-					else if (message.Path == "cancel")
+					else if (message.Path == "fail")
                     {
 						string code = message.Args["code"];
 

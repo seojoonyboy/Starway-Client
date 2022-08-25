@@ -487,7 +487,11 @@ public static class ViewController
                 {
                     ViewController.OpenRewardPopup(showItems, () =>
                     {
-                        if (callback != null) callback();
+                        ViewController.CheckSpecialMagazinePicture(showItems);
+                        ViewController.OpenPicturePopup(rewards, () =>
+                        {
+                            if (callback != null) callback();
+                        });
                     });
                 }
             });
@@ -501,47 +505,71 @@ public static class ViewController
 
             ViewController.OpenRewardPopup(showItems, () =>
             {
-                if (callback != null) callback();
+                ViewController.CheckSpecialMagazinePicture(showItems);
+                ViewController.OpenPicturePopup(rewards, () =>
+                {
+                    if (callback != null) callback();
+                });
             }, headerText);
+        }
+    }
+
+    public static void CheckSpecialMagazinePicture(List<VariationItemDto> items)
+    {
+        var pictures = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType == ItemDataItemType.SpecialMagazinePicture);
+        GameStorage.MagazineStorage.SpecialMagazineRewards.Clear();
+        for (int i = 0; i < pictures.Count; i++)
+        {
+            var pictureCode = SBDataSheet.Instance.ItemProduction[pictures[i].code].ConnectCode;
+            GameStorage.MagazineStorage.SpecialMagazineRewards.Add(pictureCode);
         }
     }
 
     private static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null, string headerText = null)
     {
-        RewardReceivePopup.Params param = new RewardReceivePopup.Params();
-        param.Code = 38;
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.SpecialMagazinePicture);
 
-        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
-        param.contextLocaleCode = data[0].DesLocale;
-        param.sideContextLocaleCode = data[1].DesLocale;
-
-        param.rewardParams = new List<RewardItemView.Param>();
-
-        for (int i = 0; i < items.Count; i++)
+        if (items != null && items.Count > 0)
         {
-            if((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemBox 
-                || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemRandomBox)
+            RewardReceivePopup.Params param = new RewardReceivePopup.Params();
+            param.Code = 38;
+
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.contextLocaleCode = data[0].DesLocale;
+            param.sideContextLocaleCode = data[1].DesLocale;
+
+            param.rewardParams = new List<RewardItemView.Param>();
+
+            for (int i = 0; i < items.Count; i++)
             {
-                continue;
+                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemBox
+                    || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemRandomBox)
+                {
+                    continue;
+                }
+
+                RewardItemView.Param item = new RewardItemView.Param();
+
+                item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage());
+                item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemLocaleByNameLocale());
+                item.count = items[i].count.ConvertCommaString();
+
+                param.rewardParams.Add(item);
             }
 
-            RewardItemView.Param item = new RewardItemView.Param();
+            RewardReceivePopup rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
+            {
+                if (callback != null) callback();
+            }) as RewardReceivePopup;
 
-            item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage()); 
-            item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemLocaleByNameLocale());
-            item.count = items[i].count.ConvertCommaString();
-
-            param.rewardParams.Add(item);
+            if (!string.IsNullOrEmpty(headerText))
+            {
+                rewardPopup.UpdateContext(headerText);
+            }
         }
-
-        RewardReceivePopup rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
+        else
         {
             if (callback != null) callback();
-        }) as RewardReceivePopup;
-
-        if (!string.IsNullOrEmpty(headerText))
-        {
-            rewardPopup.UpdateContext(headerText);
         }
     }
 
@@ -643,9 +671,69 @@ public static class ViewController
         });
     }
 
+    private static void OpenPicturePopup(AcquiredItemDto rewards, Action callback = null)
+    {
+        if (GameStorage.MagazineStorage.SpecialMagazineRewards.Count == 0)
+        {
+            if(callback != null)
+                callback();
 
+            return;
+        }
 
-    public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
+        // 로비 처음 들어올때 체크해서 있으면 띄우는 형식으로 구현하면 됨.
+        PictureReceivePopup.Params param = new PictureReceivePopup.Params();
+        param.Code = 52;
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        var pictureData = SBDataSheet.Instance.SpecialMagazinePicture[GameStorage.MagazineStorage.SpecialMagazineRewards[0]];
+
+        param.dummyContext = string.Format("[{0}] 획득", LocaleController.GetLocale(pictureData.GetItemProductionByOpenMagazineItem().GetItemLocaleByNameLocale()));
+        param.yesBtnLocaleCode = data[1].DesLocale;
+        param.noBtnLocaleCode = data[2].DesLocale;
+
+        param.imagePath = TextureController.GetTexturePath(pictureData.GetMagazineResourceBySmallImage());
+
+        param.Enjoy = (pop) =>
+        {
+            // 일반과 이벤트 처리 필요.
+            GameStorage.MagazinePageType = MagazineType.Special;
+
+            GameStorage.SelectedMagazineCode = pictureData.Group;
+            GameStorage.SelectedPictureDataIndex = pictureData.OrderIndex - 1; // 수정해야할듯.
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+            var path = TextureController.GetTexturePath(pictureData.GetMagazineResourceByLargeImage());
+
+            pathList.Add(path);
+
+            LoadingIndicator.Show();
+            TextureController.PreloadTexture(pathList, (result) =>
+            {
+                GameStorage.MagazineStorage.SpecialMagazineRewards.RemoveAt(0);
+
+                GameStorage.ItemStorage.GetReward(rewards);
+
+                pop.Close();
+                SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
+            });
+        };
+
+        Popup.Load("Album/PictureReceivePopup", param, (pop, result) =>
+        {
+            if (result.isOnOk)
+            {
+                GameStorage.MagazineStorage.SpecialMagazineRewards.RemoveAt(0);
+                ViewController.OpenPicturePopup(rewards, callback);
+            }
+        });
+    }
+
+        public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
     {
         NotEnoughPopup.Params popup = new NotEnoughPopup.Params();
         popup.Code = popupCode;

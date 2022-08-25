@@ -1,4 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
@@ -15,7 +16,11 @@ public class ArtBookCellView : EnhancedScrollerCellView
     [SerializeField] private Image topBackground;
     [SerializeField] private SpriteMulti topBackgroundSprites;
 
+    [SerializeField] private Image topSpecialBackground;
+    [SerializeField] private SpriteMulti topSpecialBackgroundSprites;
+
     [SerializeField] private TMP_Text title;
+    [SerializeField] private TMP_Text specialTitle;
 
     [SerializeField] private TMP_Text level;
 
@@ -34,7 +39,6 @@ public class ArtBookCellView : EnhancedScrollerCellView
     public delegate void OnClickDelegate(ArtBookCellView view, int dataIndex);
     OnClickDelegate onClickDelegate;
 
-
     public enum EVENT
     {
         Item,
@@ -42,6 +46,8 @@ public class ArtBookCellView : EnhancedScrollerCellView
 
     public class Param
     {
+        public MagazineType type;
+
         public bool isAvailable;
         public bool isSetLobby;
         public bool isClear;
@@ -66,19 +72,49 @@ public class ArtBookCellView : EnhancedScrollerCellView
 
             if (p.isAvailable)
             {
-                this.topBackground.sprite = this.topBackgroundSprites.GetSprite(0);
-
-                this.redDot.gameObject.SetActive(p.isRedDot);
+                if (p.type == MagazineType.Level)
+                {
+                    this.topBackground.sprite = this.topBackgroundSprites.GetSprite(0);
+                }
+                else
+                {
+                    this.topSpecialBackground.sprite = this.topSpecialBackgroundSprites.GetSprite(0);
+                }
+                    this.redDot.gameObject.SetActive(p.isRedDot);
+                
             }
             else
             {
-                this.topBackground.sprite = this.topBackgroundSprites.GetSprite(1);
+                if (p.type == MagazineType.Level)
+                {
+                    this.topBackground.sprite = this.topBackgroundSprites.GetSprite(1);
+                }
+                else
+                {
+                    this.topSpecialBackground.sprite = this.topSpecialBackgroundSprites.GetSprite(1);            
+                }
 
                 this.redDot.gameObject.SetActive(false);
             }
 
+            if (p.type == MagazineType.Level)
+            {
+                this.topBackground.gameObject.SetActive(true);
+                this.topSpecialBackground.gameObject.SetActive(false);
+
+                this.title.text = p.title;
+
+            }
+            else
+            {
+                this.topBackground.gameObject.SetActive(false);
+                this.topSpecialBackground.gameObject.SetActive(true);
+
+                this.specialTitle.text = p.title;
+            }
+
             this.background.SetTexture(p.background, true);
-            this.title.text = p.title;
+ 
             this.level.text = p.level;
 
             if(p.isClear)

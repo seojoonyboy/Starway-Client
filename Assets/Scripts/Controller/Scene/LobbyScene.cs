@@ -157,6 +157,9 @@ namespace com.snowballs.SWHJ.presenter
                     GameStorage.MagazineStorage.PictureRewards.RemoveAt(0);
 
                     pop.Close();
+
+                    GameStorage.MagazinePageType = MagazineType.Level;
+
                     SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                     {
                         LoadingIndicator.Hide();
@@ -665,10 +668,7 @@ namespace com.snowballs.SWHJ.presenter
                 p.magazinePath = null;
             }
             
-            Popup.Load("Profile/MyInfoPopup", p, (popup, result) =>
-            {
-                
-            });
+            Popup.Load("Profile/MyInfoPopup", p, (popup, result) => { });
         }
 
         List<MyCardMainLeaderView.Param> GetLeaderCardParam()
@@ -712,9 +712,11 @@ namespace com.snowballs.SWHJ.presenter
             int eventCode = lobbyIcon.DaillyBonusID;
             
             AttendanceCheckPopup.Params p = new AttendanceCheckPopup.Params();
-            p.eventHeaderTextLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].DesLocale;
+            p.notReceiveRewardCommentLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].DesLocale;
+            p.alreadyReceiveRewardCommentLocale = 9997;
             p.bottomHeaderLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].CumRewardDesLocale;
             p.isCloseBtnNeed = true;
+            p.isTimerExist = lobbyIcon.TimerUseBool;
             p.eventCode = eventCode;
 
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
@@ -801,7 +803,6 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
                     }
-                    this.UpdateLobbySubIconGauge();
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
@@ -1055,14 +1056,6 @@ namespace com.snowballs.SWHJ.presenter
             this.coinEffect.AddCoins(count);
         }
 
-        private void UpdateLobbySubIconGauge()
-        {
-            
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            int currentExp = playerStorage.PlayerDto.pass.exp;
-            int maxExp = playerStorage.PlayerDto.pass.totalExp;
-        }
-
         private void CheckTutorialVideo()
         {
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -1184,8 +1177,11 @@ namespace com.snowballs.SWHJ.presenter
                     
                     //2. eventStorage에 존재하지 않는 경우는 제외한다.
                     var targetEventData = eventStorage.GetDailyEventData(dailyEventID);
-                    if(targetEventData == null)
+                    if (targetEventData == null)
+                    {
+                        SBDebug.Log(string.Format("targetEventData를 찾을 수 없음!! : {0}", dailyEventID));
                         continue;
+                    }
                 }
                 
                 //left side

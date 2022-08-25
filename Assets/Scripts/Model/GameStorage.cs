@@ -156,7 +156,8 @@ namespace com.snowballs.SWHJ.client.model
 
         public static ShopPageType ShopPageType = ShopPageType.Recommend;
 
-        
+        public static MagazineType MagazinePageType = MagazineType.Level;
+
 
         private void Start()
         {
@@ -4236,6 +4237,14 @@ namespace com.snowballs.SWHJ.client.model
         public List<int> MagazineRewards = new List<int>();
         public List<int> PictureRewards = new List<int>();
 
+        // 임시용
+        public List<int> SpecialMagazineRewards = new List<int>();
+        public List<int> SpecialPicture = new List<int>()
+        {
+            100 ,101, 102, 103, 104
+        };
+         
+
         public MagazineStorage(MagazineMessageListDto magazines)
         {
             MagazineMessageDictionary = new Dictionary<int, string>();
@@ -4337,6 +4346,19 @@ namespace com.snowballs.SWHJ.client.model
 
                 return (index == -1) ? 0 : index;
             }
+        }
+
+
+        public List<SpecialMagazinePicture> SpecialPictureListByOrderIndex(int specialMagazineCode)
+        {
+            var pictures = SBDataSheet.Instance.GetSpecialMagazinePictureListByGroup(specialMagazineCode);
+
+            pictures.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
+
+            return pictures;
         }
     }
 
@@ -4653,11 +4675,11 @@ namespace com.snowballs.SWHJ.client.model
             DailyDto[] playerDailyEvents = playerStorage.PlayerDto.dailyEvents;
 
             //test code
-            playerDailyEvents = new DailyDto[0];
-            if (playerDailyEvents.Length == 0)
-            {
-                this.AddDummyDailyDto(ref playerDailyEvents);
-            }
+            // playerDailyEvents = new DailyDto[0];
+            // if (playerDailyEvents.Length == 0)
+            // {
+            //     this.AddDummyDailyDto(ref playerDailyEvents);
+            // }
             //end test code
             
             foreach (DailyDto playerDailyDto in playerDailyEvents)
@@ -4676,6 +4698,8 @@ namespace com.snowballs.SWHJ.client.model
             }
             
             this.UpdateDailyEventDisplayList();
+            
+            cb?.Invoke();
         }
 
         private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
@@ -4694,9 +4718,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void UpdateDailyEventDisplayList()
         {
-            List<DailyEventData> datas = new List<DailyEventData>();
-
-            CoroutineTaskManager.AddTask(RequestDailyEventInfo(() =>
+            CoroutineTaskManager.AddTask(RequestDailyEventInfo((datas) =>
             {
                 DateTime now = SBTime.Instance.ServerTime;
                 this.DailyEventDisplayList = new List<DailyEventData>();
@@ -4707,18 +4729,26 @@ namespace com.snowballs.SWHJ.client.model
                         var data = datas[i];
                         if (data.IsDisplayed(data, now))
                         {
+                            SBDebug.Log("IsDisplayed true");
                             this.DailyEventDisplayList.Add(data);
+                        }
+                        else
+                        {
+                            SBDebug.Log("IsDisplayed false");
                         }
                     }
                     catch (Exception e)
                     {
+                        SBDebug.Log("UpdateDailyEventDisplayList error");
                         Debug.LogWarning(e);
                     }
                 }
             }));
 
-            System.Collections.IEnumerator RequestDailyEventInfo(Action cb)
+            System.Collections.IEnumerator RequestDailyEventInfo(Action<List<DailyEventData>> cb)
             {
+                List<DailyEventData> datas = new List<DailyEventData>();
+                
                 foreach (var keyValuePair in this.DailyEventDataMap)
                 {
                     bool isRequestFinished = false;       
@@ -4742,8 +4772,7 @@ namespace com.snowballs.SWHJ.client.model
                     
                     yield return new WaitUntil(() => isRequestFinished);
                 }
-                
-                cb?.Invoke();
+                cb?.Invoke(datas);
             }
         }
 
@@ -4805,6 +4834,10 @@ namespace com.snowballs.SWHJ.client.model
                     case ItemDataItemType.Profile:
                         AddProfileItem(acquiredDto.acquiredItems[i].code);
                         break;
+
+                    case ItemDataItemType.SpecialMagazinePicture:
+                        AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
+                        break;
                 }
             }
         }
@@ -4842,6 +4875,18 @@ namespace com.snowballs.SWHJ.client.model
             int profileCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
 
             GameStorage.PlayerStorage.AddProfile(profileCode);
+        }
+
+        private void AddSpecialMagazinePicture(int itemCode)
+        {
+            int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+
+
+            if (!GameStorage.MagazineStorage.SpecialPicture.Contains(specialPictureCode))
+            {
+                GameStorage.MagazineStorage.SpecialPicture.Add(specialPictureCode);
+            }
+            //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 아직 유저데이터에 없어서 추가 불가능. 추가 필요. !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         }
 
         public bool IsMaxCount(PaymentItem item, int count)

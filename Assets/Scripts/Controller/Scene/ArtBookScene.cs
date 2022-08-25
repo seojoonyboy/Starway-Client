@@ -6,6 +6,8 @@ using com.snowballs.SWHJ.client.model;
 using System.Collections.Generic;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
+using com.snowballs.SWHJ.type;
+using Snowballs.Sheets.Data;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -17,6 +19,10 @@ namespace com.snowballs.SWHJ.presenter
 
         List<int> showMagazineCodeList = new List<int>();
 
+        MagazineType type = MagazineType.Level;
+
+        List<SpecialMagazinePicture> OpenSpecialPictureList = new List<SpecialMagazinePicture>();
+
         public enum STATE
         {
             None = 0,
@@ -24,9 +30,9 @@ namespace com.snowballs.SWHJ.presenter
             ResizingCanvasFinished = 2,
 
             TutorialCheck = 3,  //튜토리얼 재생여부 체크
-            
+
             // 처음 기본 화면.
-            Main = 4, 
+            Main = 4,
 
             // 감상 모드 화면.
             Enjoy = 5,
@@ -38,6 +44,11 @@ namespace com.snowballs.SWHJ.presenter
         private void Awake()
         {
             this.artBookView = (ArtBookView)this.mainSceneView;
+            // 임시
+            
+            type = GameStorage.MagazinePageType;
+
+            GameStorage.MagazinePageType = MagazineType.Level;
 
             SceneController.SetSceneInstance(this);
 
@@ -47,11 +58,15 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Start()
         {
+
             this.BindMainViewEvents();
         }
 
         private void BindMainViewEvents()
         {
+            this.artBookView.BindEvent(ArtBookView.EVENT.Special, (evt, arg) => { this.OnSpecial((GameObject)arg); });
+            this.artBookView.BindEvent(ArtBookView.EVENT.Level, (evt, arg) => { this.OnLevel((GameObject)arg); });
+
             this.artBookView.ArtBookMainView.BindEvent(ArtBookMainView.EVENT.Help, (evt, arg) => { this.OnHelp((GameObject)arg); });
 
             this.artBookView.ArtBookEnjoyView.BindEvent(ArtBookEnjoyView.EVENT.Close, (evt, arg) => { this.OnEnjoyClose((GameObject)arg); });
@@ -68,6 +83,9 @@ namespace com.snowballs.SWHJ.presenter
 
         private void RemoveMainViewEvents()
         {
+            this.artBookView.RemoveEvent(ArtBookView.EVENT.Special);
+            this.artBookView.RemoveEvent(ArtBookView.EVENT.Level);
+
             this.artBookView.ArtBookMainView.RemoveEvent(ArtBookMainView.EVENT.Help);
 
             this.artBookView.ArtBookEnjoyView.RemoveEvent(ArtBookEnjoyView.EVENT.Close);
@@ -106,7 +124,7 @@ namespace com.snowballs.SWHJ.presenter
         int selectedMagazineCode = 0;
 
         bool isInit;
-
+        bool isInitEnjoy;
         private void StateChange(STATE to)
         {
             this.SetState(to);
@@ -123,18 +141,20 @@ namespace com.snowballs.SWHJ.presenter
                 case STATE.ResizingCanvasFinished:
                     ((ArtBookView)this.mainSceneView).Refresh();
 
-                    if (GameStorage.SelectedPictureDataIndex == 0)
+                    if (GameStorage.SelectedMagazineCode == 0)
                     {
                         if (GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(52))
                             CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMagazine);
                     }
 
-                    if (GameStorage.SelectedPictureDataIndex == 0)
+                    if (GameStorage.SelectedMagazineCode == 0)
                     {
                         this.StateChange(STATE.TutorialCheck);
                     }
                     else
                     {
+                        // 일반과 이벤트 처리 필요.
+
                         this.selectedMagazineCode = GameStorage.SelectedMagazineCode;
                         this.selectedPictureDataIndex = GameStorage.SelectedPictureDataIndex;
                         this.StateChange(STATE.Enjoy);
@@ -154,71 +174,25 @@ namespace com.snowballs.SWHJ.presenter
                     else this.StateChange(STATE.Main);
                     break;
                 case STATE.Main:
-             
 
                     this.artBookView.ArtBookMainView.gameObject.SetActive(true);
                     this.artBookView.Top.gameObject.SetActive(true);
+                    this.artBookView.Bottom.gameObject.SetActive(true);
                     this.artBookView.ArtBookEnjoyView.gameObject.SetActive(false);
                     this.artBookView.ArtBookAllView.gameObject.SetActive(false);
 
                     this.selectedPictureDataIndex = 0;
 
-                    if (!isInit)
+                   switch(type)
                     {
-                        this.artBookView.ArtBookMainView.Refresh();
+                        case MagazineType.Level:
+                            this.SetMainLevelMagazine();
+                            break;
 
-                        int allCount = SBDataSheet.Instance.StageMagazineInfo.Values.Count;
-                        this.artBookView.ArtBookMainView.SetData(allCount, 1460, (cell, dataIndex) =>
-                        {
-                            return this.GetArtBookItemParam((allCount - 1) - dataIndex);
-                        }, (cell, dataIndex) =>
-                        {
-                            //SB_TUTORIAL 튜토리얼 재생 여부 확인
-                            if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(53))
-                            {
-                                GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(53, () =>
-                                {
-                                    Debug.Log("53 Video Finished");
-                                });
-                            }
-                            
-                            selectedMagazineCode = (allCount - dataIndex);
-
-                            if (!showMagazineCodeList.Contains(selectedMagazineCode))
-                            {
-                                showMagazineCodeList.Add(selectedMagazineCode);
-                            }
-
-                            bool isOpen = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode].OpenLevel <= GameStorage.PlayerStorage.GetCurrentNormalStageLevel;
-
-                            if (isOpen)
-                            {
-                                this.StateChange(STATE.Enjoy);
-                            }
-                        });
-
-
-                        int dataIndex = GameStorage.MagazineStorage.CurrentMagazineIndex;
-                        float offset = 0;
-
-                        int realIndex = 0;
-
-                        if (dataIndex != 0 && (dataIndex - 1) != allCount)
-                        {
-                            offset = 1.0f;
-                            realIndex = allCount - dataIndex;
-                        }
-                        else
-                        {
-                            realIndex = allCount - dataIndex - 1;
-                        }
-
-                        this.artBookView.ArtBookMainView.Scroller.JumpToDataIndex(realIndex, offset);
-
-                        isInit = true;
-                    }             
-
-                    GameScene.Instance.RefreshMenuUI(true);
+                        case MagazineType.Special:
+                            this.SetMainSpecialMagazine();
+                            break;
+                    }
 
                     break;
 
@@ -226,138 +200,421 @@ namespace com.snowballs.SWHJ.presenter
 
                     LoadingIndicator.Show();
 
-                    var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
-                    var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
-
-                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-
-                    var path = TextureController.GetTexturePath(pictures[this.selectedPictureDataIndex].GetMagazineResourceByLargeImage());
-                    var path2 = TextureController.GetTexturePath(pictures[0].GetMagazineResourceByLargeImage());
-                    pathList.Add(path);
-                    pathList.Add(path2);
-
-                    TextureController.PreloadTexture(pathList, (result) =>
+                    if (type == MagazineType.Level)
                     {
-                        LoadingIndicator.Hide();
-
-                        this.artBookView.ArtBookMainView.gameObject.SetActive(false);
-                        this.artBookView.Top.gameObject.SetActive(false);
-                        this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
-                        this.artBookView.ArtBookAllView.gameObject.SetActive(false);
-
-                        this.artBookView.ArtBookEnjoyView.Refresh();
-
                         var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
                         var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
 
-                        int openCount = 0;
-                        for (int i = 0; i < pictures.Count; i++)
+                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+                        var path = TextureController.GetTexturePath(pictures[this.selectedPictureDataIndex].GetMagazineResourceByLargeImage());
+                        var path2 = TextureController.GetTexturePath(pictures[0].GetMagazineResourceByLargeImage());
+                        pathList.Add(path);
+                        pathList.Add(path2);
+
+                        TextureController.PreloadTexture(pathList, (result) =>
                         {
-                            if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                            LoadingIndicator.Hide();
+
+                            this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                            this.artBookView.Top.gameObject.SetActive(false);
+                            this.artBookView.Bottom.gameObject.SetActive(false);
+                            this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
+                            this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+
+                            this.artBookView.ArtBookEnjoyView.Refresh();
+
+                            var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
+                            var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
+
+                            int openCount = 0;
+                            for (int i = 0; i < pictures.Count; i++)
                             {
-                                openCount += 1;
+                                if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                                {
+                                    openCount += 1;
+                                }
                             }
-                        }
 
-                        float width = this.artBookView.ArtBookEnjoyView.Scroller.transform.parent.GetComponent<RectTransform>().rect.width;
-                        this.artBookView.ArtBookEnjoyView.SetData(openCount, width, (cell, dataIndex) =>
-                        {
-                            return this.GetArtBookEnjoyItemParam(dataIndex);
-                        }, (dataIndex) =>
-                        {
-                            this.selectedPictureDataIndex = dataIndex;
+                            float width = this.artBookView.ArtBookEnjoyView.Scroller.transform.parent.GetComponent<RectTransform>().rect.width;
+                            this.artBookView.ArtBookEnjoyView.SetData(openCount, width, (cell, dataIndex) =>
+                            {
+                                return this.GetArtBookEnjoyItemParam(dataIndex, MagazineType.Level);
+                            }, (dataIndex) =>
+                            {
+                                this.selectedPictureDataIndex = dataIndex;
+                                this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+                            });
+
+                            this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(this.selectedPictureDataIndex);
+
                             this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+
+                            GameScene.Instance.RefreshMenuUI(false);
                         });
+                    }
+                    else
+                    {
+                        var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
 
-                        this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(this.selectedPictureDataIndex);
+                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
-                        this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+                        var path = TextureController.GetTexturePath(pictures[this.selectedPictureDataIndex].GetMagazineResourceByLargeImage());
+                        var path2 = TextureController.GetTexturePath(pictures[0].GetMagazineResourceByLargeImage());
+                        pathList.Add(path);
+                        pathList.Add(path2);
 
-                        GameScene.Instance.RefreshMenuUI(false);
-                    });
-            
+                        TextureController.PreloadTexture(pathList, (result) =>
+                        {
+                            LoadingIndicator.Hide();
+
+                            this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                            this.artBookView.Top.gameObject.SetActive(false);
+                            this.artBookView.Bottom.gameObject.SetActive(false);
+                            this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
+                            this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+
+                            this.artBookView.ArtBookEnjoyView.Refresh();
+
+                            var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
+
+                            this.OpenSpecialPictureList.Clear();
+
+                            for (int i = 0; i < pictures.Count; i++)
+                            {
+                                if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                                {
+                                    this.OpenSpecialPictureList.Add(pictures[i]);
+                                }
+                            }
+
+                            float width = this.artBookView.ArtBookEnjoyView.Scroller.transform.parent.GetComponent<RectTransform>().rect.width;
+                            this.artBookView.ArtBookEnjoyView.SetData(this.OpenSpecialPictureList.Count, width, (cell, dataIndex) =>
+                            {
+                                return this.GetArtBookEnjoyItemParam(dataIndex, MagazineType.Special);
+                            }, (dataIndex) =>
+                            {
+                                this.selectedPictureDataIndex = dataIndex;
+                                this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+                            });
+
+                            int jumpIndex = 0;
+
+                            for (int i = 0; i < this.OpenSpecialPictureList.Count; i++)
+                            {
+                                if (this.OpenSpecialPictureList[i].Code == pictures[selectedPictureDataIndex].Code)
+                                {
+                                    jumpIndex = i;
+                                }
+                            }
+
+                            this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(jumpIndex);
+
+                            this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+
+                            GameScene.Instance.RefreshMenuUI(false);
+                        });
+                    }
+
+                    isInitEnjoy = true;
+
                     break;
                 case STATE.All:
 
                     LoadingIndicator.Show();
 
-                    var magazineData = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
-                    var pictureData = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(magazineData.Code);
-
-                    List<WWWFile.DownloadPath> imagePathList = new List<WWWFile.DownloadPath>();
-
-                    for (int i = 0; i < pictureData.Count; i++)
+                    if (type == MagazineType.Level)
                     {
-                        var imagePath = TextureController.GetTexturePath(pictureData[i].GetMagazineResourceBySmallImage());
-                        imagePathList.Add(imagePath);
-                    }
-
-                    TextureController.PreloadTexture(imagePathList, (result) =>
-                    {
-                        LoadingIndicator.Hide();
-                        this.artBookView.ArtBookMainView.gameObject.SetActive(false);
-                        this.artBookView.Top.gameObject.SetActive(false);
-                        this.artBookView.ArtBookEnjoyView.gameObject.SetActive(false);
-                        this.artBookView.ArtBookAllView.gameObject.SetActive(true);
-
-                        this.artBookView.ArtBookAllView.Refresh();
-
-                        this.artBookView.ArtBookAllView.RefreshAllPictureView(this.GetArtBookAllParam());
-
                         var magazineData = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
                         var pictureData = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(magazineData.Code);
 
-                        this.artBookView.ArtBookAllView.SetData(pictureData.Count, 401, (cell, view, cellIndex, dataIndex) =>
+                        List<WWWFile.DownloadPath> imagePathList = new List<WWWFile.DownloadPath>();
+
+                        for (int i = 0; i < pictureData.Count; i++)
                         {
+                            var imagePath = TextureController.GetTexturePath(pictureData[i].GetMagazineResourceBySmallImage());
+                            imagePathList.Add(imagePath);
+                        }
+
+                        TextureController.PreloadTexture(imagePathList, (result) =>
+                        {
+                            LoadingIndicator.Hide();
+                            this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                            this.artBookView.Top.gameObject.SetActive(false);
+                            this.artBookView.Bottom.gameObject.SetActive(false);
+                            this.artBookView.ArtBookEnjoyView.gameObject.SetActive(false);
+                            this.artBookView.ArtBookAllView.gameObject.SetActive(true);
+
+                            this.artBookView.ArtBookAllView.Refresh();
+
+                            this.artBookView.ArtBookAllView.RefreshAllPictureView(this.GetArtBookAllParam(MagazineType.Level));
+
+                            var magazineData = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
+                            var pictureData = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(magazineData.Code);
+
+                            this.artBookView.ArtBookAllView.SetData(pictureData.Count, 401, (cell, view, cellIndex, dataIndex) =>
+                            {
                             // 해당 리스트, 배열의 아이템 인덱스 값.
                             int index = cell.Di + dataIndex;
 
-                            return this.GetArtBookPictureParam(index);
-                        });
+                                return this.GetArtBookPictureParam(index, MagazineType.Level);
+                            });
 
-                    });
+                            GameScene.Instance.RefreshMenuUI(false);
+                        });
+                    }
+                    else
+                    {
+                        var pictureData = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
+
+                        List<WWWFile.DownloadPath> imagePathList = new List<WWWFile.DownloadPath>();
+
+                        for (int i = 0; i < pictureData.Count; i++)
+                        {
+                            var imagePath = TextureController.GetTexturePath(pictureData[i].GetMagazineResourceBySmallImage());
+                            imagePathList.Add(imagePath);
+                        }
+
+                        TextureController.PreloadTexture(imagePathList, (result) =>
+                        {
+                            LoadingIndicator.Hide();
+                            this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                            this.artBookView.Top.gameObject.SetActive(false);
+                            this.artBookView.Bottom.gameObject.SetActive(false);
+                            this.artBookView.ArtBookEnjoyView.gameObject.SetActive(false);
+                            this.artBookView.ArtBookAllView.gameObject.SetActive(true);
+
+                            this.artBookView.ArtBookAllView.Refresh();
+
+                            this.artBookView.ArtBookAllView.RefreshAllPictureView(this.GetArtBookAllParam(MagazineType.Special));
+
+                            var pictureData = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
+
+                            this.artBookView.ArtBookAllView.SetData(pictureData.Count, 401, (cell, view, cellIndex, dataIndex) =>
+                            {
+                                // 해당 리스트, 배열의 아이템 인덱스 값.
+                                int index = cell.Di + dataIndex;
+
+                                return this.GetArtBookPictureParam(index, MagazineType.Special);
+                            });
+
+                            GameScene.Instance.RefreshMenuUI(false);
+
+                        });
+                    }
                     break;
             }
         }
 
-        ArtBookAllRowCellView.Params GetArtBookPictureParam(int dataIndex)
+        private void SetMainLevelMagazine(bool isForced = false)
         {
-            var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
-            var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
-
-            int openCount = 0;
-            for (int i = 0; i < pictures.Count; i++)
+            if (!isInit || isForced)
             {
-                if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                this.artBookView.ArtBookMainView.Refresh();
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level);
+
+                this.type = MagazineType.Level;
+                this.artBookView.SetBackgdround(type);
+                this.artBookView.ArtBookMainView.ClearData();
+
+                int allCount = SBDataSheet.Instance.StageMagazineInfo.Values.Count;
+                this.artBookView.ArtBookMainView.SetData(allCount, 1460, (cell, dataIndex) =>
                 {
-                    openCount += 1;
+                    return this.GetArtBookItemParam((allCount - 1) - dataIndex, MagazineType.Level);
+                }, (cell, dataIndex) =>
+                {
+                    //SB_TUTORIAL 튜토리얼 재생 여부 확인
+                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(53))
+                    {
+                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(53, () =>
+                        {
+                            Debug.Log("53 Video Finished");
+                        });
+                    }
+
+                    selectedMagazineCode = (allCount - dataIndex);
+
+                    if (!showMagazineCodeList.Contains(selectedMagazineCode))
+                    {
+                        showMagazineCodeList.Add(selectedMagazineCode);
+                    }
+
+                    bool isOpen = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode].OpenLevel <= GameStorage.PlayerStorage.GetCurrentNormalStageLevel;
+
+                    if (isOpen)
+                    {
+                        this.StateChange(STATE.Enjoy);
+                    }
+                });
+
+
+                int dataIndex = GameStorage.MagazineStorage.CurrentMagazineIndex;
+                float offset = 0;
+
+                int realIndex = 0;
+
+                if (dataIndex != 0 && (dataIndex - 1) != allCount)
+                {
+                    offset = 1.0f;
+                    realIndex = allCount - dataIndex;
                 }
+                else
+                {
+                    realIndex = allCount - dataIndex - 1;
+                }
+
+                this.artBookView.ArtBookMainView.Scroller.JumpToDataIndex(realIndex, offset);
+
+                isInit = true;
             }
 
-            ArtBookAllRowCellView.Params param = new ArtBookAllRowCellView.Params();
-            if (dataIndex >= pictures.Count)
+            GameScene.Instance.RefreshMenuUI(true);
+
+        }
+
+        private void SetMainSpecialMagazine(bool isForced = false)
+        {
+            if (!isInit || isForced)
             {
-                param = null;
+                this.artBookView.ArtBookMainView.Refresh();
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special);
+
+                this.type = MagazineType.Special;
+                this.artBookView.SetBackgdround(type);
+                this.artBookView.ArtBookMainView.ClearData();
+
+                int allCount = SBDataSheet.Instance.SpecialMagazineInfo.Values.Count;
+                this.artBookView.ArtBookMainView.SetData(allCount, 1460, (cell, dataIndex) =>
+                {
+                    return this.GetArtBookItemParam((allCount - 1) - dataIndex, MagazineType.Special);
+                }, (cell, dataIndex) =>
+                {
+                //SB_TUTORIAL 튜토리얼 재생 여부 확인
+                if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(53))
+                    {
+                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(53, () =>
+                        {
+                            Debug.Log("53 Video Finished");
+                        });
+                    }
+
+                    selectedMagazineCode = (allCount - dataIndex);
+
+                    var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
+
+                /*if (!showMagazineCodeList.Contains(selectedMagazineCode))
+                {
+                    showMagazineCodeList.Add(selectedMagazineCode);
+                }*/
+
+                    this.OpenSpecialPictureList.Clear();
+                    for (int i = 0; i < pictures.Count; i++)
+                    {
+                        if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                        {
+                            this.OpenSpecialPictureList.Add(pictures[i]);
+                        }
+                    }
+
+                    if (OpenSpecialPictureList.Count > 0)
+                    {
+                        this.StateChange(STATE.Enjoy);
+                    }
+                    else
+                    {
+                        this.StateChange(STATE.All);
+                    }
+                });
+
+                isInit = true;
+            }
+
+            GameScene.Instance.RefreshMenuUI(true);
+        }
+
+        ArtBookAllRowCellView.Params GetArtBookPictureParam(int dataIndex, MagazineType type)
+        {
+            if (type == MagazineType.Level)
+            {
+                var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
+                var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
+
+                int openCount = 0;
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                    {
+                        openCount += 1;
+                    }
+                }
+
+                ArtBookAllRowCellView.Params param = new ArtBookAllRowCellView.Params();
+                if (dataIndex >= pictures.Count)
+                {
+                    param = null;
+                }
+                else
+                {
+                    param.backgroundPath = TextureController.GetTexturePath(pictures[dataIndex].GetMagazineResourceBySmallImage());
+
+                    param.isLock = (GameStorage.PlayerStorage.GetCurrentNormalStageLevel < pictures[dataIndex].OpenLevel);
+                    param.isEvent = false;
+
+                    param.isLobby = GameStorage.PlayerStorage.GetDelegatePicture == SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].Code;
+
+                    //셋팅해야함
+                    param.isMessage = !string.IsNullOrEmpty(GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[dataIndex].Code));
+
+                    //셋팅해야함
+                    param.isNew = DotController.ContainsPicture(pictures[dataIndex].Code);
+
+
+                    param.lockDesc = string.Format(LocaleController.GetSystemLocale(33), pictures[dataIndex].OpenLevel);
+                }
+
+                return param;
             }
             else
             {
-                param.backgroundPath = TextureController.GetTexturePath(pictures[dataIndex].GetMagazineResourceBySmallImage());
-                
-                param.isLock = (GameStorage.PlayerStorage.GetCurrentNormalStageLevel < pictures[dataIndex].OpenLevel);
-                param.isEvent = false;
+                var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
 
-                param.isLobby = GameStorage.PlayerStorage.GetDelegatePicture == SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].Code;
+                int openCount = 0;
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                 //   if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                  //  {
+                  //      openCount += 1;
+                  //  }
+                }
 
-                //셋팅해야함
-                param.isMessage = !string.IsNullOrEmpty(GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[dataIndex].Code));
+                ArtBookAllRowCellView.Params param = new ArtBookAllRowCellView.Params();
+                if (dataIndex >= pictures.Count)
+                {
+                    param = null;
+                }
+                else
+                {
+                    param.backgroundPath = TextureController.GetTexturePath(pictures[dataIndex].GetMagazineResourceBySmallImage());
 
-                //셋팅해야함
-                param.isNew = DotController.ContainsPicture(pictures[dataIndex].Code);
+                    param.isLock = !GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[dataIndex].Code); // (GameStorage.PlayerStorage.GetCurrentNormalStageLevel < pictures[dataIndex].OpenLevel);
+                    param.isEvent = true;
+
+                    param.isLobby = false; // GameStorage.PlayerStorage.GetDelegatePicture == SBDataSheet.Instance.GetSpecialMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].Code;
+
+                    //셋팅해야함
+                    param.isMessage = false;// !string.IsNullOrEmpty(GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[dataIndex].Code));
+
+                    //셋팅해야함
+                    param.isNew = false;// DotController.ContainsPicture(pictures[dataIndex].Code);
 
 
-                param.lockDesc = string.Format(LocaleController.GetSystemLocale(33), pictures[dataIndex].OpenLevel);
+                    param.lockDesc = LocaleController.GetLocale(pictures[dataIndex].GetMagazineLocaleByConditionLocale());
+                }
+
+                return param;
             }
-            return param;
         }
 
 
@@ -367,152 +624,334 @@ namespace com.snowballs.SWHJ.presenter
         {
             ArtBookEnjoyView.Params param = new ArtBookEnjoyView.Params();
 
-            var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
-
-            var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
-
-            int openCount = 0;
-            for (int i = 0; i < pictures.Count; i++)
+            if (type == MagazineType.Level)
             {
-                if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
-                {
-                    openCount += 1;        
-                }
-            }
+                var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
 
-            param.isAllButtonNew = false;
+                var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
 
-            for (int i = 0; i < pictures.Count; i++)
-            {
-                if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                int openCount = 0;
+                for (int i = 0; i < pictures.Count; i++)
                 {
-                    if (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code != pictures[i].Code)
+                    if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
                     {
-                        if (DotController.ContainsPicture(pictures[i].Code))
+                        openCount += 1;
+                    }
+                }
+
+                param.isAllButtonNew = false;
+
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                    {
+                        if (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code != pictures[i].Code)
                         {
-                            param.isAllButtonNew = true;
-                            break;
+                            if (DotController.ContainsPicture(pictures[i].Code))
+                            {
+                                param.isAllButtonNew = true;
+                                break;
+                            }
                         }
                     }
                 }
+
+                // 셋팅 필요.
+                param.isNew = DotController.ContainsPicture(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+
+                // 셋팅 필요.
+                param.isLobby = GameStorage.PlayerStorage.GetDelegatePicture == (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+
+                // 셋팅 필요.
+                param.message = GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[selectedPictureDataIndex].Code);
+
+
+                param.isLeft = (selectedPictureDataIndex != 0);
+
+                //     int pictureAllCount = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode).Count;
+
+                param.isRight = ((selectedPictureDataIndex + 1) < openCount);
+
+                param.currentCount = (selectedPictureDataIndex + 1).ToString();
+
+                param.lobbybackgroundText = LocaleController.GetSystemLocale(30);
+                param.lobbybackgroundIngText = LocaleController.GetSystemLocale(31);
+
+                param.allCount = pictures.Count.ToString();
+
+                return param;
             }
+            else
+            {
+                var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
 
-            // 셋팅 필요.
-            param.isNew = DotController.ContainsPicture(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+                int openCount = 0;
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    {
+                        openCount += 1;
+                    }
+                }
 
-            // 셋팅 필요.
-            param.isLobby = GameStorage.PlayerStorage.GetDelegatePicture == (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+                this.OpenSpecialPictureList.Clear();
 
-            // 셋팅 필요.
-            param.message = GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[selectedPictureDataIndex].Code);
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    {
+                        this.OpenSpecialPictureList.Add(pictures[i]);
+                    }
+                }
+                int dataIndex = 0;
+
+                for (int i = 0; i < this.OpenSpecialPictureList.Count; i++)
+                {
+                    if (this.OpenSpecialPictureList[i].Code == pictures[this.selectedPictureDataIndex].Code)
+                    {
+                        dataIndex = i;
+                    }
+                }
+
+                param.isAllButtonNew = false;
+
+                /*for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    {
+                        if(this.OpenSpecialPictureList[selectedPictureDataIndex].Code != pictures[i].Code)
+                        {
+                            if (DotController.ContainsPicture(pictures[i].Code))
+                            {
+                                param.isAllButtonNew = true;
+                                break;
+                            }
+                        }
+                    }
+                }*/
+
+                // 셋팅 필요.
+                param.isNew = false;// DotController.ContainsPicture(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+
+                // 셋팅 필요.
+                param.isLobby = false;// GameStorage.PlayerStorage.GetDelegatePicture == (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+
+                // 셋팅 필요.
+                param.message = "";// GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[selectedPictureDataIndex].Code);
 
 
-            param.isLeft = (selectedPictureDataIndex != 0);
+                param.isLeft = (dataIndex != 0);
 
-       //     int pictureAllCount = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode).Count;
+                //     int pictureAllCount = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode).Count;
 
-            param.isRight = ((selectedPictureDataIndex + 1) < openCount);
+                param.isRight = ((dataIndex + 1) < openCount);
 
-            param.currentCount = (selectedPictureDataIndex + 1).ToString();
 
-            param.lobbybackgroundText = LocaleController.GetSystemLocale(30);
-            param.lobbybackgroundIngText = LocaleController.GetSystemLocale(31);
 
-            param.allCount = pictures.Count.ToString() ;
+                param.currentCount = this.OpenSpecialPictureList[dataIndex].OrderIndex.ToString();
 
-            return param;
+                param.lobbybackgroundText = LocaleController.GetSystemLocale(30);
+                param.lobbybackgroundIngText = LocaleController.GetSystemLocale(31);
+
+                param.allCount = pictures.Count.ToString();
+                return param;
+            }
         }
 
-        ArtBookAllView.Params GetArtBookAllParam()
+        ArtBookAllView.Params GetArtBookAllParam(MagazineType type)
         {
             ArtBookAllView.Params param = new ArtBookAllView.Params();
 
-            param.title = LocaleController.GetLocale(SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode].GetMagazineLocaleByNameLocale());
+            if (type == MagazineType.Level)
+            {
+                param.title = LocaleController.GetLocale(SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode].GetMagazineLocaleByNameLocale());
+                param.type = MagazineType.Level;
+            }
+            else
+            {
+                param.title = LocaleController.GetLocale(SBDataSheet.Instance.SpecialMagazineInfo[selectedMagazineCode].GetMagazineLocaleByTitleLocale());
+                param.type = MagazineType.Special;
+
+                var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
+
+                int openCount = 0;          
+
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    {
+                        openCount += 1;
+                    }
+                }
+
+                param.progressText = string.Format("{0}/{1}", openCount, pictures.Count);
+            }
             param.desc = LocaleController.GetSystemLocale(32);
+
+
             return param;
         }
 
         // 셋팅 할 가챠 개수. Test용.
         // int allCount = 5;
 
-        ArtBookCellView.Param GetArtBookItemParam(int dataIndex)
+        ArtBookCellView.Param GetArtBookItemParam(int dataIndex, MagazineType type)
         {
             ArtBookCellView.Param param = new ArtBookCellView.Param();
 
-            var data = SBDataSheet.Instance.StageMagazineInfo[dataIndex + 1];
-
-            param.title = LocaleController.GetLocale(data.GetMagazineLocaleByNameLocale());
-                
-            param.isAvailable = (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= data.OpenLevel) ? true : false;
-
-            if(param.isAvailable)
+            if (type == MagazineType.Level)
             {
-                param.background = TextureController.GetTexturePath(data.GetMagazineResourceByCoverImage());
-            }
-            
-            var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
+                var data = SBDataSheet.Instance.StageMagazineInfo[dataIndex + 1];
 
-            int openCount = 0;
-            bool isLobby = false;
+                param.type = MagazineType.Level;
 
+                param.title = LocaleController.GetLocale(data.GetMagazineLocaleByNameLocale());
 
+                param.isAvailable = (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= data.OpenLevel) ? true : false;
 
-            for(int i = 0; i < pictures.Count; i++)
-            {
-                if(GameStorage.PlayerStorage.GetCurrentNormalStageLevel  >= pictures[i].OpenLevel)
+                if (param.isAvailable)
                 {
-                    openCount += 1;
+                    param.background = TextureController.GetTexturePath(data.GetMagazineResourceByCoverImage());
                 }
 
-                if (pictures[i].Code == GameStorage.PlayerStorage.GetDelegatePicture)
-                {
-                    isLobby = true;
-                }
-            }
+                var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
 
-            param.isSetLobby = isLobby;
+                int openCount = 0;
+                bool isLobby = false;
 
-            param.progress = string.Format("{0}/{1}", openCount, pictures.Count);
-
-            if (openCount >= pictures.Count)
-            {
-                param.isClear = true;
-            }
-            else
-            {
-                param.isClear = false;
-            }
-
-            param.isRedDot = false;
-            if (param.isAvailable)
-            {
                 for (int i = 0; i < pictures.Count; i++)
                 {
                     if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
                     {
-                        if (DotController.ContainsMagazine(data.Code) || DotController.ContainsPicture(pictures[i].Code))
+                        openCount += 1;
+                    }
+
+                    if (pictures[i].Code == GameStorage.PlayerStorage.GetDelegatePicture)
+                    {
+                        isLobby = true;
+                    }
+                }
+
+                param.isSetLobby = isLobby;
+
+                param.progress = string.Format("{0}/{1}", openCount, pictures.Count);
+
+                if (openCount >= pictures.Count)
+                {
+                    param.isClear = true;
+                }
+                else
+                {
+                    param.isClear = false;
+                }
+
+                param.isRedDot = false;
+                if (param.isAvailable)
+                {
+                    for (int i = 0; i < pictures.Count; i++)
+                    {
+                        if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
                         {
-                            param.isRedDot = true;
-                            break;
+                            if (DotController.ContainsMagazine(data.Code) || DotController.ContainsPicture(pictures[i].Code))
+                            {
+                                param.isRedDot = true;
+                                break;
+                            }
                         }
                     }
                 }
-            }
 
-            param.title = LocaleController.GetLocale(data.GetMagazineLocaleByNameLocale());
-            param.level =  string.Format(LocaleController.GetSystemLocale(34), data.DesMinLevel, data.DesMaxLevel);
+                param.title = LocaleController.GetLocale(data.GetMagazineLocaleByNameLocale());
+                param.level = string.Format(LocaleController.GetSystemLocale(34), data.DesMinLevel, data.DesMaxLevel);
+
+                return param;
+            }
+            else
+            {
+                var data = SBDataSheet.Instance.SpecialMagazineInfo[dataIndex + 1];
+
+                param.type = MagazineType.Special;
+
+                param.title = LocaleController.GetLocale(data.GetMagazineLocaleByTitleLocale());
+
+                param.isAvailable = SBTime.Instance.ServerTime >= data.DT_Open;
+
+                if (param.isAvailable)
+                {
+                    param.background = TextureController.GetTexturePath(data.GetMagazineResourceByCoverImage());
+                }
+
+                var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(data.Code);
+
+                int openCount = 0;
+                bool isLobby = false;
+
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    {
+                        openCount += 1;
+                    }
+
+                    if (pictures[i].Code == GameStorage.PlayerStorage.GetDelegatePicture)
+                    {
+                        isLobby = true;
+                    }
+                }
+
+                param.isSetLobby = isLobby;
+
+                param.progress = string.Format("{0}/{1}", openCount, pictures.Count);
+
+                param.isClear = false;
+
+                param.isRedDot = false;
+                /*if (param.isAvailable)
+                {
+                    for (int i = 0; i < pictures.Count; i++)
+                    {
+                        if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                        {
+                            if (DotController.ContainsMagazine(data.Code) || DotController.ContainsPicture(pictures[i].Code))
+                            {
+                                param.isRedDot = true;
+                                break;
+                            }
+                        }
+                    }
+                }*/
+
+                param.title = LocaleController.GetLocale(data.GetMagazineLocaleByTitleLocale());
+
+                return param;
+            }
+        }
+
+        ArtBookEnjoyCellView.Param GetArtBookEnjoyItemParam(int dataIndex, MagazineType type)
+        {
+            ArtBookEnjoyCellView.Param param = new ArtBookEnjoyCellView.Param();
+
+            if (type == MagazineType.Level)
+            {
+                param.background = TextureController.GetTexturePath(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].GetMagazineResourceByLargeImage());
+            }
+            else
+            {
+                param.background = TextureController.GetTexturePath(OpenSpecialPictureList[dataIndex].GetMagazineResourceByLargeImage());
+            }
+            // param.trans = resolutionController.FixedBgRect;
 
             return param;
         }
 
-        ArtBookEnjoyCellView.Param GetArtBookEnjoyItemParam(int dataIndex)
+        void OnSpecial(GameObject go)
         {
-            ArtBookEnjoyCellView.Param param = new ArtBookEnjoyCellView.Param();
+            this.SetMainSpecialMagazine(true);
+        }
 
-            param.background = TextureController.GetTexturePath(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].GetMagazineResourceByLargeImage());
-            // param.trans = resolutionController.FixedBgRect;
-
-            return param;
+        void OnLevel(GameObject go)
+        {
+            this.SetMainLevelMagazine(true);
         }
 
         void OnHelp(GameObject go)
@@ -548,12 +987,12 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnEnjoyLeft(GameObject go)
         {
-           
+
         }
 
         void OnEnjoyRight(GameObject go)
         {
-          
+
         }
 
         void OnEnjoyAll(GameObject go)
@@ -599,7 +1038,7 @@ namespace com.snowballs.SWHJ.presenter
                 var code = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code;
 
                 var networkManager = GameScene.Instance.NetworkManager;
-                
+
                 MagazineMessageDto dto = new MagazineMessageDto(code, message);
 
                 RequestDto<MagazineMessageDto> requestDto = new RequestDto<MagazineMessageDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -616,7 +1055,7 @@ namespace com.snowballs.SWHJ.presenter
                         this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
 
                         pop.OnTriggerOk();
-                          Toast.Active(LocaleController.GetSystemLocale(35) , 0.8f);
+                        Toast.Active(LocaleController.GetSystemLocale(35), 0.8f);
                     }
                     else
                     {
@@ -638,7 +1077,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-      //  int currentLobbyPictureCode = 1;
+        //  int currentLobbyPictureCode = 1;
 
         void OnEnjoySetOnLobby(GameObject go)
         {
@@ -667,11 +1106,11 @@ namespace com.snowballs.SWHJ.presenter
                     this.artBookView.ArtBookMainView.Scroller.RefreshActiveCellViews();
                 }
                 else
-                {          
+                {
                     // 예외처리.
                     LoadingIndicator.Hide();
                 }
-            });               
+            });
         }
 
         void OnAll(GameObject go)
@@ -686,45 +1125,111 @@ namespace com.snowballs.SWHJ.presenter
 
             Debug.Log("Selected Index : " + index.ToString());
 
-            this.selectedPictureDataIndex = index;
-
-
-            var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
-            var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
-
-            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-
-            var path = TextureController.GetTexturePath(pictures[selectedPictureDataIndex].GetMagazineResourceByLargeImage());
-
-            pathList.Add(path);
-            TextureController.PreloadTexture(pathList, (result) =>
+            if (type == MagazineType.Level)
             {
-                LoadingIndicator.Hide();
-                this.artBookView.ArtBookMainView.gameObject.SetActive(false);
-                this.artBookView.Top.gameObject.SetActive(false);
-                this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
-                this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+                this.selectedPictureDataIndex = index;
 
-                this.artBookView.ArtBookEnjoyView.SelectedIndex = this.selectedPictureDataIndex;
-                this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(index);
-                this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+                var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
+                var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
 
-                this.SetState(STATE.Enjoy);
-            });
+                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+                var path = TextureController.GetTexturePath(pictures[selectedPictureDataIndex].GetMagazineResourceByLargeImage());
+
+                pathList.Add(path);
+                TextureController.PreloadTexture(pathList, (result) =>
+                {
+                    LoadingIndicator.Hide();
+                    this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                    this.artBookView.Top.gameObject.SetActive(false);
+                    this.artBookView.Bottom.gameObject.SetActive(false);
+                    this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
+                    this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+
+                    this.artBookView.ArtBookEnjoyView.SelectedIndex = this.selectedPictureDataIndex;
+                    this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(index);
+                    this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+
+                    this.SetState(STATE.Enjoy);
+                });
+            }
+            else
+            {
+                var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
+                pictures.Sort((l, r) =>
+                {
+                    return (l.OrderIndex - r.OrderIndex);
+                });
+
+                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+                var path = TextureController.GetTexturePath(pictures[index].GetMagazineResourceByLargeImage());
+
+                pathList.Add(path);
+                TextureController.PreloadTexture(pathList, (result) =>
+                {
+                    LoadingIndicator.Hide();
+                    this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                    this.artBookView.Top.gameObject.SetActive(false);
+                    this.artBookView.Bottom.gameObject.SetActive(false);
+                    this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
+                    this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+
+
+                    for(int i = 0; i < this.OpenSpecialPictureList.Count; i++)
+                    {
+                        if (this.OpenSpecialPictureList[i].Code == pictures[index].Code)
+                        {
+                            this.selectedPictureDataIndex = i;
+                        }
+                    }
+
+                    this.artBookView.ArtBookEnjoyView.SelectedIndex = this.selectedPictureDataIndex;
+                    this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(this.selectedPictureDataIndex);
+                    this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+
+                    this.SetState(STATE.Enjoy);
+                });
+            }
         }
 
         void OnAllBack(GameObject go)
         {
-            this.artBookView.ArtBookMainView.gameObject.SetActive(false);
-            this.artBookView.Top.gameObject.SetActive(false);
-            this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
-            this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+            if (type == MagazineType.Level)
+            {
+                this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                this.artBookView.Top.gameObject.SetActive(false);
+                this.artBookView.Bottom.gameObject.SetActive(false);
+                this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
+                this.artBookView.ArtBookAllView.gameObject.SetActive(false);
 
-            this.RemoveAllPictureRedDot();
+                this.RemoveAllPictureRedDot();
 
-            this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+                this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
 
-            this.SetState(STATE.Enjoy);
+                this.SetState(STATE.Enjoy);
+            }
+            else
+            {
+                if (this.OpenSpecialPictureList.Count > 0)
+                {
+                    this.artBookView.ArtBookMainView.gameObject.SetActive(false);
+                    this.artBookView.Top.gameObject.SetActive(false);
+                    this.artBookView.Bottom.gameObject.SetActive(false);
+                    this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
+                    this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+
+                    this.RemoveAllPictureRedDot();
+
+                    this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+
+                    this.SetState(STATE.Enjoy);
+                }
+                else
+                {
+                    this.StateChange(STATE.Main);
+                }
+            }
         }
 
 
@@ -734,7 +1239,11 @@ namespace com.snowballs.SWHJ.presenter
             this.RemoveAllPictureRedDot();
 
             this.StateChange(STATE.Main);
-            this.artBookView.ArtBookEnjoyView.Scroller.SetScrollPositionImmediately(0);
+
+            if (isInitEnjoy)
+            {
+                this.artBookView.ArtBookEnjoyView.Scroller.SetScrollPositionImmediately(0);
+            }
         }
 
 
@@ -748,7 +1257,7 @@ namespace com.snowballs.SWHJ.presenter
             var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
             var pictures = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(data.Code);
 
-            for(int i = 0; i < pictures.Count; i++)
+            for (int i = 0; i < pictures.Count; i++)
             {
                 DotController.RemovePicture(pictures[i].Code);
             }

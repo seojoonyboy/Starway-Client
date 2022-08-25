@@ -174,6 +174,7 @@ namespace com.snowballs.SWHJ.client.view
             //출석인 경우
             else if (this.lobbyIconData.LobbyIconType == 3)
             {
+                SBDebug.Log(string.Format("출석 활성화 DaillyBonusID : {0}", this.lobbyIconData.DaillyBonusID));
                 int dailyBonusID = this.lobbyIconData.DaillyBonusID;
                 
                 if(SBDataSheet.Instance.DailyBonusInfo[dailyBonusID] == null) return;
@@ -191,8 +192,17 @@ namespace com.snowballs.SWHJ.client.view
 
         private void ToggleGauge()
         {
-            this.gauge.gameObject
-                .SetActive(this.lobbyIconData.ExpUseBool);
+            //일일출석, 패키지는 원형게이지가 아닌 남은시간으로 표기한다.
+            if (this.lobbyIconData.LobbyIconType == 3 || this.lobbyIconData.LobbyIconType == 6)
+            {
+                this.gauge.gameObject
+                    .SetActive(false);
+            }
+            else
+            {
+                this.gauge.gameObject
+                    .SetActive(this.lobbyIconData.ExpUseBool);
+            }
         }
 
         public void OnClick()

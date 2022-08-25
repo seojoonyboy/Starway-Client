@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 using com.snowballs.SWHJ.presenter;
@@ -256,23 +257,47 @@ public class LoginScene : Scene
     {
         GameScene.Instance.LoadLobbyBackground(() =>
         {
-            this.LoadLobbyScene();
-            this.LoadPlayerPassInfo();
+            CoroutineTaskManager.AddTask(LoadTasks());
         });
+
+        IEnumerator LoadTasks()
+        {
+            yield return this.LoadPlayerPassInfo();
+            yield return this.LoadDailyInfo();
+            
+            yield return this.LoadLobbyScene();
+        }
     }
 
-    private void LoadLobbyScene()
+    IEnumerator LoadLobbyScene()
     {
+        bool isSceneLoaded = false;
         SceneController.OpenScene(SceneController.Scene.Lobby, () =>
         {
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+            isSceneLoaded = true;
         });
+
+        yield return new WaitUntil(() => isSceneLoaded);
     }
 
-    private void LoadPlayerPassInfo()
+    IEnumerator LoadPlayerPassInfo()
     {
+        bool isFinished = false;
+        
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        eventStorage.InitPlayerPassInfoFromProtocol(() => { });
-        eventStorage.InitPlayerDailyInfoFromProtocol(() => { });
+        eventStorage.InitPlayerPassInfoFromProtocol(() => { isFinished = true; });
+
+        yield return new WaitUntil(() => isFinished);
+    }
+
+    IEnumerator LoadDailyInfo()
+    {
+        bool isFinished = false;
+        
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        eventStorage.InitPlayerDailyInfoFromProtocol(() => { isFinished = true; });
+        
+        yield return new WaitUntil(() => isFinished);
     }
 }

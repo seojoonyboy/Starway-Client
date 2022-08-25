@@ -52,7 +52,10 @@ public class AttendanceCheckPopup : Popup
         public List<DailyReward> dailyRewardData;               //DailyReward 시트 데이터
         public List<DailyCumReward> dailyCumRewardData;         //DailyCumReward 시트 데이터
 
-        public Int32? eventHeaderTextLocale;
+        public bool isTimerExist = true;
+        
+        public Int32? notReceiveRewardCommentLocale;
+        public Int32? alreadyReceiveRewardCommentLocale;
         public Int32? bottomContextLocale;
         public Int32? bottomHeaderLocale;
     }
@@ -114,7 +117,10 @@ public class AttendanceCheckPopup : Popup
         
         var signal = new CancellableSignal(() => { return this == null; });
 
-        CoroutineTaskManager.AddTask(RemainingTimeTask(signal, pB.dailyBonusInfoData.DT_EndAt));
+        if(pB.isTimerExist)
+            CoroutineTaskManager.AddTask(RemainingTimeTask(signal, pB.dailyBonusInfoData.DT_EndAt));
+        else
+            this.remainingTime.text = string.Empty;
         
         this.SetLocales();
         
@@ -242,7 +248,7 @@ public class AttendanceCheckPopup : Popup
             else
             {
                 //이벤트 시간 만료
-                // this.OnEndTime();
+                this.OnEndTime();
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -254,9 +260,28 @@ public class AttendanceCheckPopup : Popup
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
         
-        //TODO : 로컬라이즈 적용
-        popup.dummyHeaderText = "안내";
-        popup.dummyContext = string.Format("밤 12시가 지나 화면이 새로고침 됩니다.");
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        if (playerStorage.Locale == "ko")
+        {
+            popup.dummyHeaderText = SBDataSheet.Instance.EventLocale[9993] != null
+                ? SBDataSheet.Instance.EventLocale[9993].KoKR
+                : "안내";
+
+            popup.dummyContext = SBDataSheet.Instance.EventLocale[9994] != null
+                ? SBDataSheet.Instance.EventLocale[9994].KoKR
+                : "밤 12시가 지나 화면이 새로고침 됩니다.";
+        }
+        else
+        {
+            popup.dummyHeaderText = SBDataSheet.Instance.EventLocale[9993] != null
+                ? SBDataSheet.Instance.EventLocale[9993].EnUS
+                : "Notice";
+            
+            popup.dummyContext = SBDataSheet.Instance.EventLocale[9994] != null
+                ? SBDataSheet.Instance.EventLocale[9994].EnUS
+                : "Midnight KST has passed. Screen is being refreshed.";
+        }
+        
         popup.isCloseBtnNeed = true;
         
         Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
@@ -273,11 +298,29 @@ public class AttendanceCheckPopup : Popup
 
     private void OnEndTime()
     {
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
-        
-        //TODO : 로컬라이즈 적용
-        popup.dummyHeaderText = "안내";
-        popup.dummyContext = string.Format("이벤트 기간이 종료되었습니다.");
+
+        if (playerStorage.Locale == "ko")
+        {
+            popup.dummyHeaderText = SBDataSheet.Instance.EventLocale[9993] != null
+                ? SBDataSheet.Instance.EventLocale[9993].KoKR
+                : "안내";
+            
+            popup.dummyContext = SBDataSheet.Instance.EventLocale[9995] != null
+                ? SBDataSheet.Instance.EventLocale[9995].KoKR
+                : "이벤트 기간이 종료되었습니다.";
+        }
+        else
+        {
+            popup.dummyHeaderText = SBDataSheet.Instance.EventLocale[9993] != null
+                ? SBDataSheet.Instance.EventLocale[9993].EnUS
+                : "안내";
+            
+            popup.dummyContext = SBDataSheet.Instance.EventLocale[9995] != null
+                ? SBDataSheet.Instance.EventLocale[9995].EnUS
+                : "Event period has ended.";
+        }
         popup.isCloseBtnNeed = true;
         
         Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
@@ -368,28 +411,56 @@ public class AttendanceCheckPopup : Popup
         Params pB = this.paramBuffer as Params;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
-        if (pB.eventHeaderTextLocale.HasValue)
+        if (pB.notReceiveRewardCommentLocale.HasValue)
         {
             if (playerStorage.Locale == "ko")
             {
-                if (this.todayReceivedReward == 0)
-                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].KoKR;
+                if (this.todayReceivedReward == 0) this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].KoKR;
                 else
-                    this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                {
+                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
+                    {
+                        this.headerText.text = SBDataSheet.Instance
+                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].KoKR;
+                    }
+                    else
+                    {
+                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                    }
+                }
             }
             else if (playerStorage.Locale == "en")
             {
-                if(this.todayReceivedReward == 0)
-                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].EnUS;
+                if(this.todayReceivedReward == 0) this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].EnUS;
                 else
-                    this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                {
+                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
+                    {
+                        this.headerText.text = SBDataSheet.Instance
+                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].EnUS;
+                    }
+                    else
+                    {
+                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                    }
+                }
             }
             else
             {
                 if(this.todayReceivedReward == 0)
-                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.eventHeaderTextLocale.Value].KoKR;
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].KoKR;
                 else
-                    this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                {
+                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
+                    {
+                        this.headerText.text = SBDataSheet.Instance
+                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].EnUS;
+                    }
+                    else
+                    {
+                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                    }
+                }
             }
         }
         
@@ -594,32 +665,40 @@ public class AttendanceCheckPopup : Popup
         
         GameDaily.Receive(requestDto, (responseDto) =>
         {
-            HistoryDto dto = new HistoryDto("DailyBonusInfo", this.eventCode);
-            RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
-                Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-            
-            GameHistory.Ack(historyRequestDto, (ackResponse) =>
+            if (responseDto.code == (int)ResponseCode.OK)
             {
-                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                HistoryDto dto = new HistoryDto("DailyBonusInfo", this.eventCode);
+                RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                    Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                
+                GameHistory.Ack(historyRequestDto, (ackResponse) =>
                 {
-                    //1. 해당 보상 획득 연출
-                    ViewController.OpenRewardPopup(responseDto.data, () =>
+                    if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
-                        GameStorage.ItemStorage.GetReward(responseDto.data);
-                        
-                        //2. 누적 보상 획득 연출
-                        this.OpenAccumReceivedPopup(() =>
+                        //1. 해당 보상 획득 연출
+                        ViewController.OpenRewardPopup(responseDto.data, () =>
                         {
-                            cb?.Invoke(responseDto);
+                            GameStorage.ItemStorage.GetReward(responseDto.data);
+                        
+                            //2. 누적 보상 획득 연출
+                            this.OpenAccumReceivedPopup(() =>
+                            {
+                                cb?.Invoke(responseDto);
+                            });
                         });
-                    });
-                }
-                else
-                {
-                    SBDebug.Log("ACK Error In AttendanceCheckPopup reward request");
-                    cb?.Invoke(responseDto);
-                }
-            });
+                    }
+                    else
+                    {
+                        SBDebug.Log("ACK Error In AttendanceCheckPopup reward request");
+                        cb?.Invoke(responseDto);
+                    }
+                });
+            }
+            else
+            {
+                SBDebug.Log("Reward Receive Request Error In AttendanceCheckPopup");
+                cb?.Invoke(responseDto);
+            }
         });
     }
 
