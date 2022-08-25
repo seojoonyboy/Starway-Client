@@ -665,32 +665,40 @@ public class AttendanceCheckPopup : Popup
         
         GameDaily.Receive(requestDto, (responseDto) =>
         {
-            HistoryDto dto = new HistoryDto("DailyBonusInfo", this.eventCode);
-            RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
-                Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-            
-            GameHistory.Ack(historyRequestDto, (ackResponse) =>
+            if (responseDto.code == (int)ResponseCode.OK)
             {
-                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                HistoryDto dto = new HistoryDto("DailyBonusInfo", this.eventCode);
+                RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                    Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                
+                GameHistory.Ack(historyRequestDto, (ackResponse) =>
                 {
-                    //1. 해당 보상 획득 연출
-                    ViewController.OpenRewardPopup(responseDto.data, () =>
+                    if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
-                        GameStorage.ItemStorage.GetReward(responseDto.data);
-                        
-                        //2. 누적 보상 획득 연출
-                        this.OpenAccumReceivedPopup(() =>
+                        //1. 해당 보상 획득 연출
+                        ViewController.OpenRewardPopup(responseDto.data, () =>
                         {
-                            cb?.Invoke(responseDto);
+                            GameStorage.ItemStorage.GetReward(responseDto.data);
+                        
+                            //2. 누적 보상 획득 연출
+                            this.OpenAccumReceivedPopup(() =>
+                            {
+                                cb?.Invoke(responseDto);
+                            });
                         });
-                    });
-                }
-                else
-                {
-                    SBDebug.Log("ACK Error In AttendanceCheckPopup reward request");
-                    cb?.Invoke(responseDto);
-                }
-            });
+                    }
+                    else
+                    {
+                        SBDebug.Log("ACK Error In AttendanceCheckPopup reward request");
+                        cb?.Invoke(responseDto);
+                    }
+                });
+            }
+            else
+            {
+                SBDebug.Log("Reward Receive Request Error In AttendanceCheckPopup");
+                cb?.Invoke(responseDto);
+            }
         });
     }
 
