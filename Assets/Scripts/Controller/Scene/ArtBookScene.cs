@@ -765,12 +765,30 @@ namespace com.snowballs.SWHJ.presenter
             if (type == MagazineType.Level)
             {
                 param.title = LocaleController.GetLocale(SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode].GetMagazineLocaleByNameLocale());
+                param.type = MagazineType.Level;
             }
             else
             {
                 param.title = LocaleController.GetLocale(SBDataSheet.Instance.SpecialMagazineInfo[selectedMagazineCode].GetMagazineLocaleByTitleLocale());
+                param.type = MagazineType.Special;
+
+                var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
+
+                int openCount = 0;          
+
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    {
+                        openCount += 1;
+                    }
+                }
+
+                param.progressText = string.Format("{0}/{1}", openCount, pictures.Count);
             }
             param.desc = LocaleController.GetSystemLocale(32);
+
+
             return param;
         }
 
