@@ -49,6 +49,11 @@ namespace Artistar.Puzzle.Core
         }
     }
 
+    public class SideResult {
+        public BlockType fromBlockType = BlockType.None;
+        public List<Cell> toCells = new List<Cell>();
+    }
+
     public class SpecialMatchResult
     {
         public List<Cell> cells1 = null;
@@ -58,7 +63,7 @@ namespace Artistar.Puzzle.Core
         public List<Cell> cells5 = null;
         public List<WallResult> walls = null;
         // public List<Cell> bottoms = null;
-        public List<Cell> sides = null; // 단일미러볼(BlockType.Mirrorball)일 경우에만 사용한다.
+        public List<SideResult> sides = null; // 단일미러볼(BlockType.Mirrorball)일 경우에만 사용한다.
     }
 
     public class SpeicalMatchResult_RocketMirrorball : SpecialMatchResult 
@@ -91,6 +96,7 @@ namespace Artistar.Puzzle.Core
         {
             SpecialMatchResult result = new SpecialMatchResult();
             BlockType type = null != me.block ? me.block.type : BlockType.None;
+            this.s.matchCount++;
             switch (type) {
                 // 타겟이 임의의 블럭에 날라가서 해당 블럭 1개를 SP로 터트린다.
                 case BlockType.PaperPlane:
@@ -588,24 +594,45 @@ namespace Artistar.Puzzle.Core
         //     return 0 < bottoms.Count ? bottoms : null;
         // }
 
-        private List<Cell> GetSides(List<Cell> cells)
+        private List<SideResult> GetSides(List<Cell> cells)
         {
-            var sides = new List<Cell>();
+            List<Cell> uniqCell = new List<Cell>();
+            var sides = new List<SideResult>();
             foreach (var cell in cells) {
-                if (0 < cell.col)
-                    _Add(s.cells[cell.row, cell.col-1]);
-                if (cell.col < s.colCount-1)
-                    _Add(s.cells[cell.row, cell.col+1]);
-                if (0 < cell.row)
-                    _Add(s.cells[cell.row-1, cell.col]);
-                if (cell.row < s.rowCount-1)
-                    _Add(s.cells[cell.row+1, cell.col]);
+                SideResult side = new SideResult();
+                side.fromBlockType = null != cell.block ? cell.block.type : BlockType.None;
+                if (0 < cell.col) {
+                    Cell c = s.cells[cell.row, cell.col-1];
+                    if (CellType.Alive == c.type && -1 == uniqCell.IndexOf(c)) {
+                        side.toCells.Add(c);
+                        uniqCell.Add(c);
+                    }
+                }
+                if (cell.col < s.colCount-1) {
+                    Cell c = s.cells[cell.row, cell.col+1];
+                    if (CellType.Alive == c.type && -1 == uniqCell.IndexOf(c)) {
+                        side.toCells.Add(c);
+                        uniqCell.Add(c);
+                    }
+                }
+                if (0 < cell.row) {
+                    Cell c = s.cells[cell.row-1, cell.col];
+                    if (CellType.Alive == c.type && -1 == uniqCell.IndexOf(c)) {
+                        side.toCells.Add(c);
+                        uniqCell.Add(c);
+                    }
+                }
+                if (cell.row < s.rowCount-1) {
+                    Cell c = s.cells[cell.row+1, cell.col];
+                    if (CellType.Alive == c.type && -1 == uniqCell.IndexOf(c)) {
+                        side.toCells.Add(c);
+                        uniqCell.Add(c);
+                    }
+                }
+                if (0 < side.toCells.Count)
+                    sides.Add(side);
             }
             return 0 < sides.Count ? sides : null;
-            void _Add(Cell c) {
-                if (CellType.Alive == c.type && -1 == sides.IndexOf(c))
-                    sides.Add(c);
-            }
         }
 
         // 스테이지내 가장 많인 수량을 가진 일반블록과 타입을 얻는다.

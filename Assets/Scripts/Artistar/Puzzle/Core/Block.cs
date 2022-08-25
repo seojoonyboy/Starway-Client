@@ -35,6 +35,9 @@ namespace Artistar.Puzzle.Core
 
         public List<Piece> pieces = new List<Piece>();
 
+        // 매칭 중복용으로 사용됨, 2x2타입용
+        public List<int> matchNumbers = new List<int>();
+
         public bool IsDead {
             get {
                 switch (this.type) {

@@ -82,14 +82,12 @@ public class StageController : BaseController
         this.audioUseSpecialBlock = this.gameObject.AddComponent<AudioSource>();
         this.audioUseSpecialBlock.clip = Resources.Load<AudioClip>("Sounds/08");
 
-        this.moveText.text = LocaleController.GetSystemLocale(321);
-        this.missionText.text = LocaleController.GetSystemLocale(320);
-
-        if (null != this.resolutionController)
-            this.resolutionController.Open(() => {
-                this.SetBackground();
-            }
-        );
+        if (null != GameStorage.Instance) {
+            this.moveText.text = LocaleController.GetSystemLocale(321);
+            this.missionText.text = LocaleController.GetSystemLocale(320);
+            if (null != this.resolutionController)
+                this.resolutionController.Open(() => { this.SetBackground(); });
+        }
     }
 
     private void SetBackground()
@@ -418,6 +416,7 @@ public class StageController : BaseController
         return specialblock;
     }
 
+    // 포인트가 차감되었다면 true를 리턴한다.
     public void AttackMission(Cell toCell, int normalSidePoint, int specialPoint, BlockType fromBlockType = BlockType.None, bool isSpecialAttack = false)
     {
         switch (toCell.block.type) {
@@ -583,40 +582,14 @@ public class StageController : BaseController
                     }
                 }
                 break;
-            case BlockType.RedWoodbox:
-            case BlockType.YellowWoodbox:
-            case BlockType.GreenWoodbox:
-            case BlockType.PurpleWoodbox:
-                if (0 < normalSidePoint) {
-                    BlockType targetBlockType = BlockType.None;
-                    ClearType targetClearType = ClearType.None;
-                    switch (toCell.block.type) {
-                        case BlockType.RedWoodbox: targetBlockType = BlockType.Red; targetClearType = ClearType.RedWoodbox; break;
-                        case BlockType.YellowWoodbox: targetBlockType = BlockType.Yellow; targetClearType = ClearType.YellowWoodbox; break;
-                        case BlockType.GreenWoodbox: targetBlockType = BlockType.Green; targetClearType = ClearType.GreenWoodbox; break;
-                        case BlockType.PurpleWoodbox: targetBlockType = BlockType.Purple; targetClearType = ClearType.PurpleWoodbox; break;
-                    }
-                    // 공격해오는 블럭이 노말레드이고 공격치가 0 이상이면...
-                    if (targetBlockType == fromBlockType || isSpecialAttack) {
-                        toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
-                        if (toCell.block.IsDead) {
-                            BlockController self = this.FindBlockController(toCell.block);
-                            StartCoroutine(self.Explode());
-                            this.stage.RemoveBlock(toCell);
-                            bool isUpdated0 = this.stage.ClearCountdown(ClearType.Woodbox); // 통합으로 카운트 하기 때문에 이 값을 차감함.
-                            bool isUpdated1 = this.stage.ClearCountdown(targetClearType);
-                            if (isUpdated0 || isUpdated1)
-                                this.UpdateDashboard();
-                        }
-                    }
-                }
-                break;
 
             case BlockType.RainbowBalloonBox:
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    Cell masterCell = toCell.block.masterCell;
+                    if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
+                        break;
                     BlockType tb = BlockType.None;
                     ClearType ct = ClearType.None;
-                    Cell masterCell = toCell.block.masterCell;
                     int idx = 0;
                     // 일반공격의 경우에는 4개중 어느블록인지 체크한다.
                     if (BlockType.None != fromBlockType) {
@@ -624,10 +597,10 @@ public class StageController : BaseController
                             if (p.blockType == fromBlockType) {
                                 tb = fromBlockType;
                                 switch (tb) {
-                                    case BlockType.RedBalloonBox: ct = ClearType.RedBalloonBox; break;
-                                    case BlockType.YellowBalloonBox: ct = ClearType.YellowBalloonBox; break;
-                                    case BlockType.GreenBalloonBox: ct = ClearType.GreenBalloonBox; break;
-                                    case BlockType.PurpleBalloonBox: ct = ClearType.PurpleBalloonBox; break;
+                                    case BlockType.Red: ct = ClearType.RedBalloonBox; break;
+                                    case BlockType.Yellow: ct = ClearType.YellowBalloonBox; break;
+                                    case BlockType.Green: ct = ClearType.GreenBalloonBox; break;
+                                    case BlockType.Purple: ct = ClearType.PurpleBalloonBox; break;
                                 }
                                 break;
                             }
@@ -635,7 +608,7 @@ public class StageController : BaseController
                         }
                     }
                     // 발견되었다. 또는 스페셜어텍
-                    if (BlockType.None != tb || isSpecialAttack) {
+                    if (ClearType.None != ct || isSpecialAttack) {
                         BlockController self = this.FindBlockController(toCell.block);
                         // 터지는 효과
                         GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
@@ -644,6 +617,8 @@ public class StageController : BaseController
                         SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
                         selfDestroy.interval = 2f;
                         masterCell.block.pieces.RemoveAt(idx); // 스페셜어텍의 경우 앞에서 삭제한다. 즉 idx가 0이 된다.
+                        // 중복방지 넘버
+                        masterCell.block.matchNumbers.Add(this.stage.matchCount);
                         bool isUpdated0 = this.stage.ClearCountdown(ct);
                         bool isUpdated1 = this.stage.ClearCountdown(ClearType.BalloonBox);
                         if (isUpdated0 || isUpdated1)
@@ -670,20 +645,25 @@ public class StageController : BaseController
             case BlockType.YellowBalloonBox:
             case BlockType.GreenBalloonBox:
             case BlockType.PurpleBalloonBox:
+                Debug.Log("BOLLOONBOX ENTER "+ toCell.block.type);
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    Cell masterCell = toCell.block.masterCell;
+                    if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
+                        break;
                     ClearType ct = ClearType.None;
                     BlockType tb = BlockType.None;
+                    Debug.Log("BOLLOONBOX PASS 0 "+ toCell.block.type);
                     switch (toCell.block.type) {
                         case BlockType.RedBalloonBox: ct = ClearType.RedBalloonBox; tb = BlockType.Red; break;
                         case BlockType.YellowBalloonBox: ct = ClearType.YellowBalloonBox; tb = BlockType.Yellow; break;
                         case BlockType.GreenBalloonBox: ct = ClearType.GreenBalloonBox; tb = BlockType.Green; break;
                         case BlockType.PurpleBalloonBox: ct = ClearType.PurpleBalloonBox; tb = BlockType.Purple; break;
                     }
+                    Debug.Log("BOLLOONBOX PASS 1 "+ toCell.block.type + ", tb=" + tb.ToString() + ", fromBlockType=" + fromBlockType.ToString());
                     if (fromBlockType == tb || isSpecialAttack) {
-                        Cell masterCell = toCell.block.masterCell;
                         BlockController self = this.FindBlockController(toCell.block);
-                        // 터지는 효과
                         if (0 < masterCell.block.pieces.Count) {
+                            // 터지는 효과
                             GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
                             BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                             GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
@@ -691,6 +671,8 @@ public class StageController : BaseController
                             selfDestroy.interval = 2f;
                             // NOTE: 반드시 normalSidePoint가 1이므로 하나씩 삭제하고 있다.
                             masterCell.block.pieces.RemoveAt(0);
+                            // 중복방지 넘버
+                            masterCell.block.matchNumbers.Add(this.stage.matchCount);
                             bool isUpdated0 = this.stage.ClearCountdown(ct);
                             bool isUpdated1 = this.stage.ClearCountdown(ClearType.BalloonBox);
                             if (isUpdated0 || isUpdated1)
@@ -714,10 +696,45 @@ public class StageController : BaseController
                     }
                 }
                 break;
+
+            case BlockType.RedWoodbox:
+            case BlockType.YellowWoodbox:
+            case BlockType.GreenWoodbox:
+            case BlockType.PurpleWoodbox:
+                if (0 < normalSidePoint) {
+                    BlockType targetBlockType = BlockType.None;
+                    ClearType targetClearType = ClearType.None;
+                    switch (toCell.block.type) {
+                        case BlockType.RedWoodbox: targetBlockType = BlockType.Red; targetClearType = ClearType.RedWoodbox; break;
+                        case BlockType.YellowWoodbox: targetBlockType = BlockType.Yellow; targetClearType = ClearType.YellowWoodbox; break;
+                        case BlockType.GreenWoodbox: targetBlockType = BlockType.Green; targetClearType = ClearType.GreenWoodbox; break;
+                        case BlockType.PurpleWoodbox: targetBlockType = BlockType.Purple; targetClearType = ClearType.PurpleWoodbox; break;
+                    }
+                    // 공격해오는 블럭이 노말레드이고 공격치가 0 이상이면...
+                    if (targetBlockType == fromBlockType || isSpecialAttack) {
+                        toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
+                        if (toCell.block.IsDead) {
+                            BlockController self = this.FindBlockController(toCell.block);
+                            StartCoroutine(self.Explode());
+                            this.stage.RemoveBlock(toCell);
+                            bool isUpdated0 = this.stage.ClearCountdown(ClearType.ColoredWoodbox); // 통합으로 카운트 하기 때문에 이 값을 차감함.
+                            bool isUpdated1 = this.stage.ClearCountdown(targetClearType);
+                            if (isUpdated0 || isUpdated1)
+                                this.UpdateDashboard();
+                        }
+                    }
+                }
+                break;
+
             case BlockType.Vault:
                 if (0 < specialPoint && null != toCell.block.masterCell) {
                     Cell masterCell = toCell.block.masterCell;
+                    if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
+                        break;
                     masterCell.block.specialPoint = Math.Max(0, masterCell.block.specialPoint - specialPoint);
+                    // 중복방지 넘버
+                    masterCell.block.matchNumbers.Add(this.stage.matchCount);
+                    // 이팩트
                     GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
                     BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                     GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
@@ -791,21 +808,6 @@ public class StageController : BaseController
 
     public IEnumerator AttackSpecial(Cell me, BlockType targetBlockType = BlockType.None, List<Block> excludedBlocks = null)
     {
-        // void _RemoveBottomBlock(Cell cell) {
-        //     // 보텀(뽁뽁이,잔디)블록
-        //     Block block = cell.bottomBlock;
-        //     if (null != block) {
-        //         block.normalPoint = Math.Max(0, block.normalPoint - 1);
-        //         if (block.IsDead)
-        //             if (this.RemoveBottomBlock(cell))
-        //                 this.UpdateDashboard();
-        //     }
-        // }
-        // void _RemoveBottomBlocks(List<Cell> cells) {
-        //     if (null != cells)
-        //         foreach (Cell cell in cells)
-        //             _RemoveBottomBlock(cell);
-        // }
         void _AttackBlock(Cell cell, ref List<Cell> specialCells)
         {
             if (null != cell.topBlock) {
@@ -1026,9 +1028,14 @@ public class StageController : BaseController
                     // _RemoveBottomBlocks(result.bottoms);
                     // 미러볼만 사이드어텍을 넣어준다.
                     if (null != result.sides)
-                        foreach (var cell in result.sides)
-                            if (null != cell.block && (null == cell.topBlock || BlockType.Barricade != cell.topBlock.type))
-                                this.AttackMission(cell, 1, 0);
+                        foreach (var side in result.sides) {
+                            foreach (var cell in side.toCells) {
+                                if (null != cell.block && (null == cell.topBlock || BlockType.Barricade != cell.topBlock.type)) {
+                                    // Debug.Log(cell.block.type);
+                                    this.AttackMission(cell, 1, 0, side.fromBlockType);
+                                }
+                            }
+                        }
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
                     this.stage.ClearCountdown(ClearType.Mirrorball);
                 } finally {

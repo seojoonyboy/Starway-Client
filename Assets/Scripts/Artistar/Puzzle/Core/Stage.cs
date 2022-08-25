@@ -72,6 +72,11 @@ namespace Artistar.Puzzle.Core
         // 블록수량 카운팅
         public BlockCounting counting = new BlockCounting();
 
+        // 매칭 연산 할 때마다 1씩 증가하여 고유번호를 얻도록 한다.
+        // 2x2 매칭 할 때 각 연산에 의한 공격이 중복되지 않도록 하는데 사용된다.
+        // 저장하지 않는다.
+        public int matchCount = 0;
+
         private Stage()
         {
             this.SetSize(0, 0);

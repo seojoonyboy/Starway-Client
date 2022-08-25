@@ -121,9 +121,6 @@ namespace Artistar.Puzzle.Core
         // 신규기능, 금속상자
         IronBox = 714,
 
-        // CAUTION: 7000 이상은 미션블록으로 할당되어야 한다.
-        // CAUTION: Block.cs Ln93 참고
-
     };
 
     // 블럭 종류에 따른 속성
@@ -298,6 +295,7 @@ namespace Artistar.Puzzle.Core
         PurpleBalloonBox = 421,
 
         // 신규기능, 색깔나무상자
+        ColoredWoodbox = 428,
         RedWoodbox = 422,
         YellowWoodbox = 423,
         GreenWoodbox = 424,
