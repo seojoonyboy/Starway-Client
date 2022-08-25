@@ -408,10 +408,10 @@ public class PassItemView : EnhancedScrollerCellView
         {
             if (this.passReward.PremiumReward != 5000)
             {
-                passPopup.OnOpenRewardDescriptionModal(
-                    this.passReward.PremiumReward, 
-                    this.passReward.PremiumRewardValue
-                );
+                // passPopup.OnOpenRewardDescriptionModal(
+                //     this.passReward.PremiumReward, 
+                //     this.passReward.PremiumRewardValue
+                // );
             }
             else
             {
@@ -423,10 +423,10 @@ public class PassItemView : EnhancedScrollerCellView
         {
             if (this.passReward.NormalReward != 5000)
             {
-                passPopup.OnOpenRewardDescriptionModal(
-                    this.passReward.NormalReward, 
-                    this.passReward.NormalRewardValue
-                );
+                // passPopup.OnOpenRewardDescriptionModal(
+                //     this.passReward.NormalReward, 
+                //     this.passReward.NormalRewardValue
+                // );
             }
             //박스 아이콘을 클릭한 경우 (5000 코드) 박스의 Bundle 아이템들을 보여줘야 한다.
             else
