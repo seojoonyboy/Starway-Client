@@ -16,6 +16,16 @@ namespace Snowballs.Sheets.Data
 		}
 		public Int32 TitleLocale;
 		public Int32 CoverImage;
+		public UInt64 NoticeStart;
+		public DateTime DT_NoticeStart
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(NoticeStart); }
+		}
+		public UInt64 NoticeEnd;
+		public DateTime DT_NoticeEnd
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(NoticeEnd); }
+		}
 
 		public MagazineLocale GetMagazineLocaleByTitleLocale()
 		{

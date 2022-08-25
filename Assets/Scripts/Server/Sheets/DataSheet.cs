@@ -518,6 +518,15 @@ namespace Snowballs.Sheets
 		private SheetData<SlotItem> _SlotItem;
 		public SheetData<SlotItem> SlotItem { get { return _SlotItem; } }
 
+		private SheetData<SpecialID> _SpecialID;
+		public SheetData<SpecialID> SpecialID { get { return _SpecialID; } }
+
+		private SheetData<SpecialIDLocale> _SpecialIDLocale;
+		public SheetData<SpecialIDLocale> SpecialIDLocale { get { return _SpecialIDLocale; } }
+
+		private SheetData<SpecialIDResource> _SpecialIDResource;
+		public SheetData<SpecialIDResource> SpecialIDResource { get { return _SpecialIDResource; } }
+
 		private SheetData<SpecialMagazineInfo> _SpecialMagazineInfo;
 		public SheetData<SpecialMagazineInfo> SpecialMagazineInfo { get { return _SpecialMagazineInfo; } }
 
@@ -947,6 +956,21 @@ namespace Snowballs.Sheets
 				case "SlotItem": {
 					var sheet = JsonUtility.FromJson<SheetInfo<SlotItem>>(json);
 					_SlotItem = new SheetData<SlotItem>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "SpecialID": {
+					var sheet = JsonUtility.FromJson<SheetInfo<SpecialID>>(json);
+					_SpecialID = new SheetData<SpecialID>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "SpecialIDLocale": {
+					var sheet = JsonUtility.FromJson<SheetInfo<SpecialIDLocale>>(json);
+					_SpecialIDLocale = new SheetData<SpecialIDLocale>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "SpecialIDResource": {
+					var sheet = JsonUtility.FromJson<SheetInfo<SpecialIDResource>>(json);
+					_SpecialIDResource = new SheetData<SpecialIDResource>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "SpecialMagazineInfo": {
