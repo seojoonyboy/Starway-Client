@@ -704,11 +704,46 @@ namespace Artistar.Puzzle.Core
                                         if (CellType.Alive == cell.type && 
                                             null != cell.block &&
                                             BlockState.Fixed == cell.block.state && 
-                                            ((ClearType.Luckyball == ct && BlockType.Luckyball == cell.block.type) || 
+                                            (
+                                                (ClearType.Luckyball == ct && BlockType.Luckyball == cell.block.type) || 
                                                 (ClearType.TicketBox == ct && BlockType.TicketBox == cell.block.type) || 
                                                 (ClearType.Gemstone == ct && BlockType.Gemstone == cell.block.type) ||
                                                 (ClearType.Woodbox == ct && BlockType.Woodbox == cell.block.type) ||
-                                                (ClearType.Stand == ct && BlockType.Stand == cell.block.type)) &&
+                                                (ClearType.Stand == ct && BlockType.Stand == cell.block.type) ||
+                                                (ClearType.IceCube == ct && BlockType.IceCube == cell.block.type) ||
+                                                (ClearType.TopiarySpring == ct && BlockType.TopiarySpring == cell.block.type) ||
+                                                (ClearType.TopiaryWinter == ct && BlockType.TopiaryWinter == cell.block.type) ||
+                                                (ClearType.FloorLamp == ct && BlockType.FloorLamp == cell.block.type) ||
+                                                (ClearType.TeaCup == ct && BlockType.TeaCup == cell.block.type) ||
+                                                (ClearType.Vase == ct && BlockType.Vase == cell.block.type) ||
+                                                (ClearType.Pumpkin == ct && BlockType.Pumpkin == cell.block.type) ||
+                                                (ClearType.Lantern == ct && BlockType.Lantern == cell.block.type) ||
+                                                (ClearType.Coconut == ct && BlockType.Coconut == cell.block.type) ||
+                                                (ClearType.CannedSoda == ct && BlockType.CannedSoda == cell.block.type) ||
+                                                (ClearType.CannedFood == ct && BlockType.CannedFood == cell.block.type) ||
+                                                (ClearType.JewelStash == ct && BlockType.JewelStash == cell.block.type) ||
+                                                (ClearType.Snow == ct && BlockType.Snow == cell.block.type) ||
+                                                (ClearType.Pizza == ct && BlockType.Pizza == cell.block.type) ||
+                                                (ClearType.Fridge == ct && BlockType.Fridge == cell.block.type) ||
+                                                (ClearType.Fishbowl == ct && BlockType.Fishbowl == cell.block.type) ||
+                                                (ClearType.BalloonBox == ct && (
+                                                    BlockType.RainbowBalloonBox == cell.block.type ||
+                                                    BlockType.RedBalloonBox == cell.block.type ||
+                                                    BlockType.YellowBalloonBox == cell.block.type ||
+                                                    BlockType.GreenBalloonBox == cell.block.type ||
+                                                    BlockType.PurpleBalloonBox == cell.block.type
+                                                )) ||
+                                                (ClearType.RedBalloonBox == ct && BlockType.RedBalloonBox == cell.block.type) ||
+                                                (ClearType.YellowBalloonBox == ct && BlockType.YellowBalloonBox == cell.block.type) ||
+                                                (ClearType.GreenBalloonBox == ct && BlockType.GreenBalloonBox == cell.block.type) ||
+                                                (ClearType.PurpleBalloonBox == ct && BlockType.PurpleBalloonBox == cell.block.type) ||
+                                                (ClearType.RedWoodbox == ct && BlockType.RedWoodbox == cell.block.type) ||
+                                                (ClearType.YellowWoodbox == ct && BlockType.YellowBalloonBox == cell.block.type) ||
+                                                (ClearType.GreenWoodbox == ct && BlockType.GreenBalloonBox == cell.block.type) ||
+                                                (ClearType.PurpleWoodbox == ct && BlockType.PurpleWoodbox == cell.block.type) ||
+                                                (ClearType.Vault == ct && BlockType.Vault == cell.block.type) ||
+                                                (ClearType.IronBox == ct && BlockType.IronBox == cell.block.type)
+                                            ) &&
                                             -1 == cells.IndexOf(cell))
                                         {
                                             ms.Add(cell);

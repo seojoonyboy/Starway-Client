@@ -536,8 +536,19 @@ namespace Artistar.Puzzle.Core
                     // 도시락 클리어 조건이라면 도시락블럭에 클리어 조건 레퍼를 넣어준다.
                     if (null != cell.block && BlockType.TicketBox == cell.block.type)
                         cell.block.clear = clearLunchbox;
-                    // 세탁기는 master/slave 관계가 있으므로 이것을 엮어줘야 한다.
-                    if (null != cell.block && BlockType.Stand == cell.block.type) {
+                    // 2x2는 master/slave 관계가 있으므로 이것을 엮어줘야 한다.
+                    if (null != cell.block && (
+                        BlockType.Stand == cell.block.type || 
+                        BlockType.Pizza == cell.block.type || 
+                        BlockType.Fridge == cell.block.type || 
+                        BlockType.Fishbowl == cell.block.type ||
+                        BlockType.RainbowBalloonBox == cell.block.type ||
+                        BlockType.RedBalloonBox == cell.block.type ||
+                        BlockType.YellowBalloonBox == cell.block.type ||
+                        BlockType.GreenBalloonBox == cell.block.type ||
+                        BlockType.PurpleBalloonBox == cell.block.type ||
+                        BlockType.Vault == cell.block.type ))
+                    {
                         if (BlockRank.Master == cell.block.rank) {
                             masterCells.Add(cell.block.nick, cell);
                             cell.block.masterCell = cell; // 자기 참조

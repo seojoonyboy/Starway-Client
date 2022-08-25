@@ -161,7 +161,7 @@ namespace Artistar.Puzzle.Core
                 }
                 this.MakeReport();
             }
-            catch (Exception ex) { }
+            catch {}
             
         }
 
@@ -179,7 +179,7 @@ namespace Artistar.Puzzle.Core
                     cell.row
                 );
             }
-            catch (Exception ex) { }
+            catch {}
         }
 
         /// <summary>
@@ -196,7 +196,7 @@ namespace Artistar.Puzzle.Core
                     cell.row
                 );
             }
-            catch (Exception ex) { }
+            catch {}
         }
     }
 
