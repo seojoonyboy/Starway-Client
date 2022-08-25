@@ -192,8 +192,17 @@ namespace com.snowballs.SWHJ.client.view
 
         private void ToggleGauge()
         {
-            this.gauge.gameObject
-                .SetActive(this.lobbyIconData.ExpUseBool);
+            //일일출석, 패키지는 원형게이지가 아닌 남은시간으로 표기한다.
+            if (this.lobbyIconData.LobbyIconType == 3 || this.lobbyIconData.LobbyIconType == 6)
+            {
+                this.gauge.gameObject
+                    .SetActive(false);
+            }
+            else
+            {
+                this.gauge.gameObject
+                    .SetActive(this.lobbyIconData.ExpUseBool);
+            }
         }
 
         public void OnClick()

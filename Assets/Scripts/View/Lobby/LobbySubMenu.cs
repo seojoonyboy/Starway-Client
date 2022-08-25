@@ -25,6 +25,12 @@ namespace com.snowballs.SWHJ.client.view
         {
             foreach (LobbyIcon lobbyIconData in p.iconDatas)
             {
+                LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
+                GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
+                LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
+                
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                
                 //패스 아이콘인 경우
                 if (lobbyIconData.LobbyIconType == 4)
                 {
@@ -35,15 +41,6 @@ namespace com.snowballs.SWHJ.client.view
                     //있으면 보여준다.
                     if (storagePassInfo != null)
                     {
-                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                        
-                        GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
-                        LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
-                        LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
-                        
-                        buttonViewParams.lobbyIconData = lobbyIconData;
-                        buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
-                        
                         var maxExp = storagePassInfo.passInfo.ExpPerLev;
                         var playerPassInfo = playerStorage.PlayerDto.pass;
 
@@ -61,21 +58,13 @@ namespace com.snowballs.SWHJ.client.view
                             playerPassInfo.exp, 
                             maxExp
                         );
-                        
-                        buttonView.Refresh(buttonViewParams);
                     }
                 }
-                else
-                {
-                    GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
-                    LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
-                    LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
-                    buttonViewParams.lobbyIconData = lobbyIconData;
-                    buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
-                    buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
-                    
-                    buttonView.Refresh(buttonViewParams);
-                }
+                
+                buttonViewParams.lobbyIconData = lobbyIconData;
+                buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
+                buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
+                buttonView.Refresh(buttonViewParams);
             }
         }
     }
