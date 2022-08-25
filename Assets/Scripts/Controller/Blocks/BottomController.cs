@@ -5,12 +5,12 @@ using UnityEngine;
 using Artistar.Puzzle.Core;
 
 
-public enum BottomControllerType 
-{
-    Bubblewrap,
-    Weeds,
-    Paints,
-}
+// public enum BottomControllerType 
+// {
+//     Bubblewrap,
+//     Weeds,
+//     Paints,
+// }
 
 public class BottomController : BaseController
 {
@@ -72,7 +72,8 @@ public class BottomController : BaseController
     private string GetSpriteName()
     {
         switch (this.block.type) {
-            case BlockType.Grass: {
+            case BlockType.Grass:
+            case BlockType.Snow: {
                 int point = Math.Max(this.block.normalPoint, this.block.specialPoint);
                 return ((int)block.type).ToString() + "-" + Math.Max(1, point).ToString();
             }

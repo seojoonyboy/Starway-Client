@@ -64,7 +64,16 @@ public class BlockController : BaseController
         }
 
         // 세탁기는 55픽셀 우하단으로
-        if (BlockType.Stand == block.type)
+        if (BlockType.Stand == block.type ||
+            BlockType.Pizza == block.type ||
+            BlockType.Fridge == block.type ||
+            BlockType.Fishbowl == block.type ||
+            BlockType.RainbowBalloonBox == block.type ||
+            BlockType.RedBalloonBox == block.type ||
+            BlockType.YellowBalloonBox == block.type ||
+            BlockType.GreenBalloonBox == block.type ||
+            BlockType.PurpleBalloonBox == block.type ||
+            BlockType.Vault == block.type)
             self.transform.localPosition = GetPositionByMatrix(row, col, 55f, 55f);
         else
             self.transform.localPosition = GetPositionByMatrix(row, col);
@@ -81,9 +90,20 @@ public class BlockController : BaseController
         else if (block.IsSpecial)
             sr.sortingOrder = 20;
 
-        self.prevNormalPoint = block.normalPoint;
-        self.prevNormalSidePoint = block.normalSidePoint;
-        self.prevSpecialPoint = block.specialPoint;
+        switch (block.type) {
+            case BlockType.RainbowBalloonBox:
+            case BlockType.RedBalloonBox:
+            case BlockType.YellowBalloonBox:
+            case BlockType.GreenBalloonBox:
+            case BlockType.PurpleBalloonBox:
+                self.prevNormalSidePoint = block.pieces.Count;
+                break;
+            default:
+                self.prevNormalPoint = block.normalPoint;
+                self.prevNormalSidePoint = block.normalSidePoint;
+                self.prevSpecialPoint = block.specialPoint;
+                break;
+        }
 
         // 생성 이팩트
         GameObject prefabCreation = null;
@@ -237,6 +257,22 @@ public class BlockController : BaseController
                 case BlockType.Luckyball:
                 case BlockType.Woodbox:
                 case BlockType.Stand:
+                // V2
+                case BlockType.TeaCup:
+                case BlockType.Vase:
+                case BlockType.Pumpkin:
+                case BlockType.Lantern:
+                case BlockType.RedWoodbox:
+                case BlockType.YellowWoodbox:
+                case BlockType.GreenWoodbox:
+                case BlockType.PurpleWoodbox:
+                case BlockType.Pizza:
+                case BlockType.Fridge:
+                case BlockType.Fishbowl:
+                case BlockType.IceCube:
+                case BlockType.TopiarySpring:
+                case BlockType.TopiaryWinter:
+                case BlockType.FloorLamp:
                     if (this.prevNormalSidePoint != block.normalSidePoint) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
                         sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
@@ -246,7 +282,27 @@ public class BlockController : BaseController
                             this.transform.localPosition);
                     }
                     break;
+                case BlockType.RainbowBalloonBox:
+                case BlockType.RedBalloonBox:
+                case BlockType.YellowBalloonBox:
+                case BlockType.GreenBalloonBox:
+                case BlockType.PurpleBalloonBox:
+                    if (this.prevNormalSidePoint != block.pieces.Count) {
+                        SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
+                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        this.prevNormalSidePoint = block.pieces.Count;
+                        Play(
+                            IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.NormalExplosion),
+                            this.transform.localPosition);
+                    }
+                    break;
                 case BlockType.Gemstone:
+                case BlockType.Coconut:
+                case BlockType.CannedSoda:
+                case BlockType.CannedFood:
+                case BlockType.JewelStash:
+                case BlockType.Vault:
+                case BlockType.IronBox:
                     if (this.prevSpecialPoint != block.specialPoint) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
                         sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
@@ -273,7 +329,51 @@ public class BlockController : BaseController
         switch (block.type) {
             case BlockType.Luckyball:
             case BlockType.Woodbox:
+            case BlockType.Stand:
+            // V2
+            case BlockType.TeaCup:
+            case BlockType.Vase:
+            case BlockType.Pumpkin:
+            case BlockType.Lantern:
+            case BlockType.RedWoodbox:
+            case BlockType.YellowWoodbox:
+            case BlockType.GreenWoodbox:
+            case BlockType.PurpleWoodbox:
+            case BlockType.Pizza:
+            case BlockType.Fridge:
+            case BlockType.Fishbowl:
+            case BlockType.IceCube:
+            case BlockType.TopiarySpring:
+            case BlockType.TopiaryWinter:
+            case BlockType.FloorLamp:
                 return ((int)block.type).ToString() + "-" + Math.Max(1, block.normalSidePoint).ToString();
+            case BlockType.RainbowBalloonBox: {
+                    int r = 0, y = 0, g = 0, p = 0;
+                    foreach (Piece pi in block.pieces) {
+                        switch (pi.blockType) {
+                            case BlockType.Red: r = 1; break;
+                            case BlockType.Yellow: y = 1; break;
+                            case BlockType.Green: g = 1; break;
+                            case BlockType.Purple: p = 1; break;
+                        }
+                    }
+                    return ((int)block.type).ToString() + "-" + 
+                        r.ToString() + 
+                        y.ToString() +
+                        g.ToString() +
+                        p.ToString();
+                }
+            case BlockType.RedBalloonBox:
+            case BlockType.YellowBalloonBox:
+            case BlockType.GreenBalloonBox:
+            case BlockType.PurpleBalloonBox:
+                    return ((int)block.type).ToString() + "-" + Math.Max(1, block.pieces.Count).ToString();
+            case BlockType.Coconut:
+            case BlockType.CannedSoda:
+            case BlockType.CannedFood:
+            case BlockType.JewelStash:
+            case BlockType.Vault:
+            case BlockType.IronBox:
             case BlockType.Gemstone:
                 return ((int)block.type).ToString() + "-" + Math.Max(1, block.specialPoint).ToString();
             case BlockType.TicketBox:
@@ -281,8 +381,6 @@ public class BlockController : BaseController
                     return ((int)block.type).ToString() + "-1";
                 else
                     return ((int)block.type).ToString() + "-2";
-            case BlockType.Stand:
-                return ((int)block.type).ToString() + "-" + Math.Max(1, block.normalSidePoint).ToString();
             default: 
                 return ((int)block.type).ToString();
         }
@@ -523,6 +621,14 @@ public class BlockController : BaseController
                         false);
                     break;
                 case BlockType.Woodbox:
+                case BlockType.IceCube:
+                case BlockType.TopiarySpring:
+                case BlockType.TopiaryWinter:
+                case BlockType.FloorLamp:
+                case BlockType.RedWoodbox:
+                case BlockType.YellowWoodbox:
+                case BlockType.GreenWoodbox:
+                case BlockType.PurpleWoodbox:
                     //터지는 효과
                     GameObject woodPrefab =
                         IngameFxResource.Instance.GetPrefab(
@@ -532,6 +638,9 @@ public class BlockController : BaseController
                     woodObj.transform.position = transform.position;
                     break;
                 case BlockType.Stand:
+                case BlockType.Pizza:
+                case BlockType.Fridge:
+                case BlockType.Fishbowl:
                     break;
             }
             yield return new WaitForSeconds(duration);

@@ -21,6 +21,7 @@ namespace Artistar.Puzzle.Core
         public bool IsGenesis {
             get { return this.from == null; }
         }
+        // for Debugging...
         public override string ToString()
         {
             if (null == from)
@@ -99,6 +100,7 @@ namespace Artistar.Puzzle.Core
             // 셀의 이동 목록
             List<Toss> result = new List<Toss>();
 
+            // NOTE: 워프 기능 때문에 역순으로 해야 할지 논의 필요
             foreach (Zone z in s.zones) {
                 // NOTO: 맨 밑바닥은 고정으로 확정 -> -1함
                 for (int r = z.bottom - 1; z.top <= r; r--) {
