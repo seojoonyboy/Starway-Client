@@ -35,6 +35,7 @@ public class ProfileManagePopup : Popup
         }
         
         this.profileImage.texture = pB.texture;
-        this.lockObj.SetActive(pB.isLocked);
+        this.lockObj.SetActive(false);
+        // this.lockObj.SetActive(pB.isLocked);
     }
 }
