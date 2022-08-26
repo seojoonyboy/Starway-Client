@@ -915,8 +915,6 @@ namespace com.snowballs.SWHJ.presenter
         private Coroutine _requestUnReceivedRewardsCoroutine;
         public void RequestUnreceivedRewards()
         {
-            if (LobbyScene.unreceivedStageReward == null) return;
-
             _requestUnReceivedRewardsCoroutine = CoroutineTaskManager.AddTask(Task());
             
             IEnumerator Task()
@@ -930,6 +928,8 @@ namespace com.snowballs.SWHJ.presenter
 
             IEnumerator RequestUnreceivedStageRewardTask()
             {
+                if(LobbyScene.unreceivedStageReward == null) yield break;
+                
                 //deep copy queue
                 List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedStageReward);
                 
@@ -973,6 +973,8 @@ namespace com.snowballs.SWHJ.presenter
             }
             IEnumerator RequestUnreceivedDailyRewards()
             {
+                if(LobbyScene.unreceivedDailyBonusReward == null) yield break;
+                
                 //deep copy queue
                 List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedDailyBonusReward);
                 
@@ -1016,6 +1018,8 @@ namespace com.snowballs.SWHJ.presenter
             }
             IEnumerator RequestUnreceivedPassRewards()
             {
+                if(LobbyScene.unreceivedPassReward == null) yield break;
+                
                 //deep copy queue
                 List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedPassReward);
                 
