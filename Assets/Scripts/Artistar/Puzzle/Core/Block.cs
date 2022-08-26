@@ -33,9 +33,10 @@ namespace Artistar.Puzzle.Core
         public string nick = null;
         public BlockRank rank;
 
+        // 풍선계열 2x2의 내부 풍선들 구현용
         public List<Piece> pieces = new List<Piece>();
 
-        // 매칭 중복용으로 사용됨, 2x2타입용
+        // 매칭 중복용으로 사용됨, 2x2타입용, 풍선, 금고
         public List<int> matchNumbers = new List<int>();
 
         public bool IsDead {

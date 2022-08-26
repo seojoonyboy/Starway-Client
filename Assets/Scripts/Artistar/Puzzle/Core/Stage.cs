@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Assertions;
 using Newtonsoft.Json.Linq;
 
@@ -579,13 +580,29 @@ namespace Artistar.Puzzle.Core
                     this.cells[g.row, g.col].genesis = g;
                 }
 
-            // 화분터미널셀은 별도로 모아서 점검용으로 사용한다.
+            // 화분, 워프셀 처리
+            var wrapInCells = new Dictionary<int, Cell>();
+            var wrapOutCells = new Dictionary<int, Cell>();
             for (int r = 0; r < this.rowCount; r++)
                 for (int c = 0; c < this.colCount; c++) {
                     Cell cell = this.cells[r, c];
+                    // 화분터미널셀은 별도로 모아서 점검용으로 사용한다.
                     if (CellAttr.FlowerpotTerminal == cell.attr)
                         this.flowerpotTerminalCells.Add(cell);
+                    else if (CellAttr.WarpIn == cell.attr) {
+                        wrapInCells.Add(cell.wrapNumber, cell);
+                    } else if (CellAttr.WarpOut == cell.attr)
+                        wrapOutCells.Add(cell.wrapNumber, cell);
                 }
+            foreach (KeyValuePair<int, Cell> item in wrapInCells)
+                if (wrapOutCells.ContainsKey(item.Key)) {
+                    Cell inCell = item.Value;
+                    Cell outCell = wrapOutCells[item.Key];
+                    inCell.wrapCell = outCell;
+                    outCell.wrapCell = inCell;
+                }
+            wrapInCells = null;
+            wrapOutCells = null;
         }
     }
 }
