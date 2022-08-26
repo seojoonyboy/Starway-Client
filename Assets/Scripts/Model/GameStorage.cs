@@ -4721,9 +4721,10 @@ namespace com.snowballs.SWHJ.client.model
                 this.DailyEventDataMap.Add(playerDailyDto.code, dailyEventData);
             }
             
-            this.UpdateDailyEventDisplayList();
-            
-            cb?.Invoke();
+            this.UpdateDailyEventDisplayList(() =>
+            {
+                cb?.Invoke();
+            });
         }
 
         private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
@@ -4740,7 +4741,7 @@ namespace com.snowballs.SWHJ.client.model
             };
         }
 
-        public void UpdateDailyEventDisplayList()
+        public void UpdateDailyEventDisplayList(Action cb)
         {
             CoroutineTaskManager.AddTask(RequestDailyEventInfo((datas) =>
             {
@@ -4767,6 +4768,8 @@ namespace com.snowballs.SWHJ.client.model
                         Debug.LogWarning(e);
                     }
                 }
+                
+                cb?.Invoke();
             }));
 
             System.Collections.IEnumerator RequestDailyEventInfo(Action<List<DailyEventData>> cb)
