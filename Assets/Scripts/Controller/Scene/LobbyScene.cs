@@ -43,12 +43,13 @@ namespace com.snowballs.SWHJ.presenter
             ResizingCanvas = 1,             //runtime 캔버스 해상도 대응
             ResizingCanvasFinished = 2,     //해상도 대응 완료
             UpdatePlayerInfo = 3,           //플레이어 정보 업데이트
-            MagazineReceiveEvent = 4,                //로비에서 보여줄 이벤트 확인
+            MagazineReceiveEvent = 4,       //로비에서 보여줄 이벤트 확인
             CheckStageModeChangeEvent = 5,
             DateCheck = 6,                  //날짜가 바뀌었는지 확인
             UpdateStageButton = 7,
-            CheckTutorialVideo = 8,         //튜토리얼 영상 체크
-            Done = 9,                       //모든 처리 완료
+            AckCheck = 8,                   //미획득 보상 처리
+            CheckTutorialVideo = 9,         //튜토리얼 영상 체크
+            Done = 10,                      //모든 처리 완료
         }
 
         private void Awake()
@@ -763,6 +764,8 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.UpdatePlayerInfo:
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateStageUnreceivedReward);
+                    Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
+                    Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
                     
                     lobbyView.Refresh();
                     this.ProfileInit();
@@ -777,7 +780,6 @@ namespace com.snowballs.SWHJ.presenter
                     this.PeekEvents();
 
                     this.OpenMagaZineRewardPopup();
-
                     break;
                 
                 case STATE.CheckStageModeChangeEvent:
@@ -792,6 +794,10 @@ namespace com.snowballs.SWHJ.presenter
                     this.InitStartButton(lobbyView);
                     break;
 
+                case STATE.AckCheck:
+                    this.RequestUnreceivedRewards();
+                    break;
+                
                 case STATE.CheckTutorialVideo:
                     this.CheckTutorialVideo();
                     break;
@@ -810,10 +816,11 @@ namespace com.snowballs.SWHJ.presenter
                     }
                     GameScene.Instance.UnLockBackButton();
 
-                    this.RequestUnreceivedRewards();
-                    
                     //GoodsView 갱신
                     this.ResourceChanged();
+                    
+                    //이벤트 공지 팝업
+                    this.OpenEventNoticePopup();
                     break;
             }
         }
@@ -846,6 +853,8 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         public static List<InvokeDto> unreceivedStageReward;
+        public static List<InvokeDto> unreceivedDailyBonusReward;
+        public static List<InvokeDto> unreceivedPassReward;
         private void AccumulateStageUnreceivedReward(InvokeDto invokeDto)
         {
             if (unreceivedStageReward == null)
@@ -865,17 +874,61 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
+        private void AccumulateUnreceivedDailyReward(InvokeDto invokeDto)
+        {
+            if (unreceivedDailyBonusReward == null)
+                unreceivedDailyBonusReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "DailyBonusInfo")
+            {
+                bool isAlreadyExist = unreceivedDailyBonusReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedDailyReward : " + invokeDto.value);
+                    unreceivedDailyBonusReward.Add(invokeDto);
+                }
+            }
+        }
+
+        private void AccumulateUnreceivedPassReward(InvokeDto invokeDto)
+        {
+            if (unreceivedPassReward == null)
+                unreceivedPassReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "PassInfo")
+            {
+                bool isAlreadyExist = unreceivedPassReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedPassReward : " + invokeDto.value);
+                    unreceivedPassReward.Add(invokeDto);
+                }
+            }
+        }
+
+        private Coroutine _requestUnReceivedRewardsCoroutine;
         public void RequestUnreceivedRewards()
         {
-            if (LobbyScene.unreceivedStageReward == null)
+            if (LobbyScene.unreceivedStageReward == null) return;
+
+            _requestUnReceivedRewardsCoroutine = CoroutineTaskManager.AddTask(Task());
+            
+            IEnumerator Task()
             {
-                this.OpenEventNoticePopup();
-                return;
+                yield return RequestUnreceivedStageRewardTask();
+                yield return RequestUnreceivedDailyRewards();
+                yield return RequestUnreceivedPassRewards();
+                
+                this.StateChange(STATE.CheckTutorialVideo);
             }
 
-            CoroutineTaskManager.AddTask(_Request());
-            
-            IEnumerator _Request()
+            IEnumerator RequestUnreceivedStageRewardTask()
             {
                 //deep copy queue
                 List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedStageReward);
@@ -893,7 +946,7 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                         {
-                            SBDebug.Log("[INVOKE] RequestUnreceivedRewards finished : " + invokeDto.value);
+                            SBDebug.Log("[INVOKE] RequestUnreceivedStageRewardTask finished : " + invokeDto.value);
                         }
                     });
                 
@@ -917,9 +970,92 @@ namespace com.snowballs.SWHJ.presenter
 
                     yield return new WaitUntil(() => isFinished);
                 }
+            }
+            IEnumerator RequestUnreceivedDailyRewards()
+            {
+                //deep copy queue
+                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedDailyBonusReward);
+                
+                foreach (var invokeDto in copiedList)
+                {
+                    bool isFinished = false;
+                    SBDebug.Log("[INVOKE] Dequeue unreceivedDailyReward : " + invokeDto.value);
+                
+                    HistoryDto dto = new HistoryDto("DailyBonusInfo", invokeDto.value);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                
+                    GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            SBDebug.Log("[INVOKE] RequestUnreceivedDailyRewards finished : " + invokeDto.value);
+                        }
+                    });
+                
+                    GameHistory.Check(historyRequestDto, responseDto =>
+                    {
+                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                        {
+                            var targetItem = LobbyScene.unreceivedDailyBonusReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) LobbyScene.unreceivedDailyBonusReward.Remove(targetItem);
+                            
+                            ViewController.OpenRewardPopup(responseDto.data, () =>
+                            {
+                                GameStorage.ItemStorage.GetReward(responseDto.data);
 
-                this.OpenEventNoticePopup();
+                                isFinished = true;
+                            });
+                    
+                            SBDebug.Log("<color=red>[INVOKE] 일일출석 미수령 보상 수령 완료</color>");
+                        }
+                    });
 
+                    yield return new WaitUntil(() => isFinished);
+                }
+            }
+            IEnumerator RequestUnreceivedPassRewards()
+            {
+                //deep copy queue
+                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedPassReward);
+                
+                foreach (var invokeDto in copiedList)
+                {
+                    bool isFinished = false;
+                    SBDebug.Log("[INVOKE] Dequeue unreceivedPassReward : " + invokeDto.value);
+                
+                    HistoryDto dto = new HistoryDto("PassInfo", invokeDto.value);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                
+                    GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            SBDebug.Log("[INVOKE] RequestUnreceivedPassRewards finished : " + invokeDto.value);
+                        }
+                    });
+                
+                    GameHistory.Check(historyRequestDto, responseDto =>
+                    {
+                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                        {
+                            var targetItem = LobbyScene.unreceivedPassReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) LobbyScene.unreceivedPassReward.Remove(targetItem);
+                            
+                            ViewController.OpenRewardPopup(responseDto.data, () =>
+                            {
+                                GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                isFinished = true;
+                            });
+                    
+                            SBDebug.Log("<color=red>[INVOKE] 패스 미수령 보상 수령 완료</color>");
+                        }
+                    });
+
+                    yield return new WaitUntil(() => isFinished);
+                }
             }
         }
 
@@ -1146,6 +1282,11 @@ namespace com.snowballs.SWHJ.presenter
             this.RemoveNotify();
             
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.UNCONFIRMED);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.DAILY_EVENT);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.PASS);
+            
+            if(_requestUnReceivedRewardsCoroutine != null)
+                CoroutineTaskManager.RemoveTask(_requestUnReceivedRewardsCoroutine);
         }
 
         //좌측, 우측 사이드 메뉴 세팅
@@ -1289,7 +1430,7 @@ namespace com.snowballs.SWHJ.presenter
                     .UpdateGauge(playerStorage.InfiniteModeTicket);
             }
 
-            this.StateChange(STATE.CheckTutorialVideo);
+            this.StateChange(STATE.AckCheck);
         }
         
         private void CheckTutorial()
