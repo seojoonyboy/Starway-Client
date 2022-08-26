@@ -51,8 +51,7 @@ public class AccumulateRewardItemView : MonoBehaviour
             new Rect(0.0f, 0.0f, defaultImageTexture.width, defaultImageTexture.height),
             new Vector2(0.5f, 0.5f), 100.0f
         );
-
-        this.isReceived = p.isReceived;
+        
         if (p.isReceived)
         {
             this.SetStateOpen();
@@ -81,14 +80,18 @@ public class AccumulateRewardItemView : MonoBehaviour
         this.descriptionModal = p.descriptionModal;
     }
 
-    private void SetStateOpen()
+    public void SetStateOpen()
     {
+        this.isReceived = true;
+        
         this.defaultObj.SetActive(false);
         this.openObj.SetActive(true);
     }
 
-    private void SetStateClose()
+    public void SetStateClose()
     {
+        this.isReceived = false;
+        
         this.defaultObj.SetActive(true);
         this.openObj.SetActive(false);
     }

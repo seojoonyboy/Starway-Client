@@ -32,8 +32,11 @@ public class AttendanceCheckPopup : Popup
     public STATE CurrentState => this._currentState;
 
     private int eventCode;
-    
+
+    private DailyDto dailyDto;
     private List<DailyReward> dailyRewards;
+    private List<DailyCumReward> dailyCumRewards;
+    
     private int totalAccumulateCount;
     private int todayReceivedReward;
     
@@ -70,7 +73,10 @@ public class AttendanceCheckPopup : Popup
     {
         Params pB = this.paramBuffer as Params;
         this.eventCode = pB.eventCode;
+        this.dailyDto = pB.dailyDto;
         this.dailyRewards = pB.dailyRewardData;
+        this.dailyCumRewards = pB.dailyCumRewardData;
+        
         this.SetWeightDict(pB.dailyRewardData);
         
         DailyDto dailyDto = pB.dailyDto;
@@ -577,7 +583,7 @@ public class AttendanceCheckPopup : Popup
             }
             rewardItemViewParams.number = dailyReward.DailyCumCount;
             rewardItemViewParams.playerLocale = playerLocale;
-            rewardItemViewParams.isReceived = this.totalAccumulateCount >= dailyReward.DailyCumCount;
+            rewardItemViewParams.isReceived = this.dailyDto.count >= dailyReward.DailyCumCount;
             rewardItemViewParams.dailyCumReward = dailyReward;
             rewardItemViewParams.descriptionModal = this.descriptionModal;
             
@@ -633,35 +639,24 @@ public class AttendanceCheckPopup : Popup
                 
                 eventData.dailyDto.count += 1;
                 
+                //도달된 누적보상이 있다면, 해당 누적보상 index값을 찾는다.
+                if (this.dailyCumRewards != null)
+                {
+                    for (int i = 0; i < this.dailyCumRewards.Count; i++)
+                    {
+                        DailyCumReward dailyCumReward = this.dailyCumRewards[i];
+                        if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
+                        {
+                            this.accumulateRewardItemViews[i].SetStateOpen();
+                        }
+                    }
+                }
+                
                 this.SetLocales();
                 
                 this.isRewardTask = false;
             });
         });
-    }
-
-    private int PeekRandomOne()
-    {
-        Random random = new Random();
-        
-        int sum = 0;
-        foreach (var keyValuePair in this._weightDict)
-        {
-            sum += keyValuePair.Value;
-        }
-
-        int selectedIndex = 0;
-        int rndIndex = random.Next(0, sum);
-        foreach (var keyValuePair in this._weightDict)
-        {
-            if (rndIndex < keyValuePair.Value)
-            {
-                selectedIndex = keyValuePair.Key;
-                break;
-            }
-            rndIndex -= keyValuePair.Value;
-        }
-        return selectedIndex;
     }
 
     //보상 수령 요청 (보상 코드, 선택 포지션)
@@ -697,12 +692,9 @@ public class AttendanceCheckPopup : Popup
                         ViewController.OpenRewardPopup(responseDto.data, () =>
                         {
                             GameStorage.ItemStorage.GetReward(responseDto.data);
-                        
-                            //2. 누적 보상 획득 연출
-                            this.OpenAccumReceivedPopup(() =>
-                            {
-                                cb?.Invoke(responseDto);
-                            });
+                            
+                            //누적 보상 연출?
+                            cb?.Invoke(responseDto);
                         });
                     }
                     else
