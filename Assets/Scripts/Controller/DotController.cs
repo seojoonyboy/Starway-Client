@@ -35,6 +35,13 @@ public class DotController
     // 없애는게 목적.
     public static List<int> PictureList;
 
+
+    // 없애는게 목적.
+    public static List<int> SpecialMagazineList;
+
+    // 없애는게 목적.
+    public static List<int> SpecialPictureList;
+
     public static void AddCard(int code)
     {
         if(CardList == null)
@@ -385,5 +392,185 @@ public class DotController
             PictureList = new List<int>();
         }
     }
+
+
+    /////////////////////////////////////////////    /////////////////////////////////////////////
+    /////////////////////////////////////////////    /////////////////////////////////////////////
+    /////////////////////////////////////////////    /////////////////////////////////////////////
+    ///
+
+    public static void AddSpecialMagazine(int code)
+    {
+        if (SpecialMagazineList == null)
+        {
+            LoadJsonSpecialMagazineData();
+        }
+
+        if (!SpecialMagazineList.Contains(code))
+        {
+            SpecialMagazineList.Add(code);
+            SaveJsonSpecialMagazineData();
+        }
+    }
+
+    public static void RemoveSpecialMagazine(int code)
+    {
+        if (SpecialMagazineList == null)
+        {
+            LoadJsonSpecialMagazineData();
+            return;
+        }
+
+        if (SpecialMagazineList.Contains(code))
+        {
+            SpecialMagazineList.Remove(code);
+            SaveJsonSpecialMagazineData();
+        }
+    }
+
+    public static bool ContainsSpecialMagazine(int code)
+    {
+        if (SpecialMagazineList == null)
+        {
+            LoadJsonSpecialMagazineData();
+        }
+
+        if (SpecialMagazineList.Contains(code))
+        {
+            return true;
+        }
+        return false;
+    }
+
+
+    static void SaveJsonSpecialMagazineData()
+    {
+        string path = Application.persistentDataPath + "/dot";
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+
+        FileStream fo = new FileStream(path + "/" + GameStorage.PlayerStorage.PlayerUID + "SpecialMagazine.txt", FileMode.Create);
+        StreamWriter sw = new StreamWriter(fo, System.Text.Encoding.UTF8);
+
+        sw.Write(JsonUtility.ToJson(new JsonListWrapper<int>(SpecialMagazineList)));
+        sw.Flush();
+        sw.Close();
+    }
+
+    static void LoadJsonSpecialMagazineData()
+    {
+        string path = Application.persistentDataPath + "/dot";
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+
+        if (File.Exists(path + "/" + GameStorage.PlayerStorage.PlayerUID + "SpecialMagazine.txt"))
+        {
+            StreamReader sr = new StreamReader(path + "/" + GameStorage.PlayerStorage.PlayerUID + "SpecialMagazine.txt");
+            SpecialMagazineList = JsonUtility.FromJson<JsonListWrapper<int>>(sr.ReadToEnd()).list;
+            sr.Close();
+        }
+        else
+        {
+            SpecialMagazineList = new List<int>();
+        }
+    }
+
+    /////////////////////////////////////////////    /////////////////////////////////////////////
+    /////////////////////////////////////////////    /////////////////////////////////////////////
+    /////////////////////////////////////////////    /////////////////////////////////////////////
+ 
+
+    public static void AddSpecialPicture(int code)
+    {
+        if (SpecialPictureList == null)
+        {
+            LoadJsonSpecialPictureData();
+        }
+
+        if (!SpecialPictureList.Contains(code))
+        {
+            SpecialPictureList.Add(code);
+            SaveJsonSpecialPictureData();
+        }
+    }
+
+    public static void RemoveSpecialPicture(int code)
+    {
+        if (SpecialPictureList == null)
+        {
+            LoadJsonSpecialPictureData();
+            return;
+        }
+
+        if (SpecialPictureList.Contains(code))
+        {
+            SpecialPictureList.Remove(code);
+            SaveJsonSpecialPictureData();
+        }
+    }
+
+    public static bool ContainsSpecialPicture(int code)
+    {
+        if (SpecialPictureList == null)
+        {
+            LoadJsonSpecialPictureData();
+        }
+
+        if (SpecialPictureList.Contains(code))
+        {
+            return true;
+        }
+        return false;
+    }
+
+
+    static void SaveJsonSpecialPictureData()
+    {
+        string path = Application.persistentDataPath + "/dot";
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+
+        FileStream fo = new FileStream(path + "/" + GameStorage.PlayerStorage.PlayerUID + "SpecialPicture.txt", FileMode.Create);
+        StreamWriter sw = new StreamWriter(fo, System.Text.Encoding.UTF8);
+
+        sw.Write(JsonUtility.ToJson(new JsonListWrapper<int>(SpecialPictureList)));
+        sw.Flush();
+        sw.Close();
+    }
+
+    static void LoadJsonSpecialPictureData()
+    {
+        string path = Application.persistentDataPath + "/dot";
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+
+        if (File.Exists(path + "/" + GameStorage.PlayerStorage.PlayerUID + "SpecialPicture.txt"))
+        {
+            StreamReader sr = new StreamReader(path + "/" + GameStorage.PlayerStorage.PlayerUID + "SpecialPicture.txt");
+            SpecialPictureList = JsonUtility.FromJson<JsonListWrapper<int>>(sr.ReadToEnd()).list;
+            sr.Close();
+        }
+        else
+        {
+            SpecialPictureList = new List<int>();
+        }
+    }
+
 
 }

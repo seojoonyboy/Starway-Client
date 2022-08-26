@@ -132,23 +132,23 @@ namespace com.snowballs.SWHJ.presenter
             param.Code = 52;
 
             var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
-            var pictureData = SBDataSheet.Instance.StageMagazinePicture[GameStorage.MagazineStorage.PictureRewards[0]]; // <<------------------ 이 숫자 바꾸면 됨.
+            var pictureData = SBDataSheet.Instance.StageMagazinePicture[GameStorage.MagazineStorage.PictureRewards[0]];
 
             param.contextLocaleCode = data[0].DesLocale;
             param.contextArgs = new string[] { pictureData.OpenLevel.ToString() };
             param.yesBtnLocaleCode = data[1].DesLocale;
             param.noBtnLocaleCode = data[2].DesLocale;
 
-            param.imagePath = TextureController.GetTexturePath(pictureData.GetMagazineResourceBySmallImage());// new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + pictureData.GetMagazineResourceBySmallImage().KoKRAddress);
+            param.imagePath = TextureController.GetTexturePath(pictureData.GetMagazineResourceBySmallImage());
 
             param.Enjoy = (pop) =>
             {
                 GameStorage.SelectedMagazineCode = pictureData.Group;
-                GameStorage.SelectedPictureDataIndex = pictureData.OrderIndex - 1;// 2 - 1;
+                GameStorage.SelectedPictureDataIndex = pictureData.OrderIndex - 1;
 
                 List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
-                var path = TextureController.GetTexturePath(pictureData.GetMagazineResourceByLargeImage());// new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + pictureData.GetMagazineResourceByLargeImage().KoKRAddress);
+                var path = TextureController.GetTexturePath(pictureData.GetMagazineResourceByLargeImage());
 
                 pathList.Add(path);
 
@@ -1094,7 +1094,8 @@ namespace com.snowballs.SWHJ.presenter
         {
             if (GameStorage.MagazineStorage.MagazineRewards.Count == 0)
             {
-                this.OpenPictureRewardPopup();
+                GameStorage.MagazineStorage.CheckSpecialMagazinePopup();
+                this.OpenSpecialMagaZineRewardPopup();
             }
             else
             {
@@ -1123,6 +1124,42 @@ namespace com.snowballs.SWHJ.presenter
                 });
             }
         }
+
+
+        private void OpenSpecialMagaZineRewardPopup()
+        {
+            if (GameStorage.MagazineStorage.SpecialMagazinePopupCodes.Count == 0)
+            {
+                this.OpenPictureRewardPopup();
+            }
+            else
+            {
+                // 로비 처음 들어올때 체크해서 있으면 띄우는 형식으로 구현하면 됨.
+                MagazineReceivePopup.Params param = new MagazineReceivePopup.Params();
+                param.Code = 51;
+
+                var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+                var magazineData = SBDataSheet.Instance.SpecialMagazineInfo[GameStorage.MagazineStorage.SpecialMagazinePopupCodes[0]];
+
+                param.dummyContext = string.Format("[{0}]오픈!", LocaleController.GetLocale(magazineData.GetMagazineLocaleByTitleLocale()));
+                param.yesBtnLocaleCode = data[1].DesLocale;
+
+                param.imagePath = TextureController.GetTexturePath(magazineData.GetMagazineResourceByCoverImage());
+
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.GetMagazine);
+
+                string playerPrefsString = string.Format("SpecialMagazine_{0}", magazineData.Code);
+
+                PlayerPrefs.SetString(playerPrefsString, "1");
+
+                Popup.Load("Album/MagazineReceivePopup", param, (pop, result) =>
+                {
+                    GameStorage.MagazineStorage.SpecialMagazinePopupCodes.RemoveAt(0);
+                    OpenSpecialMagaZineRewardPopup();
+                });
+            }
+        }
+
 
 
         private void CheckSubscriptionPopup()

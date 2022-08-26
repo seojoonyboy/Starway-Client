@@ -522,6 +522,8 @@ public static class ViewController
         {
             var pictureCode = SBDataSheet.Instance.ItemProduction[pictures[i].code].ConnectCode;
             GameStorage.MagazineStorage.SpecialMagazineRewards.Add(pictureCode);
+
+            DotController.AddSpecialPicture(pictureCode);
         }
     }
 

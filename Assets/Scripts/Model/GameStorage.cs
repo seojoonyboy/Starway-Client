@@ -4237,6 +4237,7 @@ namespace com.snowballs.SWHJ.client.model
         public List<int> MagazineRewards = new List<int>();
         public List<int> PictureRewards = new List<int>();
 
+        public List<int> SpecialMagazinePopupCodes = new List<int>();
         // 임시용
         public List<int> SpecialMagazineRewards = new List<int>();
         public List<int> SpecialPicture = new List<int>()
@@ -4359,6 +4360,29 @@ namespace com.snowballs.SWHJ.client.model
             });
 
             return pictures;
+        }
+
+
+
+
+        public void CheckSpecialMagazinePopup()
+        {
+            SpecialMagazinePopupCodes.Clear();
+
+            foreach (SpecialMagazineInfo info in SBDataSheet.Instance.SpecialMagazineInfo.Values)
+            {
+                string playerPrefsString = string.Format("SpecialMagazine_{0}", info.Code);
+
+                if (SBTime.Instance.ServerTime >= info.DT_Open && !PlayerPrefs.HasKey(playerPrefsString))
+                {
+                    if (SBTime.Instance.ServerTime >= info.DT_NoticeStart && SBTime.Instance.ServerTime <= info.DT_NoticeEnd)
+                    {
+                        SpecialMagazinePopupCodes.Add(info.Code);
+
+                        DotController.AddSpecialMagazine(info.Code);
+                    }
+                }
+            }
         }
     }
 
