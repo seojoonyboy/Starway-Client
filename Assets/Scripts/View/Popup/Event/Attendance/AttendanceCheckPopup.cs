@@ -329,6 +329,16 @@ public class AttendanceCheckPopup : Popup
         });
     }
 
+    //보상 획득시 다른 슬롯 모두 잠금
+    private void LockAllItemViews()
+    {
+        for (int i = 0; i < this.gridItems.Length; i++)
+        {
+            AttendanceItem attendanceItem = this.gridItems[i];
+            attendanceItem.canOpen = false;
+        }
+    }
+
     private void UpdateSeasonRemainingTime(TimeSpan time)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -597,6 +607,8 @@ public class AttendanceCheckPopup : Popup
         if(!attendanceItem.CanClick()) return;
         
         this.isRewardTask = true;
+
+        this.LockAllItemViews();
         
         attendanceItem.OnClick((slotIndex) =>
         {
@@ -614,8 +626,14 @@ public class AttendanceCheckPopup : Popup
                 eventData.dailyDto.todayReceivedPos = slotIndex;
 
                 var targetReward = this.dailyRewards.Find(x => x.Item == acquiredItemDto.acquiredItems[0].code);
-                if(targetReward != null)
-                    eventData.dailyDto.todayReceivedReward = targetReward.Code;
+                if (targetReward != null)
+                {
+                    this.todayReceivedReward = eventData.dailyDto.todayReceivedReward = targetReward.Code;
+                }
+                
+                eventData.dailyDto.count += 1;
+                
+                this.SetLocales();
                 
                 this.isRewardTask = false;
             });
