@@ -28,9 +28,10 @@ namespace Artistar.Puzzle.Core
         // 블럭생성 능력이 있는가?
         // this.Type의 속성이 CellAttr.Genesis일 경우, Ref멤버임(Stage.Genesises의 참조)
         public Genesis genesis = null;
-
-        // 화면내 셀 게임오프젝트, 레퍼런스
-        // public GameObject gameObject = null;
+        // 워프넘버 : WrapIn <-> WrapOut 매칭하기 위한 고유번호
+        public int wrapNumber = -1;
+        // WRAPIN 이라면 매칭되는 WRAPOUT/IN 셀레퍼를 둔다.
+        public Cell wrapCell = null;
 
         public Cell() : base()
         {
@@ -67,6 +68,8 @@ namespace Artistar.Puzzle.Core
                 obj.Add("rightBlock", this.rightBlock.ToJObject());
             if (null != this.belowBlock)
                 obj.Add("belowBlock", this.belowBlock.ToJObject());
+            if (-1 != this.wrapNumber)
+                obj.Add("wrapNumber", (int)this.wrapNumber);
             return obj;
         }
 
@@ -87,6 +90,7 @@ namespace Artistar.Puzzle.Core
             this.bottomBlock = null != obj["bottomBlock"] ? Block.Factory(obj["bottomBlock"] as JObject) : null;
             this.rightBlock = null != obj["rightBlock"] ? Block.Factory(obj["rightBlock"] as JObject) : null;
             this.belowBlock = null != obj["belowBlock"] ? Block.Factory(obj["belowBlock"] as JObject) : null;
+            this.wrapNumber = null != obj["wrapNumber"] ? (int)obj["wrapNumber"] : -1;
         }            
     }
 }

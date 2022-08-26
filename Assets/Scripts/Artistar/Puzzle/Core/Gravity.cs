@@ -4,6 +4,12 @@ using UnityEngine;
 
 namespace Artistar.Puzzle.Core
 {
+    public enum TossType 
+    {
+        Normal = 0,
+        Wraping = 1,
+    };
+
     public class Toss
     {
         public int no;
@@ -11,12 +17,14 @@ namespace Artistar.Puzzle.Core
         public Cell to;
         public Vector3 fromPosition;
         public Block block;
-        public Toss(int no, Cell from, Cell to, Block block)
+        public TossType type;
+        public Toss(int no, Cell from, Cell to, Block block, TossType type = TossType.Normal)
         {
             this.no = no;
             this.from = from;
             this.to = to;
             this.block = block;
+            this.type = type;
         }
         public bool IsGenesis {
             get { return this.from == null; }
@@ -103,18 +111,27 @@ namespace Artistar.Puzzle.Core
             // NOTE: 워프 기능 때문에 역순으로 해야 할지 논의 필요
             foreach (Zone z in s.zones) {
                 // NOTO: 맨 밑바닥은 고정으로 확정 -> -1함
-                for (int r = z.bottom - 1; z.top <= r; r--) {
-
-                    // TODO: 워프인 셀이라면, 워프아웃 셀쪽을 검사해서 비어 있다면 그쪽으로 블럭을 이동시켜 준다.
-
+                for (int r = z.bottom; z.top <= r; r--) {
                     // 1.바로아래 이동
                     for (int c = z.right; z.left <= c; c--) {
                         Cell from = s.cells[r, c];
                         // 셀이 살아 있고 셀 내의 블럭이 이동가능하고 플로팅의 경우에만 이동 가능한지 체크
                         if (Gravity.IsMoveableBlock(from)) {
-                            Toss toss;
-                            if (Gravity.UpdateDownCell(no, s, z, from, ref fromCells, out toss))
-                                result.Add(toss);
+                            // 워프인 셀이라면, 워프아웃 셀쪽을 검사해서 비어 있다면 그쪽으로 블럭을 이동시켜 준다.
+                            if (CellAttr.WarpIn == from.attr) {
+                                Debug.Log("TOSS IsWrapIn");
+                                // 워프아웃쪽 셀이 비어 있다면 워프 아웃셀로 이동 시켜준다.
+                                Cell wrapOutCell = from.wrapCell;
+                                Toss toss;
+                                if (Gravity.UpdateWrap(no, s, z, from, wrapOutCell, ref fromCells, out toss))
+                                    result.Add(toss);
+                            } else {
+                                if (r < z.bottom) {
+                                    Toss toss;
+                                    if (Gravity.UpdateDownCell(no, s, z, from, ref fromCells, out toss))
+                                        result.Add(toss);
+                                }
+                            }
                         }
                     }
                 }
@@ -204,6 +221,20 @@ namespace Artistar.Puzzle.Core
             fromCells = null;
             tosses = 0 < result.Count ? result : null;
             return null != tosses;
+        }
+
+
+        private static bool UpdateWrap(int no, Stage s, Zone z, Cell from, Cell to, ref HashSet<Cell> fromCells, out Toss toss)
+        {
+            if (CellType.Alive == to.type && null == to.block) {
+                s.ChangeBlocks(from, to);
+                toss = new Toss(no, from, to, to.block, TossType.Wraping);
+                fromCells.Add(from);
+                return true;
+            }
+            toss = null;
+            return false;
+
         }
 
         // 셀 하나를 이동가능한지 업데이트 한다.
