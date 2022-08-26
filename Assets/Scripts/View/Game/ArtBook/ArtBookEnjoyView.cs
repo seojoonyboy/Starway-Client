@@ -37,7 +37,6 @@ namespace com.snowballs.SWHJ.client.view
             public string lobbybackgroundIngText;
         }
 
-
         /// 스크롤
         [SerializeField] private EnhancedScroller scroller;
 
@@ -91,6 +90,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text lobbyBackgoundOnText;
         [SerializeField] private TMP_Text lobbyBackgoundIngText;
 
+        [SerializeField] private TMP_Text allButtonText;
+        [SerializeField] private TMP_Text messageButtonText;
+
 
         bool isInit = false;
         public override void Refresh()
@@ -121,6 +123,12 @@ namespace com.snowballs.SWHJ.client.view
 
             this.lobbyBackgoundOnText.text = param.lobbybackgroundText;
             this.lobbyBackgoundIngText.text = param.lobbybackgroundIngText;
+        }
+
+        public void SetText(string allText, string messageText)
+        {
+            this.allButtonText.text = allText;
+            this.messageButtonText.text = messageText;
         }
 
         bool isTween = false;

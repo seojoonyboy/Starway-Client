@@ -86,6 +86,33 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetMagazineLocale(int code)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.MagazineLocale.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.MagazineLocale[code].KoKR;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.MagazineLocale[code].EnUS;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
+
     public static string GetExtraLocale(int code)
     {
         string result = string.Empty;

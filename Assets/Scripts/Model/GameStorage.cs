@@ -4242,7 +4242,7 @@ namespace com.snowballs.SWHJ.client.model
         public List<int> SpecialMagazineRewards = new List<int>();
         public List<int> SpecialPicture = new List<int>()
         {
-            100 ,101, 102, 103, 104
+            100, 101 ,102,  103, 104
         };
          
 
