@@ -26,6 +26,9 @@ public class PackageBuyPopup : Popup
 
     [SerializeField] private Button buyButton;
 
+    [SerializeField] private GameObject remainingBackground;
+    [SerializeField] private GameObject remainingIcon;
+
     public new class Params : Popup.Params
     {
         public StoreStorage.RecommendStoreData data;
@@ -74,15 +77,26 @@ public class PackageBuyPopup : Popup
             this.buyButton.transform.localPosition = new Vector3(0f, -566f, 0f);
         }
 
-        var now = param.timeFunc();
-        var remainingTime = param.endTime - now;
-
-        var signal = new CancellableSignal(() =>
+        if (param.endTime == DateTime.MaxValue)
         {
-            return this == null;
-        });
+            this.remainingBackground.gameObject.SetActive(false);
+            this.remainingIcon.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.remainingBackground.gameObject.SetActive(true);
+            this.remainingIcon.gameObject.SetActive(true);
 
-        CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+            var now = param.timeFunc();
+            var remainingTime = param.endTime - now;
+
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
+
+            CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+        }
 
     }
 

@@ -1193,7 +1193,7 @@ namespace com.snowballs.SWHJ.presenter
                 var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
                 var magazineData = SBDataSheet.Instance.SpecialMagazineInfo[GameStorage.MagazineStorage.SpecialMagazinePopupCodes[0]];
 
-                param.dummyContext = string.Format("[{0}]오픈!", LocaleController.GetLocale(magazineData.GetMagazineLocaleByTitleLocale()));
+                param.dummyContext = string.Format(LocaleController.GetMagazineLocale(9999), LocaleController.GetLocale(magazineData.GetMagazineLocaleByTitleLocale()));
                 param.yesBtnLocaleCode = data[1].DesLocale;
 
                 param.imagePath = TextureController.GetTexturePath(magazineData.GetMagazineResourceByCoverImage());

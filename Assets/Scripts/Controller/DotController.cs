@@ -263,6 +263,16 @@ public class DotController
         return false;
     }
 
+    public static int GetMagazineListCount()
+    {
+        if (MagazineList == null)
+        {
+            LoadJsonMagazineData();
+        }
+
+        return MagazineList.Count;
+    }
+
 
     static void SaveJsonMagazineData()
     {
@@ -442,7 +452,15 @@ public class DotController
         return false;
     }
 
+    public static int GetSpecialMagazineListCount()
+    {
+        if (SpecialMagazineList == null)
+        {
+            LoadJsonSpecialMagazineData();
+        }
 
+        return SpecialMagazineList.Count;
+    }
     static void SaveJsonSpecialMagazineData()
     {
         string path = Application.persistentDataPath + "/dot";

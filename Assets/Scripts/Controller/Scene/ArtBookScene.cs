@@ -55,6 +55,9 @@ namespace com.snowballs.SWHJ.presenter
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
+
+            this.artBookView.ArtBookMainView.SetText(LocaleController.GetSystemLocale(37), LocaleController.GetSystemLocale(36));
+            this.artBookView.ArtBookEnjoyView.SetText(LocaleController.GetSystemLocale(38), LocaleController.GetSystemLocale(39));
         }
 
         private void Start()
@@ -410,7 +413,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level);
+                bool isLevelNew = DotController.GetMagazineListCount() > 0;
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level, isLevelNew);
 
                 this.type = MagazineType.Level;
                 this.artBookView.SetBackgdround(type);
@@ -477,7 +482,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special);
+                bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special, isSpecialNew);
 
                 this.type = MagazineType.Special;
                 this.artBookView.SetBackgdround(type);
@@ -701,15 +708,24 @@ namespace com.snowballs.SWHJ.presenter
                         this.OpenSpecialPictureList.Add(pictures[i]);
                     }
                 }
-                int dataIndex = 0;
 
-                for (int i = 0; i < this.OpenSpecialPictureList.Count; i++)
+               // int dataIndex = 0;
+
+                /* for(int i =0; i < pictures.Count; i++)
+                 {
+                     if(pictures[i].Code ==  )
+                 }*/
+
+                Debug.Log("selectedPictureDataIndex = " + selectedPictureDataIndex);
+
+              /*  for (int i = 0; i < this.OpenSpecialPictureList.Count; i++)
                 {
                     if (this.OpenSpecialPictureList[i].Code == pictures[this.selectedPictureDataIndex].Code)
                     {
                         dataIndex = i;
+                        break;
                     }
-                }
+                }*/
 
                 param.isAllButtonNew = false;
 
@@ -738,15 +754,15 @@ namespace com.snowballs.SWHJ.presenter
                 param.message = "";// GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[selectedPictureDataIndex].Code);
 
 
-                param.isLeft = (dataIndex != 0);
+                param.isLeft = (selectedPictureDataIndex != 0);
 
                 //     int pictureAllCount = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode).Count;
 
-                param.isRight = ((dataIndex + 1) < openCount);
+                param.isRight = ((selectedPictureDataIndex + 1) < openCount);
 
 
 
-                param.currentCount = this.OpenSpecialPictureList[dataIndex].OrderIndex.ToString();
+                param.currentCount = this.OpenSpecialPictureList[selectedPictureDataIndex].OrderIndex.ToString();
 
                 param.lobbybackgroundText = LocaleController.GetSystemLocale(30);
                 param.lobbybackgroundIngText = LocaleController.GetSystemLocale(31);
@@ -943,11 +959,15 @@ namespace com.snowballs.SWHJ.presenter
         void OnSpecial(GameObject go)
         {
             this.SetMainSpecialMagazine(true);
+
+            this.RemoveMagazineRedDot();
         }
 
         void OnLevel(GameObject go)
         {
             this.SetMainLevelMagazine(true);
+
+            this.RemoveSpecialMagazineRedDot();
         }
 
         void OnHelp(GameObject go)
