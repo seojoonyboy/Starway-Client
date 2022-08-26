@@ -821,6 +821,9 @@ namespace com.snowballs.SWHJ.presenter
                     
                     //이벤트 공지 팝업
                     this.OpenEventNoticePopup();
+                    
+                    //패스 공지 팝업
+                    this.OpenPassNoticePopup();
                     break;
             }
         }
@@ -847,6 +850,55 @@ namespace com.snowballs.SWHJ.presenter
                     Popup.Load("EventNoticePopup", param, (pop, result) =>
                     {
 
+                    });
+                }
+            }
+        }
+
+        public void OpenPassNoticePopup()
+        {
+            //보여줄 패스가 없으면 생략
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            var displayCount = eventStorage.PassEventDisplayList.Count;
+            if(displayCount == 0) return;
+
+            if (GameStorage.PassNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+            {
+                return;
+            }
+            else
+            {
+                //패스는 동시에 1개만 존재한다는 가정으로...
+                if (SceneController.previousSceneId == SceneController.Scene.Login)
+                {
+                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    PassOpenNoticePopup.Params popupParam = new PassOpenNoticePopup.Params();
+
+                    var targetPassInfo = eventStorage.PassEventDisplayList[0].passInfo;
+                    int eventCode = targetPassInfo.Code;
+                    int openPopupResCode = targetPassInfo.OpenPopUpRes;
+                    
+                    string backgroundResAddress = String.Empty;
+                    if (playerStorage.Locale == "ko")
+                    {
+                        backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].KoKRAddress;
+                    }
+                    else
+                    {
+                        backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].EnUSAddress;
+                    }
+                    string filePath = AssetPathController.PATH_FOLDER_ASSETS + backgroundResAddress;
+
+                    WWWFile.DownloadPath downloadPath =
+                        new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
+                    
+                    TextureController.GetTexture(downloadPath, false, (isSuccess, backgroundTexture) =>
+                    {
+                        popupParam.mainTexture = backgroundTexture;
+                        popupParam.toggleContextLocaleCode = 12802;
+                        popupParam.isCloseBtnNeed = true;
+                        
+                        Popup.Load("Event/Pass/PassOpenNoticePopup", popupParam, (popup, result) => { });
                     });
                 }
             }

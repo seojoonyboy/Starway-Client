@@ -103,6 +103,11 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString("EventNoticeTodayDate", value); }
         }
 
+        public static string PassNoticeTodayDate
+        {
+            get { return PlayerPrefs.GetString("PassNoticeTodayDate", "0"); }
+            set { PlayerPrefs.SetString("PassNoticeTodayDate", value); }
+        }
 
         public static int MyCardOrderType
         {
