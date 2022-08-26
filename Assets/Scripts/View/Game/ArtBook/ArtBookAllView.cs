@@ -29,7 +29,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text title;
         [SerializeField] private TMP_Text desc;
 
-        [SerializeField] private TMP_Text progress;
+        [SerializeField] private GameObject progress;
+        [SerializeField] private TMP_Text progressText;
 
         public EnhancedScroller Scroller
         {
@@ -83,7 +84,7 @@ namespace com.snowballs.SWHJ.client.view
             else
             {
                 this.progress.gameObject.SetActive(true);
-                this.progress.text = param.progressText;
+                this.progressText.text = param.progressText;
             }
         }
 

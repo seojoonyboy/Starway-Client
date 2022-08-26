@@ -153,6 +153,9 @@ public class AttendanceItem : MonoBehaviour
 
     public void OnClick(Action<int> cb)
     {
+        this.isOpened = true;
+        this.canOpen = false;
+        
         CoroutineTaskManager.AddTask(DoEffect(() => { cb?.Invoke(this.itemIndex); }));
         
         IEnumerator DoEffect(Action effectFinished)
@@ -166,7 +169,6 @@ public class AttendanceItem : MonoBehaviour
             );
             
             yield return new WaitForSeconds(1.5f);
-            
             effectFinished?.Invoke();
         }
     }

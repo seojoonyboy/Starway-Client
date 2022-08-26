@@ -186,7 +186,7 @@ public class TutorialManager : MonoBehaviour
         Popup.Load("Tutorial/IngameTutorialPopup", popupParam, (popup, result) =>
         {
             GameScene.Instance.sceneCam.enabled = false;
-            this.onVideoFinished?.Invoke();
+            onFinished?.Invoke();
         });
 
         this._tutorialRecord.recordDict[code] = true;

@@ -13,6 +13,7 @@ using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.view;
 using System.Linq;
 using Unity.VisualScripting;
+using Snowballs.Sheets.Data;
 
 public static class ViewController
 {
@@ -522,6 +523,8 @@ public static class ViewController
         {
             var pictureCode = SBDataSheet.Instance.ItemProduction[pictures[i].code].ConnectCode;
             GameStorage.MagazineStorage.SpecialMagazineRewards.Add(pictureCode);
+
+            DotController.AddSpecialPicture(pictureCode);
         }
     }
 
@@ -688,7 +691,7 @@ public static class ViewController
         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
         var pictureData = SBDataSheet.Instance.SpecialMagazinePicture[GameStorage.MagazineStorage.SpecialMagazineRewards[0]];
 
-        param.dummyContext = string.Format("[{0}] 획득", LocaleController.GetLocale(pictureData.GetItemProductionByOpenMagazineItem().GetItemLocaleByNameLocale()));
+        param.dummyContext = string.Format(LocaleController.GetMagazineLocale(9998), LocaleController.GetLocale(pictureData.GetItemProductionByOpenMagazineItem().GetItemLocaleByNameLocale()));
         param.yesBtnLocaleCode = data[1].DesLocale;
         param.noBtnLocaleCode = data[2].DesLocale;
 
@@ -698,9 +701,6 @@ public static class ViewController
         {
             // 일반과 이벤트 처리 필요.
             GameStorage.MagazinePageType = MagazineType.Special;
-
-            GameStorage.SelectedMagazineCode = pictureData.Group;
-            GameStorage.SelectedPictureDataIndex = pictureData.OrderIndex - 1; // 수정해야할듯.
 
             List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
@@ -715,7 +715,31 @@ public static class ViewController
 
                 GameStorage.ItemStorage.GetReward(rewards);
 
+                GameStorage.SelectedMagazineCode = pictureData.Group;
+
+                var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(pictureData.Group);
+
+                List<SpecialMagazinePicture> OpenSpecialPictureList = new List<SpecialMagazinePicture>();
+
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    {
+                        OpenSpecialPictureList.Add(pictures[i]);
+                    }
+                }
+
+                for (int i = 0; i < OpenSpecialPictureList.Count; i++)
+                {
+                    if (OpenSpecialPictureList[i].Code == pictureData.Code)
+                    {
+                        GameStorage.SelectedPictureDataIndex = i;
+                        break;
+                    }
+                }
+
                 pop.Close();
+
                 SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                 {
                     LoadingIndicator.Hide();

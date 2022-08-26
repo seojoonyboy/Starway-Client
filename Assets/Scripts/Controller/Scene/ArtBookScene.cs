@@ -19,6 +19,8 @@ namespace com.snowballs.SWHJ.presenter
 
         List<int> showMagazineCodeList = new List<int>();
 
+        List<int> showSpecialMagazineCodeList = new List<int>();
+
         MagazineType type = MagazineType.Level;
 
         List<SpecialMagazinePicture> OpenSpecialPictureList = new List<SpecialMagazinePicture>();
@@ -44,21 +46,22 @@ namespace com.snowballs.SWHJ.presenter
         private void Awake()
         {
             this.artBookView = (ArtBookView)this.mainSceneView;
-            // 임시
-            
-            type = GameStorage.MagazinePageType;
 
+            // 임시     
+            type = GameStorage.MagazinePageType;
             GameStorage.MagazinePageType = MagazineType.Level;
 
             SceneController.SetSceneInstance(this);
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
+
+            this.artBookView.ArtBookMainView.SetText(LocaleController.GetSystemLocale(37), LocaleController.GetSystemLocale(36));
+            this.artBookView.ArtBookEnjoyView.SetText(LocaleController.GetSystemLocale(38), LocaleController.GetSystemLocale(39));
         }
 
         private void Start()
         {
-
             this.BindMainViewEvents();
         }
 
@@ -153,8 +156,6 @@ namespace com.snowballs.SWHJ.presenter
                     }
                     else
                     {
-                        // 일반과 이벤트 처리 필요.
-
                         this.selectedMagazineCode = GameStorage.SelectedMagazineCode;
                         this.selectedPictureDataIndex = GameStorage.SelectedPictureDataIndex;
                         this.StateChange(STATE.Enjoy);
@@ -412,7 +413,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level);
+                bool isLevelNew = DotController.GetMagazineListCount() > 0;
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level, isLevelNew);
 
                 this.type = MagazineType.Level;
                 this.artBookView.SetBackgdround(type);
@@ -479,7 +482,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special);
+                bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special, isSpecialNew);
 
                 this.type = MagazineType.Special;
                 this.artBookView.SetBackgdround(type);
@@ -504,10 +509,10 @@ namespace com.snowballs.SWHJ.presenter
 
                     var pictures = GameStorage.MagazineStorage.SpecialPictureListByOrderIndex(selectedMagazineCode);
 
-                /*if (!showMagazineCodeList.Contains(selectedMagazineCode))
-                {
-                    showMagazineCodeList.Add(selectedMagazineCode);
-                }*/
+                    if (!showSpecialMagazineCodeList.Contains(selectedMagazineCode))
+                    {
+                        showSpecialMagazineCodeList.Add(selectedMagazineCode);
+                    }
 
                     this.OpenSpecialPictureList.Clear();
                     for (int i = 0; i < pictures.Count; i++)
@@ -607,7 +612,7 @@ namespace com.snowballs.SWHJ.presenter
                     param.isMessage = false;// !string.IsNullOrEmpty(GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[dataIndex].Code));
 
                     //셋팅해야함
-                    param.isNew = false;// DotController.ContainsPicture(pictures[dataIndex].Code);
+                    param.isNew = DotController.ContainsSpecialPicture(pictures[dataIndex].Code);
 
 
                     param.lockDesc = LocaleController.GetLocale(pictures[dataIndex].GetMagazineLocaleByConditionLocale());
@@ -703,35 +708,44 @@ namespace com.snowballs.SWHJ.presenter
                         this.OpenSpecialPictureList.Add(pictures[i]);
                     }
                 }
-                int dataIndex = 0;
 
-                for (int i = 0; i < this.OpenSpecialPictureList.Count; i++)
+               // int dataIndex = 0;
+
+                /* for(int i =0; i < pictures.Count; i++)
+                 {
+                     if(pictures[i].Code ==  )
+                 }*/
+
+                Debug.Log("selectedPictureDataIndex = " + selectedPictureDataIndex);
+
+              /*  for (int i = 0; i < this.OpenSpecialPictureList.Count; i++)
                 {
                     if (this.OpenSpecialPictureList[i].Code == pictures[this.selectedPictureDataIndex].Code)
                     {
                         dataIndex = i;
+                        break;
                     }
-                }
+                }*/
 
                 param.isAllButtonNew = false;
 
-                /*for (int i = 0; i < pictures.Count; i++)
+                for (int i = 0; i < pictures.Count; i++)
                 {
                     if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
                     {
                         if(this.OpenSpecialPictureList[selectedPictureDataIndex].Code != pictures[i].Code)
                         {
-                            if (DotController.ContainsPicture(pictures[i].Code))
+                            if (DotController.ContainsSpecialPicture(pictures[i].Code))
                             {
                                 param.isAllButtonNew = true;
                                 break;
                             }
                         }
                     }
-                }*/
+                }
 
                 // 셋팅 필요.
-                param.isNew = false;// DotController.ContainsPicture(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+                param.isNew = DotController.ContainsSpecialPicture(this.OpenSpecialPictureList[selectedPictureDataIndex].Code);
 
                 // 셋팅 필요.
                 param.isLobby = false;// GameStorage.PlayerStorage.GetDelegatePicture == (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
@@ -740,15 +754,15 @@ namespace com.snowballs.SWHJ.presenter
                 param.message = "";// GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[selectedPictureDataIndex].Code);
 
 
-                param.isLeft = (dataIndex != 0);
+                param.isLeft = (selectedPictureDataIndex != 0);
 
                 //     int pictureAllCount = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode).Count;
 
-                param.isRight = ((dataIndex + 1) < openCount);
+                param.isRight = ((selectedPictureDataIndex + 1) < openCount);
 
 
 
-                param.currentCount = this.OpenSpecialPictureList[dataIndex].OrderIndex.ToString();
+                param.currentCount = this.OpenSpecialPictureList[selectedPictureDataIndex].OrderIndex.ToString();
 
                 param.lobbybackgroundText = LocaleController.GetSystemLocale(30);
                 param.lobbybackgroundIngText = LocaleController.GetSystemLocale(31);
@@ -906,20 +920,18 @@ namespace com.snowballs.SWHJ.presenter
                 param.isClear = false;
 
                 param.isRedDot = false;
-                /*if (param.isAvailable)
+
+                if (param.isAvailable)
                 {
                     for (int i = 0; i < pictures.Count; i++)
                     {
-                        if (GameStorage.PlayerStorage.GetCurrentNormalStageLevel >= pictures[i].OpenLevel)
+                        if (DotController.ContainsSpecialMagazine(data.Code) || DotController.ContainsSpecialPicture(pictures[i].Code))
                         {
-                            if (DotController.ContainsMagazine(data.Code) || DotController.ContainsPicture(pictures[i].Code))
-                            {
-                                param.isRedDot = true;
-                                break;
-                            }
+                            param.isRedDot = true;
+                            break;
                         }
                     }
-                }*/
+                }
 
                 param.title = LocaleController.GetLocale(data.GetMagazineLocaleByTitleLocale());
 
@@ -947,11 +959,15 @@ namespace com.snowballs.SWHJ.presenter
         void OnSpecial(GameObject go)
         {
             this.SetMainSpecialMagazine(true);
+
+            this.RemoveMagazineRedDot();
         }
 
         void OnLevel(GameObject go)
         {
             this.SetMainLevelMagazine(true);
+
+            this.RemoveSpecialMagazineRedDot();
         }
 
         void OnHelp(GameObject go)
@@ -976,8 +992,16 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnEnjoyClose(GameObject go)
         {
-            var code = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code;
-            RemovePictureRedDot(code);
+            if (type == MagazineType.Level)
+            {
+                var code = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code;
+                RemovePictureRedDot(code);
+            }
+            else
+            {
+                var code = this.OpenSpecialPictureList[selectedPictureDataIndex].Code;
+                RemoveSpecialPictureRedDot(code);
+            }
 
             this.selectedPictureDataIndex = 0;
 
@@ -997,9 +1021,16 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnEnjoyAll(GameObject go)
         {
-            var code = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code;
-            RemovePictureRedDot(code);
-
+            if (type == MagazineType.Level)
+            {
+                var code = SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code;
+                RemovePictureRedDot(code);
+            }
+            else
+            {
+                var code = this.OpenSpecialPictureList[selectedPictureDataIndex].Code;
+                RemoveSpecialPictureRedDot(code);
+            }
             this.selectedPictureDataIndex = 0;
             this.StateChange(STATE.All);
         }
@@ -1219,7 +1250,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
                     this.artBookView.ArtBookAllView.gameObject.SetActive(false);
 
-                    this.RemoveAllPictureRedDot();
+                    this.RemoveAllSpecialPictureRedDot();
 
                     this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
 
@@ -1236,7 +1267,14 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnAllClose(GameObject go)
         {
-            this.RemoveAllPictureRedDot();
+            if (type == MagazineType.Level)
+            {
+                this.RemoveAllPictureRedDot();
+            }
+            else
+            {
+                this.RemoveAllSpecialPictureRedDot();
+            }
 
             this.StateChange(STATE.Main);
 
@@ -1252,6 +1290,11 @@ namespace com.snowballs.SWHJ.presenter
             DotController.RemovePicture(pictureCode);
         }
 
+        void RemoveSpecialPictureRedDot(int pictureCode)
+        {
+            DotController.RemoveSpecialPicture(pictureCode);
+        }
+
         void RemoveAllPictureRedDot()
         {
             var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
@@ -1263,11 +1306,30 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
+        void RemoveAllSpecialPictureRedDot()
+        {
+            var data = SBDataSheet.Instance.SpecialMagazineInfo[selectedMagazineCode];
+            var pictures = SBDataSheet.Instance.GetSpecialMagazinePictureListByGroup(data.Code);
+
+            for (int i = 0; i < pictures.Count; i++)
+            {
+                DotController.RemoveSpecialPicture(pictures[i].Code);
+            }
+        }
+
         void RemoveMagazineRedDot()
         {
             for (int i = 0; i < showMagazineCodeList.Count; i++)
             {
                 DotController.RemoveMagazine(showMagazineCodeList[i]);
+            }
+        }
+
+        void RemoveSpecialMagazineRedDot()
+        {
+            for (int i = 0; i < showMagazineCodeList.Count; i++)
+            {
+                DotController.RemoveSpecialMagazine(showMagazineCodeList[i]);
             }
         }
 
@@ -1277,6 +1339,7 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.SelectedPictureDataIndex = 0;
 
             this.RemoveMagazineRedDot();
+            this.RemoveSpecialMagazineRedDot();
             this.RemoveMainViewEvents();
         }
     }

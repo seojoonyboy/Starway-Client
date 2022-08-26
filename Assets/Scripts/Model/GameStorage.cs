@@ -103,6 +103,11 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString("EventNoticeTodayDate", value); }
         }
 
+        public static string PassNoticeTodayDate
+        {
+            get { return PlayerPrefs.GetString("PassNoticeTodayDate", "0"); }
+            set { PlayerPrefs.SetString("PassNoticeTodayDate", value); }
+        }
 
         public static int MyCardOrderType
         {
@@ -4237,11 +4242,12 @@ namespace com.snowballs.SWHJ.client.model
         public List<int> MagazineRewards = new List<int>();
         public List<int> PictureRewards = new List<int>();
 
+        public List<int> SpecialMagazinePopupCodes = new List<int>();
         // 임시용
         public List<int> SpecialMagazineRewards = new List<int>();
         public List<int> SpecialPicture = new List<int>()
         {
-            100 ,101, 102, 103, 104
+            100, 101 ,102,  103, 104
         };
          
 
@@ -4359,6 +4365,29 @@ namespace com.snowballs.SWHJ.client.model
             });
 
             return pictures;
+        }
+
+
+
+
+        public void CheckSpecialMagazinePopup()
+        {
+            SpecialMagazinePopupCodes.Clear();
+
+            foreach (SpecialMagazineInfo info in SBDataSheet.Instance.SpecialMagazineInfo.Values)
+            {
+                string playerPrefsString = string.Format("SpecialMagazine_{0}", info.Code);
+
+                if (SBTime.Instance.ServerTime >= info.DT_Open && !PlayerPrefs.HasKey(playerPrefsString))
+                {
+                    if (SBTime.Instance.ServerTime >= info.DT_NoticeStart && SBTime.Instance.ServerTime <= info.DT_NoticeEnd)
+                    {
+                        SpecialMagazinePopupCodes.Add(info.Code);
+
+                        DotController.AddSpecialMagazine(info.Code);
+                    }
+                }
+            }
         }
     }
 
@@ -4697,9 +4726,10 @@ namespace com.snowballs.SWHJ.client.model
                 this.DailyEventDataMap.Add(playerDailyDto.code, dailyEventData);
             }
             
-            this.UpdateDailyEventDisplayList();
-            
-            cb?.Invoke();
+            this.UpdateDailyEventDisplayList(() =>
+            {
+                cb?.Invoke();
+            });
         }
 
         private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
@@ -4716,7 +4746,7 @@ namespace com.snowballs.SWHJ.client.model
             };
         }
 
-        public void UpdateDailyEventDisplayList()
+        public void UpdateDailyEventDisplayList(Action cb)
         {
             CoroutineTaskManager.AddTask(RequestDailyEventInfo((datas) =>
             {
@@ -4743,6 +4773,8 @@ namespace com.snowballs.SWHJ.client.model
                         Debug.LogWarning(e);
                     }
                 }
+                
+                cb?.Invoke();
             }));
 
             System.Collections.IEnumerator RequestDailyEventInfo(Action<List<DailyEventData>> cb)
