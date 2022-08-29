@@ -415,7 +415,7 @@ public class PassItemView : EnhancedScrollerCellView
         
         if (isPremium)
         {
-            if (this.passReward.PremiumReward != 5000)
+            if (this.passReward.PremiumReward < 5000)
             {
                 // passPopup.OnOpenRewardDescriptionModal(
                 //     this.passReward.PremiumReward, 
@@ -424,13 +424,14 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                var boxBundle = SBDataSheet.Instance.ItemProduction[5000].GetBoxBundle();
+                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
+                    .GetBoxBundle();
                 passPopup.OnOpenRewardDescriptionModal(boxBundle);
             }
         }
         else
         {
-            if (this.passReward.NormalReward != 5000)
+            if (this.passReward.NormalReward < 5000)
             {
                 // passPopup.OnOpenRewardDescriptionModal(
                 //     this.passReward.NormalReward, 
@@ -440,7 +441,8 @@ public class PassItemView : EnhancedScrollerCellView
             //박스 아이콘을 클릭한 경우 (5000 코드) 박스의 Bundle 아이템들을 보여줘야 한다.
             else
             {
-                var boxBundle = SBDataSheet.Instance.ItemProduction[5000].GetBoxBundle();
+                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
+                    .GetBoxBundle();
                 passPopup.OnOpenRewardDescriptionModal(boxBundle);
             }
         }
