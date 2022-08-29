@@ -26,6 +26,7 @@ public class AttendanceCheckPopup : Popup
     [SerializeField] private TextMeshProUGUI bottomHeaderText, bottomContext;
 
     [SerializeField] private AttendanceRewardDescriptionModal descriptionModal;
+    [SerializeField] private GameObject rewardPopupDimmedObj;
     
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
@@ -618,10 +619,9 @@ public class AttendanceCheckPopup : Popup
         
         attendanceItem.OnClick((slotIndex) =>
         {
-            this.RequestReward(slotIndex, responseDto =>
+            this.RequestReward(slotIndex, attendanceItem, responseDto =>
             {
                 var acquiredItemDto = responseDto.data;
-                attendanceItem.UpdateRewardedIconWithAcquiredItems(acquiredItemDto);
 
                 //Player 재화 Storage 클라단 refresh
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -660,7 +660,7 @@ public class AttendanceCheckPopup : Popup
     }
 
     //보상 수령 요청 (보상 코드, 선택 포지션)
-    private void RequestReward(int slotIndex, Action<ResponseDto<AcquiredItemDto>> cb)
+    private void RequestReward(int slotIndex, AttendanceItem attendanceItem, Action<ResponseDto<AcquiredItemDto>> cb)
     {
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var eventData = eventStorage.GetDailyEventData(this.eventCode);
@@ -683,6 +683,9 @@ public class AttendanceCheckPopup : Popup
                 HistoryDto dto = new HistoryDto("DailyBonusInfo", this.eventCode);
                 RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
                     Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                
+                var acquiredItemDto = responseDto.data;
+                attendanceItem.UpdateRewardedIconWithAcquiredItems(acquiredItemDto);
                 
                 GameHistory.Ack(historyRequestDto, (ackResponse) =>
                 {
