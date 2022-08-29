@@ -1059,21 +1059,40 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                     
                     case (int)PaymentItem.Mileage:
+                        if (this.mileage == null)
+                            this.mileage = new UsableItemDto((int)PaymentItem.Mileage, 0);
+                        
                         this.mileage.value += itemDto.count;
                         break;
+                    
                     case (int)PaymentItem.EventTicket:
+                        if (this.eventTicket == null)
+                            this.eventTicket = new UsableItemDto((int)PaymentItem.EventTicket, 0);
+                        
                         this.eventTicket.value += itemDto.count;
                         break;
                     case (int)PaymentItem.NormalTicket:
+                        if (this.normalTicket == null)
+                            this.normalTicket = new UsableItemDto((int)PaymentItem.NormalTicket, 0);
+                        
                         this.normalTicket.value += itemDto.count;
                         break;
                     case (int)PaymentItem.DecoTicket:
+                        if (this.decoTicket == null)
+                            this.decoTicket = new UsableItemDto((int)PaymentItem.DecoTicket, 0);
+                        
                         this.decoTicket.value += itemDto.count;
                         break;
                     case (int)PaymentItem.InfiniteModeTicket:
+                        if (this.infiniteModeTicket == null)
+                            this.infiniteModeTicket = new UsableItemDto((int)PaymentItem.InfiniteModeTicket, 0);
+                        
                         this.infiniteModeTicket.value += itemDto.count;
                         break;
                     case (int)PaymentItem.SubscriptionGachaTicket:
+                        if (this.subscriptionGachaTicket == null)
+                            this.subscriptionGachaTicket = new UsableItemDto((int)PaymentItem.SubscriptionGachaTicket, 0);
+                        
                         this.subscriptionGachaTicket.value += itemDto.count;
                         break;
                 }
