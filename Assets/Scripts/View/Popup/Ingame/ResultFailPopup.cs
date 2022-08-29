@@ -183,28 +183,8 @@ public class ResultFailPopup : Popup
             .GetHeartUnlimitedItems();
         if ((heartUnlimitedItem == null) && (playerStorage.Heart <= 0))
         {
-            ConfirmWithIconPopup.Params confirmPopupParams = new ConfirmWithIconPopup.Params();
-            confirmPopupParams.Code = 31;
-            confirmPopupParams.contextLocaleCode = 12026;
-            confirmPopupParams.yesBtnLocaleCode = 12027;
-            confirmPopupParams.isCloseBtnNeed = true;
-            confirmPopupParams.iconImage = GameScene.Instance.HeartIcon();
-
             this.Hide();
-            Popup.Load("System/ConfirmWithIconPopup", confirmPopupParams, (_obj, _res) =>
-            {
-                if (_res.isOnOk)
-                {
-                    ViewController.OpenBuyHeartPopup(() => 
-                    {
-                        this.Show();
-                    });
-                }
-                else
-                {
-                    this.Show();
-                }
-            });
+            ViewController.OpenBuyHeartPopup(() => { this.Show(); });
         }
         //하트가 있는 상황
         else
