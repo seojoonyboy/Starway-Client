@@ -1,21 +1,18 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Data.Common;
-using System.Linq;
+
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
-using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
+
+using EnhancedUI.EnhancedScroller;
 
 
 public class PassItemView : EnhancedScrollerCellView
@@ -35,6 +32,7 @@ public class PassItemView : EnhancedScrollerCellView
     
     [SerializeField] private GameObject premiumReceivedStateObj, premiumUnreceivedStateObj;
     [SerializeField] private GameObject normalReceivedStateObj, normalUnreceivedStateObj;
+    [SerializeField] private GameObject normalLockStateObj;
     
     [SerializeField] private Button normalReceiveButton, premiumReceiveButton;
 
@@ -340,16 +338,20 @@ public class PassItemView : EnhancedScrollerCellView
             case STATE.None:
                 this.normalReceiveButton.onClick
                     .AddListener(() => this.OnClickToDescriptionModal(false));
+                this.normalLockStateObj.SetActive(true);
                 break;
             case STATE.Received:
                 this.normalReceivedStateObj.SetActive(true);
                 this.normalReceiveButton.onClick
                     .AddListener(() => this.OnClickToDescriptionModal(false));
+                this.normalLockStateObj.SetActive(false);
                 break;
+            //받을 수는 있지만 아직 받지 않은 상태
             case STATE.UnReceived:
                 this.normalUnreceivedStateObj.SetActive(true);
                 this.normalReceiveButton.onClick
                     .AddListener(() => this.OnClickRequestRewardButton(false));
+                this.normalLockStateObj.SetActive(false);
                 break;
         }
     }
