@@ -186,7 +186,7 @@ public class PassItemView : EnhancedScrollerCellView
                     );
                 });
                 
-                this.normalAmountText.text = this.passReward.NormalRewardValue.ToString();
+                this.normalAmountText.text = "+" + this.passReward.NormalRewardValue.ToString();
             }
 
             //프리미엄 보상 아이콘 세팅
@@ -217,7 +217,7 @@ public class PassItemView : EnhancedScrollerCellView
                     );
                 });
 
-                this.premiumAmountText.text = this.passReward.PremiumRewardValue.ToString();
+                this.premiumAmountText.text = "+" + this.passReward.PremiumRewardValue.ToString();
             }
 
             this.ToggleMiddleGauge(data.itemIndex <= data.currentPassLevel);

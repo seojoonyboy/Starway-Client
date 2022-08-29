@@ -39,7 +39,7 @@ public class PassDescriptionModal : MonoBehaviour
         int totalRawNum = (int)Math.Ceiling((float)p.rewardItems.Count / 4);
 
         this.innerBgRect.gameObject.SetActive(true);
-        this.innerBgRect.sizeDelta = new Vector2(1000, 200 * totalRawNum + 80f);
+        this.innerBgRect.sizeDelta = new Vector2(1000, 200 * totalRawNum + 140f);
         
         int itemIndex = 0;
         for (int i = 1; i <= totalRawNum; i++)
@@ -52,7 +52,7 @@ public class PassDescriptionModal : MonoBehaviour
                 if (itemIndex < p.rewardItems.Count)
                 {
                     TextMeshProUGUI numberText = slotTf.GetChild(0).GetComponent<TextMeshProUGUI>();
-                    numberText.text = p.rewardItems[itemIndex].amount.ToString();
+                    numberText.text = "+" + p.rewardItems[itemIndex].amount.ToString();
                 
                     var image = slotTf.GetComponent<Image>();
                     image.sprite = Sprite.Create(
