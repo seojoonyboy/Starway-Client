@@ -92,6 +92,9 @@ public class PassItemView : EnhancedScrollerCellView
     
     public void SetData(Params data)
     {
+        RectTransform rect = GetComponent<RectTransform>();
+        rect.sizeDelta = new Vector2(Screen.width, 300);
+
         this.passDto = data.passDto;
         this.passRewardDto = data.passRewardDto;
         this.passReward = data.passReward;
@@ -146,6 +149,9 @@ public class PassItemView : EnhancedScrollerCellView
                         new Vector2(0.5f, 0.5f), 
                         100f
                     );
+                    
+                    RectTransform bgOnRect = this.bgOn.GetComponent<RectTransform>();
+                    bgOnRect.sizeDelta = new Vector2(texture.width, bgOnRect.sizeDelta.y);
                 });
             }
 

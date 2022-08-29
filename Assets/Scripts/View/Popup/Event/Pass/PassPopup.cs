@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.Dto;
@@ -65,20 +66,24 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+        this.HideUI();
+        
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;
         this.timeFunc = () => { return SBTime.Instance.ServerTime; };
         this.endTime = pB.passInfo.DT_EndAt;
-        
-        this.scroller.Delegate = this;
-        
-        this.LoadData(pB);
+
+        this.ResizeScrollRect(() =>
+        {
+            this.scroller.Delegate = this;
+            this.LoadData(pB);
+        });
+
         this.InitTextures(pB.passInfo);
         this.InitEventTime(pB.passInfo);
         this.InitGauge(pB.passDto, pB.passInfo);
         this.TogglePremiumButton();
-        
         {
             string infiniteGoldPath = this.GetInfiniteGoldAreaTextureFilePath(pB.passInfo);
             WWWFile.DownloadPath downloadPath =
@@ -89,8 +94,53 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 this.goldInfiniteTexture = texture;
             });
         }
+
+        this.showUITask = CoroutineTaskManager.AddTask(ShowUI(0.5f));
     }
 
+    private Coroutine showUITask = null;
+    private void HideUI()
+    {
+        LoadingIndicator.Show();
+        RectTransform rect = GetComponent<RectTransform>();
+        rect.localPosition = new Vector3(100000, 0, 0);
+    }
+
+    IEnumerator ShowUI(float waitTime)
+    {
+        yield return new WaitForSeconds(waitTime);
+        
+        RectTransform rect = GetComponent<RectTransform>();
+        rect.localPosition = new Vector3(0, 0, 0);
+        
+        LoadingIndicator.Hide();
+    }
+
+    private Coroutine resizeScrollRect = null;
+    
+    private void ResizeScrollRect(Action cb)
+    {
+        resizeScrollRect = CoroutineTaskManager.AddTask(Task(
+            () => cb?.Invoke()
+            )
+        );
+        
+        IEnumerator Task(Action cb)
+        {
+            yield return new WaitForEndOfFrame();
+            
+            var scrollerRect = this.scroller.GetComponent<RectTransform>();
+            float height = 1116f;
+            scrollerRect.sizeDelta = new Vector2(Screen.width, height);
+
+            this.closeBtn.gameObject.SetActive(true);
+            RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
+            float posY = closeBtnRect.localPosition.y;
+            closeBtnRect.localPosition = new Vector3(Screen.width / 2.0f - 80f, posY);
+            
+            cb?.Invoke();
+        }
+    }
     
     private void LoadData(Params p)
     {
@@ -231,7 +281,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             .Append(totalExp);
 
         this.topGaugeValueText.text = sb.ToString();
-        this.topGaugeLevelValueText.text = passDto.level.ToString();
+
+        if (passDto.level == 0) this.topGaugeLevelValueText.text = "1";
+        else this.topGaugeLevelValueText.text = passDto.level.ToString();
     }
 
     private void TogglePremiumButton()
@@ -439,7 +491,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 String.Empty, 
                 middle4ResFilePath
             );
-            
+
             TextureController.GetTexture(middle4ResDownloadPath, false, (isSuccess, texture) =>
             {
                 this.innerBg.sprite = Sprite.Create(
@@ -447,6 +499,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                     new Rect(0, 0, texture.width, texture.height), 
                     new Vector2(0.5f, 0.5f), 100.0f
                 );
+                
+                RectTransform innerBgRect = this.innerBg.GetComponent<RectTransform>();
+                innerBgRect.sizeDelta = new Vector2(texture.width, 1920);
                 
                 //this.innerBg.SetNativeSize();
             });
@@ -719,5 +774,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         }
         
         this.scroller.ReloadData();
+    }
+
+    private void OnDestroy()
+    {
+        if(this.showUITask != null) 
+            CoroutineTaskManager.RemoveTask(this.showUITask);
     }
 }

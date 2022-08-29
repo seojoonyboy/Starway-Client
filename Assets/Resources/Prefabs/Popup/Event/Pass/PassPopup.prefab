@@ -258,7 +258,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4642779075308492017}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -682,7 +682,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -15.9, y: -5}
+  m_AnchoredPosition: {x: -15.899994, y: 0}
   m_SizeDelta: {x: 115, y: 117}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3412891213117880274
@@ -758,7 +758,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 5}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 84.86, y: 50.4035}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2292219929164734487
@@ -885,17 +885,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2612127150261640241}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4642779075308492017}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 360, y: 880}
+  m_AnchoredPosition: {x: 469, y: 880}
   m_SizeDelta: {x: 107, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2674357199200922943
@@ -2442,8 +2442,8 @@ RectTransform:
   - {fileID: 8149108142432463463}
   - {fileID: 3373009089039721716}
   - {fileID: 4265820505714058517}
-  - {fileID: 2578435652120071349}
   - {fileID: 1000652203074230074}
+  - {fileID: 2578435652120071349}
   - {fileID: 4250168597015501524}
   - {fileID: 2464941346602450098}
   m_Father: {fileID: 0}
@@ -2468,7 +2468,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   confirmBtn: {fileID: 0}
   cancelBtn: {fileID: 0}
-  closeBtn: {fileID: 0}
+  closeBtn: {fileID: 3227997047620428872}
   contextObj: {fileID: 0}
   sideContextObj: {fileID: 0}
   headerText: {fileID: 775024359131986696}
