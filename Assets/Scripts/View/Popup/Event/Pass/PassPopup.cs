@@ -46,6 +46,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI receiveAllButtonText;
     
     [SerializeField] private PassDescriptionModal descriptionModal;
+    [SerializeField] private GameObject helpPopupDimmedObj;
     
     public Texture2D goldInfiniteTexture;
 
@@ -590,6 +591,25 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         this.TogglePremiumButton();
         this.isTimeEndTaskCalled = true;
+    }
+
+    public void OpenInfoPopup()
+    {
+        this.helpPopupDimmedObj.SetActive(true);
+        
+        HelpPopup.Params param = new HelpPopup.Params();
+        param.Code = 93;
+        
+        var data = SBDataSheet.Instance.PopupInfo[param.Code];
+        param.isCloseBtnNeed = data.CloseBtnBool;
+        param.helpPath = TextureController.GetTexturePath(data.GetSystemResourceByDesImage());
+        
+        Popup.Load("HelpPopup", param, (popup, result) =>
+        {
+            if (result.isOnOk) { }
+            
+            this.helpPopupDimmedObj.SetActive(false);
+        });
     }
 
     public void OnOpenRewardDescriptionModal(List<ItemBox> itemBoxes)
