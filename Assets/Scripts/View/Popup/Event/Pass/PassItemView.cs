@@ -44,6 +44,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private Slider goldGauge;
     [SerializeField] private GameObject goldReceiveButtonObj;
     [SerializeField] private GameObject goldLockObj;
+    [SerializeField] private TextMeshProUGUI goldDescriptionText;
     [SerializeField] private TextMeshProUGUI gaugeLabel;
     
     [SerializeField] private Material grayScale;
@@ -472,6 +473,15 @@ public class PassItemView : EnhancedScrollerCellView
         this.goldGauge.value = passDto.bonus;
         
         this.gaugeLabel.text = this.goldGauge.value + " / " + this.goldGauge.maxValue;
+
+        if (playerStorage.Locale == "ko")
+        {
+            this.goldDescriptionText.text = SBDataSheet.Instance.EventLocale[2].KoKR;
+        }
+        else
+        {
+            this.goldDescriptionText.text = SBDataSheet.Instance.EventLocale[2].EnUS;
+        }
     }
 
     public void OnClickGoldReceiveButton()
