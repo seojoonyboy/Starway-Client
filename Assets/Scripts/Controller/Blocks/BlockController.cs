@@ -431,10 +431,10 @@ public class BlockController : BaseController
             float endTick = tosses.Count * durationToss;
 
             float startX = null == tosses[0].from ?
-                GetPositionByMatrix(tosses[0].to.row, tosses[0].to.col).x
+                GetPositionByMatrix(tosses[0].toRow, tosses[0].toCol).x
                 :
-                GetPositionByMatrix(tosses[0].from.row, tosses[0].from.col).x;
-            float endX = GetPositionByMatrix(tosses[tosses.Count-1].to.row, tosses[tosses.Count-1].to.col).x;
+                GetPositionByMatrix(tosses[0].fromRow, tosses[0].fromCol).x;
+            float endX = GetPositionByMatrix(tosses[tosses.Count-1].toRow, tosses[tosses.Count-1].toCol).x;
             
             while (tick <= endTick) {
 
@@ -446,14 +446,19 @@ public class BlockController : BaseController
                 // 이동 스탭이 변경되었을 때 toss를 얻도록 처리
                 if (toss != tosses[n]) {
                     toss = tosses[n];
+                    // 워프인이라면 삭제 한다.
+                    if (TossType.WrapIn == toss.type) {
+                        StartCoroutine(this.FadeoutTo(toss.toRow, toss.toCol, durationToss));
+                        yield return null;
+                    }
                     if (null != toss.from) {
-                        from = GetPositionByMatrix(toss.from.row, toss.from.col);
+                        from = GetPositionByMatrix(toss.fromRow, toss.fromCol);
                         // sr = null;
                     } else {
-                        from = GetPositionByMatrix(toss.to.row - 1, toss.to.col);
+                        from = GetPositionByMatrix(toss.toRow - 1, toss.toCol);
                         sr = this.blockObject.GetComponent<SpriteRenderer>();
                     }
-                    to = GetPositionByMatrix(toss.to.row, toss.to.col);
+                    to = GetPositionByMatrix(toss.toRow, toss.toCol);
                 }
                 // 이동
                 this.transform.localPosition = new Vector3(this.Linear(from.x, to.x, offsetD), this.Linear(from.y, to.y, offsetD), 0f);
@@ -523,6 +528,45 @@ public class BlockController : BaseController
                         EasingFunction.EaseInCirc(from.y, to.y, tick/duration),
                         from.z
                     );
+                tick += Time.deltaTime;
+                yield return null;
+                if (this.IsDestroyed())
+                    yield break;
+            }
+            this.transform.localPosition = to;
+            yield return null;
+
+        } finally {
+            this.block.state = prevState;
+            // this.stage.RemoveBlock(me);
+            if (!this.IsDestroyed())
+                Destroy(this.gameObject);
+        }
+    }
+
+    // 블럭을 특정 위치로 이동 후 제거
+    // 일반매칭으로 제거되는 블럭 효과
+    public IEnumerator FadeoutTo(int toRow, int toCol, float duration)
+    {
+        BlockState prevState = this.block.state;
+        this.block.state = BlockState.Floating;
+        try {
+            float tick = 0;
+            Vector3 from = new Vector3(this.transform.localPosition.x, this.transform.localPosition.y, this.transform.localPosition.z);
+            Vector3 to = GetPositionByMatrix(toRow, toCol);
+            SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
+            while (tick <= duration) {
+                this.transform.localPosition = new Vector3(
+                        EasingFunction.EaseInCirc(from.x, to.x, tick/duration),
+                        EasingFunction.EaseInCirc(from.y, to.y, tick/duration),
+                        from.z
+                    );
+                // 투명도
+                if (null != sr) {
+                    Color color = sr.color;
+                    color.a = EasingFunction.EaseOutCirc(1f, 0f, tick/duration);
+                    sr.color = color;
+                }
                 tick += Time.deltaTime;
                 yield return null;
                 if (this.IsDestroyed())

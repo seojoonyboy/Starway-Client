@@ -328,6 +328,16 @@ public class StageController : BaseController
                     GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
                     prefabObject.name = "BOUT" + cell.row + "x" + cell.col;
                     prefabObject.transform.localPosition = GetPositionByMatrix(cell.row, cell.col, 0f, 75f);
+                } else if (CellAttr.WarpIn == cell.attr) {
+                    GameObject prefab = Resources.Load<GameObject>("Prefabs/wrapInPrefab");
+                    GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+                    prefabObject.name = "WRAPIN" + cell.row + "x" + cell.col;
+                    prefabObject.transform.localPosition = GetPositionByMatrix(cell.row, cell.col, 0f, 75f);
+                } else if (CellAttr.WarpOut == cell.attr) {
+                    GameObject prefab = Resources.Load<GameObject>("Prefabs/wrapOutPrefab");
+                    GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+                    prefabObject.name = "WRAPOUT" + cell.row + "x" + cell.col;
+                    prefabObject.transform.localPosition = GetPositionByMatrix(cell.row, cell.col, 0f, -75f);
                 }
             }
         // 백판 깔아주고
@@ -1589,14 +1599,23 @@ public class StageController : BaseController
                     Dictionary<Block, List<Toss>> movements = Gravity.CalcMovements(this.stage);
                     if (null != movements) {
                         foreach (KeyValuePair<Block, List<Toss>> m in movements) {
-                            BlockController blockController = this.FindBlockController(m.Key);
-                            // 생성해서 넣어준다.
-                            if (! blockController)
-                                // 제네시스 셀에 해당 하게 된다. 
-                                blockController = BlockController.Create(m.Key, m.Value[0].to.row, m.Value[0].to.col, true);
-                            // 미리 모두 플로팅 상태로 셋팅해서 다른 접근을 막는다.
-                            m.Key.state = BlockState.Floating;
-                            StartCoroutine(blockController.Gravity(m.Value));
+                            Block block = m.Key;
+                            List<Toss> tosses = m.Value;
+                            BlockController blockController;
+                            switch (tosses[0].type) {
+                                case TossType.Normal:
+                                case TossType.WrapIn:
+                                    blockController = this.FindBlockController(block);
+                                    block.state = BlockState.Floating;
+                                    StartCoroutine(blockController.Gravity(tosses));
+                                    break;
+                                case TossType.Genesis: 
+                                case TossType.WrapOut:
+                                    blockController = BlockController.Create(block, tosses[0].toRow, tosses[0].toCol, true);
+                                    block.state = BlockState.Floating;
+                                    StartCoroutine(blockController.Gravity(tosses));
+                                    break;
+                            }
                         }
                     } else {
                         // 화분이 제거되었는가?

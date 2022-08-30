@@ -7,7 +7,9 @@ namespace Artistar.Puzzle.Core
     public enum TossType 
     {
         Normal = 0,
-        Wraping = 1,
+        Genesis = 1,
+        WrapIn= 2,
+        WrapOut = 3,
     };
 
     public class Toss
@@ -15,27 +17,29 @@ namespace Artistar.Puzzle.Core
         public int no;
         public Cell from;
         public Cell to;
-        public Vector3 fromPosition;
         public Block block;
         public TossType type;
-        public Toss(int no, Cell from, Cell to, Block block, TossType type = TossType.Normal)
+
+        public int fromRow = 0;
+        public int fromCol = 0;
+        public int toRow = 0;
+        public int toCol = 0;
+
+        public Toss(int no, Cell from, Cell to, Block block, TossType type)
         {
             this.no = no;
             this.from = from;
             this.to = to;
             this.block = block;
             this.type = type;
-        }
-        public bool IsGenesis {
-            get { return this.from == null; }
-        }
-        // for Debugging...
-        public override string ToString()
-        {
-            if (null == from)
-                return "C -> " + to.row + "x" + to.col;
-            else
-                return "C " + from.row + "x" + from.col + " -> " + to.row + "x" + to.col;
+            if (null != from) {
+                this.fromRow = from.row;
+                this.fromCol = from.col;
+            }
+            if (null != to) {
+                this.toRow = to.row;
+                this.toCol = to.col;
+            }
         }
     }
 
@@ -87,15 +91,15 @@ namespace Artistar.Puzzle.Core
         private static List<Snap> CalcSnaps(Stage s)
         {
             List<Snap> snaps = new List<Snap>();
-            int n = 0;
+            int no = 0;
             List<Toss> tosses;
-            while (Gravity.takeTossesVertically(n, s, out tosses)) {
-                snaps.Add(new Snap(n, tosses));
-                n++;
+            while (Gravity.takeTossesVertically(no, s, out tosses)) {
+                snaps.Add(new Snap(no, tosses));
+                no++;
             }
-            while (Gravity.takeTosses(n, s, out tosses)) {
-                snaps.Add(new Snap(n, tosses));
-                n++;
+            while (Gravity.takeTosses(no, s, out tosses)) {
+                snaps.Add(new Snap(no, tosses));
+                no++;
             }
             return 0 == snaps.Count ? null : snaps;
         }
@@ -107,31 +111,61 @@ namespace Artistar.Puzzle.Core
 
             // 셀의 이동 목록
             List<Toss> result = new List<Toss>();
+            Dictionary<Cell, Toss> wrapIns = new Dictionary<Cell, Toss>();
 
             // NOTE: 워프 기능 때문에 역순으로 해야 할지 논의 필요
+            // for (int i=s.zones.Count-1; i>=0; i--) {
+            //     Zone z = s.zones[i];
             foreach (Zone z in s.zones) {
-                // NOTO: 맨 밑바닥은 고정으로 확정 -> -1함
+
+                // 1.WrapOut에 새로운 블록을 넣어주고
                 for (int r = z.bottom; z.top <= r; r--) {
+                    for (int c = z.right; z.left <= c; c--) {
+                        Cell cell = s.cells[r, c];
+                        if (null == cell.block && CellType.Alive == cell.type && CellAttr.WarpOut == cell.attr) {
+                            Cell wrapInCell = cell.wrapCell;
+                            if (wrapIns.ContainsKey(wrapInCell) && null == cell.block) {
+                                Toss tossWrapIn = wrapIns[wrapInCell];
+                                Block block = Block.Factory(tossWrapIn.block);
+                                Toss toss = new Toss(no, null, cell, block, TossType.WrapOut);
+                                toss.fromRow = cell.row - 1;
+                                toss.fromCol = cell.col;
+                                cell.block = block;
+                                result.Add(toss);
+                            }
+                        }
+                    }
+                }
+
+                // 2.WrapIn으로 사라질 블록을 처리하고
+                for (int r = z.bottom; z.top <= r; r--) {
+                    for (int c = z.right; z.left <= c; c--) {
+                        Cell cell = s.cells[r, c];
+                        if (Gravity.IsMoveableBlock(cell) && CellAttr.WarpIn == cell.attr) {
+                            Cell wrapOutCell = cell.wrapCell;
+                            if (null != cell.block && null != wrapOutCell && null == wrapOutCell.block) {
+                                Toss toss = new Toss(no, cell, null, cell.block, TossType.WrapIn);
+                                toss.toRow = cell.row + 1;
+                                toss.toCol = cell.col;
+                                cell.block = null;
+                                result.Add(toss);
+                                wrapIns.Add(cell, toss);
+                            }
+                        }
+                    }
+                }
+
+                // 3.일반블록을 움직인다.
+                // NOTO: 맨 밑바닥은 고정으로 확정 -> -1함
+                for (int r = z.bottom-1; z.top <= r; r--) {
                     // 1.바로아래 이동
                     for (int c = z.right; z.left <= c; c--) {
                         Cell from = s.cells[r, c];
                         // 셀이 살아 있고 셀 내의 블럭이 이동가능하고 플로팅의 경우에만 이동 가능한지 체크
                         if (Gravity.IsMoveableBlock(from)) {
-                            // 워프인 셀이라면, 워프아웃 셀쪽을 검사해서 비어 있다면 그쪽으로 블럭을 이동시켜 준다.
-                            if (CellAttr.WarpIn == from.attr) {
-                                Debug.Log("TOSS IsWrapIn");
-                                // 워프아웃쪽 셀이 비어 있다면 워프 아웃셀로 이동 시켜준다.
-                                Cell wrapOutCell = from.wrapCell;
-                                Toss toss;
-                                if (Gravity.UpdateWrap(no, s, z, from, wrapOutCell, ref fromCells, out toss))
-                                    result.Add(toss);
-                            } else {
-                                if (r < z.bottom) {
-                                    Toss toss;
-                                    if (Gravity.UpdateDownCell(no, s, z, from, ref fromCells, out toss))
-                                        result.Add(toss);
-                                }
-                            }
+                            Toss toss;
+                            if (Gravity.UpdateDownCell(no, s, z, from, ref fromCells, out toss))
+                                result.Add(toss);
                         }
                     }
                 }
@@ -143,12 +177,13 @@ namespace Artistar.Puzzle.Core
                 if (null == c.block) {
                     Block block = s.CreateBlockFromGenesis(g);
                     if (null != block) {
-                        Toss ts = new Toss(no, null, c, block);
-                        c.block = ts.block;
+                        Toss ts = new Toss(no, null, c, block, TossType.Genesis);
+                        c.block = block;
                         result.Add(ts);
                     }
                 }
             }
+
             fromCells = null;
             tosses = 0 < result.Count ? result : null;
             return null != tosses;
@@ -161,15 +196,54 @@ namespace Artistar.Puzzle.Core
 
             // 셀의 이동 목록
             List<Toss> result = new List<Toss>();
+            Dictionary<Cell, Toss> wrapIns = new Dictionary<Cell, Toss>();
 
+            // for (int i=s.zones.Count-1; i>=0; i--) {
+            //     Zone z = s.zones[i];
             foreach (Zone z in s.zones) {
                 // Debug.Log("Zone " + z.left + "," + z.top + "," + z.right + "," + z.bottom);
+
+                // 1.WrapOut에 새로운 블록을 넣어주고
+                for (int r = z.bottom; z.top <= r; r--) {
+                    for (int c = z.right; z.left <= c; c--) {
+                        Cell cell = s.cells[r, c];
+                        if (null == cell.block && CellType.Alive == cell.type && CellAttr.WarpOut == cell.attr) {
+                            Cell wrapInCell = cell.wrapCell;
+                            if (wrapIns.ContainsKey(wrapInCell) && null == cell.block) {
+                                Toss tossWrapIn = wrapIns[wrapInCell];
+                                Block block = Block.Factory(tossWrapIn.block);
+                                Toss toss = new Toss(no, null, cell, block, TossType.WrapOut);
+                                toss.fromRow = cell.row - 1;
+                                toss.fromCol = cell.col;
+                                cell.block = block;
+                                result.Add(toss);
+                            }
+                        }
+                    }
+                }
+
+                // 2.WrapIn으로 사라질 블록을 처리하고
+                for (int r = z.bottom; z.top <= r; r--) {
+                    for (int c = z.right; z.left <= c; c--) {
+                        Cell cell = s.cells[r, c];
+                        if (Gravity.IsMoveableBlock(cell) && CellAttr.WarpIn == cell.attr) {
+                            Cell wrapOutCell = cell.wrapCell;
+                            if (null != cell.block && null != wrapOutCell && null == wrapOutCell.block) {
+                                Toss toss = new Toss(no, cell, null, cell.block, TossType.WrapIn);
+                                toss.toRow = cell.row + 1;
+                                toss.toCol = cell.col;
+                                cell.block = null;
+                                result.Add(toss);
+                                wrapIns.Add(cell, toss);
+                            }
+                        }
+                    }
+                }
+
                 // 이동해야 하는 무브먼트를 얻는다.
                 // 하단우측부터 중력효과를 적용하여 이동 시킨다.
                 // NOTO: 맨 밑바닥은 고정으로 확정 -> -1함
-                for (int r = z.bottom - 1; z.top <= r; r--) {
-
-                    // TODO: 워프인 셀이라면, 워프아웃 셀쪽을 검사해서 비어 있다면 그쪽으로 블럭을 이동시켜 준다.
+                for (int r = z.bottom-1; z.top <= r; r--) {
 
                     // 1.바로아래 이동
                     for (int c = z.right; z.left <= c; c--) {
@@ -212,7 +286,7 @@ namespace Artistar.Puzzle.Core
                 if (null == c.block) {
                     Block block = s.CreateBlockFromGenesis(g);
                     if (null != block) {
-                        Toss ts = new Toss(no, null, c, block);
+                        Toss ts = new Toss(no, null, c, block, TossType.Genesis);
                         c.block = ts.block;
                         result.Add(ts);
                     }
@@ -224,11 +298,12 @@ namespace Artistar.Puzzle.Core
         }
 
 
-        private static bool UpdateWrap(int no, Stage s, Zone z, Cell from, Cell to, ref HashSet<Cell> fromCells, out Toss toss)
+        private static bool UpdateWrapIn(int no, Stage s, Zone z, Cell from, Cell to, ref HashSet<Cell> fromCells, out Toss toss)
         {
             if (CellType.Alive == to.type && null == to.block) {
-                s.ChangeBlocks(from, to);
-                toss = new Toss(no, from, to, to.block, TossType.Wraping);
+                Block block = from.block;
+                s.RemoveBlock(from);
+                toss = new Toss(no, from, to, block, TossType.WrapIn);
                 fromCells.Add(from);
                 return true;
             }
@@ -251,7 +326,7 @@ namespace Artistar.Puzzle.Core
                 null == from.belowBlock)
             {
                 s.ChangeBlocks(from, to);
-                toss = new Toss(no, from, to, to.block);
+                toss = new Toss(no, from, to, to.block, TossType.Normal);
                 fromCells.Add(from);
                 return true;
             }
@@ -263,7 +338,7 @@ namespace Artistar.Puzzle.Core
                 Cell lc = s.cells[from.row + 1, from.col - 1];
                 if (CellType.Alive == rc.type && null == rc.block && CellType.Alive == lc.type && null == lc.block && fromCells.Contains(rc)) {
                     s.ChangeBlocks(from, lc);
-                    toss = new Toss(no, from, lc, lc.block);
+                    toss = new Toss(no, from, lc, lc.block, TossType.Normal);
                     fromCells.Add(from);
                     return true;
                 }
@@ -280,7 +355,7 @@ namespace Artistar.Puzzle.Core
                 Cell to = s.cells[from.row + 1, from.col + 1];
                 if (CellType.Alive == to.type && null == to.block) {
                     s.ChangeBlocks(from, to);
-                    toss = new Toss(no, from, to, to.block);
+                    toss = new Toss(no, from, to, to.block, TossType.Normal);
                     fromCells.Add(from);
                     return true;
                 }
@@ -296,7 +371,7 @@ namespace Artistar.Puzzle.Core
                 Cell to = s.cells[from.row + 1, from.col - 1];
                 if (CellType.Alive == to.type && null == to.block) {
                     s.ChangeBlocks(from, to);
-                    toss = new Toss(no, from, to, to.block);
+                    toss = new Toss(no, from, to, to.block, TossType.Normal);
                     fromCells.Add(from);
                     return true;
                 }
