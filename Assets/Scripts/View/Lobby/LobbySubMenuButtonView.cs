@@ -26,6 +26,7 @@ namespace com.snowballs.SWHJ.client.view
         private Action<int> callback = null;
         private LobbyIcon lobbyIconData;
 
+        private int maxGaugeValue;
         public class Params
         {
             public LobbyIcon lobbyIconData;
@@ -34,12 +35,15 @@ namespace com.snowballs.SWHJ.client.view
             public Func<DateTime> timeFunc;
             public DateTime startAt;
             public DateTime endAt;
+
+            public int maxGaugeValue;
             
             public Action<int> callback;
         }
         
         public void Refresh(Params p)
         {
+            this.maxGaugeValue = p.maxGaugeValue;
             this.callback = p.callback;
             this.lobbyIconData = p.lobbyIconData;
             particleEffectObj.SetActive(lobbyIconData.FxUseBool);
@@ -319,9 +323,28 @@ namespace com.snowballs.SWHJ.client.view
             this.gameObject.SetActive(false);
         }
 
+        public void UpdateGauge(int currExp)
+        {
+            this.gauge.fillAmount = (float)currExp / this.maxGaugeValue;
+        }
+
         public void UpdateGauge(int currExp, int maxExp)
         {
             this.gauge.fillAmount = (float)currExp / maxExp;
+        }
+
+        public void TweenGauge(int fromExp, int toExp, Action cb)
+        {
+            bool isFinished = false;
+            
+            float val = (float)fromExp / this.maxGaugeValue;
+            float endVal = (float)toExp / this.maxGaugeValue;
+            float duration = 1.0f;
+
+            DOTween.To(() => val, x => val = x, endVal, duration).OnComplete(() =>
+            {
+                cb?.Invoke();
+            });
         }
     }
 }

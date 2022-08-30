@@ -1,5 +1,5 @@
 using System;
-
+using System.Windows.Forms.VisualStyles;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -184,7 +184,7 @@ public class PassItemView : EnhancedScrollerCellView
                     );
                 });
                 
-                this.normalAmountText.text = "+" + this.passReward.NormalRewardValue.ToString();
+                this.normalAmountText.text = "x" + this.passReward.NormalRewardValue.ToString();
             }
 
             //프리미엄 보상 아이콘 세팅
@@ -215,7 +215,7 @@ public class PassItemView : EnhancedScrollerCellView
                     );
                 });
 
-                this.premiumAmountText.text = "+" + this.passReward.PremiumRewardValue.ToString();
+                this.premiumAmountText.text = "x" + this.passReward.PremiumRewardValue.ToString();
             }
 
             this.ToggleMiddleGauge(data.itemIndex <= data.currentPassLevel);
@@ -318,7 +318,7 @@ public class PassItemView : EnhancedScrollerCellView
                 break;
             case STATE.Received:
                 this.premiumReceiveButton.onClick
-                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                    .AddListener(() => this.passPopup.ToastMessage(23));
                 this.premiumReceivedStateObj.SetActive(true);
                 break;
             case STATE.UnReceived:
@@ -343,7 +343,7 @@ public class PassItemView : EnhancedScrollerCellView
             case STATE.Received:
                 this.normalReceivedStateObj.SetActive(true);
                 this.normalReceiveButton.onClick
-                    .AddListener(() => this.OnClickToDescriptionModal(false));
+                    .AddListener(() => this.passPopup.ToastMessage(23));
                 this.normalLockStateObj.SetActive(false);
                 break;
             //받을 수는 있지만 아직 받지 않은 상태
@@ -362,6 +362,7 @@ public class PassItemView : EnhancedScrollerCellView
         {
             if (this.premiumLockStateObj.activeSelf)
             {
+                this.passPopup.ToastMessage(22);
                 SBDebug.Log("Premium 이 lock 상태입니다!");
                 return;
             }
@@ -393,7 +394,6 @@ public class PassItemView : EnhancedScrollerCellView
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
                         SBDebug.Log("<color=green>수령 Ack 완료</color>");
-                        Toast.Active("보상을 수령하였습니다.", 0.8f);
                         this.passPopup.RefreshForce(this.passCode, this.itemIndex, responseDto.data, isPremium);
                     }
                     else
@@ -409,6 +409,7 @@ public class PassItemView : EnhancedScrollerCellView
         });
     }
 
+    //보상을 받을 수 없는 상태인 경우, 보상 내용 보기 모달을 띄운다.
     public void OnClickToDescriptionModal(bool isPremium)
     {
         SBDebug.Log("OnClickToDescriptionModal " + isPremium);
@@ -416,7 +417,12 @@ public class PassItemView : EnhancedScrollerCellView
         if (isPremium)
         {
             if (this.passReward.PremiumReward < 5000)
-            {
+            { 
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
+                if(!isPremiumUser) this.passPopup.ToastMessage(22);     //프리미엄 구독상태가 아닌 경우
+                else this.passPopup.ToastMessage(21);                   //프리미엄 구독상태인 경우
+                
                 // passPopup.OnOpenRewardDescriptionModal(
                 //     this.passReward.PremiumReward, 
                 //     this.passReward.PremiumRewardValue
@@ -433,6 +439,7 @@ public class PassItemView : EnhancedScrollerCellView
         {
             if (this.passReward.NormalReward < 5000)
             {
+                this.passPopup.ToastMessage(21);
                 // passPopup.OnOpenRewardDescriptionModal(
                 //     this.passReward.NormalReward, 
                 //     this.passReward.NormalRewardValue

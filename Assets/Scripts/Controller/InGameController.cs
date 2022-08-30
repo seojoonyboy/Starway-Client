@@ -1437,6 +1437,13 @@ public class InGameController : BaseController
                                     );
                                     playerStorage.UpdatePlayerStageInfo(stageDto);
                                     playerStorage.AddAcquiredItemToPlayerResource(responseDto.data.item);
+                                    IngameEventStackStorage ingameEventStackStorage =
+                                        GameStorage.Instance.GetStorage<IngameEventStackStorage>();
+
+                                    IngameEventStackStorage.PassStateChangeEventInfo newPassInfo =
+                                        new IngameEventStackStorage.PassStateChangeEventInfo(responseDto.data.pass);
+                                    ingameEventStackStorage.AddEvent(newPassInfo);
+                                    
                                     playerStorage.UpdatePlayerPassInfo(responseDto.data.pass);
                                 }
                                 

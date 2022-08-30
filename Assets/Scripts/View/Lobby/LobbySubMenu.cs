@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -17,16 +18,21 @@ namespace com.snowballs.SWHJ.client.view
 
         public class Params
         {
+            public LobbyView lobbyView;
             public List<LobbyIcon> iconDatas;
         }
 
         private Action<int> onClick;
+        private LobbyView lobbyView;
         public void Refresh(Params p, Action<int, LobbyIcon> onClick)
         {
+            this.lobbyView = p.lobbyView;
+            
             foreach (LobbyIcon lobbyIconData in p.iconDatas)
             {
                 LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
                 GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
+                
                 LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
                 
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -34,6 +40,9 @@ namespace com.snowballs.SWHJ.client.view
                 //패스 아이콘인 경우
                 if (lobbyIconData.LobbyIconType == 4)
                 {
+                    this.lobbyView.passIconObj = buttonObj;
+                    var playerPassInfo = playerStorage.PlayerDto.pass;
+                    
                     //해당 아이콘에 대한 패스 정보가 Storage에 있는지 확인
                     EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
                     var storagePassInfo = eventStorage.PassEventDisplayList.Find(x => x.passInfo.Code == lobbyIconData.PassID);
@@ -42,7 +51,7 @@ namespace com.snowballs.SWHJ.client.view
                     if (storagePassInfo != null)
                     {
                         var maxExp = storagePassInfo.passInfo.ExpPerLev;
-                        var playerPassInfo = playerStorage.PlayerDto.pass;
+                        // var playerPassInfo = playerStorage.PlayerDto.pass;
 
                         if (lobbyIconData.TimerUseBool)
                         {
@@ -54,6 +63,8 @@ namespace com.snowballs.SWHJ.client.view
                                 .DT_EndAt;
                         }
 
+
+                        buttonViewParams.maxGaugeValue = maxExp;
                         buttonView.UpdateGauge(
                             playerPassInfo.exp, 
                             maxExp

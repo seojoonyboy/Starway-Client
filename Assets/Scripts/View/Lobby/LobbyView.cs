@@ -10,6 +10,7 @@ namespace com.snowballs.SWHJ.client.view
     public class LobbyView : View
     {
         [SerializeField] private Button profileButton, startButton;
+        public GameObject StartButtonObj => this.startButton.gameObject;
         
         [SerializeField] private TMPro.TextMeshProUGUI stageLevelText;
         public InfiniteModeButtonView infiniteModeButtonView;
@@ -18,6 +19,8 @@ namespace com.snowballs.SWHJ.client.view
         
         public LobbySubMenu leftSubMenu;
         public LobbySubMenu rightSubMenu;
+
+        public GameObject passIconObj;
         
         public enum EVENT
         {
