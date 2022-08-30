@@ -1618,10 +1618,10 @@ public class StageController : BaseController
                             }
                         }
                     } else {
-                        // 화분이 제거되었는가?
+                        // 트로피가 제거되었는가?
                         bool flag = false;
                         // 화분이 밑에까지 왔는지 검출한다.
-                        foreach (Cell cell in this.stage.flowerpotTerminalCells) {
+                        foreach (Cell cell in this.stage.throphyTerminalCells) {
                             if (null != cell.block && BlockType.Trophy == cell.block.type) {
                                 // 화분을 제거하고
                                 StartCoroutine(this.FindBlockController(cell.block).Explode());
