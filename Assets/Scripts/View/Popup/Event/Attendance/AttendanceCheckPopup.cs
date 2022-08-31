@@ -617,54 +617,70 @@ public class AttendanceCheckPopup : Popup
 
         this.LockAllItemViews();
         
-        attendanceItem.OnClick((slotIndex) =>
+        attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
         {
-            this.RequestReward(slotIndex, attendanceItem, responseDto =>
+            //Player 재화 Storage 클라단 refresh
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
+
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            var eventData = eventStorage.GetDailyEventData(this.eventCode);
+            eventData.dailyDto.todayReceivedPos = slotIndex;
+
+            var targetReward = this.dailyRewards.Find(x => x.Item == acquiredItemDto.acquiredItems[0].code);
+            if (targetReward != null)
             {
-                var acquiredItemDto = responseDto.data;
+                this.todayReceivedReward = eventData.dailyDto.todayReceivedReward = targetReward.Code;
+            }
 
-                //Player 재화 Storage 클라단 refresh
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
-
-                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                var eventData = eventStorage.GetDailyEventData(this.eventCode);
-                eventData.dailyDto.todayReceivedPos = slotIndex;
-
-                var targetReward = this.dailyRewards.Find(x => x.Item == acquiredItemDto.acquiredItems[0].code);
-                if (targetReward != null)
-                {
-                    this.todayReceivedReward = eventData.dailyDto.todayReceivedReward = targetReward.Code;
-                }
+            if (acquiredItemDto != null)
+            {
+                var copiedAcquiredItems = acquiredItemDto;
+                copiedAcquiredItems.acquiredItems = new VariationItemDto[] { acquiredItemDto.acquiredItems[0] };
                 
-                eventData.dailyDto.count += 1;
-                
-                //도달된 누적보상이 있다면, 해당 누적보상 index값을 찾는다.
-                if (this.dailyCumRewards != null)
+                //1단계...보상 획득 팝업 처리
+                ViewController.OpenRewardPopup(copiedAcquiredItems, () =>
                 {
-                    for (int i = 0; i < this.dailyCumRewards.Count; i++)
+                    GameStorage.ItemStorage.GetReward(copiedAcquiredItems);
+                    
+                    eventData.dailyDto.count += 1;
+            
+                    //도달된 누적보상이 있다면, 해당 누적보상 index값을 찾는다.
+                    if (this.dailyCumRewards != null)
                     {
-                        DailyCumReward dailyCumReward = this.dailyCumRewards[i];
-                        if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
+                        for (int i = 0; i < this.dailyCumRewards.Count; i++)
                         {
-                            this.accumulateRewardItemViews[i].SetStateOpen();
+                            DailyCumReward dailyCumReward = this.dailyCumRewards[i];
+                            
+                            //누적보상에 도달한 경우
+                            if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
+                            {
+                                VariationItemDto[] acquiredItems = new VariationItemDto[]
+                                    { new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value) };
+                                VariationItemDto[] notReceivedItems = new VariationItemDto[0];
+                                AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
+                        
+                                //2단계...누적포상 팝업
+                                var i1 = i;
+                                ViewController.OpenRewardPopup(itemDto, () =>
+                                {
+                                    this.accumulateRewardItemViews[i1].SetStateOpen();
+                                }, true, null);
+                            }
                         }
                     }
-                }
                 
-                this.SetLocales();
+                    this.SetLocales();
                 
-                this.isRewardTask = false;
-            });
+                    this.isRewardTask = false;
+                });
+            }
         });
     }
 
     //보상 수령 요청 (보상 코드, 선택 포지션)
-    private void RequestReward(int slotIndex, AttendanceItem attendanceItem, Action<ResponseDto<AcquiredItemDto>> cb)
+    public void RequestReward(int slotIndex, AttendanceItem attendanceItem, Action<ResponseDto<AcquiredItemDto>> cb)
     {
-        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        var eventData = eventStorage.GetDailyEventData(this.eventCode);
-        
         UInt16 requestCount = 0;
         //code값은 DailyInfo의 Code값을 전달한다!
         DailyReceiveDto receiveDto = new DailyReceiveDto(this.eventCode, slotIndex);
@@ -683,28 +699,10 @@ public class AttendanceCheckPopup : Popup
                 HistoryDto dto = new HistoryDto("DailyBonusInfo", this.eventCode);
                 RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
                     Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                
-                var acquiredItemDto = responseDto.data;
-                attendanceItem.UpdateRewardedIconWithAcquiredItems(acquiredItemDto);
-                
+
                 GameHistory.Ack(historyRequestDto, (ackResponse) =>
                 {
-                    if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
-                    {
-                        //1. 해당 보상 획득 연출
-                        ViewController.OpenRewardPopup(responseDto.data, () =>
-                        {
-                            GameStorage.ItemStorage.GetReward(responseDto.data);
-                            
-                            //누적 보상 연출?
-                            cb?.Invoke(responseDto);
-                        });
-                    }
-                    else
-                    {
-                        SBDebug.Log("ACK Error In AttendanceCheckPopup reward request");
-                        cb?.Invoke(responseDto);
-                    }
+                    cb?.Invoke(responseDto);
                 });
             }
             else

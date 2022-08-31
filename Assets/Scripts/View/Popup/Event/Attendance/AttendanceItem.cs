@@ -22,7 +22,7 @@ public class AttendanceItem : MonoBehaviour
     private Texture2D frontCardImageTexture;
     private Texture2D backCardImageTexture;
 
-    private int itemIndex = 0;
+    public int itemIndex = 0;
 
     private bool isOpened = false;
     public bool canOpen = true;
@@ -151,15 +151,26 @@ public class AttendanceItem : MonoBehaviour
         return true;
     }
 
-    public void OnClick(Action<int> cb)
+    public void OnClick(AttendanceCheckPopup popup, Action<int, AcquiredItemDto> cb)
     {
         this.isOpened = true;
         this.canOpen = false;
         
-        CoroutineTaskManager.AddTask(DoEffect(() => { cb?.Invoke(this.itemIndex); }));
-        
-        IEnumerator DoEffect(Action effectFinished)
+        CoroutineTaskManager.AddTask(Tasks(cb));
+
+        IEnumerator Tasks(Action<int, AcquiredItemDto> cb)
         {
+            bool isEffectFinished = true;
+            bool protocolFinished = false;
+
+            AcquiredItemDto acquiredItemDto = null;
+            popup.RequestReward(this.itemIndex, this, responseDto =>
+            {
+                protocolFinished = true;
+                acquiredItemDto = responseDto.data;
+                this.UpdateRewardedIconWithAcquiredItems(responseDto.data);
+            });
+            
             this.openEffect.SetActive(true);
             
             mainImage.sprite = Sprite.Create(
@@ -169,7 +180,9 @@ public class AttendanceItem : MonoBehaviour
             );
             
             yield return new WaitForSeconds(1.5f);
-            effectFinished?.Invoke();
+            yield return new WaitUntil(() => protocolFinished && isEffectFinished);
+            
+            cb?.Invoke(this.itemIndex, acquiredItemDto);
         }
     }
 }
