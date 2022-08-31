@@ -137,7 +137,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         rect.localPosition = new Vector3(0, 0, 0);
 
         var pB = this.paramBuffer as Params;
-        this.scroller.JumpToDataIndex(pB.passDto.level);
+
+        int scrollIndex = pB.passDto.level > 0 ? pB.passDto.level - 1 : 0;
+        this.scroller.JumpToDataIndex(scrollIndex);
         // this.scroller.JumpToDataIndex(31);
         
         LoadingIndicator.Hide();
