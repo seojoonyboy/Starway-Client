@@ -231,10 +231,9 @@ namespace com.snowballs.SWHJ.presenter
 
             return param;
         }
-    
-
-            //sceneView event
-            private void BindMainViewEvents()
+        
+        //sceneView event
+        private void BindMainViewEvents()
         {
             this.mainSceneView.BindEvent(LobbyView.EVENT.IngameBtnClicked, this.OnIngameBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.MailBoxBtnClicked, this.OnMailBoxBtnClicked);
@@ -243,6 +242,17 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(LobbyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
+        }
+
+        private void OnPassIconInitialized(int key, object data)
+        {
+            LobbyView lobbyView = this.mainSceneView as LobbyView;
+            this.passEffect.Init(
+                lobbyView.StartButtonObj, 
+                lobbyView.passIconObj, 
+                lobbyView.passKeyIconTexture
+            );
         }
 
         //global event
@@ -265,6 +275,7 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.RemoveEvent(LobbyView.EVENT.AttendanceBtnClicked);
             this.mainSceneView.RemoveEvent(LobbyView.EVENT.RankingBtnClicked);
             this.mainSceneView.RemoveEvent(LobbyView.EVENT.PackageBtnClicked);
+            this.mainSceneView.RemoveEvent(LobbyView.EVENT.PassIconInit);
         }
 
         private void RemoveNotify()
@@ -281,6 +292,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnPassBtnClicked(int buttonIndex, object data)
         {
             LobbyIcon lobbyIcon = data as LobbyIcon;
+            LobbyView lobbyView = this.mainSceneView as LobbyView;
             
             if(lobbyIcon == null) return;
 
@@ -294,6 +306,7 @@ namespace com.snowballs.SWHJ.presenter
             p.passCode = eventData.Code;
             p.passInfo = eventData.passInfo;
             p.passReward = eventData.playerRewards;
+            p.passIconObj = lobbyView.passIconObj;
             
             Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
             {
@@ -816,7 +829,7 @@ namespace com.snowballs.SWHJ.presenter
                         StartCoroutine(ShowCoinEffect());
                     }
                     
-                    // StartCoroutine(this.ShowPassInfoChangeEffect());
+                    StartCoroutine(this.ShowPassInfoChangeEffect());
                     
                     GameScene.Instance.UnLockBackButton();
 
@@ -1330,6 +1343,8 @@ namespace com.snowballs.SWHJ.presenter
 
         IEnumerator ShowPassInfoChangeEffect()
         {
+            yield return new WaitForSeconds(0.8f);
+            
             //활성화된 패스가 없으면 skip 한다.
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             if(eventStorage.PassEventDisplayList == null || eventStorage.PassEventDisplayList.Count == 0) yield break;
@@ -1350,7 +1365,11 @@ namespace com.snowballs.SWHJ.presenter
                 ingameEventStackStorage.ClearAllPassInfoEvents();
                 
                 LobbyView lobbyView = this.mainSceneView as LobbyView;
-                this.passEffect.ShowEffect(peekEvent, lobbyView.passIconObj, lobbyView.StartButtonObj);
+                
+                PassEffect.EffectParam effectParam = new PassEffect.EffectParam();
+                effectParam.eventInfo = peekEvent;
+                effectParam.callback = () => { };
+                this.passEffect.ShowEffect(effectParam);
             }
             else
             {
@@ -1359,16 +1378,55 @@ namespace com.snowballs.SWHJ.presenter
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 LobbySubMenuButtonView buttonView = lobbyView.passIconObj.GetComponent<LobbySubMenuButtonView>();
                 buttonView.UpdateGauge(playerStorage.PlayerDto.pass.exp);
-                
-                //test code
-                ingameEventStackStorage.AddEvent(new IngameEventStackStorage.PassStateChangeEventInfo(playerStorage.PlayerDto.pass));
-                peekEvent =
-                    ingameEventStackStorage.GetEvent(IngameEventStackStorage.EventType.PassChange) as
-                        IngameEventStackStorage.PassStateChangeEventInfo;
-                
-                this.passEffect.ShowEffect(peekEvent, lobbyView.passIconObj, lobbyView.StartButtonObj);
-                //end test code
             }
+        }
+
+        private void FixedUpdate()
+        {
+            if (Input.GetKeyDown(KeyCode.F9))
+            {
+                this.DoDummyKeyIconEffect(3);
+            }
+        }
+
+        /// <summary>
+        /// 테스트용 패스 경험치 획득 이벤트
+        /// </summary>
+        private void DoDummyKeyIconEffect(int amount)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var peekEvent = new IngameEventStackStorage.PassStateChangeEventInfo(playerStorage.PlayerDto.pass);
+            peekEvent.prevPassDto = new PassDto(
+                peekEvent.prevPassDto.code, 
+                peekEvent.prevPassDto.isPremium, 
+                1, 
+                8, 
+                10, 
+                0, 
+                false, 
+                false, 
+                new PassRewardDto[0]
+            );
+            peekEvent.nextPassDto = new PassDto(
+                peekEvent.prevPassDto.code, 
+                peekEvent.prevPassDto.isPremium, 
+                2, 
+                0, 
+                10, 
+                0, 
+                false, 
+                false, 
+                new PassRewardDto[0]
+            );
+            
+            LobbyView lobbyView = this.mainSceneView as LobbyView;
+
+            PassEffect.EffectParam effectParam = new PassEffect.EffectParam();
+            effectParam.eventInfo = peekEvent;
+            effectParam.eventInfo.amount = amount;
+            lobbyView.passIconObj.GetComponent<LobbySubMenuButtonView>().UpdateGauge(1.0f);
+            effectParam.callback = () => { };
+            this.passEffect.ShowEffect(effectParam);
         }
 
         private void CheckTutorialVideo()

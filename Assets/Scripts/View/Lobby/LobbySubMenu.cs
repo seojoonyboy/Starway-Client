@@ -40,7 +40,8 @@ namespace com.snowballs.SWHJ.client.view
                 //패스 아이콘인 경우
                 if (lobbyIconData.LobbyIconType == 4)
                 {
-                    this.lobbyView.passIconObj = buttonObj;
+                    this.lobbyView.SetPassResource(lobbyIconData.PassID, buttonObj);
+                    
                     var playerPassInfo = playerStorage.PlayerDto.pass;
                     
                     //해당 아이콘에 대한 패스 정보가 Storage에 있는지 확인
@@ -65,10 +66,31 @@ namespace com.snowballs.SWHJ.client.view
 
 
                         buttonViewParams.maxGaugeValue = maxExp;
-                        buttonView.UpdateGauge(
-                            playerPassInfo.exp, 
-                            maxExp
-                        );
+                        
+                        IngameEventStackStorage ingameEventStackStorage =
+                            GameStorage.Instance.GetStorage<IngameEventStackStorage>();
+                        
+                        var peekEvent = ingameEventStackStorage.GetEvent(IngameEventStackStorage.EventType.PassChange) 
+                            as IngameEventStackStorage.PassStateChangeEventInfo;
+
+                        if (peekEvent != null)
+                        {
+                            buttonView.UpdateGauge(
+                                peekEvent.prevPassDto.exp, 
+                                buttonViewParams.maxGaugeValue
+                            );
+                        }
+                        else
+                        {
+                            buttonView.UpdateGauge(
+                                playerPassInfo.exp, 
+                                maxExp
+                            );
+                        }
+
+                        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(lobbyIconData.PassID);
+                        if(receivableCount == 0) buttonView.DeActiveNewMark();
+                        else buttonView.ActiveNewMark(receivableCount);
                     }
                 }
                 

@@ -57,6 +57,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         public int passCode;
         public PassDto passDto;
         public PassInfo passInfo;
+
+        public GameObject passIconObj;
         
         public List<PassRewardDto> passReward;
     }
@@ -72,6 +74,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     private Int32? buyCompleteButtonLocale;                             //활성화 완료
     
     private string playerLocale = String.Empty;
+
+    public GameObject passIconObj;
     public override void OnOpen()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -91,6 +95,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as Params;
         this.timeFunc = () => { return SBTime.Instance.ServerTime; };
         this.endTime = pB.passInfo.DT_EndAt;
+        this.passIconObj = pB.passIconObj;
 
         this.ResizeScrollRect(() =>
         {
@@ -890,6 +895,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             pB.passDto.rewards = targetEventData.passDto.rewards;
             this.paramBuffer = pB;
 
+            int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passCode);
+            LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+            if(receivableCount == 0) buttonView.DeActiveNewMark();
+            else buttonView.ActiveNewMark(receivableCount);
+            
             this.LoadData(pB);
         }
         

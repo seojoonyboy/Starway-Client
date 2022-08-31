@@ -1,6 +1,7 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +22,7 @@ namespace com.snowballs.SWHJ.client.view
         public LobbySubMenu rightSubMenu;
 
         public GameObject passIconObj;
+        public Texture2D passKeyIconTexture;
         
         public enum EVENT
         {
@@ -30,7 +32,8 @@ namespace com.snowballs.SWHJ.client.view
             PassBtnClicked = 3,
             AttendanceBtnClicked= 4,
             RankingBtnClicked = 5,
-            PackageBtnClicked = 6
+            PackageBtnClicked = 6,
+            PassIconInit = 7
         }
 
         public override void Refresh() { }
@@ -109,6 +112,21 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.PackageBtnClicked, lobbyIcon);
+        }
+
+        public void SetPassResource(int passID, GameObject passIconObj)
+        {
+            this.passIconObj = passIconObj;
+
+            var passInfo = SBDataSheet.Instance.PassInfo[passID];
+            EventResource iconRes = passInfo.GetEventResourceByIconRes();
+            WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(iconRes);
+            
+            TextureController.GetTexture(downloadPath, false, (isSuccess, newTexture) =>
+            {
+                this.passKeyIconTexture = newTexture;
+                this.DoEvent(EVENT.PassIconInit);
+            });
         }
     }
 }

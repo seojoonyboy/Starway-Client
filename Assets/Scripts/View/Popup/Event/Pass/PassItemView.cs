@@ -394,13 +394,15 @@ public class PassItemView : EnhancedScrollerCellView
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
                         SBDebug.Log("<color=green>수령 Ack 완료</color>");
-                        this.passPopup.RefreshForce(this.passCode, this.itemIndex, responseDto.data, isPremium);
                     }
                     else
                     {
                         SBDebug.Log("<color=red>수령 Ack 실패</color>");
                     }
                 });
+
+                this.passPopup.ToastMessage(82);
+                this.passPopup.RefreshForce(this.passCode, this.itemIndex, responseDto.data, isPremium);
             }
             else
             {

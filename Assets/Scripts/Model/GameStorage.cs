@@ -462,18 +462,20 @@ namespace com.snowballs.SWHJ.client.model
             public PassDto prevPassDto;     //이전 패스 정보
             public PassDto nextPassDto;     //새롭게 변한 패스 정보
 
+            public int amount;
+            
             public PassStateChangeEventInfo(PassDto newPassDto)
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 this.prevPassDto = playerStorage.PlayerDto.pass;
                 this.nextPassDto = newPassDto;
+                
+                bool isLevelUp = this.prevPassDto.level < this.nextPassDto.level;
+                amount = isLevelUp ? 3 : 1;
             }
         }
         
-        public class EventInfo
-        {
-            
-        }
+        public class EventInfo { }
     }
 
     public class PlayerStorage : Storage
@@ -4540,6 +4542,55 @@ namespace com.snowballs.SWHJ.client.model
             //end test code
             
             return this.PassEventDisplayList.Find(x => x.Code == code);
+        }
+
+        /// <summary>
+        /// 받을 수 있는 보상 중 아직 획득하지 않은 보상 갯수
+        /// </summary>
+        /// <param name="code">PassID</param>
+        /// <returns></returns>
+        public int GetPassUnReceivedRewardCount(int code)
+        {
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return 0;
+
+            var passEventData = GetPassEventData(code);
+            if (passEventData == null) return 0;
+
+            var currentUserPassLevel = passEventData.passDto.level;
+            var passInfo = passEventData.passInfo;
+
+            //이미 받은 보상목록
+            var alreadyReceivedRewards = passEventData.passDto.rewards.ToList();
+            
+            //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
+            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
+            
+            int count = isPremiumUser ? rewards.Count * 2 : rewards.Count;
+            
+            for (int i = 0; i < rewards.Count; i++)
+            {
+                int rewardCode = rewards[i].Code;
+                var alreadyReceivedExist = alreadyReceivedRewards.Find(x => x.code == rewardCode);
+                bool isReceivedNormalReward = false;
+                bool isReceivedPremiumReward = false;
+                if (alreadyReceivedExist != null)
+                {
+                    isReceivedNormalReward = alreadyReceivedExist.normal;
+                    isReceivedPremiumReward = alreadyReceivedExist.premium;
+
+                    if (passEventData.passDto.isPremium)
+                    {
+                        if(isReceivedPremiumReward) count--;
+                    }
+
+                    if (isReceivedNormalReward) count--;
+                }
+            }
+
+            return count;
         }
 
         public PassEventData GetPassEventData()
