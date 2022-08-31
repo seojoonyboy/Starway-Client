@@ -4576,8 +4576,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -18, y: -21}
-  m_SizeDelta: {x: 107, y: 111}
+  m_AnchoredPosition: {x: -70, y: -76}
+  m_SizeDelta: {x: 116, y: 116}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9101061070819595528
 CanvasRenderer:
@@ -4853,11 +4853,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_numberOfParticles
-      value: 15
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 2.4134908
+      value: 1.537469
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Enabled
