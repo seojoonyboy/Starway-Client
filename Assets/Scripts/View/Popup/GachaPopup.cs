@@ -1032,14 +1032,14 @@ public class GachaPopup : Popup
                     {
                         this.resultCrads[i].gauge.sprite = this.resultCrads[i].gaugeSprite.GetSprite(1);
                         this.resultCrads[i].gaugeArrow.sprite = this.resultCrads[i].gaugeArrowSprite.GetSprite(1);
-                        this.resultCrads[i].gaugeText.transform.localPosition = new Vector3(12f, -142f, 0f);
+                        this.resultCrads[i].gaugeText.transform.localPosition = new Vector3(12f, -140f, 0f);
                     }
                     else
                     {
                         this.resultCrads[i].gauge.sprite = this.resultCrads[i].gaugeSprite.GetSprite(0);
                         this.resultCrads[i].gaugeArrow.sprite = this.resultCrads[i].gaugeArrowSprite.GetSprite(0);
                         this.resultCrads[i].gaugeArrow.gameObject.SetActive(false);
-                        this.resultCrads[i].gaugeText.transform.localPosition = new Vector3(0f, -142f, 0f);
+                        this.resultCrads[i].gaugeText.transform.localPosition = new Vector3(0f, -140f, 0f);
                     }
 
                     this.resultCrads[i].gauge.fillAmount = (float)((float)param.gachaParams[i].resultFinalCount / (float)param.gachaParams[i].maxCount);
