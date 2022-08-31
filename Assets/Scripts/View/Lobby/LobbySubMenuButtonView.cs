@@ -383,6 +383,11 @@ namespace com.snowballs.SWHJ.client.view
                 0.2f
             );
         }
+
+        private void OnDestroy()
+        {
+            DOTween.KillAll();
+        }
     }
 }
 
