@@ -4563,7 +4563,7 @@ namespace com.snowballs.SWHJ.client.model
             var alreadyReceivedRewards = passEventData.passDto.rewards.ToList();
             
             //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
-            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
+            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel < currentUserPassLevel);
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
