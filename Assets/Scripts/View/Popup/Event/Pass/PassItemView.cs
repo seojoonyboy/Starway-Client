@@ -218,7 +218,7 @@ public class PassItemView : EnhancedScrollerCellView
                 this.premiumAmountText.text = "x" + this.passReward.PremiumRewardValue.ToString();
             }
 
-            this.ToggleMiddleGauge(data.itemIndex <= data.currentPassLevel);
+            this.ToggleMiddleGauge(data.itemIndex < data.currentPassLevel);
 
             //프리미엄 보상 Lock/Unlock 유무
             bool isPremium = playerStorage.PlayerDto.pass.isPremium;
@@ -246,7 +246,7 @@ public class PassItemView : EnhancedScrollerCellView
             if (this.passRewardDto == null)
             {
                 //보상을 받을 수 있는 레벨에 도달한 경우
-                if (data.itemIndex <= data.currentPassLevel)
+                if (data.itemIndex < data.currentPassLevel)
                 {
                     SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
                     this.SetNormalRewardsState(STATE.UnReceived);
