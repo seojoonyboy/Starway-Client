@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uD0ED\uD558\uC5EC \uB2EB\uAE30"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+  m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -93,7 +93,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 51.5
+  m_fontSize: 50
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -203,8 +203,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Header Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 228dc92bdda89574b80511021d998ba6, type: 2}
-  m_sharedMaterial: {fileID: 8344397544059871900, guid: 228dc92bdda89574b80511021d998ba6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+  m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -228,7 +228,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 68.65
+  m_fontSize: 66.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -433,7 +433,7 @@ RectTransform:
   m_GameObject: {fileID: 6967506014381775069}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 648804333232619951}
@@ -520,7 +520,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa26f4e0ad16dc4abfc12c8bb0fb079, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  confirmBtn: {fileID: 0}
+  cancelBtn: {fileID: 0}
+  closeBtn: {fileID: 0}
+  contextObj: {fileID: 0}
+  sideContextObj: {fileID: 0}
   headerText: {fileID: 8265336242880701316}
+  context: {fileID: 0}
+  sideContext: {fileID: 0}
+  yesBtnText: {fileID: 0}
+  noBtnText: {fileID: 0}
   footerText: {fileID: 7871395823854372559}
 --- !u!114 &7390661286073115734
 MonoBehaviour:

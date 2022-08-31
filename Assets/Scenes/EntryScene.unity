@@ -182,7 +182,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 8398f9f0703eb5d4282c09d4ce802470, type: 3}
+    m_Font: {fileID: 12800000, guid: a796048c7dd01d94aa826d8263bba2de, type: 3}
     m_FontSize: 17
     m_FontStyle: 0
     m_BestFit: 1
@@ -451,6 +451,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
 --- !u!224 &801816974 stripped
@@ -642,6 +658,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
 --- !u!224 &1403566613 stripped
@@ -755,6 +787,22 @@ PrefabInstance:
     - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
@@ -958,7 +1006,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 8398f9f0703eb5d4282c09d4ce802470, type: 3}
+    m_Font: {fileID: 12800000, guid: a796048c7dd01d94aa826d8263bba2de, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 1
@@ -1099,6 +1147,22 @@ PrefabInstance:
     - target: {fileID: 578956971118467020, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_Name
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}

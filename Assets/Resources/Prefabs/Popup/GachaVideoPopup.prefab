@@ -273,7 +273,7 @@ RectTransform:
   m_GameObject: {fileID: 3461993177860632757}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6970406383060552697}
@@ -359,6 +359,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c2d092d58ce9e94e9aea7f5a5d707ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  confirmBtn: {fileID: 0}
+  cancelBtn: {fileID: 0}
+  closeBtn: {fileID: 0}
+  contextObj: {fileID: 0}
+  sideContextObj: {fileID: 0}
+  headerText: {fileID: 0}
+  context: {fileID: 0}
+  sideContext: {fileID: 0}
+  yesBtnText: {fileID: 0}
+  noBtnText: {fileID: 0}
   mScreen: {fileID: 3151985392630654247}
 --- !u!1 &4341025065820799660
 GameObject:

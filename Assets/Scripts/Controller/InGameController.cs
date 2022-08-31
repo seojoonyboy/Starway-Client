@@ -27,6 +27,7 @@ public class InGameController : BaseController
     public GameObject UPPER;
     public GameObject LOWER;
     public GameObject SkillBar;
+    public TextMeshProUGUI skillText;
 
     public GameObject[] turns = new GameObject[2];
     public Sprite[] numbers = new Sprite[10];
@@ -180,8 +181,18 @@ public class InGameController : BaseController
 #if UNITY_ANDROID
         this.BackKeyCheck();
 #endif
+        if(preSkillValue != this.stage.skillFever)
+        {
+            int value = (this.stage.skillFever > this.stage.skillFeverMax) ? this.stage.skillFeverMax : this.stage.skillFever;
+
+            this.skillText.text = string.Format("{0}/{1}", value, this.stage.skillFeverMax);
+            preSkillValue = value;
+        }
+        
         this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
     }
+
+    int preSkillValue = -1;
 
     public static bool isLocked = true;
     
@@ -1469,10 +1480,12 @@ public class InGameController : BaseController
     {
         ratio = Mathf.Min(1.0f, ratio);
         Image gaugeImage = SkillBar.GetComponent<Image>();
-        var transform1 = gaugeImage.transform;
-        Vector2 localScale = transform1.localScale;
 
-        transform1.localScale = new Vector2(ratio, localScale.y);
+        gaugeImage.fillAmount = ratio;
+      //  var transform1 = gaugeImage.transform;
+      //  Vector2 localScale = transform1.localScale;
+
+        //  transform1.localScale = new Vector2(ratio, localScale.y);
 
         bool preSkillActive = this._canSkillActive;
 

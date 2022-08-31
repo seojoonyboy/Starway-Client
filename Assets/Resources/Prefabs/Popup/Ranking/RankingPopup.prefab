@@ -250,8 +250,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uB7AD\uD0B9"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 228dc92bdda89574b80511021d998ba6, type: 2}
-  m_sharedMaterial: {fileID: -8838303577003649024, guid: 228dc92bdda89574b80511021d998ba6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+  m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -275,12 +275,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 65.15
+  m_fontSize: 62.5
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 64
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -904,7 +904,11 @@ PrefabInstance:
     - target: {fileID: 878197997088985337, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 1239375296773767997, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1592601448769880206, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -991,20 +995,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3543252203418923815, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_fontSize
-      value: 28.55
+      value: 27.2
       objectReference: {fileID: 0}
     - target: {fileID: 3543252203418923815, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: -8838303577003649024, guid: 228dc92bdda89574b80511021d998ba6, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
     - target: {fileID: 4060116631496753102, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 4964145671031097561, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -20
+      objectReference: {fileID: 0}
     - target: {fileID: 4979439967527659499, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 3010008254257446524, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+    - target: {fileID: 5544796543817439241, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 8236514536077335967}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
 --- !u!114 &2645872139935856163 stripped
@@ -1016,6 +1028,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22cb30b7095ee304993249c1356ad413, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8236514536077335967 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1414882118329730979, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+  m_PrefabInstance: {fileID: 7056948882980444732}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &8643919559827397298 stripped

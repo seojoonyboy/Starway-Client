@@ -61,6 +61,29 @@ public class EditorShortcut : EditorWindow
     }
 
 
+    // Application.persistentDataPath 폴더 삭제.
+    [MenuItem("Shortcuts/Save Prefabs in Scene", false, 100)]
+    static void SavePrefabs()
+    {
+        if (EditorUtility.DisplayDialog("", "프리팹을 저장하시겠습니까?", "OK", "CANCEL"))
+        {
+            var rootObject = EditorSceneManager.GetActiveScene().GetRootGameObjects();
 
+            foreach (GameObject gameObject in rootObject)
+            {
+                var prefabPath = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(gameObject);
+
+                // Create the new Prefab and log whether Prefab was saved successfully.
+                bool prefabSuccess;
+
+                PrefabUtility.SaveAsPrefabAssetAndConnect(gameObject, prefabPath, InteractionMode.AutomatedAction, out prefabSuccess);
+                if (prefabSuccess == true)
+                    Debug.Log("Prefab was saved successfully");
+                else
+                    Debug.Log("Prefab failed to save" + prefabSuccess);
+            }
+
+        }
+    }
 }
 #endif

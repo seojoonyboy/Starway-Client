@@ -100,7 +100,7 @@ PrefabInstance:
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: 7108fcedd3fbace4499ea309d053d67c, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
@@ -226,7 +226,7 @@ PrefabInstance:
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: 7108fcedd3fbace4499ea309d053d67c, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
@@ -352,7 +352,7 @@ PrefabInstance:
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: 7108fcedd3fbace4499ea309d053d67c, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
@@ -478,7 +478,7 @@ PrefabInstance:
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: 7108fcedd3fbace4499ea309d053d67c, type: 2}
+      objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
     - target: {fileID: 372410556227222368, guid: 92a1d0174cf599d40a4ca69a2dcdbddc, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
