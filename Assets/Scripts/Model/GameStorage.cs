@@ -4749,6 +4749,11 @@ namespace com.snowballs.SWHJ.client.model
                 this.passDto.rewards = this.playerRewards.ToArray();
             }
 
+            public bool IsExpired()
+            {
+                return SBTime.Instance.ServerTime > this.passInfo.DT_EndAt;
+            }
+
             public List<PassRewardDto> SetAllReceived()
             {
                 foreach (PassRewardDto rewardDto in this.playerRewards)
