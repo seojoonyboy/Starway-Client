@@ -35,6 +35,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject normalLockStateObj;
     
     [SerializeField] private Button normalReceiveButton, premiumReceiveButton;
+    [SerializeField] private TextMeshProUGUI normalReceiveButtonText, premiumReceiveButtonText;
 
     [SerializeField] private Image gauge;
 
@@ -44,6 +45,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject goldLockObj;
     [SerializeField] private TextMeshProUGUI goldDescriptionText;
     [SerializeField] private TextMeshProUGUI gaugeLabel;
+    [SerializeField] private TextMeshProUGUI goldReceiveButtonText;
     
     [SerializeField] private Material grayScale;
     
@@ -90,6 +92,13 @@ public class PassItemView : EnhancedScrollerCellView
     
     public void SetData(Params data)
     {
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        
+        LocaleParam localeParam = new LocaleParam();
+        localeParam.receiveButtonLocale = 10004;
+        localeParam.playerLocale = playerStorage.Locale;
+        this.SetLocales(localeParam);
+        
         RectTransform rect = GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(Screen.width, 300);
 
@@ -153,8 +162,6 @@ public class PassItemView : EnhancedScrollerCellView
                 });
             }
 
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
             //노말 보상 아이콘 세팅
             {
                 int normalRewardItemCode = this.passReward.NormalReward;
@@ -530,6 +537,33 @@ public class PassItemView : EnhancedScrollerCellView
                 this.InitBonusGold(this.passDto, this.maxGoldValue);
             });
         });
+    }
+
+    public class LocaleParam
+    {
+        public string playerLocale;
+        public Int32? receiveButtonLocale;
+    }
+    
+    private void SetLocales(LocaleParam p)
+    {
+        if (p.receiveButtonLocale.HasValue)
+        {
+            if (p.playerLocale == "ko")
+            {
+                string localeText = SBDataSheet.Instance.SystemLocale[p.receiveButtonLocale.Value].KoKR;
+                this.normalReceiveButtonText.text = localeText;
+                this.premiumReceiveButtonText.text = localeText;
+                this.goldReceiveButtonText.text = localeText;
+            }
+            else
+            {
+                string localeText = SBDataSheet.Instance.SystemLocale[p.receiveButtonLocale.Value].EnUS;
+                this.normalReceiveButtonText.text = localeText;
+                this.premiumReceiveButtonText.text = localeText;
+                this.goldReceiveButtonText.text = localeText;
+            }
+        }
     }
     
     public enum STATE

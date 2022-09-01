@@ -216,6 +216,8 @@ MonoBehaviour:
   normalLockStateObj: {fileID: 2191046862840777903}
   normalReceiveButton: {fileID: 5499291918157628520}
   premiumReceiveButton: {fileID: 306421177293261775}
+  normalReceiveButtonText: {fileID: 5742564470176665166}
+  premiumReceiveButtonText: {fileID: 2675753951465134063}
   gauge: {fileID: 1025580964322097215}
   rewardArea: {fileID: 2679000264267573582}
   infiniteGoldArea: {fileID: 2244934656501327066}
@@ -224,6 +226,7 @@ MonoBehaviour:
   goldLockObj: {fileID: 2474504639406644089}
   goldDescriptionText: {fileID: 285342030576423888}
   gaugeLabel: {fileID: 848311157130063145}
+  goldReceiveButtonText: {fileID: 4740610587101988199}
   grayScale: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
 --- !u!114 &3994791596942366146
 MonoBehaviour:
