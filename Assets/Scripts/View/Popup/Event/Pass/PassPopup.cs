@@ -110,7 +110,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.InitTextures(pB.passInfo);
         this.InitEventTime(pB.passInfo);
         this.InitGauge(pB.passDto, pB.passInfo);
-        this.TogglePremiumButton();
+        this.TogglePremiumButton(pB.passCode);
         {
             string infiniteGoldPath = this.GetInfiniteGoldAreaTextureFilePath(pB.passInfo);
             WWWFile.DownloadPath downloadPath =
@@ -354,7 +354,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         else this.topGaugeLevelValueText.text = passDto.level.ToString();
     }
 
-    private void TogglePremiumButton()
+    private void TogglePremiumButton(int passCode)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerDto.pass.isPremium;    //프리미엄 구독중인가?
@@ -405,6 +405,20 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].EnUS;
             }
             else this.waitPurchaseButtonText.text = "활성화";
+        }
+        
+        //획득할 보상이 없는 경우 모두 받기 버튼 비활성화
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passCode);
+        if (receivableCount == 0)
+        {
+            this.receiveAllButton.interactable = false;
+            this.receiveAllButton.image.material = this.greyScale;
+        }
+        else
+        {
+            this.receiveAllButton.interactable = true;
+            this.receiveAllButton.image.material = null;
         }
     }
 
@@ -763,8 +777,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
         }
-        
-        this.TogglePremiumButton();
+
+        Params pB = paramBuffer as Params;
+        this.TogglePremiumButton(pB.passCode);
         this.isTimeEndTaskCalled = true;
     }
 
