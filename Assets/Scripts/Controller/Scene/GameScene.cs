@@ -209,11 +209,13 @@ namespace com.snowballs.SWHJ.presenter
                     imageUrl, 
                     filePath
                 );
-                
+#if !BUILTIN_RESOURCE
                 if (!File.Exists(filePath)) needToDownloadList.Add(path);
+#endif
                 this.backgroundPaths.Add(path);
             }
-            
+
+#if !BUILTIN_RESOURCE
             foreach (string videoUrl in SBConfigs.Instance.BgVideos)
             {
                 string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(videoUrl);
@@ -233,7 +235,8 @@ namespace com.snowballs.SWHJ.presenter
                 backgroundPaths,
                 null
             );
-            
+#endif
+
             this.UpdateBg();
             yield return null;
         }
