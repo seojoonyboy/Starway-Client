@@ -57,7 +57,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         public int passCode;
         public PassDto passDto;
         public PassInfo passInfo;
-        public int currentPassLevel;
+
+        public GameObject passIconObj;
         
         public List<PassRewardDto> passReward;
     }
@@ -65,8 +66,28 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     public Func<DateTime> timeFunc;
     public DateTime endTime;
 
+    private Int32? toastMsg_clickCannotReceiveLocale;                   //패스_레벨 미달성 보상 터치
+    private Int32? toastMsg_clickPremiumLocaleBeforeUnlock;             //패스_프리미엄 미구매 보상 터치
+    private Int32? toastMsg_receiveComplete;                            //패스_획득 완료 보상 터치
+    private Int32? toastMsg_goldBonusBeforeComplete;                    //패스_골드 보너스 MAX 전 보상 터치
+    
+    private Int32? buyCompleteButtonLocale;                             //활성화 완료
+    
+    private string playerLocale = String.Empty;
+
+    public GameObject passIconObj;
     public override void OnOpen()
     {
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        this.playerLocale = playerStorage.Locale;
+        
+        this.toastMsg_clickCannotReceiveLocale = 21;
+        this.toastMsg_clickPremiumLocaleBeforeUnlock = 22;
+        this.toastMsg_receiveComplete = 23;
+        this.toastMsg_goldBonusBeforeComplete = 24;
+
+        this.buyCompleteButtonLocale = 81;
+        
         this.HideUI();
         
         base.OnOpen();
@@ -74,6 +95,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as Params;
         this.timeFunc = () => { return SBTime.Instance.ServerTime; };
         this.endTime = pB.passInfo.DT_EndAt;
+        this.passIconObj = pB.passIconObj;
 
         this.ResizeScrollRect(() =>
         {
@@ -113,6 +135,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         RectTransform rect = GetComponent<RectTransform>();
         rect.localPosition = new Vector3(0, 0, 0);
+
+        var pB = this.paramBuffer as Params;
+
+        int scrollIndex = pB.passDto.level > 0 ? pB.passDto.level - 1 : 0;
+        this.scroller.JumpToDataIndex(scrollIndex);
+        // this.scroller.JumpToDataIndex(31);
         
         LoadingIndicator.Hide();
     }
@@ -206,13 +234,13 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         DateTime startAt = passInfo.DT_StartAt;
         DateTime endAt = passInfo.DT_EndAt;
 
-        StringBuilder sb = new StringBuilder();
-        sb
-            .Append(startAt.ToString("yyyy.MM.dd"))
-            .Append(" ~ ")
-            .Append(endAt.ToString("yyyy.MM.dd"));
-
-        this.eventTermValueText.text = sb.ToString();
+        // StringBuilder sb = new StringBuilder();
+        // sb
+        //     .Append(startAt.ToString("yyyy.MM.dd"))
+        //     .Append(" ~ ")
+        //     .Append(endAt.ToString("yyyy.MM.dd"));
+        //
+        // this.eventTermValueText.text = sb.ToString();
 
         var signal = new CancellableSignal(() =>
         {
@@ -229,6 +257,22 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         timerParam.timeFunc = this.timeFunc;
         CoroutineTaskManager.AddTask(this.RemainTimeTask(signal, timerParam));
+    }
+
+    public void ToastMessage(Int32 code)
+    {
+        string message = GetLocaleText(code);
+        Toast.Active(message, 0.8f);
+
+        string GetLocaleText(Int32? localeCode)
+        {
+            if(!localeCode.HasValue) return String.Empty;
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            if (playerStorage.Locale == "ko") return SBDataSheet.Instance.SystemLocale[localeCode.Value].KoKR;
+            return SBDataSheet.Instance.SystemLocale[localeCode.Value].EnUS;
+        }
     }
 
     private string GetItemFocusedFilePath(PassInfo passInfo)
@@ -328,14 +372,26 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         if (playerStorage.Locale == "ko")
         {
-            this.premiumAlreadyActivatedButtonText.text = SBDataSheet.Instance.SystemLocale[81].KoKR;
+            if (this.buyCompleteButtonLocale.HasValue)
+            {
+                this.premiumAlreadyActivatedButtonText.text =
+                    SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].KoKR;
+            }
+            else this.premiumAlreadyActivatedButtonText.text = "활성화 완료";
+            
             this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].KoKR;
+            
             this.receiveAllButtonText.text = "모두 받기";
         }
         else
         {
-            this.premiumAlreadyActivatedButtonText.text = SBDataSheet.Instance.SystemLocale[81].EnUS;
-            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
+            if (this.buyCompleteButtonLocale.HasValue)
+            {
+                this.premiumAlreadyActivatedButtonText.text =
+                    SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].EnUS;
+            }
+            else this.waitPurchaseButtonText.text = "활성화";
+            
             this.receiveAllButtonText.text = "모두 받기";
         }
     }
@@ -565,21 +621,72 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     {
         if (time.Days >= 1)
         {
-            this.remainTimeValueText.text = string.Format("{0}일 {1}시간 {2}분 {3}초", time.Days, time.Hours, time.Minutes, time.Seconds);
+            int targetLocaleCode = 301;
+            string localeStr = string.Empty;
+            if (this.playerLocale == "ko")
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+            }
+            else
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+            }
+            
+            localeStr = localeStr.Replace("{0}", time.Days.ToString());
+            localeStr = localeStr.Replace("{1}", time.Hours.ToString());
+            this.remainTimeValueText.text = localeStr;
         }
         else if (time.Hours >= 1)
         {
-            this.remainTimeValueText.text = string.Format("{0}시간 {1}분 {2}초", time.Hours, time.Minutes, time.Seconds);
+            int targetLocaleCode = 302;
+            string localeStr = string.Empty;
+            if (this.playerLocale == "ko")
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+            }
+            else
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+            }
+            
+            localeStr = localeStr.Replace("{0}", time.Hours.ToString());
+            localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
+            this.remainTimeValueText.text = localeStr;
         }
         else
         {
             if (time.Minutes >= 1)
             {
-                this.remainTimeValueText.text = string.Format("{0}분 {1}초", time.Minutes, time.Seconds);
+                int targetLocaleCode = 304;
+                string localeStr = string.Empty;
+                if (this.playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
+                localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
+                this.remainTimeValueText.text = localeStr;
             }
             else
             {
-                this.remainTimeValueText.text = string.Format("{0}초 남음", time.Seconds);
+                int targetLocaleCode = 305;
+                string localeStr = string.Empty;
+                if (this.playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
+                this.remainTimeValueText.text = localeStr;
             }
         }
     }
@@ -790,6 +897,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             pB.passDto.rewards = targetEventData.passDto.rewards;
             this.paramBuffer = pB;
 
+            int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passCode);
+            LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+            if(receivableCount == 0) buttonView.DeActiveNewMark();
+            else buttonView.ActiveNewMark(receivableCount);
+            
             this.LoadData(pB);
         }
         

@@ -912,8 +912,10 @@ public static class ViewController
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
-        popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
+        popup.dummyHeaderText = LocaleController.GetBuiltInLocale(16);
         popup.dummyContext = LocaleController.GetBuiltInLocale(10);
+
+        popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
 
         popup.isCloseBtnNeed = false;
 

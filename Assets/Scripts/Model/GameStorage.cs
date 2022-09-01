@@ -109,6 +109,19 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString("PassNoticeTodayDate", value); }
         }
 
+        public static int PrevPassID
+        {
+            get { return PlayerPrefs.GetInt("PrevPassID", -1); }
+            set { PlayerPrefs.SetInt("PrevPassID", value); }
+        }
+        
+        //새로운 Pass가 시작될때마다 초기화 해주어야 한다. [다시 팝업이 등장하기 위함]
+        public static string PassAppeared
+        {
+            get { return PlayerPrefs.GetString("PassAppeared", "0"); }
+            set { PlayerPrefs.SetString("PassAppeared", value); }
+        }
+
         public static int MyCardOrderType
         {
             get { return PlayerPrefs.GetInt("MyCardOrderType", 1); }
@@ -395,6 +408,11 @@ namespace com.snowballs.SWHJ.client.model
             this.eventList.Remove(eventInfo);
         }
 
+        public void ClearAllPassInfoEvents()
+        {
+            this.eventList.RemoveAll(x => x.GetType() == typeof(PassStateChangeEventInfo));
+        }
+
         public EventInfo GetEvent(EventType eventType)
         {
             switch (eventType)
@@ -403,6 +421,8 @@ namespace com.snowballs.SWHJ.client.model
                     return this.eventList.Find(x => x.GetType() == typeof(StageClearEventInfo));
                 case EventType.StageModeChange:
                     return this.eventList.Find(x => x.GetType() == typeof(OpenNewStageModeEventInfo));
+                case EventType.PassChange:
+                    return this.eventList.Find(x => x.GetType() == typeof(PassStateChangeEventInfo));
             }
 
             return null;
@@ -412,6 +432,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             StageClear,
             StageModeChange,
+            PassChange,
         }
 
         public class StageClearEventInfo : EventInfo
@@ -435,11 +456,26 @@ namespace com.snowballs.SWHJ.client.model
                 this.newStageMode = stageMode;
             }
         }
-        
-        public class EventInfo
+
+        public class PassStateChangeEventInfo : EventInfo
         {
+            public PassDto prevPassDto;     //이전 패스 정보
+            public PassDto nextPassDto;     //새롭게 변한 패스 정보
+
+            public int amount;
             
+            public PassStateChangeEventInfo(PassDto newPassDto)
+            {
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                this.prevPassDto = playerStorage.PlayerDto.pass;
+                this.nextPassDto = newPassDto;
+                
+                bool isLevelUp = this.prevPassDto.level < this.nextPassDto.level;
+                amount = isLevelUp ? 3 : 1;
+            }
         }
+        
+        public class EventInfo { }
     }
 
     public class PlayerStorage : Storage
@@ -4453,6 +4489,14 @@ namespace com.snowballs.SWHJ.client.model
             
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             var passID = playerStorage.PlayerDto.pass.code;
+
+            //패스가 새롭게 오픈된 경우
+            int prevPassID = GameStorage.PrevPassID;
+            if (prevPassID != passID)
+            {
+                GameStorage.PassAppeared = "0";
+                GameStorage.PrevPassID = passID;
+            }
             
             var passSheetData = SBDataSheet.Instance.PassInfo;
 
@@ -4498,6 +4542,62 @@ namespace com.snowballs.SWHJ.client.model
             //end test code
             
             return this.PassEventDisplayList.Find(x => x.Code == code);
+        }
+
+        /// <summary>
+        /// 받을 수 있는 보상 중 아직 획득하지 않은 보상 갯수
+        /// </summary>
+        /// <param name="code">PassID</param>
+        /// <returns></returns>
+        public int GetPassUnReceivedRewardCount(int code)
+        {
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return 0;
+
+            var passEventData = GetPassEventData(code);
+            if (passEventData == null) return 0;
+
+            var currentUserPassLevel = passEventData.passDto.level;
+            var passInfo = passEventData.passInfo;
+
+            //이미 받은 보상목록
+            var alreadyReceivedRewards = passEventData.passDto.rewards.ToList();
+            
+            //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
+            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel < currentUserPassLevel);
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
+            
+            int count = isPremiumUser ? rewards.Count * 2 : rewards.Count;
+            
+            for (int i = 0; i < rewards.Count; i++)
+            {
+                int rewardCode = rewards[i].Code;
+                var alreadyReceivedExist = alreadyReceivedRewards.Find(x => x.code == rewardCode);
+                bool isReceivedNormalReward = false;
+                bool isReceivedPremiumReward = false;
+                if (alreadyReceivedExist != null)
+                {
+                    isReceivedNormalReward = alreadyReceivedExist.normal;
+                    isReceivedPremiumReward = alreadyReceivedExist.premium;
+
+                    if (passEventData.passDto.isPremium)
+                    {
+                        if(isReceivedPremiumReward) count--;
+                    }
+
+                    if (isReceivedNormalReward) count--;
+                }
+            }
+
+            return count;
+        }
+
+        public PassEventData GetPassEventData()
+        {
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return null;
+
+            return this.PassEventDisplayList.First();
         }
 
         public void UpdatePassEventData(PassDto newPassDto)

@@ -49,6 +49,11 @@ namespace Artistar.Puzzle.Core
             this.attr = attr;
         }
 
+        public int getKey() 
+        {
+            return this.row * 1000 + this.col;
+        }
+
         public override JObject ToJObject()
         {
             var obj = new JObject();

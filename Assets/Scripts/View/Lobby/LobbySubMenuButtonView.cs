@@ -21,11 +21,15 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private RawImage timerImage;
         [SerializeField] private GameObject particleEffectObj;
         [SerializeField] private TextMeshProUGUI remainTimeText;
-
+        
+        [SerializeField] private GameObject newMark;
+        [SerializeField] private TextMeshProUGUI newMarkNumberText;
+        
         private int code;
         private Action<int> callback = null;
         private LobbyIcon lobbyIconData;
 
+        private int maxGaugeValue;
         public class Params
         {
             public LobbyIcon lobbyIconData;
@@ -34,12 +38,15 @@ namespace com.snowballs.SWHJ.client.view
             public Func<DateTime> timeFunc;
             public DateTime startAt;
             public DateTime endAt;
+
+            public int maxGaugeValue;
             
             public Action<int> callback;
         }
         
         public void Refresh(Params p)
         {
+            this.maxGaugeValue = p.maxGaugeValue;
             this.callback = p.callback;
             this.lobbyIconData = p.lobbyIconData;
             particleEffectObj.SetActive(lobbyIconData.FxUseBool);
@@ -48,6 +55,22 @@ namespace com.snowballs.SWHJ.client.view
             this.SetMainIconImage();
             this.SetTimerIconImage();
             this.ToggleGauge();
+        }
+
+        public void ActiveNewMark(int amount)
+        {
+            this.newMark.SetActive(true);
+            Canvas canvas = this.newMark.GetComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingLayerName = "ParticleEffect";
+            canvas.sortingOrder = 10000;
+            this.newMarkNumberText.text = amount.ToString();
+        }
+
+        public void DeActiveNewMark()
+        {
+            this.newMarkNumberText.text = String.Empty;
+            this.newMark.SetActive(false);
         }
 
         private void SetBackground()
@@ -319,9 +342,51 @@ namespace com.snowballs.SWHJ.client.view
             this.gameObject.SetActive(false);
         }
 
+        public void UpdateGauge(float currExp)
+        {
+            this.gauge.fillAmount = (float)currExp / this.maxGaugeValue;
+        }
+
         public void UpdateGauge(int currExp, int maxExp)
         {
             this.gauge.fillAmount = (float)currExp / maxExp;
+        }
+
+        public void TweenGauge(int fromExp, int toExp, float duration, Action cb)
+        {
+            bool isFinished = false;
+            
+            float val = fromExp;
+            float endVal = toExp;
+
+            DOTween
+                .To(() => val, x => val = x, endVal, duration)
+                .OnUpdate(() =>
+                {
+                    SBDebug.Log("Gauge Update : " + val);
+                    this.UpdateGauge(val);
+                })
+                .OnComplete(() =>
+                {
+                    SBDebug.Log(val);
+                    cb?.Invoke();
+                }
+            );
+        }
+
+        public void DoScaleBounce()
+        {
+            transform.DOPunchScale(
+                new Vector3(0.2f, -0.2f, -0.2f), 
+                0.1f, 
+                1, 
+                0.2f
+            );
+        }
+
+        private void OnDestroy()
+        {
+            DOTween.KillAll();
         }
     }
 }

@@ -33,6 +33,8 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
 
     List<EventStorage.LobbyBannerData> noticeList;
 
+    //url 이동을 수행하면서 닫히는가?
+    private bool isUrlMoved;
 
     public new class Params : Popup.Params
     {
@@ -41,6 +43,7 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+        this.isUrlMoved = false;
         scroller.Delegate = this;
 
         base.OnOpen();
@@ -50,6 +53,7 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
 
     public override void Close()
     {
+        result.args = this.isUrlMoved;
         base.Close();
 
         if(today.isOn)
@@ -75,6 +79,7 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
   
             if (!string.IsNullOrEmpty(data.LobbyBanner.URI))
             {
+                this.isUrlMoved = true;
                 this.Close();
             }
         };

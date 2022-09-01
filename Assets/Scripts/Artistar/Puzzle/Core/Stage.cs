@@ -50,7 +50,7 @@ namespace Artistar.Puzzle.Core
         public Cell[,] cells = null;
 
         // 화분터미널 셀을 별도로 모아서 사용한다. 레퍼이다.
-        public List<Cell> flowerpotTerminalCells = new List<Cell>();
+        public List<Cell> throphyTerminalCells = new List<Cell>();
 
         // 잔디가 있는 스테이지 인가?, 레퍼이다.
         public bool isWeeding = false;
@@ -93,7 +93,7 @@ namespace Artistar.Puzzle.Core
             this.zones.Clear();
             this.totalTurn = 0;
             this.turn = 0;
-            this.flowerpotTerminalCells.Clear();
+            this.throphyTerminalCells.Clear();
             this.skillFever = 0;
             this.retryCount = 0;
         }
@@ -588,7 +588,7 @@ namespace Artistar.Puzzle.Core
                     Cell cell = this.cells[r, c];
                     // 화분터미널셀은 별도로 모아서 점검용으로 사용한다.
                     if (CellAttr.FlowerpotTerminal == cell.attr)
-                        this.flowerpotTerminalCells.Add(cell);
+                        this.throphyTerminalCells.Add(cell);
                     else if (CellAttr.WarpIn == cell.attr) {
                         wrapInCells.Add(cell.wrapNumber, cell);
                     } else if (CellAttr.WarpOut == cell.attr)
