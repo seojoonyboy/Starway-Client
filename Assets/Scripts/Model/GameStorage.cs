@@ -4563,7 +4563,7 @@ namespace com.snowballs.SWHJ.client.model
             var alreadyReceivedRewards = passEventData.passDto.rewards.ToList();
             
             //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
-            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel < currentUserPassLevel);
+            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
@@ -4752,18 +4752,6 @@ namespace com.snowballs.SWHJ.client.model
             public bool IsExpired()
             {
                 return SBTime.Instance.ServerTime > this.passInfo.DT_EndAt;
-            }
-
-            public List<PassRewardDto> SetAllReceived()
-            {
-                foreach (PassRewardDto rewardDto in this.playerRewards)
-                {
-                    rewardDto.code = rewardDto.code;
-                    rewardDto.normal = true;
-                    rewardDto.premium = true;
-                }
-
-                return this.playerRewards;
             }
             
             public int Code { get { return this.passInfo.Code; } }

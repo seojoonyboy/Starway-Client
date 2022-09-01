@@ -110,7 +110,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.InitTextures(pB.passInfo);
         this.InitEventTime(pB.passInfo);
         this.InitGauge(pB.passDto, pB.passInfo);
-        this.TogglePremiumButton(pB.passCode);
+        this.TogglePremiumButton(pB.passDto);
         {
             string infiniteGoldPath = this.GetInfiniteGoldAreaTextureFilePath(pB.passInfo);
             WWWFile.DownloadPath downloadPath =
@@ -354,7 +354,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         else this.topGaugeLevelValueText.text = passDto.level.ToString();
     }
 
-    private void TogglePremiumButton(int passCode)
+    private void TogglePremiumButton(PassDto passDto)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerDto.pass.isPremium;    //프리미엄 구독중인가?
@@ -409,7 +409,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         //획득할 보상이 없는 경우 모두 받기 버튼 비활성화
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passCode);
+        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passDto.code);
         if (receivableCount == 0)
         {
             this.receiveAllButton.interactable = false;
@@ -779,7 +779,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         }
 
         Params pB = paramBuffer as Params;
-        this.TogglePremiumButton(pB.passCode);
+        this.TogglePremiumButton(pB.passDto);
         this.isTimeEndTaskCalled = true;
     }
 
@@ -999,9 +999,26 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         //EventStorage 갱신
         if(targetEventData == null) return;
+
+        foreach (PassReward passReward in pB.passInfo.GetLevReward())
+        {
+            //Note. 모두 받기 프로토콜 수행시 서버쪽에서는 1레벨 보상까지 받아짐
+            if (pB.passDto.level < passReward.PassLevel)
+            {
+                targetEventData.UpdateReceiveInfo(pB.passDto.level, false);
+                if(pB.passDto.isPremium) targetEventData.UpdateReceiveInfo(pB.passDto.level, true);
+            }
+        }
         
-        var passRewardDto = targetEventData.SetAllReceived();
-        pB.passReward = passRewardDto;
+        pB.passDto.rewards = targetEventData.passDto.rewards;
+        this.paramBuffer = pB;
+        
+        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(pB.passCode);
+        LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+        if(receivableCount == 0) buttonView.DeActiveNewMark();
+        else buttonView.ActiveNewMark(receivableCount);
+
+        this.TogglePremiumButton(pB.passDto);
         
         this.LoadData(pB);
         this.scroller.ReloadData();
