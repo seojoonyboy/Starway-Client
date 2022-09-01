@@ -60,7 +60,7 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
                 this.timeObj.SetActive(false);
                 this.remainingTime.text = string.Empty;
             }
-            else if (remainingTime.Days > 0)
+            else if (remainingTime.TotalDays >= 1)
             {
                 this.timeObj.SetActive(true);
                 this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
@@ -108,13 +108,13 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
     void UpdateSeasonRemainingTime(TimeSpan time)
     {
-        if (time.Hours > 1)
+        if (time.Hours >= 1)
         {
             this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
         }
         else
         {
-            if (time.Minutes > 1)
+            if (time.Minutes >= 1)
             {
                 this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Minute), time.Minutes);
             }

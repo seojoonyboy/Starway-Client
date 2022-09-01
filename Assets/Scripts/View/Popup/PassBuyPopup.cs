@@ -63,13 +63,19 @@ public class PassBuyPopup : Popup
         var now = param.timeFunc();
         var remainingTime = param.endTime - now;
 
-        var signal = new CancellableSignal(() =>
+        if (remainingTime.TotalDays >= 1)
         {
-            return this == null;
-        });
+            this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+        }
+        else
+        {
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
 
-        CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
-
+            CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+        }
     }
 
 
@@ -102,23 +108,19 @@ public class PassBuyPopup : Popup
 
     void UpdateSeasonRemainingTime(TimeSpan time)
     {
-        if (time.Days >= 1)
+        if (time.Hours >= 1)
         {
-            this.remainingTime.text = string.Format("{0}일 {1}시간 {2}분 {3}초", time.Days, time.Hours, time.Minutes, time.Seconds);
-        }
-        else if (time.Hours >= 1)
-        {
-            this.remainingTime.text = string.Format("{0}시간 {1}분 {2}초", time.Hours, time.Minutes, time.Seconds);
+            this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
         }
         else
         {
             if (time.Minutes >= 1)
             {
-                this.remainingTime.text = string.Format("{0}분 {1}초", time.Minutes, time.Seconds);
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), time.Minutes, time.Seconds);
             }
             else
             {
-                this.remainingTime.text = string.Format("{0}초 남음", time.Seconds);
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
             }
         }
     }
