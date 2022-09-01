@@ -86,7 +86,7 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
 
         noticeList = GameStorage.EventStorage.EventNoticeDisplayList;
 
-        this.cellHeight = 298;
+        this.cellHeight = 346;
 
         this.maxCount = noticeList.Count;
 
