@@ -7,11 +7,13 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -386,12 +388,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 this.premiumAlreadyActivatedButtonText.text =
                     SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].KoKR;
+
+                this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].KoKR;
             }
             else this.premiumAlreadyActivatedButtonText.text = "활성화 완료";
             
             this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].KoKR;
-            
-            this.receiveAllButtonText.text = "모두 받기";
         }
         else
         {
@@ -399,10 +401,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 this.premiumAlreadyActivatedButtonText.text =
                     SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].EnUS;
+                
+                this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].EnUS;
             }
             else this.waitPurchaseButtonText.text = "활성화";
-            
-            this.receiveAllButtonText.text = "모두 받기";
         }
     }
 
@@ -411,7 +413,44 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     /// </summary>
     public void RequestAllRewards()
     {
+        Params pB = paramBuffer as Params;
+        PassReceiveDto passReceiveDto = new PassReceiveDto(pB.passCode, true);
+        RequestDto<PassReceiveDto> requestDto =
+            new RequestDto<PassReceiveDto>(
+                0, 
+                passReceiveDto, 
+                Guid.NewGuid().ToString(), 
+                SBTime.Instance.ISOServerTime
+            );
         
+        GamePass.Receive(requestDto, responseDto =>
+        {
+            if (responseDto.code == (int)ResponseCode.OK)
+            {
+                //GameHistory Ack 체크
+                int passAckCode = pB.passCode;        //해당 Pass의 시트코드
+                HistoryDto dto = new HistoryDto("PassInfo", passAckCode);
+                RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                GameHistory.Ack(historyReqDto, ackResponse =>
+                {
+                    if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                    {
+                        SBDebug.Log("<color=green>수령 Ack 완료</color>");
+                    }
+                    else
+                    {
+                        SBDebug.Log("<color=red>수령 Ack 실패</color>");
+                    }
+                });
+
+                this.ToastMessage(82);
+                this.RefreshForce(pB);
+            }
+            else
+            {
+                SBDebug.Log("<color=red>수령 요청 실패</color>");
+            }
+        });
     }
     
     private void InitTextures(PassInfo passInfo)
@@ -914,7 +953,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         //EventStorage 갱신
         if(targetEventData == null) return;
-        targetEventData.UpdateReceiveInfo(itemIndex, isPremium, acquiredItemDto);
+        targetEventData.UpdateReceiveInfo(itemIndex, isPremium);
 
         //PlayerStorage 갱신
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -934,6 +973,22 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             this.LoadData(pB);
         }
         
+        this.scroller.ReloadData();
+    }
+
+    public void RefreshForce(Params pB)
+    {
+        //Storage 단에서 Data를 갱신한다. (EventStorage)
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var targetEventData = eventStorage.GetPassEventData(pB.passCode);
+        
+        //EventStorage 갱신
+        if(targetEventData == null) return;
+        
+        var passRewardDto = targetEventData.SetAllReceived();
+        pB.passReward = passRewardDto;
+        
+        this.LoadData(pB);
         this.scroller.ReloadData();
     }
 

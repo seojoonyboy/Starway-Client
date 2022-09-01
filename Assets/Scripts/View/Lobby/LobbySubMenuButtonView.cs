@@ -316,7 +316,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             if (time.Days >= 1)
             {
-                int targetLocaleCode = 301;
+                int targetLocaleCode = 309;
                 string localeStr = string.Empty;
                 if (playerLocale == "ko")
                 {
@@ -333,7 +333,7 @@ namespace com.snowballs.SWHJ.client.view
             }
             else if (time.Hours >= 1)
             {
-                int targetLocaleCode = 302;
+                int targetLocaleCode = 310;
                 string localeStr = string.Empty;
                 if (playerLocale == "ko")
                 {
@@ -352,7 +352,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 if (time.Minutes >= 1)
                 {
-                    int targetLocaleCode = 304;
+                    int targetLocaleCode = 312;
                     string localeStr = string.Empty;
                     if (playerLocale == "ko")
                     {
@@ -369,7 +369,7 @@ namespace com.snowballs.SWHJ.client.view
                 }
                 else
                 {
-                    int targetLocaleCode = 305;
+                    int targetLocaleCode = 313;
                     string localeStr = string.Empty;
                     if (playerLocale == "ko")
                     {
@@ -437,7 +437,7 @@ namespace com.snowballs.SWHJ.client.view
 
         private void OnDestroy()
         {
-            // DOTween.KillAll();
+            DOTween.Kill(this);
         }
     }
 }

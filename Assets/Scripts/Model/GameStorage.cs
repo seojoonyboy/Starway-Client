@@ -4728,7 +4728,7 @@ namespace com.snowballs.SWHJ.client.model
                 this.playerRewards = passDto.rewards.ToList();
             }
 
-            public void UpdateReceiveInfo(int itemIndex, bool isPremium, AcquiredItemDto acquiredItemDto)
+            public void UpdateReceiveInfo(int itemIndex, bool isPremium)
             {
                 var targetRewardInfo = this.playerRewards.Find(x => x.code == itemIndex + 1);
                 if (targetRewardInfo != null)
@@ -4747,6 +4747,18 @@ namespace com.snowballs.SWHJ.client.model
                 }
                 
                 this.passDto.rewards = this.playerRewards.ToArray();
+            }
+
+            public List<PassRewardDto> SetAllReceived()
+            {
+                foreach (PassRewardDto rewardDto in this.playerRewards)
+                {
+                    rewardDto.code = rewardDto.code;
+                    rewardDto.normal = true;
+                    rewardDto.premium = true;
+                }
+
+                return this.playerRewards;
             }
             
             public int Code { get { return this.passInfo.Code; } }

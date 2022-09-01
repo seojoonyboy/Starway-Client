@@ -226,7 +226,14 @@ public class PassItemView : EnhancedScrollerCellView
                 this.premiumAmountText.text = "x" + this.passReward.PremiumRewardValue.ToString();
             }
 
-            this.ToggleMiddleGauge(data.itemIndex < data.currentPassLevel);
+            if (data.itemIndex == 0)
+            {
+                this.ToggleMiddleGauge(true);
+            }
+            else
+            {
+                this.ToggleMiddleGauge(data.itemIndex < data.currentPassLevel);
+            }
 
             //프리미엄 보상 Lock/Unlock 유무
             bool isPremium = playerStorage.PlayerDto.pass.isPremium;
