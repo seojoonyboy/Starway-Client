@@ -437,7 +437,7 @@ namespace com.snowballs.SWHJ.client.view
 
         private void OnDestroy()
         {
-            DOTween.KillAll();
+            // DOTween.KillAll();
         }
     }
 }
