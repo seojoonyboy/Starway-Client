@@ -4770,8 +4770,9 @@ namespace com.snowballs.SWHJ.client.model
                 if (playerPassInfo == null) return false;
 
                 if (playerPassInfo.code != eventData.Code) return false;
-                
-                bool isDisplayed = false || now >= this.SellStartAt && now < this.SellEndAt;
+
+                DateTime maintainTime = this.SellEndAt.AddDays(1);
+                bool isDisplayed = false || now >= this.SellStartAt && now < maintainTime;
                 return isDisplayed;
             }
         }

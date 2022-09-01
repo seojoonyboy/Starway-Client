@@ -2454,8 +2454,10 @@ MonoBehaviour:
   receiveAllButtonText: {fileID: 5943623922003686496}
   descriptionModal: {fileID: 8016428141293231806}
   helpPopupDimmedObj: {fileID: 2883892708361304557}
+  infoBtnObj: {fileID: 5052404913002230830}
   goldInfiniteTexture: {fileID: 0}
   greyScale: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
+  passIconObj: {fileID: 0}
 --- !u!114 &7957826925216551648
 MonoBehaviour:
   m_ObjectHideFlags: 0

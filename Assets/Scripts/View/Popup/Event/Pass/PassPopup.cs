@@ -47,6 +47,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     
     [SerializeField] private PassDescriptionModal descriptionModal;
     [SerializeField] private GameObject helpPopupDimmedObj;
+
+    [SerializeField] private GameObject infoBtnObj;
     
     public Texture2D goldInfiniteTexture;
 
@@ -160,12 +162,31 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             
             var scrollerRect = this.scroller.GetComponent<RectTransform>();
             float height = 1116f;
-            scrollerRect.sizeDelta = new Vector2(Screen.width, height);
-
+            if (Screen.width < 1080)
+            {
+                scrollerRect.sizeDelta = new Vector2(1080f, height);
+            }
+            else
+            {
+                scrollerRect.sizeDelta = new Vector2(Screen.width, height);
+            }
+            
             this.closeBtn.gameObject.SetActive(true);
-            RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
-            float posY = closeBtnRect.localPosition.y;
-            closeBtnRect.localPosition = new Vector3(Screen.width / 2.0f - 80f, posY);
+
+            if (Screen.width < 1080)
+            {
+                
+            }
+            else
+            {
+                RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
+                float posY = closeBtnRect.localPosition.y;
+                closeBtnRect.localPosition = new Vector3(Screen.width / 2.0f - 80f, posY);
+
+                RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
+                posY = infoBtnRect.localPosition.y;
+                infoBtnRect.localPosition = new Vector3(-1 * Screen.width / 2.0f + 80f, posY);
+            }
             
             cb?.Invoke();
         }
@@ -343,17 +364,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
             this.waitPurchaseButton.gameObject.SetActive(false);
             this.receiveAllButton.gameObject.SetActive(true);
-
-            if (!isPremium)
-            {
-                this.receiveAllButton.interactable = false;
-                this.receiveAllButton.image.material = this.greyScale;
-            }
-            else
-            {
-                this.receiveAllButton.interactable = true;
-                this.receiveAllButton.image.material = null;
-            }
         }
         else
         {
@@ -394,6 +404,14 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             
             this.receiveAllButtonText.text = "모두 받기";
         }
+    }
+
+    /// <summary>
+    /// 이벤트 종료시 모두 받기 버튼 클릭을 통한 보상 요청
+    /// </summary>
+    public void RequestAllRewards()
+    {
+        
     }
     
     private void InitTextures(PassInfo passInfo)
@@ -695,6 +713,17 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     private void OnTimeEnd()
     {
         if(isTimeEndTaskCalled) return;
+
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        int targetLocaleCode = 9992;
+        if (playerStorage.Locale == "ko")
+        {
+            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].KoKR;
+        }
+        else
+        {
+            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
+        }
         
         this.TogglePremiumButton();
         this.isTimeEndTaskCalled = true;

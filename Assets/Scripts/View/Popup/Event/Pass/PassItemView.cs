@@ -13,6 +13,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using EnhancedUI.EnhancedScroller;
+using UnityEditor;
 
 
 public class PassItemView : EnhancedScrollerCellView
@@ -231,7 +232,7 @@ public class PassItemView : EnhancedScrollerCellView
             bool isPremium = playerStorage.PlayerDto.pass.isPremium;
             Debug.Log("SJW PlayerDto IsPremium : " + isPremium);
             //test code
-            //isPremium = true;
+            // isPremium = true;
             //end test code
             
             //프리미엄 구매 여부에 따라 Lock/Unlock 처리
@@ -252,24 +253,47 @@ public class PassItemView : EnhancedScrollerCellView
             //보상 받지 않은 상태
             if (this.passRewardDto == null)
             {
-                //보상을 받을 수 있는 레벨에 도달한 경우
-                if (data.itemIndex < data.currentPassLevel)
+                if (data.currentPassLevel == 0 && data.itemIndex == 0)
                 {
-                    SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
                     this.SetNormalRewardsState(STATE.UnReceived);
 
+                    //프리미엄 구독중인 경우
                     if (isPremium)
                     {
-                        SBDebug.Log(data.itemIndex + "보상 수령 대기 상태");
                         this.SetPremiumRewardsState(STATE.UnReceived);
                     }
+                    //프리미엄 구동중이 아닌경우
+                    else
+                    {
+                        this.Reset(true);
+                        this.premiumReceiveButton.onClick.RemoveAllListeners();
+                        this.premiumReceiveButton.onClick.AddListener(() =>
+                        {
+                            this.passPopup.ToastMessage(22);
+                        });
+                    }
                 }
-                //보상을 받을 수 있는 레벨이 아직 아님
                 else
                 {
-                    SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨이 아님");
-                    this.SetPremiumRewardsState(STATE.None);
-                    this.SetNormalRewardsState(STATE.None);
+                    //보상을 받을 수 있는 레벨에 도달한 경우
+                    if (data.itemIndex < data.currentPassLevel)
+                    {
+                        SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
+                        this.SetNormalRewardsState(STATE.UnReceived);
+
+                        if (isPremium)
+                        {
+                            SBDebug.Log(data.itemIndex + "보상 수령 대기 상태");
+                            this.SetPremiumRewardsState(STATE.UnReceived);
+                        }
+                    }
+                    //보상을 받을 수 있는 레벨이 아직 아님
+                    else
+                    {
+                        SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨이 아님");
+                        this.SetPremiumRewardsState(STATE.None);
+                        this.SetNormalRewardsState(STATE.None);
+                    }
                 }
             }
             //보상 이미 받은 상태
