@@ -50,7 +50,7 @@ namespace com.snowballs.SWHJ.view
                 this.remainingTime.gameObject.SetActive(false);
                 this.timeObj.gameObject.SetActive(false);
             }
-            else if (remainingTime.Days > 0)
+            else if (remainingTime.TotalDays >= 1)
             {
                 this.remainingTime.gameObject.SetActive(true);
                 this.timeObj.gameObject.SetActive(true);

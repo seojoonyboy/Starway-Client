@@ -81,7 +81,7 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     this.remainingTime.text = string.Empty;
                 }
-                else if (remainingTime.Hours > 0)
+                else if (remainingTime.TotalDays >= 1)
                 {
                     this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Day), remainingTime.Days);  
                 }  
@@ -162,7 +162,25 @@ namespace com.snowballs.SWHJ.client.view
 
         void UpdateSeasonRemainingTime(TimeSpan time)
         {
-            this.remainingTime.text = string.Format("{0:D2}:{1:D2}:{2:D2}", time.Hours, time.Minutes, time.Seconds);
+            if (time.Days >= 1)
+            {
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), time.Days, time.Hours);
+            }
+            else if (time.Hours >= 1)
+            {
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
+            }
+            else
+            {
+                if (time.Minutes >= 1)
+                {
+                    this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), time.Minutes, time.Seconds);
+                }
+                else
+                {
+                    this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
+                }
+            }
         }
 
     }
