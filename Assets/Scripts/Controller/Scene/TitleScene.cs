@@ -142,7 +142,7 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.Instance.OpenSubStorage(new StageStorage());
             GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
-            
+
             //튜토리얼 매니저 설정
             yield return TutorialManagerOpen();
             
@@ -274,7 +274,7 @@ namespace com.snowballs.SWHJ.presenter
                 
                 Debug.Log("Select Asset Server Name : " + assetServerName);
                 
-                this.assetList = await GetAssetsList.Request("SWHJ", assetServerName, currentVersion);
+                this.assetList = await GetAssetsList.Request("SWKD", assetServerName, currentVersion);
                 if (null == this.assetList) {
                     Debug.Log("에셋 다운로드 정보를 얻을 수 없습니다.");
                     isSuccess(false);

@@ -2172,8 +2172,8 @@ MonoBehaviour:
     title: {fileID: 1446559357960090968}
   ProbabilityInfos: []
   setItem: {fileID: 189827424888268476}
-  evenColor: {r: 1, g: 1, b: 1, a: 0}
-  oddColor: {r: 0.7607844, g: 0.83921576, b: 0.86666673, a: 1}
+  evenColor: {r: 0.80392164, g: 0.89019614, b: 0.882353, a: 1}
+  oddColor: {r: 0.52156866, g: 0.79215693, b: 0.75294125, a: 1}
   countTitleText: {fileID: 7597748341980707831}
   eventText: {fileID: 7088105999529565930}
   detailProbabilityText: {fileID: 5946187045434191474}

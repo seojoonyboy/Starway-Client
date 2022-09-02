@@ -454,8 +454,11 @@ public class PurchaseController : IStoreListener
         }
     }*/
 
+
+    // 실제에서 사용하지 않은 함수임.
     public static void ForcedTransaction()
     {
+
         PurchaseController.Instance.StoreController.ConfirmPendingPurchase(PurchaseController.Instance.StoreController.products.WithID("swkimhj.ios.iap.dia.test"));
     }
 

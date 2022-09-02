@@ -33,7 +33,7 @@ public class TestNetworkController : MonoBehaviour
         Debug.Log("에셋 버전 키를 삭제하였습니다.");
     }
 
-    public async void OnClickRequestAssetsList()
+    /*public async void OnClickRequestAssetsList()
     {
         // 설치되어 있는 에셋 정보를 얻는다.
         int currentVersion = 0;        
@@ -49,7 +49,7 @@ public class TestNetworkController : MonoBehaviour
         }
 
         // TODO: 다운로드할 총 에셋 사이즈를 사용자에게 알리고 다운 받을지 동의받도록 처리한다.
-    }
+    }*/
 
     public async void OnClickDownloadAssets()
     {
