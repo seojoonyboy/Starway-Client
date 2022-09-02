@@ -1569,7 +1569,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3579205466973194153}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6918632926903720724}
+        m_TargetAssemblyTypeName: PassPopup, Assembly-CSharp
+        m_MethodName: RequestAllRewards
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4041795573098806124
 GameObject:
   m_ObjectHideFlags: 0
@@ -2454,8 +2466,10 @@ MonoBehaviour:
   receiveAllButtonText: {fileID: 5943623922003686496}
   descriptionModal: {fileID: 8016428141293231806}
   helpPopupDimmedObj: {fileID: 2883892708361304557}
+  infoBtnObj: {fileID: 5052404913002230830}
   goldInfiniteTexture: {fileID: 0}
   greyScale: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
+  passIconObj: {fileID: 0}
 --- !u!114 &7957826925216551648
 MonoBehaviour:
   m_ObjectHideFlags: 0

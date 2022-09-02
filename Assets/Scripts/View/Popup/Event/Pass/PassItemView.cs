@@ -13,6 +13,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using EnhancedUI.EnhancedScroller;
+using UnityEditor;
 
 
 public class PassItemView : EnhancedScrollerCellView
@@ -35,6 +36,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject normalLockStateObj;
     
     [SerializeField] private Button normalReceiveButton, premiumReceiveButton;
+    [SerializeField] private TextMeshProUGUI normalReceiveButtonText, premiumReceiveButtonText;
 
     [SerializeField] private Image gauge;
 
@@ -44,6 +46,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject goldLockObj;
     [SerializeField] private TextMeshProUGUI goldDescriptionText;
     [SerializeField] private TextMeshProUGUI gaugeLabel;
+    [SerializeField] private TextMeshProUGUI goldReceiveButtonText;
     
     [SerializeField] private Material grayScale;
     
@@ -90,6 +93,13 @@ public class PassItemView : EnhancedScrollerCellView
     
     public void SetData(Params data)
     {
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        
+        LocaleParam localeParam = new LocaleParam();
+        localeParam.receiveButtonLocale = 10004;
+        localeParam.playerLocale = playerStorage.Locale;
+        this.SetLocales(localeParam);
+        
         RectTransform rect = GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(Screen.width, 300);
 
@@ -153,8 +163,6 @@ public class PassItemView : EnhancedScrollerCellView
                 });
             }
 
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
             //노말 보상 아이콘 세팅
             {
                 int normalRewardItemCode = this.passReward.NormalReward;
@@ -218,13 +226,20 @@ public class PassItemView : EnhancedScrollerCellView
                 this.premiumAmountText.text = "x" + this.passReward.PremiumRewardValue.ToString();
             }
 
-            this.ToggleMiddleGauge(data.itemIndex < data.currentPassLevel);
+            if (data.itemIndex == 0)
+            {
+                this.ToggleMiddleGauge(true);
+            }
+            else
+            {
+                this.ToggleMiddleGauge(data.itemIndex < data.currentPassLevel);
+            }
 
             //프리미엄 보상 Lock/Unlock 유무
             bool isPremium = playerStorage.PlayerDto.pass.isPremium;
             Debug.Log("SJW PlayerDto IsPremium : " + isPremium);
             //test code
-            //isPremium = true;
+            // isPremium = true;
             //end test code
             
             //프리미엄 구매 여부에 따라 Lock/Unlock 처리
@@ -245,24 +260,47 @@ public class PassItemView : EnhancedScrollerCellView
             //보상 받지 않은 상태
             if (this.passRewardDto == null)
             {
-                //보상을 받을 수 있는 레벨에 도달한 경우
-                if (data.itemIndex < data.currentPassLevel)
+                if (data.currentPassLevel == 0 && data.itemIndex == 0)
                 {
-                    SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
                     this.SetNormalRewardsState(STATE.UnReceived);
 
+                    //프리미엄 구독중인 경우
                     if (isPremium)
                     {
-                        SBDebug.Log(data.itemIndex + "보상 수령 대기 상태");
                         this.SetPremiumRewardsState(STATE.UnReceived);
                     }
+                    //프리미엄 구동중이 아닌경우
+                    else
+                    {
+                        this.Reset(true);
+                        this.premiumReceiveButton.onClick.RemoveAllListeners();
+                        this.premiumReceiveButton.onClick.AddListener(() =>
+                        {
+                            this.passPopup.ToastMessage(22);
+                        });
+                    }
                 }
-                //보상을 받을 수 있는 레벨이 아직 아님
                 else
                 {
-                    SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨이 아님");
-                    this.SetPremiumRewardsState(STATE.None);
-                    this.SetNormalRewardsState(STATE.None);
+                    //보상을 받을 수 있는 레벨에 도달한 경우
+                    if (data.itemIndex < data.currentPassLevel)
+                    {
+                        SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
+                        this.SetNormalRewardsState(STATE.UnReceived);
+
+                        if (isPremium)
+                        {
+                            SBDebug.Log(data.itemIndex + "보상 수령 대기 상태");
+                            this.SetPremiumRewardsState(STATE.UnReceived);
+                        }
+                    }
+                    //보상을 받을 수 있는 레벨이 아직 아님
+                    else
+                    {
+                        SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨이 아님");
+                        this.SetPremiumRewardsState(STATE.None);
+                        this.SetNormalRewardsState(STATE.None);
+                    }
                 }
             }
             //보상 이미 받은 상태
@@ -530,6 +568,33 @@ public class PassItemView : EnhancedScrollerCellView
                 this.InitBonusGold(this.passDto, this.maxGoldValue);
             });
         });
+    }
+
+    public class LocaleParam
+    {
+        public string playerLocale;
+        public Int32? receiveButtonLocale;
+    }
+    
+    private void SetLocales(LocaleParam p)
+    {
+        if (p.receiveButtonLocale.HasValue)
+        {
+            if (p.playerLocale == "ko")
+            {
+                string localeText = SBDataSheet.Instance.SystemLocale[p.receiveButtonLocale.Value].KoKR;
+                this.normalReceiveButtonText.text = localeText;
+                this.premiumReceiveButtonText.text = localeText;
+                this.goldReceiveButtonText.text = localeText;
+            }
+            else
+            {
+                string localeText = SBDataSheet.Instance.SystemLocale[p.receiveButtonLocale.Value].EnUS;
+                this.normalReceiveButtonText.text = localeText;
+                this.premiumReceiveButtonText.text = localeText;
+                this.goldReceiveButtonText.text = localeText;
+            }
+        }
     }
     
     public enum STATE

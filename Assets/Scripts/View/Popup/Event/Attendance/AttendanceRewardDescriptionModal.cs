@@ -52,7 +52,7 @@ public class AttendanceRewardDescriptionModal : MonoBehaviour
                 if (itemIndex < p.rewardItems.Count)
                 {
                     TextMeshProUGUI numberText = slotTf.GetChild(0).GetComponent<TextMeshProUGUI>();
-                    numberText.text = "+" + p.rewardItems[itemIndex].amount;
+                    numberText.text = "x" + p.rewardItems[itemIndex].amount;
                 
                     var image = slotTf.GetComponent<Image>();
                     image.sprite = Sprite.Create(

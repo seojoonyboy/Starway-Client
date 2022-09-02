@@ -176,9 +176,10 @@ namespace com.snowballs.SWHJ.client.view
                 int passID = this.lobbyIconData.PassID;
                 
                 if(SBDataSheet.Instance.PassInfo[passID] == null) return;
-                var endAt = SBDataSheet.Instance.PassInfo[passID].DT_EndAt;
                 
-                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
+                //종료시점부터 하루 더 유지한다.
+                var endAt = SBDataSheet.Instance.PassInfo[passID].DT_EndAt;
+                CoroutineTaskManager.AddTask(this.PassRemainTimeTask(signal, endAt));
             }
             //패키지인 경우
             else if (this.lobbyIconData.LobbyIconType == 6)
@@ -260,12 +261,62 @@ namespace com.snowballs.SWHJ.client.view
             }
             while (now <= endAt);
         }
+
+        private IEnumerator PassRemainTimeTask(CancellableSignal signal, DateTime endAt)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
+            
+            do
+            {
+                now = this.timerFunc();
+
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
+                }
+                else
+                {
+                    
+                    var lastTerm = now - endAt;
+                    //하루 유예기간
+                    if (lastTerm.Days - 1 <= 0)
+                    {
+                        SBDebug.Log("Pass 이벤트 하루 유예기간입니다.");
+                        int targetLocaleCode = 9992;
+                        string localeStr = string.Empty;
+                        if (playerStorage.Locale == "ko")
+                        {
+                            localeStr = SBDataSheet.Instance.EventLocale[targetLocaleCode].KoKR;
+                        }
+                        else
+                        {
+                            localeStr = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
+                        }
+                        
+                        this.remainTimeText.text = localeStr;
+                    }
+                    else
+                    {
+                        this.OnEndTime();
+                    }
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
+        }
         
         private void UpdateSeasonRemainingTime(TimeSpan time, string playerLocale = "ko")
         {
             if (time.Days >= 1)
             {
-                int targetLocaleCode = 301;
+                int targetLocaleCode = 309;
                 string localeStr = string.Empty;
                 if (playerLocale == "ko")
                 {
@@ -282,7 +333,7 @@ namespace com.snowballs.SWHJ.client.view
             }
             else if (time.Hours >= 1)
             {
-                int targetLocaleCode = 302;
+                int targetLocaleCode = 310;
                 string localeStr = string.Empty;
                 if (playerLocale == "ko")
                 {
@@ -301,7 +352,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 if (time.Minutes >= 1)
                 {
-                    int targetLocaleCode = 304;
+                    int targetLocaleCode = 312;
                     string localeStr = string.Empty;
                     if (playerLocale == "ko")
                     {
@@ -318,7 +369,7 @@ namespace com.snowballs.SWHJ.client.view
                 }
                 else
                 {
-                    int targetLocaleCode = 305;
+                    int targetLocaleCode = 313;
                     string localeStr = string.Empty;
                     if (playerLocale == "ko")
                     {
@@ -386,7 +437,7 @@ namespace com.snowballs.SWHJ.client.view
 
         private void OnDestroy()
         {
-            DOTween.KillAll();
+            DOTween.Kill(this);
         }
     }
 }

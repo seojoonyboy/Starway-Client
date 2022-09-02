@@ -501,7 +501,7 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   scroller: {fileID: 304040460492269609}
   cellViewPrefab: {fileID: 5294906308127056148, guid: dcfada4a47dc47f49bf52b458e285c06, type: 3}
-  cellHeight: 200
+  cellHeight: 230
   today: {fileID: 8024847552627373943}
 --- !u!1 &3082343492944434705
 GameObject:
@@ -836,7 +836,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -34}
-  m_SizeDelta: {x: 923.33, y: 1380}
+  m_SizeDelta: {x: 974.8, y: 1380}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5962131820672017009
 CanvasRenderer:

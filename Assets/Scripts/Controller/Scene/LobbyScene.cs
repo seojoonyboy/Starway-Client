@@ -1358,6 +1358,14 @@ namespace com.snowballs.SWHJ.presenter
                 as IngameEventStackStorage.PassStateChangeEventInfo;
             if (peekEvent != null)
             {
+                //이벤트 기간이 종료되지 않은 경우 재생
+                var dailyEventData = eventStorage.GetPassEventData(peekEvent.prevPassDto.code);
+                if (dailyEventData.IsExpired())
+                {
+                    RefreshPassGaugeImmediately();
+                    yield break;
+                }
+                
                 //1. 열쇠 날라가는 이펙트
                 //2. 로비 아이콘 게이지 상승
                 //3. 레벨업 표시
@@ -1374,11 +1382,17 @@ namespace com.snowballs.SWHJ.presenter
             else
             {
                 //게이지만 갱신 시켜준다.
-                LobbyView lobbyView = this.mainSceneView as LobbyView;
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                LobbySubMenuButtonView buttonView = lobbyView.passIconObj.GetComponent<LobbySubMenuButtonView>();
-                buttonView.UpdateGauge(playerStorage.PlayerDto.pass.exp);
+                RefreshPassGaugeImmediately();
             }
+        }
+
+        private void RefreshPassGaugeImmediately()
+        {
+            //게이지만 갱신 시켜준다.
+            LobbyView lobbyView = this.mainSceneView as LobbyView;
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            LobbySubMenuButtonView buttonView = lobbyView.passIconObj.GetComponent<LobbySubMenuButtonView>();
+            buttonView.UpdateGauge(playerStorage.PlayerDto.pass.exp);
         }
 
         private void FixedUpdate()

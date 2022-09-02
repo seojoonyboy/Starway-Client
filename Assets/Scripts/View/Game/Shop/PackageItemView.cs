@@ -126,7 +126,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.remainingBackground.gameObject.SetActive(false);
                 this.remainingTime.gameObject.SetActive(false);
             }
-            else if (remainingTime.Days > 0)
+            else if (remainingTime.TotalDays >= 1)
             {
                 this.remainingBackground.gameObject.SetActive(true);
                 this.remainingTime.gameObject.SetActive(true);
