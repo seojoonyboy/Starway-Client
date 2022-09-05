@@ -285,7 +285,7 @@ namespace com.snowballs.SWHJ.client.view
                     
                     var lastTerm = now - endAt;
                     //하루 유예기간
-                    if (lastTerm.Days - 1 <= 0)
+                    if (lastTerm.TotalDays - 1 <= 0)
                     {
                         SBDebug.Log("Pass 이벤트 하루 유예기간입니다.");
                         int targetLocaleCode = 9992;
