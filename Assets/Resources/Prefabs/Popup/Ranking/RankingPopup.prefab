@@ -994,8 +994,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3543252203418923815, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_text
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3543252203418923815, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_fontSize
-      value: 27.2
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3543252203418923815, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3543252203418923815, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_sharedMaterial
@@ -1007,7 +1015,7 @@ PrefabInstance:
       objectReference: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
     - target: {fileID: 4964145671031097561, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -20
+      value: -16
       objectReference: {fileID: 0}
     - target: {fileID: 4979439967527659499, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_sharedMaterial

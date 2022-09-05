@@ -250,7 +250,7 @@ PlayerSettings:
   AndroidSplashScreenScale: 0
   androidSplashScreen: {fileID: 0}
   AndroidKeystoreName: C:/keystore/snowballs.keystore
-  AndroidKeyaliasName: sw.kimhj
+  AndroidKeyaliasName: sw.kangdaniel
   AndroidBuildApkPerCpuArchitecture: 0
   AndroidTVCompatibility: 0
   AndroidIsGame: 1

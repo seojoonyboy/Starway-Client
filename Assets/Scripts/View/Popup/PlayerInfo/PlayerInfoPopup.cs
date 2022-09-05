@@ -163,7 +163,7 @@ public class PlayerInfoPopup : Popup
         {
             string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
             this.haveCardNumberText.text = localeText
-                .Replace("{0}", collectCount.ToString());
+                .Replace("{0}", "X " + collectCount.ToString());
         }
         
         if (pB.uidHeaderLocaleCode.HasValue)
@@ -184,6 +184,6 @@ public class PlayerInfoPopup : Popup
             this.starWayHeaderText.text = GetSystemLocale(pB.starWayHeaderLocaleCode.Value);
         }
         
-        this.haveCardNumberText.text = pB.playerDto.collectCount.ToString();
+        this.haveCardNumberText.text = "X " + pB.playerDto.collectCount.ToString();
     }
 }
