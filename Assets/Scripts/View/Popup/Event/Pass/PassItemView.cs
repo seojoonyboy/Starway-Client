@@ -254,7 +254,7 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                this.bgOn.SetActive(data.itemIndex == data.currentPassLevel + 1);
+                this.bgOn.SetActive(data.itemIndex == data.currentPassLevel);
             }
 
             //보상 받지 않은 상태
