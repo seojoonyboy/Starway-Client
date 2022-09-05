@@ -417,7 +417,7 @@ public class PassItemView : EnhancedScrollerCellView
                 0, 
                 passReceiveDto, 
                 Guid.NewGuid().ToString(), 
-                SBTime.Instance.ISOServerTime
+                SBTime.Instance.ServerTime.ToString()
             );
         GamePass.Receive(requestDto, (responseDto) =>
         {
