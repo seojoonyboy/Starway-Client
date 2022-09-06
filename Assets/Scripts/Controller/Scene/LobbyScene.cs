@@ -867,7 +867,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 bool isFinished = false;
                 bool isUrlMoved = false;
-                if (GameStorage.EventNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+                if (GameStorage.EventNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd") || GameStorage.EventStorage.EventNoticeDisplayList.Count == 0)
                 {
                     yield break;
                 }
