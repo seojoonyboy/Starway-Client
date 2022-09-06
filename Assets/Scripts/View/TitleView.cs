@@ -55,11 +55,14 @@ namespace com.snowballs.SWHJ.client.view
             
             logos[0].SetActive(true);
             logos[1].SetActive(false);
-            
+
+            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Partner);
+
             fadeController.FadeOut(1.0f, () =>
             {
                 fadeController.FadeIn(1.0f, () =>
                 {
+                    CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Snowballs);
                     logos[0].SetActive(false);
                     logos[1].SetActive(true);
                     

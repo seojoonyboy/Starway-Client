@@ -491,7 +491,12 @@ namespace com.snowballs.SWHJ.presenter
                 this.artBookView.ArtBookMainView.ClearData();
 
                 int allCount = SBDataSheet.Instance.SpecialMagazineInfo.Values.Count;
-                this.artBookView.ArtBookMainView.SetData(allCount, 1460, (cell, dataIndex) =>
+
+                Debug.Log((int)this.resolutionController.FullStretchCanvas.GetComponent<RectTransform>().rect.height);
+
+                int height = 1460;// (allCount == 1) ? (int)this.resolutionController.FullStretchCanvas.GetComponent<RectTransform>().rect.height  : 1460;
+
+                this.artBookView.ArtBookMainView.SetData(allCount, height, (cell, dataIndex) =>
                 {
                     return this.GetArtBookItemParam((allCount - 1) - dataIndex, MagazineType.Special);
                 }, (cell, dataIndex) =>

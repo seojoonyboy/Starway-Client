@@ -1675,6 +1675,12 @@ namespace com.snowballs.SWHJ.presenter
             LobbyStageButtonView.Params buttonParam = new LobbyStageButtonView.Params();
             buttonParam.stageLevel = this._nextPlayInfo.stageLevel;
             buttonParam.stageMode = this._nextPlayInfo.stageMode;
+
+            if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
+            {
+                buttonParam.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
+            }
+
             this.lobbyStageButtonView.OnRefresh(buttonParam);
 
             if (lastPlayInfo.stageMode == StageMode.INFINITE)
