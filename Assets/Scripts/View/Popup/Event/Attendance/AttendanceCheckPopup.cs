@@ -127,7 +127,11 @@ public class AttendanceCheckPopup : Popup
         if(pB.isTimerExist)
             CoroutineTaskManager.AddTask(RemainingTimeTask(signal, pB.dailyBonusInfoData.DT_EndAt));
         else
+        {
             this.remainingTime.text = string.Empty;
+            CoroutineTaskManager.AddTask(RemainingTimeTask(signal));
+        }
+            
         
         this.SetLocales();
         
@@ -241,10 +245,22 @@ public class AttendanceCheckPopup : Popup
             now = this.timeFunc();
 
             //날짜 변경됨 (팝업 다시 오픈)
-            if (beginTime.Day < now.Day)
+            if (!string.IsNullOrEmpty(GameStorage.DailyDtoUpdatedTime.ToString()))
             {
-                this.OnDayChanged();
-                break;
+                if (GameStorage.DailyDtoUpdatedTime.Day < now.Day)
+                {
+                    SBDebug.Log("Day Changed");
+                
+                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                    var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
+                    dailyDto.todayReceivedPos = 0;
+                    dailyDto.todayReceivedReward = 0;
+
+                    GameStorage.DailyDtoUpdatedTime = now;
+                
+                    this.OnDayChanged();
+                    yield break;
+                }
             }
             
             if (now <= endTime)
@@ -261,6 +277,41 @@ public class AttendanceCheckPopup : Popup
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
         }
         while (now <= endTime);
+    }
+
+    IEnumerator RemainingTimeTask(CancellableSignal signal)
+    {
+        var wfef = new WaitForEndOfFrame();
+
+        DateTime now;
+        DateTime beginTime = this.timeFunc();
+        TimeSpan remainingTime;
+        
+        do
+        {
+            now = this.timeFunc();
+
+            //날짜 변경됨 (팝업 다시 오픈)
+            if (GameStorage.DailyDtoUpdatedTime.Day < now.Day)
+            {
+                SBDebug.Log("Day Changed");
+                
+                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
+                dailyDto.todayReceivedPos = 0;
+                dailyDto.todayReceivedReward = 0;
+
+                GameStorage.DailyDtoUpdatedTime = now;
+                
+                this.OnDayChanged();
+                yield break;
+            }
+            
+            yield return wfef;
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (true);
+        
     }
 
     private void OnDayChanged()
@@ -704,6 +755,8 @@ public class AttendanceCheckPopup : Popup
                 {
                     cb?.Invoke(responseDto);
                 });
+
+                GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
             }
             else
             {

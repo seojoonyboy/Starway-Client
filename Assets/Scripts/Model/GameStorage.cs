@@ -169,6 +169,18 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString("TermsAgreeDate", value.ToString("yyyyMMddhhmm")); }
         }
 
+        public static DateTime DailyDtoUpdatedTime
+        {
+            get
+            {
+                return DateTime.ParseExact(PlayerPrefs.GetString("LastDailyReceiveDate", String.Empty), "yyyyMMddhhmm", null);
+            }
+            set
+            {
+                PlayerPrefs.SetString("LastDailyReceiveDate", value.ToString("yyyyMMddhhmm"));
+            }
+        }
+
         public static int SelectedMagazineCode = 0;
         public static int SelectedPictureDataIndex = 0;
 
@@ -4925,6 +4937,8 @@ namespace com.snowballs.SWHJ.client.model
                         datas.Add(eventData);
 
                         isRequestFinished = true;
+
+                        GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
                     });
                     
                     yield return new WaitUntil(() => isRequestFinished);
