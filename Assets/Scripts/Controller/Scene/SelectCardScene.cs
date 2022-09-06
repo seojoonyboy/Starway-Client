@@ -263,6 +263,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParam();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
@@ -426,6 +427,8 @@ namespace com.snowballs.SWHJ.presenter
                                     gachaResult.Add(info);
                                 }
 
+                                Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
+
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
                                     LoadingIndicator.Hide();
@@ -518,6 +521,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParam();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
@@ -624,7 +628,7 @@ namespace com.snowballs.SWHJ.presenter
 
                                     gachaResult.Add(info);
                                 }
-
+                                Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
                                     LoadingIndicator.Hide();
@@ -718,6 +722,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParamTen();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
@@ -899,7 +904,7 @@ namespace com.snowballs.SWHJ.presenter
                                         chargeExp.Add(info.cardCode, (int)acquiredItems[i].count);
                                     }
                                 }
-
+                                Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
                                     LoadingIndicator.Hide();
@@ -989,6 +994,13 @@ namespace com.snowballs.SWHJ.presenter
             this.selectCardView.VideoPlayer.Prepare();
 
             while (!this.selectCardView.VideoPlayer.isPrepared)
+            {
+                yield return null;
+            }
+
+            this.selectCardView.VideoPlayerBg.Prepare();
+
+            while (!this.selectCardView.VideoPlayerBg.isPrepared)
             {
                 yield return null;
             }

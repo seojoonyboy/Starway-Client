@@ -93,11 +93,21 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] VideoPlayer videoPlayer = null;
 
+        [SerializeField] VideoPlayer videoPlayerBg = null;
+
         public VideoPlayer VideoPlayer
         {
             get
             {
                 return this.videoPlayer;
+            }
+        }
+
+        public VideoPlayer VideoPlayerBg
+        {
+            get
+            {
+                return this.videoPlayerBg;
             }
         }
         public enum EVENT

@@ -19,6 +19,7 @@ using UnityEngine.Video;
 using Random = UnityEngine.Random;
 using com.snowballs.SWHJ.Foundation;
 using Unity.VisualScripting;
+using Kino;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -87,6 +88,14 @@ namespace com.snowballs.SWHJ.presenter
         {
             get { return this.webViewTop; }
         }
+
+        [Header("카메라 설정")]
+        [SerializeField] private AnalogGlitch analogGlitch;
+        [SerializeField] private DigitalGlitch digitalGlitch;
+        [SerializeField] private Animation glitchAnim;
+
+        [SerializeField] private AnimationClip showGlitchAnim;
+        [SerializeField] private AnimationClip hideGlitchAnim;
 
         void Start()
         {
@@ -623,6 +632,21 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
+
+        public void ShowGlitch()
+        {
+            glitchAnim.clip = showGlitchAnim;
+            glitchAnim.Rewind();
+            glitchAnim.Play();
+        }
+
+        public void HideGlitch()
+        {
+            glitchAnim.clip = hideGlitchAnim;
+            glitchAnim.Rewind();
+            glitchAnim.Play();
+        }
+
 
         private TimeChargeItemInfo timeChargeItemInfo;
 

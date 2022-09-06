@@ -548,6 +548,7 @@ public class GachaPopup : Popup
     public new class Params : Popup.Params
     {
         public VideoPlayer videoPlayer;
+        public VideoPlayer videoPlayerBg;
         public List<GachaParam> gachaParams;
 
         public string skipVideoText;
@@ -595,6 +596,11 @@ public class GachaPopup : Popup
 
     void EndReached(UnityEngine.Video.VideoPlayer vp)
     {
+        Params param = this.paramBuffer as GachaPopup.Params;
+
+        mScreen.texture = param.videoPlayerBg.texture;
+        param.videoPlayerBg.Play();
+
         OpenCard();
     }
 
@@ -609,7 +615,7 @@ public class GachaPopup : Popup
 
         param.videoPlayer.Play();
 
-        CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GachaVideo);
+      //  CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GachaVideo);
     }
 
     float startTime;
@@ -634,8 +640,11 @@ public class GachaPopup : Popup
             this.videoSkip.SetActive(false);
         }
 
-        this.moveAnim.gameObject.transform.localPosition = new Vector3(3000f, -209f, 0);
-        this.artist.color = new Color(0, 0, 0, 255);
+
+        GameScene.Instance.ShowGlitch();
+
+     //   this.moveAnim.gameObject.transform.localPosition = new Vector3(3000f, -209f, 0);
+      //  this.artist.color = new Color(0, 0, 0, 255);
 
         this.infoCanvasGroup.alpha = 0;
         this.topCanvasGroup.alpha = 0;
@@ -650,8 +659,10 @@ public class GachaPopup : Popup
 
         this.SetGauge();
 
-        this.moveAnim.DORewind();
-        this.moveAnim.DOPlay();
+         this.moveAnim.DORewind();
+         this.moveAnim.DOPlay();
+
+      //  this.OpenAnim();
 
      
 
@@ -662,11 +673,11 @@ public class GachaPopup : Popup
     {
         yield return new WaitForSeconds(delayTime);
 
-        this.moveParticle.Play();
+       // this.moveParticle.Play();
 
         yield return new WaitForSeconds(0.35f);
 
-        CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Gacha_1);
+    //    CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Gacha_1);
     }
 
     public void OpenAnim()
@@ -675,7 +686,7 @@ public class GachaPopup : Popup
 
         Co = CoroutineTaskManager.AddTask(CheckAnim());
 
-        StartCoroutine(DelayAction(0.15f));
+        StartCoroutine(DelayAction(0.7f));
     }
 
     IEnumerator DelayAction(float delayTime)
@@ -686,9 +697,10 @@ public class GachaPopup : Popup
         this.topCanvas.overrideSorting = false;
         this.infoCanvas.overrideSorting = false;
         this.gaugeCanvas.overrideSorting = false;*/
-    
 
-        this.openParticle.Play();
+
+        GameScene.Instance.HideGlitch();
+     //   this.openParticle.Play();
     }
 
     int openCount = 0;
@@ -760,6 +772,16 @@ public class GachaPopup : Popup
         param.videoPlayer.time = 0;
         param.videoPlayer.Pause();
         param.videoPlayer.loopPointReached -= EndReached;
+
+        param.videoPlayerBg.time = 0;
+        param.videoPlayerBg.Pause();
+
+       // param.videoPlayer.Stop();
+      //  param.videoPlayerBg.Stop();
+
+       // param.videoPlayer = null;
+      //  param.videoPlayerBg = null;
+
         CoroutineTaskManager.RemoveTask(Co);
         base.Close();
     }
@@ -933,9 +955,12 @@ public class GachaPopup : Popup
     {
         Params param = this.paramBuffer as GachaPopup.Params;
 
-        mScreen.texture = lastTexture;
+      //  mScreen.texture = lastTexture;
         param.videoPlayer.time = 0;
         param.videoPlayer.Pause();
+
+        mScreen.texture = param.videoPlayerBg.texture;
+        param.videoPlayerBg.Play();
 
         CommonProcessController.PlayButtonSound();
 
