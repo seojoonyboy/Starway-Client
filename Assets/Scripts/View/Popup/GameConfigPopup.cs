@@ -293,19 +293,31 @@ public class GameConfigPopup : Popup
                 if (GameStorage.IsPushNotification)
                 {
                     GameStorage.IsPushNotification = false;
+                    this.UnsubscribeFirebaseCloudMessage(() =>
+                    {
+                        RefreshVibeButton();
+
+                        this.Hide();
+                        this.ShowPushNotificationNoticePopup(() =>
+                        {
+                            this.Show();
+                        });
+                    });
                 }
                 else
                 {
                     GameStorage.IsPushNotification = true;
+                    this.SubscribeFirebaseCloudMessage(() =>
+                    {
+                        RefreshVibeButton();
+
+                        this.Hide();
+                        this.ShowPushNotificationNoticePopup(() =>
+                        {
+                            this.Show();
+                        });
+                    });
                 }
-
-                RefreshVibeButton();
-
-                this.Hide();
-                this.ShowPushNotificationNoticePopup(() =>
-                {
-                    this.Show();
-                });
             }
             else
             {
@@ -326,29 +338,11 @@ public class GameConfigPopup : Popup
         popup.sideContextLocaleCode = data[1].DesLocale;
         popup.yesBtnLocaleCode = data[2].DesLocale;
 
-        if (GameStorage.IsPushNotification)
+        Popup.Load("NotificationNoticePopup", popup, (pop, result) =>
         {
-            this.UnsubscribeFirebaseCloudMessage(() =>
-            {
-                Popup.Load("NotificationNoticePopup", popup, (pop, result) =>
-                {
-                    if (callback != null)
-                        callback();
-                });
-            });
-        }
-        else
-        {
-            this.SubscribeFirebaseCloudMessage(() =>
-            {
-                Popup.Load("NotificationNoticePopup", popup, (pop, result) =>
-                {
-                    if (callback != null)
-                        callback();
-                });
-            });
-        }
-        
+            if (callback != null)
+                callback();
+        });
     }
 
     private async Task RefreshFirebaseToken()
@@ -373,15 +367,15 @@ public class GameConfigPopup : Popup
             .SubscribeAsync("TopicMessage")
             .ContinueWith(topicTask =>
             {
-                SBDebug.Log(string.Format("Firebase unsubscribe state : {0}", topicTask.Status));
+                SBDebug.Log(string.Format("Firebase subscribe state : {0}", topicTask.Status));
 
                 if (topicTask.IsCompletedSuccessfully)
                 {
-                    SBDebug.Log(string.Format("Firebase unsubscribe success"));
+                    SBDebug.Log(string.Format("Firebase subscribe success"));
                 }
                 else
                 {
-                    SBDebug.Log(string.Format("Firebase unsubscribe failed"));
+                    SBDebug.Log(string.Format("Firebase subscribe failed"));
                 }
             }
         );
