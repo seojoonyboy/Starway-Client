@@ -10,6 +10,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using TMPro;
+using Unity.Notifications.Android;
 using Unity.VisualScripting;
 using UnityEngine.UI;
 
@@ -261,5 +262,33 @@ public class HeartAutoCharger : MonoBehaviour
         BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.AddActiveItem", this.OnConsumeItemEvent);
         BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.AddUsableItem", this.OnConsumeItemEvent);
         BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.SceneChange", this.OnConsumeItemEvent);
+    }
+
+    private const string channel_id = "heartChange";
+    private int channel_index = -1;
+    private void ScheduleHeartFullNotification(int seconds, string localeHeaderText, string localeContext)
+    {
+        var channel = new AndroidNotificationChannel()
+        {
+            Id = channel_id,
+            Name = "Default Channel",
+            Importance = Importance.Default,
+            Description = "Generic notifications"
+        };
+        
+        AndroidNotificationCenter.RegisterNotificationChannel(channel);
+        
+        var notification = new AndroidNotification();
+        notification.Title = localeHeaderText;
+        notification.Text = localeContext;
+        notification.FireTime = System.DateTime.Now.AddSeconds(seconds);
+        
+        this.channel_index = AndroidNotificationCenter.SendNotification(notification, channel_id);
+    }
+
+    private void CancelNotification()
+    {
+        if(this.channel_index != -1)
+            AndroidNotificationCenter.CancelNotification(this.channel_index);
     }
 }
