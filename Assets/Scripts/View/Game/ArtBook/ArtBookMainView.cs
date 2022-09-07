@@ -5,6 +5,8 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+
 namespace com.snowballs.SWHJ.client.view
 {
     public class ArtBookMainView : View, IEnhancedScrollerDelegate
@@ -75,10 +77,30 @@ namespace com.snowballs.SWHJ.client.view
 
             this.maxCount = maxCount;
 
-            this.onGetParamDelegate = onGetParamDelegate;
-            this.onClickDelegate = onClickDelegate;
+            if(maxCount == 1)
+            {
+                this.scroller.padding.top = 240 + (int)PopupRoot.Instance.GetHeight() - 1920;
+                this.scroller.padding.bottom = 240;
 
-            this.scroller.ReloadData();
+                this.onGetParamDelegate = onGetParamDelegate;
+                this.onClickDelegate = onClickDelegate;
+
+                this.scroller.GetComponent<ScrollRect>().vertical = false;
+
+                this.scroller.ReloadData(1);
+            }
+            else
+            {
+                this.scroller.padding.top = 0;
+                this.scroller.padding.bottom = 240;
+
+                this.onGetParamDelegate = onGetParamDelegate;
+                this.onClickDelegate = onClickDelegate;
+
+                this.scroller.GetComponent<ScrollRect>().vertical = true;
+
+                this.scroller.ReloadData();
+            }
         }
 
         public void ClearData()

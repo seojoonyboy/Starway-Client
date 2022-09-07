@@ -254,7 +254,7 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                this.bgOn.SetActive(data.itemIndex == data.currentPassLevel + 1);
+                this.bgOn.SetActive(data.itemIndex == data.currentPassLevel);
             }
 
             //보상 받지 않은 상태
@@ -417,7 +417,7 @@ public class PassItemView : EnhancedScrollerCellView
                 0, 
                 passReceiveDto, 
                 Guid.NewGuid().ToString(), 
-                SBTime.Instance.ISOServerTime
+                SBTime.Instance.ServerTime.ToString()
             );
         GamePass.Receive(requestDto, (responseDto) =>
         {

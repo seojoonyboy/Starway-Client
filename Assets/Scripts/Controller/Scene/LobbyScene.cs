@@ -163,8 +163,12 @@ namespace com.snowballs.SWHJ.presenter
 
                     GameStorage.MagazinePageType = MagazineType.Level;
 
+                    LobbyView lobbyView = (LobbyView)this.mainSceneView;
+                    lobbyView.ShowUIChangeScene();
+                    
                     SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                     {
+                      
                         LoadingIndicator.Hide();
                     });
                 });
@@ -931,7 +935,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 bool isFinished = false;
                 bool isUrlMoved = false;
-                if (GameStorage.EventNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+                if (GameStorage.EventNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd") || GameStorage.EventStorage.EventNoticeDisplayList.Count == 0)
                 {
                     yield break;
                 }
@@ -1739,6 +1743,12 @@ namespace com.snowballs.SWHJ.presenter
             LobbyStageButtonView.Params buttonParam = new LobbyStageButtonView.Params();
             buttonParam.stageLevel = this._nextPlayInfo.stageLevel;
             buttonParam.stageMode = this._nextPlayInfo.stageMode;
+
+            if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
+            {
+                buttonParam.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
+            }
+
             this.lobbyStageButtonView.OnRefresh(buttonParam);
 
             if (lastPlayInfo.stageMode == StageMode.INFINITE)

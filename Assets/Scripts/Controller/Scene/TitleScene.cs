@@ -110,6 +110,8 @@ namespace com.snowballs.SWHJ.presenter
 
             titleView.ActiveBILogo(GameStorage.UserAccountLanguage);
 
+            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GameTitle);
+
             // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (1)
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
 

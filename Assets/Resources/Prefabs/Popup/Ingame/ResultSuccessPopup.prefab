@@ -872,6 +872,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 1978159544076349586, guid: 99e72af84a247dc419b9365a469a2b48, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1978159544076349586, guid: 99e72af84a247dc419b9365a469a2b48, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1978159544076349586, guid: 99e72af84a247dc419b9365a469a2b48, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 3642898591669122318, guid: 99e72af84a247dc419b9365a469a2b48, type: 3}
       propertyPath: m_Layer
       value: 7

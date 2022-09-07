@@ -73,6 +73,17 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public void ShowUIChangeScene()
+        {
+            RectTransform goodsRect = GameScene.Instance.GoodsView.GetComponent<RectTransform>();
+            goodsRect.anchoredPosition = this.prevGoodsViewAnchoredPosition;
+            foreach (GameObject uiObj in this.targetToHideUIs)
+            {
+                uiObj.SetActive(true);
+            }
+        }
+
+
         public void OnMailBoxBtn()
         {
             CommonProcessController.PlayButtonSound();

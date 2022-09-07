@@ -680,7 +680,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             else
             {
                 //프리미엄 버튼을 모두 받기 버튼으로 변경
-                this.OnTimeEnd();
+                this.OnEndTime();
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -763,7 +763,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     }
 
     private bool isTimeEndTaskCalled = false;
-    private void OnTimeEnd()
+    private void OnEndTime()
     {
         if(isTimeEndTaskCalled) return;
 

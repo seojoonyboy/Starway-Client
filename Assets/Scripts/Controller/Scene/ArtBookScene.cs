@@ -413,9 +413,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                bool isLevelNew = DotController.GetMagazineListCount() > 0;
+          //      bool isLevelNew = DotController.GetMagazineListCount() > 0;
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level, isLevelNew);
+                bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level, isSpecialNew);
 
                 this.type = MagazineType.Level;
                 this.artBookView.SetBackgdround(type);
@@ -482,16 +484,22 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+                //   bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+                bool isLevelNew = DotController.GetMagazineListCount() > 0;
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special, isSpecialNew);
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special, isLevelNew);
 
                 this.type = MagazineType.Special;
                 this.artBookView.SetBackgdround(type);
                 this.artBookView.ArtBookMainView.ClearData();
 
                 int allCount = SBDataSheet.Instance.SpecialMagazineInfo.Values.Count;
-                this.artBookView.ArtBookMainView.SetData(allCount, 1460, (cell, dataIndex) =>
+
+                Debug.Log((int)this.resolutionController.FullStretchCanvas.GetComponent<RectTransform>().rect.height);
+
+                int height = 1460;// (allCount == 1) ? (int)this.resolutionController.FullStretchCanvas.GetComponent<RectTransform>().rect.height  : 1460;
+
+                this.artBookView.ArtBookMainView.SetData(allCount, height, (cell, dataIndex) =>
                 {
                     return this.GetArtBookItemParam((allCount - 1) - dataIndex, MagazineType.Special);
                 }, (cell, dataIndex) =>
@@ -1318,9 +1326,9 @@ namespace com.snowballs.SWHJ.presenter
 
         void RemoveSpecialMagazineRedDot()
         {
-            for (int i = 0; i < showMagazineCodeList.Count; i++)
+            for (int i = 0; i < showSpecialMagazineCodeList.Count; i++)
             {
-                DotController.RemoveSpecialMagazine(showMagazineCodeList[i]);
+                DotController.RemoveSpecialMagazine(showSpecialMagazineCodeList[i]);
             }
         }
 

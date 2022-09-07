@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.Foundation;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -20,18 +22,21 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TextMeshProUGUI challengeStageValueText;
         [SerializeField] private TextMeshProUGUI challengeStageHeaderText;
 
+        [SerializeField] private Image normalStageButtonImage;
+        [SerializeField] private SpriteMulti normalSprties;
         public class Params
         {
             public StageMode stageMode;
             public int stageLevel;
+            public int stageDifficult;
         }
         
         public void OnRefresh(Params p)
         {
-            this.Toggle(p.stageMode, p.stageLevel);
+            this.Toggle(p.stageMode, p.stageLevel, p.stageDifficult);
         }
 
-        private void Toggle(StageMode stageMode, int level)
+        private void Toggle(StageMode stageMode, int level, int difficult)
         {
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             string playerLocale = playerStorage.Locale;
@@ -52,6 +57,9 @@ namespace com.snowballs.SWHJ.client.view
                         "{0}", 
                         level
                     );
+
+                    this.normalStageButtonImage.sprite = this.normalSprties.GetSprite(difficult - 1);
+
                     break;
                 case StageMode.INFINITE:
                     this.infiniteStageButtonObj.SetActive(true);

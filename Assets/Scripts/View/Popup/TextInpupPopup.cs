@@ -61,6 +61,11 @@ public class TextInpupPopup : Popup
         if (pB.placeholderLocaleCode.HasValue)
         {
             this.placeholderText.text = this.GetSystemLocale(pB.placeholderLocaleCode.Value);
+
+            if (string.IsNullOrEmpty(this.placeholderText.text))
+            {
+                this.placeholderText.text = LocaleController.GetSystemLocale(pB.placeholderLocaleCode.Value);
+            }
         }
 
 

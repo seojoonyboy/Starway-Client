@@ -246,7 +246,7 @@ public class TutorialManager : MonoBehaviour
 
     private void OnVideoFinished(VideoPlayer source)
     {
-        GameScene.Instance.SetBGMVolume(0.8f);
+        GameScene.Instance.SetBGMVolume(0.5f);
         this.onVideoFinished?.Invoke();
         this.fullSizeTutorial.SetActive(false);
 
@@ -256,7 +256,7 @@ public class TutorialManager : MonoBehaviour
     {
         if(!this.isOpened) return;
 
-        GameScene.Instance.SetBGMVolume(0.8f);
+        GameScene.Instance.SetBGMVolume(0.5f);
         this.tutorialVideoPlayer.Stop();
         this.tutorialVideoPlayer.frame = 0;
         this.tutorialVideoPlayer.loopPointReached -= OnVideoFinished;
