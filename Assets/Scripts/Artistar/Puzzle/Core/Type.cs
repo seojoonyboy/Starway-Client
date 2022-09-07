@@ -121,6 +121,9 @@ namespace Artistar.Puzzle.Core
         // 신규기능, 금속상자
         IronBox = 714,
 
+        // 2022.08.31 : 카드스킬블록 추가
+
+        CardSkill = 903,
     };
 
     // 블럭 종류에 따른 속성
@@ -306,7 +309,6 @@ namespace Artistar.Puzzle.Core
 
         // 신규기능, 금속상자
         IronBox = 427,
-
     };
 
     public enum CardSkillType

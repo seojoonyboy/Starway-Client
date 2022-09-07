@@ -235,7 +235,6 @@ public class CardSkillController : BaseController
         }
 
         // TODO: 사용한 아이템 차감 루틴을 넣어주세요.
-
         StartCoroutine(this.SetBoosterItem(type));
     }
 
@@ -372,6 +371,50 @@ public class CardSkillController : BaseController
         } finally {
             oldBlock.state = BlockState.Fixed;
         }
+    }
+
+
+    // 카드스킬 테스트 버튼
+
+    public void OnClickTEST()
+    {
+        BlockType type = BlockType.CardSkill;
+        StartCoroutine(this.SetCardSkillBlock(type));
+    }
+
+    private IEnumerator SetCardSkillBlock(BlockType type)
+    {
+        List<Cell> cells = this.getNormalCells();
+        StageController sc = stageController;
+        if (0 < cells.Count) {
+            // 랜덤으로 셀을 하나 얻고
+            Cell cell = cells[Random.Next(0, cells.Count)];
+            Block oldBlock = cell.block;
+
+            oldBlock.state = BlockState.Floating;
+            try {
+                // 기존 블록을 폭파시키고
+                BlockController controller = sc.FindBlockController(oldBlock);
+                yield return StartCoroutine(controller.Explode());
+                cell.block = null;
+
+                // 카드 스킬 블록을 생성한 후.
+                Block newBlock = Block.FactorySpecial(type);
+
+                // TODO: 카드에서 얻은 카드스킬고유번호를 넣어준다.
+                newBlock.cardSkillNo = 999;
+
+                // 셀에 넣어준다.
+                BlockController.Create(newBlock, cell.row, cell.col);
+                this.stage.AddBlock(cell, newBlock);
+
+                // TODO: 카드스킬 소요됨을 메모리에 넣는다.
+
+            } finally {
+                oldBlock.state = BlockState.Fixed;
+            }
+        }
+
     }
 
 }
