@@ -413,9 +413,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                bool isLevelNew = DotController.GetMagazineListCount() > 0;
+          //      bool isLevelNew = DotController.GetMagazineListCount() > 0;
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level, isLevelNew);
+                bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Level, isSpecialNew);
 
                 this.type = MagazineType.Level;
                 this.artBookView.SetBackgdround(type);
@@ -482,9 +484,10 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-                bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+                //   bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
+                bool isLevelNew = DotController.GetMagazineListCount() > 0;
 
-                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special, isSpecialNew);
+                this.artBookView.ArtBookMainView.ChangeState(MagazineType.Special, isLevelNew);
 
                 this.type = MagazineType.Special;
                 this.artBookView.SetBackgdround(type);
