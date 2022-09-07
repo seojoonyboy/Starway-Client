@@ -144,14 +144,14 @@ namespace com.snowballs.SWHJ.client.view
                 this.levelButton.gameObject.SetActive(false);
                 this.specialButton.gameObject.SetActive(true);
 
-                this.speciaNew.gameObject.SetActive(isNew);
+                this.levelNew.gameObject.SetActive(isNew);
             }
             else
             {
                 this.levelButton.gameObject.SetActive(true);
                 this.specialButton.gameObject.SetActive(false);
 
-                this.levelNew.gameObject.SetActive(isNew);
+                this.speciaNew.gameObject.SetActive(isNew);
             }
         }
 

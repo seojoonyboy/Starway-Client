@@ -1323,9 +1323,9 @@ namespace com.snowballs.SWHJ.presenter
 
         void RemoveSpecialMagazineRedDot()
         {
-            for (int i = 0; i < showMagazineCodeList.Count; i++)
+            for (int i = 0; i < showSpecialMagazineCodeList.Count; i++)
             {
-                DotController.RemoveSpecialMagazine(showMagazineCodeList[i]);
+                DotController.RemoveSpecialMagazine(showSpecialMagazineCodeList[i]);
             }
         }
 
