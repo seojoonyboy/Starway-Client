@@ -6004,11 +6004,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6411035504984783685, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 226
+      value: 236
       objectReference: {fileID: 0}
     - target: {fileID: 6411035504984783685, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 226
+      value: 236
       objectReference: {fileID: 0}
     - target: {fileID: 6411035504984783685, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_AnchoredPosition.y

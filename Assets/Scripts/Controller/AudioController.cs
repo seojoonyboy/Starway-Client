@@ -41,6 +41,9 @@ public class AudioController : MonoBehaviour
         GachaVideo,
         Gacha_1,
         Gacha_2,
+        Partner,
+        Snowballs,
+        GameTitle,
     }
 
 
@@ -297,7 +300,7 @@ public class AudioController : MonoBehaviour
         {
             StopCoroutine(fadeInCoroutine);
         }
-        fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, 0.8f));
+        fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, 0.5f));
     }
 
 
@@ -318,14 +321,14 @@ public class AudioController : MonoBehaviour
     {
         float startVolume = 0.25f;
 
-        while (audioSource.volume < 0.8f)
+        while (audioSource.volume < 0.5f)
         {
             audioSource.volume += startVolume * Time.deltaTime / FadeTime;
 
             yield return null;
         }
 
-        audioSource.volume = 0.8f;
+        audioSource.volume = 0.5f;
     }
 
     public void AllStopCourutine()

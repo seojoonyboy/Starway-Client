@@ -767,7 +767,7 @@ public class GachaPopup : Popup
     {
         Params param = this.paramBuffer as GachaPopup.Params;
 
-        GameScene.Instance.SetBGMVolume(0.8f);
+        GameScene.Instance.SetBGMVolume(0.5f);
 
         param.videoPlayer.time = 0;
         param.videoPlayer.Pause();
@@ -1002,7 +1002,7 @@ public class GachaPopup : Popup
 
     void SetResult()
     {
-        GameScene.Instance.SetBGMVolume(0.8f);
+        GameScene.Instance.SetBGMVolume(0.5f);
 
         Params param = this.paramBuffer as GachaPopup.Params;
 

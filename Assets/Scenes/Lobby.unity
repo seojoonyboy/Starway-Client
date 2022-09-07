@@ -650,28 +650,6 @@ MonoBehaviour:
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
---- !u!114 &237302293 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5366352750850294310, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
-  m_PrefabInstance: {fileID: 1563708544}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &237302294 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 114525236, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
-  m_PrefabInstance: {fileID: 1563708544}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &301580706
 GameObject:
   m_ObjectHideFlags: 0
@@ -2191,7 +2169,7 @@ MonoBehaviour:
   lobbyBannerView: {fileID: 792825644}
   portraitView: {fileID: 1748049255}
   lobbyBackground: {fileID: 4214046183725456482}
-  lobbyStageButtonView: {fileID: 1563708551}
+  lobbyStageButtonView: {fileID: 999500720}
   coinEffect: {fileID: 405976335}
   passEffect: {fileID: 845623047}
 --- !u!4 &973389363
@@ -2321,6 +2299,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7578296268532640935, guid: d52d8f73d3ca7cf47b6e4d9c50412ae6, type: 3}
   m_PrefabInstance: {fileID: 983008291}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &999500720 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1563708551, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+  m_PrefabInstance: {fileID: 1563708544}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563708546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a8b25ed8a3d3994dad836feade05bc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1019337898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3562,6 +3551,14 @@ PrefabInstance:
       propertyPath: onComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 1563708551, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: normalSprties
+      value: 
+      objectReference: {fileID: 1563708549}
+    - target: {fileID: 1563708551, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: normalStageButtonImage
+      value: 
+      objectReference: {fileID: 1563708548}
     - target: {fileID: 71531423899028792, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -3582,6 +3579,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 513788293639180505, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: aef293f4a1a1bd14586a41ab1191afd8, type: 3}
+    - target: {fileID: 850265366343017138, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1508d5a364dda5844ab84e7234acedc6, type: 3}
     - target: {fileID: 1018383425816225477, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
@@ -3711,6 +3716,10 @@ PrefabInstance:
       value: -75.7
       objectReference: {fileID: 0}
     - target: {fileID: 4091334907548689533, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2f8f8c1369c35d14b8bbd2dd1d666584, type: 3}
+    - target: {fileID: 4091334907548689533, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
@@ -3830,81 +3839,37 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4972197597322372498, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
   m_PrefabInstance: {fileID: 1563708544}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1563708547 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3120159640401800885, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
-  m_PrefabInstance: {fileID: 1563708544}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &1563708548 stripped
+--- !u!1 &1563708547 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 6257511711300543040, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+  m_CorrespondingSourceObject: {fileID: 6149225794610118794, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
   m_PrefabInstance: {fileID: 1563708544}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1563708549 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5790539165024526280, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
-  m_PrefabInstance: {fileID: 1563708544}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1563708550 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5661885801747595193, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
-  m_PrefabInstance: {fileID: 1563708544}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1563708551
+--- !u!114 &1563708548 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 850265366343017138, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+  m_PrefabInstance: {fileID: 1563708544}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1563708546}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a8b25ed8a3d3994dad836feade05bc2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  normalStageButtonObj: {fileID: 1563708550}
-  challengeStageButtonObj: {fileID: 1563708549}
-  infiniteStageButtonObj: {fileID: 1563708548}
-  normalStageHeaderText: {fileID: 237302294}
-  normalStageValueText: {fileID: 1022699630}
-  challengeStageValueText: {fileID: 1563708547}
-  challengeStageHeaderText: {fileID: 237302293}
---- !u!114 &1563708552
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1563708546}
+  m_GameObject: {fileID: 1563708547}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.003921569}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1563708549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563708547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ebe53f8aa284c4c95b919804641867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 21300000, guid: 1508d5a364dda5844ab84e7234acedc6, type: 3}
+  - {fileID: 21300000, guid: 8381cc2cf1d7d4b4c9d2b9f416d2857d, type: 3}
 --- !u!222 &1563708553
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5430,7 +5395,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 401720987, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
   m_PrefabInstance: {fileID: 1563708544}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1563708548}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e4f5be2c44fc8a94bbae1f04cbf8a9d6, type: 3}

@@ -1938,6 +1938,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4c91b9355e5a917499410ce704aaf1d3, type: 3}
   - {fileID: 8300000, guid: d11f166d64ff9624ea274b3313df42fb, type: 3}
   - {fileID: 8300000, guid: 44d8577267049ba4e82b9d36601698c3, type: 3}
+  - {fileID: 8300000, guid: 8945824b26d32694097880e9e9b9709a, type: 3}
+  - {fileID: 8300000, guid: a030d1c44ec6e3442abb5bf86c9643e4, type: 3}
+  - {fileID: 8300000, guid: db64af7683a27e744a7332580933404c, type: 3}
   audioVoice: {fileID: 1935744273}
   audioVoiceClips: []
 --- !u!81 &403333034
@@ -2683,7 +2686,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.8
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -10686,7 +10689,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.7
+  m_Volume: 0.9
   m_Pitch: 1
   Loop: 0
   Mute: 0

@@ -160,18 +160,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if (Input.GetKeyDown(KeyCode.F4))
             {
-                VariationItemDto item1 = new VariationItemDto(20007, 1);
-               // VariationItemDto item3 = new VariationItemDto(3, 1000);
-                //VariationItemDto item4 = new VariationItemDto(2, 1000);
-                VariationItemDto[] items = new VariationItemDto[]
-                {
-                    item1
-                };
-                AcquiredItemDto asd = new AcquiredItemDto(items , null);
-                ViewController.OpenRewardPopup(asd, () =>
-               {
-                   GameStorage.ItemStorage.GetReward(asd);
-               });
+                Debug.Log(PopupRoot.Instance.GetHeight());
             }
 
             if (Input.GetKeyDown(KeyCode.F12))
