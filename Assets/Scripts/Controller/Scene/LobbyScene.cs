@@ -109,7 +109,10 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (result.isOnOk)
                         {
-                            Application.Quit();
+                            GameScene.Instance.HeartAutoCharger.SetHeartPushAfterQuit(() =>
+                            {
+                                Application.Quit();
+                            });
                         }
                     });
                     break;
