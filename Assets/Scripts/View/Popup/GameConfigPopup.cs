@@ -297,19 +297,31 @@ public class GameConfigPopup : Popup
                 if (GameStorage.IsPushNotification)
                 {
                     GameStorage.IsPushNotification = false;
+                    this.UnsubscribeFirebaseCloudMessage(() =>
+                    {
+                        RefreshVibeButton();
+
+                        this.Hide();
+                        this.ShowPushNotificationNoticePopup(() =>
+                        {
+                            this.Show();
+                        });
+                    });
                 }
                 else
                 {
                     GameStorage.IsPushNotification = true;
+                    this.SubscribeFirebaseCloudMessage(() =>
+                    {
+                        RefreshVibeButton();
+
+                        this.Hide();
+                        this.ShowPushNotificationNoticePopup(() =>
+                        {
+                            this.Show();
+                        });
+                    });
                 }
-
-                RefreshVibeButton();
-
-                this.Hide();
-                this.ShowPushNotificationNoticePopup(() =>
-                {
-                    this.Show();
-                });
             }
             else
             {
@@ -335,6 +347,66 @@ public class GameConfigPopup : Popup
             if (callback != null)
                 callback();
         });
+    }
+
+    private async Task RefreshFirebaseToken()
+    {
+        var deleteToken = Firebase.Messaging.FirebaseMessaging.DeleteTokenAsync();
+        await deleteToken;
+        
+        var getToken = Firebase.Messaging.FirebaseMessaging.GetTokenAsync();
+        await getToken;
+        
+        if (getToken.IsCompleted)
+        {
+            SBDebug.Log("GetToken is completed " + getToken.Result);
+        }
+    }
+
+    private async void SubscribeFirebaseCloudMessage(Action cb)
+    {
+        await this.RefreshFirebaseToken();
+
+        var subscribeTask = Firebase.Messaging.FirebaseMessaging
+            .SubscribeAsync("TopicMessage")
+            .ContinueWith(topicTask =>
+            {
+                SBDebug.Log(string.Format("Firebase subscribe state : {0}", topicTask.Status));
+
+                if (topicTask.IsCompletedSuccessfully)
+                {
+                    SBDebug.Log(string.Format("Firebase subscribe success"));
+                }
+                else
+                {
+                    SBDebug.Log(string.Format("Firebase subscribe failed"));
+                }
+            }
+        );
+        await subscribeTask;
+        cb?.Invoke();
+    }
+
+    private async void UnsubscribeFirebaseCloudMessage(Action cb)
+    {
+        var unSubscribeTask = Firebase.Messaging.FirebaseMessaging
+            .UnsubscribeAsync("TopicMessage")
+            .ContinueWith(topicTask =>
+                {
+                    SBDebug.Log(string.Format("Firebase unsubscribe state : {0}", topicTask.Status));
+
+                    if (topicTask.IsCompletedSuccessfully)
+                    {
+                        SBDebug.Log(string.Format("Firebase unsubscribe success"));
+                    }
+                    else
+                    {
+                        SBDebug.Log(string.Format("Firebase unsubscribe failed"));
+                    }
+                }
+            );
+        await unSubscribeTask;
+        cb?.Invoke();
     }
 
     public void OnNoticeButton()

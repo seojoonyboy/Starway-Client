@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Artistar.Puzzle.Core;
 using UnityEngine;
 
@@ -291,6 +292,69 @@ namespace com.snowballs.SWHJ.presenter
         private void ResourceChanged(bool isReload = true)
         {
             GameScene.Instance.RefreshGoodsView();
+        }
+        
+        public void OnTestPushToggleBtn(bool isOn)
+        {
+            SBDebug.Log(string.Format("OnTestPushToggleBtn {0}", isOn));
+
+            _Task();
+            async Task _Task()
+            {
+                var deleteToken = Firebase.Messaging.FirebaseMessaging.DeleteTokenAsync();
+                await deleteToken;
+                
+                var getToken = Firebase.Messaging.FirebaseMessaging.GetTokenAsync();
+
+                await getToken;
+                if (getToken.IsCompleted)
+                {
+                    SBDebug.Log("GetToken is completed " + getToken.Result);
+                }
+                
+                if (isOn)
+                {
+                    var subscribeTask =
+                        Firebase.Messaging.FirebaseMessaging.SubscribeAsync("TopicMessage").ContinueWith(topicTask =>
+                        {
+                            SBDebug.Log(string.Format("Firebase subscribe state : {0}", topicTask.Status));
+
+                            if (topicTask.IsCompletedSuccessfully)
+                            {
+                                SBDebug.Log(string.Format("Firebase subscribe success"));
+                                Toast.Active("Firebase subscribe success", 0.5f);
+                            }
+                            else
+                            {
+                                SBDebug.Log(string.Format("Firebase subscribe failed"));
+                                Toast.Active("Firebase subscribe failed", 0.5f);
+                            }
+                        });
+                    
+                    await subscribeTask;
+                }
+                else
+                {
+                    var subscribeTask =
+                    Firebase.Messaging.FirebaseMessaging.UnsubscribeAsync("TopicMessage").ContinueWith(topicTask =>
+                    {
+                        SBDebug.Log(string.Format("Firebase unsubscribe state : {0}", topicTask.Status));
+
+                        if (topicTask.IsCompletedSuccessfully)
+                        {
+                            SBDebug.Log(string.Format("Firebase unsubscribe success"));
+                            Toast.Active("Firebase unsubscribe success", 0.5f);
+                        }
+                        else
+                        {
+                            SBDebug.Log(string.Format("Firebase unsubscribe failed"));
+                            Toast.Active("Firebase unsubscribe failed", 0.5f);
+                        }
+                    });
+
+                    await subscribeTask;
+                }
+            }
         }
         
         public void OnPassBtnClicked(int buttonIndex, object data)
