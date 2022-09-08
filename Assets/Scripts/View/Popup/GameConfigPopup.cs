@@ -75,6 +75,8 @@ public class GameConfigPopup : Popup
 
     [SerializeField] private TextMeshProUGUI accountCenterTitleText;
 
+    [SerializeField] private TextMeshProUGUI languageText;
+
     public new class Params : Popup.Params
     {
         public Int32? languageBtnTextLocaleCode;
@@ -172,6 +174,8 @@ public class GameConfigPopup : Popup
             this.logoutBtn.gameObject.SetActive(false);
             this.leaveBtn.transform.localPosition = new Vector3(0, -178f, 0);
         }
+
+        this.languageText.text = LocaleController.GetLanguageString(GameStorage.PlayerStorage.PlayerLocale);
 
         this.currentVersionTitle.text = pB.currentVersionTitle;
         this.currentVersionValue.text = pB.currentVersionValue;

@@ -162,8 +162,12 @@ namespace com.snowballs.SWHJ.presenter
 
                     GameStorage.MagazinePageType = MagazineType.Level;
 
+                    LobbyView lobbyView = (LobbyView)this.mainSceneView;
+                    lobbyView.ShowUIChangeScene();
+                    
                     SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                     {
+                      
                         LoadingIndicator.Hide();
                     });
                 });

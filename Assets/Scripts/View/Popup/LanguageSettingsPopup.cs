@@ -99,7 +99,7 @@ public class LanguageSettingsPopup : Popup
                 OnLanguageBtn(language.ToString());
             });
 
-            if(language == GameStorage.UserAccountLanguage)
+            if(language == GameStorage.PlayerStorage.PlayerLocale)
             {
                 btnComp.interactable = false;
             }

@@ -13,5 +13,5 @@
 12,네트워크 연결이 끊어졌습니다.\n디바이스의 인터넷 연결 상태를 확인해주세요.,Network connection lost.\nPlease check your internet connection status.
 13,서버와의 연결이 원활하지 않습니다.\n게임을 재시작합니다.,The connection to the server is unstable.\nGame is being restarted.
 14,보안 정책 위반이 탐지되어 게임을 종료합니다. ,The game is being aborted due to a security breach detected.
-15,새로운 버전이 업데이트 되었습니다.\n {0}[MB] 크기의 파일을 다운로드를\n진행하려고 합니다.\n진행하시겠습니까?,새로운 버전이 업데이트 되었습니다.\n {0}[MB] 크기의 파일을 다운로드를 진행하려고 합니다.\n진행하시겠습니까?
+15,새로운 버전이 업데이트 되었습니다.\n {0}[MB] 크기의 파일을 다운로드를\n진행하려고 합니다.\n진행하시겠습니까?,New version is available.\nFile download of {0}[MB] is about to be proceeded.\nDo you wish to proceed?
 16,최신 버전 업데이트,Latest Version Update
