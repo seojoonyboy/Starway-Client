@@ -46,8 +46,11 @@ public class BlockController : BaseController
 
     public static BlockController Create(Block block, int row, int col, bool isGenesis = false, Action onFinishedCallback = null)
     {
-        GameObject prefab = Resources.Load<GameObject>("Prefabs/blockPrefab");
-        // GameObject prefab = Resources.Load<GameObject>("Prefabs/blockPrefab_debug");
+        GameObject prefab = 
+            block.type == BlockType.CardSkill ?
+            Resources.Load<GameObject>("Prefabs/cardSkillPrefab")
+            :
+            Resources.Load<GameObject>("Prefabs/blockPrefab");
 
         // 프리팹으로 부터 생성하고
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
@@ -57,7 +60,11 @@ public class BlockController : BaseController
         self.blockObject = prefabObject.transform.Find("Block").gameObject;
         self.block = block;
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
-        sr.sprite = Resources.Load("Blocks/110/" + self.GetSpriteName(), typeof(Sprite)) as Sprite;
+        sr.sprite =
+            block.type == BlockType.CardSkill ?
+            Resources.Load("Blocks/CardSkill/" + block.cardSkillNo.ToString(), typeof(Sprite)) as Sprite
+            :
+            Resources.Load("Blocks/110/" + self.GetSpriteName(), typeof(Sprite)) as Sprite;
         if ((int)block.type / 100 == 5)
         {
             sr.enabled = false;  
@@ -243,6 +250,7 @@ public class BlockController : BaseController
                 case BlockType.Bomb:
                 case BlockType.Mirrorball:
                 case BlockType.ShootingStar:
+                case BlockType.CardSkill:
                     // 감옥에서 빠져나온 노말 블럭을 아이들 상태로 둔다.
                     // 이동가능한 상태가 되면 아이들 모션으로
                     if (State.Idle != this.state && BlockAttr.Movable == this.block.attr)

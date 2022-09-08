@@ -322,7 +322,7 @@ public class StageController : BaseController
                 // 감옥창살
                 if (null != cell.topBlock)
                     TopController.Create(cell.topBlock, r, c);
-                // 트로피(화분)출구
+                // 트로피 출구
                 if (CellAttr.FlowerpotTerminal == cell.attr) {
                     GameObject prefab = Resources.Load<GameObject>("Prefabs/outPrefab");
                     GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
@@ -1519,6 +1519,29 @@ public class StageController : BaseController
                     _UnlockAll();
                 }
                 break;
+
+            // 카드스킬블록
+            case BlockType.CardSkill: {
+                    CardSkillMatch match2 = new CardSkillMatch(this.stage, excludedBlocks);
+                    CardSkillMatchResult result2 = match2.Analyse3(me);
+                    if (AudioController.IsSoundEffect)
+                        this.audioUseSpecialBlock.Play();
+                    _AttackBottomBlock(me);
+                    _AddLock(result2.cells);
+                    try {
+                        // 카드스킬블록을 제거하고
+                        yield return StartCoroutine(this.FindBlockController(me.block).Explode());
+                        this.stage.RemoveBlock(me);
+                        // if (AudioController.IsSoundEffect)
+                        //     this.audioRemoveBlock.Play();
+                        _AttackBlocks(result2.cells, ref specialCells);
+                        this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
+                    } finally {
+                        _UnlockAll();
+                    }
+                }
+                break;
+
             default:
                 Debug.Log("INVALIDATE BLOCK TYPE " + me.block.type);
                 break;
@@ -1595,6 +1618,22 @@ public class StageController : BaseController
 
                     ////////// GRAVITING /////////
 
+                    // 트로피가 밑에까지 왔는지 검출한다.
+                    foreach (Cell cell in this.stage.throphyTerminalCells) {
+                        if (null != cell.block && BlockType.Trophy == cell.block.type) {
+                            // 트로피를 제거하고
+                            StartCoroutine(this.FindBlockController(cell.block).Explode());
+                            // 사운드 재생
+                            if (AudioController.IsSoundEffect)
+                                this.audioRemoveBlock.Play();
+                            // this.RemoveBlock(cell);
+                            this.stage.RemoveBlock(cell);
+                            if (this.stage.ClearCountdown(ClearType.Throphy))
+                                this.UpdateDashboard();
+                            // flag = true;
+                        }
+                    }
+
                     // 중력효과를 반영한다.
                     Dictionary<Block, List<Toss>> movements = Gravity.CalcMovements(this.stage);
                     if (null != movements) {
@@ -1619,25 +1658,25 @@ public class StageController : BaseController
                         }
                     } else {
                         // 트로피가 제거되었는가?
-                        bool flag = false;
-                        // 화분이 밑에까지 왔는지 검출한다.
-                        foreach (Cell cell in this.stage.throphyTerminalCells) {
-                            if (null != cell.block && BlockType.Trophy == cell.block.type) {
-                                // 화분을 제거하고
-                                StartCoroutine(this.FindBlockController(cell.block).Explode());
-                                // 사운드 재생
-                                if (AudioController.IsSoundEffect)
-                                    this.audioRemoveBlock.Play();
-                                // this.RemoveBlock(cell);
-                                this.stage.RemoveBlock(cell);
-                                if (this.stage.ClearCountdown(ClearType.Throphy))
-                                    this.UpdateDashboard();
-                                flag = true;
-                            }
-                        }
+                        // bool flag = false;
+                        // // 트로피가 밑에까지 왔는지 검출한다.
+                        // foreach (Cell cell in this.stage.throphyTerminalCells) {
+                        //     if (null != cell.block && BlockType.Trophy == cell.block.type) {
+                        //         // 트로피를 제거하고
+                        //         StartCoroutine(this.FindBlockController(cell.block).Explode());
+                        //         // 사운드 재생
+                        //         if (AudioController.IsSoundEffect)
+                        //             this.audioRemoveBlock.Play();
+                        //         // this.RemoveBlock(cell);
+                        //         this.stage.RemoveBlock(cell);
+                        //         if (this.stage.ClearCountdown(ClearType.Throphy))
+                        //             this.UpdateDashboard();
+                        //         flag = true;
+                        //     }
+                        // }
                         // 더 이상 중력효과가 없다면 빠져나간다.
                         // 유저가 이동 후 가장 마지막으로 완료되는 부분이다.
-                        if (! flag) {
+                        // if (! flag) {
 
                             // NOTE: 각 턴 효과가 발휘도고 난 후 마지막 위치가 된다.
 
@@ -1688,8 +1727,8 @@ public class StageController : BaseController
                             // 턴 하나를 끝냈다.
                             yield break;
 
-                        } else
-                            yield return new WaitForSeconds(0.1f);
+                        // } else
+                        //     yield return new WaitForSeconds(0.1f);
                     }
                 } finally {
                     this.isGraviting = false;

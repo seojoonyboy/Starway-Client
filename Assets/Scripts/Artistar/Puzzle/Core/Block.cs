@@ -39,6 +39,9 @@ namespace Artistar.Puzzle.Core
         // 매칭 중복용으로 사용됨, 2x2타입용, 풍선, 금고
         public List<int> matchNumbers = new List<int>();
 
+        // 카드 스킬용
+        public int cardSkillNo = 0;
+
         public bool IsDead {
             get {
                 switch (this.type) {
@@ -108,7 +111,9 @@ namespace Artistar.Puzzle.Core
                     this.type == BlockType.PaperPlaneMirrorball ||
                     this.type == BlockType.BombBomb ||
                     this.type == BlockType.BombMirrorball ||
-                    this.type == BlockType.MirrorballMirrorball;
+                    this.type == BlockType.MirrorballMirrorball ||
+                    // 카드스킬블록은 특수블록으로 취급
+                    this.type == BlockType.CardSkill;
             }
         }
 
@@ -299,6 +304,7 @@ namespace Artistar.Puzzle.Core
                 case BlockType.CannedSoda:
                 case BlockType.CannedFood:
                 case BlockType.JewelStash:
+                case BlockType.CardSkill:
                     return BlockAttr.Movable;
                 default:
                     return BlockAttr.Fixable;
@@ -339,6 +345,8 @@ namespace Artistar.Puzzle.Core
                 }
                 obj.Add("pieces", pieces);
             }
+            if (0 < this.cardSkillNo)
+                obj.Add("cardSkillNo", this.cardSkillNo);
             return obj;
         }
 
@@ -373,6 +381,7 @@ namespace Artistar.Puzzle.Core
                     p.normalSidePoint = (int)(o["normalSidePoint"] ?? 0);
                     this.pieces.Add(p);
                 }
+            this.cardSkillNo = (int)(obj["cardSkillNo"] ?? 0);
         }
     }
 }
