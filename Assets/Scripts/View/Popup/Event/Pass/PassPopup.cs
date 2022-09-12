@@ -405,6 +405,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].EnUS;
             }
             else this.waitPurchaseButtonText.text = "활성화";
+            
+            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
         }
         
         //획득할 보상이 없는 경우 모두 받기 버튼 비활성화
@@ -959,9 +961,13 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         base.OnTriggerX();
     }
 
-    /// <param name="acquiredItemDto">획득한 item 정보</param>
+    /// <summary>
+    /// Storage단에서 보상 획득 이후 갱신
+    /// </summary>
     public void RefreshForce(int passCode, int itemIndex, AcquiredItemDto acquiredItemDto, bool isPremium)
     {
+        SBDebug.Log(string.Format("passcode : {0}, itemIndex : {1}", passCode, itemIndex));
+        
         //Storage 단에서 Data를 갱신한다. (EventStorage)
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var targetEventData = eventStorage.GetPassEventData(passCode);
@@ -989,6 +995,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         }
         
         this.scroller.ReloadData();
+        this.scroller.JumpToDataIndex(itemIndex);
     }
 
     public void RefreshForce(Params pB)
