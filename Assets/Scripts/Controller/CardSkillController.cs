@@ -291,18 +291,6 @@ public class CardSkillController : BaseController
     public void OnClickTEST()
     {
         BlockType type = BlockType.CardSkill;
-        
-        int cardID = 1;
-                
-        //해당 CardID의 SkillSet을 찾는다.
-        List<CardSkillSet> cardSkillSet = SBDataSheet.Instance
-            .CardInfo[cardID].GetCardSkillSet();
-        
-        //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
-        CardSkillSet targetSkillSet = cardSkillSet.Find(
-            x => x.GradeType == 1
-        );
-        
         StartCoroutine(this.SetCardSkillBlock(type, null));
     }
 
