@@ -22,7 +22,5 @@ namespace Snowballs.Network.Dto
 		PURCHASE = 4,
 		/// <summary>SUBSCRIPTION: 5</summary>
 		SUBSCRIPTION = 5,
-		/// <summary>AD: 6</summary>
-		AD = 6,
 	}
 }
