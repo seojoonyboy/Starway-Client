@@ -425,6 +425,12 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
 
+        if (cardParam.skillCode.HasValue)
+        {
+            this.CardViews[cardParam.skillCode.Value].transform
+                .GetComponent<Animator>().Play("Default");
+        }
+        
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
 
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
