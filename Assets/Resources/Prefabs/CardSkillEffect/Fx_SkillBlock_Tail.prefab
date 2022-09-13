@@ -11,13 +11,13 @@ GameObject:
   - component: {fileID: 4639671914568983994}
   - component: {fileID: 4639671914568983988}
   - component: {fileID: 4639671914568983995}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Dust
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4639671914568983994
 Transform:
   m_ObjectHideFlags: 0
@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 4639671914568983993}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 7352718828254950353}
   m_RootOrder: 1
@@ -108,7 +108,7 @@ ParticleSystem:
       m_RotationOrder: 4
   moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
-  scalingMode: 0
+  scalingMode: 1
   randomSeed: 0
   InitialModule:
     serializedVersion: 3
@@ -4802,7 +4802,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 688793803
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 302
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -4844,7 +4844,7 @@ GameObject:
   - component: {fileID: 7352718828254950353}
   - component: {fileID: 7261173185658612527}
   - component: {fileID: 7261563320126122615}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fx_SkillBlock_Tail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4943,7 +4943,7 @@ ParticleSystem:
       m_RotationOrder: 4
   moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
-  scalingMode: 0
+  scalingMode: 1
   randomSeed: 0
   InitialModule:
     serializedVersion: 3
@@ -9687,7 +9687,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 688793803
   m_SortingLayer: 1
-  m_SortingOrder: 1
+  m_SortingOrder: 300
   m_RenderMode: 5
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -9729,7 +9729,7 @@ GameObject:
   - component: {fileID: 7353069115749582333}
   - component: {fileID: 7261831981037636827}
   - component: {fileID: 7260331837184840035}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Petals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9746,7 +9746,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 2}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 7352718828254950353}
   m_RootOrder: 0
@@ -9826,7 +9826,7 @@ ParticleSystem:
       m_RotationOrder: 4
   moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
-  scalingMode: 0
+  scalingMode: 1
   randomSeed: 0
   InitialModule:
     serializedVersion: 3
@@ -14511,7 +14511,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 688793803
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 301
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0

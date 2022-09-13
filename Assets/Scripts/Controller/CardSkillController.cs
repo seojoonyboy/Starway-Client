@@ -347,9 +347,10 @@ public class CardSkillController : BaseController
                 var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
                 if (args != null)
                 {
-                    GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform);
-                    SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
-                    selfDestroy.interval = 3.0f;
+                    GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
+                    glowEffectObj.name = "glowEffectObj";
+                    // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
+                    // selfDestroy.interval = 3.0f;
 
                     newBlock.cardGrade = args.cardSkillSet.GradeType;
                     newBlock.cardSkillNo = args.cardSkillCode;
