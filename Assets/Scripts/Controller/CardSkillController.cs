@@ -343,7 +343,7 @@ public class CardSkillController : BaseController
                 // 셀에 넣어준다.
                 newBlock.skillBlockTexture = args?.skillBlockTexture;
                 newBlock.skillBlockBeforeRemoveEffectTexture = args?.skillBlockBeforeRemoveEffectTexture;
-                
+
                 var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
                 if (args != null)
                 {
@@ -352,6 +352,7 @@ public class CardSkillController : BaseController
                     selfDestroy.interval = 3.0f;
 
                     newBlock.cardGrade = args.cardSkillSet.GradeType;
+                    newBlock.cardSkillNo = args.cardSkillCode;
                 }
                 
                 this.stage.AddBlock(cell, newBlock);

@@ -75,11 +75,9 @@ namespace Artistar.Puzzle.Core
 
             // TODO: 카드스킬번호로부터 카드스킬타입을 얻고
             int skillBlockNo = me.block.cardSkillNo;
-            // Emerald_Horizontal_3로 가정하였음.
-            CardSkillType type = CardSkillType.Emerald_Horizontal_3;
-            // return this.Analyse2(type, me);
-
-            // 오토플레이모드에서는 SBDataSheet를 불러올수 없으므로 Analyse를 호출하였음
+            var skillSet = SBDataSheet.Instance.CardInfo[me.block.cardSkillNo].GetCardSkillSet();
+            
+            CardSkillType type = (CardSkillType)skillSet[me.block.cardGrade].SkillType;
             var result = this.Analyse(type, me);
             
             return result;
