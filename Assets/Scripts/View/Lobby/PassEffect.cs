@@ -48,6 +48,9 @@ public class PassEffect : MonoBehaviour
                 new Vector2(0.5f, 0.5f), 
                 100f
             );
+
+            keyIconObj.GetComponent<RectTransform>().sizeDelta = new Vector2(120f, 80f);
+            keyIconObj.GetComponent<Image>().preserveAspect = true;
         }
     }
 

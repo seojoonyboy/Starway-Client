@@ -4572,35 +4572,26 @@ namespace com.snowballs.SWHJ.client.model
             var passInfo = passEventData.passInfo;
 
             //이미 받은 보상목록
-            var alreadyReceivedRewards = passEventData.passDto.rewards.ToList();
+            List<PassRewardDto> alreadyReceivedNormalRewards = passEventData.passDto.rewards.ToList().FindAll(x => x.normal == true);
+            List<PassRewardDto> alreadyReceivedPremiumRewards = passEventData.passDto.rewards.ToList().FindAll(x => x.premium == true);
             
             //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
-            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
+            List<PassReward> canReceiveTotalRewards = new List<PassReward>();
+            if (passEventData.passDto.level == 0)
+            {
+                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel == currentUserPassLevel);
+            }
+            else
+            {
+                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel < currentUserPassLevel);
+            }
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
             
-            int count = isPremiumUser ? rewards.Count * 2 : rewards.Count;
-            
-            for (int i = 0; i < rewards.Count; i++)
-            {
-                int rewardCode = rewards[i].Code;
-                var alreadyReceivedExist = alreadyReceivedRewards.Find(x => x.code == rewardCode);
-                bool isReceivedNormalReward = false;
-                bool isReceivedPremiumReward = false;
-                if (alreadyReceivedExist != null)
-                {
-                    isReceivedNormalReward = alreadyReceivedExist.normal;
-                    isReceivedPremiumReward = alreadyReceivedExist.premium;
-
-                    if (passEventData.passDto.isPremium)
-                    {
-                        if(isReceivedPremiumReward) count--;
-                    }
-
-                    if (isReceivedNormalReward) count--;
-                }
-            }
+            int count = isPremiumUser ? 
+                canReceiveTotalRewards.Count * 2 - alreadyReceivedNormalRewards.Count - alreadyReceivedPremiumRewards.Count : 
+                canReceiveTotalRewards.Count - alreadyReceivedNormalRewards.Count;
 
             return count;
         }
