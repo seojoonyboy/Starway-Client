@@ -334,6 +334,7 @@ public class InGameController : BaseController
                     //skill 관련 Param 세팅
                     IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
                     cardSkillViewParam.onClick = this.OnClickCard;
+                    cardSkillViewParam.index = i;
                     cardSkillViewParam.skillCode = cardSkill.Code;
                     cardSkillViewParam.cardSkillSet = targetSkillSet;
                     cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
@@ -425,11 +426,10 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
 
-        if (cardParam.skillCode.HasValue)
-        {
-            this.CardViews[cardParam.skillCode.Value].transform
-                .GetComponent<Animator>().Play("Default");
-        }
+        this.CardViews[cardParam.index]
+            .transform
+            .GetComponent<Animator>()
+            .Play("Default");
         
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
 

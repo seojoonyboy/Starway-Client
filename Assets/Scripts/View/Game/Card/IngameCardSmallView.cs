@@ -23,6 +23,7 @@ public class IngameCardSmallView : CardView
     [SerializeField] private Texture2D defaultBg;
     public new class Params : Popup.Params
     {
+        public int index;
         public int? skillCode;
         public CardSkillSet cardSkillSet;
         
