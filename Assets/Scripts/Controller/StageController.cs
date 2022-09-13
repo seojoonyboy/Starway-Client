@@ -1536,10 +1536,12 @@ public class StageController : BaseController
                         foreach (Cell cell in result2.cells)
                         {
                             BlockController blockController = this.FindBlockController(cell.block);
+                            if(blockController == null) continue;
+                            
                             GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
                             GameObject effectObj = Instantiate(effect, blockController.transform);
                             effectObj.name = "BeforeRemoveSkillBlock";
-                            
+
                             Scene scene = SceneManager.GetActiveScene();
                             if (scene.name.Contains("Test"))
                             {
@@ -1569,6 +1571,9 @@ public class StageController : BaseController
                                     1.0f
                                 );
                             }
+                            
+                            SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
+                            selfDestroy.interval = 1.5f;
                         }
                         
                         yield return new WaitForSeconds(0.8f);
