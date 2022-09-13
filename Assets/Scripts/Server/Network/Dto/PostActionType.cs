@@ -20,5 +20,7 @@ namespace Snowballs.Network.Dto
 		URI_AFTER_DELETE = 3,
 		/// <summary>ITEM_RECEIVE: 4</summary>
 		ITEM_RECEIVE = 4,
+		/// <summary>AD: 5</summary>
+		AD = 5,
 	}
 }
