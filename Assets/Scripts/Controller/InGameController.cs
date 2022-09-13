@@ -157,6 +157,10 @@ public class InGameController : BaseController
         {
             this.skillTextImage.sprite = this.textImage_en;
         }
+
+        //test code
+        //this.stage.skillFever = this.stage.skillFeverMax;
+        //end test code
     }
 
     void RefreshBGMButton()
@@ -307,8 +311,8 @@ public class InGameController : BaseController
                     int cardID = leaderCards[i].cardID;
                 
                     //해당 CardID의 SkillSet을 찾는다.
-                    List<CardSkillSet> cardSkillSet = SBDataSheet.Instance
-                        .CardInfo[cardID].GetCardSkillSet();
+                    CardInfo cardInfo = SBDataSheet.Instance.CardInfo[cardID];
+                    List<CardSkillSet> cardSkillSet = cardInfo.GetCardSkillSet();
                     
                     if(cardSkillSet == null) continue;
                     
@@ -331,29 +335,27 @@ public class InGameController : BaseController
                     IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
                     cardSkillViewParam.onClick = this.OnClickCard;
                     cardSkillViewParam.skillCode = cardSkill.Code;
+                    cardSkillViewParam.cardSkillSet = targetSkillSet;
                     cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
                     cardSkillViewParam.cardViewBaseParam = cardViewParam;
                     
                     //skill 관련 프리팹 찾아 전달하기
                     string effectFileLocaleName = targetSkillSet.SkillEffect;
-                    StringBuilder sbHitPrefabPath = new StringBuilder()
+                    //todo. asset string 값 연동
+                    effectFileLocaleName = "Fx_SkillBlock";
+                    
+                    StringBuilder idlePrefabPath = new StringBuilder()
                         .Append("Prefabs/CardSkillEffect/")
                         .Append(effectFileLocaleName)
-                        .Append("_Hit");
+                        .Append("_Idle");
                     
-                    StringBuilder sbTailPrefabPath = new StringBuilder()
+                    StringBuilder tailPrefabPath = new StringBuilder()
                         .Append("Prefabs/CardSkillEffect/")
                         .Append(effectFileLocaleName)
                         .Append("_Tail");
                     
-                    StringBuilder sbFlashPrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Flash");
-                    
-                    cardSkillViewParam.hitPrefab = Resources.Load(sbHitPrefabPath.ToString()) as GameObject;
-                    cardSkillViewParam.flashPrefab = Resources.Load(sbFlashPrefabPath.ToString()) as GameObject;
-                    cardSkillViewParam.tailPrefab = Resources.Load(sbTailPrefabPath.ToString()) as GameObject;
+                    cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
+                    cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
                     
                     //card skill icon 세팅
                     string localeAddress = SBDataSheet.Instance
@@ -370,7 +372,33 @@ public class InGameController : BaseController
                         {
                             cardSkillViewParam.skillIconTexture = texture;
                         }
-                        this.CardViews[tmp].Refresh(cardSkillViewParam);
+                        
+                        localeAddress = SBDataSheet.Instance.ProfileResource[cardInfo.SkillBlockIcon].Address;
+                        fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                        downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                        TextureController.GetTexture(downloadPath, false, (_boolRes, _texture) =>
+                        {
+                            if (_boolRes)
+                            {
+                                cardSkillViewParam.skillBlockTexture = _texture;
+                            }
+
+                            int skillBlockFlinkResourceCode = SBDataSheet.Instance
+                                .CardGrade[targetSkillSet.GradeType]
+                                .SkillRange;
+                            localeAddress = SBDataSheet.Instance.CardExtraResource[skillBlockFlinkResourceCode].Address;
+                            fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                            downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                            
+                            TextureController.GetTexture(downloadPath, false, (__boolRes, __texture) =>
+                            {
+                                if (__boolRes)
+                                {
+                                    cardSkillViewParam.skillBlockBeforeRemoveEffectTexture = __texture;
+                                }
+                                this.CardViews[tmp].Refresh(cardSkillViewParam);
+                            });
+                        });
                     });
                 }
             }
@@ -407,10 +435,12 @@ public class InGameController : BaseController
                 this.cardSkillController
                     .OnClickCardSkill(
                         cardParam.skillCode.Value, 
+                        cardParam.cardSkillSet,
                         cardParam.cardTransform,
-                        cardParam.flashPrefab,
-                        cardParam.tailPrefab,
-                        cardParam.hitPrefab
+                        cardParam.skillTailPrefab,
+                        cardParam.blockGlowPrefab,
+                        cardParam.skillBlockTexture,
+                        cardParam.skillBlockBeforeRemoveEffectTexture
                     );
                 stageController.lockInput = false;
                 this.isWorkCardSkill = false;
@@ -1484,7 +1514,10 @@ public class InGameController : BaseController
         bool preSkillActive = this._canSkillActive;
 
         this._canSkillActive = Math.Abs(ratio - 1) < 0.01f;
-
+        
+        //test code
+        //this._canSkillActive = true;
+        //end test code
         if(!preSkillActive)
         {
             if(this._canSkillActive)

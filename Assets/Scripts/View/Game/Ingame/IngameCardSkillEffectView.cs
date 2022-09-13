@@ -14,10 +14,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             public Transform parent;
 
-            public GameObject beginPrefab;
             public GameObject tailPrefab;
             public GameObject endPrefab;
-
+            
             public Vector3 from;
             public Vector3 moveTo;
         }
@@ -32,27 +31,21 @@ namespace com.snowballs.SWHJ.client.view
 
         IEnumerator DoEffect(Vector2 moveTo, Action onComplete)
         {
-            yield return BeginTask();
             yield return MoveTask(moveTo);
-            yield return HitTask();
+            // yield return HitTask();
             
             onComplete?.Invoke();
-        }
-
-        IEnumerator BeginTask()
-        {
-            GameObject beginObj = Instantiate(this.paramBuffer.beginPrefab, this.paramBuffer.parent);
-            beginObj.transform.position = this.paramBuffer.from;
-            yield return new WaitForSeconds(0.5f);
-            Destroy(beginObj);
         }
         
         IEnumerator MoveTask(Vector2 moveTo)
         {
-            float duration = 0.5f;
+            float duration = 1.0f;
             GameObject tailObj = Instantiate(this.paramBuffer.tailPrefab, this.paramBuffer.parent);
+
+            yield return new WaitForSeconds(0.1f);
             tailObj.transform.position = this.paramBuffer.from;
-            tailObj.transform.DOMove(moveTo, duration, false).SetEase(Ease.Linear);
+            tailObj.GetComponent<ParticleSystem>().Play();
+            tailObj.transform.DOMove(moveTo, duration, false).SetEase(Ease.InOutQuad);
             yield return new WaitForSeconds(duration);
             Destroy(tailObj);
         }

@@ -80,7 +80,9 @@ namespace Artistar.Puzzle.Core
             // return this.Analyse2(type, me);
 
             // 오토플레이모드에서는 SBDataSheet를 불러올수 없으므로 Analyse를 호출하였음
-            return this.Analyse(type, me);
+            var result = this.Analyse(type, me);
+            
+            return result;
         }
 
         public CardSkillMatchResult Analyse2(CardSkillType type, Cell me = null)

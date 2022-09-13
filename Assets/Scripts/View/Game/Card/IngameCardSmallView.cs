@@ -1,7 +1,7 @@
 using System;
 
 using com.snowballs.SWHJ.client.view;
-
+using Snowballs.Sheets.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,17 +24,19 @@ public class IngameCardSmallView : CardView
     public new class Params : Popup.Params
     {
         public int? skillCode;
-
+        public CardSkillSet cardSkillSet;
+        
+        public Texture2D skillBlockTexture;                     //스킬 블록의 텍스쳐
+        public Texture2D skillIconTexture;                      //카드 좌측 하단의 스킬 아이콘 텍스쳐
+        public Texture2D skillBlockBeforeRemoveEffectTexture;   //블록 제거 직전 깜빡이는 효과 텍스쳐
+        
         public CardView.Params cardViewBaseParam;
         
-        public GameObject hitPrefab;
-        public GameObject tailPrefab;
-        public GameObject flashPrefab;
+        public GameObject blockGlowPrefab;
+        public GameObject skillTailPrefab;
 
         public RawImage skillIcon;
-        
-        public Texture2D skillIconTexture;
-        
+
         public Transform cardTransform;
         
         public Action<Params> onClick;

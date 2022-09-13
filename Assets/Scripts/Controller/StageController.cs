@@ -7,6 +7,7 @@ using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
+using DG.Tweening;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using UnityEngine.UI;
@@ -1529,6 +1530,32 @@ public class StageController : BaseController
                     _AttackBottomBlock(me);
                     _AddLock(result2.cells);
                     try {
+                        // 제거 직전 깜빡이 효과 보여주고
+                        var removeEffectTexture = me.block.skillBlockBeforeRemoveEffectTexture;
+                        foreach (Cell cell in result2.cells)
+                        {
+                            BlockController blockController = this.FindBlockController(cell.block);
+                            GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
+                            GameObject effectObj = Instantiate(effect, blockController.transform);
+                            effectObj.name = "BeforeRemoveSkillBlock";
+                            
+                            SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
+                            effectSr.sprite = Sprite
+                                .Create(
+                                    removeEffectTexture, 
+                                    new Rect(0.0f, 0.0f, removeEffectTexture.width, removeEffectTexture.height), 
+                                    new Vector2(0.5f, 0.5f)
+                                );
+
+                            effectSr.transform.localScale = new Vector3(
+                                1,
+                                1, 
+                                1.0f
+                            );
+                        }
+                        
+                        yield return new WaitForSeconds(0.8f);
+                        
                         // 카드스킬블록을 제거하고
                         yield return StartCoroutine(this.FindBlockController(me.block).Explode());
                         this.stage.RemoveBlock(me);
@@ -1539,8 +1566,8 @@ public class StageController : BaseController
                     } finally {
                         _UnlockAll();
                     }
-                }
-                break;
+            }
+            break;
 
             default:
                 Debug.Log("INVALIDATE BLOCK TYPE " + me.block.type);

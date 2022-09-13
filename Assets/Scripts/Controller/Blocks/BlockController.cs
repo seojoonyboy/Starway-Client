@@ -60,11 +60,22 @@ public class BlockController : BaseController
         self.blockObject = prefabObject.transform.Find("Block").gameObject;
         self.block = block;
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
-        sr.sprite =
-            block.type == BlockType.CardSkill ?
-            Resources.Load("Blocks/CardSkill/" + block.cardSkillNo.ToString(), typeof(Sprite)) as Sprite
-            :
-            Resources.Load("Blocks/110/" + self.GetSpriteName(), typeof(Sprite)) as Sprite;
+        sr.sprite = Resources.Load("Blocks/110/" + self.GetSpriteName(), typeof(Sprite)) as Sprite;
+        
+        if (block.type == BlockType.CardSkill)
+        {
+            GameObject skillBlock = Resources.Load("Blocks/CardSkill/SkillBlock") as GameObject;
+            GameObject skillBlockObj = Instantiate(skillBlock, self.blockObject.transform);
+
+            var skillBlockTexture = block.skillBlockTexture;
+            float width = skillBlockTexture.width;
+            float height = skillBlockTexture.height;
+
+            SpriteRenderer skillBlockBackSr = skillBlockObj.transform.Find("Back").GetComponent<SpriteRenderer>();
+            skillBlockBackSr.sprite = Sprite.Create(skillBlockTexture, new Rect(0.0f, 0.0f, width, height), new Vector2(0.5f, 0.5f));
+            skillBlockBackSr.transform.localScale = new Vector3(100.0f / width, 100.0f / height, 1.0f);
+        }
+        
         if ((int)block.type / 100 == 5)
         {
             sr.enabled = false;  
