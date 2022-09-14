@@ -444,7 +444,7 @@ namespace com.snowballs.SWHJ.presenter
                         if (!string.IsNullOrEmpty(iconPath))
                         {
                             var texture = Resources.Load(
-                                "Blocks/110/" + GetClearIconName(clear.type), 
+                                "Blocks/MissionIcon/" + GetClearIconName(clear.type), 
                                 typeof(Texture2D)) as Texture2D;
                             p.missionDatas[index] = new BeforeStartPopup.MissionData(
                                 texture, 
@@ -503,53 +503,18 @@ namespace com.snowballs.SWHJ.presenter
 
             string GetClearIconName(ClearType type)
             {
-                switch (type) {
-                    case ClearType.Normal:
-                    case ClearType.Red:
-                        return "101";
-                    case ClearType.Blue:
-                    case ClearType.Green:
-                    case ClearType.Yellow:
-                    case ClearType.Purple:
-                    case ClearType.Pink:
-                    case ClearType.Brown:
-                        return ((int)type).ToString();
-                    case ClearType.Special:
-                        return "302";
-                    case ClearType.Throphy:
-                        return "701";
-                    case ClearType.Luckyball:
-                        return "703";
-                    case ClearType.Grass:
-                        return "704";
-                    case ClearType.TicketBox:
-                        return "705";
-                    case ClearType.Barricade:
-                        return "706";
-                    case ClearType.Gemstone:
-                        return "707";
-                    case ClearType.RedCarpet:
-                        return "709";
-                    case ClearType.Woodbox:
-                        return "710";
-                    case ClearType.Puddle:
-                        return "711";
-                    case ClearType.Stand:
-                        return "712";
-                    case ClearType.None:
-                        break;
-                    case ClearType.PaperPlane:
-                        return "301";
-                    case ClearType.Rocket:
-                        return "302";
-                    case ClearType.Bomb:
-                        return "303";
-                    case ClearType.Mirrorball:
-                        return "304";
-                    case ClearType.ShootingStar:
-                        return "305";
+                if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.RedWoodbox))
+                {
+                    return "417";
                 }
-                return String.Empty;
+                else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
+                {
+                    return "422";
+                }
+                
+                string iconName = ((int)type).ToString();
+                SBDebug.Log("Icon Name : " + iconName);
+                return iconName;
             }
         }
 

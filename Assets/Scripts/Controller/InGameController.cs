@@ -159,7 +159,7 @@ public class InGameController : BaseController
         }
 
         //test code
-        //this.stage.skillFever = this.stage.skillFeverMax;
+        this.stage.skillFever = this.stage.skillFeverMax;
         //end test code
     }
 
@@ -583,7 +583,7 @@ public class InGameController : BaseController
         for (int i = 0; i < this.stage.clears.Count; i++)
         {
             Texture2D texture = 
-                Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[i].type)) as Texture2D;
+                Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type)) as Texture2D;
             textures.Add(texture);
         }
         
@@ -860,7 +860,7 @@ public class InGameController : BaseController
         for (int i = 0; i < missionTextures.Length; i++)
         {
             Texture2D missionTexture = Resources.Load(
-                "Blocks/110/" + this.GetClearIconName(this.stage.clears[i].type), 
+                "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type), 
                 typeof(Texture2D)) as Texture2D;
             missionTextures[i] = missionTexture;
             missionAmounts[i] = this.stage.clears[i].total;
@@ -1121,7 +1121,7 @@ public class InGameController : BaseController
     {
         // 클리어 조건의 아이콘과 위치를 잡아준다.
         if (1 == this.stage.clears.Count) {
-            this.missionIcons[0].sprite = Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
+            this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
             this.missionIcons[0].transform.localPosition = new Vector3(340, this.missionIcons[0].transform.localPosition.y, 0);
             this.clears[0].transform.localPosition = new Vector3(340, this.clears[0].transform.localPosition.y, 0);
 
@@ -1132,11 +1132,11 @@ public class InGameController : BaseController
         } else if (2 == this.stage.clears.Count) {
             this.missionIcons[0].transform.localPosition = new Vector3(290, this.missionIcons[0].transform.localPosition.y, 0);
             this.clears[0].transform.localPosition = new Vector3(290, this.clears[0].transform.localPosition.y, 0);
-            this.missionIcons[0].sprite = Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
+            this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
 
             this.missionIcons[1].transform.localPosition = new Vector3(390, this.missionIcons[1].transform.localPosition.y, 0);
             this.clears[1].transform.localPosition = new Vector3(390, this.clears[1].transform.localPosition.y, 0);
-            this.missionIcons[1].sprite = Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[1].type), typeof(Sprite)) as Sprite;
+            this.missionIcons[1].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[1].type), typeof(Sprite)) as Sprite;
 
             this.missionIcons[2].enabled = false;
             this.clears[2].enabled = false;
@@ -1149,7 +1149,7 @@ public class InGameController : BaseController
             if (!string.IsNullOrEmpty(iconPath))
             {
                 this.missionIcons[0].sprite = Resources.Load(
-                    "Blocks/110/" + this.GetClearIconName(this.stage.clears[0].type), 
+                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), 
                     typeof(Sprite)) as Sprite;
             }
             else this.missionIcons[0].gameObject.SetActive(false);
@@ -1157,7 +1157,7 @@ public class InGameController : BaseController
             if (!string.IsNullOrEmpty(iconPath2))
             {
                 this.missionIcons[1].sprite = Resources.Load(
-                    "Blocks/110/" + this.GetClearIconName(this.stage.clears[1].type), 
+                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[1].type), 
                     typeof(Sprite)) as Sprite;
             }
             else this.missionIcons[1].gameObject.SetActive(false);
@@ -1165,7 +1165,7 @@ public class InGameController : BaseController
             if (!string.IsNullOrEmpty(iconPath3))
             {
                 this.missionIcons[2].sprite = Resources.Load(
-                    "Blocks/110/" + this.GetClearIconName(this.stage.clears[2].type),
+                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[2].type),
                     typeof(Sprite)) as Sprite;
             }
             else this.missionIcons[2].gameObject.SetActive(false);
@@ -1174,53 +1174,18 @@ public class InGameController : BaseController
 
     private string GetClearIconName(ClearType type)
     {
-        switch (type) {
-            case ClearType.Normal:
-            case ClearType.Red:
-                return "101";
-            case ClearType.Blue:
-            case ClearType.Green:
-            case ClearType.Yellow:
-            case ClearType.Purple:
-            case ClearType.Pink:
-            case ClearType.Brown:
-                return ((int)type).ToString();
-            case ClearType.Special:
-                return "302";
-            case ClearType.Throphy:
-                return "701";
-            case ClearType.Luckyball:
-                return "703";
-            case ClearType.Grass:
-                return "704";
-            case ClearType.TicketBox:
-                return "705";
-            case ClearType.Barricade:
-                return "706";
-            case ClearType.Gemstone:
-                return "707";
-            case ClearType.RedCarpet:
-                return "709";
-            case ClearType.Woodbox:
-                return "710";
-            case ClearType.Puddle:
-                return "711";
-            case ClearType.Stand:
-                return "712";
-            case ClearType.None:
-                break;
-            case ClearType.PaperPlane:
-                return "301";
-            case ClearType.Rocket:
-                return "302";
-            case ClearType.Bomb:
-                return "303";
-            case ClearType.Mirrorball:
-                return "304";
-            case ClearType.ShootingStar:
-                return "305";
+        if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.RedWoodbox))
+        {
+            return "417";
         }
-        return String.Empty;
+        else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
+        {
+            return "422";
+        }
+                
+        string iconName = ((int)type).ToString();
+        SBDebug.Log("Icon Name : " + iconName);
+        return iconName;
     }
 
     private void UpdateDashboard(StageController controller)
@@ -1522,7 +1487,7 @@ public class InGameController : BaseController
         this._canSkillActive = Math.Abs(ratio - 1) < 0.01f;
         
         //test code
-        //this._canSkillActive = true;
+        this._canSkillActive = true;
         //end test code
         if(!preSkillActive)
         {
