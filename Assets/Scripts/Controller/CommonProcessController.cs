@@ -653,6 +653,23 @@ public static class CommonProcessController
                 SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(type));
 
                 LoadingIndicator.Show();
+
+                IronSourceSegment segment = new IronSourceSegment();
+                Dictionary<string, string> customParams = new Dictionary<string, string>();
+
+                string uuid = Guid.NewGuid().ToString();
+
+                SBDebug.Log("uuid 1 = " + uuid);
+
+                uuid = uuid.Replace("-", "");
+
+                SBDebug.Log("uuid 2 = " + uuid);
+
+                customParams.Add("uniqueKey", uuid);
+                segment.customs = customParams;
+
+                IronSource.Agent.setSegment(segment);
+
                 IronSourceManager.Instance.ShowRewardedVideo(type, (isReward) =>
                 {
                     LoadingIndicator.Hide();

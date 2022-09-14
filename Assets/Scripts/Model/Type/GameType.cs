@@ -113,6 +113,14 @@ namespace com.snowballs.SWHJ.type
 		BuySlotItem3 = 10,              // 완료.
 	}
 
+	public enum ADType
+	{
+		Shop = 1,
+		Message = 2,
+		Move = 3,
+		Gacha = 4,
+	}
+
 	public enum MagazineType
     {
 		Level = 1,

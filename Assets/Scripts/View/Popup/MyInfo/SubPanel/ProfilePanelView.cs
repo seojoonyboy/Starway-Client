@@ -136,6 +136,8 @@ namespace com.snowballs.SWHJ.view
                                     timeHash);
                                 GamePlayer.ChangeProfile(req, dto =>
                                 {
+                                    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
+
                                     playerStorage.PlayerDto.profile = data.profileCode.Value;
                                     
                                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);

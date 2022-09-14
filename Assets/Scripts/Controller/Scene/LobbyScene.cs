@@ -391,7 +391,9 @@ namespace com.snowballs.SWHJ.presenter
             p.stageMode = this._nextPlayInfo.stageMode;
             p.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
             p.isCloseBtnNeed = true;
-            
+
+            p.isADAvailable = true;
+
             string stageFilePath = String.Empty;
             if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
             {
@@ -682,7 +684,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 p.magazinePath = null;
             }
-            
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
+
             Popup.Load("Profile/MyInfoPopup", p, (popup, result) => { });
         }
 
