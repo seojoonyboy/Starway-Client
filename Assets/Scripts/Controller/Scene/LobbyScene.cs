@@ -1649,10 +1649,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             do
             {
-                yield return new WaitForSeconds(60f);
-                this.CheckNewEvents();
+                if (this == null) { yield break; }
                 
-                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+                yield return new WaitForSeconds(60f);
+                
+                if (this == null) { yield break; }
+                this.CheckNewEvents();
             } while (true);
         }
 
