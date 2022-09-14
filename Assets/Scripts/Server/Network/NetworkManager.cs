@@ -879,6 +879,22 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void ADCheck(RequestDto<CodeDto> requestDto, Action<ResponseDto<String>> callback)
+		{
+			GameAD.Check(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+		public void ADReward(RequestDto<ADDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameAD.Reward(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 
 		void OnApplicationPause(bool isPaused)
 		{

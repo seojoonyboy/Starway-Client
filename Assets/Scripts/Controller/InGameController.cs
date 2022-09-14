@@ -545,12 +545,13 @@ public class InGameController : BaseController
             // 데쉬보드 초기 설정
             this.InitDashboard();
 
-            if (GameStorage.StageStorage.IsADMoveCount)
+            if (GameStorage.StageStorage.ADMoveCount > 0)
             {
                 this.stage.totalTurn += GameStorage.StageStorage.ADMoveCount;
                 BaseController.stageController.UpdateDashboard();
 
                 GameStorage.StageStorage.IsADMoveCount = false;
+                GameStorage.StageStorage.ADMoveCount = 0;
             }
 
             this.ChangeState(STATE.LoadStageFinished);

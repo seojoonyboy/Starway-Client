@@ -416,13 +416,7 @@ namespace com.snowballs.SWHJ.client.model
     {
         public bool IsADMoveCount = false;
 
-        public int ADMoveCount
-        {
-            get
-            {
-                return (SBDataSheet.Instance.GameConfig[3] != null) ? SBDataSheet.Instance.GameConfig[3].integerValue : 0;
-            }
-        }
+        public int ADMoveCount = 0;
     }
 
     public class IngameEventStackStorage : Storage
@@ -532,6 +526,8 @@ namespace com.snowballs.SWHJ.client.model
         private UsableItemDto slotItem2;
         private UsableItemDto slotItem3;
 
+        private UsableItemDto moveTicket;             // 이동 횟수 티켓
+
         private UsableItemDto infiniteModeTicket;
         
         private UsableItemDto subscriptionGachaTicket;             //꾸미기 티켓
@@ -543,8 +539,31 @@ namespace com.snowballs.SWHJ.client.model
         private Dictionary<int, CountingDto> recommendStore;
         private Dictionary<int, CountingDto> stagePurchase;     //스테이지 관련 구매
         private Dictionary<int, CountingDto> passInfo;          //패스 관련 구매
-        
+        private Dictionary<int, CountingDto> adInfo;          //광고 관련 정보.
+
+
         private TweenEffectController tweenEffectController;
+
+
+        private DateTime mileageInfoSetTime;
+
+        public DateTime MileageInfoSetTime
+        {
+            get
+            {
+                return this.mileageInfoSetTime;
+            }
+        }
+
+        private DateTime adInfoSetTime;
+
+        public DateTime ADInfoSetTime
+        {
+            get
+            {
+                return this.adInfoSetTime;
+            }
+        }
 
         public long Gold
         {
@@ -669,6 +688,19 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public int MoveTicket
+        {
+            get
+            {
+                if (this.moveTicket != null)
+                {
+                    return (int)this.moveTicket.value;
+                }
+                Debug.LogWarning("Move Ticket 정보가 없습니다.");
+                return 0;
+            }
+        }
+
         public int InfiniteModeTicket
         {
             get
@@ -694,6 +726,11 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public void InitDataSetTime(string time)
+        {
+            this.mileageInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+            this.adInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+        }
 
         public CountingDto GetCardGachaCounting(int code)
         {
@@ -752,6 +789,18 @@ namespace com.snowballs.SWHJ.client.model
                 this.mileageStore.Add(code, dto);
             }
 
+            // 날짜변경에 따른 초기화.
+            if (this.mileageInfoSetTime.Month != SBTime.Instance.ServerTime.Month)
+            {
+                foreach(CountingDto dto in mileageStore.Values)
+                {
+                    dto.inResetCycle = 0;
+                }
+
+                this.mileageInfoSetTime = SBTime.Instance.ServerTime;
+
+            }
+
             return this.mileageStore[code];
         }
 
@@ -777,6 +826,29 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             return this.passInfo[code];
+        }
+
+        public CountingDto GetADinfoCounting(int code)
+        {
+            if (!this.adInfo.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("Advertisement", code, 0, 0, 0);
+
+                this.adInfo.Add(code, dto);
+            }
+
+            // 날짜변경에 따른 초기화.
+            if(adInfoSetTime.Day != SBTime.Instance.ServerTime.Day)
+            {
+                foreach (CountingDto dto in adInfo.Values)
+                {
+                    dto.daily = 0;
+                }
+
+                this.adInfoSetTime = SBTime.Instance.ServerTime;
+            }
+
+            return this.adInfo[code];
         }
 
         public PlayerStorage(PlayerDto playerDto)
@@ -1025,6 +1097,14 @@ namespace com.snowballs.SWHJ.client.model
             callback?.Invoke(true);
         }
 
+        private void ConsumeMoveTicket(int amount, Action<bool> callback)
+        {
+            this.moveTicket.value -= amount;
+
+            callback?.Invoke(true);
+        }
+
+
         private void ConsumeSubscriptionGachaTicket(int amount, Action<bool> callback)
         {
             this.subscriptionGachaTicket.value -= amount;
@@ -1088,6 +1168,10 @@ namespace com.snowballs.SWHJ.client.model
 
                 case PaymentItem.SlotItem3:
                     ConsumeSlotItem3(amount, callback);
+                    break;
+
+                case PaymentItem.MoveTicket:
+                    ConsumeMoveTicket(amount, callback);
                     break;
 
                 case PaymentItem.InfiniteModeTicket:
@@ -1155,6 +1239,13 @@ namespace com.snowballs.SWHJ.client.model
                         
                         this.decoTicket.value += itemDto.count;
                         break;
+                    case (int)PaymentItem.MoveTicket:
+                        if (this.moveTicket == null)
+                            this.moveTicket = new UsableItemDto((int)PaymentItem.MoveTicket, 0);
+
+                        this.moveTicket.value += itemDto.count;
+                        break;
+
                     case (int)PaymentItem.InfiniteModeTicket:
                         if (this.infiniteModeTicket == null)
                             this.infiniteModeTicket = new UsableItemDto((int)PaymentItem.InfiniteModeTicket, 0);
@@ -1213,6 +1304,9 @@ namespace com.snowballs.SWHJ.client.model
                     case (int)PaymentItem.DecoTicket:
                         this.decoTicket = itemDto;
                         break;
+                    case (int)PaymentItem.MoveTicket:
+                        this.moveTicket = itemDto;
+                        break;
                     case (int)PaymentItem.InfiniteModeTicket:
                         this.infiniteModeTicket = itemDto;
                         break;
@@ -1263,6 +1357,7 @@ namespace com.snowballs.SWHJ.client.model
             this.recommendStore = new Dictionary<int, CountingDto>();
             this.stagePurchase = new Dictionary<int, CountingDto>();
             this.passInfo = new Dictionary<int, CountingDto>();
+            this.adInfo = new Dictionary<int, CountingDto>();
 
             foreach (var itemDto in countingDto)
             {
@@ -1301,6 +1396,10 @@ namespace com.snowballs.SWHJ.client.model
                     
                     case "PassInfo":
                         this.passInfo.Add(itemDto.code, itemDto);
+                        break;
+
+                    case "Advertisement":
+                        this.adInfo.Add(itemDto.code, itemDto);
                         break;
                 }
             }
@@ -1360,6 +1459,13 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdateStagePurchaseCount(int code)
         {
             this.stagePurchase[code].total += 1;
+        }
+
+        public void UpdateADInfoCount(int code)
+        {
+            this.adInfo[code].total += 1;
+            this.adInfo[code].inResetCycle += 1;
+            this.adInfo[code].daily += 1;
         }
 
         public int GetCurrencyItemValue(PaymentItem item)

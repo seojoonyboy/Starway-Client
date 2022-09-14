@@ -457,9 +457,51 @@ namespace com.snowballs.SWHJ.presenter
                 if (isRewarded)
                 {
                     //서버와 api 통신 후 
-                    Toast.Active("광고 보상 완료!!!!!!", 1.0f);
 
-                    this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
+
+                    ADDto dto = new ADDto((int)ADType.Shop, IronSourceManager.Instance.CurrentUUID);
+                    RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    networkManager.ADReward(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Shop);
+
+                            HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Shop);
+
+                            RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                            GameHistory.Ack(requestDto, ackResponse =>
+                            {
+                                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                                {
+                                    SBDebug.Log("광고 보상 완료!!!!!!");
+
+                                    ViewController.OpenRewardPopup(response.data, () =>
+                                    {
+                                        // 얻은 상품을 셋팅한다.
+                                        GameStorage.ItemStorage.GetReward(response.data);
+
+                                        this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
+                                    });  
+                                }
+                                else
+                                {
+                                    // 보상 Ack 실패.
+                                    SBDebug.Log("ADReward Ack Fail.");
+                                }
+                            });
+                        }
+                        else
+                        {
+                            // 보상 요청 실패.
+                            SBDebug.Log("ADReward Fail.");
+                        }
+                    });
+                  
                 }
             });
         }
@@ -1017,7 +1059,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             ShopResourcePanelView.Param param = new ShopResourcePanelView.Param();
 
-            param.isAdAvailable = true;
+            param.isAdAvailable = GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Shop).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Shop].DayValue;
             param.revoke = LocaleController.GetSystemLocale(205);
             param.goldItemParams = this.GetShopGoldParam();
             param.diamondItemParams = this.GetShopDiamondParam();

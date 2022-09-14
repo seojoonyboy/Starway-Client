@@ -39,6 +39,13 @@ public class IronSourceManager : MonoBehaviour
 
     bool isRewarded = false;
 
+#if UNITY_ANDROID
+    public const string prefix = "AOS_";
+#elif UNITY_IPHONE
+    public const string prefix = "iOS_";
+#endif
+
+    public string CurrentUUID = string.Empty;
 
     public void Initialize()
     {
@@ -168,6 +175,10 @@ public class IronSourceManager : MonoBehaviour
     {
         get
         {
+#if UNITY_EDITOR
+            return true;
+#else
+
             if (IsInitialize)
             {
                 return IronSource.Agent.isRewardedVideoAvailable();
@@ -176,6 +187,7 @@ public class IronSourceManager : MonoBehaviour
             {
                 return false;
             }
+#endif
         }
     }
 
@@ -200,7 +212,7 @@ public class IronSourceManager : MonoBehaviour
             this.isRewarded = false;
 
             this.ResultCallbak = callback;
-            IronSource.Agent.showRewardedVideo(Enum.GetName(typeof(ADType), type));
+            IronSource.Agent.showRewardedVideo(this.GetPlacementName(type));
         }
         else
         {   
@@ -209,5 +221,31 @@ public class IronSourceManager : MonoBehaviour
         }
     }
 
+    public string GetPlacementName(ADType type)
+    {
+        string placementName = string.Empty;
+
+        switch (type)
+        {
+            case ADType.Shop:
+                placementName = prefix + "AD_FreeShop";
+                break;
+
+            case ADType.Message:
+                placementName = prefix + "AD_FreeMail";
+                break;
+
+            case ADType.Move:
+                placementName = prefix + "AD_FreeMove";
+                break;
+
+            case ADType.Gacha:
+                placementName = prefix + "AD_FreeGatcha";
+                break;
+        }
+
+        return placementName;
+
+    }
 
 }

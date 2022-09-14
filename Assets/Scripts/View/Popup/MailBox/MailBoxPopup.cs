@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
@@ -59,7 +61,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
         /// 테스트용.
         /// 
-        pB.isADAvailable = true;
+        pB.isADAvailable = GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Message).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Message].DayValue;
 
 
         if (pB.isADAvailable)
@@ -186,10 +188,53 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
             {
                 // 서버 api 요청 추가 후. 정상적이면 .
 
-                Toast.Active("광고 보상 완료!!!!!!", 1.0f);
+                var networkManager = GameScene.Instance.NetworkManager;
 
-                RefreshData();
+                SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
 
+                ADDto dto = new ADDto((int)ADType.Message, IronSourceManager.Instance.CurrentUUID);
+                RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.ADReward(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Message);
+
+                        HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Message);
+
+                        RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                        GameHistory.Ack(requestDto, ackResponse =>
+                        {
+                            if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                            {
+                                if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
+                                {
+                                    LobbyScene.unreceivedADReward.Clear();
+                                }
+                                SBDebug.Log("광고 보상 완료!!!!!!");
+
+                                ViewController.OpenRewardPopup(response.data, () =>
+                                {
+                                    // 얻은 상품을 셋팅한다.            
+                                    GameStorage.ItemStorage.GetReward(response.data);
+
+                                    RefreshData();
+                                });                     
+                            }
+                            else
+                            {
+                                // 보상 Ack 실패.
+                                SBDebug.Log("ADReward Ack Fail.");
+                            }
+                        });
+                    }
+                    else
+                    {
+                        // 보상 요청 실패.
+                        SBDebug.Log("ADReward Fail.");
+                    }
+                });
             }
         }, this);
     }

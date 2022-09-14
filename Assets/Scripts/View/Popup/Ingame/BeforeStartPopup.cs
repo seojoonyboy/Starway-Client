@@ -309,9 +309,6 @@ public class BeforeStartPopup : Popup
             {
                 if (isRewarded)
                 {
-
-                    GameStorage.StageStorage.IsADMoveCount = true;
-
                     if (heartUnlimitedItem == null && GameStorage.PlayerStorage.Heart < 1)
                     {
                         //게임 하트가 없어 게임 플레이가 불가 팝업 띄운다.
@@ -319,9 +316,47 @@ public class BeforeStartPopup : Popup
 
                     }
 
-                     Toast.Active("광고 보상 완료!!!!!!!", 0.5f);
+                    var networkManager = GameScene.Instance.NetworkManager;
 
-                    this.OnClickNormalConfirmBtn();
+                    SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
+
+                    ADDto dto = new ADDto((int)ADType.Move, IronSourceManager.Instance.CurrentUUID);
+                    RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    networkManager.ADReward(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Move);
+
+                            HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Move);
+
+                            RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                            GameHistory.Ack(requestDto, ackResponse =>
+                            {
+                                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                                {
+                                    SBDebug.Log("광고 보상 완료!!!!!!");
+
+                                    // 얻은 상품을 셋팅한다.
+                                    GameStorage.ItemStorage.GetReward(response.data);
+
+                                    GameStorage.StageStorage.IsADMoveCount = true;
+                                    this.OnClickNormalConfirmBtn();
+                                }
+                                else
+                                {
+                                    // 보상 Ack 실패.
+                                    SBDebug.Log("ADReward Ack Fail.");
+                                }
+                            });
+                        }
+                        else
+                        {
+                            // 보상 요청 실패.
+                            SBDebug.Log("ADReward Fail.");
+                        }
+                    }); 
                 }
             }, this);
         }
@@ -487,6 +522,13 @@ public class BeforeStartPopup : Popup
                 }
             }
         }
+
+        if(GameStorage.PlayerStorage.MoveTicket > 0)
+        {
+            StageItemDto dtd = new StageItemDto((int)PaymentItem.MoveTicket, false);
+            usedItems.Add(dtd);
+        }
+
         //사용할 부스터 아이템 목록을 Request 정보에 포함시킨다.
         requestDto.data.items = usedItems.ToArray();
 
@@ -594,7 +636,15 @@ public class BeforeStartPopup : Popup
                     .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
 
 
-
+                if (GameStorage.PlayerStorage.MoveTicket > 0)
+                {
+                    GameStorage.StageStorage.ADMoveCount = GameStorage.PlayerStorage.MoveTicket;
+                    GameStorage.PlayerStorage.ConsumeGoods(PaymentItem.MoveTicket, GameStorage.StageStorage.ADMoveCount);
+                }
+                else
+                {
+                    GameStorage.StageStorage.ADMoveCount = 0;
+                }
 
             }
             //재화 부족 Response Code를 전달받은 경우

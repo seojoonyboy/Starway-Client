@@ -648,51 +648,83 @@ public static class CommonProcessController
         {
             SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoAvailable = " + IronSourceManager.Instance.IsRewardedVideoAvailable);
 
-            if (IronSourceManager.Instance.IsRewardedVideoAvailable)
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            CodeDto dto = new CodeDto((int)type);
+            RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            networkManager.ADCheck(requestDto, (response) =>
             {
-                SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(type));
-
-                LoadingIndicator.Show();
-
-                IronSourceSegment segment = new IronSourceSegment();
-                Dictionary<string, string> customParams = new Dictionary<string, string>();
-
-                string uuid = Guid.NewGuid().ToString();
-
-                SBDebug.Log("uuid 1 = " + uuid);
-
-                uuid = uuid.Replace("-", "");
-
-                SBDebug.Log("uuid 2 = " + uuid);
-
-                customParams.Add("uniqueKey", uuid);
-                segment.customs = customParams;
-
-                IronSource.Agent.setSegment(segment);
-
-                IronSourceManager.Instance.ShowRewardedVideo(type, (isReward) =>
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
-                    LoadingIndicator.Hide();
+                    if (IronSourceManager.Instance.IsRewardedVideoAvailable)
+                    {
+                        SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(type));
 
-                    SBDebug.Log("isReward =" + isReward);
+                        LoadingIndicator.Show();
 
-                    if (callback != null)
-                        callback(isReward);
-                });
-            }
-            else
-            {
-                if(pop != null)
-                    pop.Hide();
-                ViewController.OpenConfirmPopup(75, (isOk) =>
+                        IronSource.Agent.clearRewardedVideoServerParams();
+
+                     //   IronSourceSegment segment = new IronSourceSegment();
+                        Dictionary<string, string> customParams = new Dictionary<string, string>();
+
+                        string uuid = Guid.NewGuid().ToString();
+
+                        SBDebug.Log("uuid 1 = " + uuid);
+
+                        uuid = uuid.Replace("-", "");
+
+                        SBDebug.Log("uuid 2 = " + uuid);
+
+                        IronSourceManager.Instance.CurrentUUID = uuid;
+
+                        customParams.Add("uniqueKey", uuid);
+                        customParams.Add("uid", GameStorage.PlayerStorage.PlayerUID);
+
+                      //  segment.customs = customParams;
+
+                      //  IronSource.Agent.setSegment(segment);
+                        IronSource.Agent.setRewardedVideoServerParams(customParams);
+             
+
+                        IronSourceManager.Instance.ShowRewardedVideo(type, (isReward) =>
+                        {
+                            LoadingIndicator.Hide();
+
+                            SBDebug.Log("isReward =" + isReward);
+
+                            if (callback != null)
+                                callback(isReward);
+                        });
+                    }
+                    else
+                    {
+                        if (pop != null)
+                            pop.Hide();
+                        ViewController.OpenConfirmPopup(75, (isOk) =>
+                        {
+                            if (pop != null)
+                                pop.Show();
+
+                            if (callback != null)
+                                callback(false);
+                        });
+                    }
+                }
+                else
                 {
                     if (pop != null)
-                        pop.Show();
+                        pop.Hide();
+                    ViewController.OpenConfirmPopup(75, (isOk) =>
+                    {
+                        if (pop != null)
+                            pop.Show();
 
-                    if (callback != null)
-                        callback(false);
-                });   
-            }
+                        if (callback != null)
+                            callback(false);
+                    });
+                }
+            });
         };
 
 
