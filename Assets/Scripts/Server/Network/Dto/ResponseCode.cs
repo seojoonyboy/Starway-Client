@@ -514,6 +514,38 @@ namespace Snowballs.Network.Dto
 		GameCanNotReceivePassBonus = 1314,
 
 		/// <summary>
+		/// <para>GameDailyTryOverADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameDailyTryOverADReward = 1320,
+
+		/// <summary>
+		/// <para>GameWaitingResponseADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameWaitingResponseADReward = 1321,
+
+		/// <summary>
+		/// <para>GameRevokeADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameRevokeADReward = 1322,
+
+		/// <summary>
+		/// <para>GameAlreadyReceivedADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameAlreadyReceivedADReward = 1323,
+
+		/// <summary>
 		/// <para>GameAlreadyStageStart</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
@@ -616,6 +648,30 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		UndefinedException = 1999,
+
+		/// <summary>
+		/// <para>SSOInvalidHeader</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		SSOInvalidHeader = 4000,
+
+		/// <summary>
+		/// <para>SSOUnmatchedAppKey</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		SSOUnmatchedAppKey = 4001,
+
+		/// <summary>
+		/// <para>SSOUnmatchedAppID</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		SSOUnmatchedAppID = 4002,
 
 #if SBDebug
 		/// <summary>
@@ -1067,6 +1123,15 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameCanNotFoundMileageStoreInfoFromSheet = 5049,
+
+		/// <summary>
+		/// <para>GameCanNotFoundAdvertisementFromSheet</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundAdvertisementFromSheet = 5050,
 
 #endif
 	}
