@@ -4465,7 +4465,6 @@ namespace com.snowballs.SWHJ.client.model
         public Dictionary<int, LobbyBannerData> LobbyBannerMap { get; private set; }
 
         public Dictionary<int, PassEventData> PassEventDataMap { get; private set; }
-        public Dictionary<int, DailyEventData> DailyEventDataMap { get; private set; }
         
         public List<LobbyBannerData> LobbyBannerDisplayList { get; private set; }
 
@@ -4489,6 +4488,125 @@ namespace com.snowballs.SWHJ.client.model
             this.UpdateLobbyBannerDataList();
 
             #endregion
+            
+            #region DailyEvent
+            
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            this.DailyEventDisplayList = new List<DailyEventData>();
+
+            foreach (DailyDto dailyDto in playerStorage.PlayerDto.dailyEvents)
+            {
+                DailyEventData dailyEventData = new DailyEventData();
+                dailyEventData.dailyDto = dailyDto;
+                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[dailyDto.code];
+                dailyEventData.dailyCumRewards = dailyEventData.dailyBonusInfo.GetDailyCumReward();
+                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
+
+                this.DailyEventDisplayList.Add(dailyEventData);
+            }
+            GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
+            
+            #endregion
+        }
+
+        public DailyEventData GetDailyEventData(int code)
+        {
+            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0)
+            {
+                SBDebug.Log(
+                    string.Format("<color=red>GetDailyEventData not exist!!! code : {0}</color>", code)
+                );
+                return null;
+            }
+            return this.DailyEventDisplayList.Find(x => x.dailyDto.code == code);
+        }
+
+        /// <summary>
+        /// 하루가 지나 오늘 받은 보상 내역을 Storage단에서 초기화 한다.
+        /// </summary>
+        public void ResetDailyEventStorageAfterDayChanged()
+        {
+            foreach (DailyEventData dailyEventData in this.DailyEventDisplayList)
+            {
+                dailyEventData.dailyDto.todayReceivedPos = 0;
+                dailyEventData.dailyDto.todayReceivedReward = 0;
+            }
+        }
+
+        public List<DailyBonusInfo> GetUpcomingDailyEvents()
+        {
+            var now = SBTime.Instance.ServerTime;
+            
+            //1. asset table에서 아직 시작하지 않은 일일이벤트 목록을 가져온다.
+            var upcomingList = SBDataSheet.Instance.DailyBonusInfo.Values.ToList().FindAll(x => now < x.DT_StartAt);
+            
+            //2. 현재 DailyEventDisplayList에 존재하는 경우라면 제외
+            var duplicates =
+                from storageItem in this.DailyEventDisplayList
+                from upcomingItem in upcomingList
+                where storageItem.dailyDto.code == upcomingItem.Code
+                select upcomingItem;
+
+            return upcomingList.Except(duplicates).ToList();
+        }
+
+        /// <summary>
+        /// 로그인 이후로 이벤트 오픈 시간에 도달하여 새롭게 오픈된 이벤트 목록 가져오기
+        /// </summary>
+        /// <returns></returns>
+        public List<DailyBonusInfo> GetNewDailyEvents()
+        {
+            var tableList = SBDataSheet.Instance.DailyBonusInfo.Values.ToList();
+            var now = SBTime.Instance.ServerTime;
+            
+            //1. Asset Table에서 시작된 이벤트들 목록을 가져온다
+            var query1 =
+                from tableItem in tableList
+                where now >= tableItem.DT_StartAt
+                select tableItem;
+
+            //2. 시작된 이벤트 목록 중에서 DailyEventDisplayList에 존재하지 않는 이벤트 목록
+            var query2 =
+                from item in query1
+                where !this.DailyEventDisplayList.Exists((x => x.dailyDto.code == item.Code))
+                select item;
+            
+            return query2.ToList();
+        }
+
+        /// <summary>
+        /// 접속 이후 날짜가 변동되어 DailyDto 갱신이 필요한 경우에만 호출!
+        /// Note. 이벤트 기간 내에 접속하면 PlayerDto.dailyEvents에 DailyDto 정보가 담겨있다.
+        /// </summary>
+        public void RequestDailyDtoFromProtocol(int eventCode, Action<DailyDto> cb)
+        {
+            bool isExist = this.DailyEventDisplayList.Exists(x => x.dailyDto.code == eventCode);
+            if (isExist)
+            {
+                SBDebug.Log(
+                    string.Format("<color=red>That dailyDto already exist!! code : {0}</color>", eventCode)
+                );
+                cb?.Invoke(null);
+                return;
+            }
+                
+            CodeDto codeDto = new CodeDto(eventCode);
+            RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
+                0, 
+                codeDto, 
+                Guid.NewGuid().ToString(),
+                SBTime.Instance.ISOServerTime
+            );
+            
+            GameDaily.GetDaily(requestDto, response =>
+            {
+                DailyEventData dailyEventData = new DailyEventData();
+                dailyEventData.dailyDto = response.data;
+                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[eventCode];
+                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
+                
+                cb?.Invoke(response.data);
+            });
         }
 
         /// <summary>
@@ -4713,6 +4831,26 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
+        
+        public class DailyEventData
+        {
+            public DailyBonusInfo dailyBonusInfo;
+            public List<DailyReward> dailyRewards;
+            public List<DailyCumReward> dailyCumRewards;
+            public DailyDto dailyDto;
+
+            public void UpdateDailyDto(DailyDto dailyDto)
+            {
+                this.dailyDto = dailyDto;
+            }
+            
+            public bool IsDisplayed(DailyEventData eventData, DateTime now)
+            {
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+                return true;
+            }
+        }
 
         public class PassEventData
         {
@@ -4822,151 +4960,8 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
-
-        //프로토콜을 통한 일일 보상[출석] 관련 정보 갱신
-        public void InitPlayerDailyInfoFromProtocol(Action cb)
-        {
-            this.DailyEventDataMap = new Dictionary<int, DailyEventData>();
-            
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            DailyDto[] playerDailyEvents = playerStorage.PlayerDto.dailyEvents;
-
-            //test code
-            // playerDailyEvents = new DailyDto[0];
-            // if (playerDailyEvents.Length == 0)
-            // {
-            //     this.AddDummyDailyDto(ref playerDailyEvents);
-            // }
-            //end test code
-            
-            foreach (DailyDto playerDailyDto in playerDailyEvents)
-            {
-                if(SBDataSheet.Instance.DailyBonusInfo[playerDailyDto.code] == null) continue;
-                
-                DailyEventData dailyEventData = new DailyEventData();
-                
-                dailyEventData.UpdateDailyDto(playerDailyDto);
-                
-                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[playerDailyDto.code];
-                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
-                dailyEventData.dailyCumRewards = dailyEventData.dailyBonusInfo.GetDailyCumReward();
-                
-                this.DailyEventDataMap.Add(playerDailyDto.code, dailyEventData);
-            }
-            
-            this.UpdateDailyEventDisplayList(() =>
-            {
-                cb?.Invoke();
-            });
-        }
-
-        private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
-        {
-            SBDebug.Log("<color=yellow>Dummy 출석 Data로 대체합니다..</color>");
-            dailyDtos = new DailyDto[]{
-                new DailyDto(
-                    1, 
-                    0, 
-                    0, 
-                    0, 
-                    new Int32[]{}
-                )
-            };
-        }
-
-        public void UpdateDailyEventDisplayList(Action cb)
-        {
-            CoroutineTaskManager.AddTask(RequestDailyEventInfo((datas) =>
-            {
-                DateTime now = SBTime.Instance.ServerTime;
-                this.DailyEventDisplayList = new List<DailyEventData>();
-                for (int i = 0; i < datas.Count; i++)
-                {
-                    try
-                    {
-                        var data = datas[i];
-                        if (data.IsDisplayed(data, now))
-                        {
-                            SBDebug.Log("IsDisplayed true");
-                            this.DailyEventDisplayList.Add(data);
-                        }
-                        else
-                        {
-                            SBDebug.Log("IsDisplayed false");
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        SBDebug.Log("UpdateDailyEventDisplayList error");
-                        Debug.LogWarning(e);
-                    }
-                }
-                
-                cb?.Invoke();
-            }));
-
-            System.Collections.IEnumerator RequestDailyEventInfo(Action<List<DailyEventData>> cb)
-            {
-                List<DailyEventData> datas = new List<DailyEventData>();
-                
-                foreach (var keyValuePair in this.DailyEventDataMap)
-                {
-                    bool isRequestFinished = false;       
-                    DailyEventData eventData = keyValuePair.Value;
-
-                    CodeDto codeDto = new CodeDto(eventData.dailyDto.code);
-                    RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
-                        0, 
-                        codeDto, 
-                        Guid.NewGuid().ToString(),
-                        SBTime.Instance.ISOServerTime
-                    );
-                    
-                    GameDaily.GetDaily(requestDto, responseDto =>
-                    {
-                        eventData.dailyDto = responseDto.data;
-                        datas.Add(eventData);
-
-                        isRequestFinished = true;
-
-                        GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
-                    });
-                    
-                    yield return new WaitUntil(() => isRequestFinished);
-                }
-                cb?.Invoke(datas);
-            }
-        }
-
-        public DailyEventData GetDailyEventData(int code)
-        {
-            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0) return null;
-
-            return this.DailyEventDisplayList.Find(x => x.dailyDto.code == code);
-        }
-
-        public class DailyEventData
-        {
-            public DailyBonusInfo dailyBonusInfo;
-            public List<DailyReward> dailyRewards;
-            public List<DailyCumReward> dailyCumRewards;
-            public DailyDto dailyDto;
-
-            public void UpdateDailyDto(DailyDto dailyDto)
-            {
-                this.dailyDto = dailyDto;
-            }
-            
-            public bool IsDisplayed(DailyEventData eventData, DateTime now)
-            {
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-                return true;
-            }
-        }
     }
-
-
+    
         public class ItemStorage : Storage
         {
         public void GetReward(AcquiredItemDto acquiredDto)
