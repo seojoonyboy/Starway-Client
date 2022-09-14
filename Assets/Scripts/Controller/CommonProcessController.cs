@@ -680,10 +680,10 @@ public static class CommonProcessController
 
                         customParams.Add("uniqueKey", uuid);
                         customParams.Add("uid", GameStorage.PlayerStorage.PlayerUID);
+                        customParams.Add("code", ((int)type).ToString());
+                        //  segment.customs = customParams;
 
-                      //  segment.customs = customParams;
-
-                      //  IronSource.Agent.setSegment(segment);
+                        //  IronSource.Agent.setSegment(segment);
                         IronSource.Agent.setRewardedVideoServerParams(customParams);
              
 

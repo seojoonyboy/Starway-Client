@@ -218,7 +218,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.isSubscriptionGacha = (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.SubscriptionGachaTicket > 0); // 날짜 계산해야함.
 
-                param.isADGacha = GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Gacha).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Gacha].DayValue;
+                param.isADGacha = GameStorage.ADStorage.IsEnable(ADType.Gacha);
             }
             else
             {

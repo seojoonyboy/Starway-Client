@@ -1059,7 +1059,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             ShopResourcePanelView.Param param = new ShopResourcePanelView.Param();
 
-            param.isAdAvailable = GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Shop).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Shop].DayValue;
+            param.isAdAvailable = GameStorage.ADStorage.IsEnable(ADType.Shop);
             param.revoke = LocaleController.GetSystemLocale(205);
             param.goldItemParams = this.GetShopGoldParam();
             param.diamondItemParams = this.GetShopDiamondParam();

@@ -556,6 +556,7 @@ namespace Snowballs.Network
 				{
 					SBTime.Instance.SetTimezone(response.data.timezone);
 					SBTime.Instance.SetTimeOffset(response.data.timeOffset);
+					GameStorage.ADStorage.IsADEnable = response.data.adEnabled;
 					infoSrc.TrySetResult(true);
 				}
 			});

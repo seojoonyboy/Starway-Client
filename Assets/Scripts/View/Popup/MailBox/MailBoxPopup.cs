@@ -59,10 +59,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         if (pB.posts != null) 
             this.LoadData(pB.posts);
 
-        /// 테스트용.
-        /// 
-        pB.isADAvailable = GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Message).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Message].DayValue;
-
+        pB.isADAvailable = GameStorage.ADStorage.IsEnable(ADType.Message);
 
         if (pB.isADAvailable)
         {

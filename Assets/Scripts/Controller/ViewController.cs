@@ -599,6 +599,8 @@ public static class ViewController
     private static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null, string headerText = null)
     {
         items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.SpecialMagazinePicture);
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.ItemBox);
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.ItemRandomBox);
 
         if (items != null && items.Count > 0)
         {

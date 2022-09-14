@@ -92,6 +92,14 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static ADStorage ADStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ADStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -201,11 +209,11 @@ namespace com.snowballs.SWHJ.client.model
 
         public static MagazineType MagazinePageType = MagazineType.Level;
 
-
         private void Start()
         {
             this.Open();
             this.OpenSubStorage(new TitleStorage());
+            this.OpenSubStorage(new ADStorage());
         }
 
         public void Open()
@@ -417,6 +425,38 @@ namespace com.snowballs.SWHJ.client.model
         public bool IsADMoveCount = false;
 
         public int ADMoveCount = 0;
+    }
+
+    public class ADStorage : Storage
+    {
+        public bool IsADEnable = false;
+
+        public bool IsEnable(ADType type)
+        {
+            bool isEnable = false;
+
+            switch(type)
+            {
+                case ADType.Shop:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Shop).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Shop].DayValue) && IsADEnable;
+                    break;
+
+                case ADType.Message:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Message).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Message].DayValue) && IsADEnable;
+                    break;
+
+                case ADType.Move:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Move).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Move].DayValue) &&
+                                    (GameStorage.PlayerStorage.MoveTicket < 1) && IsADEnable;
+                    break;
+
+                case ADType.Gacha:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Gacha).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Gacha].DayValue) && IsADEnable; ;
+                    break;
+            }
+
+            return isEnable;
+        }
     }
 
     public class IngameEventStackStorage : Storage
