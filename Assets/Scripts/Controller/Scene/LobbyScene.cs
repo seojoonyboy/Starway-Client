@@ -282,7 +282,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             BroadcastTunnel<string, bool>.Remove("com.snowballs.SWHJ.player.ConsumeItem", this.ResourceChanged);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.DayChanged", this.CheckNewDailyEvents);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.DayChanged", this.CheckNewEvents);
         }
 
         private void ResourceChanged(bool isReload = true)
@@ -743,7 +743,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     //다가올(예정) 이벤트를 대기한다.
                     var signal = new CancellableSignal(() => { return this == null; });
-                    CoroutineTaskManager.AddTask(CheckNewDailyEvents(signal));
+                    CoroutineTaskManager.AddTask(CheckNewEvents(signal));
 
                     this.WaitUpcomingDailyEvent();
                     
@@ -1480,14 +1480,14 @@ namespace com.snowballs.SWHJ.presenter
                 if (lobbyIcon.LobbyIconType == 3)
                 {
                     int dailyEventID = lobbyIcon.DaillyBonusID;
-                    
-                    //eventStorage에 존재하지 않는 경우는 제외한다.
-                    var targetEventData = eventStorage.GetDailyEventData(dailyEventID);
-                    if (targetEventData == null)
-                    {
-                        SBDebug.Log(string.Format("targetEventData를 찾을 수 없음!! : {0}", dailyEventID));
-                        continue;
-                    }
+                    bool isExist = eventStorage.DailyEventDisplayList.Exists(x => x.dailyDto.code == dailyEventID);
+                    if(!isExist) continue;
+                }
+                else if (lobbyIcon.LobbyIconType == 4)
+                {
+                    int passID = lobbyIcon.PassID;
+                    bool isExist = eventStorage.PassEventDisplayList.Exists(x => x.passDto.code == passID);
+                    if(!isExist) continue;
                 }
                 
                 //left side
@@ -1639,44 +1639,55 @@ namespace com.snowballs.SWHJ.presenter
         private void WaitUpcomingDailyEvent()
         {
             //날짜가 바뀔 때마다 체크하여 이벤트 기간에 진입하는 경우 프로토콜 호출
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.DayChanged", this.CheckNewDailyEvents);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.DayChanged", this.CheckNewEvents);
         }
 
         private Func<DateTime> timeFunc = () => { return SBTime.Instance.ServerTime; };
-        IEnumerator CheckNewDailyEvents(CancellableSignal signal)
+        IEnumerator CheckNewEvents(CancellableSignal signal)
         {
             do
             {
                 yield return new WaitForSeconds(60f);
-                this.CheckNewDailyEvents();
+                this.CheckNewEvents();
                 
                 if (CancellableSignal.IsCanceled(signal)) { yield break; }
             } while (true);
         }
 
-        private void CheckNewDailyEvents(int arg = 0)
+        private void CheckNewEvents(int arg = 0)
         {
-            SBDebug.Log("Day Changed");
-            GameStorage.DailyDtoUpdatedTime = this.timeFunc();
+            SBDebug.Log("CheckNewEvents");
             
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            eventStorage.ResetDailyEventStorageAfterDayChanged();
+            var now = this.timeFunc();
+            if (GameStorage.DailyDtoUpdatedTime.Day < now.Day)
+            {
+                eventStorage.ResetDailyEventStorageAfterDayChanged();
+                GameStorage.DailyDtoUpdatedTime = now;
+            }
             
             var upcomingDailyEvents = eventStorage.GetNewDailyEvents();
 
             if (upcomingDailyEvents == null || upcomingDailyEvents.Count == 0)
             {
-                SBDebug.Log("On Day Changed. But no upcoming dailyEvent List");
+                SBDebug.Log("On CheckNewEvents. But no upcoming dailyEvent List");
             }
-            else
+
+            var upcomingPassEvents = eventStorage.GetNewPassEvents();
+
+            if (upcomingPassEvents == null || upcomingPassEvents.Count == 0)
             {
-                SBDebug.Log(string.Format("On Day Changed. Upcoming DailyEvent exist! count : {0}", upcomingDailyEvents.Count));
-                StartCoroutine(RequestTask(() =>
-                {
-                    SBDebug.Log("On Day Changed. Refresh Side Menu");
-                    this.SetSideMenus();
-                }));
+                SBDebug.Log("On CheckNewEvents. But no upcoming passEvent List");
             }
+            
+            SBDebug.Log(string.Format("On CheckNewEvents. Upcoming DailyEvent exist! count : {0}", upcomingDailyEvents.Count));
+            StartCoroutine(RequestTask(() =>
+            {
+                if((upcomingDailyEvents.Count == 0) && (upcomingPassEvents == null || upcomingPassEvents.Count == 0)) return;
+                
+                SBDebug.Log("Refresh Side Menu");
+                this.SetSideMenus();
+            }));
 
             IEnumerator RequestTask(Action cb)
             {
@@ -1700,7 +1711,21 @@ namespace com.snowballs.SWHJ.presenter
 
                     yield return new WaitUntil(() => isFinished);
                 }
+
+                foreach (PassInfo passInfo in upcomingPassEvents)
+                {
+                    SBDebug.Log(string.Format("Upcoming passInfo code : {0}", passInfo.Code));
+
+                    bool isFinished = false;
+                    eventStorage.InitPlayerPassInfoFromProtocol(passInfo.Code, passDto =>
+                    {
+                        isFinished = true;
+                    });
+                    
+                    yield return new WaitUntil(() => isFinished);
+                }
                 
+                SBDebug.Log("RequestTask finished");
                 cb?.Invoke();
             }
         }

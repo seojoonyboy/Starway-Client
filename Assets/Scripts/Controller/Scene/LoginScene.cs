@@ -262,8 +262,6 @@ public class LoginScene : Scene
 
         IEnumerator LoadTasks()
         {
-            yield return this.LoadPlayerPassInfo();
-            
             yield return this.LoadLobbyScene();
         }
     }
@@ -278,15 +276,5 @@ public class LoginScene : Scene
         });
 
         yield return new WaitUntil(() => isSceneLoaded);
-    }
-
-    IEnumerator LoadPlayerPassInfo()
-    {
-        bool isFinished = false;
-        
-        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        eventStorage.InitPlayerPassInfoFromProtocol(() => { isFinished = true; });
-
-        yield return new WaitUntil(() => isFinished);
     }
 }
