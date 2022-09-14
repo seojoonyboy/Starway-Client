@@ -1462,6 +1462,8 @@ namespace com.snowballs.SWHJ.presenter
             
             if(_requestUnReceivedRewardsCoroutine != null)
                 CoroutineTaskManager.RemoveTask(_requestUnReceivedRewardsCoroutine);
+            
+            StopAllCoroutines();
         }
 
         //좌측, 우측 사이드 메뉴 세팅
