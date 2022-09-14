@@ -4982,65 +4982,68 @@ namespace com.snowballs.SWHJ.client.model
     
     public class ItemStorage : Storage
     {
-    public void GetReward(AcquiredItemDto acquiredDto)
-    {
-        for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
+        public void GetReward(AcquiredItemDto acquiredDto)
         {
-            var data = SBDataSheet.Instance.ItemProduction[acquiredDto.acquiredItems[i].code];
-
-            switch ((ItemDataItemType)data.ItemType)
+            for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
             {
-                case ItemDataItemType.UsableItem:
-                    AddUsableItem(acquiredDto.usableItems);
-                    if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
-                    {
-                        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);   
-                    }
-                    break;
+                var data = SBDataSheet.Instance.ItemProduction[acquiredDto.acquiredItems[i].code];
 
-                case ItemDataItemType.ActiveItem:
-                    AddActiveItem(acquiredDto.activeItems);
-                    break;
+                switch ((ItemDataItemType)data.ItemType)
+                {
+                    case ItemDataItemType.UsableItem:
+                        AddUsableItem(acquiredDto.usableItems);
+                        if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
+                        {
+                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
+                        }
+                        break;
 
-                case ItemDataItemType.Card:
-                    AddCardItem(acquiredDto.cards);
-                    break;
+                    case ItemDataItemType.ActiveItem:
+                        AddActiveItem(acquiredDto.activeItems);
+                        break;
 
-                case ItemDataItemType.Profile:
-                    AddProfileItem(acquiredDto.acquiredItems[i].code);
-                    break;
+                    case ItemDataItemType.Card:
+                        AddCardItem(acquiredDto.cards);
+                        break;
 
-                case ItemDataItemType.SpecialMagazinePicture:
-                    AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
-                    break;
+                    case ItemDataItemType.Profile:
+                        AddProfileItem(acquiredDto.acquiredItems[i].code);
+                        break;
+
+                    case ItemDataItemType.SpecialMagazinePicture:
+                        AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
+                        break;
+                }
+            }
+
+            // 안전장치.
+            AddUsableItem(acquiredDto.usableItems);
+        }
+
+        private void AddUsableItem(UsableItemDto[] items)
+        {
+            GameStorage.PlayerStorage.UpdateUsableItems(items);
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                BroadcastTunnel<string, int>
+                    .Notify("com.snowballs.SWHJ.ConsumeItem", items[i].code);
             }
         }
-    }
 
-    private void AddUsableItem(UsableItemDto[] items)
-    {
-        GameStorage.PlayerStorage.UpdateUsableItems(items);
-
-        for (int i = 0; i < items.Length; i++)
+        private void AddActiveItem(ActiveItemDto[] items)
         {
-            BroadcastTunnel<string, int>
-                .Notify("com.snowballs.SWHJ.ConsumeItem", items[i].code);
+            SBDebug.Log("<color=red>AddActiveItem 이벤트 발생</color>");
+            GameStorage.PlayerStorage.UpdateActiveItems(items);
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                BroadcastTunnel<string, int>
+                    .Notify("com.snowballs.SWHJ.AddActiveItem", items[i].code);
+            }
         }
-    }
 
-    private void AddActiveItem(ActiveItemDto[] items)
-    {
-        SBDebug.Log("<color=red>AddActiveItem 이벤트 발생</color>");
-        GameStorage.PlayerStorage.UpdateActiveItems(items);
-
-        for (int i = 0; i < items.Length; i++)
-        {
-            BroadcastTunnel<string, int>
-                .Notify("com.snowballs.SWHJ.AddActiveItem", items[i].code);
-        }
-    }
-
-    private void AddCardItem(CardDto[] items)
+        private void AddCardItem(CardDto[] items)
     {
         GameStorage.MyCardStorage.AddCard(items);
     }
