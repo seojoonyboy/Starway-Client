@@ -19,6 +19,8 @@ using UnityEngine.Video;
 using Random = UnityEngine.Random;
 using com.snowballs.SWHJ.Foundation;
 using Unity.VisualScripting;
+using Kino;
+using UnityEngine.Rendering.PostProcessing;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -87,6 +89,20 @@ namespace com.snowballs.SWHJ.presenter
         {
             get { return this.webViewTop; }
         }
+
+        [Header("카메라 설정")]
+        [SerializeField] private AnalogGlitch analogGlitch;
+        [SerializeField] private DigitalGlitch digitalGlitch;
+        [SerializeField] private Animation glitchAnim;
+
+        [SerializeField] private AnimationClip showGlitchAnim;
+        [SerializeField] private AnimationClip hideGlitchAnim;
+
+        [Header("Post-process 설정")]
+        [SerializeField] private PostProcessVolume postProcessVolume;
+        [SerializeField] private LimitlessGlitch6 limitlessGlitch6;
+        [SerializeField] private LimitlessGlitch7 limitlessGlitch7;
+        [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
         void Start()
         {
@@ -611,6 +627,72 @@ namespace com.snowballs.SWHJ.presenter
                     return null;
                 }
             }
+        }
+
+        public void ShowGlitch()
+        {
+            /* glitchAnim.clip = showGlitchAnim;
+             glitchAnim.Rewind();
+             glitchAnim.Play();
+            */
+
+            /*if(limitlessGlitch6 == null)
+             postProcessVolume.profile.TryGetSettings(out limitlessGlitch6);
+
+             limitlessGlitch6.active = true;
+             limitlessGlitch6.amount.value = 16f;
+             t = 0;
+             limitlessGlitch6.interval.value = Limitless.Enums.IntervalMode.Infinite;
+             CoroutineTaskManager.AddTask(ChangeGlitchValue());*/
+
+            if(limitlessGlitch7 == null)
+           postProcessVolume.profile.TryGetSettings(out limitlessGlitch7);
+
+            limitlessGlitch7.active = true;     
+           t = 0;
+           CoroutineTaskManager.AddTask(ChangeGlitch7Value());
+        }
+
+        //    private float speed = 25f;
+        private float speed = 50f;
+        private float t;
+
+       /* IEnumerator ChangeGlitchValue()
+        {
+            yield return new WaitForSeconds(1.0f);
+
+            do
+            {
+
+                t += Time.deltaTime * speed;
+
+                if( t > 16f)
+                {
+                    limitlessGlitch6.amount.value = 0f;
+                }    
+                else
+                    limitlessGlitch6.amount.value =16f - t;
+
+                yield return null;
+            }
+            while (t <= 16f);
+
+            limitlessGlitch6.active = false;
+            yield return null;
+        }*/
+
+        IEnumerator ChangeGlitch7Value()
+        {
+            yield return new WaitForSeconds(0.25f);
+
+            limitlessGlitch7.active = false;
+            yield return null;
+        }
+
+        public void HideGlitch()
+        {
+       
+          
         }
 
         private TimeChargeItemInfo timeChargeItemInfo;
