@@ -101,6 +101,7 @@ namespace com.snowballs.SWHJ.presenter
         [Header("Post-process 설정")]
         [SerializeField] private PostProcessVolume postProcessVolume;
         [SerializeField] private LimitlessGlitch6 limitlessGlitch6;
+        [SerializeField] private LimitlessGlitch7 limitlessGlitch7;
         [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
         void Start()
@@ -644,12 +645,12 @@ namespace com.snowballs.SWHJ.presenter
              limitlessGlitch6.interval.value = Limitless.Enums.IntervalMode.Infinite;
              CoroutineTaskManager.AddTask(ChangeGlitchValue());*/
 
-            if(limitlessGlitch8 == null)
-           postProcessVolume.profile.TryGetSettings(out limitlessGlitch8);
+            if(limitlessGlitch7 == null)
+           postProcessVolume.profile.TryGetSettings(out limitlessGlitch7);
 
-            limitlessGlitch8.active = true;     
+            limitlessGlitch7.active = true;     
            t = 0;
-           CoroutineTaskManager.AddTask(ChangeGlitch8Value());
+           CoroutineTaskManager.AddTask(ChangeGlitch7Value());
         }
 
         //    private float speed = 25f;
@@ -680,11 +681,11 @@ namespace com.snowballs.SWHJ.presenter
             yield return null;
         }*/
 
-        IEnumerator ChangeGlitch8Value()
+        IEnumerator ChangeGlitch7Value()
         {
             yield return new WaitForSeconds(0.25f);
 
-            limitlessGlitch8.active = false;
+            limitlessGlitch7.active = false;
             yield return null;
         }
 

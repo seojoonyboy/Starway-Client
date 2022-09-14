@@ -482,6 +482,7 @@ public class GachaPopup : Popup
 
     [SerializeField] private Material materialBlur;
 
+    [SerializeField] DOTweenAnimation cardBackLight;
     [SerializeField] private GameObject lightEffect;
 
     [Serializable]
@@ -701,7 +702,12 @@ public class GachaPopup : Popup
         lightEffect.gameObject.SetActive(false);
         lightEffect.gameObject.SetActive(true);
 
+    
+       //  cardBackLight.DOPause();
         this.openAnim.Play();
+
+        cardBackLight.DORewind();
+    
 
         CoroutineTaskManager.AddTask(CheckAnim());
         t = 0;
@@ -718,6 +724,8 @@ public class GachaPopup : Popup
     IEnumerator DelayAction(float delayTime)
     {
         yield return new WaitForSeconds(delayTime);
+
+  
 
         do
         {
@@ -736,6 +744,8 @@ public class GachaPopup : Popup
         while (t < 3f);
 
         //this.artist.material = null;
+        cardBackLight.DOPlay();
+
         this.artistBlur.material.SetFloat("_Radius", 1f);
         this.artistBlur.gameObject.SetActive(false);
         yield return null;

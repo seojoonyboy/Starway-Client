@@ -3194,6 +3194,8 @@ MonoBehaviour:
   hideGlitchAnim: {fileID: 7400000, guid: 7b9a4fb5a40be7741abbc1c0ad20c669, type: 2}
   postProcessVolume: {fileID: 849549018}
   limitlessGlitch6: {fileID: 0}
+  limitlessGlitch7: {fileID: 0}
+  limitlessGlitch8: {fileID: 0}
 --- !u!114 &685822659
 MonoBehaviour:
   m_ObjectHideFlags: 0
