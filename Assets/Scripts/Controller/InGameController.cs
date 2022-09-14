@@ -1122,23 +1122,14 @@ public class InGameController : BaseController
         // 클리어 조건의 아이콘과 위치를 잡아준다.
         if (1 == this.stage.clears.Count) {
             this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
-            this.missionIcons[0].transform.localPosition = new Vector3(340, this.missionIcons[0].transform.localPosition.y, 0);
-            this.clears[0].transform.localPosition = new Vector3(340, this.clears[0].transform.localPosition.y, 0);
-
-            this.missionIcons[1].enabled = false;
+            this.missionIcons[1].gameObject.SetActive(false);
             this.clears[1].enabled = false;
-            this.missionIcons[2].enabled = false;
+            this.missionIcons[2].gameObject.SetActive(false);
             this.clears[2].enabled = false;
         } else if (2 == this.stage.clears.Count) {
-            this.missionIcons[0].transform.localPosition = new Vector3(290, this.missionIcons[0].transform.localPosition.y, 0);
-            this.clears[0].transform.localPosition = new Vector3(290, this.clears[0].transform.localPosition.y, 0);
             this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
-
-            this.missionIcons[1].transform.localPosition = new Vector3(390, this.missionIcons[1].transform.localPosition.y, 0);
-            this.clears[1].transform.localPosition = new Vector3(390, this.clears[1].transform.localPosition.y, 0);
             this.missionIcons[1].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[1].type), typeof(Sprite)) as Sprite;
-
-            this.missionIcons[2].enabled = false;
+            this.missionIcons[2].gameObject.SetActive(false);
             this.clears[2].enabled = false;
         } else
         {
@@ -1174,13 +1165,17 @@ public class InGameController : BaseController
 
     private string GetClearIconName(ClearType type)
     {
-        if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.RedWoodbox))
+        if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
         {
             return "417";
         }
         else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
         {
             return "422";
+        }
+        if ((int)type == 0)
+        {
+            return String.Empty;
         }
                 
         string iconName = ((int)type).ToString();

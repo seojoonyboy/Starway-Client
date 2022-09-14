@@ -441,7 +441,8 @@ namespace com.snowballs.SWHJ.presenter
                         clear.FromJObject(o);
 
                         string iconPath = GetClearIconName(clear.type);
-                        if (!string.IsNullOrEmpty(iconPath))
+                        
+                        if (!string.IsNullOrEmpty(iconPath) && (clear.total != 0))
                         {
                             var texture = Resources.Load(
                                 "Blocks/MissionIcon/" + GetClearIconName(clear.type), 
@@ -503,7 +504,7 @@ namespace com.snowballs.SWHJ.presenter
 
             string GetClearIconName(ClearType type)
             {
-                if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.RedWoodbox))
+                if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
                 {
                     return "417";
                 }
@@ -511,7 +512,11 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     return "422";
                 }
-                
+
+                if ((int)type == 0)
+                {
+                    return String.Empty;
+                }
                 string iconName = ((int)type).ToString();
                 SBDebug.Log("Icon Name : " + iconName);
                 return iconName;
