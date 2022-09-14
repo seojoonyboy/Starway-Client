@@ -39,6 +39,14 @@ namespace Snowballs.Network
 			this.AccessInfoURL = url;
 		}
 
+		public string GetAccessInfoURL
+        {
+			get
+            {
+				return this.AccessInfoURL;
+            }
+        }
+
 		private AccessDto accessData;
 
 		public async void TestAssetLoader(Action callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
@@ -204,13 +212,14 @@ namespace Snowballs.Network
 				Debug.Log("SJW #1 11111");
 #if UNITY_EDITOR
 				callback?.Invoke();
-
 #elif (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
 					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
 					Debug.Log("url = " + url);
 					this.ShowTermsWebView(url, (isSucess) => {
 						if (isSucess)
 						{
+							GameStorage.TermsVersion = access.termsVersion;
+							GameStorage.TermsAgreeDate = SBTime.Instance.ServerTime;
 							Debug.Log("Terms WebViewResult OK");
 						}
 						else
@@ -223,7 +232,34 @@ namespace Snowballs.Network
 			}
 			else
 			{
+#if UNITY_EDITOR
 				callback?.Invoke();
+#elif (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+				if ((GameStorage.TermsVersion < access.termsVersion) || (SBTime.Instance.ServerTime >= GameStorage.TermsAgreeDate.AddYears(2)))
+                {
+					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
+					Debug.Log("url = " + url);
+					this.ShowTermsWebView(url, (isSucess) => 
+					{
+						if (isSucess)
+						{
+							GameStorage.TermsVersion = access.termsVersion;
+							GameStorage.TermsAgreeDate = SBTime.Instance.ServerTime;
+
+							Debug.Log("Terms WebViewResult OK");
+						}
+						else
+						{
+							Debug.Log("Terms WebViewResult Failed");
+						}
+						callback?.Invoke();
+					});
+                }
+				else
+                {
+					callback?.Invoke();
+                }
+#endif
 			}
 		}
 
@@ -264,7 +300,7 @@ namespace Snowballs.Network
 		{
 			bool isFinished = false;
 
-			if (version.popupMessage != null)
+			if (version.popupMessage != null && version.popupMessage.Length > 0)
 			{
 				// 팝업 메시지 로케일 구분 했습니다.
 				string lang = ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
@@ -1102,7 +1138,7 @@ namespace Snowballs.Network
 			webView.SetHeaderField("x-sb-device", "UNKNOWN");
 #endif
 
-			url = url + "?lang=" + GameStorage.PlayerStorage.Locale;
+			url = url + "&lang=" + GameStorage.PlayerStorage.Locale;
 
 			webView.Load(url);
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
@@ -1124,7 +1160,7 @@ namespace Snowballs.Network
 						cb(false);
 						// 탈퇴 취소
 					}
-					else if (message.Path == "cancel")
+					else if (message.Path == "fail")
                     {
 						string code = message.Args["code"];
 

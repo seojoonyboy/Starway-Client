@@ -73,6 +73,57 @@ namespace Artistar.Puzzle.Core
         // etc
         Fence = 901,                // 울타리            (O) OK
         Random = 902,               // 최초 블럭 깔아 줄때 가상으로 사용되는 블럭, 제네시스 셀에서 사용되는 랜덤 블럭용
+
+        // 2022.08.19 : 블록타입 추가
+        
+        // 동일기능, 나무상자타입 추가 = Woodbox(710)
+        IceCube = 7101,
+        TopiarySpring = 7102,
+        TopiaryWinter = 7103,
+        FloorLamp = 7104,
+
+        // 동일기능, 럭키볼타입 추가 = Lockyball(703)
+        TeaCup = 7031,
+        Vase = 7032,
+        Pumpkin = 7033,
+        Lantern = 7034,
+
+        // 동일기능, 보석타입 추가 = Gemstone(707)
+        Coconut = 7071,
+        CannedSoda = 7072,
+        CannedFood = 7073,
+        JewelStash = 7074,
+
+        // 동일기능, 잔디타입 추가 = Grass(704)
+        Snow = 7041,
+
+        // 동일기능, 2x2 관중석타입 추가 = Stand(712)
+        Pizza = 7121,
+        Fridge = 7122,
+        Fishbowl = 7123,
+
+        // 신규기능, 2x2 풍선타입
+        RainbowBalloonBox = 720,
+        RedBalloonBox = 721,
+        YellowBalloonBox = 722,
+        GreenBalloonBox = 723,
+        PurpleBalloonBox = 724,
+
+        // 신규기능, 색깔나무상자
+        RedWoodbox = 730,
+        YellowWoodbox = 731,
+        GreenWoodbox = 732,
+        PurpleWoodbox = 733,
+
+        // 신규기능, 2x2 금고
+        Vault = 713,
+
+        // 신규기능, 금속상자
+        IronBox = 714,
+
+        // 2022.08.31 : 카드스킬블록 추가
+
+        CardSkill = 903,
     };
 
     // 블럭 종류에 따른 속성
@@ -215,6 +266,49 @@ namespace Artistar.Puzzle.Core
         Puddle = 211,
         // 관중석(2x2블록크기의 세탁기)
         Stand = 212,
+
+        // 2022.08.19 : 블록타입 추가
+
+        IceCube = 401,
+        TopiarySpring = 402,
+        TopiaryWinter = 403,
+        FloorLamp = 404,
+        
+        TeaCup = 405,
+        Vase = 406,
+        Pumpkin = 407,
+        Lantern = 408,
+
+        Coconut = 409,
+        CannedSoda = 410,
+        CannedFood = 411,
+        JewelStash = 412,
+
+        Snow = 413,
+
+        Pizza = 414,
+        Fridge = 415,
+        Fishbowl = 416,
+
+        // 신규기능, 2x2 풍선타입
+        BalloonBox = 417,
+        RedBalloonBox = 418,
+        YellowBalloonBox = 419,
+        GreenBalloonBox = 420,
+        PurpleBalloonBox = 421,
+
+        // 신규기능, 색깔나무상자
+        ColoredWoodbox = 428,
+        RedWoodbox = 422,
+        YellowWoodbox = 423,
+        GreenWoodbox = 424,
+        PurpleWoodbox = 425,
+
+        // 신규기능, 2x2 금고
+        Vault = 426,
+
+        // 신규기능, 금속상자
+        IronBox = 427,
     };
 
     public enum CardSkillType

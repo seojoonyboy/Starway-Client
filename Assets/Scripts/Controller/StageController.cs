@@ -7,11 +7,13 @@ using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
+using DG.Tweening;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using UnityEngine.UI;
 using MatchType = Artistar.Puzzle.Core.MatchType;
 using TMPro;
+using UnityEngine.SceneManagement;
 #if UNITY_IOS
 //using UnityEditor.iOS;
 #endif
@@ -82,14 +84,12 @@ public class StageController : BaseController
         this.audioUseSpecialBlock = this.gameObject.AddComponent<AudioSource>();
         this.audioUseSpecialBlock.clip = Resources.Load<AudioClip>("Sounds/08");
 
-        this.moveText.text = LocaleController.GetSystemLocale(321);
-        this.missionText.text = LocaleController.GetSystemLocale(320);
-
-        if (null != this.resolutionController)
-            this.resolutionController.Open(() => {
-                this.SetBackground();
-            }
-        );
+        if (null != GameStorage.Instance) {
+            this.moveText.text = LocaleController.GetSystemLocale(321);
+            this.missionText.text = LocaleController.GetSystemLocale(320);
+            if (null != this.resolutionController)
+                this.resolutionController.Open(() => { this.SetBackground(); });
+        }
     }
 
     private void SetBackground()
@@ -296,7 +296,17 @@ public class StageController : BaseController
                             this.Clear();
                             throw new Exception("랜덤 블록 생성의 컴포넌트가 없습니다(" + block.componentName + ").");
                         }
-                    } else if (BlockType.Stand == block.type) {
+                    } else if (BlockType.Stand == block.type || 
+                        BlockType.Pizza == block.type || 
+                        BlockType.Fridge == block.type || 
+                        BlockType.Fishbowl == block.type ||
+                        BlockType.RainbowBalloonBox == block.type ||
+                        BlockType.RedBalloonBox == block.type ||
+                        BlockType.YellowBalloonBox == block.type ||
+                        BlockType.GreenBalloonBox == block.type ||
+                        BlockType.PurpleBalloonBox == block.type ||
+                        BlockType.Vault == block.type)
+                    {
                         if (BlockRank.Master == block.rank)
                             BlockController.Create(block, r, c);
                         // CAUTION: Slave는 화면에 넣지 않는다.
@@ -314,12 +324,22 @@ public class StageController : BaseController
                 // 감옥창살
                 if (null != cell.topBlock)
                     TopController.Create(cell.topBlock, r, c);
-                // 트로피(화분)출구
+                // 트로피 출구
                 if (CellAttr.FlowerpotTerminal == cell.attr) {
                     GameObject prefab = Resources.Load<GameObject>("Prefabs/outPrefab");
                     GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
                     prefabObject.name = "BOUT" + cell.row + "x" + cell.col;
                     prefabObject.transform.localPosition = GetPositionByMatrix(cell.row, cell.col, 0f, 75f);
+                } else if (CellAttr.WarpIn == cell.attr) {
+                    GameObject prefab = Resources.Load<GameObject>("Prefabs/wrapInPrefab");
+                    GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+                    prefabObject.name = "WRAPIN" + cell.row + "x" + cell.col;
+                    prefabObject.transform.localPosition = GetPositionByMatrix(cell.row, cell.col, 0f, 75f);
+                } else if (CellAttr.WarpOut == cell.attr) {
+                    GameObject prefab = Resources.Load<GameObject>("Prefabs/wrapOutPrefab");
+                    GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+                    prefabObject.name = "WRAPOUT" + cell.row + "x" + cell.col;
+                    prefabObject.transform.localPosition = GetPositionByMatrix(cell.row, cell.col, 0f, -75f);
                 }
             }
         // 백판 깔아주고
@@ -408,30 +428,37 @@ public class StageController : BaseController
         return specialblock;
     }
 
-    public void AttackMission(Cell cell, int normalSidePoint, int specialPoint)
+    // 포인트가 차감되었다면 true를 리턴한다.
+    public void AttackMission(Cell toCell, int normalSidePoint, int specialPoint, BlockType fromBlockType = BlockType.None, bool isSpecialAttack = false)
     {
-        switch (cell.block.type) {
+        switch (toCell.block.type) {
             // case BlockType.Fireworkbox:
             //     break;
             case BlockType.Luckyball:
+            case BlockType.TeaCup:
+            case BlockType.Vase:
+            case BlockType.Pumpkin:
+            case BlockType.Lantern:
                 if (0 < normalSidePoint) {
-                    cell.block.normalSidePoint = Math.Max(0, cell.block.normalSidePoint - normalSidePoint);
-                    // Debug.Log("PUDDING CELL " + cell.block.type + " " + cell.row + "x" + cell.col);        
-                    if (cell.block.IsDead)
-                    {
-                        BlockController self = this.FindBlockController(cell.block);
+                    toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
+                    // Debug.Log("LOCKYBALL CELL " + cell.block.type + " " + cell.row + "x" + cell.col);        
+                    if (toCell.block.IsDead) {
+                        BlockController self = this.FindBlockController(toCell.block);
                         StartCoroutine(self.Explode());
-                        
                         //터지는 효과
-                        GameObject prefab =
-                            IngameFxResource.Instance.GetPrefab(
-                                IngameFxResource.PrefabType.BlockPang_LuckyBall
-                            );
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_LuckyBall);
                         GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
                         pangObj.AddComponent<SelfDestroy>();
-                        
-                        this.stage.RemoveBlock(cell);
-                        if (this.stage.ClearCountdown(ClearType.Luckyball))
+                        ClearType ct = ClearType.None;
+                        switch (toCell.block.type) {
+                            case BlockType.Luckyball: ct = ClearType.Luckyball; break;
+                            case BlockType.TeaCup: ct = ClearType.TeaCup; break;
+                            case BlockType.Vase:  ct = ClearType.Vase; break;
+                            case BlockType.Pumpkin: ct = ClearType.Pumpkin; break;
+                            case BlockType.Lantern: ct = ClearType.Lantern; break;
+                        }
+                        this.stage.RemoveBlock(toCell);
+                        if (this.stage.ClearCountdown(ct))
                             this.UpdateDashboard();
                     }
                 }
@@ -441,23 +468,19 @@ public class StageController : BaseController
             case BlockType.TicketBox:
                 // 런치박스는 통합 포인트 개념임
                 if (0 < normalSidePoint) {
-                    BlockController self = this.FindBlockController(cell.block);
-                    if (null != cell.block.clear && !cell.block.clear.IsCleared) {
-                        cell.block.normalSidePoint = Math.Max(0, cell.block.normalSidePoint - normalSidePoint);
+                    BlockController self = this.FindBlockController(toCell.block);
+                    if (null != toCell.block.clear && !toCell.block.clear.IsCleared) {
+                        toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                         // Debug.Log("LUNCHBOX CELL " + cell.block.type + " " + cell.row + "x" + cell.col);    
                         this.stage.ClearCountdown(ClearType.TicketBox);
                         // if (this.stage.ClearCountdown(ClearType.TicketBox))
                         //     this.UpdateDashboard();
-                        
                         //Tail Effect
                         this.DoMissionTailEffect(
                             IngameFxResource.PrefabType.MissionTail, 
                             ((int)BlockType.TicketBox).ToString(),
                             self, 
-                            () =>
-                            {
-                                this.UpdateDashboard();
-                            }
+                            () => { this.UpdateDashboard(); }
                         );
                     }
                 }
@@ -465,18 +488,31 @@ public class StageController : BaseController
             // case BlockType.Jail:
             //     break;
             case BlockType.Gemstone:
+            case BlockType.Coconut:
+            case BlockType.CannedSoda:
+            case BlockType.CannedFood:
+            case BlockType.JewelStash:
+            case BlockType.IronBox:
                 if (0 < specialPoint) {
-                    
-                    cell.block.specialPoint = Math.Max(0, cell.block.specialPoint - specialPoint);
+                    toCell.block.specialPoint = Math.Max(0, toCell.block.specialPoint - specialPoint);
                     // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);        
-                    if (cell.block.IsDead) {
-                        BlockController self = this.FindBlockController(cell.block);
+                    if (toCell.block.IsDead) {
+                        BlockController self = this.FindBlockController(toCell.block);
                         StartCoroutine(self.Explode());
-                        this.stage.RemoveBlock(cell);
-                        if (this.stage.ClearCountdown(ClearType.Gemstone))
+                        ClearType ct = ClearType.None;
+                        switch (toCell.block.type) {
+                            case BlockType.Gemstone: ct = ClearType.Gemstone; break;
+                            case BlockType.Coconut: ct = ClearType.Coconut; break;
+                            case BlockType.CannedSoda: ct = ClearType.CannedSoda; break;
+                            case BlockType.CannedFood: ct = ClearType.CannedFood; break;
+                            case BlockType.JewelStash: ct = ClearType.JewelStash; break;
+                            case BlockType.IronBox: ct = ClearType.IronBox; break;
+                        }
+                        this.stage.RemoveBlock(toCell);
+                        if (this.stage.ClearCountdown(ct))
                             this.UpdateDashboard();
                     } else {
-                        BlockController controller = this.FindBlockController(cell.block);
+                        BlockController controller = this.FindBlockController(toCell.block);
                         if (null != controller)
                             controller.showGemstoneChangeEffect();
                     }
@@ -487,14 +523,26 @@ public class StageController : BaseController
             // case BlockType.Paints:
             //    break;
             case BlockType.Woodbox:
+            case BlockType.IceCube:
+            case BlockType.TopiarySpring:
+            case BlockType.TopiaryWinter:
+            case BlockType.FloorLamp:
                 if (0 < normalSidePoint) {
-                    cell.block.normalSidePoint = Math.Max(0, cell.block.normalSidePoint - normalSidePoint);
+                    toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                     // Debug.Log("PAPERBOX CELL " + cell.block.type + " " + cell.row + "x" + cell.col);        
-                    if (cell.block.IsDead) {
-                        BlockController self = this.FindBlockController(cell.block);
+                    if (toCell.block.IsDead) {
+                        BlockController self = this.FindBlockController(toCell.block);
                         StartCoroutine(self.Explode());
-                        this.stage.RemoveBlock(cell);
-                        if (this.stage.ClearCountdown(ClearType.Woodbox))
+                        ClearType ct = ClearType.None;
+                        switch (toCell.block.type) {
+                            case BlockType.Woodbox: ct = ClearType.Woodbox; break;
+                            case BlockType.IceCube: ct = ClearType.IceCube; break;
+                            case BlockType.TopiarySpring: ct = ClearType.TopiarySpring; break;
+                            case BlockType.TopiaryWinter: ct = ClearType.TopiaryWinter; break;
+                            case BlockType.FloorLamp: ct = ClearType.FloorLamp; break;
+                        }
+                        this.stage.RemoveBlock(toCell);
+                        if (this.stage.ClearCountdown(ct))
                             this.UpdateDashboard();
                     }
                 }
@@ -502,26 +550,31 @@ public class StageController : BaseController
             // case BlockType.Weeds:
             //     break;
             case BlockType.Stand:
-                if (0 < normalSidePoint && null != cell.block.masterCell) {
-                    Cell masterCell = cell.block.masterCell;
-                    BlockController self = this.FindBlockController(cell.block);
-                    //터지는 효과
-                    GameObject prefab =
-                        IngameFxResource.Instance.GetPrefab(
-                            IngameFxResource.PrefabType.BlockPang_Stand
-                        );
-
+            case BlockType.Pizza:
+            case BlockType.Fridge:
+            case BlockType.Fishbowl:
+                if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    Cell masterCell = toCell.block.masterCell;
+                    BlockController self = this.FindBlockController(toCell.block);
+                    ClearType ct = ClearType.None;
+                    switch (masterCell.block.type) {
+                        case BlockType.Stand: ct = ClearType.Stand; break;
+                        case BlockType.Pizza: ct = ClearType.Pizza; break;
+                        case BlockType.Fridge: ct = ClearType.Fridge; break;
+                        case BlockType.Fishbowl: ct = ClearType.Fishbowl; break;
+                    }
+                    // 터지는 효과
+                    GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
                     BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                     GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                     SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
                     selfDestroy.interval = 2f;
-                    
                     if (10 == masterCell.block.normalSidePoint) {
                         // 10 -> 9 포인트로 내려 갈때는 데쉬보드 차감이 없다.
                         masterCell.block.normalSidePoint = Math.Max(0, masterCell.block.normalSidePoint - normalSidePoint);
                     } else {
                         masterCell.block.normalSidePoint = Math.Max(0, masterCell.block.normalSidePoint - normalSidePoint);
-                        this.stage.ClearCountdown(ClearType.Stand);
+                        this.stage.ClearCountdown(ct);
                         // this.UpdateDashboard();
                         if (masterCell.block.IsDead) {
                             StartCoroutine(this.FindBlockController(masterCell.block).Explode());
@@ -533,16 +586,189 @@ public class StageController : BaseController
                             this.stage.RemoveBlock(this.stage.cells[r+1,c]);
                             this.stage.RemoveBlock(this.stage.cells[r+1,c+1]);
                         }
-                        
                         this.DoMissionTailEffect(
                             IngameFxResource.PrefabType.BlockPang_Stand, 
                             ((int)BlockType.Stand).ToString(),
-                            masterCellBlock, () =>
-                            {
-                                this.UpdateDashboard();
-                            }
+                            masterCellBlock, () => { this.UpdateDashboard(); }
                         );
                     }
+                }
+                break;
+
+            case BlockType.RainbowBalloonBox:
+                if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    Cell masterCell = toCell.block.masterCell;
+                    if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
+                        break;
+                    BlockType tb = BlockType.None;
+                    ClearType ct = ClearType.None;
+                    int idx = 0;
+                    // 일반공격의 경우에는 4개중 어느블록인지 체크한다.
+                    if (BlockType.None != fromBlockType) {
+                        foreach (var p in masterCell.block.pieces) {
+                            if (p.blockType == fromBlockType) {
+                                tb = fromBlockType;
+                                switch (tb) {
+                                    case BlockType.Red: ct = ClearType.RedBalloonBox; break;
+                                    case BlockType.Yellow: ct = ClearType.YellowBalloonBox; break;
+                                    case BlockType.Green: ct = ClearType.GreenBalloonBox; break;
+                                    case BlockType.Purple: ct = ClearType.PurpleBalloonBox; break;
+                                }
+                                break;
+                            }
+                            idx++;
+                        }
+                    }
+                    // 발견되었다. 또는 스페셜어텍
+                    if (ClearType.None != ct || isSpecialAttack) {
+                        BlockController self = this.FindBlockController(toCell.block);
+                        // 터지는 효과
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                        BlockController masterCellBlock = this.FindBlockController(masterCell.block);
+                        GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
+                        SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
+                        selfDestroy.interval = 2f;
+                        masterCell.block.pieces.RemoveAt(idx); // 스페셜어텍의 경우 앞에서 삭제한다. 즉 idx가 0이 된다.
+                        // 중복방지 넘버
+                        masterCell.block.matchNumbers.Add(this.stage.matchCount);
+                        bool isUpdated0 = this.stage.ClearCountdown(ct);
+                        bool isUpdated1 = this.stage.ClearCountdown(ClearType.BalloonBox);
+                        if (isUpdated0 || isUpdated1)
+                            this.UpdateDashboard();
+                        if (masterCell.block.IsDead) {
+                            StartCoroutine(this.FindBlockController(masterCell.block).Explode());
+                            this.stage.RemoveBlock(masterCell);
+                            // 슬레이브 셀도 삭제해야 한다.
+                            int r = masterCell.row;
+                            int c = masterCell.col;
+                            this.stage.RemoveBlock(this.stage.cells[r,c+1]);
+                            this.stage.RemoveBlock(this.stage.cells[r+1,c]);
+                            this.stage.RemoveBlock(this.stage.cells[r+1,c+1]);
+                        }
+                        this.DoMissionTailEffect(
+                            IngameFxResource.PrefabType.BlockPang_Stand, 
+                            ((int)BlockType.Stand).ToString(),
+                            masterCellBlock, () => { this.UpdateDashboard(); }
+                        );
+                    }
+                }
+                break;
+            case BlockType.RedBalloonBox:
+            case BlockType.YellowBalloonBox:
+            case BlockType.GreenBalloonBox:
+            case BlockType.PurpleBalloonBox:
+                Debug.Log("BOLLOONBOX ENTER "+ toCell.block.type);
+                if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    Cell masterCell = toCell.block.masterCell;
+                    if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
+                        break;
+                    ClearType ct = ClearType.None;
+                    BlockType tb = BlockType.None;
+                    Debug.Log("BOLLOONBOX PASS 0 "+ toCell.block.type);
+                    switch (toCell.block.type) {
+                        case BlockType.RedBalloonBox: ct = ClearType.RedBalloonBox; tb = BlockType.Red; break;
+                        case BlockType.YellowBalloonBox: ct = ClearType.YellowBalloonBox; tb = BlockType.Yellow; break;
+                        case BlockType.GreenBalloonBox: ct = ClearType.GreenBalloonBox; tb = BlockType.Green; break;
+                        case BlockType.PurpleBalloonBox: ct = ClearType.PurpleBalloonBox; tb = BlockType.Purple; break;
+                    }
+                    Debug.Log("BOLLOONBOX PASS 1 "+ toCell.block.type + ", tb=" + tb.ToString() + ", fromBlockType=" + fromBlockType.ToString());
+                    if (fromBlockType == tb || isSpecialAttack) {
+                        BlockController self = this.FindBlockController(toCell.block);
+                        if (0 < masterCell.block.pieces.Count) {
+                            // 터지는 효과
+                            GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                            BlockController masterCellBlock = this.FindBlockController(masterCell.block);
+                            GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
+                            SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
+                            selfDestroy.interval = 2f;
+                            // NOTE: 반드시 normalSidePoint가 1이므로 하나씩 삭제하고 있다.
+                            masterCell.block.pieces.RemoveAt(0);
+                            // 중복방지 넘버
+                            masterCell.block.matchNumbers.Add(this.stage.matchCount);
+                            bool isUpdated0 = this.stage.ClearCountdown(ct);
+                            bool isUpdated1 = this.stage.ClearCountdown(ClearType.BalloonBox);
+                            if (isUpdated0 || isUpdated1)
+                                this.UpdateDashboard();
+                            if (masterCell.block.IsDead) {
+                                StartCoroutine(this.FindBlockController(masterCell.block).Explode());
+                                this.stage.RemoveBlock(masterCell);
+                                // 슬레이브 셀도 삭제해야 한다.
+                                int r = masterCell.row;
+                                int c = masterCell.col;
+                                this.stage.RemoveBlock(this.stage.cells[r,c+1]);
+                                this.stage.RemoveBlock(this.stage.cells[r+1,c]);
+                                this.stage.RemoveBlock(this.stage.cells[r+1,c+1]);
+                            }
+                            this.DoMissionTailEffect(
+                                IngameFxResource.PrefabType.BlockPang_Stand, 
+                                ((int)BlockType.Stand).ToString(),
+                                masterCellBlock, () => { this.UpdateDashboard(); }
+                            );
+                        }
+                    }
+                }
+                break;
+
+            case BlockType.RedWoodbox:
+            case BlockType.YellowWoodbox:
+            case BlockType.GreenWoodbox:
+            case BlockType.PurpleWoodbox:
+                if (0 < normalSidePoint) {
+                    BlockType targetBlockType = BlockType.None;
+                    ClearType targetClearType = ClearType.None;
+                    switch (toCell.block.type) {
+                        case BlockType.RedWoodbox: targetBlockType = BlockType.Red; targetClearType = ClearType.RedWoodbox; break;
+                        case BlockType.YellowWoodbox: targetBlockType = BlockType.Yellow; targetClearType = ClearType.YellowWoodbox; break;
+                        case BlockType.GreenWoodbox: targetBlockType = BlockType.Green; targetClearType = ClearType.GreenWoodbox; break;
+                        case BlockType.PurpleWoodbox: targetBlockType = BlockType.Purple; targetClearType = ClearType.PurpleWoodbox; break;
+                    }
+                    // 공격해오는 블럭이 노말레드이고 공격치가 0 이상이면...
+                    if (targetBlockType == fromBlockType || isSpecialAttack) {
+                        toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
+                        if (toCell.block.IsDead) {
+                            BlockController self = this.FindBlockController(toCell.block);
+                            StartCoroutine(self.Explode());
+                            this.stage.RemoveBlock(toCell);
+                            bool isUpdated0 = this.stage.ClearCountdown(ClearType.ColoredWoodbox); // 통합으로 카운트 하기 때문에 이 값을 차감함.
+                            bool isUpdated1 = this.stage.ClearCountdown(targetClearType);
+                            if (isUpdated0 || isUpdated1)
+                                this.UpdateDashboard();
+                        }
+                    }
+                }
+                break;
+
+            case BlockType.Vault:
+                if (0 < specialPoint && null != toCell.block.masterCell) {
+                    Cell masterCell = toCell.block.masterCell;
+                    if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
+                        break;
+                    masterCell.block.specialPoint = Math.Max(0, masterCell.block.specialPoint - specialPoint);
+                    // 중복방지 넘버
+                    masterCell.block.matchNumbers.Add(this.stage.matchCount);
+                    // 이팩트
+                    GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                    BlockController masterCellBlock = this.FindBlockController(masterCell.block);
+                    GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
+                    SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
+                    // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);        
+                    if (masterCell.block.IsDead) {
+                        StartCoroutine(this.FindBlockController(masterCell.block).Explode());
+                        this.stage.RemoveBlock(masterCell);
+                        // 슬레이브 셀도 삭제해야 한다.
+                        int r = masterCell.row;
+                        int c = masterCell.col;
+                        this.stage.RemoveBlock(this.stage.cells[r,c+1]);
+                        this.stage.RemoveBlock(this.stage.cells[r+1,c]);
+                        this.stage.RemoveBlock(this.stage.cells[r+1,c+1]);
+                        if (this.stage.ClearCountdown(ClearType.Vault))
+                            this.UpdateDashboard();
+                    }
+                    this.DoMissionTailEffect(
+                        IngameFxResource.PrefabType.BlockPang_Stand, 
+                        ((int)BlockType.Stand).ToString(),
+                        masterCellBlock, () => { this.UpdateDashboard(); }
+                    );
                 }
                 break;
         }
@@ -581,10 +807,12 @@ public class StageController : BaseController
                     // 노말블럭에게 위협당하는 애니메이션을 넣어주고
                     if (cell.block.IsNormal)
                         StartCoroutine(this.FindBlockController(cell.block).ThreatedBySideAttack(me.row, me.col, 0.15f));
-                    if (null != cell.block && 
-                        BlockState.Floating != cell.block.state && 
-                        cell.block.IsMission)
-                        this.AttackMission(cell, 1, 0);
+                    if (null != cell.block && BlockState.Floating != cell.block.state && cell.block.IsMission) {
+                        // 바리케이트가 있으면 공격을 안한다.
+                        if (null != cell.topBlock && BlockType.Barricade == cell.topBlock.type)
+                            continue;
+                        this.AttackMission(cell, 1, 0, matchResult.blockType);
+                    }
                 }
             }
         }
@@ -592,21 +820,6 @@ public class StageController : BaseController
 
     public IEnumerator AttackSpecial(Cell me, BlockType targetBlockType = BlockType.None, List<Block> excludedBlocks = null)
     {
-        // void _RemoveBottomBlock(Cell cell) {
-        //     // 보텀(뽁뽁이,잔디)블록
-        //     Block block = cell.bottomBlock;
-        //     if (null != block) {
-        //         block.normalPoint = Math.Max(0, block.normalPoint - 1);
-        //         if (block.IsDead)
-        //             if (this.RemoveBottomBlock(cell))
-        //                 this.UpdateDashboard();
-        //     }
-        // }
-        // void _RemoveBottomBlocks(List<Cell> cells) {
-        //     if (null != cells)
-        //         foreach (Cell cell in cells)
-        //             _RemoveBottomBlock(cell);
-        // }
         void _AttackBlock(Cell cell, ref List<Cell> specialCells)
         {
             if (null != cell.topBlock) {
@@ -631,7 +844,7 @@ public class StageController : BaseController
                     if (block.IsSpecial)
                         specialCells.Add(cell);
                     else if (block.IsMission)
-                        this.AttackMission(cell, 1, 1);
+                        this.AttackMission(cell, 1, 1, BlockType.None, true);
                     else {
                         if (0 < block.specialPoint)
                             block.specialPoint = Math.Max(0, block.specialPoint - 1);
@@ -827,9 +1040,14 @@ public class StageController : BaseController
                     // _RemoveBottomBlocks(result.bottoms);
                     // 미러볼만 사이드어텍을 넣어준다.
                     if (null != result.sides)
-                        foreach (var cell in result.sides)
-                            if (null != cell.block)
-                                this.AttackMission(cell, 1, 0);
+                        foreach (var side in result.sides) {
+                            foreach (var cell in side.toCells) {
+                                if (null != cell.block && (null == cell.topBlock || BlockType.Barricade != cell.topBlock.type)) {
+                                    // Debug.Log(cell.block.type);
+                                    this.AttackMission(cell, 1, 0, side.fromBlockType);
+                                }
+                            }
+                        }
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
                     this.stage.ClearCountdown(ClearType.Mirrorball);
                 } finally {
@@ -1303,6 +1521,76 @@ public class StageController : BaseController
                     _UnlockAll();
                 }
                 break;
+
+            // 카드스킬블록
+            case BlockType.CardSkill: {
+                    CardSkillMatch match2 = new CardSkillMatch(this.stage, excludedBlocks);
+                    CardSkillMatchResult result2 = match2.Analyse3(me);
+                    if (AudioController.IsSoundEffect)
+                        this.audioUseSpecialBlock.Play();
+                    _AttackBottomBlock(me);
+                    _AddLock(result2.cells);
+                    try {
+                        // 제거 직전 깜빡이 효과 보여주고
+                        var removeEffectTexture = me.block.skillBlockBeforeRemoveEffectTexture;
+                        foreach (Cell cell in result2.cells)
+                        {
+                            BlockController blockController = this.FindBlockController(cell.block);
+                            if(blockController == null) continue;
+                            
+                            GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
+                            GameObject effectObj = Instantiate(effect, blockController.transform);
+                            effectObj.name = "BeforeRemoveSkillBlock";
+
+                            Scene scene = SceneManager.GetActiveScene();
+                            if (scene.name.Contains("Test"))
+                            {
+                                SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
+                                Sprite dummyImage = Resources.Load<Sprite>("Blocks/CardSkill/block_tile_emerald");
+                                effectSr.sprite = dummyImage;
+                                
+                                effectSr.transform.localScale = new Vector3(
+                                    1,
+                                    1, 
+                                    1.0f
+                                );
+                            }
+                            else
+                            {
+                                SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
+                                effectSr.sprite = Sprite
+                                    .Create(
+                                        removeEffectTexture, 
+                                        new Rect(0.0f, 0.0f, removeEffectTexture.width, removeEffectTexture.height), 
+                                        new Vector2(0.5f, 0.5f)
+                                    );
+
+                                effectSr.transform.localScale = new Vector3(
+                                    1,
+                                    1, 
+                                    1.0f
+                                );
+                            }
+                            
+                            SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
+                            selfDestroy.interval = 1.5f;
+                        }
+                        
+                        yield return new WaitForSeconds(0.8f);
+                        
+                        // 카드스킬블록을 제거하고
+                        yield return StartCoroutine(this.FindBlockController(me.block).Explode());
+                        this.stage.RemoveBlock(me);
+                        // if (AudioController.IsSoundEffect)
+                        //     this.audioRemoveBlock.Play();
+                        _AttackBlocks(result2.cells, ref specialCells);
+                        this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
+                    } finally {
+                        _UnlockAll();
+                    }
+            }
+            break;
+
             default:
                 Debug.Log("INVALIDATE BLOCK TYPE " + me.block.type);
                 break;
@@ -1379,40 +1667,65 @@ public class StageController : BaseController
 
                     ////////// GRAVITING /////////
 
+                    // 트로피가 밑에까지 왔는지 검출한다.
+                    foreach (Cell cell in this.stage.throphyTerminalCells) {
+                        if (null != cell.block && BlockType.Trophy == cell.block.type) {
+                            // 트로피를 제거하고
+                            StartCoroutine(this.FindBlockController(cell.block).Explode());
+                            // 사운드 재생
+                            if (AudioController.IsSoundEffect)
+                                this.audioRemoveBlock.Play();
+                            // this.RemoveBlock(cell);
+                            this.stage.RemoveBlock(cell);
+                            if (this.stage.ClearCountdown(ClearType.Throphy))
+                                this.UpdateDashboard();
+                            // flag = true;
+                        }
+                    }
+
                     // 중력효과를 반영한다.
                     Dictionary<Block, List<Toss>> movements = Gravity.CalcMovements(this.stage);
                     if (null != movements) {
                         foreach (KeyValuePair<Block, List<Toss>> m in movements) {
-                            BlockController blockController = this.FindBlockController(m.Key);
-                            // 생성해서 넣어준다.
-                            if (! blockController)
-                                // 제네시스 셀에 해당 하게 된다. 
-                                blockController = BlockController.Create(m.Key, m.Value[0].to.row, m.Value[0].to.col, true);
-                            // 미리 모두 플로팅 상태로 셋팅해서 다른 접근을 막는다.
-                            m.Key.state = BlockState.Floating;
-                            StartCoroutine(blockController.Gravity(m.Value));
-                        }
-                    } else {
-                        // 화분이 제거되었는가?
-                        bool flag = false;
-                        // 화분이 밑에까지 왔는지 검출한다.
-                        foreach (Cell cell in this.stage.flowerpotTerminalCells) {
-                            if (null != cell.block && BlockType.Trophy == cell.block.type) {
-                                // 화분을 제거하고
-                                StartCoroutine(this.FindBlockController(cell.block).Explode());
-                                // 사운드 재생
-                                if (AudioController.IsSoundEffect)
-                                    this.audioRemoveBlock.Play();
-                                // this.RemoveBlock(cell);
-                                this.stage.RemoveBlock(cell);
-                                if (this.stage.ClearCountdown(ClearType.Throphy))
-                                    this.UpdateDashboard();
-                                flag = true;
+                            Block block = m.Key;
+                            List<Toss> tosses = m.Value;
+                            BlockController blockController;
+                            switch (tosses[0].type) {
+                                case TossType.Normal:
+                                case TossType.WrapIn:
+                                    blockController = this.FindBlockController(block);
+                                    block.state = BlockState.Floating;
+                                    StartCoroutine(blockController.Gravity(tosses));
+                                    break;
+                                case TossType.Genesis: 
+                                case TossType.WrapOut:
+                                    blockController = BlockController.Create(block, tosses[0].toRow, tosses[0].toCol, true);
+                                    block.state = BlockState.Floating;
+                                    StartCoroutine(blockController.Gravity(tosses));
+                                    break;
                             }
                         }
+                    } else {
+                        // 트로피가 제거되었는가?
+                        // bool flag = false;
+                        // // 트로피가 밑에까지 왔는지 검출한다.
+                        // foreach (Cell cell in this.stage.throphyTerminalCells) {
+                        //     if (null != cell.block && BlockType.Trophy == cell.block.type) {
+                        //         // 트로피를 제거하고
+                        //         StartCoroutine(this.FindBlockController(cell.block).Explode());
+                        //         // 사운드 재생
+                        //         if (AudioController.IsSoundEffect)
+                        //             this.audioRemoveBlock.Play();
+                        //         // this.RemoveBlock(cell);
+                        //         this.stage.RemoveBlock(cell);
+                        //         if (this.stage.ClearCountdown(ClearType.Throphy))
+                        //             this.UpdateDashboard();
+                        //         flag = true;
+                        //     }
+                        // }
                         // 더 이상 중력효과가 없다면 빠져나간다.
                         // 유저가 이동 후 가장 마지막으로 완료되는 부분이다.
-                        if (! flag) {
+                        // if (! flag) {
 
                             // NOTE: 각 턴 효과가 발휘도고 난 후 마지막 위치가 된다.
 
@@ -1463,8 +1776,8 @@ public class StageController : BaseController
                             // 턴 하나를 끝냈다.
                             yield break;
 
-                        } else
-                            yield return new WaitForSeconds(0.1f);
+                        // } else
+                        //     yield return new WaitForSeconds(0.1f);
                     }
                 } finally {
                     this.isGraviting = false;
@@ -2018,13 +2331,16 @@ public class StageController : BaseController
             if (AudioController.IsSoundEffect)
                 this.audioRemoveBlock.Play();
             bool regen = false;
-            if (BlockType.Grass == block.type) {
-                regen = this.stage.ClearCountdown(ClearType.Grass);
-                StartCoroutine(controller.removeGrassWithEffect(0.1f));
-            }
-            else if (BlockType.Puddle == block.type) {
-                regen = this.stage.ClearCountdown(ClearType.Puddle);
-                Destroy(controller.gameObject);
+            switch (block.type) {
+                case BlockType.Grass:
+                case BlockType.Snow:
+                    regen = this.stage.ClearCountdown(ClearType.Grass);
+                    StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                    break;
+                case BlockType.Puddle:
+                    regen = this.stage.ClearCountdown(ClearType.Puddle);
+                    Destroy(controller.gameObject);
+                    break;
             }
             this.stage.RemoveBottomBlock(cell);
             this.lastWeedsCount++;

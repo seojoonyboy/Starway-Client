@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,7 +15,9 @@ namespace com.snowballs.SWHJ.client.view
             Item,
         }
         public class Params
-        { 
+        {
+            public MagazineType type;
+            public string progressText;
             public string title;
             public string desc;
         }
@@ -25,6 +28,9 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text title;
         [SerializeField] private TMP_Text desc;
+
+        [SerializeField] private GameObject progress;
+        [SerializeField] private TMP_Text progressText;
 
         public EnhancedScroller Scroller
         {
@@ -70,6 +76,16 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.title.text = param.title;
             this.desc.text = param.desc;
+
+            if(param.type == MagazineType.Level)
+            {
+                this.progress.gameObject.SetActive(false);
+            }
+            else
+            {
+                this.progress.gameObject.SetActive(true);
+                this.progressText.text = param.progressText;
+            }
         }
 
 

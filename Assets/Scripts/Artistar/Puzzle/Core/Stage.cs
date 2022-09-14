@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Assertions;
 using Newtonsoft.Json.Linq;
 
@@ -49,7 +50,7 @@ namespace Artistar.Puzzle.Core
         public Cell[,] cells = null;
 
         // 화분터미널 셀을 별도로 모아서 사용한다. 레퍼이다.
-        public List<Cell> flowerpotTerminalCells = new List<Cell>();
+        public List<Cell> throphyTerminalCells = new List<Cell>();
 
         // 잔디가 있는 스테이지 인가?, 레퍼이다.
         public bool isWeeding = false;
@@ -72,6 +73,11 @@ namespace Artistar.Puzzle.Core
         // 블록수량 카운팅
         public BlockCounting counting = new BlockCounting();
 
+        // 매칭 연산 할 때마다 1씩 증가하여 고유번호를 얻도록 한다.
+        // 2x2 매칭 할 때 각 연산에 의한 공격이 중복되지 않도록 하는데 사용된다.
+        // 저장하지 않는다.
+        public int matchCount = 0;
+
         private Stage()
         {
             this.SetSize(0, 0);
@@ -87,7 +93,7 @@ namespace Artistar.Puzzle.Core
             this.zones.Clear();
             this.totalTurn = 0;
             this.turn = 0;
-            this.flowerpotTerminalCells.Clear();
+            this.throphyTerminalCells.Clear();
             this.skillFever = 0;
             this.retryCount = 0;
         }
@@ -536,8 +542,19 @@ namespace Artistar.Puzzle.Core
                     // 도시락 클리어 조건이라면 도시락블럭에 클리어 조건 레퍼를 넣어준다.
                     if (null != cell.block && BlockType.TicketBox == cell.block.type)
                         cell.block.clear = clearLunchbox;
-                    // 세탁기는 master/slave 관계가 있으므로 이것을 엮어줘야 한다.
-                    if (null != cell.block && BlockType.Stand == cell.block.type) {
+                    // 2x2는 master/slave 관계가 있으므로 이것을 엮어줘야 한다.
+                    if (null != cell.block && (
+                        BlockType.Stand == cell.block.type || 
+                        BlockType.Pizza == cell.block.type || 
+                        BlockType.Fridge == cell.block.type || 
+                        BlockType.Fishbowl == cell.block.type ||
+                        BlockType.RainbowBalloonBox == cell.block.type ||
+                        BlockType.RedBalloonBox == cell.block.type ||
+                        BlockType.YellowBalloonBox == cell.block.type ||
+                        BlockType.GreenBalloonBox == cell.block.type ||
+                        BlockType.PurpleBalloonBox == cell.block.type ||
+                        BlockType.Vault == cell.block.type ))
+                    {
                         if (BlockRank.Master == cell.block.rank) {
                             masterCells.Add(cell.block.nick, cell);
                             cell.block.masterCell = cell; // 자기 참조
@@ -563,13 +580,29 @@ namespace Artistar.Puzzle.Core
                     this.cells[g.row, g.col].genesis = g;
                 }
 
-            // 화분터미널셀은 별도로 모아서 점검용으로 사용한다.
+            // 화분, 워프셀 처리
+            var wrapInCells = new Dictionary<int, Cell>();
+            var wrapOutCells = new Dictionary<int, Cell>();
             for (int r = 0; r < this.rowCount; r++)
                 for (int c = 0; c < this.colCount; c++) {
                     Cell cell = this.cells[r, c];
+                    // 화분터미널셀은 별도로 모아서 점검용으로 사용한다.
                     if (CellAttr.FlowerpotTerminal == cell.attr)
-                        this.flowerpotTerminalCells.Add(cell);
+                        this.throphyTerminalCells.Add(cell);
+                    else if (CellAttr.WarpIn == cell.attr) {
+                        wrapInCells.Add(cell.wrapNumber, cell);
+                    } else if (CellAttr.WarpOut == cell.attr)
+                        wrapOutCells.Add(cell.wrapNumber, cell);
                 }
+            foreach (KeyValuePair<int, Cell> item in wrapInCells)
+                if (wrapOutCells.ContainsKey(item.Key)) {
+                    Cell inCell = item.Value;
+                    Cell outCell = wrapOutCells[item.Key];
+                    inCell.wrapCell = outCell;
+                    outCell.wrapCell = inCell;
+                }
+            wrapInCells = null;
+            wrapOutCells = null;
         }
     }
 }

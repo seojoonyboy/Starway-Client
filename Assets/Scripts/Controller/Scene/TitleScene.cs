@@ -46,6 +46,10 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.None);
             TitleView titleView = (TitleView)this.mainSceneView;
             titleView.SetCopyright(LocaleController.GetBuiltInLocale(5));
+            titleView.SetVersion(Application.version);
+#if ENABLE_SELECT_SERVER
+            titleView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
+#endif
             this.ResizingCanvas();
         }
         
@@ -114,8 +118,10 @@ namespace com.snowballs.SWHJ.presenter
             titleView.UpdateLoadingText(msg);
             yield return WaitRequestResourceDataList();
 
+#if !BUILTIN_RESOURCE
             msg = "Loading...";
             titleView.UpdateLoadingText(msg);
+#endif
             yield return WaitResourceDataDownload(titleView);
 
             this.SetState(STATE.ResourceDataDownloadFinished);
@@ -130,7 +136,9 @@ namespace com.snowballs.SWHJ.presenter
             
             msg = "Open Storage...";
             titleView.UpdateLoadingText(msg);
+#if !BUILTIN_RESOURCE
             GameStorage.Instance.OpenSubStorage(new CardStorage());
+#endif
             GameStorage.Instance.OpenSubStorage(new StageStorage());
             GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
@@ -289,8 +297,13 @@ namespace com.snowballs.SWHJ.presenter
             {
                 yield break;
             }
-            
+
+#if BUILTIN_RESOURCE
+            bool jobFinished = true;
+            yield break;
+#else
             bool jobFinished = false;
+#endif
 
             Popup.Params p = new Popup.Params();
 

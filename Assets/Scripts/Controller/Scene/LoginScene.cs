@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 using com.snowballs.SWHJ.presenter;
@@ -7,6 +8,7 @@ using Snowballs.Network.Dto;
 using System.Collections.Generic;
 using System.Linq;
 using System.Collections;
+using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.type;
 
 public class LoginScene : Scene
@@ -42,8 +44,11 @@ public class LoginScene : Scene
         LoginView loginView = (LoginView)this.mainSceneView;
         loginView.SetLoginText(LocaleController.GetBuiltInLocale(4));
         loginView.SetCopyright(LocaleController.GetBuiltInLocale(5));
+        loginView.SetVersion(Application.version);
         loginView.ActiveBILogo(GameStorage.UserAccountLanguage);
-
+#if ENABLE_SELECT_SERVER
+        loginView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
+#endif
         LoginCheck();
         
         loginView.loginButtontn.onClick.RemoveAllListeners();
@@ -117,18 +122,6 @@ public class LoginScene : Scene
                 GameScene.Instance.SetVoiceAudio();
                 this.GetCardList();
             }
-           /* else if((ResponseCode)response.code == ResponseCode.AuthNeedInit || (ResponseCode)response.code == ResponseCode.AuthSuspendAccount ||
-            (ResponseCode)response.code == ResponseCode.AuthBlockAccount || (ResponseCode)response.code == ResponseCode.AuthDropAccount)
-            {
-                ViewController.OpenConfirmPopup(94, (isOk) =>
-                {
-                    CommonProcessController.DeleteUserPlayerPrefs();
-                    GameScene.Instance.OnRestart();
-                });
-            }*/
-          //  this.LoadLobbyBackground();
-            //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
-            // SceneController.OpenScene(SceneController.Scene.Lobby);
         }, () =>
         {
             loginView.HideGameObject();
@@ -146,7 +139,6 @@ public class LoginScene : Scene
             {
                 GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
                 GetMagazineList();
-               // this.LoadLobbyBackground();
             }
             else
             {
@@ -235,33 +227,9 @@ public class LoginScene : Scene
                     {
                         LoadingIndicator.Hide();
 
-                        List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
-
-                        ViewController.OpenRewardPopup(items, () =>
+                        ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-
-                            // Tapjoy Custom Event.
-                            if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                            {
-                                for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                {
-                                    var data = result.AcquiredDto.acquiredItems[i];
-                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
-                                    }
-                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
-                                    }
-                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
-                                    }
-                                }
-                            }
-
                             LoadLobbyBackground();
                         });
                     }
@@ -289,7 +257,47 @@ public class LoginScene : Scene
     {
         GameScene.Instance.LoadLobbyBackground(() =>
         {
-            SceneController.OpenScene(SceneController.Scene.Lobby);
+            CoroutineTaskManager.AddTask(LoadTasks());
         });
+
+        IEnumerator LoadTasks()
+        {
+            yield return this.LoadPlayerPassInfo();
+            yield return this.LoadDailyInfo();
+            
+            yield return this.LoadLobbyScene();
+        }
+    }
+
+    IEnumerator LoadLobbyScene()
+    {
+        bool isSceneLoaded = false;
+        SceneController.OpenScene(SceneController.Scene.Lobby, () =>
+        {
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+            isSceneLoaded = true;
+        });
+
+        yield return new WaitUntil(() => isSceneLoaded);
+    }
+
+    IEnumerator LoadPlayerPassInfo()
+    {
+        bool isFinished = false;
+        
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        eventStorage.InitPlayerPassInfoFromProtocol(() => { isFinished = true; });
+
+        yield return new WaitUntil(() => isFinished);
+    }
+
+    IEnumerator LoadDailyInfo()
+    {
+        bool isFinished = false;
+        
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        eventStorage.InitPlayerDailyInfoFromProtocol(() => { isFinished = true; });
+        
+        yield return new WaitUntil(() => isFinished);
     }
 }

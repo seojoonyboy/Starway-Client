@@ -30,6 +30,8 @@ public class AutoplayController : BaseController
     private int autoplayMaxCount = 10;
     private List<int> autoplayTurns = new List<int>();
 
+    private Image prevButtonImage = null;
+
     [HideInInspector]
     public bool isAutoplaying { get {
         return this.isAutoPlay.isOn;
@@ -53,6 +55,22 @@ public class AutoplayController : BaseController
 
         this.Init();
         this.LoadStage();
+
+        // 버튼 색상을 넣어준다.
+        Text currentText = null;
+        if (this.stageName != "") {
+            foreach (var text in this.RecentFiles) {
+                if (this.stageName == text.text) {
+                    currentText = text;
+                    break;
+                }
+            }
+            if (null != currentText) {
+                Image image = currentText.gameObject.GetComponentInParent<Image>();
+                if (null != image)
+                    this.paintButtonColor(image);
+            }
+        }
 
         oldIsIdling = stageController.isIdling;
         this.SetReloadState(this.oldIsIdling);
@@ -131,6 +149,10 @@ public class AutoplayController : BaseController
         this.stageName = text.text;
         this.SavePrefs();
         this.LoadStage();
+        // 버튼 색상을 넣어준다.
+        Image image = text.gameObject.GetComponentInParent<Image>();
+        if (null != image)
+            this.paintButtonColor(image);
     }
 
     public void OnClickIsAutoplay()
@@ -158,10 +180,18 @@ public class AutoplayController : BaseController
 
     ////////////////// PRIVATE METHODS //////////////////
 
+    private void paintButtonColor(Image image)
+    {
+        if (null != prevButtonImage)
+            this.prevButtonImage.color = new Color(1f,1f,1f,1f);
+        image.color = new Color(88f/255f, 1f, 142f/255f, 1f);
+        this.prevButtonImage = image;
+    }
+
     private void Init()
     {
         if (false == this.isInitilized) {
-            // 30개의 Text UI를 얻는다.
+            // 54개의 Text UI를 얻는다.
             if (null == this.RecentFiles[0]) {
                 // Debug.Log("INIT RecentFiles");
                 GameObject root = GameObject.Find("UI").transform.Find("STAGES").gameObject;

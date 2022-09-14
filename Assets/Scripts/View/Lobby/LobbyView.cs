@@ -1,6 +1,8 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +11,7 @@ namespace com.snowballs.SWHJ.client.view
     public class LobbyView : View
     {
         [SerializeField] private Button profileButton, startButton;
+        public GameObject StartButtonObj => this.startButton.gameObject;
         
         [SerializeField] private TMPro.TextMeshProUGUI stageLevelText;
         public InfiniteModeButtonView infiniteModeButtonView;
@@ -17,6 +20,9 @@ namespace com.snowballs.SWHJ.client.view
         
         public LobbySubMenu leftSubMenu;
         public LobbySubMenu rightSubMenu;
+
+        public GameObject passIconObj;
+        public Texture2D passKeyIconTexture;
         
         public enum EVENT
         {
@@ -25,7 +31,9 @@ namespace com.snowballs.SWHJ.client.view
             ProfileBtnClicked = 2,
             PassBtnClicked = 3,
             AttendanceBtnClicked= 4,
-            RankingBtnClicked = 5
+            RankingBtnClicked = 5,
+            PackageBtnClicked = 6,
+            PassIconInit = 7
         }
 
         public override void Refresh() { }
@@ -82,22 +90,43 @@ namespace com.snowballs.SWHJ.client.view
             GameScene.Instance.MaskController.OnFadeIn(true);
         }
 
-        public void OnPassBtn()
+        public void OnPassBtn(LobbyIcon lobbyIcon)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.PassBtnClicked);
+            this.DoEvent(EVENT.PassBtnClicked, lobbyIcon);
         }
 
-        public void OnAttendanceBtn()
+        public void OnAttendanceBtn(LobbyIcon lobbyIcon)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.AttendanceBtnClicked);
+            this.DoEvent(EVENT.AttendanceBtnClicked, lobbyIcon);
         }
 
         public void OnRankingBtn()
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.RankingBtnClicked);
+        }
+
+        public void OnPackageBtn(LobbyIcon lobbyIcon)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.PackageBtnClicked, lobbyIcon);
+        }
+
+        public void SetPassResource(int passID, GameObject passIconObj)
+        {
+            this.passIconObj = passIconObj;
+
+            var passInfo = SBDataSheet.Instance.PassInfo[passID];
+            EventResource iconRes = passInfo.GetEventResourceByIconRes();
+            WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(iconRes);
+            
+            TextureController.GetTexture(downloadPath, false, (isSuccess, newTexture) =>
+            {
+                this.passKeyIconTexture = newTexture;
+                this.DoEvent(EVENT.PassIconInit);
+            });
         }
     }
 }

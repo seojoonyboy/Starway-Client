@@ -56,6 +56,177 @@ public class HeartAutoCharger : MonoBehaviour
         catch (Exception) { }
     }
 
+    private DateTime? focusOutTime;                                 //백그라운드로 빠져나갈 당시 DateTime
+    private DateTime? focusOutChargeRefTime;                        //백그라운드로 빠져나갈 당시 서버 충전 시작 시간
+    private DateTime? focusOutNextHeartChargeTime;                  //백그라운드로 빠져나갈 당시 하트 1개 충전예정 시간
+    private TimeSpan? beforeFocusOutRemainUnlimitedHeartTimeSpan;
+    private bool hasFocus = true;
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if(hasFocus) OnFocus();
+        else OnFocusOut();
+
+        this.hasFocus = hasFocus;
+        
+        void OnFocus()
+        {
+            if (this.focusOutTime.HasValue && this.focusOutNextHeartChargeTime.HasValue && this.focusOutChargeRefTime.HasValue)
+            {
+                var now = SBTime.Instance.ServerTime;
+                TimeSpan returnTimeSpan = now - this.focusOutTime.Value;
+                SBDebug.Log(string.Format("<color=yellow> {0}초 후에 복귀함 </color>", returnTimeSpan.TotalSeconds));
+                
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                var unlimitedHeartItems = playerStorage.ActiveItems.ToList()
+                    .FindAll(x => (x.code == 1) && (SBTime.Instance.dtoTimeToServerTime(x.endedAt) >= SBTime.Instance.ServerTime));
+                bool isUnlimitedItemExist = unlimitedHeartItems.Count > 0;
+                if (isUnlimitedItemExist)
+                {
+                    SBDebug.Log("<color=green>SJW #02 무제한 하트 갱신 </color>");
+                }
+                else
+                {
+                    //이미 하트가 MAX인 경우 발동하지 않는다.
+                    if (playerStorage.Heart >= this.chargeStandard)
+                    {
+                        SBDebug.Log("<color=green>SJW #02 하트 가득참 </color>");
+                        Reset();
+                        return;
+                    }
+
+                    //다음 충전 예정시간 이후로 돌아온 경우
+                    if (this.focusOutNextHeartChargeTime.Value < now)
+                    {
+                        SBDebug.Log(string.Format("<color=green>SJW #03 일반 하트 충전시간 뒤에 돌아옴 </color>"));
+                        
+                        TimeSpan timeSpanBetweenNowAndChargeRefTime = now.Subtract(this.focusOutNextHeartChargeTime.Value);
+
+                        int res1 = (int)((float)timeSpanBetweenNowAndChargeRefTime.TotalSeconds / this.chargeTime) + 1;
+                        int wantChargeAmount = res1 * this.chargeAmount;
+
+                        SBDebug.Log(string.Format("<color=green>SJW #03 res1 : {0}</color>", res1));
+                        SBDebug.Log(string.Format("<color=green>SJW #03 res1 : {0}</color>", wantChargeAmount));
+                        
+                        if (wantChargeAmount == 0)
+                        {
+                            Reset();
+                            SBDebug.Log(string.Format("<color=green>SJW #03 wantChargeAmount zero</color>"));
+                            this.CheckCondition();
+                            return;
+                        }
+                        
+                        DateTime nextChargeRefTime = this.focusOutChargeRefTime.Value
+                            .AddSeconds(this.chargeTime * res1);
+                        string strNextChargeRefTime = SBTime.Instance.localTimeToUTC(nextChargeRefTime).ToString("o");
+                        SBDebug.Log(string.Format("<color=green>SJW #03 strNextChargeRefTime 값 : {0}</color>", strNextChargeRefTime));
+                        
+                        playerStorage.Heart += wantChargeAmount;
+                        if (playerStorage.Heart > this.chargeStandard) playerStorage.Heart = this.chargeStandard;
+                        playerStorage.HeartDto.chargeReferenceTime = strNextChargeRefTime;
+                    }
+                    else
+                    {
+                        SBDebug.Log(string.Format("<color=green>SJW #03 일반 하트 충전시간 이전에 돌아옴 </color>"));
+                    }
+
+                    // if (returnTimeSpan.TotalSeconds > this.focusOutNextHeartChargeTime.Value.Seconds)
+                    // {
+                    //     SBDebug.Log(string.Format("<color=green>SJW #03 일반 하트 충전시간 뒤에 돌아옴 </color>"));
+                    //
+                    //     if (now > this.focusOutChargeRefTime.Value)
+                    //     {
+                    //         int chargeIntervalSec = this.chargeTime;
+                    //         int chargeAmountPerInterval = this.chargeAmount;
+                    //
+                    //         TimeSpan timeSpanBetweenNowAndChargeRefTime = now.Subtract(this.focusOutChargeRefTime.Value);
+                    //         int result = (int)(((float)timeSpanBetweenNowAndChargeRefTime.TotalSeconds / chargeIntervalSec) * chargeAmountPerInterval);
+                    //
+                    //         if (result == 0)
+                    //         {
+                    //             Reset();
+                    //             this.CheckCondition();
+                    //             return;
+                    //         }
+                    //         
+                    //         SBDebug.Log(string.Format("<color=green>SJW #03 일반 하트 충전 뒤에도 충전 간경을 초과함 {0}개 추가 충전</color>", result));
+                    //         
+                    //         //플레이어 정보의 하트 충전 시간 갱신
+                    //         DateTime nextChargeRefTime = this.focusOutChargeRefTime.Value
+                    //             .AddSeconds(
+                    //                 (chargeIntervalSec * (result + 2)) - timeSpanBetweenNowAndChargeRefTime.TotalSeconds
+                    //             );
+                    //         SBDebug.Log(string.Format("<color=green>SJW #03 chargeIntervalSec * (result + 1) 결과값 : {0}</color>", chargeIntervalSec * (result + 2)));
+                    //         SBDebug.Log(string.Format("<color=green>SJW #03 nextChargeRefTime 값 : {0}</color>", nextChargeRefTime));
+                    //
+                    //         string strNextChargeRefTime = SBTime.Instance.localTimeToUTC(nextChargeRefTime).ToString("o");
+                    //         SBDebug.Log(string.Format("<color=green>SJW #03 strNextChargeRefTime 값 : {0}</color>", strNextChargeRefTime));
+                    //         playerStorage.HeartDto.chargeReferenceTime = strNextChargeRefTime;
+                    //         
+                    //         playerStorage.Heart += result;
+                    //         if (playerStorage.Heart > this.chargeStandard) playerStorage.Heart = this.chargeStandard;
+                    //     }
+                    // }
+                }
+            }
+            
+            Reset();
+            this.CheckCondition();
+        }
+        
+        void OnFocusOut()
+        {
+            this.focusOutTime = SBTime.Instance.ServerTime;
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var unlimitedHeartItems = playerStorage.ActiveItems.ToList()
+                .FindAll(x => (x.code == 1) && (SBTime.Instance.dtoTimeToServerTime(x.endedAt) >= SBTime.Instance.ServerTime));
+
+            bool isUnlimitedItemExist = unlimitedHeartItems.Count > 0;
+            if (isUnlimitedItemExist)
+            {
+                //무제한 하트가 종료되는 시간
+                var endAt =  SBTime.Instance
+                    .dtoTimeToServerTime(unlimitedHeartItems[0].endedAt);
+                DateTime now = SBTime.Instance.ServerTime;
+                
+                this.beforeFocusOutRemainUnlimitedHeartTimeSpan = endAt.Subtract(now);
+                
+                SBDebug.Log(string.Format("<color=green>SJW #01 Focus Out 시간 : {0}</color>", now));
+                SBDebug.Log(string.Format("<color=green>SJW #01 무제한 하트 종료까지 남은 시간 {0}</color>", this.beforeFocusOutRemainUnlimitedHeartTimeSpan));
+            }
+            else
+            {
+                //1. 일반 하트가 한개 충전되려면 남은 시간을 계산
+                //이미 하트가 MAX인 경우 발동하지 않는다.
+                if (playerStorage.Heart >= this.chargeStandard)
+                {
+                    SBDebug.Log("<color=green>SJW #02 하트 가득참 </color>");
+                    Reset();
+                    return;
+                }
+                
+                //충전을 하기 시작한 서버 시간
+                DateTime dtoChargeRefTime = SBTime.Instance
+                    .dtoTimeToServerTime(playerStorage.HeartDto.chargeReferenceTime);
+                DateTime now = SBTime.Instance.ServerTime;
+
+                this.focusOutChargeRefTime = dtoChargeRefTime;
+
+                //충전 완료예정 시간
+                this.focusOutNextHeartChargeTime = dtoChargeRefTime.AddSeconds(this.chargeTime);
+                SBDebug.Log(string.Format("<color=green>SJW #01 focusOutNextHeartChargeTime : {0}</color>", this.focusOutNextHeartChargeTime));
+            }
+        }
+
+        void Reset()
+        {
+            this.focusOutTime = null;
+            this.focusOutChargeRefTime = null;
+            this.focusOutNextHeartChargeTime = null;
+            this.beforeFocusOutRemainUnlimitedHeartTimeSpan = null;
+        }
+    }
+
     private void CheckCondition()
     {
         if(SceneController.currentSceneSceneId < SceneController.Scene.Lobby) return;
@@ -65,7 +236,7 @@ public class HeartAutoCharger : MonoBehaviour
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
-        Debug.Log("CheckCondition");
+        Debug.Log("<color=orange>HeartAutoCharger CheckCondition</color>");
         int heartItemProductionCode = (int)PaymentItem.Heart;
         int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
         this.chargeTime = SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeTime;
@@ -185,9 +356,10 @@ public class HeartAutoCharger : MonoBehaviour
         {
             if (!gameObject.activeInHierarchy) { yield break; }
 
-            
             now = SBTime.Instance.ServerTime;
-        
+            
+            if(!this.hasFocus) yield break;
+            
             if (now <= endTime)
             {
                 remainingTime = endTime - now;
@@ -201,6 +373,10 @@ public class HeartAutoCharger : MonoBehaviour
 
                 Debug.Log("AddSec : " + this.chargeTime);
                 DateTime nextDateTime = SBTime.Instance.UTCServerTime;
+                
+                SBDebug.Log(string.Format("playerStorage.HeartDto.chargeReferenceTime : {0}", nextDateTime));
+                SBDebug.Log(string.Format("playerStorage.HeartDto.nextDateTime.ToString('o') : {0}", nextDateTime.ToString("o")));
+                
                 playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
                 this.heartAmountText.text = playerStorage.Heart.ToString();
                 
@@ -229,7 +405,9 @@ public class HeartAutoCharger : MonoBehaviour
         {
             if(!gameObject.activeSelf) { yield break; }
             now = SBTime.Instance.ServerTime;
-
+            
+            if(!this.hasFocus) yield break;
+            
             if (now <= endTime)
             {
                 remainingTime = endTime - now;

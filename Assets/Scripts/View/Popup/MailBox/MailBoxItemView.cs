@@ -492,9 +492,8 @@ public class MailBoxItemView : EnhancedScrollerCellView
                             if ((ResponseCode)ackRes.code == ResponseCode.OK)
                             {
                                 //수령 완료 팝업
-                                List<VariationItemDto> items = responseDto.data.acquiredItems.ToList();
                                 _popup.Hide();
-                                ViewController.OpenRewardPopup(items, () =>
+                                ViewController.OpenRewardPopup(responseDto.data, () =>
                                 {
                                     // 얻은 상품을 셋팅한다.
                                     GameStorage.ItemStorage.GetReward(responseDto.data);

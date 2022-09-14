@@ -77,4 +77,9 @@ public class RewardReceivePopup : Popup
 
     }
 
+    public void UpdateContext(string contextMsg)
+    {
+        this.context.text = contextMsg;
+    }
+
 }

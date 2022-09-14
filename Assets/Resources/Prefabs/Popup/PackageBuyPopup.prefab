@@ -682,6 +682,8 @@ MonoBehaviour:
   count: {fileID: 3703311450155513273}
   infomation: {fileID: 5197604259601214919}
   buyButton: {fileID: 7999749348924547303}
+  remainingBackground: {fileID: 2550156908379872133}
+  remainingIcon: {fileID: 9060452311522959925}
 --- !u!114 &2047976880689641358
 MonoBehaviour:
   m_ObjectHideFlags: 0

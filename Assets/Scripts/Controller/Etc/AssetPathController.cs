@@ -82,15 +82,29 @@ public static class AssetPathController
     public static readonly StringBuilder PATH_ASSETDATA_FOLDER =
         new StringBuilder(UnityPath.DocumentPath + "/akjnvuw/");
     
-    public static readonly StringBuilder PATH_FOLDER_DOCUMENT = 
-        new StringBuilder(UnityPath.DocumentPath + "/asiudgasg/", Control.STRING_BUILDER_CAPACITY);         //Base Folder
+    public static readonly StringBuilder PATH_FOLDER_DOCUMENT =
+    new StringBuilder(
+#if BUILTIN_RESOURCE
+        Application.streamingAssetsPath
+#else
+        UnityPath.DocumentPath
+#endif
+        + "/asiudgasg/", Control.STRING_BUILDER_CAPACITY);         //Base Folder
+
+
     public static readonly StringBuilder PATH_FOLDER_IMAGE = 
         new StringBuilder(Control.PATH_FOLDER_DOCUMENT + "asodhsg/", Control.STRING_BUILDER_CAPACITY);      //Image
     public static readonly StringBuilder PATH_FOLDER_TITLE_IMAGE =
         new StringBuilder(Control.PATH_FOLDER_IMAGE + "timg/", Control.STRING_BUILDER_CAPACITY);            //Title Image
     
     public static readonly StringBuilder PATH_FOLDER_ASSETS =
-        new StringBuilder(UnityPath.DocumentPath + "/agitmg/", Control.STRING_BUILDER_CAPACITY);            //Assets 압축풀고 적용
+        new StringBuilder(
+#if BUILTIN_RESOURCE
+        Application.streamingAssetsPath
+#else
+        UnityPath.DocumentPath
+#endif
+            + "/agitmg/", Control.STRING_BUILDER_CAPACITY);            //Assets 압축풀고 적용
 
     public static readonly StringBuilder PATH_TUTORIAL_RECORD_FILE_PATH =
         new StringBuilder(Application.persistentDataPath + "/tutorialRecord.json");

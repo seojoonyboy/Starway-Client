@@ -14,6 +14,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 Image;
 		public Int32 BackSign;
 		public Int32 CardSkillSet;
+		public Int32 SkillBlockIcon;
 		public Boolean IsFullPartsCard;
 		public Int32 FullPartsCardFrame;
 		public Int32 GradeRewardBundle;
@@ -43,6 +44,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (CardSkillSet == default) return null;
 			return SBDataSheet.Instance.GetCardSkillSetListByBundle(CardSkillSet);
+		}
+		public ProfileResource GetProfileResourceBySkillBlockIcon()
+		{
+			if (SkillBlockIcon == default) return null;
+			return SBDataSheet.Instance.ProfileResource[SkillBlockIcon];
 		}
 		public CardFrameSet GetCardFrameSetByFullPartsCardFrame()
 		{

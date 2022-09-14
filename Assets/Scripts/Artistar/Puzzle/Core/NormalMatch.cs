@@ -62,6 +62,7 @@ namespace Artistar.Puzzle.Core
                             if (this.IsValidCell(cell) && getter(z, cell, out outputs, out matchType))
                                 result.Add(new NormalMatchResult(cell.block.type, outputs, matchType));
                         }
+            this.s.matchCount++;
             return 0 < result.Count ? result : null;
         }
 
@@ -74,6 +75,7 @@ namespace Artistar.Puzzle.Core
                 if (null != mr)
                     result.Add(mr);
             }
+            this.s.matchCount++;
             return 0 < result.Count ? result : null;
         }
 
@@ -87,6 +89,7 @@ namespace Artistar.Puzzle.Core
                 if (null != z && this.IsValidCell(cell) && getter(z, cell, out outputs, out matchType))
                     return new NormalMatchResult(cell.block.type, outputs, matchType);
             }
+            this.s.matchCount++;
             return null;
         }
 
@@ -97,6 +100,7 @@ namespace Artistar.Puzzle.Core
             var cells = new List<Cell>();
             int r = cell.row;
             int c = cell.col;
+            this.s.matchCount++;
             // _A함수는 로컬함수임, 하단에 있음
             switch (match.type) {
                 // 일반매치

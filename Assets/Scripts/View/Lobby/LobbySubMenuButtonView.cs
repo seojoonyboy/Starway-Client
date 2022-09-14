@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
+using Snowballs.Util;
 using Unity.VisualScripting;
 
 namespace com.snowballs.SWHJ.client.view
@@ -19,11 +20,16 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private RawImage mainImage;
         [SerializeField] private RawImage timerImage;
         [SerializeField] private GameObject particleEffectObj;
-
+        [SerializeField] private TextMeshProUGUI remainTimeText;
+        
+        [SerializeField] private GameObject newMark;
+        [SerializeField] private TextMeshProUGUI newMarkNumberText;
+        
         private int code;
         private Action<int> callback = null;
         private LobbyIcon lobbyIconData;
 
+        private int maxGaugeValue;
         public class Params
         {
             public LobbyIcon lobbyIconData;
@@ -32,12 +38,15 @@ namespace com.snowballs.SWHJ.client.view
             public Func<DateTime> timeFunc;
             public DateTime startAt;
             public DateTime endAt;
+
+            public int maxGaugeValue;
             
             public Action<int> callback;
         }
         
         public void Refresh(Params p)
         {
+            this.maxGaugeValue = p.maxGaugeValue;
             this.callback = p.callback;
             this.lobbyIconData = p.lobbyIconData;
             particleEffectObj.SetActive(lobbyIconData.FxUseBool);
@@ -46,6 +55,22 @@ namespace com.snowballs.SWHJ.client.view
             this.SetMainIconImage();
             this.SetTimerIconImage();
             this.ToggleGauge();
+        }
+
+        public void ActiveNewMark(int amount)
+        {
+            this.newMark.SetActive(true);
+            Canvas canvas = this.newMark.GetComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingLayerName = "ParticleEffect";
+            canvas.sortingOrder = 10000;
+            this.newMarkNumberText.text = amount.ToString();
+        }
+
+        public void DeActiveNewMark()
+        {
+            this.newMarkNumberText.text = String.Empty;
+            this.newMark.SetActive(false);
         }
 
         private void SetBackground()
@@ -96,9 +121,10 @@ namespace com.snowballs.SWHJ.client.view
                 if (isSuccess)
                 {
                     this.mainImage.gameObject.SetActive(true);
-                    this.gauge.gameObject.SetActive(this.lobbyIconData.ExpUseBool);
                     this.GetComponent<RawImage>().enabled = true;
                     this.mainImage.texture = texture;
+                    
+                    this.mainImage.SetNativeSize();
                 }
             }));
         }
@@ -109,6 +135,8 @@ namespace com.snowballs.SWHJ.client.view
 
             //code 0은 없는 경우라고 생각하면 됨
             if(timerIconResCode == 0) return;
+            
+            this.timerImage.gameObject.SetActive(true);
             
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             string iconResAddress = String.Empty;
@@ -131,27 +159,285 @@ namespace com.snowballs.SWHJ.client.view
                     this.timerImage.texture = texture;
                 }
             }));
+            
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
+
+            this.timerFunc = () =>
+            {
+                return SBTime.Instance.ServerTime;
+            };
+
+            //패스인 경우
+            if (this.lobbyIconData.LobbyIconType == 4)
+            {
+                int passID = this.lobbyIconData.PassID;
+                
+                if(SBDataSheet.Instance.PassInfo[passID] == null) return;
+                
+                //종료시점부터 하루 더 유지한다.
+                var endAt = SBDataSheet.Instance.PassInfo[passID].DT_EndAt;
+                CoroutineTaskManager.AddTask(this.PassRemainTimeTask(signal, endAt));
+            }
+            //패키지인 경우
+            else if (this.lobbyIconData.LobbyIconType == 6)
+            {
+                int packageID = this.lobbyIconData.ProductID;
+                
+                if(SBDataSheet.Instance.RecommendStore[packageID] == null) return;
+                var endAt = SBDataSheet.Instance.RecommendStore[packageID].DT_SellEndAt;
+                
+                //test code
+                //endAt = DateTime.Now.AddSeconds(30);
+                //end test code
+                
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
+            }
+            //출석인 경우
+            else if (this.lobbyIconData.LobbyIconType == 3)
+            {
+                SBDebug.Log(string.Format("출석 활성화 DaillyBonusID : {0}", this.lobbyIconData.DaillyBonusID));
+                int dailyBonusID = this.lobbyIconData.DaillyBonusID;
+                
+                if(SBDataSheet.Instance.DailyBonusInfo[dailyBonusID] == null) return;
+                var endAt = SBDataSheet.Instance.DailyBonusInfo[dailyBonusID].DT_EndAt;
+                
+                //test code
+                //endAt = DateTime.Now.AddSeconds(30);
+                //end test code
+                
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
+            }
         }
+
+        private Func<DateTime> timerFunc;
 
         private void ToggleGauge()
         {
-            this.gauge.gameObject
-                .SetActive(this.lobbyIconData.ExpUseBool);
+            //일일출석, 패키지는 원형게이지가 아닌 남은시간으로 표기한다.
+            if (this.lobbyIconData.LobbyIconType == 3 || this.lobbyIconData.LobbyIconType == 6)
+            {
+                this.gauge.gameObject
+                    .SetActive(false);
+            }
+            else
+            {
+                this.gauge.gameObject
+                    .SetActive(this.lobbyIconData.ExpUseBool);
+            }
         }
 
         public void OnClick()
         {
-            callback?.Invoke(this.lobbyIconData.Code);
+            callback?.Invoke(this.lobbyIconData.LobbyIconType);
+        }
+        
+        private IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endAt)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
+            
+            do
+            {
+                now = this.timerFunc();
+
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
+                }
+                else
+                {
+                    this.OnEndTime();
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
         }
 
-        public void BeginTimer()
+        private IEnumerator PassRemainTimeTask(CancellableSignal signal, DateTime endAt)
         {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
+            
+            do
+            {
+                now = this.timerFunc();
+
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
+                }
+                else
+                {
+                    
+                    var lastTerm = now - endAt;
+                    //하루 유예기간
+                    if (lastTerm.TotalDays - 1 <= 0)
+                    {
+                        SBDebug.Log("Pass 이벤트 하루 유예기간입니다.");
+                        int targetLocaleCode = 9992;
+                        string localeStr = string.Empty;
+                        if (playerStorage.Locale == "ko")
+                        {
+                            localeStr = SBDataSheet.Instance.EventLocale[targetLocaleCode].KoKR;
+                        }
+                        else
+                        {
+                            localeStr = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
+                        }
+                        
+                        this.remainTimeText.text = localeStr;
+                    }
+                    else
+                    {
+                        this.OnEndTime();
+                    }
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
+        }
+        
+        private void UpdateSeasonRemainingTime(TimeSpan time, string playerLocale = "ko")
+        {
+            if (time.Days >= 1)
+            {
+                int targetLocaleCode = 309;
+                string localeStr = string.Empty;
+                if (playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Days.ToString());
+                localeStr = localeStr.Replace("{1}", time.Hours.ToString());
+                this.remainTimeText.text = localeStr;
+            }
+            else if (time.Hours >= 1)
+            {
+                int targetLocaleCode = 310;
+                string localeStr = string.Empty;
+                if (playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Hours.ToString());
+                localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
+                this.remainTimeText.text = localeStr;
+            }
+            else
+            {
+                if (time.Minutes >= 1)
+                {
+                    int targetLocaleCode = 312;
+                    string localeStr = string.Empty;
+                    if (playerLocale == "ko")
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                    }
+                    else
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                    }
+                    
+                    localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
+                    localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
+                    this.remainTimeText.text = localeStr;
+                }
+                else
+                {
+                    int targetLocaleCode = 313;
+                    string localeStr = string.Empty;
+                    if (playerLocale == "ko")
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                    }
+                    else
+                    {
+                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                    }
+                    
+                    localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
+                    this.remainTimeText.text = localeStr;
+                }
+            }
+        }
+
+        private void OnEndTime()
+        {
+            SBDebug.Log(string.Format("<color=orange>OnEndTime code : {0}</color>", this.lobbyIconData.Code));
+            //기간이 끝나고 하루동안은 노출시킨다.
+            this.gameObject.SetActive(false);
+        }
+
+        public void UpdateGauge(float currExp)
+        {
+            this.gauge.fillAmount = (float)currExp / this.maxGaugeValue;
         }
 
         public void UpdateGauge(int currExp, int maxExp)
         {
             this.gauge.fillAmount = (float)currExp / maxExp;
+        }
+
+        public void TweenGauge(int fromExp, int toExp, float duration, Action cb)
+        {
+            bool isFinished = false;
+            
+            float val = fromExp;
+            float endVal = toExp;
+
+            DOTween
+                .To(() => val, x => val = x, endVal, duration)
+                .OnUpdate(() =>
+                {
+                    SBDebug.Log("Gauge Update : " + val);
+                    this.UpdateGauge(val);
+                })
+                .OnComplete(() =>
+                {
+                    SBDebug.Log(val);
+                    cb?.Invoke();
+                }
+            );
+        }
+
+        public void DoScaleBounce()
+        {
+            transform.DOPunchScale(
+                new Vector3(0.2f, -0.2f, -0.2f), 
+                0.1f, 
+                1, 
+                0.2f
+            );
+        }
+
+        private void OnDestroy()
+        {
+            DOTween.Kill(this);
         }
     }
 }

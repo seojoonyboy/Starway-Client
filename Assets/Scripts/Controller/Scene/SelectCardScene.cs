@@ -82,7 +82,6 @@ namespace com.snowballs.SWHJ.presenter
             this.selectCardView.BindEvent(SelectCardView.EVENT.Probability, (evt, arg) => { this.OnProbability((GameObject)arg); });
 
             this.selectCardView.BindEvent(SelectCardView.EVENT.SubscriptionGacha, (evt, arg) => { this.OnSubscriptionGacha((GameObject)arg); });
-            this.selectCardView.BindEvent(SelectCardView.EVENT.ADGacha, (evt, arg) => { this.OnADGacha((GameObject)arg); });
         }
 
         private void RemoveMainViewEvents()
@@ -216,8 +215,6 @@ namespace com.snowballs.SWHJ.presenter
                 }
 
                 param.isSubscriptionGacha = (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.SubscriptionGachaTicket > 0); // 날짜 계산해야함.
-
-                param.isADGacha = true;
             }
             else
             {
@@ -250,7 +247,7 @@ namespace com.snowballs.SWHJ.presenter
             param.tenAddItem = (PaymentItem)data.StoreData.N11BonusItem;
             param.addValueTen = string.Format("x{0}", data.StoreData.N11BonusValue);
 
-            param.subscriptionText = LocaleController.GetSystemLocale(108);
+            param.subscriptionText = "무료";
             param.valueOneTitle = LocaleController.GetSystemLocale(100);
             param.valueTenTitle = LocaleController.GetSystemLocale(101);
             param.valueTenSubTitle = "";
@@ -371,25 +368,6 @@ namespace com.snowballs.SWHJ.presenter
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
-                        if (type == GachaType.Basic)
-                        {
-                            CommonProcessController.TrackEvent("Gacha", "normal_gatcha1", 1);
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia", "normal_gatcha1", value : price);
-                            }
-                        }
-                        else
-                        {
-                            CommonProcessController.TrackEvent("Gacha", "event_gatcha1", storeDataCode.ToString(), value : 1);
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia",  "event_gatcha1", storeDataCode.ToString(), price);
-                            }
-                        }
-
-                 
-
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -454,38 +432,11 @@ namespace com.snowballs.SWHJ.presenter
                                     this.selectCardView.VideoPlayer.time = 0;
                                     action(() =>
                                     {
-                                        // 얻은 상품을 보여준다.
-                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
-
-                                        // 카드는 보여줄필요 없으니까 빼준다.
-                                        for (int i = 0; i < items.Count; i++)
-                                        {
-                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                            {
-                                                showItems.Add(items[i]);
-                                            }
-                                        }
-
-                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
-                                            // Tapjoy Custom Event.
-                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                            {
-                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                {
-                                                    var data = gachaResponse.data.acquiredItems[i];
-                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                    }
-                                                }
-                                            }
-                                        });
+                                        }, true);
                                     });
                                 }
                                 else
@@ -495,37 +446,11 @@ namespace com.snowballs.SWHJ.presenter
                                         LoadingIndicator.Hide();
                                         action(() =>
                                         {
-                                            // 얻은 상품을 보여준다.
-                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                            // 카드는 보여줄필요 없으니까 빼준다.
-                                            for (int i = 0; i < items.Count; i++)
-                                            {
-                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                                {
-                                                    showItems.Add(items[i]);
-                                                }
-                                            }
-
-                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
-                                                // Tapjoy Custom Event.
-                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                                {
-                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                    {
-                                                        var data = gachaResponse.data.acquiredItems[i];
-                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                        {
-                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                        }
-                                                    }
-                                                }
-                                            });
+                                            }, true);
                                         });
                                     }));
                                 }
@@ -642,8 +567,6 @@ namespace com.snowballs.SWHJ.presenter
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
-                        CommonProcessController.TrackEvent("Gacha", "normal_gatcha1", 1);
-
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -708,38 +631,11 @@ namespace com.snowballs.SWHJ.presenter
                                     this.selectCardView.VideoPlayer.time = 0;
                                     action(() =>
                                     {
-                                        // 얻은 상품을 보여준다.
-                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
-
-                                        // 카드는 보여줄필요 없으니까 빼준다.
-                                        for (int i = 0; i < items.Count; i++)
-                                        {
-                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                            {
-                                                showItems.Add(items[i]);
-                                            }
-                                        }
-
-                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
-                                            // Tapjoy Custom Event.
-                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                            {
-                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                {
-                                                    var data = gachaResponse.data.acquiredItems[i];
-                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                    }
-                                                }
-                                            }
-                                        });
+                                        }, true);
                                     });
                                 }
                                 else
@@ -749,37 +645,11 @@ namespace com.snowballs.SWHJ.presenter
                                         LoadingIndicator.Hide();
                                         action(() =>
                                         {
-                                            // 얻은 상품을 보여준다.
-                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                            // 카드는 보여줄필요 없으니까 빼준다.
-                                            for (int i = 0; i < items.Count; i++)
-                                            {
-                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                                {
-                                                    showItems.Add(items[i]);
-                                                }
-                                            }
-
-                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
-                                                // Tapjoy Custom Event.
-                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                                {
-                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                    {
-                                                        var data = gachaResponse.data.acquiredItems[i];
-                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                        {
-                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                        }
-                                                    }
-                                                }
-                                            });
+                                            }, true);
                                         });
                                     }));
                                 }
@@ -839,22 +709,7 @@ namespace com.snowballs.SWHJ.presenter
         }
 
 
-
-        public void OnADGacha(GameObject go)
-        {
-            SBDebug.Log("OnADGacha!!!!!");
-
-            CommonProcessController.ShowRewardVideo(ADType.Gacha, (isRewarded) =>
-            {
-                if(isRewarded)
-                {
-                    Toast.Active("광고 보상 완료!!!!!!", 1.0f);
-                }
-            });
-        }
-
-
-            public void OnGachaPremium(GameObject go)
+        public void OnGachaPremium(GameObject go)
         {
 
 
@@ -967,25 +822,6 @@ namespace com.snowballs.SWHJ.presenter
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
-                        if (type == GachaType.Basic)
-                        {
-                            TapjoyUnity.Tapjoy.TrackEvent("Gacha", "normal_gatcha10", 1);
-
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia", "normal_gatcha10", value : price);
-                            }
-                        }
-                        else
-                        {
-                            TapjoyUnity.Tapjoy.TrackEvent("Gacha", "event_gatcha10", storeDataCode.ToString(), value : 1);
-
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia", "event_gatcha10", storeDataCode.ToString(), price);
-                            }
-                        }
-
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -1070,37 +906,11 @@ namespace com.snowballs.SWHJ.presenter
                                     this.selectCardView.VideoPlayer.time = 0;
                                     action(() =>
                                     {
-                                        // 얻은 상품을 보여준다.
-                                        List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                        List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                        // 카드는 보여줄필요 없으니까 빼준다.
-                                        for (int i = 0; i < items.Count; i++)
-                                        {
-                                            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                            {
-                                                showItems.Add(items[i]);
-                                            }
-                                        }
-
-                                        ViewController.OpenRewardPopup(showItems, () =>
+                                        ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
-                                            // Tapjoy Custom Event.
-                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                            {
-                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                {
-                                                    var data = gachaResponse.data.acquiredItems[i];
-                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                    }
-                                                }
-                                            }
-                                        });
+                                        }, true);
                                     });
                                 }
                                 else
@@ -1110,37 +920,11 @@ namespace com.snowballs.SWHJ.presenter
                                         LoadingIndicator.Hide();
                                         action(() =>
                                         {
-                                            // 얻은 상품을 보여준다.
-                                            List<VariationItemDto> items = gachaResponse.data.acquiredItems.ToList();
-
-                                            List<VariationItemDto> showItems = new List<VariationItemDto>();
-                                            // 카드는 보여줄필요 없으니까 빼준다.
-                                            for (int i = 0; i < items.Count; i++)
-                                            {
-                                                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType != ItemDataItemType.Card)
-                                                {
-                                                    showItems.Add(items[i]);
-                                                }
-                                            }
-
-                                            ViewController.OpenRewardPopup(showItems, () =>
+                                            ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
-                                                // Tapjoy Custom Event.
-                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                                {
-                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                    {
-                                                        var data = gachaResponse.data.acquiredItems[i];
-                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                        {
-                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                        }
-                                                    }
-                                                }
-                                            });
+                                            }, true);
                                         });
                                     }));
                                 }

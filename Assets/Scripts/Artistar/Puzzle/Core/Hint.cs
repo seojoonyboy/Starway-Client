@@ -197,7 +197,6 @@ namespace Artistar.Puzzle.Core
 
         // 바로 붙어 있는 셀을 동일한 ALL 블록으로 붙여준다.
 
-
         // 노말블럭을 재설정한다.
         private List<SwapBlock> RefreshNormalBlock()
         {
@@ -240,7 +239,6 @@ namespace Artistar.Puzzle.Core
                         }
                     }
                 }
-
 
             return swaps;
 
@@ -287,8 +285,6 @@ namespace Artistar.Puzzle.Core
                 }
             return result;
         }
-
-
     }
 
     public static class ShuffleHelper 

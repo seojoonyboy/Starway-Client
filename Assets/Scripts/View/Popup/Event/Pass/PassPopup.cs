@@ -1,10 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
-using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -12,6 +13,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -39,41 +41,76 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private Button premiumAlreadyActivatedButton;
     [SerializeField] private Button waitPurchaseButton;
+    [SerializeField] private Button receiveAllButton;
+    
+    [SerializeField] private TextMeshProUGUI premiumAlreadyActivatedButtonText;
+    [SerializeField] private TextMeshProUGUI waitPurchaseButtonText;
+    [SerializeField] private TextMeshProUGUI receiveAllButtonText;
     
     [SerializeField] private PassDescriptionModal descriptionModal;
+    [SerializeField] private GameObject helpPopupDimmedObj;
+
+    [SerializeField] private GameObject infoBtnObj;
     
     public Texture2D goldInfiniteTexture;
+
+    [SerializeField] private Material greyScale;
+    
     public new class Params : Popup.Params
     {
-        public string headerText = string.Empty;
-
         public int passCode;
         public PassDto passDto;
         public PassInfo passInfo;
-        public int currentPassLevel;
+
+        public GameObject passIconObj;
         
-        public List<PassReward> passReward;
+        public List<PassRewardDto> passReward;
     }
     
     public Func<DateTime> timeFunc;
     public DateTime endTime;
 
+    private Int32? toastMsg_clickCannotReceiveLocale;                   //패스_레벨 미달성 보상 터치
+    private Int32? toastMsg_clickPremiumLocaleBeforeUnlock;             //패스_프리미엄 미구매 보상 터치
+    private Int32? toastMsg_receiveComplete;                            //패스_획득 완료 보상 터치
+    private Int32? toastMsg_goldBonusBeforeComplete;                    //패스_골드 보너스 MAX 전 보상 터치
+    
+    private Int32? buyCompleteButtonLocale;                             //활성화 완료
+    
+    private string playerLocale = String.Empty;
+
+    public GameObject passIconObj;
     public override void OnOpen()
     {
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        this.playerLocale = playerStorage.Locale;
+        
+        this.toastMsg_clickCannotReceiveLocale = 21;
+        this.toastMsg_clickPremiumLocaleBeforeUnlock = 22;
+        this.toastMsg_receiveComplete = 23;
+        this.toastMsg_goldBonusBeforeComplete = 24;
+
+        this.buyCompleteButtonLocale = 81;
+        
+        this.HideUI();
+        
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;
         this.timeFunc = () => { return SBTime.Instance.ServerTime; };
         this.endTime = pB.passInfo.DT_EndAt;
-        
-        this.scroller.Delegate = this;
-        
-        this.LoadData(pB);
+        this.passIconObj = pB.passIconObj;
+
+        this.ResizeScrollRect(() =>
+        {
+            this.scroller.Delegate = this;
+            this.LoadData(pB);
+        });
+
         this.InitTextures(pB.passInfo);
         this.InitEventTime(pB.passInfo);
         this.InitGauge(pB.passDto, pB.passInfo);
-        this.TogglePremiumButton();
-        
+        this.TogglePremiumButton(pB.passDto);
         {
             string infiniteGoldPath = this.GetInfiniteGoldAreaTextureFilePath(pB.passInfo);
             WWWFile.DownloadPath downloadPath =
@@ -84,62 +121,134 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 this.goldInfiniteTexture = texture;
             });
         }
+
+        this.showUITask = CoroutineTaskManager.AddTask(ShowUI(0.5f));
     }
 
+    private Coroutine showUITask = null;
+    private void HideUI()
+    {
+        LoadingIndicator.Show();
+        RectTransform rect = GetComponent<RectTransform>();
+        rect.localPosition = new Vector3(100000, 0, 0);
+    }
+
+    IEnumerator ShowUI(float waitTime)
+    {
+        yield return new WaitForSeconds(waitTime);
+        
+        RectTransform rect = GetComponent<RectTransform>();
+        rect.localPosition = new Vector3(0, 0, 0);
+
+        var pB = this.paramBuffer as Params;
+
+        int scrollIndex = pB.passDto.level > 0 ? pB.passDto.level - 1 : 0;
+        this.scroller.JumpToDataIndex(scrollIndex);
+        // this.scroller.JumpToDataIndex(31);
+        
+        LoadingIndicator.Hide();
+    }
+
+    private Coroutine resizeScrollRect = null;
+    
+    private void ResizeScrollRect(Action cb)
+    {
+        resizeScrollRect = CoroutineTaskManager.AddTask(Task(
+            () => cb?.Invoke()
+            )
+        );
+        
+        IEnumerator Task(Action cb)
+        {
+            yield return new WaitForEndOfFrame();
+            
+            var scrollerRect = this.scroller.GetComponent<RectTransform>();
+            float height = 1116f;
+            if (Screen.width < 1080)
+            {
+                scrollerRect.sizeDelta = new Vector2(1080f, height);
+            }
+            else
+            {
+                scrollerRect.sizeDelta = new Vector2(Screen.width, height);
+            }
+            
+            this.closeBtn.gameObject.SetActive(true);
+
+            if (Screen.width < 1080)
+            {
+                
+            }
+            else
+            {
+                RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
+                float posY = closeBtnRect.localPosition.y;
+                closeBtnRect.localPosition = new Vector3(Screen.width / 2.0f - 80f, posY);
+
+                RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
+                posY = infoBtnRect.localPosition.y;
+                infoBtnRect.localPosition = new Vector3(-1 * Screen.width / 2.0f + 80f, posY);
+            }
+            
+            cb?.Invoke();
+        }
+    }
     
     private void LoadData(Params p)
     {
         _data = new List<PassItemView.Params>();
         
-        string focusedItemBgResAddress = string.Empty;
-        
-        var rewards = p.passReward;
+        var rewards = p.passInfo.GetLevReward();
         for (int i = 0; i < rewards.Count; i++)
         {
             PassItemView.Params item = new PassItemView.Params();
             item.itemIndex = i;
             item.focusedTextureFilePath = this.GetItemFocusedFilePath(p.passInfo);
+            item.maxGoldValue = p.passInfo.GoldBonusRewardMax;
+
+            item.passDto = p.passDto;
+            item.passReward = rewards[i];
+            item.passPopup = this;
+            item.passCode = p.passCode;
+            
+            item.lastIndex = rewards.Count - 1;
+            item.onClickGoldReceive = this.OnClickGoldReceiveButton;
+            item.currentPassLevel = p.passDto.level;
             
             if (p.passDto.rewards == null) item.passRewardDto = null;
             else
             {
-                if(p.passDto.rewards.Length - 1 >= i)
-                    item.passRewardDto = p.passDto.rewards[i];
-                else
-                {
-                    item.passRewardDto = null;
-                }
+                //code값이 pass level과 매칭됨
+                var targetPassReward = p.passDto.rewards
+                    .ToList()
+                    .Find(x => x.code == item.itemIndex + 1);
+                item.passRewardDto = targetPassReward;
             }
-            
-            item.passReward = p.passReward[i];
-            item.passPopup = this;
-            item.passCode = p.passCode;
-            item.lastIndex = p.passReward.Count - 1;
-            item.onClickGoldReceive = this.OnClickGoldReceiveButton;
-            item.currentPassLevel = p.currentPassLevel;
-            
-            _data.Add(item);
 
             var verticalLayoutGroup = this.scroller.Container.GetComponent<VerticalLayoutGroup>();
             if (verticalLayoutGroup != null)
             {
                 verticalLayoutGroup.padding.bottom = 200;
-                SBDebug.Log("!!!!");
             }
+            
+            _data.Add(item);
         }
         
         //골드 획득 영역
         PassItemView.Params lastItem = new PassItemView.Params();
         lastItem.passPopup = this;
+        lastItem.passDto = p.passDto;
         lastItem.passCode = p.passCode;
-        lastItem.itemIndex = p.passReward.Count;
-        lastItem.lastIndex = p.passReward.Count - 1;
+        lastItem.itemIndex = rewards.Count;
+        lastItem.lastIndex = rewards.Count - 1;
+        lastItem.maxGoldValue = p.passInfo.GoldBonusRewardMax;
         _data.Add(lastItem);
     }
 
     private void OnClickGoldReceiveButton()
     {
-        //TODO. 골드 획득 요청
+        //scroll 갱신
+        
     }
 
     private void InitEventTime(PassInfo passInfo)
@@ -148,17 +257,14 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         DateTime startAt = passInfo.DT_StartAt;
         DateTime endAt = passInfo.DT_EndAt;
 
-        StringBuilder sb = new StringBuilder();
-        sb
-            .Append(startAt.ToString("yyyy.MM.dd"))
-            .Append(" ~ ")
-            .Append(endAt.ToString("yyyy.MM.dd"));
+        // StringBuilder sb = new StringBuilder();
+        // sb
+        //     .Append(startAt.ToString("yyyy.MM.dd"))
+        //     .Append(" ~ ")
+        //     .Append(endAt.ToString("yyyy.MM.dd"));
+        //
+        // this.eventTermValueText.text = sb.ToString();
 
-        this.eventTermValueText.text = sb.ToString();
-        
-        //이벤트 남은 시간 표시
-        
-        
         var signal = new CancellableSignal(() =>
         {
             return this == null;
@@ -166,8 +272,30 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         TimerParam timerParam = new TimerParam();
         timerParam.endTime = this.endTime;
+        
+        //test code
+        //timerParam.endTime = DateTime.Now;
+        //this.endTime = timerParam.endTime;
+        //end test code
+
         timerParam.timeFunc = this.timeFunc;
         CoroutineTaskManager.AddTask(this.RemainTimeTask(signal, timerParam));
+    }
+
+    public void ToastMessage(Int32 code)
+    {
+        string message = GetLocaleText(code);
+        Toast.Active(message, 0.8f);
+
+        string GetLocaleText(Int32? localeCode)
+        {
+            if(!localeCode.HasValue) return String.Empty;
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            if (playerStorage.Locale == "ko") return SBDataSheet.Instance.SystemLocale[localeCode.Value].KoKR;
+            return SBDataSheet.Instance.SystemLocale[localeCode.Value].EnUS;
+        }
     }
 
     private string GetItemFocusedFilePath(PassInfo passInfo)
@@ -221,23 +349,124 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             .Append(totalExp);
 
         this.topGaugeValueText.text = sb.ToString();
-        this.topGaugeLevelValueText.text = passDto.level.ToString();
+
+        if (passDto.level == 0) this.topGaugeLevelValueText.text = "1";
+        else this.topGaugeLevelValueText.text = passDto.level.ToString();
     }
 
-    private void TogglePremiumButton()
+    private void TogglePremiumButton(PassDto passDto)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerDto.pass.isPremium;    //프리미엄 구독중인가?
-        if (isPremium)
+        
+        //이벤트 기간이 끝난 경우
+        DateTime now = this.timeFunc();
+        if (now > this.endTime)
         {
-            this.premiumAlreadyActivatedButton.gameObject.SetActive(true);
+            this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
             this.waitPurchaseButton.gameObject.SetActive(false);
+            this.receiveAllButton.gameObject.SetActive(true);
         }
         else
         {
-            this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
-            this.waitPurchaseButton.gameObject.SetActive(true);
+            //이벤트 기간인 경우
+            if (isPremium)
+            {
+                this.premiumAlreadyActivatedButton.gameObject.SetActive(true);
+                this.waitPurchaseButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
+                this.waitPurchaseButton.gameObject.SetActive(true);
+            }
         }
+
+        if (playerStorage.Locale == "ko")
+        {
+            if (this.buyCompleteButtonLocale.HasValue)
+            {
+                this.premiumAlreadyActivatedButtonText.text =
+                    SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].KoKR;
+
+                this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].KoKR;
+            }
+            else this.premiumAlreadyActivatedButtonText.text = "활성화 완료";
+            
+            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].KoKR;
+        }
+        else
+        {
+            if (this.buyCompleteButtonLocale.HasValue)
+            {
+                this.premiumAlreadyActivatedButtonText.text =
+                    SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].EnUS;
+                
+                this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].EnUS;
+            }
+            else this.waitPurchaseButtonText.text = "활성화";
+            
+            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
+        }
+        
+        //획득할 보상이 없는 경우 모두 받기 버튼 비활성화
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passDto.code);
+        if (receivableCount == 0)
+        {
+            this.receiveAllButton.interactable = false;
+            this.receiveAllButton.image.material = this.greyScale;
+        }
+        else
+        {
+            this.receiveAllButton.interactable = true;
+            this.receiveAllButton.image.material = null;
+        }
+    }
+
+    /// <summary>
+    /// 이벤트 종료시 모두 받기 버튼 클릭을 통한 보상 요청
+    /// </summary>
+    public void RequestAllRewards()
+    {
+        Params pB = paramBuffer as Params;
+        PassReceiveDto passReceiveDto = new PassReceiveDto(pB.passCode, true);
+        RequestDto<PassReceiveDto> requestDto =
+            new RequestDto<PassReceiveDto>(
+                0, 
+                passReceiveDto, 
+                Guid.NewGuid().ToString(), 
+                SBTime.Instance.ISOServerTime
+            );
+        
+        GamePass.Receive(requestDto, responseDto =>
+        {
+            if (responseDto.code == (int)ResponseCode.OK)
+            {
+                //GameHistory Ack 체크
+                int passAckCode = pB.passCode;        //해당 Pass의 시트코드
+                HistoryDto dto = new HistoryDto("PassInfo", passAckCode);
+                RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                GameHistory.Ack(historyReqDto, ackResponse =>
+                {
+                    if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                    {
+                        SBDebug.Log("<color=green>수령 Ack 완료</color>");
+                    }
+                    else
+                    {
+                        SBDebug.Log("<color=red>수령 Ack 실패</color>");
+                    }
+                });
+
+                this.ToastMessage(82);
+                this.RefreshForce(pB);
+            }
+            else
+            {
+                SBDebug.Log("<color=red>수령 요청 실패</color>");
+            }
+        });
     }
     
     private void InitTextures(PassInfo passInfo)
@@ -392,7 +621,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 String.Empty, 
                 middle4ResFilePath
             );
-            
+
             TextureController.GetTexture(middle4ResDownloadPath, false, (isSuccess, texture) =>
             {
                 this.innerBg.sprite = Sprite.Create(
@@ -400,6 +629,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                     new Rect(0, 0, texture.width, texture.height), 
                     new Vector2(0.5f, 0.5f), 100.0f
                 );
+                
+                RectTransform innerBgRect = this.innerBg.GetComponent<RectTransform>();
+                innerBgRect.sizeDelta = new Vector2(texture.width, 1920);
                 
                 //this.innerBg.SetNativeSize();
             });
@@ -449,7 +681,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             }
             else
             {
-                //this.SetEndTime();
+                //프리미엄 버튼을 모두 받기 버튼으로 변경
+                this.OnEndTime();
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -461,23 +694,114 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     {
         if (time.Days >= 1)
         {
-            this.remainTimeValueText.text = string.Format("{0}일 {1}시간 {2}분 {3}초", time.Days, time.Hours, time.Minutes, time.Seconds);
+            int targetLocaleCode = 301;
+            string localeStr = string.Empty;
+            if (this.playerLocale == "ko")
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+            }
+            else
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+            }
+            
+            localeStr = localeStr.Replace("{0}", time.Days.ToString());
+            localeStr = localeStr.Replace("{1}", time.Hours.ToString());
+            this.remainTimeValueText.text = localeStr;
         }
         else if (time.Hours >= 1)
         {
-            this.remainTimeValueText.text = string.Format("{0}시간 {1}분 {2}초", time.Hours, time.Minutes, time.Seconds);
+            int targetLocaleCode = 302;
+            string localeStr = string.Empty;
+            if (this.playerLocale == "ko")
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+            }
+            else
+            {
+                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+            }
+            
+            localeStr = localeStr.Replace("{0}", time.Hours.ToString());
+            localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
+            this.remainTimeValueText.text = localeStr;
         }
         else
         {
             if (time.Minutes >= 1)
             {
-                this.remainTimeValueText.text = string.Format("{0}분 {1}초", time.Minutes, time.Seconds);
+                int targetLocaleCode = 304;
+                string localeStr = string.Empty;
+                if (this.playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
+                localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
+                this.remainTimeValueText.text = localeStr;
             }
             else
             {
-                this.remainTimeValueText.text = string.Format("{0}초 남음", time.Seconds);
+                int targetLocaleCode = 305;
+                string localeStr = string.Empty;
+                if (this.playerLocale == "ko")
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
+                }
+                else
+                {
+                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
+                }
+                
+                localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
+                this.remainTimeValueText.text = localeStr;
             }
         }
+    }
+
+    private bool isTimeEndTaskCalled = false;
+    private void OnEndTime()
+    {
+        if(isTimeEndTaskCalled) return;
+
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        int targetLocaleCode = 9992;
+        if (playerStorage.Locale == "ko")
+        {
+            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].KoKR;
+        }
+        else
+        {
+            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
+        }
+
+        Params pB = paramBuffer as Params;
+        this.TogglePremiumButton(pB.passDto);
+        this.isTimeEndTaskCalled = true;
+    }
+
+    public void OpenInfoPopup()
+    {
+        this.helpPopupDimmedObj.SetActive(true);
+        
+        HelpPopup.Params param = new HelpPopup.Params();
+        param.Code = 93;
+        
+        var data = SBDataSheet.Instance.PopupInfo[param.Code];
+        param.isCloseBtnNeed = data.CloseBtnBool;
+        param.helpPath = TextureController.GetTexturePath(data.GetSystemResourceByDesImage());
+        
+        Popup.Load("HelpPopup", param, (popup, result) =>
+        {
+            if (result.isOnOk) { }
+            
+            this.helpPopupDimmedObj.SetActive(false);
+        });
     }
 
     public void OnOpenRewardDescriptionModal(List<ItemBox> itemBoxes)
@@ -576,7 +900,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     public void OnClickToBuyPremiumPass()
     {
-        var item = GameStorage.StoreStorage.RecommendStoreDisplayList[2];
+        var item = GameStorage.StoreStorage.RecommendStoreDisplayList.Find(x => x.GoodsType == 2);
+        // var item = GameStorage.StoreStorage.RecommendStoreDisplayList[2];
+        if(item == null) return;
         
         PassBuyPopup.Params passBuyPopup = new PassBuyPopup.Params();
         passBuyPopup.Code = 76;
@@ -613,6 +939,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             if (result.isOnOk)
             {
+                //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                playerStorage.PlayerDto.pass.isPremium = true;
+                
                 //팝업 ReOpen
                 this.ReOpenPopup();
             }
@@ -620,10 +950,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         });
         
         //test code
-        //팝업 ReOpen
-        // this.result = new Result();
-        // this.result.args = true;
-        // base.OnTriggerX();
+        // this.ReOpenPopup();
         //end test code
     }
 
@@ -634,34 +961,79 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         base.OnTriggerX();
     }
 
-    public void RefreshForce()
+    /// <summary>
+    /// Storage단에서 보상 획득 이후 갱신
+    /// </summary>
+    public void RefreshForce(int passCode, int itemIndex, AcquiredItemDto acquiredItemDto, bool isPremium)
     {
-        Params pB = this.paramBuffer as Params;
-        CodeDto codeDto = new CodeDto(pB.passCode);
+        SBDebug.Log(string.Format("passcode : {0}, itemIndex : {1}", passCode, itemIndex));
         
-        ushort stageChangeRequestCount = 0;
-        string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
-        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
-            0, 
-            codeDto, 
-            Guid.NewGuid().ToString(), 
-            timeHash
-        );
+        //Storage 단에서 Data를 갱신한다. (EventStorage)
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var targetEventData = eventStorage.GetPassEventData(passCode);
         
-        GamePass.GetPass(requestDto, (responseDto) =>
+        //EventStorage 갱신
+        if(targetEventData == null) return;
+        targetEventData.UpdateReceiveInfo(itemIndex, isPremium);
+
+        //PlayerStorage 갱신
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
+        
+        var pB = this.paramBuffer as Params;
+        if (pB != null)
         {
-            if (responseDto.code == (int)ResponseCode.OK)
+            pB.passDto.rewards = targetEventData.passDto.rewards;
+            this.paramBuffer = pB;
+
+            int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passCode);
+            LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+            if(receivableCount == 0) buttonView.DeActiveNewMark();
+            else buttonView.ActiveNewMark(receivableCount);
+            
+            this.LoadData(pB);
+        }
+        
+        this.scroller.ReloadData();
+        this.scroller.JumpToDataIndex(itemIndex);
+    }
+
+    public void RefreshForce(Params pB)
+    {
+        //Storage 단에서 Data를 갱신한다. (EventStorage)
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var targetEventData = eventStorage.GetPassEventData(pB.passCode);
+        
+        //EventStorage 갱신
+        if(targetEventData == null) return;
+
+        foreach (PassReward passReward in pB.passInfo.GetLevReward())
+        {
+            //Note. 모두 받기 프로토콜 수행시 서버쪽에서는 1레벨 보상까지 받아짐
+            if (pB.passDto.level < passReward.PassLevel)
             {
-                var passInfo = SBDataSheet.Instance.PassInfo[pB.passCode];
-                
-                pB.passInfo = passInfo;
-                pB.passDto = responseDto.data;
-                if(passInfo != null)
-                    pB.passReward = SBDataSheet.Instance.GetPassRewardListByBundle(passInfo.Code);
-                
-                this.LoadData(pB);
-                this.scroller.ReloadData();
+                targetEventData.UpdateReceiveInfo(pB.passDto.level, false);
+                if(pB.passDto.isPremium) targetEventData.UpdateReceiveInfo(pB.passDto.level, true);
             }
-        });
+        }
+        
+        pB.passDto.rewards = targetEventData.passDto.rewards;
+        this.paramBuffer = pB;
+        
+        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(pB.passCode);
+        LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+        if(receivableCount == 0) buttonView.DeActiveNewMark();
+        else buttonView.ActiveNewMark(receivableCount);
+
+        this.TogglePremiumButton(pB.passDto);
+        
+        this.LoadData(pB);
+        this.scroller.ReloadData();
+    }
+
+    private void OnDestroy()
+    {
+        if(this.showUITask != null) 
+            CoroutineTaskManager.RemoveTask(this.showUITask);
     }
 }

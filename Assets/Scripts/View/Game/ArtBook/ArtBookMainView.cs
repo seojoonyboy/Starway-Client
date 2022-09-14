@@ -1,3 +1,5 @@
+using com.snowballs.SWHJ.type;
+using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -23,6 +25,17 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        [SerializeField] private GameObject specialButton;
+        [SerializeField] private GameObject speciaNew;
+        [SerializeField] private TMP_Text specialText;
+
+
+        [SerializeField] private GameObject levelButton;
+        [SerializeField] private GameObject levelNew;
+        [SerializeField] private TMP_Text levelText;
+
+        [SerializeField] private DOTweenAnimation tween;
+
         // 스크롤에서 생성되어지는 프리팹
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
@@ -44,9 +57,16 @@ namespace com.snowballs.SWHJ.client.view
         ArtBookCellView.OnGetParamDelegate onGetParamDelegate;
 
         ArtBookCellView.OnClickDelegate onClickDelegate;
+
         public override void Refresh()
         {
             scroller.Delegate = this;
+        }
+
+        public void SetText(string level, string special)
+        {
+            this.levelText.text = level;
+            this.specialText.text = special;
         }
 
         public void SetData(int maxCount, float width, ArtBookCellView.OnGetParamDelegate onGetParamDelegate, ArtBookCellView.OnClickDelegate onClickDelegate)
@@ -59,6 +79,11 @@ namespace com.snowballs.SWHJ.client.view
             this.onClickDelegate = onClickDelegate;
 
             this.scroller.ReloadData();
+        }
+
+        public void ClearData()
+        {
+            this.scroller.ClearAll();
         }
 
         public int GetNumberOfCells(EnhancedScroller scroller)
@@ -88,6 +113,26 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Help, go);
         }
+
+
+        public void ChangeState(MagazineType type, bool isNew)
+        {
+            if(type == MagazineType.Level)
+            {
+                this.levelButton.gameObject.SetActive(false);
+                this.specialButton.gameObject.SetActive(true);
+
+                this.speciaNew.gameObject.SetActive(isNew);
+            }
+            else
+            {
+                this.levelButton.gameObject.SetActive(true);
+                this.specialButton.gameObject.SetActive(false);
+
+                this.levelNew.gameObject.SetActive(isNew);
+            }
+        }
+
 
     }
 }

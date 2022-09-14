@@ -32,8 +32,13 @@ namespace Artistar.Puzzle.Core
         private Stage s;
         private HashSet<Block> uniq = new HashSet<Block>();
 
-        public CardSkillMatch(Stage stage) {
+        public CardSkillMatch(Stage stage, List<Block> excludedBlocks = null) {
             this.s = stage;
+            // 매칭에 포함 안되어야 할 블록들
+            if (null != excludedBlocks)
+                foreach (Block block in excludedBlocks)
+                    if (null != block)
+                        this.uniq.Add(block);
         }
 
         private static Dictionary<int, CardSkill> cardSkills = null;
@@ -66,9 +71,24 @@ namespace Artistar.Puzzle.Core
             cardSkills = result;
         }
 
-        public CardSkillMatchResult Analyse2(CardSkillType type)
+        public CardSkillMatchResult Analyse3(Cell me)
         {
-            Cell me = null;
+#if AUTOPLAY_IN_SCENE
+            CardSkillType type = CardSkillType.Emerald_Horizontal_3;
+            var result = this.Analyse(type, me);
+            return result;
+#else
+            // TODO: 카드스킬번호로부터 카드스킬타입을 얻고
+            int skillBlockNo = me.block.cardSkillNo;
+            var skillSet = SBDataSheet.Instance.CardInfo[me.block.cardSkillNo].GetCardSkillSet();
+            CardSkillType type = (CardSkillType)skillSet[me.block.cardGrade - 1].SkillType;
+            var result = this.Analyse2(type, me);
+            return result;
+#endif
+        }
+
+        public CardSkillMatchResult Analyse2(CardSkillType type, Cell me = null)
+        {
             List<Cell> cells = null;
             // DataSheet로부터 값을 얻는다.
             if (null == cardSkills)
@@ -82,12 +102,13 @@ namespace Artistar.Puzzle.Core
                 int height;
                 getWH(out width, out height);
                 // Debug.Log("CODE = " + code + ", W=" + width + ", H=" + height);
-                me = this.getMe(width, height);
+                if (null == me)
+                    me = this.getMe(width, height);
                 cells = new List<Cell>();
                 foreach (var o in cskill.cells)
                     A(o.or, o.oc);
             } else {
-                me = null;
+                // me = null;
                 cells = this.getCellsRandomly(cskill.randomSize);
             }
             CardSkillMatchResult result = new CardSkillMatchResult();
@@ -95,6 +116,8 @@ namespace Artistar.Puzzle.Core
             result.me = me;
             result.cells = cells;
             return result;
+
+
             void getWH(out int width, out int height) {
                 int minW = 999, maxW = -999;
                 int minH = 999, maxH = -999;
@@ -124,50 +147,56 @@ namespace Artistar.Puzzle.Core
             }
         }
 
-        public CardSkillMatchResult Analyse(CardSkillType type)
+        public CardSkillMatchResult Analyse(CardSkillType type, Cell me = null)
         {
-            Cell me = null;
+            // Cell me = null;
             List<Cell> cells = new List<Cell>();
             switch (type) {
                 // 1.가로 제거 (기준+1), 3칸
                 case CardSkillType.Emerald_Horizontal_3:
-                    me = this.getMe(3, 1);
+                    if (null == me)
+                        me = this.getMe(3, 1);
                     A(0,-1); A(0,0); A(0,1);
                     break;
                 // 2.세로 제거 (기준+1), 3칸
                 case CardSkillType.Emerald_Vertical_3:
-                    me = this.getMe(1,3);
+                    if (null == me)
+                        me = this.getMe(1,3);
                     A(-1,0);
                     A(0,0);
                     A(1,0);
                     break;
                 // 3./모양 제거 (기준+1) 3칸
                 case CardSkillType.Emerald_Right_Diagonal_3:
-                    me = this.getMe(3,3);
+                    if (null == me)
+                        me = this.getMe(3,3);
                             A(-1,1);
                         A(0,0);
                     A(1,-1);
                     break;
                 // 4.\모양 제거 (기준+1), 3칸
                 case CardSkillType.Emerald_Left_Diagonal_3:
-                    me = this.getMe(3,3);
+                    if (null == me)
+                        me = this.getMe(3,3);
                     A(-1,-1);
                         A(0,0);
                             A(1,1);
                     break;
                 // 5.랜덤 셀 3개 SpecialAttack, 3칸
                 case CardSkillType.Emerald_Random_3:
-                    me = null;
+                    // me = null;
                     cells = this.getCellsRandomly(3);
                     break;
                 // 6.가로 제거 (기준+2), 5칸
                 case CardSkillType.Sapphire_Horizontal_5:
-                    me = this.getMe(5, 1);
+                    if (null == me)
+                        me = this.getMe(5, 1);
                     A(0,-2); A(0,-1); A(0,0); A(0,1); A(0,2);
                     break;
                 // 7.세로 제거 (기준+2), 5칸
                 case CardSkillType.Sapphire_Vertical_5:
-                    me = this.getMe(1, 5);
+                    if (null == me)
+                        me = this.getMe(1, 5);
                     A(-2,0);
                     A(-1,0);
                     A(0,0);
@@ -176,7 +205,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 8./모양 제거 (기준+2), 5칸
                 case CardSkillType.Sapphire_Right_Diagonal_5:
-                    me = this.getMe(5, 5);
+                    if (null == me)
+                        me = this.getMe(5, 5);
                                     A(-2,2);
                                 A(-1,1);
                             A(0,0);
@@ -185,7 +215,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 9.\모양 제거 (기준+2), 5칸
                 case CardSkillType.Sapphire_Left_Diagonal_5:
-                    me = this.getMe(5, 5);
+                    if (null == me)
+                        me = this.getMe(5, 5);
                     A(-2,-2);
                         A(-1,-1);
                             A(0,0);
@@ -194,31 +225,35 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 10.X자 제거 (기준+1), 5칸
                 case CardSkillType.Sapphire_Cross_5:
-                    me = this.getMe(3,3);
+                    if (null == me)
+                        me = this.getMe(3,3);
                     A(-1,-1); A(-1,1);
                         A(0,0);
                     A(1,-1); A(1,1);
                     break;
                 // 11.+자 제거 (기준+1), 5칸
                 case CardSkillType.Sapphire_Plus_5:
-                    me = this.getMe(3,3);
+                    if (null == me)
+                        me = this.getMe(3,3);
                              A(-1,0);
                     A(0,-1); A(0,0); A(0,1);
                              A(1,0);
                     break;
                 // 12.랜덤 셀 5개 SpecialAttack, 5칸
                 case CardSkillType.Sapphire_Random_5:
-                    me = null;
+                    // me = null;
                     cells = this.getCellsRandomly(5);
                     break;
                 // 13.가로 제거 (기준+4), 9칸
                 case CardSkillType.Ruby_Horizontal_9:
-                    me = this.getMe(9, 1);
+                    if (null == me)
+                        me = this.getMe(9, 1);
                     A(0,-4); A(0,-3); A(0,-2); A(0,-1); A(0,0); A(0,1); A(0,2); A(0,3); A(0,4);
                     break;
                 // 14.세로 제거 (기준+4), 9칸
                 case CardSkillType.Ruby_Vertical_9:
-                    me = this.getMe(1, 9);
+                    if (null == me)
+                        me = this.getMe(1, 9);
                     A(-4,0);
                     A(-3,0);
                     A(-2,0);
@@ -231,7 +266,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 15./모양 제거 (기준+4), 9칸
                 case CardSkillType.Ruby_Right_Diagonal_9:
-                    me = this.getMe(9, 9);
+                    if (null == me)
+                        me = this.getMe(9, 9);
                                                     A(-4,4);
                                                 A(-3,3);
                                             A(-2,2);
@@ -244,7 +280,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 16.\모양 제거 (기준+4), 9칸
                 case CardSkillType.Ruby_Left_Diagonal_9:
-                    me = this.getMe(9, 9);
+                    if (null == me)
+                        me = this.getMe(9, 9);
                     A(-4,-4);
                         A(-3,-3);
                             A(-2,-2);
@@ -257,7 +294,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 17.X자 제거 (기준+2), 9칸
                 case CardSkillType.Ruby_Cross_9:
-                    me = this.getMe(5, 5);
+                    if (null == me)
+                        me = this.getMe(5, 5);
                     A(-2,-2);       A(-2,2);
                         A(-1,-1); A(-1,1);
                             A(0,0);
@@ -266,7 +304,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 18.+자 제거 (기준+2), 9칸
                 case CardSkillType.Ruby_Plus_9:
-                    me = this.getMe(5, 5);
+                    if (null == me)
+                        me = this.getMe(5, 5);
                                       A(-2,0);
                                       A(-1,0);
                     A(0,-2); A(0,-1); A(0,0); A(0,1); A(0,2);
@@ -275,19 +314,21 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 19.3*3 제거 (9칸)
                 case CardSkillType.Ruby_3x3_9:
-                    me = this.getMe(3, 3);
+                    if (null == me)
+                        me = this.getMe(3, 3);
                     A(-1,-1); A(-1,0); A(-1,1);
                     A(0,-1);  A(0,0);  A(0,1);
                     A(1,-1);  A(1,0);  A(1,1);
                     break;
                 // 20.랜덤 셀 9개 SpecialAttack, 9칸
                 case CardSkillType.Ruby_Random_9:
-                    me = null;
+                    // me = null;
                     cells = this.getCellsRandomly(9);
                     break;
                 // 21.X자 제거 (기준+4), 17칸
                 case CardSkillType.Gold_Cross_17:
-                    me = this.getMe(9,9);
+                    if (null == me)
+                        me = this.getMe(9,9);
                     A(-4,-4);                       A(-4,4);
                         A(-3,-3);               A(-3,3);
                             A(-2,-2);       A(-2,2);
@@ -300,7 +341,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 22.+자 제거 (기준+4), 17칸
                 case CardSkillType.Gold_Plus_17:
-                    me = this.getMe(9,9);
+                    if (null == me)
+                        me = this.getMe(9,9);
                                                         A(-4,0);
                                                         A(-3,0);
                                                         A(-2,0);
@@ -313,7 +355,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 23.가로 제거 +8칸, 17칸
                 case CardSkillType.Gold_Horizontal_Cross_17:
-                    me = this.getMe(9,5);
+                    if (null == me)
+                        me = this.getMe(9,5);
                                       A(-2,-2);                         A(-2,2);
                                                A(-1,-1);        A(-1,1);
                     A(0,-4); A(0,-3); A(0,-2); A(0,-1); A(0,0); A(0,1); A(0,2); A(0,3); A(0,4);
@@ -322,7 +365,8 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 24.세로 제거 +8칸, 17칸
                 case CardSkillType.Gold_Vertical_Cross_17:
-                    me = this.getMe(5,9);
+                    if (null == me)
+                        me = this.getMe(5,9);
                                       A(-4,0);
                                       A(-3,0);
                     A(-2,-2);         A(-2,0);          A(-2,2);
@@ -335,14 +379,16 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 25.가로 3*5 제거 +2칸, 17칸
                 case CardSkillType.Gold_Horizontal_Elipse_17:
-                    me = this.getMe(9,3);
+                    if (null == me)
+                        me = this.getMe(9,3);
                              A(-1,-3); A(-1,-2); A(-1,-1); A(-1,0); A(-1,1); A(-1,2); A(-1,3);
                     A(0,-4); A(0,-3);  A(0,-2);  A(0,-1);  A(0,0);  A(0,1);  A(0,2);  A(0,3);  A(0,4);
                              A(1,-3);  A(1,-2);  A(1,-1);  A(1,0);  A(1,1);  A(1,2);  A(1,3);
                     break;
                 // 26.세로 3*5 제거 +2칸, 17칸
                 case CardSkillType.Gold_Vertical_Elipse_17:
-                    me = this.getMe(3,9);
+                    if (null == me)
+                        me = this.getMe(3,9);
                               A(-4,0);
                     A(-3,-1); A(-3,0); A(-3,1);
                     A(-2,-1); A(-2,0); A(-2,1);
@@ -355,7 +401,7 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 27.랜덤 셀 17셀 SpecialAttack
                 case CardSkillType.Gold_Random_17:
-                    me = null;
+                    //me = null;
                     cells = this.getCellsRandomly(17);
                     break;
             }

@@ -1,8 +1,16 @@
 using System;
+using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
+using UnityEngine;
 
 namespace Artistar.Puzzle.Core
 {
+
+    public class Piece {
+        public BlockType blockType;
+        public int normalSidePoint;
+    }
+
     public class Block : Base
     {
         public BlockType type;
@@ -26,12 +34,33 @@ namespace Artistar.Puzzle.Core
         public string nick = null;
         public BlockRank rank;
 
+        // 풍선계열 2x2의 내부 풍선들 구현용
+        public List<Piece> pieces = new List<Piece>();
+
+        // 매칭 중복용으로 사용됨, 2x2타입용, 풍선, 금고
+        public List<int> matchNumbers = new List<int>();
+
+        // 카드 스킬용
+        public int cardSkillNo = 0;
+        public Texture2D skillBlockTexture;
+        public Texture2D skillBlockBeforeRemoveEffectTexture;
+        public int cardGrade = 1;
+
         public bool IsDead {
             get {
-                return
-                    this.normalPoint <= 0 &&
-                    this.normalSidePoint <= 0 &&
-                    this.specialPoint <= 0;
+                switch (this.type) {
+                    case BlockType.RainbowBalloonBox:
+                    case BlockType.RedBalloonBox:
+                    case BlockType.YellowBalloonBox:
+                    case BlockType.GreenBalloonBox:
+                    case BlockType.PurpleBalloonBox:
+                        return pieces.Count <= 0;
+                    default:
+                        return
+                            this.normalPoint <= 0 &&
+                            this.normalSidePoint <= 0 &&
+                            this.specialPoint <= 0;
+                }
             }
         }
 
@@ -86,7 +115,9 @@ namespace Artistar.Puzzle.Core
                     this.type == BlockType.PaperPlaneMirrorball ||
                     this.type == BlockType.BombBomb ||
                     this.type == BlockType.BombMirrorball ||
-                    this.type == BlockType.MirrorballMirrorball;
+                    this.type == BlockType.MirrorballMirrorball ||
+                    // 카드스킬블록은 특수블록으로 취급
+                    this.type == BlockType.CardSkill;
             }
         }
 
@@ -104,7 +135,52 @@ namespace Artistar.Puzzle.Core
                     this.type == BlockType.RedCarpet ||
                     this.type == BlockType.Woodbox ||
                     this.type == BlockType.Puddle ||
-                    this.type == BlockType.Stand;
+                    this.type == BlockType.Stand || 
+                    
+                    this.type == BlockType.IceCube ||
+                    this.type == BlockType.TopiarySpring ||
+                    this.type == BlockType.TopiaryWinter ||
+                    this.type == BlockType.FloorLamp ||
+
+                    // 동일기능, 럭키볼타입 추가 = Lockyball(703)
+                    this.type == BlockType.TeaCup ||
+                    this.type == BlockType.Vase ||
+                    this.type == BlockType.Pumpkin ||
+                    this.type == BlockType.Lantern ||
+
+                    // 동일기능, 보석타입 추가 = Gemstone(707)
+                    this.type == BlockType.Coconut ||
+                    this.type == BlockType.CannedSoda ||
+                    this.type == BlockType.CannedFood ||
+                    this.type == BlockType.JewelStash ||
+
+                    // 동일기능, 잔디타입 추가 = Grass(704)
+                    this.type == BlockType.Snow ||
+
+                    // 동일기능, 2x2 관중석타입 추가 = Stand(712)
+                    this.type == BlockType.Pizza ||
+                    this.type == BlockType.Fridge ||
+                    this.type == BlockType.Fishbowl ||
+
+                    // 신규기능, 2x2 풍선타입
+                    this.type == BlockType.RainbowBalloonBox ||
+                    this.type == BlockType.RedBalloonBox ||
+                    this.type == BlockType.YellowBalloonBox ||
+                    this.type == BlockType.GreenBalloonBox ||
+                    this.type == BlockType.PurpleBalloonBox ||
+
+                    // 신규기능, 색깔나무상자
+                    this.type == BlockType.RedWoodbox ||
+                    this.type == BlockType.YellowWoodbox ||
+                    this.type == BlockType.GreenWoodbox ||
+                    this.type == BlockType.PurpleWoodbox ||
+
+                    // 신규기능, 2x2 금고
+                    this.type == BlockType.Vault ||
+
+                    // 신규기능, 금속상자
+                    this.type == BlockType.IronBox
+                    ;
             }
         }
 
@@ -223,7 +299,16 @@ namespace Artistar.Puzzle.Core
                 case BlockType.ShootingStar:
                 case BlockType.Trophy:
                 case BlockType.Luckyball:
+                case BlockType.TeaCup:
+                case BlockType.Vase:
+                case BlockType.Pumpkin:
+                case BlockType.Lantern:
                 case BlockType.Gemstone:
+                case BlockType.Coconut:
+                case BlockType.CannedSoda:
+                case BlockType.CannedFood:
+                case BlockType.JewelStash:
+                case BlockType.CardSkill:
                     return BlockAttr.Movable;
                 default:
                     return BlockAttr.Fixable;
@@ -254,6 +339,18 @@ namespace Artistar.Puzzle.Core
                 obj.Add("nick", this.nick);
             if (BlockRank.None != this.rank)
                 obj.Add("rank", (int)this.rank);
+            if (0 < this.pieces.Count) {
+                JArray pieces = new JArray();
+                foreach (Piece p in this.pieces) {
+                    var pobj = new JObject();
+                    pobj.Add("blockType", (int)p.blockType);
+                    pobj.Add("normalSidePoint", (int)p.normalSidePoint);
+                    pieces.Add(pobj);
+                }
+                obj.Add("pieces", pieces);
+            }
+            if (0 < this.cardSkillNo)
+                obj.Add("cardSkillNo", this.cardSkillNo);
             return obj;
         }
 
@@ -278,7 +375,17 @@ namespace Artistar.Puzzle.Core
                     this.rank = (BlockRank)(int)obj["rank"];
             } else 
                 this.rank = BlockRank.None;
-            
+            // for Bolloon (2x2)
+            this.pieces.Clear();
+            JArray pieces = obj["pieces"] as JArray;
+            if (null != pieces)
+                foreach (JObject o in pieces) {
+                    Piece p = new Piece();
+                    p.blockType = (BlockType)(int)o["blockType"];
+                    p.normalSidePoint = (int)(o["normalSidePoint"] ?? 0);
+                    this.pieces.Add(p);
+                }
+            this.cardSkillNo = (int)(obj["cardSkillNo"] ?? 0);
         }
     }
 }

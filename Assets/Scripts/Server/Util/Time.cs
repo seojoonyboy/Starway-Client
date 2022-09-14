@@ -66,6 +66,13 @@ namespace Snowballs.Util
             var datetime = DateTime.Parse(_time, null, System.Globalization.DateTimeStyles.RoundtripKind);
             return datetime.AddHours(timezone == int.MinValue ? 0 : timezone);
         }
+
+        public DateTime localTimeToUTC(DateTime localTime)
+        {
+            return localTime
+                .AddHours(timezone == int.MinValue ? 0 : -timezone)
+                .AddMilliseconds(timeOffset == long.MinValue ? 0 : -timeOffset);
+        }
         
         public DateTime stringToDateTime(string time)
         {

@@ -1,7 +1,7 @@
 using System;
 
 using com.snowballs.SWHJ.client.view;
-
+using Snowballs.Sheets.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,18 +23,21 @@ public class IngameCardSmallView : CardView
     [SerializeField] private Texture2D defaultBg;
     public new class Params : Popup.Params
     {
+        public int index;
         public int? skillCode;
-
+        public CardSkillSet cardSkillSet;
+        
+        public Texture2D skillBlockTexture;                     //스킬 블록의 텍스쳐
+        public Texture2D skillIconTexture;                      //카드 좌측 하단의 스킬 아이콘 텍스쳐
+        public Texture2D skillBlockBeforeRemoveEffectTexture;   //블록 제거 직전 깜빡이는 효과 텍스쳐
+        
         public CardView.Params cardViewBaseParam;
         
-        public GameObject hitPrefab;
-        public GameObject tailPrefab;
-        public GameObject flashPrefab;
+        public GameObject blockGlowPrefab;
+        public GameObject skillTailPrefab;
 
         public RawImage skillIcon;
-        
-        public Texture2D skillIconTexture;
-        
+
         public Transform cardTransform;
         
         public Action<Params> onClick;
@@ -87,10 +90,20 @@ public class IngameCardSmallView : CardView
     public void SetAvailableState()
     {
         this.buttonComp.interactable = true;
+        var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
+        if (clipInfo[0].clip.name != "Glow")
+        {
+            GetComponent<Animator>().Play("Glow");
+        }
     }
 
     public void SetUnavailableState()
     {
         this.buttonComp.interactable = false;
+        var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
+        if (clipInfo[0].clip.name != "Default")
+        {
+            GetComponent<Animator>().Play("Default");
+        }
     }
 }

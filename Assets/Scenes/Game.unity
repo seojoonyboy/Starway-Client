@@ -8628,6 +8628,10 @@ PrefabInstance:
       propertyPath: maxGenNum
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 8255265302254050254, guid: b931cf3a321695c4281f96b5df47750a, type: 3}
+      propertyPath: passKeyEffectPrefab
+      value: 
+      objectReference: {fileID: 5440019619549528496, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
     - target: {fileID: 8262236376328673800, guid: b931cf3a321695c4281f96b5df47750a, type: 3}
       propertyPath: m_Layer
       value: 7

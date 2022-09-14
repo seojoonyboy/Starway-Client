@@ -153,6 +153,22 @@ namespace com.snowballs.SWHJ.presenter
                 Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
             }
 
+            if (Input.GetKeyDown(KeyCode.F4))
+            {
+                VariationItemDto item1 = new VariationItemDto(20007, 1);
+               // VariationItemDto item3 = new VariationItemDto(3, 1000);
+                //VariationItemDto item4 = new VariationItemDto(2, 1000);
+                VariationItemDto[] items = new VariationItemDto[]
+                {
+                    item1
+                };
+                AcquiredItemDto asd = new AcquiredItemDto(items , null);
+                ViewController.OpenRewardPopup(asd, () =>
+               {
+                   GameStorage.ItemStorage.GetReward(asd);
+               });
+            }
+
             if (Input.GetKeyDown(KeyCode.F12))
             {
                 this.OnRestart();
@@ -197,11 +213,13 @@ namespace com.snowballs.SWHJ.presenter
                     imageUrl, 
                     filePath
                 );
-                
+#if !BUILTIN_RESOURCE
                 if (!File.Exists(filePath)) needToDownloadList.Add(path);
+#endif
                 this.backgroundPaths.Add(path);
             }
-            
+
+#if !BUILTIN_RESOURCE
             foreach (string videoUrl in SBConfigs.Instance.BgVideos)
             {
                 string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(videoUrl);
@@ -221,7 +239,8 @@ namespace com.snowballs.SWHJ.presenter
                 backgroundPaths,
                 null
             );
-            
+#endif
+
             this.UpdateBg();
             yield return null;
         }

@@ -16,8 +16,7 @@ public class PackageBuyPopup : Popup
 {
     [SerializeField] private RawImage image;
 
-    [SerializeField] private GameObject remainingTimeObj;
-
+  
     [SerializeField] private TMP_Text remainingTime;
 
     [SerializeField] private TMP_Text price;
@@ -26,6 +25,9 @@ public class PackageBuyPopup : Popup
     [SerializeField] private TMP_Text infomation;
 
     [SerializeField] private Button buyButton;
+
+    [SerializeField] private GameObject remainingBackground;
+    [SerializeField] private GameObject remainingIcon;
 
     public new class Params : Popup.Params
     {
@@ -77,20 +79,32 @@ public class PackageBuyPopup : Popup
 
         if (param.endTime == DateTime.MaxValue)
         {
-            this.remainingTimeObj.SetActive(false);
+            this.remainingBackground.gameObject.SetActive(false);
+            this.remainingIcon.gameObject.SetActive(false);
         }
         else
         {
-            this.remainingTimeObj.SetActive(true);
+            this.remainingBackground.gameObject.SetActive(true);
+            this.remainingIcon.gameObject.SetActive(true);
+
+
+
             var now = param.timeFunc();
             var remainingTime = param.endTime - now;
 
-            var signal = new CancellableSignal(() =>
+            if (remainingTime.TotalDays >= 1)
             {
-                return this == null;
-            });
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+            }
+            else
+            {
+                var signal = new CancellableSignal(() =>
+                {
+                    return this == null;
+                });
 
-            CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
+            }
         }
 
     }
@@ -124,23 +138,19 @@ public class PackageBuyPopup : Popup
 
     void UpdateSeasonRemainingTime(TimeSpan time)
     {
-        if (time.Days >= 1)
+        if (time.Hours >= 1)
         {
-            this.remainingTime.text = string.Format("{0}일 {1}시간 {2}분 {3}초", time.Days, time.Hours, time.Minutes, time.Seconds);
-        }
-        else if (time.Hours >= 1)
-        {
-            this.remainingTime.text = string.Format("{0}시간 {1}분 {2}초", time.Hours, time.Minutes, time.Seconds);
+            this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
         }
         else
         {
             if (time.Minutes >= 1)
             {
-                this.remainingTime.text = string.Format("{0}분 {1}초", time.Minutes, time.Seconds);
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), time.Minutes, time.Seconds);
             }
             else
             {
-                this.remainingTime.text = string.Format("{0}초 남음", time.Seconds);
+                this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
             }
         }
     }
@@ -223,35 +233,10 @@ public class PackageBuyPopup : Popup
                     {
                         LoadingIndicator.Hide();
 
-                       // GameStorage.StoreStorage.UpdateRecommendStoreDataList();
-                      //  this.shopView.RecommendPanelView.Scroller.RefreshActiveCellViews();
-
-                        List<VariationItemDto> items = result.AcquiredDto.acquiredItems.ToList();
-
                         this.Hide();
-                        ViewController.OpenRewardPopup(items, () =>
+                        ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-
-                            if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                            {
-                                for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                {
-                                    var data = result.AcquiredDto.acquiredItems[i];
-                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
-                                    }
-                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
-                                    }
-                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
-                                    }
-                                }
-                            }
 
                             this.result.isOnOk = true;
                             this.Close();
@@ -285,13 +270,8 @@ public class PackageBuyPopup : Popup
                         {
                             LoadingIndicator.Hide();
 
-                       //     GameStorage.StoreStorage.UpdateRecommendStoreDataList();
-                       //     this.shopView.RecommendPanelView.Scroller.RefreshActiveCellViews();
-
-                            List<VariationItemDto> items = response.data.acquiredItems.ToList();
-
                             this.Hide();
-                            ViewController.OpenRewardPopup(items, () =>
+                            ViewController.OpenRewardPopup(response.data, () =>
                             {
                                 // 얻은 상품을 셋팅한다.
                                 GameStorage.ItemStorage.GetReward(response.data);

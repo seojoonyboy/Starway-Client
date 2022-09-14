@@ -25,7 +25,7 @@ namespace com.snowballs.SWHJ.view
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
             
-            var profilePools = profileStorage.GetProfilePoolResources();
+            var profilePools = profileStorage.GetProfileList();
 
             foreach (Transform item in itemParent)
             {
@@ -40,10 +40,17 @@ namespace com.snowballs.SWHJ.view
                 var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
                 if(profileResourceData != null) myProfileResources.Add(profileResourceData);
             }
+
+            var profileList = profileStorage.GetProfileList();
             
             //프로필 전체 Pool
-            foreach (ProfileResource data in profilePools)
+            foreach (Profile data in profilePools)
             {
+                if (SBTime.Instance.ServerTime < data.DT_ProfileOpen)
+                {
+                    continue;
+                }
+
                 GameObject obj = Instantiate(itemPrefab, itemParent);
                 ProfileView profileView = obj.GetComponent<ProfileView>();
             
@@ -55,7 +62,7 @@ namespace com.snowballs.SWHJ.view
                 
                 p.isHave = targetProfile != null;
                 p.profileCode = targetProfile != null ? targetProfile.Code : null;
-                p.imagePath = profileStorage.GetProfileImagePath(data);
+                p.imagePath = profileStorage.GetProfileImagePath(data.Code);
                 
                 profileView.Refresh(p, this.OnClickProfile);
             }
@@ -129,14 +136,10 @@ namespace com.snowballs.SWHJ.view
                                     timeHash);
                                 GamePlayer.ChangeProfile(req, dto =>
                                 {
-                                    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-
-                                    playerStorage.UpdatePlayerInfo(() =>
-                                    {
-                                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-
-                                        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", data.code);
-                                    });
+                                    playerStorage.PlayerDto.profile = data.profileCode.Value;
+                                    
+                                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+                                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", data.code);
                                 });
                             }
                         }

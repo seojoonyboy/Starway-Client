@@ -1,3 +1,5 @@
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using DG.Tweening;
 using System.Collections;
@@ -9,12 +11,15 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class ArtBookView : View
     {
+        public enum EVENT
+        {
+            Special,
+            Level,
+        }
 
         [SerializeField] private ArtBookMainView artBookMainView;
 
         public ArtBookMainView ArtBookMainView { get { return this.artBookMainView; } }
-
-
 
         [SerializeField] private ArtBookEnjoyView artBookEnjoyView;
 
@@ -33,8 +38,23 @@ namespace com.snowballs.SWHJ.client.view
                 return this.top;
             }
         }
+
+        [SerializeField] GameObject bottom;
+
+        public GameObject Bottom
+        {
+            get
+            {
+                return this.bottom;
+            }
+        }
+
         [SerializeField] private DOTweenAnimation tree;
 
+
+        [SerializeField] private Image background;
+
+        [SerializeField] private SpriteMulti backgroundSprites;
 
 
         /*[SerializeField] private ArtBookScrollView scrollerView;
@@ -58,9 +78,19 @@ namespace com.snowballs.SWHJ.client.view
             this.tree.DOPlay();
         }
 
-      /*  public void OnClickEnjoyClose(GameObject go)
+        public void SetBackgdround(MagazineType type)
         {
-            this.DoEvent(EVENT.EnjoycClose, go);
-        }*/
+            this.background.sprite = this.backgroundSprites.GetSprite((int)type - 1);
+        }
+
+        public void OnClickSpecial(GameObject go)
+        {
+            this.DoEvent(EVENT.Special, go);
+        }
+        public void OnClickLevel(GameObject go)
+        {
+            this.DoEvent(EVENT.Level, go);
+        }
+
     }
 }

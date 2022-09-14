@@ -54,7 +54,36 @@ namespace Artistar.Puzzle.Core
                     this.type == ClearType.RedCarpet ||
                     this.type == ClearType.Woodbox ||
                     this.type == ClearType.Puddle ||
-                    this.type == ClearType.Stand;
+                    this.type == ClearType.Stand ||
+                    // V2
+                    this.type == ClearType.IceCube ||
+                    this.type == ClearType.TopiarySpring ||
+                    this.type == ClearType.TopiaryWinter ||
+                    this.type == ClearType.FloorLamp ||
+                    this.type == ClearType.TeaCup ||
+                    this.type == ClearType.Vase ||
+                    this.type == ClearType.Pumpkin ||
+                    this.type == ClearType.Lantern ||
+                    this.type == ClearType.Coconut ||
+                    this.type == ClearType.CannedSoda ||
+                    this.type == ClearType.CannedFood ||
+                    this.type == ClearType.JewelStash ||
+                    this.type == ClearType.Snow ||
+                    this.type == ClearType.Pizza ||
+                    this.type == ClearType.Fridge ||
+                    this.type == ClearType.Fishbowl ||
+                    this.type == ClearType.BalloonBox ||
+                    this.type == ClearType.RedBalloonBox ||
+                    this.type == ClearType.YellowBalloonBox ||
+                    this.type == ClearType.GreenBalloonBox ||
+                    this.type == ClearType.PurpleBalloonBox ||
+                    this.type == ClearType.RedWoodbox ||
+                    this.type == ClearType.YellowWoodbox ||
+                    this.type == ClearType.GreenWoodbox ||
+                    this.type == ClearType.PurpleWoodbox ||
+                    this.type == ClearType.Vault ||
+                    this.type == ClearType.IronBox
+                    ;
             }
         }
 

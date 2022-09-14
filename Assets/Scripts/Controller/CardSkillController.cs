@@ -6,6 +6,8 @@ using UnityEngine;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.view;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 
 public class CardSkillController : BaseController
 {
@@ -14,26 +16,33 @@ public class CardSkillController : BaseController
 
     public bool isCardUsed = false;
     public void OnClickCardSkill(
-        int type, 
+        int cardSkillCode, 
+        CardSkillSet cardSkillSet, 
         Transform cardPos, 
-        GameObject flashPrefab, 
         GameObject tailPrefab, 
-        GameObject hitPrefab)
+        GameObject glowPrefab,
+        Texture2D skillBlockTexture,
+        Texture2D skillBlockBeforeRemoveEffectTexture)
     {
-        var result = this.Analyse(type);
+        var result = this.Analyse(cardSkillCode);
         
         AttackCardSkillArgs args = new AttackCardSkillArgs();
         args.match = result;
+        args.cardSkillCode = cardSkillCode;
+        args.cardSkillSet = cardSkillSet;
+        
+        args.skillBlockTexture = skillBlockTexture;
+        args.skillBlockBeforeRemoveEffectTexture = skillBlockBeforeRemoveEffectTexture;
+        
         args.tf = cardPos;
-        args.flashPrefab = flashPrefab;
+        args.glowPrefab = glowPrefab;
         args.tailPrefab = tailPrefab;
-        args.hitPrefab = hitPrefab;
         StartCoroutine(this.AttackCardSkill(args));
     }
     
-    public void OnClickCardSkill(int type)
+    public void OnClickCardSkill(int cardSkillCode)
     {
-        var result = this.Analyse(type);
+        var result = this.Analyse(cardSkillCode);
         // TODO: 여기에 카드스킬 소모되었음을 넣어줘야 한다.
         // NOTE: 카드스킬은 턴을 소모하지 않는다.
         // 셀내에 있는 블록을 어덱차감 적용한다.
@@ -65,116 +74,21 @@ public class CardSkillController : BaseController
 
     public class AttackCardSkillArgs
     {
+        public int cardSkillCode;
+        public CardSkillSet cardSkillSet;
+
+        public Texture2D skillBlockTexture;
+        public Texture2D skillBlockBeforeRemoveEffectTexture;
+        
         public Transform tf;
         public CardSkillMatchResult match;
-        public GameObject flashPrefab;
         public GameObject tailPrefab;
-        public GameObject hitPrefab;
+        public GameObject glowPrefab;
     }
     
     private IEnumerator AttackCardSkill(AttackCardSkillArgs args)
     {
-        StageController sc = stageController;
-        List<TemporatedCell> temps = new List<TemporatedCell>();
-        
-        // 폭파해야 할 셀들을 락 걸고
-        _AddLock(args.match.cells);
-        
-        // 날라가는 이펙트를 보여주고
-        if (args.tf != null)
-            yield return TailEffectTask(args);
-        
-        try {
-
-            // 1.탑(감옥창살) 블록 처리하고
-            var tmpCells = new List<Cell>();
-            foreach (Cell cell in args.match.cells) {
-                if (null != cell.topBlock) {
-                    Block block = cell.topBlock;
-                    // CAUTION: topBlock이 Jail 타입이라면 이 셀을 목록에서 제거하여 보텀 및 일반블록 제거처리 안되도록 해야 한다.
-                    if (BlockType.Barricade == block.type) {
-                        block.normalPoint = Math.Max(0, block.normalPoint - 1);
-                        if (block.IsDead)
-                            if (sc.RemoveTopBlock(cell))
-                                sc.UpdateDashboard();
-                        tmpCells.Add(cell);
-                    }
-                }
-            }
-            // 탑쪽 Jail을 처리한 셀은 이후 다른 블록처리에서 제외한다.
-            if (0 < tmpCells.Count)
-                foreach (var cell in tmpCells)
-                    args.match.cells.Remove(cell);
-                
-            // 2.보텀(뽁뽁이,잔디) 블록을 처리하고
-            foreach (Cell cell in args.match.cells) {
-                // 보텀(뽁뽁이,잔디)블록
-                if (null != cell.bottomBlock) {
-                    Block block = cell.bottomBlock;
-                    block.normalPoint = Math.Max(0, block.normalPoint - 1);
-                    if (block.IsDead)
-                        if (sc.RemoveBottomBlock(cell))
-                            sc.UpdateDashboard();
-                }
-            }
-
-            // 3.일반블록 목록을 처리하고
-            int normalBlockCount = 0;
-            foreach (Cell cell in args.match.cells) {
-                Block block = cell.block;
-                if (null != block && block.IsNormal) {
-                    block.normalPoint = Math.Max(0, block.normalPoint - 1);
-                    if (block.IsDead) {
-                        StartCoroutine(sc.FindBlockController(block).Explode());
-                        // sc.audioRemoveBlock.Play();
-                        this.stage.RemoveBlock(cell);
-                        if (this.stage.ClearCountdownForNormalBlock(block))
-                            sc.UpdateDashboard();
-                        normalBlockCount++;
-                    }
-                }
-            }
-            // 노말 블록이 없어질 때까지 잠시 대기
-            if (0 < normalBlockCount)
-                yield return new WaitForSeconds(0.25f);
-
-            // 4.미션블록 목록을 순차적으로 처리하고
-            foreach (Cell cell in args.match.cells) {
-                Block block = cell.block;
-                if (null != block && block.IsMission)
-                    sc.AttackMission(cell, 1, 1);
-            }
-
-            // 5.특수블록 목록을 순차적으로 처리한다.
-            foreach (Cell cell in args.match.cells) {
-                Block block = cell.block;
-                if (null != block && block.IsSpecial)
-                    yield return StartCoroutine(sc.AttackSpecial(cell));
-            }
-
-        } finally {
-            _UnlockAll();
-        }
-
-        // 중력 & 매칭 실행
-        StartCoroutine(sc.coMatchAndGravity = sc.MatchAndGravity());
-
-        // 셀내 블록을 락 상태로
-        void _AddLock(List<Cell> cells) {
-            if (null != cells)
-                foreach (Cell c in cells)
-                    if (null != c.block) {
-                        var tc = new TemporatedCell(c);
-                        tc.Enter();
-                        temps.Add(tc);
-                    }
-        }
-        
-        // 언락한다.
-        void _UnlockAll() {
-            foreach (var tc in temps)
-                tc.Leave();
-        }
+        yield return SetCardSkillBlock(BlockType.CardSkill, args);
     }
 
     IEnumerator TailEffectTask(AttackCardSkillArgs args)
@@ -195,9 +109,7 @@ public class CardSkillController : BaseController
             IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
             
             IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
-            skillEffectParams.beginPrefab = args.flashPrefab;
             skillEffectParams.tailPrefab = args.tailPrefab;
-            skillEffectParams.endPrefab = args.hitPrefab;
             skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
             skillEffectParams.from = args.tf.gameObject.transform.position;
             skillEffectParams.parent = sc.transform;
@@ -235,7 +147,6 @@ public class CardSkillController : BaseController
         }
 
         // TODO: 사용한 아이템 차감 루틴을 넣어주세요.
-
         StartCoroutine(this.SetBoosterItem(type));
     }
 
@@ -374,4 +285,82 @@ public class CardSkillController : BaseController
         }
     }
 
+
+    // 카드스킬 테스트 버튼
+
+    public void OnClickTEST()
+    {
+        BlockType type = BlockType.CardSkill;
+        StartCoroutine(this.SetCardSkillBlock(type, null));
+    }
+
+    private IEnumerator SetCardSkillBlock(BlockType type, AttackCardSkillArgs args)
+    {
+        List<Cell> cells = this.getNormalCells();
+        StageController sc = stageController;
+        if (0 < cells.Count) {
+            // 랜덤으로 셀을 하나 얻고
+            Cell cell = cells[Random.Next(0, cells.Count)];
+            Block oldBlock = cell.block;
+
+            oldBlock.state = BlockState.Floating;
+            try {
+                // 기존 블록을 폭파시키고
+                BlockController controller = sc.FindBlockController(oldBlock);
+                
+                // TODO: 카드스킬 소요됨을 메모리에 넣는다.
+                if (args != null)
+                {
+                    bool isFinishedMove = false;
+                    IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
+                    skillEffectParams.tailPrefab = args.tailPrefab;
+                    
+                    Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
+                    skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
+                    
+                    skillEffectParams.from = args.tf.gameObject.transform.position;
+                    skillEffectParams.parent = sc.transform;
+                    
+                    GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
+                    GameObject effectObj = Instantiate(effectPrefab);
+                    IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
+                    
+                    effectView.GetComponent<IngameCardSkillEffectView>()
+                        .OnMove(skillEffectParams, () =>
+                        {
+                            isFinishedMove = true;
+                            Destroy(effectObj);
+                        });
+                    yield return new WaitUntil(() => isFinishedMove);
+                }
+                
+                yield return StartCoroutine(controller.Explode());
+                cell.block = null;
+
+                // 카드 스킬 블록을 생성한 후.
+                Block newBlock = Block.FactorySpecial(type);
+
+                // 셀에 넣어준다.
+                newBlock.skillBlockTexture = args?.skillBlockTexture;
+                newBlock.skillBlockBeforeRemoveEffectTexture = args?.skillBlockBeforeRemoveEffectTexture;
+
+                var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
+                if (args != null)
+                {
+                    GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
+                    glowEffectObj.name = "glowEffectObj";
+                    // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
+                    // selfDestroy.interval = 3.0f;
+
+                    newBlock.cardGrade = args.cardSkillSet.GradeType;
+                    newBlock.cardSkillNo = args.cardSkillCode;
+                }
+                
+                this.stage.AddBlock(cell, newBlock);
+
+            } finally {
+                oldBlock.state = BlockState.Fixed;
+            }
+        }
+    }
 }

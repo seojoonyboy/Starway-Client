@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -17,50 +18,86 @@ namespace com.snowballs.SWHJ.client.view
 
         public class Params
         {
+            public LobbyView lobbyView;
             public List<LobbyIcon> iconDatas;
         }
 
         private Action<int> onClick;
-        public void Refresh(Params p, Action<int> onClick)
+        private LobbyView lobbyView;
+        public void Refresh(Params p, Action<int, LobbyIcon> onClick)
         {
+            this.lobbyView = p.lobbyView;
+            
             foreach (LobbyIcon lobbyIconData in p.iconDatas)
             {
-                GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
-                LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
                 LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
-                buttonViewParams.lobbyIconData = lobbyIconData;
-                buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode); };
-                buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
+                GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
                 
-                //timer 사용여부가 true이면 PassID가 부여되어 있을것임
-                if (lobbyIconData.TimerUseBool)
-                {
-                    //int passID = lobbyIconData.PassID;
-                    int passID = 1;
-                    buttonViewParams.startAt = SBDataSheet.Instance.PassInfo[passID].DT_StartAt;
-                    buttonViewParams.endAt = SBDataSheet.Instance.PassInfo[passID].DT_EndAt;
-                }
-                // buttonViewParams.endTime = lobbyIconData.
-                buttonView.Refresh(buttonViewParams);
-
+                LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
+                
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                
                 //패스 아이콘인 경우
                 if (lobbyIconData.LobbyIconType == 4)
                 {
-                    int assetPassID = lobbyIconData.PassID;
-                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-
-                    var maxExp = SBDataSheet.Instance.PassInfo[assetPassID].ExpPerLev;
+                    this.lobbyView.SetPassResource(lobbyIconData.PassID, buttonObj);
+                    
                     var playerPassInfo = playerStorage.PlayerDto.pass;
-                    //패스가 유효한 경우
-                    if (playerPassInfo.code == assetPassID)
+                    
+                    //해당 아이콘에 대한 패스 정보가 Storage에 있는지 확인
+                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                    var storagePassInfo = eventStorage.PassEventDisplayList.Find(x => x.passInfo.Code == lobbyIconData.PassID);
+
+                    //있으면 보여준다.
+                    if (storagePassInfo != null)
                     {
-                        buttonView.UpdateGauge(
-                            playerPassInfo.exp, 
-                            maxExp
-                        );
+                        var maxExp = storagePassInfo.passInfo.ExpPerLev;
+                        // var playerPassInfo = playerStorage.PlayerDto.pass;
+
+                        if (lobbyIconData.TimerUseBool)
+                        {
+                            buttonViewParams.startAt = SBDataSheet.Instance
+                                .PassInfo[storagePassInfo.passInfo.Code]
+                                .DT_StartAt;
+                            buttonViewParams.endAt = SBDataSheet.Instance
+                                .PassInfo[storagePassInfo.passInfo.Code]
+                                .DT_EndAt;
+                        }
+
+
+                        buttonViewParams.maxGaugeValue = maxExp;
+                        
+                        IngameEventStackStorage ingameEventStackStorage =
+                            GameStorage.Instance.GetStorage<IngameEventStackStorage>();
+                        
+                        var peekEvent = ingameEventStackStorage.GetEvent(IngameEventStackStorage.EventType.PassChange) 
+                            as IngameEventStackStorage.PassStateChangeEventInfo;
+
+                        if (peekEvent != null)
+                        {
+                            buttonView.UpdateGauge(
+                                peekEvent.prevPassDto.exp, 
+                                buttonViewParams.maxGaugeValue
+                            );
+                        }
+                        else
+                        {
+                            buttonView.UpdateGauge(
+                                playerPassInfo.exp, 
+                                maxExp
+                            );
+                        }
+
+                        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(lobbyIconData.PassID);
+                        if(receivableCount == 0) buttonView.DeActiveNewMark();
+                        else buttonView.ActiveNewMark(receivableCount);
                     }
                 }
+                
+                buttonViewParams.lobbyIconData = lobbyIconData;
+                buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
+                buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
+                buttonView.Refresh(buttonViewParams);
             }
         }
     }
