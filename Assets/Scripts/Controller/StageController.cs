@@ -2333,8 +2333,11 @@ public class StageController : BaseController
             bool regen = false;
             switch (block.type) {
                 case BlockType.Grass:
-                case BlockType.Snow:
                     regen = this.stage.ClearCountdown(ClearType.Grass);
+                    StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                    break;
+                case BlockType.Snow:
+                    regen = this.stage.ClearCountdown(ClearType.Snow);
                     StartCoroutine(controller.removeGrassWithEffect(0.1f));
                     break;
                 case BlockType.Puddle:
