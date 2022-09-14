@@ -4763,7 +4763,7 @@ namespace com.snowballs.SWHJ.client.model
             }
             else
             {
-                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel < currentUserPassLevel);
+                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
             }
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
