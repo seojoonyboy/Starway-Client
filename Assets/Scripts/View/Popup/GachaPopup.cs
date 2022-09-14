@@ -414,6 +414,7 @@ public class GachaPopup : Popup
 
 
     [SerializeField] private RawImage artist;
+    [SerializeField] private RawImage artistBlur;
 
     [SerializeField] private GameObject newIcon;
     [SerializeField] private GameObject bonusIcon;
@@ -478,6 +479,10 @@ public class GachaPopup : Popup
 
     [SerializeField] private RectTransform buttonsParent;
     [SerializeField] private RectTransform contents;
+
+    [SerializeField] private Material materialBlur;
+
+    [SerializeField] private GameObject lightEffect;
 
     [Serializable]
     public class CardResult
@@ -598,8 +603,9 @@ public class GachaPopup : Popup
     {
         Params param = this.paramBuffer as GachaPopup.Params;
 
-        mScreen.texture = param.videoPlayerBg.texture;
+        
         param.videoPlayerBg.Play();
+        mScreen.texture = param.videoPlayerBg.texture;
 
         OpenCard();
     }
@@ -615,7 +621,10 @@ public class GachaPopup : Popup
 
         param.videoPlayer.Play();
 
-      //  CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GachaVideo);
+        yield return new WaitForSeconds(1);
+
+        this.videoSkip.SetActive(true);
+        //  CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GachaVideo);
     }
 
     float startTime;
@@ -629,10 +638,13 @@ public class GachaPopup : Popup
 
     float firstValue = 0f;
 
-    Coroutine Co;
+   // Coroutine Co;
 
     public void OpenCard()
     {
+
+        GameScene.Instance.ShowGlitch();
+
         SetCard();
 
         if (this.videoSkip.activeInHierarchy)
@@ -641,7 +653,7 @@ public class GachaPopup : Popup
         }
 
 
-        GameScene.Instance.ShowGlitch();
+
 
      //   this.moveAnim.gameObject.transform.localPosition = new Vector3(3000f, -209f, 0);
       //  this.artist.color = new Color(0, 0, 0, 255);
@@ -659,39 +671,75 @@ public class GachaPopup : Popup
 
         this.SetGauge();
 
-         this.moveAnim.DORewind();
-         this.moveAnim.DOPlay();
+       //  this.moveAnim.DORewind();
+       //  this.moveAnim.DOPlay();
 
-      //  this.OpenAnim();
+          this.OpenAnim();
 
-     
 
-        StartCoroutine(DelayMoveParticle(0.3f));
+
+     //   StartCoroutine(DelayMoveParticle(0.3f));
     }
 
     IEnumerator DelayMoveParticle(float delayTime)
     {
         yield return new WaitForSeconds(delayTime);
 
-       // this.moveParticle.Play();
+        // this.moveParticle.Play();
 
-        yield return new WaitForSeconds(0.35f);
 
-    //    CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Gacha_1);
+        yield return new WaitForSeconds(0.25f);
+
+     
+
+        //    CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Gacha_1);
     }
 
     public void OpenAnim()
     {
-        this.openAnim.Play();   
 
-        Co = CoroutineTaskManager.AddTask(CheckAnim());
+        lightEffect.gameObject.SetActive(false);
+        lightEffect.gameObject.SetActive(true);
 
-        StartCoroutine(DelayAction(0.7f));
+        this.openAnim.Play();
+
+        CoroutineTaskManager.AddTask(CheckAnim());
+        t = 0;
+    //    this.artist.material = materialBlur;
+
+        this.artistBlur.material.SetFloat("_Radius", 3f );
+        this.artistBlur.gameObject.SetActive(true);
+        StartCoroutine(DelayAction(1f));
     }
 
+    private float speed = 2f;
+
+    private float t;
     IEnumerator DelayAction(float delayTime)
     {
         yield return new WaitForSeconds(delayTime);
+
+        do
+        {
+         //   Debug.Log("t = " + t);
+
+            t += Time.deltaTime * speed;
+
+            if (t >= 3f)
+                this.artistBlur.material.SetFloat("_Radius", 1f);
+            else
+                this.artistBlur.material.SetFloat("_Radius", 3f - t);
+
+            yield return null;
+            //   if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (t < 3f);
+
+        //this.artist.material = null;
+        this.artistBlur.material.SetFloat("_Radius", 1f);
+        this.artistBlur.gameObject.SetActive(false);
+        yield return null;
+    
 
         /*
         this.topCanvas.overrideSorting = false;
@@ -699,7 +747,7 @@ public class GachaPopup : Popup
         this.gaugeCanvas.overrideSorting = false;*/
 
 
-        GameScene.Instance.HideGlitch();
+      //  GameScene.Instance.HideGlitch();
      //   this.openParticle.Play();
     }
 
@@ -714,6 +762,7 @@ public class GachaPopup : Popup
         this.confirmButton.gameObject.SetActive(false);
 
         this.artist.SetTexture(gachaParam.artistPath, true);
+        this.artistBlur.SetTexture(gachaParam.artistPath, true);
 
         this.title.text = gachaParam.title;
 
@@ -721,7 +770,7 @@ public class GachaPopup : Popup
         this.newIcon.gameObject.SetActive(gachaParam.isNew);
 
         this.grade.sprite = this.gradeSprites.GetSprite((int)gachaParam.grade - 1);
-        this.border.sprite = this.borderSprites.GetSprite((int)gachaParam.grade - 1);
+      //  this.border.sprite = this.borderSprites.GetSprite((int)gachaParam.grade - 1);
 
         isMileage = false;
         isMileageUp = false;
@@ -782,7 +831,7 @@ public class GachaPopup : Popup
        // param.videoPlayer = null;
       //  param.videoPlayerBg = null;
 
-        CoroutineTaskManager.RemoveTask(Co);
+     //   CoroutineTaskManager.RemoveTask(Co);
         base.Close();
     }
 
@@ -815,13 +864,17 @@ public class GachaPopup : Popup
 
     IEnumerator CheckAnim()
     {
-        this.xcount.text = string.Format("X {0}", 0);
-        this.xMileageCount.text = string.Format("X {0}", 0);
+        //yield return new WaitForSeconds(0.5f);
+
+
+
+        this.xcount.text = string.Format("x{0}", 0);
+        this.xMileageCount.text = string.Format("x{0}", 0);
 
         var wfef = new WaitForEndOfFrame();
         do
         {
-            yield return wfef;
+            yield return null;
         } while (this.openAnim.isPlaying);
 
         CoroutineTaskManager.AddTask(RefreshGauge());
@@ -847,10 +900,10 @@ public class GachaPopup : Popup
 
                     this.changeAnim.Play();
                     this.isChangeAnim = true;
-                    var wfef = new WaitForEndOfFrame();
+                    //var wfef = new WaitForEndOfFrame();
                     do
                     {
-                        yield return wfef;
+                        yield return null;
                     } while (this.changeAnim.isPlaying);
 
                     //isMileageUp = false;
@@ -887,11 +940,11 @@ public class GachaPopup : Popup
                     if (isDone)
                     {
                         int mileageCount = (int)Mathf.Lerp(0f, (float)mileageFinalCount, timer);
-                        this.xMileageCount.text = string.Format("X {0}", mileageCount);
+                        this.xMileageCount.text = string.Format("x{0}", mileageCount);
                     }
                     else
                     {
-                        this.xcount.text = string.Format("X {0}", (valueCount - firstCount));
+                        this.xcount.text = string.Format("x{0}", (valueCount - firstCount));
 
                         if (valueCount == maxCount)
                         {
@@ -902,12 +955,12 @@ public class GachaPopup : Popup
                 else
                 {
                     int mileageCount = (int)Mathf.Lerp(0f, (float)mileageFinalCount, timer);
-                    this.xMileageCount.text = string.Format("X {0}", mileageCount);
+                    this.xMileageCount.text = string.Format("x{0}", mileageCount);
                 }
             }
             else 
             {   
-                this.xcount.text = string.Format("X {0}", (valueCount - firstCount));
+                this.xcount.text = string.Format("x{0}", (valueCount - firstCount));
             }
 
             yield return null;
@@ -957,10 +1010,10 @@ public class GachaPopup : Popup
 
       //  mScreen.texture = lastTexture;
         param.videoPlayer.time = 0;
-        param.videoPlayer.Pause();
+        param.videoPlayer.Stop();
 
-        mScreen.texture = param.videoPlayerBg.texture;
         param.videoPlayerBg.Play();
+        mScreen.texture = param.videoPlayerBg.texture;
 
         CommonProcessController.PlayButtonSound();
 
@@ -1027,12 +1080,12 @@ public class GachaPopup : Popup
                     this.resultCrads[i].count.gameObject.SetActive(false);
                     this.resultCrads[i].mileageObj.gameObject.SetActive(true);
 
-                    this.resultCrads[i].mileageCount.text = string.Format("X {0}", param.gachaParams[i].mileageCount);
+                    this.resultCrads[i].mileageCount.text = string.Format("x{0}", param.gachaParams[i].mileageCount);
                 }
                 else
                 {
                     this.resultCrads[i].count.gameObject.SetActive(true);
-                    this.resultCrads[i].count.text = string.Format("X {0}", param.gachaParams[i].getCount);
+                    this.resultCrads[i].count.text = string.Format("x{0}", param.gachaParams[i].getCount);
 
                     this.resultCrads[i].mileageObj.gameObject.SetActive(false);
                 }

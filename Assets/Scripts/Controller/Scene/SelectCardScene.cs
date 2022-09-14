@@ -273,12 +273,17 @@ namespace com.snowballs.SWHJ.presenter
                 GameScene.Instance.LockBackButton();
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
                 {
+                    this.selectCardView.transform.localPosition = Vector3.zero;
+
                     if (result.isOnOk)
                     {
                         GameScene.Instance.UnLockBackButton();
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
                     }
+                }, (asd) =>
+                {
+                    this.selectCardView.transform.localPosition = new Vector3(0, 100000f, 0);
                 });
             };
 

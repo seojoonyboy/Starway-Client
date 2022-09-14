@@ -20,6 +20,7 @@ using Random = UnityEngine.Random;
 using com.snowballs.SWHJ.Foundation;
 using Unity.VisualScripting;
 using Kino;
+using UnityEngine.Rendering.PostProcessing;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -96,6 +97,11 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private AnimationClip showGlitchAnim;
         [SerializeField] private AnimationClip hideGlitchAnim;
+
+        [Header("Post-process 설정")]
+        [SerializeField] private PostProcessVolume postProcessVolume;
+        [SerializeField] private LimitlessGlitch6 limitlessGlitch6;
+        [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
         void Start()
         {
@@ -624,18 +630,69 @@ namespace com.snowballs.SWHJ.presenter
 
         public void ShowGlitch()
         {
-            glitchAnim.clip = showGlitchAnim;
-            glitchAnim.Rewind();
-            glitchAnim.Play();
+            /* glitchAnim.clip = showGlitchAnim;
+             glitchAnim.Rewind();
+             glitchAnim.Play();
+            */
+
+            /*if(limitlessGlitch6 == null)
+             postProcessVolume.profile.TryGetSettings(out limitlessGlitch6);
+
+             limitlessGlitch6.active = true;
+             limitlessGlitch6.amount.value = 16f;
+             t = 0;
+             limitlessGlitch6.interval.value = Limitless.Enums.IntervalMode.Infinite;
+             CoroutineTaskManager.AddTask(ChangeGlitchValue());*/
+
+            if(limitlessGlitch8 == null)
+           postProcessVolume.profile.TryGetSettings(out limitlessGlitch8);
+
+            limitlessGlitch8.active = true;     
+           t = 0;
+           CoroutineTaskManager.AddTask(ChangeGlitch8Value());
+        }
+
+        //    private float speed = 25f;
+        private float speed = 50f;
+        private float t;
+
+       /* IEnumerator ChangeGlitchValue()
+        {
+            yield return new WaitForSeconds(1.0f);
+
+            do
+            {
+
+                t += Time.deltaTime * speed;
+
+                if( t > 16f)
+                {
+                    limitlessGlitch6.amount.value = 0f;
+                }    
+                else
+                    limitlessGlitch6.amount.value =16f - t;
+
+                yield return null;
+            }
+            while (t <= 16f);
+
+            limitlessGlitch6.active = false;
+            yield return null;
+        }*/
+
+        IEnumerator ChangeGlitch8Value()
+        {
+            yield return new WaitForSeconds(0.25f);
+
+            limitlessGlitch8.active = false;
+            yield return null;
         }
 
         public void HideGlitch()
         {
-            glitchAnim.clip = hideGlitchAnim;
-            glitchAnim.Rewind();
-            glitchAnim.Play();
+       
+          
         }
-
 
         private TimeChargeItemInfo timeChargeItemInfo;
 

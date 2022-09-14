@@ -1,0 +1,336 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7399684280792282733
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 623aae777800773408d12f04b686c7ec, type: 3}
+  m_Name: LimitlessGlitch16
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  stop:
+    overrideState: 0
+    value: 0
+  fade:
+    overrideState: 0
+    value: 1
+  amount:
+    overrideState: 1
+    value: 5.78
+  speed:
+    overrideState: 0
+    value: 2
+  randomActivateAmount:
+    overrideState: 0
+    value: 0.9
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &-6401366391968562337
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b22ac92572551241b2a61603d26254f, type: 3}
+  m_Name: LimitlessGlitch9
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  fade:
+    overrideState: 1
+    value: 1
+  randAmount:
+    overrideState: 1
+    value: 0.9
+  size:
+    overrideState: 1
+    value: 0.1
+  light:
+    overrideState: 1
+    value: 0
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &-3456013339351875159
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c08ff8ce70cdc4faaa6217e60cb46e, type: 3}
+  m_Name: LimitlessGlitch20
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  stop:
+    overrideState: 1
+    value: 0
+  fade:
+    overrideState: 1
+    value: 1
+  strength:
+    overrideState: 1
+    value: 0.163
+  speed:
+    overrideState: 1
+    value: 1
+  randomActivateAmount:
+    overrideState: 1
+    value: 1
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6292b2c06870d4495f009f912b9600, type: 3}
+  m_Name: GameObject Profile
+  m_EditorClassIdentifier: 
+  settings:
+  - {fileID: 6029201804575038396}
+  - {fileID: -6401366391968562337}
+  - {fileID: 8164784860192113880}
+  - {fileID: -7399684280792282733}
+  - {fileID: 5919030451410335572}
+  - {fileID: 4721968323702445049}
+  - {fileID: 3042841060726311630}
+  - {fileID: 1824926418506169381}
+  - {fileID: -3456013339351875159}
+--- !u!114 &1824926418506169381
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e59f59f2f2a42d468ff42a9a3defd08, type: 3}
+  m_Name: LimitlessGlitch14
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  amount:
+    overrideState: 1
+    value: 0.385
+  speed:
+    overrideState: 1
+    value: 0.0021
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &3042841060726311630
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c94d2a4aeca5514d8984013a4663689, type: 3}
+  m_Name: LimitlessGlitch13
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  stop:
+    overrideState: 1
+    value: 0
+  fade:
+    overrideState: 1
+    value: 1
+  linesWidth:
+    overrideState: 1
+    value: 0.22
+  LinesAmount:
+    overrideState: 1
+    value: 0.3
+  offset:
+    overrideState: 1
+    value: 0.06
+  randomActivateAmount:
+    overrideState: 1
+    value: 0.9
+  speed:
+    overrideState: 1
+    value: 4.2
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &4721968323702445049
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec1dbf67cabcc444baebf45b92fdfe5a, type: 3}
+  m_Name: LimitlessGlitch12
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  stop:
+    overrideState: 0
+    value: 0
+  fade:
+    overrideState: 0
+    value: 1
+  randomActivateAmount:
+    overrideState: 0
+    value: 0.9
+  amount:
+    overrideState: 0
+    value: 1
+  uvDistortion:
+    overrideState: 0
+    value: 1
+  size:
+    overrideState: 0
+    value: 16
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &5919030451410335572
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62dbde74b5be2f84a92ac54c8eb8d27c, type: 3}
+  m_Name: LimitlessGlitch11
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  amount:
+    overrideState: 0
+    value: 0.0021
+  linesAmount:
+    overrideState: 0
+    value: 1
+  speed:
+    overrideState: 0
+    value: 1
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &6029201804575038396
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd4c6e29127a742be83c53c4a52bda22, type: 3}
+  m_Name: LimitlessGlitch1
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  x:
+    overrideState: 1
+    value: 127.1
+  y:
+    overrideState: 1
+    value: 10002
+  z:
+    overrideState: 1
+    value: 200
+  amount:
+    overrideState: 1
+    value: 1
+  stretch:
+    overrideState: 1
+    value: 0.02
+  speed:
+    overrideState: 1
+    value: 0.5
+  fade:
+    overrideState: 1
+    value: 1
+  rMultiplier:
+    overrideState: 1
+    value: 1
+  gMultiplier:
+    overrideState: 1
+    value: 1
+  bMultiplier:
+    overrideState: 1
+    value: 0
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+--- !u!114 &8164784860192113880
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c489ed3d2a89f24eb83795c58983851, type: 3}
+  m_Name: LimitlessGlitch10
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  width:
+    overrideState: 1
+    value: 0.0021
+  fade:
+    overrideState: 1
+    value: 1
+  mask:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
