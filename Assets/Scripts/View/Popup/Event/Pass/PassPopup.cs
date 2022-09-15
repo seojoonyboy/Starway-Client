@@ -470,8 +470,16 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                         SBDebug.Log("<color=red>수령 Ack 실패</color>");
                     }
                 });
-
+                
                 this.ToastMessage(82);
+                
+                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                var targetEventData = eventStorage.GetPassEventData(pB.passCode);
+                if (targetEventData != null)
+                {
+                    targetEventData.UpdateAllReceived();
+                }
+                
                 this.RefreshForce(pB);
             }
             else

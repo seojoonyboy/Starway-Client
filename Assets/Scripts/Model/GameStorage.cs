@@ -5152,6 +5152,29 @@ namespace com.snowballs.SWHJ.client.model
                 this.passInfo = data;
             }
 
+            /// <summary>
+            /// storage단에서 모두 받음 처리
+            /// </summary>
+            public void UpdateAllReceived()
+            {
+                //현재 패스레벨까지 모든 보상 수령완료로 변환
+                //프리미엄 구독인 경우 프리미엄쪽도 모두 수령완료로 변환
+                var allReceivableRewards = this.passInfo.GetLevReward().FindAll(x => x.PassLevel <= this.passDto.level);
+
+                List<PassRewardDto> passRewardList = new List<PassRewardDto>();
+                bool isPremium = this.passDto.isPremium;
+                foreach (PassReward passReward in allReceivableRewards)
+                {
+                    PassRewardDto passRewardDto = isPremium ? 
+                        new PassRewardDto(passReward.Code, true, true) : 
+                        new PassRewardDto(passReward.Code, true, false);
+                    
+                    passRewardList.Add(passRewardDto);
+                }
+
+                this.playerRewards = passRewardList;
+            }
+
             public void UpdateReceiveInfo(int itemIndex, bool isPremium)
             {
                 var targetRewardInfo = this.playerRewards.Find(x => x.code == itemIndex + 1);
