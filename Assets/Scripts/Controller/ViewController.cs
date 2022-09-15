@@ -298,6 +298,74 @@ public static class ViewController
     }
 
 
+    public static void OpenBirthDatePopup(Action<bool> callbak = null)
+    {
+        BirthDateInputPopup.Params param = new BirthDateInputPopup.Params();
+
+        param.Code = 73;
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.contextLocaleCode = data[0].DesLocale;
+        param.sideContextLocaleCode = data[1].DesLocale;
+        param.placeholderText = "";// LocaleController.GetSystemLocale(data[1].GetSystemLocaleByDesLocale());
+        param.noBtnLocaleCode = data[2].DesLocale;
+        param.yesBtnLocaleCode = data[3].DesLocale;
+
+        param.LimitCount = 8;
+
+        Action<BirthDateInputPopup, string> action = (inputPopup, str) =>
+        {
+
+        };
+
+        param.tryConfirmCallback = (pop, message) =>
+        {
+            DateTime birthDate;
+
+            if (DateTime.TryParseExact(message, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out birthDate))
+            {
+                if (birthDate.Year < 1900)
+                {
+                    pop.Hide();
+                    ViewController.OpenConfirmPopup(74, (isOk) =>
+                    {
+                        pop.Show();
+                    });
+                }
+                else if (birthDate >= SBTime.Instance.ServerTime)
+                {
+                    pop.Hide();
+                    ViewController.OpenConfirmPopup(74, (isOk) =>
+                    {
+                        pop.Show();
+                    });
+                }
+                else
+                {
+                    GameStorage.SetBirthDate = SBTime.Instance.ServerTime;
+                    SBDebug.Log("birthDate = " + birthDate);
+                    pop.OnTriggerOk();
+                }
+            }
+            else
+            {
+                pop.Hide();
+                ViewController.OpenConfirmPopup(74, (isOk) =>
+                {
+                    pop.Show();
+                });
+            }
+        };
+
+        param.confirmCallback = action;
+
+        var popup = Popup.Load("BirthDateInputPopup", param, (popup, result) =>
+        {
+            callbak(result.isOnOk);
+        });
+    }
+
+
 
     public static void OpenBuyHeartPopup(Action callback = null)
     {
@@ -531,6 +599,8 @@ public static class ViewController
     private static void OpenRewardPopup(List<VariationItemDto> items, Action callback = null, string headerText = null)
     {
         items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.SpecialMagazinePicture);
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.ItemBox);
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.ItemRandomBox);
 
         if (items != null && items.Count > 0)
         {

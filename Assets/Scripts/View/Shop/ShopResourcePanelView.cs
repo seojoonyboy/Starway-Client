@@ -15,12 +15,14 @@ namespace com.snowballs.SWHJ.view
 
         [SerializeField] private List<ShopGoodsItemView> diamondItems;
 
+        [SerializeField] private RawImage adImage;
 
         [SerializeField] private TMP_Text revokeText;
         public class Param
         {
             public string revoke;
             public bool isAdAvailable;
+            public WWWFile.DownloadPath adImagePath;
             public List<ShopGoodsItemView.Param> goldItemParams;
             public List<ShopGoodsItemView.Param> diamondItemParams;
         }
@@ -52,6 +54,16 @@ namespace com.snowballs.SWHJ.view
             for (int i = 0; i < diamondItems.Count; i++)
             {
                 this.diamondItems[i].Refresh(param.diamondItemParams[i]);
+            }
+
+            if(param.isAdAvailable)
+            {
+                this.adImage.gameObject.SetActive(true);
+                this.adImage.SetTexture(param.adImagePath, true);
+            }
+            else
+            {
+                this.adImage.gameObject.SetActive(false);
             }
         }
 

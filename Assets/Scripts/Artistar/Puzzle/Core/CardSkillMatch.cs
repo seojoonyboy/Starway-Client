@@ -71,16 +71,20 @@ namespace Artistar.Puzzle.Core
             cardSkills = result;
         }
 
-        public CardSkillMatchResult Analyse3(Cell me) {
-
+        public CardSkillMatchResult Analyse3(Cell me)
+        {
+#if AUTOPLAY_IN_SCENE
+            CardSkillType type = CardSkillType.Emerald_Horizontal_3;
+            var result = this.Analyse(type, me);
+            return result;
+#else
             // TODO: 카드스킬번호로부터 카드스킬타입을 얻고
             int skillBlockNo = me.block.cardSkillNo;
-            // Emerald_Horizontal_3로 가정하였음.
-            CardSkillType type = CardSkillType.Emerald_Horizontal_3;
-            // return this.Analyse2(type, me);
-
-            // 오토플레이모드에서는 SBDataSheet를 불러올수 없으므로 Analyse를 호출하였음
-            return this.Analyse(type, me);
+            var skillSet = SBDataSheet.Instance.CardInfo[me.block.cardSkillNo].GetCardSkillSet();
+            CardSkillType type = (CardSkillType)skillSet[me.block.cardGrade - 1].SkillType;
+            var result = this.Analyse2(type, me);
+            return result;
+#endif
         }
 
         public CardSkillMatchResult Analyse2(CardSkillType type, Cell me = null)

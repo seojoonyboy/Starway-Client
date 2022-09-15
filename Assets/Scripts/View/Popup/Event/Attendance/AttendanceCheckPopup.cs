@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -78,6 +79,10 @@ public class AttendanceCheckPopup : Popup
         this.dailyRewards = pB.dailyRewardData;
         this.dailyCumRewards = pB.dailyCumRewardData;
         
+        SBDebug.Log(string.Format("DailyEvent Popup opened. code : {0}", this.eventCode));
+        SBDebug.Log(string.Format("DailyEvent Popup opened. beginAt : {0}", pB.dailyBonusInfoData.DT_StartAt));
+        SBDebug.Log(string.Format("DailyEvent Popup opened. endAt : {0}", pB.dailyBonusInfoData.DT_EndAt));
+        
         this.SetWeightDict(pB.dailyRewardData);
         
         DailyDto dailyDto = pB.dailyDto;
@@ -116,8 +121,6 @@ public class AttendanceCheckPopup : Popup
         this.InitBackground(bgLocaleAddress);
         this.InitAccumulateRewardImage(pB.dailyCumRewardData, playerStorage.Locale);
 
-        int receiveCount = dailyDto.count;
-
         //Note. Server에서 하루가 지나면 todayReceivedPos 값, todayReceivedReward 값이 초기화 될 것이다.
         int receivedPos = dailyDto.todayReceivedPos;
         this.todayReceivedReward = dailyDto.todayReceivedReward;
@@ -131,7 +134,6 @@ public class AttendanceCheckPopup : Popup
             this.remainingTime.text = string.Empty;
             CoroutineTaskManager.AddTask(RemainingTimeTask(signal));
         }
-            
         
         this.SetLocales();
         
@@ -255,8 +257,6 @@ public class AttendanceCheckPopup : Popup
                     var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                     dailyDto.todayReceivedPos = 0;
                     dailyDto.todayReceivedReward = 0;
-
-                    GameStorage.DailyDtoUpdatedTime = now;
                 
                     this.OnDayChanged();
                     yield break;
@@ -301,9 +301,9 @@ public class AttendanceCheckPopup : Popup
                 dailyDto.todayReceivedPos = 0;
                 dailyDto.todayReceivedReward = 0;
 
-                GameStorage.DailyDtoUpdatedTime = now;
-                
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.DayChanged", 0);
                 this.OnDayChanged();
+                
                 yield break;
             }
             

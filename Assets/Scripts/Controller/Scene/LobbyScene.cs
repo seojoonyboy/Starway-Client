@@ -290,6 +290,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             BroadcastTunnel<string, bool>.Remove("com.snowballs.SWHJ.player.ConsumeItem", this.ResourceChanged);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.DayChanged", this.CheckNewEvents);
         }
 
         private void ResourceChanged(bool isReload = true)
@@ -462,7 +463,9 @@ namespace com.snowballs.SWHJ.presenter
             p.stageMode = this._nextPlayInfo.stageMode;
             p.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
             p.isCloseBtnNeed = true;
-            
+
+            p.isADAvailable = GameStorage.ADStorage.IsEnable(ADType.Move);
+
             string stageFilePath = String.Empty;
             if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
             {
@@ -511,10 +514,11 @@ namespace com.snowballs.SWHJ.presenter
                         clear.FromJObject(o);
 
                         string iconPath = GetClearIconName(clear.type);
-                        if (!string.IsNullOrEmpty(iconPath))
+                        
+                        if (!string.IsNullOrEmpty(iconPath) && (clear.total != 0))
                         {
                             var texture = Resources.Load(
-                                "Blocks/110/" + GetClearIconName(clear.type), 
+                                "Blocks/MissionIcon/" + GetClearIconName(clear.type), 
                                 typeof(Texture2D)) as Texture2D;
                             p.missionDatas[index] = new BeforeStartPopup.MissionData(
                                 texture, 
@@ -573,152 +577,22 @@ namespace com.snowballs.SWHJ.presenter
 
             string GetClearIconName(ClearType type)
             {
-                switch (type) {
-                    case ClearType.Normal:
-                    case ClearType.Red:
-                        return "101";
-                    case ClearType.Blue:
-                    case ClearType.Green:
-                    case ClearType.Yellow:
-                    case ClearType.Purple:
-                    case ClearType.Pink:
-                    case ClearType.Brown:
-                        return ((int)type).ToString();
-                    case ClearType.Special:
-                        return "302";
-                    case ClearType.Throphy:
-                        return "701";
-                    case ClearType.Luckyball:
-                        return "703";
-                    case ClearType.Grass:
-                        return "704";
-                    case ClearType.TicketBox:
-                        return "705";
-                    case ClearType.Barricade:
-                        return "706";
-                    case ClearType.Gemstone:
-                        return "707";
-                    case ClearType.RedCarpet:
-                        return "709";
-                    case ClearType.Woodbox:
-                        return "710";
-                    case ClearType.Puddle:
-                        return "711";
-                    case ClearType.Stand:
-                        return "712";
-                    case ClearType.None:
-                        break;
-                    case ClearType.PaperPlane:
-                        return "301";
-                    case ClearType.Rocket:
-                        return "302";
-                    case ClearType.Bomb:
-                        return "303";
-                    case ClearType.Mirrorball:
-                        return "304";
-                    case ClearType.ShootingStar:
-                        return "305";
-                }
-                return String.Empty;
-            }
-
-            //부스터 아이템 사용에 대한 처리
-            IEnumerator RequestBoosterItemsTask(List<PaymentItem> usableItems, Action cb)
-            {
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                
-                //구매 처리하기...
-                //한번에 하나씩...
-                foreach (PaymentItem usableItem in usableItems)
+                if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
                 {
-                    bool isRequestFinished = false;
-                    
-                    int stagePurchaseInfoCode = -1;
-                    int buyNo = -1;
-                    int prevItemAmount = 0;
-                    if (usableItem == PaymentItem.SlotItem1)
-                    {
-                        stagePurchaseInfoCode = 5;
-                        buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
-                            .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
-                        prevItemAmount = playerStorage.SlotItem1;
-                        Debug.Log("<color=blue>PaymentItem.SlotItem1 GameStage.BuyChance buyNo : </color>" + buyNo);
-                    }
-                    else if (usableItem == PaymentItem.SlotItem2)
-                    {
-                        stagePurchaseInfoCode = 6;
-                        buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
-                            .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
-                        prevItemAmount = playerStorage.SlotItem2;
-                        Debug.Log("<color=blue>PaymentItem.SlotItem1 GameStage.BuyChance buyNo : </color>" + buyNo);
-                    }
-                    else if (usableItem == PaymentItem.SlotItem3)
-                    {
-                        stagePurchaseInfoCode = 7;
-                        buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
-                            .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
-                        prevItemAmount = playerStorage.SlotItem3;
-                        Debug.Log("<color=blue>PaymentItem.SlotItem1 GameStage.BuyChance buyNo : </color>" + buyNo);
-                    }
-                    
-                    if((stagePurchaseInfoCode == -1) || (buyNo == -1)) continue;
-                    
-                    StageChanceDto stageChanceDto =
-                        new StageChanceDto(
-                            stagePurchaseInfoCode, 
-                            buyNo, 
-                            prevItemAmount
-                        );
-
-                    ushort stageChangeRequestCount = 0;
-                    string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
-                    RequestDto<StageChanceDto> stageChanceRequestDto = new RequestDto<StageChanceDto>(
-                        stageChangeRequestCount, 
-                        stageChanceDto, 
-                        timeHash, 
-                        Guid.NewGuid().ToString()
-                    );
-                    
-                    GameStage.BuyChance(stageChanceRequestDto, (responseDto) =>
-                    {
-                        if ((ResponseCode)responseDto.code == ResponseCode.OK)
-                        {
-                            var acquiredItems = responseDto.data.acquiredItems;
-                            if ((acquiredItems != null) && (acquiredItems.Length > 0))
-                            {
-                                CommonProcessController.Ack(
-                                    CommonProcessController.AckType.StagePurchase, 
-                                    buyNo, 
-                                    stagePurchaseInfoCode, 
-                                    (ackResponse) =>
-                                    {
-                                        LoadingIndicator.Hide();
-                        
-                                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
-                                        {
-                                            isRequestFinished = true;
-                                        }
-                                    }
-                                );
-                            }
-                            else
-                            {
-                                LoadingIndicator.Hide();
-                                isRequestFinished = true;
-                            }
-                        }
-                        else
-                        {
-                            LoadingIndicator.Hide();
-                            isRequestFinished = true;
-                            Debug.LogWarning("usableItems 사용 처리 오류");
-                        }
-                    });
-
-                    yield return new WaitUntil(() => isRequestFinished);
-                    Debug.Log("<color=green>부스터 아이템 처리 완료</color>");
-                    cb?.Invoke();
+                    return "417";
                 }
+                else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
+                {
+                    return "422";
+                }
+
+                if ((int)type == 0)
+                {
+                    return String.Empty;
+                }
+                string iconName = ((int)type).ToString();
+                SBDebug.Log("Icon Name : " + iconName);
+                return iconName;
             }
         }
 
@@ -753,7 +627,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 p.magazinePath = null;
             }
-            
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
+
             Popup.Load("Profile/MyInfoPopup", p, (popup, result) => { });
         }
 
@@ -851,7 +727,7 @@ namespace com.snowballs.SWHJ.presenter
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateStageUnreceivedReward);
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
-                    
+
                     lobbyView.Refresh();
                     this.ProfileInit();
                     this.SetSideMenus();
@@ -909,6 +785,28 @@ namespace com.snowballs.SWHJ.presenter
 
                     //이벤트 오픈 팝업 처리
                     this.OpenEventNoticePopups(() => { });
+
+                    //다가올(예정) 이벤트를 대기한다.
+                    var signal = new CancellableSignal(() => { return this == null; });
+                    CoroutineTaskManager.AddTask(CheckNewEvents(signal));
+
+                    this.WaitUpcomingDailyEvent();
+                    
+                    //test code
+                    /*
+                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                    var upcomingDailyEvents = eventStorage.GetUpcomingDailyEvents();
+                    SBDebug.Log(string.Format("On Day Changed. Upcoming DailyEvent exist! count : {0}", upcomingDailyEvents.Count));
+                    foreach (DailyBonusInfo dailyBonusInfo in upcomingDailyEvents)
+                    {
+                        SBDebug.Log(string.Format("Upcoming DailyEvent code : {0}", dailyBonusInfo.Code));
+                    }
+
+                    var newDailyEvents = eventStorage.GetNewDailyEvents();
+                    SBDebug.Log("!!!");
+                    */
+                    //end test code
+                    
                     break;
             }
         }
@@ -1034,6 +932,8 @@ namespace com.snowballs.SWHJ.presenter
         public static List<InvokeDto> unreceivedStageReward;
         public static List<InvokeDto> unreceivedDailyBonusReward;
         public static List<InvokeDto> unreceivedPassReward;
+        public static List<InvokeDto> unreceivedADReward;
+
         private void AccumulateStageUnreceivedReward(InvokeDto invokeDto)
         {
             if (unreceivedStageReward == null)
@@ -1049,6 +949,23 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
                     unreceivedStageReward.Add(invokeDto);
+                }
+            }
+
+
+            if (unreceivedADReward == null)
+                unreceivedADReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "Advertisement")
+            {
+                bool isAlreadyExist = unreceivedADReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
+                    unreceivedADReward.Add(invokeDto);
                 }
             }
         }
@@ -1090,6 +1007,10 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
+        private void AccumulateUnreceivedADReward(InvokeDto invokeDto)
+        {
+         
+        }
 
         private Coroutine _requestUnReceivedRewardsCoroutine;
         public void RequestUnreceivedRewards()
@@ -1101,7 +1022,8 @@ namespace com.snowballs.SWHJ.presenter
                 yield return RequestUnreceivedStageRewardTask();
                 yield return RequestUnreceivedDailyRewards();
                 yield return RequestUnreceivedPassRewards();
-                
+                yield return RequestUnreceivedADRewards();
+
                 this.StateChange(STATE.CheckTutorialVideo);
             }
 
@@ -1234,6 +1156,51 @@ namespace com.snowballs.SWHJ.presenter
                             });
                     
                             SBDebug.Log("<color=red>[INVOKE] 패스 미수령 보상 수령 완료</color>");
+                        }
+                    });
+
+                    yield return new WaitUntil(() => isFinished);
+                }
+            }
+            IEnumerator RequestUnreceivedADRewards()
+            {
+                if (LobbyScene.unreceivedADReward == null) yield break;
+
+                //deep copy queue
+                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedADReward);
+
+                foreach (var invokeDto in copiedList)
+                {
+                    bool isFinished = false;
+                    SBDebug.Log("[INVOKE] Dequeue unreceivedADReward : " + invokeDto.value);
+
+                    HistoryDto dto = new HistoryDto("Advertisement", invokeDto.value);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            SBDebug.Log("[INVOKE] RequestUnreceivedADRewardTask finished : " + invokeDto.value);
+                        }
+                    });
+
+                    GameHistory.Check(historyRequestDto, responseDto =>
+                    {
+                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                        {
+                            var targetItem = LobbyScene.unreceivedADReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) LobbyScene.unreceivedADReward.Remove(targetItem);
+
+                            ViewController.OpenRewardPopup(responseDto.data, () =>
+                            {
+                                GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                isFinished = true;
+                            });
+
+                            SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
                         }
                     });
 
@@ -1609,6 +1576,8 @@ namespace com.snowballs.SWHJ.presenter
             
             if(_requestUnReceivedRewardsCoroutine != null)
                 CoroutineTaskManager.RemoveTask(_requestUnReceivedRewardsCoroutine);
+            
+            StopAllCoroutines();
         }
 
         //좌측, 우측 사이드 메뉴 세팅
@@ -1616,13 +1585,6 @@ namespace com.snowballs.SWHJ.presenter
         private void SetSideMenus()
         {
             var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values.ToList();
-            
-            //test code
-            // this.AddDummyEvent(ref lobbyIconValues);
-            //end test code
-            
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            var playerDailyDtoList = playerStorage.PlayerDto.dailyEvents.ToList();
 
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             
@@ -1633,18 +1595,15 @@ namespace com.snowballs.SWHJ.presenter
                 //일일 이벤트에 대한 필터링
                 if (lobbyIcon.LobbyIconType == 3)
                 {
-                    //1. playerDto에 존재하지 않는 DailyEvents는 제외한다.
                     int dailyEventID = lobbyIcon.DaillyBonusID;
-                    if(!playerDailyDtoList.Exists(x => x.code == dailyEventID))
-                        continue;
-                    
-                    //2. eventStorage에 존재하지 않는 경우는 제외한다.
-                    var targetEventData = eventStorage.GetDailyEventData(dailyEventID);
-                    if (targetEventData == null)
-                    {
-                        SBDebug.Log(string.Format("targetEventData를 찾을 수 없음!! : {0}", dailyEventID));
-                        continue;
-                    }
+                    bool isExist = eventStorage.DailyEventDisplayList.Exists(x => x.dailyDto.code == dailyEventID);
+                    if(!isExist) continue;
+                }
+                else if (lobbyIcon.LobbyIconType == 4)
+                {
+                    int passID = lobbyIcon.PassID;
+                    bool isExist = eventStorage.PassEventDisplayList.Exists(x => x.passDto.code == passID);
+                    if(!isExist) continue;
                 }
                 
                 //left side
@@ -1795,7 +1754,106 @@ namespace com.snowballs.SWHJ.presenter
             }
             else { GameScene.Instance.sceneCam.enabled = false; }
         }
-        
+
+        /// <summary>
+        /// 다가올 일일출석 이벤트를 대기한다.
+        /// </summary>
+        private void WaitUpcomingDailyEvent()
+        {
+            //날짜가 바뀔 때마다 체크하여 이벤트 기간에 진입하는 경우 프로토콜 호출
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.DayChanged", this.CheckNewEvents);
+        }
+
+        private Func<DateTime> timeFunc = () => { return SBTime.Instance.ServerTime; };
+        IEnumerator CheckNewEvents(CancellableSignal signal)
+        {
+            do
+            {
+                if (this == null) { yield break; }
+                
+                yield return new WaitForSeconds(60f);
+                
+                if (this == null) { yield break; }
+                this.CheckNewEvents();
+            } while (true);
+        }
+
+        private void CheckNewEvents(int arg = 0)
+        {
+            SBDebug.Log("CheckNewEvents");
+            
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            var now = this.timeFunc();
+            if (GameStorage.DailyDtoUpdatedTime.Day < now.Day)
+            {
+                eventStorage.ResetDailyEventStorageAfterDayChanged();
+                GameStorage.DailyDtoUpdatedTime = now;
+            }
+            
+            var upcomingDailyEvents = eventStorage.GetNewDailyEvents();
+
+            if (upcomingDailyEvents == null || upcomingDailyEvents.Count == 0)
+            {
+                SBDebug.Log("On CheckNewEvents. But no upcoming dailyEvent List");
+            }
+
+            var upcomingPassEvents = eventStorage.GetNewPassEvents();
+
+            if (upcomingPassEvents == null || upcomingPassEvents.Count == 0)
+            {
+                SBDebug.Log("On CheckNewEvents. But no upcoming passEvent List");
+            }
+            
+            SBDebug.Log(string.Format("On CheckNewEvents. Upcoming DailyEvent exist! count : {0}", upcomingDailyEvents.Count));
+            StartCoroutine(RequestTask(() =>
+            {
+                if((upcomingDailyEvents.Count == 0) && (upcomingPassEvents == null || upcomingPassEvents.Count == 0)) return;
+                
+                SBDebug.Log("Refresh Side Menu");
+                this.SetSideMenus();
+            }));
+
+            IEnumerator RequestTask(Action cb)
+            {
+                foreach (DailyBonusInfo dailyBonusInfo in upcomingDailyEvents)
+                {
+                    SBDebug.Log(string.Format("Upcoming DailyEvent code : {0}", dailyBonusInfo.Code));
+
+                    bool isFinished = false;
+                    eventStorage.RequestDailyDtoFromProtocol(dailyBonusInfo.Code, dailyDto =>
+                    {
+                        EventStorage.DailyEventData newEventData = new EventStorage.DailyEventData();
+                        newEventData.dailyDto = dailyDto;
+                        newEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[dailyDto.code];
+                        newEventData.dailyCumRewards = newEventData.dailyBonusInfo.GetDailyCumReward();
+                        newEventData.dailyRewards = newEventData.dailyBonusInfo.GetDailyReward();
+                        
+                        eventStorage.DailyEventDisplayList.Add(newEventData);
+                        
+                        isFinished = true;
+                    });
+
+                    yield return new WaitUntil(() => isFinished);
+                }
+
+                foreach (PassInfo passInfo in upcomingPassEvents)
+                {
+                    SBDebug.Log(string.Format("Upcoming passInfo code : {0}", passInfo.Code));
+
+                    bool isFinished = false;
+                    eventStorage.InitPlayerPassInfoFromProtocol(passInfo.Code, passDto =>
+                    {
+                        isFinished = true;
+                    });
+                    
+                    yield return new WaitUntil(() => isFinished);
+                }
+                
+                SBDebug.Log("RequestTask finished");
+                cb?.Invoke();
+            }
+        }
+
         //test code
         public void OnTestSkipStageBtn()
         {

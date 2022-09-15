@@ -556,6 +556,7 @@ namespace Snowballs.Network
 				{
 					SBTime.Instance.SetTimezone(response.data.timezone);
 					SBTime.Instance.SetTimeOffset(response.data.timeOffset);
+					GameStorage.ADStorage.IsADEnable = response.data.adEnabled;
 					infoSrc.TrySetResult(true);
 				}
 			});
@@ -874,6 +875,22 @@ namespace Snowballs.Network
 		public void Restore(RequestDto<String> requestDto, Action <ResponseDto<String>> callback)
 		{
 			GameSubscription.Restore(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+		public void ADCheck(RequestDto<CodeDto> requestDto, Action<ResponseDto<String>> callback)
+		{
+			GameAD.Check(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+		public void ADReward(RequestDto<ADDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameAD.Reward(requestDto, (response) =>
 			{
 				callback(response);
 			});

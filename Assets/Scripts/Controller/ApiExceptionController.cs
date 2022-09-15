@@ -82,7 +82,21 @@ public static class ApiExceptionController
                         return;
                     }
 
-
+                    else if ((ResponseCode)resData.code == ResponseCode.GameWaitingResponseADReward)
+                    {
+                        if (reqData.no > 3)
+                        {
+                            if (LoadingIndicator.IsShow)
+                            {
+                                LoadingIndicator.Hide();
+                            }
+                            ViewController.OpenConfirmPopup("알림","광고 보상을 받을 수 없습니다.", (isOk) =>
+                            {
+                                
+                            });
+                            return;
+                        }
+                    }
 
                     // 재시도 가능한 api.
                     if (resData.error.canRetry)

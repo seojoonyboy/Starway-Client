@@ -31,6 +31,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private Slider topGauge;
     [SerializeField] private TextMeshProUGUI topGaugeValueText;
     [SerializeField] private TextMeshProUGUI topGaugeLevelValueText;
+    [SerializeField] private TextMeshProUGUI topGaugeInfiniteValueText;
     
     //이미지 관련
     [SerializeField] private Image topBg;                   //최상단 헤더 이미지
@@ -38,6 +39,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private Image innerHeaderBg1;          //게이지 있는 영역 헤더 이미지
     [SerializeField] private Image innerHeaderBg2;          //무료 & 프리미엄 헤더 이미지
     [SerializeField] private Image topGaugeHeaderIcon;
+    [SerializeField] private Image topGaugeInfiniteRewardIcon;
 
     [SerializeField] private Button premiumAlreadyActivatedButton;
     [SerializeField] private Button waitPurchaseButton;
@@ -53,7 +55,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject infoBtnObj;
     
     public Texture2D goldInfiniteTexture;
-
+    public Texture2D infiniteRewardIconTexture;
+    
     [SerializeField] private Material greyScale;
     
     public new class Params : Popup.Params
@@ -107,10 +110,14 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             this.LoadData(pB);
         });
 
-        this.InitTextures(pB.passInfo);
+        this.InitTextures(pB.passInfo, pB.passDto);
         this.InitEventTime(pB.passInfo);
         this.InitGauge(pB.passDto, pB.passInfo);
         this.TogglePremiumButton(pB.passDto);
+
+        this.topGaugeInfiniteValueText.text = "x" + pB.passInfo.GoldBonusRewardValue;
+        
+        //무제한 보상쪽 텍스쳐 로딩...
         {
             string infiniteGoldPath = this.GetInfiniteGoldAreaTextureFilePath(pB.passInfo);
             WWWFile.DownloadPath downloadPath =
@@ -207,6 +214,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             item.maxGoldValue = p.passInfo.GoldBonusRewardMax;
 
             item.passDto = p.passDto;
+            item.passInfo = p.passInfo;
             item.passReward = rewards[i];
             item.passPopup = this;
             item.passCode = p.passCode;
@@ -238,6 +246,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         PassItemView.Params lastItem = new PassItemView.Params();
         lastItem.passPopup = this;
         lastItem.passDto = p.passDto;
+        lastItem.passInfo = p.passInfo;
         lastItem.passCode = p.passCode;
         lastItem.itemIndex = rewards.Count;
         lastItem.lastIndex = rewards.Count - 1;
@@ -405,6 +414,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].EnUS;
             }
             else this.waitPurchaseButtonText.text = "활성화";
+            
+            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
         }
         
         //획득할 보상이 없는 경우 모두 받기 버튼 비활성화
@@ -467,9 +478,48 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         });
     }
     
-    private void InitTextures(PassInfo passInfo)
+    private void InitTextures(PassInfo passInfo, PassDto passDto)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        
+        //패스 상단 무제한 보상 이미지
+        {
+            if (passDto.level >= passInfo.MaxLev)
+            {
+                this.topGaugeInfiniteRewardIcon.gameObject.SetActive(true);
+            }
+            
+            int itemCode = passInfo.GoldBonusReward;
+            int itemImageCode = SBDataSheet.Instance.ItemProduction[itemCode].IconImage;
+            string itemImageAddress = String.Empty;
+            if (playerStorage.Locale == "ko")
+            {
+                itemImageAddress = SBDataSheet.Instance.ItemResource[itemImageCode].KoKRAddress;
+            }
+            else
+            {
+                itemImageAddress = SBDataSheet.Instance.ItemResource[itemImageCode].EnUSAddress;
+            }
+
+            string itemImageFilePath = AssetPathController.PATH_FOLDER_ASSETS + itemImageAddress;
+
+            WWWFile.DownloadPath downloadPath =
+                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, itemImageFilePath);
+            
+            TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+            {
+                if (isSuccess)
+                {
+                    this.infiniteRewardIconTexture = texture;
+                    
+                    this.topGaugeInfiniteRewardIcon.sprite = Sprite.Create(
+                        texture, 
+                        new Rect(0, 0, texture.width, texture.height), 
+                        new Vector2(0.5f, 0.5f)
+                    );
+                }
+            });
+        }
         
         //패스 아이콘 이미지
         {
@@ -959,9 +1009,13 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         base.OnTriggerX();
     }
 
-    /// <param name="acquiredItemDto">획득한 item 정보</param>
+    /// <summary>
+    /// Storage단에서 보상 획득 이후 갱신
+    /// </summary>
     public void RefreshForce(int passCode, int itemIndex, AcquiredItemDto acquiredItemDto, bool isPremium)
     {
+        SBDebug.Log(string.Format("passcode : {0}, itemIndex : {1}", passCode, itemIndex));
+        
         //Storage 단에서 Data를 갱신한다. (EventStorage)
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var targetEventData = eventStorage.GetPassEventData(passCode);
@@ -989,6 +1043,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         }
         
         this.scroller.ReloadData();
+        this.scroller.JumpToDataIndex(itemIndex);
     }
 
     public void RefreshForce(Params pB)

@@ -38,7 +38,8 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI normalReceiveButtonText, premiumReceiveButtonText;
 
     [SerializeField] private Image gauge;
-
+    [SerializeField] private Image infiniteRewardIcon;
+    
     [SerializeField] private GameObject rewardArea, infiniteGoldArea;
     [SerializeField] private Slider goldGauge;
     [SerializeField] private GameObject goldReceiveButtonObj;
@@ -46,13 +47,14 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI goldDescriptionText;
     [SerializeField] private TextMeshProUGUI gaugeLabel;
     [SerializeField] private TextMeshProUGUI goldReceiveButtonText;
-    
+
     [SerializeField] private Material grayScale;
     
     private STATE normalRewardState;        //현재 일반 보상 버튼 상태
     private STATE premiumRewardState;       //프리미엄 보상 버튼 상태
 
     private PassDto passDto;
+    private PassInfo passInfo;
     private PassRewardDto passRewardDto;
     private PassReward passReward;
     
@@ -76,6 +78,7 @@ public class PassItemView : EnhancedScrollerCellView
         public int itemIndex;               //현재 Item의 Index 값
         
         public PassDto passDto;
+        public PassInfo passInfo;
         public int maxGoldValue;
         
         public PassRewardDto passRewardDto;
@@ -103,6 +106,7 @@ public class PassItemView : EnhancedScrollerCellView
         rect.sizeDelta = new Vector2(Screen.width, 300);
 
         this.passDto = data.passDto;
+        this.passInfo = data.passInfo;
         this.passRewardDto = data.passRewardDto;
         this.passReward = data.passReward;
             
@@ -129,11 +133,18 @@ public class PassItemView : EnhancedScrollerCellView
                 );
                 
                 image.SetNativeSize();
+                
+                this.infiniteRewardIcon.sprite = Sprite.Create(
+                    this.passPopup.infiniteRewardIconTexture, 
+                    new Rect(0.0f, 0.0f, this.passPopup.infiniteRewardIconTexture.width, this.passPopup.infiniteRewardIconTexture.height), 
+                    new Vector2(0.5f,0.5f)
+                );
+                
                 isGoldTextureInit = true;
             }
             
             this.onClickGoldReceive = data.onClickGoldReceive;
-            this.InitBonusGold(data.passDto, data.maxGoldValue);
+            this.InitBonusGold(data.passDto, data.maxGoldValue, data.passInfo);
         }
         else
         {
@@ -231,7 +242,7 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                this.ToggleMiddleGauge(data.itemIndex < data.currentPassLevel);
+                this.ToggleMiddleGauge(data.itemIndex <= data.currentPassLevel);
             }
 
             //프리미엄 보상 Lock/Unlock 유무
@@ -282,7 +293,7 @@ public class PassItemView : EnhancedScrollerCellView
                 else
                 {
                     //보상을 받을 수 있는 레벨에 도달한 경우
-                    if (data.itemIndex < data.currentPassLevel)
+                    if (data.itemIndex <= data.currentPassLevel)
                     {
                         SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
                         this.SetNormalRewardsState(STATE.UnReceived);
@@ -418,6 +429,7 @@ public class PassItemView : EnhancedScrollerCellView
                 Guid.NewGuid().ToString(), 
                 SBTime.Instance.ServerTime.ToString()
             );
+        
         GamePass.Receive(requestDto, (responseDto) =>
         {
             if (responseDto.code == (int)ResponseCode.OK)
@@ -494,7 +506,7 @@ public class PassItemView : EnhancedScrollerCellView
         }
     }
 
-    public void InitBonusGold(PassDto passDto, int maxGoldValue)
+    public void InitBonusGold(PassDto passDto, int maxGoldValue, PassInfo passInfo)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerDto.pass.isPremium;
@@ -526,9 +538,9 @@ public class PassItemView : EnhancedScrollerCellView
         }
         
         this.goldGauge.maxValue = maxGoldValue;
-        this.goldGauge.value = passDto.bonus;
         
-        this.gaugeLabel.text = this.goldGauge.value + " / " + this.goldGauge.maxValue;
+        this.goldGauge.value = passDto.bonus * passInfo.GoldBonusRewardValue;
+        this.gaugeLabel.text = passDto.bonus * passInfo.GoldBonusRewardValue + " / " + this.goldGauge.maxValue;
 
         if (playerStorage.Locale == "ko")
         {
@@ -564,7 +576,7 @@ public class PassItemView : EnhancedScrollerCellView
                 passEventData.passDto.bonus = 0;
                 passEventData.passDto.canReceiveBonus = false;
                 passEventData.passDto.isBonusReceived = true;
-                this.InitBonusGold(this.passDto, this.maxGoldValue);
+                this.InitBonusGold(this.passDto, this.maxGoldValue, this.passInfo);
             });
         });
     }

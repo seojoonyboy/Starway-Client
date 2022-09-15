@@ -27,6 +27,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text subscriptionTitle;
         [SerializeField] private TMP_Text subscriptionText;
 
+        [SerializeField] private GameObject adGacha;
+        [SerializeField] private TMP_Text adTitle;
+        [SerializeField] private TMP_Text adText;
 
         [SerializeField] private Image addOneImage;
         [SerializeField] private SpriteMulti addOneSprites;
@@ -85,6 +88,7 @@ namespace com.snowballs.SWHJ.client.view
 
             public string subscriptionText;
             public bool isSubscriptionGacha;
+            public bool isADGacha;
         }
 
         const int Diamond = 0;
@@ -116,6 +120,7 @@ namespace com.snowballs.SWHJ.client.view
             GachaPremium,
             Probability,
             SubscriptionGacha,
+            ADGacha,
         }
 
         public override void Refresh()
@@ -133,6 +138,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.goodsOne.sprite = (param.isTicketOne) ? this.goodsOneSprites.GetSprite(EventTicket) : this.goodsOneSprites.GetSprite(Diamond);
                 this.goodsTen.sprite = (param.isTicketTen) ? this.goodsTenSprites.GetSprite(EventTicket) : this.goodsTenSprites.GetSprite(Diamond);
 
+                this.adGacha.gameObject.SetActive(false);
                 this.oneGacha.SetActive(true);
                 this.subscriptionGacha.SetActive(false);
 
@@ -145,20 +151,28 @@ namespace com.snowballs.SWHJ.client.view
                 this.goodsOne.sprite = (param.isTicketOne) ? this.goodsOneSprites.GetSprite(NormalTicket) : this.goodsOneSprites.GetSprite(Diamond);
                 this.goodsTen.sprite = (param.isTicketTen) ? this.goodsTenSprites.GetSprite(NormalTicket) : this.goodsTenSprites.GetSprite(Diamond);
 
-                if(param.isSubscriptionGacha)
+                if (param.isSubscriptionGacha)
                 {
+                    this.adGacha.gameObject.SetActive(false);
                     this.oneGacha.SetActive(false);
                     this.subscriptionGacha.SetActive(true);
                 }
+                else if (param.isADGacha)
+                {
+                    this.adGacha.gameObject.SetActive(true);
+                    this.oneGacha.SetActive(false);
+                    this.subscriptionGacha.SetActive(false);
+                }
                 else
                 {
+                    this.adGacha.gameObject.SetActive(false);
                     this.oneGacha.SetActive(true);
                     this.subscriptionGacha.SetActive(false);
                 }
             }
 
-            this.subscriptionTitle.text = param.valueOneTitle;
-            this.subscriptionText.text = param.subscriptionText;
+            this.adTitle.text = this.subscriptionTitle.text = param.valueOneTitle;
+            this.adText.text = this.subscriptionText.text = param.subscriptionText;
 
             this.valueOneTitle.text = param.valueOneTitle;
             this.valueTenTitle.text = param.valueTenTitle;
@@ -197,6 +211,12 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.SubscriptionGacha, go);
+        }
+
+        public void OnClickADGacha(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.ADGacha, go);
         }
 
 

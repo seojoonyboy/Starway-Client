@@ -129,6 +129,8 @@ public class BuyHeartPopup : Popup
             // BuyByMileage 성공.
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
+                CommonProcessController.TrackEvent("Economy", "use_gold", "buy_heart", value : data.PriceValue);
+
                 CommonProcessController.Ack(CommonProcessController.AckType.StagePurchase, buyNo, dataCode, (ackResponse) =>
                 {
                     // Ack 성공.
@@ -142,7 +144,20 @@ public class BuyHeartPopup : Popup
                             this.Close();
                             // 얻은 상품을 셋팅한다.
                             GameStorage.ItemStorage.GetReward(response.data);
-                            
+
+                            // Tapjoy Custom Event.
+                            if (response.data != null && response.data.acquiredItems != null)
+                            {
+                                for (int i = 0; i < response.data.acquiredItems.Length; i++)
+                                {
+                                    var data = response.data.acquiredItems[i];
+                                    if ((PaymentItem)data.code == PaymentItem.Heart)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "buy_heart", value : data.count);
+                                    }
+                                }
+                            }
+
                             // 하트 갱신을 위한 이벤트 발생
                             BroadcastTunnel<string, int>
                                 .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
@@ -238,6 +253,26 @@ public class BuyHeartPopup : Popup
                         ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                            if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                            {
+                                for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                {
+                                    var data = result.AcquiredDto.acquiredItems[i];
+                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
+                                    }
+                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                    {
+                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
+                                    }
+                                }
+                            }
 
                             this.packageItem.gameObject.SetActive(false);
 

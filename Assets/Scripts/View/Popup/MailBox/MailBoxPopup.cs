@@ -1,11 +1,16 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
+using com.snowballs.SWHJ.type;
 using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets;
 using Snowballs.Util;
 using TMPro;
 using UnityEngine;
@@ -22,6 +27,11 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private TextMeshProUGUI noMessageText;
 
+    [SerializeField] private GameObject adItem;
+    [SerializeField] private TextMeshProUGUI adHeaderText;
+    [SerializeField] private TextMeshProUGUI adContext;
+    [SerializeField] private TextMeshProUGUI adViewText;
+
     public new class Params : Popup.Params
     {
         public PostDto[] posts;
@@ -34,6 +44,8 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         public Int32? moveBtnLocaleCode;
 
         public Int32? footerDescLocaleCode;
+
+        public bool isADAvailable;
     }
 
     public override void OnOpen()
@@ -47,10 +59,31 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         if (pB.posts != null) 
             this.LoadData(pB.posts);
 
+        pB.isADAvailable = GameStorage.ADStorage.IsEnable(ADType.Message);
+
+        if (pB.isADAvailable)
+        {
+            this.adItem.gameObject.SetActive(true);
+            this.adHeaderText.text = LocaleController.GetSystemLocale(10001);
+
+            var data = SBDataSheet.Instance.Advertisement[(int)ADType.Message];
+
+            this.adContext.text = string.Format(LocaleController.GetSystemLocale(10002), LocaleController.GetLocale(data.GetItemProductionByItem().GetItemLocaleByNameLocale()), data.Quantity.ConvertCommaString());
+            this.adViewText.text = LocaleController.GetSystemLocale(10003);
+            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1140f);
+            this.scroller.transform.localPosition = new Vector3(0, 410f, 0);
+        }
+        else
+        {
+            this.adItem.gameObject.SetActive(false);
+            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1388f);
+            this.scroller.transform.localPosition = new Vector3(0, 660f, 0);
+        }
+
         noMessageText.text = LocaleController.GetSystemLocale(10007);
         footerText.text = LocaleController.GetSystemLocale((pB.footerDescLocaleCode.HasValue) ? pB.footerDescLocaleCode.Value : 10006);
 
-        if (pB.posts != null && pB.posts.Length != 0)
+        if ((pB.posts != null && pB.posts.Length != 0) || pB.isADAvailable)
         {
             noMessageText.gameObject.SetActive(false);
             footerText.gameObject.SetActive(true);
@@ -142,6 +175,65 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
             return;
 
         Toast.Active(LocaleController.GetSystemLocale(322), 0.8f);
+    }
+
+    public void OnClickADShow()
+    {
+        CommonProcessController.ShowRewardVideo(ADType.Message, (isRewarded) =>
+        {
+            if (isRewarded)
+            {
+                // 서버 api 요청 추가 후. 정상적이면 .
+
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
+
+                ADDto dto = new ADDto((int)ADType.Message, IronSourceManager.Instance.CurrentUUID);
+                RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.ADReward(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Message);
+
+                        HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Message);
+
+                        RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                        GameHistory.Ack(requestDto, ackResponse =>
+                        {
+                            if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                            {
+                                if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
+                                {
+                                    LobbyScene.unreceivedADReward.Clear();
+                                }
+                                SBDebug.Log("광고 보상 완료!!!!!!");
+
+                                ViewController.OpenRewardPopup(response.data, () =>
+                                {
+                                    // 얻은 상품을 셋팅한다.            
+                                    GameStorage.ItemStorage.GetReward(response.data);
+
+                                    RefreshData();
+                                });                     
+                            }
+                            else
+                            {
+                                // 보상 Ack 실패.
+                                SBDebug.Log("ADReward Ack Fail.");
+                            }
+                        });
+                    }
+                    else
+                    {
+                        // 보상 요청 실패.
+                        SBDebug.Log("ADReward Fail.");
+                    }
+                });
+            }
+        }, this);
     }
 
     public class Item

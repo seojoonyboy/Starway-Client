@@ -84,6 +84,22 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static StageStorage StageStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<StageStorage>();
+            }
+        }
+
+        public static ADStorage ADStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ADStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -134,6 +150,11 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetInt("UID", value); }
         }
 
+        public static DateTime SetBirthDate
+        {
+            get { return DateTime.ParseExact(PlayerPrefs.GetString("SetBirthDate", "197001010000"), "yyyyMMddhhmm", null); }
+            set { PlayerPrefs.SetString("SetBirthDate", value.ToString("yyyyMMddhhmm")); }
+        }
 
         // 웹뷰등 한/영 으로만 구분되어있는것을 가져올때 사용.
         public static Language UserAccountLanguage
@@ -188,11 +209,11 @@ namespace com.snowballs.SWHJ.client.model
 
         public static MagazineType MagazinePageType = MagazineType.Level;
 
-
         private void Start()
         {
             this.Open();
             this.OpenSubStorage(new TitleStorage());
+            this.OpenSubStorage(new ADStorage());
         }
 
         public void Open()
@@ -399,7 +420,44 @@ namespace com.snowballs.SWHJ.client.model
         }
     }
 
-    public class StageStorage : Storage { }
+    public class StageStorage : Storage 
+    {
+        public bool IsADMoveCount = false;
+
+        public int ADMoveCount = 0;
+    }
+
+    public class ADStorage : Storage
+    {
+        public bool IsADEnable = false;
+
+        public bool IsEnable(ADType type)
+        {
+            bool isEnable = false;
+
+            switch(type)
+            {
+                case ADType.Shop:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Shop).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Shop].DayValue) && IsADEnable;
+                    break;
+
+                case ADType.Message:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Message).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Message].DayValue) && IsADEnable;
+                    break;
+
+                case ADType.Move:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Move).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Move].DayValue) &&
+                                    (GameStorage.PlayerStorage.MoveTicket < 1) && IsADEnable;
+                    break;
+
+                case ADType.Gacha:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Gacha).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Gacha].DayValue) && IsADEnable; ;
+                    break;
+            }
+
+            return isEnable;
+        }
+    }
 
     public class IngameEventStackStorage : Storage
     {
@@ -508,6 +566,8 @@ namespace com.snowballs.SWHJ.client.model
         private UsableItemDto slotItem2;
         private UsableItemDto slotItem3;
 
+        private UsableItemDto moveTicket;             // 이동 횟수 티켓
+
         private UsableItemDto infiniteModeTicket;
         
         private UsableItemDto subscriptionGachaTicket;             //꾸미기 티켓
@@ -519,8 +579,31 @@ namespace com.snowballs.SWHJ.client.model
         private Dictionary<int, CountingDto> recommendStore;
         private Dictionary<int, CountingDto> stagePurchase;     //스테이지 관련 구매
         private Dictionary<int, CountingDto> passInfo;          //패스 관련 구매
-        
+        private Dictionary<int, CountingDto> adInfo;          //광고 관련 정보.
+
+
         private TweenEffectController tweenEffectController;
+
+
+        private DateTime mileageInfoSetTime;
+
+        public DateTime MileageInfoSetTime
+        {
+            get
+            {
+                return this.mileageInfoSetTime;
+            }
+        }
+
+        private DateTime adInfoSetTime;
+
+        public DateTime ADInfoSetTime
+        {
+            get
+            {
+                return this.adInfoSetTime;
+            }
+        }
 
         public long Gold
         {
@@ -645,6 +728,19 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public int MoveTicket
+        {
+            get
+            {
+                if (this.moveTicket != null)
+                {
+                    return (int)this.moveTicket.value;
+                }
+                Debug.LogWarning("Move Ticket 정보가 없습니다.");
+                return 0;
+            }
+        }
+
         public int InfiniteModeTicket
         {
             get
@@ -670,6 +766,11 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public void InitDataSetTime(string time)
+        {
+            this.mileageInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+            this.adInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+        }
 
         public CountingDto GetCardGachaCounting(int code)
         {
@@ -728,6 +829,18 @@ namespace com.snowballs.SWHJ.client.model
                 this.mileageStore.Add(code, dto);
             }
 
+            // 날짜변경에 따른 초기화.
+            if (this.mileageInfoSetTime.Month != SBTime.Instance.ServerTime.Month)
+            {
+                foreach(CountingDto dto in mileageStore.Values)
+                {
+                    dto.inResetCycle = 0;
+                }
+
+                this.mileageInfoSetTime = SBTime.Instance.ServerTime;
+
+            }
+
             return this.mileageStore[code];
         }
 
@@ -753,6 +866,29 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             return this.passInfo[code];
+        }
+
+        public CountingDto GetADinfoCounting(int code)
+        {
+            if (!this.adInfo.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("Advertisement", code, 0, 0, 0);
+
+                this.adInfo.Add(code, dto);
+            }
+
+            // 날짜변경에 따른 초기화.
+            if(adInfoSetTime.Day != SBTime.Instance.ServerTime.Day)
+            {
+                foreach (CountingDto dto in adInfo.Values)
+                {
+                    dto.daily = 0;
+                }
+
+                this.adInfoSetTime = SBTime.Instance.ServerTime;
+            }
+
+            return this.adInfo[code];
         }
 
         public PlayerStorage(PlayerDto playerDto)
@@ -1001,6 +1137,14 @@ namespace com.snowballs.SWHJ.client.model
             callback?.Invoke(true);
         }
 
+        private void ConsumeMoveTicket(int amount, Action<bool> callback)
+        {
+            this.moveTicket.value -= amount;
+
+            callback?.Invoke(true);
+        }
+
+
         private void ConsumeSubscriptionGachaTicket(int amount, Action<bool> callback)
         {
             this.subscriptionGachaTicket.value -= amount;
@@ -1064,6 +1208,10 @@ namespace com.snowballs.SWHJ.client.model
 
                 case PaymentItem.SlotItem3:
                     ConsumeSlotItem3(amount, callback);
+                    break;
+
+                case PaymentItem.MoveTicket:
+                    ConsumeMoveTicket(amount, callback);
                     break;
 
                 case PaymentItem.InfiniteModeTicket:
@@ -1131,6 +1279,13 @@ namespace com.snowballs.SWHJ.client.model
                         
                         this.decoTicket.value += itemDto.count;
                         break;
+                    case (int)PaymentItem.MoveTicket:
+                        if (this.moveTicket == null)
+                            this.moveTicket = new UsableItemDto((int)PaymentItem.MoveTicket, 0);
+
+                        this.moveTicket.value += itemDto.count;
+                        break;
+
                     case (int)PaymentItem.InfiniteModeTicket:
                         if (this.infiniteModeTicket == null)
                             this.infiniteModeTicket = new UsableItemDto((int)PaymentItem.InfiniteModeTicket, 0);
@@ -1189,6 +1344,9 @@ namespace com.snowballs.SWHJ.client.model
                     case (int)PaymentItem.DecoTicket:
                         this.decoTicket = itemDto;
                         break;
+                    case (int)PaymentItem.MoveTicket:
+                        this.moveTicket = itemDto;
+                        break;
                     case (int)PaymentItem.InfiniteModeTicket:
                         this.infiniteModeTicket = itemDto;
                         break;
@@ -1239,6 +1397,7 @@ namespace com.snowballs.SWHJ.client.model
             this.recommendStore = new Dictionary<int, CountingDto>();
             this.stagePurchase = new Dictionary<int, CountingDto>();
             this.passInfo = new Dictionary<int, CountingDto>();
+            this.adInfo = new Dictionary<int, CountingDto>();
 
             foreach (var itemDto in countingDto)
             {
@@ -1278,6 +1437,10 @@ namespace com.snowballs.SWHJ.client.model
                     case "PassInfo":
                         this.passInfo.Add(itemDto.code, itemDto);
                         break;
+
+                    case "Advertisement":
+                        this.adInfo.Add(itemDto.code, itemDto);
+                        break;
                 }
             }
         }
@@ -1292,6 +1455,8 @@ namespace com.snowballs.SWHJ.client.model
         {
             return this.ingameSelectedItems;
         }
+
+        
 
         /// <summary>
         /// 인게임 진입 직전 팝업에서 선택한 정보 설정하기
@@ -1334,6 +1499,13 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdateStagePurchaseCount(int code)
         {
             this.stagePurchase[code].total += 1;
+        }
+
+        public void UpdateADInfoCount(int code)
+        {
+            this.adInfo[code].total += 1;
+            this.adInfo[code].inResetCycle += 1;
+            this.adInfo[code].daily += 1;
         }
 
         public int GetCurrencyItemValue(PaymentItem item)
@@ -4463,10 +4635,6 @@ namespace com.snowballs.SWHJ.client.model
     public class EventStorage : Storage
     {
         public Dictionary<int, LobbyBannerData> LobbyBannerMap { get; private set; }
-
-        public Dictionary<int, PassEventData> PassEventDataMap { get; private set; }
-        public Dictionary<int, DailyEventData> DailyEventDataMap { get; private set; }
-        
         public List<LobbyBannerData> LobbyBannerDisplayList { get; private set; }
 
         public List<LobbyBannerData> EventNoticeDisplayList { get; private set; }
@@ -4489,19 +4657,202 @@ namespace com.snowballs.SWHJ.client.model
             this.UpdateLobbyBannerDataList();
 
             #endregion
+            
+            #region DailyEvent
+            
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            this.DailyEventDisplayList = new List<DailyEventData>();
+
+            foreach (DailyDto dailyDto in playerStorage.PlayerDto.dailyEvents)
+            {
+                DailyEventData dailyEventData = new DailyEventData();
+                dailyEventData.dailyDto = dailyDto;
+                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[dailyDto.code];
+                dailyEventData.dailyCumRewards = dailyEventData.dailyBonusInfo.GetDailyCumReward();
+                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
+
+                this.DailyEventDisplayList.Add(dailyEventData);
+            }
+            GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
+            
+            #endregion
+
+            #region PassEvent
+
+            this.PassEventDisplayList = new List<PassEventData>();
+
+            int passID = playerStorage.PlayerDto.pass.code;
+            var passDto = playerStorage.PlayerDto.pass;
+            var now = SBTime.Instance.ServerTime;
+            var tableList = SBDataSheet.Instance.PassInfo.Values.ToList().FindAll(x => now >= x.DT_StartAt);
+
+            foreach (PassInfo passInfo in tableList)
+            {
+                PassEventData passEventData = new PassEventData(passInfo);
+
+                //현재 진행중인 패스
+                if (passInfo.Code == passID)
+                {
+                    passEventData.passDto = passDto;   
+                    passEventData.playerRewards = passDto.rewards.ToList();
+                    
+                    SBDebug.Log(string.Format("현재 진행중인 패스 세팅 code : {0}", passInfo.Code));
+                }
+                //앞으로 진행 예정인 패스
+                else
+                {
+                    PassDto dummyPassDto = new PassDto(
+                        passInfo.Code,
+                        false,
+                        0,
+                        0,
+                        passInfo.ExpPerLev, 
+                        0, 
+                        false, 
+                        false, 
+                        new PassRewardDto[]{}
+                    );
+
+                    passEventData.passDto = dummyPassDto;
+                    passEventData.playerRewards = new List<PassRewardDto>();
+                    
+                    SBDebug.Log(string.Format("앞으로 진행예정인 패스 세팅 code : {0}", passInfo.Code));
+                }
+
+                this.PassEventDisplayList.Add(passEventData);
+            }
+            
+            #endregion
+        }
+
+        public DailyEventData GetDailyEventData(int code)
+        {
+            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0)
+            {
+                SBDebug.Log(
+                    string.Format("<color=red>GetDailyEventData not exist!!! code : {0}</color>", code)
+                );
+                return null;
+            }
+            return this.DailyEventDisplayList.Find(x => x.dailyDto.code == code);
+        }
+
+        /// <summary>
+        /// 하루가 지나 오늘 받은 보상 내역을 Storage단에서 초기화 한다.
+        /// </summary>
+        public void ResetDailyEventStorageAfterDayChanged()
+        {
+            foreach (DailyEventData dailyEventData in this.DailyEventDisplayList)
+            {
+                dailyEventData.dailyDto.todayReceivedPos = 0;
+                dailyEventData.dailyDto.todayReceivedReward = 0;
+            }
+        }
+
+        public List<DailyBonusInfo> GetUpcomingDailyEvents()
+        {
+            var now = SBTime.Instance.ServerTime;
+            
+            //1. asset table에서 아직 시작하지 않은 일일이벤트 목록을 가져온다.
+            var upcomingList = SBDataSheet.Instance.DailyBonusInfo.Values.ToList().FindAll(x => now < x.DT_StartAt);
+            
+            //2. 현재 DailyEventDisplayList에 존재하는 경우라면 제외
+            var duplicates =
+                from storageItem in this.DailyEventDisplayList
+                from upcomingItem in upcomingList
+                where storageItem.dailyDto.code == upcomingItem.Code
+                select upcomingItem;
+
+            return upcomingList.Except(duplicates).ToList();
+        }
+
+        /// <summary>
+        /// 로그인 이후로 이벤트 오픈 시간에 도달하여 새롭게 오픈된 이벤트 목록 가져오기
+        /// </summary>
+        /// <returns></returns>
+        public List<DailyBonusInfo> GetNewDailyEvents()
+        {
+            var tableList = SBDataSheet.Instance.DailyBonusInfo.Values.ToList();
+            var now = SBTime.Instance.ServerTime;
+            
+            //1. Asset Table에서 시작된 일일 이벤트들 목록을 가져온다
+            var query1 =
+                from tableItem in tableList
+                where now >= tableItem.DT_StartAt
+                select tableItem;
+
+            //2. 종료되지 않은 이벤트를 재선별한다.
+            var exceptList = query1.ToList().FindAll(x => (x.DT_EndAt < now) && (x.EndAt > 0));
+            query1 = query1.Except(exceptList);
+            
+            //3. 시작된 이벤트 목록 중에서 DailyEventDisplayList에 존재하지 않는 이벤트 목록
+            var query3 =
+                from item in query1
+                where !this.DailyEventDisplayList.Exists((x => x.dailyDto.code == item.Code))
+                select item;
+            
+            return query3.ToList();
+        }
+
+        public List<PassInfo> GetNewPassEvents()
+        {
+            var tableList = SBDataSheet.Instance.PassInfo.Values.ToList();
+            var now = SBTime.Instance.ServerTime;
+
+            //1. Asset Table에서 시작된 패스 이벤트 목록을 가져온다
+            var query1 = from tableItem in tableList
+                where now >= tableItem.DT_StartAt
+                select tableItem;
+
+            //2. 시작된 이벤트 목록 중에서 PassEventDisplayList에 존재하지 않는 이벤트 목록
+            var query2 = from item in query1
+                where !this.PassEventDisplayList.Exists((x => x.Code == item.Code))
+                select item;
+
+            return query2.ToList();
+        }
+
+        /// <summary>
+        /// 접속 이후 날짜가 변동되어 DailyDto 갱신이 필요한 경우에만 호출!
+        /// Note. 이벤트 기간 내에 접속하면 PlayerDto.dailyEvents에 DailyDto 정보가 담겨있다.
+        /// </summary>
+        public void RequestDailyDtoFromProtocol(int eventCode, Action<DailyDto> cb)
+        {
+            bool isExist = this.DailyEventDisplayList.Exists(x => x.dailyDto.code == eventCode);
+            if (isExist)
+            {
+                SBDebug.Log(
+                    string.Format("<color=red>That dailyDto already exist!! code : {0}</color>", eventCode)
+                );
+                cb?.Invoke(null);
+                return;
+            }
+                
+            CodeDto codeDto = new CodeDto(eventCode);
+            RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
+                0, 
+                codeDto, 
+                Guid.NewGuid().ToString(),
+                SBTime.Instance.ISOServerTime
+            );
+            
+            GameDaily.GetDaily(requestDto, response =>
+            {
+                DailyEventData dailyEventData = new DailyEventData();
+                dailyEventData.dailyDto = response.data;
+                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[eventCode];
+                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
+                
+                cb?.Invoke(response.data);
+            });
         }
 
         /// <summary>
         /// 프로토콜을 통한 플레이어 Pass 정보 호출
         /// 앱 실행시 최초 한번 호출
         /// </summary>
-        public void InitPlayerPassInfoFromProtocol(Action cb)
+        public void InitPlayerPassInfoFromProtocol(int passID, Action<PassDto> cb)
         {
-            this.PassEventDataMap = new Dictionary<int, PassEventData>();
-            
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            var passID = playerStorage.PlayerDto.pass.code;
-
             //패스가 새롭게 오픈된 경우
             int prevPassID = GameStorage.PrevPassID;
             if (prevPassID != passID)
@@ -4530,29 +4881,30 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     if (responseDto.code == (int)ResponseCode.OK)
                     {
-                        passEventData.SetPassDto(responseDto.data);
-                        PassEventDataMap.Add(passID, passEventData);
+                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+                        PassDto passDto = responseDto.data;
+                        playerStorage.PlayerDto.pass = passDto;
+
+                        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+
+                        passEventData.passDto = passDto;
+                        passEventData.playerRewards = passDto.rewards.ToList();
+                        eventStorage.PassEventDisplayList.Add(passEventData);
+                        
+                        cb?.Invoke(responseDto.data);
                     }
-                    
-                    this.UpdatePassEventDisplayList();
-                    cb?.Invoke();
+                    else
+                    {
+                        cb?.Invoke(null);
+                    }
                 });
-            }
-            else
-            {
-                this.UpdatePassEventDisplayList();
-                cb?.Invoke();
             }
         }
 
         public PassEventData GetPassEventData(int code)
         {
             if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return null;
-
-            //test code
-            // code = 1;
-            //end test code
-            
             return this.PassEventDisplayList.Find(x => x.Code == code);
         }
 
@@ -4572,35 +4924,26 @@ namespace com.snowballs.SWHJ.client.model
             var passInfo = passEventData.passInfo;
 
             //이미 받은 보상목록
-            var alreadyReceivedRewards = passEventData.passDto.rewards.ToList();
+            List<PassRewardDto> alreadyReceivedNormalRewards = passEventData.passDto.rewards.ToList().FindAll(x => x.normal == true);
+            List<PassRewardDto> alreadyReceivedPremiumRewards = passEventData.passDto.rewards.ToList().FindAll(x => x.premium == true);
             
             //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
-            var rewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
+            List<PassReward> canReceiveTotalRewards = new List<PassReward>();
+            if (passEventData.passDto.level == 0)
+            {
+                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel == currentUserPassLevel);
+            }
+            else
+            {
+                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
+            }
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
             
-            int count = isPremiumUser ? rewards.Count * 2 : rewards.Count;
-            
-            for (int i = 0; i < rewards.Count; i++)
-            {
-                int rewardCode = rewards[i].Code;
-                var alreadyReceivedExist = alreadyReceivedRewards.Find(x => x.code == rewardCode);
-                bool isReceivedNormalReward = false;
-                bool isReceivedPremiumReward = false;
-                if (alreadyReceivedExist != null)
-                {
-                    isReceivedNormalReward = alreadyReceivedExist.normal;
-                    isReceivedPremiumReward = alreadyReceivedExist.premium;
-
-                    if (passEventData.passDto.isPremium)
-                    {
-                        if(isReceivedPremiumReward) count--;
-                    }
-
-                    if (isReceivedNormalReward) count--;
-                }
-            }
+            int count = isPremiumUser ? 
+                canReceiveTotalRewards.Count * 2 - alreadyReceivedNormalRewards.Count - alreadyReceivedPremiumRewards.Count : 
+                canReceiveTotalRewards.Count - alreadyReceivedNormalRewards.Count;
 
             return count;
         }
@@ -4722,6 +5065,26 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
+        
+        public class DailyEventData
+        {
+            public DailyBonusInfo dailyBonusInfo;
+            public List<DailyReward> dailyRewards;
+            public List<DailyCumReward> dailyCumRewards;
+            public DailyDto dailyDto;
+
+            public void UpdateDailyDto(DailyDto dailyDto)
+            {
+                this.dailyDto = dailyDto;
+            }
+            
+            public bool IsDisplayed(DailyEventData eventData, DateTime now)
+            {
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+                return true;
+            }
+        }
 
         public class PassEventData
         {
@@ -4732,12 +5095,6 @@ namespace com.snowballs.SWHJ.client.model
             public PassEventData(PassInfo data)
             {
                 this.passInfo = data;
-            }
-
-            public void SetPassDto(PassDto passDto)
-            {
-                this.passDto = passDto;
-                this.playerRewards = passDto.rewards.ToList();
             }
 
             public void UpdateReceiveInfo(int itemIndex, bool isPremium)
@@ -4793,191 +5150,10 @@ namespace com.snowballs.SWHJ.client.model
                 return isDisplayed;
             }
         }
-
-        public void UpdatePassEventDisplayList()
-        {
-            List<PassEventData> datas = new List<PassEventData>();
-            
-            var enumerator = PassEventDataMap.GetEnumerator();
-            while (enumerator.MoveNext())
-            {
-                try
-                {
-                    var data = enumerator.Current.Value;
-                    datas.Add(data);
-                }
-                catch (Exception e)
-                {
-                    SBDebug.LogError("UpdatePassEventDisplayList Error");
-                    SBDebug.LogError(e.Message);
-                }
-            }
-
-            DateTime now = SBTime.Instance.ServerTime;
-            this.PassEventDisplayList = new List<PassEventData>();
-            for (int i = 0; i < datas.Count; i++)
-            {
-                try
-                {
-                    var data = datas[i];
-                    if (data.IsDisplayed(data, now))
-                    {
-                        this.PassEventDisplayList.Add(data);
-                    }
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning(e);
-                }
-            }
-        }
-
-        //프로토콜을 통한 일일 보상[출석] 관련 정보 갱신
-        public void InitPlayerDailyInfoFromProtocol(Action cb)
-        {
-            this.DailyEventDataMap = new Dictionary<int, DailyEventData>();
-            
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            DailyDto[] playerDailyEvents = playerStorage.PlayerDto.dailyEvents;
-
-            //test code
-            // playerDailyEvents = new DailyDto[0];
-            // if (playerDailyEvents.Length == 0)
-            // {
-            //     this.AddDummyDailyDto(ref playerDailyEvents);
-            // }
-            //end test code
-            
-            foreach (DailyDto playerDailyDto in playerDailyEvents)
-            {
-                if(SBDataSheet.Instance.DailyBonusInfo[playerDailyDto.code] == null) continue;
-                
-                DailyEventData dailyEventData = new DailyEventData();
-                
-                dailyEventData.UpdateDailyDto(playerDailyDto);
-                
-                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[playerDailyDto.code];
-                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
-                dailyEventData.dailyCumRewards = dailyEventData.dailyBonusInfo.GetDailyCumReward();
-                
-                this.DailyEventDataMap.Add(playerDailyDto.code, dailyEventData);
-            }
-            
-            this.UpdateDailyEventDisplayList(() =>
-            {
-                cb?.Invoke();
-            });
-        }
-
-        private void AddDummyDailyDto(ref DailyDto[] dailyDtos)
-        {
-            SBDebug.Log("<color=yellow>Dummy 출석 Data로 대체합니다..</color>");
-            dailyDtos = new DailyDto[]{
-                new DailyDto(
-                    1, 
-                    0, 
-                    0, 
-                    0, 
-                    new Int32[]{}
-                )
-            };
-        }
-
-        public void UpdateDailyEventDisplayList(Action cb)
-        {
-            CoroutineTaskManager.AddTask(RequestDailyEventInfo((datas) =>
-            {
-                DateTime now = SBTime.Instance.ServerTime;
-                this.DailyEventDisplayList = new List<DailyEventData>();
-                for (int i = 0; i < datas.Count; i++)
-                {
-                    try
-                    {
-                        var data = datas[i];
-                        if (data.IsDisplayed(data, now))
-                        {
-                            SBDebug.Log("IsDisplayed true");
-                            this.DailyEventDisplayList.Add(data);
-                        }
-                        else
-                        {
-                            SBDebug.Log("IsDisplayed false");
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        SBDebug.Log("UpdateDailyEventDisplayList error");
-                        Debug.LogWarning(e);
-                    }
-                }
-                
-                cb?.Invoke();
-            }));
-
-            System.Collections.IEnumerator RequestDailyEventInfo(Action<List<DailyEventData>> cb)
-            {
-                List<DailyEventData> datas = new List<DailyEventData>();
-                
-                foreach (var keyValuePair in this.DailyEventDataMap)
-                {
-                    bool isRequestFinished = false;       
-                    DailyEventData eventData = keyValuePair.Value;
-
-                    CodeDto codeDto = new CodeDto(eventData.dailyDto.code);
-                    RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
-                        0, 
-                        codeDto, 
-                        Guid.NewGuid().ToString(),
-                        SBTime.Instance.ISOServerTime
-                    );
-                    
-                    GameDaily.GetDaily(requestDto, responseDto =>
-                    {
-                        eventData.dailyDto = responseDto.data;
-                        datas.Add(eventData);
-
-                        isRequestFinished = true;
-
-                        GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
-                    });
-                    
-                    yield return new WaitUntil(() => isRequestFinished);
-                }
-                cb?.Invoke(datas);
-            }
-        }
-
-        public DailyEventData GetDailyEventData(int code)
-        {
-            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0) return null;
-
-            return this.DailyEventDisplayList.Find(x => x.dailyDto.code == code);
-        }
-
-        public class DailyEventData
-        {
-            public DailyBonusInfo dailyBonusInfo;
-            public List<DailyReward> dailyRewards;
-            public List<DailyCumReward> dailyCumRewards;
-            public DailyDto dailyDto;
-
-            public void UpdateDailyDto(DailyDto dailyDto)
-            {
-                this.dailyDto = dailyDto;
-            }
-            
-            public bool IsDisplayed(DailyEventData eventData, DateTime now)
-            {
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-                return true;
-            }
-        }
     }
-
-
-        public class ItemStorage : Storage
-        {
+    
+    public class ItemStorage : Storage
+    {
         public void GetReward(AcquiredItemDto acquiredDto)
         {
             for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
@@ -4990,7 +5166,7 @@ namespace com.snowballs.SWHJ.client.model
                         AddUsableItem(acquiredDto.usableItems);
                         if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
                         {
-                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);   
+                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
                         }
                         break;
 
@@ -5011,6 +5187,9 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                 }
             }
+
+            // 안전장치.
+            AddUsableItem(acquiredDto.usableItems);
         }
 
         private void AddUsableItem(UsableItemDto[] items)
@@ -5037,251 +5216,251 @@ namespace com.snowballs.SWHJ.client.model
         }
 
         private void AddCardItem(CardDto[] items)
+    {
+        GameStorage.MyCardStorage.AddCard(items);
+    }
+
+    private void AddProfileItem(int itemCode)
+    {
+        int profileCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+
+        GameStorage.PlayerStorage.AddProfile(profileCode);
+    }
+
+    private void AddSpecialMagazinePicture(int itemCode)
+    {
+        int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+
+
+        if (!GameStorage.MagazineStorage.SpecialPicture.Contains(specialPictureCode))
         {
-            GameStorage.MyCardStorage.AddCard(items);
+            GameStorage.MagazineStorage.SpecialPicture.Add(specialPictureCode);
+        }
+        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 아직 유저데이터에 없어서 추가 불가능. 추가 필요. !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    }
+
+    public bool IsMaxCount(PaymentItem item, int count)
+    {
+        bool isMax = false;
+
+        switch(item)
+        {
+            case PaymentItem.Heart:
+
+                if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.Heart].MaxValue)
+                {
+                    return true;
+                }
+                break;
+
+            case PaymentItem.SlotItem1:
+
+                if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem1].MaxValue)
+                {
+                    return true;
+                }
+                break;
+
+            case PaymentItem.SlotItem2:
+
+                if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem2].MaxValue)
+                {
+                    return true;
+                }
+                break;
+
+            case PaymentItem.SlotItem3:
+
+                if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem3].MaxValue)
+                {
+                    return true;
+                }
+                break;
         }
 
-        private void AddProfileItem(int itemCode)
+        return isMax;
+    }
+}
+
+    /// <summary>
+    /// 플레이어가 갖고있는 Sheet 목록 관리
+    /// </summary>
+    public class PlayerSheetStorage : Storage
+    {
+    private List<Data> playerSheetDatas;
+    public PlayerSheetStorage()
+    {
+        this.playerSheetDatas = this.Init();
+    }
+
+    private List<Data> Init()
+    {
+        string fileName = AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json";
+        
+        List<Data> files = new List<Data>();
+        if (File.Exists(fileName))
         {
-            int profileCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+            string json = File.ReadAllText(
+                    AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json"
+            );
 
-            GameStorage.PlayerStorage.AddProfile(profileCode);
-        }
-
-        private void AddSpecialMagazinePicture(int itemCode)
-        {
-            int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
-
-
-            if (!GameStorage.MagazineStorage.SpecialPicture.Contains(specialPictureCode))
+            JObject jobj = JObject.Parse(json);
+            foreach(JObject innerObj in jobj["files"])
             {
-                GameStorage.MagazineStorage.SpecialPicture.Add(specialPictureCode);
+                //Note. 통째로 Deserialize 하면 filename이 담기지 않는 이슈가 있어
+                //각 요소별로 직접 담음
+                string filename = innerObj["filename"].ToObject<string>();
+                string name = innerObj["name"].ToObject<string>();
+                long size = innerObj["size"].ToObject<long>();
+                string filePath = innerObj["filePath"].ToObject<string>();
+                string createdAt = innerObj["createdAt"].ToObject<string>();
+
+                Data data = new Data(
+                    filename: name, 
+                    hashName: filename, 
+                    size: size, 
+                    filePath: filePath, 
+                    createdAt: createdAt
+                );
+                files.Add(data);
             }
-            //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 아직 유저데이터에 없어서 추가 불가능. 추가 필요. !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         }
+        
+        return files;
+    }
 
-        public bool IsMaxCount(PaymentItem item, int count)
+    public List<Data> PlayerSheetDatas()
+    {
+        return this.playerSheetDatas;
+    }
+
+    public byte[] GetFileData(string fileName)
+    {
+        if (this.playerSheetDatas == null) return null;
+
+        var targetFile = this.playerSheetDatas.Find(x => x.filename == fileName).filePath;
+        if (File.Exists(targetFile))
         {
-            bool isMax = false;
+            byte[] data = File.ReadAllBytes(
+            this.playerSheetDatas.Find(x => x.filename == fileName).filePath);
 
-            switch(item)
-            {
-                case PaymentItem.Heart:
+            return data;
+        }
+        return null;
+    }
 
-                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.Heart].MaxValue)
-                    {
-                        return true;
-                    }
-                    break;
+    public bool FileEquals(string fileName1, string fileName2)
+    {
+        // Check the file size and CRC equality here.. if they are equal...    
+        using (var file1 = new FileStream(fileName1, FileMode.Open))
+        using (var file2 = new FileStream(fileName2, FileMode.Open))
+            return FileStreamEquals(file1, file2);
+    }
 
-                case PaymentItem.SlotItem1:
+    public bool FileStreamEquals(Stream stream1, Stream stream2)
+    {
+        const int bufferSize = 2048;
+        byte[] buffer1 = new byte[bufferSize]; //buffer size
+        byte[] buffer2 = new byte[bufferSize];
+        while (true)
+        {
+            int count1 = stream1.Read(buffer1, 0, bufferSize);
+            int count2 = stream2.Read(buffer2, 0, bufferSize);
 
-                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem1].MaxValue)
-                    {
-                        return true;
-                    }
-                    break;
+            if (count1 != count2)
+                return false;
 
-                case PaymentItem.SlotItem2:
+            if (count1 == 0)
+                return true;
 
-                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem2].MaxValue)
-                    {
-                        return true;
-                    }
-                    break;
-
-                case PaymentItem.SlotItem3:
-
-                    if (GameStorage.PlayerStorage.Heart + count > SBDataSheet.Instance.UsableItemInfo[(int)PaymentItem.SlotItem3].MaxValue)
-                    {
-                        return true;
-                    }
-                    break;
-            }
-
-            return isMax;
+            // You might replace the following with an efficient "memcmp"
+            if (!buffer1.Take(count1).SequenceEqual(buffer2.Take(count2)))
+                return false;
         }
     }
 
-        /// <summary>
-        /// 플레이어가 갖고있는 Sheet 목록 관리
-        /// </summary>
-        public class PlayerSheetStorage : Storage
+    public void WriteFile(string fileName, string hashName, string createdAt, byte[] data, long size)
     {
-        private List<Data> playerSheetDatas;
-        public PlayerSheetStorage()
-        {
-            this.playerSheetDatas = this.Init();
-        }
+        string newFilePath = AssetPathController.PATH_ASSETDATA_FOLDER + hashName;
 
-        private List<Data> Init()
+        if (this.playerSheetDatas == null) 
+            this.playerSheetDatas = new List<Data>();
+
+        Data prevData = this.playerSheetDatas.Find(x => x.filename == fileName);
+        if(prevData != null)
         {
-            string fileName = AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json";
-            
-            List<Data> files = new List<Data>();
-            if (File.Exists(fileName))
+            //이전 파일 지우고
+            //새로운 파일 경로로 수정
+            if (File.Exists(prevData.filePath))
             {
-                string json = File.ReadAllText(
-                        AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json"
-                );
-
-                JObject jobj = JObject.Parse(json);
-                foreach(JObject innerObj in jobj["files"])
-                {
-                    //Note. 통째로 Deserialize 하면 filename이 담기지 않는 이슈가 있어
-                    //각 요소별로 직접 담음
-                    string filename = innerObj["filename"].ToObject<string>();
-                    string name = innerObj["name"].ToObject<string>();
-                    long size = innerObj["size"].ToObject<long>();
-                    string filePath = innerObj["filePath"].ToObject<string>();
-                    string createdAt = innerObj["createdAt"].ToObject<string>();
-
-                    Data data = new Data(
-                        filename: name, 
-                        hashName: filename, 
-                        size: size, 
-                        filePath: filePath, 
-                        createdAt: createdAt
-                    );
-                    files.Add(data);
-                }
-            }
-            
-            return files;
-        }
-
-        public List<Data> PlayerSheetDatas()
-        {
-            return this.playerSheetDatas;
-        }
-
-        public byte[] GetFileData(string fileName)
-        {
-            if (this.playerSheetDatas == null) return null;
-
-            var targetFile = this.playerSheetDatas.Find(x => x.filename == fileName).filePath;
-            if (File.Exists(targetFile))
-            {
-                byte[] data = File.ReadAllBytes(
-                this.playerSheetDatas.Find(x => x.filename == fileName).filePath);
-
-                return data;
-            }
-            return null;
-        }
-
-        public bool FileEquals(string fileName1, string fileName2)
-        {
-            // Check the file size and CRC equality here.. if they are equal...    
-            using (var file1 = new FileStream(fileName1, FileMode.Open))
-            using (var file2 = new FileStream(fileName2, FileMode.Open))
-                return FileStreamEquals(file1, file2);
-        }
-
-        public bool FileStreamEquals(Stream stream1, Stream stream2)
-        {
-            const int bufferSize = 2048;
-            byte[] buffer1 = new byte[bufferSize]; //buffer size
-            byte[] buffer2 = new byte[bufferSize];
-            while (true)
-            {
-                int count1 = stream1.Read(buffer1, 0, bufferSize);
-                int count2 = stream2.Read(buffer2, 0, bufferSize);
-
-                if (count1 != count2)
-                    return false;
-
-                if (count1 == 0)
-                    return true;
-
-                // You might replace the following with an efficient "memcmp"
-                if (!buffer1.Take(count1).SequenceEqual(buffer2.Take(count2)))
-                    return false;
+                File.Delete(prevData.filePath);
+                prevData.filePath = newFilePath;
             }
         }
-
-        public void WriteFile(string fileName, string hashName, string createdAt, byte[] data, long size)
+        else
         {
-            string newFilePath = AssetPathController.PATH_ASSETDATA_FOLDER + hashName;
-
-            if (this.playerSheetDatas == null) 
-                this.playerSheetDatas = new List<Data>();
-
-            Data prevData = this.playerSheetDatas.Find(x => x.filename == fileName);
-            if(prevData != null)
-            {
-                //이전 파일 지우고
-                //새로운 파일 경로로 수정
-                if (File.Exists(prevData.filePath))
-                {
-                    File.Delete(prevData.filePath);
-                    prevData.filePath = newFilePath;
-                }
-            }
-            else
-            {
-                this.playerSheetDatas.Add(
-                    new Data(fileName, hashName, createdAt, newFilePath, size)
-                );
-            }
-            File.WriteAllBytes(newFilePath, data);
-        }
-
-        public bool IsFileExist(string fileName, string createdAt)
-        {
-            if (this.playerSheetDatas == null) return false;
-            
-            var selectData = this.playerSheetDatas.Find(x => x.filename == fileName);
-            return selectData != null && File.Exists(selectData.filePath);
-        }
-
-        public void WritePlayerSheetInfo(FileDto[] files)
-        {
-            foreach (FileDto file in files)
-            {
-                string filePath = AssetPathController.PATH_ASSETDATA_FOLDER + file.filename;
-                Data data = new Data(
-                    file.name, 
-                    file.filename, 
-                    file.createdAt, 
-                    filePath, 
-                    file.size
-                );
-                
-                if (this.playerSheetDatas == null) 
-                    this.playerSheetDatas = new List<Data>();
-                
-                this.playerSheetDatas.Add(data);
-            }
-
-            string jsonStr = "{files:" + JsonConvert.SerializeObject(this.playerSheetDatas) + "}";
-
-
-            File.WriteAllText(
-                AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json", 
-                jsonStr
+            this.playerSheetDatas.Add(
+                new Data(fileName, hashName, createdAt, newFilePath, size)
             );
         }
+        File.WriteAllBytes(newFilePath, data);
+    }
 
-        [Serializable]
-        public class Data
+    public bool IsFileExist(string fileName, string createdAt)
+    {
+        if (this.playerSheetDatas == null) return false;
+        
+        var selectData = this.playerSheetDatas.Find(x => x.filename == fileName);
+        return selectData != null && File.Exists(selectData.filePath);
+    }
+
+    public void WritePlayerSheetInfo(FileDto[] files)
+    {
+        foreach (FileDto file in files)
         {
-            public string name;
-            public string filename;
-            public long size;
-            public string filePath;
-            public string createdAt;
+            string filePath = AssetPathController.PATH_ASSETDATA_FOLDER + file.filename;
+            Data data = new Data(
+                file.name, 
+                file.filename, 
+                file.createdAt, 
+                filePath, 
+                file.size
+            );
+            
+            if (this.playerSheetDatas == null) 
+                this.playerSheetDatas = new List<Data>();
+            
+            this.playerSheetDatas.Add(data);
+        }
 
-            public Data(string filename, string hashName, string createdAt, string filePath, long size)
-            {
-                this.name = filename;
-                this.filename = hashName;
+        string jsonStr = "{files:" + JsonConvert.SerializeObject(this.playerSheetDatas) + "}";
 
-                this.size = size;
-                
-                this.filePath = filePath;
-                this.createdAt = createdAt;
-            }
+
+        File.WriteAllText(
+            AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json", 
+            jsonStr
+        );
+    }
+
+    [Serializable]
+    public class Data
+    {
+        public string name;
+        public string filename;
+        public long size;
+        public string filePath;
+        public string createdAt;
+
+        public Data(string filename, string hashName, string createdAt, string filePath, long size)
+        {
+            this.name = filename;
+            this.filename = hashName;
+
+            this.size = size;
+            
+            this.filePath = filePath;
+            this.createdAt = createdAt;
         }
     }
+}
 }

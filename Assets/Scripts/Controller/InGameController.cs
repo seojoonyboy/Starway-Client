@@ -158,6 +158,10 @@ public class InGameController : BaseController
         {
             this.skillTextImage.sprite = this.textImage_en;
         }
+
+        //test code
+        //this.stage.skillFever = this.stage.skillFeverMax;
+        //end test code
     }
 
     void RefreshBGMButton()
@@ -318,8 +322,8 @@ public class InGameController : BaseController
                     int cardID = leaderCards[i].cardID;
                 
                     //해당 CardID의 SkillSet을 찾는다.
-                    List<CardSkillSet> cardSkillSet = SBDataSheet.Instance
-                        .CardInfo[cardID].GetCardSkillSet();
+                    CardInfo cardInfo = SBDataSheet.Instance.CardInfo[cardID];
+                    List<CardSkillSet> cardSkillSet = cardInfo.GetCardSkillSet();
                     
                     if(cardSkillSet == null) continue;
                     
@@ -341,30 +345,29 @@ public class InGameController : BaseController
                     //skill 관련 Param 세팅
                     IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
                     cardSkillViewParam.onClick = this.OnClickCard;
+                    cardSkillViewParam.index = i;
                     cardSkillViewParam.skillCode = cardSkill.Code;
+                    cardSkillViewParam.cardSkillSet = targetSkillSet;
                     cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
                     cardSkillViewParam.cardViewBaseParam = cardViewParam;
                     
                     //skill 관련 프리팹 찾아 전달하기
                     string effectFileLocaleName = targetSkillSet.SkillEffect;
-                    StringBuilder sbHitPrefabPath = new StringBuilder()
+                    //todo. asset string 값 연동
+                    effectFileLocaleName = "Fx_SkillBlock";
+                    
+                    StringBuilder idlePrefabPath = new StringBuilder()
                         .Append("Prefabs/CardSkillEffect/")
                         .Append(effectFileLocaleName)
-                        .Append("_Hit");
+                        .Append("_Idle");
                     
-                    StringBuilder sbTailPrefabPath = new StringBuilder()
+                    StringBuilder tailPrefabPath = new StringBuilder()
                         .Append("Prefabs/CardSkillEffect/")
                         .Append(effectFileLocaleName)
                         .Append("_Tail");
                     
-                    StringBuilder sbFlashPrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Flash");
-                    
-                    cardSkillViewParam.hitPrefab = Resources.Load(sbHitPrefabPath.ToString()) as GameObject;
-                    cardSkillViewParam.flashPrefab = Resources.Load(sbFlashPrefabPath.ToString()) as GameObject;
-                    cardSkillViewParam.tailPrefab = Resources.Load(sbTailPrefabPath.ToString()) as GameObject;
+                    cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
+                    cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
                     
                     //card skill icon 세팅
                     string localeAddress = SBDataSheet.Instance
@@ -381,7 +384,33 @@ public class InGameController : BaseController
                         {
                             cardSkillViewParam.skillIconTexture = texture;
                         }
-                        this.CardViews[tmp].Refresh(cardSkillViewParam);
+                        
+                        localeAddress = SBDataSheet.Instance.ProfileResource[cardInfo.SkillBlockIcon].Address;
+                        fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                        downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                        TextureController.GetTexture(downloadPath, false, (_boolRes, _texture) =>
+                        {
+                            if (_boolRes)
+                            {
+                                cardSkillViewParam.skillBlockTexture = _texture;
+                            }
+
+                            int skillBlockFlinkResourceCode = SBDataSheet.Instance
+                                .CardGrade[targetSkillSet.GradeType]
+                                .SkillRange;
+                            localeAddress = SBDataSheet.Instance.CardExtraResource[skillBlockFlinkResourceCode].Address;
+                            fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                            downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                            
+                            TextureController.GetTexture(downloadPath, false, (__boolRes, __texture) =>
+                            {
+                                if (__boolRes)
+                                {
+                                    cardSkillViewParam.skillBlockBeforeRemoveEffectTexture = __texture;
+                                }
+                                this.CardViews[tmp].Refresh(cardSkillViewParam);
+                            });
+                        });
                     });
                 }
             }
@@ -408,6 +437,11 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
 
+        this.CardViews[cardParam.index]
+            .transform
+            .GetComponent<Animator>()
+            .Play("Default");
+        
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
 
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
@@ -418,10 +452,12 @@ public class InGameController : BaseController
                 this.cardSkillController
                     .OnClickCardSkill(
                         cardParam.skillCode.Value, 
+                        cardParam.cardSkillSet,
                         cardParam.cardTransform,
-                        cardParam.flashPrefab,
-                        cardParam.tailPrefab,
-                        cardParam.hitPrefab
+                        cardParam.skillTailPrefab,
+                        cardParam.blockGlowPrefab,
+                        cardParam.skillBlockTexture,
+                        cardParam.skillBlockBeforeRemoveEffectTexture
                     );
                 stageController.lockInput = false;
                 this.isWorkCardSkill = false;
@@ -516,9 +552,19 @@ public class InGameController : BaseController
             UndoManager.singleton.Clear();
             // 초기화 순서 중요함
             BaseController.stageController.LoadStage(obj);
+
             // 데쉬보드 초기 설정
             this.InitDashboard();
-            
+
+            if (GameStorage.StageStorage.ADMoveCount > 0)
+            {
+                this.stage.totalTurn += GameStorage.StageStorage.ADMoveCount;
+                BaseController.stageController.UpdateDashboard();
+
+                GameStorage.StageStorage.IsADMoveCount = false;
+                GameStorage.StageStorage.ADMoveCount = 0;
+            }
+
             this.ChangeState(STATE.LoadStageFinished);
         } catch (Exception e) {
             Debug.Log(e.ToString());
@@ -558,7 +604,7 @@ public class InGameController : BaseController
         for (int i = 0; i < this.stage.clears.Count; i++)
         {
             Texture2D texture = 
-                Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[i].type)) as Texture2D;
+                Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type)) as Texture2D;
             textures.Add(texture);
         }
         
@@ -695,6 +741,28 @@ public class InGameController : BaseController
                     
                     isPopupAppeared = false;
                 }
+
+                //Tapjoy Custom Event.
+                switch(stagePurchaseInfoCode)
+                {
+                    case 1:
+                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_1", 1);
+                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_1", priceValue);
+                        break;
+
+                    case 2:
+                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_2", 1);
+                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_2", priceValue);
+                        break;
+
+                    case 3:
+                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_3", 1);
+                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_3", priceValue);
+                        break;
+                }
+
+             
+
             }
             //골드 소모 처리 실패
             else
@@ -835,7 +903,7 @@ public class InGameController : BaseController
         for (int i = 0; i < missionTextures.Length; i++)
         {
             Texture2D missionTexture = Resources.Load(
-                "Blocks/110/" + this.GetClearIconName(this.stage.clears[i].type), 
+                "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type), 
                 typeof(Texture2D)) as Texture2D;
             missionTextures[i] = missionTexture;
             missionAmounts[i] = this.stage.clears[i].total;
@@ -862,6 +930,11 @@ public class InGameController : BaseController
         }
 
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageFail);
+
+
+        // Tapjoy Custom Event.
+        CommonProcessController.TrackEvent("StagePlay", "fail_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), 1);
+
 
         Popup.Load("Ingame/ResultFailPopup", p, (popup, result) =>
         {
@@ -1096,24 +1169,15 @@ public class InGameController : BaseController
     {
         // 클리어 조건의 아이콘과 위치를 잡아준다.
         if (1 == this.stage.clears.Count) {
-            this.missionIcons[0].sprite = Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
-            this.missionIcons[0].transform.localPosition = new Vector3(340, this.missionIcons[0].transform.localPosition.y, 0);
-            this.clears[0].transform.localPosition = new Vector3(340, this.clears[0].transform.localPosition.y, 0);
-
-            this.missionIcons[1].enabled = false;
+            this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
+            this.missionIcons[1].gameObject.SetActive(false);
             this.clears[1].enabled = false;
-            this.missionIcons[2].enabled = false;
+            this.missionIcons[2].gameObject.SetActive(false);
             this.clears[2].enabled = false;
         } else if (2 == this.stage.clears.Count) {
-            this.missionIcons[0].transform.localPosition = new Vector3(290, this.missionIcons[0].transform.localPosition.y, 0);
-            this.clears[0].transform.localPosition = new Vector3(290, this.clears[0].transform.localPosition.y, 0);
-            this.missionIcons[0].sprite = Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
-
-            this.missionIcons[1].transform.localPosition = new Vector3(390, this.missionIcons[1].transform.localPosition.y, 0);
-            this.clears[1].transform.localPosition = new Vector3(390, this.clears[1].transform.localPosition.y, 0);
-            this.missionIcons[1].sprite = Resources.Load("Blocks/110/" + this.GetClearIconName(this.stage.clears[1].type), typeof(Sprite)) as Sprite;
-
-            this.missionIcons[2].enabled = false;
+            this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
+            this.missionIcons[1].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[1].type), typeof(Sprite)) as Sprite;
+            this.missionIcons[2].gameObject.SetActive(false);
             this.clears[2].enabled = false;
         } else
         {
@@ -1124,7 +1188,7 @@ public class InGameController : BaseController
             if (!string.IsNullOrEmpty(iconPath))
             {
                 this.missionIcons[0].sprite = Resources.Load(
-                    "Blocks/110/" + this.GetClearIconName(this.stage.clears[0].type), 
+                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), 
                     typeof(Sprite)) as Sprite;
             }
             else this.missionIcons[0].gameObject.SetActive(false);
@@ -1132,7 +1196,7 @@ public class InGameController : BaseController
             if (!string.IsNullOrEmpty(iconPath2))
             {
                 this.missionIcons[1].sprite = Resources.Load(
-                    "Blocks/110/" + this.GetClearIconName(this.stage.clears[1].type), 
+                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[1].type), 
                     typeof(Sprite)) as Sprite;
             }
             else this.missionIcons[1].gameObject.SetActive(false);
@@ -1140,7 +1204,7 @@ public class InGameController : BaseController
             if (!string.IsNullOrEmpty(iconPath3))
             {
                 this.missionIcons[2].sprite = Resources.Load(
-                    "Blocks/110/" + this.GetClearIconName(this.stage.clears[2].type),
+                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[2].type),
                     typeof(Sprite)) as Sprite;
             }
             else this.missionIcons[2].gameObject.SetActive(false);
@@ -1149,53 +1213,22 @@ public class InGameController : BaseController
 
     private string GetClearIconName(ClearType type)
     {
-        switch (type) {
-            case ClearType.Normal:
-            case ClearType.Red:
-                return "101";
-            case ClearType.Blue:
-            case ClearType.Green:
-            case ClearType.Yellow:
-            case ClearType.Purple:
-            case ClearType.Pink:
-            case ClearType.Brown:
-                return ((int)type).ToString();
-            case ClearType.Special:
-                return "302";
-            case ClearType.Throphy:
-                return "701";
-            case ClearType.Luckyball:
-                return "703";
-            case ClearType.Grass:
-                return "704";
-            case ClearType.TicketBox:
-                return "705";
-            case ClearType.Barricade:
-                return "706";
-            case ClearType.Gemstone:
-                return "707";
-            case ClearType.RedCarpet:
-                return "709";
-            case ClearType.Woodbox:
-                return "710";
-            case ClearType.Puddle:
-                return "711";
-            case ClearType.Stand:
-                return "712";
-            case ClearType.None:
-                break;
-            case ClearType.PaperPlane:
-                return "301";
-            case ClearType.Rocket:
-                return "302";
-            case ClearType.Bomb:
-                return "303";
-            case ClearType.Mirrorball:
-                return "304";
-            case ClearType.ShootingStar:
-                return "305";
+        if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
+        {
+            return "417";
         }
-        return String.Empty;
+        else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
+        {
+            return "422";
+        }
+        if ((int)type == 0)
+        {
+            return String.Empty;
+        }
+                
+        string iconName = ((int)type).ToString();
+        SBDebug.Log("Icon Name : " + iconName);
+        return iconName;
     }
 
     private void UpdateDashboard(StageController controller)
@@ -1438,6 +1471,8 @@ public class InGameController : BaseController
                                         if(Array.Exists(responseDto.data.item.acquiredItems, x => x.code == 1))
                                         {
                                             GameStorage.PlayerStorage.StageClearGoldCount = (int)Array.Find(responseDto.data.item.acquiredItems, x => x.code == 1).count;
+
+                                            CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
 
@@ -1497,7 +1532,10 @@ public class InGameController : BaseController
         bool preSkillActive = this._canSkillActive;
 
         this._canSkillActive = Math.Abs(ratio - 1) < 0.01f;
-
+        
+        //test code
+        // this._canSkillActive = true;
+        //end test code
         if(!preSkillActive)
         {
             if(this._canSkillActive)

@@ -1,6 +1,7 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
+using com.snowballs.SWHJ.type;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -309,6 +310,26 @@ public class SubscriptionPopup : Popup
                     ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                     {
                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                        if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                        {
+                            for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                            {
+                                var data = result.AcquiredDto.acquiredItems[i];
+                                if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                {
+                                    CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
+                                }
+                                else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                {
+                                    CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
+                                }
+                                else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                {
+                                    CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
+                                }
+                            }
+                        }
 
                         this.GetSubscriptionInfo(() =>
                         {

@@ -144,6 +144,10 @@ namespace com.snowballs.SWHJ.presenter
                 this.systemController.OnOpenDebugErrorPopup();
             }
 #endif
+
+#if SBDebug
+            TapjoyUnity.Tapjoy.SetDebugEnabled(true);
+#endif
         }
 
         private bool isLockBackButton = false;

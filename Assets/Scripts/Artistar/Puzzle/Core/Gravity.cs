@@ -268,7 +268,7 @@ namespace Artistar.Puzzle.Core
                     }
 
                     // 3.좌측아래 이동
-                    for (int c = z.right-1; z.left <= c; c--) {
+                    for (int c = z.right; z.left+1 <= c; c--) {
                         Cell from = s.cells[r, c];
                         // 셀이 살아 있고 셀 내의 블럭이 이동가능하고 플로팅의 경우에만 이동 가능한지 체크
                         if (Gravity.IsMoveableBlock(from)) {

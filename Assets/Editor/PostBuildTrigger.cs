@@ -4,11 +4,18 @@ using UnityEngine;
 using UnityEditor;
 using System.IO;
 using UnityEditor.Callbacks;
+using System.Xml;
+using System;
 #if UNITY_IPHONE || UNITY_IOS
 using UnityEditor.iOS.Xcode;
 #endif
 public static class PostBuildTrigger
 {
+    private const string KEY_SK_ADNETWORK_ITEMS = "SKAdNetworkItems";
+    private const string KEY_SK_ADNETWORK_ID = "SKAdNetworkIdentifier";
+    private const string SKADNETWORKS_RELATIVE_PATH = "IronSource/Resources/SKAdNetworkItems.xml";
+
+
     [PostProcessBuild(100)]
     public static void OnPostProcessBuild(BuildTarget target, string path)
     {
@@ -51,10 +58,21 @@ public static class PostBuildTrigger
         plist.WriteToFile(plistPath);
 
 
+        List<string> skNetworkIds = ReadSKAdNetworkIdentifiersFromXML();
+        if (skNetworkIds.Count > 0)
+        {
+            AddSKAdNetworkIdentifier(plist, skNetworkIds);
+        }
+
+        File.WriteAllText(plistPath, plist.WriteToString());
+
 #if APP_GUARD
         PostBuildTrigger.AddAppGuardFile(target, path);
 #endif
 #endif
+
+
+
     }
 
     public static void AddAppGuardFile(BuildTarget target, string path)
@@ -89,6 +107,122 @@ public static class PostBuildTrigger
         }
 #endif
     }
+
+#if UNITY_IPHONE || UNITY_IOS
+    private static List<string> ReadSKAdNetworkIdentifiersFromXML()
+    {
+        List<string> skAdNetworkItems = new List<string>();
+
+        string path = Path.Combine(Application.dataPath, SKADNETWORKS_RELATIVE_PATH);
+
+        try
+        {
+            if (!File.Exists(path))
+            {
+                throw new FileNotFoundException();
+            }
+            using (FileStream fs = File.OpenRead(path))
+            {
+                XmlDocument document = new XmlDocument();
+                document.Load(fs);
+
+                XmlNode root = document.FirstChild;
+
+                XmlNodeList nodes = root.SelectNodes(KEY_SK_ADNETWORK_ID);
+                foreach (XmlNode node in nodes)
+                {
+                    skAdNetworkItems.Add(node.InnerText);
+                }
+            }
+        }
+#pragma warning disable 0168
+        catch (FileNotFoundException e)
+#pragma warning restore 0168
+        {
+            Debug.LogWarning("SKAdNetworkItems.xml not found");
+        }
+        catch (IOException e)
+        {
+            Debug.LogWarning("Failed to read SKAdNetworkIds.xml: " + e.Message);
+        }
+
+        return skAdNetworkItems;
+    }
+
+
+    private static void AddSKAdNetworkIdentifier(PlistDocument document, List<string> skAdNetworkIds)
+    {
+        PlistElementArray array = GetSKAdNetworkItemsArray(document);
+        if (array != null)
+        {
+            foreach (string id in skAdNetworkIds)
+            {
+                if (!ContainsSKAdNetworkIdentifier(array, id))
+                {
+                    PlistElementDict added = array.AddDict();
+                    added.SetString(KEY_SK_ADNETWORK_ID, id);
+                }
+            }
+        }
+        else
+        {
+            Debug.LogWarning("SKAdNetworkItems element already exists in Info.plist, but is not an array.");
+        }
+    }
+
+    private static PlistElementArray GetSKAdNetworkItemsArray(PlistDocument document)
+    {
+        PlistElementArray array;
+        if (document.root.values.ContainsKey(KEY_SK_ADNETWORK_ITEMS))
+        {
+            try
+            {
+                PlistElement element;
+                document.root.values.TryGetValue(KEY_SK_ADNETWORK_ITEMS, out element);
+                array = element.AsArray();
+            }
+#pragma warning disable 0168
+            catch (Exception e)
+#pragma warning restore 0168
+            {
+                // The element is not an array type.
+                array = null;
+            }
+        }
+        else
+        {
+            array = document.root.CreateArray(KEY_SK_ADNETWORK_ITEMS);
+        }
+        return array;
+    }
+
+    private static bool ContainsSKAdNetworkIdentifier(PlistElementArray skAdNetworkItemsArray, string id)
+    {
+        foreach (PlistElement elem in skAdNetworkItemsArray.values)
+        {
+            try
+            {
+                PlistElementDict elemInDict = elem.AsDict();
+                PlistElement value;
+                bool identifierExists = elemInDict.values.TryGetValue(KEY_SK_ADNETWORK_ID, out value);
+
+                if (identifierExists && value.AsString().Equals(id))
+                {
+                    return true;
+                }
+            }
+#pragma warning disable 0168
+            catch (Exception e)
+#pragma warning restore 0168
+            {
+                // Do nothing
+            }
+        }
+
+        return false;
+    }
+
+#endif
 
 
 

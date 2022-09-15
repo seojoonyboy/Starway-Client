@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
+using UnityEngine;
 
 namespace Artistar.Puzzle.Core
 {
@@ -41,6 +42,9 @@ namespace Artistar.Puzzle.Core
 
         // 카드 스킬용
         public int cardSkillNo = 0;
+        public Texture2D skillBlockTexture;
+        public Texture2D skillBlockBeforeRemoveEffectTexture;
+        public int cardGrade = 1;
 
         public bool IsDead {
             get {

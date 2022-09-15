@@ -26,6 +26,8 @@ namespace com.snowballs.SWHJ.client.view
         private LobbyView lobbyView;
         public void Refresh(Params p, Action<int, LobbyIcon> onClick)
         {
+            foreach (Transform tf in transform) { Destroy(tf.gameObject); }
+            
             this.lobbyView = p.lobbyView;
             
             foreach (LobbyIcon lobbyIconData in p.iconDatas)

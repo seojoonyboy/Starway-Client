@@ -7,11 +7,13 @@ using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
+using DG.Tweening;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using UnityEngine.UI;
 using MatchType = Artistar.Puzzle.Core.MatchType;
 using TMPro;
+using UnityEngine.SceneManagement;
 #if UNITY_IOS
 //using UnityEditor.iOS;
 #endif
@@ -777,18 +779,23 @@ public class StageController : BaseController
         InGameController inGameController = GetComponent<InGameController>();
         if (inGameController)
         {
-            GameObject tailPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.MissionTail);
-            GameObject tailObj = Instantiate(tailPrefab, self.transform);
             foreach (Image image in inGameController.missionIcons)
             {
                 if(!image.gameObject.activeSelf) continue;
+                if(image.sprite == null) continue;
                 
                 if (image.sprite.name.Contains(targetMissionImageName))
                 {
+                    GameObject tailPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.MissionTail);
+                    GameObject tailObj = Instantiate(tailPrefab, self.transform);
                     Mission.OnTweenEffect(tailObj, self.transform, image.gameObject, image, () =>
                     {
                         cb?.Invoke();
                     });
+                }
+                else
+                {
+                    cb?.Invoke();
                 }
             }
         }
@@ -1529,6 +1536,53 @@ public class StageController : BaseController
                     _AttackBottomBlock(me);
                     _AddLock(result2.cells);
                     try {
+                        // 제거 직전 깜빡이 효과 보여주고
+                        var removeEffectTexture = me.block.skillBlockBeforeRemoveEffectTexture;
+                        foreach (Cell cell in result2.cells)
+                        {
+                            BlockController blockController = this.FindBlockController(cell.block);
+                            if(blockController == null) continue;
+                            
+                            GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
+                            GameObject effectObj = Instantiate(effect, blockController.transform);
+                            effectObj.name = "BeforeRemoveSkillBlock";
+
+                            Scene scene = SceneManager.GetActiveScene();
+                            if (scene.name.Contains("Test"))
+                            {
+                                SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
+                                Sprite dummyImage = Resources.Load<Sprite>("Blocks/CardSkill/block_tile_emerald");
+                                effectSr.sprite = dummyImage;
+                                
+                                effectSr.transform.localScale = new Vector3(
+                                    1,
+                                    1, 
+                                    1.0f
+                                );
+                            }
+                            else
+                            {
+                                SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
+                                effectSr.sprite = Sprite
+                                    .Create(
+                                        removeEffectTexture, 
+                                        new Rect(0.0f, 0.0f, removeEffectTexture.width, removeEffectTexture.height), 
+                                        new Vector2(0.5f, 0.5f)
+                                    );
+
+                                effectSr.transform.localScale = new Vector3(
+                                    1,
+                                    1, 
+                                    1.0f
+                                );
+                            }
+                            
+                            SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
+                            selfDestroy.interval = 1.5f;
+                        }
+                        
+                        yield return new WaitForSeconds(0.8f);
+                        
                         // 카드스킬블록을 제거하고
                         yield return StartCoroutine(this.FindBlockController(me.block).Explode());
                         this.stage.RemoveBlock(me);
@@ -1539,8 +1593,8 @@ public class StageController : BaseController
                     } finally {
                         _UnlockAll();
                     }
-                }
-                break;
+            }
+            break;
 
             default:
                 Debug.Log("INVALIDATE BLOCK TYPE " + me.block.type);
@@ -2284,8 +2338,11 @@ public class StageController : BaseController
             bool regen = false;
             switch (block.type) {
                 case BlockType.Grass:
-                case BlockType.Snow:
                     regen = this.stage.ClearCountdown(ClearType.Grass);
+                    StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                    break;
+                case BlockType.Snow:
+                    regen = this.stage.ClearCountdown(ClearType.Snow);
                     StartCoroutine(controller.removeGrassWithEffect(0.1f));
                     break;
                 case BlockType.Puddle:
