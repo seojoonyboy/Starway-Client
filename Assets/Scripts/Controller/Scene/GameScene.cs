@@ -303,11 +303,14 @@ namespace com.snowballs.SWHJ.presenter
 
         public void LoadLobbyBackground(Action callback = null)
         {
+            MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
             int picture = GameStorage.PlayerStorage.GetDelegatePicture;         
 
             if (GameStorage.PlayerStorage.GetDelegatePicture != 0)
             {
-                WWWFile.DownloadPath path = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.StageMagazinePicture[picture].GetMagazineResourceByLargeImage().KoKRAddress);
+                string imagePath = (kind == MagazineKind.STAGE) ? SBDataSheet.Instance.StageMagazinePicture[picture].GetMagazineResourceByLargeImage().KoKRAddress : SBDataSheet.Instance.SpecialMagazinePicture[picture].GetMagazineResourceByLargeImage().KoKRAddress;
+
+                WWWFile.DownloadPath path = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + imagePath);
 
                 TextureController.GetTexture(path, false, (isSuccess, texture) =>
                 {

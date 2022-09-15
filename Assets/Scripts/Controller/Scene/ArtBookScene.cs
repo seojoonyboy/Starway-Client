@@ -566,7 +566,7 @@ namespace com.snowballs.SWHJ.presenter
                     param.isLock = (GameStorage.PlayerStorage.GetCurrentNormalStageLevel < pictures[dataIndex].OpenLevel);
                     param.isEvent = false;
 
-                    param.isLobby = GameStorage.PlayerStorage.GetDelegatePicture == SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].Code;
+                    param.isLobby = (GameStorage.PlayerStorage.GetDelegatePictureKind == MagazineKind.STAGE) && GameStorage.PlayerStorage.GetDelegatePicture == SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].Code;
 
                     //셋팅해야함
                     param.isMessage = !string.IsNullOrEmpty(GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[dataIndex].Code));
@@ -605,10 +605,10 @@ namespace com.snowballs.SWHJ.presenter
                     param.isLock = !GameStorage.MagazineStorage.CheckSpecialMagazinePicture(pictures[dataIndex].Code); // (GameStorage.PlayerStorage.GetCurrentNormalStageLevel < pictures[dataIndex].OpenLevel);
                     param.isEvent = true;
 
-                    param.isLobby = false; // GameStorage.PlayerStorage.GetDelegatePicture == SBDataSheet.Instance.GetSpecialMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].Code;
+                    param.isLobby = (GameStorage.PlayerStorage.GetDelegatePictureKind == MagazineKind.SPECIAL) && GameStorage.PlayerStorage.GetDelegatePicture == SBDataSheet.Instance.GetSpecialMagazinePictureListByGroup(selectedMagazineCode)[dataIndex].Code;
 
                     //셋팅해야함
-                    param.isMessage = false;// !string.IsNullOrEmpty(GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[dataIndex].Code));
+                    param.isMessage = !string.IsNullOrEmpty(GameStorage.MagazineStorage.GetSpecialMagazinePictureMessage(pictures[dataIndex].Code));
 
                     //셋팅해야함
                     param.isNew = DotController.ContainsSpecialPicture(pictures[dataIndex].Code);
@@ -664,7 +664,7 @@ namespace com.snowballs.SWHJ.presenter
                 param.isNew = DotController.ContainsPicture(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
 
                 // 셋팅 필요.
-                param.isLobby = GameStorage.PlayerStorage.GetDelegatePicture == (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+                param.isLobby = (GameStorage.PlayerStorage.GetDelegatePictureKind == MagazineKind.STAGE) && GameStorage.PlayerStorage.GetDelegatePicture == (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
 
                 // 셋팅 필요.
                 param.message = GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[selectedPictureDataIndex].Code);
@@ -745,12 +745,12 @@ namespace com.snowballs.SWHJ.presenter
 
                 // 셋팅 필요.
                 param.isNew = DotController.ContainsSpecialPicture(this.OpenSpecialPictureList[selectedPictureDataIndex].Code);
+                
+                // 셋팅 필요.
+                param.isLobby = (GameStorage.PlayerStorage.GetDelegatePictureKind == MagazineKind.SPECIAL) && GameStorage.PlayerStorage.GetDelegatePicture == (this.OpenSpecialPictureList[selectedPictureDataIndex].Code);
 
                 // 셋팅 필요.
-                param.isLobby = false;// GameStorage.PlayerStorage.GetDelegatePicture == (SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
-
-                // 셋팅 필요.
-                param.message = "";// GameStorage.MagazineStorage.GetMagazinePictureMessage(pictures[selectedPictureDataIndex].Code);
+                param.message = GameStorage.MagazineStorage.GetSpecialMagazinePictureMessage(this.OpenSpecialPictureList[selectedPictureDataIndex].Code);
 
 
                 param.isLeft = (selectedPictureDataIndex != 0);
@@ -1184,8 +1184,17 @@ namespace com.snowballs.SWHJ.presenter
                     LoadingIndicator.Hide();
 
                     Toast.Active(LocaleController.GetSystemLocale(14), 1.0f);
+                    if (type == MagazineType.Level)
+                    {
+                        GameStorage.PlayerStorage.SetDelegatePicture(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+                    }
+                    else
+                    {
+                        GameStorage.PlayerStorage.SetDelegatePicture(this.OpenSpecialPictureList[selectedPictureDataIndex].Code);
+                    }
 
-                    GameStorage.PlayerStorage.SetDelegatePicture(SBDataSheet.Instance.GetStageMagazinePictureListByGroup(selectedMagazineCode)[selectedPictureDataIndex].Code);
+                    GameStorage.PlayerStorage.SetDelegatePictureKind(kind);
+
                     GameScene.Instance.LoadLobbyBackground();
                     this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
 

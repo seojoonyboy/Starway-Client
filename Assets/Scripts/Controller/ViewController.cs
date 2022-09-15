@@ -808,7 +808,8 @@ public static class ViewController
                     }
                 }
 
-                pop.Close();
+                // pop.Close();
+                PopupRoot.Instance.CloseForcedAllPopup();
 
                 SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                 {

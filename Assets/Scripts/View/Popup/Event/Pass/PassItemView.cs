@@ -266,7 +266,7 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                this.bgOn.SetActive(data.itemIndex == data.currentPassLevel);
+                this.bgOn.SetActive(data.itemIndex == data.currentPassLevel + 1);
             }
 
             //보상 받지 않은 상태
@@ -462,8 +462,6 @@ public class PassItemView : EnhancedScrollerCellView
                     if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType == 
                         ItemDataItemType.Card)
                     {
-                        GameStorage.MyCardStorage.AddCard(responseDto.data.cards);
-                        
                         this.passPopup.HelpPopupDimmed.SetActive(true);
                         ViewController.OpenRewardPopup(responseDto.data, () =>
                         {
@@ -473,9 +471,6 @@ public class PassItemView : EnhancedScrollerCellView
                     else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType == 
                              ItemDataItemType.Profile)
                     {
-                        int profileCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
-                        GameStorage.PlayerStorage.AddProfile(profileCode);
-                        
                         this.passPopup.HelpPopupDimmed.SetActive(true);
                         ViewController.OpenRewardPopup(responseDto.data, () => {
                             this.passPopup.HelpPopupDimmed.SetActive(false);
@@ -484,18 +479,15 @@ public class PassItemView : EnhancedScrollerCellView
                     else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
                              ItemDataItemType.SpecialMagazinePicture)
                     {
-                        int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
-                        if (!GameStorage.MagazineStorage.CheckSpecialMagazinePicture(specialPictureCode))
-                        {
-                            GameStorage.MagazineStorage.SetSpecialMagazinePictureMessage(specialPictureCode, string.Empty);
-                        }
-                        
                         this.passPopup.HelpPopupDimmed.SetActive(true);
                         ViewController.OpenRewardPopup(responseDto.data, () =>
                         {
                             this.passPopup.HelpPopupDimmed.SetActive(false);
                         });
                     }
+
+                    ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+                    itemStorage.GetReward(responseDto.data);
                 }
             }
             else
@@ -590,9 +582,10 @@ public class PassItemView : EnhancedScrollerCellView
         }
         
         this.goldGauge.maxValue = maxGoldValue;
-        
-        this.goldGauge.value = passDto.bonus * passInfo.GoldBonusRewardValue;
-        this.gaugeLabel.text = passDto.bonus * passInfo.GoldBonusRewardValue + " / " + this.goldGauge.maxValue;
+
+        int midRes = ((int)passDto.bonus / passInfo.ExpPerLev) * passInfo.GoldBonusRewardValue;
+        this.goldGauge.value = midRes;
+        this.gaugeLabel.text = midRes + " / " + this.goldGauge.maxValue;
 
         if (playerStorage.Locale == "ko")
         {
