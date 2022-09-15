@@ -44,6 +44,7 @@ public class AudioController : MonoBehaviour
         Partner,
         Snowballs,
         GameTitle,
+        CardLight,
     }
 
 

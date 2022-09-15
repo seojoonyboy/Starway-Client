@@ -616,7 +616,7 @@ public class GachaPopup : Popup
         yield return new WaitForEndOfFrame();
 
         GameScene.Instance.AllStopCourutine();
-        GameScene.Instance.SetBGMVolume(0.2f);
+        GameScene.Instance.SetBGMVolume(0f);
 
         mScreen.texture = param.videoPlayer.texture;
 
@@ -643,6 +643,7 @@ public class GachaPopup : Popup
 
     public void OpenCard()
     {
+        CommonProcessController.PlayEffectSound(AudioController.SoundEffect.CardLight);
 
         GameScene.Instance.ShowGlitch();
 
@@ -679,7 +680,7 @@ public class GachaPopup : Popup
 
 
 
-     //   StartCoroutine(DelayMoveParticle(0.3f));
+        //   StartCoroutine(DelayMoveParticle(0.3f));
     }
 
     IEnumerator DelayMoveParticle(float delayTime)
