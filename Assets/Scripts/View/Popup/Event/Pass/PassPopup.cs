@@ -85,6 +85,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     public GameObject passIconObj;
     public override void OnOpen()
     {
+        this.scroller.Delegate = null;
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         this.playerLocale = playerStorage.Locale;
         
@@ -360,7 +362,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.topGaugeValueText.text = sb.ToString();
 
         if (passDto.level == 0) this.topGaugeLevelValueText.text = "1";
-        else this.topGaugeLevelValueText.text = passDto.level.ToString();
+        else this.topGaugeLevelValueText.text = (passDto.level + 1).ToString();
     }
 
     private void TogglePremiumButton(PassDto passDto)

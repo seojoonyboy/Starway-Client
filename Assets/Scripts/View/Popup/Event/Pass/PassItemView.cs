@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -499,9 +500,16 @@ public class PassItemView : EnhancedScrollerCellView
             //박스 아이콘을 클릭한 경우 (5000 코드) 박스의 Bundle 아이템들을 보여줘야 한다.
             else
             {
-                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
-                    .GetBoxBundle();
-                passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                var targetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.Code == this.passReward.NormalReward);
+
+                if (targetItem != null)
+                {
+                    var boxBundle = targetItem.GetBoxBundle();
+                    if (boxBundle != null)
+                    {
+                        passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                    }
+                }
             }
         }
     }
