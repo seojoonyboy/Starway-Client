@@ -541,7 +541,8 @@ namespace com.snowballs.SWHJ.client.model
                 this.nextPassDto = newPassDto;
                 
                 bool isLevelUp = this.prevPassDto.level < this.nextPassDto.level;
-                amount = isLevelUp ? 3 : 1;
+                // amount = isLevelUp ? 3 : 1;
+                amount = 1;
             }
         }
         
