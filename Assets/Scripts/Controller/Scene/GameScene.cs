@@ -104,6 +104,8 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private LimitlessGlitch7 limitlessGlitch7;
         [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
+        [SerializeField] private GameObject touchEffect;
+
         void Start()
         {
             Instance = this;
@@ -162,8 +164,23 @@ namespace com.snowballs.SWHJ.presenter
             isLockBackButton = false;
         }
 
+        private void ShowScreenTouchEffect()
+        {
+            Vector3 position = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            position.z = 0;
+            touchEffect.SetActive(false);
+            touchEffect.transform.position = position;
+            touchEffect.SetActive(true);
+        }
+
         private void Update()
         {
+            if(Input.GetMouseButtonDown(0))
+            {
+                ShowScreenTouchEffect();
+            }
+
+
             if (Input.GetKeyDown(KeyCode.F1))
             {
                 Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
