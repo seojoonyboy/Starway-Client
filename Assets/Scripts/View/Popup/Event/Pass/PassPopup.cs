@@ -694,7 +694,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 
                 RectTransform innerBgRect = this.innerBg.GetComponent<RectTransform>();
                 innerBgRect.sizeDelta = new Vector2(texture.width, 1920);
-                
+                this.innerBg.type = Image.Type.Tiled;
                 //this.innerBg.SetNativeSize();
             });
         }
