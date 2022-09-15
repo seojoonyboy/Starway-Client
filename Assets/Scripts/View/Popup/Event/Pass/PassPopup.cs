@@ -87,8 +87,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     public GameObject passIconObj;
     public override void OnOpen()
     {
-        this.scroller.Delegate = null;
-        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         this.playerLocale = playerStorage.Locale;
         
@@ -110,7 +108,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         this.ResizeScrollRect(() =>
         {
-            this.scroller.Delegate = this;
             this.LoadData(pB);
         });
 
@@ -146,6 +143,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     IEnumerator ShowUI(float waitTime)
     {
+        yield return new WaitForSeconds(0.5f);
+        this.scroller.Delegate = this;
+        
         yield return new WaitForSeconds(waitTime);
         
         RectTransform rect = GetComponent<RectTransform>();
@@ -156,7 +156,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         int scrollIndex = pB.passDto.level > 0 ? pB.passDto.level - 1 : 0;
         this.scroller.JumpToDataIndex(scrollIndex);
         // this.scroller.JumpToDataIndex(31);
-        
         LoadingIndicator.Hide();
     }
 
