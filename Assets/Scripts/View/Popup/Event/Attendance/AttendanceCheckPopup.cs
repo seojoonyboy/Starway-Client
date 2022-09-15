@@ -358,8 +358,6 @@ public class AttendanceCheckPopup : Popup
             base.result.args = true;
             base.OnTriggerX();
         });
-
-        GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
     }
 
     public override void OnTriggerX()
