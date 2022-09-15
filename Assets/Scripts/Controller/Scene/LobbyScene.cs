@@ -1693,10 +1693,9 @@ namespace com.snowballs.SWHJ.presenter
             do
             {
                 if (this == null) { yield break; }
-                
                 yield return new WaitForSeconds(60f);
-                
                 if (this == null) { yield break; }
+                
                 this.CheckNewEvents();
             } while (true);
         }
@@ -1704,7 +1703,7 @@ namespace com.snowballs.SWHJ.presenter
         private void CheckNewEvents(int arg = 0)
         {
             SBDebug.Log("CheckNewEvents");
-            
+
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             var now = this.timeFunc();
             if (GameStorage.DailyDtoUpdatedTime.Day < now.Day)

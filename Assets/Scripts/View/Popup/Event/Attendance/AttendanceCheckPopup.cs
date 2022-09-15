@@ -311,8 +311,7 @@ public class AttendanceCheckPopup : Popup
                 var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                 dailyDto.todayReceivedPos = 0;
                 dailyDto.todayReceivedReward = 0;
-
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.DayChanged", 0);
+                
                 this.OnDayChanged();
                 
                 yield break;
@@ -327,6 +326,9 @@ public class AttendanceCheckPopup : Popup
 
     private void OnDayChanged()
     {
+        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.DayChanged", 0);
+        StopAllCoroutines();
+        
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -350,7 +352,7 @@ public class AttendanceCheckPopup : Popup
                 ? SBDataSheet.Instance.EventLocale[9994].EnUS
                 : "Midnight KST has passed. Screen is being refreshed.";
         }
-        
+
         popup.isCloseBtnNeed = true;
         
         Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
@@ -358,8 +360,6 @@ public class AttendanceCheckPopup : Popup
             base.result.args = true;
             base.OnTriggerX();
         });
-
-        GameStorage.DailyDtoUpdatedTime = SBTime.Instance.ServerTime;
     }
 
     public override void OnTriggerX()
