@@ -1770,9 +1770,22 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public MagazineKind GetDelegatePictureKind
+        {
+            get
+            {
+                return this.playerDto.delegatePhotoKind;
+            }
+        }
+
         public void SetDelegatePicture(int pictureCode)
         {
             this.playerDto.delegatePhoto = (uint)pictureCode;
+        }
+
+        public void SetDelegatePictureKind(MagazineKind kind)
+        {
+            this.playerDto.delegatePhotoKind = kind;
         }
 
         public void SetPlayerLocale(string locale)
