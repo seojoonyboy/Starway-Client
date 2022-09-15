@@ -793,7 +793,7 @@ public static class ViewController
 
                 for (int i = 0; i < pictures.Count; i++)
                 {
-                    if (GameStorage.MagazineStorage.SpecialPicture.Contains(pictures[i].Code))
+                    if (GameStorage.MagazineStorage.CheckSpecialMagazinePicture(pictures[i].Code))
                     {
                         OpenSpecialPictureList.Add(pictures[i]);
                     }

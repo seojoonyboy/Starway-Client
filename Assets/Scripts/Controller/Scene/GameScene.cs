@@ -153,6 +153,20 @@ namespace com.snowballs.SWHJ.presenter
                 Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
             }
 
+            if (Input.GetKeyDown(KeyCode.F2))
+            {
+                GameStorage.PlayerStorage.Subscription.isMembership = true;
+                GameStorage.PlayerStorage.Subscription.expiredAt = "2022-11-01T00:00:00";
+
+                int heartItemProductionCode = (int)PaymentItem.Heart;
+                int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
+
+                GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+            }
+
+
             if (Input.GetKeyDown(KeyCode.F4))
             {
                 VariationItemDto item1 = new VariationItemDto(20007, 1);
@@ -360,7 +374,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void RefreshMenuUI(bool isActive)
         {
-            if (this.menuView.gameObject.activeSelf != isActive)
+            if (this.menuView.gameObject.activeInHierarchy != isActive)
             {
                 this.menuView.gameObject.SetActive(isActive);
             }
@@ -432,7 +446,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnHeartBtnClicked(int evt, object go)
         {
-            if(GameStorage.PlayerStorage.Heart >= ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
+            if (GameStorage.PlayerStorage.Heart >= ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value + SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
             {
                 Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[18].MsgLocale), 0.8f);
                 return;
