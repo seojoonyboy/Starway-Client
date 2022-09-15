@@ -41,7 +41,7 @@ public class IronSourceManager : MonoBehaviour
 
 #if UNITY_ANDROID
     public const string prefix = "AOS_";
-#elif UNITY_IPHONE
+#else
     public const string prefix = "iOS_";
 #endif
 
@@ -55,7 +55,7 @@ public class IronSourceManager : MonoBehaviour
 #if !SBDebug && !ENABLE_SELECT_SERVER
 #if UNITY_ANDROID
         string appKey = "165d8a0a5";  // [Live] STARWAY KANGDANIEL
-#elif UNITY_IPHONE
+#elif UNITY_IOS
         string appKey = "165d8da2d";  // [Live] [Live] STARWAY KANGDANIEL
 #else
         string appKey = "unexpected_platform";
@@ -64,7 +64,7 @@ public class IronSourceManager : MonoBehaviour
 #else   // °³¹ß.
 #if UNITY_ANDROID
         string appKey = "165d7f40d";  // [Dev] STARWAY KANGDANIEL
-#elif UNITY_IPHONE
+#elif UNITY_IOS
         string appKey = "165d82d95";  // [Dev] STARWAY KANGDANIEL
 #else
         string appKey = "unexpected_platform";

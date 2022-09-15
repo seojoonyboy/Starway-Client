@@ -365,7 +365,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void RefreshMenuUI(bool isActive)
         {
-            if (this.menuView.gameObject.activeSelf != isActive)
+            if (this.menuView.gameObject.activeInHierarchy != isActive)
             {
                 this.menuView.gameObject.SetActive(isActive);
             }
@@ -437,7 +437,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnHeartBtnClicked(int evt, object go)
         {
-            if(GameStorage.PlayerStorage.Heart >= ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
+            if(GameStorage.PlayerStorage.Heart >= ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value + SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
             {
                 Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[18].MsgLocale), 0.8f);
                 return;
