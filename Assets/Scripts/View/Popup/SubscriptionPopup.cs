@@ -1,10 +1,12 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
+using Snowballs.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -334,6 +336,11 @@ public class SubscriptionPopup : Popup
                         this.GetSubscriptionInfo(() =>
                         {
                             this.OpenSubscriptionConfirmPopup();
+
+                            int heartItemProductionCode = (int)PaymentItem.Heart;
+                            int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
+                            GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
+                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
                         });
                         // 해당팝업 리프레시 필요.
                     });

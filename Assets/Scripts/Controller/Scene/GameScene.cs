@@ -169,6 +169,20 @@ namespace com.snowballs.SWHJ.presenter
                 Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
             }
 
+            if (Input.GetKeyDown(KeyCode.F2))
+            {
+                GameStorage.PlayerStorage.Subscription.isMembership = true;
+                GameStorage.PlayerStorage.Subscription.expiredAt = "2022-11-01T00:00:00";
+
+                int heartItemProductionCode = (int)PaymentItem.Heart;
+                int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
+
+                GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+            }
+
+
             if (Input.GetKeyDown(KeyCode.F4))
             {
                 Debug.Log(PopupRoot.Instance.GetHeight());
