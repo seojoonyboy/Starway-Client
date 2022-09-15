@@ -50,8 +50,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI receiveAllButtonText;
     
     [SerializeField] private PassDescriptionModal descriptionModal;
+    
     [SerializeField] private GameObject helpPopupDimmedObj;
-
+    public GameObject HelpPopupDimmed => this.helpPopupDimmedObj;
+    
     [SerializeField] private GameObject infoBtnObj;
     
     public Texture2D goldInfiniteTexture;
@@ -106,7 +108,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         this.ResizeScrollRect(() =>
         {
-            this.scroller.Delegate = this;
             this.LoadData(pB);
         });
 
@@ -142,6 +143,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     IEnumerator ShowUI(float waitTime)
     {
+        yield return new WaitForSeconds(0.5f);
+        this.scroller.Delegate = this;
+        
         yield return new WaitForSeconds(waitTime);
         
         RectTransform rect = GetComponent<RectTransform>();
@@ -152,7 +156,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         int scrollIndex = pB.passDto.level > 0 ? pB.passDto.level - 1 : 0;
         this.scroller.JumpToDataIndex(scrollIndex);
         // this.scroller.JumpToDataIndex(31);
-        
         LoadingIndicator.Hide();
     }
 
@@ -360,7 +363,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.topGaugeValueText.text = sb.ToString();
 
         if (passDto.level == 0) this.topGaugeLevelValueText.text = "1";
-        else this.topGaugeLevelValueText.text = passDto.level.ToString();
+        else this.topGaugeLevelValueText.text = (passDto.level + 1).ToString();
     }
 
     private void TogglePremiumButton(PassDto passDto)

@@ -1,10 +1,12 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.type;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -452,6 +454,49 @@ public class PassItemView : EnhancedScrollerCellView
 
                 this.passPopup.ToastMessage(82);
                 this.passPopup.RefreshForce(this.passCode, this.itemIndex, responseDto.data, isPremium);
+                
+                //프로필, 카드, 매거진
+                if (responseDto.data.acquiredItems != null && responseDto.data.acquiredItems.Length > 0)
+                {
+                    int itemCode = responseDto.data.acquiredItems[0].code;
+                    if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType == 
+                        ItemDataItemType.Card)
+                    {
+                        GameStorage.MyCardStorage.AddCard(responseDto.data.cards);
+                        
+                        this.passPopup.HelpPopupDimmed.SetActive(true);
+                        ViewController.OpenRewardPopup(responseDto.data, () =>
+                        {
+                            this.passPopup.HelpPopupDimmed.SetActive(false);
+                        });
+                    }
+                    else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType == 
+                             ItemDataItemType.Profile)
+                    {
+                        int profileCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+                        GameStorage.PlayerStorage.AddProfile(profileCode);
+                        
+                        this.passPopup.HelpPopupDimmed.SetActive(true);
+                        ViewController.OpenRewardPopup(responseDto.data, () => {
+                            this.passPopup.HelpPopupDimmed.SetActive(false);
+                        });
+                    }
+                    else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
+                             ItemDataItemType.SpecialMagazinePicture)
+                    {
+                        int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+                        if (!GameStorage.MagazineStorage.CheckSpecialMagazinePicture(specialPictureCode))
+                        {
+                            GameStorage.MagazineStorage.SetSpecialMagazinePictureMessage(specialPictureCode, string.Empty);
+                        }
+                        
+                        this.passPopup.HelpPopupDimmed.SetActive(true);
+                        ViewController.OpenRewardPopup(responseDto.data, () =>
+                        {
+                            this.passPopup.HelpPopupDimmed.SetActive(false);
+                        });
+                    }
+                }
             }
             else
             {
@@ -499,9 +544,16 @@ public class PassItemView : EnhancedScrollerCellView
             //박스 아이콘을 클릭한 경우 (5000 코드) 박스의 Bundle 아이템들을 보여줘야 한다.
             else
             {
-                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
-                    .GetBoxBundle();
-                passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                var targetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.Code == this.passReward.NormalReward);
+
+                if (targetItem != null)
+                {
+                    var boxBundle = targetItem.GetBoxBundle();
+                    if (boxBundle != null)
+                    {
+                        passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                    }
+                }
             }
         }
     }

@@ -257,6 +257,17 @@ public class AttendanceCheckPopup : Popup
                     var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                     dailyDto.todayReceivedPos = 0;
                     dailyDto.todayReceivedReward = 0;
+                    
+                    Params pB = this.paramBuffer as Params;
+                    bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
+                    if (repeatBool)
+                    {
+                        //최대 누적 보상 수령 이후 다시 0으로 초기화 시킨다.
+                        if (dailyDto.receivedCumRewards.Length == this.dailyCumRewards.Count)
+                        {
+                            dailyDto.receivedCumRewards = new int[0];
+                        }
+                    }
                 
                     this.OnDayChanged();
                     yield break;
@@ -300,8 +311,7 @@ public class AttendanceCheckPopup : Popup
                 var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                 dailyDto.todayReceivedPos = 0;
                 dailyDto.todayReceivedReward = 0;
-
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.DayChanged", 0);
+                
                 this.OnDayChanged();
                 
                 yield break;
@@ -316,6 +326,9 @@ public class AttendanceCheckPopup : Popup
 
     private void OnDayChanged()
     {
+        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.DayChanged", 0);
+        StopAllCoroutines();
+        
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -339,7 +352,7 @@ public class AttendanceCheckPopup : Popup
                 ? SBDataSheet.Instance.EventLocale[9994].EnUS
                 : "Midnight KST has passed. Screen is being refreshed.";
         }
-        
+
         popup.isCloseBtnNeed = true;
         
         Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
@@ -558,15 +571,15 @@ public class AttendanceCheckPopup : Popup
         {
             if (playerStorage.Locale == "ko")
             {
-                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.KoKR;
+                this.totalRewardReceivedCount.text = pB.dailyDto.receivedCumRewards.Length + countLocale.KoKR;
             }
             else
             {
-                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.EnUS;
+                this.totalRewardReceivedCount.text = pB.dailyDto.receivedCumRewards.Length + countLocale.EnUS;
             }
         }
         else
-            this.totalRewardReceivedCount.text = pB.dailyDto.count.ToString();
+            this.totalRewardReceivedCount.text = pB.dailyDto.receivedCumRewards.Length.ToString();
     }
 
     private void InitBackground(string localeAddress)
@@ -635,7 +648,7 @@ public class AttendanceCheckPopup : Popup
             }
             rewardItemViewParams.number = dailyReward.DailyCumCount;
             rewardItemViewParams.playerLocale = playerLocale;
-            rewardItemViewParams.isReceived = this.dailyDto.count >= dailyReward.DailyCumCount;
+            rewardItemViewParams.isReceived = this.dailyDto.receivedCumRewards.Length >= dailyReward.DailyCumCount;
             rewardItemViewParams.dailyCumReward = dailyReward;
             rewardItemViewParams.descriptionModal = this.descriptionModal;
             
@@ -693,7 +706,26 @@ public class AttendanceCheckPopup : Popup
                 ViewController.OpenRewardPopup(copiedAcquiredItems, () =>
                 {
                     GameStorage.ItemStorage.GetReward(copiedAcquiredItems);
+
+                    //Params pB = this.paramBuffer as Params;
+                    // bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
+                    // if (repeatBool)
+                    // {
+                    //     //최대 누적 보상 수령 이후 다시 0으로 초기화 시킨다.
+                    //     if (eventData.dailyDto.receivedCumRewards.Length == this.dailyCumRewards.Count)
+                    //     {
+                    //         eventData.dailyDto.receivedCumRewards = new int[0];
+                    //     }
+                    // }
                     
+                    Int32[] tmp;
+                    if (eventData.dailyDto.receivedCumRewards.Length == 0) { tmp = new Int32[0]; }
+                    else { tmp = eventData.dailyDto.receivedCumRewards; }
+                    var tmp2 = new Int32[tmp.Length + 1];
+                    for (int i = 0; i < tmp.Length; i++) { tmp2[i] = tmp[i]; }
+                    tmp2[tmp.Length] = copiedAcquiredItems.acquiredItems[0].code;
+
+                    eventData.dailyDto.receivedCumRewards = tmp2;
                     eventData.dailyDto.count += 1;
             
                     //도달된 누적보상이 있다면, 해당 누적보상 index값을 찾는다.
@@ -704,7 +736,7 @@ public class AttendanceCheckPopup : Popup
                             DailyCumReward dailyCumReward = this.dailyCumRewards[i];
                             
                             //누적보상에 도달한 경우
-                            if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
+                            if (dailyCumReward.DailyCumCount == eventData.dailyDto.receivedCumRewards.Length)
                             {
                                 VariationItemDto[] acquiredItems = new VariationItemDto[]
                                     { new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value) };
