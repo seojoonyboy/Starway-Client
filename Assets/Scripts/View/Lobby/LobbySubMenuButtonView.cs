@@ -484,6 +484,7 @@ namespace com.snowballs.SWHJ.client.view
             
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
         }
     }
 }
