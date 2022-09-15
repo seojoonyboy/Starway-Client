@@ -704,7 +704,7 @@ namespace Snowballs.Network
 		}
 
 
-		public void GetMagazineList(Action<ResponseDto<MagazineMessageListDto>> callback)
+		public void GetMagazineList(Action<ResponseDto<MagazineListDto>> callback)
 		{
 			GameMagazine.GetList((response) =>
 			{
@@ -713,9 +713,17 @@ namespace Snowballs.Network
 		}
 
 
-		public void SetMagazineMessage(RequestDto<MagazineMessageDto> requestDto, Action<ResponseDto<String>> callback)
+		public void SetStageMagazineMessage(RequestDto<MagazineDto> requestDto, Action<ResponseDto<String>> callback)
 		{
-			GameMagazine.SetMessage(requestDto, (response) =>
+			GameMagazine.SetStageMessage(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+		public void SetSpecialMagazineMessage(RequestDto<MagazineDto> requestDto, Action<ResponseDto<String>> callback)
+		{
+			GameMagazine.SetSpecialMessage(requestDto, (response) =>
 			{
 				callback(response);
 			});
@@ -723,7 +731,7 @@ namespace Snowballs.Network
 
 
 
-		public void ChangeDelegatePhoto(RequestDto<CodeDto> requestDto, Action<ResponseDto<String>> callback)
+		public void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> requestDto, Action<ResponseDto<String>> callback)
 		{
 			GamePlayer.ChangeDelegatePhoto(requestDto, (response) =>
 			{

@@ -4478,33 +4478,53 @@ namespace com.snowballs.SWHJ.client.model
         // string = 매거진 메시지.
         Dictionary<int, string> MagazineMessageDictionary;
 
+
+        Dictionary<int, string> SpecialMagazineMessageDictionary;
+
         public List<int> MagazineRewards = new List<int>();
         public List<int> PictureRewards = new List<int>();
 
         public List<int> SpecialMagazinePopupCodes = new List<int>();
-        // 임시용
         public List<int> SpecialMagazineRewards = new List<int>();
-        public List<int> SpecialPicture = new List<int>()
+
+        /*public List<int> SpecialPicture = new List<int>()
         {
-            100, 101 ,102,  103, 104
-        };
+            //100, 101 ,102,  103, 104
+        };*/
          
 
-        public MagazineStorage(MagazineMessageListDto magazines)
+        public MagazineStorage(MagazineListDto magazines)
         {
+            // 레벨 매거진 딕셔너리.
             MagazineMessageDictionary = new Dictionary<int, string>();
 
             if (magazines != null)
             {
-                if (magazines.list.Length > 0)
+                if (magazines.stages.Length > 0)
                 {
-                    for (int i = 0; i < magazines.list.Length; i++)
+                    for (int i = 0; i < magazines.stages.Length; i++)
                     {
-                        MagazineMessageDictionary.Add(magazines.list[i].code, magazines.list[i].message);
+                        MagazineMessageDictionary.Add(magazines.stages[i].code, magazines.stages[i].message);
+                    }
+                }
+            }
+
+            // 스페셜 매거진 딕셔너리.
+            SpecialMagazineMessageDictionary = new Dictionary<int, string>();
+
+            if (magazines != null)
+            {
+                if (magazines.specials.Length > 0)
+                {
+                    for (int i = 0; i < magazines.specials.Length; i++)
+                    {
+                        SpecialMagazineMessageDictionary.Add(magazines.specials[i].code, magazines.specials[i].message);
                     }
                 }
             }
         }
+        
+
 
         public string GetMagazinePictureMessage(int code)
         {
@@ -4529,6 +4549,41 @@ namespace com.snowballs.SWHJ.client.model
                 MagazineMessageDictionary.Add(code, message);
             }
         }
+
+
+
+
+
+        public bool CheckSpecialMagazinePicture(int code)
+        {
+            return SpecialMagazineMessageDictionary.ContainsKey(code);
+        }
+
+
+        public string GetSpecialMagazinePictureMessage(int code)
+        {
+            string message = string.Empty;
+
+            if (SpecialMagazineMessageDictionary.TryGetValue(code, out message))
+            {
+
+            }
+
+            return message;
+        }
+
+        public void SetSpecialMagazinePictureMessage(int code, string message)
+        {
+            if (SpecialMagazineMessageDictionary.ContainsKey(code))
+            {
+                SpecialMagazineMessageDictionary[code] = message;
+            }
+            else
+            {
+                SpecialMagazineMessageDictionary.Add(code, message);
+            }
+        }
+
 
 
         // 스테이지 깬후에 체크하는 로직.
@@ -5189,7 +5244,8 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 안전장치.
-            AddUsableItem(acquiredDto.usableItems);
+            if(acquiredDto.usableItems != null)
+                AddUsableItem(acquiredDto.usableItems);
         }
 
         private void AddUsableItem(UsableItemDto[] items)
@@ -5232,9 +5288,9 @@ namespace com.snowballs.SWHJ.client.model
         int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
 
 
-        if (!GameStorage.MagazineStorage.SpecialPicture.Contains(specialPictureCode))
+        if (!GameStorage.MagazineStorage.CheckSpecialMagazinePicture(specialPictureCode))
         {
-            GameStorage.MagazineStorage.SpecialPicture.Add(specialPictureCode);
+            GameStorage.MagazineStorage.SetSpecialMagazinePictureMessage(specialPictureCode, string.Empty);
         }
         //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 아직 유저데이터에 없어서 추가 불가능. 추가 필요. !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     }

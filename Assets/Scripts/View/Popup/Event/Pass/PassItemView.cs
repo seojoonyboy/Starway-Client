@@ -485,9 +485,9 @@ public class PassItemView : EnhancedScrollerCellView
                              ItemDataItemType.SpecialMagazinePicture)
                     {
                         int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
-                        if (!GameStorage.MagazineStorage.SpecialPicture.Contains(specialPictureCode))
+                        if (!GameStorage.MagazineStorage.CheckSpecialMagazinePicture(specialPictureCode))
                         {
-                            GameStorage.MagazineStorage.SpecialPicture.Add(specialPictureCode);
+                            GameStorage.MagazineStorage.SetSpecialMagazinePictureMessage(specialPictureCode, string.Empty);
                         }
                         
                         this.passPopup.HelpPopupDimmed.SetActive(true);
