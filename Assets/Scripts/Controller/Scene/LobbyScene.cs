@@ -607,6 +607,7 @@ namespace com.snowballs.SWHJ.presenter
             p.alreadyReceiveRewardCommentLocale = 9997;
             p.bottomHeaderLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].CumRewardDesLocale;
             p.isCloseBtnNeed = true;
+            p.lobbyIconCode = lobbyIcon.Code;
             p.isTimerExist = lobbyIcon.TimerUseBool;
             p.eventCode = eventCode;
 
@@ -1708,6 +1709,7 @@ namespace com.snowballs.SWHJ.presenter
             var now = this.timeFunc();
             if (GameStorage.DailyDtoUpdatedTime.Day < now.Day)
             {
+                SBDebug.Log("Day Changed!!!");
                 eventStorage.ResetDailyEventStorageAfterDayChanged();
                 GameStorage.DailyDtoUpdatedTime = now;
             }

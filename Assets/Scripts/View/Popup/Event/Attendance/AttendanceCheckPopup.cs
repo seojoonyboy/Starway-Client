@@ -41,6 +41,8 @@ public class AttendanceCheckPopup : Popup
     
     private int totalAccumulateCount;
     private int todayReceivedReward;
+
+    public int lobbyIconCode;
     
     public override void OnOpen()
     {
@@ -50,6 +52,7 @@ public class AttendanceCheckPopup : Popup
 
     public new class Params : Popup.Params
     {
+        public int lobbyIconCode;
         public int eventCode;
 
         public DailyDto dailyDto;
@@ -76,6 +79,7 @@ public class AttendanceCheckPopup : Popup
         Params pB = this.paramBuffer as Params;
         this.eventCode = pB.eventCode;
         this.dailyDto = pB.dailyDto;
+        this.lobbyIconCode = pB.lobbyIconCode;
         this.dailyRewards = pB.dailyRewardData;
         this.dailyCumRewards = pB.dailyCumRewardData;
         
@@ -774,6 +778,8 @@ public class AttendanceCheckPopup : Popup
             Guid.NewGuid().ToString(),
             SBTime.Instance.ISOServerTime
         );
+        
+        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.OffNewMark", this.lobbyIconCode);
         
         GameDaily.Receive(requestDto, (responseDto) =>
         {

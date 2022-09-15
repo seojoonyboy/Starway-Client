@@ -4803,6 +4803,8 @@ namespace com.snowballs.SWHJ.client.model
                 dailyEventData.dailyDto.todayReceivedPos = 0;
                 dailyEventData.dailyDto.todayReceivedReward = 0;
             }
+            
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.OnNewMarkAll", 0);
         }
 
         public List<DailyBonusInfo> GetUpcomingDailyEvents()

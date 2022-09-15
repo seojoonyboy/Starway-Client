@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
@@ -38,6 +39,8 @@ namespace com.snowballs.SWHJ.client.view
                 LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
                 
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+                buttonView.RemoveListener();
                 
                 //패스 아이콘인 경우
                 if (lobbyIconData.LobbyIconType == 4)
@@ -100,6 +103,29 @@ namespace com.snowballs.SWHJ.client.view
                 buttonViewParams.callback = (clickedCode) => { onClick?.Invoke(clickedCode, lobbyIconData); };
                 buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
                 buttonView.Refresh(buttonViewParams);
+                
+                //일일출석
+                if (lobbyIconData.LobbyIconType == 3)
+                {
+                    buttonView.AddListener();
+                    
+                    int dailyEventCode = lobbyIconData.DaillyBonusID;
+                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                    var eventData = eventStorage.GetDailyEventData(dailyEventCode);
+                    if (eventData != null)
+                    {
+                        if (eventData.dailyDto.todayReceivedReward == 0)
+                        {
+                            BroadcastTunnel<string, int>
+                                .Notify("com.snowballs.SWHJ.OnNewMark", buttonView.lobbyIconData.Code);
+                        }
+                        else
+                        {
+                            BroadcastTunnel<string, int>
+                                .Notify("com.snowballs.SWHJ.OffNewMark", buttonView.lobbyIconData.Code);
+                        }
+                    }
+                }
             }
         }
     }
