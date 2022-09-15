@@ -28,7 +28,6 @@ public class AttendanceCheckPopup : Popup
 
     [SerializeField] private AttendanceRewardDescriptionModal descriptionModal;
     [SerializeField] private GameObject rewardPopupDimmedObj;
-    
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
     public STATE CurrentState => this._currentState;
@@ -706,22 +705,11 @@ public class AttendanceCheckPopup : Popup
                 var copiedAcquiredItems = acquiredItemDto;
                 copiedAcquiredItems.acquiredItems = new VariationItemDto[] { acquiredItemDto.acquiredItems[0] };
                 
+                this.rewardPopupDimmedObj.SetActive(true);
+                
                 //1단계...보상 획득 팝업 처리
                 ViewController.OpenRewardPopup(copiedAcquiredItems, () =>
                 {
-                    GameStorage.ItemStorage.GetReward(copiedAcquiredItems);
-
-                    //Params pB = this.paramBuffer as Params;
-                    // bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
-                    // if (repeatBool)
-                    // {
-                    //     //최대 누적 보상 수령 이후 다시 0으로 초기화 시킨다.
-                    //     if (eventData.dailyDto.receivedCumRewards.Length == this.dailyCumRewards.Count)
-                    //     {
-                    //         eventData.dailyDto.receivedCumRewards = new int[0];
-                    //     }
-                    // }
-                    
                     Int32[] tmp;
                     if (eventData.dailyDto.receivedCumRewards.Length == 0) { tmp = new Int32[0]; }
                     else { tmp = eventData.dailyDto.receivedCumRewards; }
@@ -752,11 +740,13 @@ public class AttendanceCheckPopup : Popup
                                 ViewController.OpenRewardPopup(itemDto, () =>
                                 {
                                     this.accumulateRewardItemViews[i1].SetStateOpen();
-                                }, true, null);
+                                    this.rewardPopupDimmedObj.SetActive(false);
+                                });
                             }
                         }
                     }
-                
+                    else { this.rewardPopupDimmedObj.SetActive(false); }
+                    
                     this.SetLocales();
                 
                     this.isRewardTask = false;
