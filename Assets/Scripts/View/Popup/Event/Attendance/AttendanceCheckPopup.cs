@@ -257,6 +257,17 @@ public class AttendanceCheckPopup : Popup
                     var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                     dailyDto.todayReceivedPos = 0;
                     dailyDto.todayReceivedReward = 0;
+                    
+                    Params pB = this.paramBuffer as Params;
+                    bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
+                    if (repeatBool)
+                    {
+                        //최대 누적 보상 수령 이후 다시 0으로 초기화 시킨다.
+                        if (dailyDto.receivedCumRewards.Length == this.dailyCumRewards.Count)
+                        {
+                            dailyDto.receivedCumRewards = new int[0];
+                        }
+                    }
                 
                     this.OnDayChanged();
                     yield break;
@@ -696,16 +707,16 @@ public class AttendanceCheckPopup : Popup
                 {
                     GameStorage.ItemStorage.GetReward(copiedAcquiredItems);
 
-                    Params pB = this.paramBuffer as Params;
-                    bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
-                    if (repeatBool)
-                    {
-                        //최대 누적 보상 수령 이후 다시 0으로 초기화 시킨다.
-                        if (eventData.dailyDto.receivedCumRewards.Length == this.dailyCumRewards.Count)
-                        {
-                            eventData.dailyDto.receivedCumRewards = new int[0];
-                        }
-                    }
+                    //Params pB = this.paramBuffer as Params;
+                    // bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
+                    // if (repeatBool)
+                    // {
+                    //     //최대 누적 보상 수령 이후 다시 0으로 초기화 시킨다.
+                    //     if (eventData.dailyDto.receivedCumRewards.Length == this.dailyCumRewards.Count)
+                    //     {
+                    //         eventData.dailyDto.receivedCumRewards = new int[0];
+                    //     }
+                    // }
                     
                     Int32[] tmp;
                     if (eventData.dailyDto.receivedCumRewards.Length == 0) { tmp = new Int32[0]; }
