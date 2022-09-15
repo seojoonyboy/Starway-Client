@@ -541,7 +541,8 @@ namespace com.snowballs.SWHJ.client.model
                 this.nextPassDto = newPassDto;
                 
                 bool isLevelUp = this.prevPassDto.level < this.nextPassDto.level;
-                amount = isLevelUp ? 3 : 1;
+                // amount = isLevelUp ? 3 : 1;
+                amount = 1;
             }
         }
         
@@ -5013,6 +5014,7 @@ namespace com.snowballs.SWHJ.client.model
                 canReceiveTotalRewards.Count * 2 - alreadyReceivedNormalRewards.Count - alreadyReceivedPremiumRewards.Count : 
                 canReceiveTotalRewards.Count - alreadyReceivedNormalRewards.Count;
 
+            if (count < 0) count = 0;
             return count;
         }
 
@@ -5163,6 +5165,29 @@ namespace com.snowballs.SWHJ.client.model
             public PassEventData(PassInfo data)
             {
                 this.passInfo = data;
+            }
+
+            /// <summary>
+            /// storage단에서 모두 받음 처리
+            /// </summary>
+            public void UpdateAllReceived()
+            {
+                //현재 패스레벨까지 모든 보상 수령완료로 변환
+                //프리미엄 구독인 경우 프리미엄쪽도 모두 수령완료로 변환
+                var allReceivableRewards = this.passInfo.GetLevReward().FindAll(x => x.PassLevel <= this.passDto.level);
+
+                List<PassRewardDto> passRewardList = new List<PassRewardDto>();
+                bool isPremium = this.passDto.isPremium;
+                foreach (PassReward passReward in allReceivableRewards)
+                {
+                    PassRewardDto passRewardDto = isPremium ? 
+                        new PassRewardDto(passReward.Code, true, true) : 
+                        new PassRewardDto(passReward.Code, true, false);
+                    
+                    passRewardList.Add(passRewardDto);
+                }
+
+                this.playerRewards = passRewardList;
             }
 
             public void UpdateReceiveInfo(int itemIndex, bool isPremium)
