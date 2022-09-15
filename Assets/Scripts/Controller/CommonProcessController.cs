@@ -20,28 +20,33 @@ using UnityEngine.iOS;
 /// </summary>
 public static class CommonProcessController
 {
-#if  UNITY_IOS
-        public static void CheckAppTrackingTransparency()
+
+#if UNITY_IOS
+    public static void CheckAppTrackingTransparency(Action callback)
+    {
+        // check with iOS to see if the user has accepted or declined tracking
+        ATTrackingStatusBinding.AuthorizationTrackingStatus status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
+        Version currentVersion = new Version(Device.systemVersion);
+        Version ios14 = new Version("14.5");
+
+        Debug.Log("status : " + status);
+        Debug.Log("currentVersion : " + currentVersion.ToString());
+
+        if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED && currentVersion >= ios14)
         {
-            // check with iOS to see if the user has accepted or declined tracking
-            ATTrackingStatusBinding.AuthorizationTrackingStatus status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
-            Version currentVersion = new Version(Device.systemVersion);
-            Version ios14 = new Version("14.5");
-
-            Debug.Log("status : " + status);
-            Debug.Log("currentVersion : " + currentVersion.ToString());
-
-            if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED && currentVersion >= ios14)
-            {
-                Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
-                ATTrackingStatusBinding.RequestAuthorizationTracking();
-            }
+            Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
+            ATTrackingStatusBinding.RequestAuthorizationTracking(AuthorizationTrackingReceived);
         }
+        else
+        {
+            callback();
+        }
+    }
 
     public static void AuthorizationTrackingReceived(int status)
-        {
-            Debug.LogFormat("Tracking status received: {0}", status);
-        }
+    {
+        Debug.LogFormat("Tracking status received: {0}", status);
+    }
 
 #endif
 
@@ -56,11 +61,11 @@ public static class CommonProcessController
 
         Debug.Log("buyNo = " + buyNo);
 
-       // string appAccountToken = string.Empty;
+        // string appAccountToken = string.Empty;
 
 #if !UNITY_IOS
-     //    appAccountToken = Guid.NewGuid().ToString();
-     //    PurchaseController.SetApplicationUsername(appAccountToken);
+        //    appAccountToken = Guid.NewGuid().ToString();
+        //    PurchaseController.SetApplicationUsername(appAccountToken);
 #endif
         StoreBuyDto dto = new StoreBuyDto(data.Code, 0, buyNo, true, 0, 0, purchaseData, appAccountToken);
 
@@ -81,11 +86,11 @@ public static class CommonProcessController
     }
 
     public enum AckType
-    { 
+    {
         None = 0,
         Recommend = 1,
         Diamond = 2,
-        Gold =3,
+        Gold = 3,
         Mileage = 4,
         StagePurchase = 5
     }
@@ -98,7 +103,7 @@ public static class CommonProcessController
         {
             case AckType.Recommend:
                 resource = "RecommendStore";
-                break; 
+                break;
 
             case AckType.Diamond:
                 resource = "DiaStore";
@@ -111,7 +116,7 @@ public static class CommonProcessController
             case AckType.Mileage:
                 resource = "MileageStore";
                 break;
-            
+
             case AckType.StagePurchase:
                 resource = "StagePurchaseInfo";
                 break;
@@ -141,7 +146,7 @@ public static class CommonProcessController
                     case AckType.Mileage:
                         GameStorage.PlayerStorage.UpdateMileageCount(dataCode);
                         break;
-                    
+
                     case AckType.StagePurchase:
                         GameStorage.PlayerStorage.UpdateStagePurchaseCount(dataCode);
                         break;
@@ -267,7 +272,7 @@ public static class CommonProcessController
 
         int membershipCode = 0;
 
-        if((RecommendProductType)data.StoreData.GoodsType == RecommendProductType.Subscription)
+        if ((RecommendProductType)data.StoreData.GoodsType == RecommendProductType.Subscription)
         {
             var memberShipList = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.Code);
 
@@ -342,30 +347,30 @@ public static class CommonProcessController
     {
         string remaining = string.Empty;
 
-        switch(type)
+        switch (type)
         {
             case TimeStringType.Day:
-                    remaining = LocaleController.GetSystemLocale(300);// "{0}일 남음";
+                remaining = LocaleController.GetSystemLocale(300);// "{0}일 남음";
                 break;
 
-           case TimeStringType.DayHour:
-                    remaining = LocaleController.GetSystemLocale(301); //"{0}일 {1}시간 남음";
+            case TimeStringType.DayHour:
+                remaining = LocaleController.GetSystemLocale(301); //"{0}일 {1}시간 남음";
                 break;
 
             case TimeStringType.HourMinute:
-                    remaining = LocaleController.GetSystemLocale(302); //"{0}시간 {1}분 남음";
+                remaining = LocaleController.GetSystemLocale(302); //"{0}시간 {1}분 남음";
                 break;
 
             case TimeStringType.Minute:
-                    remaining = LocaleController.GetSystemLocale(303); //"{0}분 남음";
+                remaining = LocaleController.GetSystemLocale(303); //"{0}분 남음";
                 break;
 
             case TimeStringType.MinuteSecond:
-                    remaining = LocaleController.GetSystemLocale(304); ;// "{0}분 {1}초 남음";
+                remaining = LocaleController.GetSystemLocale(304); ;// "{0}분 {1}초 남음";
                 break;
 
             case TimeStringType.Second:
-                    remaining = LocaleController.GetSystemLocale(305);// "{0}초 남음";
+                remaining = LocaleController.GetSystemLocale(305);// "{0}초 남음";
                 break;
         }
 
@@ -410,7 +415,7 @@ public static class CommonProcessController
         if (Uri == null)
             return;
 
-        if(Uri.Contains("http://") || Uri.Contains("https://"))
+        if (Uri.Contains("http://") || Uri.Contains("https://"))
         {
             ViewController.OpenWebView(Uri, () =>
             {
@@ -626,15 +631,177 @@ public static class CommonProcessController
     {
         int code = int.Parse(subUri);
 
-        var path  = TextureController.GetTexturePath(SBDataSheet.Instance.BannerResource[code]);
+        var path = TextureController.GetTexturePath(SBDataSheet.Instance.BannerResource[code]);
 
         ViewController.OpenFullImagePopup(path, (isOk) =>
         {
-            if(callback != null)
+            if (callback != null)
             {
                 callback();
             }
         });
+    }
+
+    public static void ShowRewardVideo(ADType type, Action<bool> callback, Popup pop = null)
+    {
+        Action action = () =>
+        {
+            SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoAvailable = " + IronSourceManager.Instance.IsRewardedVideoAvailable);
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            CodeDto dto = new CodeDto((int)type);
+            RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            networkManager.ADCheck(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    if (IronSourceManager.Instance.IsRewardedVideoAvailable)
+                    {
+                        SBDebug.Log("IronSourceManager.Instance.IsRewardedVideoPlacementCapped(IronSourceManager.ADType.Gacha) = " + IronSourceManager.Instance.IsRewardedVideoPlacementCapped(type));
+
+                        LoadingIndicator.Show();
+
+                        IronSource.Agent.clearRewardedVideoServerParams();
+
+                     //   IronSourceSegment segment = new IronSourceSegment();
+                        Dictionary<string, string> customParams = new Dictionary<string, string>();
+
+                        string uuid = Guid.NewGuid().ToString();
+
+                        SBDebug.Log("uuid 1 = " + uuid);
+
+                        uuid = uuid.Replace("-", "");
+
+                        SBDebug.Log("uuid 2 = " + uuid);
+
+                        IronSourceManager.Instance.CurrentUUID = uuid;
+
+                        customParams.Add("uniqueKey", uuid);
+                        customParams.Add("uid", GameStorage.PlayerStorage.PlayerUID);
+                        customParams.Add("code", ((int)type).ToString());
+                        //  segment.customs = customParams;
+
+                        //  IronSource.Agent.setSegment(segment);
+                        IronSource.Agent.setRewardedVideoServerParams(customParams);
+             
+
+                        IronSourceManager.Instance.ShowRewardedVideo(type, (isReward) =>
+                        {
+                            LoadingIndicator.Hide();
+
+                            SBDebug.Log("isReward =" + isReward);
+
+                            if (callback != null)
+                                callback(isReward);
+                        });
+                    }
+                    else
+                    {
+                        if (pop != null)
+                            pop.Hide();
+                        ViewController.OpenConfirmPopup(75, (isOk) =>
+                        {
+                            if (pop != null)
+                                pop.Show();
+
+                            if (callback != null)
+                                callback(false);
+                        });
+                    }
+                }
+                else
+                {
+                    if (pop != null)
+                        pop.Hide();
+                    ViewController.OpenConfirmPopup(75, (isOk) =>
+                    {
+                        if (pop != null)
+                            pop.Show();
+
+                        if (callback != null)
+                            callback(false);
+                    });
+                }
+            });
+        };
+
+
+        if (GameStorage.SetBirthDate.AddYears(1) < SBTime.Instance.ServerTime)
+        {
+            if (pop != null)
+                pop.Hide();
+
+            ViewController.OpenBirthDatePopup((isOk) =>
+            {
+                if (isOk)
+                {
+                    if (pop != null)
+                        pop.Show();
+
+                    action();
+                }
+                else
+                {
+                    if (pop != null)
+                        pop.Show();
+
+                    if (callback != null)
+                        callback(false);
+                }
+            });
+        }
+        else
+        {
+            action();
+        }
+    }
+    
+
+    // 나중에 ! 붙여야함.
+    public static void TrackEvent(string category, string name, string parameter1, string parameter2, string value1Name, long value1, string value2Name = null, long value2 = 0, string value3Name = null, long value3 = 0)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2, value1Name, value1, value2Name = null, value2 = 0, value3Name = null, value3 = 0);
+#endif
+    }
+    public static void TrackEvent(string category, string name, string parameter1, string parameter2 = null, long value = 0)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2 = null, value = 0);
+#endif
+    }
+    public static void TrackEvent(string category, string name, long value)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(category, name, value);
+#endif
+    }
+    public static void TrackEvent(string name, long value = 0)
+    {
+#if SBDebug
+        TapjoyUnity.Tapjoy.TrackEvent(name, value = 0);
+#endif
+    }
+
+
+    public static string GetModeString(StageMode mode)
+    {
+        switch(mode)
+        {
+            case StageMode.NORMAL:
+                return "Normal";
+
+            case StageMode.CHALLENGE:
+                return "Challenge";
+
+            case StageMode.INFINITE:
+                return "Infinite";
+
+            default:
+                return "Normal";
+        }
     }
 
 

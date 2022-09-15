@@ -113,6 +113,7 @@ public class LoginScene : Scene
 #if APP_GUARD
                 AppGuardUnityManager.Instance.setUserId(GameStorage.UID.ToString());
 #endif
+                    IronSource.Agent.setUserId(GameStorage.UID.ToString());
                 }
 
                 GameStorage.Instance.OpenSubStorage(new PlayerStorage(response.data));
@@ -120,6 +121,9 @@ public class LoginScene : Scene
                 GameStorage.Instance.OpenSubStorage(new StoreStorage());
                 GameStorage.Instance.OpenSubStorage(new EventStorage());
                 GameScene.Instance.SetVoiceAudio();
+
+                GameStorage.PlayerStorage.InitDataSetTime(response.time);
+
                 this.GetCardList();
             }
         }, () =>

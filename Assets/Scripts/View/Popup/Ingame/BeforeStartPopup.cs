@@ -25,7 +25,7 @@ public class BeforeStartPopup : Popup
     
     [Header("하단 버튼 관련")]
     [SerializeField] private Button confirmButton, adConfirmButton;
-    [SerializeField] private TextMeshProUGUI normalButtonText, plusButtonText, autoEquipText;
+    [SerializeField] private TextMeshProUGUI normalButtonText, plusButtonText, plusButtonSubText, autoEquipText;
 
     [SerializeField] private CardSmallWithSkillView[] cardSmallWithSkillViews;
     [SerializeField] private GameObject hardIcon_kr;
@@ -42,6 +42,8 @@ public class BeforeStartPopup : Popup
 
         public string playerLocale;
         public StageMode stageMode;
+
+        public bool isADAvailable;
     }
 
     public class MissionData
@@ -70,10 +72,11 @@ public class BeforeStartPopup : Popup
             subHeaderText.text = this.GetSystemLocale(12003);
             
             normalButtonText.text = this.GetSystemLocale(12004);
-            plusButtonText.text = this.GetSystemLocale(12005);
+            plusButtonText.text = this.GetSystemLocale(12004);
+            plusButtonSubText.text = this.GetSystemLocale(12005);
             autoEquipText.text = this.GetSystemLocale(12007);
         }
-        
+
         this.GetSlotItems();
         this.InitLeaderCards();
 
@@ -92,7 +95,13 @@ public class BeforeStartPopup : Popup
                 this.headerText.text = this.headerText.text.Replace("{0}", "").Trim();
             }
         }
-        
+
+        this.adConfirmButton.gameObject.SetActive(pB.isADAvailable);
+        if(!this.adConfirmButton.gameObject.activeInHierarchy)
+        {
+            this.confirmButton.transform.localPosition = new Vector3(0f, this.confirmButton.transform.localPosition.y, 0f);
+        }
+
         int index = 0;
         for (int i = 0; i < pB.missionDatas.Length; i++)
         {
@@ -283,7 +292,81 @@ public class BeforeStartPopup : Popup
 
     public void OnClickADConfirmButton()
     {
-        TweenEffectController effectController = GameScene.Instance.TweenEffectController;
+        ActiveItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
+         .GetHeartUnlimitedItems();
+
+        if (heartUnlimitedItem == null && GameStorage.PlayerStorage.Heart < 1)
+        {
+            this.Hide();
+            ViewController.OpenBuyHeartPopup(() =>
+            {
+                this.Show();
+            });
+        }
+        else
+        {
+            CommonProcessController.ShowRewardVideo(ADType.Move, (isRewarded) =>
+            {
+                if (isRewarded)
+                {
+                    if (heartUnlimitedItem == null && GameStorage.PlayerStorage.Heart < 1)
+                    {
+                        //게임 하트가 없어 게임 플레이가 불가 팝업 띄운다.
+                        return;
+
+                    }
+
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
+
+                    ADDto dto = new ADDto((int)ADType.Move, IronSourceManager.Instance.CurrentUUID);
+                    RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    networkManager.ADReward(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Move);
+
+                            HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Move);
+
+                            RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                            GameHistory.Ack(requestDto, ackResponse =>
+                            {
+                                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                                {
+                                    if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
+                                    {
+                                        LobbyScene.unreceivedADReward.Clear();
+                                    }
+
+                                    SBDebug.Log("광고 보상 완료!!!!!!");
+
+                                    // 얻은 상품을 셋팅한다.
+                                    GameStorage.ItemStorage.GetReward(response.data);
+
+                                    GameStorage.StageStorage.IsADMoveCount = true;
+                                    this.OnClickNormalConfirmBtn();
+                                }
+                                else
+                                {
+                                    // 보상 Ack 실패.
+                                    SBDebug.Log("ADReward Ack Fail.");
+                                }
+                            });
+                        }
+                        else
+                        {
+                            // 보상 요청 실패.
+                            SBDebug.Log("ADReward Fail.");
+                        }
+                    }); 
+                }
+            }, this);
+        }
+
+        /*TweenEffectController effectController = GameScene.Instance.TweenEffectController;
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = adConfirmButton.transform;
         effectController.ResourceAddEffect(
@@ -295,7 +378,7 @@ public class BeforeStartPopup : Popup
             () =>
         {
             this.OnTriggerOk();
-        });
+        });*/
     }
     
     public void OnClickNormalConfirmBtn()
@@ -303,6 +386,8 @@ public class BeforeStartPopup : Popup
         TweenEffectController effectController = GameScene.Instance.TweenEffectController;
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = confirmButton.transform;
+
+        Transform toAD = adConfirmButton.transform;
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var targetStageInfo = playerStorage.PlayerDto.stages.ToList().Find(x => x.mode == StageMode.NORMAL);
@@ -341,204 +426,281 @@ public class BeforeStartPopup : Popup
             return;
         }
 
-        //인게임 진입 시도...
-        CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
-        
-        //터치 막고...
-        LoadingIndicator.Show();
-        
-        //블록 처리
-        this.blockPanel.SetActive(true);
-        var nextPlayInfo = playerStorage.LoadNextPlayInfo();
-        
-        StageStartDto stageStartDto;
-        //무제한 하트가 있는 경우...
-        if (heartUnlimitedItem != null)
+        if (!GameStorage.StageStorage.IsADMoveCount && GameStorage.PlayerStorage.MoveTicket > 0)
         {
-            stageStartDto = new StageStartDto(
-                nextPlayInfo.stageMode, 
-                nextPlayInfo.stageLevel, 
-                StartKind.HEART_INFINITE, 
-                (Int32)playerStorage.Heart
-            );
+            this.Hide();
+            ViewController.OpenConfirmPopup(98, (isOk) =>
+            {
+                this.Show();
+                Enter();
+            });
         }
-        //무제한 하트가 없는 일반하트 소모
         else
         {
-            stageStartDto = new StageStartDto(
-                nextPlayInfo.stageMode, 
-                nextPlayInfo.stageLevel, 
-                StartKind.HEART, 
-                (Int32)playerStorage.Heart
-            );
+            Enter();
         }
 
-        RequestDto<StageStartDto> requestDto = new RequestDto<StageStartDto>(
-            0, 
-            stageStartDto, 
-            Guid.NewGuid().ToString(), 
-            SBTime.Instance.ISOServerTime
-        );
-
-        List<PaymentItem> paymentItems = new List<PaymentItem>();
-        List<StageItemDto> usedItems = new List<StageItemDto>();
-
-        //소비 할 재화 리스트
-        List<PaymentItem> consumePayment = new List<PaymentItem>();
-
-        for (int i = 0; i < boosterItemViews.Length; i++)
+        void Enter()
         {
-            bool isSelected = boosterItemViews[i].IsSelected;
-            if(!isSelected) continue;
+            //인게임 진입 시도...
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
 
-            if (i == 0)
+            //터치 막고...
+            LoadingIndicator.Show();
+
+            //블록 처리
+            this.blockPanel.SetActive(true);
+            var nextPlayInfo = playerStorage.LoadNextPlayInfo();
+
+            StageStartDto stageStartDto;
+            //무제한 하트가 있는 경우...
+            if (heartUnlimitedItem != null)
             {
-                paymentItems.Add(PaymentItem.SlotItem1);
-
-                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem1).Code, true);
-                    usedItems.Add(dtd);
-                }
-                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem1, false);
-                    usedItems.Add(dtd);
-
-                    consumePayment.Add(PaymentItem.SlotItem1);
-                }
-
-            }
-            else if (i == 1)
-            {
-                paymentItems.Add(PaymentItem.SlotItem2);
-
-                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem2).Code, true);
-                    usedItems.Add(dtd);
-                }
-                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem2, false);
-                    usedItems.Add(dtd);
-
-                    consumePayment.Add(PaymentItem.SlotItem2);
-                }
-            }
-            else if (i == 2)
-            {
-                paymentItems.Add(PaymentItem.SlotItem3);
-
-                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem3).Code, true);
-                    usedItems.Add(dtd);
-                }
-                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem3, false);
-                    usedItems.Add(dtd);
-
-                    consumePayment.Add(PaymentItem.SlotItem3);
-                }
-            }
-        }
-        //사용할 부스터 아이템 목록을 Request 정보에 포함시킨다.
-        requestDto.data.items = usedItems.ToArray();
-
-        List<Int32> skillCodes = new List<Int32>();
-        List<MyCardStorage.CardItem> leaderCards = GameStorage.MyCardStorage.LeaderCards;
-        foreach (MyCardStorage.CardItem cardItem in leaderCards)
-        {
-            if(cardItem == null) continue;
-            skillCodes.Add(cardItem.cardID);
-        }
-        //장착할 스킬 카드 목록을 Request 정보에 포함시킨다.
-        requestDto.data.skillCards = skillCodes.ToArray();
-        
-        //시작 요청...
-        GameStage.Start(requestDto, respDto =>
-        {
-            //정상 진입
-            if (respDto.code == (int)ResponseCode.OK)
-            {
-                //playerStorage에 사용할 스킬 목록 저장한다.
-                playerStorage.SetIngameSelectedItems(paymentItems);
-                
-                LoadingIndicator.Hide();
-                
-                //IngameController에 선택한 스테이지 정보를 전달한다.
-                InGameController.selectedStageNo = respDto.data.stageStartNo;
-                InGameController.selectedStageDto = respDto.data.stage;
-
-                for (int i = 0; i < consumePayment.Count; i++)
-                {
-                    // 재화 소비.
-                    GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
-                }
-                
-                //하트 보여주기용 클라 처리...
-                if (playerStorage.Heart == 5)
-                {
-                    int heartItemProductionCode = (int)PaymentItem.Heart;
-                    int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
-                    int chargeTime = SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeTime;
-                    string dtoServerTime = SBTime.Instance.ISOServerTime;
-                    //DateTime nextDateTime = SBTime.Instance
-                  //      .stringToDateTime(dtoServerTime);
-                    playerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
-                }
-                playerStorage.Heart -= 1;
-                    
-                BroadcastTunnel<string, int>
-                    .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
-                
-                effectController.ResourceAddEffect(
-                    PaymentItem.Heart, 
-                    new Vector2(100, 100), 
-                    1, 
-                    from.position, 
-                    to.position,
-                    () =>
-                    {
-                        this.blockPanel.SetActive(false);
-                        base.OnTriggerOk();
-                    }
+                stageStartDto = new StageStartDto(
+                    nextPlayInfo.stageMode,
+                    nextPlayInfo.stageLevel,
+                    StartKind.HEART_INFINITE,
+                    (Int32)playerStorage.Heart
                 );
-
-                GameStorage.PlayerStorage.StageClearGoldCount = 0;
-                BroadcastTunnel<string, int>
-                    .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
             }
-            //재화 부족 Response Code를 전달받은 경우
-            else if(respDto.code == (int)ResponseCode.GameCurrencyNotEnough)
+            //무제한 하트가 없는 일반하트 소모
+            else
             {
-                LoadingIndicator.Hide();
-                ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
-                cfP.Code = 31;
-                cfP.iconImage = GameScene.Instance.HeartIcon();
-                cfP.isCloseBtnNeed = true;
-                
-                Popup.Load("System/ConfirmWithIconPopup", cfP, (subPopup, subResult) =>
+                stageStartDto = new StageStartDto(
+                    nextPlayInfo.stageMode,
+                    nextPlayInfo.stageLevel,
+                    StartKind.HEART,
+                    (Int32)playerStorage.Heart
+                );
+            }
+
+            RequestDto<StageStartDto> requestDto = new RequestDto<StageStartDto>(
+                0,
+                stageStartDto,
+                Guid.NewGuid().ToString(),
+                SBTime.Instance.ISOServerTime
+            );
+
+            List<PaymentItem> paymentItems = new List<PaymentItem>();
+            List<StageItemDto> usedItems = new List<StageItemDto>();
+
+            //소비 할 재화 리스트
+            List<PaymentItem> consumePayment = new List<PaymentItem>();
+
+            for (int i = 0; i < boosterItemViews.Length; i++)
+            {
+                bool isSelected = boosterItemViews[i].IsSelected;
+                if (!isSelected) continue;
+
+                if (i == 0)
                 {
-                    if (subResult.isOnOk)
+                    paymentItems.Add(PaymentItem.SlotItem1);
+
+                    if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
                     {
-                        SceneController.OpenScene(SceneController.Scene.Shop);
-                        OnTriggerX();
+                        StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem1).Code, true);
+                        usedItems.Add(dtd);
+                    }
+                    else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                    {
+                        StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem1, false);
+                        usedItems.Add(dtd);
+
+                        consumePayment.Add(PaymentItem.SlotItem1);
+                    }
+
+                }
+                else if (i == 1)
+                {
+                    paymentItems.Add(PaymentItem.SlotItem2);
+
+                    if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                    {
+                        StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem2).Code, true);
+                        usedItems.Add(dtd);
+                    }
+                    else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                    {
+                        StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem2, false);
+                        usedItems.Add(dtd);
+
+                        consumePayment.Add(PaymentItem.SlotItem2);
+                    }
+                }
+                else if (i == 2)
+                {
+                    paymentItems.Add(PaymentItem.SlotItem3);
+
+                    if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                    {
+                        StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem3).Code, true);
+                        usedItems.Add(dtd);
+                    }
+                    else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                    {
+                        StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem3, false);
+                        usedItems.Add(dtd);
+
+                        consumePayment.Add(PaymentItem.SlotItem3);
+                    }
+                }
+            }
+
+            if (GameStorage.PlayerStorage.MoveTicket > 0)
+            {
+                StageItemDto dtd = new StageItemDto((int)PaymentItem.MoveTicket, false);
+                usedItems.Add(dtd);
+            }
+
+            //사용할 부스터 아이템 목록을 Request 정보에 포함시킨다.
+            requestDto.data.items = usedItems.ToArray();
+
+            List<Int32> skillCodes = new List<Int32>();
+            List<MyCardStorage.CardItem> leaderCards = GameStorage.MyCardStorage.LeaderCards;
+            foreach (MyCardStorage.CardItem cardItem in leaderCards)
+            {
+                if (cardItem == null) continue;
+                skillCodes.Add(cardItem.cardID);
+            }
+            //장착할 스킬 카드 목록을 Request 정보에 포함시킨다.
+            requestDto.data.skillCards = skillCodes.ToArray();
+
+            //시작 요청...
+            GameStage.Start(requestDto, respDto =>
+            {
+                //정상 진입
+                if (respDto.code == (int)ResponseCode.OK)
+                {
+                    //playerStorage에 사용할 스킬 목록 저장한다.
+                    playerStorage.SetIngameSelectedItems(paymentItems);
+
+                    LoadingIndicator.Hide();
+
+                    //IngameController에 선택한 스테이지 정보를 전달한다.
+                    InGameController.selectedStageNo = respDto.data.stageStartNo;
+                    InGameController.selectedStageDto = respDto.data.stage;
+
+                    for (int i = 0; i < consumePayment.Count; i++)
+                    {
+                        // 재화 소비.
+                        GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
+
+                        switch (consumePayment[i])
+                        {
+                            case PaymentItem.SlotItem1:
+                                CommonProcessController.TrackEvent("StageItem", "ready_use_cross", 1);
+                                break;
+
+                            case PaymentItem.SlotItem2:
+                                CommonProcessController.TrackEvent("StageItem", "ready_use_bomb", 1);
+                                break;
+
+                            case PaymentItem.SlotItem3:
+                                CommonProcessController.TrackEvent("StageItem", "ready_use_mirrorball", 1);
+                                break;
+                        }
+                    }
+
+
+                    if (consumePayment.Count > 0)
+                    {
+                        switch (stageStartDto.mode)
+                        {
+                            case StageMode.NORMAL:
+                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Normal", stageStartDto.level.ToString(), 1);
+                                break;
+
+                            case StageMode.CHALLENGE:
+                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Challenge", stageStartDto.level.ToString(), 1);
+                                break;
+
+                            case StageMode.INFINITE:
+                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite", stageStartDto.level.ToString(), 1);
+                                break;
+                        }
+                    }
+
+                    CommonProcessController.TrackEvent("StagePlay", "try_stage", CommonProcessController.GetModeString(stageStartDto.mode), stageStartDto.level.ToString(), 1);
+
+                    //하트 보여주기용 클라 처리...
+                    if (playerStorage.Heart == 5)
+                    {
+                        int heartItemProductionCode = (int)PaymentItem.Heart;
+                        int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
+                        int chargeTime = SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeTime;
+                        string dtoServerTime = SBTime.Instance.ISOServerTime;
+                        //DateTime nextDateTime = SBTime.Instance
+                        //      .stringToDateTime(dtoServerTime);
+                        playerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
+                    }
+
+                    CommonProcessController.TrackEvent("Economy", "use_heart", "StartPopup", value: 1);
+
+                    playerStorage.Heart -= 1;
+
+                    BroadcastTunnel<string, int>
+                        .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+
+                    Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
+
+                    effectController.ResourceAddEffect(
+                        PaymentItem.Heart,
+                        new Vector2(100, 100),
+                        1,
+                        from.position,
+                        goal,
+                        () =>
+                        {
+                            this.blockPanel.SetActive(false);
+                            base.OnTriggerOk();
+                        }
+                    );
+
+                    GameStorage.PlayerStorage.StageClearGoldCount = 0;
+                    BroadcastTunnel<string, int>
+                        .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
+
+
+                    if (GameStorage.PlayerStorage.MoveTicket > 0)
+                    {
+                        GameStorage.StageStorage.ADMoveCount = GameStorage.PlayerStorage.MoveTicket;
+                        GameStorage.PlayerStorage.ConsumeGoods(PaymentItem.MoveTicket, GameStorage.StageStorage.ADMoveCount);
                     }
                     else
                     {
-                        OnTriggerX();
+                        GameStorage.StageStorage.ADMoveCount = 0;
                     }
-                });
-            }
-            else
-            {
-                LoadingIndicator.Hide();
-                this.OnTriggerX();
-            }
-        });
+
+                }
+                //재화 부족 Response Code를 전달받은 경우
+                else if (respDto.code == (int)ResponseCode.GameCurrencyNotEnough)
+                {
+                    LoadingIndicator.Hide();
+                    ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
+                    cfP.Code = 31;
+                    cfP.iconImage = GameScene.Instance.HeartIcon();
+                    cfP.isCloseBtnNeed = true;
+
+                    Popup.Load("System/ConfirmWithIconPopup", cfP, (subPopup, subResult) =>
+                    {
+                        if (subResult.isOnOk)
+                        {
+                            SceneController.OpenScene(SceneController.Scene.Shop);
+                            OnTriggerX();
+                        }
+                        else
+                        {
+                            OnTriggerX();
+                        }
+                    });
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    this.OnTriggerX();
+                }
+            });
+        }
     }
 
     public void OnAutoEquipButton()

@@ -84,6 +84,22 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static StageStorage StageStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<StageStorage>();
+            }
+        }
+
+        public static ADStorage ADStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ADStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -134,6 +150,11 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetInt("UID", value); }
         }
 
+        public static DateTime SetBirthDate
+        {
+            get { return DateTime.ParseExact(PlayerPrefs.GetString("SetBirthDate", "197001010000"), "yyyyMMddhhmm", null); }
+            set { PlayerPrefs.SetString("SetBirthDate", value.ToString("yyyyMMddhhmm")); }
+        }
 
         // 웹뷰등 한/영 으로만 구분되어있는것을 가져올때 사용.
         public static Language UserAccountLanguage
@@ -188,11 +209,11 @@ namespace com.snowballs.SWHJ.client.model
 
         public static MagazineType MagazinePageType = MagazineType.Level;
 
-
         private void Start()
         {
             this.Open();
             this.OpenSubStorage(new TitleStorage());
+            this.OpenSubStorage(new ADStorage());
         }
 
         public void Open()
@@ -399,7 +420,44 @@ namespace com.snowballs.SWHJ.client.model
         }
     }
 
-    public class StageStorage : Storage { }
+    public class StageStorage : Storage 
+    {
+        public bool IsADMoveCount = false;
+
+        public int ADMoveCount = 0;
+    }
+
+    public class ADStorage : Storage
+    {
+        public bool IsADEnable = false;
+
+        public bool IsEnable(ADType type)
+        {
+            bool isEnable = false;
+
+            switch(type)
+            {
+                case ADType.Shop:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Shop).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Shop].DayValue) && IsADEnable;
+                    break;
+
+                case ADType.Message:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Message).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Message].DayValue) && IsADEnable;
+                    break;
+
+                case ADType.Move:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Move).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Move].DayValue) &&
+                                    (GameStorage.PlayerStorage.MoveTicket < 1) && IsADEnable;
+                    break;
+
+                case ADType.Gacha:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Gacha).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Gacha].DayValue) && IsADEnable; ;
+                    break;
+            }
+
+            return isEnable;
+        }
+    }
 
     public class IngameEventStackStorage : Storage
     {
@@ -508,6 +566,8 @@ namespace com.snowballs.SWHJ.client.model
         private UsableItemDto slotItem2;
         private UsableItemDto slotItem3;
 
+        private UsableItemDto moveTicket;             // 이동 횟수 티켓
+
         private UsableItemDto infiniteModeTicket;
         
         private UsableItemDto subscriptionGachaTicket;             //꾸미기 티켓
@@ -519,8 +579,31 @@ namespace com.snowballs.SWHJ.client.model
         private Dictionary<int, CountingDto> recommendStore;
         private Dictionary<int, CountingDto> stagePurchase;     //스테이지 관련 구매
         private Dictionary<int, CountingDto> passInfo;          //패스 관련 구매
-        
+        private Dictionary<int, CountingDto> adInfo;          //광고 관련 정보.
+
+
         private TweenEffectController tweenEffectController;
+
+
+        private DateTime mileageInfoSetTime;
+
+        public DateTime MileageInfoSetTime
+        {
+            get
+            {
+                return this.mileageInfoSetTime;
+            }
+        }
+
+        private DateTime adInfoSetTime;
+
+        public DateTime ADInfoSetTime
+        {
+            get
+            {
+                return this.adInfoSetTime;
+            }
+        }
 
         public long Gold
         {
@@ -645,6 +728,19 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public int MoveTicket
+        {
+            get
+            {
+                if (this.moveTicket != null)
+                {
+                    return (int)this.moveTicket.value;
+                }
+                Debug.LogWarning("Move Ticket 정보가 없습니다.");
+                return 0;
+            }
+        }
+
         public int InfiniteModeTicket
         {
             get
@@ -670,6 +766,11 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public void InitDataSetTime(string time)
+        {
+            this.mileageInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+            this.adInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+        }
 
         public CountingDto GetCardGachaCounting(int code)
         {
@@ -728,6 +829,18 @@ namespace com.snowballs.SWHJ.client.model
                 this.mileageStore.Add(code, dto);
             }
 
+            // 날짜변경에 따른 초기화.
+            if (this.mileageInfoSetTime.Month != SBTime.Instance.ServerTime.Month)
+            {
+                foreach(CountingDto dto in mileageStore.Values)
+                {
+                    dto.inResetCycle = 0;
+                }
+
+                this.mileageInfoSetTime = SBTime.Instance.ServerTime;
+
+            }
+
             return this.mileageStore[code];
         }
 
@@ -753,6 +866,29 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             return this.passInfo[code];
+        }
+
+        public CountingDto GetADinfoCounting(int code)
+        {
+            if (!this.adInfo.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("Advertisement", code, 0, 0, 0);
+
+                this.adInfo.Add(code, dto);
+            }
+
+            // 날짜변경에 따른 초기화.
+            if(adInfoSetTime.Day != SBTime.Instance.ServerTime.Day)
+            {
+                foreach (CountingDto dto in adInfo.Values)
+                {
+                    dto.daily = 0;
+                }
+
+                this.adInfoSetTime = SBTime.Instance.ServerTime;
+            }
+
+            return this.adInfo[code];
         }
 
         public PlayerStorage(PlayerDto playerDto)
@@ -1001,6 +1137,14 @@ namespace com.snowballs.SWHJ.client.model
             callback?.Invoke(true);
         }
 
+        private void ConsumeMoveTicket(int amount, Action<bool> callback)
+        {
+            this.moveTicket.value -= amount;
+
+            callback?.Invoke(true);
+        }
+
+
         private void ConsumeSubscriptionGachaTicket(int amount, Action<bool> callback)
         {
             this.subscriptionGachaTicket.value -= amount;
@@ -1064,6 +1208,10 @@ namespace com.snowballs.SWHJ.client.model
 
                 case PaymentItem.SlotItem3:
                     ConsumeSlotItem3(amount, callback);
+                    break;
+
+                case PaymentItem.MoveTicket:
+                    ConsumeMoveTicket(amount, callback);
                     break;
 
                 case PaymentItem.InfiniteModeTicket:
@@ -1131,6 +1279,13 @@ namespace com.snowballs.SWHJ.client.model
                         
                         this.decoTicket.value += itemDto.count;
                         break;
+                    case (int)PaymentItem.MoveTicket:
+                        if (this.moveTicket == null)
+                            this.moveTicket = new UsableItemDto((int)PaymentItem.MoveTicket, 0);
+
+                        this.moveTicket.value += itemDto.count;
+                        break;
+
                     case (int)PaymentItem.InfiniteModeTicket:
                         if (this.infiniteModeTicket == null)
                             this.infiniteModeTicket = new UsableItemDto((int)PaymentItem.InfiniteModeTicket, 0);
@@ -1189,6 +1344,9 @@ namespace com.snowballs.SWHJ.client.model
                     case (int)PaymentItem.DecoTicket:
                         this.decoTicket = itemDto;
                         break;
+                    case (int)PaymentItem.MoveTicket:
+                        this.moveTicket = itemDto;
+                        break;
                     case (int)PaymentItem.InfiniteModeTicket:
                         this.infiniteModeTicket = itemDto;
                         break;
@@ -1239,6 +1397,7 @@ namespace com.snowballs.SWHJ.client.model
             this.recommendStore = new Dictionary<int, CountingDto>();
             this.stagePurchase = new Dictionary<int, CountingDto>();
             this.passInfo = new Dictionary<int, CountingDto>();
+            this.adInfo = new Dictionary<int, CountingDto>();
 
             foreach (var itemDto in countingDto)
             {
@@ -1278,6 +1437,10 @@ namespace com.snowballs.SWHJ.client.model
                     case "PassInfo":
                         this.passInfo.Add(itemDto.code, itemDto);
                         break;
+
+                    case "Advertisement":
+                        this.adInfo.Add(itemDto.code, itemDto);
+                        break;
                 }
             }
         }
@@ -1292,6 +1455,8 @@ namespace com.snowballs.SWHJ.client.model
         {
             return this.ingameSelectedItems;
         }
+
+        
 
         /// <summary>
         /// 인게임 진입 직전 팝업에서 선택한 정보 설정하기
@@ -1334,6 +1499,13 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdateStagePurchaseCount(int code)
         {
             this.stagePurchase[code].total += 1;
+        }
+
+        public void UpdateADInfoCount(int code)
+        {
+            this.adInfo[code].total += 1;
+            this.adInfo[code].inResetCycle += 1;
+            this.adInfo[code].daily += 1;
         }
 
         public int GetCurrencyItemValue(PaymentItem item)

@@ -541,9 +541,19 @@ public class InGameController : BaseController
             UndoManager.singleton.Clear();
             // 초기화 순서 중요함
             BaseController.stageController.LoadStage(obj);
+
             // 데쉬보드 초기 설정
             this.InitDashboard();
-            
+
+            if (GameStorage.StageStorage.ADMoveCount > 0)
+            {
+                this.stage.totalTurn += GameStorage.StageStorage.ADMoveCount;
+                BaseController.stageController.UpdateDashboard();
+
+                GameStorage.StageStorage.IsADMoveCount = false;
+                GameStorage.StageStorage.ADMoveCount = 0;
+            }
+
             this.ChangeState(STATE.LoadStageFinished);
         } catch (Exception e) {
             Debug.Log(e.ToString());
@@ -720,6 +730,28 @@ public class InGameController : BaseController
                     
                     isPopupAppeared = false;
                 }
+
+                //Tapjoy Custom Event.
+                switch(stagePurchaseInfoCode)
+                {
+                    case 1:
+                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_1", 1);
+                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_1", priceValue);
+                        break;
+
+                    case 2:
+                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_2", 1);
+                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_2", priceValue);
+                        break;
+
+                    case 3:
+                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_3", 1);
+                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_3", priceValue);
+                        break;
+                }
+
+             
+
             }
             //골드 소모 처리 실패
             else
@@ -887,6 +919,11 @@ public class InGameController : BaseController
         }
 
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageFail);
+
+
+        // Tapjoy Custom Event.
+        CommonProcessController.TrackEvent("StagePlay", "fail_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), 1);
+
 
         Popup.Load("Ingame/ResultFailPopup", p, (popup, result) =>
         {
@@ -1423,6 +1460,8 @@ public class InGameController : BaseController
                                         if(Array.Exists(responseDto.data.item.acquiredItems, x => x.code == 1))
                                         {
                                             GameStorage.PlayerStorage.StageClearGoldCount = (int)Array.Find(responseDto.data.item.acquiredItems, x => x.code == 1).count;
+
+                                            CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
 
