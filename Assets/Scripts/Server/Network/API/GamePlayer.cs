@@ -84,12 +84,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeDelegatePhoto(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
+		public static void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/delegate/photo]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CodeDto, String>(BestHTTP.HTTPMethods.Post, "/api/player/delegate/photo", data, (response) =>
+			SBHttp.RequestAPI<MagazineCodeDto, String>(BestHTTP.HTTPMethods.Post, "/api/player/delegate/photo", data, (response) =>
 			{
 				cb(response);
 			});
