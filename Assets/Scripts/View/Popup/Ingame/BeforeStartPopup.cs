@@ -105,7 +105,7 @@ public class BeforeStartPopup : Popup
         int index = 0;
         for (int i = 0; i < pB.missionDatas.Length; i++)
         {
-            if (pB.missionDatas[i].missionIconTexture == null)
+            if ((pB.missionDatas[i] == null) || (pB.missionDatas[i].missionIconTexture == null))
             {
                 this.missionIcons[i].transform.parent
                     .gameObject.SetActive(false);

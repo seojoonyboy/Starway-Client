@@ -779,18 +779,23 @@ public class StageController : BaseController
         InGameController inGameController = GetComponent<InGameController>();
         if (inGameController)
         {
-            GameObject tailPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.MissionTail);
-            GameObject tailObj = Instantiate(tailPrefab, self.transform);
             foreach (Image image in inGameController.missionIcons)
             {
                 if(!image.gameObject.activeSelf) continue;
+                if(image.sprite == null) continue;
                 
                 if (image.sprite.name.Contains(targetMissionImageName))
                 {
+                    GameObject tailPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.MissionTail);
+                    GameObject tailObj = Instantiate(tailPrefab, self.transform);
                     Mission.OnTweenEffect(tailObj, self.transform, image.gameObject, image, () =>
                     {
                         cb?.Invoke();
                     });
+                }
+                else
+                {
+                    cb?.Invoke();
                 }
             }
         }
@@ -2333,8 +2338,11 @@ public class StageController : BaseController
             bool regen = false;
             switch (block.type) {
                 case BlockType.Grass:
-                case BlockType.Snow:
                     regen = this.stage.ClearCountdown(ClearType.Grass);
+                    StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                    break;
+                case BlockType.Snow:
+                    regen = this.stage.ClearCountdown(ClearType.Snow);
                     StartCoroutine(controller.removeGrassWithEffect(0.1f));
                     break;
                 case BlockType.Puddle:
