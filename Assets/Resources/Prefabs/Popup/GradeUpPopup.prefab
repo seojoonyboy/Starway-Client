@@ -2518,7 +2518,7 @@ GameObject:
   - component: {fileID: 7135434585741110659}
   - component: {fileID: 2423343664176358082}
   - component: {fileID: 5550518811540948453}
-  - component: {fileID: 6741291848298908463}
+  - component: {fileID: 7916001346657387847}
   m_Layer: 5
   m_Name: Bg
   m_TagString: Untagged
@@ -2544,7 +2544,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 0}
+  m_SizeDelta: {x: 0, y: 1920.0001}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2423343664176358082
 CanvasRenderer:
@@ -2574,7 +2574,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 20570e623aa95e743938c6d0cc2786ca, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 67fde665937bb3b409a54f46648bec93, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2584,7 +2584,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6741291848298908463
+--- !u!114 &7916001346657387847
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2596,8 +2596,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_AspectMode: 1
-  m_AspectRatio: 0.5625
+  m_AspectMode: 2
+  m_AspectRatio: 0.86510414
 --- !u!1 &8012882512749281717
 GameObject:
   m_ObjectHideFlags: 0
@@ -2808,7 +2808,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3670123069382810260, guid: edcf965e374191e4683463a21649240c, type: 3}
       propertyPath: m_Bounds.m_Center.y
-      value: -0.86974394
+      value: -0.8697449
       objectReference: {fileID: 0}
     - target: {fileID: 3670123069382810260, guid: edcf965e374191e4683463a21649240c, type: 3}
       propertyPath: m_Bounds.m_Extent.y
@@ -2900,11 +2900,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3670123069983508744, guid: edcf965e374191e4683463a21649240c, type: 3}
       propertyPath: m_Bounds.m_Center.x
-      value: -0.0010302067
+      value: -0.0010304451
       objectReference: {fileID: 0}
     - target: {fileID: 3670123069983508744, guid: edcf965e374191e4683463a21649240c, type: 3}
       propertyPath: m_Bounds.m_Center.y
-      value: -0.8698741
+      value: -0.8698751
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670123069983508744, guid: edcf965e374191e4683463a21649240c, type: 3}
+      propertyPath: m_Bounds.m_Extent.x
+      value: 1.6739699
       objectReference: {fileID: 0}
     - target: {fileID: 3670123069983508747, guid: edcf965e374191e4683463a21649240c, type: 3}
       propertyPath: m_SortingOrder
