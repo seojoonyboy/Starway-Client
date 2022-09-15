@@ -203,19 +203,6 @@ public class LoginScene : Scene
 
             PurchaseController.PurchasingFinishTransaction((sku, purchaseData, appAccountToken, cb) =>
             {
-#if UNITY_IOS
-                Debug.Log("#### appAccountToken = " + appAccountToken);
-
-                if(string.IsNullOrEmpty(appAccountToken))
-                {
-                    Debug.Log("appAccountToken IsNullOrEmpty");
-
-                    PurchaseController.ForcedTransaction(sku);
-                    LoadLobbyBackground();
-
-                    return;
-                }
-#endif
                 if (GameStorage.StoreStorage.GetDiamondProductBySku(sku) != null)
                 {
                     // 구글, 애플 결제 완료 후 우리 게임서버로 전달.

@@ -456,10 +456,11 @@ public class PurchaseController : IStoreListener
     }*/
 
 
-    public static void ForcedTransaction(string sku)
+    // 실제에서 사용하지 않은 함수임.
+    /*public static void ForcedTransaction(string sku)
     {
         PurchaseController.Instance.StoreController.ConfirmPendingPurchase(PurchaseController.Instance.StoreController.products.WithID(sku));
-    }
+    }*/
 
     private IEnumerator ProcessToServer(string sku, string purchaseData, object extraArgs)
     {
