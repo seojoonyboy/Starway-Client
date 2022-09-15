@@ -543,14 +543,26 @@ namespace com.snowballs.SWHJ.presenter
             p.cardParams = this.GetLeaderCardParam();
 
             int magazineDelegateCode = GameStorage.PlayerStorage.GetDelegatePicture;
+            MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
 
             if (magazineDelegateCode != 0)
             {
-                var magazineResource = SBDataSheet.Instance
-                    .StageMagazinePicture[magazineDelegateCode]
-                    .GetMagazineResourceBySmallImage();
-            
-                p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                if (kind == MagazineKind.STAGE)
+                {
+                    var magazineResource = SBDataSheet.Instance
+                        .StageMagazinePicture[magazineDelegateCode]
+                        .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
+                else
+                {
+                    var magazineResource = SBDataSheet.Instance
+                     .SpecialMagazinePicture[magazineDelegateCode]
+                     .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
             }
             else
             {
