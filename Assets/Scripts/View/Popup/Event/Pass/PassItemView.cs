@@ -590,9 +590,10 @@ public class PassItemView : EnhancedScrollerCellView
         }
         
         this.goldGauge.maxValue = maxGoldValue;
-        
-        this.goldGauge.value = passDto.bonus * passInfo.GoldBonusRewardValue;
-        this.gaugeLabel.text = passDto.bonus * passInfo.GoldBonusRewardValue + " / " + this.goldGauge.maxValue;
+
+        int midRes = ((int)passDto.bonus / passInfo.ExpPerLev) * passInfo.GoldBonusRewardValue;
+        this.goldGauge.value = midRes;
+        this.gaugeLabel.text = midRes + " / " + this.goldGauge.maxValue;
 
         if (playerStorage.Locale == "ko")
         {
