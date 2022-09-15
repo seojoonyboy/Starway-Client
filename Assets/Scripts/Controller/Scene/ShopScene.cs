@@ -450,7 +450,60 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnAd(GameObject go)
         {
+            SBDebug.Log("ONAd !!!!");
 
+            CommonProcessController.ShowRewardVideo(ADType.Shop, (isRewarded) =>
+            {
+                if (isRewarded)
+                {
+                    //서버와 api 통신 후 
+
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
+
+                    ADDto dto = new ADDto((int)ADType.Shop, IronSourceManager.Instance.CurrentUUID);
+                    RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    networkManager.ADReward(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Shop);
+
+                            HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Shop);
+
+                            RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                            GameHistory.Ack(requestDto, ackResponse =>
+                            {
+                                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                                {
+                                    SBDebug.Log("광고 보상 완료!!!!!!");
+
+                                    ViewController.OpenRewardPopup(response.data, () =>
+                                    {
+                                        // 얻은 상품을 셋팅한다.
+                                        GameStorage.ItemStorage.GetReward(response.data);
+
+                                        this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
+                                    });  
+                                }
+                                else
+                                {
+                                    // 보상 Ack 실패.
+                                    SBDebug.Log("ADReward Ack Fail.");
+                                }
+                            });
+                        }
+                        else
+                        {
+                            // 보상 요청 실패.
+                            SBDebug.Log("ADReward Fail.");
+                        }
+                    });
+                  
+                }
+            });
         }
 
         void OnGold(GameObject go)
@@ -544,6 +597,9 @@ namespace com.snowballs.SWHJ.presenter
                         // BuyGold 성공.
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
+                            CommonProcessController.TrackEvent("Economy", "use_dia", "buy_gold", "Shop", data.GoodsPrice);
+                            CommonProcessController.TrackEvent("Economy", "earn_gold", "buy_gold", value: data.GoodsPrice);
+
                             CommonProcessController.Ack(CommonProcessController.AckType.Gold, buyNo, dataCode, (ackResponse) =>
                             {
                                 // Ack 성공.
@@ -647,6 +703,19 @@ namespace com.snowballs.SWHJ.presenter
                                  ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                                  {
                                      GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                                     // Tapjoy Custom Event.
+                                     if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                                     {
+                                         for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                         {
+                                             var data = result.AcquiredDto.acquiredItems[i];
+                                             if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                             {
+                                                 CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value : data.count);
+                                             }
+                                         }
+                                     }
                                  });
                              }
                              else
@@ -713,6 +782,8 @@ namespace com.snowballs.SWHJ.presenter
                         // BuyByMileage 성공.
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
+                            CommonProcessController.TrackEvent("Economy", "use_mileage", data.GoodsPrice);
+
                             CommonProcessController.Ack(CommonProcessController.AckType.Mileage, buyNo, dataCode, (ackResponse) =>
                             {
                                 // Ack 성공.
@@ -726,6 +797,20 @@ namespace com.snowballs.SWHJ.presenter
                                     {
                                         // 얻은 상품을 셋팅한다.
                                         GameStorage.ItemStorage.GetReward(response.data);
+
+                                        // Tapjoy Custom Event.
+                                        if (response.data != null && response.data.acquiredItems != null)
+                                        {
+                                            for (int i = 0; i < response.data.acquiredItems.Length; i++)
+                                            {
+                                                var data = response.data.acquiredItems[i];
+                                                if ((PaymentItem)data.code == PaymentItem.Heart)
+                                                {
+                                                    CommonProcessController.TrackEvent("Economy", "earn_heart", "buy_heart_by_mileage", value: data.count);
+                                                }
+                                            }
+                                        }
+
                                     });
                                     /*List<VariationItemDto> items = response.data.acquiredItems.ToList();
 
@@ -859,6 +944,27 @@ namespace com.snowballs.SWHJ.presenter
                                 ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                                 {
                                     GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                                    if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                                    {
+                                        for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                        {
+                                            var data = result.AcquiredDto.acquiredItems[i];
+                                            if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                            {
+                                                CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
+                                            }
+                                            else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                            {
+                                                CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
+                                            }
+                                            else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                            {
+                                                CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
+                                            }
+                                        }
+                                    }
+
                                     OnRecommendView(null);
                                 });
                             }
@@ -953,10 +1059,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             ShopResourcePanelView.Param param = new ShopResourcePanelView.Param();
 
-            param.isAdAvailable = false;
+            param.isAdAvailable = GameStorage.ADStorage.IsEnable(ADType.Shop);
             param.revoke = LocaleController.GetSystemLocale(205);
             param.goldItemParams = this.GetShopGoldParam();
             param.diamondItemParams = this.GetShopDiamondParam();
+
+            param.adImagePath = TextureController.GetTexturePath(SBDataSheet.Instance.Advertisement[(int)ADType.Shop].GetSystemResourceByImage());
 
             return param;
         }

@@ -87,8 +87,6 @@ public class PackageBuyPopup : Popup
             this.remainingBackground.gameObject.SetActive(true);
             this.remainingIcon.gameObject.SetActive(true);
 
-
-
             var now = param.timeFunc();
             var remainingTime = param.endTime - now;
 

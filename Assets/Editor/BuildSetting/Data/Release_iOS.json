@@ -1,0 +1,17 @@
+﻿{
+  "buildTargetGroup": 4,
+  "name": "BuildSetting",
+  "bundleIdentifier": "com.snowballs.sbswkimhj",
+  "bundleVersion": "1.0.3",
+  "bundleVersionCode": 0,
+  "buildNumber": 0,
+  "appleDeveloperTeamID": "3C2J7ZLGL4",
+  "provisioningProfileType": 2,
+  "productName": "STARWAY KIM HOJOONG",
+  "keystoreName": null,
+  "keystorePass": null,
+  "keyaliasName": null,
+  "keyaliasPass": null,
+  "selectedDefineString": "APP_GUARD",
+  "customBuildPiplineScriptPath": ""
+}

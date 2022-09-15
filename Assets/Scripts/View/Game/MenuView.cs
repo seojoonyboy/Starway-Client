@@ -98,6 +98,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.DoEvent(EVENT.ArtBook, go);
 
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_magazine", 1);
+
             CommonProcessController.PlayButtonSound();
 
             artBookItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
@@ -109,6 +111,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnMyCard(GameObject go)
         {
             this.DoEvent(EVENT.MyCard, go);
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_mycard", 1);
 
             CommonProcessController.PlayButtonSound();
 
@@ -122,6 +126,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.DoEvent(EVENT.Lobby, go);
 
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
+
             CommonProcessController.PlayButtonSound();
 
             lobbyItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
@@ -134,6 +140,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.DoEvent(EVENT.SelectCard, go);
 
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_cardgatcha", 1);
+
             CommonProcessController.PlayButtonSound();
 
             selectCardItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
@@ -145,6 +153,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnShop(GameObject go)
         {
             this.DoEvent(EVENT.Shop, go);
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_shop", 1);
 
             CommonProcessController.PlayButtonSound();
 

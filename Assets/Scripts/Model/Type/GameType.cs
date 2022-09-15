@@ -48,7 +48,9 @@ namespace com.snowballs.SWHJ.type
 		NormalTicket = 8,       //일반 뽑기 티켓
 		EventTicket = 9,        //이벤트 뽑기 티켓
 		DecoTicket = 10,   //꾸미기 티켓
-        
+		MoveTicket = 11, // 이동 횟수 티켓
+
+
 		InfiniteModeTicket = 12,
 		
 		SubscriptionGachaTicket = 41, //구독자 무료 뽑기 티켓
@@ -111,6 +113,14 @@ namespace com.snowballs.SWHJ.type
 		BuySlotItem1 = 8,              // 완료.
 		BuySlotItem2 = 9,              // 완료.
 		BuySlotItem3 = 10,              // 완료.
+	}
+
+	public enum ADType
+	{
+		Shop = 1,
+		Message = 2,
+		Move = 3,
+		Gacha = 4,
 	}
 
 	public enum MagazineType

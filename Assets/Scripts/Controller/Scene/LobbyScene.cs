@@ -392,7 +392,9 @@ namespace com.snowballs.SWHJ.presenter
             p.stageMode = this._nextPlayInfo.stageMode;
             p.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
             p.isCloseBtnNeed = true;
-            
+
+            p.isADAvailable = GameStorage.ADStorage.IsEnable(ADType.Move);
+
             string stageFilePath = String.Empty;
             if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
             {
@@ -554,7 +556,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 p.magazinePath = null;
             }
-            
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
+
             Popup.Load("Profile/MyInfoPopup", p, (popup, result) => { });
         }
 
@@ -652,7 +656,7 @@ namespace com.snowballs.SWHJ.presenter
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateStageUnreceivedReward);
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
                     Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
-                    
+
                     lobbyView.Refresh();
                     this.ProfileInit();
                     this.SetSideMenus();
@@ -857,6 +861,8 @@ namespace com.snowballs.SWHJ.presenter
         public static List<InvokeDto> unreceivedStageReward;
         public static List<InvokeDto> unreceivedDailyBonusReward;
         public static List<InvokeDto> unreceivedPassReward;
+        public static List<InvokeDto> unreceivedADReward;
+
         private void AccumulateStageUnreceivedReward(InvokeDto invokeDto)
         {
             if (unreceivedStageReward == null)
@@ -872,6 +878,23 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
                     unreceivedStageReward.Add(invokeDto);
+                }
+            }
+
+
+            if (unreceivedADReward == null)
+                unreceivedADReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "Advertisement")
+            {
+                bool isAlreadyExist = unreceivedADReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
+                    unreceivedADReward.Add(invokeDto);
                 }
             }
         }
@@ -913,6 +936,10 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
+        private void AccumulateUnreceivedADReward(InvokeDto invokeDto)
+        {
+         
+        }
 
         private Coroutine _requestUnReceivedRewardsCoroutine;
         public void RequestUnreceivedRewards()
@@ -924,7 +951,8 @@ namespace com.snowballs.SWHJ.presenter
                 yield return RequestUnreceivedStageRewardTask();
                 yield return RequestUnreceivedDailyRewards();
                 yield return RequestUnreceivedPassRewards();
-                
+                yield return RequestUnreceivedADRewards();
+
                 this.StateChange(STATE.CheckTutorialVideo);
             }
 
@@ -1057,6 +1085,51 @@ namespace com.snowballs.SWHJ.presenter
                             });
                     
                             SBDebug.Log("<color=red>[INVOKE] 패스 미수령 보상 수령 완료</color>");
+                        }
+                    });
+
+                    yield return new WaitUntil(() => isFinished);
+                }
+            }
+            IEnumerator RequestUnreceivedADRewards()
+            {
+                if (LobbyScene.unreceivedADReward == null) yield break;
+
+                //deep copy queue
+                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedADReward);
+
+                foreach (var invokeDto in copiedList)
+                {
+                    bool isFinished = false;
+                    SBDebug.Log("[INVOKE] Dequeue unreceivedADReward : " + invokeDto.value);
+
+                    HistoryDto dto = new HistoryDto("Advertisement", invokeDto.value);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            SBDebug.Log("[INVOKE] RequestUnreceivedADRewardTask finished : " + invokeDto.value);
+                        }
+                    });
+
+                    GameHistory.Check(historyRequestDto, responseDto =>
+                    {
+                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                        {
+                            var targetItem = LobbyScene.unreceivedADReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) LobbyScene.unreceivedADReward.Remove(targetItem);
+
+                            ViewController.OpenRewardPopup(responseDto.data, () =>
+                            {
+                                GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                isFinished = true;
+                            });
+
+                            SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
                         }
                     });
 
