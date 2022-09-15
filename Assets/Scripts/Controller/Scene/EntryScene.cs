@@ -74,7 +74,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.WaitSelectServer();
                 }
             });
-#endif
+#else
             SceneManager.LoadScene("Game", LoadSceneMode.Additive);
 
             StartCoroutine(LoadSceneWait());
@@ -86,6 +86,7 @@ namespace com.snowballs.SWHJ.presenter
                 this.SetState(STATE.SelectServer);
                 this.WaitSelectServer();
             }
+#endif
         }
 
 
@@ -107,6 +108,10 @@ namespace com.snowballs.SWHJ.presenter
                 this.AppTrackingTransparencyCallback = callback;
                 Debug.Log("Unity iOS Support: Requesting iOS App Tracking Transparency native dialog.");
                 ATTrackingStatusBinding.RequestAuthorizationTracking(AuthorizationTrackingReceived);
+            }
+            else
+            {
+                callback();
             }
         }
 
