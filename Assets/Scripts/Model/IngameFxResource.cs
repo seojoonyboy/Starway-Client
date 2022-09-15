@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Mono.Cecil.Cil;
 using UnityEngine;
 
 public class IngameFxResource : MonoBehaviour
@@ -49,9 +50,13 @@ public class IngameFxResource : MonoBehaviour
     [SerializeField] private GameObject fxBlockPang_Barricade;
 
     [SerializeField] private GameObject missionTailEffectPrefab;
+    
+    private Dictionary<int, GameObject> clearTypeDict;
+    private Dictionary<int, GameObject> blockTypeDict;
     void Awake()
     {
         IngameFxResource._instance = this;
+        this.InitDict();
     }
 
     public GameObject GetPrefab(PrefabType prefabType)
@@ -208,5 +213,43 @@ public class IngameFxResource : MonoBehaviour
         BlockPang_Barricade,
         
         MissionTail
+    }
+
+    private void InitDict()
+    {
+        {
+            this.clearTypeDict = new Dictionary<int, GameObject>();
+            this.clearTypeDict.Add();
+        }
+        
+        {
+            this.blockTypeDict = new Dictionary<int, GameObject>();
+        }
+    }
+
+    public GameObject GetPrefab(string dictKey, int code)
+    {
+        switch (dictKey)
+        {
+            case "BlockType":
+                if (this.blockTypeDict == null) return null;
+                if (!this.blockTypeDict.ContainsKey(code)) return null;
+                return this.blockTypeDict[code];
+                break;
+            case "ClearType":
+                if (this.clearTypeDict == null) return null;
+                if (!this.clearTypeDict.ContainsKey(code)) return null;
+                return this.clearTypeDict[code];
+        }
+        return null;
+    }
+
+    public GameObject GetMissionPrefab(string code)
+    {
+        int parsedCode = -1;
+        int.TryParse(code, out parsedCode);
+
+        if (parsedCode == -1) return null;
+        return GetPrefab("ClearType", parsedCode);
     }
 }
