@@ -54,18 +54,18 @@ public class IronSourceManager : MonoBehaviour
         // 라이브.
 #if !SBDebug && !ENABLE_SELECT_SERVER
 #if UNITY_ANDROID
-        string appKey = "15e663b0d";  // [Live] AOS_STARWAY KIMHOJOONG
+        string appKey = "165d8a0a5";  // [Live] STARWAY KANGDANIEL
 #elif UNITY_IPHONE
-        string appKey = "15e660185";  // [Live] iOS_STARWAY : KIMHOJOONG
+        string appKey = "165d8da2d";  // [Live] [Live] STARWAY KANGDANIEL
 #else
         string appKey = "unexpected_platform";
 #endif
 
 #else   // 개발.
 #if UNITY_ANDROID
-        string appKey = "165d21c3d";  // [Dev] AOS_STARWAY KIMHOJOONG
+        string appKey = "165d7f40d";  // [Dev] STARWAY KANGDANIEL
 #elif UNITY_IPHONE
-        string appKey = "165d255c5";  //  iOS_STARWAY KIMHOJOONG
+        string appKey = "165d82d95";  // [Dev] STARWAY KANGDANIEL
 #else
         string appKey = "unexpected_platform";
 #endif

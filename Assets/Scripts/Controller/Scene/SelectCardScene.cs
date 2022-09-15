@@ -82,6 +82,8 @@ namespace com.snowballs.SWHJ.presenter
             this.selectCardView.BindEvent(SelectCardView.EVENT.Probability, (evt, arg) => { this.OnProbability((GameObject)arg); });
 
             this.selectCardView.BindEvent(SelectCardView.EVENT.SubscriptionGacha, (evt, arg) => { this.OnSubscriptionGacha((GameObject)arg); });
+            this.selectCardView.BindEvent(SelectCardView.EVENT.ADGacha, (evt, arg) => { this.OnADGacha((GameObject)arg); });
+
         }
 
         private void RemoveMainViewEvents()
@@ -215,6 +217,8 @@ namespace com.snowballs.SWHJ.presenter
                 }
 
                 param.isSubscriptionGacha = (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.SubscriptionGachaTicket > 0); // 날짜 계산해야함.
+
+                param.isADGacha = GameStorage.ADStorage.IsEnable(ADType.Gacha);
             }
             else
             {
@@ -247,7 +251,7 @@ namespace com.snowballs.SWHJ.presenter
             param.tenAddItem = (PaymentItem)data.StoreData.N11BonusItem;
             param.addValueTen = string.Format("x{0}", data.StoreData.N11BonusValue);
 
-            param.subscriptionText = "무료";
+            param.subscriptionText = LocaleController.GetSystemLocale(108);
             param.valueOneTitle = LocaleController.GetSystemLocale(100);
             param.valueTenTitle = LocaleController.GetSystemLocale(101);
             param.valueTenSubTitle = "";
@@ -374,6 +378,24 @@ namespace com.snowballs.SWHJ.presenter
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
+                        if (type == GachaType.Basic)
+                        {
+                            CommonProcessController.TrackEvent("Gacha", "normal_gatcha1", 1);
+                            if (currencyItem == PaymentItem.FreeDiamond)
+                            {
+                                CommonProcessController.TrackEvent("Economy", "use_dia", "normal_gatcha1", value: price);
+                            }
+                        }
+                        else
+                        {
+                            CommonProcessController.TrackEvent("Gacha", "event_gatcha1", storeDataCode.ToString(), value: 1);
+                            if (currencyItem == PaymentItem.FreeDiamond)
+                            {
+                                CommonProcessController.TrackEvent("Economy", "use_dia", "event_gatcha1", storeDataCode.ToString(), price);
+                            }
+                        }
+
+
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -444,6 +466,19 @@ namespace com.snowballs.SWHJ.presenter
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
+                                            // Tapjoy Custom Event.
+                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
+                                            {
+                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
+                                                {
+                                                    var data = gachaResponse.data.acquiredItems[i];
+                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
+                                                    {
+                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
+                                                    }
+                                                }
+                                            }
                                         }, true);
                                     });
                                 }
@@ -458,6 +493,18 @@ namespace com.snowballs.SWHJ.presenter
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
+                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
+                                                {
+                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
+                                                    {
+                                                        var data = gachaResponse.data.acquiredItems[i];
+                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
+                                                        {
+                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
+                                                        }
+                                                    }
+                                                }
                                             }, true);
                                         });
                                     }));
@@ -576,6 +623,8 @@ namespace com.snowballs.SWHJ.presenter
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
+                        CommonProcessController.TrackEvent("Gacha", "normal_gatcha1", 1);
+
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -644,6 +693,19 @@ namespace com.snowballs.SWHJ.presenter
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
+                                            // Tapjoy Custom Event.
+                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
+                                            {
+                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
+                                                {
+                                                    var data = gachaResponse.data.acquiredItems[i];
+                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
+                                                    {
+                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
+                                                    }
+                                                }
+                                            }
                                         }, true);
                                     });
                                 }
@@ -658,6 +720,19 @@ namespace com.snowballs.SWHJ.presenter
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
+                                                // Tapjoy Custom Event.
+                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
+                                                {
+                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
+                                                    {
+                                                        var data = gachaResponse.data.acquiredItems[i];
+                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
+                                                        {
+                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
+                                                        }
+                                                    }
+                                                }
                                             }, true);
                                         });
                                     }));
@@ -715,6 +790,153 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 });
             }*/
+        }
+
+        public void OnADGacha(GameObject go)
+        {
+            SBDebug.Log("OnADGacha!!!!!");
+
+            Action<Action> action = (reward) =>
+            {
+                GachaPopup.Params p = GetGachaPopupParam();
+
+                p.videoPlayer = this.selectCardView.VideoPlayer;
+
+                p.skipVideoText = LocaleController.GetSystemLocale(103);
+                p.skipGachaText = LocaleController.GetSystemLocale(104);
+                p.confirmText = LocaleController.GetSystemLocale(105);
+                p.bonusText = LocaleController.GetSystemLocale(106);
+
+                GameScene.Instance.LockBackButton();
+                var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+                        GameScene.Instance.UnLockBackButton();
+                        reward();
+                        this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
+                    }
+                });
+            };
+            
+            
+            CommonProcessController.ShowRewardVideo(ADType.Gacha, (isRewarded) =>
+            {
+                if (isRewarded)
+                {
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
+
+                    ADDto dto = new ADDto((int)ADType.Gacha, IronSourceManager.Instance.CurrentUUID);
+                    RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+
+                    networkManager.ADReward(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Gacha);
+
+                            HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Gacha);
+
+                            RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                            GameHistory.Ack(requestDto, ackResponse =>
+                            {
+                                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                                {
+                                    SBDebug.Log("광고 보상 완료!!!!!!");
+
+                                    var acquiredItems = response.data.acquiredItems;
+
+                                    gachaResult = new List<GachaResultInfo>();
+
+                                    Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+
+                                    int cardCount = 0;
+                                    for (int i = 0; i < acquiredItems.Length; i++)
+                                    {
+                                        if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
+                                        {
+                                            cardCount += 1;
+                                        }
+                                    }
+
+                                    for (int i = 0; i < cardCount; i++)
+                                    {
+                                        if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType != (int)ItemDataItemType.Card)
+                                        {
+                                            continue;
+                                        }
+
+                                        GachaResultInfo info = new GachaResultInfo();
+
+                                        info.cardCode = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ConnectCode;
+
+                                        int current = (GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade].CumExp;
+
+                                        int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
+
+
+                                        if (chargeExp.ContainsKey(info.cardCode))
+                                        {
+                                            info.preExp = (chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode)) > max ? max : chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+
+                                        }
+                                        else
+                                        {
+                                            info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                        }
+
+                                        info.isNew = GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None;
+
+                                        info.currentExp = info.preExp + (int)acquiredItems[i].count;
+
+                                        gachaResult.Add(info);
+                                    }
+
+                                    if (this.selectCardView.VideoPlayer.isPrepared)
+                                    {
+                                        LoadingIndicator.Hide();
+                                        this.selectCardView.VideoPlayer.time = 0;
+
+                                        action(() =>
+                                        {
+                                            // 얻은 상품을 셋팅한다.
+                                            GameStorage.ItemStorage.GetReward(response.data);
+                                        });
+                                    }
+                                    else
+                                    {
+                                        StartCoroutine(PrepareVideo(() =>
+                                        {
+                                            LoadingIndicator.Hide();
+                                            action(() =>
+                                            {
+                                                // 얻은 상품을 셋팅한다.
+                                                GameStorage.ItemStorage.GetReward(response.data);
+                                            });
+                                        }));
+                                    }
+                                }
+                                else
+                                {
+                                    // 보상 Ack 실패.
+                                    LoadingIndicator.Hide();
+                                    SBDebug.Log("ADReward Ack Fail.");
+                                }
+                            });
+                        }
+                        else
+                        {
+                            // 보상 요청 실패.
+                            LoadingIndicator.Hide();
+                            SBDebug.Log("ADReward Fail.");
+                        }
+                    });
+                }
+            });
         }
 
 
@@ -832,6 +1054,25 @@ namespace com.snowballs.SWHJ.presenter
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
+                        if (type == GachaType.Basic)
+                        {
+                            TapjoyUnity.Tapjoy.TrackEvent("Gacha", "normal_gatcha10", 1);
+
+                            if (currencyItem == PaymentItem.FreeDiamond)
+                            {
+                                CommonProcessController.TrackEvent("Economy", "use_dia", "normal_gatcha10", value: price);
+                            }
+                        }
+                        else
+                        {
+                            TapjoyUnity.Tapjoy.TrackEvent("Gacha", "event_gatcha10", storeDataCode.ToString(), value: 1);
+
+                            if (currencyItem == PaymentItem.FreeDiamond)
+                            {
+                                CommonProcessController.TrackEvent("Economy", "use_dia", "event_gatcha10", storeDataCode.ToString(), price);
+                            }
+                        }
+
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -920,6 +1161,19 @@ namespace com.snowballs.SWHJ.presenter
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
+                                            // Tapjoy Custom Event.
+                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
+                                            {
+                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
+                                                {
+                                                    var data = gachaResponse.data.acquiredItems[i];
+                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
+                                                    {
+                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
+                                                    }
+                                                }
+                                            }
                                         }, true);
                                     });
                                 }
@@ -934,6 +1188,19 @@ namespace com.snowballs.SWHJ.presenter
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
+                                                // Tapjoy Custom Event.
+                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
+                                                {
+                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
+                                                    {
+                                                        var data = gachaResponse.data.acquiredItems[i];
+                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
+                                                        {
+                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
+                                                        }
+                                                    }
+                                                }
                                             }, true);
                                         });
                                     }));
