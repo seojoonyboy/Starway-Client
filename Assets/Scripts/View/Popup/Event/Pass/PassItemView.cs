@@ -6,6 +6,7 @@ using TMPro;
 
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.type;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -453,6 +454,38 @@ public class PassItemView : EnhancedScrollerCellView
 
                 this.passPopup.ToastMessage(82);
                 this.passPopup.RefreshForce(this.passCode, this.itemIndex, responseDto.data, isPremium);
+                
+                //프로필, 카드, 매거진
+                if (responseDto.data.acquiredItems != null && responseDto.data.acquiredItems.Length > 0)
+                {
+                    int itemCode = responseDto.data.acquiredItems[0].code;
+                    if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType == 
+                        ItemDataItemType.Card)
+                    {
+                        this.passPopup.HelpPopupDimmed.SetActive(true);
+                        ViewController.OpenRewardPopup(responseDto.data, () =>
+                        {
+                            this.passPopup.HelpPopupDimmed.SetActive(false);
+                        });
+                    }
+                    else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType == 
+                             ItemDataItemType.Profile)
+                    {
+                        this.passPopup.HelpPopupDimmed.SetActive(true);
+                        ViewController.OpenRewardPopup(responseDto.data, () => {
+                            this.passPopup.HelpPopupDimmed.SetActive(false);
+                        });
+                    }
+                    else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
+                             ItemDataItemType.SpecialMagazinePicture)
+                    {
+                        this.passPopup.HelpPopupDimmed.SetActive(true);
+                        ViewController.OpenRewardPopup(responseDto.data, () =>
+                        {
+                            this.passPopup.HelpPopupDimmed.SetActive(false);
+                        });
+                    }
+                }
             }
             else
             {

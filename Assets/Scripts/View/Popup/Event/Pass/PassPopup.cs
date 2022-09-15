@@ -50,8 +50,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI receiveAllButtonText;
     
     [SerializeField] private PassDescriptionModal descriptionModal;
+    
     [SerializeField] private GameObject helpPopupDimmedObj;
-
+    public GameObject HelpPopupDimmed => this.helpPopupDimmedObj;
+    
     [SerializeField] private GameObject infoBtnObj;
     
     public Texture2D goldInfiniteTexture;
