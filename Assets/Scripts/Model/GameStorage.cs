@@ -5000,6 +5000,7 @@ namespace com.snowballs.SWHJ.client.model
                 canReceiveTotalRewards.Count * 2 - alreadyReceivedNormalRewards.Count - alreadyReceivedPremiumRewards.Count : 
                 canReceiveTotalRewards.Count - alreadyReceivedNormalRewards.Count;
 
+            if (count < 0) count = 0;
             return count;
         }
 
