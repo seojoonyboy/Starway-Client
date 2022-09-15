@@ -684,8 +684,8 @@ public class AttendanceCheckPopup : Popup
         attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
         {
             //Player 재화 Storage 클라단 refresh
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
+            ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+            itemStorage.GetReward(acquiredItemDto);
 
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             var eventData = eventStorage.GetDailyEventData(this.eventCode);

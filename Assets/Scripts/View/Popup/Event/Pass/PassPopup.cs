@@ -479,6 +479,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 {
                     targetEventData.UpdateAllReceived();
                 }
+
+                ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+                itemStorage.GetReward(responseDto.data);
                 
                 this.RefreshForce(pB);
             }
@@ -1035,10 +1038,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         if(targetEventData == null) return;
         targetEventData.UpdateReceiveInfo(itemIndex, isPremium);
 
-        //PlayerStorage 갱신
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        playerStorage.AddAcquiredItemToPlayerResource(acquiredItemDto);
-        
         var pB = this.paramBuffer as Params;
         if (pB != null)
         {
