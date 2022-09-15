@@ -979,7 +979,7 @@ public class GachaPopup : Popup
 
         this.countParticle.Play();
 
-        CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Gacha_2);
+        
         //StartCoroutine(DelayCountParticleAction(0.2f));
 
         openCount++;
@@ -992,6 +992,10 @@ public class GachaPopup : Popup
         {
             this.gachaSkip.SetActive(true);
         }
+
+        yield return new WaitForSeconds(0.05f);
+
+        CommonProcessController.PlayEffectSound(AudioController.SoundEffect.Gacha_2);
     }
 
     public void SetGaugeColor()
