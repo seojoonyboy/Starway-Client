@@ -237,6 +237,24 @@ public class AttendanceCheckPopup : Popup
         }
     }
 
+    // private void Update()
+    // {
+    //     if (Input.GetKeyDown(KeyCode.L))
+    //     {
+    //         SBDebug.Log("Test Day Changed");
+    //             
+    //         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+    //         var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
+    //         dailyDto.todayReceivedPos = 0;
+    //         dailyDto.todayReceivedReward = 0;
+    //             
+    //         PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
+    //         this.rewardPopupDimmedObj.SetActive(false);
+    //             
+    //         this.OnDayChanged();
+    //     }
+    // }
+
     private Func<DateTime> timeFunc = () => { return SBTime.Instance.ServerTime; };
 
     IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endTime)
@@ -261,6 +279,9 @@ public class AttendanceCheckPopup : Popup
                     var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                     dailyDto.todayReceivedPos = 0;
                     dailyDto.todayReceivedReward = 0;
+                    
+                    PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
+                    this.rewardPopupDimmedObj.SetActive(false);
                     
                     Params pB = this.paramBuffer as Params;
                     bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
@@ -315,6 +336,9 @@ public class AttendanceCheckPopup : Popup
                 var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                 dailyDto.todayReceivedPos = 0;
                 dailyDto.todayReceivedReward = 0;
+                
+                PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
+                this.rewardPopupDimmedObj.SetActive(false);
                 
                 this.OnDayChanged();
                 
