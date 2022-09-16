@@ -804,6 +804,12 @@ public static class CommonProcessController
         }
     }
 
+    public static void DeleteMailBoxCount()
+    {
+        GameStorage.MailBoxStorage.UnreadMailBoxCount = 0;
+        GameStorage.MailBoxStorage.LastMailBoxCount = 0;
+    }
+
 
     public static void DeleteUserPlayerPrefs()
     {

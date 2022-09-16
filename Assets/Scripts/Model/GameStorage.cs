@@ -100,6 +100,14 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static MailBoxStorage MailBoxStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<MailBoxStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -186,7 +194,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public static DateTime TermsAgreeDate
         {
-            get { return DateTime.ParseExact(PlayerPrefs.GetString("TermsAgreeDate", "20220804000000"), "yyyyMMddhhmm", null); }
+            get { return DateTime.ParseExact(PlayerPrefs.GetString("TermsAgreeDate", "202208040000"), "yyyyMMddhhmm", null); }
             set { PlayerPrefs.SetString("TermsAgreeDate", value.ToString("yyyyMMddhhmm")); }
         }
 
@@ -417,6 +425,30 @@ namespace com.snowballs.SWHJ.client.model
                 filePaths.Add(pair.Value);
             }
             return filePaths;
+        }
+    }
+
+    public class MailBoxStorage : Storage
+    {
+        public int UnreadMailBoxCount = 0;
+
+
+        public int LastMailBoxCount
+        {
+            get
+            {
+                return PlayerPrefs.GetInt("LastMailBoxCount", 0);
+            }
+            set
+            {
+                PlayerPrefs.SetInt("LastMailBoxCount", value);
+            }
+        }
+
+        public DateTime MessageADViewDate
+        {
+            get { return DateTime.ParseExact(PlayerPrefs.GetString("MessageADViewDate", "197001010000"), "yyyyMMddhhmm", null); }
+            set { PlayerPrefs.SetString("MessageADViewDate", value.ToString("yyyyMMddhhmm")); }
         }
     }
 
@@ -674,6 +706,8 @@ namespace com.snowballs.SWHJ.client.model
 
 
         public int StageClearGoldCount = 0;
+
+
 
         public int EventTicket
         {

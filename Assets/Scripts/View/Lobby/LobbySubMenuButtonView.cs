@@ -65,11 +65,21 @@ namespace com.snowballs.SWHJ.client.view
             this.DeActiveNewMark();
         }
 
+        private void OffMailBoxNewMark(int lobbyIconCode)
+        {
+            if (lobbyIconData.LobbyIconType != 2) return;
+            if (lobbyIconData.Code != lobbyIconCode) return;
+            this.DeActiveNewMark();
+        }
+
+
         public void AddListener()
         {
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
+
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
         }
 
         public void RemoveListener()
@@ -77,7 +87,11 @@ namespace com.snowballs.SWHJ.client.view
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
+
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
         }
+
+
 
         public void Refresh(Params p)
         {
@@ -495,6 +509,7 @@ namespace com.snowballs.SWHJ.client.view
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
         }
     }
 }
