@@ -100,8 +100,8 @@ public class SubscriptionPopup : Popup
 
 #if !UNITY_EDITOR && UNITY_ANDROID
         this.restoreObj.SetActive(false);
-        this.termsObj.transform.localPosition = new Vector3(-230f, -837f, 0f);
-        this.policyObj.transform.localPosition = new Vector3(160f, -837f, 0f);
+        this.termsObj.transform.localPosition = new Vector3(-230f, this.termsObj.transform.localPosition.y, 0f);
+        this.policyObj.transform.localPosition = new Vector3(160f, this.termsObj.transform.localPosition.y, 0f);
 #endif
 
         this.image.SetTexture(param.imagePath);
