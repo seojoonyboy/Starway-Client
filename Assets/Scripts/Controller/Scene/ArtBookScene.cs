@@ -413,7 +413,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.artBookView.ArtBookMainView.Refresh();
 
-          //      bool isLevelNew = DotController.GetMagazineListCount() > 0;
+                //      bool isLevelNew = DotController.GetMagazineListCount() > 0;
 
                 bool isSpecialNew = DotController.GetSpecialMagazineListCount() > 0;
 
@@ -421,6 +421,12 @@ namespace com.snowballs.SWHJ.presenter
 
                 this.type = MagazineType.Level;
                 this.artBookView.SetBackgdround(type);
+
+                if (SBDataSheet.Instance.SpecialMagazineInfo == null || SBDataSheet.Instance.SpecialMagazineInfo.Values.Count == 0)
+                {
+                    this.artBookView.ArtBookMainView.HideSpecialButton();
+                }
+
                 this.artBookView.ArtBookMainView.ClearData();
 
                 int allCount = SBDataSheet.Instance.StageMagazineInfo.Values.Count;
