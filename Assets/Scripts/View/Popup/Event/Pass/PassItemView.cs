@@ -363,15 +363,18 @@ public class PassItemView : EnhancedScrollerCellView
         switch (state)
         {
             case STATE.None:
+                this.premiumLockStateObj.SetActive(true);
                 this.premiumReceiveButton.onClick
                     .AddListener(() => this.OnClickToDescriptionModal(true));
                 break;
             case STATE.Received:
+                this.premiumLockStateObj.SetActive(false);
                 this.premiumReceiveButton.onClick
                     .AddListener(() => this.passPopup.ToastMessage(23));
                 this.premiumReceivedStateObj.SetActive(true);
                 break;
             case STATE.UnReceived:
+                this.premiumLockStateObj.SetActive(false);
                 this.premiumReceiveButton.onClick
                     .AddListener(() => this.OnClickRequestRewardButton(true));
                 this.premiumUnreceivedStateObj.SetActive(true);
