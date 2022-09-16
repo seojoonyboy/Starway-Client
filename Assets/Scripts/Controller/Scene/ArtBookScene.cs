@@ -238,6 +238,7 @@ namespace com.snowballs.SWHJ.presenter
                             }
 
                             float width = this.artBookView.ArtBookEnjoyView.Scroller.transform.parent.GetComponent<RectTransform>().rect.width;
+                            this.artBookView.ArtBookEnjoyView.ClearCell();
                             this.artBookView.ArtBookEnjoyView.SetData(openCount, width, (cell, dataIndex) =>
                             {
                                 return this.GetArtBookEnjoyItemParam(dataIndex, MagazineType.Level);
@@ -290,6 +291,7 @@ namespace com.snowballs.SWHJ.presenter
                             }
 
                             float width = this.artBookView.ArtBookEnjoyView.Scroller.transform.parent.GetComponent<RectTransform>().rect.width;
+                            this.artBookView.ArtBookEnjoyView.ClearCell();
                             this.artBookView.ArtBookEnjoyView.SetData(this.OpenSpecialPictureList.Count, width, (cell, dataIndex) =>
                             {
                                 return this.GetArtBookEnjoyItemParam(dataIndex, MagazineType.Special);

@@ -196,7 +196,9 @@ public class AudioController : MonoBehaviour
             count++;
         }
 
-        audioVoiceClips = new AudioClip[count];
+        //audioVoiceClips = new AudioClip[count];
+
+        audioVoiceClips = new AudioClip[SBDataSheet.Instance.VoiceResource.Values.Count];
 
     }
 

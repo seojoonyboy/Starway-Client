@@ -166,6 +166,11 @@ namespace com.snowballs.SWHJ.client.view
             this.scroller.ScrollRect.horizontal = false;
         }
 
+        public void ClearCell()
+        {
+            this.scroller.ClearAll();
+        }
+
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
             return this.maxCount;
