@@ -5234,9 +5234,9 @@ namespace com.snowballs.SWHJ.client.model
                 this.playerRewards = passRewardList;
             }
 
-            public void UpdateReceiveInfo(int itemIndex, bool isPremium)
+            public void UpdateReceiveInfo(int passRewardCode, bool isPremium)
             {
-                var targetRewardInfo = this.playerRewards.Find(x => x.code == itemIndex + 1);
+                var targetRewardInfo = this.playerRewards.Find(x => x.code == passRewardCode);
                 if (targetRewardInfo != null)
                 {
                     if (isPremium) targetRewardInfo.premium = true;
@@ -5245,7 +5245,7 @@ namespace com.snowballs.SWHJ.client.model
                 else
                 {
                     PassRewardDto passReward = new PassRewardDto(
-                        itemIndex + 1, 
+                        passRewardCode, 
                         !isPremium, 
                         isPremium
                     );

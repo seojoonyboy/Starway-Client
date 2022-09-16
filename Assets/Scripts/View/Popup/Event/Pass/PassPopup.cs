@@ -208,6 +208,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     {
         _data = new List<PassItemView.Params>();
         
+        //전체 보상 리스트
         var rewards = p.passInfo.GetLevReward();
         for (int i = 0; i < rewards.Count; i++)
         {
@@ -218,23 +219,19 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
             item.passDto = p.passDto;
             item.passInfo = p.passInfo;
-            item.passReward = rewards[i];
+
+            var targetRewardInfo = rewards.Find(x => x.PassLevel == item.itemIndex);
+            item.passReward = targetRewardInfo;
             item.passPopup = this;
             item.passCode = p.passCode;
             
             item.lastIndex = rewards.Count - 1;
             item.onClickGoldReceive = this.OnClickGoldReceiveButton;
             item.currentPassLevel = p.passDto.level;
-            
-            if (p.passDto.rewards == null) item.passRewardDto = null;
-            else
-            {
-                //code값이 pass level과 매칭됨
-                var targetPassReward = p.passDto.rewards
-                    .ToList()
-                    .Find(x => x.code == item.itemIndex + 1);
-                item.passRewardDto = targetPassReward;
-            }
+
+            item.passRewardDto = item.passDto.rewards
+                .ToList()
+                .Find(x => x.code == item.passReward.Code);
 
             var verticalLayoutGroup = this.scroller.Container.GetComponent<VerticalLayoutGroup>();
             if (verticalLayoutGroup != null)
@@ -1026,9 +1023,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     /// <summary>
     /// Storage단에서 보상 획득 이후 갱신
     /// </summary>
-    public void RefreshForce(int passCode, int itemIndex, AcquiredItemDto acquiredItemDto, bool isPremium)
+    public void RefreshForce(int passCode, int itemIndex, int passRewardCode, AcquiredItemDto acquiredItemDto, bool isPremium)
     {
-        SBDebug.Log(string.Format("passcode : {0}, itemIndex : {1}", passCode, itemIndex));
+        SBDebug.Log(string.Format("passcode : {0}, passRewardCode : {1}", passCode, passRewardCode));
         
         //Storage 단에서 Data를 갱신한다. (EventStorage)
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
@@ -1036,7 +1033,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         //EventStorage 갱신
         if(targetEventData == null) return;
-        targetEventData.UpdateReceiveInfo(itemIndex, isPremium);
+        targetEventData.UpdateReceiveInfo(passRewardCode, isPremium);
 
         var pB = this.paramBuffer as Params;
         if (pB != null)
@@ -1070,8 +1067,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             //Note. 모두 받기 프로토콜 수행시 서버쪽에서는 1레벨 보상까지 받아짐
             if (pB.passDto.level < passReward.PassLevel)
             {
-                targetEventData.UpdateReceiveInfo(pB.passDto.level, false);
-                if(pB.passDto.isPremium) targetEventData.UpdateReceiveInfo(pB.passDto.level, true);
+                targetEventData.UpdateReceiveInfo(passReward.Code, false);
+                if(pB.passDto.isPremium) targetEventData.UpdateReceiveInfo(passReward.Code, true);
             }
         }
         
