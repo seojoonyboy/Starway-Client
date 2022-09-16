@@ -109,13 +109,33 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (result.isOnOk)
                         {
-                            GameScene.Instance.HeartAutoCharger.SetHeartPushAfterQuit(() =>
+                            try
                             {
-                                Application.Quit();
-                            });
+                                if (this.IsLocalPushAvailable())
+                                {
+                                    GameScene.Instance.HeartAutoCharger.SetHeartPushAfterQuit(() =>
+                                    {
+                                        Application.Quit();
+                                    });
+                                }
+                            }
+                            catch(Exception ex){ }
                         }
                     });
                     break;
+            }
+        }
+
+        private bool IsLocalPushAvailable()
+        {
+            try
+            {
+                int pushOnOffConfigCode = 1;
+                return SBDataSheet.Instance.GameConfig[pushOnOffConfigCode].booleanValue;
+            }
+            catch (Exception ex)
+            {
+                return false;
             }
         }
 
@@ -777,6 +797,11 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.Done:
+                    if (!this.IsLocalPushAvailable())
+                    {
+                        GameScene.Instance.HeartAutoCharger.CancelAllNotifications();
+                    }
+                    
                     lobbyView.ShowUI();
                     
                     if (SceneController.previousSceneId == SceneController.Scene.Login)
@@ -1439,11 +1464,16 @@ namespace com.snowballs.SWHJ.presenter
 
         private void RefreshPassGaugeImmediately()
         {
-            //게이지만 갱신 시켜준다.
-            LobbyView lobbyView = this.mainSceneView as LobbyView;
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            LobbySubMenuButtonView buttonView = lobbyView.passIconObj.GetComponent<LobbySubMenuButtonView>();
-            buttonView.UpdateGauge(playerStorage.PlayerDto.pass.exp);
+            try
+            {
+                //게이지만 갱신 시켜준다.
+                //pass 정보가 없을 수 있음
+                LobbyView lobbyView = this.mainSceneView as LobbyView;
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                LobbySubMenuButtonView buttonView = lobbyView.passIconObj.GetComponent<LobbySubMenuButtonView>();
+                buttonView.UpdateGauge(playerStorage.PlayerDto.pass.exp);
+            }
+            catch(Exception ex){ }
         }
 
         private void FixedUpdate()

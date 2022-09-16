@@ -289,37 +289,41 @@ public class GameConfigPopup : Popup
 
         GamePlayer.ChangeSetting(requestDto, dto =>
         {
-            LoadingIndicator.Hide();
-
             bool isSuccess = (ResponseCode)dto.code == ResponseCode.OK;
             if (isSuccess)
             {
                 if (GameStorage.IsPushNotification)
                 {
+                    LoadingIndicator.Show();
                     GameStorage.IsPushNotification = false;
                     this.UnsubscribeFirebaseCloudMessage(() =>
                     {
                         RefreshVibeButton();
 
-                        this.Hide();
                         this.ShowPushNotificationNoticePopup(() =>
                         {
                             this.Show();
                         });
+                        
+                        LoadingIndicator.Hide();
                     });
+                    
+                    GameScene.Instance.HeartAutoCharger.CancelAllNotifications();
                 }
                 else
                 {
+                    LoadingIndicator.Show();
                     GameStorage.IsPushNotification = true;
                     this.SubscribeFirebaseCloudMessage(() =>
                     {
                         RefreshVibeButton();
 
-                        this.Hide();
                         this.ShowPushNotificationNoticePopup(() =>
                         {
                             this.Show();
                         });
+                        
+                        LoadingIndicator.Hide();
                     });
                 }
             }

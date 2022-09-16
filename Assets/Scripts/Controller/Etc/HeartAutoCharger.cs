@@ -103,6 +103,11 @@ public class HeartAutoCharger : MonoBehaviour
         }
     }
 
+    public void CancelAllNotifications()
+    {
+        AndroidNotificationCenter.CancelAllNotifications();
+    }
+
     private void OnApplicationFocus(bool hasFocus)
     {
         if(hasFocus) OnFocus();
@@ -112,7 +117,7 @@ public class HeartAutoCharger : MonoBehaviour
         
         void OnFocus()
         {
-            AndroidNotificationCenter.CancelAllNotifications();
+            this.CancelAllNotifications();
 
             if (this.focusOutTime.HasValue && this.focusOutNextHeartChargeTime.HasValue && this.focusOutChargeRefTime.HasValue)
             {
