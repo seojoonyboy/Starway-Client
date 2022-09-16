@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
@@ -50,6 +51,10 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.OffMailBoxNewMark", 2);
+        GameStorage.MailBoxStorage.LastMailBoxCount = GameStorage.MailBoxStorage.UnreadMailBoxCount;
+        GameStorage.MailBoxStorage.MessageADViewDate = SBTime.Instance.ServerTime;
+
         Params pB = this.paramBuffer as MailBoxPopup.Params;
 
         base.OnOpen();

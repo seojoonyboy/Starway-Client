@@ -202,6 +202,10 @@ namespace Snowballs.Network
 				{
 					OnInvokeEvent(response.invokes);
 				}
+				else
+                {
+					CommonProcessController.DeleteMailBoxCount();
+				}
 				cb(response);
 			});
 		}
@@ -241,6 +245,10 @@ namespace Snowballs.Network
 				if (response.invokes != null)
 				{
 					OnInvokeEvent(response.invokes);
+				}
+				else
+				{
+					CommonProcessController.DeleteMailBoxCount();
 				}
 
 				if (response.code != 200)
