@@ -136,6 +136,8 @@ namespace com.snowballs.SWHJ.presenter
                 "com.snowballs.SWHJ.ConsumeItem", 
                 this.RefreshGoodsView);
 
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MAILBOX, this.RefreshMailBox);
+
             this.firebaseManager.Open();
             
 #if UNITY_EDITOR
@@ -357,6 +359,8 @@ namespace com.snowballs.SWHJ.presenter
                 "com.snowballs.SWHJ.ConsumeItem", 
                 this.RefreshGoodsView
             );
+
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.MAILBOX);
         }
 
         public void OnRestart()
@@ -830,6 +834,11 @@ namespace com.snowballs.SWHJ.presenter
             this.black.SetActive(false);
         }
 
+        private void RefreshMailBox(InvokeDto invokeDto)
+        {
+            GameStorage.MailBoxStorage.UnreadMailBoxCount = invokeDto.value;
+            SBDebug.Log("@@@@@@@ invokeDto.value = " + invokeDto.value);
+        }
 
         //    UniWebView webView;
 

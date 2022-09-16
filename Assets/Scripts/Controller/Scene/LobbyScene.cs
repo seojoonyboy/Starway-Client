@@ -614,14 +614,26 @@ namespace com.snowballs.SWHJ.presenter
             p.cardParams = this.GetLeaderCardParam();
 
             int magazineDelegateCode = GameStorage.PlayerStorage.GetDelegatePicture;
+            MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
 
             if (magazineDelegateCode != 0)
             {
-                var magazineResource = SBDataSheet.Instance
-                    .StageMagazinePicture[magazineDelegateCode]
-                    .GetMagazineResourceBySmallImage();
-            
-                p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                if (kind == MagazineKind.STAGE)
+                {
+                    var magazineResource = SBDataSheet.Instance
+                        .StageMagazinePicture[magazineDelegateCode]
+                        .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
+                else
+                {
+                    var magazineResource = SBDataSheet.Instance
+                     .SpecialMagazinePicture[magazineDelegateCode]
+                     .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
             }
             else
             {
@@ -678,6 +690,7 @@ namespace com.snowballs.SWHJ.presenter
             p.alreadyReceiveRewardCommentLocale = 9997;
             p.bottomHeaderLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].CumRewardDesLocale;
             p.isCloseBtnNeed = true;
+            p.lobbyIconCode = lobbyIcon.Code;
             p.isTimerExist = lobbyIcon.TimerUseBool;
             p.eventCode = eventCode;
 
@@ -1785,6 +1798,7 @@ namespace com.snowballs.SWHJ.presenter
             var now = this.timeFunc();
             if (GameStorage.DailyDtoUpdatedTime.Day < now.Day)
             {
+                SBDebug.Log("Day Changed!!!");
                 eventStorage.ResetDailyEventStorageAfterDayChanged();
                 GameStorage.DailyDtoUpdatedTime = now;
             }

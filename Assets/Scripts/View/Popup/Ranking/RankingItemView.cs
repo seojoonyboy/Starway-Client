@@ -115,11 +115,22 @@ public class RankingItemView : EnhancedScrollerCellView
                 int magazineDelegateCode = (int)p.playerDto.delegatePhoto;
                 if (magazineDelegateCode != 0)
                 {
-                    var magazineResource = SBDataSheet.Instance
-                        .StageMagazinePicture[magazineDelegateCode]
-                        .GetMagazineResourceBySmallImage();
-            
-                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                    if (playerDto.data.delegatePhotoKind == MagazineKind.STAGE)
+                    {
+                        var magazineResource = SBDataSheet.Instance
+                            .StageMagazinePicture[magazineDelegateCode]
+                            .GetMagazineResourceBySmallImage();
+
+                        p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                    }
+                    else
+                    {
+                        var magazineResource = SBDataSheet.Instance
+                         .SpecialMagazinePicture[magazineDelegateCode]
+                         .GetMagazineResourceBySmallImage();
+
+                        p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                    }
                 }
                 else
                 {

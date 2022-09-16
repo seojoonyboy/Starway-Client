@@ -22,6 +22,8 @@ namespace Snowballs.Network.Dto
 		COUNTING = 3,
 		/// <summary>UNCONFIRMED: 4</summary>
 		UNCONFIRMED = 4,
+		/// <summary>MAILBOX: 5</summary>
+		MAILBOX = 5,
 		/// <summary>CARD: 10</summary>
 		CARD = 10,
 		/// <summary>USABLE_ITEM: 11</summary>

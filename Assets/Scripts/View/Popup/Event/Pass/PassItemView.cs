@@ -363,15 +363,18 @@ public class PassItemView : EnhancedScrollerCellView
         switch (state)
         {
             case STATE.None:
+                this.premiumLockStateObj.SetActive(true);
                 this.premiumReceiveButton.onClick
                     .AddListener(() => this.OnClickToDescriptionModal(true));
                 break;
             case STATE.Received:
+                this.premiumLockStateObj.SetActive(false);
                 this.premiumReceiveButton.onClick
                     .AddListener(() => this.passPopup.ToastMessage(23));
                 this.premiumReceivedStateObj.SetActive(true);
                 break;
             case STATE.UnReceived:
+                this.premiumLockStateObj.SetActive(false);
                 this.premiumReceiveButton.onClick
                     .AddListener(() => this.OnClickRequestRewardButton(true));
                 this.premiumUnreceivedStateObj.SetActive(true);
@@ -583,7 +586,30 @@ public class PassItemView : EnhancedScrollerCellView
         
         this.goldGauge.maxValue = maxGoldValue;
 
+        //골드 보너스까지 모두 달성한 경우 상단 게이지 MAX로 표가
         int midRes = ((int)passDto.bonus / passInfo.ExpPerLev) * passInfo.GoldBonusRewardValue;
+        if (midRes >= maxGoldValue)
+        {
+            int localeCode = 4;
+            if (playerStorage.Locale == "ko")
+            {
+                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
+                if (eventLocale != null)
+                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
+                else
+                    this.passPopup.topGaugeValueText.text = "완료";
+            }
+            else
+            {
+                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
+                if (eventLocale != null)
+                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
+                else
+                    this.passPopup.topGaugeValueText.text = "complete";
+            }
+            
+            this.passPopup.topGauge.value = 1;
+        }
         this.goldGauge.value = midRes;
         this.gaugeLabel.text = midRes + " / " + this.goldGauge.maxValue;
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.Ext.Event;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,11 +24,12 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TextMeshProUGUI remainTimeText;
         
         [SerializeField] private GameObject newMark;
+        [SerializeField] private GameObject innerNewMark;
         [SerializeField] private TextMeshProUGUI newMarkNumberText;
         
         private int code;
         private Action<int> callback = null;
-        private LobbyIcon lobbyIconData;
+        public LobbyIcon lobbyIconData;
 
         private int maxGaugeValue;
         public class Params
@@ -43,7 +45,54 @@ namespace com.snowballs.SWHJ.client.view
             
             public Action<int> callback;
         }
-        
+
+        private void OnNewMarkAll(int arg)
+        {
+            OnNewMark(this.lobbyIconData.Code);
+        }
+
+        private void OnNewMark(int lobbyIconCode)
+        {
+            if(lobbyIconData.LobbyIconType != 3) return;
+            if(lobbyIconData.Code != lobbyIconCode) return;
+            this.ActiveNewMarkWithNoNumber();
+        }
+
+        private void OffNewMark(int lobbyIconCode)
+        {
+            if(lobbyIconData.LobbyIconType != 3) return;
+            if(lobbyIconData.Code != lobbyIconCode) return;
+            this.DeActiveNewMark();
+        }
+
+        private void OffMailBoxNewMark(int lobbyIconCode)
+        {
+            if (lobbyIconData.LobbyIconType != 2) return;
+            if (lobbyIconData.Code != lobbyIconCode) return;
+            this.DeActiveNewMark();
+        }
+
+
+        public void AddListener()
+        {
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
+
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
+        }
+
+        public void RemoveListener()
+        {
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
+
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
+        }
+
+
+
         public void Refresh(Params p)
         {
             this.maxGaugeValue = p.maxGaugeValue;
@@ -57,9 +106,16 @@ namespace com.snowballs.SWHJ.client.view
             this.ToggleGauge();
         }
 
+        public void ActiveNewMarkWithNoNumber()
+        {
+            this.newMark.SetActive(true);
+            this.innerNewMark.SetActive(true);
+        }
+
         public void ActiveNewMark(int amount)
         {
             this.newMark.SetActive(true);
+            this.innerNewMark.SetActive(false);
             Canvas canvas = this.newMark.GetComponent<Canvas>();
             canvas.overrideSorting = true;
             canvas.sortingLayerName = "ParticleEffect";
@@ -71,6 +127,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.newMarkNumberText.text = String.Empty;
             this.newMark.SetActive(false);
+            this.innerNewMark.SetActive(false);
         }
 
         private void SetBackground()
@@ -270,7 +327,8 @@ namespace com.snowballs.SWHJ.client.view
 
             DateTime now;
             TimeSpan remainingTime;
-            
+
+            bool isPassEndTaskCalled = false;
             do
             {
                 now = this.timerFunc();
@@ -288,6 +346,15 @@ namespace com.snowballs.SWHJ.client.view
                     if (lastTerm.TotalDays - 1 <= 0)
                     {
                         SBDebug.Log("Pass 이벤트 하루 유예기간입니다.");
+                        if (!isPassEndTaskCalled)
+                        {
+                            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                            var selectEventData = eventStorage.GetPassEventData(this.lobbyIconData.PassID);
+                            selectEventData.passDto.canReceiveBonus = true;
+                            
+                            isPassEndTaskCalled = true;
+                        }
+                        
                         int targetLocaleCode = 9992;
                         string localeStr = string.Empty;
                         if (playerStorage.Locale == "ko")
@@ -438,6 +505,11 @@ namespace com.snowballs.SWHJ.client.view
         private void OnDestroy()
         {
             DOTween.Kill(this);
+            
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
         }
     }
 }
