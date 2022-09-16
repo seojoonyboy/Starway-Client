@@ -58,6 +58,19 @@ namespace com.snowballs.SWHJ.client.view
                 this.popupList.Remove(popup);
             }
         }
+        
+        public void CloseForcedAllPopup(GameObject except, Popup popup)
+        {
+            foreach (Transform popupTf in popupInstantiateRoot)
+            {
+                if(popupTf.gameObject == except) continue;
+                
+                Destroy(popupTf.gameObject);
+            }
+            
+            popupList.Clear();
+            popupList.Add(popup);
+        }
 
         public void CloseForcedAllPopup()
         {
