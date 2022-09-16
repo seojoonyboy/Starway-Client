@@ -540,9 +540,18 @@ namespace com.snowballs.SWHJ.client.model
                 this.prevPassDto = playerStorage.PlayerDto.pass;
                 this.nextPassDto = newPassDto;
                 
-                bool isLevelUp = this.prevPassDto.level < this.nextPassDto.level;
-                // amount = isLevelUp ? 3 : 1;
-                amount = 1;
+                if (this.prevPassDto.bonus == 0)
+                {
+                    amount = 1;
+                }
+                else
+                {
+                    if (this.nextPassDto.bonus - this.prevPassDto.bonus > 0)
+                    {
+                        amount = 1;
+                    }
+                    else amount = 0;
+                }
             }
         }
         

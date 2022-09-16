@@ -6,6 +6,7 @@ using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.type;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -686,10 +687,6 @@ public class AttendanceCheckPopup : Popup
         
         attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
         {
-            //Player 재화 Storage 클라단 refresh
-            ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
-            itemStorage.GetReward(acquiredItemDto);
-
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             var eventData = eventStorage.GetDailyEventData(this.eventCode);
             eventData.dailyDto.todayReceivedPos = slotIndex;
@@ -702,20 +699,44 @@ public class AttendanceCheckPopup : Popup
 
             if (acquiredItemDto != null)
             {
-                var copiedAcquiredItems = acquiredItemDto;
-                copiedAcquiredItems.acquiredItems = new VariationItemDto[] { acquiredItemDto.acquiredItems[0] };
+                //Deep Copy to copiedAcquiredItemDto
+                VariationItemDto[] copiedAcquiredItems = acquiredItemDto.acquiredItems != null ? 
+                    new VariationItemDto[acquiredItemDto.acquiredItems.Length] : new VariationItemDto[0];
+                VariationItemDto[] copiedNotReceivedItems = acquiredItemDto.notReceivedItems != null ?
+                    new VariationItemDto[acquiredItemDto.notReceivedItems.Length] : new VariationItemDto[0];
                 
+                for (int i = 0; i < copiedAcquiredItems.Length; i++)
+                {
+                    copiedAcquiredItems[i] = acquiredItemDto.acquiredItems[i];
+                }
+                for (int i = 0; i < copiedNotReceivedItems.Length; i++)
+                {
+                    copiedNotReceivedItems[i] = acquiredItemDto.notReceivedItems[i];
+                }
+                
+                AcquiredItemDto copiedAcquiredItemDto = new AcquiredItemDto(
+                    copiedAcquiredItems, 
+                    copiedNotReceivedItems
+                );
+
+                if (acquiredItemDto.cards == null)
+                {
+                    VariationItemDto[] tmp1 = new VariationItemDto[]{ acquiredItemDto.acquiredItems[0] };
+                    copiedAcquiredItemDto.acquiredItems = tmp1;
+                }
+                //end Deep Copy
+
                 this.rewardPopupDimmedObj.SetActive(true);
                 
                 //1단계...보상 획득 팝업 처리
-                ViewController.OpenRewardPopup(copiedAcquiredItems, () =>
+                ViewController.OpenRewardPopup(copiedAcquiredItemDto, () =>
                 {
                     Int32[] tmp;
                     if (eventData.dailyDto.receivedCumRewards.Length == 0) { tmp = new Int32[0]; }
                     else { tmp = eventData.dailyDto.receivedCumRewards; }
                     var tmp2 = new Int32[tmp.Length + 1];
                     for (int i = 0; i < tmp.Length; i++) { tmp2[i] = tmp[i]; }
-                    tmp2[tmp.Length] = copiedAcquiredItems.acquiredItems[0].code;
+                    tmp2[tmp.Length] = copiedAcquiredItemDto.acquiredItems[0].code;
 
                     eventData.dailyDto.receivedCumRewards = tmp2;
                     eventData.dailyDto.count += 1;
@@ -733,19 +754,38 @@ public class AttendanceCheckPopup : Popup
                                 VariationItemDto[] acquiredItems = new VariationItemDto[]
                                     { new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value) };
                                 VariationItemDto[] notReceivedItems = new VariationItemDto[0];
+                                
                                 AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
-                        
+                                
                                 //2단계...누적포상 팝업
                                 var i1 = i;
+                                
+                                var itemProduction = dailyCumReward.GetItemProductionByItem();
+                                bool isCardItem = (ItemDataItemType)itemProduction.ItemType == ItemDataItemType.Card;
+                                if (isCardItem)
+                                {
+                                    copiedAcquiredItemDto.cards = acquiredItemDto.cards;
+                                    itemDto.cards = copiedAcquiredItemDto.cards;
+                                }
+                                
                                 ViewController.OpenRewardPopup(itemDto, () =>
                                 {
                                     this.accumulateRewardItemViews[i1].SetStateOpen();
                                     this.rewardPopupDimmedObj.SetActive(false);
+                                    
+                                    ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+                                    itemStorage.GetReward(acquiredItemDto);
                                 });
                             }
                         }
                     }
-                    else { this.rewardPopupDimmedObj.SetActive(false); }
+                    else
+                    {
+                        this.rewardPopupDimmedObj.SetActive(false);
+                        
+                        ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+                        itemStorage.GetReward(acquiredItemDto);
+                    }
                     
                     this.SetLocales();
                 
