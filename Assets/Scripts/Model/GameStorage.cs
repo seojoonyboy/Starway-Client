@@ -4778,7 +4778,7 @@ namespace com.snowballs.SWHJ.client.model
                 dailyEventData.dailyDto = dailyDto;
                 dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[dailyDto.code];
                 var dailyCumRewards = SBDataSheet.Instance.DailyCumReward.Values.ToList()
-                    .FindAll(x => x.Bundle == dailyDto.code);
+                    .FindAll(x => x.Bundle == dailyEventData.dailyBonusInfo.DailyCumReward);
                 dailyEventData.dailyCumRewards = dailyCumRewards;
                 dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
 
