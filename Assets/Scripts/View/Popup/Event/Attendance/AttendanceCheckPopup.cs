@@ -6,6 +6,7 @@ using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.type;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -702,9 +703,17 @@ public class AttendanceCheckPopup : Popup
 
             if (acquiredItemDto != null)
             {
-                var copiedAcquiredItems = acquiredItemDto;
-                copiedAcquiredItems.acquiredItems = new VariationItemDto[] { acquiredItemDto.acquiredItems[0] };
-                
+                AcquiredItemDto copiedAcquiredItems = new AcquiredItemDto(
+                    acquiredItemDto.acquiredItems, 
+                    acquiredItemDto.notReceivedItems
+                );
+
+                if (acquiredItemDto.cards == null)
+                {
+                    VariationItemDto[] tmp1 = new []{ acquiredItemDto.acquiredItems[0] };
+                    copiedAcquiredItems.acquiredItems = tmp1;
+                }
+
                 this.rewardPopupDimmedObj.SetActive(true);
                 
                 //1단계...보상 획득 팝업 처리
@@ -733,10 +742,20 @@ public class AttendanceCheckPopup : Popup
                                 VariationItemDto[] acquiredItems = new VariationItemDto[]
                                     { new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value) };
                                 VariationItemDto[] notReceivedItems = new VariationItemDto[0];
+                                
                                 AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
-                        
+                                
                                 //2단계...누적포상 팝업
                                 var i1 = i;
+                                
+                                var itemProduction = dailyCumReward.GetItemProductionByItem();
+                                bool isCardItem = (ItemDataItemType)itemProduction.ItemType == ItemDataItemType.Card;
+                                if (isCardItem)
+                                {
+                                    copiedAcquiredItems.cards = acquiredItemDto.cards;
+                                    itemDto.cards = copiedAcquiredItems.cards;
+                                }
+                                
                                 ViewController.OpenRewardPopup(itemDto, () =>
                                 {
                                     this.accumulateRewardItemViews[i1].SetStateOpen();
