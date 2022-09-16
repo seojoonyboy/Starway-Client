@@ -108,6 +108,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void ActiveNewMarkWithNoNumber()
         {
+            if(this == null) return;
             this.newMark.SetActive(true);
             this.innerNewMark.SetActive(true);
         }
