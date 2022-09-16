@@ -155,6 +155,10 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public void HideSpecialButton()
+        {
+            this.specialButton.gameObject.SetActive(false);
+        }
 
     }
 }
