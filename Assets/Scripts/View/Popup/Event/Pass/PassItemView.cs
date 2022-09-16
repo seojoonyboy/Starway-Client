@@ -583,7 +583,30 @@ public class PassItemView : EnhancedScrollerCellView
         
         this.goldGauge.maxValue = maxGoldValue;
 
+        //골드 보너스까지 모두 달성한 경우 상단 게이지 MAX로 표가
         int midRes = ((int)passDto.bonus / passInfo.ExpPerLev) * passInfo.GoldBonusRewardValue;
+        if (midRes >= maxGoldValue)
+        {
+            int localeCode = 4;
+            if (playerStorage.Locale == "ko")
+            {
+                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
+                if (eventLocale != null)
+                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
+                else
+                    this.passPopup.topGaugeValueText.text = "완료";
+            }
+            else
+            {
+                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
+                if (eventLocale != null)
+                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
+                else
+                    this.passPopup.topGaugeValueText.text = "complete";
+            }
+            
+            this.passPopup.topGauge.value = 1;
+        }
         this.goldGauge.value = midRes;
         this.gaugeLabel.text = midRes + " / " + this.goldGauge.maxValue;
 

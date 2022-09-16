@@ -28,8 +28,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI eventTermHeaderText, eventTermValueText;     //이벤트 진행 기간
     [SerializeField] private TextMeshProUGUI remainTimeValueText;    //남은 시간
 
-    [SerializeField] private Slider topGauge;
-    [SerializeField] private TextMeshProUGUI topGaugeValueText;
+    [SerializeField] public Slider topGauge;
+    [SerializeField] public TextMeshProUGUI topGaugeValueText;
     [SerializeField] private TextMeshProUGUI topGaugeLevelValueText;
     [SerializeField] private TextMeshProUGUI topGaugeInfiniteValueText;
     
