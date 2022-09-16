@@ -238,6 +238,7 @@ namespace com.snowballs.SWHJ.presenter
                             }
 
                             float width = this.artBookView.ArtBookEnjoyView.Scroller.transform.parent.GetComponent<RectTransform>().rect.width;
+                            this.artBookView.ArtBookEnjoyView.ClearCell();
                             this.artBookView.ArtBookEnjoyView.SetData(openCount, width, (cell, dataIndex) =>
                             {
                                 return this.GetArtBookEnjoyItemParam(dataIndex, MagazineType.Level);
@@ -260,10 +261,15 @@ namespace com.snowballs.SWHJ.presenter
 
                         List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
-                        var path = TextureController.GetTexturePath(pictures[this.selectedPictureDataIndex].GetMagazineResourceByLargeImage());
-                        var path2 = TextureController.GetTexturePath(pictures[0].GetMagazineResourceByLargeImage());
-                        pathList.Add(path);
-                        pathList.Add(path2);
+                        for (int i = 0; i < pictures.Count; i++)
+                        {
+                            if (GameStorage.MagazineStorage.CheckSpecialMagazinePicture(pictures[i].Code))
+                            {
+                                var path = TextureController.GetTexturePath(pictures[i].GetMagazineResourceByLargeImage());
+                                pathList.Add(path);
+                            }
+                        }
+
 
                         TextureController.PreloadTexture(pathList, (result) =>
                         {
@@ -290,6 +296,7 @@ namespace com.snowballs.SWHJ.presenter
                             }
 
                             float width = this.artBookView.ArtBookEnjoyView.Scroller.transform.parent.GetComponent<RectTransform>().rect.width;
+                            this.artBookView.ArtBookEnjoyView.ClearCell();
                             this.artBookView.ArtBookEnjoyView.SetData(this.OpenSpecialPictureList.Count, width, (cell, dataIndex) =>
                             {
                                 return this.GetArtBookEnjoyItemParam(dataIndex, MagazineType.Special);
@@ -309,7 +316,8 @@ namespace com.snowballs.SWHJ.presenter
                                 }
                             }
 
-                            this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(jumpIndex);
+                            this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(selectedPictureDataIndex);
+                            this.artBookView.ArtBookEnjoyView.SelectedIndex = selectedPictureDataIndex;
 
                             this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
 
