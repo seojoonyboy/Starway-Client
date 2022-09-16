@@ -280,9 +280,6 @@ public class AttendanceCheckPopup : Popup
                     dailyDto.todayReceivedPos = 0;
                     dailyDto.todayReceivedReward = 0;
                     
-                    PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
-                    this.rewardPopupDimmedObj.SetActive(false);
-                    
                     Params pB = this.paramBuffer as Params;
                     bool repeatBool = pB.dailyBonusInfoData.RepeatBool;
                     if (repeatBool)
@@ -336,10 +333,7 @@ public class AttendanceCheckPopup : Popup
                 var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
                 dailyDto.todayReceivedPos = 0;
                 dailyDto.todayReceivedReward = 0;
-                
-                PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
-                this.rewardPopupDimmedObj.SetActive(false);
-                
+
                 this.OnDayChanged();
                 
                 yield break;
@@ -388,6 +382,9 @@ public class AttendanceCheckPopup : Popup
             base.result.args = true;
             base.OnTriggerX();
         });
+        
+        PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
+        this.rewardPopupDimmedObj.SetActive(false);
     }
 
     public override void OnTriggerX()
