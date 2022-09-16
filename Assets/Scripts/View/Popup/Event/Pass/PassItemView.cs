@@ -268,14 +268,15 @@ public class PassItemView : EnhancedScrollerCellView
             {
                 this.bgOn.SetActive(data.itemIndex == data.currentPassLevel + 1);
             }
-
-            //보상 받지 않은 상태
+            
+            //보상을 받지 않은 상태
             if (this.passRewardDto == null)
             {
-                if (data.currentPassLevel == 0 && data.itemIndex == 0)
+                //수령 가능 레벨 도달한 경우
+                if (data.itemIndex <= data.currentPassLevel)
                 {
                     this.SetNormalRewardsState(STATE.UnReceived);
-
+                
                     //프리미엄 구독중인 경우
                     if (isPremium)
                     {
@@ -292,40 +293,46 @@ public class PassItemView : EnhancedScrollerCellView
                         });
                     }
                 }
+                //수령 불가능한 레벨
                 else
                 {
-                    //보상을 받을 수 있는 레벨에 도달한 경우
-                    if (data.itemIndex <= data.currentPassLevel)
+                    this.SetNormalRewardsState(STATE.None);
+                
+                    //프리미엄 구독중인 경우
+                    if (isPremium)
                     {
-                        SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨 도달");
-                        this.SetNormalRewardsState(STATE.UnReceived);
-
-                        if (isPremium)
-                        {
-                            SBDebug.Log(data.itemIndex + "보상 수령 대기 상태");
-                            this.SetPremiumRewardsState(STATE.UnReceived);
-                        }
+                        this.SetPremiumRewardsState(STATE.None);
                     }
-                    //보상을 받을 수 있는 레벨이 아직 아님
+                    //프리미엄 구동중이 아닌경우
                     else
                     {
-                        SBDebug.Log(data.itemIndex + "보상을 받을 수 있는 레벨이 아님");
-                        this.SetPremiumRewardsState(STATE.None);
-                        this.SetNormalRewardsState(STATE.None);
+                        this.Reset(true);
+                        this.premiumReceiveButton.onClick.RemoveAllListeners();
+                        this.premiumReceiveButton.onClick.AddListener(() =>
+                        {
+                            this.passPopup.ToastMessage(22);
+                        });
                     }
                 }
             }
             //보상 이미 받은 상태
             else
             {
-                SBDebug.Log(data.itemIndex + " 보상 이미 받은 상태");
-                SBDebug.Log("일반 보상 : " + this.passRewardDto.normal);
-                SBDebug.Log("프리미엄 보상 : " + this.passRewardDto.premium);
-                this.SetNormalRewardsState(this.passRewardDto.normal ? 
-                    STATE.Received : STATE.UnReceived);
+                //보상을 받을 수 있는 레벨에 도달한 경우
+                if (this.passRewardDto.normal)
+                {
+                    this.SetNormalRewardsState(STATE.Received);
+                }
 
-                this.SetPremiumRewardsState(this.passRewardDto.premium ? 
-                    STATE.Received : STATE.UnReceived);
+                if (isPremium && this.passRewardDto.premium)
+                {
+                    this.SetPremiumRewardsState(STATE.Received);
+                }
+                else
+                {
+                    //프리미엄 구독 상태는 아니지만 실수로 수령한 경우임
+                    this.SetPremiumRewardsState(STATE.None);
+                }
             }
         }
     }
@@ -456,7 +463,7 @@ public class PassItemView : EnhancedScrollerCellView
                 });
 
                 this.passPopup.ToastMessage(82);
-                this.passPopup.RefreshForce(this.passCode, this.itemIndex, responseDto.data, isPremium);
+                this.passPopup.RefreshForce(this.passCode,  this.itemIndex, this.passReward.Code, responseDto.data, isPremium);
                 
                 //프로필, 카드, 매거진
                 if (responseDto.data.acquiredItems != null && responseDto.data.acquiredItems.Length > 0)
