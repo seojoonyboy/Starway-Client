@@ -130,7 +130,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             try
             {
-                int pushOnOffConfigCode = 4;
+                int pushOnOffConfigCode = 12;
                 return SBDataSheet.Instance.GameConfig[pushOnOffConfigCode].booleanValue;
             }
             catch (Exception ex)
