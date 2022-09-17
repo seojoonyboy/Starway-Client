@@ -324,9 +324,19 @@ public class PassItemView : EnhancedScrollerCellView
                     this.SetNormalRewardsState(STATE.Received);
                 }
 
-                if (isPremium && this.passRewardDto.premium)
+                //프리미엄 구독중이고
+                if (isPremium)
                 {
-                    this.SetPremiumRewardsState(STATE.Received);
+                    //받은 상태인 경우
+                    if (this.passRewardDto.premium)
+                    {
+                        this.SetPremiumRewardsState(STATE.Received);
+                    }
+                    //받지 않은 상태인 경우
+                    else
+                    {
+                        this.SetPremiumRewardsState(STATE.UnReceived);
+                    }
                 }
                 else
                 {
