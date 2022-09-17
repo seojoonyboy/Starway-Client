@@ -29,13 +29,11 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private DOTweenAnimation tweenAnimation;
         private int gaugeMaxValue;
         private int bufferHaveAmount;
-        private void Awake()
+
+        public void UpdateGauge(int haveAmount)
         {
             this.gaugeMaxValue = SBDataSheet.Instance.StagePurchaseInfo[8].PriceValue;
-        }
-
-        private void Start()
-        {
+            
             int localeCode = 12000;
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -49,10 +47,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.levelText.text = SBDataSheet.Instance.SystemLocale[localeCode].EnUS;
                 this.levelText.text = this.levelText.text.Replace("{0}", "").Trim();
             }
-        }
-
-        public void UpdateGauge(int haveAmount)
-        {
+            
             if (haveAmount > this.gaugeMaxValue)
             {
                 gaugeValueImage.fillAmount = 1;

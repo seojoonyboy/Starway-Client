@@ -1759,10 +1759,6 @@ namespace com.snowballs.SWHJ.presenter
                 nextPlayInfo = playerStorage.LoadNextPlayInfo();
             }
 
-            playerStorage.prevIngameResult = null;
-            playerStorage.isModeAllCleared = false;
-            playerStorage.newStageInfo = null;
-
             this._nextPlayInfo = nextPlayInfo;
 
             LobbyStageButtonView.Params buttonParam = new LobbyStageButtonView.Params();
@@ -1782,6 +1778,10 @@ namespace com.snowballs.SWHJ.presenter
                     .UpdateGauge(playerStorage.InfiniteModeTicket);
             }
 
+            playerStorage.prevIngameResult = null;
+            playerStorage.isModeAllCleared = false;
+            playerStorage.newStageInfo = null;
+            
             this.StateChange(STATE.AckCheck);
         }
         
