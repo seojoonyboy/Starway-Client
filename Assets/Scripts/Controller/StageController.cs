@@ -588,7 +588,7 @@ public class StageController : BaseController
                         }
                         this.DoMissionTailEffect(
                             IngameFxResource.PrefabType.BlockPang_Stand, 
-                            ((int)BlockType.Stand).ToString(),
+                            "212",
                             masterCellBlock, () => { this.UpdateDashboard(); }
                         );
                     }
