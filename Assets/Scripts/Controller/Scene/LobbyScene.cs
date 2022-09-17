@@ -1722,28 +1722,48 @@ namespace com.snowballs.SWHJ.presenter
         private PlayerStorage.LoadNextPlayInfoResult _nextPlayInfo;
         private void InitStartButton(LobbyView lobbyView)
         {
+            PlayerStorage.LoadNextPlayInfoResult nextPlayInfo = null;
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            var lastPlayInfo = playerStorage.LoadNextPlayInfo();
-            if (lastPlayInfo == null)
+            
+            //playerDto.stages = 스테이지 현재 진행 상황
+            //[타이틀 -> 로비]로 진입한 상황이라면 현재 진행 상황으로 세팅한다!
+            //[인게임 -> 로비]로 진입한 상황이라면 다음 스테이지를 찾는다!
+            if (SceneController.previousSceneId == SceneController.Scene.InGame)
             {
-                Debug.LogWarning("Stage Setting Failed!!!");
-                
-                //이게 머선 일이고
-                lastPlayInfo = new PlayerStorage.LoadNextPlayInfoResult(
-                    StageMode.NORMAL, 
-                    1
-                );
+                //[인게임 -> 로비]로 돌아온 상황
+                //클리어를 하고 돌아온 경우 다음 스테이지를 찾아 세팅한다.
+                //클리어가 아닌 경우 현재 스테이지를 찾아 세팅한다.
+                if (playerStorage.prevIngameResult != null)
+                {
+                    if (playerStorage.newStageInfo != null)
+                    {
+                        if (playerStorage.newStageInfo.mode == StageMode.INFINITE)
+                        {
+                            playerStorage.OpenChallengeModeOpenPopup();
+                        }
+                        else if (playerStorage.newStageInfo.mode == StageMode.CHALLENGE)
+                        {
+                            playerStorage.OpenInfiniteModeOpenPopup();
+                        }
+                        
+                        nextPlayInfo = new PlayerStorage.LoadNextPlayInfoResult(
+                            playerStorage.newStageInfo.mode,
+                            playerStorage.newStageInfo.level
+                        );
+                    }
+                }
             }
-            
-            Debug.Log(
-                string.Format(
-                    "<color=green>Stage Setting Result Mode : {0}, Level : {1}</color>", 
-                    lastPlayInfo.stageMode, 
-                    lastPlayInfo.stageLevel
-                )
-            );
-            
-            this._nextPlayInfo = lastPlayInfo;
+            else
+            {
+                //[타이틀 -> 로비]로 진입한 상황
+                nextPlayInfo = playerStorage.LoadNextPlayInfo();
+            }
+
+            playerStorage.prevIngameResult = null;
+            playerStorage.isModeAllCleared = false;
+            playerStorage.newStageInfo = null;
+
+            this._nextPlayInfo = nextPlayInfo;
 
             LobbyStageButtonView.Params buttonParam = new LobbyStageButtonView.Params();
             buttonParam.stageLevel = this._nextPlayInfo.stageLevel;
@@ -1756,7 +1776,7 @@ namespace com.snowballs.SWHJ.presenter
 
             this.lobbyStageButtonView.OnRefresh(buttonParam);
 
-            if (lastPlayInfo.stageMode == StageMode.INFINITE)
+            if (nextPlayInfo.stageMode == StageMode.INFINITE)
             {
                 lobbyView.infiniteModeButtonView
                     .UpdateGauge(playerStorage.InfiniteModeTicket);

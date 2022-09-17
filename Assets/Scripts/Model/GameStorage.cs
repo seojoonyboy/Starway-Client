@@ -1593,33 +1593,53 @@ namespace com.snowballs.SWHJ.client.model
             StageMode stageMode;
             int nextLevel = 1;
             
-            //1. 노말모드 남아있는 스테이지가 있는 경우
-            if (GetNextNormalStage.HasValue)
+            //현재 노말 스테이지가 전체 Table 레벨보다 낮으면 현재 StageDto의 Level로 세팅
+            if (GetCurrentNormalStageLevel < SBDataSheet.Instance.StageInfo.Values.Count)
             {
-                nextLevel = GetNextNormalStage.Value;
+                nextLevel = GetCurrentNormalStageLevel;
                 stageMode = StageMode.NORMAL;
             }
             else
             {
-                //2. 도전모드가 존재하는 경우
-                if (GetNextChallengeStage.HasValue)
-                {
-                    nextLevel = GetNextChallengeStage.Value;
-                    stageMode = StageMode.CHALLENGE;
+                //현재 노말 스테이지 레벨이 현재 StageInfo Table의 길이와 같거나 길다면
                 
-                    this.OpenChallengeModeOpenPopup();
+                //챌린지에 대한 StageDto 가 존재하는 확인해보고 존재한다면
+                //첼린지 스테이지 쪽(혹은 무한모드)으로 세팅해줘야 한다.
+                
+                //존재하지 않으면 현재 노말모드 StageDto 값으로 세팅한다.
+                if (!GetCurrentChallengeStageLevel.HasValue)
+                {
+                    nextLevel = GetCurrentNormalStageLevel;
+                    stageMode = StageMode.NORMAL;
                 }
-                //3. 무한모드
                 else
                 {
-                    stageMode = StageMode.INFINITE;
-
-                    int stageDtoLevelInfo =
-                        this.playerDto.stages.ToList().Find(x => x.mode == StageMode.INFINITE).level;
-                    nextLevel = PlayerPrefs.GetInt("NextInfiniteModeStage", stageDtoLevelInfo);
-
-                    //무한모드 팝업 등장시킴
-                    this.OpenInfiniteModeOpenPopup();
+                    //챌린지 스테이지 진행정보가 있다면 다시..세부 검사 진행
+                    
+                    //현재 챌린지 StageDto 레벨이 ChallengeStage Table의 길이보다 작다면 현재 StageDto의 Level로 세팅
+                    if (GetCurrentChallengeStageLevel.Value < SBDataSheet.Instance.ChallengeStage.Values.Count)
+                    {
+                        nextLevel = GetCurrentChallengeStageLevel.Value;
+                        stageMode = StageMode.CHALLENGE;
+                    }
+                    else
+                    {
+                        //현재 챌린지 스테이지 레벨이 현재 StageInfo Table의 길이와 같거나 길다면
+                
+                        //무한모드에 대한 StageDto 가 존재하는 확인해보고 존재하지 않으면
+                        //챌린지로 세팅
+                        if (!GetCurrentInfiniteStageLevel.HasValue)
+                        {
+                            nextLevel = GetCurrentChallengeStageLevel.Value;
+                            stageMode = StageMode.CHALLENGE;
+                        }
+                        //무한모드에 대한 StageDto 가 존재하는 경우
+                        else
+                        {
+                            nextLevel = GetCurrentInfiniteStageLevel.Value;
+                            stageMode = StageMode.INFINITE;
+                        }
+                    }
                 }
             }
 
@@ -1630,7 +1650,7 @@ namespace com.snowballs.SWHJ.client.model
             return result;
         }
         
-        private void OpenChallengeModeOpenPopup()
+        public void OpenChallengeModeOpenPopup()
         {
             var isPopupAppeared = PlayerPrefs.GetInt("ChallengePopupAppeared", 0);
             if (isPopupAppeared == 1) { return; }
@@ -1670,7 +1690,7 @@ namespace com.snowballs.SWHJ.client.model
             });
         }
 
-        private void OpenInfiniteModeOpenPopup()
+        public void OpenInfiniteModeOpenPopup()
         {
             var isPopupAppeared = PlayerPrefs.GetInt("InfiniteModePopupAppeared", 0);
             if (isPopupAppeared == 1) { return; }
@@ -1710,7 +1730,11 @@ namespace com.snowballs.SWHJ.client.model
                 );
             });
         }
-
+        
+        public StageState? prevIngameResult;
+        public bool isModeAllCleared = false;
+        public StageDto newStageInfo = null;
+        
         public int? GetNextNormalStage
         {
             get
@@ -1721,8 +1745,8 @@ namespace com.snowballs.SWHJ.client.model
                         .Find(this.playerDto.stages, x => x.mode == StageMode.NORMAL)
                         .level;
 
-                    var nextStage = SBDataSheet.Instance.StageInfo.Values
-                        .FirstOrDefault(x => x.Code > playerStageLevel - 1);
+                    StageInfo nextStage = SBDataSheet.Instance.StageInfo.Values
+                        .FirstOrDefault(x => x.Code == playerStageLevel + 1);
                     
                     return nextStage.Code;
                 }
@@ -1743,8 +1767,9 @@ namespace com.snowballs.SWHJ.client.model
                     int playerLevel = Array
                         .Find(this.playerDto.stages, x => x.mode == StageMode.CHALLENGE)
                         .level;
-                    var nextStage = SBDataSheet.Instance.ChallengeStage.Values
-                        .FirstOrDefault(x => x.Code > playerLevel - 1);
+                    
+                    ChallengeStage nextStage = nextStage = SBDataSheet.Instance.ChallengeStage.Values
+                        .FirstOrDefault(x => x.Code == 1);
                     
                     return nextStage.Code;
                 }
@@ -1777,14 +1802,18 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                if (this.playerDto.stages != null)
+                try
                 {
-                    if (this.playerDto.stages.Length > 0)
-                    {
-                        return Array.Find(this.playerDto.stages, x => x.mode == StageMode.CHALLENGE).level;
-                    }
+                    return Array
+                        .Find(
+                            this.playerDto.stages, 
+                            x => x.mode == StageMode.CHALLENGE
+                        ).level;
                 }
-                return 1;
+                catch (Exception ex)
+                {
+                    return null;
+                }
             }
         }
         
@@ -1793,14 +1822,18 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                if (this.playerDto.stages != null)
+                try
                 {
-                    if (this.playerDto.stages.Length > 0)
-                    {
-                        return Array.Find(this.playerDto.stages, x => x.mode == StageMode.INFINITE).level;
-                    }
+                    return Array
+                        .Find(
+                            this.playerDto.stages, 
+                            x => x.mode == StageMode.INFINITE
+                        ).level;
                 }
-                return 1;
+                catch (Exception ex)
+                {
+                    return null;
+                }
             }
         }
 
