@@ -385,8 +385,8 @@ MonoBehaviour:
   defaultBackgroundSpr: {fileID: 1800783867}
   moveText: {fileID: 963225072}
   missionText: {fileID: 572937888}
-  adPlusAnim: {fileID: 0}
-  adPlusText: {fileID: 0}
+  adPlusAnim: {fileID: 556553915}
+  adPlusText: {fileID: 373299605}
   backController: {fileID: 120423317}
   hintController: {fileID: 120423318}
   resolutionController: {fileID: 2364241010869170015}
