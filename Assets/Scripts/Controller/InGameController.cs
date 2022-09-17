@@ -78,6 +78,10 @@ public class InGameController : BaseController
     
     private Coroutine skillCoroutine;
     private BlockCounting blockCounting;
+
+    public int ADMoveCount = 0;
+    public static bool IsInGameCameraOn = false;
+
     // 게임 STATE
     public enum STATE
     {
@@ -159,9 +163,29 @@ public class InGameController : BaseController
             this.skillTextImage.sprite = this.textImage_en;
         }
 
+        InGameController.IsInGameCameraOn = false;
+        CoroutineTaskManager.AddTask(this.CheckInGameCameraOn());
+
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
         //end test code
+    }
+
+    IEnumerator CheckInGameCameraOn()
+    {
+        var wfef = new WaitForEndOfFrame();
+        do
+        {
+            yield return wfef;
+        } while (!InGameController.IsInGameCameraOn);
+
+        SBDebug.Log("InGameCameraOn!");
+
+        if (ADMoveCount > 0)
+        {
+            yield return new WaitForSeconds(1.0f);
+            BaseController.stageController.ShowADPlus(ADMoveCount);
+        }
     }
 
     void RefreshBGMButton()
@@ -560,9 +584,13 @@ public class InGameController : BaseController
             {
                 this.stage.totalTurn += GameStorage.StageStorage.ADMoveCount;
                 BaseController.stageController.UpdateDashboard();
-
+                ADMoveCount = GameStorage.StageStorage.ADMoveCount;
                 GameStorage.StageStorage.IsADMoveCount = false;
                 GameStorage.StageStorage.ADMoveCount = 0;
+            }
+            else
+            {
+                ADMoveCount = 0;
             }
 
             this.ChangeState(STATE.LoadStageFinished);

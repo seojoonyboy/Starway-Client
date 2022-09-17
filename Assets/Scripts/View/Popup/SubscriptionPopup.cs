@@ -216,14 +216,14 @@ public class SubscriptionPopup : Popup
     }
     public void OnClickTerms()
     {
-		GameScene.Instance.OpenWebView(SBDataSheet.Instance.GameConfig[12].stringValue);
+		GameScene.Instance.OpenWebView(LocaleController.GetExtraLocale(1));
 	}
 
 
     public void OnClickPrivacy()
     {
-		GameScene.Instance.OpenWebView(SBDataSheet.Instance.GameConfig[13].stringValue);
-	}
+        GameScene.Instance.OpenWebView(LocaleController.GetExtraLocale(2));
+    }
 
     public void OnClickHelp()
     {

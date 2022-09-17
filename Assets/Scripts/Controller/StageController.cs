@@ -25,6 +25,9 @@ public class StageController : BaseController
     [SerializeField] private TMP_Text moveText;
     [SerializeField] private TMP_Text missionText;
 
+    [SerializeField] private DOTweenAnimation adPlusAnim;
+    [SerializeField] private TMP_Text adPlusText;
+
     public BackController backController;
     public HintController hintController;
 
@@ -2270,6 +2273,24 @@ public class StageController : BaseController
     }
 
     #endregion
+
+    public void ShowADPlus(int count)
+    {
+        this.adPlusText.text = string.Format("+{0}", count);
+        this.adPlusAnim.DORewind();
+        this.adPlusAnim.DOPlay();
+    }
+
+    public void ADPlusEnd()
+    {
+        StartCoroutine(PlusEnd());
+    }
+
+    IEnumerator PlusEnd()
+    {
+        yield return new WaitForSeconds(2f);
+        this.adPlusAnim.GetComponent<CanvasGroup>().alpha = 0;
+    }
 
     public void UpdateDashboard()
     {

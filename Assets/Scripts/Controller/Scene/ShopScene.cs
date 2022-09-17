@@ -1140,7 +1140,7 @@ namespace com.snowballs.SWHJ.presenter
             SubscriptionItemView.Params param = new SubscriptionItemView.Params();
 
             param.background = data.ProductImagePath;
-            param.buttonText = LocaleController.GetSystemLocale(201);
+            param.buttonText = (GameStorage.PlayerStorage.IsSubscription) ? LocaleController.GetSystemLocale(210) : LocaleController.GetSystemLocale(201);
 
             return param;
         }

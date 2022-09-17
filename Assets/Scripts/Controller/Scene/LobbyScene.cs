@@ -822,14 +822,17 @@ namespace com.snowballs.SWHJ.presenter
                     this.ResourceChanged();
 
                     //이벤트 오픈 팝업 처리
-                    this.OpenEventNoticePopups(() => { });
+                    this.OpenEventNoticePopups(() => 
+                    {
+                        this.CheckSubscriptionPopup();
+                    });
 
                     //다가올(예정) 이벤트를 대기한다.
                     var signal = new CancellableSignal(() => { return this == null; });
                     CoroutineTaskManager.AddTask(CheckNewEvents(signal));
 
                     this.WaitUpcomingDailyEvent();
-                    
+                 
                     //test code
                     /*
                     EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
@@ -1796,6 +1799,7 @@ namespace com.snowballs.SWHJ.presenter
             if (InGameController.selectedStageDto.mode != StageMode.NORMAL)
             {
                 GameScene.Instance.sceneCam.enabled = false;
+                InGameController.IsInGameCameraOn = true;
                 return;
             }
 
@@ -1814,13 +1818,26 @@ namespace com.snowballs.SWHJ.presenter
                             targetTutorialCode, () =>
                             {
                                 GameScene.Instance.sceneCam.enabled = false;
+                                InGameController.IsInGameCameraOn = true;
                             });
                     }
-                    else GameScene.Instance.sceneCam.enabled = false;
+                    else
+                    {
+                        GameScene.Instance.sceneCam.enabled = false;
+                        InGameController.IsInGameCameraOn = true;
+                    }
                 }
-                else { GameScene.Instance.sceneCam.enabled = false; }
+                else 
+                { 
+                    GameScene.Instance.sceneCam.enabled = false;
+                    InGameController.IsInGameCameraOn = true;
+                }
             }
-            else { GameScene.Instance.sceneCam.enabled = false; }
+            else 
+            { 
+                GameScene.Instance.sceneCam.enabled = false;
+                InGameController.IsInGameCameraOn = true;
+            }
         }
 
         /// <summary>

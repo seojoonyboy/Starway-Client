@@ -403,10 +403,10 @@ namespace com.snowballs.SWHJ.presenter
 
         public void RefreshMenuUI(bool isActive)
         {
-            if (this.menuView.gameObject.activeInHierarchy != isActive)
-            {
+          //  if (this.menuView.gameObject.activeInHierarchy != isActive)
+        //    {
                 this.menuView.gameObject.SetActive(isActive);
-            }
+         //   }
         }
 
         public void OnArtBookBtnClicked(int evt, object go)
