@@ -29,10 +29,6 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private DOTweenAnimation tweenAnimation;
         private int gaugeMaxValue;
         private int bufferHaveAmount;
-        private void Awake()
-        {
-            this.gaugeMaxValue = SBDataSheet.Instance.StagePurchaseInfo[8].PriceValue;
-        }
 
         private void Start()
         {
@@ -53,6 +49,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public void UpdateGauge(int haveAmount)
         {
+            this.gaugeMaxValue = SBDataSheet.Instance.StagePurchaseInfo[8].PriceValue;
+
             if (haveAmount > this.gaugeMaxValue)
             {
                 gaugeValueImage.fillAmount = 1;
