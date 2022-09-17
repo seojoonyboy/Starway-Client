@@ -478,7 +478,7 @@ public class StageController : BaseController
                         //Tail Effect
                         this.DoMissionTailEffect(
                             IngameFxResource.PrefabType.MissionTail, 
-                            ((int)BlockType.TicketBox).ToString(),
+                            "205",
                             self, 
                             () => { this.UpdateDashboard(); }
                         );
