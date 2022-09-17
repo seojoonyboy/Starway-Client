@@ -626,6 +626,12 @@ public class PassItemView : EnhancedScrollerCellView
             }
 
             this.passPopup.topGauge.value = 1;
+
+            if (passDto.isPremium && passDto.canReceiveBonus)
+            {
+                this.goldReceiveButtonObj.GetComponent<Image>().material = null;
+                this.goldReceiveButtonObj.GetComponent<Button>().interactable = true;
+            }
         }
         this.goldGauge.value = midRes;
         this.gaugeLabel.text = midRes + " / " + this.goldGauge.maxValue;
