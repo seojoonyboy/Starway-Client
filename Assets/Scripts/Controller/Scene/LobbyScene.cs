@@ -1752,6 +1752,11 @@ namespace com.snowballs.SWHJ.presenter
                         );
                     }
                 }
+                //로비로 중간에 빠져나간 경우
+                else
+                {
+                    nextPlayInfo = playerStorage.LoadNextPlayInfo();
+                }
             }
             else
             {
