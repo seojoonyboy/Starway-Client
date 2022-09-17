@@ -3010,7 +3010,7 @@ Camera:
   far clip plane: 1000
   field of view: 100
   orthographic: 1
-  orthographic size: 1000
+  orthographic size: 960
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
