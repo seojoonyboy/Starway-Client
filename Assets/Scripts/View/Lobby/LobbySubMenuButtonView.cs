@@ -482,12 +482,12 @@ namespace com.snowballs.SWHJ.client.view
                 .To(() => val, x => val = x, endVal, duration)
                 .OnUpdate(() =>
                 {
-                    SBDebug.Log("Gauge Update : " + val);
+                    //SBDebug.Log("Gauge Update : " + val);
                     this.UpdateGauge(val);
                 })
                 .OnComplete(() =>
                 {
-                    SBDebug.Log(val);
+                    //SBDebug.Log(val);
                     cb?.Invoke();
                 }
             );
