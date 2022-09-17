@@ -160,7 +160,7 @@ public class InGameController : BaseController
         }
 
         //test code
-        this.stage.skillFever = this.stage.skillFeverMax;
+        //this.stage.skillFever = this.stage.skillFeverMax;
         //end test code
     }
 
@@ -1534,7 +1534,7 @@ public class InGameController : BaseController
         this._canSkillActive = Math.Abs(ratio - 1) < 0.01f;
         
         //test code
-        this._canSkillActive = true;
+        // this._canSkillActive = true;
         //end test code
         if(!preSkillActive)
         {
