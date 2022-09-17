@@ -1,6 +1,7 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using Snowballs.Network.Dto;
@@ -108,7 +109,7 @@ public class SubscriptionPopup : Popup
 
         OnRefresh();
 
-        this.cumMonthText.text = param.cumMonth;
+
 
         this.rewardMonthText.text = param.rewardMonth;
         this.rewardIcon.SetTexture(param.currentRewardPath, true);
@@ -129,6 +130,8 @@ public class SubscriptionPopup : Popup
 
         this.monthComplete.gameObject.SetActive(param.isReceiveMonth);
         this.yearComplete.gameObject.SetActive(param.isReceiveYear);
+
+        this.cumMonthText.text = param.cumMonth;
 
         if (param.isSubscription)
         {
@@ -341,6 +344,8 @@ public class SubscriptionPopup : Popup
                             int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
                             GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
                             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+
+
                         });
                         // 해당팝업 리프레시 필요.
                     });
@@ -401,6 +406,7 @@ public class SubscriptionPopup : Popup
             this.RefreshParam();
             this.OnRefresh();
             this.Show();
+            result.isOnOk = true;
         });
     }
 
@@ -417,6 +423,25 @@ public class SubscriptionPopup : Popup
 
         int cumMonth = GameStorage.PlayerStorage.SubscriptionCumMonth;
         param.cumMonth = cumMonth.ToString();
+
+        var rewardList = SBDataSheet.Instance.GetMembershipCumRewardListByBundle(param.subscriptionBundle);
+
+        int code = 0;
+
+        for (int i = 0; i < rewardList.Count; i++)
+        {
+            if (cumMonth < rewardList[i].CumMonth)
+            {
+                code = rewardList[i].Code;
+                break;
+            }
+        }
+
+        var rewardData = SBDataSheet.Instance.MembershipCumReward[code];
+
+        param.currentRewardPath = TextureController.GetTexturePath(rewardData.GetItemProductionByCumReward().GetItemResourceByIconImage());
+        param.rewardTitle = string.Format("{0}x{1}", LocaleController.GetLocale(rewardData.GetItemProductionByCumReward().GetItemLocaleByNameLocale()), rewardData.RewardValue.ConvertCommaString());
+        param.rewardMonth = string.Format(LocaleController.GetSystemLocale(211), rewardData.CumMonth);
 
         param.isReceiveMonth = GameStorage.PlayerStorage.IsReceived1Month;
         param.isReceiveYear = GameStorage.PlayerStorage.IsReceived12Month;

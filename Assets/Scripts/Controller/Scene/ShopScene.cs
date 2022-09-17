@@ -331,9 +331,11 @@ namespace com.snowballs.SWHJ.presenter
 
                     Popup.Load("SubscriptionPopup", popup, (pop, result) =>
                     {
-
+                        if(result.isOnOk)
+                        {
+                            OnRecommendView(null);
+                        }
                     });
-
 
                     break;
 
