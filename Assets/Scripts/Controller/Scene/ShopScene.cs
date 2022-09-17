@@ -383,10 +383,15 @@ namespace com.snowballs.SWHJ.presenter
                         if (result.isOnOk)
                         {
                             OnRecommendView(null);
-                        }
-                        else
-                        {
-
+                            
+                            //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
+                            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                            playerStorage.PlayerDto.pass.isPremium = true;
+                
+                            //EventStorage 갱신 [프리미엄 구독 상태로 변경]
+                            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                            var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerDto.pass.code);
+                            targetEventData.passDto.isPremium = true;
                         }
                     });
 
