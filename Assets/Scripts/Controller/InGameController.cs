@@ -319,7 +319,7 @@ public class InGameController : BaseController
                 }
                 else
                 {
-                    int cardID = leaderCards[i].cardID;
+                    int cardID = leaderCards[i].CardData.Code;
                 
                     //해당 CardID의 SkillSet을 찾는다.
                     CardInfo cardInfo = SBDataSheet.Instance.CardInfo[cardID];
@@ -346,7 +346,7 @@ public class InGameController : BaseController
                     IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
                     cardSkillViewParam.onClick = this.OnClickCard;
                     cardSkillViewParam.index = i;
-                    cardSkillViewParam.skillCode = cardSkill.Code;
+                    cardSkillViewParam.cardSkillCode = cardSkill.Code;
                     cardSkillViewParam.cardSkillSet = targetSkillSet;
                     cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
                     cardSkillViewParam.cardViewBaseParam = cardViewParam;
@@ -447,11 +447,11 @@ public class InGameController : BaseController
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
         this.SkillActiveAnim(() =>
         {
-            if (cardParam.skillCode.HasValue)
+            if (cardParam.cardSkillCode.HasValue)
             {
                 this.cardSkillController
                     .OnClickCardSkill(
-                        cardParam.skillCode.Value, 
+                        cardParam.cardSkillCode.Value, 
                         cardParam.cardSkillSet,
                         cardParam.cardTransform,
                         cardParam.skillTailPrefab,

@@ -239,7 +239,7 @@ public class BeforeStartPopup : Popup
             
                 CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
             
-                int cardID = leaderCards[i].cardID;
+                int cardID = leaderCards[i].CardData.Code;
             
                 //해당 CardID의 SkillSet을 찾는다.
                 List<CardSkillSet> cardSkillSet = SBDataSheet.Instance
