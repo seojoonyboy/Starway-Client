@@ -27,6 +27,22 @@ namespace Snowballs.Network.API
 			});
 		}
 
+		/// 구독 혜택 갱신
+		/// <summary>
+		/// <para>접속 중에 구독 혜택이 변경된 정보를 갱신한다.</para>
+		/// </summary>
+		/// <param name="cb">응답 결과</param>
+		public static void GetRenew(Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/subscription/renew]</color> ");
+#endif
+			SBHttp.RequestAPI<AcquiredItemDto>(BestHTTP.HTTPMethods.Get, "/api/subscription/renew", (response) =>
+			{
+				cb(response);
+			});
+		}
+
 		/// 구매 복원
 		/// <summary>
 		/// <para>구독 내용 중 적용되지 않은 보상 정보를 체크해서 보상을 지급한다.</para>
