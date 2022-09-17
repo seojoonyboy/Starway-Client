@@ -13,7 +13,6 @@ using TMPro;
 #if UNITY_ANDROID
 using Unity.Notifications.Android;
 #endif
-using Unity.VisualScripting;
 using UnityEngine.UI;
 
 /// <summary>
@@ -105,7 +104,9 @@ public class HeartAutoCharger : MonoBehaviour
 
     public void CancelAllNotifications()
     {
+#if UNITY_ANDROID
         AndroidNotificationCenter.CancelAllNotifications();
+#endif
     }
 
     private void OnApplicationFocus(bool hasFocus)
@@ -510,6 +511,7 @@ public class HeartAutoCharger : MonoBehaviour
     private int channel_index = -1;
     private void ScheduleHeartFullNotification(int maxAfterSeconds, string localeHeaderText, string localeContext)
     {
+#if UNITY_ANDROID
         SBDebug.Log("ScheduleHeartFullNotification");
 
         var channel = new AndroidNotificationChannel()
@@ -532,5 +534,6 @@ public class HeartAutoCharger : MonoBehaviour
             notification,
             channel_id
         );
+#endif
     }
 }
