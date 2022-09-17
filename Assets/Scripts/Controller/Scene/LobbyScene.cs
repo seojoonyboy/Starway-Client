@@ -118,6 +118,10 @@ namespace com.snowballs.SWHJ.presenter
                                         Application.Quit();
                                     });
                                 }
+                                else
+                                {
+                                    Application.Quit();
+                                }
                             }
                             catch(Exception ex){ }
                         }
