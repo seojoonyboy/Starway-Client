@@ -636,7 +636,12 @@ public class BeforeStartPopup : Popup
 
                     CommonProcessController.TrackEvent("Economy", "use_heart", "StartPopup", value: 1);
 
-                    playerStorage.Heart -= 1;
+                    //프로토콜 response 값으로 하트를 갱신한다.
+                    var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
+                    if (respDtoUsableItem != null)
+                    {
+                        playerStorage.Heart = respDtoUsableItem.value;
+                    }
 
                     BroadcastTunnel<string, int>
                         .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
