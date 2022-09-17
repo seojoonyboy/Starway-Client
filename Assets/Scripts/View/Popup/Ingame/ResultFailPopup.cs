@@ -193,6 +193,9 @@ public class ResultFailPopup : Popup
 
             if (heartUnlimitedItem == null)
             {
+                //보여주기용...(실제 갱신은 로비 돌아와서)
+                playerStorage.Heart -= 1;
+                
                 CommonProcessController.TrackEvent("Economy", "use_heart", "FailPopup", value: 1);
 
                 BroadcastTunnel<string, int>
