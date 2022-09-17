@@ -41,7 +41,7 @@ namespace Artistar.Puzzle.Core
         public List<int> matchNumbers = new List<int>();
 
         // 카드 스킬용
-        public int cardSkillNo = 0;
+        public int cardSkillCode = 0;           //CardSkill Table의 Code 값
         public Texture2D skillBlockTexture;
         public Texture2D skillBlockBeforeRemoveEffectTexture;
         public int cardGrade = 1;
@@ -349,8 +349,8 @@ namespace Artistar.Puzzle.Core
                 }
                 obj.Add("pieces", pieces);
             }
-            if (0 < this.cardSkillNo)
-                obj.Add("cardSkillNo", this.cardSkillNo);
+            if (0 < this.cardSkillCode)
+                obj.Add("cardSkillNo", this.cardSkillCode);
             return obj;
         }
 
@@ -385,7 +385,7 @@ namespace Artistar.Puzzle.Core
                     p.normalSidePoint = (int)(o["normalSidePoint"] ?? 0);
                     this.pieces.Add(p);
                 }
-            this.cardSkillNo = (int)(obj["cardSkillNo"] ?? 0);
+            this.cardSkillCode = (int)(obj["cardSkillNo"] ?? 0);
         }
     }
 }

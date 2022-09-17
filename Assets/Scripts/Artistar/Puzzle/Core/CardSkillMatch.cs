@@ -79,9 +79,9 @@ namespace Artistar.Puzzle.Core
             return result;
 #else
             // TODO: 카드스킬번호로부터 카드스킬타입을 얻고
-            int skillBlockNo = me.block.cardSkillNo;
-            var skillSet = SBDataSheet.Instance.CardInfo[me.block.cardSkillNo].GetCardSkillSet();
-            CardSkillType type = (CardSkillType)skillSet[me.block.cardGrade - 1].SkillType;
+            int cardSkillCode = me.block.cardSkillCode;
+            var targetCardSkill = SBDataSheet.Instance.CardSkill[cardSkillCode];
+            CardSkillType type = (CardSkillType)targetCardSkill.Code;
             var result = this.Analyse2(type, me);
             return result;
 #endif

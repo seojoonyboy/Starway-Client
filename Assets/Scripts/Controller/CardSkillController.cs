@@ -353,7 +353,7 @@ public class CardSkillController : BaseController
                     // selfDestroy.interval = 3.0f;
 
                     newBlock.cardGrade = args.cardSkillSet.GradeType;
-                    newBlock.cardSkillNo = args.cardSkillCode;
+                    newBlock.cardSkillCode = args.cardSkillCode;
                 }
                 
                 this.stage.AddBlock(cell, newBlock);
