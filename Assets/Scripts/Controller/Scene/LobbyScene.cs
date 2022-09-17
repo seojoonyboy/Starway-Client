@@ -1739,11 +1739,11 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (playerStorage.newStageInfo.mode == StageMode.INFINITE)
                         {
-                            playerStorage.OpenChallengeModeOpenPopup();
+                            playerStorage.OpenInfiniteModeOpenPopup();
                         }
                         else if (playerStorage.newStageInfo.mode == StageMode.CHALLENGE)
                         {
-                            playerStorage.OpenInfiniteModeOpenPopup();
+                            playerStorage.OpenChallengeModeOpenPopup();
                         }
                         
                         nextPlayInfo = new PlayerStorage.LoadNextPlayInfoResult(
