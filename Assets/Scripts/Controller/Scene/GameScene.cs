@@ -137,6 +137,7 @@ namespace com.snowballs.SWHJ.presenter
                 this.RefreshGoodsView);
 
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MAILBOX, this.RefreshMailBox);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.SUBSCRIPTION, this.RefreshSubscript);
 
             this.firebaseManager.Open();
             
@@ -361,6 +362,7 @@ namespace com.snowballs.SWHJ.presenter
             );
 
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.MAILBOX);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.SUBSCRIPTION);
         }
 
         public void OnRestart()
@@ -839,6 +841,18 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.MailBoxStorage.UnreadMailBoxCount = invokeDto.value;
             SBDebug.Log("@@@@@@@ invokeDto.value = " + invokeDto.value);
         }
+
+        private void RefreshSubscript(InvokeDto invokeDto)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+            networkManager.GetSubscription((response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    GameStorage.PlayerStorage.SetSubscriptionData(response.data);
+                }
+            });
+         }
 
         //    UniWebView webView;
 

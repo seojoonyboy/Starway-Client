@@ -1549,7 +1549,14 @@ public class InGameController : BaseController
                                     {
                                         if(Array.Exists(responseDto.data.item.acquiredItems, x => x.code == 1))
                                         {
-                                            GameStorage.PlayerStorage.StageClearGoldCount = (int)Array.Find(responseDto.data.item.acquiredItems, x => x.code == 1).count;
+
+                                            for(int i = 0; i < responseDto.data.item.acquiredItems.Length; i++ )
+                                            {
+                                                if(responseDto.data.item.acquiredItems[i].code == 1)
+                                                {
+                                                    GameStorage.PlayerStorage.StageClearGoldCount += (int)responseDto.data.item.acquiredItems[i].count;
+                                                }
+                                            }
 
                                             CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }

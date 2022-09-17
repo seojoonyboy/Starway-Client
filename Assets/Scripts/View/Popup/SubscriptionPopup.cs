@@ -368,6 +368,7 @@ public class SubscriptionPopup : Popup
         {
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
+                LoadingIndicator.Hide();
                 GameStorage.PlayerStorage.SetSubscriptionData(response.data);
             }
             else

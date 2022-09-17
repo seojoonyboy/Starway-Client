@@ -647,6 +647,16 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        private DateTime subscriptSetTime;
+
+        public DateTime SubscriptSetTime
+        {
+            get
+            {
+                return this.subscriptSetTime;
+            }
+        }
+
         public long Gold
         {
             get
@@ -814,6 +824,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             this.mileageInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
             this.adInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+            this.subscriptSetTime = SBTime.Instance.dtoTimeToServerTime(time);
         }
 
         public CountingDto GetCardGachaCounting(int code)
@@ -933,6 +944,26 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             return this.adInfo[code];
+        }
+
+        public bool IsReNewSubscript
+        {
+            get
+            {
+                bool isRenew = false;
+
+                if(this.subscriptSetTime.Day != SBTime.Instance.ServerTime.Day)
+                {
+                    isRenew = true;
+                }
+
+                return isRenew;
+            }
+        }
+
+        public void ResetReNewSubscript()
+        {
+            this.subscriptSetTime = SBTime.Instance.ServerTime;
         }
 
         public PlayerStorage(PlayerDto playerDto)
@@ -5246,35 +5277,38 @@ namespace com.snowballs.SWHJ.client.model
     {
         public void GetReward(AcquiredItemDto acquiredDto)
         {
-            for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
+            if (acquiredDto.acquiredItems != null)
             {
-                var data = SBDataSheet.Instance.ItemProduction[acquiredDto.acquiredItems[i].code];
-
-                switch ((ItemDataItemType)data.ItemType)
+                for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
                 {
-                    case ItemDataItemType.UsableItem:
-                        AddUsableItem(acquiredDto.usableItems);
-                        if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
-                        {
-                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
-                        }
-                        break;
+                    var data = SBDataSheet.Instance.ItemProduction[acquiredDto.acquiredItems[i].code];
 
-                    case ItemDataItemType.ActiveItem:
-                        AddActiveItem(acquiredDto.activeItems);
-                        break;
+                    switch ((ItemDataItemType)data.ItemType)
+                    {
+                        case ItemDataItemType.UsableItem:
+                            AddUsableItem(acquiredDto.usableItems);
+                            if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
+                            {
+                                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
+                            }
+                            break;
 
-                    case ItemDataItemType.Card:
-                        AddCardItem(acquiredDto.cards);
-                        break;
+                        case ItemDataItemType.ActiveItem:
+                            AddActiveItem(acquiredDto.activeItems);
+                            break;
 
-                    case ItemDataItemType.Profile:
-                        AddProfileItem(acquiredDto.acquiredItems[i].code);
-                        break;
+                        case ItemDataItemType.Card:
+                            AddCardItem(acquiredDto.cards);
+                            break;
 
-                    case ItemDataItemType.SpecialMagazinePicture:
-                        AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
-                        break;
+                        case ItemDataItemType.Profile:
+                            AddProfileItem(acquiredDto.acquiredItems[i].code);
+                            break;
+
+                        case ItemDataItemType.SpecialMagazinePicture:
+                            AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
+                            break;
+                    }
                 }
             }
 

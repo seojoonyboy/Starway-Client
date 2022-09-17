@@ -65,8 +65,47 @@ namespace com.snowballs.SWHJ.presenter
 
             SceneController.SetSceneInstance(this);
 
-            this.StateChange(STATE.ResizingCanvas);
+            this.GetRenew(() =>
+            {
+                this.StateChange(STATE.ResizingCanvas);
+            });
+          
             Application.targetFrameRate = 60;
+        }
+
+        private void GetRenew(Action callback)
+        {
+            if (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.IsReNewSubscript)
+            {
+                LoadingIndicator.Show();
+                var networkManager = GameScene.Instance.NetworkManager;
+                networkManager.GetRenew((response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        LoadingIndicator.Hide();
+
+                        GameStorage.PlayerStorage.ResetReNewSubscript();
+
+                        if (response.data != null)
+                        {
+                            GameStorage.ItemStorage.GetReward(response.data);
+                        }
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                    }
+
+                    if (callback != null)
+                        callback();
+                });
+            }
+            else
+            {
+                if (callback != null)
+                    callback();
+            }
         }
 
         private void Start()
@@ -606,12 +645,14 @@ namespace com.snowballs.SWHJ.presenter
             //구매 시도할 때 유저가 소지하고 있던 지불할 아이템 수량
             int beforeCurrency = GameStorage.PlayerStorage.SubscriptionGachaTicket;
             //소비할 재화 가격
-            int price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.SubscriptionGachaTicket).Value;
 
+            var currencyItemProduction = SBDataSheet.Instance.ItemProduction.Values.FirstOrDefault(x => x.ItemType == 1 && x.ConnectCode == (int)PaymentItem.SubscriptionGachaTicket);
+
+            int price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == currencyItemProduction.Code).Value;
 
             Action apiAction = () =>
             {
-                GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItem, beforeCurrency);
+                GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItemProduction.Code, beforeCurrency);
 
                 RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 

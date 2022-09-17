@@ -888,6 +888,14 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void GetRenew(Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameSubscription.GetRenew((response) =>
+			{
+				callback(response);
+			});
+		}
+
 		public void ADCheck(RequestDto<CodeDto> requestDto, Action<ResponseDto<String>> callback)
 		{
 			GameAD.Check(requestDto, (response) =>
