@@ -1526,8 +1526,7 @@ public class InGameController : BaseController
                                             CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
-
-                                    playerStorage.AddAcquiredItemToPlayerResource(responseDto.data.item);
+                                    
                                     IngameEventStackStorage ingameEventStackStorage =
                                         GameStorage.Instance.GetStorage<IngameEventStackStorage>();
 
@@ -1539,6 +1538,8 @@ public class InGameController : BaseController
                                 }
                                 
                                 LoadingIndicator.Hide();
+                                GameStorage.ItemStorage.GetReward(responseDto.data.item);
+                                
                                 callback?.Invoke(true);
                             }
                             //ack 오류
