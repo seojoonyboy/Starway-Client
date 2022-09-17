@@ -5285,6 +5285,8 @@ namespace com.snowballs.SWHJ.client.model
 
         private void AddUsableItem(UsableItemDto[] items)
         {
+            if(items == null) return;
+            
             GameStorage.PlayerStorage.UpdateUsableItems(items);
 
             for (int i = 0; i < items.Length; i++)
@@ -5296,6 +5298,8 @@ namespace com.snowballs.SWHJ.client.model
 
         private void AddActiveItem(ActiveItemDto[] items)
         {
+            if(items == null) return;
+            
             SBDebug.Log("<color=red>AddActiveItem 이벤트 발생</color>");
             GameStorage.PlayerStorage.UpdateActiveItems(items);
 
