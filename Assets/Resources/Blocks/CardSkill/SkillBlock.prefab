@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5345996433587947184}
   - component: {fileID: 4223023124036831765}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 258239224857082581}
   - component: {fileID: 7204773378600744438}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: SkillBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148,7 +148,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5162960566223269927}
   - component: {fileID: 4521281655107838995}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
