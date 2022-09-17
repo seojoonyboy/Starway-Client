@@ -1860,6 +1860,9 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public bool IsSubscriptionSelectCardRenew = false;
+
+
         public DateTime SubscriptionExpireTime
         {
             get

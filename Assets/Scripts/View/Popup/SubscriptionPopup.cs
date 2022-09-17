@@ -407,6 +407,8 @@ public class SubscriptionPopup : Popup
             this.OnRefresh();
             this.Show();
             result.isOnOk = true;
+
+            GameStorage.PlayerStorage.IsSubscriptionSelectCardRenew = true;
         });
     }
 

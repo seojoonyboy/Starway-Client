@@ -75,7 +75,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void GetRenew(Action callback)
         {
-            if (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.IsReNewSubscript)
+            if ((GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.IsReNewSubscript) || GameStorage.PlayerStorage.IsSubscriptionSelectCardRenew)
             {
                 LoadingIndicator.Show();
                 var networkManager = GameScene.Instance.NetworkManager;
@@ -86,6 +86,9 @@ namespace com.snowballs.SWHJ.presenter
                         LoadingIndicator.Hide();
 
                         GameStorage.PlayerStorage.ResetReNewSubscript();
+
+                        if (GameStorage.PlayerStorage.IsSubscriptionSelectCardRenew)
+                            GameStorage.PlayerStorage.IsSubscriptionSelectCardRenew = false;
 
                         if (response.data != null)
                         {
