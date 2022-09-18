@@ -5223,21 +5223,21 @@ namespace com.snowballs.SWHJ.client.model
 
             public void UpdateReceiveInfo(int passRewardCode, bool isPremium)
             {
+                //isPremium이 true면 프리미엄 보상을 누른거
+                //isPremium이 false면 일반 보상을 누른거
                 var targetRewardInfo = this.playerRewards.Find(x => x.code == passRewardCode);
                 if (targetRewardInfo != null)
                 {
                     if (isPremium)
-                    {
                         targetRewardInfo.premium = true;
+                    else
                         targetRewardInfo.normal = true;
-                    }
-                    else targetRewardInfo.normal = true;
                 }
                 else
                 {
                     PassRewardDto passReward = new PassRewardDto(
                         passRewardCode, 
-                        false, 
+                        !isPremium, 
                         isPremium
                     );
                     this.playerRewards.Add(passReward);
