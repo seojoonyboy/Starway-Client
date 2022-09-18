@@ -125,15 +125,15 @@ namespace com.snowballs.SWHJ.view
                     {
                         if (!isMyProfileClicked)
                         {
-                            string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());;
                             if (data.profileCode.HasValue)
                             {
                                 CodeDto codeDto = new CodeDto(data.profileCode.Value);
                                 RequestDto<CodeDto> req = new RequestDto<CodeDto>(
-                                    1, 
-                                    codeDto, 
-                                    timeHash, 
-                                    timeHash);
+                                    1,
+                                    codeDto,
+                                    Guid.NewGuid().ToString(),
+                                    SBTime.Instance.ISOServerTime
+                                );
                                 GamePlayer.ChangeProfile(req, dto =>
                                 {
                                     TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);

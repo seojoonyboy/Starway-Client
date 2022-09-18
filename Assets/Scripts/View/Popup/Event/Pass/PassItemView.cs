@@ -646,12 +646,11 @@ public class PassItemView : EnhancedScrollerCellView
         var passEventData = eventStorage.GetPassEventData(this.passCode);
         
         CodeDto codeDto = new CodeDto(this.passCode);
-        string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
         RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(
-            0, 
-            codeDto, 
-            timeHash, 
-            Guid.NewGuid().ToString()
+            0,
+            codeDto,
+            Guid.NewGuid().ToString(),
+            SBTime.Instance.ISOServerTime
         );
 
         GamePass.Bonus(requestDto, responseDto =>
