@@ -374,7 +374,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
             this.waitPurchaseButton.gameObject.SetActive(false);
-            this.receiveAllButton.gameObject.SetActive(true);
+            // this.receiveAllButton.gameObject.SetActive(true);
         }
         else
         {
@@ -418,16 +418,16 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
         }
 
-        if (passDto.canReceiveBonus)
-        {
-            this.receiveAllButton.interactable = true;
-            this.receiveAllButton.image.material = null;
-        }
-        else
-        {
-            this.receiveAllButton.interactable = false;
-            this.receiveAllButton.image.material = this.greyScale;
-        }
+        // if (passDto.canReceiveBonus)
+        // {
+        //     this.receiveAllButton.interactable = true;
+        //     this.receiveAllButton.image.material = null;
+        // }
+        // else
+        // {
+        //     this.receiveAllButton.interactable = false;
+        //     this.receiveAllButton.image.material = this.greyScale;
+        // }
     }
 
     private bool isAlreadyClicked = false;
@@ -485,8 +485,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 itemStorage.GetReward(responseDto.data);
                 
                 pB.passDto.canReceiveBonus = false;
-                this.receiveAllButton.interactable = false;
-                this.receiveAllButton.image.material = this.greyScale;
+                // this.receiveAllButton.interactable = false;
+                // this.receiveAllButton.image.material = this.greyScale;
                 
                 this.RefreshForce(pB);
             }
@@ -860,7 +860,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         //3. 모두 받기 버튼 활성화 [+프리미엄 패스 유무 버튼 비활성화]
         this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
         this.waitPurchaseButton.gameObject.SetActive(false);
-        this.receiveAllButton.gameObject.SetActive(true);
+        // this.receiveAllButton.gameObject.SetActive(true);
         
         int receivableCount = eventStorage.GetPassUnReceivedRewardCount(pB.passCode);
         LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();

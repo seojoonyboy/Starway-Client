@@ -674,15 +674,31 @@ public class PassItemView : EnhancedScrollerCellView
 
         GamePass.Bonus(requestDto, responseDto =>
         {
-            ViewController.OpenRewardPopup(responseDto.data, () =>
+            HistoryDto dto = new HistoryDto("PassInfo", passCode);
+            RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            GameHistory.Ack(historyReqDto, ackResponse =>
             {
-                this.onClickGoldReceive?.Invoke();
+                if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                {
+                    SBDebug.Log("<color=green>수령 Ack 완료</color>");
+                }
+                else
+                {
+                    SBDebug.Log("<color=red>수령 Ack 실패</color>");
+                }
+                
+                ViewController.OpenRewardPopup(responseDto.data, () =>
+                {
+                    this.onClickGoldReceive?.Invoke();
 
-                //TODO 골드 게이지 갱신
-                // passEventData.passDto.bonus = 0;
-                passEventData.passDto.canReceiveBonus = false;
-                passEventData.passDto.isBonusReceived = true;
-                this.InitBonusGold(this.passDto, this.maxGoldValue, this.passInfo);
+                    //TODO 골드 게이지 갱신
+                    // passEventData.passDto.bonus = 0;
+                    passEventData.passDto.canReceiveBonus = false;
+                    passEventData.passDto.isBonusReceived = true;
+                    this.InitBonusGold(this.passDto, this.maxGoldValue, this.passInfo);
+                });
+                
+                isAlreadyClicked = false;
             });
         });
     }
