@@ -265,9 +265,19 @@ public class PassItemView : EnhancedScrollerCellView
             {
                 this.bgOn.SetActive(data.itemIndex == data.currentPassLevel + 1);
             }
+
+            var isRewardInfoExist = this.passDto.rewards.ToList()
+                .Find(x => x.code == this.passReward.Code);
+            
+            SBDebug.Log(string.Format(
+                "item index : {0} isRewardInfoExist : {1}", 
+                this.itemIndex, 
+                isRewardInfoExist != null
+                )
+            );
             
             //보상을 받지 않은 상태
-            if (this.passRewardDto == null)
+            if (isRewardInfoExist == null)
             {
                 //수령 가능 레벨 도달한 경우
                 if (data.itemIndex <= data.currentPassLevel)

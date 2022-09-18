@@ -397,6 +397,7 @@ namespace com.snowballs.SWHJ.presenter
             
             SBDebug.Log(eventData);
             p.passDto = eventData.passDto;
+            p.passDto.rewards = eventData.playerRewards.ToArray();
             p.passCode = eventData.Code;
             p.passInfo = eventData.passInfo;
             p.passReward = eventData.playerRewards;
