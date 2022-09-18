@@ -595,15 +595,15 @@ public class AttendanceCheckPopup : Popup
         {
             if (playerStorage.Locale == "ko")
             {
-                this.totalRewardReceivedCount.text = pB.dailyDto.receivedCumRewards.Length + countLocale.KoKR;
+                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.KoKR;
             }
             else
             {
-                this.totalRewardReceivedCount.text = pB.dailyDto.receivedCumRewards.Length + countLocale.EnUS;
+                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.EnUS;
             }
         }
         else
-            this.totalRewardReceivedCount.text = pB.dailyDto.receivedCumRewards.Length.ToString();
+            this.totalRewardReceivedCount.text = pB.dailyDto.count.ToString();
     }
 
     private void InitBackground(string localeAddress)
