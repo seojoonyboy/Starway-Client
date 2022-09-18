@@ -629,7 +629,7 @@ public class PassItemView : EnhancedScrollerCellView
 
             this.passPopup.topGauge.value = 1;
 
-            if (passDto.isPremium && passDto.canReceiveBonus)
+            if (passDto.isPremium)
             {
                 this.goldReceiveButtonObj.GetComponent<Image>().material = null;
                 this.goldReceiveButtonObj.GetComponent<Button>().interactable = true;

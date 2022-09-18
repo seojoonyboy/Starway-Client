@@ -113,10 +113,8 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 if (this.IsLocalPushAvailable())
                                 {
-                                    GameScene.Instance.HeartAutoCharger.SetHeartPushAfterQuit(() =>
-                                    {
-                                        Application.Quit();
-                                    });
+                                    GameScene.Instance.HeartAutoCharger.SetHeartPushAfterQuit(() => { });
+                                    Application.Quit();
                                 }
                                 else
                                 {
