@@ -188,7 +188,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         {
             if (isRewarded)
             {
-                // ¼­¹ö api ¿äÃ» Ãß°¡ ÈÄ. Á¤»óÀûÀÌ¸é .
+                // ï¿½ï¿½ï¿½ï¿½ api ï¿½ï¿½Ã» ï¿½ß°ï¿½ ï¿½ï¿½. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¸ï¿½ .
 
                 var networkManager = GameScene.Instance.NetworkManager;
 
@@ -212,13 +212,13 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
                             {
                                 if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
                                 {
-                                    LobbyScene.unreceivedADReward.Clear();
+                                    GameScene.unreceivedADReward.Clear();
                                 }
-                                SBDebug.Log("±¤°í º¸»ó ¿Ï·á!!!!!!");
+                                SBDebug.Log("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½!!!!!!");
 
                                 ViewController.OpenRewardPopup(response.data, () =>
                                 {
-                                    // ¾òÀº »óÇ°À» ¼ÂÆÃÇÑ´Ù.            
+                                    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ç°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.            
                                     GameStorage.ItemStorage.GetReward(response.data);
 
                                     RefreshData();
@@ -226,14 +226,14 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
                             }
                             else
                             {
-                                // º¸»ó Ack ½ÇÆÐ.
+                                // ï¿½ï¿½ï¿½ï¿½ Ack ï¿½ï¿½ï¿½ï¿½.
                                 SBDebug.Log("ADReward Ack Fail.");
                             }
                         });
                     }
                     else
                     {
-                        // º¸»ó ¿äÃ» ½ÇÆÐ.
+                        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã» ï¿½ï¿½ï¿½ï¿½.
                         SBDebug.Log("ADReward Fail.");
                     }
                 });

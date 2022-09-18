@@ -346,16 +346,6 @@ namespace com.snowballs.SWHJ.client.view
                     //하루 유예기간
                     if (lastTerm.TotalDays - 1 <= 0)
                     {
-                        SBDebug.Log("Pass 이벤트 하루 유예기간입니다.");
-                        if (!isPassEndTaskCalled)
-                        {
-                            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                            var selectEventData = eventStorage.GetPassEventData(this.lobbyIconData.PassID);
-                            selectEventData.passDto.canReceiveBonus = true;
-                            
-                            isPassEndTaskCalled = true;
-                        }
-                        
                         int targetLocaleCode = 9992;
                         string localeStr = string.Empty;
                         if (playerStorage.Locale == "ko")

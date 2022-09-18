@@ -338,7 +338,7 @@ public class BeforeStartPopup : Popup
                                 {
                                     if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
                                     {
-                                        LobbyScene.unreceivedADReward.Clear();
+                                        GameScene.unreceivedADReward.Clear();
                                     }
 
                                     SBDebug.Log("광고 보상 완료!!!!!!");

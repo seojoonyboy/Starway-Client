@@ -20,6 +20,7 @@ using Random = UnityEngine.Random;
 using com.snowballs.SWHJ.Foundation;
 using Unity.VisualScripting;
 using Kino;
+using Snowballs.Network.API;
 using UnityEngine.Rendering.PostProcessing;
 
 namespace com.snowballs.SWHJ.presenter
@@ -153,6 +154,104 @@ namespace com.snowballs.SWHJ.presenter
 #if SBDebug
             TapjoyUnity.Tapjoy.SetDebugEnabled(true);
 #endif
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateUnConfirmedInvokes);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
+        }
+        
+        public static List<InvokeDto> unreceivedStageReward;
+        public static List<InvokeDto> unreceivedDailyBonusReward;
+        public static List<InvokeDto> unreceivedPassReward;
+        public static List<InvokeDto> unreceivedADReward;
+
+        private void AccumulateUnConfirmedInvokes(InvokeDto invokeDto)
+        {
+            if (unreceivedStageReward == null)
+                unreceivedStageReward = new List<InvokeDto>();
+            
+            if (invokeDto.resource == "StageRewardInfo")
+            {
+                bool isAlreadyExist = unreceivedStageReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
+                    unreceivedStageReward.Add(invokeDto);
+                }
+            }
+
+
+            if (unreceivedADReward == null)
+                unreceivedADReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "Advertisement")
+            {
+                bool isAlreadyExist = unreceivedADReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
+                    unreceivedADReward.Add(invokeDto);
+                }
+            }
+
+            if (unreceivedPassReward == null)
+                unreceivedPassReward = new List<InvokeDto>();
+            
+            if (invokeDto.resource == "PassInfo")
+            {
+                bool isAlreadyExist = unreceivedPassReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
+                    unreceivedPassReward.Add(invokeDto);
+                }
+            }
+        }
+
+        private void AccumulateUnreceivedDailyReward(InvokeDto invokeDto)
+        {
+            if (unreceivedDailyBonusReward == null)
+                unreceivedDailyBonusReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "DailyBonusInfo")
+            {
+                bool isAlreadyExist = unreceivedDailyBonusReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedDailyReward : " + invokeDto.value);
+                    unreceivedDailyBonusReward.Add(invokeDto);
+                }
+            }
+        }
+
+        private void AccumulateUnreceivedPassReward(InvokeDto invokeDto)
+        {
+            if (unreceivedPassReward == null)
+                unreceivedPassReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "PassInfo")
+            {
+                bool isAlreadyExist = unreceivedPassReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedPassReward : " + invokeDto.value);
+                    unreceivedPassReward.Add(invokeDto);
+                }
+            }
         }
 
         private bool isLockBackButton = false;

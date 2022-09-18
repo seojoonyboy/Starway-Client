@@ -759,10 +759,6 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.UpdatePlayerInfo:
-                    Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateStageUnreceivedReward);
-                    Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
-                    Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
-
                     lobbyView.Refresh();
                     this.ProfileInit();
                     this.SetSideMenus();
@@ -971,85 +967,7 @@ namespace com.snowballs.SWHJ.presenter
                 yield return new WaitUntil(() => isFinished);
             }
         }
-
-        public static List<InvokeDto> unreceivedStageReward;
-        public static List<InvokeDto> unreceivedDailyBonusReward;
-        public static List<InvokeDto> unreceivedPassReward;
-        public static List<InvokeDto> unreceivedADReward;
-
-        private void AccumulateStageUnreceivedReward(InvokeDto invokeDto)
-        {
-            if (unreceivedStageReward == null)
-                unreceivedStageReward = new List<InvokeDto>();
-            
-            if (invokeDto.resource == "StageRewardInfo")
-            {
-                bool isAlreadyExist = unreceivedStageReward
-                    .ToList()
-                    .Exists(x => x.value == invokeDto.value);
-                
-                if (!isAlreadyExist)
-                {
-                    SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
-                    unreceivedStageReward.Add(invokeDto);
-                }
-            }
-
-
-            if (unreceivedADReward == null)
-                unreceivedADReward = new List<InvokeDto>();
-
-            if (invokeDto.resource == "Advertisement")
-            {
-                bool isAlreadyExist = unreceivedADReward
-                    .ToList()
-                    .Exists(x => x.value == invokeDto.value);
-
-                if (!isAlreadyExist)
-                {
-                    SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
-                    unreceivedADReward.Add(invokeDto);
-                }
-            }
-        }
-
-        private void AccumulateUnreceivedDailyReward(InvokeDto invokeDto)
-        {
-            if (unreceivedDailyBonusReward == null)
-                unreceivedDailyBonusReward = new List<InvokeDto>();
-
-            if (invokeDto.resource == "DailyBonusInfo")
-            {
-                bool isAlreadyExist = unreceivedDailyBonusReward
-                    .ToList()
-                    .Exists(x => x.value == invokeDto.value);
-                
-                if (!isAlreadyExist)
-                {
-                    SBDebug.Log("[INVOKE] AccumulateUnreceivedDailyReward : " + invokeDto.value);
-                    unreceivedDailyBonusReward.Add(invokeDto);
-                }
-            }
-        }
-
-        private void AccumulateUnreceivedPassReward(InvokeDto invokeDto)
-        {
-            if (unreceivedPassReward == null)
-                unreceivedPassReward = new List<InvokeDto>();
-
-            if (invokeDto.resource == "PassInfo")
-            {
-                bool isAlreadyExist = unreceivedPassReward
-                    .ToList()
-                    .Exists(x => x.value == invokeDto.value);
-                
-                if (!isAlreadyExist)
-                {
-                    SBDebug.Log("[INVOKE] AccumulateUnreceivedPassReward : " + invokeDto.value);
-                    unreceivedPassReward.Add(invokeDto);
-                }
-            }
-        }
+        
         private void AccumulateUnreceivedADReward(InvokeDto invokeDto)
         {
          
@@ -1072,10 +990,10 @@ namespace com.snowballs.SWHJ.presenter
 
             IEnumerator RequestUnreceivedStageRewardTask()
             {
-                if(LobbyScene.unreceivedStageReward == null) yield break;
+                if(GameScene.unreceivedStageReward == null) yield break;
                 
                 //deep copy queue
-                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedStageReward);
+                List<InvokeDto> copiedList = new List<InvokeDto>(GameScene.unreceivedStageReward);
                 
                 foreach (var invokeDto in copiedList)
                 {
@@ -1098,8 +1016,8 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
                         {
-                            var targetItem = LobbyScene.unreceivedStageReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) LobbyScene.unreceivedStageReward.Remove(targetItem);
+                            var targetItem = GameScene.unreceivedStageReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) GameScene.unreceivedStageReward.Remove(targetItem);
                             
                             ViewController.OpenRewardPopup(responseDto.data, () =>
                             {
@@ -1117,10 +1035,10 @@ namespace com.snowballs.SWHJ.presenter
             }
             IEnumerator RequestUnreceivedDailyRewards()
             {
-                if(LobbyScene.unreceivedDailyBonusReward == null) yield break;
+                if(GameScene.unreceivedDailyBonusReward == null) yield break;
                 
                 //deep copy queue
-                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedDailyBonusReward);
+                List<InvokeDto> copiedList = new List<InvokeDto>(GameScene.unreceivedDailyBonusReward);
                 
                 foreach (var invokeDto in copiedList)
                 {
@@ -1143,8 +1061,8 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
                         {
-                            var targetItem = LobbyScene.unreceivedDailyBonusReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) LobbyScene.unreceivedDailyBonusReward.Remove(targetItem);
+                            var targetItem = GameScene.unreceivedDailyBonusReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) GameScene.unreceivedDailyBonusReward.Remove(targetItem);
                             
                             ViewController.OpenRewardPopup(responseDto.data, () =>
                             {
@@ -1162,10 +1080,10 @@ namespace com.snowballs.SWHJ.presenter
             }
             IEnumerator RequestUnreceivedPassRewards()
             {
-                if(LobbyScene.unreceivedPassReward == null) yield break;
+                if(GameScene.unreceivedPassReward == null) yield break;
                 
                 //deep copy queue
-                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedPassReward);
+                List<InvokeDto> copiedList = new List<InvokeDto>(GameScene.unreceivedPassReward);
                 
                 foreach (var invokeDto in copiedList)
                 {
@@ -1188,8 +1106,8 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
                         {
-                            var targetItem = LobbyScene.unreceivedPassReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) LobbyScene.unreceivedPassReward.Remove(targetItem);
+                            var targetItem = GameScene.unreceivedPassReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) GameScene.unreceivedPassReward.Remove(targetItem);
                             
                             ViewController.OpenRewardPopup(responseDto.data, () =>
                             {
@@ -1207,10 +1125,10 @@ namespace com.snowballs.SWHJ.presenter
             }
             IEnumerator RequestUnreceivedADRewards()
             {
-                if (LobbyScene.unreceivedADReward == null) yield break;
+                if (GameScene.unreceivedADReward == null) yield break;
 
                 //deep copy queue
-                List<InvokeDto> copiedList = new List<InvokeDto>(LobbyScene.unreceivedADReward);
+                List<InvokeDto> copiedList = new List<InvokeDto>(GameScene.unreceivedADReward);
 
                 foreach (var invokeDto in copiedList)
                 {
@@ -1233,8 +1151,8 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
                         {
-                            var targetItem = LobbyScene.unreceivedADReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) LobbyScene.unreceivedADReward.Remove(targetItem);
+                            var targetItem = GameScene.unreceivedADReward.Find(x => x.value == invokeDto.value);
+                            if (targetItem != null) GameScene.unreceivedADReward.Remove(targetItem);
 
                             ViewController.OpenRewardPopup(responseDto.data, () =>
                             {
