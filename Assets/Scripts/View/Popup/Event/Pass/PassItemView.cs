@@ -678,7 +678,7 @@ public class PassItemView : EnhancedScrollerCellView
                 this.onClickGoldReceive?.Invoke();
 
                 //TODO 골드 게이지 갱신
-                passEventData.passDto.bonus = 0;
+                // passEventData.passDto.bonus = 0;
                 passEventData.passDto.canReceiveBonus = false;
                 passEventData.passDto.isBonusReceived = true;
                 this.InitBonusGold(this.passDto, this.maxGoldValue, this.passInfo);
