@@ -333,6 +333,15 @@ public class PassItemView : EnhancedScrollerCellView
                     this.SetPremiumRewardsState(STATE.UnReceived);
                 }
             }
+            
+            //프리미엄 구매 여부에 따라 Lock/Unlock 처리
+            this.premiumLockStateObj.SetActive(!isPremium);
+            this.premiumUnlockStateObj.SetActive(isPremium);
+
+            if (!isPremium)
+            {
+                this.SetPremiumRewardsState(STATE.None);
+            }
         }
     }
 
