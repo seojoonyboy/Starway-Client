@@ -591,7 +591,7 @@ public class PassItemView : EnhancedScrollerCellView
             this.goldLockObj.SetActive(false);
             this.goldReceiveButtonObj.SetActive(true);
 
-            if (passDto.canReceiveBonus && this.passDto.canReceiveBonus)
+            if (passDto.canReceiveBonus)
             {
                 this.goldReceiveButtonObj.GetComponent<Image>().material = null;
                 this.goldReceiveButtonObj.GetComponent<Button>().interactable = true;
