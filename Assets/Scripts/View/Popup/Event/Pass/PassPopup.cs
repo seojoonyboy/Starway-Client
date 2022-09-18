@@ -417,19 +417,16 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             
             this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
         }
-        
-        //획득할 보상이 없는 경우 모두 받기 버튼 비활성화
-        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passDto.code);
-        if (receivableCount == 0)
-        {
-            this.receiveAllButton.interactable = false;
-            this.receiveAllButton.image.material = this.greyScale;
-        }
-        else
+
+        if (passDto.canReceiveBonus)
         {
             this.receiveAllButton.interactable = true;
             this.receiveAllButton.image.material = null;
+        }
+        else
+        {
+            this.receiveAllButton.interactable = false;
+            this.receiveAllButton.image.material = this.greyScale;
         }
     }
 
@@ -481,11 +478,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 if (targetEventData != null)
                 {
                     targetEventData.UpdateAllReceived();
+                    targetEventData.passDto.canReceiveBonus = false;
                 }
 
                 ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
                 itemStorage.GetReward(responseDto.data);
-
+                
                 pB.passDto.canReceiveBonus = false;
                 this.receiveAllButton.interactable = false;
                 this.receiveAllButton.image.material = this.greyScale;
@@ -845,10 +843,31 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         //Storage 단에서 Data를 갱신한다. (EventStorage)
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var targetEventData = eventStorage.GetPassEventData(pB.passCode);
-        targetEventData.passDto.canReceiveBonus = true;
-        pB.passDto.canReceiveBonus = true;
+        if(targetEventData == null) return;
         
-        this.RefreshForce(pB);
+        //1. 프리미엄 구독자는 보너스를 받을 수 있는 상태로 만들고
+        if (pB.passDto.isPremium)
+        {
+            targetEventData.passDto.canReceiveBonus = true;
+            pB.passDto.canReceiveBonus = true;
+        }
+        
+        //2. 보상 수령, 잠금 등 상태는 그대로 둔다.
+        pB.passDto.rewards = targetEventData.passDto.rewards;          
+        this.paramBuffer = pB;
+        
+        //3. 모두 받기 버튼 활성화 [+프리미엄 패스 유무 버튼 비활성화]
+        this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
+        this.waitPurchaseButton.gameObject.SetActive(false);
+        this.receiveAllButton.gameObject.SetActive(true);
+        
+        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(pB.passCode);
+        LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+        if(receivableCount == 0) buttonView.DeActiveNewMark();
+        else buttonView.ActiveNewMark(receivableCount);
+
+        this.LoadData(pB);
+        this.scroller.ReloadData();
     }
 
     public void OpenInfoPopup()
