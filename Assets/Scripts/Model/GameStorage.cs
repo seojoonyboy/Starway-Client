@@ -5226,14 +5226,18 @@ namespace com.snowballs.SWHJ.client.model
                 var targetRewardInfo = this.playerRewards.Find(x => x.code == passRewardCode);
                 if (targetRewardInfo != null)
                 {
-                    if (isPremium) targetRewardInfo.premium = true;
+                    if (isPremium)
+                    {
+                        targetRewardInfo.premium = true;
+                        targetRewardInfo.normal = true;
+                    }
                     else targetRewardInfo.normal = true;
                 }
                 else
                 {
                     PassRewardDto passReward = new PassRewardDto(
                         passRewardCode, 
-                        !isPremium, 
+                        false, 
                         isPremium
                     );
                     this.playerRewards.Add(passReward);
