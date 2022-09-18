@@ -841,7 +841,13 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         this.isTimeEndTaskCalled = true;
         Params pB = paramBuffer as Params;
+        
+        //Storage 단에서 Data를 갱신한다. (EventStorage)
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var targetEventData = eventStorage.GetPassEventData(pB.passCode);
+        targetEventData.passDto.canReceiveBonus = true;
         pB.passDto.canReceiveBonus = true;
+        
         this.RefreshForce(pB);
     }
 
