@@ -383,7 +383,6 @@ public class AttendanceCheckPopup : Popup
             base.OnTriggerX();
         });
         
-        PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
         this.rewardPopupDimmedObj.SetActive(false);
     }
 
@@ -765,6 +764,7 @@ public class AttendanceCheckPopup : Popup
                     //도달된 누적보상이 있다면, 해당 누적보상 index값을 찾는다.
                     if (this.dailyCumRewards != null)
                     {
+                        bool isCloseBlack = true;
                         for (int i = 0; i < this.dailyCumRewards.Count; i++)
                         {
                             DailyCumReward dailyCumReward = this.dailyCumRewards[i];
@@ -788,7 +788,8 @@ public class AttendanceCheckPopup : Popup
                                     copiedAcquiredItemDto.cards = acquiredItemDto.cards;
                                     itemDto.cards = copiedAcquiredItemDto.cards;
                                 }
-                                
+
+                                isCloseBlack = false;
                                 ViewController.OpenRewardPopup(itemDto, () =>
                                 {
                                     this.accumulateRewardItemViews[i1].SetStateOpen();
@@ -798,6 +799,11 @@ public class AttendanceCheckPopup : Popup
                                     itemStorage.GetReward(acquiredItemDto);
                                 });
                             }
+                        }
+
+                        if(isCloseBlack)
+                        {
+                            this.rewardPopupDimmedObj.SetActive(false);
                         }
                     }
                     else
