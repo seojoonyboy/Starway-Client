@@ -627,7 +627,7 @@ public class PassItemView : EnhancedScrollerCellView
         this.goldGauge.maxValue = maxGoldValue;
         
         //골드 보너스까지 모두 달성한 경우 상단 게이지 MAX로 표가
-        int midRes = ((int)passDto.bonus / passInfo.ExpPerLev) * passInfo.GoldBonusRewardValue;
+        int midRes = passDto.bonus;
         if (midRes >= maxGoldValue)
         {
             int localeCode = 4;
