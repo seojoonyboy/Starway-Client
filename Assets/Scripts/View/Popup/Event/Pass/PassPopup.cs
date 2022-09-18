@@ -1119,7 +1119,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         foreach (PassReward passReward in pB.passInfo.GetLevReward())
         {
             //Note. 모두 받기 프로토콜 수행시 서버쪽에서는 1레벨 보상까지 받아짐
-            if (pB.passDto.level < passReward.PassLevel)
+            if (pB.passDto.level >= passReward.PassLevel - 1)
             {
                 targetEventData.UpdateReceiveInfo(passReward.Code, false);
                 if(pB.passDto.isPremium) targetEventData.UpdateReceiveInfo(passReward.Code, true);
