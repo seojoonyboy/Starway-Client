@@ -377,8 +377,7 @@ public class MyInfoPopup : Popup
                         var inputStr = textInpupPopup.InputString();
 					
                         string nickname = inputStr;
-                        string nicknameHash = SBString.GetHash(nickname);
-                        RequestDto<String> changeReq = new RequestDto<String>(0, nickname, nicknameHash, SBTime.Instance.ISOServerTime);
+                        RequestDto<String> changeReq = new RequestDto<String>(0, nickname, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
                         GamePlayer.ChangeNickname(changeReq, (_res) =>
                         {
                             //로딩 Hide

@@ -4966,7 +4966,6 @@ namespace com.snowballs.SWHJ.client.model
             if (passSheetData.ContainsCode(passID))
             {
                 PassEventData passEventData = new PassEventData(passSheetData[passID]);
-                string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
 
                 CodeDto codeDto = new CodeDto(passID);
 
@@ -4974,7 +4973,7 @@ namespace com.snowballs.SWHJ.client.model
                     0,
                     codeDto,
                     Guid.NewGuid().ToString(),
-                    timeHash
+                    SBTime.Instance.ISOServerTime
                 );
 
                 GamePass.GetPass(requestDto, (responseDto) =>

@@ -566,8 +566,7 @@ namespace Snowballs.Network
 
 			// API 서버로 로그인
 			var tokenSrc = new TaskCompletionSource<bool>();
-			string authHash = SBString.GetHash(JsonUtility.ToJson(auth));
-			RequestDto<AuthDto> authReq = new RequestDto<AuthDto>(0, auth, authHash, SBTime.Instance.ISOServerTime);
+			RequestDto<AuthDto> authReq = new RequestDto<AuthDto>(0, auth, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 			string pushToken = FirebaseManager.FcmToken; // 푸시 전송을 위한 토큰 값
 			DeviceDto device = new DeviceDto(
 #if UNITY_EDITOR
@@ -654,8 +653,7 @@ namespace Snowballs.Network
 					var inputStr = textInpupPopup.InputString();
 
 					string nickname = inputStr;
-					string nicknameHash = SBString.GetHash(nickname);
-					RequestDto<String> initReq = new RequestDto<String>(0, nickname, nicknameHash, SBTime.Instance.ISOServerTime);
+					RequestDto<String> initReq = new RequestDto<String>(0, nickname, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 					GamePlayer.Init(initReq, (response) =>
 					{
 						GameScene.Instance.UnLockBackButton();
@@ -978,8 +976,7 @@ namespace Snowballs.Network
 				if (configs.IsExistToken() && configs.CanTokenRefresh())
 				{
 					AuthDto auth = new AuthDto(AuthKind.REFRESH_TOKEN, configs.GetRefreshToken(), false);
-					string authHash = SBString.GetHash(JsonUtility.ToJson(auth));
-					RequestDto<AuthDto> authReq = new RequestDto<AuthDto>(0, auth, authHash, SBTime.Instance.ISOServerTime);
+					RequestDto<AuthDto> authReq = new RequestDto<AuthDto>(0, auth, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 					Auth.GetToken(authReq, (response) =>
 					{
 						if ((ResponseCode)response.code != ResponseCode.OK)

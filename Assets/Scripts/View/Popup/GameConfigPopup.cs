@@ -276,12 +276,11 @@ public class GameConfigPopup : Popup
 
     public void OnNotificationButton()
     {
-        string hash = SBString.GetHash(SBTime.Instance.ISOServerTime);
         SettingDto settingDto = new SettingDto(GameStorage.PlayerStorage.Locale, !GameStorage.IsPushNotification);
         RequestDto<SettingDto> requestDto = new RequestDto<SettingDto>(
             0,
             settingDto,
-            hash,
+            Guid.NewGuid().ToString(),
             SBTime.Instance.ISOServerTime
         );
 

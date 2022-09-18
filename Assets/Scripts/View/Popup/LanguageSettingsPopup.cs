@@ -28,12 +28,11 @@ public class LanguageSettingsPopup : Popup
         {
         LoadingIndicator.Show();
         
-        string hash = SBString.GetHash(SBTime.Instance.ISOServerTime);
         SettingDto settingDto = new SettingDto(lang, GetPrevPushSetting());
         RequestDto<SettingDto> requestDto = new RequestDto<SettingDto>(
             0, 
-            settingDto, 
-            hash,
+            settingDto,
+            Guid.NewGuid().ToString(),
             SBTime.Instance.ISOServerTime
         );
         

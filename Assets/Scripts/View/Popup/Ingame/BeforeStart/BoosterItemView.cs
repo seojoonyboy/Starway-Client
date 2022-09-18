@@ -168,12 +168,11 @@ public class BoosterItemView : MonoBehaviour
             );
 
         ushort stageChangeRequestCount = 0;
-        string timeHash = SBString.GetHash(SBTime.Instance.ServerTime.ToString());
         RequestDto<StageChanceDto> stageChanceRequestDto = new RequestDto<StageChanceDto>(
             stageChangeRequestCount, 
-            stageChanceDto, 
-            timeHash, 
-            Guid.NewGuid().ToString()
+            stageChanceDto,
+            Guid.NewGuid().ToString(),
+            SBTime.Instance.ISOServerTime
         );
         
         GameStage.BuyChance(stageChanceRequestDto, (responseDto) =>
