@@ -612,7 +612,7 @@ public class PassItemView : EnhancedScrollerCellView
             this.goldReceiveButtonObj.SetActive(true);
 
             //케이스 1. 인게임에서만 passDto가 변동된다. [PassPopup.cs 850 Line 주석 참고]
-            if (passDto.canReceiveBonus)
+            if (passDto.canReceiveBonus && (passDto.bonus > 0))
             {
                 this.goldReceiveButtonObj.GetComponent<Image>().material = null;
                 this.goldReceiveButtonObj.GetComponent<Button>().interactable = true;
