@@ -907,8 +907,8 @@ namespace com.snowballs.SWHJ.presenter
             {
                 //보여줄 패스가 없으면 생략
                 EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                var displayCount = eventStorage.PassEventDisplayList.Count;
-                if(displayCount == 0) yield break;
+                var displayList = eventStorage.GetOpenedDisplayList();
+                if(displayList == null) yield break;
 
                 bool isFinished = false;
                 if (GameStorage.PassNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))

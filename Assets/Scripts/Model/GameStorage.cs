@@ -4823,6 +4823,20 @@ namespace com.snowballs.SWHJ.client.model
             #endregion
         }
 
+        public DailyEventData GetOpenedDisplayList()
+        {
+            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0) { return null; }
+            var now = SBTime.Instance.ServerTime;
+
+            var tmp = this.DailyEventDisplayList.FindAll(x => x.dailyBonusInfo.DT_StartAt >= now);
+            
+            //종료시간이 있고 만료된 이벤트
+            var tmp2 = tmp.FindAll(x => (x.dailyBonusInfo.RepeatBool == false) && (now > x.dailyBonusInfo.DT_EndAt));
+
+            var result = tmp.Except(tmp2).ToList();
+            return result.FirstOrDefault();
+        }
+
         public DailyEventData GetDailyEventData(int code)
         {
             if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0)
