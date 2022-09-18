@@ -6,6 +6,7 @@ using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -853,7 +854,8 @@ public class AttendanceCheckPopup : Popup
                 RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
                     Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
-                GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                var networkManager = GameScene.Instance.NetworkManager;
+                networkManager.Ack(historyRequestDto, (ackResponse) =>
                 {
                     cb?.Invoke(responseDto);
                 });

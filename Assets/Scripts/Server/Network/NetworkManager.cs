@@ -913,6 +913,41 @@ namespace Snowballs.Network
 		}
 
 
+
+		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)
+		{
+			GameHistory.Ack(requestDto, (response) =>
+			{
+				if(response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+					switch(requestDto.data.resource)
+                    {
+						case "StageRewardInfo":
+							if (GameScene.unreceivedStageReward != null)
+								GameScene.unreceivedStageReward.Clear();
+							break;
+
+						case "DailyBonusInfo":
+							if (GameScene.unreceivedDailyBonusReward != null)
+								GameScene.unreceivedDailyBonusReward.Clear();
+							break;
+
+						case "PassInfo":
+							if (GameScene.unreceivedPassReward != null)
+								GameScene.unreceivedPassReward.Clear();
+							break;
+
+						case "Advertisement":
+							if (GameScene.unreceivedADReward != null)
+								GameScene.unreceivedADReward.Clear();
+							break;
+					}
+				}
+
+				callback(response);
+			});
+		}
+
 		void OnApplicationPause(bool isPaused)
 		{
 			// 활성/비활성화할 경우 토큰 갱신 코루틴 재설정

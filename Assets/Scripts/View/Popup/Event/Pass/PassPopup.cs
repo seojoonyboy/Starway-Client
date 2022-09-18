@@ -6,6 +6,7 @@ using System.Text;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -457,7 +458,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 int passAckCode = pB.passCode;        //해당 Pass의 시트코드
                 HistoryDto dto = new HistoryDto("PassInfo", passAckCode);
                 RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                GameHistory.Ack(historyReqDto, ackResponse =>
+                var networkManager = GameScene.Instance.NetworkManager;
+                networkManager.Ack(historyReqDto, ackResponse =>
                 {
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {

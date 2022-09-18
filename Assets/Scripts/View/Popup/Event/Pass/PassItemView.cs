@@ -15,7 +15,7 @@ using Snowballs.Util;
 
 using EnhancedUI.EnhancedScroller;
 using UnityEditor;
-
+using com.snowballs.SWHJ.presenter;
 
 public class PassItemView : EnhancedScrollerCellView
 {
@@ -469,7 +469,8 @@ public class PassItemView : EnhancedScrollerCellView
                 int passAckCode = this.passCode;        //해당 Pass의 시트코드
                 HistoryDto dto = new HistoryDto("PassInfo", passAckCode);
                 RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                GameHistory.Ack(historyReqDto, ackResponse =>
+                var networkManager = GameScene.Instance.NetworkManager;
+                networkManager.Ack(historyReqDto, ackResponse =>
                 {
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
@@ -676,7 +677,9 @@ public class PassItemView : EnhancedScrollerCellView
         {
             HistoryDto dto = new HistoryDto("PassInfo", passCode);
             RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-            GameHistory.Ack(historyReqDto, ackResponse =>
+
+            var networkManager = GameScene.Instance.NetworkManager;
+            networkManager.Ack(historyReqDto, ackResponse =>
             {
                 if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                 {

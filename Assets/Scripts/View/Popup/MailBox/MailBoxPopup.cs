@@ -206,7 +206,8 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
                         HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Message);
 
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                        GameHistory.Ack(requestDto, ackResponse =>
+                        var networkManager = GameScene.Instance.NetworkManager;
+                        networkManager.Ack(requestDto, ackResponse =>
                         {
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {

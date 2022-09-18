@@ -1422,7 +1422,8 @@ public class InGameController : BaseController
                     //최종 클리어인 경우에만 Ack를 보낸다.
                     if (resultKind == StageState.COMPLETE)
                     {
-                        GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                        var networkManager = GameScene.Instance.NetworkManager;
+                        networkManager.Ack(historyRequestDto, (ackResponse) =>
                         {
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {

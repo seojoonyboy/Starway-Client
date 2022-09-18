@@ -1009,26 +1009,34 @@ namespace com.snowballs.SWHJ.presenter
                         if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                         {
                             SBDebug.Log("[INVOKE] RequestUnreceivedStageRewardTask finished : " + invokeDto.value);
-                        }
-                    });
-                
-                    GameHistory.Check(historyRequestDto, responseDto =>
-                    {
-                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
-                        {
-                            var targetItem = GameScene.unreceivedStageReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) GameScene.unreceivedStageReward.Remove(targetItem);
-                            
-                            ViewController.OpenRewardPopup(responseDto.data, () =>
-                            {
-                                GameStorage.ItemStorage.GetReward(responseDto.data);
 
-                                isFinished = true;
+                            GameHistory.Check(historyRequestDto, responseDto =>
+                            {
+                                if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                                {
+                                    var targetItem = GameScene.unreceivedStageReward.Find(x => x.value == invokeDto.value);
+                                    if (targetItem != null) GameScene.unreceivedStageReward.Remove(targetItem);
+
+                                    ViewController.OpenRewardPopup(responseDto.data, () =>
+                                    {
+                                        GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                        isFinished = true;
+                                    });
+
+                                    SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
+                                }
+                                else
+                                {
+                                    isFinished = true;
+                                }
                             });
-                    
-                            SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
                         }
-                    });
+                        else
+                        {
+                            isFinished = true;
+                        }
+                    });            
 
                     yield return new WaitUntil(() => isFinished);
                 }
@@ -1048,33 +1056,41 @@ namespace com.snowballs.SWHJ.presenter
                     HistoryDto dto = new HistoryDto("DailyBonusInfo", invokeDto.value);
                     RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
                         Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                
+
                     GameHistory.Ack(historyRequestDto, (ackResponse) =>
                     {
                         if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                         {
                             SBDebug.Log("[INVOKE] RequestUnreceivedDailyRewards finished : " + invokeDto.value);
-                        }
-                    });
-                
-                    GameHistory.Check(historyRequestDto, responseDto =>
-                    {
-                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
-                        {
-                            var targetItem = GameScene.unreceivedDailyBonusReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) GameScene.unreceivedDailyBonusReward.Remove(targetItem);
-                            
-                            ViewController.OpenRewardPopup(responseDto.data, () =>
+
+                            GameHistory.Check(historyRequestDto, responseDto =>
                             {
-                                GameStorage.ItemStorage.GetReward(responseDto.data);
+                                if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                                {
+                                    var targetItem = GameScene.unreceivedDailyBonusReward.Find(x => x.value == invokeDto.value);
+                                    if (targetItem != null) GameScene.unreceivedDailyBonusReward.Remove(targetItem);
 
-                                isFinished = true;
+                                    ViewController.OpenRewardPopup(responseDto.data, () =>
+                                    {
+                                        GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                        isFinished = true;
+                                    });
+
+                                    SBDebug.Log("<color=red>[INVOKE] 일일출석 미수령 보상 수령 완료</color>");
+                                }
+                                else
+                                {
+                                    isFinished = true;
+                                }
                             });
-                    
-                            SBDebug.Log("<color=red>[INVOKE] 일일출석 미수령 보상 수령 완료</color>");
+                        }
+                        else
+                        {
+                            isFinished = true;
                         }
                     });
-
+              
                     yield return new WaitUntil(() => isFinished);
                 }
             }
@@ -1099,26 +1115,34 @@ namespace com.snowballs.SWHJ.presenter
                         if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                         {
                             SBDebug.Log("[INVOKE] RequestUnreceivedPassRewards finished : " + invokeDto.value);
-                        }
-                    });
-                
-                    GameHistory.Check(historyRequestDto, responseDto =>
-                    {
-                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
-                        {
-                            var targetItem = GameScene.unreceivedPassReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) GameScene.unreceivedPassReward.Remove(targetItem);
-                            
-                            ViewController.OpenRewardPopup(responseDto.data, () =>
-                            {
-                                GameStorage.ItemStorage.GetReward(responseDto.data);
 
-                                isFinished = true;
+                            GameHistory.Check(historyRequestDto, responseDto =>
+                            {
+                                if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                                {
+                                    var targetItem = GameScene.unreceivedPassReward.Find(x => x.value == invokeDto.value);
+                                    if (targetItem != null) GameScene.unreceivedPassReward.Remove(targetItem);
+
+                                    ViewController.OpenRewardPopup(responseDto.data, () =>
+                                    {
+                                        GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                        isFinished = true;
+                                    });
+
+                                    SBDebug.Log("<color=red>[INVOKE] 패스 미수령 보상 수령 완료</color>");
+                                }
+                                else
+                                {
+                                    isFinished = true;
+                                }
                             });
-                    
-                            SBDebug.Log("<color=red>[INVOKE] 패스 미수령 보상 수령 완료</color>");
                         }
-                    });
+                        else
+                        {
+                            isFinished = true;
+                        }
+                    });    
 
                     yield return new WaitUntil(() => isFinished);
                 }
@@ -1144,26 +1168,34 @@ namespace com.snowballs.SWHJ.presenter
                         if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                         {
                             SBDebug.Log("[INVOKE] RequestUnreceivedADRewardTask finished : " + invokeDto.value);
-                        }
-                    });
 
-                    GameHistory.Check(historyRequestDto, responseDto =>
-                    {
-                        if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
-                        {
-                            var targetItem = GameScene.unreceivedADReward.Find(x => x.value == invokeDto.value);
-                            if (targetItem != null) GameScene.unreceivedADReward.Remove(targetItem);
-
-                            ViewController.OpenRewardPopup(responseDto.data, () =>
+                            GameHistory.Check(historyRequestDto, responseDto =>
                             {
-                                GameStorage.ItemStorage.GetReward(responseDto.data);
+                                if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                                {
+                                    var targetItem = GameScene.unreceivedADReward.Find(x => x.value == invokeDto.value);
+                                    if (targetItem != null) GameScene.unreceivedADReward.Remove(targetItem);
 
-                                isFinished = true;
+                                    ViewController.OpenRewardPopup(responseDto.data, () =>
+                                    {
+                                        GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                        isFinished = true;
+                                    });
+
+                                    SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
+                                }
+                                else
+                                {
+                                    isFinished = true;
+                                }
                             });
-
-                            SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
                         }
-                    });
+                        else
+                        {
+                            isFinished = true;
+                        }
+                    }); 
 
                     yield return new WaitUntil(() => isFinished);
                 }
