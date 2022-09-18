@@ -332,6 +332,22 @@ public class AttendanceCheckPopup : Popup
                     if (dailyDto.receivedCumRewards.Length == this.dailyCumRewards.Count)
                     {
                         dailyDto.receivedCumRewards = new int[0];
+
+                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                        EventLocale countLocale = SBDataSheet.Instance.EventLocale[9999];
+                        if (countLocale != null)
+                        {
+                            if (playerStorage.Locale == "ko")
+                            {
+                                this.totalRewardReceivedCount.text = 0 + countLocale.KoKR;
+                            }
+                            else
+                            {
+                                this.totalRewardReceivedCount.text = 0 + countLocale.EnUS;
+                            }
+                        }
+                        else
+                            this.totalRewardReceivedCount.text = 0 + "";
                     }
                 }
 
