@@ -845,6 +845,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParam();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
