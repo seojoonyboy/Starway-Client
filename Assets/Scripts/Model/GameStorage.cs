@@ -5029,18 +5029,11 @@ namespace com.snowballs.SWHJ.client.model
             
             //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
             List<PassReward> canReceiveTotalRewards = new List<PassReward>();
-            if (passEventData.passDto.level == 0)
-            {
-                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel == currentUserPassLevel);
-            }
-            else
-            {
-                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
-            }
+            canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
-            
+
             int count = isPremiumUser ? 
                 canReceiveTotalRewards.Count * 2 - alreadyReceivedNormalRewards.Count - alreadyReceivedPremiumRewards.Count : 
                 canReceiveTotalRewards.Count - alreadyReceivedNormalRewards.Count;
@@ -5064,7 +5057,10 @@ namespace com.snowballs.SWHJ.client.model
             
             if(targetIndex != -1)
             {
-                this.PassEventDisplayList[targetIndex].passDto = newPassDto;
+                this.PassEventDisplayList[targetIndex].passDto.level = newPassDto.level;
+                this.PassEventDisplayList[targetIndex].passDto.totalExp = newPassDto.totalExp;
+                this.PassEventDisplayList[targetIndex].passDto.exp = newPassDto.exp;
+                this.PassEventDisplayList[targetIndex].passDto.bonus = newPassDto.bonus;
             }
         }
 
