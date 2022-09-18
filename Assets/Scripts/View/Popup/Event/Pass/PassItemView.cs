@@ -153,9 +153,6 @@ public class PassItemView : EnhancedScrollerCellView
             this.infiniteGoldArea.gameObject.SetActive(false);
             this.rewardArea.gameObject.SetActive(true);
 
-            this.Reset(true);
-            this.Reset(false);
-
             //focus 되었을 때 배경 텍스쳐 세팅
             {
                 WWWFile.DownloadPath downloadPath =
@@ -268,7 +265,7 @@ public class PassItemView : EnhancedScrollerCellView
             {
                 this.bgOn.SetActive(data.itemIndex == data.currentPassLevel + 1);
             }
-
+            
             //보상을 받지 않은 상태
             if (this.passRewardDto == null)
             {
@@ -285,7 +282,6 @@ public class PassItemView : EnhancedScrollerCellView
                     //프리미엄 구동중이 아닌경우
                     else
                     {
-                        this.Reset(true);
                         this.premiumReceiveButton.onClick.RemoveAllListeners();
                         this.premiumReceiveButton.onClick.AddListener(() =>
                         {
@@ -306,7 +302,6 @@ public class PassItemView : EnhancedScrollerCellView
                     //프리미엄 구동중이 아닌경우
                     else
                     {
-                        this.Reset(true);
                         this.premiumReceiveButton.onClick.RemoveAllListeners();
                         this.premiumReceiveButton.onClick.AddListener(() =>
                         {
@@ -315,33 +310,27 @@ public class PassItemView : EnhancedScrollerCellView
                     }
                 }
             }
-            //보상 이미 받은 상태
+            //보상 무언가 받음
             else
             {
-                //보상을 받을 수 있는 레벨에 도달한 경우
+                //노말 받은 경우
                 if (this.passRewardDto.normal)
                 {
                     this.SetNormalRewardsState(STATE.Received);
                 }
-
-                //프리미엄 구독중이고
-                if (isPremium)
+                else
                 {
-                    //받은 상태인 경우
-                    if (this.passRewardDto.premium)
-                    {
-                        this.SetPremiumRewardsState(STATE.Received);
-                    }
-                    //받지 않은 상태인 경우
-                    else
-                    {
-                        this.SetPremiumRewardsState(STATE.UnReceived);
-                    }
+                    this.SetNormalRewardsState(STATE.UnReceived);
+                }
+                
+                //받은 상태인 경우
+                if (this.passRewardDto.premium)
+                {
+                    this.SetPremiumRewardsState(STATE.Received);
                 }
                 else
                 {
-                    //프리미엄 구독 상태는 아니지만 실수로 수령한 경우임
-                    this.SetPremiumRewardsState(STATE.None);
+                    this.SetPremiumRewardsState(STATE.UnReceived);
                 }
             }
         }
@@ -401,6 +390,13 @@ public class PassItemView : EnhancedScrollerCellView
 
     private void SetNormalRewardsState(STATE state)
     {
+        // if (this.passRewardDto != null)
+        // {
+        //     SBDebug.Log(string.Format("this.passRewardDto.code : {0}",this.passRewardDto.code));
+        //     SBDebug.Log(string.Format("this.passRewardDto.normal : {0}",this.passRewardDto.normal));
+        //     SBDebug.Log(string.Format("this.passRewardDto.premium : {0}",this.passRewardDto.premium));
+        // }
+
         this.Reset(false);
         this.normalReceiveButton.onClick.RemoveAllListeners();
         switch (state)
@@ -426,8 +422,12 @@ public class PassItemView : EnhancedScrollerCellView
         }
     }
 
+    private bool isAlreadyClicked = false;
     public void OnClickRequestRewardButton(bool isPremium)
     {
+        if(isAlreadyClicked) return;
+        isAlreadyClicked = true;
+        
         if (isPremium)
         {
             if (this.premiumLockStateObj.activeSelf)
@@ -514,6 +514,8 @@ public class PassItemView : EnhancedScrollerCellView
             {
                 SBDebug.Log("<color=red>수령 요청 실패</color>");
             }
+
+            isAlreadyClicked = false;
         });
     }
 

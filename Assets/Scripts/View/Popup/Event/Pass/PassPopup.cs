@@ -433,11 +433,15 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         }
     }
 
+    private bool isAlreadyClicked = false;
     /// <summary>
     /// 이벤트 종료시 모두 받기 버튼 클릭을 통한 보상 요청
     /// </summary>
     public void RequestAllRewards()
     {
+        if(isAlreadyClicked) return;
+        isAlreadyClicked = true;
+        
         Params pB = paramBuffer as Params;
         PassReceiveDto passReceiveDto = new PassReceiveDto(pB.passCode, true);
         RequestDto<PassReceiveDto> requestDto =
@@ -466,6 +470,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                     {
                         SBDebug.Log("<color=red>수령 Ack 실패</color>");
                     }
+                    
+                    isAlreadyClicked = false;
                 });
                 
                 this.ToastMessage(82);
@@ -479,12 +485,17 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
                 ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
                 itemStorage.GetReward(responseDto.data);
+
+                pB.passDto.canReceiveBonus = false;
+                this.receiveAllButton.interactable = false;
+                this.receiveAllButton.image.material = this.greyScale;
                 
                 this.RefreshForce(pB);
             }
             else
             {
                 SBDebug.Log("<color=red>수령 요청 실패</color>");
+                isAlreadyClicked = false;
             }
         });
     }
@@ -827,21 +838,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     private void OnEndTime()
     {
         if(isTimeEndTaskCalled) return;
-
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        int targetLocaleCode = 9992;
-        if (playerStorage.Locale == "ko")
-        {
-            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].KoKR;
-        }
-        else
-        {
-            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
-        }
-
-        Params pB = paramBuffer as Params;
-        this.TogglePremiumButton(pB.passDto);
+        
         this.isTimeEndTaskCalled = true;
+        Params pB = paramBuffer as Params;
+        pB.passDto.canReceiveBonus = true;
+        this.RefreshForce(pB);
     }
 
     public void OpenInfoPopup()
