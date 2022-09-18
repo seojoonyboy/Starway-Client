@@ -5064,12 +5064,7 @@ namespace com.snowballs.SWHJ.client.model
             
             if(targetIndex != -1)
             {
-                this.PassEventDisplayList[targetIndex].passDto.level = newPassDto.level;
-                
-                this.PassEventDisplayList[targetIndex].passDto.totalExp = newPassDto.totalExp;
-                this.PassEventDisplayList[targetIndex].passDto.exp = newPassDto.exp;
-                
-                this.PassEventDisplayList[targetIndex].passDto.bonus = newPassDto.bonus;
+                this.PassEventDisplayList[targetIndex].passDto = newPassDto;
             }
         }
 
