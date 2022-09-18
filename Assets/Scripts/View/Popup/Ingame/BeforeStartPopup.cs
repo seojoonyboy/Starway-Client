@@ -643,9 +643,11 @@ public class BeforeStartPopup : Popup
                         if (respDtoUsableItem != null)
                         {
                             playerStorage.Heart = respDtoUsableItem.value;
+                            playerStorage.HeartDto.value = respDtoUsableItem.value;
+                            playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
                         }
                     }
-                    
+
                     BroadcastTunnel<string, int>
                         .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
 

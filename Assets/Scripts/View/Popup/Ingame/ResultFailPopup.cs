@@ -194,7 +194,6 @@ public class ResultFailPopup : Popup
             if (heartUnlimitedItem == null)
             {
                 //보여주기용...(실제 갱신은 로비 돌아와서)
-                playerStorage.Heart -= 1;
                 
                 CommonProcessController.TrackEvent("Economy", "use_heart", "FailPopup", value: 1);
 
@@ -329,10 +328,25 @@ public class ResultFailPopup : Popup
                         GameStage.Start(requestDto, respDto =>
                         {
                             //프로토콜 response 값으로 하트를 갱신한다.
-                            var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
-                            if (respDtoUsableItem != null)
+                            if (respDto.data.item.usableItems != null)
                             {
-                                playerStorage.Heart = respDtoUsableItem.value;
+                                var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
+                                if (respDtoUsableItem != null)
+                                {
+                                    playerStorage.Heart = respDtoUsableItem.value;
+                                    playerStorage.HeartDto.value = respDtoUsableItem.value;
+                                    playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
+                                    
+                                    BroadcastTunnel<string, int>
+                                        .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+                                }
+                                else
+                                {
+                                    playerStorage.Heart -= 1;
+                                    
+                                    BroadcastTunnel<string, int>
+                                        .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+                                }
                             }
                             
                             LoadingIndicator.Hide();
