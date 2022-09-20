@@ -309,14 +309,13 @@ public class PassItemView : EnhancedScrollerCellView
                     {
                         this.SetPremiumRewardsState(STATE.None);
                     }
-                    //프리미엄 구동중이 아닌경우
+                    //프리미엄 구독중이 아닌경우
                     else
                     {
                         this.premiumReceiveButton.onClick.RemoveAllListeners();
-                        this.premiumReceiveButton.onClick.AddListener(() =>
-                        {
-                            this.passPopup.ToastMessage(22);
-                        });
+                        this.premiumReceiveButton.onClick.AddListener(
+                            () => this.OnClickToDescriptionModal(true)
+                        );
                     }
                 }
             }
