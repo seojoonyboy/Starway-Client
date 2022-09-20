@@ -559,9 +559,19 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
+                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
                     .GetBoxBundle();
-                passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                if (boxBundle != null)
+                {
+                    passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                }
+                else
+                {
+                    passPopup.OnOpenRewardDescriptionModal(
+                        this.passReward.PremiumReward,
+                        this.passReward.PremiumRewardValue
+                    );
+                }
             }
         }
         else
@@ -581,10 +591,18 @@ public class PassItemView : EnhancedScrollerCellView
 
                 if (targetItem != null)
                 {
-                    var boxBundle = targetItem.GetBoxBundle();
+                    var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
+                        .GetBoxBundle();
                     if (boxBundle != null)
                     {
                         passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                    }
+                    else
+                    {
+                        passPopup.OnOpenRewardDescriptionModal(
+                            this.passReward.NormalReward,
+                            this.passReward.NormalRewardValue
+                        );
                     }
                 }
             }
