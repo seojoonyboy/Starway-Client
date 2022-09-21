@@ -89,13 +89,13 @@ public class HeartAutoCharger : MonoBehaviour
 
                 if (timeSpanRestTimeToFullCharge.TotalSeconds < 60) return;
 
-                this.ScheduleHeartFullNotification(
-                    (int)timeSpanRestTimeToFullCharge.TotalSeconds,
-                    "하트 충전 알림",
-                    "하트가 모두 충전되었습니다."
-                );
-
-                SBDebug.Log(string.Format("<color=green>OnApplicationQuit {0}초 후 로컬 푸시 예정...</color>", (int)timeSpanRestTimeToFullCharge.TotalSeconds));
+                // this.ScheduleHeartFullNotification(
+                //     (int)timeSpanRestTimeToFullCharge.TotalSeconds,
+                //     "하트 충전 알림",
+                //     "하트가 모두 충전되었습니다."
+                // );
+                //
+                // SBDebug.Log(string.Format("<color=green>OnApplicationQuit {0}초 후 로컬 푸시 예정...</color>", (int)timeSpanRestTimeToFullCharge.TotalSeconds));
             }
 
             cb?.Invoke();
@@ -266,20 +266,20 @@ public class HeartAutoCharger : MonoBehaviour
                 this.focusOutNextHeartChargeTime = dtoChargeRefTime.AddSeconds(this.chargeTime);
                 SBDebug.Log(string.Format("<color=green>SJW #01 focusOutNextHeartChargeTime : {0}</color>", this.focusOutNextHeartChargeTime));
 
-                if (GameStorage.IsPushNotification)
+                if (GameStorage.IsPushNotification && this.IsLocalPushAvailable())
                 {
                     //하트 MAX 충전까지 남은 시간
                     int restNumberToCharge = (int)(this.chargeStandard - playerStorage.Heart);
                     var restDateTimeToFullCharge = this.focusOutNextHeartChargeTime.Value
                         .AddSeconds((restNumberToCharge - 1) * this.chargeTime);
                     var timeSpanRestTimeToFullCharge = restDateTimeToFullCharge - now;
-                    this.ScheduleHeartFullNotification(
-                        (int)timeSpanRestTimeToFullCharge.TotalSeconds,
-                        "하트 충전 알림",
-                        "하트가 모두 충전되었습니다."
-                    );
-
-                    SBDebug.Log(string.Format("<color=green>SJW on focus out {0}초 후 로컬 푸시 예정...</color>", timeSpanRestTimeToFullCharge.TotalSeconds));
+                    // this.ScheduleHeartFullNotification(
+                    //     (int)timeSpanRestTimeToFullCharge.TotalSeconds,
+                    //     "하트 충전 알림",
+                    //     "하트가 모두 충전되었습니다."
+                    // );
+                    //
+                    // SBDebug.Log(string.Format("<color=green>SJW on focus out {0}초 후 로컬 푸시 예정...</color>", timeSpanRestTimeToFullCharge.TotalSeconds));
                 }
             }
         }
@@ -362,6 +362,19 @@ public class HeartAutoCharger : MonoBehaviour
         
         if (timerCoroutine1 != null) StopCoroutine(timerCoroutine1);
         if (timerCoroutine2 != null) StopCoroutine(timerCoroutine2);
+    }
+    
+    private bool IsLocalPushAvailable()
+    {
+        try
+        {
+            int pushOnOffConfigCode = 12;
+            return SBDataSheet.Instance.GameConfig[pushOnOffConfigCode].booleanValue;
+        }
+        catch (Exception ex)
+        {
+            return false;
+        }
     }
 
     //하트 자동충전에 대한 타이머 (endTime값은 asset 정보로 전달)
