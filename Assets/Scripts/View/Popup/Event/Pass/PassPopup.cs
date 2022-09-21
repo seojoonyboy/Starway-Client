@@ -194,11 +194,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
                 float posY = closeBtnRect.localPosition.y;
-                closeBtnRect.localPosition = new Vector3(Screen.width / 2.0f - 80f, posY);
+                closeBtnRect.localPosition = new Vector3(470f, 880f);
 
                 RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
                 posY = infoBtnRect.localPosition.y;
-                infoBtnRect.localPosition = new Vector3(-1 * Screen.width / 2.0f + 80f, posY);
+                infoBtnRect.localPosition = new Vector3(-470f, 880f);
             }
             
             cb?.Invoke();
