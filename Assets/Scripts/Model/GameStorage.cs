@@ -1545,7 +1545,7 @@ namespace com.snowballs.SWHJ.client.model
             int nextLevel = 1;
             
             //현재 노말 스테이지가 전체 Table 레벨보다 낮으면 현재 StageDto의 Level로 세팅
-            if (GetCurrentNormalStageLevel < SBDataSheet.Instance.StageInfo.Values.Count)
+            if (GetCurrentNormalStageLevel < SBDataSheet.Instance.StageInfo.Values.Count + 1)
             {
                 nextLevel = GetCurrentNormalStageLevel;
                 stageMode = StageMode.NORMAL;
@@ -1568,7 +1568,7 @@ namespace com.snowballs.SWHJ.client.model
                     //챌린지 스테이지 진행정보가 있다면 다시..세부 검사 진행
                     
                     //현재 챌린지 StageDto 레벨이 ChallengeStage Table의 길이보다 작다면 현재 StageDto의 Level로 세팅
-                    if (GetCurrentChallengeStageLevel.Value < SBDataSheet.Instance.ChallengeStage.Values.Count)
+                    if (GetCurrentChallengeStageLevel.Value < SBDataSheet.Instance.ChallengeStage.Values.Count + 1)
                     {
                         nextLevel = GetCurrentChallengeStageLevel.Value;
                         stageMode = StageMode.CHALLENGE;
