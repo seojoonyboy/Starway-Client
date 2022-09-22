@@ -25,7 +25,7 @@ public class AutoplayController : BaseController
 
     public SpriteRenderer skillPointSpriteRenderer;
     
-    public Toggle isAutoPlay;
+    // public Toggle isAutoPlay;
 
     private int autoplayMaxCount = 10;
     private List<int> autoplayTurns = new List<int>();
@@ -33,9 +33,7 @@ public class AutoplayController : BaseController
     private Image prevButtonImage = null;
 
     [HideInInspector]
-    public bool isAutoplaying { get {
-        return this.isAutoPlay.isOn;
-    }}
+    public bool isAutoplaying = false;
 
     private bool isInitilized = false;
     private Text[] RecentFiles = new Text[6*9];
@@ -155,20 +153,24 @@ public class AutoplayController : BaseController
             this.paintButtonColor(image);
     }
 
-    public void OnClickIsAutoplay()
+    public void OnClickAutoplay()
     {
-        this.SavePrefs();
+        this.isAutoplaying = !this.isAutoplaying;
+        if (this.isAutoplaying) {
+            this.OnClickRELOAD();
+        }
+        // this.SavePrefs();
     }
 
     public void OnClickUNDO()
     {
-        this.isAutoPlay.isOn = false;
+        // this.isAutoPlay.isOn = false;
         BaseController.stageController.gameObject.SendMessage("Undo");
     }
 
     public void OnClickREDO()
     {
-        this.isAutoPlay.isOn = false;
+        // this.isAutoPlay.isOn = false;
         BaseController.stageController.gameObject.SendMessage("Redo");
     }
 
@@ -182,7 +184,7 @@ public class AutoplayController : BaseController
 
     private void paintButtonColor(Image image)
     {
-        if (null != prevButtonImage)
+        if (null != this.prevButtonImage)
             this.prevButtonImage.color = new Color(1f,1f,1f,1f);
         image.color = new Color(88f/255f, 1f, 142f/255f, 1f);
         this.prevButtonImage = image;
@@ -220,19 +222,19 @@ public class AutoplayController : BaseController
             this.stageName = "000";
             PlayerPrefs.SetString("StageName", this.stageName);
         }
-        if (PlayerPrefs.HasKey("IsAutoplay"))
-            this.isAutoPlay.isOn = 1 == PlayerPrefs.GetInt("IsAutoplay");
-        else {
-            this.isAutoPlay.isOn = true;
-            PlayerPrefs.SetInt("IsAutoplay", 1);
-        }
+        // if (PlayerPrefs.HasKey("IsAutoplay"))
+        //     this.isAutoPlay.isOn = 1 == PlayerPrefs.GetInt("IsAutoplay");
+        // else {
+        //     this.isAutoPlay.isOn = true;
+        //     PlayerPrefs.SetInt("IsAutoplay", 1);
+        // }
     }
 
     private void SavePrefs()
     {
         PlayerPrefs.SetString("StageName", this.stageName);
         PlayerPrefs.SetString("StagePath", this.datapathField.text);
-        PlayerPrefs.SetInt("IsAutoplay", this.isAutoPlay.isOn ? 1 : 0);
+        // PlayerPrefs.SetInt("IsAutoplay", this.isAutoPlay.isOn ? 1 : 0);
     }
 
     private void NextTrun(StageController stageController)
@@ -383,8 +385,9 @@ public class AutoplayController : BaseController
             string.Format("{0:F1}", standardDeviation) + "/" + 
             count.ToString();
         // 스테이지 다시 시작
-        if (count < this.autoplayMaxCount)
-            this.LoadStage();
+        // if (count < this.autoplayMaxCount)
+        //     this.LoadStage();
+        this.isAutoplaying = false;
     }
     
     private void OnApplicationFocus(bool focused)
