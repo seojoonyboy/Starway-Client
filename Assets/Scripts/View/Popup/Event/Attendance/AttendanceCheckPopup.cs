@@ -693,7 +693,7 @@ public class AttendanceCheckPopup : Popup
             }
             rewardItemViewParams.number = dailyReward.DailyCumCount;
             rewardItemViewParams.playerLocale = playerLocale;
-            rewardItemViewParams.isReceived = this.dailyDto.receivedCumRewards.Length >= dailyReward.DailyCumCount;
+            rewardItemViewParams.isReceived = i < this.dailyDto.receivedCumRewards.Length;
             rewardItemViewParams.dailyCumReward = dailyReward;
             rewardItemViewParams.descriptionModal = this.descriptionModal;
             
@@ -791,7 +791,7 @@ public class AttendanceCheckPopup : Popup
                             DailyCumReward dailyCumReward = this.dailyCumRewards[i];
                             
                             //누적보상에 도달한 경우
-                            if (dailyCumReward.DailyCumCount == eventData.dailyDto.receivedCumRewards.Length)
+                            if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
                             {
                                 VariationItemDto[] acquiredItems = new VariationItemDto[]
                                     { new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value) };
