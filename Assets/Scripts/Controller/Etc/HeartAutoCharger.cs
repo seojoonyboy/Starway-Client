@@ -237,7 +237,7 @@ public class HeartAutoCharger : MonoBehaviour
                 this.focusOutChargeRefTime = dtoChargeRefTime;
 
                 //충전 완료예정 시간
-                this.focusOutNextHeartChargeTime = dtoChargeRefTime.AddSeconds(this.chargeTime);
+                this.focusOutNextHeartChargeTime = AddInterval(this.focusOutChargeRefTime.Value);
                 SBDebug.Log(string.Format("<color=green>SJW #01 focusOutNextHeartChargeTime : {0}</color>", this.focusOutNextHeartChargeTime));
 
                 if (GameStorage.IsPushNotification && this.IsLocalPushAvailable())
@@ -255,6 +255,19 @@ public class HeartAutoCharger : MonoBehaviour
                     //
                     // SBDebug.Log(string.Format("<color=green>SJW on focus out {0}초 후 로컬 푸시 예정...</color>", timeSpanRestTimeToFullCharge.TotalSeconds));
                 }
+            }
+
+            DateTime AddInterval(DateTime serverBeginTime)
+            {
+                var endTime = serverBeginTime;
+                while (endTime < SBTime.Instance.ServerTime)
+                {
+                    SBDebug.Log("AddInterval");
+                    endTime = endTime.AddSeconds(this.chargeTime);
+                }
+
+                SBDebug.Log(endTime.ToString("o"));
+                return endTime;
             }
         }
 
