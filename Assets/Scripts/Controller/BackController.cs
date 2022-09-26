@@ -53,7 +53,7 @@ public class BackController : BaseController
         else if (!LT&&!T&&!RT && !L&&!R &&  LB&&!B&& RB) return "000-000-101";
         else if ( LT&&!T&&!RT && !L&&!R &&  LB&&!B&&!RB) return "100-000-100";
         else if ( LT&&!T&& RT && !L&&!R && !LB&&!B&& RB) return "101-000-001";
-        else if (!LT&&!T&&!RT && !L&&!R &&  LB&&!B&& RB) return "001-000-101";
+        else if (!LT&&!T&& RT && !L&&!R &&  LB&&!B&& RB) return "001-000-101";
         else if ( LT&&!T&&!RT && !L&&!R &&  LB&&!B&& RB) return "100-000-101";
         else if ( LT&&!T&& RT && !L&&!R &&  LB&&!B&&!RB) return "101-000-100";
         else if ( LT&&!T&& RT && !L&&!R &&  LB&&!B&& RB) return "101-000-101";

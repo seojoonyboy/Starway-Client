@@ -12,6 +12,7 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
+using System;
 
 public class LanguageSettingsPopup : Popup
 {
