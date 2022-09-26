@@ -259,7 +259,7 @@ public class HeartAutoCharger : MonoBehaviour
 
             DateTime AddInterval(DateTime serverBeginTime)
             {
-                var endTime = serverBeginTime;
+                var endTime = serverBeginTime.AddSeconds(this.chargeTime);
                 while (endTime < SBTime.Instance.ServerTime)
                 {
                     SBDebug.Log("AddInterval");
@@ -459,7 +459,7 @@ public class HeartAutoCharger : MonoBehaviour
 
         DateTime AddInterval(DateTime serverBeginTime)
         {
-            var endTime = serverBeginTime;
+            var endTime = serverBeginTime.AddSeconds(this.chargeTime);
             while (endTime < SBTime.Instance.ServerTime)
             {
                 SBDebug.Log("AddInterval");
