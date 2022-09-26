@@ -154,7 +154,41 @@ public class HeartAutoCharger : MonoBehaviour
                     }
                     else
                     {
-                        SBDebug.Log(string.Format("<color=green>SJW #03 일반 하트 충전시간 이전에 돌아옴 </color>"));
+                         //이미 하트가 MAX인 경우 발동하지 않는다.
+                        if (playerStorage.Heart >= this.chargeStandard)
+                        {
+                            SBDebug.Log("<color=green>SJW #02 하트 가득참 </color>");
+                            // Reset();
+                            return;
+                        }
+
+                        //다음 충전 예정시간 이후로 돌아온 경우
+                        if (this.focusOutNextHeartChargeTime.Value < now)
+                        {
+                            SBDebug.Log(string.Format("<color=green>SJW #03 일반 하트 충전시간 뒤에 돌아옴 </color>"));
+
+                            TimeSpan timeSpanBetweenNowAndChargeRefTime =
+                                now.Subtract(this.focusOutNextHeartChargeTime.Value);
+
+                            int res1 = (int)((float)timeSpanBetweenNowAndChargeRefTime.TotalMinutes * 60 /
+                                             this.chargeTime) + 1;
+                            int wantChargeAmount = res1 * this.chargeAmount;
+
+                            DateTime nextChargeRefTime = this.focusOutChargeRefTime.Value
+                                .AddSeconds(this.chargeTime * res1);
+                            string strNextChargeRefTime =
+                                SBTime.Instance.localTimeToUTC(nextChargeRefTime).ToString("o");
+                            SBDebug.Log(string.Format("<color=green>SJW #03 strNextChargeRefTime 값 : {0}</color>",
+                                strNextChargeRefTime));
+
+                            playerStorage.Heart += wantChargeAmount;
+                            if (playerStorage.Heart > this.chargeStandard) playerStorage.Heart = this.chargeStandard;
+                            playerStorage.HeartDto.chargeReferenceTime = strNextChargeRefTime;
+                        }
+                        else
+                        {
+                            SBDebug.Log(string.Format("<color=green>SJW #03 일반 하트 충전시간 이전에 돌아옴 </color>"));
+                        }
                     }
                 }
             }
