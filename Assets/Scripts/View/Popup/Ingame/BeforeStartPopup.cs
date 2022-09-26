@@ -633,6 +633,7 @@ public class BeforeStartPopup : Popup
                         //DateTime nextDateTime = SBTime.Instance
                         //      .stringToDateTime(dtoServerTime);
                         playerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
+                        GameScene.Instance.HeartAutoCharger.CheckCondition();
                     }
 
                     CommonProcessController.TrackEvent("Economy", "use_heart", "StartPopup", value: 1);
@@ -646,12 +647,15 @@ public class BeforeStartPopup : Popup
                             playerStorage.Heart = respDtoUsableItem.value;
                             playerStorage.HeartDto.value = respDtoUsableItem.value;
                             playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
+                            
+                            GameScene.Instance.HeartAutoCharger.CheckCondition();
                         }
                     }
-
-                    BroadcastTunnel<string, int>
-                        .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
-
+                    else
+                    {
+                        SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
+                    }
+                    
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
 
                     effectController.ResourceAddEffect(
