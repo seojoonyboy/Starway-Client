@@ -389,9 +389,7 @@ public class HeartAutoCharger : MonoBehaviour
     {
         yield return null;
 
-        DateTime? endTime = AddInterval(serverBeginTime);
-        if(endTime == null) yield break;
-        
+        var endTime = AddInterval(serverBeginTime);
         var wfef = new WaitForEndOfFrame();
         
         DateTime now = serverBeginTime;
@@ -406,7 +404,7 @@ public class HeartAutoCharger : MonoBehaviour
             
             if (now <= endTime)
             {
-                remainingTime = endTime.Value - now;
+                remainingTime = endTime - now;
                 this.UpdateRemainingTimeText(remainingTime);
             }
             else
@@ -416,12 +414,12 @@ public class HeartAutoCharger : MonoBehaviour
                 playerStorage.Heart += this.chargeAmount;
 
                 Debug.Log("AddSec : " + this.chargeTime);
-                DateTime nextDateTime = SBTime.Instance.UTCServerTime;
+                // DateTime nextDateTime = SBTime.Instance.UTCServerTime;
                 
-                SBDebug.Log(string.Format("playerStorage.HeartDto.chargeReferenceTime : {0}", nextDateTime));
-                SBDebug.Log(string.Format("playerStorage.HeartDto.nextDateTime.ToString('o') : {0}", nextDateTime.ToString("o")));
+                // SBDebug.Log(string.Format("playerStorage.HeartDto.chargeReferenceTime : {0}", nextDateTime));
+                // SBDebug.Log(string.Format("playerStorage.HeartDto.nextDateTime.ToString('o') : {0}", nextDateTime.ToString("o")));
                 
-                playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
+                // playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
                 this.heartAmountText.text = playerStorage.Heart.ToString();
                 
                 this.CheckCondition();
@@ -432,17 +430,25 @@ public class HeartAutoCharger : MonoBehaviour
         }
         while (now <= endTime);
 
-        DateTime? AddInterval(DateTime serverBeginTime)
+        DateTime AddInterval(DateTime serverBeginTime)
         {
-            var endTime = serverBeginTime.AddSeconds(chargeTime);
-
-            if (endTime < SBTime.Instance.ServerTime)
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            SBDebug.Log("SJW TEST before : " + serverBeginTime.ToString("o"));
+            DateTime endTime;
+            if (serverBeginTime.AddSeconds(this.chargeTime) < SBTime.Instance.ServerTime)
             {
-                SBDebug.Log("AddInterval");
-                AddInterval(endTime);
-                return null;
+                endTime = serverBeginTime
+                    .AddSeconds(
+                        chargeTime * (this.chargeStandard - playerStorage.HeartDto.value - 1)
+                    );
             }
-            SBDebug.Log(endTime.ToString("o"));
+            else
+            {
+                endTime = serverBeginTime.AddSeconds(this.chargeTime);
+            }
+            SBDebug.Log("SJW TEST this.chargeStandard - playerStorage.HeartDto.value : " + (this.chargeStandard - playerStorage.HeartDto.value));
+            SBDebug.Log("SJW TEST after : " + endTime.ToString("o"));
+            // playerStorage.HeartDto.chargeReferenceTime = endTime.ToString("o");
             return endTime;
         }
     }
