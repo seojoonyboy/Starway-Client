@@ -183,7 +183,7 @@ public class HeartAutoCharger : MonoBehaviour
 
                             playerStorage.Heart += wantChargeAmount;
                             if (playerStorage.Heart > this.chargeStandard) playerStorage.Heart = this.chargeStandard;
-                            playerStorage.HeartDto.chargeReferenceTime = strNextChargeRefTime;
+                            // playerStorage.HeartDto.chargeReferenceTime = strNextChargeRefTime;
                         }
                         else
                         {
@@ -446,7 +446,7 @@ public class HeartAutoCharger : MonoBehaviour
                 SBDebug.Log(string.Format("playerStorage.HeartDto.chargeReferenceTime : {0}", nextDateTime));
                 SBDebug.Log(string.Format("playerStorage.HeartDto.nextDateTime.ToString('o') : {0}", nextDateTime.ToString("o")));
 
-                playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
+                // playerStorage.HeartDto.chargeReferenceTime = nextDateTime.ToString("o");
                 this.heartAmountText.text = playerStorage.Heart.ToString();
 
                 this.CheckCondition();
