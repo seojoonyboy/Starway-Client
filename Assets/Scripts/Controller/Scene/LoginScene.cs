@@ -275,7 +275,6 @@ public class LoginScene : Scene
         bool isSceneLoaded = false;
         SceneController.OpenScene(SceneController.Scene.Lobby, () =>
         {
-            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
             isSceneLoaded = true;
         });
 

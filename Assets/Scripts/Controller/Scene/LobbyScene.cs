@@ -831,22 +831,17 @@ namespace com.snowballs.SWHJ.presenter
                     CoroutineTaskManager.AddTask(CheckNewEvents(signal));
 
                     this.WaitUpcomingDailyEvent();
-                 
-                    //test code
-                    /*
-                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                    var upcomingDailyEvents = eventStorage.GetUpcomingDailyEvents();
-                    SBDebug.Log(string.Format("On Day Changed. Upcoming DailyEvent exist! count : {0}", upcomingDailyEvents.Count));
-                    foreach (DailyBonusInfo dailyBonusInfo in upcomingDailyEvents)
-                    {
-                        SBDebug.Log(string.Format("Upcoming DailyEvent code : {0}", dailyBonusInfo.Code));
-                    }
-
-                    var newDailyEvents = eventStorage.GetNewDailyEvents();
-                    SBDebug.Log("!!!");
-                    */
-                    //end test code
                     
+                    var heartDto =
+                        GameStorage.Instance.GetStorage<PlayerStorage>().HeartDto;
+
+                    string chargeReferenceTime = heartDto.chargeReferenceTime;
+                    int heartNumber = (int)heartDto.value;
+
+                    SBDebug.Log("SJW TEST : ChargeReferenceTime : " + chargeReferenceTime.ToString());
+                    SBDebug.Log("SJW TEST Heart Number : " + heartNumber.ToString());
+                    
+                    GameScene.Instance.HeartAutoCharger.CheckCondition();
                     break;
             }
         }

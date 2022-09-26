@@ -297,8 +297,7 @@ namespace com.snowballs.SWHJ.presenter
                 int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
 
                 GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
-
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+                GameScene.Instance.HeartAutoCharger.CheckCondition();
             }
 
 

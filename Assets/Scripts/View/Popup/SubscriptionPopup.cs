@@ -343,9 +343,8 @@ public class SubscriptionPopup : Popup
                             int heartItemProductionCode = (int)PaymentItem.Heart;
                             int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
                             GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
-                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
-
-
+                            
+                            GameScene.Instance.HeartAutoCharger.CheckCondition();
                         });
                         // 해당팝업 리프레시 필요.
                     });

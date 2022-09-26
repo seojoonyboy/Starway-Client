@@ -336,16 +336,12 @@ public class ResultFailPopup : Popup
                                     playerStorage.Heart = respDtoUsableItem.value;
                                     playerStorage.HeartDto.value = respDtoUsableItem.value;
                                     playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
-                                    
-                                    BroadcastTunnel<string, int>
-                                        .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
                                 }
                                 else
                                 {
+                                    SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
                                     playerStorage.Heart -= 1;
-                                    
-                                    BroadcastTunnel<string, int>
-                                        .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+                                    GameScene.Instance.HeartAutoCharger.CheckCondition();
                                 }
                             }
                             
