@@ -389,8 +389,7 @@ public class HeartAutoCharger : MonoBehaviour
     {
         yield return null;
 
-        DateTime? endTime = AddInterval(serverBeginTime);
-        if(endTime == null) yield break;
+        DateTime endTime = AddInterval(serverBeginTime);
         
         var wfef = new WaitForEndOfFrame();
         
@@ -406,7 +405,7 @@ public class HeartAutoCharger : MonoBehaviour
             
             if (now <= endTime)
             {
-                remainingTime = endTime.Value - now;
+                remainingTime = endTime - now;
                 this.UpdateRemainingTimeText(remainingTime);
             }
             else
@@ -432,16 +431,15 @@ public class HeartAutoCharger : MonoBehaviour
         }
         while (now <= endTime);
 
-        DateTime? AddInterval(DateTime serverBeginTime)
+        DateTime AddInterval(DateTime serverBeginTime)
         {
-            var endTime = serverBeginTime.AddSeconds(chargeTime);
-
-            if (endTime < SBTime.Instance.ServerTime)
+            var endTime = serverBeginTime;
+            while (endTime < SBTime.Instance.ServerTime)
             {
                 SBDebug.Log("AddInterval");
-                AddInterval(endTime);
-                return null;
+                endTime = endTime.AddSeconds(this.chargeTime);
             }
+            
             SBDebug.Log(endTime.ToString("o"));
             return endTime;
         }
