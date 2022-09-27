@@ -762,25 +762,25 @@ public static class CommonProcessController
     // 나중에 ! 붙여야함.
     public static void TrackEvent(string category, string name, string parameter1, string parameter2, string value1Name, long value1, string value2Name = null, long value2 = 0, string value3Name = null, long value3 = 0)
     {
-#if SBDebug
+#if !SBDebug && !ENABLE_SELECT_SERVER
         TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2, value1Name, value1, value2Name = null, value2 = 0, value3Name = null, value3 = 0);
 #endif
     }
     public static void TrackEvent(string category, string name, string parameter1, string parameter2 = null, long value = 0)
     {
-#if SBDebug
+#if !SBDebug && !ENABLE_SELECT_SERVER
         TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2 = null, value = 0);
 #endif
     }
     public static void TrackEvent(string category, string name, long value)
     {
-#if SBDebug
+#if !SBDebug && !ENABLE_SELECT_SERVER
         TapjoyUnity.Tapjoy.TrackEvent(category, name, value);
 #endif
     }
     public static void TrackEvent(string name, long value = 0)
     {
-#if SBDebug
+#if !SBDebug && !ENABLE_SELECT_SERVER
         TapjoyUnity.Tapjoy.TrackEvent(name, value = 0);
 #endif
     }
