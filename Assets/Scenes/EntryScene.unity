@@ -564,7 +564,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: https://swhj-asset-live.snowballs.kr/access/live.json
+      value: https://swhj-asset-live.snowballs.kr/access/sbswkimhj-alpha.json
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
@@ -1066,7 +1066,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: https://swkd-asset-dev.snowballs.kr/access/sbswkangdaniel-alpha.json
+      value: https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-alpha.json
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
