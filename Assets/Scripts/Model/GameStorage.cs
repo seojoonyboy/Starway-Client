@@ -2738,23 +2738,26 @@ namespace com.snowballs.SWHJ.client.model
 
         public void AddCard(CardDto[] cardDto)
         {
-            for (int i = 0; i < cardDto.Length; i++)
+            if (cardDto != null)
             {
-                // 해당 딕셔너리에 해당카드의 코드가 없으면 추가.
-                if (!this.MyCardDictionary.ContainsKey(cardDto[i].code))
+                for (int i = 0; i < cardDto.Length; i++)
                 {
-                    CardItem newCard = new CardItem(cardDto[i]);
-                    this.MyCardDictionary.Add(cardDto[i].code, newCard);
-                }
-                else
-                {
-                    // 새로 얻었을때.
-                    if (this.MyCardDictionary[cardDto[i].code].grade == CardGradeType.None)
+                    // 해당 딕셔너리에 해당카드의 코드가 없으면 추가.
+                    if (!this.MyCardDictionary.ContainsKey(cardDto[i].code))
                     {
-                        //eowls.
-                        DotController.AddCard(cardDto[i].code);
+                        CardItem newCard = new CardItem(cardDto[i]);
+                        this.MyCardDictionary.Add(cardDto[i].code, newCard);
                     }
-                    this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i]);
+                    else
+                    {
+                        // 새로 얻었을때.
+                        if (this.MyCardDictionary[cardDto[i].code].grade == CardGradeType.None)
+                        {
+                            //eowls.
+                            DotController.AddCard(cardDto[i].code);
+                        }
+                        this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i]);
+                    }
                 }
             }
         }

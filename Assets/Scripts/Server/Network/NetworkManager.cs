@@ -922,23 +922,60 @@ namespace Snowballs.Network
                     {
 						case "StageRewardInfo":
 							if (GameScene.unreceivedStageReward != null)
-								GameScene.unreceivedStageReward.Clear();
+                            {
+								var targetItem = GameScene.unreceivedStageReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null) 
+									GameScene.unreceivedStageReward.Remove(targetItem);
+							}
 							break;
 
 						case "DailyBonusInfo":
 							if (GameScene.unreceivedDailyBonusReward != null)
-								GameScene.unreceivedDailyBonusReward.Clear();
+							{
+								var targetItem = GameScene.unreceivedDailyBonusReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedDailyBonusReward.Remove(targetItem);
+							}
 							break;
 
 						case "PassInfo":
 							if (GameScene.unreceivedPassReward != null)
-								GameScene.unreceivedPassReward.Clear();
+							{
+								var targetItem = GameScene.unreceivedPassReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedPassReward.Remove(targetItem);
+							}
 							break;
 
 						case "Advertisement":
 							if (GameScene.unreceivedADReward != null)
-								GameScene.unreceivedADReward.Clear();
+							{
+								var targetItem = GameScene.unreceivedADReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedADReward.Remove(targetItem);
+							}
 							break;
+
+						case "CardGacha":
+							if (GameScene.unreceivedCardGachaReward != null)
+							{
+								var targetItem = GameScene.unreceivedCardGachaReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedCardGachaReward.Remove(targetItem);
+							}
+							break;
+
+						// 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
+						/*
+						default:
+							if (GameScene.unreceivedEtcReward != null)
+							{
+								var targetItem = GameScene.unreceivedEtcReward.Find(x => x.resource == requestDto.data.resource && x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedEtcReward.Remove(targetItem);
+							}
+							break;
+						*/
 					}
 				}
 

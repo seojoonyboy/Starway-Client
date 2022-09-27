@@ -125,7 +125,8 @@ public static class CommonProcessController
         HistoryDto dto = new HistoryDto(resource, buyNo);
 
         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-        GameHistory.Ack(requestDto, ackResponse =>
+        var networkManager = GameScene.Instance.NetworkManager;
+        networkManager.Ack(requestDto, ackResponse =>
         {
             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
             {

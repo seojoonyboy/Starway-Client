@@ -980,7 +980,12 @@ namespace com.snowballs.SWHJ.presenter
                 yield return RequestUnreceivedDailyRewards();
                 yield return RequestUnreceivedPassRewards();
                 yield return RequestUnreceivedADRewards();
+                yield return RequestUnreceivedCardGachaRewards();
 
+                // 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
+                /*
+                yield return RequestUnreceivedEtcRewards();
+                */
                 this.StateChange(STATE.CheckTutorialVideo);
             }
 
@@ -1176,6 +1181,104 @@ namespace com.snowballs.SWHJ.presenter
                             isFinished = true;
                         }
                     }); 
+
+                    yield return new WaitUntil(() => isFinished);
+                }
+            }
+
+            IEnumerator RequestUnreceivedCardGachaRewards()
+            {
+                if (GameScene.unreceivedCardGachaReward == null) yield break;
+
+                //deep copy queue
+                List<InvokeDto> copiedList = new List<InvokeDto>(GameScene.unreceivedCardGachaReward);
+
+                foreach (var invokeDto in copiedList)
+                {
+                    bool isFinished = false;
+                    SBDebug.Log("[INVOKE] Dequeue unreceivedCardGachaReward : " + invokeDto.value);
+
+                    HistoryDto dto = new HistoryDto("CardGacha", invokeDto.value);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            SBDebug.Log("[INVOKE] RequestUnreceivedCardGachaRewardTask finished : " + invokeDto.value);
+
+                            GameHistory.Check(historyRequestDto, responseDto =>
+                            {
+                                if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                                {
+                                    var targetItem = GameScene.unreceivedCardGachaReward.Find(x => x.value == invokeDto.value);
+                                    if (targetItem != null) GameScene.unreceivedCardGachaReward.Remove(targetItem);
+
+                                    SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
+
+                                    isFinished = true;
+                                }
+                                else
+                                {
+                                    isFinished = true;
+                                }
+                            });
+                        }
+                        else
+                        {
+                            isFinished = true;
+                        }
+                    });
+
+                    yield return new WaitUntil(() => isFinished);
+                }
+            }
+
+            IEnumerator RequestUnreceivedEtcRewards()
+            {
+                if (GameScene.unreceivedEtcReward == null) yield break;
+
+                //deep copy queue
+                List<InvokeDto> copiedList = new List<InvokeDto>(GameScene.unreceivedEtcReward);
+
+                foreach (var invokeDto in copiedList)
+                {
+                    bool isFinished = false;
+                    SBDebug.Log("[INVOKE] Dequeue unreceivedEtcReward : " + invokeDto.value);
+
+                    HistoryDto dto = new HistoryDto(invokeDto.resource, invokeDto.value);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            SBDebug.Log("[INVOKE] RequestunreceivedEtcRewardTask finished : " + invokeDto.value);
+
+                            GameHistory.Check(historyRequestDto, responseDto =>
+                            {
+                                if (responseDto != null && ((ResponseCode)responseDto.code == ResponseCode.OK))
+                                {
+                                    var targetItem = GameScene.unreceivedEtcReward.Find(x => x.resource == invokeDto.resource && x.value == invokeDto.value);
+                                    if (targetItem != null) GameScene.unreceivedEtcReward.Remove(targetItem);
+
+                                    SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
+
+                                    isFinished = true;
+                                }
+                                else
+                                {
+                                    isFinished = true;
+                                }
+                            });
+                        }
+                        else
+                        {
+                            isFinished = true;
+                        }
+                    });
 
                     yield return new WaitUntil(() => isFinished);
                 }
@@ -1547,10 +1650,6 @@ namespace com.snowballs.SWHJ.presenter
 
             this.RemoveMainViewEvents();
             this.RemoveNotify();
-            
-            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.UNCONFIRMED);
-            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.DAILY_EVENT);
-            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.PASS);
             
             if(_requestUnReceivedRewardsCoroutine != null)
                 CoroutineTaskManager.RemoveTask(_requestUnReceivedRewardsCoroutine);
