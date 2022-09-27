@@ -382,7 +382,8 @@ public class StageController : BaseController
                 } else {
                     if (block.type == BlockType.Barricade) {
                         TopController controller = this.FindTopController(block);
-                        controller.showBarricadeChangeEffect();
+                        if (null != controller)
+                            controller.showBarricadeChangeEffect();
                     }
                 }
             } else {
@@ -855,7 +856,8 @@ public class StageController : BaseController
                         this.UpdateDashboard();
                 } else {
                     TopController controller = this.FindTopController(block);
-                    controller.showBarricadeChangeEffect();
+                    if (null != controller)
+                        controller.showBarricadeChangeEffect();
                 }
             } else {
                 // 미들블록(기본블록)을 처리한다.
