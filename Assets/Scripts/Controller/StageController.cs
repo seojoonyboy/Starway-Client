@@ -2270,8 +2270,7 @@ public class StageController : BaseController
 
     private IEnumerator FlyPaperAirplane(Cell fromCell, Cell toCell)
     {
-        GameObject prefab = IngameFxResource.Instance
-            .GetPrefab(IngameFxResource.PrefabType.CreateAirplane);
+        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.CreateAirplane);
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
 
         // z-index 정리
@@ -2368,9 +2367,9 @@ public class StageController : BaseController
     {
         Block block = cell.topBlock;
         if (null != block) {
-            // TODO: 창살 삭제 애니메이션을 넣어줘야 한다.
-            TopController controller = this.transform.Find("TB" + block.ToString())?.gameObject.GetComponent<TopController>();
-            StartCoroutine(controller.Remove(0.1f));
+            TopController controller = this.FindTopController(block);
+            if (null != controller)
+                StartCoroutine(controller.Remove(0.1f));
             if (AudioController.IsSoundEffect)
                 this.audioRemoveBlock.Play();
             bool regen = false;
@@ -2403,26 +2402,28 @@ public class StageController : BaseController
         Block block = cell.bottomBlock;
         if (null != block) {
             // TODO: 잔디&뽁뽁이 삭제 애니매이션을 넣어야 한다.
-            BottomController controller = this.transform.Find("BB" + block.ToString())?.gameObject.GetComponent<BottomController>();
-            if (AudioController.IsSoundEffect)
-                this.audioRemoveBlock.Play();
             bool regen = false;
-            switch (block.type) {
-                case BlockType.Grass:
-                    regen = this.stage.ClearCountdown(ClearType.Grass);
-                    StartCoroutine(controller.removeGrassWithEffect(0.1f));
-                    break;
-                case BlockType.Snow:
-                    regen = this.stage.ClearCountdown(ClearType.Snow);
-                    StartCoroutine(controller.removeGrassWithEffect(0.1f));
-                    break;
-                case BlockType.Puddle:
-                    regen = this.stage.ClearCountdown(ClearType.Puddle);
-                    Destroy(controller.gameObject);
-                    break;
+            BottomController controller = this.FindBottomController(block);
+            if (controller) {
+                if (AudioController.IsSoundEffect)
+                    this.audioRemoveBlock.Play();
+                switch (block.type) {
+                    case BlockType.Grass:
+                        regen = this.stage.ClearCountdown(ClearType.Grass);
+                        StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                        break;
+                    case BlockType.Snow:
+                        regen = this.stage.ClearCountdown(ClearType.Snow);
+                        StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                        break;
+                    case BlockType.Puddle:
+                        regen = this.stage.ClearCountdown(ClearType.Puddle);
+                        Destroy(controller.gameObject);
+                        break;
+                }
+                this.stage.RemoveBottomBlock(cell);
+                this.lastWeedsCount++;
             }
-            this.stage.RemoveBottomBlock(cell);
-            this.lastWeedsCount++;
             return regen;
         } else
             return false;
