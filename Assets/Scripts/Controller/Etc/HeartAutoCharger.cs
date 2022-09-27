@@ -488,7 +488,7 @@ public class HeartAutoCharger : MonoBehaviour
             if(!gameObject.activeSelf) { yield break; }
             now = SBTime.Instance.ServerTime;
 
-            if(!this.hasFocus) yield break;
+            // if(!this.hasFocus) yield break;
 
             if (now <= endTime)
             {
