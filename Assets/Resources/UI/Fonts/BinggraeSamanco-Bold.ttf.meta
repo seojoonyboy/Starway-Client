@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: b0df81e84e244bf43af7bc140844544b
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Binggrae Samanco
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 3c57c33390eafb641a9e5b71bf0be5c3, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

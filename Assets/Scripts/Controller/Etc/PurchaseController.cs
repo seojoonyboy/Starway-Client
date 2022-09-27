@@ -432,10 +432,12 @@ public class PurchaseController : IStoreListener
             StoreController.ConfirmPendingPurchase(StoreController.products.WithID(sku));
 
             /// Tapjoy쪽으로 구매 이벤트 전송.
+#if !SBDebug && !ENABLE_SELECT_SERVER
 #if UNITY_ANDROID
             TapjoyUnity.Tapjoy.TrackPurchaseInGooglePlayStore(skuDetail, purchaseData, dataSignature);
 #elif UNITY_IOS
             TapjoyUnity.Tapjoy.TrackPurchaseInAppleAppStore(sku, "KRW", GetProductInfo(sku).LocalPrice, transactionId);
+#endif
 #endif
 
             if (PlayerPrefs.HasKey(sku))
