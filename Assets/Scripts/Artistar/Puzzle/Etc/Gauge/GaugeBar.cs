@@ -15,8 +15,8 @@ public class GaugeBar : MonoBehaviour
     private float curProgress = 0;
 
     public float padding = 24.0f;
-    public float innerGaugeWidth = 870;
-    public float innerGaugeHeight = 68.7f;
+    public float innerGaugeWidth = 884;
+    public float innerGaugeHeight = 56.38f;
     
     public void StartLoadingGauge(string msg = null)
     {
