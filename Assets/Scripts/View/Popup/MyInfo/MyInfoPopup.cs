@@ -347,6 +347,7 @@ public class MyInfoPopup : Popup
         p.needCostIcon = true;
         p.defaultInputVal = GameStorage.Instance.GetStorage<PlayerStorage>().PlayerName;
         p.defaultButtonInteractable = false;
+        p.placeholderLocaleCode = 15202;
 
         p.isChangeNickname = true;
         p.nickname = GameStorage.PlayerStorage.PlayerName;

@@ -65,8 +65,50 @@ namespace com.snowballs.SWHJ.presenter
 
             SceneController.SetSceneInstance(this);
 
-            this.StateChange(STATE.ResizingCanvas);
+            this.GetRenew(() =>
+            {
+                this.StateChange(STATE.ResizingCanvas);
+            });
+          
             Application.targetFrameRate = 60;
+        }
+
+        private void GetRenew(Action callback)
+        {
+            if ((GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.IsReNewSubscript) || GameStorage.PlayerStorage.IsSubscriptionSelectCardRenew)
+            {
+                LoadingIndicator.Show();
+                var networkManager = GameScene.Instance.NetworkManager;
+                networkManager.GetRenew((response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        LoadingIndicator.Hide();
+
+                        GameStorage.PlayerStorage.ResetReNewSubscript();
+
+                        if (GameStorage.PlayerStorage.IsSubscriptionSelectCardRenew)
+                            GameStorage.PlayerStorage.IsSubscriptionSelectCardRenew = false;
+
+                        if (response.data != null)
+                        {
+                            GameStorage.ItemStorage.GetReward(response.data);
+                        }
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                    }
+
+                    if (callback != null)
+                        callback();
+                });
+            }
+            else
+            {
+                if (callback != null)
+                    callback();
+            }
         }
 
         private void Start()
@@ -267,6 +309,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParam();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
@@ -276,12 +319,17 @@ namespace com.snowballs.SWHJ.presenter
                 GameScene.Instance.LockBackButton();
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
                 {
+                    this.selectCardView.transform.localPosition = Vector3.zero;
+
                     if (result.isOnOk)
                     {
                         GameScene.Instance.UnLockBackButton();
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
                     }
+                }, (asd) =>
+                {
+                    this.selectCardView.transform.localPosition = new Vector3(0, 100000f, 0);
                 });
             };
 
@@ -393,7 +441,8 @@ namespace com.snowballs.SWHJ.presenter
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                        GameHistory.Ack(requestDto, ackResponse =>
+                        var networkManager = GameScene.Instance.NetworkManager;
+                        networkManager.Ack(requestDto, ackResponse =>
                         {
                             if ((ResponseCode)gachaResponse.code == ResponseCode.OK)
                             {
@@ -447,7 +496,9 @@ namespace com.snowballs.SWHJ.presenter
 
                                     gachaResult.Add(info);
                                 }
-                                
+
+                                Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
+
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
                                     LoadingIndicator.Hide();
@@ -520,6 +571,8 @@ namespace com.snowballs.SWHJ.presenter
             };
 
 
+
+
             if (GameStorage.CardGachaTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
             {
                 apiAction();
@@ -563,6 +616,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParam();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
@@ -595,12 +649,14 @@ namespace com.snowballs.SWHJ.presenter
             //구매 시도할 때 유저가 소지하고 있던 지불할 아이템 수량
             int beforeCurrency = GameStorage.PlayerStorage.SubscriptionGachaTicket;
             //소비할 재화 가격
-            int price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.SubscriptionGachaTicket).Value;
 
+            var currencyItemProduction = SBDataSheet.Instance.ItemProduction.Values.FirstOrDefault(x => x.ItemType == 1 && x.ConnectCode == (int)PaymentItem.SubscriptionGachaTicket);
+
+            int price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == currencyItemProduction.Code).Value;
 
             Action apiAction = () =>
             {
-                GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItem, beforeCurrency);
+                GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItemProduction.Code, beforeCurrency);
 
                 RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -617,7 +673,9 @@ namespace com.snowballs.SWHJ.presenter
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                        GameHistory.Ack(requestDto, ackResponse =>
+                        var networkManager = GameScene.Instance.NetworkManager;
+
+                        networkManager.Ack(requestDto, ackResponse =>
                         {
                             if ((ResponseCode)gachaResponse.code == ResponseCode.OK)
                             {
@@ -671,7 +729,7 @@ namespace com.snowballs.SWHJ.presenter
 
                                     gachaResult.Add(info);
                                 }
-
+                                Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
                                     LoadingIndicator.Hide();
@@ -790,6 +848,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParam();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
@@ -831,7 +890,10 @@ namespace com.snowballs.SWHJ.presenter
                             HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Gacha);
 
                             RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                            GameHistory.Ack(requestDto, ackResponse =>
+
+                            var networkManager = GameScene.Instance.NetworkManager;
+
+                            networkManager.Ack(requestDto, ackResponse =>
                             {
                                 if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                                 {
@@ -938,6 +1000,7 @@ namespace com.snowballs.SWHJ.presenter
                 GachaPopup.Params p = GetGachaPopupParamTen();
 
                 p.videoPlayer = this.selectCardView.VideoPlayer;
+                p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
                 p.skipVideoText = LocaleController.GetSystemLocale(103);
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
@@ -1064,7 +1127,9 @@ namespace com.snowballs.SWHJ.presenter
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                        GameHistory.Ack(requestDto, ackResponse =>
+                        var networkManager = GameScene.Instance.NetworkManager;
+
+                        networkManager.Ack(requestDto, ackResponse =>
                         {
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {
@@ -1138,7 +1203,7 @@ namespace com.snowballs.SWHJ.presenter
                                         chargeExp.Add(info.cardCode, (int)acquiredItems[i].count);
                                     }
                                 }
-
+                                Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
                                     LoadingIndicator.Hide();
@@ -1258,6 +1323,13 @@ namespace com.snowballs.SWHJ.presenter
                 yield return null;
             }
 
+            this.selectCardView.VideoPlayerBg.Prepare();
+
+            while (!this.selectCardView.VideoPlayerBg.isPrepared)
+            {
+                yield return null;
+            }
+
             callback();
         }
 
@@ -1364,6 +1436,132 @@ namespace com.snowballs.SWHJ.presenter
 
             return param;
         }
+
+        /*public void OnGachaPremium2(GameObject go)
+        {
+            Action action = () =>
+            {
+                GachaPopup.Params p = GetGachaPopupParamTen();
+                p.videoPlayer = this.selectCardView.VideoPlayer;
+                var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+
+                    }
+                });
+            };
+
+            string langHash = Guid.NewGuid().ToString();
+
+            int code = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Code;
+            int gachaCount = 11;
+
+            GachaCardBuyDto dto = new GachaCardBuyDto(code, gachaCount, (int)GameStorage.Instance.GetStorage<PlayerStorage>().CardGacha.total + 1, 2, (int)GameStorage.Instance.GetStorage<PlayerStorage>().Diamond);
+            RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, langHash, SBTime.Instance.ISOServerTime);
+            GameGacha.CardGacha(requestDto, response =>
+            {
+                Debug.Log("111111111");
+                if ((Snowballs.Network.Dto.ResponseCode)response.code == Snowballs.Network.Dto.ResponseCode.OK)
+                {
+                    string langHash = Guid.NewGuid().ToString();
+                    HistoryDto dto = new HistoryDto("CardGacha", (int)GameStorage.Instance.GetStorage<PlayerStorage>().CardGacha.total + 1);
+                    RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, langHash, SBTime.Instance.ISOServerTime);
+                    GameHistory.Ack(requestDto, response2 =>
+                    {
+                        Debug.Log("AAAAAAAAAAAAA");
+                        if ((Snowballs.Network.Dto.ResponseCode)response2.code == Snowballs.Network.Dto.ResponseCode.OK)
+                        {
+                            Debug.Log("BBBBBBBBBBBBBB");
+
+                            GameStorage.PlayerStorage.UpdateGachaCount();
+
+                            gachaResult = new List<GachaResultInfo>();
+
+
+                            Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+
+                            int cardCount = 0;
+                            for (int i = 0; i < response.data.acquiredItems.Length; i++)
+                            {
+                                Debug.Log(SBDataSheet.Instance.ItemProduction[response.data.acquiredItems[i].code].ItemType);
+                                if (SBDataSheet.Instance.ItemProduction[response.data.acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
+                                {
+                                    cardCount += 1;
+                                }
+                            }
+
+                            resultExp = new Dictionary<int, CardExP>();
+
+                            for (int i = 0; i < response.data.cards.Length; i++)
+                            {
+                                CardExP exp = new CardExP();
+                                exp.preExp = GameStorage.MyCardStorage.GetCardPreExp(response.data.cards[i].code);
+                                exp.reulstExp = response.data.cards[i].exp;
+                                resultExp.Add(response.data.cards[i].code, exp);
+                            }
+
+                            for (int i = 0; i < cardCount; i++)
+                            {
+                                GachaResultInfo info = new GachaResultInfo();
+
+                                info.cardCode = SBDataSheet.Instance.ItemProduction[response.data.acquiredItems[i].code].ConnectCode;
+
+                                if (chargeExp.ContainsKey(info.cardCode))
+                                {
+                                    info.preExp = chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                }
+                                else
+                                {
+                                    info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                }
+
+                                info.currentExp = info.preExp + (int)response.data.acquiredItems[i].count;
+
+                                gachaResult.Add(info);
+
+                                if (chargeExp.ContainsKey(info.cardCode))
+                                {
+                                    chargeExp[info.cardCode] += (int)response.data.acquiredItems[i].count;
+                                }
+                                else
+                                {
+                                    chargeExp.Add(info.cardCode, (int)response.data.acquiredItems[i].count);
+                                }
+                            }
+
+                            for (int i = 0; i < response.data.cards.Length; i++)
+                            {
+                                GameStorage.MyCardStorage.AddCard(response.data.cards[i]);
+                            }
+
+                            if (this.selectCardView.VideoPlayer.isPrepared)
+                            {
+                                this.selectCardView.VideoPlayer.time = 0;
+                                action();
+                            }
+                            else
+                            {
+                                LoadingIndicator.Show();
+                                StartCoroutine(PrepareVideo(() =>
+                                {
+                                    LoadingIndicator.Hide();
+                                    action();
+                                }));
+                            }
+                        }
+                        else
+                        {
+                            Debug.Log("CCCCCCCCCCCCC");
+                        }
+                    });
+                }
+                else
+                {
+                    Debug.Log("33333333333");
+                }
+            });
+        }*/
 
         public void OnProbability(GameObject go)
         {

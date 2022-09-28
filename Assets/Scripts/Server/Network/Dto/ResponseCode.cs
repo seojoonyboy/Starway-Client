@@ -346,6 +346,14 @@ namespace Snowballs.Network.Dto
 		GameAlreadyPremiumPass = 1210,
 
 		/// <summary>
+		/// <para>GameNotSubscription</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotSubscription = 1240,
+
+		/// <summary>
 		/// <para>GameInvalidGoogleReceipt</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>

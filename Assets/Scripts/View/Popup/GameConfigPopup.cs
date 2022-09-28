@@ -75,6 +75,8 @@ public class GameConfigPopup : Popup
 
     [SerializeField] private TextMeshProUGUI accountCenterTitleText;
 
+    [SerializeField] private TextMeshProUGUI languageText;
+
     public new class Params : Popup.Params
     {
         public Int32? languageBtnTextLocaleCode;
@@ -172,6 +174,8 @@ public class GameConfigPopup : Popup
             this.logoutBtn.gameObject.SetActive(false);
             this.leaveBtn.transform.localPosition = new Vector3(0, -178f, 0);
         }
+
+        this.languageText.text = LocaleController.GetLanguageString(GameStorage.PlayerStorage.PlayerLocale);
 
         this.currentVersionTitle.text = pB.currentVersionTitle;
         this.currentVersionValue.text = pB.currentVersionValue;
@@ -284,27 +288,43 @@ public class GameConfigPopup : Popup
 
         GamePlayer.ChangeSetting(requestDto, dto =>
         {
-            LoadingIndicator.Hide();
-
             bool isSuccess = (ResponseCode)dto.code == ResponseCode.OK;
             if (isSuccess)
             {
                 if (GameStorage.IsPushNotification)
                 {
+                    LoadingIndicator.Show();
                     GameStorage.IsPushNotification = false;
+                    this.UnsubscribeFirebaseCloudMessage(() =>
+                    {
+                        RefreshVibeButton();
+
+                        this.ShowPushNotificationNoticePopup(() =>
+                        {
+                            this.Show();
+                        });
+                        
+                        LoadingIndicator.Hide();
+                    });
+                    
+                    GameScene.Instance.HeartAutoCharger.CancelAllNotifications();
                 }
                 else
                 {
+                    LoadingIndicator.Show();
                     GameStorage.IsPushNotification = true;
+                    this.SubscribeFirebaseCloudMessage(() =>
+                    {
+                        RefreshVibeButton();
+
+                        this.ShowPushNotificationNoticePopup(() =>
+                        {
+                            this.Show();
+                        });
+                        
+                        LoadingIndicator.Hide();
+                    });
                 }
-
-                RefreshVibeButton();
-
-                this.Hide();
-                this.ShowPushNotificationNoticePopup(() =>
-                {
-                    this.Show();
-                });
             }
             else
             {
@@ -330,6 +350,66 @@ public class GameConfigPopup : Popup
             if (callback != null)
                 callback();
         });
+    }
+
+    private async Task RefreshFirebaseToken()
+    {
+        var deleteToken = Firebase.Messaging.FirebaseMessaging.DeleteTokenAsync();
+        await deleteToken;
+        
+        var getToken = Firebase.Messaging.FirebaseMessaging.GetTokenAsync();
+        await getToken;
+        
+        if (getToken.IsCompleted)
+        {
+            SBDebug.Log("GetToken is completed " + getToken.Result);
+        }
+    }
+
+    private async void SubscribeFirebaseCloudMessage(Action cb)
+    {
+        await this.RefreshFirebaseToken();
+
+        var subscribeTask = Firebase.Messaging.FirebaseMessaging
+            .SubscribeAsync("TopicMessage")
+            .ContinueWith(topicTask =>
+            {
+                SBDebug.Log(string.Format("Firebase subscribe state : {0}", topicTask.Status));
+
+                if (topicTask.IsCompletedSuccessfully)
+                {
+                    SBDebug.Log(string.Format("Firebase subscribe success"));
+                }
+                else
+                {
+                    SBDebug.Log(string.Format("Firebase subscribe failed"));
+                }
+            }
+        );
+        await subscribeTask;
+        cb?.Invoke();
+    }
+
+    private async void UnsubscribeFirebaseCloudMessage(Action cb)
+    {
+        var unSubscribeTask = Firebase.Messaging.FirebaseMessaging
+            .UnsubscribeAsync("TopicMessage")
+            .ContinueWith(topicTask =>
+                {
+                    SBDebug.Log(string.Format("Firebase unsubscribe state : {0}", topicTask.Status));
+
+                    if (topicTask.IsCompletedSuccessfully)
+                    {
+                        SBDebug.Log(string.Format("Firebase unsubscribe success"));
+                    }
+                    else
+                    {
+                        SBDebug.Log(string.Format("Firebase unsubscribe failed"));
+                    }
+                }
+            );
+        await unSubscribeTask;
+        cb?.Invoke();
     }
 
     public void OnNoticeButton()

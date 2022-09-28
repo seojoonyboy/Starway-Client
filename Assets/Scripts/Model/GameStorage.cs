@@ -647,6 +647,16 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        private DateTime subscriptSetTime;
+
+        public DateTime SubscriptSetTime
+        {
+            get
+            {
+                return this.subscriptSetTime;
+            }
+        }
+
         public long Gold
         {
             get
@@ -814,6 +824,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             this.mileageInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
             this.adInfoSetTime = SBTime.Instance.dtoTimeToServerTime(time);
+            this.subscriptSetTime = SBTime.Instance.dtoTimeToServerTime(time);
         }
 
         public CountingDto GetCardGachaCounting(int code)
@@ -933,6 +944,26 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             return this.adInfo[code];
+        }
+
+        public bool IsReNewSubscript
+        {
+            get
+            {
+                bool isRenew = false;
+
+                if(this.subscriptSetTime.Day != SBTime.Instance.ServerTime.Day)
+                {
+                    isRenew = true;
+                }
+
+                return isRenew;
+            }
+        }
+
+        public void ResetReNewSubscript()
+        {
+            this.subscriptSetTime = SBTime.Instance.ServerTime;
         }
 
         public PlayerStorage(PlayerDto playerDto)
@@ -1268,86 +1299,6 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        public void AddAcquiredItemToPlayerResource(AcquiredItemDto acquiredItemDto)
-        {
-            var acquiredItems = acquiredItemDto.acquiredItems;
-            
-            if(acquiredItems == null) return;
-
-            foreach (var itemDto in acquiredItems)
-            {
-                switch (itemDto.code)
-                {
-                    case (int)PaymentItem.Gold:
-                        this.gold.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.FreeDiamond:
-                        this.diamond.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.Heart:
-                        this.heart.value += itemDto.count;
-                        break;
-                    
-                    case (int)PaymentItem.SlotItem1:
-                        this.slotItem1.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.SlotItem2:
-                        this.slotItem2.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.SlotItem3:
-                        this.slotItem3.value += itemDto.count;
-                        break;
-                    
-                    case (int)PaymentItem.Mileage:
-                        if (this.mileage == null)
-                            this.mileage = new UsableItemDto((int)PaymentItem.Mileage, 0);
-                        
-                        this.mileage.value += itemDto.count;
-                        break;
-                    
-                    case (int)PaymentItem.EventTicket:
-                        if (this.eventTicket == null)
-                            this.eventTicket = new UsableItemDto((int)PaymentItem.EventTicket, 0);
-                        
-                        this.eventTicket.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.NormalTicket:
-                        if (this.normalTicket == null)
-                            this.normalTicket = new UsableItemDto((int)PaymentItem.NormalTicket, 0);
-                        
-                        this.normalTicket.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.DecoTicket:
-                        if (this.decoTicket == null)
-                            this.decoTicket = new UsableItemDto((int)PaymentItem.DecoTicket, 0);
-                        
-                        this.decoTicket.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.MoveTicket:
-                        if (this.moveTicket == null)
-                            this.moveTicket = new UsableItemDto((int)PaymentItem.MoveTicket, 0);
-
-                        this.moveTicket.value += itemDto.count;
-                        break;
-
-                    case (int)PaymentItem.InfiniteModeTicket:
-                        if (this.infiniteModeTicket == null)
-                            this.infiniteModeTicket = new UsableItemDto((int)PaymentItem.InfiniteModeTicket, 0);
-                        
-                        this.infiniteModeTicket.value += itemDto.count;
-                        break;
-                    case (int)PaymentItem.SubscriptionGachaTicket:
-                        if (this.subscriptionGachaTicket == null)
-                            this.subscriptionGachaTicket = new UsableItemDto((int)PaymentItem.SubscriptionGachaTicket, 0);
-                        
-                        this.subscriptionGachaTicket.value += itemDto.count;
-                        break;
-                }
-            }
-            
-            BroadcastTunnel<string, bool>.Notify("com.snowballs.SWHJ.player.ConsumeItem", true);
-        }
-
         private void UpdatePlayerResource(UsableItemDto[] itemDtos)
         {
             if(itemDtos == null) return;
@@ -1593,33 +1544,53 @@ namespace com.snowballs.SWHJ.client.model
             StageMode stageMode;
             int nextLevel = 1;
             
-            //1. 노말모드 남아있는 스테이지가 있는 경우
-            if (GetNextNormalStage.HasValue)
+            //현재 노말 스테이지가 전체 Table 레벨보다 낮으면 현재 StageDto의 Level로 세팅
+            if (GetCurrentNormalStageLevel < SBDataSheet.Instance.StageInfo.Values.Count + 1)
             {
-                nextLevel = GetNextNormalStage.Value;
+                nextLevel = GetCurrentNormalStageLevel;
                 stageMode = StageMode.NORMAL;
             }
             else
             {
-                //2. 도전모드가 존재하는 경우
-                if (GetNextChallengeStage.HasValue)
-                {
-                    nextLevel = GetNextChallengeStage.Value;
-                    stageMode = StageMode.CHALLENGE;
+                //현재 노말 스테이지 레벨이 현재 StageInfo Table의 길이와 같거나 길다면
                 
-                    this.OpenChallengeModeOpenPopup();
+                //챌린지에 대한 StageDto 가 존재하는 확인해보고 존재한다면
+                //첼린지 스테이지 쪽(혹은 무한모드)으로 세팅해줘야 한다.
+                
+                //존재하지 않으면 현재 노말모드 StageDto 값으로 세팅한다.
+                if (!GetCurrentChallengeStageLevel.HasValue)
+                {
+                    nextLevel = GetCurrentNormalStageLevel;
+                    stageMode = StageMode.NORMAL;
                 }
-                //3. 무한모드
                 else
                 {
-                    stageMode = StageMode.INFINITE;
-
-                    int stageDtoLevelInfo =
-                        this.playerDto.stages.ToList().Find(x => x.mode == StageMode.INFINITE).level;
-                    nextLevel = PlayerPrefs.GetInt("NextInfiniteModeStage", stageDtoLevelInfo);
-
-                    //무한모드 팝업 등장시킴
-                    this.OpenInfiniteModeOpenPopup();
+                    //챌린지 스테이지 진행정보가 있다면 다시..세부 검사 진행
+                    
+                    //현재 챌린지 StageDto 레벨이 ChallengeStage Table의 길이보다 작다면 현재 StageDto의 Level로 세팅
+                    if (GetCurrentChallengeStageLevel.Value < SBDataSheet.Instance.ChallengeStage.Values.Count + 1)
+                    {
+                        nextLevel = GetCurrentChallengeStageLevel.Value;
+                        stageMode = StageMode.CHALLENGE;
+                    }
+                    else
+                    {
+                        //현재 챌린지 스테이지 레벨이 현재 StageInfo Table의 길이와 같거나 길다면
+                
+                        //무한모드에 대한 StageDto 가 존재하는 확인해보고 존재하지 않으면
+                        //챌린지로 세팅
+                        if (!GetCurrentInfiniteStageLevel.HasValue)
+                        {
+                            nextLevel = GetCurrentChallengeStageLevel.Value;
+                            stageMode = StageMode.CHALLENGE;
+                        }
+                        //무한모드에 대한 StageDto 가 존재하는 경우
+                        else
+                        {
+                            nextLevel = GetCurrentInfiniteStageLevel.Value;
+                            stageMode = StageMode.INFINITE;
+                        }
+                    }
                 }
             }
 
@@ -1630,7 +1601,7 @@ namespace com.snowballs.SWHJ.client.model
             return result;
         }
         
-        private void OpenChallengeModeOpenPopup()
+        public void OpenChallengeModeOpenPopup()
         {
             var isPopupAppeared = PlayerPrefs.GetInt("ChallengePopupAppeared", 0);
             if (isPopupAppeared == 1) { return; }
@@ -1670,7 +1641,7 @@ namespace com.snowballs.SWHJ.client.model
             });
         }
 
-        private void OpenInfiniteModeOpenPopup()
+        public void OpenInfiniteModeOpenPopup()
         {
             var isPopupAppeared = PlayerPrefs.GetInt("InfiniteModePopupAppeared", 0);
             if (isPopupAppeared == 1) { return; }
@@ -1710,7 +1681,11 @@ namespace com.snowballs.SWHJ.client.model
                 );
             });
         }
-
+        
+        public StageState? prevIngameResult;
+        public bool isModeAllCleared = false;
+        public StageDto newStageInfo = null;
+        
         public int? GetNextNormalStage
         {
             get
@@ -1721,8 +1696,8 @@ namespace com.snowballs.SWHJ.client.model
                         .Find(this.playerDto.stages, x => x.mode == StageMode.NORMAL)
                         .level;
 
-                    var nextStage = SBDataSheet.Instance.StageInfo.Values
-                        .FirstOrDefault(x => x.Code > playerStageLevel - 1);
+                    StageInfo nextStage = SBDataSheet.Instance.StageInfo.Values
+                        .FirstOrDefault(x => x.Code == playerStageLevel + 1);
                     
                     return nextStage.Code;
                 }
@@ -1743,8 +1718,9 @@ namespace com.snowballs.SWHJ.client.model
                     int playerLevel = Array
                         .Find(this.playerDto.stages, x => x.mode == StageMode.CHALLENGE)
                         .level;
-                    var nextStage = SBDataSheet.Instance.ChallengeStage.Values
-                        .FirstOrDefault(x => x.Code > playerLevel - 1);
+                    
+                    ChallengeStage nextStage = nextStage = SBDataSheet.Instance.ChallengeStage.Values
+                        .FirstOrDefault(x => x.Code == 1);
                     
                     return nextStage.Code;
                 }
@@ -1777,14 +1753,18 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                if (this.playerDto.stages != null)
+                try
                 {
-                    if (this.playerDto.stages.Length > 0)
-                    {
-                        return Array.Find(this.playerDto.stages, x => x.mode == StageMode.CHALLENGE).level;
-                    }
+                    return Array
+                        .Find(
+                            this.playerDto.stages, 
+                            x => x.mode == StageMode.CHALLENGE
+                        ).level;
                 }
-                return 1;
+                catch (Exception ex)
+                {
+                    return null;
+                }
             }
         }
         
@@ -1793,14 +1773,18 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                if (this.playerDto.stages != null)
+                try
                 {
-                    if (this.playerDto.stages.Length > 0)
-                    {
-                        return Array.Find(this.playerDto.stages, x => x.mode == StageMode.INFINITE).level;
-                    }
+                    return Array
+                        .Find(
+                            this.playerDto.stages, 
+                            x => x.mode == StageMode.INFINITE
+                        ).level;
                 }
-                return 1;
+                catch (Exception ex)
+                {
+                    return null;
+                }
             }
         }
 
@@ -1875,6 +1859,9 @@ namespace com.snowballs.SWHJ.client.model
                 return false;
             }
         }
+
+        public bool IsSubscriptionSelectCardRenew = false;
+
 
         public DateTime SubscriptionExpireTime
         {
@@ -2751,23 +2738,26 @@ namespace com.snowballs.SWHJ.client.model
 
         public void AddCard(CardDto[] cardDto)
         {
-            for (int i = 0; i < cardDto.Length; i++)
+            if (cardDto != null)
             {
-                // 해당 딕셔너리에 해당카드의 코드가 없으면 추가.
-                if (!this.MyCardDictionary.ContainsKey(cardDto[i].code))
+                for (int i = 0; i < cardDto.Length; i++)
                 {
-                    CardItem newCard = new CardItem(cardDto[i]);
-                    this.MyCardDictionary.Add(cardDto[i].code, newCard);
-                }
-                else
-                {
-                    // 새로 얻었을때.
-                    if (this.MyCardDictionary[cardDto[i].code].grade == CardGradeType.None)
+                    // 해당 딕셔너리에 해당카드의 코드가 없으면 추가.
+                    if (!this.MyCardDictionary.ContainsKey(cardDto[i].code))
                     {
-                        //eowls.
-                        DotController.AddCard(cardDto[i].code);
+                        CardItem newCard = new CardItem(cardDto[i]);
+                        this.MyCardDictionary.Add(cardDto[i].code, newCard);
                     }
-                    this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i]);
+                    else
+                    {
+                        // 새로 얻었을때.
+                        if (this.MyCardDictionary[cardDto[i].code].grade == CardGradeType.None)
+                        {
+                            //eowls.
+                            DotController.AddCard(cardDto[i].code);
+                        }
+                        this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i]);
+                    }
                 }
             }
         }
@@ -4552,7 +4542,6 @@ namespace com.snowballs.SWHJ.client.model
 
         public MagazineStorage(MagazineListDto magazines)
         {
-            // 레벨 매거진 딕셔너리.
             MagazineMessageDictionary = new Dictionary<int, string>();
 
             if (magazines != null)
@@ -4580,8 +4569,6 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
-        
-
 
         public string GetMagazinePictureMessage(int code)
         {
@@ -4725,20 +4712,20 @@ namespace com.snowballs.SWHJ.client.model
         {
             SpecialMagazinePopupCodes.Clear();
 
-            foreach (SpecialMagazineInfo info in SBDataSheet.Instance.SpecialMagazineInfo.Values)
-            {
-                string playerPrefsString = string.Format("SpecialMagazine_{0}", info.Code);
-
-                if (SBTime.Instance.ServerTime >= info.DT_Open && !PlayerPrefs.HasKey(playerPrefsString))
-                {
-                    if (SBTime.Instance.ServerTime >= info.DT_NoticeStart && SBTime.Instance.ServerTime <= info.DT_NoticeEnd)
-                    {
-                        SpecialMagazinePopupCodes.Add(info.Code);
-
-                        DotController.AddSpecialMagazine(info.Code);
-                    }
-                }
-            }
+            // foreach (SpecialMagazineInfo info in SBDataSheet.Instance.SpecialMagazineInfo.Values)
+            // {
+            //     string playerPrefsString = string.Format("SpecialMagazine_{0}", info.Code);
+            //
+            //     if (SBTime.Instance.ServerTime >= info.DT_Open && !PlayerPrefs.HasKey(playerPrefsString))
+            //     {
+            //         if (SBTime.Instance.ServerTime >= info.DT_NoticeStart && SBTime.Instance.ServerTime <= info.DT_NoticeEnd)
+            //         {
+            //             SpecialMagazinePopupCodes.Add(info.Code);
+            //
+            //             DotController.AddSpecialMagazine(info.Code);
+            //         }
+            //     }
+            // }
         }
     }
 
@@ -4780,7 +4767,9 @@ namespace com.snowballs.SWHJ.client.model
                 DailyEventData dailyEventData = new DailyEventData();
                 dailyEventData.dailyDto = dailyDto;
                 dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[dailyDto.code];
-                dailyEventData.dailyCumRewards = dailyEventData.dailyBonusInfo.GetDailyCumReward();
+                var dailyCumRewards = SBDataSheet.Instance.DailyCumReward.Values.ToList()
+                    .FindAll(x => x.Bundle == dailyEventData.dailyBonusInfo.DailyCumReward);
+                dailyEventData.dailyCumRewards = dailyCumRewards;
                 dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
 
                 this.DailyEventDisplayList.Add(dailyEventData);
@@ -4835,6 +4824,20 @@ namespace com.snowballs.SWHJ.client.model
             }
             
             #endregion
+        }
+
+        public DailyEventData GetOpenedDisplayList()
+        {
+            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0) { return null; }
+            var now = SBTime.Instance.ServerTime;
+
+            var tmp = this.DailyEventDisplayList.FindAll(x => x.dailyBonusInfo.DT_StartAt >= now);
+            
+            //종료시간이 있고 만료된 이벤트
+            var tmp2 = tmp.FindAll(x => (x.dailyBonusInfo.RepeatBool == false) && (now > x.dailyBonusInfo.DT_EndAt));
+
+            var result = tmp.Except(tmp2).ToList();
+            return result.FirstOrDefault();
         }
 
         public DailyEventData GetDailyEventData(int code)
@@ -5042,18 +5045,11 @@ namespace com.snowballs.SWHJ.client.model
             
             //현재 레벨에서 받을 수 있는 전체 보상 목록 [이미 받은거 포함]
             List<PassReward> canReceiveTotalRewards = new List<PassReward>();
-            if (passEventData.passDto.level == 0)
-            {
-                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel == currentUserPassLevel);
-            }
-            else
-            {
-                canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
-            }
+            canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
-            
+
             int count = isPremiumUser ? 
                 canReceiveTotalRewards.Count * 2 - alreadyReceivedNormalRewards.Count - alreadyReceivedPremiumRewards.Count : 
                 canReceiveTotalRewards.Count - alreadyReceivedNormalRewards.Count;
@@ -5078,10 +5074,8 @@ namespace com.snowballs.SWHJ.client.model
             if(targetIndex != -1)
             {
                 this.PassEventDisplayList[targetIndex].passDto.level = newPassDto.level;
-                
                 this.PassEventDisplayList[targetIndex].passDto.totalExp = newPassDto.totalExp;
                 this.PassEventDisplayList[targetIndex].passDto.exp = newPassDto.exp;
-                
                 this.PassEventDisplayList[targetIndex].passDto.bonus = newPassDto.bonus;
             }
         }
@@ -5236,11 +5230,15 @@ namespace com.snowballs.SWHJ.client.model
 
             public void UpdateReceiveInfo(int passRewardCode, bool isPremium)
             {
+                //isPremium이 true면 프리미엄 보상을 누른거
+                //isPremium이 false면 일반 보상을 누른거
                 var targetRewardInfo = this.playerRewards.Find(x => x.code == passRewardCode);
                 if (targetRewardInfo != null)
                 {
-                    if (isPremium) targetRewardInfo.premium = true;
-                    else targetRewardInfo.normal = true;
+                    if (isPremium)
+                        targetRewardInfo.premium = true;
+                    else
+                        targetRewardInfo.normal = true;
                 }
                 else
                 {
@@ -5293,35 +5291,38 @@ namespace com.snowballs.SWHJ.client.model
     {
         public void GetReward(AcquiredItemDto acquiredDto)
         {
-            for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
+            if (acquiredDto.acquiredItems != null)
             {
-                var data = SBDataSheet.Instance.ItemProduction[acquiredDto.acquiredItems[i].code];
-
-                switch ((ItemDataItemType)data.ItemType)
+                for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
                 {
-                    case ItemDataItemType.UsableItem:
-                        AddUsableItem(acquiredDto.usableItems);
-                        if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
-                        {
-                            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
-                        }
-                        break;
+                    var data = SBDataSheet.Instance.ItemProduction[acquiredDto.acquiredItems[i].code];
 
-                    case ItemDataItemType.ActiveItem:
-                        AddActiveItem(acquiredDto.activeItems);
-                        break;
+                    switch ((ItemDataItemType)data.ItemType)
+                    {
+                        case ItemDataItemType.UsableItem:
+                            AddUsableItem(acquiredDto.usableItems);
+                            if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
+                            {
+                                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
+                            }
+                            break;
 
-                    case ItemDataItemType.Card:
-                        AddCardItem(acquiredDto.cards);
-                        break;
+                        case ItemDataItemType.ActiveItem:
+                            AddActiveItem(acquiredDto.activeItems);
+                            break;
 
-                    case ItemDataItemType.Profile:
-                        AddProfileItem(acquiredDto.acquiredItems[i].code);
-                        break;
+                        case ItemDataItemType.Card:
+                            AddCardItem(acquiredDto.cards);
+                            break;
 
-                    case ItemDataItemType.SpecialMagazinePicture:
-                        AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
-                        break;
+                        case ItemDataItemType.Profile:
+                            AddProfileItem(acquiredDto.acquiredItems[i].code);
+                            break;
+
+                        case ItemDataItemType.SpecialMagazinePicture:
+                            AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
+                            break;
+                    }
                 }
             }
 
@@ -5332,6 +5333,8 @@ namespace com.snowballs.SWHJ.client.model
 
         private void AddUsableItem(UsableItemDto[] items)
         {
+            if(items == null) return;
+            
             GameStorage.PlayerStorage.UpdateUsableItems(items);
 
             for (int i = 0; i < items.Length; i++)
@@ -5343,6 +5346,8 @@ namespace com.snowballs.SWHJ.client.model
 
         private void AddActiveItem(ActiveItemDto[] items)
         {
+            if(items == null) return;
+            
             SBDebug.Log("<color=red>AddActiveItem 이벤트 발생</color>");
             GameStorage.PlayerStorage.UpdateActiveItems(items);
 

@@ -117,14 +117,14 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     this.gauge.sprite = this.gaugeSprite.GetSprite(1);
                     this.gaugeArrow.sprite = this.gaugeArrowSprite.GetSprite(1);
-                    this.gaugeText.transform.localPosition = new Vector3(12f, -142f, 0f);
+                    this.gaugeText.transform.localPosition = new Vector3(12f, -140f, 0f);
                 }
                 else
                 {
                     this.gauge.sprite = this.gaugeSprite.GetSprite(0);
                     this.gaugeArrow.sprite = this.gaugeArrowSprite.GetSprite(0);
                     this.gaugeArrow.gameObject.SetActive(false);
-                    this.gaugeText.transform.localPosition = new Vector3(0f, -142f, 0f);
+                    this.gaugeText.transform.localPosition = new Vector3(0f, -140f, 0f);
                 }
 
                 this.gauge.fillAmount = (float)((float)param.currentCount / (float)param.maxCount);

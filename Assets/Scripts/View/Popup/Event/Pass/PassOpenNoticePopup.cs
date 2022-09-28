@@ -187,20 +187,5 @@ public class PassOpenNoticePopup : Popup
     {
         result.args = true;
         base.OnTriggerOk();
-        
-        //Pass 팝업을 활성화 시킨다.
-        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        var eventData = eventStorage.GetPassEventData();
-
-        if (eventData != null)
-        {
-            PassPopup.Params p = new PassPopup.Params();
-            p.passDto = eventData.passDto;
-            p.passCode = eventData.Code;
-            p.passInfo = eventData.passInfo;
-            p.passReward = eventData.playerRewards;
-            
-            Popup.Load("Event/Pass/PassPopup", p, (popup, result) => { });
-        }
     }
 }

@@ -41,6 +41,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Button detailButton;
 
+
+
         public class Params
         {
             public RecommendProductType productType;
@@ -78,13 +80,13 @@ namespace com.snowballs.SWHJ.client.view
             if (param.payment == PaymentItem.None)
             {
                 this.payment.gameObject.SetActive(false);
-                this.price.gameObject.transform.localPosition = new Vector3(0f, 2f, 0f);
+                this.price.transform.gameObject.transform.localPosition = new Vector3(0f, 0f, 0f);
             }
             else
             {
                 this.payment.gameObject.SetActive(true);
                 this.payment.sprite = this.paymentSprites.GetSprite((int)param.payment);
-                this.price.gameObject.transform.localPosition = new Vector3(20f, 2f, 0f);
+                this.price.transform.gameObject.transform.localPosition = new Vector3(20f, 0f, 0f);
             }
 
             this.price.text = param.price;

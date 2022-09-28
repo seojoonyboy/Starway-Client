@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "18\uC77C 12\uC2DC\uAC04 \uB0A8\uC74C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5d93ccb2b54667e458cc7883895e3674, type: 2}
-  m_sharedMaterial: {fileID: -5538383465660847731, guid: 5d93ccb2b54667e458cc7883895e3674, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+  m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -709,15 +709,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uD2B9\uBCC4 \uBF51\uAE30 \uC124\uBA85 \uC124\uBA85 \uC124\uBA85"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+  m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294691308
-  m_fontColor: {r: 0.92549026, g: 0.78823537, b: 0.9843138, a: 1}
+    rgba: 4293983572
+  m_fontColor: {r: 0.32941177, g: 0.9921569, b: 0.94117653, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -959,8 +959,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uD32C\uBBF8\uD305 \uD2B9\uBCC4 \uBF51\uAE30"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
-  m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+  m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

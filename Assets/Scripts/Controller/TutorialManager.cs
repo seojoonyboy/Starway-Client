@@ -237,7 +237,7 @@ public class TutorialManager : MonoBehaviour
         this.tutorialVideoPlayer.Play();
 
         GameScene.Instance.AllStopCourutine();
-        GameScene.Instance.SetBGMVolume(0.2f);
+        GameScene.Instance.SetBGMVolume(0.1f);
 
         //TutorialRecord 파일 갱신
         this._tutorialRecord.recordDict[code] = true;
@@ -246,7 +246,7 @@ public class TutorialManager : MonoBehaviour
 
     private void OnVideoFinished(VideoPlayer source)
     {
-        GameScene.Instance.SetBGMVolume(0.8f);
+        GameScene.Instance.SetBGMVolume(0.4f);
         this.onVideoFinished?.Invoke();
         this.fullSizeTutorial.SetActive(false);
 
@@ -256,7 +256,7 @@ public class TutorialManager : MonoBehaviour
     {
         if(!this.isOpened) return;
 
-        GameScene.Instance.SetBGMVolume(0.8f);
+        GameScene.Instance.SetBGMVolume(0.4f);
         this.tutorialVideoPlayer.Stop();
         this.tutorialVideoPlayer.frame = 0;
         this.tutorialVideoPlayer.loopPointReached -= OnVideoFinished;

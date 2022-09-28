@@ -316,6 +316,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca57d4483eaba1a46b1733f09db5642d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  confirmBtn: {fileID: 0}
+  cancelBtn: {fileID: 0}
+  closeBtn: {fileID: 0}
+  contextObj: {fileID: 0}
+  sideContextObj: {fileID: 0}
+  headerText: {fileID: 0}
+  context: {fileID: 0}
+  sideContext: {fileID: 0}
+  yesBtnText: {fileID: 0}
+  noBtnText: {fileID: 0}
   cellViewSize: 160
   cellViewPrefab: {fileID: 5240212565455040062, guid: 44360a54860d371478417c706119e12d, type: 3}
   scroller: {fileID: 3684568583500213112}
@@ -1144,8 +1154,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uACE8\uB4DC \uAD6C\uB9E4"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 228dc92bdda89574b80511021d998ba6, type: 2}
-  m_sharedMaterial: {fileID: 8344397544059871900, guid: 228dc92bdda89574b80511021d998ba6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+  m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

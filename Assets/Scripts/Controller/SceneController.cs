@@ -91,9 +91,10 @@ public class SceneController : MonoBehaviour
         }
 
         SBDebug.Log("Scene Changed");
-        BroadcastTunnel<string, int>
-            .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
-
+        
+        if(GameScene.Instance != null && GameScene.Instance.HeartAutoCharger != null)
+            GameScene.Instance.HeartAutoCharger.CheckCondition();
+        
         SceneController.currentSceneSceneId = scene;
 
         // 일단 씬 바뀌면 클리어하게끔 설정. 추후 확인해보고 수정 필요할수도.

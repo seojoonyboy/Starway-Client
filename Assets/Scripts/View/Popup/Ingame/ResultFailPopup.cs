@@ -194,8 +194,7 @@ public class ResultFailPopup : Popup
             if (heartUnlimitedItem == null)
             {
                 //보여주기용...(실제 갱신은 로비 돌아와서)
-                playerStorage.Heart -= 1;
-
+                
                 CommonProcessController.TrackEvent("Economy", "use_heart", "FailPopup", value: 1);
 
                 BroadcastTunnel<string, int>
@@ -328,6 +327,24 @@ public class ResultFailPopup : Popup
                         //새롭게 시작 요청을 한다.
                         GameStage.Start(requestDto, respDto =>
                         {
+                            //프로토콜 response 값으로 하트를 갱신한다.
+                            if (respDto.data.item.usableItems != null)
+                            {
+                                var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
+                                if (respDtoUsableItem != null)
+                                {
+                                    playerStorage.Heart = respDtoUsableItem.value;
+                                    playerStorage.HeartDto.value = respDtoUsableItem.value;
+                                    playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
+                                }
+                                else
+                                {
+                                    SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
+                                    playerStorage.Heart -= 1;
+                                    GameScene.Instance.HeartAutoCharger.CheckCondition();
+                                }
+                            }
+                            
                             LoadingIndicator.Hide();
                             if (respDto.code == (int)ResponseCode.OK)
                             {

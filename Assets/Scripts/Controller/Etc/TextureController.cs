@@ -143,7 +143,8 @@ public static class TextureController
         {
             if (TextureController.CheckTexture(image) != null)
             {
-                target.texture = TextureController.CheckTexture(image);
+                if(target != null)
+                    target.texture = TextureController.CheckTexture(image);
                 yield break;
             }
 
@@ -159,7 +160,8 @@ public static class TextureController
                 {
                     Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
                     TextureController.AddTexture(image, texture);
-                    target.texture = texture;
+                    if (target != null)
+                        target.texture = texture;
                 }
             }
         }
@@ -178,7 +180,8 @@ public static class TextureController
                 else
                 {
                     Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
-                    target.texture = texture;
+                    if (target != null)
+                        target.texture = texture;
                 }
             }
         }

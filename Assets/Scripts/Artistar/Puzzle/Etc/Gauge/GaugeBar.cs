@@ -35,7 +35,8 @@ public class GaugeBar : MonoBehaviour
         }
 
         this.loadingMsg.text = this.curProgress.ToString("0.#%");
-        this.gaugeBarRect.sizeDelta = new Vector2(progress * innerGaugeWidth, innerGaugeHeight);
+        //this.gaugeBarRect.sizeDelta = new Vector2(progress * innerGaugeWidth, innerGaugeHeight);
+        this.gaugeBarImage.fillAmount = progress;
     }
 
     
@@ -43,10 +44,12 @@ public class GaugeBar : MonoBehaviour
     {
         this.loadingMsg.text = ratio.ToString("0.#%");
         this.gaugeBarRect.sizeDelta = new Vector2(ratio * innerGaugeWidth, innerGaugeHeight);
+        //this.gaugeBarImage.fillAmount = ratio;
     }
 
     private void OnDisable()
     {
-        this.gaugeBarRect.sizeDelta = new Vector2(innerGaugeWidth, innerGaugeHeight);
+     //   this.gaugeBarRect.sizeDelta = new Vector2(innerGaugeWidth, innerGaugeHeight);
+        this.gaugeBarImage.fillAmount = 0;
     }
 }

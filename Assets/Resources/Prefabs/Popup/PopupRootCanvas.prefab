@@ -95,6 +95,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   popupList: []
   canvasBG: {fileID: 4184158891418798393}
+  cam: {fileID: 0}
   popupInstantiateRoot: {fileID: 4184158891418798391}
 --- !u!114 &2351880422953433788
 MonoBehaviour:

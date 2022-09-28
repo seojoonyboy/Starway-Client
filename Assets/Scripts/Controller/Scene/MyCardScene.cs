@@ -1327,7 +1327,8 @@ namespace com.snowballs.SWHJ.presenter
                     //GameHistory Ack 체크
                     HistoryDto dto = new HistoryDto("CardGradeReward", selectedCard.cardID * 100 + index + 1);
                     RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                    GameHistory.Ack(requestDto, ackResponse =>
+                    var networkManager = GameScene.Instance.NetworkManager;
+                    networkManager.Ack(requestDto, ackResponse =>
                     {
                         if ((ResponseCode)ackResponse.code == ResponseCode.OK)
                         {

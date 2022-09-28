@@ -68,7 +68,7 @@ public class AttendanceItem : MonoBehaviour
         int amount = (int)acquiredItem.count;
         
         this.rewardIcon.gameObject.SetActive(true);
-        this.numberText.text = "+" + amount;
+        this.numberText.text = "x" + amount;
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         string iconAddress = String.Empty;
@@ -103,7 +103,7 @@ public class AttendanceItem : MonoBehaviour
         int amount = SBDataSheet.Instance.DailyReward[dailyRewardCode].Value;
         
         this.rewardIcon.gameObject.SetActive(true);
-        this.numberText.text = "+" + amount;
+        this.numberText.text = "x" + amount;
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         string iconAddress = String.Empty;

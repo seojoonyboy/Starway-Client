@@ -8,7 +8,9 @@ public class GameSceneResolutionController : ResolutionControllerBase
     [Header("GameScene SerializeField")]
     [SerializeField] private GameObject fixedRatioBackgroundObj;
     [SerializeField] private RectTransform fixedRatioBackgroundRect;
-    
+
+    [SerializeField] private RectTransform fixedRatioTitleRect;
+
     protected override void OnOpen()
     {
         base.OnOpen();
@@ -20,6 +22,8 @@ public class GameSceneResolutionController : ResolutionControllerBase
     public void SetBackground(Texture2D texture)
     {
         this.fixedRatioBackgroundObj.GetComponent<RawImage>().color = Color.white;
+        this.fixedRatioTitleRect.GetComponent<Image>().color = Color.white;
+
         RawImage image = this.fixedRatioBackgroundObj.GetComponent<RawImage>();
         image.texture = texture;
         image.SetNativeSize();
@@ -28,7 +32,7 @@ public class GameSceneResolutionController : ResolutionControllerBase
         float _targetWidth = 1920f;
         float _targetHeight = (float)(image.texture.height * _targetWidth) / image.texture.width;
         image.GetComponent<RectTransform>().sizeDelta = new Vector2(_targetWidth, _targetHeight);
-        
+
         if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
         {
             float wideStretchedCanvasHeight = this._wideStretchCanvas.GetComponent<RectTransform>().sizeDelta.y;
@@ -38,6 +42,7 @@ public class GameSceneResolutionController : ResolutionControllerBase
             image.GetComponent<RectTransform>().sizeDelta = 
                 new Vector2(targetWidth, targetHeight);
         }
+        this.fixedRatioTitleRect.sizeDelta = new Vector2(0, FullStretchCanvas.GetComponent<RectTransform>().rect.height);
     }
 
     public void SetBackground(Texture2D texture, Vector2 sizeDelta)
@@ -54,6 +59,7 @@ public class GameSceneResolutionController : ResolutionControllerBase
     public void DeactiveBackground()
     {
         this.fixedRatioBackgroundObj.SetActive(false);
+        this.fixedRatioTitleRect.gameObject.SetActive(false);
     }
 
     public void DeativePadding()
@@ -64,5 +70,6 @@ public class GameSceneResolutionController : ResolutionControllerBase
     public void SetBackgroundDark()
     {
         this.fixedRatioBackgroundObj.GetComponent<RawImage>().color = Color.black;
+        this.fixedRatioTitleRect.GetComponent<Image>().color = Color.black;
     }
 }

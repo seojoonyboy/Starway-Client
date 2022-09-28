@@ -65,6 +65,7 @@ public class IngameCardSmallView : CardView
         if ((!this.background.gameObject.activeSelf))
         {
             this.background.gameObject.SetActive(true);
+            this.background.gameObject.transform.localScale = new Vector3(0.33f, 0.33f, 0.33f);
             this.background.texture = this.defaultBg;
         }
 
@@ -84,6 +85,7 @@ public class IngameCardSmallView : CardView
         this.skillIcon.enabled = false;
             
         this.background.gameObject.SetActive(true);
+        this.background.gameObject.transform.localScale = new Vector3(0.33f, 0.33f, 0.33f);
         this.background.texture = this.defaultBg;
     }
     

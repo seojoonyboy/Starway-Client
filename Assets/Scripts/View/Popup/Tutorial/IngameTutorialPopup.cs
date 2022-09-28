@@ -128,7 +128,7 @@ public class IngameTutorialPopup : Popup
 
     public override void Close()
     {
-        GameScene.Instance.SetBGMVolume(0.8f);
+        GameScene.Instance.SetBGMVolume(0.4f);
 
         base.Close();
     }

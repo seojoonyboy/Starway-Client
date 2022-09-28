@@ -180,7 +180,7 @@ public class LoginScene : Scene
         {
             if(success)
             {
-                StartCoroutine(DelayAction(0.6f));
+                StartCoroutine(DelayAction(1f));
             }
             else
             {
@@ -275,7 +275,6 @@ public class LoginScene : Scene
         bool isSceneLoaded = false;
         SceneController.OpenScene(SceneController.Scene.Lobby, () =>
         {
-            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
             isSceneLoaded = true;
         });
 

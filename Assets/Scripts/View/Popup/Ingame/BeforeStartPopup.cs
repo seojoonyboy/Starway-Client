@@ -332,13 +332,14 @@ public class BeforeStartPopup : Popup
                             HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Move);
 
                             RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                            GameHistory.Ack(requestDto, ackResponse =>
+                            var networkManager = GameScene.Instance.NetworkManager;
+                            networkManager.Ack(requestDto, ackResponse =>
                             {
                                 if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                                 {
                                     if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
                                     {
-                                        LobbyScene.unreceivedADReward.Clear();
+                                        GameScene.unreceivedADReward.Clear();
                                     }
 
                                     SBDebug.Log("광고 보상 완료!!!!!!");
@@ -632,15 +633,29 @@ public class BeforeStartPopup : Popup
                         //DateTime nextDateTime = SBTime.Instance
                         //      .stringToDateTime(dtoServerTime);
                         playerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
+                        GameScene.Instance.HeartAutoCharger.CheckCondition();
                     }
 
                     CommonProcessController.TrackEvent("Economy", "use_heart", "StartPopup", value: 1);
 
-                    playerStorage.Heart -= 1;
-
-                    BroadcastTunnel<string, int>
-                        .Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
-
+                    //프로토콜 response 값으로 하트를 갱신한다.
+                    if (respDto.data.item.usableItems != null)
+                    {
+                        var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
+                        if (respDtoUsableItem != null)
+                        {
+                            playerStorage.Heart = respDtoUsableItem.value;
+                            playerStorage.HeartDto.value = respDtoUsableItem.value;
+                            playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
+                            
+                            GameScene.Instance.HeartAutoCharger.CheckCondition();
+                        }
+                    }
+                    else
+                    {
+                        SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
+                    }
+                    
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
 
                     effectController.ResourceAddEffect(

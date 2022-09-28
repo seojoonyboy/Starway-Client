@@ -1,7 +1,17 @@
 ## 설명
+  - SWKHJ Branch가 Main Branch로 계속 합쳐지고 있다. 때문에 이후 파생 프로젝트(예: SWKD) Branch는 Main Branch로 Merge가 불가합니다. 
+    더 자세히 설명하면, 파생 Branch의 디자인 리소스, 폰트 등이 Main Branch에 덮어씌워지기 때문 (이 부분에 대해서는 서브모듈로 전환을 검토중이고, 그 이전까지는...)
 
-스타웨이 김호중 클라이언트 소스. 해당 소스는 Unity Engine으로 제작되었으며, C# 기반으로 합니다.
-
+  - 마찬가지 이유로 SWKHJ <--- SWKD Merge는 문제가 발생할 수 있습니다. KHJ에 SWKD의 디자인 리소스가 덮어씌워지니까...
+  
+  - 결론적으로, 서브 모듈화 적용 이전까지는 다음의 규칙을 지켜야 합니다.
+  
+  1. SWKD는 SWKHJ의 내용을 가져오는 것은 허용
+  2. SWKHJ의 Release 브랜치를 Main Branch로 Merge는 허용
+  3. SWKD의 내용을 SWKHJ 혹은 Main Branch로 Merge는 금지
+  
+  ![git_graph2](https://user-images.githubusercontent.com/110382516/187827024-ebe892ee-dfd5-4e42-a49e-a00abcbd38c4.PNG)
+  
 ## 환경
 
   - Unity 2021.2.16f1 LTS

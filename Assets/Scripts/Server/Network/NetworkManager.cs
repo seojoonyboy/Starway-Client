@@ -417,13 +417,8 @@ namespace Snowballs.Network
 			{
 				ViewController.OpenApplicationUpdatePopup((isOk) =>
 				{
-#if UNITY_IOS
-					string url = "https://apps.apple.com/app/id1632850800";
+					string url = CommonProcessController.GetStoreURL();
 					Application.OpenURL(url);
-#elif UNITY_ANDROID
-					string url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkimhj";
-					Application.OpenURL(url);
-#endif
 
 #if UNITY_EDITOR
 					UnityEditor.EditorApplication.isPlaying = false;
@@ -886,6 +881,14 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void GetRenew(Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameSubscription.GetRenew((response) =>
+			{
+				callback(response);
+			});
+		}
+
 		public void ADCheck(RequestDto<CodeDto> requestDto, Action<ResponseDto<String>> callback)
 		{
 			GameAD.Check(requestDto, (response) =>
@@ -902,6 +905,78 @@ namespace Snowballs.Network
 			});
 		}
 
+
+
+		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)
+		{
+			GameHistory.Ack(requestDto, (response) =>
+			{
+				if(response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+					switch(requestDto.data.resource)
+                    {
+						case "StageRewardInfo":
+							if (GameScene.unreceivedStageReward != null)
+                            {
+								var targetItem = GameScene.unreceivedStageReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null) 
+									GameScene.unreceivedStageReward.Remove(targetItem);
+							}
+							break;
+
+						case "DailyBonusInfo":
+							if (GameScene.unreceivedDailyBonusReward != null)
+							{
+								var targetItem = GameScene.unreceivedDailyBonusReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedDailyBonusReward.Remove(targetItem);
+							}
+							break;
+
+						case "PassInfo":
+							if (GameScene.unreceivedPassReward != null)
+							{
+								var targetItem = GameScene.unreceivedPassReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedPassReward.Remove(targetItem);
+							}
+							break;
+
+						case "Advertisement":
+							if (GameScene.unreceivedADReward != null)
+							{
+								var targetItem = GameScene.unreceivedADReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedADReward.Remove(targetItem);
+							}
+							break;
+
+						case "CardGacha":
+							if (GameScene.unreceivedCardGachaReward != null)
+							{
+								var targetItem = GameScene.unreceivedCardGachaReward.Find(x => x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedCardGachaReward.Remove(targetItem);
+							}
+							break;
+
+						// 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
+						/*
+						default:
+							if (GameScene.unreceivedEtcReward != null)
+							{
+								var targetItem = GameScene.unreceivedEtcReward.Find(x => x.resource == requestDto.data.resource && x.value == requestDto.data.no);
+								if (targetItem != null)
+									GameScene.unreceivedEtcReward.Remove(targetItem);
+							}
+							break;
+						*/
+					}
+				}
+
+				callback(response);
+			});
+		}
 
 		void OnApplicationPause(bool isPaused)
 		{

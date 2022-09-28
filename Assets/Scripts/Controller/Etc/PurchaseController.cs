@@ -375,6 +375,7 @@ public class PurchaseController : IStoreListener
 
         var data = PurchaseController.Instance.PendingProduct;
 
+
         PurchaseController.Instance.appAccountToken = PlayerPrefs.GetString(data.Sku);
 
         CoroutineTaskManager.AddTask(PurchaseController.Instance.ProcessPurchaseComplete(data.Sku, data.TransactionId, data.Receipt));
@@ -431,10 +432,12 @@ public class PurchaseController : IStoreListener
             StoreController.ConfirmPendingPurchase(StoreController.products.WithID(sku));
 
             /// Tapjoy쪽으로 구매 이벤트 전송.
+#if !SBDebug && !ENABLE_SELECT_SERVER
 #if UNITY_ANDROID
             TapjoyUnity.Tapjoy.TrackPurchaseInGooglePlayStore(skuDetail, purchaseData, dataSignature);
 #elif UNITY_IOS
             TapjoyUnity.Tapjoy.TrackPurchaseInAppleAppStore(sku, "KRW", GetProductInfo(sku).LocalPrice, transactionId);
+#endif
 #endif
 
             if (PlayerPrefs.HasKey(sku))
@@ -461,10 +464,12 @@ public class PurchaseController : IStoreListener
         }
     }*/
 
-    public static void ForcedTransaction()
+
+    // 실제에서 사용하지 않은 함수임.
+    /*public static void ForcedTransaction(string sku)
     {
-        PurchaseController.Instance.StoreController.ConfirmPendingPurchase(PurchaseController.Instance.StoreController.products.WithID("swkimhj.ios.iap.dia.test"));
-    }
+        PurchaseController.Instance.StoreController.ConfirmPendingPurchase(PurchaseController.Instance.StoreController.products.WithID(sku));
+    }*/
 
     private IEnumerator ProcessToServer(string sku, string purchaseData, object extraArgs)
     {

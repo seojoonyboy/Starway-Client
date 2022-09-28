@@ -331,9 +331,11 @@ namespace com.snowballs.SWHJ.presenter
 
                     Popup.Load("SubscriptionPopup", popup, (pop, result) =>
                     {
-
+                        if(result.isOnOk)
+                        {
+                            OnRecommendView(null);
+                        }
                     });
-
 
                     break;
 
@@ -383,10 +385,15 @@ namespace com.snowballs.SWHJ.presenter
                         if (result.isOnOk)
                         {
                             OnRecommendView(null);
-                        }
-                        else
-                        {
-
+                            
+                            //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
+                            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                            playerStorage.PlayerDto.pass.isPremium = true;
+                
+                            //EventStorage 갱신 [프리미엄 구독 상태로 변경]
+                            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                            var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerDto.pass.code);
+                            targetEventData.passDto.isPremium = true;
                         }
                     });
 
@@ -474,7 +481,8 @@ namespace com.snowballs.SWHJ.presenter
                             HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Shop);
 
                             RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                            GameHistory.Ack(requestDto, ackResponse =>
+                            var networkManager = GameScene.Instance.NetworkManager;
+                            networkManager.Ack(requestDto, ackResponse =>
                             {
                                 if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                                 {
@@ -1135,7 +1143,7 @@ namespace com.snowballs.SWHJ.presenter
             SubscriptionItemView.Params param = new SubscriptionItemView.Params();
 
             param.background = data.ProductImagePath;
-            param.buttonText = LocaleController.GetSystemLocale(201);
+            param.buttonText = (GameStorage.PlayerStorage.IsSubscription) ? LocaleController.GetSystemLocale(210) : LocaleController.GetSystemLocale(201);
 
             return param;
         }

@@ -60,9 +60,9 @@ public class GradeUpPopup : Popup
 
         base.OnOpen();
 
-        var width = PopupRoot.Instance.GetWidth();
+        var height = PopupRoot.Instance.GetHeight();
 
-        this.background.GetComponent<RectTransform>().sizeDelta = new Vector2(width, this.background.GetComponent<RectTransform>().sizeDelta.y);
+        this.background.GetComponent<RectTransform>().sizeDelta = new Vector2(this.background.GetComponent<RectTransform>().sizeDelta.x, height);
 
         this.title.text = param.title;
 

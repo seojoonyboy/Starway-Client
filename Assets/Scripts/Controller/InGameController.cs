@@ -27,6 +27,7 @@ public class InGameController : BaseController
     public GameObject UPPER;
     public GameObject LOWER;
     public GameObject SkillBar;
+    public TextMeshProUGUI skillText;
 
     public GameObject[] turns = new GameObject[2];
     public Sprite[] numbers = new Sprite[10];
@@ -77,6 +78,10 @@ public class InGameController : BaseController
     
     private Coroutine skillCoroutine;
     private BlockCounting blockCounting;
+
+    public int ADMoveCount = 0;
+    public static bool IsInGameCameraOn = false;
+
     // 게임 STATE
     public enum STATE
     {
@@ -158,9 +163,29 @@ public class InGameController : BaseController
             this.skillTextImage.sprite = this.textImage_en;
         }
 
+        InGameController.IsInGameCameraOn = false;
+        CoroutineTaskManager.AddTask(this.CheckInGameCameraOn());
+
         //test code
-        this.stage.skillFever = this.stage.skillFeverMax;
+        //this.stage.skillFever = this.stage.skillFeverMax;
         //end test code
+    }
+
+    IEnumerator CheckInGameCameraOn()
+    {
+        var wfef = new WaitForEndOfFrame();
+        do
+        {
+            yield return wfef;
+        } while (!InGameController.IsInGameCameraOn);
+
+        SBDebug.Log("InGameCameraOn!");
+
+        if (ADMoveCount > 0)
+        {
+            yield return new WaitForSeconds(1.0f);
+            BaseController.stageController.ShowADPlus(ADMoveCount);
+        }
     }
 
     void RefreshBGMButton()
@@ -184,8 +209,18 @@ public class InGameController : BaseController
 #if UNITY_ANDROID
         this.BackKeyCheck();
 #endif
+        if(preSkillValue != this.stage.skillFever)
+        {
+            int value = (this.stage.skillFever > this.stage.skillFeverMax) ? this.stage.skillFeverMax : this.stage.skillFever;
+
+            this.skillText.text = string.Format("{0}/{1}", value, this.stage.skillFeverMax);
+            preSkillValue = value;
+        }
+        
         this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
     }
+
+    int preSkillValue = -1;
 
     public static bool isLocked = true;
     
@@ -549,9 +584,13 @@ public class InGameController : BaseController
             {
                 this.stage.totalTurn += GameStorage.StageStorage.ADMoveCount;
                 BaseController.stageController.UpdateDashboard();
-
+                ADMoveCount = GameStorage.StageStorage.ADMoveCount;
                 GameStorage.StageStorage.IsADMoveCount = false;
                 GameStorage.StageStorage.ADMoveCount = 0;
+            }
+            else
+            {
+                ADMoveCount = 0;
             }
 
             this.ChangeState(STATE.LoadStageFinished);
@@ -1370,6 +1409,8 @@ public class InGameController : BaseController
             LoadingIndicator.Show();
             GameStage.Submit(requestDto, responseDto =>
             {
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                
                 //최종 Submit 성공
                 if (responseDto.code == (int)ResponseCode.OK)
                 {
@@ -1380,10 +1421,13 @@ public class InGameController : BaseController
                     //최종 클리어인 경우에만 Ack를 보낸다.
                     if (resultKind == StageState.COMPLETE)
                     {
-                        GameHistory.Ack(historyRequestDto, (ackResponse) =>
+                        var networkManager = GameScene.Instance.NetworkManager;
+                        networkManager.Ack(historyRequestDto, (ackResponse) =>
                         {
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {
+                                playerStorage.prevIngameResult = resultKind;
+                                
                                 if (resultKind == StageState.COMPLETE)
                                 {
                                     if (selectedStageDto.mode == StageMode.NORMAL)
@@ -1401,6 +1445,17 @@ public class InGameController : BaseController
                                         //마지막 스테이지를 클리어한 경우
                                         if (selectedStageDto.level == responseDto.data.stage.level)
                                         {
+                                            //신규 모드에 대한 Stage기록이 newStage로 전달된다.
+                                            StageDto[] tmp = playerStorage.StageInfo;
+                                            StageDto[] newStageInfo = new StageDto[tmp.Length + 1];
+                                            for (int i = 0; i < tmp.Length; i++) { newStageInfo[i] = tmp[i]; }
+                                            newStageInfo[tmp.Length] = responseDto.data.newStage;
+                                            
+                                            playerStorage.PlayerDto.stages = newStageInfo;
+                                            playerStorage.isModeAllCleared = true;
+                                            playerStorage.newStageInfo = responseDto.data.newStage;
+                                            playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
+                                            
                                             Debug.Log("<color=red>마지막 스테이지 클리어!!!</color>");
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.CHALLENGE.ToString());
                                             PlayerPrefs.SetInt("NextPlayStage", 1);
@@ -1411,10 +1466,19 @@ public class InGameController : BaseController
                                                 new IngameEventStackStorage.OpenNewStageModeEventInfo(StageMode.CHALLENGE)
                                             );
                                         }
+                                        //다음 스테이지가 존재하는 경우
                                         else
                                         {
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.NORMAL.ToString());
                                             PlayerPrefs.SetInt("NextPlayStage", selectedStageDto.level + 1);
+                                            
+                                            StageDto nextStage = new StageDto(
+                                                selectedStageDto.mode,
+                                                selectedStageDto.level + 1
+                                            );
+                                            
+                                            playerStorage.newStageInfo = nextStage;
+                                            playerStorage.UpdatePlayerStageInfo(nextStage);
                                         }
                                     }
                                     else if (selectedStageDto.mode == StageMode.CHALLENGE)
@@ -1430,6 +1494,17 @@ public class InGameController : BaseController
                                         //도전모드의 마지막 스테이지를 클리어한 경우
                                         if (selectedStageDto.level == responseDto.data.stage.level)
                                         {
+                                            //신규 모드에 대한 Stage기록이 newStage로 전달된다.
+                                            StageDto[] tmp = playerStorage.StageInfo;
+                                            StageDto[] newStageInfo = new StageDto[tmp.Length + 1];
+                                            for (int i = 0; i < tmp.Length; i++) { newStageInfo[i] = tmp[i]; }
+                                            newStageInfo[tmp.Length] = responseDto.data.newStage;
+                                            
+                                            playerStorage.PlayerDto.stages = newStageInfo;
+                                            playerStorage.isModeAllCleared = true;
+                                            playerStorage.newStageInfo = responseDto.data.newStage;
+                                            playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
+                                            
                                             //무한모드의 첫 시작 level을 newStage 값으로 알려준다.
                                             Debug.Log("<color=red>마지막 스테이지 클리어!!!</color>");
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.INFINITE.ToString());
@@ -1445,6 +1520,14 @@ public class InGameController : BaseController
                                         {
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.CHALLENGE.ToString());
                                             PlayerPrefs.SetInt("NextWantPlayStage", selectedStageDto.level + 1);
+                                            
+                                            StageDto nextStage = new StageDto(
+                                                selectedStageDto.mode,
+                                                selectedStageDto.level + 1
+                                            );
+
+                                            playerStorage.newStageInfo = nextStage;
+                                            playerStorage.UpdatePlayerStageInfo(nextStage);
                                         }
                                     }
                                     else if (selectedStageDto.mode == StageMode.INFINITE)
@@ -1452,25 +1535,33 @@ public class InGameController : BaseController
                                         //무한모드인 경우 response로 다음에 플레이할 스테이지를 알려준다.
                                         PlayerPrefs.SetString("NextWantPlayMode", StageMode.INFINITE.ToString());
                                         PlayerPrefs.SetInt("NextInfiniteModeStage", responseDto.data.stage.level);
+                                        
+                                        StageDto nextStage = new StageDto(
+                                            selectedStageDto.mode,
+                                            responseDto.data.stage.level
+                                        );
+                                        
+                                        playerStorage.newStageInfo = nextStage;
+                                        playerStorage.UpdatePlayerStageInfo(nextStage);
                                     }
 
                                     if(responseDto.data.item.acquiredItems != null)
                                     {
                                         if(Array.Exists(responseDto.data.item.acquiredItems, x => x.code == 1))
                                         {
-                                            GameStorage.PlayerStorage.StageClearGoldCount = (int)Array.Find(responseDto.data.item.acquiredItems, x => x.code == 1).count;
+
+                                            for(int i = 0; i < responseDto.data.item.acquiredItems.Length; i++ )
+                                            {
+                                                if(responseDto.data.item.acquiredItems[i].code == 1)
+                                                {
+                                                    GameStorage.PlayerStorage.StageClearGoldCount += (int)responseDto.data.item.acquiredItems[i].count;
+                                                }
+                                            }
 
                                             CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
-
-                                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                                    StageDto stageDto = new StageDto(
-                                        responseDto.data.stage.mode,
-                                        responseDto.data.stage.level
-                                    );
-                                    playerStorage.UpdatePlayerStageInfo(stageDto);
-                                    playerStorage.AddAcquiredItemToPlayerResource(responseDto.data.item);
+                                    
                                     IngameEventStackStorage ingameEventStackStorage =
                                         GameStorage.Instance.GetStorage<IngameEventStackStorage>();
 
@@ -1482,6 +1573,8 @@ public class InGameController : BaseController
                                 }
                                 
                                 LoadingIndicator.Hide();
+                                GameStorage.ItemStorage.GetReward(responseDto.data.item);
+                                
                                 callback?.Invoke(true);
                             }
                             //ack 오류
@@ -1510,17 +1603,19 @@ public class InGameController : BaseController
     {
         ratio = Mathf.Min(1.0f, ratio);
         Image gaugeImage = SkillBar.GetComponent<Image>();
-        var transform1 = gaugeImage.transform;
-        Vector2 localScale = transform1.localScale;
 
-        transform1.localScale = new Vector2(ratio, localScale.y);
+        gaugeImage.fillAmount = ratio;
+      //  var transform1 = gaugeImage.transform;
+      //  Vector2 localScale = transform1.localScale;
+
+        //  transform1.localScale = new Vector2(ratio, localScale.y);
 
         bool preSkillActive = this._canSkillActive;
 
         this._canSkillActive = Math.Abs(ratio - 1) < 0.01f;
         
         //test code
-        this._canSkillActive = true;
+        // this._canSkillActive = true;
         //end test code
         if(!preSkillActive)
         {

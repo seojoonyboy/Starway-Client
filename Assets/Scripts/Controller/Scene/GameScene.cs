@@ -19,6 +19,9 @@ using UnityEngine.Video;
 using Random = UnityEngine.Random;
 using com.snowballs.SWHJ.Foundation;
 using Unity.VisualScripting;
+using Kino;
+using Snowballs.Network.API;
+using UnityEngine.Rendering.PostProcessing;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -88,6 +91,22 @@ namespace com.snowballs.SWHJ.presenter
             get { return this.webViewTop; }
         }
 
+        [Header("카메라 설정")]
+        [SerializeField] private AnalogGlitch analogGlitch;
+        [SerializeField] private DigitalGlitch digitalGlitch;
+        [SerializeField] private Animation glitchAnim;
+
+        [SerializeField] private AnimationClip showGlitchAnim;
+        [SerializeField] private AnimationClip hideGlitchAnim;
+
+        [Header("Post-process 설정")]
+        [SerializeField] private PostProcessVolume postProcessVolume;
+        [SerializeField] private LimitlessGlitch6 limitlessGlitch6;
+        [SerializeField] private LimitlessGlitch7 limitlessGlitch7;
+        [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
+
+        [SerializeField] private GameObject touchEffect;
+
         void Start()
         {
             Instance = this;
@@ -119,6 +138,7 @@ namespace com.snowballs.SWHJ.presenter
                 this.RefreshGoodsView);
 
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MAILBOX, this.RefreshMailBox);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.SUBSCRIPTION, this.RefreshSubscript);
 
             this.firebaseManager.Open();
             
@@ -134,6 +154,186 @@ namespace com.snowballs.SWHJ.presenter
 #if SBDebug
             TapjoyUnity.Tapjoy.SetDebugEnabled(true);
 #endif
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateUnConfirmedInvokes);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
+        }
+        
+        public static List<InvokeDto> unreceivedStageReward;
+        public static List<InvokeDto> unreceivedDailyBonusReward;
+        public static List<InvokeDto> unreceivedPassReward;
+        public static List<InvokeDto> unreceivedADReward;
+        public static List<InvokeDto> unreceivedCardGachaReward;
+
+        public static List<InvokeDto> unreceivedEtcReward; // 그 외 모든것들.
+
+        private void AccumulateUnConfirmedInvokes(InvokeDto invokeDto)
+        {
+            bool isEtc = true;
+
+            #region StageReward
+            if (unreceivedStageReward == null)
+                unreceivedStageReward = new List<InvokeDto>();
+            
+            if (invokeDto.resource == "StageRewardInfo")
+            {
+                bool isAlreadyExist = unreceivedStageReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
+                    unreceivedStageReward.Add(invokeDto);
+                }
+
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region ADReward
+            if (unreceivedADReward == null)
+                unreceivedADReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "Advertisement")
+            {
+                bool isAlreadyExist = unreceivedADReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
+                    unreceivedADReward.Add(invokeDto);
+                }
+
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region PassReward
+            if (unreceivedPassReward == null)
+                unreceivedPassReward = new List<InvokeDto>();
+            
+            if (invokeDto.resource == "PassInfo")
+            {
+                bool isAlreadyExist = unreceivedPassReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
+                    unreceivedPassReward.Add(invokeDto);
+                }
+
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region DailyBonusReward
+            if (unreceivedDailyBonusReward == null)
+                unreceivedDailyBonusReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "DailyBonusInfo")
+            {
+                bool isAlreadyExist = unreceivedDailyBonusReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedDailyReward : " + invokeDto.value);
+                    unreceivedDailyBonusReward.Add(invokeDto);
+                }
+
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region CardGachaReward
+            if (unreceivedCardGachaReward == null)
+                unreceivedCardGachaReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "CardGacha")
+            {
+                bool isAlreadyExist = unreceivedCardGachaReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateCardGachaUnreceivedReward : " + invokeDto.value);
+                    unreceivedCardGachaReward.Add(invokeDto);
+                }
+
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region EtcReward
+            // 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
+            /*if (unreceivedEtcReward == null)
+                unreceivedEtcReward = new List<InvokeDto>();
+
+            if (isEtc)
+            {
+                bool isAlreadyExist = unreceivedEtcReward
+                    .ToList()
+                    .Exists(x => x.resource == invokeDto.resource &&  x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateEtcUnreceivedReward : " + invokeDto.value);
+                    unreceivedEtcReward.Add(invokeDto);
+                }
+
+            }*/
+            #endregion
+
+        }
+
+        private void AccumulateUnreceivedDailyReward(InvokeDto invokeDto)
+        {
+            if (unreceivedDailyBonusReward == null)
+                unreceivedDailyBonusReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "DailyBonusInfo")
+            {
+                bool isAlreadyExist = unreceivedDailyBonusReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedDailyReward : " + invokeDto.value);
+                    unreceivedDailyBonusReward.Add(invokeDto);
+                }
+            }
+        }
+
+        private void AccumulateUnreceivedPassReward(InvokeDto invokeDto)
+        {
+            if (unreceivedPassReward == null)
+                unreceivedPassReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "PassInfo")
+            {
+                bool isAlreadyExist = unreceivedPassReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+                
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedPassReward : " + invokeDto.value);
+                    unreceivedPassReward.Add(invokeDto);
+                }
+            }
         }
 
         private bool isLockBackButton = false;
@@ -148,8 +348,23 @@ namespace com.snowballs.SWHJ.presenter
             isLockBackButton = false;
         }
 
+        private void ShowScreenTouchEffect()
+        {
+            Vector3 position = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            position.z = 0;
+            touchEffect.SetActive(false);
+            touchEffect.transform.position = position;
+            touchEffect.SetActive(true);
+        }
+
         private void Update()
         {
+            if(Input.GetMouseButtonDown(0))
+            {
+                ShowScreenTouchEffect();
+            }
+
+
             if (Input.GetKeyDown(KeyCode.F1))
             {
                 Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
@@ -164,25 +379,13 @@ namespace com.snowballs.SWHJ.presenter
                 int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
 
                 GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
-
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.SceneChange", (int)PaymentItem.Heart);
+                GameScene.Instance.HeartAutoCharger.CheckCondition();
             }
 
 
             if (Input.GetKeyDown(KeyCode.F4))
             {
-                VariationItemDto item1 = new VariationItemDto(20007, 1);
-               // VariationItemDto item3 = new VariationItemDto(3, 1000);
-                //VariationItemDto item4 = new VariationItemDto(2, 1000);
-                VariationItemDto[] items = new VariationItemDto[]
-                {
-                    item1
-                };
-                AcquiredItemDto asd = new AcquiredItemDto(items , null);
-                ViewController.OpenRewardPopup(asd, () =>
-               {
-                   GameStorage.ItemStorage.GetReward(asd);
-               });
+                Debug.Log(PopupRoot.Instance.GetHeight());
             }
 
             if (Input.GetKeyDown(KeyCode.F12))
@@ -339,6 +542,10 @@ namespace com.snowballs.SWHJ.presenter
             );
 
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.MAILBOX);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.SUBSCRIPTION);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.UNCONFIRMED);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.DAILY_EVENT);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.PASS);
         }
 
         public void OnRestart()
@@ -381,10 +588,10 @@ namespace com.snowballs.SWHJ.presenter
 
         public void RefreshMenuUI(bool isActive)
         {
-            if (this.menuView.gameObject.activeInHierarchy != isActive)
-            {
+          //  if (this.menuView.gameObject.activeInHierarchy != isActive)
+        //    {
                 this.menuView.gameObject.SetActive(isActive);
-            }
+         //   }
         }
 
         public void OnArtBookBtnClicked(int evt, object go)
@@ -453,7 +660,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnHeartBtnClicked(int evt, object go)
         {
-            if (GameStorage.PlayerStorage.Heart >= ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value + SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
+            if(GameStorage.PlayerStorage.Heart >= ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value + SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
             {
                 Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[18].MsgLocale), 0.8f);
                 return;
@@ -649,6 +856,72 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
+        public void ShowGlitch()
+        {
+            /* glitchAnim.clip = showGlitchAnim;
+             glitchAnim.Rewind();
+             glitchAnim.Play();
+            */
+
+            /*if(limitlessGlitch6 == null)
+             postProcessVolume.profile.TryGetSettings(out limitlessGlitch6);
+
+             limitlessGlitch6.active = true;
+             limitlessGlitch6.amount.value = 16f;
+             t = 0;
+             limitlessGlitch6.interval.value = Limitless.Enums.IntervalMode.Infinite;
+             CoroutineTaskManager.AddTask(ChangeGlitchValue());*/
+
+            if(limitlessGlitch7 == null)
+           postProcessVolume.profile.TryGetSettings(out limitlessGlitch7);
+
+            limitlessGlitch7.active = true;     
+           t = 0;
+           CoroutineTaskManager.AddTask(ChangeGlitch7Value());
+        }
+
+        //    private float speed = 25f;
+        private float speed = 50f;
+        private float t;
+
+       /* IEnumerator ChangeGlitchValue()
+        {
+            yield return new WaitForSeconds(1.0f);
+
+            do
+            {
+
+                t += Time.deltaTime * speed;
+
+                if( t > 16f)
+                {
+                    limitlessGlitch6.amount.value = 0f;
+                }    
+                else
+                    limitlessGlitch6.amount.value =16f - t;
+
+                yield return null;
+            }
+            while (t <= 16f);
+
+            limitlessGlitch6.active = false;
+            yield return null;
+        }*/
+
+        IEnumerator ChangeGlitch7Value()
+        {
+            yield return new WaitForSeconds(0.25f);
+
+            limitlessGlitch7.active = false;
+            yield return null;
+        }
+
+        public void HideGlitch()
+        {
+       
+          
+        }
+
         private TimeChargeItemInfo timeChargeItemInfo;
 
         public void RefreshGoodsView()
@@ -751,6 +1024,18 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.MailBoxStorage.UnreadMailBoxCount = invokeDto.value;
             SBDebug.Log("@@@@@@@ invokeDto.value = " + invokeDto.value);
         }
+
+        private void RefreshSubscript(InvokeDto invokeDto)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+            networkManager.GetSubscription((response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    GameStorage.PlayerStorage.SetSubscriptionData(response.data);
+                }
+            });
+         }
 
         //    UniWebView webView;
 

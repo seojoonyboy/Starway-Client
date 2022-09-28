@@ -6,6 +6,7 @@ using System.Text;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -193,11 +194,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
                 float posY = closeBtnRect.localPosition.y;
-                closeBtnRect.localPosition = new Vector3(Screen.width / 2.0f - 80f, posY);
+                closeBtnRect.localPosition = new Vector3(470f, 760f);
 
                 RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
                 posY = infoBtnRect.localPosition.y;
-                infoBtnRect.localPosition = new Vector3(-1 * Screen.width / 2.0f + 80f, posY);
+                infoBtnRect.localPosition = new Vector3(-150f, 485f);
             }
             
             cb?.Invoke();
@@ -374,7 +375,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
             this.waitPurchaseButton.gameObject.SetActive(false);
-            this.receiveAllButton.gameObject.SetActive(true);
+            // this.receiveAllButton.gameObject.SetActive(true);
         }
         else
         {
@@ -417,27 +418,28 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             
             this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
         }
-        
-        //획득할 보상이 없는 경우 모두 받기 버튼 비활성화
-        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passDto.code);
-        if (receivableCount == 0)
-        {
-            this.receiveAllButton.interactable = false;
-            this.receiveAllButton.image.material = this.greyScale;
-        }
-        else
-        {
-            this.receiveAllButton.interactable = true;
-            this.receiveAllButton.image.material = null;
-        }
+
+        // if (passDto.canReceiveBonus)
+        // {
+        //     this.receiveAllButton.interactable = true;
+        //     this.receiveAllButton.image.material = null;
+        // }
+        // else
+        // {
+        //     this.receiveAllButton.interactable = false;
+        //     this.receiveAllButton.image.material = this.greyScale;
+        // }
     }
 
+    private bool isAlreadyClicked = false;
     /// <summary>
     /// 이벤트 종료시 모두 받기 버튼 클릭을 통한 보상 요청
     /// </summary>
     public void RequestAllRewards()
     {
+        if(isAlreadyClicked) return;
+        isAlreadyClicked = true;
+        
         Params pB = paramBuffer as Params;
         PassReceiveDto passReceiveDto = new PassReceiveDto(pB.passCode, true);
         RequestDto<PassReceiveDto> requestDto =
@@ -456,7 +458,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 int passAckCode = pB.passCode;        //해당 Pass의 시트코드
                 HistoryDto dto = new HistoryDto("PassInfo", passAckCode);
                 RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                GameHistory.Ack(historyReqDto, ackResponse =>
+                var networkManager = GameScene.Instance.NetworkManager;
+                networkManager.Ack(historyReqDto, ackResponse =>
                 {
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
@@ -466,6 +469,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                     {
                         SBDebug.Log("<color=red>수령 Ack 실패</color>");
                     }
+                    
+                    isAlreadyClicked = false;
                 });
                 
                 this.ToastMessage(82);
@@ -475,16 +480,22 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 if (targetEventData != null)
                 {
                     targetEventData.UpdateAllReceived();
+                    targetEventData.passDto.canReceiveBonus = false;
                 }
 
                 ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
                 itemStorage.GetReward(responseDto.data);
+                
+                pB.passDto.canReceiveBonus = false;
+                // this.receiveAllButton.interactable = false;
+                // this.receiveAllButton.image.material = this.greyScale;
                 
                 this.RefreshForce(pB);
             }
             else
             {
                 SBDebug.Log("<color=red>수령 요청 실패</color>");
+                isAlreadyClicked = false;
             }
         });
     }
@@ -827,21 +838,39 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     private void OnEndTime()
     {
         if(isTimeEndTaskCalled) return;
-
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        int targetLocaleCode = 9992;
-        if (playerStorage.Locale == "ko")
-        {
-            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].KoKR;
-        }
-        else
-        {
-            this.remainTimeValueText.text = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
-        }
-
-        Params pB = paramBuffer as Params;
-        this.TogglePremiumButton(pB.passDto);
+        
         this.isTimeEndTaskCalled = true;
+        Params pB = paramBuffer as Params;
+        
+        //Storage 단에서 Data를 갱신한다. (EventStorage)
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var targetEventData = eventStorage.GetPassEventData(pB.passCode);
+        if(targetEventData == null) return;
+        
+        //1. 이벤트가 종료되고, 프리미엄 구독자이면서, 동시에 이전에 보상을 받지 않은 경우라면 골드 보너스 수령 가능 상태로 세팅
+        //   -> 팝업에 계속 잔류하는 경우임 [이때는 Gold Gauge Bar 가 Max 도달을 하지 않아도 되는 경우임
+        if ((pB.passDto.isPremium) && (targetEventData.passDto.canReceiveBonus))
+        {
+            targetEventData.passDto.canReceiveBonus = true;
+            pB.passDto.canReceiveBonus = true;
+        }
+        
+        //2. 보상 수령, 잠금 등 상태는 그대로 둔다.
+        pB.passDto.rewards = targetEventData.passDto.rewards;          
+        this.paramBuffer = pB;
+        
+        //3. 모두 받기 버튼 활성화 [+프리미엄 패스 유무 버튼 비활성화]
+        this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
+        this.waitPurchaseButton.gameObject.SetActive(false);
+        // this.receiveAllButton.gameObject.SetActive(true);
+        
+        int receivableCount = eventStorage.GetPassUnReceivedRewardCount(pB.passCode);
+        LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+        if(receivableCount == 0) buttonView.DeActiveNewMark();
+        else buttonView.ActiveNewMark(receivableCount);
+
+        this.LoadData(pB);
+        this.scroller.ReloadData();
     }
 
     public void OpenInfoPopup()
@@ -1093,7 +1122,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         foreach (PassReward passReward in pB.passInfo.GetLevReward())
         {
             //Note. 모두 받기 프로토콜 수행시 서버쪽에서는 1레벨 보상까지 받아짐
-            if (pB.passDto.level < passReward.PassLevel)
+            if (pB.passDto.level >= passReward.PassLevel - 1)
             {
                 targetEventData.UpdateReceiveInfo(passReward.Code, false);
                 if(pB.passDto.isPremium) targetEventData.UpdateReceiveInfo(passReward.Code, true);

@@ -108,6 +108,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void ActiveNewMarkWithNoNumber()
         {
+            if(this == null) return;
             this.newMark.SetActive(true);
             this.innerNewMark.SetActive(true);
         }
@@ -345,16 +346,6 @@ namespace com.snowballs.SWHJ.client.view
                     //하루 유예기간
                     if (lastTerm.TotalDays - 1 <= 0)
                     {
-                        SBDebug.Log("Pass 이벤트 하루 유예기간입니다.");
-                        if (!isPassEndTaskCalled)
-                        {
-                            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                            var selectEventData = eventStorage.GetPassEventData(this.lobbyIconData.PassID);
-                            selectEventData.passDto.canReceiveBonus = true;
-                            
-                            isPassEndTaskCalled = true;
-                        }
-                        
                         int targetLocaleCode = 9992;
                         string localeStr = string.Empty;
                         if (playerStorage.Locale == "ko")
@@ -481,12 +472,12 @@ namespace com.snowballs.SWHJ.client.view
                 .To(() => val, x => val = x, endVal, duration)
                 .OnUpdate(() =>
                 {
-                    SBDebug.Log("Gauge Update : " + val);
+                    //SBDebug.Log("Gauge Update : " + val);
                     this.UpdateGauge(val);
                 })
                 .OnComplete(() =>
                 {
-                    SBDebug.Log(val);
+                    //SBDebug.Log(val);
                     cb?.Invoke();
                 }
             );

@@ -51,25 +51,7 @@ public class IronSourceManager : MonoBehaviour
     {
         this.AddEvent();
 
-        // 라이브.
-#if !SBDebug && !ENABLE_SELECT_SERVER
-#if UNITY_ANDROID
-        string appKey = "15e663b0d";  // [Live] AOS_STARWAY KIMHOJOONG
-#elif UNITY_IOS
-        string appKey = "15e660185";  // [Live] iOS_STARWAY : KIMHOJOONG
-#else
-        string appKey = "unexpected_platform";
-#endif
-
-#else   // 개발.
-#if UNITY_ANDROID
-        string appKey = "165d21c3d";  // [Dev] AOS_STARWAY KIMHOJOONG
-#elif UNITY_IOS
-        string appKey = "165d255c5";  //  iOS_STARWAY KIMHOJOONG
-#else
-        string appKey = "unexpected_platform";
-#endif
-#endif
+        string appKey = CommonProcessController.GetIronSourceAppKey();
 
         SBDebug.Log("unity-script: IronSource.Agent.validateIntegration");
         IronSource.Agent.validateIntegration();

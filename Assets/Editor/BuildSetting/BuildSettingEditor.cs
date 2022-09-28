@@ -9,7 +9,7 @@ public class BuildSettingEditor : EditorWindow
 {
     public static BuildSettingEditor window = null;
 
-    [MenuItem("BuildSetting/Build Setting Window &1", false, 1)]
+    [MenuItem("BuildSetting/Build Setting Window &B", false, 1)]
     static void OpenWindow()
     {
         if (window != null)
