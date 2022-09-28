@@ -349,7 +349,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -220, y: 814}
+  m_SizeDelta: {x: -279.99997, y: 720}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &802670092
 MonoBehaviour:
@@ -1343,8 +1343,8 @@ MonoBehaviour:
   loadingMsg: {fileID: 6980215278999032804}
   headerText: {fileID: 514406769907781775}
   padding: 0
-  innerGaugeWidth: 928
-  innerGaugeHeight: 85
+  innerGaugeWidth: 884
+  innerGaugeHeight: 56.38
 --- !u!222 &2551394568769755704
 CanvasRenderer:
   m_ObjectHideFlags: 0
