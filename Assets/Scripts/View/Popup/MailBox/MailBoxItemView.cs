@@ -16,6 +16,7 @@ using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
+using com.snowballs.SWHJ.presenter;
 #if UNITY_IOS
 //using UnityEditor.iOS;
 #endif
@@ -485,7 +486,8 @@ public class MailBoxItemView : EnhancedScrollerCellView
                     }
                     else
                     {
-                        GameHistory.Ack(historyReqDto, (ackRes) =>
+                        var networkManager = GameScene.Instance.NetworkManager;
+                        networkManager.Ack(historyReqDto, (ackRes) =>
                         {
                             LoadingIndicator.Hide();
 

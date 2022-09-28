@@ -125,7 +125,8 @@ public static class CommonProcessController
         HistoryDto dto = new HistoryDto(resource, buyNo);
 
         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-        GameHistory.Ack(requestDto, ackResponse =>
+        var networkManager = GameScene.Instance.NetworkManager;
+        networkManager.Ack(requestDto, ackResponse =>
         {
             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
             {
@@ -823,4 +824,114 @@ public static class CommonProcessController
         PlayerPrefs.DeleteKey("CardGachaTodayDate");
         PlayerPrefs.DeleteKey("FrameGachaTodayDate");
     }
+
+
+
+
+
+
+
+
+
+
+    /// <summary>
+    ///  패키지명으로 해당 프로젝트 정보 가져오는 곳.
+    /// </summary>
+
+    public const string KIMHOJOONG = "com.snowballs.sbswkimhj";
+    public const string KANGDANIEL = "com.snowballs.sbswkangdaniel";
+
+
+    #region GetStoreURL
+    /// <summary>
+    ///  스토어 URL 을 가져옴.
+    /// </summary>
+    /// <returns></returns>
+    public static string GetStoreURL()
+    {
+        string url = string.Empty;
+        string package = Application.identifier;
+        switch (package)
+        {
+            case KIMHOJOONG:
+#if UNITY_IOS
+				url = "https://apps.apple.com/app/id1632850800"; // 김호중.
+#elif UNITY_ANDROID
+                url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkimhj";  // 김호중.
+#endif
+                break;
+
+            case KANGDANIEL:
+#if UNITY_IOS
+				url = "https://apps.apple.com/app/id1637719112"; // 강다니엘.
+#elif UNITY_ANDROID
+                url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkangdaniel";  // 강다니엘.
+#endif
+                break;
+        }
+
+        return url;
+    }
+    #endregion
+
+
+    #region GetIronSourceAppKey
+    /// <summary>
+    ///  아이언 소스 앱키 가져옴.
+    /// </summary>
+    /// <returns></returns>
+    public static string GetIronSourceAppKey()
+    {
+        string appKey = string.Empty;
+        string package = Application.identifier;
+        switch (package)
+        {
+            case KIMHOJOONG:
+#if !SBDebug && !ENABLE_SELECT_SERVER
+#if UNITY_ANDROID
+        appKey = "15e663b0d";  // [Live] AOS_STARWAY KIMHOJOONG
+#elif UNITY_IOS
+        appKey = "15e660185";  // [Live] iOS_STARWAY : KIMHOJOONG
+#else
+        appKey = "unexpected_platform";
+#endif
+
+#else   // 개발.
+#if UNITY_ANDROID
+                appKey = "165d21c3d";  // [Dev] AOS_STARWAY KIMHOJOONG
+#elif UNITY_IOS
+                appKey = "165d255c5";  // [Dev] iOS_STARWAY KIMHOJOONG
+#else
+                appKey = "unexpected_platform";
+#endif
+#endif
+                break;
+
+            case KANGDANIEL:
+#if !SBDebug && !ENABLE_SELECT_SERVER
+#if UNITY_ANDROID
+        appKey = "165d8a0a5";  // [Live] STARWAY KANGDANIEL
+#elif UNITY_IOS
+        appKey = "165d8da2d";  // [Live] STARWAY KANGDANIEL
+#else
+        appKey = "unexpected_platform";
+#endif
+
+#else   // 개발.
+#if UNITY_ANDROID
+                appKey = "165d7f40d";  // [Dev] STARWAY KANGDANIEL
+#elif UNITY_IOS
+                appKey = "165d82d95";  // [Dev] STARWAY KANGDANIEL
+#else
+                appKey = "unexpected_platform";
+#endif
+#endif
+                break;
+        }
+
+        return appKey;
+    }
+    #endregion
+
+
 }

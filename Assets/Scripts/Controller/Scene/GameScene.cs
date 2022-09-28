@@ -163,9 +163,15 @@ namespace com.snowballs.SWHJ.presenter
         public static List<InvokeDto> unreceivedDailyBonusReward;
         public static List<InvokeDto> unreceivedPassReward;
         public static List<InvokeDto> unreceivedADReward;
+        public static List<InvokeDto> unreceivedCardGachaReward;
+
+        public static List<InvokeDto> unreceivedEtcReward; // 그 외 모든것들.
 
         private void AccumulateUnConfirmedInvokes(InvokeDto invokeDto)
         {
+            bool isEtc = true;
+
+            #region StageReward
             if (unreceivedStageReward == null)
                 unreceivedStageReward = new List<InvokeDto>();
             
@@ -180,9 +186,13 @@ namespace com.snowballs.SWHJ.presenter
                     SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
                     unreceivedStageReward.Add(invokeDto);
                 }
+
+                isEtc = false;
             }
+            #endregion
 
 
+            #region ADReward
             if (unreceivedADReward == null)
                 unreceivedADReward = new List<InvokeDto>();
 
@@ -197,8 +207,13 @@ namespace com.snowballs.SWHJ.presenter
                     SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
                     unreceivedADReward.Add(invokeDto);
                 }
-            }
 
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region PassReward
             if (unreceivedPassReward == null)
                 unreceivedPassReward = new List<InvokeDto>();
             
@@ -213,7 +228,74 @@ namespace com.snowballs.SWHJ.presenter
                     SBDebug.Log("[INVOKE] AccumulateUnreceivedADReward : " + invokeDto.value);
                     unreceivedPassReward.Add(invokeDto);
                 }
+
+                isEtc = false;
             }
+            #endregion
+
+
+            #region DailyBonusReward
+            if (unreceivedDailyBonusReward == null)
+                unreceivedDailyBonusReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "DailyBonusInfo")
+            {
+                bool isAlreadyExist = unreceivedDailyBonusReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateUnreceivedDailyReward : " + invokeDto.value);
+                    unreceivedDailyBonusReward.Add(invokeDto);
+                }
+
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region CardGachaReward
+            if (unreceivedCardGachaReward == null)
+                unreceivedCardGachaReward = new List<InvokeDto>();
+
+            if (invokeDto.resource == "CardGacha")
+            {
+                bool isAlreadyExist = unreceivedCardGachaReward
+                    .ToList()
+                    .Exists(x => x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateCardGachaUnreceivedReward : " + invokeDto.value);
+                    unreceivedCardGachaReward.Add(invokeDto);
+                }
+
+                isEtc = false;
+            }
+            #endregion
+
+
+            #region EtcReward
+            // 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
+            /*if (unreceivedEtcReward == null)
+                unreceivedEtcReward = new List<InvokeDto>();
+
+            if (isEtc)
+            {
+                bool isAlreadyExist = unreceivedEtcReward
+                    .ToList()
+                    .Exists(x => x.resource == invokeDto.resource &&  x.value == invokeDto.value);
+
+                if (!isAlreadyExist)
+                {
+                    SBDebug.Log("[INVOKE] AccumulateEtcUnreceivedReward : " + invokeDto.value);
+                    unreceivedEtcReward.Add(invokeDto);
+                }
+
+            }*/
+            #endregion
+
         }
 
         private void AccumulateUnreceivedDailyReward(InvokeDto invokeDto)
@@ -461,6 +543,9 @@ namespace com.snowballs.SWHJ.presenter
 
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.MAILBOX);
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.SUBSCRIPTION);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.UNCONFIRMED);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.DAILY_EVENT);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.PASS);
         }
 
         public void OnRestart()
