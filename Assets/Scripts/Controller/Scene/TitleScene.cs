@@ -277,8 +277,10 @@ namespace com.snowballs.SWHJ.presenter
                 if (string.IsNullOrEmpty(assetServerName)) assetServerName = "LIVE";
                 
                 Debug.Log("Select Asset Server Name : " + assetServerName);
-                
-                this.assetList = await GetAssetsList.Request("SWHJ", assetServerName, currentVersion);
+
+                string appName = CommonProcessController.GetResourceAppName();
+
+                this.assetList = await GetAssetsList.Request(appName, assetServerName, currentVersion);
                 if (null == this.assetList) {
                     Debug.Log("에셋 다운로드 정보를 얻을 수 없습니다.");
                     isSuccess(false);

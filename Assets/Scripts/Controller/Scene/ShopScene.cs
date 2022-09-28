@@ -1072,7 +1072,10 @@ namespace com.snowballs.SWHJ.presenter
             param.goldItemParams = this.GetShopGoldParam();
             param.diamondItemParams = this.GetShopDiamondParam();
 
-            param.adImagePath = TextureController.GetTexturePath(SBDataSheet.Instance.Advertisement[(int)ADType.Shop].GetSystemResourceByImage());
+            if (SBDataSheet.Instance.Advertisement != null)
+            {
+                param.adImagePath = TextureController.GetTexturePath(SBDataSheet.Instance.Advertisement[(int)ADType.Shop].GetSystemResourceByImage());
+            }
 
             return param;
         }

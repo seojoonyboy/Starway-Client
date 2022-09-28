@@ -467,6 +467,9 @@ namespace com.snowballs.SWHJ.client.model
         {
             bool isEnable = false;
 
+            if (SBDataSheet.Instance.Advertisement == null)
+                return false;
+
             switch(type)
             {
                 case ADType.Shop:

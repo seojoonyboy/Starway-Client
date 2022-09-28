@@ -934,4 +934,28 @@ public static class CommonProcessController
     #endregion
 
 
+    #region GetResourceAppName
+    /// <summary>
+    ///  리소스 정보 요청할때 appName을 가져옴.
+    /// </summary>
+    /// <returns></returns>
+    public static string GetResourceAppName()
+    {
+        string appName = string.Empty;
+        string package = Application.identifier;
+        switch (package)
+        {
+            case KIMHOJOONG:
+                appName = "SWHJ";
+                break;
+
+            case KANGDANIEL:
+                appName = "SWKD";
+                break;
+        }
+
+        return appName;
+    }
+    #endregion
+
 }
