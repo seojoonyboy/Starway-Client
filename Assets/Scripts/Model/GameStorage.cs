@@ -4716,20 +4716,23 @@ namespace com.snowballs.SWHJ.client.model
         {
             SpecialMagazinePopupCodes.Clear();
 
-            // foreach (SpecialMagazineInfo info in SBDataSheet.Instance.SpecialMagazineInfo.Values)
-            // {
-            //     string playerPrefsString = string.Format("SpecialMagazine_{0}", info.Code);
-            //
-            //     if (SBTime.Instance.ServerTime >= info.DT_Open && !PlayerPrefs.HasKey(playerPrefsString))
-            //     {
-            //         if (SBTime.Instance.ServerTime >= info.DT_NoticeStart && SBTime.Instance.ServerTime <= info.DT_NoticeEnd)
-            //         {
-            //             SpecialMagazinePopupCodes.Add(info.Code);
-            //
-            //             DotController.AddSpecialMagazine(info.Code);
-            //         }
-            //     }
-            // }
+            if (SBDataSheet.Instance.SpecialMagazineInfo != null)
+            {
+                foreach (SpecialMagazineInfo info in SBDataSheet.Instance.SpecialMagazineInfo.Values)
+                {
+                    string playerPrefsString = string.Format("SpecialMagazine_{0}", info.Code);
+
+                    if (SBTime.Instance.ServerTime >= info.DT_Open && !PlayerPrefs.HasKey(playerPrefsString))
+                    {
+                        if (SBTime.Instance.ServerTime >= info.DT_NoticeStart && SBTime.Instance.ServerTime <= info.DT_NoticeEnd)
+                        {
+                            SpecialMagazinePopupCodes.Add(info.Code);
+
+                            DotController.AddSpecialMagazine(info.Code);
+                        }
+                    }
+                }
+            }
         }
     }
 
