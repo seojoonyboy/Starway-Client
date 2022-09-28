@@ -487,8 +487,9 @@ namespace com.snowballs.SWHJ.presenter
             p.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
             p.isCloseBtnNeed = true;
 
-            p.isADAvailable = GameStorage.ADStorage.IsEnable(ADType.Move);
-
+            // p.isADAvailable = GameStorage.ADStorage.IsEnable(ADType.Move);
+            p.isADAvailable = false;
+            
             string stageFilePath = String.Empty;
             if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
             {
