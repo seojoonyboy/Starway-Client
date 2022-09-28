@@ -43,8 +43,8 @@ public class GaugeBar : MonoBehaviour
     public void UpdateLoadingRatioGauge(float ratio)
     {
         this.loadingMsg.text = ratio.ToString("0.#%");
-        //  this.gaugeBarRect.sizeDelta = new Vector2(ratio * innerGaugeWidth, innerGaugeHeight);
-        this.gaugeBarImage.fillAmount = ratio;
+        this.gaugeBarRect.sizeDelta = new Vector2(ratio * innerGaugeWidth, innerGaugeHeight);
+        //this.gaugeBarImage.fillAmount = ratio;
     }
 
     private void OnDisable()

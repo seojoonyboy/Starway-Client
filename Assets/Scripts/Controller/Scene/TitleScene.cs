@@ -278,7 +278,7 @@ namespace com.snowballs.SWHJ.presenter
                 
                 Debug.Log("Select Asset Server Name : " + assetServerName);
                 
-                this.assetList = await GetAssetsList.Request("SWKD", assetServerName, currentVersion);
+                this.assetList = await GetAssetsList.Request("SWHJ", assetServerName, currentVersion);
                 if (null == this.assetList) {
                     Debug.Log("에셋 다운로드 정보를 얻을 수 없습니다.");
                     isSuccess(false);
