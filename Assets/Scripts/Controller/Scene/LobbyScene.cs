@@ -1492,7 +1492,7 @@ namespace com.snowballs.SWHJ.presenter
                 PassEffect.EffectParam effectParam = new PassEffect.EffectParam();
                 effectParam.eventInfo = peekEvent;
                 effectParam.callback = () => { };
-                this.passEffect.ShowEffect(effectParam);
+                // this.passEffect.ShowEffect(effectParam);
             }
             else
             {
