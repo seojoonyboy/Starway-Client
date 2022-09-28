@@ -45,14 +45,8 @@ public static class ApiExceptionController
                         }
                         ViewController.OpenApplicationUpdatePopup((isOk) =>
                         {
-#if UNITY_IOS
-							string url = "https://apps.apple.com/app/id1637719112"; // 강다니엘.
-							Application.OpenURL(url);
-#elif UNITY_ANDROID
-                            string url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkangdaniel";  // 강다니엘.
+                            string url = CommonProcessController.GetStoreURL();
                             Application.OpenURL(url);
-#endif
-
 #if UNITY_EDITOR
                             UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -180,13 +174,8 @@ public static class ApiExceptionController
         {
             ViewController.OpenApplicationUpdatePopup((isOk) =>
             {
-#if UNITY_IOS
-							string url = "https://apps.apple.com/app/id1637719112"; // 강다니엘.
-							Application.OpenURL(url);
-#elif UNITY_ANDROID
-                string url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkangdaniel";  // 강다니엘.
+                string url = CommonProcessController.GetStoreURL();
                 Application.OpenURL(url);
-#endif
 
 #if UNITY_EDITOR
                 UnityEditor.EditorApplication.isPlaying = false;
