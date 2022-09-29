@@ -1452,7 +1452,10 @@ public class InGameController : BaseController
                                             newStageInfo[tmp.Length] = responseDto.data.newStage;
                                             
                                             playerStorage.PlayerDto.stages = newStageInfo;
-                                            playerStorage.isModeAllCleared = true;
+                                            
+                                            if(playerStorage.GetStageDto(StageMode.NORMAL) != null)
+                                                playerStorage.GetStageDto(StageMode.NORMAL).level += 1;
+                                            
                                             playerStorage.newStageInfo = responseDto.data.newStage;
                                             playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
                                             
@@ -1476,7 +1479,6 @@ public class InGameController : BaseController
                                                 selectedStageDto.mode,
                                                 selectedStageDto.level + 1
                                             );
-                                            
                                             playerStorage.newStageInfo = nextStage;
                                             playerStorage.UpdatePlayerStageInfo(nextStage);
                                         }
@@ -1501,7 +1503,10 @@ public class InGameController : BaseController
                                             newStageInfo[tmp.Length] = responseDto.data.newStage;
                                             
                                             playerStorage.PlayerDto.stages = newStageInfo;
-                                            playerStorage.isModeAllCleared = true;
+                                            
+                                            if(playerStorage.GetStageDto(StageMode.CHALLENGE) != null)
+                                                playerStorage.GetStageDto(StageMode.CHALLENGE).level += 1;
+                                            
                                             playerStorage.newStageInfo = responseDto.data.newStage;
                                             playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
                                             

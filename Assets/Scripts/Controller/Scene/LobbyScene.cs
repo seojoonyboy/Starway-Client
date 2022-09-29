@@ -1818,7 +1818,6 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             playerStorage.prevIngameResult = null;
-            playerStorage.isModeAllCleared = false;
             playerStorage.newStageInfo = null;
             
             this.StateChange(STATE.AckCheck);
