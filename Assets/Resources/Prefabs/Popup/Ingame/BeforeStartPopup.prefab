@@ -2464,7 +2464,7 @@ MonoBehaviour:
   buyObj: {fileID: 489324134180210496}
   numberObj: {fileID: 457778113427761705}
   numberValue: {fileID: 8148202133517811308}
-  onImage: {fileID: 21300000, guid: d1a918f4c64c9154c8e841ecd21d7f85, type: 3}
+  onImage: {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
   offImage: {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
   unlimited: {fileID: 3455617679556735448}
   remainingTime: {fileID: 8858187759605087276}
@@ -2484,7 +2484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprites:
   - {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
-  - {fileID: 21300000, guid: d1a918f4c64c9154c8e841ecd21d7f85, type: 3}
+  - {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
 --- !u!1 &2892461082213531343
 GameObject:
   m_ObjectHideFlags: 0
@@ -5177,7 +5177,7 @@ MonoBehaviour:
   buyObj: {fileID: 8833524632653053544}
   numberObj: {fileID: 502631628429934916}
   numberValue: {fileID: 6668447970744891107}
-  onImage: {fileID: 21300000, guid: d1a918f4c64c9154c8e841ecd21d7f85, type: 3}
+  onImage: {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
   offImage: {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
   unlimited: {fileID: 8464162963962376810}
   remainingTime: {fileID: 7630088854917926401}
@@ -5197,7 +5197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprites:
   - {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
-  - {fileID: 21300000, guid: d1a918f4c64c9154c8e841ecd21d7f85, type: 3}
+  - {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
 --- !u!1 &6144730732256809904
 GameObject:
   m_ObjectHideFlags: 0
@@ -6687,7 +6687,7 @@ MonoBehaviour:
   buyObj: {fileID: 402362770027119525}
   numberObj: {fileID: 3401784547936583509}
   numberValue: {fileID: 7333321413923790890}
-  onImage: {fileID: 21300000, guid: d1a918f4c64c9154c8e841ecd21d7f85, type: 3}
+  onImage: {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
   offImage: {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
   unlimited: {fileID: 3179964280620686099}
   remainingTime: {fileID: 1982039322508294395}
@@ -6707,7 +6707,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprites:
   - {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
-  - {fileID: 21300000, guid: d1a918f4c64c9154c8e841ecd21d7f85, type: 3}
+  - {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
 --- !u!1 &8090495836530143056
 GameObject:
   m_ObjectHideFlags: 0
