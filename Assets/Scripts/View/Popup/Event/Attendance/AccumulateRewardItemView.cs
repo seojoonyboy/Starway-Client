@@ -96,6 +96,7 @@ public class AccumulateRewardItemView : MonoBehaviour
         this.openObj.SetActive(false);
     }
 
+    private Coroutine downloadCoroutine;
     public void OnClick()
     {
         if(this.isReceived) return;
@@ -105,31 +106,99 @@ public class AccumulateRewardItemView : MonoBehaviour
         AttendanceRewardDescriptionModal.Params modalParam = new AttendanceRewardDescriptionModal.Params();
         modalParam.rewardItems = new List<AttendanceRewardDescriptionModal.Item>();
 
-        string iconImageResAddress = String.Empty;
-        if (playerStorage.Locale == "ko")
+        this.downloadCoroutine = CoroutineTaskManager.AddTask(_DownloadTextures(() =>
         {
-            iconImageResAddress = SBDataSheet.Instance.ItemResource[this.dailyCumReward.Item].KoKRAddress;
-        }
-        else
-        {
-            iconImageResAddress = SBDataSheet.Instance.ItemResource[this.dailyCumReward.Item].EnUSAddress;
-        }
-
-        string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
-        WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-            WWWFile.TYPE.Bytes, 
-            String.Empty, 
-            iconFilePath
-        );
-        
-        TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
-        {
-            modalParam.rewardItems.Add(
-                new AttendanceRewardDescriptionModal.Item(
-                    texture, 
-                    this.dailyCumReward.Value)
-            );
             this.descriptionModal.OnOpen(modalParam);
-        });
+        }));
+
+        IEnumerator _DownloadTextures(Action cb)
+        {
+            bool isBoxItem = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].ItemType == 3;
+
+            if (!isBoxItem)
+            {
+                bool isFinished = false;
+                
+                int itemResourceCode = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].IconImage;
+                
+                string iconImageResAddress = String.Empty;
+                if (playerStorage.Locale == "ko")
+                {
+                    iconImageResAddress = SBDataSheet.Instance.ItemResource[itemResourceCode].KoKRAddress;
+                }
+                else
+                {
+                    iconImageResAddress = SBDataSheet.Instance.ItemResource[itemResourceCode].EnUSAddress;
+                }
+
+                string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, 
+                    String.Empty, 
+                    iconFilePath
+                );
+        
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    modalParam.rewardItems.Add(
+                        new AttendanceRewardDescriptionModal.Item(
+                            texture, 
+                            this.dailyCumReward.Value)
+                    );
+
+                    isFinished = true;
+                });
+                
+                yield return new WaitUntil(() => isFinished);
+            }
+            else
+            {
+                var boxItems = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].GetBoxBundle();
+                
+                for (int i = 0; i < boxItems.Count; i++)
+                {
+                    bool isFinished = false;
+                    
+                    int itemProductionCode = boxItems[i].ItemProduction;
+                    string iconImageResAddress = String.Empty;
+                    if (playerStorage.Locale == "ko")
+                    {
+                        iconImageResAddress = SBDataSheet.Instance.ItemResource[itemProductionCode].KoKRAddress;
+                    }
+                    else
+                    {
+                        iconImageResAddress = SBDataSheet.Instance.ItemResource[itemProductionCode].EnUSAddress;
+                    }
+
+                    string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
+                    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                        WWWFile.TYPE.Bytes, 
+                        String.Empty, 
+                        iconFilePath
+                    );
+
+                    TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                    {
+                        modalParam.rewardItems.Add(
+                            new AttendanceRewardDescriptionModal.Item(
+                                texture, 
+                                this.dailyCumReward.Value)
+                        );
+
+                        isFinished = true;
+                    });
+                    
+                    yield return new WaitUntil(() => isFinished);
+                }
+            }
+            
+            cb?.Invoke();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if(this.downloadCoroutine != null) 
+            CoroutineTaskManager.RemoveTask(downloadCoroutine);
     }
 }
