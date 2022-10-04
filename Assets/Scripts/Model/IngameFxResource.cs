@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Mono.Cecil.Cil;
 using UnityEngine;
 
 public class IngameFxResource : MonoBehaviour
@@ -51,183 +50,208 @@ public class IngameFxResource : MonoBehaviour
 
     [SerializeField] private GameObject missionTailEffectPrefab;
     
-    private Dictionary<int, GameObject> clearTypeDict;
-    private Dictionary<int, GameObject> blockTypeDict;
+    private Dictionary<string, GameObject> clearTypeDict;
+    private Dictionary<string, GameObject> blockTypeDict;
     void Awake()
     {
         IngameFxResource._instance = this;
         this.InitDict();
     }
 
-    public GameObject GetPrefab(PrefabType prefabType)
-    {
-        GameObject targetPrefab = null;
-        switch (prefabType)
-        {
-            case PrefabType.BlockCombine:
-                targetPrefab = this.blockCombinePrefab;
-                break;
-            case PrefabType.CreateBomb:
-                targetPrefab = this.createBombPrefab;
-                break;
-            case PrefabType.CreateMissile:
-                targetPrefab = this.createRocketPrefab;
-                break;
-            case PrefabType.CreateAirplane:
-                targetPrefab = this.createAirplanePrefab;
-                break;
-            case PrefabType.CreateMirrorBall:
-                targetPrefab = this.createMirrorBallPrefab;
-                break;
-            case PrefabType.CreateStarRays:
-                targetPrefab = this.createStarRayPrefab;
-                break;
-            case PrefabType.RocketExplosion:
-                targetPrefab = this.rocketMovePrefab;
-                break;
-            case PrefabType.MirrorBallRays:
-                targetPrefab = this.mirrorBallRays;
-                break;
-            case PrefabType.Explosion_Noraml_Block_Red:
-                targetPrefab = this.fxBlockExplosionRed;
-                break;
-            case PrefabType.Explosion_Normal_Block_Green:
-                targetPrefab = this.fxBlockExplosionGreen;
-                break;
-            case PrefabType.Explosion_Normal_Block_Yellow:
-                targetPrefab = this.fxBlockExplosionYellow;
-                break;
-            case PrefabType.Explosion_Normal_Block_Blue:
-                targetPrefab = fxBlockExplosionBlue;
-                break;
-            case PrefabType.Explosion_Normal_Block_Purple:
-                targetPrefab = fxBlockExplosionPurple;
-                break;
-            case PrefabType.Explosion_Normal_Block_Pink:
-                targetPrefab = fxBlockExplosionPink;
-                break;
-            case PrefabType.Explosion_Normal_Block_Brown:
-                targetPrefab = fxBlockExplosionBrown;
-                break;
-            case PrefabType.BombSmallExplosion:
-                targetPrefab = fxBombSingleActPrefab;
-                break;
-            case PrefabType.BombLargeExplosion:
-                targetPrefab = fxBombMultiActPrefab;
-                break;
-            case PrefabType.StarRayExplosion:
-                targetPrefab = fxStarRayActPrefab;
-                break;
-            case PrefabType.NormalExplosion:
-                targetPrefab = fxBlockPang01Prefab;
-                break;
-            case PrefabType.TouchRed:
-                targetPrefab = this.fxTouchRed;
-                break;
-            case PrefabType.TouchBlue:
-                targetPrefab = this.fxTouchBlue;
-                break;
-            case PrefabType.TouchBrown:
-                targetPrefab = this.fxTouchBrown;
-                break;
-            case PrefabType.TouchGreen:
-                targetPrefab = this.fxTouchGreen;
-                break;
-            case PrefabType.TouchPink:
-                targetPrefab = this.fxTouchPink;
-                break;
-            case PrefabType.TouchPurple:
-                targetPrefab = this.fxTouchPurple;
-                break;
-            case PrefabType.TouchYellow:
-                targetPrefab = this.fxTouchYellow;
-                break;
-            case PrefabType.BlockPang_LuckyBall:
-                targetPrefab = this.fxBlockPang_LuckyBall;
-                break;
-            case PrefabType.BlockPang_WoodBox:
-                targetPrefab = this.fxBlockPang_WoodBox;
-                break;
-            case PrefabType.BlockPang_GemStone:
-                targetPrefab = this.fxBlockPang_GemStone;
-                break;
-            case PrefabType.BlockPang_Stand:
-                targetPrefab = fxBlockPang_Stand;
-                break;
-            case PrefabType.BlockPang_Grass:
-                targetPrefab = this.fxBlockPang_Grass;
-                break;
-            case PrefabType.MissionTail:
-                targetPrefab = this.missionTailEffectPrefab;
-                break;
-            case PrefabType.BlockPang_Barricade:
-                targetPrefab = this.fxBlockPang_Barricade;
-                break;
-            default:
-                targetPrefab = null;
-                break;
-        }
-        return targetPrefab;
-    }
-    
     public enum PrefabType
     {
-        BlockCombine,
-        
-        CreateBomb,
-        CreateMissile,
-        CreateAirplane,
-        CreateMirrorBall,
-        CreateStarRays,
-        
-        RocketExplosion,
-        MirrorBallRays,
-        
-        Explosion_Noraml_Block_Red,
-        Explosion_Normal_Block_Green,
-        Explosion_Normal_Block_Yellow,
-        Explosion_Normal_Block_Blue,
-        Explosion_Normal_Block_Purple,
-        Explosion_Normal_Block_Pink,
-        Explosion_Normal_Block_Brown,
-        
-        BombSmallExplosion,
-        BombLargeExplosion,
-        StarRayExplosion,
-        
-        NormalExplosion,
-        
-        TouchRed,
-        TouchYellow,
-        TouchGreen,
-        TouchBlue,
-        TouchPurple,
-        TouchPink,
-        TouchBrown,
-        
-        BlockPang_LuckyBall,
-        BlockPang_WoodBox,
-        BlockPang_GemStone,
         BlockPang_Stand,
-        BlockPang_Grass,
-        BlockPang_Barricade,
-        
         MissionTail
     }
 
+    private const string baseFxPath = "GUI/Fx/Prefabs/Ingame/";
     private void InitDict()
     {
         {
-            this.clearTypeDict = new Dictionary<int, GameObject>();
-            this.clearTypeDict.Add();
+            this.clearTypeDict = new Dictionary<string, GameObject>();
         }
         
         {
-            this.blockTypeDict = new Dictionary<int, GameObject>();
+            this.blockTypeDict = new Dictionary<string, GameObject>();
+            
+            this.blockTypeDict.Add(
+                "Fx_Airplane_Move_rev", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Airplane_Move_rev")
+            );
+            
+            this.blockTypeDict.Add(
+                "Fx_Airplane_Pang_Alarm", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Airplane_Pang_Alarm")
+            );
+            
+            this.blockTypeDict.Add(
+                "Fx_MirrorBall_Ray", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_MirrorBall_Ray")
+            );
+            
+            this.blockTypeDict.Add(
+                "Fx_MirrorBall_Idle", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_MirrorBall_Idle")
+            );
+            
+            this.blockTypeDict.Add(
+                "Fx_Block_Pang_Barricade", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Pang_Barricade")
+            );
+            
+            this.blockTypeDict.Add(
+                "Fx_Block_Pang_Grass", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Pang_Grass")
+            );
+            
+            this.blockTypeDict.Add(
+                "Create_Bomb", 
+                Resources.Load<GameObject>(baseFxPath + "Create_Bomb")
+            );
+            
+            this.blockTypeDict.Add(
+                "Create_MirrorBall", 
+                Resources.Load<GameObject>(baseFxPath + "Create_MirrorBall")
+            );
+            
+            this.blockTypeDict.Add(
+                "Create_Missile", 
+                Resources.Load<GameObject>(baseFxPath + "Create_Missile")
+            );
+            
+            this.blockTypeDict.Add(
+                "Create_StarRay", 
+                Resources.Load<GameObject>(baseFxPath + "Create_StarRay")
+            );
+            
+            this.blockTypeDict.Add(
+                "Airplane_Block", 
+                Resources.Load<GameObject>(baseFxPath + "Airplane_Block")
+            );
+            
+            this.blockTypeDict.Add(
+                "Block_Combine", 
+                Resources.Load<GameObject>(baseFxPath + "Block_Combine")
+            );
+            
+            this.blockTypeDict.Add(
+                "Fx_Block_Pang_LuckyBall", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Pang_LuckyBall")
+            );
+            
+            this.blockTypeDict.Add(
+                "NormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Pang_01")
+            );
+            
+            this.blockTypeDict.Add(
+                "RedNormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Explosion_red")
+            );
+            
+            this.blockTypeDict.Add(
+                "BlueNormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Explosion_blue")
+            );
+            
+            this.blockTypeDict.Add(
+                "BrownNormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Explosion_brown")
+            );
+            
+            this.blockTypeDict.Add(
+                "GreenNormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Explosion_green")
+            );
+            
+            this.blockTypeDict.Add(
+                "PinkNormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Explosion_pink")
+            );
+            
+            this.blockTypeDict.Add(
+                "PurpleNormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Explosion_purple")
+            );
+            
+            this.blockTypeDict.Add(
+                "YellowNormalExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Explosion_yellow")
+            );
+            
+            this.blockTypeDict.Add(
+                "SmallBombExplosion", 
+                Resources.Load<GameObject>(baseFxPath + "Fx_Bomb_Single_Act")
+            );
+            
+            this.blockTypeDict.Add(
+                "Missile_Move", 
+                Resources.Load<GameObject>("Missile_Move")
+            );
+            
+            this.blockTypeDict.Add(
+                "WoodBoxExplosion", 
+                Resources.Load<GameObject>("Fx_Block_Pang_WoodBox")
+            );
+            
+            this.blockTypeDict.Add(
+                "TouchNormalRedBlock", 
+                Resources.Load<GameObject>("Fx_Touch_Red")
+            );
+            
+            this.blockTypeDict.Add(
+                "TouchNormalYellowBlock", 
+                Resources.Load<GameObject>("Fx_Touch_Yellow")
+            );
+            
+            this.blockTypeDict.Add(
+                "TouchNormalBlueBlock", 
+                Resources.Load<GameObject>("Fx_Touch_Blue")
+            );
+            
+            this.blockTypeDict.Add(
+                "TouchNormalGreenBlock", 
+                Resources.Load<GameObject>("Fx_Touch_Green")
+            );
+            
+            this.blockTypeDict.Add(
+                "TouchNormalPurpleBlock", 
+                Resources.Load<GameObject>("Fx_Touch_Purple")
+            );
+            
+            this.blockTypeDict.Add(
+                "TouchNormalPinkBlock", 
+                Resources.Load<GameObject>("Fx_Touch_Pink")
+            );
+            
+            this.blockTypeDict.Add(
+                "TouchNormalBrownBlock", 
+                Resources.Load<GameObject>("Fx_Touch_Brown")
+            );
+            
+            this.blockTypeDict.Add(
+                "StarRayExplosion", 
+                Resources.Load<GameObject>("Fx_StarRay_Act")
+            );
+            
+            this.blockTypeDict.Add(
+                "GemStoneExplosion", 
+                Resources.Load<GameObject>("Fx_Block_Pang_GemStone")
+            );
+            
+            this.blockTypeDict.Add(
+                "StandExplosion", 
+                Resources.Load<GameObject>("Fx_Block_Pang_Stand")
+            );
+            
+            this.blockTypeDict.Add(
+                "MissionTailEffect", 
+                Resources.Load<GameObject>("MissionEffect")
+            );
         }
     }
 
-    public GameObject GetPrefab(string dictKey, int code)
+    private GameObject GetPrefab(string dictKey, string code)
     {
         switch (dictKey)
         {
@@ -244,12 +268,24 @@ public class IngameFxResource : MonoBehaviour
         return null;
     }
 
-    public GameObject GetMissionPrefab(string code)
+    public void ClearDict()
     {
-        int parsedCode = -1;
-        int.TryParse(code, out parsedCode);
+        this.blockTypeDict.Clear();
+        this.clearTypeDict.Clear();
+    }
 
-        if (parsedCode == -1) return null;
-        return GetPrefab("ClearType", parsedCode);
+    private void OnDestroy()
+    {
+        this.ClearDict();
+    }
+
+    public GameObject GetMissionPrefab(string prefabName)
+    {
+        return GetPrefab("ClearType", prefabName);
+    }
+
+    public GameObject GetBlockEffect(string prefabName)
+    {
+        return GetPrefab("BlockType", prefabName);
     }
 }

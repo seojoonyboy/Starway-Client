@@ -66,7 +66,8 @@ public class TopController : BaseController
 
     public void showBarricadeChangeEffect()
     {
-        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Barricade);
+        // GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Barricade);
+        GameObject prefab = IngameFxResource.Instance.GetBlockEffect("Fx_Block_Pang_Barricade");
         GameObject obj = Instantiate(prefab, this.transform);
         obj.transform.position = this.transform.position;
     }

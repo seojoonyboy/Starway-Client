@@ -458,7 +458,7 @@ public class StageController : BaseController
                         if (null != self)
                             StartCoroutine(self.Explode());
                         //터지는 효과
-                        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_LuckyBall);
+                        GameObject prefab = IngameFxResource.Instance.GetBlockEffect("Fx_Block_Pang_LuckyBall");
                         GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
                         pangObj.AddComponent<SelfDestroy>();
                         ClearType ct = ClearType.None;
@@ -578,7 +578,7 @@ public class StageController : BaseController
                         case BlockType.Fishbowl: ct = ClearType.Fishbowl; break;
                     }
                     // 터지는 효과
-                    GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                    GameObject prefab = IngameFxResource.Instance.GetBlockEffect("StandExplosion");
                     BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                     GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                     SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
@@ -639,7 +639,7 @@ public class StageController : BaseController
                     if (ClearType.None != ct || isSpecialAttack) {
                         BlockController self = this.FindBlockController(toCell.block);
                         // 터지는 효과
-                        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                        GameObject prefab = IngameFxResource.Instance.GetBlockEffect("StandExplosion");
                         BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                         GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                         SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
@@ -694,7 +694,7 @@ public class StageController : BaseController
                         BlockController self = this.FindBlockController(toCell.block);
                         if (0 < masterCell.block.pieces.Count) {
                             // 터지는 효과
-                            GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                            GameObject prefab = IngameFxResource.Instance.GetBlockEffect("StandExplosion");
                             BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                             GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                             SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
@@ -768,11 +768,11 @@ public class StageController : BaseController
                     // 중복방지 넘버
                     masterCell.block.matchNumbers.Add(this.stage.matchCount);
                     // 이팩트
-                    GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                    GameObject prefab = IngameFxResource.Instance.GetBlockEffect("StandExplosion");
                     BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                     GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                     SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
-                    // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);        
+                    // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (masterCell.block.IsDead) {
                         BlockController controller = this.FindBlockController(masterCell.block);
                         if (null != controller)
@@ -805,7 +805,7 @@ public class StageController : BaseController
                 if (!image.gameObject.activeSelf) continue;
                 if (image.sprite == null) continue;
                 if (image.sprite.name.Contains(targetMissionImageName)) {
-                    GameObject tailPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.MissionTail);
+                    GameObject tailPrefab = IngameFxResource.Instance.GetBlockEffect("MissionTailEffect");
                     GameObject tailObj = Instantiate(tailPrefab, self.transform);
                     Mission.OnTweenEffect(tailObj, self.transform, image.gameObject, image, () => { cb?.Invoke(); }); 
                 } else {
@@ -1043,7 +1043,8 @@ public class StageController : BaseController
                 break;
             case BlockType.Mirrorball:
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                prefabObject = IngameFxResource.Instance.GetBlockEffect("Fx_MirrorBall_Idle");
+                // prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -1215,7 +1216,8 @@ public class StageController : BaseController
                 yield return new WaitForSeconds(0.5f);
 
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                prefabObject = Instantiate(IngameFxResource.Instance.GetBlockEffect("Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                // prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -1405,7 +1407,12 @@ public class StageController : BaseController
                     _AttackBlocks(result.cells5, ref specialCells);
                     */
                     // 미러볼 발사 이팩트
-                    prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                    //prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                    prefabObject = Instantiate(
+                        IngameFxResource.Instance.GetBlockEffect("Fx_MirrorBall_Idle"), 
+                        BaseController.stageObject.transform
+                    );
+                    
                     prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                     // 임시 블럭 컨트롤러 리스트
                     var controllers = new List<BlockController>();
@@ -1497,7 +1504,12 @@ public class StageController : BaseController
                 yield return new WaitForSeconds(0.5f);
 
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                //prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                prefabObject = Instantiate(
+                    IngameFxResource.Instance.GetBlockEffect("Fx_MirrorBall_Idle"), 
+                    BaseController.stageObject.transform
+                );
+                
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -2246,7 +2258,8 @@ public class StageController : BaseController
 
     private IEnumerator ShootMissile(Cell fromCell, Cell toCell)
     {
-        GameObject prefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Ray");
+        // GameObject prefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Ray");
+        GameObject prefab = IngameFxResource.Instance.GetBlockEffect("Fx_MirrorBall_Ray");
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
         prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
         Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
@@ -2270,7 +2283,7 @@ public class StageController : BaseController
 
     private IEnumerator FlyPaperAirplane(Cell fromCell, Cell toCell)
     {
-        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.CreateAirplane);
+        GameObject prefab = IngameFxResource.Instance.GetBlockEffect("Airplane_Block");
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
 
         // z-index 정리
@@ -2283,14 +2296,16 @@ public class StageController : BaseController
         airplaneBlockEffect.OffAll();
         airplaneBlockEffect.MainImage.enabled = true;
         prefabObject.transform.localScale = new Vector3(1f, 1f, 1f);
-        GameObject tailPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_Airplanel_Move_rev");
+        // GameObject tailPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_Airplanel_Move_rev");
+        GameObject tailPrefab = IngameFxResource.Instance.GetBlockEffect("Fx_Airplane_Move_rev");
         GameObject tailObject = Instantiate(tailPrefab, prefabObject.transform);
         tailObject.transform.localPosition = Vector3.zero;
         prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
         Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
         
         //4방향 효과
-        GameObject pangAlarmPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_Airplane_Pang_Alram");
+        // GameObject pangAlarmPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_Airplane_Pang_Alarm");
+        GameObject pangAlarmPrefab = IngameFxResource.Instance.GetBlockEffect("Fx_Airplane_Pang_Alarm");
         GameObject pangAlarmObj = Instantiate(pangAlarmPrefab, BaseController.stageObject.transform);
         pangAlarmObj.transform.localPosition = from;
         
