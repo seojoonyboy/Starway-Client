@@ -64,7 +64,7 @@ namespace com.snowballs.SWHJ.client.view
             
             Destroy(tailObj);
             
-            GameObject endEffect = Resources.Load("GUI/Fx/Prefabs/Fx_skillBegin") as GameObject;
+            GameObject endEffect = Resources.Load("GUI/Fx/Prefabs/Ingame/Fx_skillBegin") as GameObject;
             
             GameObject endObj = Instantiate(endEffect, this.paramBuffer.parent);
             endObj.transform.position = this.paramBuffer.moveTo;
@@ -76,7 +76,7 @@ namespace com.snowballs.SWHJ.client.view
         //종료 이펙트
         IEnumerator HitTask()
         {
-            GameObject endEffect = Resources.Load("GUI/Fx/Prefabs/Fx_skillBegin") as GameObject;
+            GameObject endEffect = Resources.Load("GUI/Fx/Prefabs/Ingame/Fx_skillBegin") as GameObject;
             
             GameObject tailObj = Instantiate(endEffect, this.paramBuffer.parent);
             tailObj.transform.position = this.paramBuffer.moveTo;
