@@ -7,48 +7,6 @@ public class IngameFxResource : MonoBehaviour
 {
     private static IngameFxResource _instance;
     public static IngameFxResource Instance => IngameFxResource._instance;
-
-    [SerializeField] private GameObject blockCombinePrefab;
-    
-    [SerializeField] private GameObject createBombPrefab;
-    [SerializeField] private GameObject createRocketPrefab;
-    [SerializeField] private GameObject createMirrorBallPrefab;
-    [SerializeField] private GameObject createAirplanePrefab;
-    [SerializeField] private GameObject createStarRayPrefab;
-
-    [SerializeField] private GameObject rocketMovePrefab;
-    [SerializeField] private GameObject mirrorBallRays;
-
-    [SerializeField] private GameObject fxBlockExplosionRed;
-    [SerializeField] private GameObject fxBlockExplosionYellow;
-    [SerializeField] private GameObject fxBlockExplosionGreen;
-    [SerializeField] private GameObject fxBlockExplosionBlue;
-    [SerializeField] private GameObject fxBlockExplosionPurple;
-    [SerializeField] private GameObject fxBlockExplosionPink;
-    [SerializeField] private GameObject fxBlockExplosionBrown;
-    
-    [SerializeField] private GameObject fxBombSingleActPrefab;
-    [SerializeField] private GameObject fxBombMultiActPrefab;
-    
-    [SerializeField] private GameObject fxBlockPang01Prefab;
-    [SerializeField] private GameObject fxStarRayActPrefab;
-
-    [SerializeField] private GameObject fxTouchRed;
-    [SerializeField] private GameObject fxTouchYellow;
-    [SerializeField] private GameObject fxTouchGreen;
-    [SerializeField] private GameObject fxTouchBlue;
-    [SerializeField] private GameObject fxTouchPurple;
-    [SerializeField] private GameObject fxTouchPink;
-    [SerializeField] private GameObject fxTouchBrown;
-
-    [SerializeField] private GameObject fxBlockPang_LuckyBall;
-    [SerializeField] private GameObject fxBlockPang_WoodBox;
-    [SerializeField] private GameObject fxBlockPang_GemStone;
-    [SerializeField] private GameObject fxBlockPang_Stand;
-    [SerializeField] private GameObject fxBlockPang_Grass;
-    [SerializeField] private GameObject fxBlockPang_Barricade;
-
-    [SerializeField] private GameObject missionTailEffectPrefab;
     
     private Dictionary<string, GameObject> clearTypeDict;
     private Dictionary<string, GameObject> blockTypeDict;
