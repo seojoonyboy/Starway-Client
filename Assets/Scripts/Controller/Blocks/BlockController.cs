@@ -141,7 +141,7 @@ public class BlockController : BaseController
             case BlockType.Rocket:
                 // Debug.Log("Create Fx_Create_Missile_01");
                 prefabCreation = IngameFxResource.Instance
-                    .GetMissionPrefab("Create_Missile");
+                    .GetBlockEffect("Create_Missile");
                 GameObject crossObj = CreateEffect(prefabCreation);
                 crossObj.transform.localScale = new Vector3(0.01f, 0.01f, 1);
                 float crossObjClipLength = crossObj.GetComponent<Animation>().clip.length;

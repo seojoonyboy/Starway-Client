@@ -186,67 +186,67 @@ public class IngameFxResource : MonoBehaviour
             
             this.blockTypeDict.Add(
                 "Missile_Move", 
-                Resources.Load<GameObject>("Missile_Move")
+                Resources.Load<GameObject>(baseFxPath + "Missile_Move")
             );
             
             this.blockTypeDict.Add(
                 "WoodBoxExplosion", 
-                Resources.Load<GameObject>("Fx_Block_Pang_WoodBox")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Pang_WoodBox")
             );
             
             this.blockTypeDict.Add(
                 "TouchNormalRedBlock", 
-                Resources.Load<GameObject>("Fx_Touch_Red")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Touch_Red")
             );
             
             this.blockTypeDict.Add(
                 "TouchNormalYellowBlock", 
-                Resources.Load<GameObject>("Fx_Touch_Yellow")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Touch_Yellow")
             );
             
             this.blockTypeDict.Add(
                 "TouchNormalBlueBlock", 
-                Resources.Load<GameObject>("Fx_Touch_Blue")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Touch_Blue")
             );
             
             this.blockTypeDict.Add(
                 "TouchNormalGreenBlock", 
-                Resources.Load<GameObject>("Fx_Touch_Green")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Touch_Green")
             );
             
             this.blockTypeDict.Add(
                 "TouchNormalPurpleBlock", 
-                Resources.Load<GameObject>("Fx_Touch_Purple")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Touch_Purple")
             );
             
             this.blockTypeDict.Add(
                 "TouchNormalPinkBlock", 
-                Resources.Load<GameObject>("Fx_Touch_Pink")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Touch_Pink")
             );
             
             this.blockTypeDict.Add(
                 "TouchNormalBrownBlock", 
-                Resources.Load<GameObject>("Fx_Touch_Brown")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Touch_Brown")
             );
             
             this.blockTypeDict.Add(
                 "StarRayExplosion", 
-                Resources.Load<GameObject>("Fx_StarRay_Act")
+                Resources.Load<GameObject>(baseFxPath + "Fx_StarRay_Act")
             );
             
             this.blockTypeDict.Add(
                 "GemStoneExplosion", 
-                Resources.Load<GameObject>("Fx_Block_Pang_GemStone")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Pang_GemStone")
             );
             
             this.blockTypeDict.Add(
                 "StandExplosion", 
-                Resources.Load<GameObject>("Fx_Block_Pang_Stand")
+                Resources.Load<GameObject>(baseFxPath + "Fx_Block_Pang_Stand")
             );
             
             this.blockTypeDict.Add(
                 "MissionTailEffect", 
-                Resources.Load<GameObject>("MissionEffect")
+                Resources.Load<GameObject>(baseFxPath + "MissionEffect")
             );
         }
     }
