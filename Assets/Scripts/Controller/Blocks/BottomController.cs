@@ -56,8 +56,7 @@ public class BottomController : BaseController
 
     public IEnumerator removeGrassWithEffect(float duration)
     {
-        // var grassPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Grass);
-        var grassPrefab = IngameFxResource.Instance.GetBlockEffect("Fx_Block_Pang_Grass");
+        var grassPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Grass);
         Instantiate(grassPrefab, this.blockObject.transform);
         yield return new WaitForSeconds(0.3f);
         Destroy(this.gameObject);
@@ -65,8 +64,7 @@ public class BottomController : BaseController
 
     public void showGemstoneChangeEffect()
     {
-        // GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_GemStone);
-        GameObject prefab = IngameFxResource.Instance.GetBlockEffect("Fx_Block_Pang_GemStone");
+        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_GemStone);
         GameObject obj = Instantiate(prefab, this.transform);
         obj.transform.position = this.transform.position;
     }
