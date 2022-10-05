@@ -15478,8 +15478,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 52
-  m_fontSizeBase: 52
+  m_fontSize: 58
+  m_fontSizeBase: 58
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -18253,7 +18253,7 @@ MonoBehaviour:
   m_Duration: 0
   m_AutoKill: 1
   m_worldSpace: 0
-  m_elapsedEmitterTime: 51.23648
+  m_elapsedEmitterTime: 14.9385805
   m_editorEmitterTime: 0.0040283203
   m_MaxParticles: 3
   m_numberOfParticles: 3
