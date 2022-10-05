@@ -1043,7 +1043,7 @@ public class StageController : BaseController
                 break;
             case BlockType.Mirrorball:
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -1215,7 +1215,7 @@ public class StageController : BaseController
                 yield return new WaitForSeconds(0.5f);
 
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -1405,7 +1405,7 @@ public class StageController : BaseController
                     _AttackBlocks(result.cells5, ref specialCells);
                     */
                     // 미러볼 발사 이팩트
-                    prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                    prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
                     prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                     // 임시 블럭 컨트롤러 리스트
                     var controllers = new List<BlockController>();
@@ -1497,7 +1497,7 @@ public class StageController : BaseController
                 yield return new WaitForSeconds(0.5f);
 
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
+                prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -2246,7 +2246,7 @@ public class StageController : BaseController
 
     private IEnumerator ShootMissile(Cell fromCell, Cell toCell)
     {
-        GameObject prefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_MirrorBall_Ray");
+        GameObject prefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_MirrorBall_Ray");
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
         prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
         Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
@@ -2283,14 +2283,14 @@ public class StageController : BaseController
         airplaneBlockEffect.OffAll();
         airplaneBlockEffect.MainImage.enabled = true;
         prefabObject.transform.localScale = new Vector3(1f, 1f, 1f);
-        GameObject tailPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_Airplanel_Move_rev");
+        GameObject tailPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_Airplanel_Move_rev");
         GameObject tailObject = Instantiate(tailPrefab, prefabObject.transform);
         tailObject.transform.localPosition = Vector3.zero;
         prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
         Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
         
         //4방향 효과
-        GameObject pangAlarmPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Ingame/Fx_Airplane_Pang_Alram");
+        GameObject pangAlarmPrefab = Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_Airplane_Pang_Alram");
         GameObject pangAlarmObj = Instantiate(pangAlarmPrefab, BaseController.stageObject.transform);
         pangAlarmObj.transform.localPosition = from;
         
