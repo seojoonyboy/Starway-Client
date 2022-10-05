@@ -82,3 +82,14 @@ MonoBehaviour:
   fxBlockPang_Grass: {fileID: 2269173055594825847, guid: e3b825fd12c48154c92ce2cb372c0103, type: 3}
   fxBlockPang_Barricade: {fileID: 2269173055594825847, guid: d5327d1599905ad4699b10038b12121c, type: 3}
   missionTailEffectPrefab: {fileID: 4486568041972163414, guid: 7f97f1dfde5c04642b97dac4c044cca7, type: 3}
+  fxBlockPang_714: {fileID: 2269173055594825847, guid: 10685033cc71726428539435a823dd55, type: 3}
+  fxBlockPang_730: {fileID: 2269173055594825847, guid: 9e1137a7e67e0bd46a0f5098f00f3f8b, type: 3}
+  fxBlockPang_731: {fileID: 2269173055594825847, guid: 1f683b9bdb32ae246ba6cf9dd8415da3, type: 3}
+  fxBlockPang_732: {fileID: 2269173055594825847, guid: e0d2ad342fe378a4289283115af138f7, type: 3}
+  fxBlockPang_733: {fileID: 2269173055594825847, guid: 13eeb7ca2e987c343baf92aee16bb9b2, type: 3}
+  fxBlockPang_7031: {fileID: 2269173055594825847, guid: 06f17ee8dac9b1a44b4e6d4a376e2c76, type: 3}
+  fxBlockPang_7033: {fileID: 2269173055594825847, guid: a4d61d0d433a5e540803c9ffc06befcc, type: 3}
+  fxBlockPang_7041: {fileID: 2269173055594825847, guid: 66be5e95b653e404c8cce2166c359775, type: 3}
+  fxBlockPang_7071: {fileID: 2269173055594825847, guid: ea252a216dadd57459f645467133df0f, type: 3}
+  fxBlockPang_7103: {fileID: 2269173055594825847, guid: 457c5bc3b49d6b64eaca0d4bec2d7500, type: 3}
+  fxBlockPang_7123: {fileID: 2269173055594825847, guid: 58eb9248dabb8bf4ba3fc52417577caa, type: 3}

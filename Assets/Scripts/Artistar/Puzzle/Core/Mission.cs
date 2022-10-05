@@ -11,7 +11,7 @@ public class Mission
     /// <param name="onFinished">이펙트 완료 Callback</param>
     public static void OnTweenEffect(GameObject tailObj, Transform self, GameObject missionObj, Image image, Action onFinished)
     {
-        SBDebug.Log("IngameMissionBlockEffectController 호출!");
+        // SBDebug.Log("IngameMissionBlockEffectController 호출!");
                                     
         IngameMissionBlockEffectController effectController =
             tailObj.GetComponent<IngameMissionBlockEffectController>();

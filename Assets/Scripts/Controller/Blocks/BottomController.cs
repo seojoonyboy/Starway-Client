@@ -54,19 +54,19 @@ public class BottomController : BaseController
         }
     }
 
-    public IEnumerator removeGrassWithEffect(float duration)
+    public void BottomRemoveEffect(BlockType blockType)
     {
-        var grassPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Grass);
-        Instantiate(grassPrefab, this.blockObject.transform);
-        yield return new WaitForSeconds(0.3f);
-        Destroy(this.gameObject);
+        var explosionEffectPrefab = IngameFxResource.Instance.GetPrefab(blockType);
+        GameObject obj = Instantiate(explosionEffectPrefab, this.blockObject.transform);
+        obj.AddComponent<SelfDestroy>();
     }
 
-    public void showGemstoneChangeEffect()
+    public IEnumerator RemoveAfterInterval(BlockType blockType, float interval)
     {
-        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_GemStone);
-        GameObject obj = Instantiate(prefab, this.transform);
-        obj.transform.position = this.transform.position;
+        var explosionEffectPrefab = IngameFxResource.Instance.GetPrefab(blockType);
+        GameObject obj = Instantiate(explosionEffectPrefab, this.blockObject.transform);
+        yield return new WaitForSeconds(interval);
+        Destroy(this.gameObject);
     }
 
     private string GetSpriteName()

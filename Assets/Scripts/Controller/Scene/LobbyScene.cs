@@ -602,11 +602,12 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
                 {
-                    return "417";
+                    if (type == ClearType.IronBox) return "427";
+                    else return "422";
                 }
                 else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
                 {
-                    return "422";
+                    return "417";
                 }
 
                 if ((int)type == 0)

@@ -614,6 +614,19 @@ public class BlockController : BaseController
         }
     }
 
+    // public IEnumerator Explode(BlockType blockType, Vector3 pos, bool isSelfDestroy)
+    // {
+    //     GameObject root = GameObject.Find("Stage");
+    //     
+    //     GameObject targetPrefab = IngameFxResource.Instance.GetPrefab(blockType);
+    //     GameObject prefabObject = Instantiate(targetPrefab, root.transform);
+    //     if (isSelfDestroy)
+    //         prefabObject.AddComponent<SelfDestroy>();
+    //     
+    //     prefabObject.transform.localPosition = pos;
+    //     yield return null;
+    // }
+
     public IEnumerator Explode(float duration = 0f)
     {
         BlockState prevState = this.block.state;
@@ -704,18 +717,16 @@ public class BlockController : BaseController
                 case BlockType.YellowWoodbox:
                 case BlockType.GreenWoodbox:
                 case BlockType.PurpleWoodbox:
-                    //터지는 효과
-                    GameObject woodPrefab =
-                        IngameFxResource.Instance.GetPrefab(
-                            IngameFxResource.PrefabType.BlockPang_WoodBox
-                        );
-                    GameObject woodObj = Instantiate(woodPrefab);
-                    woodObj.transform.position = transform.position;
-                    break;
+                case BlockType.Fishbowl:
                 case BlockType.Stand:
+                    //터지는 효과
+                    GameObject explodePrefab =
+                        IngameFxResource.Instance.GetPrefab(this.block.type);
+                    GameObject explodeObj = Instantiate(explodePrefab);
+                    explodeObj.transform.position = transform.position;
+                    break;
                 case BlockType.Pizza:
                 case BlockType.Fridge:
-                case BlockType.Fishbowl:
                     break;
             }
             yield return new WaitForSeconds(duration);

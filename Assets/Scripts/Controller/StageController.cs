@@ -412,9 +412,17 @@ public class StageController : BaseController
                 if (null != cell.bottomBlock) {
                     Block block = cell.bottomBlock;
                     block.normalPoint = Math.Max(0, block.normalPoint - 1);
+                    
                     if (block.IsDead)
+                    {
                         if (this.RemoveBottomBlock(cell))
                             this.UpdateDashboard();
+                    }
+                    else
+                    {
+                        BottomController controller = this.FindBottomController(block);
+                        controller.BottomRemoveEffect(block.type);
+                    }
                 }
             }
         }
@@ -458,7 +466,7 @@ public class StageController : BaseController
                         if (null != self)
                             StartCoroutine(self.Explode());
                         //터지는 효과
-                        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_LuckyBall);
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
                         GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
                         pangObj.AddComponent<SelfDestroy>();
                         ClearType ct = ClearType.None;
@@ -472,6 +480,14 @@ public class StageController : BaseController
                         this.stage.RemoveBlock(toCell);
                         if (this.stage.ClearCountdown(ct))
                             this.UpdateDashboard();
+                    }
+                    else
+                    {
+                        BlockController self = this.FindBlockController(toCell.block);
+                        
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
+                        GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
+                        pangObj.AddComponent<SelfDestroy>();
                     }
                 }
                 break;
@@ -524,10 +540,14 @@ public class StageController : BaseController
                         this.stage.RemoveBlock(toCell);
                         if (this.stage.ClearCountdown(ct))
                             this.UpdateDashboard();
-                    } else {
-                        BlockController controller = this.FindBlockController(toCell.block);
-                        if (null != controller)
-                            controller.showGemstoneChangeEffect();
+                    } 
+                    else
+                    {
+                        BlockController self = this.FindBlockController(toCell.block);
+                        
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
+                        GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
+                        pangObj.AddComponent<SelfDestroy>();
                     }
                 }
                 break;
@@ -559,6 +579,14 @@ public class StageController : BaseController
                         if (this.stage.ClearCountdown(ct))
                             this.UpdateDashboard();
                     }
+                    else
+                    {
+                        BlockController self = this.FindBlockController(toCell.block);
+                        
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
+                        GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
+                        pangObj.AddComponent<SelfDestroy>();
+                    }
                 }
                 break;
             // case BlockType.Weeds:
@@ -578,22 +606,25 @@ public class StageController : BaseController
                         case BlockType.Fishbowl: ct = ClearType.Fishbowl; break;
                     }
                     // 터지는 효과
-                    GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                    GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
                     BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                     GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                     SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
                     selfDestroy.interval = 2f;
+
                     if (10 == masterCell.block.normalSidePoint) {
                         // 10 -> 9 포인트로 내려 갈때는 데쉬보드 차감이 없다.
                         masterCell.block.normalSidePoint = Math.Max(0, masterCell.block.normalSidePoint - normalSidePoint);
                     } else {
                         masterCell.block.normalSidePoint = Math.Max(0, masterCell.block.normalSidePoint - normalSidePoint);
                         this.stage.ClearCountdown(ct);
+                        
+                        BlockController controller = this.FindBlockController(masterCell.block);
                         // this.UpdateDashboard();
                         if (masterCell.block.IsDead) {
-                            BlockController controller = this.FindBlockController(masterCell.block);
                             if (null != controller)
                                 StartCoroutine(controller.Explode());
+                            
                             this.stage.RemoveBlock(masterCell);
                             // 슬레이브 셀도 삭제해야 한다.
                             int r = masterCell.row;
@@ -602,11 +633,19 @@ public class StageController : BaseController
                             this.stage.RemoveBlock(this.stage.cells[r+1,c]);
                             this.stage.RemoveBlock(this.stage.cells[r+1,c+1]);
                         }
-                        this.DoMissionTailEffect(
-                            IngameFxResource.PrefabType.BlockPang_Stand, 
-                            "212",
-                            masterCellBlock, () => { this.UpdateDashboard(); }
-                        );
+                        else
+                        {
+                            int targetCode = 0;
+                            if (masterCell.block.type == BlockType.Stand) { targetCode = 212; }
+                            else if (masterCell.block.type == BlockType.Pizza) { targetCode = 414; }
+                            else if (masterCell.block.type == BlockType.Fridge) { targetCode = 415; }
+                            else if(masterCell.block.type == BlockType.Fishbowl) { targetCode = 416; }
+                            this.DoMissionTailEffect(
+                                IngameFxResource.PrefabType.BlockPang_Stand, 
+                                targetCode.ToString(),
+                                controller, () => { }
+                            );
+                        }
                     }
                 }
                 break;
@@ -639,7 +678,7 @@ public class StageController : BaseController
                     if (ClearType.None != ct || isSpecialAttack) {
                         BlockController self = this.FindBlockController(toCell.block);
                         // 터지는 효과
-                        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
                         BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                         GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                         SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
@@ -694,7 +733,7 @@ public class StageController : BaseController
                         BlockController self = this.FindBlockController(toCell.block);
                         if (0 < masterCell.block.pieces.Count) {
                             // 터지는 효과
-                            GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
+                            GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
                             BlockController masterCellBlock = this.FindBlockController(masterCell.block);
                             GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
                             SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
@@ -754,6 +793,13 @@ public class StageController : BaseController
                             bool isUpdated1 = this.stage.ClearCountdown(targetClearType);
                             if (isUpdated0 || isUpdated1)
                                 this.UpdateDashboard();
+                        }
+                        else
+                        {
+                            BlockController self = this.FindBlockController(toCell.block);
+                            GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
+                            GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
+                            pangObj.AddComponent<SelfDestroy>();
                         }
                     }
                 }
@@ -896,9 +942,17 @@ public class StageController : BaseController
             Block block = cell.bottomBlock;
             if (null != block) {
                 block.normalPoint = Math.Max(0, block.normalPoint - 1);
+
                 if (block.IsDead)
+                {
                     if (this.RemoveBottomBlock(cell))
                         this.UpdateDashboard();
+                }
+                else
+                {
+                    BottomController controller = this.FindBottomController(block);
+                    controller.BottomRemoveEffect(block.type);
+                }
             }
         }
         
@@ -2410,11 +2464,11 @@ public class StageController : BaseController
                 switch (block.type) {
                     case BlockType.Grass:
                         regen = this.stage.ClearCountdown(ClearType.Grass);
-                        StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                        StartCoroutine(controller.RemoveAfterInterval(block.type, 0.3f));
                         break;
                     case BlockType.Snow:
                         regen = this.stage.ClearCountdown(ClearType.Snow);
-                        StartCoroutine(controller.removeGrassWithEffect(0.1f));
+                        StartCoroutine(controller.RemoveAfterInterval(block.type, 0.3f));
                         break;
                     case BlockType.Puddle:
                         regen = this.stage.ClearCountdown(ClearType.Puddle);
