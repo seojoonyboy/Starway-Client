@@ -76,7 +76,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.10196079, g: 0.3921569, b: 0.3254902, a: 1}
+  m_fontColor: {r: 0.3529412, g: 0.12941177, b: 0.8352942, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -587,7 +587,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.10196079, g: 0.3921569, b: 0.3254902, a: 1}
+  m_fontColor: {r: 0.3529412, g: 0.12941177, b: 0.8352942, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1101,7 +1101,7 @@ PrefabInstance:
     - target: {fileID: 1771943271830510366, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
+      objectReference: {fileID: 21300000, guid: 80dd4d6d554b4a643acd3d461e8a7ac6, type: 3}
     - target: {fileID: 3128947957090928281, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_Type
       value: 0
