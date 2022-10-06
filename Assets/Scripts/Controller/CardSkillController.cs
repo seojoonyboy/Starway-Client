@@ -6,7 +6,6 @@ using UnityEngine;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.view;
-using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 
 public class CardSkillController : BaseController
@@ -284,7 +283,6 @@ public class CardSkillController : BaseController
             oldBlock.state = BlockState.Fixed;
         }
     }
-
 
     // 카드스킬 테스트 버튼
 
