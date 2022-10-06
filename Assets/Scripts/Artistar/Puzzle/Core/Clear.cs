@@ -24,7 +24,10 @@ namespace Artistar.Puzzle.Core
 
         public bool IsCleared {
             get {
-                return ClearType.None == this.type || this.total <= current;
+                return
+                    ClearType.None == this.type ||
+                    ClearType.TimeAttack == this.type ||
+                    this.total <= current;
             }
         }
 

@@ -309,6 +309,9 @@ namespace Artistar.Puzzle.Core
 
         // 신규기능, 금속상자
         IronBox = 427,
+
+        // 타임어텍 (Mode == 1)
+        TimeAttack = 9999,
     };
 
     public enum CardSkillType

@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using Newtonsoft.Json.Linq;
 
@@ -14,6 +13,7 @@ using UnityEngine.UI;
 using MatchType = Artistar.Puzzle.Core.MatchType;
 using TMPro;
 using UnityEngine.SceneManagement;
+
 #if UNITY_IOS
 //using UnityEditor.iOS;
 #endif
@@ -42,6 +42,10 @@ public class StageController : BaseController
     public DelegateController delegateUpdateDashboard = null; // 데쉬보드 업데이트
     public DelegateController delegateClearStage = null; // 스테이지 클리어    
     public DelegateController delegateAutoplay = null; // 오토플레이(한 턴이 끝나면 호출하여 다음 턴을 진행시킴)
+    public DelegateController delegateUpdateSeconds = null;
+    public delegate void DelegateCalcScore(StageController self, double basicScore);
+    public DelegateCalcScore delegateCalcScore = null;
+
 
     // 오토플래이 중인가?
     public bool isAutoplaying { get {
@@ -76,6 +80,10 @@ public class StageController : BaseController
     private AudioSource audioAddSpecialBlock;
     private AudioSource audioUseSpecialBlock;
 
+    // 타임어택용
+    private readonly float tickPerSecond = 0.1f;
+    private float spanTime = 0f;
+
     void Start()
     {
         this.audioRemoveBlock = this.gameObject.AddComponent<AudioSource>();
@@ -98,46 +106,28 @@ public class StageController : BaseController
     private void SetBackground()
     {
         var level = InGameController.selectedStageDto.level;
-        if (InGameController.selectedStageDto.mode == StageMode.NORMAL)
-        {
+        if (InGameController.selectedStageDto.mode == StageMode.NORMAL) {
             Int32 stageInfoBgIndex = SBDataSheet.Instance.StageInfo[level].BGImage;
             string localeAddress = SBDataSheet.Instance.StageResource[stageInfoBgIndex].Address;
             var filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, String.Empty, filePath);
-            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
-            {
-                if (boolRes)
-                {
-                    this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height),
-                        new Vector2(0.5f, 0.5f), 100.0f);
-                }
-                else
-                {
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
+                if (boolRes) {
+                    this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+                } else {
                     defaultBackgroundSpr.gameObject.SetActive(true);
                 }
             });
-        }
-        //스타웨이, 무한모드
-        else
-        {
+        } else {
+            //스타웨이, 무한모드
             Int32 stageInfoBgIndex = SBDataSheet.Instance.ChallengeStage[level].BGImage;
             string localeAddress = SBDataSheet.Instance.StageResource[stageInfoBgIndex].Address;
             var filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, 
-                String.Empty, 
-                filePath
-            );
-            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
-            {
-                if (boolRes)
-                {
-                    this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height),
-                        new Vector2(0.5f, 0.5f), 100.0f);
-                }
-                else
-                {
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
+                if (boolRes) {
+                    this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+                } else {
                     defaultBackgroundSpr.gameObject.SetActive(true);
                 }
             });
@@ -146,6 +136,46 @@ public class StageController : BaseController
 
     void Update()
     {
+        this.spanTime += Time.deltaTime;
+        switch (this.stage.mode) {
+            case 1:
+                // 게임 모드에 따라 시간을 화면에 넣어준다.
+                if (this.tickPerSecond <= this.spanTime && false == this.lockInput) {
+                    // 시간 측정을 시작하였다.
+                    if (DateTime.MinValue != this.stage.startDate) {
+                        DateTime now = DateTime.Now;
+                        TimeSpan diff = now - this.stage.startDate;
+                        int totalSeconds = (int)diff.TotalSeconds;
+                        if (this.stage.totalClearTime < totalSeconds)
+                            this.lockInput = true;
+                        if (this.stage.lastSeconds != totalSeconds) {
+                            if (null != this.delegateUpdateSeconds)
+                                this.delegateUpdateSeconds(this);
+                            this.stage.lastSeconds = totalSeconds;
+                        }
+                    }
+                    this.spanTime = 0f;
+                }
+                break;
+            case 2:
+                // 게임 모드에 따라 시간을 화면에 넣어준다.
+                if (this.tickPerSecond <= this.spanTime) {
+                    // 시간 측정을 시작하였다.
+                    if (DateTime.MinValue != this.stage.startDate && !this.stage.IsCleared) {
+                        DateTime now = DateTime.Now;
+                        TimeSpan diff = now - this.stage.startDate;
+                        int totalSeconds = (int)diff.TotalSeconds;
+                        if (this.stage.lastSeconds != totalSeconds) {
+                            if (null != this.delegateUpdateSeconds)
+                                this.delegateUpdateSeconds(this);
+                            this.stage.lastSeconds = totalSeconds;
+                        }
+                    }
+                    this.spanTime = 0f;
+                }
+                break;
+        }
+
         if (Input.GetMouseButtonDown(0)) {
             int row, col;
             bool ok = this.GetMaxtrixByInput(out row, out col);
@@ -232,6 +262,7 @@ public class StageController : BaseController
         this.dirtyCount = 0;
         this.isGraviting = false;
         this.isIdling = true;
+        this.spanTime = 0f;
         this.stage.Clear();
         BlockController.gravityCount = 0;
         this.UpdateDashboard();
@@ -434,6 +465,12 @@ public class StageController : BaseController
             this.stage.skillFever += Stage.SKILLFEVER_NORMAL_CREATE_SPECIAL;
         else
             this.stage.skillFever += Stage.SKILLFEVER_NORMAL;
+
+        // 스코어를 반영한다.
+        if (null != this.delegateCalcScore)
+            this.delegateCalcScore(this, match.cells.Length * 10);
+
+        // 화면 데쉬보드 업뎃
         this.UpdateDashboard();
 
         return specialblock;
@@ -1586,42 +1623,27 @@ public class StageController : BaseController
                         foreach (Cell cell in result2.cells)
                         {
                             BlockController blockController = this.FindBlockController(cell.block);
-                            if (blockController == null) continue;
-                            
+                            if (blockController == null)
+                                continue;
                             GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
                             GameObject effectObj = Instantiate(effect, blockController.transform);
                             effectObj.name = "BeforeRemoveSkillBlock";
 
                             Scene scene = SceneManager.GetActiveScene();
-                            if (scene.name.Contains("Test"))
-                            {
+                            if (scene.name.Contains("Test")) {
                                 SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
                                 Sprite dummyImage = Resources.Load<Sprite>("Blocks/CardSkill/block_tile_emerald");
                                 effectSr.sprite = dummyImage;
-                                
-                                effectSr.transform.localScale = new Vector3(
-                                    1,
-                                    1, 
-                                    1.0f
-                                );
-                            }
-                            else
-                            {
+                                effectSr.transform.localScale = new Vector3( 1, 1, 1.0f);
+                            } else {
                                 SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
-                                effectSr.sprite = Sprite
-                                    .Create(
-                                        removeEffectTexture, 
-                                        new Rect(0.0f, 0.0f, removeEffectTexture.width, removeEffectTexture.height), 
-                                        new Vector2(0.5f, 0.5f)
-                                    );
-
-                                effectSr.transform.localScale = new Vector3(
-                                    1,
-                                    1, 
-                                    1.0f
+                                effectSr.sprite = Sprite.Create(
+                                    removeEffectTexture, 
+                                    new Rect(0.0f, 0.0f, removeEffectTexture.width, removeEffectTexture.height), 
+                                    new Vector2(0.5f, 0.5f)
                                 );
+                                effectSr.transform.localScale = new Vector3(1, 1, 1.0f);
                             }
-                            
                             SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
                             selfDestroy.interval = 1.5f;
                         }
@@ -1760,81 +1782,70 @@ public class StageController : BaseController
                             }
                         }
                     } else {
-                        // 트로피가 제거되었는가?
-                        // bool flag = false;
-                        // // 트로피가 밑에까지 왔는지 검출한다.
-                        // foreach (Cell cell in this.stage.throphyTerminalCells) {
-                        //     if (null != cell.block && BlockType.Trophy == cell.block.type) {
-                        //         // 트로피를 제거하고
-                        //         BlockController controller = this.FindBlockController(cell.block);
-                        //         if (null != controller)
-                        //             StartCoroutine(controller.Explode());
-                        //         // 사운드 재생
-                        //         if (AudioController.IsSoundEffect)
-                        //             this.audioRemoveBlock.Play();
-                        //         // this.RemoveBlock(cell);
-                        //         this.stage.RemoveBlock(cell);
-                        //         if (this.stage.ClearCountdown(ClearType.Throphy))
-                        //             this.UpdateDashboard();
-                        //         flag = true;
-                        //     }
-                        // }
-                        // 더 이상 중력효과가 없다면 빠져나간다.
-                        // 유저가 이동 후 가장 마지막으로 완료되는 부분이다.
-                        // if (! flag) {
 
-                            // NOTE: 각 턴 효과가 발휘도고 난 후 마지막 위치가 된다.
+                        // NOTE: 각 턴 효과가 발휘도고 난 후 마지막 위치가 된다.
 
-                            yield return null;
-
-                            // 잔디가 있는 스테이지 이고, 지금 스테이지에서 잔디를 제거 못했다면,
-                            // 잔디 하나를 추가해준다.
-                            // 최초턴에는 늘리지 않는다. 시작이니까.
-                            if (this.stage.isWeeding && 0 == this.lastWeedsCount && 1 <= this.stage.turn) {
-                                Cell cell = this.stage.GetNewWeedsCell();
-                                if (null != cell) {
-                                    cell.bottomBlock = Block.FactoryWeeds();
-                                    BottomController.Create(cell.bottomBlock, cell.row, cell.col);
-                                    // 역으로 늘어난다.
-                                    if (this.stage.ClearCountdown(ClearType.Puddle, -1))
-                                        this.UpdateDashboard();
-                                }
-                                this.lastWeedsCount = 0;
+                        // 잔디가 있는 스테이지 이고, 지금 스테이지에서 잔디를 제거 못했다면,
+                        // 잔디 하나를 추가해준다.
+                        // 최초턴에는 늘리지 않는다. 시작이니까.
+                        if (this.stage.isWeeding && 0 == this.lastWeedsCount && 1 <= this.stage.turn) {
+                            Cell cell = this.stage.GetNewWeedsCell();
+                            if (null != cell) {
+                                cell.bottomBlock = Block.FactoryWeeds();
+                                BottomController.Create(cell.bottomBlock, cell.row, cell.col);
+                                // 역으로 늘어난다.
+                                if (this.stage.ClearCountdown(ClearType.Puddle, -1))
+                                    this.UpdateDashboard();
                             }
+                            this.lastWeedsCount = 0;
+                        }
 
-                            // 매칭진행이 완료되었다.
-                            // this.isMatching = false;
+                        // 매칭진행이 완료되었다.
+                        // this.isMatching = false;
 
-                            // NOTE: 턴 하나가 끝나는 지점
-                            //Debug.Log("TURN OK");
+                        // NOTE: 턴 하나가 끝나는 지점
+                        //Debug.Log("TURN OK");
 
-                            this.isIdling = true;
+                        this.isIdling = true;
 
-                            // 스테이지가 클리어 되었으면 완료 스프라이트를 올려준다.
-                            if (this.isAutoplaying) {
-                                if (this.stage.IsCleared) {
-                                    if (null != this.delegateClearStage)
-                                        this.delegateClearStage(this);
-                                } else {
-                                    if (null != this.delegateAutoplay)
-                                        this.delegateAutoplay(this);
-                                }
-                            } else {
-                                if (this.stage.IsCleared) {
-                                    if (null != this.delegateClearStage)
-                                        this.delegateClearStage(this);
-                                } else {
-                                    // 힌트 처리한다.
-                                    StartCoroutine(this.ShowHintOrRefresh());
-                                }
+                        // 스테이지가 클리어 되었으면 완료 스프라이트를 올려준다.
+                        if (this.isAutoplaying) {
+                            switch (this.stage.mode) {
+                                case 1:
+                                    // 타임어텍 모드
+                                    break;
+                                default:
+                                    // 일반 모드 or 일반+플레이타임 모드
+                                    if (this.stage.IsCleared) {
+                                        if (null != this.delegateClearStage)
+                                            this.delegateClearStage(this);
+                                    } else {
+                                        if (null != this.delegateAutoplay)
+                                            this.delegateAutoplay(this);
+                                    }
+                                    break;
                             }
+                        } else {
+                            switch (this.stage.mode) {
+                                case 1:
+                                    // 타임어텍 모드
+                                    break;
+                                default:
+                                    if (this.stage.IsCleared) {
+                                        if (null != this.delegateClearStage)
+                                            this.delegateClearStage(this);
+                                    } else {
+                                        // 힌트 처리한다.
+                                        StartCoroutine(this.ShowHintOrRefresh());
+                                    }
+                                    break;
+                            }
+                        }
 
-                            // 턴 하나를 끝냈다.
-                            yield break;
-
-                        // } else
-                        //     yield return new WaitForSeconds(0.1f);
+                        // 턴 하나를 끝냈다.
+                        yield break;
                     }
+
                 } finally {
                     this.isGraviting = false;
                 }
@@ -1949,10 +1960,10 @@ public class StageController : BaseController
         const float duration = 0.15f;
 
         // 셀 하나를 터치 했을 경우
-        if (1 == cells.Length)
-        {
-            SetFirstSwap(cells[0]);
-            UpdateLastSwapCell(cells[0]);
+        if (1 == cells.Length) {
+
+            _SetFirstSwap(cells[0]);
+            _UpdateLastSwapCell(cells[0]);
             
             this.lastWeedsCount = 0;
             // for UndoManager
@@ -1960,6 +1971,9 @@ public class StageController : BaseController
             
             // 터뜨릴 특수블럭은 고정상태로 둔다.
             // cells[0].block.attr = BlockAttr.Fixable;
+
+            // 시작 시간 스타트
+            _CheckStartDate();
 
             this.isIdling = false;
 
@@ -1981,8 +1995,8 @@ public class StageController : BaseController
             cells[0].block.IsSpecial &&
             cells[1].block.IsSpecial)
         {
-            SetFirstSwap(cells[0]);
-            UpdateLastSwapCell(cells[0]);
+            _SetFirstSwap(cells[0]);
+            _UpdateLastSwapCell(cells[0]);
             
             // 합성하고 터트린다.
             BlockType combine = this.stage.GetCombineTypeOfSpecialBlocks(cells[0].block, cells[1].block);
@@ -1996,6 +2010,9 @@ public class StageController : BaseController
                 // 마지막턴이면 인풋락을 걸어준다.
                 if (1 == this.stage.remainTurn)
                     this.lockInput = true;
+
+                // 시작 시간 스타트
+                _CheckStartDate();
 
                 // 제거전에 블럭타입목록을 얻어두고
                 BlockType[] blockTypes = new BlockType[] { cells[0].block.type, cells[1].block.type };
@@ -2043,6 +2060,7 @@ public class StageController : BaseController
                         case BlockType.ShootingStar: this.stage.ClearCountdown(ClearType.ShootingStar); break;
                     }
                 }
+
                 this.stage.ClearCountdown(ClearType.Special);
                 this.stage.TurnCountDown();
                 this.UpdateDashboard();
@@ -2051,7 +2069,12 @@ public class StageController : BaseController
                 yield return StartCoroutine(this.AttackSpecial(cells[1]));
                 // this.isMatching = true;
                 StartCoroutine(this.coMatchAndGravity = this.MatchAndGravity());
+
             } else {
+
+                // 시작 시간 스타트
+                _CheckStartDate();
+
                 // 복구 애니메이션을 넣어준다.
                 StartCoroutine(this.FindBlockController(cells[0].block)?.MoveToReturnly(cells[1].row, cells[1].col, duration));
                 StartCoroutine(this.FindBlockController(cells[1].block)?.MoveToReturnly(cells[0].row, cells[0].col, duration));
@@ -2066,8 +2089,8 @@ public class StageController : BaseController
             ((cells[0].block.IsSpecial && cells[1].block.IsNormal) || 
              (cells[0].block.IsNormal && cells[1].block.IsSpecial)))
         {
-            SetFirstSwap(cells[0]);
-            UpdateLastSwapCell(cells[0]);
+            _SetFirstSwap(cells[0]);
+            _UpdateLastSwapCell(cells[0]);
             
             this.lastWeedsCount = 0;
             // for UndoManager
@@ -2108,6 +2131,9 @@ public class StageController : BaseController
             this.stage.TurnCountDown();
             this.UpdateDashboard();
             
+            // 시작 시간 스타트
+            _CheckStartDate();
+
             // 일반매칭 진행하고
             NormalMatch match = new NormalMatch(this.stage);
             NormalMatchResult result = match.Analyse(youNormal);
@@ -2126,6 +2152,7 @@ public class StageController : BaseController
             yield return StartCoroutine(this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks));
             // this.isMatching = true;
             StartCoroutine(this.coMatchAndGravity = this.MatchAndGravity());
+
         }
 
         // 특수블록 + 미션블록
@@ -2134,8 +2161,8 @@ public class StageController : BaseController
             null != cells[1].block && 
             (cells[0].block.IsSpecial && cells[1].block.IsMission))
         {
-            SetFirstSwap(cells[0]);
-            UpdateLastSwapCell(cells[0]);
+            _SetFirstSwap(cells[0]);
+            _UpdateLastSwapCell(cells[0]);
             
             this.lastWeedsCount = 0;
             // for UndoManager
@@ -2153,6 +2180,9 @@ public class StageController : BaseController
 
             this.isIdling = false;
 
+            // 시작 시간 스타트
+            _CheckStartDate();
+
             // 두 블럭 교환 에니메이션 넣어주고
             StartCoroutine(this.FindBlockController(cells[0].block)?.MoveTo(cells[0].row, cells[0].col, duration));
             yield return StartCoroutine(this.FindBlockController(cells[1].block)?.MoveTo(cells[1].row, cells[1].col, duration));
@@ -2168,8 +2198,8 @@ public class StageController : BaseController
         
         // 일반블록 + 일반블록
         else {
-            SetFirstSwap(cells[0]);
-            UpdateLastSwapCell(cells[0]);
+            _SetFirstSwap(cells[0]);
+            _UpdateLastSwapCell(cells[0]);
             
             // 일반블록 2개를 교환하고
             this.stage.ChangeBlocks(cells[0], cells[1]);
@@ -2199,6 +2229,10 @@ public class StageController : BaseController
                 // 교환효과음
                 if (AudioController.IsSoundEffect)
                     this.audioChangeBlock.Play();
+
+                // 시작 시간 스타트
+                _CheckStartDate();
+
                 // 교환 애니매이션
                 if (null != cells[0].block)
                     StartCoroutine(this.FindBlockController(cells[0].block)?.MoveTo(cells[0].row, cells[0].col, duration));
@@ -2211,6 +2245,9 @@ public class StageController : BaseController
                 StartCoroutine(this.coMatchAndGravity = this.MatchAndGravity(cells));
 
             } else {
+
+                // 시작 시간 스타트
+                _CheckStartDate();
 
                 // 매칭이 없다.
                 // 원복한다.
@@ -2227,7 +2264,7 @@ public class StageController : BaseController
             }
         }
 
-        void SetFirstSwap(Cell cell)
+        void _SetFirstSwap(Cell cell)
         {
             if(this.stage.counting == null) return;
             if(this.firstSwapCell != null) return;
@@ -2235,12 +2272,15 @@ public class StageController : BaseController
             this.stage.counting.SetStartCellLog(this.firstSwapCell);
             this.firstSwapCell = null;
         }
-
-        void UpdateLastSwapCell(Cell cell)
+        void _UpdateLastSwapCell(Cell cell)
         {
             if(this.stage.counting == null) return;
             this.lastSwapCell = cell;
             this.stage.counting.SetEndCellLog(this.lastSwapCell);
+        }
+        void _CheckStartDate() {
+            if (DateTime.MinValue == this.stage.startDate)
+                this.stage.startDate = DateTime.Now;
         }
     }
 
