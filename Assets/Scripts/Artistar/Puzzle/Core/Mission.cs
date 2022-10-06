@@ -22,11 +22,11 @@ public class Mission
         effectParams.from = self.transform.localPosition;
         effectParams.to = new Vector3(
             missionObj.transform.position.x, 
-            missionObj.transform.position.y + 10, 
+            missionObj.transform.position.y - 45f, 
             0
         );
         effectParams.isLeftSide = true;
-        effectParams.moveDuration = 1.2f;
+        effectParams.moveDuration = 1.0f;
         effectParams.backStepDuration = 0.3f;
         effectParams.backStepStrength = 1.0f;
 
