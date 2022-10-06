@@ -316,16 +316,19 @@ public class AutoplayController : BaseController
             this.dashboardObject.text =
                 BaseController.stageController.isAutoplaying
                 ?
+                    "[" + this.stage.mode + "] " +
                     this.stage.remainTurn.ToString() + "/" +
                     this.stage.totalTurn.ToString() + 
                     clears
                 :
+                    "[" + this.stage.mode + "] " +
                     this.stage.remainTurn.ToString() + 
                     clears;
         } else if (1 == this.stage.mode) {
             int lastSeconds = Math.Min((int)this.stage.lastSeconds, this.stage.totalClearTime);
             // 타임어텍 모드
             this.dashboardObject.text =
+                "[" + this.stage.mode + "] " +
                 "SEC:" +
                 lastSeconds.ToString() + "/" + 
                 this.stage.totalClearTime.ToString() +
@@ -338,6 +341,7 @@ public class AutoplayController : BaseController
                 if (ClearType.None != c.type && c.type != ClearType.TimeAttack)
                     clears += ", " + c.type.ToString() + " " + c.remain;
             this.dashboardObject.text =
+                "[" + this.stage.mode + "] " +
                 this.stage.remainTurn.ToString() + "/" +
                 this.stage.totalTurn.ToString() + 
                 clears +

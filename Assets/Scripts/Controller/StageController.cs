@@ -148,10 +148,10 @@ public class StageController : BaseController
                         int totalSeconds = (int)diff.TotalSeconds;
                         if (this.stage.totalClearTime < totalSeconds)
                             this.lockInput = true;
-                        if (this.stage.lastSeconds != totalSeconds) {
+                        if ((int)this.stage.lastSeconds != totalSeconds) {
+                            this.stage.lastSeconds = totalSeconds;
                             if (null != this.delegateUpdateSeconds)
                                 this.delegateUpdateSeconds(this);
-                            this.stage.lastSeconds = totalSeconds;
                         }
                     }
                     this.spanTime = 0f;
@@ -165,10 +165,10 @@ public class StageController : BaseController
                         DateTime now = DateTime.Now;
                         TimeSpan diff = now - this.stage.startDate;
                         int totalSeconds = (int)diff.TotalSeconds;
-                        if (this.stage.lastSeconds != totalSeconds) {
+                        if ((int)this.stage.lastSeconds != totalSeconds) {
+                            this.stage.lastSeconds = totalSeconds;
                             if (null != this.delegateUpdateSeconds)
                                 this.delegateUpdateSeconds(this);
-                            this.stage.lastSeconds = totalSeconds;
                         }
                     }
                     this.spanTime = 0f;
@@ -435,6 +435,9 @@ public class StageController : BaseController
                                 this.audioRemoveBlock.Play();
                         }
                         this.stage.RemoveBlock(cell);
+                        // 스코어를 반영한다.
+                        if (null != this.delegateCalcScore)
+                            this.delegateCalcScore(this, Stage.SCORE_NORMAL);
                         if (this.stage.ClearCountdownForNormalBlock(block))
                             this.UpdateDashboard();
                     }
@@ -476,7 +479,7 @@ public class StageController : BaseController
 
         // 스코어를 반영한다.
         if (null != this.delegateCalcScore)
-            this.delegateCalcScore(this, match.cells.Length * 10);
+            this.delegateCalcScore(this, match.cells.Length * Stage.SCORE_NORMAL);
 
         // 화면 데쉬보드 업뎃
         this.UpdateDashboard();
@@ -963,6 +966,9 @@ public class StageController : BaseController
                             if (null != controller)
                                 StartCoroutine(controller.Explode());
                             this.stage.RemoveBlock(cell);
+                            // 스코어를 반영한다.
+                            if (null != this.delegateCalcScore)
+                                this.delegateCalcScore(this, Stage.SCORE_NORMAL);
                             if (this.stage.ClearCountdownForNormalBlock(block))
                                 this.UpdateDashboard();
                         }
