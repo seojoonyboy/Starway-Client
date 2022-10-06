@@ -1258,6 +1258,7 @@ public class InGameController : BaseController
         return iconName;
     }
 
+    private const int MAX_MISSION_COUNT = 3;
     private void UpdateDashboard(StageController controller)
     {
         // 남은 턴을 화면에 넣어주고
@@ -1268,8 +1269,11 @@ public class InGameController : BaseController
         sr10.sprite = this.numbers[turn10];
         Image sr1 = this.turns[1].GetComponent<Image>();
         sr1.sprite = this.numbers[turn1];
-        for (int i = 0; i<this.stage.clears.Count; i++)
-            this.clears[i].text = this.stage.clears[i].remain.ToString();
+        for (int i = 0; i < this.stage.clears.Count; i++)
+        {
+            //목표는 최대 3개
+            if(i < MAX_MISSION_COUNT) this.clears[i].text = this.stage.clears[i].remain.ToString();
+        }
     }
 
     private void OpenStageClearPopup()
