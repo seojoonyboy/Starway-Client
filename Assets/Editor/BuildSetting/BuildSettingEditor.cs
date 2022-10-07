@@ -161,7 +161,7 @@ public class BuildSettingEditor : EditorWindow
 
         GUILayout.Label("<color=#bfff00>[File Name]</color>", bold2);
         StringBuilder fileName = new StringBuilder();
-        fileName.Append("SWHJ");
+        fileName.Append(CommonProcessController.GetResourceAppName());
         fileName.Append('_');
         fileName.Append(an.buildData.bundleVersion);
         fileName.Append('.');
@@ -304,6 +304,9 @@ public class BuildSettingEditor : EditorWindow
             public string keyaliasName;
             public string keyaliasPass;
 
+            public bool isSBDebug;
+            public bool isEnableSelectServer;
+            public bool isAppGuard;
             public string selectedDefineString;
 
             [JsonIgnore]
@@ -427,6 +430,64 @@ public class BuildSettingEditor : EditorWindow
             EditorGUIUtility.labelWidth = 200f;
             string sds = EditorGUILayout.TextField("Scripting Define Symbols : ", buildData.selectedDefineString);
             // NOTE : scriptingDefineSymbols을 직접 수정할때 들어옴.
+
+
+            isSBDebug = EditorGUILayout.Toggle(new GUIContent("- " + "SBDebug", "SBDebug 기능을 사용할지. false 면 모든 기본적인 로그 표시도 안되게 구현함."), buildData.isSBDebug);
+            if (isSBDebug)
+            {
+                if(!sds.Contains("SBDebug;"))
+                {
+                    sds = sds + "SBDebug;";
+                }
+            }
+            else
+            {
+                if (sds.Contains("SBDebug;"))
+                {
+                    sds = sds.Replace("SBDebug;", "");
+                }
+            }
+            buildData.isSBDebug = isSBDebug;
+
+            isEnableSelectServer = EditorGUILayout.Toggle(new GUIContent("- " + "ENABLE_SELECT_SERVER", "설치 된 앱을 처음 실행시, 접속 할 서버 선택창을 띄우는 기능"), buildData.isEnableSelectServer);
+            if (isEnableSelectServer)
+            {
+                if (!sds.Contains("ENABLE_SELECT_SERVER;"))
+                {
+                    sds = sds + "ENABLE_SELECT_SERVER;";
+                }
+            }
+            else
+            {
+                if (sds.Contains("ENABLE_SELECT_SERVER;"))
+                {
+                    sds = sds.Replace("ENABLE_SELECT_SERVER;", "");
+                }
+            }
+            buildData.isEnableSelectServer = isEnableSelectServer;
+
+            isAppGuard = EditorGUILayout.Toggle(new GUIContent("- " + "APP_GUARD", "앱 가드 기능을 사용할지 말지. 사용하면 추가 작업이 필요."), buildData.isAppGuard);
+            if (isAppGuard)
+            {
+                if (!sds.Contains("APP_GUARD;"))
+                {
+                    sds = sds + "APP_GUARD;";
+                }
+            }
+            else
+            {
+                if (sds.Contains("APP_GUARD;"))
+                {
+                    sds = sds.Replace("APP_GUARD;", "");
+                }
+            }
+            buildData.isAppGuard = isAppGuard;
+
+            if (!sds.Contains("UNITY_POST_PROCESSING_STACK_V2;"))
+            {
+                sds = sds + "UNITY_POST_PROCESSING_STACK_V2;";
+            }
+
             if (buildData.selectedDefineString != sds)
             {
                 buildData.selectedDefineString = sds;
@@ -435,6 +496,10 @@ public class BuildSettingEditor : EditorWindow
             EditorGUILayout.Separator();
             EditorGUILayout.Separator();
         }
+
+        bool isSBDebug;
+        bool isEnableSelectServer;
+        bool isAppGuard;
 
         public void Save(string path)
         {
