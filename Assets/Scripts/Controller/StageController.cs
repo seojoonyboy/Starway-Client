@@ -875,11 +875,11 @@ public class StageController : BaseController
                     }
                     else
                     {
-                        this.DoMissionTailEffect(
-                            IngameFxResource.PrefabType.BlockPang_Stand, 
-                            ((int)ClearType.Vault).ToString(),
-                            masterCellBlock, () => { this.UpdateDashboard(); }
-                        );
+                        // this.DoMissionTailEffect(
+                        //     IngameFxResource.PrefabType.BlockPang_Stand, 
+                        //     ((int)ClearType.Vault).ToString(),
+                        //     masterCellBlock, () => { this.UpdateDashboard(); }
+                        // );
                     }
                 }
                 break;
