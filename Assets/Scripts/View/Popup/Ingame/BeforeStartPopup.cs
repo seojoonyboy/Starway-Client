@@ -756,4 +756,10 @@ public class BeforeStartPopup : Popup
     {
         Input.multiTouchEnabled = true;
     }
+
+    public override void OnTriggerX()
+    {
+        GameScene.Instance.UnLockBackButton();
+        base.OnTriggerX();
+    }
 }
