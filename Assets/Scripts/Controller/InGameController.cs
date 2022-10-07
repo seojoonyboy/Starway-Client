@@ -1243,6 +1243,7 @@ public class InGameController : BaseController
         if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
         {
             if (type == ClearType.IronBox) return "427";
+            else if (type == ClearType.Vault) return "426";
             else return "422";
         }
         else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))

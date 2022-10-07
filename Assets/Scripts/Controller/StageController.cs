@@ -873,11 +873,14 @@ public class StageController : BaseController
                         if (this.stage.ClearCountdown(ClearType.Vault))
                             this.UpdateDashboard();
                     }
-                    this.DoMissionTailEffect(
-                        IngameFxResource.PrefabType.BlockPang_Stand, 
-                        ((int)BlockType.Stand).ToString(),
-                        masterCellBlock, () => { this.UpdateDashboard(); }
-                    );
+                    else
+                    {
+                        this.DoMissionTailEffect(
+                            IngameFxResource.PrefabType.BlockPang_Stand, 
+                            ((int)ClearType.Vault).ToString(),
+                            masterCellBlock, () => { this.UpdateDashboard(); }
+                        );
+                    }
                 }
                 break;
         }
