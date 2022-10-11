@@ -11,6 +11,7 @@ using UnityEngine.Video;
 
 public class Popup : View
 {
+
     #region const var
     private const string basePath = "Prefabs/Popup/";
     #endregion
