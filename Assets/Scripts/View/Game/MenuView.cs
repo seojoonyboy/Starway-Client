@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using com.snowballs.SWHJ.presenter;
+using System;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -25,6 +26,36 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private MenuItemView selectCardItem;
         [SerializeField] private MenuItemView shopItem;
 
+
+        #region tweenAdd
+        // 리소스 분리
+        [SerializeField] private GameObject activeObj;
+        [SerializeField] private float loadingTime;
+        
+        public GameObject _activeObj
+        {
+            get
+            {
+                return this.activeObj;
+            }
+        }
+        public float _loadingTime
+        {
+            get
+            {
+                return this.loadingTime;
+            }
+        }
+
+        // 인스턴스 추가
+        public static MenuView menuViewInstance
+        {
+            get; private set;
+        }
+        private void Awake() => menuViewInstance = this;
+        #endregion tweenAdd
+
+
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
             switch (scene)
@@ -37,6 +68,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
+
                     break;
 
                 case SceneController.Scene.MyCard:
@@ -47,6 +79,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
+
                     break;
 
                 case SceneController.Scene.Lobby:
@@ -59,7 +92,7 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case SceneController.Scene.SelectCard:
-                    if(!this.gameObject.activeInHierarchy)
+                    if (!this.gameObject.activeInHierarchy)
                         this.gameObject.SetActive(true);
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
@@ -96,16 +129,31 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnCollection(GameObject go)
         {
+            var onClickCollectionTime = DateTime.Now;
+            DateTime onCompleteCollectionTime;
+         
             this.DoEvent(EVENT.ArtBook, go);
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_magazine", 1);
+
+            
 
             CommonProcessController.PlayButtonSound();
 
             artBookItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
             {
-
             });
+
+            
+            //if(!LoadingIndicator.ActiveCheck())
+            //{
+            //    onCompleteCollectionTime = DateTime.Now;
+            //    TimeSpan intervalTime = onClickCollectionTime - onCompleteCollectionTime;
+            //    loadingTime = intervalTime.Milliseconds;
+            //    SBDebug.Log("콜렉션!!" + loadingTime);
+            //}
+            //SBDebug.Log("콜렉션!!" + loadingTime);
+            
         }
 
         public void OnMyCard(GameObject go)
@@ -146,12 +194,14 @@ namespace com.snowballs.SWHJ.client.view
 
             selectCardItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
             {
-             
+                
             });
         }
 
         public void OnShop(GameObject go)
         {
+            var onClickShopTime = DateTime.Now; // tweenAdd
+
             this.DoEvent(EVENT.Shop, go);
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_shop", 1);
@@ -163,6 +213,9 @@ namespace com.snowballs.SWHJ.client.view
 
             });
         }
+
+       
+
     }
 }
 

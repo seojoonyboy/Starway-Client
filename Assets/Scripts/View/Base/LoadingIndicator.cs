@@ -10,6 +10,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] float rotateSpeed = 5;
 
         [SerializeField] private GameObject loadingGaugeObj;
+      
         static LoadingIndicator instance;
 
 
@@ -52,6 +53,11 @@ namespace com.snowballs.SWHJ.client.view
                 return false;
             }
         }
+        // Test
+        public static bool ActiveCheck()
+        {
+            return LoadingIndicator.instance.gameObject.activeSelf;
+        }
 
         private void FixedUpdate()
         {
@@ -84,5 +90,7 @@ namespace com.snowballs.SWHJ.client.view
             this.gameObject.SetActive(false);
         //    LoadingIndicator.instance.loadingGaugeObj.transform.DOKill();
         }
+
+        
     }
 }

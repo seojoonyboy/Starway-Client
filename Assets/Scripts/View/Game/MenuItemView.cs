@@ -1,3 +1,5 @@
+using DG.Tweening;
+using Snowballs.Util;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -31,6 +33,10 @@ namespace com.snowballs.SWHJ.client.view
                 case STATE.On:
                     this.offObj.SetActive(false);
                     this.onObj.SetActive(true);
+
+                    // tweenAdd
+                    MenuView.menuViewInstance._activeObj.transform.DOMoveX(this.onObj.transform.position.x,MenuView.menuViewInstance._loadingTime).SetEase(Ease.InSine);
+
                     break;
             }
         }
