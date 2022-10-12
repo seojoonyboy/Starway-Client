@@ -134,19 +134,6 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString("PassNoticeTodayDate", value); }
         }
 
-        public static int PrevPassID
-        {
-            get { return PlayerPrefs.GetInt("PrevPassID", -1); }
-            set { PlayerPrefs.SetInt("PrevPassID", value); }
-        }
-        
-        //새로운 Pass가 시작될때마다 초기화 해주어야 한다. [다시 팝업이 등장하기 위함]
-        public static string PassAppeared
-        {
-            get { return PlayerPrefs.GetString("PassAppeared", "0"); }
-            set { PlayerPrefs.SetString("PassAppeared", value); }
-        }
-
         public static int MyCardOrderType
         {
             get { return PlayerPrefs.GetInt("MyCardOrderType", 1); }
@@ -1551,6 +1538,28 @@ namespace com.snowballs.SWHJ.client.model
                 this.stageLevel = stageLevel;
                 this.stageMode = stageMode;
             }
+        }
+        
+        public PassOpenPopupAppearInfo PassAppearInfo
+        {
+            get
+            {
+                var passAppearInfoStr = PlayerPrefs.GetString("PassAppearInfo", String.Empty);
+                if (string.IsNullOrEmpty(passAppearInfoStr)) return null;
+                
+                var passAppearInfo = JsonConvert.DeserializeObject<PassOpenPopupAppearInfo>(passAppearInfoStr);
+                return passAppearInfo;
+            }
+            set
+            {
+                var result = JsonConvert.SerializeObject(value);
+                PlayerPrefs.SetString("PassAppearInfo", result);
+            }
+        }
+        public class PassOpenPopupAppearInfo
+        {
+            public int passID;
+            public bool isAppeared;
         }
         
         public LoadNextPlayInfoResult LoadNextPlayInfo()
@@ -4807,17 +4816,14 @@ namespace com.snowballs.SWHJ.client.model
             #endregion
         }
 
-        public DailyEventData GetOpenedDisplayList()
+        public PassEventData GetOpenedPassDisplayList()
         {
-            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0) { return null; }
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) { return null; }
             var now = SBTime.Instance.ServerTime;
 
-            var tmp = this.DailyEventDisplayList.FindAll(x => x.dailyBonusInfo.DT_StartAt >= now);
+            var tmp = this.PassEventDisplayList.FindAll(x => x.passInfo.DT_StartAt <= now && x.passInfo.DT_EndAt >= now);
             
-            //종료시간이 있고 만료된 이벤트
-            var tmp2 = tmp.FindAll(x => (x.dailyBonusInfo.RepeatBool == false) && (now > x.dailyBonusInfo.DT_EndAt));
-
-            var result = tmp.Except(tmp2).ToList();
+            var result = tmp.ToList();
             return result.FirstOrDefault();
         }
 
@@ -4951,14 +4957,6 @@ namespace com.snowballs.SWHJ.client.model
         /// </summary>
         public void InitPlayerPassInfoFromProtocol(int passID, Action<PassDto> cb)
         {
-            //패스가 새롭게 오픈된 경우
-            int prevPassID = GameStorage.PrevPassID;
-            if (prevPassID != passID)
-            {
-                GameStorage.PassAppeared = "0";
-                GameStorage.PrevPassID = passID;
-            }
-            
             var passSheetData = SBDataSheet.Instance.PassInfo;
 
             if (passSheetData.ContainsCode(passID))
