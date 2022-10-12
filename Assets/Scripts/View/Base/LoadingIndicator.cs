@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
+using System.Diagnostics;
+using Debug = UnityEngine.Debug;
+
 namespace com.snowballs.SWHJ.client.view
 {
     public class LoadingIndicator : View
@@ -11,13 +14,28 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject loadingGaugeObj;
       
-        static LoadingIndicator instance;
+        public static LoadingIndicator instance;
+
+        // 시간 측정
+        static Stopwatch sw;
+
+        // Show->Hide 시간 측정
+        [SerializeField] private float _survivalTime=0;
+        public float survivalTime
+        {
+            get
+            {
+                return this._survivalTime;
+            }
+        }
 
 
         float rotate;
 
         void Awake()
         {
+            sw = new Stopwatch();
+          
             if (LoadingIndicator.instance == null)
             {
                 LoadingIndicator.instance = this;
@@ -29,7 +47,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             if(LoadingIndicator.instance != null)
             {
+                sw.Reset();
                 LoadingIndicator.instance.Active();
+                sw.Start();
             }
         }
         public static void Hide()
@@ -37,6 +57,7 @@ namespace com.snowballs.SWHJ.client.view
             if (LoadingIndicator.instance != null)
             {
                 LoadingIndicator.instance.InActive();
+                sw.Stop();
             }
         }
 
@@ -53,7 +74,7 @@ namespace com.snowballs.SWHJ.client.view
                 return false;
             }
         }
-        // Test
+        // 활성화 여부 체크 함수
         public static bool ActiveCheck()
         {
             return LoadingIndicator.instance.gameObject.activeSelf;

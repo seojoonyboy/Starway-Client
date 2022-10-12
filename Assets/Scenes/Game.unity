@@ -3305,6 +3305,7 @@ MonoBehaviour:
   diamondIcon: {fileID: 21300000, guid: 79ea6dbde3a8a3d46a73eefedef135c2, type: 3}
   black: {fileID: 1477648530}
   systemController: {fileID: 685822663}
+  loadingTime: 0
   webViewTop: {fileID: 1311566971}
   analogGlitch: {fileID: 686846293}
   digitalGlitch: {fileID: 686846292}
@@ -5383,7 +5384,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1020328887
 RectTransform:
   m_ObjectHideFlags: 0

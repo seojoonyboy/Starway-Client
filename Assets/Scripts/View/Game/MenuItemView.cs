@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.presenter;
 using DG.Tweening;
 using Snowballs.Util;
 using System.Collections;
@@ -33,10 +34,8 @@ namespace com.snowballs.SWHJ.client.view
                 case STATE.On:
                     this.offObj.SetActive(false);
                     this.onObj.SetActive(true);
-
-                    // tweenAdd
-                    MenuView.menuViewInstance._activeObj.transform.DOMoveX(this.onObj.transform.position.x,MenuView.menuViewInstance._loadingTime).SetEase(Ease.InSine);
-
+                    // 수치 조절 필요
+                    MenuView.menuViewInstance._activeObj.transform.DOMoveX(this.onObj.transform.position.x,LoadingIndicator.instance.survivalTime+0.1f).SetEase(Ease.InSine);
                     break;
             }
         }

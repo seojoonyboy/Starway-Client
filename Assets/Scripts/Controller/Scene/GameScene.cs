@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
+
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
@@ -22,6 +23,10 @@ using Unity.VisualScripting;
 using Kino;
 using Snowballs.Network.API;
 using UnityEngine.Rendering.PostProcessing;
+using DG.Tweening;
+
+
+
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -72,6 +77,25 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private SystemController systemController;
 
+        #region tweenRd
+        // tweenRd
+        [SerializeField] private float loadingTime; // 로딩창이 뜨는 총 시간
+        public float _loadingTime
+        {
+            get
+            {
+                return this.loadingTime;
+            }
+        }
+        [SerializeField] private TimeSpan intervalTime;
+        public TimeSpan _intervalTime
+        {
+            get
+            {
+                return this.intervalTime;
+            }
+        }
+        #endregion
         // 로비에 사용할 배경 텍스쳐.
         private Texture lobbyTexture;
         public Texture LobbyTexture
@@ -596,14 +620,12 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnArtBookBtnClicked(int evt, object go)
         {
-            LoadingIndicator.Show();
-
             TextureController.ClearTextures();
 
             SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
             {
                 LoadingIndicator.Hide();
-            });
+            });    
         }
 
         public void OnMyCardBtnClicked(int evt, object go)
@@ -623,7 +645,8 @@ namespace com.snowballs.SWHJ.presenter
 
             TextureController.ClearTextures();
 
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.Lobby, () => {
+            });
         }
 
         public void OnSelectCardBtnClicked(int evt, object go)
@@ -640,10 +663,10 @@ namespace com.snowballs.SWHJ.presenter
                 SceneController.OpenScene(SceneController.Scene.SelectCard, () =>
                 {
                     LoadingIndicator.Hide();
+                    
                 });
             });
 
-         
         }
 
         public void OnShopBtnClicked(int evt, object go)
@@ -655,6 +678,7 @@ namespace com.snowballs.SWHJ.presenter
             SceneController.OpenScene(SceneController.Scene.Shop, () =>
             {
                 LoadingIndicator.Hide();
+                
             });
         }
 
