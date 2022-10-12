@@ -27,9 +27,10 @@ namespace com.snowballs.SWHJ.client.view
         private LobbyView lobbyView;
         public void Refresh(Params p, Action<int, LobbyIcon> onClick)
         {
-            foreach (Transform tf in transform) 
-            { 
-                Destroy(tf.gameObject); 
+            foreach (Transform tf in transform)
+            {
+                p.lobbyView.lobbyIconObjs.Remove(tf.gameObject);
+                Destroy(tf.gameObject);
             }
             
             this.lobbyView = p.lobbyView;
@@ -38,6 +39,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();
                 GameObject buttonObj = Instantiate(this.subIconPrefab, transform);
+                p.lobbyView.lobbyIconObjs.Add(buttonObj);
                 
                 LobbySubMenuButtonView buttonView = buttonObj.GetComponent<LobbySubMenuButtonView>();
                 

@@ -247,8 +247,60 @@ namespace com.snowballs.SWHJ.presenter
                 //Debug.Log("dataInde = " + dataIndex);
 
                 var data = GameStorage.EventStorage.LobbyBannerDisplayList[dataIndex];
-                CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
+
+                if (data.LobbyBanner.URI.Contains("Pass")) 
+                    ClickEventIcon(data.LobbyBanner.URI, 4);
+                else if (data.LobbyBanner.URI.Contains("DailyBonus")) 
+                    ClickEventIcon(data.LobbyBanner.URI, 3);
+                else 
+                    CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
             });
+
+            void ClickEventIcon(string uri, int lobbyIconType)
+            {
+                var lobbyView = this.mainSceneView as LobbyView;
+                string[] subs = uri.Split(":");
+
+                if ((subs != null) && (subs.Length > 1))
+                {
+                    if (lobbyIconType == 3)
+                    {
+                        int dailyBonusID = -1;
+                        int.TryParse(subs[1], out dailyBonusID);
+
+                        if (dailyBonusID != -1)
+                        {
+                            var targetIconObj = lobbyView.GetDailyEventObj(dailyBonusID);
+                            if(targetIconObj == null) return;
+                            if(!targetIconObj.activeInHierarchy) return;
+                            
+                            var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                            if (buttonView != null)
+                            {
+                                buttonView.OnClick();
+                            }
+                        }
+                    }
+                    else if (lobbyIconType == 4)
+                    {
+                        int passID = -1;
+                        int.TryParse(subs[1], out passID);
+
+                        if (passID != -1)
+                        {
+                            var targetIconObj = lobbyView.GetPassIconObj(passID);
+                            if(targetIconObj == null) return;
+                            if(!targetIconObj.activeInHierarchy) return;
+                            
+                            var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                            if (buttonView != null)
+                            {
+                                buttonView.OnClick();
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         LobbyBannerItemView.Params GetLobbyBannerParam(int dataIndex)
@@ -1706,7 +1758,6 @@ namespace com.snowballs.SWHJ.presenter
             leftSubMenuParam.iconDatas = leftLobbyIcons
                 .OrderBy(x => x.SideSelect)
                 .ToList();
-            
             lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
 
             LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
