@@ -840,6 +840,7 @@ public static class CommonProcessController
 
     public const string KIMHOJOONG = "com.snowballs.sbswkimhj";
     public const string KANGDANIEL = "com.snowballs.sbswkangdaniel";
+    public const string ATEEZ = "com.snowballs.sbswateez";
 
 
     #region GetStoreURL
@@ -866,6 +867,14 @@ public static class CommonProcessController
 				url = "https://apps.apple.com/app/id1637719112"; // 강다니엘.
 #elif UNITY_ANDROID
                 url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkangdaniel";  // 강다니엘.
+#endif
+                break;
+
+            case ATEEZ:
+#if UNITY_IOS
+				url = "https://apps.apple.com/app/id6443592939"; // 에이티즈.
+#elif UNITY_ANDROID
+                url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswateez";  // 에이티즈.
 #endif
                 break;
         }
@@ -927,6 +936,28 @@ public static class CommonProcessController
 #endif
 #endif
                 break;
+
+
+            case ATEEZ:
+#if !SBDebug && !ENABLE_SELECT_SERVER
+#if UNITY_ANDROID
+        appKey = "16a9e4485";  // [Live] AOS_STARWAY ATEEZ
+#elif UNITY_IOS
+        appKey = "16a9f2aa5";  // [Live] iOS_STARWAY ATEEZ
+#else
+        appKey = "unexpected_platform";
+#endif
+
+#else   // 개발.
+#if UNITY_ANDROID
+                appKey = "16a9e0afd";  // [Dev] AOS_STARWAY ATEEZ
+#elif UNITY_IOS
+                appKey = "16a9eb795";  // [Dev] iOS_STARWAY ATEEZ
+#else
+                appKey = "unexpected_platform";
+#endif
+#endif
+                break;
         }
 
         return appKey;
@@ -951,6 +982,10 @@ public static class CommonProcessController
 
             case KANGDANIEL:
                 appName = "SWKD";
+                break;
+
+            case ATEEZ:
+                appName = "SWAT";
                 break;
         }
 
