@@ -41,7 +41,7 @@ public class EffectsTest : MonoBehaviour
         Diamond
     }
 
-    void Prepar(GOODS goods)
+    public void Prepar(GOODS goods)
     {                
         switch(goods)
         {
@@ -95,7 +95,7 @@ public class EffectsTest : MonoBehaviour
         }
     }
 
-    void ModelAnimate(int amount, GOODS goods, float speed, Ease EaseType)
+    public void ModelAnimate(int amount, GOODS goods, float speed, Ease EaseType)
     {
         for(int i = 0; i < amount; i++)
         {
@@ -199,10 +199,12 @@ public class EffectsTest : MonoBehaviour
     //    }
     //}
 
-    void ModelGoods(int amount, GOODS goods, float speed, Ease EaseType)
+    public void ModelGoods(int amount, GOODS goods, float speed, Ease EaseType)
     {
+        SBDebug.Log(string.Format("modle start"));
         Prepar(goods);
         ModelAnimate(amount, goods, speed, EaseType);
+        SBDebug.Log(string.Format("modle end"));
     }
 
     //void AnimateHeart(int amount)
@@ -242,7 +244,7 @@ public class EffectsTest : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.F8))
         {                        
-            ModelGoods(20, GOODS.Coin, 250, Ease.InFlash);
+            ModelGoods(10, GOODS.Coin, 250, Ease.InFlash);
         }
         
         if(Input.GetKeyDown(KeyCode.F9))
@@ -252,7 +254,7 @@ public class EffectsTest : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.F7))
         {
-            ModelGoods(5, GOODS.Diamond, 250, Ease.InFlash);
+            ModelGoods(5, GOODS.Diamond, 200, Ease.InOutFlash);
         }
 
     }

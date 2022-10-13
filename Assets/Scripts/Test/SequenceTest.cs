@@ -7,6 +7,7 @@ public class SequenceTest : MonoBehaviour
 {
 
     Sequence sequence;
+    [SerializeField] Ease easeType;
     // Start is called before the first frame update
     void Start()
     {
@@ -46,7 +47,20 @@ public class SequenceTest : MonoBehaviour
                 transform.localScale = Vector3.zero;
                 GetComponent<CanvasGroup>().alpha = 0;
             })
-            .Append(transform.DOScale(1, 1).SetEase(Ease.OutBounce))
+            .Append(transform.DOScale(1, 1).SetEase(easeType))
+            .SetDelay(0.5f);
+    }
+
+    public void DOLocalMoveY()
+    {
+        sequence = DOTween.Sequence().SetAutoKill(false)
+            .OnStart(() =>
+            {
+                transform.localScale = Vector3.zero;
+                transform.localScale = Vector3.up;
+                GetComponent<CanvasGroup>().alpha = 0;
+            })
+            .Append(transform.DOScale(1, 1).SetEase(easeType))
             .SetDelay(0.5f);
     }
 
