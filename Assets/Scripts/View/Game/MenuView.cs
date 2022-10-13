@@ -26,6 +26,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private MenuItemView selectCardItem;
         [SerializeField] private MenuItemView shopItem;
 
+        [SerializeField] private Canvas canvas;
+
         // tweenRd 
         [SerializeField] private GameObject activeObj;
         public GameObject _activeObj
@@ -40,8 +42,7 @@ namespace com.snowballs.SWHJ.client.view
             get; private set;
         }
         private void Awake() => menuViewInstance = this;
-
-
+        
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
             switch (scene)

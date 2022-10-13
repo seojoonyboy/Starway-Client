@@ -21,6 +21,9 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
+using Coffee.UIEffects;
+using DG.Tweening;
+using Assets.Scripts.Controller.Scene.SceneChange;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -56,16 +59,20 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
+            SceneChange.SceneChangeEffectNumReset();
+
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
 
             SceneController.SetSceneInstance(this);
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
+
+            SceneChange.SceneChangeEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime + 1.0f);
         }
 
         private void Start()
-        {
+        {    
             GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.Depth;
             this.BindMainViewEvents();
             this.AddNotify();
@@ -127,6 +134,8 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
         }
+
+        
 
         private bool IsLocalPushAvailable()
         {

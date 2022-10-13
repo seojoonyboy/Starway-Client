@@ -8,6 +8,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Util;
 using com.snowballs.SWHJ.type;
 using Snowballs.Sheets.Data;
+using Assets.Scripts.Controller.Scene.SceneChange;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -45,6 +46,8 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
+            SceneChange.SceneChangeEffectNumReset();
+
             this.artBookView = (ArtBookView)this.mainSceneView;
 
             // 임시     
@@ -58,6 +61,8 @@ namespace com.snowballs.SWHJ.presenter
 
             this.artBookView.ArtBookMainView.SetText(LocaleController.GetSystemLocale(37), LocaleController.GetSystemLocale(36));
             this.artBookView.ArtBookEnjoyView.SetText(LocaleController.GetSystemLocale(38), LocaleController.GetSystemLocale(39));
+
+            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
         }
 
         private void Start()

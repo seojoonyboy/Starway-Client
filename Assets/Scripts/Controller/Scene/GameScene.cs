@@ -24,9 +24,7 @@ using Kino;
 using Snowballs.Network.API;
 using UnityEngine.Rendering.PostProcessing;
 using DG.Tweening;
-
-
-
+using Coffee.UIEffects;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -620,6 +618,8 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnArtBookBtnClicked(int evt, object go)
         {
+            LoadingIndicator.Show();
+
             TextureController.ClearTextures();
 
             SceneController.OpenScene(SceneController.Scene.ArtBook, () =>

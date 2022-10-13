@@ -1,3 +1,5 @@
+using Coffee.UIEffects;
+using com.snowballs.SWHJ.presenter;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +12,13 @@ public class GameSceneResolutionController : ResolutionControllerBase
     [SerializeField] private RectTransform fixedRatioBackgroundRect;
 
     [SerializeField] private RectTransform fixedRatioTitleRect;
+
+    public static GameSceneResolutionController instance = null;
+
+    private void Awake()
+    {
+        instance = this;
+    }
 
     protected override void OnOpen()
     {
