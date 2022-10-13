@@ -1493,7 +1493,7 @@ namespace com.snowballs.SWHJ.presenter
                 PassEffect.EffectParam effectParam = new PassEffect.EffectParam();
                 effectParam.eventInfo = peekEvent;
                 effectParam.callback = () => { };
-                // this.passEffect.ShowEffect(effectParam);
+                this.passEffect.ShowEffect(effectParam);
             }
             else
             {
@@ -1520,7 +1520,11 @@ namespace com.snowballs.SWHJ.presenter
         {
             if (Input.GetKeyDown(KeyCode.F9))
             {
-                this.DoDummyKeyIconEffect(3);
+                this.DoDummyKeyIconEffect(5);
+            }
+            if(Input.GetKeyDown(KeyCode.F8))
+            {
+                this.coinEffect.AddCoins(20);
             }
         }
 

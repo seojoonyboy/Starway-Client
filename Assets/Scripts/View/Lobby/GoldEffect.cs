@@ -36,10 +36,10 @@ public class GoldEffect : MonoBehaviour
 	}
     private void Update()
     {
-		if (Input.GetKeyDown(KeyCode.F8))
-		{
-			AddCoins(20);
-		}
+		//if (Input.GetKeyDown(KeyCode.F8))
+		//{
+		//	AddCoins(20);
+		//}
 	}
 
     void PrepareCoins()
