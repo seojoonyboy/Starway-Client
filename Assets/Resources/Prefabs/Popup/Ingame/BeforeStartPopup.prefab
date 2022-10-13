@@ -3828,6 +3828,7 @@ GameObject:
   - component: {fileID: 4472501211305394828}
   - component: {fileID: 5470289176332853007}
   - component: {fileID: 3755547175994003737}
+  - component: {fileID: 2412142229336672769}
   m_Layer: 5
   m_Name: BeforeStartPopup
   m_TagString: Untagged
@@ -4028,7 +4029,7 @@ MonoBehaviour:
   isRelative: 0
   isFrom: 0
   isIndependentUpdate: 0
-  autoKill: 1
+  autoKill: 0
   autoGenerate: 1
   isActive: 1
   isValid: 1
@@ -4036,7 +4037,7 @@ MonoBehaviour:
   animationType: 5
   targetType: 11
   forcedTargetType: 0
-  autoPlay: 1
+  autoPlay: 0
   useTargetAsV3: 0
   endValueFloat: 1
   endValueV3: {x: 0, y: 0, z: 0}
@@ -4057,6 +4058,18 @@ MonoBehaviour:
   optionalRotationMode: 0
   optionalScrambleMode: 0
   optionalString: 
+--- !u!114 &2412142229336672769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4472501211305394819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a380a2aad3117ba4f873a05174508e2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4495175107526700674
 GameObject:
   m_ObjectHideFlags: 0
