@@ -349,4 +349,11 @@ namespace Artistar.Puzzle.Core
         Gold_Vertical_Elipse_17 = 26,
         Gold_Random_17 = 27,
     };
+
+    public enum Mode
+    {
+        Normal = 0,         //시간제한이 없는 일반 모드
+        TimeAttack = 1,     //시간제한
+        NormalAndTime = 2,  //시간제한 + 목표 타일
+    };
 }
