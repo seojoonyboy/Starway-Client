@@ -922,6 +922,7 @@ MonoBehaviour:
   offObj: {fileID: 229590332}
   onObj: {fileID: 188626463}
   title: {fileID: 972120675}
+  surviveTime: 0
 --- !u!1 &138643442
 GameObject:
   m_ObjectHideFlags: 0
@@ -1561,6 +1562,7 @@ MonoBehaviour:
   offObj: {fileID: 520752761}
   onObj: {fileID: 73377268}
   title: {fileID: 811066651}
+  surviveTime: 0
 --- !u!224 &276455342
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5382,6 +5384,7 @@ MonoBehaviour:
   offObj: {fileID: 4814722}
   onObj: {fileID: 1288292512}
   title: {fileID: 1906552509}
+  surviveTime: 0
 --- !u!1 &1020328886
 GameObject:
   m_ObjectHideFlags: 0
@@ -7354,6 +7357,7 @@ GameObject:
   - component: {fileID: 1341796002}
   - component: {fileID: 1341796004}
   - component: {fileID: 1341796003}
+  - component: {fileID: 1341796005}
   m_Layer: 7
   m_Name: ActiveTest
   m_TagString: Untagged
@@ -7419,6 +7423,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1341796001}
   m_CullTransparentMesh: 1
+--- !u!225 &1341796005
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341796001}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1369669134
 GameObject:
   m_ObjectHideFlags: 0
@@ -10159,6 +10175,7 @@ MonoBehaviour:
   offObj: {fileID: 2128061944}
   onObj: {fileID: 1642677284}
   title: {fileID: 1801239321}
+  surviveTime: 0
 --- !u!1 &1769523281
 GameObject:
   m_ObjectHideFlags: 0
@@ -10289,6 +10306,7 @@ MonoBehaviour:
   offObj: {fileID: 1130522474}
   onObj: {fileID: 752281023}
   title: {fileID: 308952099}
+  surviveTime: 0
 --- !u!1 &1801239317
 GameObject:
   m_ObjectHideFlags: 0

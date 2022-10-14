@@ -1,3 +1,4 @@
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.presenter;
 using DG.Tweening;
 using Snowballs.Util;
@@ -21,8 +22,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject onObj;
 
         [SerializeField] private TMP_Text title;
-        // 로딩시간이 짧아서 임시상수 추가
-        [SerializeField] private float surviveTime;
+        
+        DG.Tweening.Sequence showSequence;
 
         public void RefreshState(STATE state)
         {
@@ -36,8 +37,7 @@ namespace com.snowballs.SWHJ.client.view
                 case STATE.On:
                     this.offObj.SetActive(false);
                     this.onObj.SetActive(true);
-                    // 수치 조절 필요
-                    MenuView.menuViewInstance._activeObj.transform.DOMoveX(this.onObj.transform.position.x,LoadingIndicator.instance.survivalTime+surviveTime).SetEase(Ease.InSine);
+                    MenuIconMove.MenuMove(showSequence,MenuView.menuViewInstance._activeObj, onObj);
                     break;
             }
         }

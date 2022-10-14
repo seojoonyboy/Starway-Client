@@ -13,8 +13,14 @@ namespace Assets.Scripts.Controller.Scene.SceneChange
     {
         private const float endValue = 0;
 
-        public static void SceneChangeEffect(SceneController.Scene scene,float duration)
+        public delegate void SceneChangeComplete();
+        public static SceneChangeComplete sceneChangeCallback { private set; get; }
+
+
+        public static void SceneChangeEffect(SceneController.Scene scene,float duration, SceneChangeComplete callback = null)
         {
+            sceneChangeCallback = callback;
+
             DOTween.To(() => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor,
                 x => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = x,
                 endValue, duration);
