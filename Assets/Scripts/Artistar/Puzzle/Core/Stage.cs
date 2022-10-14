@@ -28,7 +28,7 @@ namespace Artistar.Puzzle.Core
         public uint colCount { get; private set; }
 
         // 게임모드
-        public int mode = 0;
+        public Mode mode = 0;
 
         // 클리어 조건
         public List<Clear> clears = new List<Clear>();
@@ -353,13 +353,13 @@ namespace Artistar.Puzzle.Core
         public bool IsCleared {
             get {
                 switch (this.mode) {
-                    case 0: 
-                    case 2:
+                    case Mode.Normal: 
+                    case Mode.TimeMode2:
                         foreach (Clear c in this.clears)
                             if (! c.IsCleared && c.type != ClearType.TimeAttack)
                                 return false;
                         return true;
-                    case 1:
+                    case Mode.TimeMode1:
                         return this.totalClearTime <= this.lastSeconds;
                 }
                 return false;
@@ -449,7 +449,7 @@ namespace Artistar.Puzzle.Core
             header.Add("skillFever", this.skillFever);
             header.Add("skillFeverMax", this.skillFeverMax);
             header.Add("version", this.version);
-            header.Add("mode", this.mode);
+            header.Add("mode", (int)this.mode);
             header.Add("score", this.score);
             obj.Add("header", header);
 
@@ -510,7 +510,10 @@ namespace Artistar.Puzzle.Core
             this.skillFever = null != header["skillFever"] ? (int)header["skillFever"] : 0;
             this.skillFeverMax = null != header["skillFeverMax"] ? (int)header["skillFeverMax"] : 32;
             this.version = null != header["version"] ? (string)header["version"] : "";
-            this.mode = null != header["mode"] ? (int)header["mode"] : 0;
+            
+            int _mode = null != header["mode"] ? (int)header["mode"] : 0;
+            this.mode = (Mode)_mode;
+            
             this.score = null != header["score"] ? (double)header["score"] : 0.0;
 
             Clear clearLunchbox = null;
@@ -635,5 +638,12 @@ namespace Artistar.Puzzle.Core
             wrapInCells = null;
             wrapOutCells = null;
         }
+    }
+
+    public enum Mode
+    {
+        Normal = 0,     //시간제한이 없는 일반 모드
+        TimeMode1 = 1,  //시간제한
+        TimeMode2 = 2   //시간제한 + 목표 타일
     }
 }

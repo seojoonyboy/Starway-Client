@@ -139,7 +139,7 @@ public class StageController : BaseController
     {
         this.spanTime += Time.deltaTime;
         switch (this.stage.mode) {
-            case 1:
+            case Mode.TimeMode1:
                 // 게임 모드에 따라 시간을 화면에 넣어준다.
                 if (this.tickPerSecond <= this.spanTime && false == this.lockInput) {
                     // 시간 측정을 시작하였다.
@@ -162,7 +162,7 @@ public class StageController : BaseController
                     this.spanTime = 0f;
                 }
                 break;
-            case 2:
+            case Mode.TimeMode2:
                 // 게임 모드에 따라 시간을 화면에 넣어준다.
                 if (this.tickPerSecond <= this.spanTime) {
                     // 시간 측정을 시작하였다.
@@ -1822,7 +1822,7 @@ public class StageController : BaseController
                         // 스테이지가 클리어 되었으면 완료 스프라이트를 올려준다.
                         if (this.isAutoplaying) {
                             switch (this.stage.mode) {
-                                case 1:
+                                case Mode.TimeMode1:
                                     // 타임어텍 모드
                                     // if (this.stage.IsCleared)
                                     //     if (null != this.delegateTimeout)
@@ -1841,7 +1841,7 @@ public class StageController : BaseController
                             }
                         } else {
                             switch (this.stage.mode) {
-                                case 1:
+                                case Mode.TimeMode1:
                                     // 타임어텍 모드
                                     // if (this.stage.IsCleared)
                                     //     if (null != this.delegateTimeout)
