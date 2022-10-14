@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using TMPro;
+using com.snowballs.SWHJ.type;
 
 public class GoldEffect : MonoBehaviour
 {
