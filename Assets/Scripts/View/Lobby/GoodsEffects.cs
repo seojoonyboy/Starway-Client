@@ -22,8 +22,7 @@ public class GoodsEffects : MonoBehaviour
     [Header("Animation settings")]
     [SerializeField][Range(0.1f, 5f)] float minAnimDuration;
     [SerializeField][Range(0.1f, 5f)] float maxAnimDuration;
-
-    [SerializeField] Ease easeType;
+    
     
     public static GoodsEffects Instance = null;
 
