@@ -325,7 +325,7 @@ public class AutoplayController : BaseController
                     "[" + this.stage.mode + "] " +
                     this.stage.remainTurn.ToString() + 
                     clears;
-        } else if (this.stage.mode == Mode.TimeMode1) {
+        } else if (this.stage.mode == Mode.TimeAttack) {
             int lastSeconds = Math.Min((int)this.stage.lastSeconds, this.stage.totalClearTime);
             // 타임어텍 모드
             this.dashboardObject.text =
@@ -350,7 +350,7 @@ public class AutoplayController : BaseController
                 " SCO:" + this.stage.score.ToString();
         }
         
-        if (this.stage.mode == Mode.TimeMode1) {
+        if (this.stage.mode == Mode.TimeAttack) {
             if (this.stage.lastSeconds < this.stage.totalClearTime)
                 this.dashboardObject.color = new Color(1f,1f,1f);
             else

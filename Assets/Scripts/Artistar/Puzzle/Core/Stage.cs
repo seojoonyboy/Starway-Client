@@ -354,12 +354,12 @@ namespace Artistar.Puzzle.Core
             get {
                 switch (this.mode) {
                     case Mode.Normal: 
-                    case Mode.TimeMode2:
+                    case Mode.NormalAndTime:
                         foreach (Clear c in this.clears)
                             if (! c.IsCleared && c.type != ClearType.TimeAttack)
                                 return false;
                         return true;
-                    case Mode.TimeMode1:
+                    case Mode.TimeAttack:
                         return this.totalClearTime <= this.lastSeconds;
                 }
                 return false;
@@ -638,12 +638,5 @@ namespace Artistar.Puzzle.Core
             wrapInCells = null;
             wrapOutCells = null;
         }
-    }
-
-    public enum Mode
-    {
-        Normal = 0,     //시간제한이 없는 일반 모드
-        TimeMode1 = 1,  //시간제한
-        TimeMode2 = 2   //시간제한 + 목표 타일
     }
 }
