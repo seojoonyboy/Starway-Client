@@ -2209,8 +2209,6 @@ MonoBehaviour:
   lobbyStageButtonView: {fileID: 999500720}
   coinEffect: {fileID: 405976335}
   passEffect: {fileID: 845623047}
-  GSRCInstance: {fileID: 660866606136830846, guid: f58a8c47d38c3784eb204166bf14fb12, type: 3}
-  sum: 0
 --- !u!222 &973389365
 CanvasRenderer:
   m_ObjectHideFlags: 0

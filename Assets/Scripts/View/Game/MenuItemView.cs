@@ -21,6 +21,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject onObj;
 
         [SerializeField] private TMP_Text title;
+        // 로딩시간이 짧아서 임시상수 추가
+        [SerializeField] private float surviveTime;
 
         public void RefreshState(STATE state)
         {
@@ -35,7 +37,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.offObj.SetActive(false);
                     this.onObj.SetActive(true);
                     // 수치 조절 필요
-                    MenuView.menuViewInstance._activeObj.transform.DOMoveX(this.onObj.transform.position.x,LoadingIndicator.instance.survivalTime+0.1f).SetEase(Ease.InSine);
+                    MenuView.menuViewInstance._activeObj.transform.DOMoveX(this.onObj.transform.position.x,LoadingIndicator.instance.survivalTime+surviveTime).SetEase(Ease.InSine);
                     break;
             }
         }

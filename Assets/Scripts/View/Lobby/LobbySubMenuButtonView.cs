@@ -11,6 +11,9 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using Unity.VisualScripting;
+using Assets.Scripts.Particle;
+using System.Windows.Forms;
+using UnityEditor.Experimental.GraphView;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -26,10 +29,13 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject newMark;
         [SerializeField] private GameObject innerNewMark;
         [SerializeField] private TextMeshProUGUI newMarkNumberText;
-        
+
         private int code;
         private Action<int> callback = null;
         public LobbyIcon lobbyIconData;
+
+        // 아이콘이펙트관련시퀀스
+        DG.Tweening.Sequence showSequence;
 
         private int maxGaugeValue;
         public class Params
@@ -91,7 +97,17 @@ namespace com.snowballs.SWHJ.client.view
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
         }
 
-
+        private void Awake()
+        {
+            if (this.gameObject.transform.parent.name == "LeftVerticalGroup")
+            {
+                IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Left);
+            }
+            else if (this.gameObject.transform.parent.name == "RightVerticalGroup")
+            {
+                IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Right);
+            }
+        }
 
         public void Refresh(Params p)
         {
