@@ -43,6 +43,7 @@ public class StageController : BaseController
     public DelegateController delegateClearStage = null; // 스테이지 클리어    
     public DelegateController delegateAutoplay = null; // 오토플레이(한 턴이 끝나면 호출하여 다음 턴을 진행시킴)
     public DelegateController delegateUpdateSeconds = null;
+    public DelegateController delegateTimeout = null;
     public delegate void DelegateCalcScore(StageController self, double basicScore);
     public DelegateCalcScore delegateCalcScore = null;
 
@@ -153,6 +154,10 @@ public class StageController : BaseController
                             if (null != this.delegateUpdateSeconds)
                                 this.delegateUpdateSeconds(this);
                         }
+                        // 타임아웃되었는가?
+                        if (this.stage.IsCleared)
+                            if (null != this.delegateTimeout)
+                                this.delegateTimeout(this);
                     }
                     this.spanTime = 0f;
                 }
@@ -1876,6 +1881,9 @@ public class StageController : BaseController
                             switch (this.stage.mode) {
                                 case 1:
                                     // 타임어텍 모드
+                                    // if (this.stage.IsCleared)
+                                    //     if (null != this.delegateTimeout)
+                                    //         this.delegateTimeout(this);
                                     break;
                                 default:
                                     // 일반 모드 or 일반+플레이타임 모드
@@ -1892,6 +1900,9 @@ public class StageController : BaseController
                             switch (this.stage.mode) {
                                 case 1:
                                     // 타임어텍 모드
+                                    // if (this.stage.IsCleared)
+                                    //     if (null != this.delegateTimeout)
+                                    //         this.delegateTimeout(this);
                                     break;
                                 default:
                                     if (this.stage.IsCleared) {
