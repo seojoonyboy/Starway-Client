@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Unity.VisualScripting;
 
 namespace Assets.Scripts.Controller.Scene.SceneChange
 {
@@ -20,6 +21,7 @@ namespace Assets.Scripts.Controller.Scene.SceneChange
         }
         public static void SceneChangeEffectNumReset()
         {
+            DOTween.RewindAll();
             GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = 1.0f;
         }
     }
