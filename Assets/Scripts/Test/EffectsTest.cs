@@ -95,7 +95,7 @@ public class EffectsTest : MonoBehaviour
         }
     }
 
-    public void ModelAnimate(int amount, GOODS goods, float speed, Ease EaseType)
+    public void ModelAnimate(int amount, GOODS goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
     {
         for(int i = 0; i < amount; i++)
         {
@@ -107,14 +107,17 @@ public class EffectsTest : MonoBehaviour
                         GameObject coin = coinsQueue.Dequeue();
                         coin.SetActive(true);
 
-                        coin.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        //coin.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        coin.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
 
                         float duration = Random.Range(minAnimDuration, maxAnimDuration);
 
                         wayPoints = new Vector3[3];
                         wayPoints.SetValue(coin.transform.localPosition, 0);
-                        wayPoints.SetValue(wayPoints2.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
-                        wayPoints.SetValue(wayPoints3.localPosition, 2);
+                        //wayPoints.SetValue(wayPoints2.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        //wayPoints.SetValue(wayPoints3.localPosition, 2);
+                        wayPoints.SetValue(end, 2);
 
                         coin.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
                         {
@@ -130,14 +133,17 @@ public class EffectsTest : MonoBehaviour
                         GameObject heart = heartQueue.Dequeue();
                         heart.SetActive(true);
 
-                        heart.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        //heart.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        heart.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
 
                         float duration = Random.Range(minAnimDuration, maxAnimDuration);
 
                         wayPoints = new Vector3[3];
                         wayPoints.SetValue(heart.transform.localPosition, 0);
-                        wayPoints.SetValue(wayPoints6.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
-                        wayPoints.SetValue(wayPoints5.localPosition, 2);
+                        //wayPoints.SetValue(wayPoints6.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        //wayPoints.SetValue(wayPoints5.localPosition, 2);
+                        wayPoints.SetValue(end, 2);
 
                         heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
                         {
@@ -153,14 +159,17 @@ public class EffectsTest : MonoBehaviour
                         GameObject diamond = diamondQueue.Dequeue();
                         diamond.SetActive(true);
 
-                        diamond.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        //diamond.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        diamond.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
 
                         float duration = Random.Range(minAnimDuration, maxAnimDuration);
 
                         wayPoints = new Vector3[3];
                         wayPoints.SetValue(diamond.transform.localPosition, 0);
-                        wayPoints.SetValue(wayPoints6.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
-                        wayPoints.SetValue(wayPoints4.localPosition, 2);
+                        //wayPoints.SetValue(wayPoints6.localPosition + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        //wayPoints.SetValue(wayPoints4.localPosition, 2);
+                        wayPoints.SetValue(end, 2);
 
                         diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
                         {
@@ -199,11 +208,11 @@ public class EffectsTest : MonoBehaviour
     //    }
     //}
 
-    public void ModelGoods(int amount, GOODS goods, float speed, Ease EaseType)
+    public void ModelGoods(int amount, GOODS goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
     {
         SBDebug.Log(string.Format("modle start"));
         Prepar(goods);
-        ModelAnimate(amount, goods, speed, EaseType);
+        ModelAnimate(amount, goods, speed, EaseType, start, middle, end);
         SBDebug.Log(string.Format("modle end"));
     }
 
@@ -244,20 +253,18 @@ public class EffectsTest : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.F8))
         {                        
-            ModelGoods(10, GOODS.Coin, 250, Ease.InFlash);
+            ModelGoods(10, GOODS.Coin, 250, Ease.InFlash, wayPoints1.localPosition, wayPoints2.localPosition, wayPoints3.localPosition);
         }
         
         if(Input.GetKeyDown(KeyCode.F9))
         {            
-            ModelGoods(5, GOODS.Heart, 250, Ease.InFlash);
+            ModelGoods(5, GOODS.Heart, 250, Ease.InFlash, wayPoints1.localPosition, wayPoints6.localPosition, wayPoints5.localPosition);
         }
 
         if(Input.GetKeyDown(KeyCode.F7))
         {
-            ModelGoods(5, GOODS.Diamond, 200, Ease.InOutFlash);
+            ModelGoods(5, GOODS.Diamond, 200, Ease.InOutFlash, wayPoints1.localPosition, wayPoints6.localPosition, wayPoints4.localPosition);
         }
 
-    }
-
-    
+    }    
 }
