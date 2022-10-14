@@ -343,9 +343,9 @@ Shader "Cartoon FX/Remaster/Particle Procedural Ring"
 				//
 
 			#if PASS_SHADOW_CASTER
-				return frag(i, vpos, particleColor, particleAlpha, dissolveTex, dissolveTime, 0.0);
+				return frag(i, vpos, particleColor, particleAlpha, dissolveTex, dissolveTime);
 			#else
-				return frag(i, particleColor, particleAlpha, dissolveTex, dissolveTime, 0.0);
+				return frag(i, particleColor, particleAlpha, dissolveTex, dissolveTime);
 			#endif
 			}
 
