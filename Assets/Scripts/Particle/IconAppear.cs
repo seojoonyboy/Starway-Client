@@ -9,5 +9,13 @@ namespace Assets.Scripts.Particle
 {
     public class IconAppear
     {
+        public static void InScene()
+        {
+
+        }
+        public static void OutScene()
+        {
+
+        }
     }
 }
