@@ -13,13 +13,13 @@ public class EffectsTest : MonoBehaviour
 
     [SerializeField] Vector3[] wayPoints;
     
-    [SerializeField] Transform wayPoints1;
-    [SerializeField] Transform wayPoints2;
-    [SerializeField] Transform wayPoints3;
-    [SerializeField] Transform wayPoints4;
-    [SerializeField] Transform wayPoints5;
-    [SerializeField] Transform wayPoints6;
-    [SerializeField] Transform wayPoints7;
+    //[SerializeField] Transform wayPoints1;
+    //[SerializeField] Transform wayPoints2;
+    //[SerializeField] Transform wayPoints3;
+    //[SerializeField] Transform wayPoints4;
+    //[SerializeField] Transform wayPoints5;
+    //[SerializeField] Transform wayPoints6;
+    //[SerializeField] Transform wayPoints7;
 
     Queue<GameObject> coinsQueue = new Queue<GameObject>();
     Queue<GameObject> heartQueue = new Queue<GameObject>();
@@ -41,55 +41,55 @@ public class EffectsTest : MonoBehaviour
         Diamond
     }
 
-    public void Prepar(GOODS goods)
+    public void Prepar(GOODS goods, Vector3 start)
     {                
         switch(goods)
         {
             case GOODS.Coin:                               
-                PrepareCoins();
+                PrepareCoins(start);
                 break;
 
             case GOODS.Heart:              
-                PrepareHeart();
+                PrepareHeart(start);
                 break;
 
             case GOODS.Diamond:
-                PrepareDiamond();
+                PrepareDiamond(start);
                 break;
         }
     }
 
-    void PrepareCoins()
+    void PrepareCoins(Vector3 start)
     {
         GameObject coin;
         for (int i = 0; i < coinPrefab.Length; i++)
         {
             coin = coinPrefab[i];
-            coin.transform.localPosition = wayPoints1.localPosition;
+            coin.transform.localPosition = start;
             coin.SetActive(false);
             coinsQueue.Enqueue(coin);
         }
     }
 
-    void PrepareHeart()
+    void PrepareHeart(Vector3 start)
     {
         GameObject heart;
         for (int i = 0; i < heartPrefab.Length; i++)
         {
             heart = heartPrefab[i];
-            heart.transform.localPosition = wayPoints1.localPosition;
+            heart.transform.localPosition = start;
             heart.SetActive(false);
             heartQueue.Enqueue(heart);
         }
     }
 
-    void PrepareDiamond()
+    void PrepareDiamond(Vector3 start)
     {
         GameObject diamond;
         for (int i = 0; i < diamondPrefab.Length; i++)
         {
             diamond = diamondPrefab[i];
-            diamond.transform.localPosition = wayPoints1.localPosition;
+            diamond.transform.localPosition = start;
             diamond.SetActive(false);
             diamondQueue.Enqueue(diamond);
         }
@@ -211,7 +211,7 @@ public class EffectsTest : MonoBehaviour
     public void ModelGoods(int amount, GOODS goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
     {
         SBDebug.Log(string.Format("modle start"));
-        Prepar(goods);
+        Prepar(goods, start);
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end);
         SBDebug.Log(string.Format("modle end"));
     }
@@ -253,17 +253,17 @@ public class EffectsTest : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.F8))
         {                        
-            ModelGoods(10, GOODS.Coin, 250, Ease.InFlash, wayPoints1.localPosition, wayPoints2.localPosition, wayPoints3.localPosition);
+            ModelGoods(10, GOODS.Coin, 250, Ease.InFlash, new Vector3(4, -506, 0), new Vector3(274, 123, 0), new Vector3(2, 894, 0) );
         }
         
         if(Input.GetKeyDown(KeyCode.F9))
         {            
-            ModelGoods(5, GOODS.Heart, 250, Ease.InFlash, wayPoints1.localPosition, wayPoints6.localPosition, wayPoints5.localPosition);
+            ModelGoods(5, GOODS.Heart, 250, Ease.InFlash, new Vector3(4, -506, 0), new Vector3(-199, 127, 0), new Vector3(-254, 894, 0) );
         }
 
         if(Input.GetKeyDown(KeyCode.F7))
         {
-            ModelGoods(5, GOODS.Diamond, 200, Ease.InOutFlash, wayPoints1.localPosition, wayPoints6.localPosition, wayPoints4.localPosition);
+            ModelGoods(5, GOODS.Diamond, 200, Ease.InOutFlash, new Vector3(4, -506, 0), new Vector3(-199, 127, 0), new Vector3(288, 894, 0) );
         }
 
     }    
