@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.Assertions;
 using Newtonsoft.Json.Linq;
 
@@ -28,8 +27,19 @@ namespace Artistar.Puzzle.Core
         public uint rowCount { get; private set; }
         public uint colCount { get; private set; }
 
+        // 게임모드
+        public int mode = 0;
+
         // 클리어 조건
         public List<Clear> clears = new List<Clear>();
+        public int totalClearTime {
+            get {
+                if (3 < this.clears.Count)
+                    return this.clears[3].total;
+                else
+                    return 0;
+            }
+        }
 
         // 블럭의 모음으로 사용되는 컴포넌츠
         public Dictionary<string, List<Block>> components = new Dictionary<string, List<Block>>();
@@ -67,6 +77,7 @@ namespace Artistar.Puzzle.Core
         public readonly static int SKILLFEVER_USE_SEPCIAL = 5;
         public readonly static int SKILLFEVER_USE_COMBINED_SPECIAL = 10;
 
+        public readonly static int SCORE_NORMAL = 10;
         // 재시도 횟수
         public int retryCount = 0;
         
@@ -77,6 +88,14 @@ namespace Artistar.Puzzle.Core
         // 2x2 매칭 할 때 각 연산에 의한 공격이 중복되지 않도록 하는데 사용된다.
         // 저장하지 않는다.
         public int matchCount = 0;
+
+        // 시작 플레이타임
+        public DateTime startDate = DateTime.MinValue;
+        // 끝 플레이타임
+        public DateTime endDate = DateTime.MaxValue;
+        public float lastSeconds = 0.0f;
+        // 스코어
+        public double score = 0.0;
 
         private Stage()
         {
@@ -96,6 +115,11 @@ namespace Artistar.Puzzle.Core
             this.throphyTerminalCells.Clear();
             this.skillFever = 0;
             this.retryCount = 0;
+            this.mode = 0;
+            this.startDate = DateTime.MinValue;
+            this.endDate = DateTime.MaxValue;
+            this.score = 0.0;
+            this.lastSeconds = 0;
         }
 
         // 스테이지 블럭 크기를 설정한다.
@@ -328,10 +352,17 @@ namespace Artistar.Puzzle.Core
         // 스테이지가 클리어 되었는가?
         public bool IsCleared {
             get {
-                foreach (Clear c in this.clears)
-                    if (! c.IsCleared)
-                        return false;
-                return true;
+                switch (this.mode) {
+                    case 0: 
+                    case 2:
+                        foreach (Clear c in this.clears)
+                            if (! c.IsCleared && c.type != ClearType.TimeAttack)
+                                return false;
+                        return true;
+                    case 1:
+                        return this.totalClearTime <= this.lastSeconds;
+                }
+                return false;
             }
         }
 
@@ -418,6 +449,8 @@ namespace Artistar.Puzzle.Core
             header.Add("skillFever", this.skillFever);
             header.Add("skillFeverMax", this.skillFeverMax);
             header.Add("version", this.version);
+            header.Add("mode", this.mode);
+            header.Add("score", this.score);
             obj.Add("header", header);
 
             // clears
@@ -473,14 +506,12 @@ namespace Artistar.Puzzle.Core
             this.colCount = (uint)header["colCount"];
             this.totalTurn = (int)header["totalTurn"];
             
-            //test code
-            // this.totalTurn = 1;
-            //end test code
-            
             this.turn = null != header["turn"] ? (int)header["turn"] : 0;
             this.skillFever = null != header["skillFever"] ? (int)header["skillFever"] : 0;
             this.skillFeverMax = null != header["skillFeverMax"] ? (int)header["skillFeverMax"] : 32;
             this.version = null != header["version"] ? (string)header["version"] : "";
+            this.mode = null != header["mode"] ? (int)header["mode"] : 0;
+            this.score = null != header["score"] ? (double)header["score"] : 0.0;
 
             Clear clearLunchbox = null;
 

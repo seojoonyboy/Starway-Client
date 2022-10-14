@@ -11,7 +11,7 @@ public class Mission
     /// <param name="onFinished">이펙트 완료 Callback</param>
     public static void OnTweenEffect(GameObject tailObj, Transform self, GameObject missionObj, Image image, Action onFinished)
     {
-        SBDebug.Log("IngameMissionBlockEffectController 호출!");
+        // SBDebug.Log("IngameMissionBlockEffectController 호출!");
                                     
         IngameMissionBlockEffectController effectController =
             tailObj.GetComponent<IngameMissionBlockEffectController>();
@@ -22,11 +22,11 @@ public class Mission
         effectParams.from = self.transform.localPosition;
         effectParams.to = new Vector3(
             missionObj.transform.position.x, 
-            missionObj.transform.position.y + 10, 
+            missionObj.transform.position.y - 45f, 
             0
         );
         effectParams.isLeftSide = true;
-        effectParams.moveDuration = 1.2f;
+        effectParams.moveDuration = 1.0f;
         effectParams.backStepDuration = 0.3f;
         effectParams.backStepStrength = 1.0f;
 

@@ -494,39 +494,52 @@ public class PassItemView : EnhancedScrollerCellView
                 this.passPopup.ToastMessage(82);
                 this.passPopup.RefreshForce(this.passCode,  this.itemIndex, this.passReward.Code, responseDto.data, isPremium);
 
-                //프로필, 카드, 매거진
-                if (responseDto.data.acquiredItems != null && responseDto.data.acquiredItems.Length > 0)
+                //[단일 보상]프로필, 카드, 매거진
                 {
-                    int itemCode = responseDto.data.acquiredItems[0].code;
-                    if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
-                        ItemDataItemType.Card)
+                    if (responseDto.data.acquiredItems != null && responseDto.data.acquiredItems.Length > 0)
                     {
-                        this.passPopup.HelpPopupDimmed.SetActive(true);
-                        ViewController.OpenRewardPopup(responseDto.data, () =>
+                        int itemCode = responseDto.data.acquiredItems[0].code;
+                        if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
+                            ItemDataItemType.Card)
                         {
-                            this.passPopup.HelpPopupDimmed.SetActive(false);
-                        });
+                            this.passPopup.HelpPopupDimmed.SetActive(true);
+                            ViewController.OpenRewardPopup(responseDto.data, () =>
+                            {
+                                this.passPopup.HelpPopupDimmed.SetActive(false);
+                            });
+                        }
+                        else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
+                                 ItemDataItemType.Profile)
+                        {
+                            this.passPopup.HelpPopupDimmed.SetActive(true);
+                            ViewController.OpenRewardPopup(responseDto.data, () => {
+                                this.passPopup.HelpPopupDimmed.SetActive(false);
+                            });
+                        }
+                        else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
+                                 ItemDataItemType.SpecialMagazinePicture)
+                        {
+                            this.passPopup.HelpPopupDimmed.SetActive(true);
+                            ViewController.OpenRewardPopup(responseDto.data, () =>
+                            {
+                                this.passPopup.HelpPopupDimmed.SetActive(false);
+                            });
+                        }
+
+                        ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+                        itemStorage.GetReward(responseDto.data);
                     }
-                    else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
-                             ItemDataItemType.Profile)
+                }
+                //[박스 보상]
+                {
+                    bool isBoxItem = responseDto.data.acquiredItems != null && responseDto.data.acquiredItems.ToList().Exists(x => x.parent > 0);
+                    if (isBoxItem)
                     {
                         this.passPopup.HelpPopupDimmed.SetActive(true);
                         ViewController.OpenRewardPopup(responseDto.data, () => {
                             this.passPopup.HelpPopupDimmed.SetActive(false);
                         });
                     }
-                    else if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[itemCode].ItemType ==
-                             ItemDataItemType.SpecialMagazinePicture)
-                    {
-                        this.passPopup.HelpPopupDimmed.SetActive(true);
-                        ViewController.OpenRewardPopup(responseDto.data, () =>
-                        {
-                            this.passPopup.HelpPopupDimmed.SetActive(false);
-                        });
-                    }
-
-                    ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
-                    itemStorage.GetReward(responseDto.data);
                 }
             }
             else

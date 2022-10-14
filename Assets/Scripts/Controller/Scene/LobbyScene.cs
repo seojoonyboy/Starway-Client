@@ -247,8 +247,60 @@ namespace com.snowballs.SWHJ.presenter
                 //Debug.Log("dataInde = " + dataIndex);
 
                 var data = GameStorage.EventStorage.LobbyBannerDisplayList[dataIndex];
-                CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
+
+                if (data.LobbyBanner.URI.Contains("Pass")) 
+                    ClickEventIcon(data.LobbyBanner.URI, 4);
+                else if (data.LobbyBanner.URI.Contains("DailyBonus")) 
+                    ClickEventIcon(data.LobbyBanner.URI, 3);
+                else 
+                    CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
             });
+
+            void ClickEventIcon(string uri, int lobbyIconType)
+            {
+                var lobbyView = this.mainSceneView as LobbyView;
+                string[] subs = uri.Split(":");
+
+                if ((subs != null) && (subs.Length > 1))
+                {
+                    if (lobbyIconType == 3)
+                    {
+                        int dailyBonusID = -1;
+                        int.TryParse(subs[1], out dailyBonusID);
+
+                        if (dailyBonusID != -1)
+                        {
+                            var targetIconObj = lobbyView.GetDailyEventObj(dailyBonusID);
+                            if(targetIconObj == null) return;
+                            if(!targetIconObj.activeInHierarchy) return;
+                            
+                            var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                            if (buttonView != null)
+                            {
+                                buttonView.OnClick();
+                            }
+                        }
+                    }
+                    else if (lobbyIconType == 4)
+                    {
+                        int passID = -1;
+                        int.TryParse(subs[1], out passID);
+
+                        if (passID != -1)
+                        {
+                            var targetIconObj = lobbyView.GetPassIconObj(passID);
+                            if(targetIconObj == null) return;
+                            if(!targetIconObj.activeInHierarchy) return;
+                            
+                            var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                            if (buttonView != null)
+                            {
+                                buttonView.OnClick();
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         LobbyBannerItemView.Params GetLobbyBannerParam(int dataIndex)
@@ -602,11 +654,13 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
                 {
-                    return "417";
+                    if (type == ClearType.IronBox) return "427";
+                    else if (type == ClearType.Vault) return "426";
+                    else return "422";
                 }
                 else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
                 {
-                    return "422";
+                    return "417";
                 }
 
                 if ((int)type == 0)
@@ -902,71 +956,79 @@ namespace com.snowballs.SWHJ.presenter
             {
                 //보여줄 패스가 없으면 생략
                 EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                var displayList = eventStorage.GetOpenedDisplayList();
-                if(displayList == null) yield break;
+                var displayList = eventStorage.GetOpenedPassDisplayList();
+                // if(displayList == null) yield break;
 
                 bool isFinished = false;
-                if (GameStorage.PassNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd"))
+                
+                //로그인 해서 첫 진입시...
+                if (SceneController.previousSceneId == SceneController.Scene.Login)
                 {
-                    isFinished = true;
-                }
-                else
-                {
-                    //로그인 해서 첫 진입시...
-                    if (SceneController.previousSceneId == SceneController.Scene.Login)
+                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    var passAppearInfo = playerStorage.PassAppearInfo;
+                    
+                    //test code
+                    // passAppearInfo = null;
+                    //end test code
+                    
+                    if (passAppearInfo == null)
                     {
-                        if (GameStorage.PassAppeared == "1")
-                        {
-                            isFinished = true;
-                        }
-                        else
-                        {
-                            GameStorage.PassAppeared = "1";
-                            
-                            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                            PassOpenNoticePopup.Params popupParam = new PassOpenNoticePopup.Params();
-
-                            var targetPassInfo = eventStorage.PassEventDisplayList[0].passInfo;
-                            int eventCode = targetPassInfo.Code;
-                            int openPopupResCode = targetPassInfo.OpenPopUpRes;
-                        
-                            string backgroundResAddress = String.Empty;
-                            if (playerStorage.Locale == "ko")
-                            {
-                                backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].KoKRAddress;
-                            }
-                            else
-                            {
-                                backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].EnUSAddress;
-                            }
-                            string filePath = AssetPathController.PATH_FOLDER_ASSETS + backgroundResAddress;
-
-                            WWWFile.DownloadPath downloadPath =
-                                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
-                        
-                            TextureController.GetTexture(downloadPath, false, (isSuccess, backgroundTexture) =>
-                            {
-                                popupParam.mainTexture = backgroundTexture;
-                                popupParam.toggleContextLocaleCode = 12802;
-                                popupParam.isCloseBtnNeed = true;
-                                popupParam.endTime = targetPassInfo.DT_EndAt;
-                            
-                                Popup.Load("Event/Pass/PassOpenNoticePopup", popupParam, (popup, result) =>
-                                {
-                                    isFinished = true;
-                                });
-                            });
-                        }
+                        this.OpenPassOpenNoticePopup(displayList, () => { isFinished = true; });
                     }
+                    else if (!passAppearInfo.isAppeared)
+                    {
+                        this.OpenPassOpenNoticePopup(displayList, () => { isFinished = true; });
+                    }
+                    else isFinished = true;
                 }
                 
                 yield return new WaitUntil(() => isFinished);
             }
         }
         
-        private void AccumulateUnreceivedADReward(InvokeDto invokeDto)
+        private void OpenPassOpenNoticePopup(EventStorage.PassEventData displayList, Action cb)
         {
-         
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            PassOpenNoticePopup.Params popupParam = new PassOpenNoticePopup.Params();
+            int eventCode = displayList.Code;
+            int openPopupResCode = displayList.passInfo.OpenPopUpRes;
+            
+            string backgroundResAddress = String.Empty;
+            if (playerStorage.Locale == "ko")
+            {
+                backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].KoKRAddress;
+            }
+            else
+            {
+                backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].EnUSAddress;
+            }
+            string filePath = AssetPathController.PATH_FOLDER_ASSETS + backgroundResAddress;
+
+            WWWFile.DownloadPath downloadPath =
+                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
+            
+            TextureController.GetTexture(downloadPath, false, (isSuccess, backgroundTexture) =>
+            {
+                popupParam.mainTexture = backgroundTexture;
+                popupParam.toggleContextLocaleCode = 12802;
+                popupParam.isCloseBtnNeed = true;
+                popupParam.endTime = displayList.passInfo.DT_EndAt;
+                
+                Popup.Load("Event/Pass/PassOpenNoticePopup", popupParam, (popup, result) =>
+                {
+                    cb?.Invoke();
+                    
+                    LobbyView lobbyView = mainSceneView as LobbyView;
+                    var passIconObj = lobbyView.GetPassIconObj(displayList.Code);
+                    passIconObj.GetComponent<LobbySubMenuButtonView>().OnClick();
+                });
+            });
+            
+            PlayerStorage.PassOpenPopupAppearInfo appearInfo = new PlayerStorage.PassOpenPopupAppearInfo();
+            appearInfo.isAppeared = true;
+            appearInfo.passID = displayList.Code;
+
+            playerStorage.PassAppearInfo = appearInfo;
         }
 
         private Coroutine _requestUnReceivedRewardsCoroutine;
@@ -1696,7 +1758,6 @@ namespace com.snowballs.SWHJ.presenter
             leftSubMenuParam.iconDatas = leftLobbyIcons
                 .OrderBy(x => x.SideSelect)
                 .ToList();
-            
             lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
 
             LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
@@ -1818,7 +1879,6 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             playerStorage.prevIngameResult = null;
-            playerStorage.isModeAllCleared = false;
             playerStorage.newStageInfo = null;
             
             this.StateChange(STATE.AckCheck);
@@ -1927,6 +1987,12 @@ namespace com.snowballs.SWHJ.presenter
                 
                 SBDebug.Log("Refresh Side Menu");
                 this.SetSideMenus();
+                
+                if (upcomingPassEvents != null)
+                {
+                    var passEventData = eventStorage.GetPassEventData(upcomingPassEvents[0].Code);
+                    this.OpenPassOpenNoticePopup(passEventData, () => { });
+                }
             }));
 
             IEnumerator RequestTask(Action cb)

@@ -134,19 +134,6 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetString("PassNoticeTodayDate", value); }
         }
 
-        public static int PrevPassID
-        {
-            get { return PlayerPrefs.GetInt("PrevPassID", -1); }
-            set { PlayerPrefs.SetInt("PrevPassID", value); }
-        }
-        
-        //새로운 Pass가 시작될때마다 초기화 해주어야 한다. [다시 팝업이 등장하기 위함]
-        public static string PassAppeared
-        {
-            get { return PlayerPrefs.GetString("PassAppeared", "0"); }
-            set { PlayerPrefs.SetString("PassAppeared", value); }
-        }
-
         public static int MyCardOrderType
         {
             get { return PlayerPrefs.GetInt("MyCardOrderType", 1); }
@@ -1014,14 +1001,24 @@ namespace com.snowballs.SWHJ.client.model
                     this.PlayerDto.stages[targetStageIndex] = stageDto;
                 }
             }
+            
+            Debug.Log("Update Mission Info");
+            this.playerDto.collectCount = playerDto.collectCount;
+            this.playerDto.delegateCards = playerDto.delegateCards;
+            this.playerDto.usableItems = playerDto.usableItems;
         }
 
+        public StageDto GetStageDto(StageMode stageMode)
+        {
+            return this.PlayerDto.stages.ToList().Find(x => x.mode == stageMode);
+        }
+        
         public void UpdatePlayerPassInfo(PassDto passDto)
         {
             this.PlayerDto.pass = passDto;
             
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            eventStorage.UpdatePassEventData(passDto);
+            //eventStorage.UpdatePassEventData(passDto);
         }
 
         public void UpdateUsableItems(UsableItemDto[] items)
@@ -1543,36 +1540,62 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
         
+        public PassOpenPopupAppearInfo PassAppearInfo
+        {
+            get
+            {
+                var passAppearInfoStr = PlayerPrefs.GetString("PassAppearInfo", String.Empty);
+                if (string.IsNullOrEmpty(passAppearInfoStr)) return null;
+                
+                var passAppearInfo = JsonConvert.DeserializeObject<PassOpenPopupAppearInfo>(passAppearInfoStr);
+                return passAppearInfo;
+            }
+            set
+            {
+                var result = JsonConvert.SerializeObject(value);
+                PlayerPrefs.SetString("PassAppearInfo", result);
+            }
+        }
+        public class PassOpenPopupAppearInfo
+        {
+            public int passID;
+            public bool isAppeared;
+        }
+        
         public LoadNextPlayInfoResult LoadNextPlayInfo()
         {
             StageMode stageMode;
             int nextLevel = 1;
+            //최종 스테이지가 300 스테이지고, 클리어를 하면 GetCurrentNormalStageLevel 값이 301이 된다!
             
-            //현재 노말 스테이지가 전체 Table 레벨보다 낮으면 현재 StageDto의 Level로 세팅
-            if (GetCurrentNormalStageLevel < SBDataSheet.Instance.StageInfo.Values.Count + 1)
+            //현재 레벨이 전체 Table 레벨보다 낮으면 현재 Level로 세팅
+            if (GetCurrentNormalStageLevel <= SBDataSheet.Instance.StageInfo.Values.Count)
             {
                 nextLevel = GetCurrentNormalStageLevel;
                 stageMode = StageMode.NORMAL;
             }
             else
             {
-                //현재 노말 스테이지 레벨이 현재 StageInfo Table의 길이와 같거나 길다면
-                
-                //챌린지에 대한 StageDto 가 존재하는 확인해보고 존재한다면
-                //첼린지 스테이지 쪽(혹은 무한모드)으로 세팅해줘야 한다.
-                
-                //존재하지 않으면 현재 노말모드 StageDto 값으로 세팅한다.
+                //일반 스테이지 끝 스테이지 도달하고, 아직 도전모드 정보가 없는 경우
+                //예외 상황이라고 할 수 있다. [왜냐하면 클리어 했으면 GetCurrentNormalStageLevel 이 Asset Count + 1이니까..]
                 if (!GetCurrentChallengeStageLevel.HasValue)
                 {
                     nextLevel = GetCurrentNormalStageLevel;
                     stageMode = StageMode.NORMAL;
+
+                    if (nextLevel == -1) { nextLevel = 1; }
+                    else
+                    {
+                        if (nextLevel > SBDataSheet.Instance.StageInfo.Values.Count)
+                            nextLevel = SBDataSheet.Instance.StageInfo.Values.Count;
+                    }
                 }
                 else
                 {
                     //챌린지 스테이지 진행정보가 있다면 다시..세부 검사 진행
                     
-                    //현재 챌린지 StageDto 레벨이 ChallengeStage Table의 길이보다 작다면 현재 StageDto의 Level로 세팅
-                    if (GetCurrentChallengeStageLevel.Value < SBDataSheet.Instance.ChallengeStage.Values.Count + 1)
+                    //현재 레벨이 ChallengeStage Table의 길이보다 작다면 현재 Level로 세팅
+                    if (GetCurrentChallengeStageLevel.Value <= SBDataSheet.Instance.ChallengeStage.Values.Count)
                     {
                         nextLevel = GetCurrentChallengeStageLevel.Value;
                         stageMode = StageMode.CHALLENGE;
@@ -1581,12 +1604,19 @@ namespace com.snowballs.SWHJ.client.model
                     {
                         //현재 챌린지 스테이지 레벨이 현재 StageInfo Table의 길이와 같거나 길다면
                 
-                        //무한모드에 대한 StageDto 가 존재하는 확인해보고 존재하지 않으면
-                        //챌린지로 세팅
+                        //스타웨이 스테이지 끝 스테이지 도달하고, 아직 무한모드 정보가 없는 경우
+                        //예외 상황이라고 할 수 있다. [왜냐하면 클리어 했으면 GetCurrentInfiniteStageLevel 이 Asset Count + 1이니까..]
                         if (!GetCurrentInfiniteStageLevel.HasValue)
                         {
                             nextLevel = GetCurrentChallengeStageLevel.Value;
                             stageMode = StageMode.CHALLENGE;
+                            
+                            if (nextLevel == -1) { nextLevel = 1; }
+                            else
+                            {
+                                if (nextLevel > SBDataSheet.Instance.ChallengeStage.Values.Count)
+                                    nextLevel = SBDataSheet.Instance.ChallengeStage.Values.Count;
+                            }
                         }
                         //무한모드에 대한 StageDto 가 존재하는 경우
                         else
@@ -1687,54 +1717,7 @@ namespace com.snowballs.SWHJ.client.model
         }
         
         public StageState? prevIngameResult;
-        public bool isModeAllCleared = false;
         public StageDto newStageInfo = null;
-        
-        public int? GetNextNormalStage
-        {
-            get
-            {
-                try
-                {
-                    int playerStageLevel = Array
-                        .Find(this.playerDto.stages, x => x.mode == StageMode.NORMAL)
-                        .level;
-
-                    StageInfo nextStage = SBDataSheet.Instance.StageInfo.Values
-                        .FirstOrDefault(x => x.Code == playerStageLevel + 1);
-                    
-                    return nextStage.Code;
-                }
-                catch (Exception ex)
-                {
-                    Debug.Log(ex.Message);
-                    return null;
-                }
-            }
-        }
-
-        public int? GetNextChallengeStage
-        {
-            get
-            {
-                try
-                {
-                    int playerLevel = Array
-                        .Find(this.playerDto.stages, x => x.mode == StageMode.CHALLENGE)
-                        .level;
-                    
-                    ChallengeStage nextStage = nextStage = SBDataSheet.Instance.ChallengeStage.Values
-                        .FirstOrDefault(x => x.Code == 1);
-                    
-                    return nextStage.Code;
-                }
-                catch (Exception ex)
-                {
-                    Debug.Log(ex.Message);
-                    return null;
-                }
-            }
-        }
 
         // 현재 내 Normal 스테이지 레벨
         public int GetCurrentNormalStageLevel
@@ -4833,17 +4816,14 @@ namespace com.snowballs.SWHJ.client.model
             #endregion
         }
 
-        public DailyEventData GetOpenedDisplayList()
+        public PassEventData GetOpenedPassDisplayList()
         {
-            if (this.DailyEventDisplayList == null || this.DailyEventDisplayList.Count == 0) { return null; }
+            if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) { return null; }
             var now = SBTime.Instance.ServerTime;
 
-            var tmp = this.DailyEventDisplayList.FindAll(x => x.dailyBonusInfo.DT_StartAt >= now);
+            var tmp = this.PassEventDisplayList.FindAll(x => x.passInfo.DT_StartAt <= now && x.passInfo.DT_EndAt >= now);
             
-            //종료시간이 있고 만료된 이벤트
-            var tmp2 = tmp.FindAll(x => (x.dailyBonusInfo.RepeatBool == false) && (now > x.dailyBonusInfo.DT_EndAt));
-
-            var result = tmp.Except(tmp2).ToList();
+            var result = tmp.ToList();
             return result.FirstOrDefault();
         }
 
@@ -4977,14 +4957,6 @@ namespace com.snowballs.SWHJ.client.model
         /// </summary>
         public void InitPlayerPassInfoFromProtocol(int passID, Action<PassDto> cb)
         {
-            //패스가 새롭게 오픈된 경우
-            int prevPassID = GameStorage.PrevPassID;
-            if (prevPassID != passID)
-            {
-                GameStorage.PassAppeared = "0";
-                GameStorage.PrevPassID = passID;
-            }
-            
             var passSheetData = SBDataSheet.Instance.PassInfo;
 
             if (passSheetData.ContainsCode(passID))

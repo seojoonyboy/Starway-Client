@@ -182,7 +182,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: a796048c7dd01d94aa826d8263bba2de, type: 3}
+    m_Font: {fileID: 12800000, guid: 8398f9f0703eb5d4282c09d4ce802470, type: 3}
     m_FontSize: 17
     m_FontStyle: 0
     m_BestFit: 1
@@ -353,7 +353,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: 
+      value: https://swhj-asset-live.snowballs.kr/access/live.json
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: keyword
+      value: LIVE
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: entryView
@@ -449,16 +453,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467020, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_text
+      value: 'Live
+
+        https://swhj-asset-live.snowballs.kr/access/live.json
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -466,7 +478,7 @@ PrefabInstance:
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -564,11 +576,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: https://swhj-asset-live.snowballs.kr/access/sbswkimhj-alpha.json
+      value: https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-beta.json
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
-      value: LIVE
+      value: BETA
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: entryView
@@ -664,12 +676,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467020, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_text
+      value: 'Beta
+
+        https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-beta.json'
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -677,7 +695,7 @@ PrefabInstance:
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -803,7 +821,7 @@ PrefabInstance:
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -811,7 +829,7 @@ PrefabInstance:
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -1018,7 +1036,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: a796048c7dd01d94aa826d8263bba2de, type: 3}
+    m_Font: {fileID: 12800000, guid: 8398f9f0703eb5d4282c09d4ce802470, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 1
@@ -1070,7 +1088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
-      value: DEV
+      value: ALPHA
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: entryView
@@ -1168,12 +1186,12 @@ PrefabInstance:
       propertyPath: m_text
       value: 'Alpha
 
-        https://swkd-asset-dev.snowballs.kr/access/sbswkangdaniel-alpha.json'
+        https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-alpha.json'
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -1181,7 +1199,7 @@ PrefabInstance:
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
+      objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 578956972258429971, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1

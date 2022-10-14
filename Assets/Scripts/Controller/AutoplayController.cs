@@ -50,6 +50,8 @@ public class AutoplayController : BaseController
         BaseController.stageController.delegateAutoplay = this.NextTrun;
         BaseController.stageController.delegateUpdateDashboard = this.UpdateDashboard;
         BaseController.stageController.delegateClearStage = this.ClearStage;
+        BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
+        BaseController.stageController.delegateCalcScore = this.CalcScore;
 
         this.Init();
         this.LoadStage();
@@ -305,48 +307,61 @@ public class AutoplayController : BaseController
 
     private void UpdateDashboard(StageController controller)
     {
-        // LINE 1
-        string clears = "";
-        foreach (Clear c in this.stage.clears)
-            if (ClearType.None != c.type)
-                clears += ", " + c.type.ToString() + " " + c.remain;
-        this.dashboardObject.text =
-            BaseController.stageController.isAutoplaying
-            ?
-                this.stageName + " - " +
+        if (0 == this.stage.mode) {
+            // 일반 모드
+            string clears = "";
+            foreach (Clear c in this.stage.clears)
+                if (ClearType.None != c.type)
+                    clears += ", " + c.type.ToString() + " " + c.remain;
+            this.dashboardObject.text =
+                BaseController.stageController.isAutoplaying
+                ?
+                    "[" + this.stage.mode + "] " +
+                    this.stage.remainTurn.ToString() + "/" +
+                    this.stage.totalTurn.ToString() + 
+                    clears
+                :
+                    "[" + this.stage.mode + "] " +
+                    this.stage.remainTurn.ToString() + 
+                    clears;
+        } else if (1 == this.stage.mode) {
+            int lastSeconds = Math.Min((int)this.stage.lastSeconds, this.stage.totalClearTime);
+            // 타임어텍 모드
+            this.dashboardObject.text =
+                "[" + this.stage.mode + "] " +
+                "SEC:" +
+                lastSeconds.ToString() + "/" + 
+                this.stage.totalClearTime.ToString() +
+                " SCO:" + 
+                this.stage.score.ToString();
+        } else {
+            // 일반+플레이타임 모드
+            string clears = "";
+            foreach (Clear c in this.stage.clears)
+                if (ClearType.None != c.type && c.type != ClearType.TimeAttack)
+                    clears += ", " + c.type.ToString() + " " + c.remain;
+            this.dashboardObject.text =
+                "[" + this.stage.mode + "] " +
                 this.stage.remainTurn.ToString() + "/" +
-                this.stage.turn.ToString() + 
-                clears
-            :
-                this.stageName + " - " +
-                this.stage.remainTurn.ToString() + 
-                clears;
-
-        if (this.stage.turn < this.stage.totalTurn) {
-            if (this.stage.IsCleared)
-                this.dashboardObject.color = new Color(0f,1f,0f);
-            else
+                this.stage.totalTurn.ToString() + 
+                clears +
+                " - SEC:" + (int)this.stage.lastSeconds +
+                " SCO:" + this.stage.score.ToString();
+        }
+        if (1 == this.stage.mode) {
+            if (this.stage.lastSeconds < this.stage.totalClearTime)
                 this.dashboardObject.color = new Color(1f,1f,1f);
-        } else
-            this.dashboardObject.color = new Color(1f,0f,0f);
-
-        // LINE 2
-        // TODO
-        // 평균 완료 턴수를 표기하고
-        // 각 횟수의 결과를 누적하고, 평균값을 넣어준다.
-
-        // ETC
-        // Undo & Redo
-        // this.undoObject.color = UndoManager.singleton.CanUndo() ?
-        //     new Color(0.196f, 0.196f, 0.196f)
-        //     :
-        //     new Color(0.784f, 0.784f, 0.784f);
-        // this.redoObject.color = UndoManager.singleton.CanRedo() ?
-        //     new Color(0.196f, 0.196f, 0.196f)
-        //     :
-        //     new Color(0.784f, 0.784f, 0.784f);
-        // this.undoButtonObject.enabled = UndoManager.singleton.CanUndo();
-        // this.redoButtonObject.enabled = UndoManager.singleton.CanRedo();
+            else
+                this.dashboardObject.color = new Color(0f,1f,0f);
+        } else {
+            if (this.stage.turn < this.stage.totalTurn) {
+                if (this.stage.IsCleared)
+                    this.dashboardObject.color = new Color(0f,1f,0f);
+                else
+                    this.dashboardObject.color = new Color(1f,1f,1f);
+            } else
+                this.dashboardObject.color = new Color(1f,0f,0f);
+        }
 
         this.UpdateSkillPoint();
     }
@@ -434,8 +449,19 @@ public class AutoplayController : BaseController
         float ratio = Math.Max(0f, Math.Min(1f, (float)this.stage.skillFever / (float)(0 != this.stage.skillFeverMax ? this.stage.skillFeverMax : 400)));
         this.skillPointSpriteRenderer.size = new Vector2(0.12f + ratio * 10f, 0.12f);
         this.skillPointSpriteRenderer.gameObject.transform.localPosition = new Vector3( -1f * (500f - ratio * 500f), 0, 0);
-
         this.dashboard3Object.text = this.stage.skillFever.ToString() + " / " + this.stage.skillFeverMax.ToString();
+    }
+
+
+    private void UpdateSeconds(StageController controller)
+    {
+        this.UpdateDashboard(controller);
+    }
+
+    private void CalcScore(StageController controller, double basicScore) 
+    {
+        // TODO: 여기에 보유카드 등의 유무 등에 다라 기본 점수에 가산점을 부여해야 한다.
+        this.stage.score += basicScore;
     }
 
 }

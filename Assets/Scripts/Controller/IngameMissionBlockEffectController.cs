@@ -90,7 +90,7 @@ public class IngameMissionBlockEffectController : MonoBehaviour
         bool isTweenFinished = false;
         transform
             .DOMove(to, duration)
-            .SetEase(Ease.OutQuart)
+            .SetEase(Ease.OutQuint)
             .OnComplete(() =>
             {
                 isTweenFinished = true;
