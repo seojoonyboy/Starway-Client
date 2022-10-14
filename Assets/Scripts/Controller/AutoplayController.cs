@@ -52,6 +52,7 @@ public class AutoplayController : BaseController
         BaseController.stageController.delegateClearStage = this.ClearStage;
         BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
         BaseController.stageController.delegateCalcScore = this.CalcScore;
+        BaseController.stageController.delegateTimeout = this.UpdateTimeout;        
 
         this.Init();
         this.LoadStage();
@@ -311,7 +312,7 @@ public class AutoplayController : BaseController
             // 일반 모드
             string clears = "";
             foreach (Clear c in this.stage.clears)
-                if (ClearType.None != c.type)
+                if (ClearType.None != c.type && c.type != ClearType.TimeAttack)
                     clears += ", " + c.type.ToString() + " " + c.remain;
             this.dashboardObject.text =
                 BaseController.stageController.isAutoplaying
@@ -452,10 +453,15 @@ public class AutoplayController : BaseController
         this.dashboard3Object.text = this.stage.skillFever.ToString() + " / " + this.stage.skillFeverMax.ToString();
     }
 
-
     private void UpdateSeconds(StageController controller)
     {
         this.UpdateDashboard(controller);
+    }
+
+    // Mode 1용 타임아웃 콜백
+    private void UpdateTimeout(StageController controller)
+    {
+        Debug.Log("TIMEOUT");
     }
 
     private void CalcScore(StageController controller, double basicScore) 
