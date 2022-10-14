@@ -8,6 +8,7 @@ public class SequenceTest : MonoBehaviour
 
     Sequence sequence;
     [SerializeField] Ease easeType;
+    [SerializeField] AnimationCurve curve;
     // Start is called before the first frame update
     void Start()
     {
@@ -47,20 +48,42 @@ public class SequenceTest : MonoBehaviour
                 transform.localScale = Vector3.zero;
                 GetComponent<CanvasGroup>().alpha = 0;
             })
-            .Append(transform.DOScale(1, 1).SetEase(easeType))
+            .Append(transform.DOScale(1, 0.9f).SetEase(curve))
             .SetDelay(0.5f);
     }
 
     public void DOLocalMoveY()
     {
+        //sequence = DOTween.Sequence().SetAutoKill(false)
+        //    .OnStart(() =>
+        //    {
+        //        transform.localScale = Vector3.one;
+        //        //transform.localPosition = Vector3.zero;
+        //        GetComponent<CanvasGroup>().alpha = 0;
+        //    })
+        //    .Append(transform.DOLocalMoveY(0, 0.7f).From(-2000, true, true).SetEase(easeType))
+        //    .SetDelay(0.5f);
+        sequence = DOTween.Sequence().SetAutoKill(false)
+            .OnStart(() =>
+            {
+                transform.localScale = Vector3.zero;                
+                GetComponent<CanvasGroup>().alpha = 0;
+            })
+            .Join(transform.DOLocalMoveY(0, 0.7f).From(2000, true, true).SetEase(curve))
+            .Join(transform.DOScale(1,1).SetEase(curve))
+            .SetDelay(0.5f);
+    }
+
+    public void DOLocalMoveX()
+    {
         sequence = DOTween.Sequence().SetAutoKill(false)
             .OnStart(() =>
             {
                 transform.localScale = Vector3.zero;
-                transform.localScale = Vector3.up;
                 GetComponent<CanvasGroup>().alpha = 0;
             })
-            .Append(transform.DOScale(1, 1).SetEase(easeType))
+            .Join(transform.DOLocalMoveX(0, 0.4f).From(-1200, true, true).SetEase(curve))
+            .Join(transform.DOScale(1, 0.5f).SetEase(curve))
             .SetDelay(0.5f);
     }
 

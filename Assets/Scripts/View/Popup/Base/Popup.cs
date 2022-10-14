@@ -137,7 +137,9 @@ public class Popup : View
         {
             //instance.transform.localScale = Vector3.zero;
             //doTweenAnim.DOPlay();
-            doTweenAnim.DOLocalMoveY();                             
+            doTweenAnim.Show();
+            //doTweenAnim.DOLocalMoveY();                             
+            //doTweenAnim.DOLocalMoveX();
         }
         else instance.transform.localScale = Vector3.one;
         
