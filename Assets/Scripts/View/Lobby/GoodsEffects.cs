@@ -8,20 +8,20 @@ using System.Management.Instrumentation;
 
 public class GoodsEffects : MonoBehaviour
 {
-    [SerializeField] GameObject[] goldPrefab;
-    [SerializeField] GameObject[] heartPrefab;
+    [SerializeField] GameObject[] GoldPrefab;
+    [SerializeField] GameObject[] HeartPrefab;
     [SerializeField] GameObject[] diamondPrefab;
 
-    [SerializeField] Vector3[] wayPoints;
+    [SerializeField] Vector3[] WayPoints;
 
-    Queue<GameObject> goldsQueue = new Queue<GameObject>();
-    Queue<GameObject> heartQueue = new Queue<GameObject>();
-    Queue<GameObject> diamondQueue = new Queue<GameObject>();
+    Queue<GameObject> GoldsQueue = new Queue<GameObject>();
+    Queue<GameObject> HeartQueue = new Queue<GameObject>();
+    Queue<GameObject> DiamondQueue = new Queue<GameObject>();
 
     [Space]
     [Header("Animation settings")]
-    [SerializeField][Range(0.1f, 5f)] float minAnimDuration;
-    [SerializeField][Range(0.1f, 5f)] float maxAnimDuration;
+    [SerializeField][Range(0.1f, 5f)] float MinAnimDuration;
+    [SerializeField][Range(0.1f, 5f)] float MaxAnimDuration;
     
     
     public static GoodsEffects Instance = null;
@@ -67,24 +67,24 @@ public class GoodsEffects : MonoBehaviour
     public void PrepareGold(Vector3 start)
     {
         GameObject gold;
-        for (int i = 0; i < goldPrefab.Length; i++)
+        for (int i = 0; i < GoldPrefab.Length; i++)
         {
-            gold = goldPrefab[i];
+            gold = GoldPrefab[i];
             gold.transform.localPosition = start;
             gold.SetActive(false);
-            goldsQueue.Enqueue(gold);
+            GoldsQueue.Enqueue(gold);
         }
     }
 
     public void PrepareHeart(Vector3 start)
     {
         GameObject heart;
-        for (int i = 0; i < heartPrefab.Length; i++)
+        for (int i = 0; i < HeartPrefab.Length; i++)
         {
-            heart = heartPrefab[i];
+            heart = HeartPrefab[i];
             heart.transform.localPosition = start;
             heart.SetActive(false);
-            heartQueue.Enqueue(heart);
+            HeartQueue.Enqueue(heart);
         }
     }
 
@@ -96,7 +96,7 @@ public class GoodsEffects : MonoBehaviour
             diamond = diamondPrefab[i];
             diamond.transform.localPosition = start;
             diamond.SetActive(false);
-            diamondQueue.Enqueue(diamond);
+            DiamondQueue.Enqueue(diamond);
         }
     }
 
@@ -107,70 +107,70 @@ public class GoodsEffects : MonoBehaviour
             switch (goods)
             {
                 case PaymentItem.Gold:
-                    if (goldsQueue.Count > 0)
+                    if (GoldsQueue.Count > 0)
                     {
-                        GameObject gold = goldsQueue.Dequeue();
+                        GameObject gold = GoldsQueue.Dequeue();
                         gold.SetActive(true);
 
                         gold.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
 
-                        float duration = Random.Range(minAnimDuration, maxAnimDuration);
+                        float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
-                        wayPoints = new Vector3[3];
-                        wayPoints.SetValue(gold.transform.localPosition, 0);
-                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
-                        wayPoints.SetValue(end, 2);
+                        WayPoints = new Vector3[3];
+                        WayPoints.SetValue(gold.transform.localPosition, 0);
+                        WayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        WayPoints.SetValue(end, 2);
 
-                        gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
+                        gold.transform.DOLocalPath(WayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
                         {
                             gold.SetActive(false);
-                            goldsQueue.Enqueue(gold);
+                            GoldsQueue.Enqueue(gold);
                         });
                     }
                     break;
 
                 case PaymentItem.Heart:
-                    if (heartQueue.Count > 0)
+                    if (HeartQueue.Count > 0)
                     {
-                        GameObject heart = heartQueue.Dequeue();
+                        GameObject heart = HeartQueue.Dequeue();
                         heart.SetActive(true);
 
                         heart.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
 
-                        float duration = Random.Range(minAnimDuration, maxAnimDuration);
+                        float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
-                        wayPoints = new Vector3[3];
-                        wayPoints.SetValue(heart.transform.localPosition, 0);
-                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
-                        wayPoints.SetValue(end, 2);
+                        WayPoints = new Vector3[3];
+                        WayPoints.SetValue(heart.transform.localPosition, 0);
+                        WayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        WayPoints.SetValue(end, 2);
 
-                        heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
+                        heart.transform.DOLocalPath(WayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
                         {
                             heart.SetActive(false);
-                            heartQueue.Enqueue(heart);
+                            HeartQueue.Enqueue(heart);
                         });
                     }
                     break;
 
                 case PaymentItem.FreeDiamond:
-                    if (diamondQueue.Count > 0)
+                    if (DiamondQueue.Count > 0)
                     {
-                        GameObject diamond = diamondQueue.Dequeue();
+                        GameObject diamond = DiamondQueue.Dequeue();
                         diamond.SetActive(true);
 
                         diamond.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
 
-                        float duration = Random.Range(minAnimDuration, maxAnimDuration);
+                        float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
-                        wayPoints = new Vector3[3];
-                        wayPoints.SetValue(diamond.transform.localPosition, 0);
-                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
-                        wayPoints.SetValue(end, 2);
+                        WayPoints = new Vector3[3];
+                        WayPoints.SetValue(diamond.transform.localPosition, 0);
+                        WayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        WayPoints.SetValue(end, 2);
 
-                        diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
+                        diamond.transform.DOLocalPath(WayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
                         {
                             diamond.SetActive(false);
-                            diamondQueue.Enqueue(diamond);
+                            DiamondQueue.Enqueue(diamond);
                         });
                     }
                     break;
