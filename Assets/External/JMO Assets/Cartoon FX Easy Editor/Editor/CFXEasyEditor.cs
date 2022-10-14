@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEditor;
 using System.Collections.Generic;
+using CartoonFX;
 
 // Cartoon FX Easy Editor
 // (c) 2013-2020 - Jean Moreno
@@ -43,9 +44,6 @@ public class CFXEasyEditor : EditorWindow
 	private bool TintCustomData2 = true;
 	private bool TintLights = true;
 	private Color TintColorValue = Color.white;
-	private float TintHueShiftValue = 0f;
-	private float SatShiftValue = 0f;
-	private float ValShiftValue = 0f;
 
 	//Change Lightness
 	private int LightnessStep = 10;
@@ -417,31 +415,43 @@ public class CFXEasyEditor : EditorWindow
 				//----------------------------------------------------------------
 
 				GUILayout.BeginHorizontal();
-				if(GUILayout.Button(new GUIContent("Hue Shift", "Tints the colors of the Particle System(s) by shifting the original hues by a value\n(preserving differences between colors)"), GUILayout.Width(120)))
-				{
-					hueShift();
-				}
-				TintHueShiftValue = EditorGUILayout.Slider(TintHueShiftValue, -180f, 180f);
+
+				if (GUILayout.Button("-10", EditorStyles.miniButtonLeft)) hueShift(-10);
+				if (GUILayout.Button("-5", EditorStyles.miniButtonMid)) hueShift(-5);
+				if (GUILayout.Button("-1", EditorStyles.miniButtonMid)) hueShift(-1);
+				GUILayout.Label(new GUIContent("Hue Shift", "Tints the colors of the Particle System(s) by shifting the original hues by a value\n(preserving differences between colors)"), GUILayout.Width(120));
+				if (GUILayout.Button("+10", EditorStyles.miniButtonMid)) hueShift(10);
+				if (GUILayout.Button("+5", EditorStyles.miniButtonMid)) hueShift(5);
+				if (GUILayout.Button("+1", EditorStyles.miniButtonRight)) hueShift(1);
+
 				GUILayout.EndHorizontal();
 
 				//----------------------------------------------------------------
 
 				GUILayout.BeginHorizontal();
-				if(GUILayout.Button(new GUIContent("Saturation Shift", "Change the saturation of the colors of the Particle System(s)\n(preserving their hue and value)"), GUILayout.Width(120)))
-				{
-					satShift();
-				}
-				SatShiftValue = EditorGUILayout.Slider(SatShiftValue, -1, 1);
+
+				if (GUILayout.Button("-10", EditorStyles.miniButtonLeft)) satShift(-10);
+				if (GUILayout.Button("-5", EditorStyles.miniButtonMid)) satShift(-5);
+				if (GUILayout.Button("-1", EditorStyles.miniButtonMid)) satShift(-1);
+				GUILayout.Label(new GUIContent("Saturation Shift", "Change the saturation of the colors of the Particle System(s)\n(preserving their hue and value)"), GUILayout.Width(120));
+				if (GUILayout.Button("+10", EditorStyles.miniButtonMid)) satShift(10);
+				if (GUILayout.Button("+5", EditorStyles.miniButtonMid)) satShift(5);
+				if (GUILayout.Button("+1", EditorStyles.miniButtonRight)) satShift(1);
+
 				GUILayout.EndHorizontal();
 
 				//----------------------------------------------------------------
 
 				GUILayout.BeginHorizontal();
-				if(GUILayout.Button(new GUIContent("Value Shift", "Change the value of the colors of the Particle System(s)\n(preserving their hue and saturation)"), GUILayout.Width(120)))
-				{
-					valShift();
-				}
-				ValShiftValue = EditorGUILayout.Slider(ValShiftValue, -1, 1);
+
+				if (GUILayout.Button("-10", EditorStyles.miniButtonLeft)) valShift(-10);
+				if (GUILayout.Button("-5", EditorStyles.miniButtonMid)) valShift(-5);
+				if (GUILayout.Button("-1", EditorStyles.miniButtonMid)) valShift(-1);
+				GUILayout.Label(new GUIContent("Value Shift", "Change the value of the colors of the Particle System(s)\n(preserving their hue and saturation)"), GUILayout.Width(120));
+				if (GUILayout.Button("+10", EditorStyles.miniButtonMid)) valShift(10);
+				if (GUILayout.Button("+5", EditorStyles.miniButtonMid)) valShift(5);
+				if (GUILayout.Button("+1", EditorStyles.miniButtonRight)) valShift(1);
+
 				GUILayout.EndHorizontal();
 
 				//----------------------------------------------------------------
@@ -673,7 +683,7 @@ public class CFXEasyEditor : EditorWindow
 			DrawSelectableModules(ref selectedModulesMutate, ref enabledModulesMutate, selectedParticleSystem);
 
 			EditorGUI.BeginChangeCheck();
-			float newValue = EditorGUILayout.Slider("± percent", Mathf.Floor(mutatePercentage * 100), 0, 100);
+			float newValue = EditorGUILayout.Slider("Â± percent", Mathf.Floor(mutatePercentage * 100), 0, 100);
 			if (EditorGUI.EndChangeCheck())
 			{
 				mutatePercentage = newValue / 100f;
@@ -1007,27 +1017,27 @@ public class CFXEasyEditor : EditorWindow
 		});
 	}
 
-	private void hueShift()
+	private void hueShift(float shift)
 	{
 		GenericProcessColors(color =>
 		{
-			return HSLColor.FromRGBA(color).ColorWithHue(TintHueShiftValue, true);
+			return HSLColor.FromRGBA(color).ColorWithHue(shift, true);
 		});
 	}
 
-	private void satShift()
+	private void satShift(float shift)
 	{
 		GenericProcessColors(color =>
 		{
-			return HSLColor.FromRGBA(color).ColorWithSaturationOffset(SatShiftValue);
+			return HSLColor.FromRGBA(color).ColorWithSaturationOffset(shift / 100f);
 		});
 	}
 
-	private void valShift()
+	private void valShift(float shift)
 	{
 		GenericProcessColors(color =>
 		{
-			return HSLColor.FromRGBA(color).ColorWithLightnessOffset(ValShiftValue);
+			return HSLColor.FromRGBA(color).ColorWithLightnessOffset(shift / 100f);
 		});
 	}
 
@@ -1099,6 +1109,27 @@ public class CFXEasyEditor : EditorWindow
 					var colorProperty = psLight.FindProperty("m_Color");
 					colorProperty.colorValue = callback(colorProperty.colorValue);
 					psLight.ApplyModifiedProperties();
+				}
+
+				var cfxrEffect = go.GetComponentInChildren<CFXR_Effect>();
+				if (cfxrEffect != null)
+				{
+					if (System.Array.Exists(cfxrEffect.animatedLights, item => item.animateColor))
+					{
+						var psEffect = new SerializedObject(cfxrEffect);
+						var lightsProp = psEffect.FindProperty("animatedLights");
+						int iteration = lightsProp.arraySize;
+						for (int i = 0; i < iteration; i++)
+						{
+							var prop = lightsProp.GetArrayElementAtIndex(i);
+							var animateColor = prop.FindPropertyRelative("animateColor");
+							if (animateColor.boolValue)
+							{
+								GenericEditGradient(prop.FindPropertyRelative("colorGradient"), callback);
+							}
+						}
+						psEffect.ApplyModifiedProperties();
+					}
 				}
 			}
 		}

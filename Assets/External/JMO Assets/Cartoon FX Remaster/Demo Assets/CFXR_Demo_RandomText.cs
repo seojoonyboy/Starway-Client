@@ -6,8 +6,8 @@ namespace CartoonFX
 {
 	public class CFXR_Demo_RandomText : MonoBehaviour
 	{
-		public ParticleSystem partSystem;
-		public CFXR_ParticleText_Runtime runtimeParticleText;
+		public ParticleSystem particles;
+		public CFXR_ParticleText dynamicParticleText;
 
 		void OnEnable()
 		{
@@ -17,20 +17,22 @@ namespace CartoonFX
 		void OnDisable()
 		{
 			CancelInvoke("SetRandomText");
-			partSystem.Clear(true);
+			particles.Clear(true);
 		}
 
 		void SetRandomText()
 		{
-			// set text size according to the damage amount
+			// set text and properties according to the random damage:
+			// - bigger damage = big text, red to yellow gradient
+			// - lower damage = smaller text, fully red
 			int damage = Random.Range(10, 1000);
-			runtimeParticleText.size = Mathf.Lerp(0.8f, 1.3f, damage / 1000f);
-
-			// update text
 			string text = damage.ToString();
-			runtimeParticleText.GenerateText(text);
+			float intensity = damage / 1000f;
+			float size = Mathf.Lerp(0.8f, 1.3f, intensity);
+			Color color1 = Color.Lerp(Color.red, Color.yellow, intensity);
+			dynamicParticleText.UpdateText(text, size, color1);
 
-			partSystem.Play(true);
+			particles.Play(true);
 		}
 	}
 }

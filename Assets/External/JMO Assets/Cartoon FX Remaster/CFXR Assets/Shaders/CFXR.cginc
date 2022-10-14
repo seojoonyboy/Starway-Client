@@ -145,23 +145,28 @@
 
 		// Fragment program
 	#if PASS_SHADOW_CASTER
-		float4 frag(v2f_shadowCaster i, UNITY_VPOS_TYPE vpos, half3 particleColor, half particleAlpha, half dissolve, half dissolveTime) : SV_Target
+		float4 frag(v2f_shadowCaster i, UNITY_VPOS_TYPE vpos, half3 particleColor, half particleAlpha, half dissolve, half dissolveTime, half doubleDissolveWidth) : SV_Target
 	#else
-		half4 frag(v2f i, half3 particleColor, half particleAlpha, half dissolve, half dissolveTime) : SV_Target
+		half4 frag(v2f i, half3 particleColor, half particleAlpha, half dissolve, half dissolveTime, half doubleDissolveWidth) : SV_Target
 	#endif
 		{
+		#if _CFXR_DISSOLVE
+			// Dissolve
+			half time = lerp(-_DissolveSmooth, 1+_DissolveSmooth, dissolveTime);
+			particleAlpha *= smoothstep(dissolve - _DissolveSmooth, dissolve + _DissolveSmooth, time);
+			if (doubleDissolveWidth > 0)
+			{
+				half dissolveSubtract = smoothstep(dissolve - _DissolveSmooth, dissolve + _DissolveSmooth, time - doubleDissolveWidth);
+				particleAlpha = saturate(particleAlpha - dissolveSubtract);
+			}
+		#endif
+
 			//Blending
 		#if _ALPHAPREMULTIPLY_ON
 			particleColor *= particleAlpha;
 		#endif
 		#if _ALPHAMODULATE_ON
 			particleColor.rgb = lerp(float3(1,1,1), particleColor.rgb, particleAlpha);
-		#endif
-
-		#if _CFXR_DISSOLVE
-			// Dissolve
-			half time = lerp(-_DissolveSmooth, 1+_DissolveSmooth, dissolveTime);
-			particleAlpha *= smoothstep(dissolve - _DissolveSmooth, dissolve + _DissolveSmooth, time);
 		#endif
 
 		#if _ALPHATEST_ON

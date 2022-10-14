@@ -44,9 +44,14 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 
 		[Toggle(_CFXR_DISSOLVE)] _UseDissolve ("Enable Dissolve", Float) = 0
 	//# IF_KEYWORD _CFXR_DISSOLVE
-		[NoScaleOffset] _DissolveTex ("Dissolve Texture", 2D) = "gray" {}
+		_DissolveTex ("Dissolve Texture", 2D) = "gray" {}
 		_DissolveSmooth ("Dissolve Smoothing", Range(0.0001,0.5)) = 0.1
 		[ToggleNoKeyword] _InvertDissolveTex ("Invert Dissolve Texture", Float) = 0
+		[ToggleNoKeyword] _DoubleDissolve ("Double Dissolve", Float) = 0
+		[Toggle(_CFXR_DISSOLVE_ALONG_UV_X)] _UseDissolveOffsetUV ("Dissolve offset along X", Float) = 0
+	//# IF_KEYWORD _CFXR_DISSOLVE_ALONG_UV_X
+		_DissolveScroll ("UV Scrolling", Vector) = (0,0,0,0)
+	//# END_IF
 	//# END_IF
 
 	//# --------------------------------------------------------
@@ -227,6 +232,8 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 			half _BacklightTransmittance;
 
 			half _InvertDissolveTex;
+			half _DoubleDissolve;
+			half2 _DissolveScroll;
 			half _DissolveSmooth;
 
 			half4 _DistortScrolling;
@@ -244,6 +251,8 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 			half _SoftParticlesFadeDistanceNear;
 			half _SoftParticlesFadeDistanceFar;
 			half _EdgeFadePow;
+
+			half4 _DissolveTex_ST;
 
 		#if !defined(SHADER_API_GLES)
 			float _ShadowStrength;
@@ -679,21 +688,29 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 				// Dissolve
 
 			#if _CFXR_DISSOLVE
-				half dissolveTex = tex2D(_DissolveTex, i.uv_random.xy).r;
+				#if _CFXR_DISSOLVE_ALONG_UV_X
+					half dissolveOffset = tex2D(_DissolveTex, i.uv_random.xy * _DissolveTex_ST.xy + _DissolveTex_ST.zw + frac(_Time.yy * _DissolveScroll.xy)).r * 2.0 - 1.0;
+					half dissolveTex = i.uv_random.x + dissolveOffset * i.custom1.z;
+				#else
+					half dissolveTex = tex2D(_DissolveTex, i.uv_random.xy).r;
+				#endif
 				dissolveTex = _InvertDissolveTex <= 0 ? 1 - dissolveTex : dissolveTex;
 				half dissolveTime = i.custom1.x;
+				half doubleDissolveWidth = 0;
+				if (_DoubleDissolve > 0) doubleDissolveWidth = i.custom1.y;
 			#else
 				half dissolveTex = 0;
 				half dissolveTime = 0;
+				half doubleDissolveWidth = 0;
 			#endif
 
 				// ================================================================
 				//
 
 			#if PASS_SHADOW_CASTER
-				return frag(i, vpos, particleColor, particleAlpha, dissolveTex, dissolveTime);
+				return frag(i, vpos, particleColor, particleAlpha, dissolveTex, dissolveTime, doubleDissolveWidth);
 			#else
-				return frag(i, particleColor, particleAlpha, dissolveTex, dissolveTime);
+				return frag(i, particleColor, particleAlpha, dissolveTex, dissolveTime, doubleDissolveWidth);
 			#endif
 			}
 
@@ -725,6 +742,7 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 				
 				#pragma shader_feature_local _ _CFXR_SINGLE_CHANNEL
 				#pragma shader_feature_local _ _CFXR_DISSOLVE
+				#pragma shader_feature_local _ _CFXR_DISSOLVE_ALONG_UV_X
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV2_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION_ADD
@@ -773,6 +791,7 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 				
 				#pragma shader_feature_local _ _CFXR_SINGLE_CHANNEL
 				#pragma shader_feature_local _ _CFXR_DISSOLVE
+				#pragma shader_feature_local _ _CFXR_DISSOLVE_ALONG_UV_X
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV2_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION_ADD
@@ -819,6 +838,7 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 
 				#pragma shader_feature_local _ _CFXR_SINGLE_CHANNEL
 				#pragma shader_feature_local _ _CFXR_DISSOLVE
+				#pragma shader_feature_local _ _CFXR_DISSOLVE_ALONG_UV_X
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV2_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION_ADD
@@ -865,6 +885,7 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 				
 				#pragma shader_feature_local _ _CFXR_SINGLE_CHANNEL
 				#pragma shader_feature_local _ _CFXR_DISSOLVE
+				#pragma shader_feature_local _ _CFXR_DISSOLVE_ALONG_UV_X
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV2_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION_ADD
@@ -911,6 +932,7 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 
 				#pragma shader_feature_local _ _CFXR_SINGLE_CHANNEL
 				#pragma shader_feature_local _ _CFXR_DISSOLVE
+				#pragma shader_feature_local _ _CFXR_DISSOLVE_ALONG_UV_X
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV2_DISTORTION
 				#pragma shader_feature_local _ _CFXR_UV_DISTORTION_ADD

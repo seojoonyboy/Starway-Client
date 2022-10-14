@@ -185,9 +185,9 @@ Shader "Cartoon FX/Remaster/Particle Screen Distortion"
 				#endif
 
 			#if PASS_SHADOW_CASTER
-				return frag(i, vpos, particleColor, particleAlpha, dissolveTex, dissolveTime);
+				return frag(i, vpos, particleColor, particleAlpha, dissolveTex, dissolveTime, 0.0);
 			#else
-				return frag(i, particleColor, particleAlpha, 0, 0);
+				return frag(i, particleColor, particleAlpha, 0, 0, 0.0);
 			#endif
 			}
 
@@ -218,9 +218,9 @@ Shader "Cartoon FX/Remaster/Particle Screen Distortion"
 				#pragma multi_compile CFXR_URP
 				
 				// Using the same keywords as Unity's Standard Particle shader to minimize project-wide keyword usage
-				#pragma shader_feature _ _FADING_ON
-				#pragma shader_feature _ _ALPHATEST_ON
-				#pragma shader_feature _ _DEBUG_VISUALIZE_DISTORTION
+				#pragma shader_feature_local _ _FADING_ON
+				#pragma shader_feature_local _ _ALPHATEST_ON
+				#pragma shader_feature_local _ _DEBUG_VISUALIZE_DISTORTION
 
 				ENDCG
 			}
@@ -247,9 +247,9 @@ Shader "Cartoon FX/Remaster/Particle Screen Distortion"
 				#pragma multi_compile DISABLE_SOFT_PARTICLES
 				
 				// Using the same keywords as Unity's Standard Particle shader to minimize project-wide keyword usage
-				#pragma shader_feature _ _FADING_ON
-				#pragma shader_feature _ _ALPHATEST_ON
-				#pragma shader_feature _ _DEBUG_VISUALIZE_DISTORTION
+				#pragma shader_feature_local _ _FADING_ON
+				#pragma shader_feature_local _ _ALPHATEST_ON
+				#pragma shader_feature_local _ _DEBUG_VISUALIZE_DISTORTION
 
 
 				ENDCG
@@ -286,9 +286,9 @@ Shader "Cartoon FX/Remaster/Particle Screen Distortion"
 				//#pragma multi_compile SHADOWS_SCREEN
 				
 				// Using the same keywords as Unity's Standard Particle shader to minimize project-wide keyword usage
-				#pragma shader_feature _ _FADING_ON
-				#pragma shader_feature _ _ALPHATEST_ON
-				#pragma shader_feature _ _DEBUG_VISUALIZE_DISTORTION
+				#pragma shader_feature_local _ _FADING_ON
+				#pragma shader_feature_local _ _ALPHATEST_ON
+				#pragma shader_feature_local _ _DEBUG_VISUALIZE_DISTORTION
 
 				ENDCG
 			}

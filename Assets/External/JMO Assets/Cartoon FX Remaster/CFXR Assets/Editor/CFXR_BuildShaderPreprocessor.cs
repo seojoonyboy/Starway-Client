@@ -51,9 +51,9 @@ namespace CartoonFX
                 return;
             }
             
-            if (shader.name.Contains("Cartoon FX"))
+            if (shader.name.Contains("Cartoon FX/Remaster"))
             {
-                // Strip Hybrid Shader variants based on current render pipeline
+                // Strip Cartoon FX Remaster Shader variants based on current render pipeline
                 if ((isUsingURP && snippet.passType != PassType.ScriptableRenderPipeline) ||
                     (!isUsingURP && snippet.passType == PassType.ScriptableRenderPipeline))
                 {
