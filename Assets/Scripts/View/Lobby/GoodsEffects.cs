@@ -51,7 +51,7 @@ public class GoodsEffects : MonoBehaviour
         switch (goods)
         {
             case PaymentItem.Gold:
-                PrepareCoins(start);
+                PrepareGold(start);
                 break;
 
             case PaymentItem.Heart:
@@ -64,15 +64,15 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
-    public void PrepareCoins(Vector3 start)
+    public void PrepareGold(Vector3 start)
     {
-        GameObject coin;
+        GameObject gold;
         for (int i = 0; i < goldPrefab.Length; i++)
         {
-            coin = goldPrefab[i];
-            coin.transform.localPosition = start;
-            coin.SetActive(false);
-            goldsQueue.Enqueue(coin);
+            gold = goldPrefab[i];
+            gold.transform.localPosition = start;
+            gold.SetActive(false);
+            goldsQueue.Enqueue(gold);
         }
     }
 
