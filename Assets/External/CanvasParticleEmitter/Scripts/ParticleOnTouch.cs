@@ -9,7 +9,7 @@ public class ParticleOnTouch : MonoBehaviour {
 
 	void Update () {
 		if (Input.GetMouseButtonDown(0) ) {
-			GameObject.Instantiate(m_particleEmitter.gameObject, Input.mousePosition, Quaternion.identity, transform);
+			//GameObject.Instantiate(m_particleEmitter.gameObject, Input.mousePosition, Quaternion.identity, transform);
 		}
 
 	}

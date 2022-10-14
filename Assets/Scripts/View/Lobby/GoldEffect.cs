@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using TMPro;
+using System.Runtime.Remoting;
 
 public class GoldEffect : MonoBehaviour
 {
@@ -23,6 +24,9 @@ public class GoldEffect : MonoBehaviour
 	[SerializeField] Ease easeType;
 
 	[SerializeField] float spread;
+
+	// 파티클 추가
+	[SerializeField] public GameObject goldHitEffect;
 
 	private int _c = 0;
 
@@ -62,17 +66,18 @@ public class GoldEffect : MonoBehaviour
 			{
 				GameObject coin = coinsQueue.Dequeue();
 				coin.SetActive(true);
-
-				coin.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-spread, spread), 0f, 0f);
+				
+                coin.transform.localPosition = wayPoints1.localPosition + new Vector3(Random.Range(-spread, spread), 0f, 0f);
 
 				float duration = Random.Range(minAnimDuration, maxAnimDuration);
 
 				wayPoints = new Vector3[3];
 				wayPoints.SetValue(coin.transform.localPosition, 0);
 				wayPoints.SetValue(wayPoints2.localPosition + new Vector3(Random.Range(-spread, spread), 0f, 0f), 1);
-				wayPoints.SetValue(wayPoints3.localPosition , 2);
+				wayPoints.SetValue(wayPoints3.localPosition, 2);
 
-				coin.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0,0)).SetEase(easeType).OnComplete(() => {
+                
+                coin.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(easeType).OnComplete(() => { 
 					coin.SetActive(false);
 					coinsQueue.Enqueue(coin);
 
@@ -80,8 +85,11 @@ public class GoldEffect : MonoBehaviour
 				});
 			}
 		}
-	}
+        
 
+    }
+
+	
 	public void AddCoins(int amount)
 	{
 		PrepareCoins();
