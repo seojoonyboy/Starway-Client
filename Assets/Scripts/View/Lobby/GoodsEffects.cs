@@ -1,11 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
-using UnityEditor;
 using com.snowballs.SWHJ.type;
-using System.Management.Instrumentation;
-using UnityEditor.VersionControl;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -32,7 +28,7 @@ public class GoodsEffects : MonoBehaviour
     private void Awake()
     {
         if(GoodsEffects.Instance != null) return;
-        GoodsEffects.Instance = this;
+            GoodsEffects.Instance = this;
     }
 
     void Start()
