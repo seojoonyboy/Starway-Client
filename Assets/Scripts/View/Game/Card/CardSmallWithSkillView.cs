@@ -64,7 +64,7 @@ namespace com.snowballs.SWHJ.client.view
         public void SetEmptySlot()
         {
             this.artist.enabled = false;
-            this.border.enabled = false;
+            this.backgroundSub.enabled = false;
             this.decoration.enabled = false;
             this.LT.enabled = false;
             this.RT.enabled = false;
@@ -79,7 +79,7 @@ namespace com.snowballs.SWHJ.client.view
         public void Reset()
         {
             this.artist.enabled = true;
-            this.border.enabled = true;
+            this.backgroundSub.enabled = true;
             this.decoration.enabled = true;
             this.LT.enabled = true;
             this.RT.enabled = true;

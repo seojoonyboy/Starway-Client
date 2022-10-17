@@ -1,0 +1,291 @@
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.type;
+using DG.Tweening;
+using EnhancedUI.EnhancedScroller;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class MyCardMainDecorationView : View, IEnhancedScrollerDelegate
+    {
+        public class Params
+        {
+            public CardLargeView.Params selectedCard;
+
+            public List<MyCardPartStatusView.Param> partParams;
+     
+
+            public string decoDesc;
+            public string decoPayValue;
+
+            public string decoTicketValue;
+
+            public CardGradeType grade;
+        }
+
+        public enum EVENT
+        {
+            Back,
+            MyCard,
+            Lobby,
+            Help,
+            ItemDetail,
+            ItemProbability,
+            Decoration,
+            Apply,
+            Area,
+            Enjoy,
+
+
+            Empty,
+        }
+
+
+
+        [SerializeField] private CardLargeView selectedCard;
+
+        [SerializeField] private List<Animation> partsAnim;
+
+        [SerializeField] private GameObject fullSet;
+        [SerializeField] private DOTweenAnimation fullSetAnim;
+        [SerializeField] private TMP_Text fullSetName;
+        [SerializeField] private TMP_Text fullSetTitle;
+
+        // 기본 Cell의 너비 값.
+        [SerializeField] private float cellWidth;
+
+        // 총 아이템 개수.
+        private int maxCount;
+
+        // 스크롤
+        [SerializeField] private EnhancedScroller scroller;
+
+        // 스크롤에서 생성되어지는 프리팹
+        [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
+
+        // 스크롤에서 생성되어지는 프리팹
+        [SerializeField] private List<MyCardPartStatusView> parts;
+
+        public List<MyCardPartStatusView> Parts
+        {
+            get
+            {
+                return this.parts;
+            }
+        }
+
+        [SerializeField] private ParticleSystem particle;
+        [SerializeField] private GameObject particleBackground;
+
+        PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
+
+        PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
+        PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate;
+
+        Params paramBuffer = null;
+
+        public void Start()
+        {
+            this.scroller.Delegate = this;
+        }
+
+        public Params GetParam()
+        {
+            if (this.paramBuffer == null)
+                return this.paramBuffer = new Params();
+
+            return this.paramBuffer;
+        }
+
+        public override void Refresh()
+        {
+            this.particleBackground.gameObject.SetActive(false);
+            scroller.Delegate = this;
+        }
+
+        public void RefreshItem()
+        {
+            this.scroller.RefreshActiveCellViews();
+        }
+
+        public void OnRefresh(Params param)
+        {
+            paramBuffer = param;
+            
+            for(int i = 0; i < parts.Count; i ++)
+            {
+                this.parts[i].Refresh(param.partParams[i]);
+            }
+        }
+  
+        public void ShowFullSetEffect(string setName, string setTitle)
+        {
+            this.fullSetName.text = setName;
+            this.fullSetTitle.text = setTitle;
+
+            this.fullSet.gameObject.SetActive(true);
+
+            this.fullSetAnim.DORewind();
+            this.fullSetAnim.DOPlay();
+        }
+
+        public void ShowEffect(int index)
+        {
+            if (partsAnim[index] != null)
+            {
+                partsAnim[index].Rewind();
+                partsAnim[index].Play();
+            }
+        }
+
+        public enum DecoPaymentType
+        {
+            DecoTicket,
+            Gold,
+        }
+
+        public void OnRefreshSelectItem(Params param)
+        {
+            Debug.Log("Will be change.");
+        }
+
+        public void OnRefreshDecoCard(Params param, Action callback)
+        {
+            particleBackground.SetActive(true);
+            StartCoroutine(StartCardTween(param, callback));
+        }
+
+        IEnumerator StartCardTween(Params param, Action callback)
+        {
+            yield return new WaitForSeconds(0.1f);
+
+            this.particle.Play();
+
+            yield return new WaitForSeconds(0.4f);
+
+            this.selectedCard.Refresh(param.selectedCard);
+
+            yield return new WaitForSeconds(0.7f);
+
+            particleBackground.SetActive(false);
+            callback();
+        }
+
+
+        public void SetData(int maxCount, float width, PackageScrollCellView.OnGetParamDelegate onGetParamDelegate, PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate, PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate)
+        {
+            this.cellWidth = width;
+
+            this.maxCount = maxCount;
+
+            this.onGetParamDelegate = onGetParamDelegate;
+            this.onClickProbablityDelegate = onClickProbablityDelegate;
+            this.onClickInfoDelegate = onClickInfoDelegate;
+
+            this.scroller.ReloadData();
+        }
+
+        public void ReSize()
+        {
+            this.scroller.RefreshActiveCellViews();
+        }
+
+        public int GetNumberOfCells(EnhancedScroller scroller)
+        {
+            return this. maxCount;
+        }
+
+        public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+        {
+            return this.cellWidth;
+        }
+
+        public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
+        {
+            PackageScrollCellView cellView = scroller.GetCellView(cellViewPrefab) as PackageScrollCellView;
+
+            cellView.name = dataIndex.ToString();
+            cellView.dataIndex = dataIndex;
+            cellView.cellIndex = cellIndex;
+
+            cellView.SetData(this.onGetParamDelegate, onClickProbablityDelegate, onClickInfoDelegate);
+            return cellView;
+        }
+
+
+        public void OnClickBack(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Back, go);
+        }
+
+        public void OnClickMyCard(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.MyCard, go);
+        }
+
+        public void OnClickLobby(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Lobby, go);
+        }
+
+        public void OnClickHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Help, go);
+        }
+
+        public void OnClickItemDetail(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.ItemDetail, go);
+        }
+
+        public void OnClickItemProbability(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.ItemProbability, go);
+        }
+
+
+        public void OnClickCardDecoTry(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Decoration, go);
+        }
+
+
+        public void OnClickCardDecoApply(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Apply, go);
+        }
+
+
+        public void OnClickCardDecoArea(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Area, go);
+        }
+
+        public void OnClickCardEnjoy(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Enjoy, go);
+        }
+
+
+        public void OnClickCardEmpty(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Empty, go);
+        }
+    }
+}

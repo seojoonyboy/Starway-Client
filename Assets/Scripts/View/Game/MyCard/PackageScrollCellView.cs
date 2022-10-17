@@ -23,8 +23,11 @@ namespace com.snowballs.SWHJ.client.view
         OnGetParamDelegate onGetParamDelegate;
 
 
-        public delegate void OnClickDelegate(PackageScrollCellView view, int dataIndex);
-        OnClickDelegate onClickDelegate;
+        public delegate void OnClickProbablityDelegate(PackageScrollCellView view, int dataIndex);
+        OnClickProbablityDelegate onClickProbablityDelegate;
+
+        public delegate void OnClickInfoDelegate(PackageScrollCellView view, int dataIndex);
+        OnClickInfoDelegate onClickInfoDelegate;
 
         public class Params
         {
@@ -66,14 +69,14 @@ namespace com.snowballs.SWHJ.client.view
                     }
                 }*/
 
-                if (p.isSelected())
+                /*if (p.isSelected())
                 {
                     this.group.transform.localScale = new Vector3(1.125f, 1.125f, 1.125f);
                 }
                 else
                 {
                     this.group.transform.localScale = Vector3.one;
-                }
+                }*/
                 var now = p.timeFunc();
                 var remainingTime = p.endTime - now;
 
@@ -100,7 +103,7 @@ namespace com.snowballs.SWHJ.client.view
 
         bool isInstantiate;
 
-        public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickDelegate onClickDelegate)
+        public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickProbablityDelegate onClickProbablityDelegate, OnClickInfoDelegate onClickInfoDelegate)
         {
             if (this.isInstantiate)
             {
@@ -109,7 +112,8 @@ namespace com.snowballs.SWHJ.client.view
             }
 
             this.onGetParamDelegate = onGetParamDelegate;
-            this.onClickDelegate = onClickDelegate;
+            this.onClickProbablityDelegate = onClickProbablityDelegate;
+            this.onClickInfoDelegate = onClickInfoDelegate;
 
             this.isInstantiate = true;
             this.RefreshCellView();
@@ -120,17 +124,34 @@ namespace com.snowballs.SWHJ.client.view
             this.group.transform.localScale = Vector3.one;
         }*/
 
+        public void OnProbablity(GameObject go)
+        {
+
+            if (this.onClickProbablityDelegate != null)
+            {
+                CommonProcessController.PlayButtonSound();
+                this.onClickProbablityDelegate(this, this.dataIndex);
+            }
+        }
+
+        public void OnInfo(GameObject go)
+        {
+
+            if (this.onClickInfoDelegate != null)
+            {
+                CommonProcessController.PlayButtonSound();
+                this.onClickInfoDelegate(this, this.dataIndex);
+            }
+        }
+
         public void OnClickItem(GameObject go)
         {
 
-            if (this.onClickDelegate != null)
+            if (this.onClickProbablityDelegate != null)
             {
                 CommonProcessController.PlayButtonSound();
-                this.onClickDelegate(this, this.dataIndex);
+                this.onClickProbablityDelegate(this, this.dataIndex);
             }
-
-            //   this.group.DORewind();
-            //   this.group.DOPlay();
         }
 
         IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)

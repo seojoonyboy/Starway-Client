@@ -58,25 +58,11 @@ namespace com.snowballs.SWHJ.client.view
                     this.decorationTop.gameObject.SetActive(false);
                     break;
 
-                case MyCardScene.STATE.SelectLeader:
-                    this.mainTop.gameObject.SetActive(false);
-                    this.selectLeaderTop.gameObject.SetActive(true);
-                    this.selectCardTop.gameObject.SetActive(false);
-                    this.decorationTop.gameObject.SetActive(false);
-                    break;
-
                 case MyCardScene.STATE.SelectCard:
                     this.mainTop.gameObject.SetActive(false);
                     this.selectLeaderTop.gameObject.SetActive(false);
                     this.selectCardTop.gameObject.SetActive(true);
                     this.decorationTop.gameObject.SetActive(false);
-                    break;
-
-                case MyCardScene.STATE.Decoration:
-                    this.mainTop.gameObject.SetActive(false);
-                    this.selectLeaderTop.gameObject.SetActive(false);
-                    this.selectCardTop.gameObject.SetActive(false);
-                    this.decorationTop.gameObject.SetActive(true);
                     break;
             }
         }

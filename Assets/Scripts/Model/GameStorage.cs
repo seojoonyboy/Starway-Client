@@ -140,6 +140,12 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetInt("MyCardOrderType", value); }
         }
 
+        public static int MyCardSortType
+        {
+            get { return PlayerPrefs.GetInt("MyCardSortType", 0); }
+            set { PlayerPrefs.SetInt("MyCardSortType", value); }
+        }
+
         public static int UID
         {
             get { return PlayerPrefs.GetInt("UID", 0); }
@@ -1957,9 +1963,15 @@ namespace com.snowballs.SWHJ.client.model
 
     public class MyCardStorage : Storage
     {
-        private List<CardItem> myCardResource;
+        // 모든카드가 들어있음.
+        private List<CardItem> cardResource;
+        public List<CardItem> CardrResources => this.cardResource;
 
-        public List<CardItem> MyCardrResources => this.myCardResource;
+
+        // 내가 들고있는 카드.
+        private List<CardItem> myCardResource;
+        public List<CardItem> MyCardResource => this.myCardResource;
+
 
         public Dictionary<int, CardItem> MyCardDictionary { get; private set; }
 
@@ -2042,6 +2054,16 @@ namespace com.snowballs.SWHJ.client.model
                     return acquiredAt.ToString("yyyy.MM.dd");
                 }
             }
+
+            public DateTime AcquiredAtDateTime
+            {
+                get
+                {
+                    var acquiredAt = SBTime.Instance.dtoTimeToServerTime(this.Raw.acquiredAt);
+                    return acquiredAt;
+                }
+            }
+
             public string UniqueNo
             {
                 get
@@ -2375,6 +2397,43 @@ namespace com.snowballs.SWHJ.client.model
 
             }
 
+            public WWWFile.DownloadPath GetBackgroundSubPath(SizeType type)
+            {
+                if (Raw.parts == null)
+                    return null;
+
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BackgroundSub);
+
+                if (parts != null)
+                {
+                    // 카드 프레임 셋트 코드.
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BackgroundSub).code;
+                    // 해당 셋트의 카드 프레임 코드들.
+                    //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
+                    //배경 카드 프레임.
+                    // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Background);
+                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    string path = string.Empty;
+                    switch (type)
+                    {
+                        case SizeType.Small:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
+
+                            break;
+
+                        case SizeType.Large:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
+                            break;
+                    }
+                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+
             public WWWFile.DownloadPath GetUpperLeftPath(SizeType type)
             {
                 if (Raw.parts == null)
@@ -2560,7 +2619,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
 
-            public WWWFile.DownloadPath GetBorderPath(SizeType type)
+            /*public WWWFile.DownloadPath GetBorderPath(SizeType type)
             {
                 if (Raw.parts == null)
                     return null;
@@ -2594,7 +2653,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return null;
                 }
-            }
+            }*/
 
 
             public WWWFile.DownloadPath GetEffectPath()
@@ -2779,7 +2838,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards.Length; i++)
                 {
-                    this.LeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].delegatePos - 1] = (myCardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code));
+                    this.LeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].delegatePos - 1] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code));
                     /*if (GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code == -1)
                     {
                         this.LeaderCards[i] = null;
@@ -2795,6 +2854,9 @@ namespace com.snowballs.SWHJ.client.model
         public MyCardStorage(CardDto[] cardDto)
         {
             // 마음대로 소팅하고 가지고노는 DisplayList
+            this.cardResource = new List<CardItem>();
+
+            // 내가 가지고 있는 카드 DisplayList
             this.myCardResource = new List<CardItem>();
 
             // 편하게 클라이언트에서 사용할수있게 만들어놓은 딕셔너리.
@@ -2874,6 +2936,7 @@ namespace com.snowballs.SWHJ.client.model
                 if (dic.ContainsKey(item.Code))
                 {
                     cardItem = new CardItem(dic[item.Code]);
+                    myCardResource.Add(cardItem);
                 }
                 else
                 {
@@ -2902,7 +2965,7 @@ namespace com.snowballs.SWHJ.client.model
 
                     if (SBTime.Instance.ServerTime >= cardItem.CardData.DT_CardOpen)
                     {
-                        this.myCardResource.Add(cardItem);
+                        this.cardResource.Add(cardItem);
                     }
                     else
                     {
@@ -2918,6 +2981,28 @@ namespace com.snowballs.SWHJ.client.model
             this.SetLeaderCard();
         }
 
+        public void UpdateMyCardDataList()
+        {
+            myCardResource.Clear();
+
+            var enumerator = this.MyCardDictionary.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var cardItem = enumerator.Current.Value;
+
+                    if (cardItem.grade > CardGradeType.None)
+                    {
+                        this.myCardResource.Add(cardItem);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
 
         public void CheckFutureCard()
         {
@@ -2930,7 +3015,7 @@ namespace com.snowballs.SWHJ.client.model
                     if (SBTime.Instance.ServerTime >= this.futureCardResource[i].CardData.DT_CardOpen)
                     {
                         var item = this.futureCardResource[i];
-                        this.myCardResource.Add(item);
+                        this.cardResource.Add(item);
 
                         newCard.Add(item);
                     }
@@ -3275,9 +3360,109 @@ namespace com.snowballs.SWHJ.client.model
             this.selectedCard = card;
         }
 
+
+
+        // 획득순.
+        public void OnOrderAcquired()
+        {
+            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+                });
+            }
+            else
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
+                });
+            }
+        }
+
+        // 업데이트 순.
+        public void OnOrderUpdate()
+        {
+            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (l.CardData.UpdateIndex - r.CardData.UpdateIndex);
+                });
+            }
+            else
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (r.CardData.UpdateIndex - l.CardData.UpdateIndex);
+                });
+            }
+        }
+
+        // 등급 순.
+        public void OnOrderGrade()
+        {
+            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (l.Raw.grade > r.Raw.grade) ? 1 : (l.Raw.grade < r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                });
+            }
+            else
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (l.Raw.grade < r.Raw.grade) ? 1 : (l.Raw.grade > r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                });
+            }
+        }
+
+
+        // 레벨 순.
+        public void OnOrderLevel()
+        {
+            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (l.Raw.exp > r.Raw.exp) ? 1 : (l.Raw.exp < r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                });
+            }
+            else
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (l.Raw.exp < r.Raw.exp) ? 1 : (l.Raw.exp > r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                });
+            }
+        }
+
+        // 배틀모드 스코어 순.
+        public void OnOrderScore()
+        {
+            // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!수정 필요. 임시로 복사한 코드.
+            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (l.Raw.exp > r.Raw.exp) ? 1 : (l.Raw.exp < r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                });
+            }
+            else
+            {
+                this.myCardResource.Sort((l, r) =>
+                {
+                    return (l.Raw.exp < r.Raw.exp) ? 1 : (l.Raw.exp > r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                });
+            }
+        }
+
+
         public void OnOrderUpdateAsc()
         {
-            this.myCardResource.Sort((l, r) =>
+            this.cardResource.Sort((l, r) =>
             {
                 return (l.CardData.UpdateIndex - r.CardData.UpdateIndex);
             });
@@ -3285,7 +3470,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void OnOrderUpdateDesc()
         {
-            this.myCardResource.Sort((l, r) =>
+            this.cardResource.Sort((l, r) =>
             {
                 return (r.CardData.UpdateIndex - l.CardData.UpdateIndex);
             });
@@ -3293,7 +3478,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void OnOrderGradeAsc()
         {
-            this.myCardResource.Sort((l, r) =>
+            this.cardResource.Sort((l, r) =>
             {
                 return (l.Raw.grade > r.Raw.grade) ? 1 : (l.Raw.grade < r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
@@ -3301,7 +3486,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void OnOrderGradeDesc()
         {
-            this.myCardResource.Sort((l, r) =>
+            this.cardResource.Sort((l, r) =>
             {
                 return (l.Raw.grade < r.Raw.grade) ? 1 : (l.Raw.grade > r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });

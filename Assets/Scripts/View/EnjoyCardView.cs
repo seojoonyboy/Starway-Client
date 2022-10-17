@@ -381,14 +381,14 @@ namespace com.snowballs.SWHJ.client.view
             }
 
 
-            if (param.cardParam.borderPath == null)
+            if (param.cardParam.backgroundSubPath == null)
             {
                 frontPlaneMats[0].SetTexture("_FrameTex", Texture2D.blackTexture);
             }
             else
             {
                 isAllNull = false;
-                TextureController.GetTexture(param.cardParam.borderPath, true, (isSuccess, texture) =>
+                TextureController.GetTexture(param.cardParam.backgroundSubPath, true, (isSuccess, texture) =>
                 {
                     frontPlaneMats[0].SetTexture("_FrameTex", texture);
                 });

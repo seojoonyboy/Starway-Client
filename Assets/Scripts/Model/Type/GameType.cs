@@ -19,8 +19,8 @@ namespace com.snowballs.SWHJ.type
 		UpperRight = 2,     //우상단
 		BottomLeft = 3,     //좌하단
 		BottomRight = 4,   //우하단
-		Decoration = 5,		//장식
-		Border = 6,			//테두리
+		Decoration = 5,     //장식
+		BackgroundSub = 6,          //서브배경
 		Background = 7,	//배경
 		Effect = 8,             //이펙트
 	}
@@ -128,4 +128,20 @@ namespace com.snowballs.SWHJ.type
 		Level = 1,
 		Special = 2,
     }
+
+	public enum OrderType
+	{
+		Acquired = 1,
+		Update = 2,
+		Grade = 3,
+		Level = 4,
+		BattleModeScore = 5,
+	}
+
+
+	public enum SortType
+	{
+		Asc,
+		Desc,
+	}
 }

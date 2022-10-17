@@ -454,7 +454,7 @@ public class InGameController : BaseController
         
         //Note. 인게임 카드 스킬 발동 연출용 CardView 따로 만들 예정
         cardParam.cardViewBaseParam.backgroundPath = null;
-        cardParam.cardViewBaseParam.borderPath = null;
+        cardParam.cardViewBaseParam.backgroundSubPath = null;
         cardParam.cardViewBaseParam.decorationPath = null;
         cardParam.cardViewBaseParam.LBPath = null;
         cardParam.cardViewBaseParam.LTPath = null;

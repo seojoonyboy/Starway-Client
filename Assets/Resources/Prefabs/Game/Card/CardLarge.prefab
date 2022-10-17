@@ -78,10 +78,10 @@ MonoBehaviour:
   m_Duration: 0
   m_AutoKill: 1
   m_worldSpace: 0
-  m_elapsedEmitterTime: 4.5712094
+  m_elapsedEmitterTime: 5.8250136
   m_editorEmitterTime: 0.0031776428
   m_MaxParticles: 15
-  m_numberOfParticles: 15
+  m_numberOfParticles: 14
   m_ParticlesPerEmission: 3
   m_EmitterRate: 8
   m_EmitterSpread: 48
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 6374807358743949205}
   - component: {fileID: 6374807358743949204}
   m_Layer: 0
-  m_Name: Border
+  m_Name: BackgroundSub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -335,7 +335,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6374807360483514878}
-  m_RootOrder: 3
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -700,7 +700,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6374807360483514878}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -845,9 +845,9 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6374807359823204011}
+  - {fileID: 6374807358743949203}
   - {fileID: 8314732283760326213}
   - {fileID: 6374807359708768499}
-  - {fileID: 6374807358743949203}
   - {fileID: 6374807359196952201}
   - {fileID: 6374807358788574491}
   - {fileID: 6374807360711806801}
@@ -875,8 +875,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 6374807359823204012}
+  backgroundSub: {fileID: 6374807358743949204}
   artist: {fileID: 6374807359708768500}
-  border: {fileID: 6374807358743949204}
   decoration: {fileID: 6374807359196952202}
   LT: {fileID: 6374807358788574492}
   RT: {fileID: 6374807360711806802}
@@ -990,7 +990,7 @@ RectTransform:
   m_Children:
   - {fileID: 5048417619599287442}
   m_Father: {fileID: 6374807360483514878}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}

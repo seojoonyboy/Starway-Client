@@ -15,7 +15,7 @@ namespace com.snowballs.SWHJ.client.view
 
             public WWWFile.DownloadPath decorationPath;
 
-            public WWWFile.DownloadPath borderPath;
+            public WWWFile.DownloadPath backgroundSubPath;
 
             public WWWFile.DownloadPath LTPath;
             public WWWFile.DownloadPath RTPath;
@@ -29,7 +29,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] protected RawImage background;
         [SerializeField] protected RawImage artist;
 
-        [SerializeField] protected RawImage border;
+        [SerializeField] protected RawImage backgroundSub;
         [SerializeField] protected RawImage decoration;
 
         [SerializeField] protected RawImage LT;
@@ -65,14 +65,14 @@ namespace com.snowballs.SWHJ.client.view
                 }
 
 
-                if (p.borderPath != null)
+                if (p.backgroundPath != null)
                 {
-                    this.border.gameObject.SetActive(true);
-                    this.border.SetTexture(p.borderPath, true);
+                    this.backgroundSub.gameObject.SetActive(true);
+                    this.backgroundSub.SetTexture(p.backgroundPath, true);
                 }
                 else
                 {
-                    this.border.gameObject.SetActive(false);
+                    this.backgroundSub.gameObject.SetActive(false);
                 }
 
 

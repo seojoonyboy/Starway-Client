@@ -76,7 +76,7 @@ public class IngameCardSmallView : CardView
     public void SetEmptySlot()
     {
         this.artist.enabled = false;
-        this.border.enabled = false;
+        this.backgroundSub.enabled = false;
         this.decoration.enabled = false;
         this.LT.enabled = false;
         this.RT.enabled = false;

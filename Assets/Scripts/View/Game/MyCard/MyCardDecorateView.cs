@@ -128,9 +128,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private ParticleSystem particle;
         [SerializeField] private GameObject particleBackground;
 
-        PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
+       // PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
 
-        PackageScrollCellView.OnClickDelegate onClickDelegate;
+        //PackageScrollCellView.OnClickDelegate onClickDelegate;
 
         Params paramBuffer = null;
 
@@ -158,12 +158,6 @@ namespace com.snowballs.SWHJ.client.view
             paramBuffer = param;
 
             this.package.SetTexture(param.selectedPackagePath, true);
-
-            this.detailButtonText.text = param.detailButtonText;
-            this.probabilityButtonText.text = param.probabilityButtonText;
-            this.decoAreaButtonText.text = param.decoAreaButtonText;
-
-            this.goldPayButtonText.text = this.ticketPayButtonText.text = param.decoButtonText;
 
             this.decorationCard.Refresh(param.decorationCard);
             this.currentCard.Refresh(param.currentCard);
@@ -296,14 +290,14 @@ namespace com.snowballs.SWHJ.client.view
         }
 
 
-        public void SetData(int maxCount, float width, PackageScrollCellView.OnGetParamDelegate onGetParamDelegate, PackageScrollCellView.OnClickDelegate onClickDelegate)
+        public void SetData(int maxCount, float width, PackageScrollCellView.OnGetParamDelegate onGetParamDelegate, PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate, PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate)
         {
             this.cellWidth = width;
 
             this.maxCount = maxCount;
 
-            this.onGetParamDelegate = onGetParamDelegate;
-            this.onClickDelegate = onClickDelegate;
+          //  this.onGetParamDelegate = onGetParamDelegate;
+          //  this.on = onClickDelegate;
 
             this.scroller.ReloadData();
         }
@@ -331,7 +325,7 @@ namespace com.snowballs.SWHJ.client.view
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
 
-            cellView.SetData(this.onGetParamDelegate, onClickDelegate);
+          //  cellView.SetData(this.onGetParamDelegate, onClickDelegate);
             return cellView;
         }
 
