@@ -200,7 +200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd6c4c3315b38f74c8463665e0fb0373, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GoldPrefab:
+  goldPrefab:
   - {fileID: 4289458935452566784}
   - {fileID: 4289458933887759234}
   - {fileID: 4289458935554502532}
@@ -221,7 +221,7 @@ MonoBehaviour:
   - {fileID: 4289458935591950909}
   - {fileID: 4289458935453766682}
   - {fileID: 4289458935178364771}
-  HeartPrefab:
+  heartPrefab:
   - {fileID: 4289458934635640678}
   - {fileID: 4289458935904377170}
   - {fileID: 4289458934154839933}
@@ -243,7 +243,7 @@ MonoBehaviour:
   - {fileID: 4289458934614373709}
   - {fileID: 4289458934385169940}
   - {fileID: 4289458934456028394}
-  WayPoints: []
+  wayPoints: []
   MinAnimDuration: 0.6
   MaxAnimDuration: 1.6
 --- !u!1001 &5957343538370780965
