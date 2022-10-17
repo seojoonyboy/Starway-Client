@@ -872,7 +872,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   background: {fileID: 6374807359823204012}
   artist: {fileID: 6374807359708768500}
-  border: {fileID: 6374807358743949204}
+  backgroundSub: {fileID: 6374807359823204012}
   decoration: {fileID: 6374807359196952202}
   LT: {fileID: 6374807358788574492}
   RT: {fileID: 6374807360711806802}
