@@ -66,6 +66,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public Transform GoldIconPos => this.gold.transform;
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
+        public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
+        
         public Image HeartIconImage => this.heartIconImage;
         public void SceneChangeRefresh(SceneController.Scene scene)
         {

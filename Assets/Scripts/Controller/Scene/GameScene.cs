@@ -3,25 +3,25 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
 using UnityEngine;
+using Random = UnityEngine.Random;
+using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Video;
 
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.type;
+using DG.Tweening;
 using Snowballs.Network;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
-using UnityEngine.UI;
-using UnityEngine.Video;
-using Random = UnityEngine.Random;
-using com.snowballs.SWHJ.Foundation;
-using Unity.VisualScripting;
+
 using Kino;
-using Snowballs.Network.API;
-using UnityEngine.Rendering.PostProcessing;
+using Unity.VisualScripting;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -106,7 +106,10 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
         [SerializeField] private GameObject touchEffect;
-
+        
+        [SerializeField] private GoodsEffects goodsEffects;
+        public GoodsEffects GoodsEffects => this.goodsEffects;
+        
         void Start()
         {
             Instance = this;
@@ -415,6 +418,39 @@ namespace com.snowballs.SWHJ.presenter
                         }
                     }
                 }
+            }
+
+            if (Input.GetKeyDown(KeyCode.F7))
+            {
+                this.GoodsEffects.ModelGoods(
+                    10, 
+                    PaymentItem.Gold, 
+                    250f, Ease.OutFlash, 
+                    new Vector3(0, -580f, 0.0f), 
+                    new Vector3(76f, 222f, 0.0f)
+                );
+            }
+
+            if (Input.GetKeyDown(KeyCode.F8))
+            {
+                this.GoodsEffects.ModelGoods(
+                    10, 
+                    PaymentItem.FreeDiamond, 
+                    250f, Ease.OutFlash, 
+                    new Vector3(0, -580f, 0.0f), 
+                    new Vector3(76f, 222f, 0.0f)
+                );
+            }
+
+            if (Input.GetKeyDown(KeyCode.F9))
+            {
+                this.GoodsEffects.ModelGoods(
+                    10, 
+                    PaymentItem.Heart, 
+                    250f, Ease.OutFlash, 
+                    new Vector3(0, -580f, 0.0f), 
+                    new Vector3(76f, 222f, 0.0f)
+                );
             }
         }
 

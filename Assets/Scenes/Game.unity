@@ -943,27 +943,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1024,6 +1024,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
   m_PrefabInstance: {fileID: 115959067}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &115959069 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5957343539989544240, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
+  m_PrefabInstance: {fileID: 115959067}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd6c4c3315b38f74c8463665e0fb0373, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &138643442
 GameObject:
   m_ObjectHideFlags: 0
@@ -3418,6 +3429,7 @@ MonoBehaviour:
   limitlessGlitch7: {fileID: 0}
   limitlessGlitch8: {fileID: 0}
   touchEffect: {fileID: 1515309}
+  goodsEffects: {fileID: 115959069}
 --- !u!114 &685822659
 MonoBehaviour:
   m_ObjectHideFlags: 0
