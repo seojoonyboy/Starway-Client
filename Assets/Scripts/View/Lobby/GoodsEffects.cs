@@ -159,7 +159,7 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
-                        heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
+                        heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
                             heart.SetActive(false);
                             heartQueue.Enqueue(heart);
@@ -182,7 +182,7 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
-                        diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
+                        diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
                             diamond.SetActive(false);
                             DiamondQueue.Enqueue(diamond);
@@ -195,9 +195,9 @@ public class GoodsEffects : MonoBehaviour
 
     public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
     {
-        SBDebug.Log(string.Format("modle start"));
+        // SBDebug.Log(string.Format("modle start"));
         Instance.Prepar(goods, start);
         Instance.ModelAnimate(amount, goods, speed, EaseType, start, middle, end);
-        SBDebug.Log(string.Format("modle end"));
+        // SBDebug.Log(string.Format("modle end"));
     }
 }
