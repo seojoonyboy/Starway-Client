@@ -123,8 +123,7 @@ public class GoodsEffects : MonoBehaviour
 
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
-
-                        goldSequence.Kill(true);
+                        
 
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
@@ -133,14 +132,8 @@ public class GoodsEffects : MonoBehaviour
                             {
                                 gold.SetActive(false);
                                 goldsQueue.Enqueue(gold);
-                            });
-                        //gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 2.8f, RotateMode.FastBeyond360).SetEase(EaseType);
-                        
-                        //gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
-                        //{
-                        //    gold.SetActive(false);
-                        //    goldsQueue.Enqueue(gold);
-                        //});
+                                goldSequence.Kill(true);
+                            });                       
                     }
                     break;
 
