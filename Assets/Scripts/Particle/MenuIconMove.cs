@@ -18,14 +18,15 @@ namespace Assets.Scripts.Particle
         public delegate void MenuMoveComplete();
 
         public static MenuMoveComplete menuCallback { private set; get; }
-        
-        public static void MenuMove(Sequence showSequce,GameObject icon,GameObject obj, MenuMoveComplete callback = null)
+
+        // 메뉴를 이동할때 icon을 이동 시키기 위해서 제작
+        public static void MenuMove(Sequence showSequce,GameObject icon,GameObject chooseObj,MenuMoveComplete callback = null)
         {
             MenuIconMove.menuCallback = callback;
 
             showSequce = DOTween.Sequence().
                 SetAutoKill(false).
-                Append(icon.transform.DOMoveX(obj.transform.position.x, LoadingIndicator.instance.survivalTime + surviveTime).SetEase(Ease.Linear)).
+                Append(icon.transform.DOMoveX(chooseObj.transform.position.x, LoadingIndicator.instance.survivalTime + surviveTime).SetEase(Ease.Linear)).
                 Join(icon.GetComponent<CanvasGroup>().DOFade(1, 2).From(0));
         }
     }

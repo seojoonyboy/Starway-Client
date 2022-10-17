@@ -13,6 +13,7 @@ namespace Assets.Scripts.Particle
 {
     public class IconAppear : MonoBehaviour
     {
+        // 로비에서 오른쪽 왼쪽 방향 조절
         public enum Direction
         {
             Right=300,
@@ -22,7 +23,7 @@ namespace Assets.Scripts.Particle
         public delegate void IconAppearComplete();
         public static IconAppearComplete iconCallback { private set; get; }
 
-
+        // 아이콘이 나타날때 이펙트 설정
         public static void InScene(Sequence showSequence,GameObject icon,Direction direction, IconAppearComplete callback=null)
         {
             iconCallback = callback;

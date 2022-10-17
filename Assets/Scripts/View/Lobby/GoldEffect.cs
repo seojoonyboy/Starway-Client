@@ -4,6 +4,11 @@ using UnityEngine;
 using DG.Tweening;
 using TMPro;
 using System.Runtime.Remoting;
+using com.snowballs.SWHJ.presenter;
+using com.snowballs.SWHJ.type;
+using Artistar.Network;
+using com.snowballs.SWHJ.client.view;
+using Assets.Scripts.Particle;
 
 public class GoldEffect : MonoBehaviour
 {
@@ -25,10 +30,7 @@ public class GoldEffect : MonoBehaviour
 
 	[SerializeField] float spread;
 
-	// 파티클 추가
-	[SerializeField] public GameObject goldHitEffect;
-
-	private int _c = 0;
+    private int _c = 0;
 
 	public int Coins
 	{
@@ -38,29 +40,30 @@ public class GoldEffect : MonoBehaviour
 			_c = value;
 		}
 	}
-    private void Update()
+	private void Update()
     {
 		//if (Input.GetKeyDown(KeyCode.F8))
 		//{
 		//	AddCoins(20);
 		//}
-	}
+    }
 
     void PrepareCoins()
 	{
-		GameObject coin;
+        GameObject coin;
 		for (int i = 0; i < coinPrefab.Length; i++)
 		{
 			coin = coinPrefab[i];
 			coin.transform.localPosition = wayPoints1.localPosition;
 			coin.SetActive(false);
-			coinsQueue.Enqueue(coin);
+            coinsQueue.Enqueue(coin);
 		}
+       
 	}
-
+	
 	void Animate(int amount)
 	{
-		for (int i = 0; i < amount; i++)
+        for (int i = 0; i < amount; i++)
 		{
 			if (coinsQueue.Count > 0)
 			{
@@ -76,19 +79,38 @@ public class GoldEffect : MonoBehaviour
 				wayPoints.SetValue(wayPoints2.localPosition + new Vector3(Random.Range(-spread, spread), 0f, 0f), 1);
 				wayPoints.SetValue(wayPoints3.localPosition, 2);
 
-                
-                coin.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(easeType).OnComplete(() => { 
-					coin.SetActive(false);
+				GoodsMove.ShowTailEffect(PaymentItem.Gold,GameScene.Instance._goldTailEffect,coin,wayPoints[2]);
+
+                coin.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(easeType).OnComplete(() => {
+                    GoodsMove.ShowHitEffect(PaymentItem.Gold,GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
+                    coin.SetActive(false);
 					coinsQueue.Enqueue(coin);
 
 					Coins++;
 				});
 			}
 		}
-        
-
     }
 
+	IEnumerator moveTail(GameObject coin,Vector3 waypoint)
+	{
+        float time = Time.deltaTime;
+        float duration = 1.0f;
+
+        while (time < duration)
+        {
+			var targetPos = new Vector2(waypoint.x, waypoint.y);
+            coin.transform.localPosition = new Vector3(targetPos.x, targetPos.y, 0);
+
+            time += Time.deltaTime;
+            Debug.Log(time);
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(0.4f);
+    }
+
+	
 	
 	public void AddCoins(int amount)
 	{

@@ -128,6 +128,11 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
         [SerializeField] private GameObject touchEffect;
+        [SerializeField] private GameObject goldHitEffect;
+        [SerializeField] private GameObject goldTailEffect;
+
+        public GameObject _goldTailEffect => this.goldTailEffect;
+        public GameObject _goldHitEffect => this.goldHitEffect;
 
         void Start()
         {
@@ -378,15 +383,14 @@ namespace com.snowballs.SWHJ.presenter
             touchEffect.transform.position = position;
             touchEffect.SetActive(true);
         }
-
+       
         private void Update()
         {
             if(Input.GetMouseButtonDown(0))
             {
                 ShowScreenTouchEffect();
             }
-
-
+           
             if (Input.GetKeyDown(KeyCode.F1))
             {
                 Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
@@ -403,7 +407,6 @@ namespace com.snowballs.SWHJ.presenter
                 GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
                 GameScene.Instance.HeartAutoCharger.CheckCondition();
             }
-
 
             if (Input.GetKeyDown(KeyCode.F4))
             {

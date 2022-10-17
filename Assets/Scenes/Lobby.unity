@@ -921,7 +921,7 @@ MonoBehaviour:
   maxAnimDuration: 1.35
   easeType: 5
   spread: 250
-  goldHitEffect: {fileID: 3747279091802675744, guid: 8d57134a219e8954b8f2c2e87ba56f16, type: 3}
+  goldHitEffect: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
 --- !u!1001 &425676840
 PrefabInstance:
   m_ObjectHideFlags: 0

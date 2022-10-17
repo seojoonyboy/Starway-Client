@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 using DG.Tweening;
 using Random = UnityEngine.Random;
+using System.Management.Instrumentation;
 
 public class TweenEffectController : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class TweenEffectController : MonoBehaviour
     [SerializeField] private Transform poolingParent;
     [SerializeField] private Transform wayPointsParent;     //WayPoint 객체가 생성될 부모 객체
     private int poolingIndex = 0;
-    
+
     public int maxGenNum = 10;      //몇개까지 Pooling Object를 생성할 것인지
     
     [SerializeField] private Sprite testImage;
