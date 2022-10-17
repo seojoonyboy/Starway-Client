@@ -63,8 +63,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Animation getGoldAnim;
         [SerializeField] private TMP_Text getGoldCount;
 
-
-        public Transform GoldIconPos => this.gold.transform;
+        public Transform GoldTextPos => this.gold.transform.Find("Count");
+        public Transform GoldBgPos => this.gold.transform.Find("Background");
+        public Transform GoldIconPos => this.gold.transform.Find("Icon");
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         

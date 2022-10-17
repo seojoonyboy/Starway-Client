@@ -1,6 +1,11 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/Prefabs/Diamond.prefab.meta
 guid: 2e3b83e59346f89489db7d888a54c3d3
 PrefabImporter:
+========
+guid: 0ae253534e69da846b6407b22b50398b
+DefaultImporter:
+>>>>>>>> origin/feature/1.0.6/tweenRD:Assets/Scenes/Lobby 1.unity.meta
   externalObjects: {}
   userData: 
   assetBundleName: 

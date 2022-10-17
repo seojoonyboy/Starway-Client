@@ -11,6 +11,7 @@ using UnityEngine.Video;
 
 public class Popup : View
 {
+
     #region const var
     private const string basePath = "Prefabs/Popup/";
     #endregion
@@ -130,14 +131,18 @@ public class Popup : View
         rect.offsetMax = new Vector2(0, 0);
         instance.transform.localPosition = Vector3.zero;
 
-        var doTweenAnim = instance.GetComponent<DOTweenAnimation>();
-        if (doTweenAnim != null)
+        //var doTweenAnim = instance.GetComponent<DOTweenAnimation>();
+        var doTweenAnim = instance.GetComponent<SequenceTest>();
+        if (doTweenAnim != null)        
         {
-            instance.transform.localScale = Vector3.zero;
-            doTweenAnim.DOPlay();
+            //instance.transform.localScale = Vector3.zero;
+            //doTweenAnim.DOPlay();
+            doTweenAnim.Show();
+            //doTweenAnim.DOLocalMoveY();                             
+            //doTweenAnim.DOLocalMoveX();
         }
         else instance.transform.localScale = Vector3.one;
-
+        
         if (null == instance)
         {
             UnityEngine.Object.Destroy(prefab);

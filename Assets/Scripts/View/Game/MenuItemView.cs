@@ -1,3 +1,7 @@
+using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.presenter;
+using DG.Tweening;
+using Snowballs.Util;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -18,6 +22,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject onObj;
 
         [SerializeField] private TMP_Text title;
+        
+        DG.Tweening.Sequence showSequence;
 
         public void RefreshState(STATE state)
         {
@@ -31,6 +37,7 @@ namespace com.snowballs.SWHJ.client.view
                 case STATE.On:
                     this.offObj.SetActive(false);
                     this.onObj.SetActive(true);
+                    MenuIconMove.MenuMove(showSequence,MenuView.menuViewInstance._activeObj, onObj);
                     break;
             }
         }
