@@ -1523,7 +1523,7 @@ namespace com.snowballs.SWHJ.presenter
 
             GameStorage.PlayerStorage.StageClearGoldCount = 0;
 
-            this.coinEffect.AddCoins(count);
+            // this.coinEffect.AddCoins(count);
         }
 
         IEnumerator ShowPassInfoChangeEffect()
@@ -1591,10 +1591,10 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.DoDummyKeyIconEffect(5);
             }
-            if(Input.GetKeyDown(KeyCode.F8))
-            {
-                this.coinEffect.AddCoins(20);
-            }
+            // if(Input.GetKeyDown(KeyCode.F8))
+            // {
+            //     this.coinEffect.AddCoins(20);
+            // }
         }
 
         /// <summary>
