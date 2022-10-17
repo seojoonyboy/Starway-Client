@@ -308,7 +308,7 @@ public class AutoplayController : BaseController
 
     private void UpdateDashboard(StageController controller)
     {
-        if (0 == this.stage.mode) {
+        if (this.stage.mode == Mode.Normal) {
             // 일반 모드
             string clears = "";
             foreach (Clear c in this.stage.clears)
@@ -325,7 +325,7 @@ public class AutoplayController : BaseController
                     "[" + this.stage.mode + "] " +
                     this.stage.remainTurn.ToString() + 
                     clears;
-        } else if (1 == this.stage.mode) {
+        } else if (this.stage.mode == Mode.TimeAttack) {
             int lastSeconds = Math.Min((int)this.stage.lastSeconds, this.stage.totalClearTime);
             // 타임어텍 모드
             this.dashboardObject.text =
@@ -349,7 +349,8 @@ public class AutoplayController : BaseController
                 " - SEC:" + (int)this.stage.lastSeconds +
                 " SCO:" + this.stage.score.ToString();
         }
-        if (1 == this.stage.mode) {
+        
+        if (this.stage.mode == Mode.TimeAttack) {
             if (this.stage.lastSeconds < this.stage.totalClearTime)
                 this.dashboardObject.color = new Color(1f,1f,1f);
             else
