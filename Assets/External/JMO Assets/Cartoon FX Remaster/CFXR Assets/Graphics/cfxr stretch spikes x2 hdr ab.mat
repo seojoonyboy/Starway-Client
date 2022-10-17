@@ -61,6 +61,10 @@ Material:
     - _DirectLightingRamp: 1
     - _DissolveSmooth: 0.2
     - _Distort: 0.1
+<<<<<<< HEAD
+    - _DoubleDissolve: 0
+=======
+>>>>>>> parent of d0cd5eff (파티클리소스 추가)
     - _DstBlend: 10
     - _EdgeFadePow: 1
     - _FadeAlongU: 0
@@ -81,6 +85,7 @@ Material:
     - _UseAlphaClip: 0
     - _UseBackLighting: 0
     - _UseDissolve: 1
+    - _UseDissolveOffsetUV: 0
     - _UseEF: 0
     - _UseEmission: 0
     - _UseFB: 0
@@ -94,6 +99,10 @@ Material:
     - _UseUVDistortion: 0
     - _ZWrite: 0
     m_Colors:
+<<<<<<< HEAD
+    - _DissolveScroll: {r: 0, g: 0, b: 0, a: 0}
+=======
+>>>>>>> parent of d0cd5eff (파티클리소스 추가)
     - _DistortScrolling: {r: 0, g: 0, b: 1, a: 1}
     - _OverlayTex_Scroll: {r: 0.1, g: 0.1, b: 1, a: 1}
     - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}

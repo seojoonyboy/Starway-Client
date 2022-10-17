@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using com.snowballs.SWHJ.presenter;
+using System;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -25,6 +26,23 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private MenuItemView selectCardItem;
         [SerializeField] private MenuItemView shopItem;
 
+        [SerializeField] private Canvas canvas;
+
+        // tweenRd 
+        [SerializeField] private GameObject activeObj;
+        public GameObject _activeObj
+        {
+            get
+            {
+                return this.activeObj;
+            }
+        }
+        public static MenuView menuViewInstance
+        {
+            get; private set;
+        }
+        private void Awake() => menuViewInstance = this;
+        
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
             switch (scene)
@@ -37,6 +55,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
+
                     break;
 
                 case SceneController.Scene.MyCard:
@@ -47,6 +66,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
+
                     break;
 
                 case SceneController.Scene.Lobby:
@@ -59,7 +79,7 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case SceneController.Scene.SelectCard:
-                    if(!this.gameObject.activeInHierarchy)
+                    if (!this.gameObject.activeInHierarchy)
                         this.gameObject.SetActive(true);
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
@@ -146,12 +166,14 @@ namespace com.snowballs.SWHJ.client.view
 
             selectCardItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
             {
-             
+                
             });
         }
 
         public void OnShop(GameObject go)
         {
+            var onClickShopTime = DateTime.Now; // tweenAdd
+
             this.DoEvent(EVENT.Shop, go);
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_shop", 1);
@@ -163,6 +185,9 @@ namespace com.snowballs.SWHJ.client.view
 
             });
         }
+
+       
+
     }
 }
 

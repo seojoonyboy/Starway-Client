@@ -2518,8 +2518,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 973389363}
+  - component: {fileID: 973389366}
   - component: {fileID: 973389362}
+  - component: {fileID: 973389365}
   m_Layer: 0
   m_Name: LobbyScene
   m_TagString: Untagged
@@ -2561,8 +2562,16 @@ MonoBehaviour:
   lobbyStageButtonView: {fileID: 999500720}
   coinEffect: {fileID: 527272835}
   passEffect: {fileID: 845623047}
---- !u!4 &973389363
-Transform:
+--- !u!222 &973389365
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973389361}
+  m_CullTransparentMesh: 1
+--- !u!224 &973389366
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2573,10 +2582,15 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5092445911816068419}
+  - {fileID: 7804424079875325027}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &999500720 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1563708551, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
@@ -5905,7 +5919,7 @@ RectTransform:
   - {fileID: 732329832404621889}
   - {fileID: 7401577910283409784}
   - {fileID: 8366188516325563058}
-  m_Father: {fileID: 5092445911816068419}
+  m_Father: {fileID: 7804424079875325027}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6188,22 +6202,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 10
   m_TargetDisplay: 0
---- !u!4 &5092445911816068419
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7804424079875325025}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2246733121816289162}
-  m_Father: {fileID: 973389363}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &5142725314413835131 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8636484871070654468, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
@@ -6290,6 +6288,7 @@ GameObject:
   - component: {fileID: 8166202248478891051}
   - component: {fileID: 8166202248478891052}
   - component: {fileID: 8166202248478891053}
+  - component: {fileID: 8166202248478891055}
   m_Layer: 5
   m_Name: WideStrechedCanvas
   m_TagString: Untagged
@@ -6333,8 +6332,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5092445911816068419}
+  - component: {fileID: 7804424079875325027}
   - component: {fileID: 7804424079875325026}
+  - component: {fileID: 7804424079875325030}
   m_Layer: 0
   m_Name: LobbyResizedCanvas
   m_TagString: Untagged
@@ -6368,6 +6368,35 @@ MonoBehaviour:
   paddingBottom: {fileID: 2698264196745837002}
   paddingTop: {fileID: 3464757565508948425}
   backgroundRect: {fileID: 1591998153245597427}
+--- !u!224 &7804424079875325027
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7804424079875325025}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2246733121816289162}
+  m_Father: {fileID: 973389366}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7804424079875325030
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7804424079875325025}
+  m_CullTransparentMesh: 1
 --- !u!114 &8038522568627310641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6462,6 +6491,14 @@ MonoBehaviour:
   maxAnimDuration: 1.3
   easeType: 8
   spread: 300
+--- !u!222 &8166202248478891055
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6209740764159634236}
+  m_CullTransparentMesh: 1
 --- !u!224 &8366188516325563058
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6538,6 +6575,7 @@ GameObject:
   - component: {fileID: 5451554860747961291}
   - component: {fileID: 2214367589682056378}
   - component: {fileID: 1046118336243830042}
+  - component: {fileID: 8598802782513080827}
   m_Layer: 5
   m_Name: RootCanvas
   m_TagString: Untagged
@@ -6545,6 +6583,14 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!222 &8598802782513080827
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8598802782513080826}
+  m_CullTransparentMesh: 1
 --- !u!224 &8833406956537242370
 RectTransform:
   m_ObjectHideFlags: 0

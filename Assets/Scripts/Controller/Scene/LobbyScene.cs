@@ -21,6 +21,9 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
+using Coffee.UIEffects;
+using DG.Tweening;
+using Assets.Scripts.Controller.Scene.SceneChange;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -56,16 +59,20 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
+            SceneChange.SceneChangeEffectNumReset();
+
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
 
             SceneController.SetSceneInstance(this);
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
+
+            SceneChange.SceneChangeEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime + 1.0f);
         }
 
         private void Start()
-        {
+        {    
             GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.Depth;
             this.BindMainViewEvents();
             this.AddNotify();
@@ -127,6 +134,8 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
         }
+
+        
 
         private bool IsLocalPushAvailable()
         {
@@ -1514,7 +1523,13 @@ namespace com.snowballs.SWHJ.presenter
 
             GameStorage.PlayerStorage.StageClearGoldCount = 0;
 
-            this.coinEffect.AddCoins(count);
+            GameScene.Instance.GoodsEffects.ModelGoods(
+                count, 
+                PaymentItem.Gold, 
+                250f, Ease.OutFlash, 
+                new Vector3(0, -580f, 0.0f), 
+                new Vector3(76f, 222f, 0.0f)
+            );
         }
 
         IEnumerator ShowPassInfoChangeEffect()
@@ -1553,7 +1568,7 @@ namespace com.snowballs.SWHJ.presenter
                 PassEffect.EffectParam effectParam = new PassEffect.EffectParam();
                 effectParam.eventInfo = peekEvent;
                 effectParam.callback = () => { };
-                // this.passEffect.ShowEffect(effectParam);
+                this.passEffect.ShowEffect(effectParam);
             }
             else
             {
@@ -1580,8 +1595,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             if (Input.GetKeyDown(KeyCode.F9))
             {
-                this.DoDummyKeyIconEffect(3);
+                this.DoDummyKeyIconEffect(5);
             }
+            // if(Input.GetKeyDown(KeyCode.F8))
+            // {
+            //     this.coinEffect.AddCoins(20);
+            // }
         }
 
         /// <summary>

@@ -26,7 +26,7 @@ public class ResolutionControllerBase : MonoBehaviour
     
     private float _uiRectHeight;
     private float _fullStretchCanvasHeight;
-    
+
     public Canvas RootCanvas => this._rootCanvas;
     public Canvas FullStretchCanvas => this._fullStretchCanvas;
     public Canvas WideStretchCanvas => this._wideStretchCanvas;
@@ -34,6 +34,7 @@ public class ResolutionControllerBase : MonoBehaviour
     public Canvas PaddingCanvas => this._paddingCanvas;
 
     public CanvasScaler RootCanvasScaler => this._rootCanvasScaler;
+
 
     protected ScreenType _screenType;
     private void Start()

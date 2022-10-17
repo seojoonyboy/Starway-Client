@@ -742,6 +742,7 @@ GameObject:
   - component: {fileID: 8725620016835217033}
   - component: {fileID: 8725620016835217034}
   - component: {fileID: 3159476128969153406}
+  - component: {fileID: 3407416225491833565}
   m_Layer: 0
   m_Name: LobbySubIcon
   m_TagString: Untagged
@@ -804,6 +805,25 @@ MonoBehaviour:
   newMark: {fileID: 8442399584068084067}
   innerNewMark: {fileID: 4559575776628795792}
   newMarkNumberText: {fileID: 4697152393434653739}
+  verticalGroup:
+  - {fileID: 0}
+  - {fileID: 0}
+  lobbyIconData:
+    Code: 0
+    LobbyIconType: 0
+    SideSelect: 0
+    OrderIndex: 0
+    IconBgImage: 0
+    IconImage: 0
+    TimerUseBool: 0
+    TimerImage: 0
+    FxUseBool: 0
+    ExpUseBool: 0
+    RewardUseBool: 0
+    ProductID: 0
+    DaillyBonusID: 0
+    PassID: 0
+    CollectingEventID: 0
 --- !u!114 &8725620016835217033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1019,6 +1039,18 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!225 &3407416225491833565
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8725620016835217031}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8725620016891186834
 GameObject:
   m_ObjectHideFlags: 0

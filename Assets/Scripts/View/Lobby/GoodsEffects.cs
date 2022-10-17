@@ -31,22 +31,7 @@ public class GoodsEffects : MonoBehaviour
             GoodsEffects.Instance = this;
     }
 
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        //if(Input.GetKeyDown(KeyCode.F7))
-        //{
-        //    ModelGoods(10, PaymentItem.Gold, 250f, Ease.OutFlash, new Vector3(-47, -506, 0), new Vector3(76, 222, 0), new Vector3(2, 894, 0));
-        //}        
-    }
-
-
-    public void Prepar(PaymentItem goods, Vector3 start)
+    public void Prepare(PaymentItem goods, Vector3 start)
     {
         switch (goods)
         {
@@ -123,8 +108,8 @@ public class GoodsEffects : MonoBehaviour
 
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
-
-                        goldSequence.Kill(true);
+                        
+                        gold.transform.DOKill();
 
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
@@ -133,14 +118,8 @@ public class GoodsEffects : MonoBehaviour
                             {
                                 gold.SetActive(false);
                                 goldsQueue.Enqueue(gold);
-                            });
-                        //gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 2.8f, RotateMode.FastBeyond360).SetEase(EaseType);
-                        
-                        //gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
-                        //{
-                        //    gold.SetActive(false);
-                        //    goldsQueue.Enqueue(gold);
-                        //});
+                                goldSequence.Kill(true);
+                            });                       
                     }
                     break;
 
@@ -193,10 +172,24 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
-    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
+    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle)
     {
+        Vector3 end = Vector3.zero;
+        switch (goods)
+        {
+            case PaymentItem.FreeDiamond:
+                end = new Vector3(250f, 894f, 0f);
+                break;
+            case PaymentItem.Heart:
+                end = new Vector3(-250f, 894f, 0f);
+                break;
+            case PaymentItem.Gold:
+                end = new Vector3(2, 894, 0f);
+                break;
+        }
+        
         // SBDebug.Log(string.Format("modle start"));
-        Instance.Prepar(goods, start);
+        Instance.Prepare(goods, start);
         Instance.ModelAnimate(amount, goods, speed, EaseType, start, middle, end);
         // SBDebug.Log(string.Format("modle end"));
     }
