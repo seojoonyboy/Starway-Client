@@ -1523,7 +1523,13 @@ namespace com.snowballs.SWHJ.presenter
 
             GameStorage.PlayerStorage.StageClearGoldCount = 0;
 
-            // this.coinEffect.AddCoins(count);
+            GameScene.Instance.GoodsEffects.ModelGoods(
+                count, 
+                PaymentItem.Gold, 
+                250f, Ease.OutFlash, 
+                new Vector3(0, -580f, 0.0f), 
+                new Vector3(76f, 222f, 0.0f)
+            );
         }
 
         IEnumerator ShowPassInfoChangeEffect()
