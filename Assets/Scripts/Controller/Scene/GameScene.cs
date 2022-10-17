@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
+
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
@@ -22,6 +23,8 @@ using Unity.VisualScripting;
 using Kino;
 using Snowballs.Network.API;
 using UnityEngine.Rendering.PostProcessing;
+using DG.Tweening;
+using Coffee.UIEffects;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -72,6 +75,25 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private SystemController systemController;
 
+        #region tweenRd
+        // tweenRd
+        [SerializeField] private float loadingTime; // 로딩창이 뜨는 총 시간
+        public float _loadingTime
+        {
+            get
+            {
+                return this.loadingTime;
+            }
+        }
+        [SerializeField] private TimeSpan intervalTime;
+        public TimeSpan _intervalTime
+        {
+            get
+            {
+                return this.intervalTime;
+            }
+        }
+        #endregion
         // 로비에 사용할 배경 텍스쳐.
         private Texture lobbyTexture;
         public Texture LobbyTexture
@@ -106,6 +128,11 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
         [SerializeField] private GameObject touchEffect;
+        [SerializeField] private GameObject goldHitEffect;
+        [SerializeField] private GameObject goldTailEffect;
+
+        public GameObject _goldTailEffect => this.goldTailEffect;
+        public GameObject _goldHitEffect => this.goldHitEffect;
 
         void Start()
         {
@@ -356,15 +383,14 @@ namespace com.snowballs.SWHJ.presenter
             touchEffect.transform.position = position;
             touchEffect.SetActive(true);
         }
-
+       
         private void Update()
         {
             if(Input.GetMouseButtonDown(0))
             {
                 ShowScreenTouchEffect();
             }
-
-
+           
             if (Input.GetKeyDown(KeyCode.F1))
             {
                 Debug.Log(string.Format("<color=cyan>{0}</color>", SBTime.Instance.ServerTime));
@@ -381,7 +407,6 @@ namespace com.snowballs.SWHJ.presenter
                 GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
                 GameScene.Instance.HeartAutoCharger.CheckCondition();
             }
-
 
             if (Input.GetKeyDown(KeyCode.F4))
             {
@@ -603,7 +628,7 @@ namespace com.snowballs.SWHJ.presenter
             SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
             {
                 LoadingIndicator.Hide();
-            });
+            });    
         }
 
         public void OnMyCardBtnClicked(int evt, object go)
@@ -623,7 +648,8 @@ namespace com.snowballs.SWHJ.presenter
 
             TextureController.ClearTextures();
 
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.Lobby, () => {
+            });
         }
 
         public void OnSelectCardBtnClicked(int evt, object go)
@@ -640,10 +666,10 @@ namespace com.snowballs.SWHJ.presenter
                 SceneController.OpenScene(SceneController.Scene.SelectCard, () =>
                 {
                     LoadingIndicator.Hide();
+                    
                 });
             });
 
-         
         }
 
         public void OnShopBtnClicked(int evt, object go)
@@ -655,6 +681,7 @@ namespace com.snowballs.SWHJ.presenter
             SceneController.OpenScene(SceneController.Scene.Shop, () =>
             {
                 LoadingIndicator.Hide();
+                
             });
         }
 
