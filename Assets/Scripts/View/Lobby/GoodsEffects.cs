@@ -39,10 +39,10 @@ public class GoodsEffects : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.F7))
-        {
-            ModelGoods(10, PaymentItem.Gold, 250f, Ease.OutFlash, new Vector3(-47, -506, 0), new Vector3(76, 222, 0), new Vector3(2, 894, 0));
-        }        
+        //if(Input.GetKeyDown(KeyCode.F7))
+        //{
+        //    ModelGoods(10, PaymentItem.Gold, 250f, Ease.OutFlash, new Vector3(-47, -506, 0), new Vector3(76, 222, 0), new Vector3(2, 894, 0));
+        //}        
     }
 
 
@@ -121,12 +121,26 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
-                        gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 2.8f, RotateMode.FastBeyond360).SetEase(EaseType);
-                        gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
-                        {
-                            gold.SetActive(false);
-                            goldsQueue.Enqueue(gold);
-                        });
+                        Sequence goldSequence = DOTween.Sequence();
+                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
+
+                        goldSequence.Kill(true);
+
+                        goldSequence
+                            .Join(gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
+                            .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
+                            .OnComplete(() =>
+                            {
+                                gold.SetActive(false);
+                                goldsQueue.Enqueue(gold);
+                            });
+                        //gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 2.8f, RotateMode.FastBeyond360).SetEase(EaseType);
+                        
+                        //gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
+                        //{
+                        //    gold.SetActive(false);
+                        //    goldsQueue.Enqueue(gold);
+                        //});
                     }
                     break;
 
@@ -145,7 +159,7 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
-                        heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
+                        heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
                             heart.SetActive(false);
                             heartQueue.Enqueue(heart);
@@ -168,7 +182,7 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
-                        diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(EaseType).OnComplete(() =>
+                        diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
                             diamond.SetActive(false);
                             DiamondQueue.Enqueue(diamond);
@@ -181,9 +195,9 @@ public class GoodsEffects : MonoBehaviour
 
     public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
     {
-        SBDebug.Log(string.Format("modle start"));
+        // SBDebug.Log(string.Format("modle start"));
         Instance.Prepar(goods, start);
         Instance.ModelAnimate(amount, goods, speed, EaseType, start, middle, end);
-        SBDebug.Log(string.Format("modle end"));
+        // SBDebug.Log(string.Format("modle end"));
     }
 }
