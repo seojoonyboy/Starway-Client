@@ -24,15 +24,17 @@ namespace Assets.Scripts.Particle
         public static IconAppearComplete iconCallback { private set; get; }
 
         // 아이콘이 나타날때 이펙트 설정
-        public static void InScene(Sequence showSequence,GameObject icon,Direction direction, IconAppearComplete callback=null)
+        public static void InScene(Sequence showSequence,GameObject icon,Direction direction,
+            float iconSpeed=0.5f,float scaleSpeed=1.0f,float fadeSpeed=1.0f,
+            IconAppearComplete callback=null)
         {
             iconCallback = callback;
 
             showSequence = DOTween.Sequence().
                 SetAutoKill(false)
-                .Append(icon.transform.DOLocalMoveX(0, 1).From((float)direction, false))
-                .Join(icon.transform.DOScale(1, 1).From(0).SetEase(Ease.OutBounce))
-                .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 2).From(0));
+                .Append(icon.transform.DOLocalMoveX(0, iconSpeed).From((float)direction, false))
+                .Join(icon.transform.DOScale(1, scaleSpeed).From(0).SetEase(Ease.OutBounce))
+                .Join(icon.GetComponent<CanvasGroup>().DOFade(1, fadeSpeed).From(0));
         }
     }
 }
