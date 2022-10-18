@@ -455,7 +455,7 @@ namespace com.snowballs.SWHJ.presenter
             if (Input.GetKeyDown(KeyCode.F8))
             {
                 this.GoodsEffects.ModelGoods(
-                    10, 
+                    5, 
                     PaymentItem.FreeDiamond, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
@@ -466,7 +466,7 @@ namespace com.snowballs.SWHJ.presenter
             if (Input.GetKeyDown(KeyCode.F9))
             {
                 this.GoodsEffects.ModelGoods(
-                    10, 
+                    5, 
                     PaymentItem.Heart, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 

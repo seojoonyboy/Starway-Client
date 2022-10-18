@@ -53,11 +53,11 @@ public class GoodsEffects : MonoBehaviour
     {
         GameObject gold;
         for (int i = 0; i < goldPrefab.Length; i++)
-        {
-            gold = goldPrefab[i];
-            gold.transform.localPosition = start;
-            gold.SetActive(false);
-            goldsQueue.Enqueue(gold);
+        {            
+                gold = goldPrefab[i];
+                gold.transform.localPosition = start;
+                gold.SetActive(false);
+                goldsQueue.Enqueue(gold);         
         }
     }
 
@@ -65,11 +65,11 @@ public class GoodsEffects : MonoBehaviour
     {
         GameObject heart;
         for (int i = 0; i < heartPrefab.Length; i++)
-        {
-            heart = heartPrefab[i];
-            heart.transform.localPosition = start;
-            heart.SetActive(false);
-            heartQueue.Enqueue(heart);
+        {           
+                heart = heartPrefab[i];
+                heart.transform.localPosition = start;
+                heart.SetActive(false);
+                heartQueue.Enqueue(heart);           
         }
     }
 
@@ -77,11 +77,11 @@ public class GoodsEffects : MonoBehaviour
     {
         GameObject diamond;
         for (int i = 0; i < diamondPrefab.Length; i++)
-        {
-            diamond = diamondPrefab[i];
-            diamond.transform.localPosition = start;
-            diamond.SetActive(false);
-            DiamondQueue.Enqueue(diamond);
+        {                        
+                diamond = diamondPrefab[i];
+                diamond.transform.localPosition = start;
+                diamond.SetActive(false);
+                DiamondQueue.Enqueue(diamond);            
         }
     }
 
@@ -107,21 +107,19 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(end, 2);
 
                         Sequence goldSequence = DOTween.Sequence();
-                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
-                        
-                        //gold.transform.DOKill();
+                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly).SetCapacity(200, 100);
+
+                        Debug.Log("DOTween : " + DOTween.logBehaviour.ToString());
+                                            
 
                         goldSequence
-                            .Join(gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
+                            .Join(gold.transform.DOLocalRotate(new Vector3(0, 1080, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
-                                gold.SetActive(false);
-                                goldsQueue.Enqueue(gold);                                
-                                goldSequence.Kill(true);
-                            });
-                        Debug.Log("amount : " + amount);
-                        Debug.Log("goldsqueue : " + goldsQueue.Count);
+                                gold.SetActive(false);                                                                                          
+                                goldSequence.Kill(gold);                                
+                            });                        
                     }
                     break;
 
@@ -140,12 +138,17 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
-                        heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
-                        {
-                            heart.SetActive(false);
-                            heartQueue.Enqueue(heart);
-                            heart.transform.DOKill(true);
-                        });
+                        Sequence heartSequence = DOTween.Sequence();
+                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
+                        
+
+                        heartSequence
+                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                            .OnComplete(() =>
+                            {
+                                heart.SetActive(false);
+                                heartSequence.Pause();
+                            });                       
                     }
                     break;
 
@@ -164,12 +167,17 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
-                        diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
-                        {
-                            diamond.SetActive(false);
-                            DiamondQueue.Enqueue(diamond);
-                            diamond.transform.DOKill(true);
-                        });
+                        Sequence diamondSequence = DOTween.Sequence();
+                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
+                        
+
+                        diamondSequence
+                            .Append(diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                            .OnComplete(() =>
+                            {
+                                diamond.SetActive(false);                                
+                                diamondSequence.Pause();
+                            });                       
                     }
                     break;
             }
@@ -189,12 +197,10 @@ public class GoodsEffects : MonoBehaviour
                 break;
             case PaymentItem.Gold:
                 end = new Vector3(2, 894, 0f);
-                break;
+                break;                
         }
-        
-        // SBDebug.Log(string.Format("modle start"));
+                
         Instance.Prepare(goods, start);
-        Instance.ModelAnimate(amount, goods, speed, EaseType, start, middle, end);
-        // SBDebug.Log(string.Format("modle end"));
+        Instance.ModelAnimate(amount, goods, speed, EaseType, start, middle, end);        
     }
 }
