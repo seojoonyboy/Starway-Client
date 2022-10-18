@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using com.snowballs.SWHJ.type;
+using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.presenter;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -85,6 +87,7 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
+    // 재화 움직이는 함수
     public void ModelAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
     {
         for (int i = 0; i < amount; i++)
@@ -109,14 +112,15 @@ public class GoodsEffects : MonoBehaviour
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly).SetCapacity(200, 100);
 
-                        Debug.Log("DOTween : " + DOTween.logBehaviour.ToString());
-                                            
+                        GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goldTailEffect, gold, wayPoints[2]);
+
 
                         goldSequence
-                            .Join(gold.transform.DOLocalRotate(new Vector3(0, 1080, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
+                            .Join(gold.transform.DOLocalRotate(new Vector3(0, 1440, 0), 0.86f, RotateMode.FastBeyond360).SetEase(EaseType))
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+                                GoodsMove.ShowHitEffect(PaymentItem.Gold, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
                                 gold.SetActive(false);                                                                                          
                                 goldSequence.Kill(gold);                                
                             });                        
@@ -143,11 +147,13 @@ public class GoodsEffects : MonoBehaviour
                         
 
                         heartSequence
-                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))         
+                            .Join(heart.transform.DOScale(0.5f, 0.7f).SetEase(Ease.OutBounce))
+                            .Join(heart.transform.DOScale(1f, 0.7f).SetEase(Ease.OutBounce).SetDelay(0.2f))
                             .OnComplete(() =>
                             {
                                 heart.SetActive(false);
-                                heartSequence.Pause();
+                                heartSequence.Kill(heart);
                             });                       
                     }
                     break;
@@ -176,7 +182,7 @@ public class GoodsEffects : MonoBehaviour
                             .OnComplete(() =>
                             {
                                 diamond.SetActive(false);                                
-                                diamondSequence.Pause();
+                                diamondSequence.Kill(diamond);
                             });                       
                     }
                     break;
@@ -184,6 +190,7 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
+    //재화 통합 함수
     public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle)
     {
         Vector3 end = Vector3.zero;
@@ -200,7 +207,7 @@ public class GoodsEffects : MonoBehaviour
                 break;                
         }
                 
-        Instance.Prepare(goods, start);
-        Instance.ModelAnimate(amount, goods, speed, EaseType, start, middle, end);        
+        Prepare(goods, start);
+        ModelAnimate(amount, goods, speed, EaseType, start, middle, end);        
     }
 }
