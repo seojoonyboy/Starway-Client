@@ -23,6 +23,17 @@ namespace com.snowballs.SWHJ.client.view
         public MyCardSelectView MyCardSelectView { get { return this.myCardSelectView; } }
 
 
+        [SerializeField] private MyCardCardBookView myCardCardBookView;
+
+        public MyCardCardBookView MyCardCardBookView { get { return this.myCardCardBookView; } }
+
+
+        [SerializeField] private MyCardDeckView myCardDeckView;
+
+        public MyCardDeckView MyCardDeckView { get { return this.myCardDeckView; } }
+
+        /// /////////////////////
+
         [SerializeField] private MyCardDecorateView myCardDecorateView;
 
         public MyCardDecorateView MyCardDecorateView { get { return this.myCardDecorateView; } }
@@ -46,23 +57,41 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject decorationTop;
         public GameObject DecorationTop { get { return this.decorationTop; } }
 
+        [SerializeField] private GameObject cardbookTop;
+        public GameObject CardbookTop { get { return this.cardbookTop; } }
 
+        [SerializeField] private GameObject deckTop;
+        public GameObject DeckTop { get { return this.deckTop; } }
         public void RefreshTop(MyCardScene.STATE state)
         {
             switch(state)
             {
                 case MyCardScene.STATE.Main:
                     this.mainTop.gameObject.SetActive(true);
-                    this.selectLeaderTop.gameObject.SetActive(false);
                     this.selectCardTop.gameObject.SetActive(false);
-                    this.decorationTop.gameObject.SetActive(false);
+                    this.cardbookTop.gameObject.SetActive(false);
+                    this.deckTop.gameObject.SetActive(false);
                     break;
 
                 case MyCardScene.STATE.SelectCard:
                     this.mainTop.gameObject.SetActive(false);
-                    this.selectLeaderTop.gameObject.SetActive(false);
                     this.selectCardTop.gameObject.SetActive(true);
-                    this.decorationTop.gameObject.SetActive(false);
+                    this.cardbookTop.gameObject.SetActive(false);
+                    this.deckTop.gameObject.SetActive(false);
+                    break;
+
+                case MyCardScene.STATE.CardBook:
+                    this.mainTop.gameObject.SetActive(false);
+                    this.selectCardTop.gameObject.SetActive(false);
+                    this.cardbookTop.gameObject.SetActive(true);
+                    this.deckTop.gameObject.SetActive(false);
+                    break;
+
+                case MyCardScene.STATE.Deck:
+                    this.mainTop.gameObject.SetActive(false);
+                    this.selectCardTop.gameObject.SetActive(false);
+                    this.cardbookTop.gameObject.SetActive(false);
+                    this.deckTop.gameObject.SetActive(true);
                     break;
             }
         }

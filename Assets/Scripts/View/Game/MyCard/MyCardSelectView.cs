@@ -1,5 +1,6 @@
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
+using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
@@ -12,6 +13,31 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class MyCardSelectView : View
     {
+        public enum ViewState
+        {
+            LevelUp,
+            Skill,
+            Reward,
+            Decorate,
+        }
+
+        [SerializeField] private MyCardSelectLevelView myCardSelectLevelView;
+
+        public MyCardSelectLevelView MyCardSelectLevelView
+        {
+            get
+            {
+                return this.myCardSelectLevelView;
+            }
+        }
+
+        [SerializeField] private TMP_Text level;
+        [SerializeField] private TMP_Text exp;
+        [SerializeField] private Image value;
+
+
+
+
         public class Params
         {
             public bool isEquip;
@@ -36,6 +62,13 @@ namespace com.snowballs.SWHJ.client.view
             public string decoButtonText;
             public string equipButtonText;
             public string releaseButtonText;
+
+            /// <summary>
+            /// 
+            /// </summary>
+            public string level;
+            public string exp;
+            public float gaugeValue;
         }
 
         [SerializeField] private Image grade;
@@ -73,21 +106,67 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] TMP_Text upgradeRewardText;
         [SerializeField] TMP_Text upgradeText;
 
+
+        [SerializeField] private GameObject viewObj;
+
+        ViewState state = ViewState.LevelUp;
+
         bool isSetScrollPosition;
         public enum EVENT
         {
-            Back,
+            /*Back,
             Help,
             Enjoy,
             Message,
             Upgrade,
             Decorate,
             Equip,
-            Release,
+            Release,*/
+
+            Back,
+
+            LevelUp,
+            Skill,
+            Reward,
+            Decorate,
         }
+
+        public void ChangeView(ViewState state)
+        {
+            this.state = state;
+
+            switch (state)
+            {
+                case ViewState.LevelUp:
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+
+                case ViewState.Skill:
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+
+                case ViewState.Reward:
+                    this.viewObj.transform.DOLocalMove(new Vector3(-6000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+
+                case ViewState.Decorate:
+                    this.viewObj.transform.DOLocalMove(new Vector3(-9000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+            }
+        }
+
 
         public void RefreshSelectCard(Params param, bool isScroll = true)
         {
+            this.exp.text = param.exp;
+
+            //this.value.fillAmount = param.gaugeValue;
+            this.value.DOFillAmount(param.gaugeValue, 0.5f).SetEase(Ease.OutQuint);
+
+
+            /////////////////////////////////////
+
+
             this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade - 1);
             this.gradeText.text = param.gradeText;
 
@@ -176,7 +255,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.scrollrect.verticalNormalizedPosition = 1f - value;
             }
         }
-
+        /*
         public void OnClickEquip(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
@@ -212,19 +291,36 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Message, go);
         }
-
-        public void OnClickDecorate(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Decorate, go);
-        }
-
+        */
         public void OnClickBack(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Back, go);
         }
 
+
+
+
+        public void OnClickLevelUp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.LevelUp, go);
+        }
+        public void OnClickSkill(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Skill, go);
+        }
+        public void OnClickReward(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Reward, go);
+        }
+        public void OnClickDecorate(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Decorate, go);
+        }
 
     }
 }

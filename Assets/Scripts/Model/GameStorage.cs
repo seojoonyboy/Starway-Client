@@ -1965,7 +1965,7 @@ namespace com.snowballs.SWHJ.client.model
     {
         // 모든카드가 들어있음.
         private List<CardItem> cardResource;
-        public List<CardItem> CardrResources => this.cardResource;
+        public List<CardItem> CardResources => this.cardResource;
 
 
         // 내가 들고있는 카드.

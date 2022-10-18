@@ -13,6 +13,9 @@ namespace com.snowballs.SWHJ.client.view
         public MyCardMainCardView MyCardMainCardView { get { return this.myCardMainCardView; } }
 
 
+
+
+
         [SerializeField] private MyCardMainDecorationView myCardMainDecorationView;
         public MyCardMainDecorationView MyCardMainDecorationView { get { return this.myCardMainDecorationView; } }
 
@@ -28,6 +31,9 @@ namespace com.snowballs.SWHJ.client.view
 
             MyCard,
             Decoration,
+
+            Cardbook,
+            Deck,
         }
 
 
@@ -70,6 +76,18 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Decoration, go);
+        }
+
+        public void OnCardbook(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Cardbook, go);
+        }
+
+        public void OnDeck(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Deck, go);
         }
     }
 }
