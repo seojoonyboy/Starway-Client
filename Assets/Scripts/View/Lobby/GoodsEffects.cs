@@ -109,7 +109,7 @@ public class GoodsEffects : MonoBehaviour
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
                         
-                        gold.transform.DOKill();
+                        //gold.transform.DOKill();
 
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
@@ -117,9 +117,11 @@ public class GoodsEffects : MonoBehaviour
                             .OnComplete(() =>
                             {
                                 gold.SetActive(false);
-                                goldsQueue.Enqueue(gold);
+                                goldsQueue.Enqueue(gold);                                
                                 goldSequence.Kill(true);
-                            });                       
+                            });
+                        Debug.Log("amount : " + amount);
+                        Debug.Log("goldsqueue : " + goldsQueue.Count);
                     }
                     break;
 
@@ -142,6 +144,7 @@ public class GoodsEffects : MonoBehaviour
                         {
                             heart.SetActive(false);
                             heartQueue.Enqueue(heart);
+                            heart.transform.DOKill(true);
                         });
                     }
                     break;
@@ -165,6 +168,7 @@ public class GoodsEffects : MonoBehaviour
                         {
                             diamond.SetActive(false);
                             DiamondQueue.Enqueue(diamond);
+                            diamond.transform.DOKill(true);
                         });
                     }
                     break;
@@ -178,10 +182,10 @@ public class GoodsEffects : MonoBehaviour
         switch (goods)
         {
             case PaymentItem.FreeDiamond:
-                end = new Vector3(250f, 894f, 0f);
+                end = new Vector3(293f, 894.5f, 0f);
                 break;
             case PaymentItem.Heart:
-                end = new Vector3(-250f, 894f, 0f);
+                end = new Vector3(-247.6f, 894f, 0f);
                 break;
             case PaymentItem.Gold:
                 end = new Vector3(2, 894, 0f);
