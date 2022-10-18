@@ -99,16 +99,18 @@ namespace com.snowballs.SWHJ.client.view
 
         private void Awake()
         {
-            if (this.gameObject.transform.parent.name == "LeftVerticalGroup")
+            if (this.gameObject.transform.parent != null)
             {
-                IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Left);
-            }
-            else if (this.gameObject.transform.parent.name == "RightVerticalGroup")
-            {
-                IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Right);
+                if (this.gameObject.transform.parent.name == "LeftVerticalGroup")
+                {
+                    IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Left);
+                }
+                else if (this.gameObject.transform.parent.name == "RightVerticalGroup")
+                {
+                    IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Right);
+                }
             }
         }
-
         public void Refresh(Params p)
         {
             this.maxGaugeValue = p.maxGaugeValue;

@@ -30,8 +30,8 @@ namespace Assets.Scripts.Particle
         {
             iconCallback = callback;
 
-            showSequence = DOTween.Sequence().
-                SetAutoKill(false)
+            showSequence = DOTween.Sequence()
+                .SetAutoKill(false)
                 .Append(icon.transform.DOLocalMoveX(0, iconSpeed).From((float)direction, false))
                 .Join(icon.transform.DOScale(1, scaleSpeed).From(0).SetEase(Ease.OutBounce))
                 .Join(icon.GetComponent<CanvasGroup>().DOFade(1, fadeSpeed).From(0));

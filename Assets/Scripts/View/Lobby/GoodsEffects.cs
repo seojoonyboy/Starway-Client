@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using com.snowballs.SWHJ.type;
+using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -116,6 +119,7 @@ public class GoodsEffects : MonoBehaviour
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
                                 gold.SetActive(false);
                                 goldsQueue.Enqueue(gold);
                                 goldSequence.Kill(true);
