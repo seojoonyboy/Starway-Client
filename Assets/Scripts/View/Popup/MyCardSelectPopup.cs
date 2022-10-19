@@ -9,6 +9,17 @@ using Snowballs.Sheets;
 public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 {
 
+    // 노말모드 리더카드 리스트.
+    [HideInInspector]
+    public List<int?> normalLeaderList = new List<int?>()
+    {
+        null, null, null
+    };
+
+    // 노말모드 리더카드 리스트.
+    [HideInInspector]
+    public List<int?> battleLeaderList = new List<int?>();
+
     public enum PopupType
     {
         NoramlMode, // 일반모드 리더 선택.
@@ -50,9 +61,12 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     MyCardCellView.OnEventListener onEventListener;
 
+    PopupType popupType = PopupType.NoramlMode;
+
     public new class Params : Popup.Params
     {
-
+        public PopupType type;
+        public int artistCount;
     }
 
     public override void OnOpen()
@@ -63,9 +77,60 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
         Params param = (Params)this.paramBuffer;
 
-        SetData();
+        this.popupType = param.type;
+
+        InitLeader(param);
+
+        SetData(param);
     }
-    MyCardRowCellView.Params GetCardParam(int dataIndex)
+
+    void InitLeader(Params param)
+    {
+        switch (param.type)
+        {
+            case PopupType.NoramlMode:
+                for (int i = 0; i < GameStorage.MyCardStorage.LeaderCards.Count; i++)
+                {
+                    if (GameStorage.MyCardStorage.LeaderCards[i] != null)
+                    {
+                        normalLeaderList[i] = GameStorage.MyCardStorage.MyCardResource.IndexOf(GameStorage.MyCardStorage.LeaderCards[i]);
+                    }
+                    else
+                    {
+                        normalLeaderList[i] = null;
+                    }
+                }
+                break;
+
+            case PopupType.BattleMode:
+
+                // 초기화.
+                for (int i = 0; i < param.artistCount; i++)
+                {
+                    this.battleLeaderList.Add(null);
+                }
+
+                for (int i = 0; i < GameStorage.MyCardStorage.BattleLeaderCards.Count; i++)
+                {
+                    if (GameStorage.MyCardStorage.BattleLeaderCards[i] != null)
+                    {
+                        battleLeaderList[i] = GameStorage.MyCardStorage.MyCardResource.IndexOf(GameStorage.MyCardStorage.BattleLeaderCards[i]);
+                    }
+                    else
+                    {
+                        battleLeaderList[i] = null;
+                    }
+                }
+
+                break;
+
+
+            case PopupType.Decoration:
+                break;
+        }
+    }
+
+    MyCardRowCellView.Params GetCardParam(int dataIndex, PopupType type)
     {
         MyCardRowCellView.Params param = new MyCardRowCellView.Params();
 
@@ -109,13 +174,57 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
 
             param.showSkillIcon = false;
-            param.isEquip = false;
+
+            switch(type)
+            {
+                case PopupType.NoramlMode:
+
+                    param.isEquip = normalLeaderList.Contains(dataIndex);
+
+                    if (param.isEquip)
+                    {
+                        for (int i = 0; i < normalLeaderList.Count; i++)
+                        {
+                            if (normalLeaderList[i] != null)
+                            {
+                                if (normalLeaderList[i] == dataIndex)
+                                {
+                                    param.equipIndex = i;
+                                }
+                            }
+                        }
+                    }
+
+                    break;
+
+                case PopupType.BattleMode:
+
+                    param.isEquip = battleLeaderList.Contains(dataIndex);
+
+                    if (param.isEquip)
+                    {
+                        for (int i = 0; i < battleLeaderList.Count; i++)
+                        {
+                            if (battleLeaderList[i] != null)
+                            {
+                                if (battleLeaderList[i] == dataIndex)
+                                {
+                                    param.equipIndex = i;
+                                }
+                            }
+                        }
+                    }
+
+                    break;
+            }
+
+   
         }
 
         return param;
     }
 
-    public void SetData()
+    public void SetData(Params param)
     {
         var Cards = GameStorage.MyCardStorage.MyCardResource;
         this.maxCount = Cards.Count;
@@ -123,7 +232,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         this.onEventListener = (cell, view, cellIndex, dataIndex) =>
         {        
             int index = cell.Di + dataIndex;
-            return GetCardParam(index);
+            return GetCardParam(index, param.type);
         };
 
         this.scroller.ReloadData();
@@ -156,11 +265,77 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
             {
                 CommonProcessController.PlayButtonSound();
-                //  this.DoEvent(EVENT.Item, arg);
+
+                int index = int.Parse(((GameObject)arg).name);
+                this.SetLeader(index);
             });
         });
 
         // return the cell to the scroller
         return cellView;
+    }
+
+    void SetLeader(int dataIndex)
+    {
+        SBDebug.Log("dataIndex = " + dataIndex);
+
+        switch(popupType)
+        {
+            case PopupType.NoramlMode:
+
+                if (this.normalLeaderList.Contains(dataIndex))
+                {
+                    for (int i = 0; i < this.normalLeaderList.Count; i++)
+                    {
+                        if (this.normalLeaderList[i] == dataIndex)
+                        {
+                            this.normalLeaderList[i] = null;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < this.normalLeaderList.Count; i++)
+                    {
+                        if (this.normalLeaderList[i] == null)
+                        {
+                            this.normalLeaderList[i] = dataIndex;
+                            break;
+                        }
+                    }
+                }
+
+                break;
+
+            case PopupType.BattleMode:
+
+                if (this.battleLeaderList.Contains(dataIndex))
+                {
+                    for (int i = 0; i < this.battleLeaderList.Count; i++)
+                    {
+                        if (this.battleLeaderList[i] == dataIndex)
+                        {
+                            this.battleLeaderList[i] = null;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < this.battleLeaderList.Count; i++)
+                    {
+                        if (this.battleLeaderList[i] == null)
+                        {
+                            this.battleLeaderList[i] = dataIndex;
+                            break;
+                        }
+                    }
+                }
+
+                break;
+        }
+
+        this.scroller.RefreshActiveCellViews();
     }
 }

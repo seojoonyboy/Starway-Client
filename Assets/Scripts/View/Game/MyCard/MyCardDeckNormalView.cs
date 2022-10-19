@@ -5,109 +5,53 @@ using TMPro;
 using UnityEngine;
 namespace com.snowballs.SWHJ.client.view
 {
-    public class MyCardDeckNormalView : View, IEnhancedScrollerDelegate
+    public class MyCardDeckNormalView : View
     {
+        [SerializeField] private List<MyCardMainLeaderView> leaders;
+
+        bool isBindEvent = false;
+
         public enum EVENT
         {
-            Item,
+            Equip,
+            Card,
 
             AutoEquip,
             Release,
         }
 
-        // 스크롤
-        [SerializeField] private EnhancedScroller scroller;
-
-        // 스크롤에서 생성되어지는 프리팹
-        [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-
-        // 한줄에 아이템 개수.
-        [SerializeField] private int numberOfCellsPerRow = 4;
-
-        public int NumberOfCellsPerRow
+        public class Param
         {
-            get
+            public List<MyCardMainLeaderView.Param> items;
+        }
+
+        public void Refresh(Param param)
+        {
+            for (int i = 0; i < leaders.Count; i++)
             {
-                return this.numberOfCellsPerRow;
-            }
-        }
+                this.leaders[i].Refresh(param.items[i]);
 
-        // 기본 Cell의 높이 값.
-        [SerializeField] private float cellHeight;
-
-        public float CellHeight
-        {
-            get
-            {
-                return this.cellHeight;
-            }
-        }
-
-
-        // 총 아이템 개수.
-        private int maxCount;
-
-        MyCardCellView.OnEventListener onEventListener;
-
-        public void Start()
-        {
-        //    this.scroller.Delegate = this;
-        }
-
-
-        public void SetData(int maxCount, MyCardCellView.OnEventListener eventListener)
-        {
-            this.maxCount = maxCount;
-            this.onEventListener = eventListener;
-            this.scroller.ReloadData();
-        }
-
-
-        public void RefreshScroll()
-        {
-            this.scroller.RefreshActiveCellViews();
-        }
-
-        public int GetNumberOfCells(EnhancedScroller scroller)
-        {
-            return Mathf.CeilToInt((float)maxCount / (float)numberOfCellsPerRow);
-        }
-
-        public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
-        {
-            return this.cellHeight;
-        }
-
-        public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
-        {
-            MyCardCellView cellView = scroller.GetCellView(cellViewPrefab) as MyCardCellView;
-
-            // data index of the first sub cell
-            var di = dataIndex * this.numberOfCellsPerRow;
-
-            cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
-            cellView.dataIndex = dataIndex;
-            cellView.cellIndex = cellIndex;
-
-            // pass in a reference to our data set with the offset for this cell
-            cellView.SetData(this.onEventListener, di, (rowCellView) =>
-            {
-                rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
+                if (!isBindEvent)
                 {
-                    CommonProcessController.PlayButtonSound();
-                    this.DoEvent(EVENT.Item, arg);
-                });
-            });
+                    this.leaders[i].BindEvent(MyCardMainLeaderView.EVENT.Equip, (evt, arg) =>
+                    {
+                        CommonProcessController.PlayButtonSound();
+                        this.DoEvent(EVENT.Equip, arg);
+                    });
 
-            // return the cell to the scroller
-            return cellView;
+                    this.leaders[i].BindEvent(MyCardMainLeaderView.EVENT.Card, (evt, arg) =>
+                    {
+                        CommonProcessController.PlayButtonSound();
+                        this.DoEvent(EVENT.Card, arg);
+                    });
+     
+                }
+            }
+
+            isBindEvent = true;
+
         }
 
-        public void OnItem(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Item, go);
-        }
 
         public void OnAutoEquip(GameObject go)
         {
@@ -115,7 +59,8 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.AutoEquip, go);
         }
 
-        public void OnRelease(GameObject go)
+
+        public void OnAllRelease(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Release, go);

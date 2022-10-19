@@ -105,9 +105,16 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Back, (evt, arg) => { this.OnDeckBack((GameObject)arg); });
             this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Normal, (evt, arg) => { this.OnDeckNormal((GameObject)arg); });
             this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Battle, (evt, arg) => { this.OnDeckBattle((GameObject)arg); });
-            this.myCardView.MyCardDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Item, (evt, arg) => { this.OnNormalDeckCard((GameObject)arg); });
-            this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.Item, (evt, arg) => { this.OnBattleDeckCard((GameObject)arg); });
 
+            this.myCardView.MyCardDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnNormalDeckEquip((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Card, (evt, arg) => { this.OnNormalDeckCard((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnNormalDeckAutoEquip((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Release, (evt, arg) => { this.OnNormalDeckRelease((GameObject)arg); });
+
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.Equip, (evt, arg) => { this.OnBattleDeckEquip((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.Card, (evt, arg) => { this.OnBattleDeckCard((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.AutoEquip, (evt, arg) => { this.OnBattleDeckAutoEquip((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.Release, (evt, arg) => { this.OnBattleDeckRelease((GameObject)arg); });
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Empty, (evt, arg) => { this.OnEmpty((GameObject)arg); });
         }
@@ -364,7 +371,161 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
-        
+        void OnNormalDeckEquip(GameObject go)
+        {
+            MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
+
+            param.Code = 60;
+            param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+            param.type = MyCardSelectPopup.PopupType.NoramlMode;
+
+            var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                     var selectPopup = (MyCardSelectPopup)popup;
+
+                    List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+                    List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>(3)
+                    {
+                         null, null, null
+                    };
+
+                    for (int i = 0; i < selectPopup.normalLeaderList.Count; i++)
+                    {
+                        if (selectPopup.normalLeaderList[i] != null)
+                        {
+                            MyCardStorage.CardItem card = GameStorage.MyCardStorage.MyCardResource[selectPopup.normalLeaderList[i].Value];
+
+                            CardDelegateDto dtd = new CardDelegateDto(card.cardID, i + 1);
+
+                            delegateDto.Add(dtd);
+
+                            leader[i] = card;
+                        }
+                        else
+                        {
+                            leader[i] = null;
+                        }
+                    }
+
+                    CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    CardDelegateListDto dtoList = listDto;
+
+                    RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dtoList, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+                    networkManager.SetDelegate(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            LoadingIndicator.Hide();
+
+                            GameStorage.MyCardStorage.SetLeaderCard(leader);
+
+                            Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                            this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            // 예외 처리 필요. 
+                            // 팝업을 띄우던가
+                        }
+                    });
+                }
+            });
+        }
+
+        void OnBattleDeckEquip(GameObject go)
+        {
+            MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
+
+            param.Code = 60;
+            param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+            param.type = MyCardSelectPopup.PopupType.BattleMode;
+            param.artistCount = 8; // 임시임.
+
+            var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    var selectPopup = (MyCardSelectPopup)popup;
+
+                    List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>();
+                    for (int i = 0; i < param.artistCount; i++)
+                    {
+                        leader.Add(null);
+                    }
+
+                    for (int i = 0; i < selectPopup.battleLeaderList.Count; i++)
+                    {
+                        if (selectPopup.battleLeaderList[i] != null)
+                        {
+                            MyCardStorage.CardItem card = GameStorage.MyCardStorage.MyCardResource[selectPopup.battleLeaderList[i].Value];
+
+                            leader[i] = card;
+                        }
+                        else
+                        {
+                            leader[i] = null;
+                        }
+                    }
+
+                    // 서버 통신 추가 필요.                   
+                    GameStorage.MyCardStorage.SetBattleLeaderCard(leader);
+
+                    // 임시임.
+                    string list = string.Empty;
+
+                    for (int i = 0; i < GameStorage.MyCardStorage.BattleLeaderCards.Count; i++)
+                    {
+                        if (GameStorage.MyCardStorage.BattleLeaderCards[i] != null)
+                        {
+                            if (string.IsNullOrEmpty(list))
+                            {
+                                list += string.Format("{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
+                            }
+                            else
+                            {
+                                list += string.Format("&{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
+                            }
+                        }
+                        else
+                        {
+                            if (string.IsNullOrEmpty(list))
+                            {
+                                list += string.Format("{0}", "0");
+                            }
+                            else
+                            {
+                                list += string.Format("&{0}", "0");
+                            }
+                        }
+                    }
+                    GameStorage.MyCardStorage.BattleCardLeader = list;
+                    // 임시 여기까지.
+
+
+
+
+
+                    Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                    this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                }
+            });
+        }
+
+
+
         void OnNormalDeckCard(GameObject go)
         {
             int index = int.Parse(go.name);
@@ -373,7 +534,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Deck:
 
-                    selectedCard = GameStorage.MyCardStorage.CardResources[index];
+                    selectedCard = GameStorage.MyCardStorage.LeaderCards[index - 1];
                     GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
 
                     if (selectedCard.grade == CardGradeType.None)
@@ -394,6 +555,74 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
+        void OnNormalDeckAutoEquip(GameObject go)
+        {
+            if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+                return;
+
+            GameStorage.MyCardStorage.PreAutoEuqip();
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            CardDelegateListDto dto = GameStorage.MyCardStorage.GetCurrnetDelegateListDto();
+
+            RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+            networkManager.SetDelegate(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    LoadingIndicator.Hide();
+
+                    GameStorage.MyCardStorage.AutoEquip();
+
+                    Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                    this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
+        }
+
+        void OnNormalDeckRelease(GameObject go)
+        {
+            if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0)
+            {
+                return;
+            }
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            CardDelegateListDto dto = GameStorage.MyCardStorage.AllReleaseDelegateListDto();
+
+            RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+            networkManager.SetDelegate(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    GameStorage.MyCardStorage.ReleaseAllLeader();
+                    LoadingIndicator.Hide();
+
+                    Toast.Active(LocaleController.GetSystemLocale(17), 0.8f);
+
+                    this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
+        }
 
         void OnBattleDeckCard(GameObject go)
         {
@@ -403,7 +632,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Deck:
 
-                    selectedCard = GameStorage.MyCardStorage.CardResources[index];
+                    selectedCard = GameStorage.MyCardStorage.BattleLeaderCards[index - 1];
                     GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
 
                     if (selectedCard.grade == CardGradeType.None)
@@ -426,7 +655,67 @@ namespace com.snowballs.SWHJ.presenter
 
 
 
+        void OnBattleDeckAutoEquip(GameObject go)
+        {
+            if (GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+                return;
 
+            GameStorage.MyCardStorage.PreAutoBattleEuqip();
+
+            GameStorage.MyCardStorage.AutoBattleEquip();
+
+
+            // 임시임.
+            string list = string.Empty;
+
+            for (int i = 0; i < GameStorage.MyCardStorage.BattleLeaderCards.Count; i++)
+            {  
+                if (GameStorage.MyCardStorage.BattleLeaderCards != null)
+                {
+                    if (string.IsNullOrEmpty(list))
+                    {
+                        list += string.Format("{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
+                    }
+                    else
+                    {
+                        list += string.Format("&{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
+                    }
+                }
+                else
+                {
+                    if (string.IsNullOrEmpty(list))
+                    {
+                        list += string.Format("{0}", "0");
+                    }
+                    else
+                    {
+                        list += string.Format("&{0}", "0");
+                    }
+                }
+            }
+            GameStorage.MyCardStorage.BattleCardLeader = list;
+            // 임시 여기까지.
+
+            Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+
+        }
+
+        void OnBattleDeckRelease(GameObject go)
+        {
+            if (GameStorage.MyCardStorage.GetBattleLeaderCardCount() == 0)
+            {
+                return;
+            }
+
+            GameStorage.MyCardStorage.ReleaseAllBattleLeader();
+
+            Toast.Active(LocaleController.GetSystemLocale(17), 0.8f);
+
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+
+        }
 
         public void OnMyCardFilter(GameObject go)
         {
@@ -454,6 +743,7 @@ namespace com.snowballs.SWHJ.presenter
             param.Code = 60;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
+            param.type = MyCardSelectPopup.PopupType.Decoration;
 
             var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
             {
@@ -462,7 +752,6 @@ namespace com.snowballs.SWHJ.presenter
 
                 }
             });
-
         }
 
         void OnDecoItemProbability()
@@ -718,12 +1007,95 @@ namespace com.snowballs.SWHJ.presenter
 
 
                 case STATE.Deck:
+
+                    this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(GetNormalLeaderCardParam());
+                    this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
+
                     this.myCardView.RefreshTop((STATE)this.State);
                     break;
 
 
             }
         }
+
+        MyCardDeckNormalView.Param GetNormalLeaderCardParam()
+        {
+            MyCardDeckNormalView.Param param = new MyCardDeckNormalView.Param();
+
+            List<MyCardMainLeaderView.Param> cardParams = new List<MyCardMainLeaderView.Param>();
+            for (int i = 0; i < 3; i++)
+            {
+                MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
+
+                var cards = GameStorage.MyCardStorage.LeaderCards;
+
+                if (i < cards.Count)
+                {
+                    if (cards[i] != null)
+                    {
+                        leader.isEquip = true;
+                        leader.grade = cards[i].grade;
+                        leader.cardParam = this.GetSmallCardParam(cards[i]);
+                        leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                    }
+                    else
+                    {
+                        leader.isEquip = false;
+                    }
+                }
+                else
+                {
+                    leader.isEquip = false;
+                }
+
+                cardParams.Add(leader);
+            }
+
+            param.items = cardParams;
+
+
+            return param;
+        }
+
+        MyCardDeckBattleView.Param GetBattleLeaderCardParam()
+        {
+            MyCardDeckBattleView.Param param = new MyCardDeckBattleView.Param();
+
+
+            List<MyCardMainLeaderView.Param> cardParams = new List<MyCardMainLeaderView.Param>();
+            for (int i = 0; i < 8; i++)
+            {
+                MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
+
+                var cards = GameStorage.MyCardStorage.BattleLeaderCards;
+
+                if (i < cards.Count)
+                {
+                    if (cards[i] != null)
+                    {
+                        leader.isEquip = true;
+                        leader.grade = cards[i].grade;
+                        leader.cardParam = this.GetSmallCardParam(cards[i]);
+                        leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                    }
+                    else
+                    {
+                        leader.isEquip = false;
+                    }
+                }
+                else
+                {
+                    leader.isEquip = false;
+                }
+
+                cardParams.Add(leader);
+            }
+
+            param.items = cardParams;
+
+            return param;
+        }
+
 
         MyCardSelectView.Params GetSelectCardParam()
         {

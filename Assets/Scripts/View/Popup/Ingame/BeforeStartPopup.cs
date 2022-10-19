@@ -738,7 +738,7 @@ public class BeforeStartPopup : Popup
             {
                 LoadingIndicator.Hide();
 
-                GameStorage.MyCardStorage.AutoEuqip();
+                GameStorage.MyCardStorage.AutoEquip();
                 Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
                 
                 this.InitLeaderCards();
