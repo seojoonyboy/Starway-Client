@@ -233,8 +233,8 @@ public class CardSkillController : BaseController
                     Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
                     skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
                     
-                    skillEffectParams.from = args.tf.gameObject.transform.position;
-                    skillEffectParams.parent = sc.transform;
+                    // skillEffectParams.from = args.tf.gameObject.transform.position;
+                    // skillEffectParams.parent = sc.transform;
                     
                     GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
                     GameObject effectObj = Instantiate(effectPrefab);
@@ -247,12 +247,14 @@ public class CardSkillController : BaseController
                     }
                     else
                     {
-                        effectView.GetComponent<IngameCardSkillEffectView>()
-                            .OnMove(skillEffectParams, () =>
-                            {
-                                isFinishedMove = true;
-                                Destroy(effectObj);
-                            });
+                        // effectView.GetComponent<IngameCardSkillEffectView>()
+                        //     .OnMove(skillEffectParams, () =>
+                        //     {
+                        //         isFinishedMove = true;
+                        //         Destroy(effectObj);
+                        //     });
+                        isFinishedMove = true;
+                        Destroy(effectObj);
                     }
                     
                     yield return new WaitUntil(() => isFinishedMove);
@@ -271,13 +273,13 @@ public class CardSkillController : BaseController
                 var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
                 if (args != null)
                 {
-                    GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
-                    glowEffectObj.name = "glowEffectObj";
+                    // GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
+                    // glowEffectObj.name = "glowEffectObj";
                     // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
                     // selfDestroy.interval = 3.0f;
 
-                    newBlock.cardGrade = args.cardSkillSet.GradeType;
-                    newBlock.cardSkillCode = args.cardSkillCode;
+                    // newBlock.cardGrade = args.cardSkillSet.GradeType;
+                    // newBlock.cardSkillCode = args.cardSkillCode;
                 }
                 
                 this.stage.AddBlock(cell, newBlock);
