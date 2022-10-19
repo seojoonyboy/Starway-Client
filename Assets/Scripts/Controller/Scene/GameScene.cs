@@ -129,10 +129,14 @@ namespace com.snowballs.SWHJ.presenter
         public GoodsEffects GoodsEffects => this.goodsEffects;
         
         [SerializeField] private GameObject goldHitEffect;
-        [SerializeField] private GameObject goldTailEffect;
+        [SerializeField] private GameObject heartHitEffect;
+        [SerializeField] private GameObject diaHitEffect;
+        [SerializeField] private GameObject goodsTailEffect;
 
-        public GameObject _goldTailEffect => this.goldTailEffect;
+        public GameObject _goodsTailEffect => this.goodsTailEffect;
         public GameObject _goldHitEffect => this.goldHitEffect;
+        public GameObject _heartHitEffect => this.heartHitEffect;
+        public GameObject _diaHitEffect => this.diaHitEffect;
         void Start()
         {
             Instance = this;

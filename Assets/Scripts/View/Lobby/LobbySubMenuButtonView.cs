@@ -96,19 +96,6 @@ namespace com.snowballs.SWHJ.client.view
 
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
         }
-
-        private void Awake()
-        {
-            if (this.gameObject.transform.parent.name == "LeftVerticalGroup")
-            {
-                IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Left);
-            }
-            else if (this.gameObject.transform.parent.name == "RightVerticalGroup")
-            {
-                IconAppear.InScene(showSequence, this.gameObject, IconAppear.Direction.Right);
-            }
-        }
-
         public void Refresh(Params p)
         {
             this.maxGaugeValue = p.maxGaugeValue;
