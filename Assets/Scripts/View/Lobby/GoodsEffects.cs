@@ -109,6 +109,8 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
+                        GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goldTailEffect, gold, wayPoints[2]);
+
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
                         
