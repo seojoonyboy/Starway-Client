@@ -24,6 +24,11 @@ using com.snowballs.SWHJ.Foundation;
 using Coffee.UIEffects;
 using DG.Tweening;
 using Assets.Scripts.Controller.Scene.SceneChange;
+using Assets.Scripts.Particle;
+using UnityEditor.Experimental.GraphView;
+using System.Drawing;
+using Unity.VisualScripting;
+using System.Management.Instrumentation;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -42,6 +47,13 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private GoldEffect coinEffect;
         [SerializeField] private PassEffect passEffect;
+
+        [SerializeField] private GameObject leftVerticalGroup;
+        public GameObject _leftVerticalGroup => this.leftVerticalGroup;
+
+        [SerializeField] private GameObject rightVerticalGroup;
+        public GameObject _rightVerticalGroup=>this.rightVerticalGroup;
+
         public enum STATE
         {
             None = 0,
@@ -59,7 +71,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffectNumReset();
+            SceneChange.SceneChangeEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime + 1.0f);
 
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
 
@@ -67,12 +79,10 @@ namespace com.snowballs.SWHJ.presenter
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
-
-            SceneChange.SceneChangeEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime + 1.0f);
         }
 
         private void Start()
-        {    
+        {
             GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.Depth;
             this.BindMainViewEvents();
             this.AddNotify();
@@ -90,6 +100,17 @@ namespace com.snowballs.SWHJ.presenter
             //test code
             //OpenChallengeModePopup();
             //end test code
+            
+            // 상단 아이콘 이펙트 추가
+            foreach (Transform rightChild in _rightVerticalGroup.transform)
+            {
+                IconAppear.InScene(rightChild.gameObject, IconAppear.Direction.Right);
+            }
+            foreach (Transform leftChild in _leftVerticalGroup.transform)
+            {
+                IconAppear.InScene(leftChild.gameObject, IconAppear.Direction.Left);
+            }
+
         }
 
         protected override void OnBack()
@@ -202,7 +223,6 @@ namespace com.snowballs.SWHJ.presenter
                     
                     SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                     {
-                      
                         LoadingIndicator.Hide();
                     });
                 });
@@ -1773,6 +1793,7 @@ namespace com.snowballs.SWHJ.presenter
                 .ToList();
             lobbyView.leftSubMenu.Refresh(leftSubMenuParam, OnClickSideBtn);
 
+            
             LobbySubMenu.Params rightSubMenuParam = new LobbySubMenu.Params();
             rightSubMenuParam.lobbyView = lobbyView;
             rightSubMenuParam.iconDatas = rightLobbyIcons

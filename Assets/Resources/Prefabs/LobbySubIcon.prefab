@@ -805,9 +805,6 @@ MonoBehaviour:
   newMark: {fileID: 8442399584068084067}
   innerNewMark: {fileID: 4559575776628795792}
   newMarkNumberText: {fileID: 4697152393434653739}
-  verticalGroup:
-  - {fileID: 0}
-  - {fileID: 0}
   lobbyIconData:
     Code: 0
     LobbyIconType: 0
@@ -984,7 +981,7 @@ MonoBehaviour:
   isFrom: 0
   isIndependentUpdate: 0
   autoKill: 0
-  autoGenerate: 1
+  autoGenerate: 0
   isActive: 1
   isValid: 1
   target: {fileID: 8725620016835217030}
