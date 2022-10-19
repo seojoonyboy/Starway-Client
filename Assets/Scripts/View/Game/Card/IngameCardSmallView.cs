@@ -69,6 +69,7 @@ public class IngameCardSmallView : CardView
             this.background.texture = this.defaultBg;
         }
 
+        _params.cardTransform = transform;
         _params.skillIcon = this.skillIcon;
         this.isUsed = false;
     }

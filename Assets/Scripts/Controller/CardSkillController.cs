@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
@@ -12,43 +11,6 @@ public class CardSkillController : BaseController
 {
     [SerializeField] private Camera UICamera;
     private System.Random Random = new System.Random();
-
-    public bool isCardUsed = false;
-    public void OnClickCardSkill(
-        int cardSkillCode, 
-        CardSkillSet cardSkillSet, 
-        Transform cardPos, 
-        GameObject tailPrefab, 
-        GameObject glowPrefab,
-        Texture2D skillBlockTexture,
-        Texture2D skillBlockBeforeRemoveEffectTexture)
-    {
-        var result = this.Analyse(cardSkillCode);
-        
-        AttackCardSkillArgs args = new AttackCardSkillArgs();
-        args.match = result;
-        args.cardSkillCode = cardSkillCode;
-        args.cardSkillSet = cardSkillSet;
-        
-        args.skillBlockTexture = skillBlockTexture;
-        args.skillBlockBeforeRemoveEffectTexture = skillBlockBeforeRemoveEffectTexture;
-        
-        args.tf = cardPos;
-        args.glowPrefab = glowPrefab;
-        args.tailPrefab = tailPrefab;
-        StartCoroutine(this.AttackCardSkill(args));
-    }
-    
-    public void OnClickCardSkill(int cardSkillCode)
-    {
-        var result = this.Analyse(cardSkillCode);
-        // TODO: 여기에 카드스킬 소모되었음을 넣어줘야 한다.
-        // NOTE: 카드스킬은 턴을 소모하지 않는다.
-        // 셀내에 있는 블록을 어덱차감 적용한다.
-        AttackCardSkillArgs args = new AttackCardSkillArgs();
-        args.match = result;
-        StartCoroutine(this.AttackCardSkill(args));
-    }
 
     public void OnClickCardSkillForAutoplay(int type)
     {
@@ -61,7 +23,6 @@ public class CardSkillController : BaseController
         args.match = result;
         StartCoroutine(this.AttackCardSkill(args));
     }
-
 
     private CardSkillMatchResult Analyse(int type, int method = 2)
     {
@@ -76,6 +37,8 @@ public class CardSkillController : BaseController
         public int cardSkillCode;
         public CardSkillSet cardSkillSet;
 
+        public bool isScoreModeSelected;
+        
         public Texture2D skillBlockTexture;
         public Texture2D skillBlockBeforeRemoveEffectTexture;
         
@@ -89,52 +52,6 @@ public class CardSkillController : BaseController
     {
         yield return SetCardSkillBlock(BlockType.CardSkill, args);
     }
-
-    IEnumerator TailEffectTask(AttackCardSkillArgs args)
-    {
-        StageController sc = stageController;
-
-        bool[] finishedList = new bool[args.match.cells.Count];
-        int index = 0;
-        foreach (Cell cell in args.match.cells)
-        {
-            finishedList[index] = false;
-            
-            Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
-            var tmpIndex = index;
-
-            GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
-            GameObject effectObj = Instantiate(effectPrefab);
-            IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
-            
-            IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
-            skillEffectParams.tailPrefab = args.tailPrefab;
-            skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
-            skillEffectParams.from = args.tf.gameObject.transform.position;
-            skillEffectParams.parent = sc.transform;
-            
-            effectView.GetComponent<IngameCardSkillEffectView>()
-                .OnMove(skillEffectParams, () =>
-                {
-                    finishedList[tmpIndex] = true;
-                    Destroy(effectObj);
-                });
-            index++;
-        }
-
-        bool isAllFinished = false;
-        while (!isAllFinished)
-        {
-            var isNotFinishedExist = finishedList.ToList().Exists(x => x == false);
-            if (!isNotFinishedExist)
-                isAllFinished = true;
-            
-            yield return new WaitForEndOfFrame();
-        }
-
-        yield return new WaitUntil(() => isAllFinished);
-    }
-
 
     public void OnClickBoosterItem(int index)
     {
@@ -316,19 +233,30 @@ public class CardSkillController : BaseController
                     Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
                     skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
                     
-                    skillEffectParams.from = args.tf.gameObject.transform.position;
-                    skillEffectParams.parent = sc.transform;
+                    // skillEffectParams.from = args.tf.gameObject.transform.position;
+                    // skillEffectParams.parent = sc.transform;
                     
                     GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
                     GameObject effectObj = Instantiate(effectPrefab);
                     IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
+
+                    if (args.isScoreModeSelected)
+                    {
+                        isFinishedMove = true;
+                        Destroy(effectObj);
+                    }
+                    else
+                    {
+                        // effectView.GetComponent<IngameCardSkillEffectView>()
+                        //     .OnMove(skillEffectParams, () =>
+                        //     {
+                        //         isFinishedMove = true;
+                        //         Destroy(effectObj);
+                        //     });
+                        isFinishedMove = true;
+                        Destroy(effectObj);
+                    }
                     
-                    effectView.GetComponent<IngameCardSkillEffectView>()
-                        .OnMove(skillEffectParams, () =>
-                        {
-                            isFinishedMove = true;
-                            Destroy(effectObj);
-                        });
                     yield return new WaitUntil(() => isFinishedMove);
                 }
                 
@@ -345,13 +273,13 @@ public class CardSkillController : BaseController
                 var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
                 if (args != null)
                 {
-                    GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
-                    glowEffectObj.name = "glowEffectObj";
+                    // GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
+                    // glowEffectObj.name = "glowEffectObj";
                     // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
                     // selfDestroy.interval = 3.0f;
 
-                    newBlock.cardGrade = args.cardSkillSet.GradeType;
-                    newBlock.cardSkillCode = args.cardSkillCode;
+                    // newBlock.cardGrade = args.cardSkillSet.GradeType;
+                    // newBlock.cardSkillCode = args.cardSkillCode;
                 }
                 
                 this.stage.AddBlock(cell, newBlock);
