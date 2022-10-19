@@ -8,7 +8,7 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class CellViewFooter : CellView
     {
-        private FooterData _footerData;
+        /*private FooterData _footerData;
 
         public override void SetData(Data data)
         {
@@ -17,6 +17,6 @@ namespace com.snowballs.SWHJ.client.view
 
             // cast the data as headerData and store the reference
             _footerData = data as FooterData;
-        }
+        }*/
     }
 }

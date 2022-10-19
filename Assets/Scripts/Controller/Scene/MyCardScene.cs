@@ -688,10 +688,21 @@ namespace com.snowballs.SWHJ.presenter
                         int index = cell.Di + dataIndex;
 
                         return this.GetAllCardParam(index);
-                    });   
+                    });
 
-                  //  this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefresh(this.GetDecorateParam());
-                 //   this.RefreshFrameGachaValue();
+                    //  this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefresh(this.GetDecorateParam());
+                    //   this.RefreshFrameGachaValue();
+
+
+               //     var cardResources = GameStorage.MyCardStorage.CardResources;
+
+                    this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.SetData(10, 8, (cell, view, cellIndex, dataIndex) =>
+                    {
+                        // 해당 리스트, 배열의 아이템 인덱스 값.
+                        int index = dataIndex;
+
+                        return this.GetAllCardParam(index);
+                    });
 
 
                     this.myCardView.RefreshTop((STATE)this.State);
