@@ -37,122 +37,121 @@ namespace com.snowballs.Controller
         private void InitDeck()
         {
             if(this.leaderCards == null || SBDataSheet.Instance.CardSkill == null) return;
-
+            this.leaderCards.RemoveAll(x => x == null);
+            
             GameObject poolObj = this.poolArea.transform.GetChild(0).gameObject;
             this.cardObjs = new GameObject[this.MAX_SLOT_NUM];
+            this.cardDeck = new int[this.MAX_SLOT_NUM];
+            
+            int emptyIndex = -1;
             for (int i = 0; i < this.leaderCards.Count; i++)
             {
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
-                cardObj.name = this.leaderCards[i].cardID.ToString();
                 this.cardObjs[i] = cardObj;
                 
                 IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
 
-                if (this.leaderCards[i] == null)
-                {
-                    cardView.SetEmptySlot();
-                }
-                else
-                {
-                    int cardID = leaderCards[i].CardData.Code;
+                cardObj.name = this.leaderCards[i].cardID.ToString();
+                int cardID = leaderCards[i].CardData.Code;
+            
+                //해당 CardID의 SkillSet을 찾는다.
+                CardInfo cardInfo = SBDataSheet.Instance.CardInfo[cardID];
+                List<CardSkillSet> cardSkillSet = cardInfo.GetCardSkillSet();
                 
-                    //해당 CardID의 SkillSet을 찾는다.
-                    CardInfo cardInfo = SBDataSheet.Instance.CardInfo[cardID];
-                    List<CardSkillSet> cardSkillSet = cardInfo.GetCardSkillSet();
-                    
-                    if(cardSkillSet == null) continue;
-                    
-                    //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
-                    CardSkillSet targetSkillSet = cardSkillSet.Find(
-                        x => x.GradeType == (int)leaderCards[i].grade
-                    );
+                if(cardSkillSet == null) continue;
+                
+                //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
+                CardSkillSet targetSkillSet = cardSkillSet.Find(
+                    x => x.GradeType == (int)leaderCards[i].grade
+                );
 
-                    if(targetSkillSet == null) continue;
-                    
-                    CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
-                    
-                    //card image Param 세팅
-                    MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
-                    var cardViewParam = ViewController.GetLargeCardView(cardItem);
-                    cardView.Refresh(cardViewParam);
-                    
-                    //skill 관련 Param 세팅
-                    IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
-                    cardSkillViewParam.onClick = this.OnClickCard;
-                    cardSkillViewParam.index = i;
-                    cardSkillViewParam.cardSkillCode = cardSkill.Code;
-                    cardSkillViewParam.cardSkillSet = targetSkillSet;
-                    // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
-                    cardSkillViewParam.cardViewBaseParam = cardViewParam;
-                    
-                    //skill 관련 프리팹 찾아 전달하기
-                    string effectFileLocaleName = targetSkillSet.SkillEffect;
-                    //todo. asset string 값 연동
-                    effectFileLocaleName = "Fx_SkillBlock";
-                    
-                    StringBuilder idlePrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Idle");
-                    
-                    StringBuilder tailPrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Tail");
-                    
-                    cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
-                    cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
-                    
-                    //card skill icon 세팅
-                    string localeAddress = SBDataSheet.Instance
-                        .CardExtraResource[cardSkill.IconImage]
-                        .Address;
-                    string fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-                    
-                    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, String.Empty, fileAddress);
-                    var tmp = i;
-                    TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                if(targetSkillSet == null) continue;
+                
+                CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
+                
+                //card image Param 세팅
+                MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
+                var cardViewParam = ViewController.GetLargeCardView(cardItem);
+                cardView.Refresh(cardViewParam);
+                
+                //skill 관련 Param 세팅
+                IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
+                cardSkillViewParam.onClick = this.OnClickCard;
+                cardSkillViewParam.index = i;
+                cardSkillViewParam.cardSkillCode = cardSkill.Code;
+                cardSkillViewParam.cardSkillSet = targetSkillSet;
+                // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
+                cardSkillViewParam.cardViewBaseParam = cardViewParam;
+                
+                //skill 관련 프리팹 찾아 전달하기
+                string effectFileLocaleName = targetSkillSet.SkillEffect;
+                //todo. asset string 값 연동
+                effectFileLocaleName = "Fx_SkillBlock";
+                
+                StringBuilder idlePrefabPath = new StringBuilder()
+                    .Append("Prefabs/CardSkillEffect/")
+                    .Append(effectFileLocaleName)
+                    .Append("_Idle");
+                
+                StringBuilder tailPrefabPath = new StringBuilder()
+                    .Append("Prefabs/CardSkillEffect/")
+                    .Append(effectFileLocaleName)
+                    .Append("_Tail");
+                
+                cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
+                cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
+                
+                //card skill icon 세팅
+                string localeAddress = SBDataSheet.Instance
+                    .CardExtraResource[cardSkill.IconImage]
+                    .Address;
+                string fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                var tmp = i;
+                TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                {
+                    if (boolRes)
                     {
-                        if (boolRes)
+                        cardSkillViewParam.skillIconTexture = texture;
+                    }
+                    
+                    localeAddress = SBDataSheet.Instance.ProfileResource[cardInfo.SkillBlockIcon].Address;
+                    fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                    downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                    TextureController.GetTexture(downloadPath, false, (_boolRes, _texture) =>
+                    {
+                        if (_boolRes)
                         {
-                            cardSkillViewParam.skillIconTexture = texture;
+                            cardSkillViewParam.skillBlockTexture = _texture;
                         }
-                        
-                        localeAddress = SBDataSheet.Instance.ProfileResource[cardInfo.SkillBlockIcon].Address;
+
+                        int skillBlockFlinkResourceCode = SBDataSheet.Instance
+                            .CardGrade[targetSkillSet.GradeType]
+                            .SkillRange;
+                        localeAddress = SBDataSheet.Instance.CardExtraResource[skillBlockFlinkResourceCode].Address;
                         fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
                         downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
-                        TextureController.GetTexture(downloadPath, false, (_boolRes, _texture) =>
+                        
+                        TextureController.GetTexture(downloadPath, false, (__boolRes, __texture) =>
                         {
-                            if (_boolRes)
+                            if (__boolRes)
                             {
-                                cardSkillViewParam.skillBlockTexture = _texture;
+                                cardSkillViewParam.skillBlockBeforeRemoveEffectTexture = __texture;
                             }
-
-                            int skillBlockFlinkResourceCode = SBDataSheet.Instance
-                                .CardGrade[targetSkillSet.GradeType]
-                                .SkillRange;
-                            localeAddress = SBDataSheet.Instance.CardExtraResource[skillBlockFlinkResourceCode].Address;
-                            fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-                            downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
-                            
-                            TextureController.GetTexture(downloadPath, false, (__boolRes, __texture) =>
-                            {
-                                if (__boolRes)
-                                {
-                                    cardSkillViewParam.skillBlockBeforeRemoveEffectTexture = __texture;
-                                }
-                                cardView.Refresh(cardSkillViewParam);
-                            });
+                            cardView.Refresh(cardSkillViewParam);
                         });
                     });
-                }
+                });
             }
 
             for (int i = this.leaderCards.Count; i < this.MAX_SLOT_NUM; i++)
             {
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
-                cardObj.name = (-1 * i).ToString();
+                cardObj.name = emptyIndex.ToString();
+                this.cardDeck[i] = emptyIndex;
+                emptyIndex -= 1;
                 this.cardObjs[i] = cardObj;
                 
                 IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
@@ -165,15 +164,11 @@ namespace com.snowballs.Controller
                 
                 cardView.Refresh();
             }
-            this.cardDeck = new int[this.MAX_SLOT_NUM];
+            
             for (int i = 0; i < this.leaderCards.Count; i++)
             {
-                this.cardDeck[i] = this.leaderCards[i].cardID;
-            }
-
-            for (int i = this.leaderCards.Count; i < this.MAX_SLOT_NUM; i++)
-            {
-                this.cardDeck[i] = -1 * i;
+                if(this.leaderCards[i] != null)
+                    this.cardDeck[i] = this.leaderCards[i].cardID;
             }
         }
 
