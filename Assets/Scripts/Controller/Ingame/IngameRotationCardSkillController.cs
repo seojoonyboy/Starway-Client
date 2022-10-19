@@ -291,6 +291,8 @@ namespace com.snowballs.Controller
         {
             if(this.shiftCoroutine != null) CoroutineTaskManager.RemoveTask(this.shiftCoroutine);
             if(this.cardRotateCoroutine != null) CoroutineTaskManager.RemoveTask(this.cardRotateCoroutine);
+            
+            DOTween.Kill(transform);
         }
     }
 }
