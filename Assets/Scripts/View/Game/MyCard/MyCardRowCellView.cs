@@ -48,7 +48,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Ease ease;
 
-        public static Sequence cardSequence;
+        Sequence cardSequence;
 
         public class Params
         {
@@ -77,7 +77,7 @@ namespace com.snowballs.SWHJ.client.view
                 result = input.Substring(input.Length - cnt, cnt);
             startPos = -400.0f + (float.Parse(result) * -200.0f);
 
-            MoveEffect.SlideMoveYFadeEffect(this.gameObject, startPos);
+            MoveEffect.SlideMoveYFadeEffect(cardSequence,this.gameObject, startPos);
 
         }
         public void refresh(MyCardRowCellView.Params param)

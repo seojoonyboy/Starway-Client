@@ -1721,10 +1721,10 @@ MonoBehaviour:
   lobbyBackground: {fileID: 4214046183725456482}
   lobbyStageButtonView: {fileID: 999500720}
   coinEffect: {fileID: 0}
-  goodsEffects: {fileID: 5957343539989544240, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
   passEffect: {fileID: 845623047}
   leftVerticalGroup: {fileID: 48907509}
   rightVerticalGroup: {fileID: 1861125866}
+  proFile: {fileID: 1285860198}
 --- !u!222 &973389365
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1813,6 +1813,7 @@ GameObject:
   - component: {fileID: 1285860199}
   - component: {fileID: 1285860201}
   - component: {fileID: 1285860200}
+  - component: {fileID: 1285860202}
   m_Layer: 0
   m_Name: Profile
   m_TagString: Untagged
@@ -1880,6 +1881,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1285860198}
   m_CullTransparentMesh: 1
+--- !u!225 &1285860202
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285860198}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1480297659
 PrefabInstance:
   m_ObjectHideFlags: 0

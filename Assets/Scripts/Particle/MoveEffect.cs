@@ -56,16 +56,15 @@ namespace Assets.Scripts.Particle
                         DOTween.Kill("Menu");
                     }));
         }
-        public static void SlideMoveYFadeEffect(GameObject icon,float startPos, SlideMoveYComplete callback = null)
+        public static void SlideMoveYFadeEffect(Sequence sequence,GameObject icon,float startPos,float returnPos=0.0f, SlideMoveYComplete callback = null)
         {
-            cardSequence.SetId("Card");
             slideMoveYCallback = callback;
 
-            cardSequence = DOTween.Sequence()
-                    .Append(icon.transform.DOLocalMoveY(0, 0.5f).From(startPos, false))
+            sequence = DOTween.Sequence()
+                    .Append(icon.transform.DOLocalMoveY(returnPos, 0.5f).From(startPos, false))
                     .Join(icon.GetComponent<CanvasGroup>().DOFade(1,1).From(0).OnComplete(()=>
-                    { 
-                        DOTween.Kill("Card"); 
+                    {
+                        sequence.Kill();
                     }));
         }
         public static void IconMoveEffect(GameObject icon, IconDirection direction,

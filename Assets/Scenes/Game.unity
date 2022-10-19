@@ -8038,6 +8038,7 @@ GameObject:
   - component: {fileID: 1401161129}
   - component: {fileID: 1401161130}
   - component: {fileID: 1401161131}
+  - component: {fileID: 1401161132}
   m_Layer: 7
   m_Name: Goods
   m_TagString: Untagged
@@ -8126,6 +8127,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!225 &1401161132
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401161128}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1427952078
 GameObject:
   m_ObjectHideFlags: 0

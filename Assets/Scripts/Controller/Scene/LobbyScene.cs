@@ -53,6 +53,12 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private GameObject rightVerticalGroup;
         public GameObject _rightVerticalGroup=>this.rightVerticalGroup;
 
+        [SerializeField] private GameObject proFile;
+        public GameObject _proFile => this.proFile;
+
+        DG.Tweening.Sequence lobbyProfile;
+        DG.Tweening.Sequence goodsView;
+
         public enum STATE
         {
             None = 0,
@@ -109,6 +115,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 MoveEffect.IconMoveEffect(leftChild.gameObject, MoveEffect.IconDirection.Left);
             }
+            
+            MoveEffect.SlideMoveYFadeEffect(lobbyProfile, _proFile, 400.0f, -117.0f);
+            MoveEffect.SlideMoveYFadeEffect(goodsView,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
         }
 
@@ -1616,10 +1625,19 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.DoDummyKeyIconEffect(5);
             }
-            // if(Input.GetKeyDown(KeyCode.F8))
-            // {
-            //     this.coinEffect.AddCoins(20);
-            // }
+            if (Input.GetKeyDown(KeyCode.F11))
+            {
+                foreach (Transform rightChild in _rightVerticalGroup.transform)
+                {
+                    MoveEffect.IconMoveEffect(rightChild.gameObject, MoveEffect.IconDirection.Right);
+                }
+                foreach (Transform leftChild in _leftVerticalGroup.transform)
+                {
+                    MoveEffect.IconMoveEffect(leftChild.gameObject, MoveEffect.IconDirection.Left);
+                }
+                MoveEffect.SlideMoveYFadeEffect(lobbyProfile,_proFile, 400.0f, -117.0f);
+                MoveEffect.SlideMoveYFadeEffect(goodsView,GameScene.Instance.GoodsView.gameObject, 1360.0f,960f);
+            }
         }
 
         /// <summary>
