@@ -448,7 +448,8 @@ namespace com.snowballs.SWHJ.presenter
                     PaymentItem.Gold, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
-                    new Vector3(76f, 222f, 0.0f)
+                    new Vector3(76f, 222f, 0.0f),
+                    true
                 );
             }
 
@@ -459,7 +460,8 @@ namespace com.snowballs.SWHJ.presenter
                     PaymentItem.FreeDiamond, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
-                    new Vector3(76f, 222f, 0.0f)
+                    new Vector3(76f, 222f, 0.0f),
+                    false
                 );
             }
 
@@ -470,7 +472,8 @@ namespace com.snowballs.SWHJ.presenter
                     PaymentItem.Heart, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
-                    new Vector3(76f, 222f, 0.0f)
+                    new Vector3(76f, 222f, 0.0f),
+                    false
                 );
             }
         }
