@@ -1969,87 +1969,46 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
-        //test code
-        public void OnTestSkipStageBtn()
+        public void TestTimeAttackMode()
         {
-            // LoadingIndicator.Show();
-            // StartCoroutine(RequestTask());
-            //
-            // IEnumerator RequestTask(float delay = 1.0f)
-            // {
-            //     bool isFinished = false;
-            //     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            //     var targetStageInfo = playerStorage.PlayerDto.stages.ToList()
-            //         .Find(x => x.mode == StageMode.NORMAL);
-            //
-            //     StageStartDto stageStartDto = new StageStartDto(
-            //         StageMode.NORMAL, 
-            //         targetStageInfo.level, 
-            //         StartKind.HEART, 
-            //         (Int32)playerStorage.Heart
-            //     );
-            //     
-            //     RequestDto<StageStartDto> requestDto = new RequestDto<StageStartDto>(
-            //         0, 
-            //         stageStartDto, 
-            //         Guid.NewGuid().ToString(), 
-            //         SBTime.Instance.ISOServerTime
-            //     );
-            //
-            //     Int32 stageStartNo = 0;
-            //     StageDto selectedStageDto = null;
-            //     
-            //     GameStage.Start(requestDto, respDto =>
-            //     {
-            //         if (respDto.code == (int)ResponseCode.OK)
-            //         {
-            //             stageStartNo = respDto.data.stageStartNo;
-            //             selectedStageDto = respDto.data.stage;
-            //
-            //             GameStorage.PlayerStorage.StageClearGoldCount = 0;
-            //
-            //             isFinished = true;
-            //         }
-            //     });
-            //
-            //     yield return new WaitUntil(() => isFinished);
-            //     yield return new WaitForSeconds(delay);
-            //
-            //     isFinished = false;
-            //     
-            //     StageResultDto stageResultDto = new StageResultDto(
-            //         stageStartNo,
-            //         StageState.COMPLETE,
-            //         0,
-            //         0,
-            //         0,
-            //         null,
-            //         0
-            //     );
-            //
-            //     RequestDto<StageResultDto> requestDto2 = new RequestDto<StageResultDto>(
-            //         0, 
-            //         stageResultDto, 
-            //         Guid.NewGuid().ToString(), 
-            //         SBTime.Instance.ISOServerTime
-            //     );
-            //     
-            //     GameStage.Submit(requestDto2, responseDto =>
-            //     {
-            //         LoadingIndicator.Hide();
-            //         playerStorage.UpdatePlayerInfo((() =>
-            //         {
-            //             LobbyView lobbyView = this.mainSceneView as LobbyView;
-            //             lobbyView.Refresh();
-            //             
-            //             isFinished = true;
-            //         }));
-            //     });
-            //     
-            //     yield return new WaitUntil(() => isFinished);
-            //     Debug.Log("<color=green>스테이지 클리어 처리 완료</color>");
-            // }
+            string json = Resources.Load<TextAsset>("TestStage/timeAttackTest_30_Sec").text;
+            JObject obj = JObject.Parse(json);
+
+            InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
+            InGameController.isTestButtonClicked = true;
+            InGameController.selectedDummyJsonData = obj;
+            
+            GameScene.Instance.GoodsView.OffPopupAppearMode();
+
+            //인게임 진입시작...
+            GameScene.Instance.MaskController.OnFadeIn(false, () =>
+            {
+                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+                var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                pathList.Add(imagePath);
+
+                TextureController.PreloadTexture(pathList, (result) =>
+                {
+                    //로비로 이동
+                    IngameDesPopup.Params p = new IngameDesPopup.Params();
+                    p.interval = 2f;
+                    p.stageLevel = this._nextPlayInfo.stageLevel;
+                    p.imagePath = imagePath;
+
+                    SceneController.OpenScene(SceneController.Scene.InGame, () =>
+                    {
+                        GameScene.Instance.MaskController.OffMask();
+                        Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                        {
+                            GameScene.Instance.UnLockBackButton();
+                            
+                            GameScene.Instance.sceneCam.enabled = false;
+                            InGameController.IsInGameCameraOn = true;
+                        });
+                    });
+                });
+            });
         }
-        //end test code
     }
 }

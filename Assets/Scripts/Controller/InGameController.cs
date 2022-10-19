@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
+using com.snowballs.Controller;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
@@ -41,6 +42,8 @@ public class InGameController : BaseController
     [HideInInspector]
     public static StageDto selectedStageDto;
     public static Int32? selectedStageNo;
+    public static JObject selectedDummyJsonData;
+    public static bool isTestButtonClicked = false;
 
     private float upperStart = 0f;
     private float lowerStart = 0f;
@@ -59,6 +62,8 @@ public class InGameController : BaseController
     [SerializeField] private RoundPortraitView portraitView;
 
     [Header("Skill 발동 관련")]
+    [SerializeField] private IngameRotationCardSkillController rotationCardSkillController;
+    [SerializeField] private IngameCardSkillController normalCardSkillController;
     [SerializeField] private Animator skillActiveAnim;
     [SerializeField] private AnimationEventController skillAnimEventController;
     [SerializeField] private CardSkillController cardSkillController;
@@ -117,7 +122,8 @@ public class InGameController : BaseController
         stageController.delegateUpdateDashboard = this.UpdateDashboard;
 
         // 스테이지를 로딩 한다.
-        this.LoadStage();
+        if (!InGameController.isTestButtonClicked) this.LoadStage();
+        else this.LoadDummyStage();
 
         // 상판 위로 올리고
         this.upperStart = UPPER.transform.localPosition.y;
@@ -126,7 +132,7 @@ public class InGameController : BaseController
         // 하판 밑으로 내리고
         this.lowerStart = LOWER.transform.localPosition.y;
         LOWER.transform.localPosition = new Vector3(0, this.lowerStart - 500, 0);
-
+        
         // 상하판 원래 위치로 이동
         StartCoroutine(this.ShowDashboard());
 
@@ -152,7 +158,7 @@ public class InGameController : BaseController
         this.RefreshBGMButton();
         this.RefreshSoundEffectButton();
 
-        CoroutineTaskManager.AddTask(this.UpdateCardSkillState());
+        // CoroutineTaskManager.AddTask(this.UpdateCardSkillState());
 
         if (playerStorage.Locale == "ko")
         {
@@ -306,6 +312,8 @@ public class InGameController : BaseController
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var boosterItems = playerStorage.GetIngameSelectedItems();
+        if(boosterItems == null) return;
+        
         foreach (PaymentItem boosterItem in boosterItems)
         {
             switch (boosterItem)
@@ -328,117 +336,24 @@ public class InGameController : BaseController
 
     private void InitSkillCards()
     {
-        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
-        var leaderCards = myCardStorage.LeaderCards;
+        this.normalCardSkillController.gameObject.SetActive(false);
+        this.rotationCardSkillController.gameObject.SetActive(false);
+        
+        IngameCardSkillController.Params cardSkillControllerParam = new IngameCardSkillController.Params();
 
-        if ((leaderCards != null) && (SBDataSheet.Instance.CardSkill != null))
+        BaseIngameCardSkillController skillController;
+        if(!InGameController.isTestButtonClicked)
         {
-            for (int i = 0; i < leaderCards.Count; i++)
-            {
-                this.CardViews[i].gameObject.SetActive(true);
-                
-                if (leaderCards[i] == null)
-                {
-                    this.CardViews[i].SetEmptySlot();
-                }
-                else
-                {
-                    int cardID = leaderCards[i].CardData.Code;
-                
-                    //해당 CardID의 SkillSet을 찾는다.
-                    CardInfo cardInfo = SBDataSheet.Instance.CardInfo[cardID];
-                    List<CardSkillSet> cardSkillSet = cardInfo.GetCardSkillSet();
-                    
-                    if(cardSkillSet == null) continue;
-                    
-                    //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
-                    CardSkillSet targetSkillSet = cardSkillSet.Find(
-                        x => x.GradeType == (int)leaderCards[i].grade
-                    );
-
-                    if(targetSkillSet == null) continue;
-                    
-                    CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
-                    
-                    //card image Param 세팅
-                    MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
-                    var cardViewParam = ViewController.GetLargeCardView(cardItem);
-                    CardView cardView = this.CardViews[i];
-                    cardView.Refresh(cardViewParam);
-                    
-                    //skill 관련 Param 세팅
-                    IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
-                    cardSkillViewParam.onClick = this.OnClickCard;
-                    cardSkillViewParam.index = i;
-                    cardSkillViewParam.cardSkillCode = cardSkill.Code;
-                    cardSkillViewParam.cardSkillSet = targetSkillSet;
-                    cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
-                    cardSkillViewParam.cardViewBaseParam = cardViewParam;
-                    
-                    //skill 관련 프리팹 찾아 전달하기
-                    string effectFileLocaleName = targetSkillSet.SkillEffect;
-                    //todo. asset string 값 연동
-                    effectFileLocaleName = "Fx_SkillBlock";
-                    
-                    StringBuilder idlePrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Idle");
-                    
-                    StringBuilder tailPrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Tail");
-                    
-                    cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
-                    cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
-                    
-                    //card skill icon 세팅
-                    string localeAddress = SBDataSheet.Instance
-                        .CardExtraResource[cardSkill.IconImage]
-                        .Address;
-                    string fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-                    
-                    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, String.Empty, fileAddress);
-                    var tmp = i;
-                    TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
-                    {
-                        if (boolRes)
-                        {
-                            cardSkillViewParam.skillIconTexture = texture;
-                        }
-                        
-                        localeAddress = SBDataSheet.Instance.ProfileResource[cardInfo.SkillBlockIcon].Address;
-                        fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-                        downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
-                        TextureController.GetTexture(downloadPath, false, (_boolRes, _texture) =>
-                        {
-                            if (_boolRes)
-                            {
-                                cardSkillViewParam.skillBlockTexture = _texture;
-                            }
-
-                            int skillBlockFlinkResourceCode = SBDataSheet.Instance
-                                .CardGrade[targetSkillSet.GradeType]
-                                .SkillRange;
-                            localeAddress = SBDataSheet.Instance.CardExtraResource[skillBlockFlinkResourceCode].Address;
-                            fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-                            downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, fileAddress);
-                            
-                            TextureController.GetTexture(downloadPath, false, (__boolRes, __texture) =>
-                            {
-                                if (__boolRes)
-                                {
-                                    cardSkillViewParam.skillBlockBeforeRemoveEffectTexture = __texture;
-                                }
-                                this.CardViews[tmp].Refresh(cardSkillViewParam);
-                            });
-                        });
-                    });
-                }
-            }
+            this.normalCardSkillController.gameObject.SetActive(true);
+            skillController = this.normalCardSkillController;
         }
+        else
+        {
+            this.rotationCardSkillController.gameObject.SetActive(true);
+            skillController = this.rotationCardSkillController;
+        }
+        
+        skillController.Init(cardSkillControllerParam);
     }
 
     private bool isWorkCardSkill = false;       //이미 카드 스킬 발동중인가?
@@ -527,6 +442,31 @@ public class InGameController : BaseController
         }
         UPPER.transform.localPosition = new Vector3(0, this.upperStart, 0);
         LOWER.transform.localPosition = new Vector3(0, this.lowerStart, 0);
+    }
+
+    private void LoadDummyStage()
+    {
+        UndoManager.singleton.Clear();
+        // 초기화 순서 중요함
+        BaseController.stageController.LoadStage(InGameController.selectedDummyJsonData);
+
+        // 데쉬보드 초기 설정
+        this.InitDashboard();
+        
+        this.ChangeState(STATE.LoadStageFinished);
+        
+        BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
+        BaseController.stageController.delegateTimeout = this.OnTimeOut;
+    }
+
+    private void OnTimeOut(StageController controller)
+    {
+        SBDebug.Log("OnTimeOut");
+    }
+
+    public void UpdateSeconds(StageController controller)
+    {
+        SBDebug.Log("UpdateSeconds");
     }
 
     public void LoadStage()
