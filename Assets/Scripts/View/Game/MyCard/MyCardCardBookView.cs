@@ -15,11 +15,11 @@ namespace com.snowballs.SWHJ.client.view
 
 
 
-        /*
-        [SerializeField] private MyCardMainDecorationView myCardMainDecorationView;
-        public MyCardMainDecorationView MyCardMainDecorationView { get { return this.myCardMainDecorationView; } }
+        
+        [SerializeField] private MyCardCardBookThemeView myCardCardBookThemeView;
+        public MyCardCardBookThemeView MyCardCardBookThemeView { get { return this.myCardCardBookThemeView; } }
 
-        */
+        
 
         [SerializeField] private GameObject viewObj;
 

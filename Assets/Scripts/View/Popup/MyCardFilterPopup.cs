@@ -44,25 +44,23 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 
     void Start()
     {
-        Debug.Log("AAAAAAAAA");
-     //   scroller.Delegate = this;
-       // LoadData();
+        scroller.Delegate = this;
     }
 
     public override void OnOpen()
     {
         base.OnOpen();
-        Debug.Log("BBBBBBBBB");
         Params param = (Params)this.paramBuffer;
 
-        for (int i = 0; i < 100; i++)
+        LoadData();
+        /*for (int i = 0; i < 100; i++)
         {
             var go = Instantiate(obj.gameObject);
             go.transform.SetParent(objParent.transform);
             go.transform.localPosition = Vector3.zero;
             go.transform.localEulerAngles = Vector3.zero;
             go.transform.localScale = Vector3.one;
-        }
+        }*/
     }
 
     private void LoadData()
@@ -137,10 +135,13 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         if (_data[dataIndex] is HeaderData)
         {
             cellView = scroller.GetCellView(headerCellViewPrefab) as CellViewHeader;
-            Debug.Log("1111111111");
+
             //     cellView.name = dataIndex.ToString();
-            // cellView.dataIndex = dataIndex;
-            //   cellView.cellIndex = cellIndex;
+            if (cellView != null)
+            {
+                cellView.dataIndex = dataIndex;
+                cellView.cellIndex = cellIndex;
+            }
 
             //cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
 
@@ -148,10 +149,13 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         else if (_data[dataIndex] is Row2Data)
         {
             cellView = scroller.GetCellView(row2CellViewPrefab) as CellViewRow2;
-            Debug.Log("2222222222");
+
             //      cellView.name = dataIndex.ToString();
-            //     cellView.dataIndex = dataIndex;
-            //    cellView.cellIndex = cellIndex;
+            if (cellView != null)
+            {
+                cellView.dataIndex = dataIndex;
+                cellView.cellIndex = cellIndex;
+            }
 
             //    cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
 
@@ -159,10 +163,13 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         else if (_data[dataIndex] is Row3Data)
         {
             cellView = scroller.GetCellView(row3CellViewPrefab) as CellViewRow3;
-            Debug.Log("33333333333");
+
             //    cellView.name = dataIndex.ToString();
-            //    cellView.dataIndex = dataIndex;
-            //   cellView.cellIndex = cellIndex;
+            if (cellView != null)
+            {
+                cellView.dataIndex = dataIndex;
+                cellView.cellIndex = cellIndex;
+            }
 
             //    cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
 
@@ -170,21 +177,31 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         else if (_data[dataIndex] is FooterData)
         {
             cellView = scroller.GetCellView(footerCellViewPrefab) as CellViewFooter;
-            Debug.Log(dataIndex.ToString());
-        //    cellView.name = dataIndex.ToString();
-         //   cellView.dataIndex = dataIndex;
-        //    cellView.cellIndex = cellIndex;
+
+            //
+            // cellView.name = dataIndex.ToString();
+            if (cellView != null)
+            {
+                cellView.dataIndex = dataIndex;
+                cellView.cellIndex = cellIndex;
+            }
 
             //    cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
           
         }
         else
         {
-            Debug.Log("@@@@@@@@@@@@@");
             cellView = scroller.GetCellView(footerCellViewPrefab) as CellViewFooter;
+
+            if (cellView != null)
+            {
+                cellView.dataIndex = dataIndex;
+                cellView.cellIndex = cellIndex;
+            }
         }
 
-        cellView.SetData(_data[dataIndex]);
+        if(cellView!=null)
+            cellView.SetData(_data[dataIndex]);
 
         return cellView;
     }

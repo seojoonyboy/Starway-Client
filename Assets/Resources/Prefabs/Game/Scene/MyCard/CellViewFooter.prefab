@@ -59,7 +59,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61953ec058d39f94e87077ed07d7bc37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cellIdentifier: Header
+  cellIdentifier: Footer
 --- !u!1 &4784971023961678261
 GameObject:
   m_ObjectHideFlags: 0
