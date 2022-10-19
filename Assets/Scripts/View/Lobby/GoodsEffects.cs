@@ -219,4 +219,9 @@ public class GoodsEffects : MonoBehaviour
         Prepare(goods, start);
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
+
+    public void StageGoods()
+    {
+
+    }
 }
