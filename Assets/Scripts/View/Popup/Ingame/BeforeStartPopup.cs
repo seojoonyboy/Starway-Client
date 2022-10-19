@@ -663,10 +663,7 @@ public class BeforeStartPopup : Popup
                     }
                     
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
-
-                    Debug.Log("from : " + from.position);
-                    Debug.Log("to : " + to.position);
-
+                    
                     goodsEffects.StageGoods(
                         1,
                         PaymentItem.Heart,
@@ -780,5 +777,29 @@ public class BeforeStartPopup : Popup
     {
         GameScene.Instance.UnLockBackButton();
         base.OnTriggerX();
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Alpha7))
+        {
+
+            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+
+            Transform from = GameScene.Instance.GoodsView.HeartIconPos;
+            Transform to = confirmButton.transform;
+
+            Transform fromto = middle.transform;
+
+            goodsEffects.StageGoods(
+                        1,
+                        PaymentItem.Heart,
+                        100,
+                        Ease.OutFlash,
+                        from.position,
+                        fromto.position,
+                        to.position,
+                        true);
+        }
     }
 }
