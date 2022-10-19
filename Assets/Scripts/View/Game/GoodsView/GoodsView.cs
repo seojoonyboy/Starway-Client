@@ -10,6 +10,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
 using DG.Tweening;
 using System.Collections;
+using com.snowballs.SWHJ.presenter;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -30,6 +31,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject heart;
         [SerializeField] private TextMeshProUGUI heartCount;
         [SerializeField] private GoodsItemView heartItemView;
+
+        public static GoodsView Instance = null;
 
         public TextMeshProUGUI RemainHeartCountText => this.heartCount;
 
@@ -70,6 +73,10 @@ namespace com.snowballs.SWHJ.client.view
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         
         public Image HeartIconImage => this.heartIconImage;
+        private void Awake()
+        {
+            Instance = this;
+        }
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
             switch (scene)

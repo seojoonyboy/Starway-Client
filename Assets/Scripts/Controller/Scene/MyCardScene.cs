@@ -21,7 +21,6 @@ namespace com.snowballs.SWHJ.presenter
     {
         [SerializeField] private ResolutionControllerBase resolutionController;
         MyCardView myCardView;
-
         public enum STATE
         {
             None = 0,
@@ -50,7 +49,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffectNumReset();
+            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
 
             this.myCardView = (MyCardView)this.mainSceneView;
 
@@ -59,8 +58,6 @@ namespace com.snowballs.SWHJ.presenter
             this.StateChange(STATE.ResizingCanvas);
 
             Application.targetFrameRate = 60;
-
-            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
         }
 
         private void Start()

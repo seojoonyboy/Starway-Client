@@ -15,19 +15,35 @@ namespace Assets.Scripts.Particle
     public class GoodsMove : MonoBehaviour
     {
         // 로비 씬 위에 있는 아이콘 클릭 이펙트 + 흔들림
-        public static void ShowHitEffect(PaymentItem itemCode, GoodsView imageLoadedView,GameObject hitEffect)
+        public static void ShowHitEffect(PaymentItem itemCode, GoodsView imageLoadedView,GameObject hitEffect,Vector3 hitPosition)
         {
             switch (itemCode)
             {
                 case PaymentItem.Gold:
-                    Vector3 position = imageLoadedView.GoldIconPos.position;
+                    Vector3 goldPosition = hitPosition;
 
                     imageLoadedView.GoldTextPos.DOShakePosition(1);
                     imageLoadedView.GoldBgPos.DOShakePosition(1);
 
-                    position.z = 0;
+                    goldPosition.z = 0;
                     hitEffect.SetActive(false);
-                    hitEffect.transform.position = position;
+                    hitEffect.transform.position = goldPosition;
+                    hitEffect.SetActive(true);
+                    break;
+                case PaymentItem.Heart:
+                    Vector3 heartPosition = hitPosition;
+
+                    heartPosition.z = 0;
+                    hitEffect.SetActive(false);
+                    hitEffect.transform.position = heartPosition;
+                    hitEffect.SetActive(true);
+                    break;
+                case PaymentItem.FreeDiamond:
+                    Vector3 diaPosition = hitPosition;
+
+                    diaPosition.z = 0;
+                    hitEffect.SetActive(false);
+                    hitEffect.transform.position = diaPosition;
                     hitEffect.SetActive(true);
                     break;
             }
@@ -38,8 +54,20 @@ namespace Assets.Scripts.Particle
             switch (itemCode)
             {
                 case PaymentItem.Gold:
-                    var tailObj = Instantiate(Instance, coin.transform);
-                    tailObj.transform.localPosition = Vector3.zero;
+                    var goldTail = Instantiate(Instance, coin.transform);
+                    goldTail.transform.localPosition = Vector3.zero;
+
+                    MoveTail(coin, waypoint);
+                    break;
+                case PaymentItem.Heart:
+                    var heartTail = Instantiate(Instance, coin.transform);
+                    heartTail.transform.localPosition = Vector3.zero;
+
+                    MoveTail(coin, waypoint);
+                    break;
+                case PaymentItem.FreeDiamond:
+                    var diaTail = Instantiate(Instance, coin.transform);
+                    diaTail.transform.localPosition = Vector3.zero;
 
                     MoveTail(coin, waypoint);
                     break;

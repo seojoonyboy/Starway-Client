@@ -24,10 +24,12 @@ namespace Assets.Scripts.Particle
         {
             MenuIconMove.menuCallback = callback;
 
-            showSequce = DOTween.Sequence().
-                SetAutoKill(false).
-                Append(icon.transform.DOMoveX(chooseObj.transform.position.x, LoadingIndicator.instance.survivalTime + surviveTime).SetEase(Ease.Linear)).
-                Join(icon.GetComponent<CanvasGroup>().DOFade(1, 2).From(0));
+            showSequce = DOTween.Sequence()
+                .Append(icon.transform.DOMoveX(chooseObj.transform.position.x, LoadingIndicator.instance.survivalTime + surviveTime).SetEase(Ease.Linear))
+                .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 2).From(0).OnComplete(() =>
+                {
+                    showSequce.Kill();
+                }));
         }
     }
 }

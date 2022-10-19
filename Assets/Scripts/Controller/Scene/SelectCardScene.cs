@@ -29,7 +29,6 @@ namespace com.snowballs.SWHJ.presenter
         // 현재 선택된 가챠 패키지 Index.
         int selectedGachaIndex = 0;
 
-
         public class CardExP
         {
             public int preExp;
@@ -62,7 +61,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffectNumReset();
+            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
 
             this.selectCardView = (SelectCardView)this.mainSceneView;
 
@@ -74,8 +73,6 @@ namespace com.snowballs.SWHJ.presenter
             });
           
             Application.targetFrameRate = 60;
-
-            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
         }
 
         private void GetRenew(Action callback)
