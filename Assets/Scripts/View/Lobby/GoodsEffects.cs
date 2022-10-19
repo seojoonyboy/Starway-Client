@@ -340,5 +340,9 @@ public class GoodsEffects : MonoBehaviour
         Prepare(goods, rectStart.transform.position);
         Prepare(goods, startObj.transform.position);
         StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middleObj.transform.localPosition, endObj.transform.localPosition, effect);
+
+        Destroy(startObj);
+        Destroy(middleObj);
+        Destroy(endObj);
     }
 }
