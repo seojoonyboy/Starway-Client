@@ -24,7 +24,6 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private ShopResolutionController resolutionController;
 
         ShopView shopView;
-
         public enum STATE
         {
             None = 0,
@@ -35,7 +34,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffectNumReset();
+            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
 
             this.shopView = (ShopView)this.mainSceneView;
 
@@ -43,8 +42,6 @@ namespace com.snowballs.SWHJ.presenter
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
-
-            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
         }
 
         private void Start()

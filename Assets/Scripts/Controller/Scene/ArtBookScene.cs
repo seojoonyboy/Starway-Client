@@ -46,7 +46,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffectNumReset();
+            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
 
             this.artBookView = (ArtBookView)this.mainSceneView;
 
@@ -60,9 +60,7 @@ namespace com.snowballs.SWHJ.presenter
             Application.targetFrameRate = 60;
 
             this.artBookView.ArtBookMainView.SetText(LocaleController.GetSystemLocale(37), LocaleController.GetSystemLocale(36));
-            this.artBookView.ArtBookEnjoyView.SetText(LocaleController.GetSystemLocale(38), LocaleController.GetSystemLocale(39));
-
-            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
+            this.artBookView.ArtBookEnjoyView.SetText(LocaleController.GetSystemLocale(38), LocaleController.GetSystemLocale(39)); 
         }
 
         private void Start()

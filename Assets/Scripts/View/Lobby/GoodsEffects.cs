@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using com.snowballs.SWHJ.type;
+using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -106,6 +109,8 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
+                        GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);
+
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
                         
@@ -116,6 +121,7 @@ public class GoodsEffects : MonoBehaviour
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
                                 gold.SetActive(false);
                                 goldsQueue.Enqueue(gold);
                                 goldSequence.Kill(true);
@@ -138,8 +144,11 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
+                        GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._goodsTailEffect, heart, wayPoints[2]);
+
                         heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
+                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect);
                             heart.SetActive(false);
                             heartQueue.Enqueue(heart);
                         });
@@ -161,8 +170,11 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
+                        GoodsMove.ShowTailEffect(PaymentItem.FreeDiamond, GameScene.Instance._goodsTailEffect, diamond, wayPoints[2]);
+
                         diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
+                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect);
                             diamond.SetActive(false);
                             DiamondQueue.Enqueue(diamond);
                         });

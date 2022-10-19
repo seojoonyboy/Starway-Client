@@ -6,6 +6,10 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.type;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Assets.Scripts.Particle;
+using DG.Tweening;
+using com.snowballs.SWHJ.client.view;
+using Assets.Scripts.Controller.Scene.SceneChange;
 
 public class SceneController : MonoBehaviour
 {
@@ -45,6 +49,9 @@ public class SceneController : MonoBehaviour
 
     public static void OpenScene(Scene scene, OnOpenComplete callback = null)
     {
+        DOTween.Kill("iconTween");
+        DOTween.Kill("sceneChange");
+
         SceneController.openCallback = callback;
 
         CoroutineTaskManager.AddTask(LoadScene(scene));
@@ -59,8 +66,7 @@ public class SceneController : MonoBehaviour
     public static IEnumerator LoadScene(Scene scene)
     {
         yield return new WaitForSeconds(0.1f);
-       // yield return null;
-
+        // yield return null;
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(scene.ToString());
 
         /* do

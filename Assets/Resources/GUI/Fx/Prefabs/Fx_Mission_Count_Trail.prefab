@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3158434773571492785}
   - component: {fileID: 4871617029609984199}
   - component: {fileID: 2337024648527291878}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Points_Trail_green
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30,7 +30,7 @@ Transform:
   m_LocalScale: {x: 3.3333368, y: 3.3333368, z: 3.3333352}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3098639217860636535}
+  m_Father: {fileID: 6160851920674164959}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &4871617029609984199
@@ -4727,7 +4727,7 @@ GameObject:
   - component: {fileID: 6594539898355098080}
   - component: {fileID: 8273076895668913903}
   - component: {fileID: 7076705356147435520}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Points_Trail_Red
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4746,7 +4746,7 @@ Transform:
   m_LocalScale: {x: 3.3333368, y: 3.3333368, z: 3.3333352}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3098639217860636535}
+  m_Father: {fileID: 6160851920674164959}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &8273076895668913903
@@ -9443,7 +9443,7 @@ GameObject:
   - component: {fileID: 8047612212813830916}
   - component: {fileID: 7318720289233362663}
   - component: {fileID: 3737992701760453837}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Points_Trail_blue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9462,7 +9462,7 @@ Transform:
   m_LocalScale: {x: 3.3333368, y: 3.3333368, z: 3.3333352}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3098639217860636535}
+  m_Father: {fileID: 6160851920674164959}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &7318720289233362663
@@ -14159,7 +14159,7 @@ GameObject:
   - component: {fileID: 9008957245275427441}
   - component: {fileID: 1944148154891798632}
   - component: {fileID: 1095324434236298504}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Points_Trail_yellow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14178,7 +14178,7 @@ Transform:
   m_LocalScale: {x: 3.3333368, y: 3.3333368, z: 3.3333352}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3098639217860636535}
+  m_Father: {fileID: 6160851920674164959}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &1944148154891798632
@@ -18872,9 +18872,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3098639217860636535}
+  - component: {fileID: 6160851920674164959}
   - component: {fileID: 5467971966900662072}
   - component: {fileID: 5467971966900662071}
+  - component: {fileID: 7079009792910958477}
   m_Layer: 5
   m_Name: Fx_Mission_Count_Trail
   m_TagString: Untagged
@@ -18882,8 +18883,8 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3098639217860636535
-Transform:
+--- !u!224 &6160851920674164959
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -18901,6 +18902,11 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -200, y: 141}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!198 &5467971966900662072
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -23680,3 +23686,24 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!223 &7079009792910958477
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5467971966900662069}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 11111
+  m_TargetDisplay: 0
