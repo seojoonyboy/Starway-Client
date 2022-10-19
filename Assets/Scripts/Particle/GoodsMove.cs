@@ -31,10 +31,7 @@ namespace Assets.Scripts.Particle
                     hitEffect.SetActive(true);
                     break;
                 case PaymentItem.Heart:
-                    Vector3 heartPosition = imageLoadedView.GoldIconPos.position;
-
-                    imageLoadedView.GoldTextPos.DOShakePosition(1);
-                    imageLoadedView.GoldBgPos.DOShakePosition(1);
+                    Vector3 heartPosition = imageLoadedView.HeartIconPos.position;
 
                     heartPosition.z = 0;
                     hitEffect.SetActive(false);
@@ -42,10 +39,7 @@ namespace Assets.Scripts.Particle
                     hitEffect.SetActive(true);
                     break;
                 case PaymentItem.FreeDiamond:
-                    Vector3 diaPosition = imageLoadedView.GoldIconPos.position;
-
-                    imageLoadedView.GoldTextPos.DOShakePosition(1);
-                    imageLoadedView.GoldBgPos.DOShakePosition(1);
+                    Vector3 diaPosition = imageLoadedView.FreeDiamondIconPos.position;
 
                     diaPosition.z = 0;
                     hitEffect.SetActive(false);
