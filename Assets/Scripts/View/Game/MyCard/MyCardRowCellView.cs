@@ -1,9 +1,16 @@
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
+using DG.Tweening;
+using System.Drawing;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
+using Sequence = DG.Tweening.Sequence;
+using Image = UnityEngine.UI.Image;
+using System.Runtime.InteropServices;
+using Assets.Scripts.Particle;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -36,6 +43,12 @@ namespace com.snowballs.SWHJ.client.view
 
 
         [SerializeField] private TMP_Text notText;
+        [SerializeField] private float startPos;
+        [SerializeField] private float cardNum;
+
+        [SerializeField] private Ease ease;
+
+        public static Sequence cardSequence;
 
         public class Params
         {
@@ -53,7 +66,20 @@ namespace com.snowballs.SWHJ.client.view
 
             public string notText;
         }
+        private void Awake()
+        {
+            string result = string.Empty;
 
+            string input = this.name;
+            int cnt = 1;
+
+            if (cnt <= input.Length)
+                result = input.Substring(input.Length - cnt, cnt);
+            startPos = -400.0f + (float.Parse(result) * -200.0f);
+
+            MoveEffect.SlideMoveYFadeEffect(this.gameObject, startPos);
+
+        }
         public void refresh(MyCardRowCellView.Params param)
         {
             if (param.cardParam != null)

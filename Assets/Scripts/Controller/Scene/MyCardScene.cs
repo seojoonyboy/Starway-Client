@@ -13,7 +13,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets.Data;
 using System.Linq;
 using com.snowballs.SWHJ.Ext.Event;
-using Assets.Scripts.Controller.Scene.SceneChange;
+using Assets.Scripts.Particle;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -49,7 +49,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
+            MoveEffect.SceneMoveEffect(SceneController.Scene.MyCard, LoadingIndicator.instance.survivalTime);
 
             this.myCardView = (MyCardView)this.mainSceneView;
 

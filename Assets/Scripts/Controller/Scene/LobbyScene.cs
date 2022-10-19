@@ -23,7 +23,6 @@ using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using Coffee.UIEffects;
 using DG.Tweening;
-using Assets.Scripts.Controller.Scene.SceneChange;
 using Assets.Scripts.Particle;
 using UnityEditor.Experimental.GraphView;
 using System.Drawing;
@@ -71,7 +70,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime + 1.0f);
+            MoveEffect.SceneMoveEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime);
 
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
 
@@ -104,11 +103,11 @@ namespace com.snowballs.SWHJ.presenter
             // 상단 아이콘 이펙트 추가
             foreach (Transform rightChild in _rightVerticalGroup.transform)
             {
-                IconAppear.InScene(rightChild.gameObject, IconAppear.Direction.Right);
+                MoveEffect.IconMoveEffect(rightChild.gameObject, MoveEffect.IconDirection.Right);
             }
             foreach (Transform leftChild in _leftVerticalGroup.transform)
             {
-                IconAppear.InScene(leftChild.gameObject, IconAppear.Direction.Left);
+                MoveEffect.IconMoveEffect(leftChild.gameObject, MoveEffect.IconDirection.Left);
             }
 
         }
