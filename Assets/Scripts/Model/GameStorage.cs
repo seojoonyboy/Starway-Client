@@ -2134,7 +2134,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 임시. 블럭 제거 점수.
-            public int BlockTotalScore
+            public int BlockRemoveScore
             {
                 get
                 { 
