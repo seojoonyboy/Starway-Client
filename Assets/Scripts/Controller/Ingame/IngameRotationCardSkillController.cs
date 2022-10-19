@@ -25,6 +25,7 @@ namespace com.snowballs.Controller
         [SerializeField] private GameObject[] cardObjs;
         
         private int[] cardDeck;
+        private int MAX_SLOT_NUM = 8;
         
         public override void Init(Params p)
         {
@@ -38,7 +39,7 @@ namespace com.snowballs.Controller
             if(this.leaderCards == null || SBDataSheet.Instance.CardSkill == null) return;
 
             GameObject poolObj = this.poolArea.transform.GetChild(0).gameObject;
-            this.cardObjs = new GameObject[this.leaderCards.Count];
+            this.cardObjs = new GameObject[this.MAX_SLOT_NUM];
             for (int i = 0; i < this.leaderCards.Count; i++)
             {
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
@@ -147,18 +148,46 @@ namespace com.snowballs.Controller
                     });
                 }
             }
-            
-            this.cardDeck = new int[this.leaderCards.Count];
+
+            for (int i = this.leaderCards.Count; i < this.MAX_SLOT_NUM; i++)
+            {
+                GameObject cardObj = Instantiate(poolObj, this.deckArea);
+                cardObj.name = (-1 * i).ToString();
+                this.cardObjs[i] = cardObj;
+                
+                IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
+                cardView.SetEmptySlot();
+                
+                cardView.ButtonComp.onClick.AddListener(() =>
+                {
+                    this.OnClickCard(null);
+                });
+                
+                cardView.Refresh();
+            }
+            this.cardDeck = new int[this.MAX_SLOT_NUM];
             for (int i = 0; i < this.leaderCards.Count; i++)
             {
                 this.cardDeck[i] = this.leaderCards[i].cardID;
+            }
+
+            for (int i = this.leaderCards.Count; i < this.MAX_SLOT_NUM; i++)
+            {
+                this.cardDeck[i] = -1 * i;
             }
         }
 
         private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            this.onClickCard?.Invoke(obj);
-            this.RotateLeft();
+            if (obj == null)
+            {
+                this.RotateLeft();
+            }
+            else
+            {
+                this.onClickCard?.Invoke(obj);
+                this.RotateLeft();
+            }
         }
 
         private IEnumerator DisappearFrontCard(int prevCardID)
@@ -177,7 +206,7 @@ namespace com.snowballs.Controller
                     () => posX,
                     x => posX = x,
                     endPosX,
-                    0.5f)
+                    0.2f)
                 .OnUpdate(
                     () =>
                     {
@@ -216,7 +245,7 @@ namespace com.snowballs.Controller
                                 () => val, 
                                 x => val = x, 
                                 0, 
-                                0.5f)
+                                0.2f)
                             .OnUpdate(() =>
                             {
                                 targetCardObj.transform.localPosition = new Vector3(val, 0, 0);
@@ -243,7 +272,7 @@ namespace com.snowballs.Controller
                                 () => val, 
                                 x => val = x, 
                                 0, 
-                                0.3f)
+                                0.2f)
                             .OnUpdate(() =>
                             {
                                 targetCardObj.transform.localPosition = new Vector3(val, 0, 0);
@@ -251,7 +280,7 @@ namespace com.snowballs.Controller
                     }
                 }
 
-                yield return new WaitForSeconds(0.2f);
+                yield return new WaitForSeconds(0.02f);
             }
         }
 
