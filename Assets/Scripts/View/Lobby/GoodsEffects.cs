@@ -111,15 +111,13 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(gold.transform.localPosition, 0);
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
-
-                        GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);
-
+                        
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly).SetCapacity(200, 100);
 
                         if(effect)
                         {
-                            GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goldTailEffect, gold, wayPoints[2]);
+                            GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);                            
                         }
                         
 
@@ -160,18 +158,32 @@ public class GoodsEffects : MonoBehaviour
                         Sequence heartSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
 
-                        GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._goodsTailEffect, heart, wayPoints[2]);
-                        
-                        heartSequence
-                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
-                            .Join(heart.transform.DOScale(0.5f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
-                            .Join(heart.transform.DOScale(1.0f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
+                        if(effect)
+                        {
+                            GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._goodsTailEffect, heart, wayPoints[2]);
+
+                            heartSequence
+                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
                                 GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                                 heart.SetActive(false);
                                 heartSequence.Kill(heart);
-                            });                                               
+                            });
+                        }                        
+                        else
+                        {
+                            heartSequence
+                           .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                           .Join(heart.transform.DOScale(0.5f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
+                           .Join(heart.transform.DOScale(1.0f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
+                           .OnComplete(() =>
+                           {
+                               GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+                               heart.SetActive(false);
+                               heartSequence.Kill(heart);
+                           });
+                        }                                                                                             
                     }
                     break;
 
@@ -193,14 +205,19 @@ public class GoodsEffects : MonoBehaviour
                         Sequence diamondSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
                         
-
-                        GoodsMove.ShowTailEffect(PaymentItem.FreeDiamond, GameScene.Instance._goodsTailEffect, diamond, wayPoints[2]);
+                        if(effect)
+                        {
+                            GoodsMove.ShowTailEffect(PaymentItem.FreeDiamond, GameScene.Instance._goodsTailEffect, diamond, wayPoints[2]);
+                        }                        
 
                         diamondSequence
                             .Append(diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
                             .OnComplete(() =>
                             {
-                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect,GoodsView.Instance.FreeDiamondIconPos.position);
+                                if(effect)
+                                {
+                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect, GoodsView.Instance.FreeDiamondIconPos.position);
+                                }                                
                                 diamond.SetActive(false);                                
                                 diamondSequence.Kill(diamond);
                             });                       
@@ -211,7 +228,68 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
-    //��ȭ ���� �Լ�
+    public void StageAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect)
+    {
+        for (int i = 0; i < amount; i++)
+        {
+            switch (goods)
+            {
+                
+                case PaymentItem.Heart:
+                    if (heartQueue.Count > 0)
+                    {
+                        GameObject heart = heartQueue.Dequeue();
+                        heart.SetActive(true);
+
+                        heart.transform.localPosition = start;
+
+                        heart.transform.localScale = Vector3.one;
+
+                        float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
+
+                        wayPoints = new Vector3[3];
+                        wayPoints.SetValue(heart.transform.localPosition, 0);
+                        wayPoints.SetValue(middle, 1);
+                        wayPoints.SetValue(end, 2);
+
+
+                        Sequence heartSequence = DOTween.Sequence();
+                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
+
+                        if (effect)
+                        {
+                            GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._goodsTailEffect, heart, heart.transform.position);
+                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+
+                            heartSequence
+                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                            .OnComplete(() =>
+                            {
+                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, heart.transform.position);
+                                heart.SetActive(false);
+                                heartSequence.Kill(heart);
+                            });
+                        }
+                        else
+                        {
+                            heartSequence
+                           .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                           .Join(heart.transform.DOScale(0.5f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
+                           .Join(heart.transform.DOScale(1.0f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
+                           .OnComplete(() =>
+                           {
+                               GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+                               heart.SetActive(false);
+                               heartSequence.Kill(heart);
+                           });
+                        }
+                    }
+                    break;                
+            }
+        }
+    }
+
+    
     public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, bool effect)
     {
         Vector3 end = Vector3.zero;
@@ -232,8 +310,35 @@ public class GoodsEffects : MonoBehaviour
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
 
-    public void StageGoods()
+    public void StageGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect)
     {
+        GameObject startObj = new GameObject();
+        startObj.name = "start";
+        startObj.transform.SetParent(this.transform);
+        startObj.transform.localScale = Vector3.one;
 
+        RectTransform rectStart = startObj.AddComponent<RectTransform>();
+        rectStart.transform.position = start;
+
+        GameObject middleObj = new GameObject();
+        middleObj.name = "middle";
+        middleObj.transform.SetParent(this.transform);
+        middleObj.transform.localScale = Vector3.one;
+
+        RectTransform rectMiddle = middleObj.AddComponent<RectTransform>();
+        rectMiddle.transform.position = middle;
+
+        GameObject endObj = new GameObject();
+        endObj.name = "end";
+        endObj.transform.SetParent(this.transform);
+        endObj.transform.localScale = Vector3.one;
+
+        RectTransform rectEnd = endObj.AddComponent<RectTransform>();
+        rectEnd.transform.position = end;
+
+
+        Prepare(goods, rectStart.transform.position);
+        Prepare(goods, startObj.transform.position);
+        StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middleObj.transform.localPosition, endObj.transform.localPosition, effect);
     }
 }
