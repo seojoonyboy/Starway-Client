@@ -121,7 +121,7 @@ public class GoodsEffects : MonoBehaviour
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
-                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
+                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position);
                                 gold.SetActive(false);
                                 goldsQueue.Enqueue(gold);
                                 goldSequence.Kill(true);
@@ -148,7 +148,7 @@ public class GoodsEffects : MonoBehaviour
 
                         heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
-                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect);
+                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                             heart.SetActive(false);
                             heartQueue.Enqueue(heart);
                         });
@@ -174,7 +174,7 @@ public class GoodsEffects : MonoBehaviour
 
                         diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType).OnComplete(() =>
                         {
-                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect);
+                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect,GoodsView.Instance.FreeDiamondIconPos.position);
                             diamond.SetActive(false);
                             DiamondQueue.Enqueue(diamond);
                         });

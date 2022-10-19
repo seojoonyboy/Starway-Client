@@ -82,7 +82,7 @@ public class GoldEffect : MonoBehaviour
 				GoodsMove.ShowTailEffect(PaymentItem.Gold,GameScene.Instance._goodsTailEffect,coin,wayPoints[2]);
 
                 coin.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetLookAt(new Vector3(0, 0, 0)).SetEase(easeType).OnComplete(() => {
-                    GoodsMove.ShowHitEffect(PaymentItem.Gold,GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
+                    //GoodsMove.ShowHitEffect(PaymentItem.Gold,GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
                     coin.SetActive(false);
 					coinsQueue.Enqueue(coin);
 

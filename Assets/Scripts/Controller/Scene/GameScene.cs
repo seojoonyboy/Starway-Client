@@ -123,20 +123,28 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private LimitlessGlitch7 limitlessGlitch7;
         [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
+        [Header("파티클 이펙트 프리팹")]
+        [SerializeField] private GameObject heartStartPointEffect;  //하트 시작점 이펙트
+        [SerializeField] private GameObject heartTailEffect;        //하트 꼬리 이펙트
+        [SerializeField] private GameObject heartEndPointEffect;    //하트 도달시 이펙트
+        [SerializeField] private GameObject passKeyEffectPrefab;    //패스의 획득 이펙트
+
         [SerializeField] private GameObject touchEffect;
         
         [SerializeField] private GoodsEffects goodsEffects;
         public GoodsEffects GoodsEffects => this.goodsEffects;
         
         [SerializeField] private GameObject goldHitEffect;
-        [SerializeField] private GameObject heartHitEffect;
-        [SerializeField] private GameObject diaHitEffect;
-        [SerializeField] private GameObject goodsTailEffect;
-
-        public GameObject _goodsTailEffect => this.goodsTailEffect;
         public GameObject _goldHitEffect => this.goldHitEffect;
+
+        [SerializeField] private GameObject heartHitEffect;
         public GameObject _heartHitEffect => this.heartHitEffect;
+
+        [SerializeField] private GameObject diaHitEffect;
         public GameObject _diaHitEffect => this.diaHitEffect;
+
+        [SerializeField] private GameObject goodsTailEffect;
+        public GameObject _goodsTailEffect => this.goodsTailEffect;
         void Start()
         {
             Instance = this;
