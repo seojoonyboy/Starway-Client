@@ -352,6 +352,7 @@ public class InGameController : BaseController
             this.rotationCardSkillController.gameObject.SetActive(true);
             skillController = this.rotationCardSkillController;
         }
+        cardSkillControllerParam.onClickCard = this.OnClickCard;
         
         skillController.Init(cardSkillControllerParam);
     }

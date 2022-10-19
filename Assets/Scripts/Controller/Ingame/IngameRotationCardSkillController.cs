@@ -157,7 +157,8 @@ namespace com.snowballs.Controller
 
         private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            
+            this.onClickCard?.Invoke(obj);
+            this.RotateLeft();
         }
 
         private IEnumerator DisappearFrontCard(int prevCardID)
@@ -165,6 +166,9 @@ namespace com.snowballs.Controller
             var targetCardObj = this.cardObjs.ToList().Find(x => x.name == prevCardID.ToString());
             if(targetCardObj == null) yield break;
 
+            var cardView = targetCardObj.GetComponent<IngameCardSmallView>();
+            cardView.isUsed = true;
+            
             float posX = targetCardObj.transform.localPosition.x;
             float endPosX = -1000f;
             bool tweenFinished = false;
@@ -198,8 +202,12 @@ namespace com.snowballs.Controller
                 {
                     targetCardObj.gameObject.SetActive(true);
 
+                    var cardView = targetCardObj.GetComponent<IngameCardSmallView>();
+                    
                     if (i == 0)
                     {
+                        cardView.isUsed = false;
+                        
                         targetCardObj.transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
                         targetCardObj.transform.SetParent(this.frontArea.GetChild(0));
                         float val = targetCardObj.transform.localPosition.x;
@@ -216,6 +224,8 @@ namespace com.snowballs.Controller
                     }
                     else
                     {
+                        cardView.isUsed = true;
+                        
                         targetCardObj.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
                         targetCardObj.transform.SetParent(
                             this.deckArea

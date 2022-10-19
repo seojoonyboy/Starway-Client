@@ -130,7 +130,7 @@ namespace com.snowballs.Controller
 
         private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            
+            this.onClickCard?.Invoke(obj);
         }
     }
 }
