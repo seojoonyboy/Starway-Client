@@ -134,6 +134,8 @@ public class GoodsEffects : MonoBehaviour
                         heart.SetActive(true);
 
                         heart.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        
+                        heart.transform.localScale = Vector3.one;
 
                         float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
@@ -144,12 +146,12 @@ public class GoodsEffects : MonoBehaviour
 
                         Sequence heartSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
-                        
 
+                        
                         heartSequence
-                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))         
-                            .Join(heart.transform.DOScale(0.5f, 0.7f).SetEase(Ease.OutBounce))
-                            .Join(heart.transform.DOScale(1f, 0.7f).SetEase(Ease.OutBounce).SetDelay(0.2f))
+                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                            .Join(heart.transform.DOScale(0.5f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
+                            .Join(heart.transform.DOScale(1.0f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
                             .OnComplete(() =>
                             {
                                 heart.SetActive(false);
@@ -206,7 +208,7 @@ public class GoodsEffects : MonoBehaviour
                 end = new Vector3(2, 894, 0f);
                 break;                
         }
-                
+        
         Prepare(goods, start);
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end);        
     }
