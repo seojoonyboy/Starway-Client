@@ -981,7 +981,7 @@ MonoBehaviour:
   isFrom: 0
   isIndependentUpdate: 0
   autoKill: 0
-  autoGenerate: 0
+  autoGenerate: 1
   isActive: 1
   isValid: 1
   target: {fileID: 8725620016835217030}
