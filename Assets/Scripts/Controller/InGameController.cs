@@ -43,7 +43,7 @@ public class InGameController : BaseController
     public static StageDto selectedStageDto;
     public static Int32? selectedStageNo;
     public static JObject selectedDummyJsonData;
-    public static bool isTestButtonClicked = false;
+    public static bool isScoreModeSelected = false;
 
     private float upperStart = 0f;
     private float lowerStart = 0f;
@@ -122,7 +122,7 @@ public class InGameController : BaseController
         stageController.delegateUpdateDashboard = this.UpdateDashboard;
 
         // 스테이지를 로딩 한다.
-        if (!InGameController.isTestButtonClicked) this.LoadStage();
+        if (!InGameController.isScoreModeSelected) this.LoadStage();
         else this.LoadDummyStage();
 
         // 상판 위로 올리고
@@ -342,7 +342,7 @@ public class InGameController : BaseController
         IngameCardSkillController.Params cardSkillControllerParam = new IngameCardSkillController.Params();
 
         BaseIngameCardSkillController skillController;
-        if(!InGameController.isTestButtonClicked)
+        if(!InGameController.isScoreModeSelected)
         {
             this.normalCardSkillController.gameObject.SetActive(true);
             skillController = this.normalCardSkillController;
@@ -397,7 +397,8 @@ public class InGameController : BaseController
                         cardParam.skillTailPrefab,
                         cardParam.blockGlowPrefab,
                         cardParam.skillBlockTexture,
-                        cardParam.skillBlockBeforeRemoveEffectTexture
+                        cardParam.skillBlockBeforeRemoveEffectTexture,
+                        InGameController.isScoreModeSelected
                     );
                 stageController.lockInput = false;
                 this.isWorkCardSkill = false;
@@ -1579,12 +1580,20 @@ public class InGameController : BaseController
     //스킬 발동 애니메이션 재생
     public void SkillActiveAnim(Action onComplete)
     {
-        this.skillActiveAnim.gameObject.SetActive(true);
-        this.skillActiveAnim.Play("Open");
-        this.skillAnimEventController.AddEndEventCallback(() =>
+        if (InGameController.isScoreModeSelected)
         {
             onComplete?.Invoke();
             this.skillActiveAnim.gameObject.SetActive(false);
-        });
+        }
+        else
+        {
+            this.skillActiveAnim.gameObject.SetActive(true);
+            this.skillActiveAnim.Play("Open");
+            this.skillAnimEventController.AddEndEventCallback(() =>
+            {
+                onComplete?.Invoke();
+                this.skillActiveAnim.gameObject.SetActive(false);
+            });
+        }
     }
 }

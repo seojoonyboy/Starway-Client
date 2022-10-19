@@ -21,7 +21,8 @@ public class CardSkillController : BaseController
         GameObject tailPrefab, 
         GameObject glowPrefab,
         Texture2D skillBlockTexture,
-        Texture2D skillBlockBeforeRemoveEffectTexture)
+        Texture2D skillBlockBeforeRemoveEffectTexture,
+        bool isScoreModeSelected)
     {
         var result = this.Analyse(cardSkillCode);
         
@@ -36,6 +37,7 @@ public class CardSkillController : BaseController
         args.tf = cardPos;
         args.glowPrefab = glowPrefab;
         args.tailPrefab = tailPrefab;
+        args.isScoreModeSelected = isScoreModeSelected;
         StartCoroutine(this.AttackCardSkill(args));
     }
     
@@ -76,6 +78,8 @@ public class CardSkillController : BaseController
         public int cardSkillCode;
         public CardSkillSet cardSkillSet;
 
+        public bool isScoreModeSelected;
+        
         public Texture2D skillBlockTexture;
         public Texture2D skillBlockBeforeRemoveEffectTexture;
         
@@ -89,52 +93,6 @@ public class CardSkillController : BaseController
     {
         yield return SetCardSkillBlock(BlockType.CardSkill, args);
     }
-
-    IEnumerator TailEffectTask(AttackCardSkillArgs args)
-    {
-        StageController sc = stageController;
-
-        bool[] finishedList = new bool[args.match.cells.Count];
-        int index = 0;
-        foreach (Cell cell in args.match.cells)
-        {
-            finishedList[index] = false;
-            
-            Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
-            var tmpIndex = index;
-
-            GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
-            GameObject effectObj = Instantiate(effectPrefab);
-            IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
-            
-            IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
-            skillEffectParams.tailPrefab = args.tailPrefab;
-            skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
-            skillEffectParams.from = args.tf.gameObject.transform.position;
-            skillEffectParams.parent = sc.transform;
-            
-            effectView.GetComponent<IngameCardSkillEffectView>()
-                .OnMove(skillEffectParams, () =>
-                {
-                    finishedList[tmpIndex] = true;
-                    Destroy(effectObj);
-                });
-            index++;
-        }
-
-        bool isAllFinished = false;
-        while (!isAllFinished)
-        {
-            var isNotFinishedExist = finishedList.ToList().Exists(x => x == false);
-            if (!isNotFinishedExist)
-                isAllFinished = true;
-            
-            yield return new WaitForEndOfFrame();
-        }
-
-        yield return new WaitUntil(() => isAllFinished);
-    }
-
 
     public void OnClickBoosterItem(int index)
     {
@@ -322,13 +280,22 @@ public class CardSkillController : BaseController
                     GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
                     GameObject effectObj = Instantiate(effectPrefab);
                     IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
+
+                    if (args.isScoreModeSelected)
+                    {
+                        isFinishedMove = true;
+                        Destroy(effectObj);
+                    }
+                    else
+                    {
+                        effectView.GetComponent<IngameCardSkillEffectView>()
+                            .OnMove(skillEffectParams, () =>
+                            {
+                                isFinishedMove = true;
+                                Destroy(effectObj);
+                            });
+                    }
                     
-                    effectView.GetComponent<IngameCardSkillEffectView>()
-                        .OnMove(skillEffectParams, () =>
-                        {
-                            isFinishedMove = true;
-                            Destroy(effectObj);
-                        });
                     yield return new WaitUntil(() => isFinishedMove);
                 }
                 

@@ -1975,7 +1975,7 @@ namespace com.snowballs.SWHJ.presenter
             JObject obj = JObject.Parse(json);
 
             InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
-            InGameController.isTestButtonClicked = true;
+            InGameController.isScoreModeSelected = true;
             InGameController.selectedDummyJsonData = obj;
             
             GameScene.Instance.GoodsView.OffPopupAppearMode();
