@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
@@ -12,45 +11,6 @@ public class CardSkillController : BaseController
 {
     [SerializeField] private Camera UICamera;
     private System.Random Random = new System.Random();
-
-    public bool isCardUsed = false;
-    public void OnClickCardSkill(
-        int cardSkillCode, 
-        CardSkillSet cardSkillSet, 
-        Transform cardPos, 
-        GameObject tailPrefab, 
-        GameObject glowPrefab,
-        Texture2D skillBlockTexture,
-        Texture2D skillBlockBeforeRemoveEffectTexture,
-        bool isScoreModeSelected)
-    {
-        var result = this.Analyse(cardSkillCode);
-        
-        AttackCardSkillArgs args = new AttackCardSkillArgs();
-        args.match = result;
-        args.cardSkillCode = cardSkillCode;
-        args.cardSkillSet = cardSkillSet;
-        
-        args.skillBlockTexture = skillBlockTexture;
-        args.skillBlockBeforeRemoveEffectTexture = skillBlockBeforeRemoveEffectTexture;
-        
-        args.tf = cardPos;
-        args.glowPrefab = glowPrefab;
-        args.tailPrefab = tailPrefab;
-        args.isScoreModeSelected = isScoreModeSelected;
-        StartCoroutine(this.AttackCardSkill(args));
-    }
-    
-    public void OnClickCardSkill(int cardSkillCode)
-    {
-        var result = this.Analyse(cardSkillCode);
-        // TODO: 여기에 카드스킬 소모되었음을 넣어줘야 한다.
-        // NOTE: 카드스킬은 턴을 소모하지 않는다.
-        // 셀내에 있는 블록을 어덱차감 적용한다.
-        AttackCardSkillArgs args = new AttackCardSkillArgs();
-        args.match = result;
-        StartCoroutine(this.AttackCardSkill(args));
-    }
 
     public void OnClickCardSkillForAutoplay(int type)
     {
@@ -63,7 +23,6 @@ public class CardSkillController : BaseController
         args.match = result;
         StartCoroutine(this.AttackCardSkill(args));
     }
-
 
     private CardSkillMatchResult Analyse(int type, int method = 2)
     {

@@ -384,22 +384,25 @@ public class InGameController : BaseController
         
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
 
+        BaseIngameCardSkillController skillController = InGameController.isScoreModeSelected
+            ? this.rotationCardSkillController
+            : this.normalCardSkillController;
+        
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
         this.SkillActiveAnim(() =>
         {
             if (cardParam.cardSkillCode.HasValue)
             {
-                this.cardSkillController
-                    .OnClickCardSkill(
-                        cardParam.cardSkillCode.Value, 
-                        cardParam.cardSkillSet,
-                        cardParam.cardTransform,
-                        cardParam.skillTailPrefab,
-                        cardParam.blockGlowPrefab,
-                        cardParam.skillBlockTexture,
-                        cardParam.skillBlockBeforeRemoveEffectTexture,
-                        InGameController.isScoreModeSelected
-                    );
+                skillController.OnClickCard(                
+                    cardParam.cardSkillCode.Value, 
+                    cardParam.cardSkillSet,
+                    cardParam.cardTransform,
+                    cardParam.skillTailPrefab,
+                    cardParam.blockGlowPrefab,
+                    cardParam.skillBlockTexture,
+                    cardParam.skillBlockBeforeRemoveEffectTexture,
+                    InGameController.isScoreModeSelected
+                );
                 stageController.lockInput = false;
                 this.isWorkCardSkill = false;
                 this.canShowGaugeEffect = true;
