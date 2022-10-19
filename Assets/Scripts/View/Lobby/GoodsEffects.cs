@@ -88,7 +88,7 @@ public class GoodsEffects : MonoBehaviour
     }
 
     // 재화 움직이는 함수
-    public void ModelAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end)
+    public void ModelAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect)
     {
         for (int i = 0; i < amount; i++)
         {
@@ -112,7 +112,11 @@ public class GoodsEffects : MonoBehaviour
                         Sequence goldSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly).SetCapacity(200, 100);
 
-                        GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goldTailEffect, gold, wayPoints[2]);
+                        if(effect)
+                        {
+                            GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goldTailEffect, gold, wayPoints[2]);
+                        }
+                        
 
 
                         goldSequence
@@ -120,7 +124,10 @@ public class GoodsEffects : MonoBehaviour
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
-                                GoodsMove.ShowHitEffect(PaymentItem.Gold, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
+                                if(effect)
+                                {
+                                    GoodsMove.ShowHitEffect(PaymentItem.Gold, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect);
+                                }                                
                                 gold.SetActive(false);                                                                                          
                                 goldSequence.Kill(gold);                                
                             });                        
@@ -193,7 +200,7 @@ public class GoodsEffects : MonoBehaviour
     }
 
     //재화 통합 함수
-    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle)
+    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, bool effect)
     {
         Vector3 end = Vector3.zero;
         switch (goods)
@@ -210,6 +217,6 @@ public class GoodsEffects : MonoBehaviour
         }
         
         Prepare(goods, start);
-        ModelAnimate(amount, goods, speed, EaseType, start, middle, end);        
+        ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
 }
