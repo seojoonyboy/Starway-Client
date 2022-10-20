@@ -319,15 +319,7 @@ public class GoodsEffects : MonoBehaviour
 
         RectTransform rectStart = startObj.AddComponent<RectTransform>();
         rectStart.transform.position = start;
-
-        GameObject middleObj = new GameObject();
-        middleObj.name = "middle";
-        middleObj.transform.SetParent(this.transform);
-        middleObj.transform.localScale = Vector3.one;
-
-        RectTransform rectMiddle = middleObj.AddComponent<RectTransform>();
-        rectMiddle.transform.position = middle;
-
+                
         GameObject endObj = new GameObject();
         endObj.name = "end";
         endObj.transform.SetParent(this.transform);
@@ -336,13 +328,19 @@ public class GoodsEffects : MonoBehaviour
         RectTransform rectEnd = endObj.AddComponent<RectTransform>();
         rectEnd.transform.position = end;
 
+        Debug.Log("middle : " + middle);
 
-        Prepare(goods, rectStart.transform.position);
-        Prepare(goods, startObj.transform.position);
-        StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middleObj.transform.localPosition, endObj.transform.localPosition, effect);
+        Debug.Log("중간 거리 : " + new Vector3((start.x + end.x) / 2, (start.y + end.y) / 2, 0));
 
-        Destroy(startObj);
-        Destroy(middleObj);
+        Vector3 dis = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
+
+        dis.x = dis.x + Random.Range(-50, 50);
+        
+        Prepare(goods, startObj.transform.localPosition);
+        //StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middleObj.transform.localPosition, endObj.transform.localPosition, effect);
+        StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, dis, endObj.transform.localPosition, effect);
+
+        Destroy(startObj);        
         Destroy(endObj);
     }
 }

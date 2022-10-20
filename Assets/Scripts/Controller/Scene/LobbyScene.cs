@@ -1614,10 +1614,10 @@ namespace com.snowballs.SWHJ.presenter
 
         private void FixedUpdate()
         {
-            if (Input.GetKeyDown(KeyCode.F9))
-            {
-                this.DoDummyKeyIconEffect(5);
-            }
+            //if (Input.GetKeyDown(KeyCode.F9))
+            //{
+            //    this.DoDummyKeyIconEffect(5);
+            //}
             // if(Input.GetKeyDown(KeyCode.F8))
             // {
             //     this.coinEffect.AddCoins(20);
