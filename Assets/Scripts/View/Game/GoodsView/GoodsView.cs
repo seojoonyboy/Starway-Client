@@ -452,16 +452,34 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.Diamond, go);
         }
 
+        public void GoldCount(int count)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var playerGold = (int)playerStorage.Gold;
+            playerGold = playerGold + count;
+           
+
+            string gold = goldCount.GetParsedText();
+            gold = gold.Replace(",", "");           
+            int number = int.Parse(gold);
+            number += count;
+            UpdateText(number);
+        }
+
 
         private void Update()
         {            
             if(Input.GetKeyDown(KeyCode.J))
             {
                 Debug.Log("eeeeeeeee");
-
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 var playerGold = (int)playerStorage.Gold;
                 UpdateText(playerGold);                
+            }
+
+            if(Input.GetKeyDown(KeyCode.U))
+            {                
+                           
             }
         }
 

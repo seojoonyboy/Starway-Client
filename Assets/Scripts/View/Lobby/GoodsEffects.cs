@@ -143,6 +143,7 @@ public class GoodsEffects : MonoBehaviour
                                 if (goodsCount == amount)
                                 {
                                     GoodsView.Instance.SetGoldPoint("+" + string.Format("{0:#,0}",goodsCount * 100));
+                                    GoodsView.Instance.GoldCount(goodsCount * 100);
                                     MoveEffect.SlideMoveYPointFadeEffect(textSequence, GoodsView.Instance.GoldPointPos.gameObject,0);
                                 }
                                 goldsQueue.Enqueue(gold);
