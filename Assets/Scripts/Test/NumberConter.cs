@@ -16,6 +16,8 @@ public class NumberConter : MonoBehaviour
 
     public string NumberFormat = "N0";
 
+    public static NumberConter Instance = null;
+
     public int Value
     {
         get
@@ -32,7 +34,8 @@ public class NumberConter : MonoBehaviour
 
     private void Awake()
     {
-        //text = GetComponent<TextMeshProUGUI>();
+        if (NumberConter.Instance != null) return;
+        NumberConter.Instance = this;
     }
 
     public void UpdateText(int newValue)

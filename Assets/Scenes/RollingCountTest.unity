@@ -813,7 +813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   text: {fileID: 2145503267}
   countFPS: 30
-  duration: 2.5
+  duration: 1
   InputField: {fileID: 1815994533}
   NumberFormat: N0
 --- !u!1 &1815994532
