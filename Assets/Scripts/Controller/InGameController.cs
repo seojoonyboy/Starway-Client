@@ -131,7 +131,7 @@ public class InGameController : BaseController
         StartCoroutine(this.ShowDashboard());
 
         // Swap 이후 모든 블록 처리가 끝난 시점에 대한 Delegate
-        stageController.delegateCheckResultModalNeed = this.CheckResultModalNeedCondition;
+        stageController.delegateClearStage = this.CheckResultModalNeedCondition;
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         RoundPortraitView.Params roundPortraitParams = new RoundPortraitView.Params();
@@ -491,7 +491,7 @@ public class InGameController : BaseController
     }
 
     private bool isPopupAppeared = false;
-    private void CheckResultModalNeedCondition()
+    private void CheckResultModalNeedCondition(StageController sc)
     {
         if(this.isPopupAppeared) return;
         

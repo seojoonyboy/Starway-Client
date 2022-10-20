@@ -52,9 +52,6 @@ public class StageController : BaseController
         var controller = this.GetComponent<AutoplayController>();
         return null != controller && controller.isAutoplaying;
     }}
-    
-    // 종료 모달 띄울지 여부 판단용 델리게이트
-    public Action delegateCheckResultModalNeed;
 
     [SerializeField]
     private ResolutionControllerBase resolutionController;
@@ -1918,7 +1915,6 @@ public class StageController : BaseController
             }
         } finally {
             this.coMatchAndGravity = null;
-            this.delegateCheckResultModalNeed?.Invoke();
         }
     }
 
