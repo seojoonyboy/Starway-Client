@@ -72,6 +72,7 @@ namespace com.snowballs.SWHJ.client.view
         public Transform GoldTextPos => this.gold.transform.Find("Count");
         public Transform GoldBgPos => this.gold.transform.Find("Background");
         public Transform GoldIconPos => this.gold.transform.Find("Icon");
+        public Transform GoldPointPos => this.gold.transform.Find("Point");
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         
@@ -110,6 +111,11 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.getGoldCount.text = count;
             this.getGoldAnim.Play();
+        }
+
+        public void SetGoldPoint(string count)
+        {
+            this.GoldPointPos.GetComponent<TextMeshProUGUI>().text = count;
         }
 
         public void HideGetGold()

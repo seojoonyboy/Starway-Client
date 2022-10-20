@@ -15,7 +15,7 @@ using System;
 using Snowballs.Network.Dto;
 using Snowballs.Network.API;
 using System.Linq;
-using Assets.Scripts.Controller.Scene.SceneChange;
+using Assets.Scripts.Particle;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -34,7 +34,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
+            MoveEffect.SceneMoveEffect(SceneController.Scene.Shop, LoadingIndicator.instance.survivalTime);
 
             this.shopView = (ShopView)this.mainSceneView;
 
