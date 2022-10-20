@@ -664,7 +664,7 @@ public class BeforeStartPopup : Popup
                     
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
                     
-                    goodsEffects.StageGoods(
+                    goodsEffects.StageHeart(
                         1,
                         PaymentItem.Heart,
                         100,
@@ -791,7 +791,7 @@ public class BeforeStartPopup : Popup
 
             Transform fromto = middle.transform;
 
-            goodsEffects.StageGoods(
+            goodsEffects.StageHeart(
                         1,
                         PaymentItem.Heart,
                         100,
