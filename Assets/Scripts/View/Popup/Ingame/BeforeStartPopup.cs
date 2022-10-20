@@ -669,8 +669,7 @@ public class BeforeStartPopup : Popup
                         PaymentItem.Heart,
                         100,
                         Ease.OutFlash,                        
-                        from.position,
-                        fromto.position,
+                        from.position,                        
                         to.position,
                         true);
 
@@ -796,8 +795,7 @@ public class BeforeStartPopup : Popup
                         PaymentItem.Heart,
                         100,
                         Ease.OutFlash,
-                        from.position,
-                        fromto.position,
+                        from.position,                        
                         to.position,
                         true);
         }

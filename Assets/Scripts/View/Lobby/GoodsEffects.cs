@@ -314,7 +314,7 @@ public class GoodsEffects : MonoBehaviour
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
 
-    public void StageHeart(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect)
+    public void StageHeart(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 end, bool effect)
     {
         GameObject startObj = new GameObject();
         startObj.name = "start";
