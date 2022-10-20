@@ -290,9 +290,10 @@ public class GoodsEffects : MonoBehaviour
     }
 
     
-    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, bool effect)
+    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, bool effect)
     {
         Vector3 end = Vector3.zero;
+        Vector3 middle = Vector3.zero;
         switch (goods)
         {
             case PaymentItem.FreeDiamond:
@@ -305,7 +306,10 @@ public class GoodsEffects : MonoBehaviour
                 end = new Vector3(2, 894, 0f);
                 break;                
         }
-        
+
+        middle = new Vector3((start.x + end.x) / 2, (start.y + end.y) / 2, 0);
+
+
         Prepare(goods, start);
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
@@ -327,17 +331,12 @@ public class GoodsEffects : MonoBehaviour
 
         RectTransform rectEnd = endObj.AddComponent<RectTransform>();
         rectEnd.transform.position = end;
-
-        Debug.Log("middle : " + middle);
-
-        Debug.Log("중간 거리 : " + new Vector3((start.x + end.x) / 2, (start.y + end.y) / 2, 0));
-
+        
         Vector3 dis = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
 
         dis.x = dis.x + Random.Range(-50, 50);
         
-        Prepare(goods, startObj.transform.localPosition);
-        //StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middleObj.transform.localPosition, endObj.transform.localPosition, effect);
+        Prepare(goods, startObj.transform.localPosition);        
         StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, dis, endObj.transform.localPosition, effect);
 
         Destroy(startObj);        
