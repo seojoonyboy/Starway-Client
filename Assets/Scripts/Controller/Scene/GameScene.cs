@@ -123,20 +123,28 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private LimitlessGlitch7 limitlessGlitch7;
         [SerializeField] private LimitlessGlitch8 limitlessGlitch8;
 
+        [Header("파티클 이펙트 프리팹")]
+        [SerializeField] private GameObject heartStartPointEffect;  //하트 시작점 이펙트
+        [SerializeField] private GameObject heartTailEffect;        //하트 꼬리 이펙트
+        [SerializeField] private GameObject heartEndPointEffect;    //하트 도달시 이펙트
+        [SerializeField] private GameObject passKeyEffectPrefab;    //패스의 획득 이펙트
+
         [SerializeField] private GameObject touchEffect;
         
         [SerializeField] private GoodsEffects goodsEffects;
         public GoodsEffects GoodsEffects => this.goodsEffects;
         
         [SerializeField] private GameObject goldHitEffect;
-        [SerializeField] private GameObject heartHitEffect;
-        [SerializeField] private GameObject diaHitEffect;
-        [SerializeField] private GameObject goodsTailEffect;
-
-        public GameObject _goodsTailEffect => this.goodsTailEffect;
         public GameObject _goldHitEffect => this.goldHitEffect;
+
+        [SerializeField] private GameObject heartHitEffect;
         public GameObject _heartHitEffect => this.heartHitEffect;
+
+        [SerializeField] private GameObject diaHitEffect;
         public GameObject _diaHitEffect => this.diaHitEffect;
+
+        [SerializeField] private GameObject goodsTailEffect;
+        public GameObject _goodsTailEffect => this.goodsTailEffect;
         void Start()
         {
             Instance = this;
@@ -452,29 +460,32 @@ namespace com.snowballs.SWHJ.presenter
                     PaymentItem.Gold, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
-                    new Vector3(76f, 222f, 0.0f)
+                    //new Vector3(76f, 222f, 0.0f),
+                    true
                 );
             }
 
             if (Input.GetKeyDown(KeyCode.F8))
             {
                 this.GoodsEffects.ModelGoods(
-                    10, 
+                    5, 
                     PaymentItem.FreeDiamond, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
-                    new Vector3(76f, 222f, 0.0f)
+                    //new Vector3(76f, 222f, 0.0f),
+                    false
                 );
             }
 
             if (Input.GetKeyDown(KeyCode.F9))
             {
                 this.GoodsEffects.ModelGoods(
-                    10, 
+                    5, 
                     PaymentItem.Heart, 
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
-                    new Vector3(76f, 222f, 0.0f)
+                    //new Vector3(76f, 222f, 0.0f),
+                    false
                 );
             }
         }

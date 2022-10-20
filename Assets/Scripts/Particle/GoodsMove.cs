@@ -15,12 +15,12 @@ namespace Assets.Scripts.Particle
     public class GoodsMove : MonoBehaviour
     {
         // 로비 씬 위에 있는 아이콘 클릭 이펙트 + 흔들림
-        public static void ShowHitEffect(PaymentItem itemCode, GoodsView imageLoadedView,GameObject hitEffect)
+        public static void ShowHitEffect(PaymentItem itemCode, GoodsView imageLoadedView,GameObject hitEffect,Vector3 hitPosition)
         {
             switch (itemCode)
             {
                 case PaymentItem.Gold:
-                    Vector3 goldPosition = imageLoadedView.GoldIconPos.position;
+                    Vector3 goldPosition = hitPosition;
 
                     imageLoadedView.GoldTextPos.DOShakePosition(1);
                     imageLoadedView.GoldBgPos.DOShakePosition(1);
@@ -31,7 +31,7 @@ namespace Assets.Scripts.Particle
                     hitEffect.SetActive(true);
                     break;
                 case PaymentItem.Heart:
-                    Vector3 heartPosition = imageLoadedView.HeartIconPos.position;
+                    Vector3 heartPosition = hitPosition;
 
                     heartPosition.z = 0;
                     hitEffect.SetActive(false);
@@ -39,7 +39,7 @@ namespace Assets.Scripts.Particle
                     hitEffect.SetActive(true);
                     break;
                 case PaymentItem.FreeDiamond:
-                    Vector3 diaPosition = imageLoadedView.FreeDiamondIconPos.position;
+                    Vector3 diaPosition = hitPosition;
 
                     diaPosition.z = 0;
                     hitEffect.SetActive(false);
