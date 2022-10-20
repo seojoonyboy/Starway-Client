@@ -59,6 +59,8 @@ namespace com.snowballs.SWHJ.presenter
         DG.Tweening.Sequence lobbyProfile;
         DG.Tweening.Sequence goodsView;
 
+        public static LobbyScene instance = null;
+
         public enum STATE
         {
             None = 0,
@@ -76,6 +78,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
+            instance = this;
             MoveEffect.SceneMoveEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime);
 
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
@@ -1624,19 +1627,6 @@ namespace com.snowballs.SWHJ.presenter
             if (Input.GetKeyDown(KeyCode.F9))
             {
                 this.DoDummyKeyIconEffect(5);
-            }
-            if (Input.GetKeyDown(KeyCode.F11))
-            {
-                foreach (Transform rightChild in _rightVerticalGroup.transform)
-                {
-                    MoveEffect.IconMoveEffect(rightChild.gameObject, MoveEffect.IconDirection.Right);
-                }
-                foreach (Transform leftChild in _leftVerticalGroup.transform)
-                {
-                    MoveEffect.IconMoveEffect(leftChild.gameObject, MoveEffect.IconDirection.Left);
-                }
-                MoveEffect.SlideMoveYFadeEffect(lobbyProfile,_proFile, 400.0f, -117.0f);
-                MoveEffect.SlideMoveYFadeEffect(goodsView,GameScene.Instance.GoodsView.gameObject, 1360.0f,960f);
             }
         }
 

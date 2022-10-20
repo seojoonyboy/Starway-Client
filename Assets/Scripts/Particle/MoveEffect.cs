@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Management.Instrumentation;
 using System.Text;
 using System.Threading.Tasks;
 using Coffee.UIEffects;
@@ -38,7 +40,7 @@ namespace Assets.Scripts.Particle
 
         public delegate void SceneMoveComplete();
         public static SceneMoveComplete sceneMoveCallback { private set; get; }
-
+        
         public static Sequence iconSequence;
         public static Sequence menuSequence;
         public static Sequence cardSequence;
@@ -56,14 +58,28 @@ namespace Assets.Scripts.Particle
                         DOTween.Kill("Menu");
                     }));
         }
-        public static void SlideMoveYFadeEffect(Sequence sequence,GameObject icon,float startPos,float returnPos=0.0f, SlideMoveYComplete callback = null)
+        public static void SlideMoveYFadeEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
         {
             slideMoveYCallback = callback;
 
             sequence = DOTween.Sequence()
                     .Append(icon.transform.DOLocalMoveY(returnPos, 0.5f).From(startPos, false))
-                    .Join(icon.GetComponent<CanvasGroup>().DOFade(1,1).From(0).OnComplete(()=>
+                    .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
                     {
+                        sequence.Kill();
+                    }));
+        }
+       
+        public static void SlideMoveYPointFadeEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
+        {
+            icon.SetActive(true);
+            slideMoveYCallback = callback;
+
+            sequence = DOTween.Sequence()
+                    .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
+                    .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 2).From(0).OnComplete(() =>
+                    {
+                        icon.SetActive(false);
                         sequence.Kill();
                     }));
         }

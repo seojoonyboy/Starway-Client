@@ -5,6 +5,7 @@ using com.snowballs.SWHJ.type;
 using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
+using TMPro;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class GoodsEffects : MonoBehaviour
     
     
     public static GoodsEffects Instance = null;
+
+    [SerializeField] int goodsCount;
 
     // Start is called before the first frame update
 
@@ -54,6 +57,7 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareGold(Vector3 start)
     {
+        goodsCount = 0;
         GameObject gold;
         for (int i = 0; i < goldPrefab.Length; i++)
         {
@@ -112,19 +116,29 @@ public class GoodsEffects : MonoBehaviour
                         GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);
 
                         Sequence goldSequence = DOTween.Sequence();
+                        Sequence textSequence = DOTween.Sequence();
+
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
                         
                         gold.transform.DOKill();
-
+                       
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 720, 0), 0.8f, RotateMode.FastBeyond360).SetEase(EaseType))
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+                                goodsCount++;
                                 GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position);
                                 gold.SetActive(false);
+
+                                if (goodsCount == amount)
+                                {
+                                    GoodsView.Instance.SetGoldPoint("+" + string.Format("{0:#,0}",goodsCount * 100));
+                                    MoveEffect.SlideMoveYPointFadeEffect(textSequence, GoodsView.Instance.GoldPointPos.gameObject,0);
+                                }
                                 goldsQueue.Enqueue(gold);
                                 goldSequence.Kill(true);
+                                
                             });                       
                     }
                     break;
