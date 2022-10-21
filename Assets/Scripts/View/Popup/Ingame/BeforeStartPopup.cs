@@ -673,18 +673,18 @@ public class BeforeStartPopup : Popup
                         to.position,
                         true);
 
-                    effectController.ResourceAddEffect(
-                        PaymentItem.Heart,
-                        new Vector2(100, 100),
-                        1,
-                        from.position,
-                        goal,
-                        () =>
-                        {
-                            this.blockPanel.SetActive(false);
-                            base.OnTriggerOk();
-                        }
-                    );
+                    //effectController.ResourceAddEffect(
+                    //    PaymentItem.Heart,
+                    //    new Vector2(100, 100),
+                    //    1,
+                    //    from.position,
+                    //    goal,
+                    //    () =>
+                    //    {
+                    //        this.blockPanel.SetActive(false);
+                    //        base.OnTriggerOk();
+                    //    }
+                    //);
 
                     GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     BroadcastTunnel<string, int>
