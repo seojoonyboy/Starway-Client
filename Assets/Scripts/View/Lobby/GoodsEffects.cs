@@ -119,35 +119,40 @@ public class GoodsEffects : MonoBehaviour
                         {
                             GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);
                         }
+
+
+
                         Sequence goldSequence = DOTween.Sequence();
                         Sequence textSequence = DOTween.Sequence();
 
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
-                        
-                        gold.transform.DOKill();
-                       
+
 
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 1440, 0), 0.86f, RotateMode.FastBeyond360).SetEase(EaseType))
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+
                                 goodsCount++;
-                                if (effect)
+                                if(effect)
                                 {
-                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position);
-                                }
+                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position);
+                                } 
+
                                 gold.SetActive(false);
 
                                 if (goodsCount == amount)
                                 {
                                     GoodsView.Instance.SetGoldPoint("+" + string.Format("{0:#,0}",goodsCount * 100));
+                                    GoodsView.Instance.GoldCount(goodsCount * 100);
                                     MoveEffect.SlideMoveYPointFadeEffect(textSequence, GoodsView.Instance.GoldPointPos.gameObject,0);
                                 }
                                 goldsQueue.Enqueue(gold);
                                 goldSequence.Kill(true);
                                 
                             });                       
+
                     }
                     break;
 
