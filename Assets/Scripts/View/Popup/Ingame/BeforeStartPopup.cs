@@ -664,27 +664,18 @@ public class BeforeStartPopup : Popup
                     
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
                     
-                    goodsEffects.StageHeart(
+                    goodsEffects.StageHeartUseEffect(
                         1,
                         PaymentItem.Heart,
                         100,
                         Ease.OutFlash,                        
                         from.position,                        
                         to.position,
-                        true);
-
-                    //effectController.ResourceAddEffect(
-                    //    PaymentItem.Heart,
-                    //    new Vector2(100, 100),
-                    //    1,
-                    //    from.position,
-                    //    goal,
-                    //    () =>
-                    //    {
-                    //        this.blockPanel.SetActive(false);
-                    //        base.OnTriggerOk();
-                    //    }
-                    //);
+                        true, () =>
+                        {
+                            this.blockPanel.SetActive(false);
+                            base.OnTriggerOk();
+                        });
 
                     GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     BroadcastTunnel<string, int>
@@ -790,7 +781,7 @@ public class BeforeStartPopup : Popup
 
             Transform fromto = middle.transform;
 
-            goodsEffects.StageHeart(
+            goodsEffects.StageHeartUseEffect(
                         1,
                         PaymentItem.Heart,
                         100,
