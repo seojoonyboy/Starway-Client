@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -7,6 +8,7 @@ using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 
 using com.snowballs.SWHJ.presenter;
+using Random = UnityEngine.Random;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -147,6 +149,8 @@ public class GoodsEffects : MonoBehaviour
                         
                         heart.transform.localScale = Vector3.one;
 
+                        heart.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(84, 95.15f);
+
                         float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
                         wayPoints = new Vector3[3];
@@ -228,7 +232,7 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
-    public void StageAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect)
+    public void StageAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect, Action onFinished = null)
     {
         for (int i = 0; i < amount; i++)
         {
@@ -244,6 +248,7 @@ public class GoodsEffects : MonoBehaviour
                         heart.transform.localPosition = start;
 
                         heart.transform.localScale = Vector3.one;
+                        heart.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(100, 100);                            
 
                         float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
@@ -268,6 +273,8 @@ public class GoodsEffects : MonoBehaviour
                                 GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, heart.transform.position);
                                 heart.SetActive(false);
                                 heartSequence.Kill(heart);
+                                
+                                onFinished?.Invoke();
                             });
                         }
                         else
@@ -281,6 +288,8 @@ public class GoodsEffects : MonoBehaviour
                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                                heart.SetActive(false);
                                heartSequence.Kill(heart);
+                               
+                               onFinished?.Invoke();
                            });
                         }
                     }
@@ -314,7 +323,7 @@ public class GoodsEffects : MonoBehaviour
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
 
-    public void StageHeart(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 end, bool effect)
+    public void StageHeartUseEffect(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 end, bool effect, Action onFinished = null)
     {
         GameObject startObj = new GameObject();
         startObj.name = "start";
@@ -336,10 +345,13 @@ public class GoodsEffects : MonoBehaviour
 
         dis.x = dis.x + Random.Range(-50, 50);
         
-        Prepare(goods, startObj.transform.localPosition);        
-        StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, dis, endObj.transform.localPosition, effect);
-
-        Destroy(startObj);        
-        Destroy(endObj);
+        Prepare(goods, startObj.transform.localPosition);
+        StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, dis, endObj.transform.localPosition, effect, () =>
+            {
+                onFinished?.Invoke();
+                
+                Destroy(startObj);
+                Destroy(endObj);
+            });
     }
 }
