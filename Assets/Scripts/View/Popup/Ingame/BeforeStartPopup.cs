@@ -23,7 +23,7 @@ public class BeforeStartPopup : Popup
     [SerializeField] private TextMeshProUGUI missionHeaderText;
     [SerializeField] private RawImage[] missionIcons;
     [SerializeField] private BoosterItemView[] boosterItemViews;
-    
+
     [Header("하단 버튼 관련")]
     [SerializeField] private Button confirmButton, adConfirmButton;
     [SerializeField] private TextMeshProUGUI normalButtonText, plusButtonText, plusButtonSubText, autoEquipText;
@@ -60,20 +60,20 @@ public class BeforeStartPopup : Popup
             this.amount = amount;
         }
     }
-    
+
     public override void OnOpen()
     {
         Input.multiTouchEnabled = false;
-        
+
         this.FooterPanelResizing();
-        
+
         base.OnOpen();
-        
+
         missionHeaderText.text = LocaleController.GetSystemLocale(320);
         if (this.IsLocaleOpened())
-        {      
+        {
             subHeaderText.text = this.GetSystemLocale(12003);
-            
+
             normalButtonText.text = this.GetSystemLocale(12004);
             plusButtonText.text = this.GetSystemLocale(12004);
             plusButtonSubText.text = this.GetSystemLocale(12005);
@@ -149,11 +149,11 @@ public class BeforeStartPopup : Popup
         {
             isSelected[i] = this.boosterItemViews[i].IsSelected;
         }
-        
+
         this.result.args = isSelected;
         base.OnTriggerOk();
     }
-    
+
     public void OnRefreshUnlimited()
     {
         this.GetSlotItems();
@@ -163,7 +163,7 @@ public class BeforeStartPopup : Popup
     {
         int[] codes = new int[]
         {
-            (int)PaymentItem.SlotItem1, 
+            (int)PaymentItem.SlotItem1,
             (int)PaymentItem.SlotItem2,
             (int)PaymentItem.SlotItem3,
         };
@@ -176,7 +176,7 @@ public class BeforeStartPopup : Popup
             playerStorage.SlotItem2,
             playerStorage.SlotItem3
         };
-        
+
         for (int i = 0; i < this.boosterItemViews.Length; i++)
         {
             BoosterItemView.Params p = new BoosterItemView.Params();
@@ -211,7 +211,7 @@ public class BeforeStartPopup : Popup
                 }
             }
             // p.amount = 0;
-            
+
             this.boosterItemViews[i].OnRefresh(p);
         }
     }
@@ -220,7 +220,7 @@ public class BeforeStartPopup : Popup
     {
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         var leaderCards = myCardStorage.LeaderCards;
-        
+
         if(leaderCards == null) return;
 
         for (int i = 0; i < leaderCards.Count; i++)
@@ -234,27 +234,27 @@ public class BeforeStartPopup : Popup
             else
             {
                 cardView.Reset();
-                
+
                 MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
                 var cardViewParam = ViewController.GetSmallCardView(cardItem);
-                
+
                 cardView.Refresh(cardViewParam);
-            
+
                 CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
-            
+
                 int cardID = leaderCards[i].CardData.Code;
-            
+
                 //해당 CardID의 SkillSet을 찾는다.
                 List<CardSkillSet> cardSkillSet = SBDataSheet.Instance
                     .CardInfo[cardID].GetCardSkillSet();
-            
+
                 //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
                 CardSkillSet targetSkillSet = cardSkillSet.Find(
                     x => x.GradeType == (int)leaderCards[i].grade
                 );
-            
+
                 CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
-            
+
                 cardParam.skillCode = cardSkill.Code;
                 string localeAddress = SBDataSheet.Instance
                     .CardExtraResource[cardSkill.IconImage]
@@ -283,12 +283,12 @@ public class BeforeStartPopup : Popup
         Vector2 refResolution = GetComponentInParent<CanvasScaler>().referenceResolution;
         if (Screen.width < 1080) stretchedFooterPanel.sizeDelta = new Vector2(1080, stretchedFooterPanel.sizeDelta.y);
         else stretchedFooterPanel.sizeDelta = new Vector2(refResolution.x, stretchedFooterPanel.sizeDelta.y);
-        
+
         stretchedFooterPanel.pivot = new Vector2(0.5f, 1.0f);
-        
+
         Vector2 bottomPos = PopupRoot.Instance.transform.Find("Bottom").localPosition;
         stretchedFooterPanel.localPosition = new Vector3(
-            bottomPos.x, 
+            bottomPos.x,
             bottomPos.y + stretchedFooterPanel.sizeDelta.y
         );
     }
@@ -365,7 +365,7 @@ public class BeforeStartPopup : Popup
                             // 보상 요청 실패.
                             SBDebug.Log("ADReward Fail.");
                         }
-                    }); 
+                    });
                 }
             }, this);
         }
@@ -374,17 +374,17 @@ public class BeforeStartPopup : Popup
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = adConfirmButton.transform;
         effectController.ResourceAddEffect(
-            PaymentItem.Heart, 
-            new Vector2(100, 100), 
-            1, 
-            from.position, 
-            to.position, 
+            PaymentItem.Heart,
+            new Vector2(100, 100),
+            1,
+            from.position,
+            to.position,
             () =>
         {
             this.OnTriggerOk();
         });*/
     }
-    
+
     public void OnClickNormalConfirmBtn()
     {
         TweenEffectController effectController = GameScene.Instance.TweenEffectController;
@@ -398,7 +398,7 @@ public class BeforeStartPopup : Popup
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var targetStageInfo = playerStorage.PlayerDto.stages.ToList().Find(x => x.mode == StageMode.NORMAL);
-        
+
         //무제한 하트도 없고 하트도 부족한 상황
         ActiveItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
             .GetHeartUnlimitedItems();
@@ -416,8 +416,8 @@ public class BeforeStartPopup : Popup
             {
                 if (_res.isOnOk)
                 {
-                  
-                    ViewController.OpenBuyHeartPopup(() => 
+
+                    ViewController.OpenBuyHeartPopup(() =>
                     {
                         this.Show();
                     });
@@ -653,7 +653,7 @@ public class BeforeStartPopup : Popup
                             playerStorage.Heart = respDtoUsableItem.value;
                             playerStorage.HeartDto.value = respDtoUsableItem.value;
                             playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
-                            
+
                             GameScene.Instance.HeartAutoCharger.CheckCondition();
                         }
                     }
@@ -661,10 +661,10 @@ public class BeforeStartPopup : Popup
                     {
                         SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
                     }
-                    
+
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
-                    
-                    goodsEffects.StageHeart(
+
+                    goodsEffects.StageHeartUseEffect(
                         1,
                         PaymentItem.Heart,
                         100,
@@ -685,6 +685,7 @@ public class BeforeStartPopup : Popup
                     //        base.OnTriggerOk();
                     //    }
                     //);
+
 
                     GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     BroadcastTunnel<string, int>
@@ -746,7 +747,7 @@ public class BeforeStartPopup : Popup
         RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
         LoadingIndicator.Show();
-        
+
         networkManager.SetDelegate(requestDto, (response) =>
         {
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
@@ -755,13 +756,13 @@ public class BeforeStartPopup : Popup
 
                 GameStorage.MyCardStorage.AutoEuqip();
                 Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-                
+
                 this.InitLeaderCards();
             }
             else
             {
                 LoadingIndicator.Hide();
-                // 예외 처리 필요. 
+                // 예외 처리 필요.
                 // 팝업을 띄우던가
             }
         });
@@ -790,12 +791,12 @@ public class BeforeStartPopup : Popup
 
             Transform fromto = middle.transform;
 
-            goodsEffects.StageHeart(
+            goodsEffects.StageHeartUseEffect(
                         1,
                         PaymentItem.Heart,
                         100,
                         Ease.OutFlash,
-                        from.position,                        
+                        from.position,
                         to.position,
                         true);
         }
