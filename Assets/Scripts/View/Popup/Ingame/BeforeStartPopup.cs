@@ -672,7 +672,11 @@ public class BeforeStartPopup : Popup
                         Ease.InOutSine,                        
                         from.position,                        
                         to.position,
-                        true);
+                        true, () =>
+                        {
+                            this.blockPanel.SetActive(false);
+                            base.OnTriggerOk();
+                        });
 
                     //effectController.ResourceAddEffect(
                     //    PaymentItem.Heart,
