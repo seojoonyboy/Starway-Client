@@ -28,6 +28,7 @@ public class GoodsEffects : MonoBehaviour
     [SerializeField][Range(0.1f, 5f)] float MaxAnimDuration;
     
     
+    
     public static GoodsEffects Instance = null;
 
     // Start is called before the first frame update
@@ -317,8 +318,7 @@ public class GoodsEffects : MonoBehaviour
         }
 
         middle = new Vector3((start.x + end.x) / 2, (start.y + end.y) / 2, 0);
-
-
+        
         Prepare(goods, start);
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
@@ -343,7 +343,7 @@ public class GoodsEffects : MonoBehaviour
         
         Vector3 middle = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
 
-        middle.x = middle.x + Random.Range(-50, 50);
+        middle.x = middle.x + Random.Range(-300, 400);
         
         Prepare(goods, startObj.transform.localPosition);
         StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>
