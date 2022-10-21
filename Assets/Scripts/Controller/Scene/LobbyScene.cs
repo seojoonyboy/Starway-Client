@@ -1559,7 +1559,8 @@ namespace com.snowballs.SWHJ.presenter
                 PaymentItem.Gold, 
                 250f, Ease.OutFlash, 
                 new Vector3(0, -580f, 0.0f), 
-                new Vector3(76f, 222f, 0.0f)
+                //new Vector3(76f, 222f, 0.0f),
+                true
             );
         }
 
@@ -1624,10 +1625,14 @@ namespace com.snowballs.SWHJ.presenter
 
         private void FixedUpdate()
         {
-            if (Input.GetKeyDown(KeyCode.F9))
-            {
-                this.DoDummyKeyIconEffect(5);
-            }
+            //if (Input.GetKeyDown(KeyCode.F9))
+            //{
+            //    this.DoDummyKeyIconEffect(5);
+            //}
+            // if(Input.GetKeyDown(KeyCode.F8))
+            // {
+            //     this.coinEffect.AddCoins(20);
+            // }
         }
 
         /// <summary>
