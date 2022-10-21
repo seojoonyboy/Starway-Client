@@ -147,6 +147,8 @@ public class GoodsEffects : MonoBehaviour
                         
                         heart.transform.localScale = Vector3.one;
 
+                        heart.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(84, 95.15f);
+
                         float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
                         wayPoints = new Vector3[3];
@@ -244,6 +246,7 @@ public class GoodsEffects : MonoBehaviour
                         heart.transform.localPosition = start;
 
                         heart.transform.localScale = Vector3.one;
+                        heart.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(100, 100);                            
 
                         float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
