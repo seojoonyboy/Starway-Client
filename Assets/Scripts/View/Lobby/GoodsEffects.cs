@@ -28,6 +28,7 @@ public class GoodsEffects : MonoBehaviour
     [SerializeField][Range(0.1f, 5f)] float MaxAnimDuration;
     
     
+    
     public static GoodsEffects Instance = null;
 
     // Start is called before the first frame update
@@ -263,7 +264,7 @@ public class GoodsEffects : MonoBehaviour
 
                         if (effect)
                         {
-                            GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._goodsTailEffect, heart, heart.transform.position);
+                            GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._heartTailEffect, heart, heart.transform.position);
                             GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
 
                             heartSequence
@@ -317,8 +318,7 @@ public class GoodsEffects : MonoBehaviour
         }
 
         middle = new Vector3((start.x + end.x) / 2, (start.y + end.y) / 2, 0);
-
-
+        
         Prepare(goods, start);
         ModelAnimate(amount, goods, speed, EaseType, start, middle, end, effect);        
     }
@@ -341,12 +341,12 @@ public class GoodsEffects : MonoBehaviour
         RectTransform rectEnd = endObj.AddComponent<RectTransform>();
         rectEnd.transform.position = end;
         
-        Vector3 dis = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
+        Vector3 middle = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
 
-        dis.x = dis.x + Random.Range(-50, 50);
+        middle.x = middle.x + Random.Range(-300, 400);
         
         Prepare(goods, startObj.transform.localPosition);
-        StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, dis, endObj.transform.localPosition, effect, () =>
+        StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>
             {
                 onFinished?.Invoke();
                 

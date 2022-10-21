@@ -123,6 +123,7 @@ namespace com.snowballs.SWHJ.presenter
         [Header("파티클 이펙트 프리팹")]
         [SerializeField] private GameObject heartStartPointEffect;  //하트 시작점 이펙트
         [SerializeField] private GameObject heartTailEffect;        //하트 꼬리 이펙트
+        public GameObject _heartTailEffect => this.heartTailEffect;
         [SerializeField] private GameObject heartEndPointEffect;    //하트 도달시 이펙트
         [SerializeField] private GameObject passKeyEffectPrefab;    //패스의 획득 이펙트
 

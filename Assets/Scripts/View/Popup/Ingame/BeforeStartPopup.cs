@@ -38,6 +38,8 @@ public class BeforeStartPopup : Popup
     [SerializeField] private GameObject middle;
 
     [SerializeField] private GameObject blockPanel; //터치 방지용
+
+    public Ease ease;
     public new class Params : Popup.Params
     {
         public MissionData[] missionDatas;
@@ -667,14 +669,24 @@ public class BeforeStartPopup : Popup
                         1,
                         PaymentItem.Heart,
                         100,
-                        Ease.OutFlash,
-                        from.position,
+                        Ease.InOutSine,                        
+                        from.position,                        
                         to.position,
-                        true, () =>
-                        {
-                            this.blockPanel.SetActive(false);
-                            base.OnTriggerOk();
-                        });
+                        true);
+
+                    //effectController.ResourceAddEffect(
+                    //    PaymentItem.Heart,
+                    //    new Vector2(100, 100),
+                    //    1,
+                    //    from.position,
+                    //    goal,
+                    //    () =>
+                    //    {
+                    //        this.blockPanel.SetActive(false);
+                    //        base.OnTriggerOk();
+                    //    }
+                    //);
+
 
                     GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     BroadcastTunnel<string, int>
@@ -784,7 +796,7 @@ public class BeforeStartPopup : Popup
                         1,
                         PaymentItem.Heart,
                         100,
-                        Ease.OutFlash,
+                        ease,
                         from.position,
                         to.position,
                         true);
