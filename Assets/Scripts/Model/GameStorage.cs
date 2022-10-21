@@ -615,9 +615,6 @@ namespace com.snowballs.SWHJ.client.model
         private Dictionary<int, CountingDto> adInfo;          //광고 관련 정보.
 
 
-        private TweenEffectController tweenEffectController;
-
-
         private DateTime mileageInfoSetTime;
 
         public DateTime MileageInfoSetTime
@@ -941,13 +938,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                bool isRenew = false;
-
-                if(this.subscriptSetTime.Day != SBTime.Instance.ServerTime.Day)
-                {
-                    isRenew = true;
-                }
-
+                bool isRenew = this.subscriptSetTime.Day != SBTime.Instance.ServerTime.Day;
                 return isRenew;
             }
         }
@@ -963,8 +954,6 @@ namespace com.snowballs.SWHJ.client.model
             this.UpdatePlayerResource(this.playerDto.usableItems);
             this.UpdateActiveItemInfo(this.playerDto.activeItems);
             this.LoadCountings(this.playerDto.countings);
-
-            this.tweenEffectController = GameScene.Instance.TweenEffectController;
         }
 
         public void UpdatePlayerInfo(Action callback = null)

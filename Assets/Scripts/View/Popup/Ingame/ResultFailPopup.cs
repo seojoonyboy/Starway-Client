@@ -12,7 +12,7 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
-
+using DG.Tweening;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -170,8 +170,6 @@ public class ResultFailPopup : Popup
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
         this.result.args = isSelected;
-        
-        TweenEffectController effectController = GameScene.Instance.TweenEffectController;
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = this.confirmBtn.transform;
         
@@ -200,14 +198,16 @@ public class ResultFailPopup : Popup
                 BroadcastTunnel<string, int>
                     .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
             }
-
-            effectController.ResourceAddEffect(
-                PaymentItem.Heart,
-                new Vector2(100, 100),
+            
+            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+            goodsEffects.StageHeartUseEffect(
                 1,
+                PaymentItem.Heart,
+                100,
+                Ease.OutFlash,
                 from.position,
                 to.position,
-                () =>
+                true, () =>
                 {
                     LoadingIndicator.Show();
                     
