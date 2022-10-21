@@ -30,7 +30,6 @@ namespace com.snowballs.SWHJ.presenter
         
         [SerializeField] private GameSceneResolutionController resolutionController;
         [SerializeField] private PopupRootResolutionController popupResolutionController;
-        [SerializeField] private TweenEffectController effectController;
         [SerializeField] private MaskController maskController;
         [SerializeField] private FirebaseManager firebaseManager;
         [SerializeField] private TutorialManager _tutorialManager;
@@ -41,8 +40,6 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private IconResource _iconResource;
         public IconResource IconResource => this._iconResource;
-        
-        public TweenEffectController TweenEffectController => this.effectController;
         public NetworkManager NetworkManager => this.networkManager;
         public MaskController MaskController => this.maskController;
         public GoodsView GoodsView => this.goodsView;

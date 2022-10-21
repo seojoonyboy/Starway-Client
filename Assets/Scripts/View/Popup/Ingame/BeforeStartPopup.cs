@@ -387,7 +387,6 @@ public class BeforeStartPopup : Popup
 
     public void OnClickNormalConfirmBtn()
     {
-        TweenEffectController effectController = GameScene.Instance.TweenEffectController;
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = confirmButton.transform;

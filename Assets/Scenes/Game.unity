@@ -3700,7 +3700,6 @@ MonoBehaviour:
   networkManager: {fileID: 1026332080}
   resolutionController: {fileID: 5959366847878809963}
   popupResolutionController: {fileID: 4184158891110282019}
-  effectController: {fileID: 1641023498}
   maskController: {fileID: 2720685333493776832}
   firebaseManager: {fileID: 685822661}
   _tutorialManager: {fileID: 1524058688}
@@ -9746,19 +9745,9 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8255265302254050254, guid: b931cf3a321695c4281f96b5df47750a, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: b931cf3a321695c4281f96b5df47750a, type: 3}
---- !u!114 &1641023498 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8255265302254050254, guid: b931cf3a321695c4281f96b5df47750a, type: 3}
-  m_PrefabInstance: {fileID: 1641023497}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1641023500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1d2e56e26e5199408b6d8069478bd16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &1641023499 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7173173146213230773, guid: b931cf3a321695c4281f96b5df47750a, type: 3}
