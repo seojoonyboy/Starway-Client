@@ -3728,6 +3728,10 @@ MonoBehaviour:
   limitlessGlitch6: {fileID: 0}
   limitlessGlitch7: {fileID: 0}
   limitlessGlitch8: {fileID: 0}
+  heartStartPointEffect: {fileID: 6419099273383841194, guid: f898b53c2d6e52d4d82fa2a06060ea8c, type: 3}
+  heartTailEffect: {fileID: 811364492510680727, guid: e9643cea6ee845545b354e4daf3fa8e7, type: 3}
+  heartEndPointEffect: {fileID: 6419099273383841194, guid: f898b53c2d6e52d4d82fa2a06060ea8c, type: 3}
+  passKeyEffectPrefab: {fileID: 5440019619549528496, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
   touchEffect: {fileID: 1515309}
   goodsEffects: {fileID: 115959069}
   goldHitEffect: {fileID: 1641023502}

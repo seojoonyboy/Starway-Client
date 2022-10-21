@@ -14,6 +14,7 @@ using Snowballs.Util;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class BeforeStartPopup : Popup
 {
@@ -33,6 +34,8 @@ public class BeforeStartPopup : Popup
 
     [SerializeField] private Image background;
     [SerializeField] private Sprite[] backgrounds;
+
+    [SerializeField] private GameObject middle;
 
     [SerializeField] private GameObject blockPanel; //터치 방지용
     public new class Params : Popup.Params
@@ -385,8 +388,11 @@ public class BeforeStartPopup : Popup
     public void OnClickNormalConfirmBtn()
     {
         TweenEffectController effectController = GameScene.Instance.TweenEffectController;
+        GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = confirmButton.transform;
+
+        Transform fromto = middle.transform;
 
         Transform toAD = adConfirmButton.transform;
 
@@ -657,19 +663,28 @@ public class BeforeStartPopup : Popup
                     }
                     
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
-
-                    effectController.ResourceAddEffect(
-                        PaymentItem.Heart,
-                        new Vector2(100, 100),
+                    
+                    goodsEffects.StageHeart(
                         1,
-                        from.position,
-                        goal,
-                        () =>
-                        {
-                            this.blockPanel.SetActive(false);
-                            base.OnTriggerOk();
-                        }
-                    );
+                        PaymentItem.Heart,
+                        100,
+                        Ease.OutFlash,                        
+                        from.position,                        
+                        to.position,
+                        true);
+
+                    //effectController.ResourceAddEffect(
+                    //    PaymentItem.Heart,
+                    //    new Vector2(100, 100),
+                    //    1,
+                    //    from.position,
+                    //    goal,
+                    //    () =>
+                    //    {
+                    //        this.blockPanel.SetActive(false);
+                    //        base.OnTriggerOk();
+                    //    }
+                    //);
 
                     GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     BroadcastTunnel<string, int>
@@ -761,5 +776,28 @@ public class BeforeStartPopup : Popup
     {
         GameScene.Instance.UnLockBackButton();
         base.OnTriggerX();
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Alpha7))
+        {
+
+            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+
+            Transform from = GameScene.Instance.GoodsView.HeartIconPos;
+            Transform to = confirmButton.transform;
+
+            Transform fromto = middle.transform;
+
+            goodsEffects.StageHeart(
+                        1,
+                        PaymentItem.Heart,
+                        100,
+                        Ease.OutFlash,
+                        from.position,                        
+                        to.position,
+                        true);
+        }
     }
 }
