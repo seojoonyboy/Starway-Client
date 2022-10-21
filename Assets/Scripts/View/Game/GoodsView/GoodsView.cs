@@ -457,13 +457,8 @@ namespace com.snowballs.SWHJ.client.view
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             var playerGold = (int)playerStorage.Gold;
             playerGold = playerGold + count;
-           
-
-            string gold = goldCount.GetParsedText();
-            gold = gold.Replace(",", "");           
-            int number = int.Parse(gold);
-            number += count;
-            UpdateText(number);
+                       
+            UpdateText(playerGold);
         }
 
 
