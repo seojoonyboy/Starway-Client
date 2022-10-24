@@ -75,6 +75,7 @@ namespace Assets.Scripts.Particle
         public static void GainPointEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
         {
             // 호출 될때 재시작
+            // 정적으로 호출된 변수들은 호출될때 DOTween으로 호출
             sequence.SetId("Point");
             DOTween.Restart("Point");
 

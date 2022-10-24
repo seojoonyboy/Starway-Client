@@ -30,12 +30,15 @@ public class GoodsEffects : MonoBehaviour
     
     public static GoodsEffects Instance = null;
 
+    // 재화 획득 카운트 변수
     [SerializeField] private int goldsCount;
-    [SerializeField] int heartCount;
+    [SerializeField] private int heartCount;
 
+    // 복사될 오브젝트를 담아주는 변수
     GameObject copyGoldPoint;
     GameObject copyHeartPoint;
     
+    // 복사할 오브젝트를 한개만 관리할수있도록 해주는 변수
     static bool goldLive = false;
     static bool heartLive = false;
     
@@ -223,6 +226,7 @@ public class GoodsEffects : MonoBehaviour
                                 GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                                 heart.SetActive(false);
 
+                                // 임시 상수 지정
                                 if (heartCount == 5)
                                 {
                                     if (!heartLive)
