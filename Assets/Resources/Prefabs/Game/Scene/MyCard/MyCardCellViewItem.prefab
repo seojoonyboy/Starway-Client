@@ -4606,6 +4606,7 @@ GameObject:
   - component: {fileID: 8066811728858883163}
   - component: {fileID: 6124681987519935543}
   - component: {fileID: 8066811728858882981}
+  - component: {fileID: 7207295674069029647}
   m_Layer: 5
   m_Name: RowCell3
   m_TagString: Untagged
@@ -4673,6 +4674,9 @@ MonoBehaviour:
   equipSprites: {fileID: 2636828453625435694}
   redDot: {fileID: 5291446135586562277}
   notText: {fileID: 8681176627965621618}
+  startPos: 0
+  cardNum: 0
+  ease: 0
 --- !u!114 &8066811728858882981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4729,6 +4733,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &7207295674069029647
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8066811728858882983}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8066811729330334979
 GameObject:
   m_ObjectHideFlags: 0
@@ -4836,6 +4852,7 @@ GameObject:
   - component: {fileID: 8066811729667237837}
   - component: {fileID: 5412116016726458197}
   - component: {fileID: 8066811729667237839}
+  - component: {fileID: 2980674340661054095}
   m_Layer: 5
   m_Name: RowCell4
   m_TagString: Untagged
@@ -4903,6 +4920,9 @@ MonoBehaviour:
   equipSprites: {fileID: 4170946796237254619}
   redDot: {fileID: 7848710646341966345}
   notText: {fileID: 2059938056213692354}
+  startPos: 0
+  cardNum: 0
+  ease: 0
 --- !u!114 &8066811729667237839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4959,6 +4979,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &2980674340661054095
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8066811729667237833}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8066811730201472240
 GameObject:
   m_ObjectHideFlags: 0
@@ -4971,6 +5003,7 @@ GameObject:
   - component: {fileID: 8066811730201472244}
   - component: {fileID: 3645836849241950094}
   - component: {fileID: 8066811730201472246}
+  - component: {fileID: 8616126685720835942}
   m_Layer: 5
   m_Name: RowCell1
   m_TagString: Untagged
@@ -5038,6 +5071,9 @@ MonoBehaviour:
   equipSprites: {fileID: 3081338180620287753}
   redDot: {fileID: 5527272022768411504}
   notText: {fileID: 6437384657478640019}
+  startPos: 0
+  cardNum: 0
+  ease: 0
 --- !u!114 &8066811730201472246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5094,6 +5130,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &8616126685720835942
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8066811730201472240}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8066811730717011708
 GameObject:
   m_ObjectHideFlags: 0
@@ -5106,6 +5154,7 @@ GameObject:
   - component: {fileID: 8066811730717011696}
   - component: {fileID: 4162684468525250095}
   - component: {fileID: 8066811730717011698}
+  - component: {fileID: 1910438281059771921}
   m_Layer: 5
   m_Name: RowCell2
   m_TagString: Untagged
@@ -5173,6 +5222,9 @@ MonoBehaviour:
   equipSprites: {fileID: 497095544511083801}
   redDot: {fileID: 4136728546285161983}
   notText: {fileID: 55462565999807568}
+  startPos: 0
+  cardNum: 0
+  ease: 0
 --- !u!114 &8066811730717011698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5229,6 +5281,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &1910438281059771921
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8066811730717011708}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8242968677288481316
 GameObject:
   m_ObjectHideFlags: 0

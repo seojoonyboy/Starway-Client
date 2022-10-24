@@ -1680,7 +1680,7 @@ RectTransform:
   - {fileID: 1837555595}
   - {fileID: 1338439880}
   m_Father: {fileID: 1449839277}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3777,6 +3777,7 @@ MonoBehaviour:
   heartHitEffect: {fileID: 1572823489}
   diaHitEffect: {fileID: 1572823488}
   goodsTailEffect: {fileID: 5467971966900662069, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+  point: {fileID: 7273243950857165335, guid: b25e2a1ccd8613c44b7039698e3ba82b, type: 3}
 --- !u!114 &685822659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5609,6 +5610,7 @@ GameObject:
   - component: {fileID: 974431428}
   - component: {fileID: 974431431}
   - component: {fileID: 974431432}
+  - component: {fileID: 974431433}
   m_Layer: 7
   m_Name: Count
   m_TagString: Untagged
@@ -5629,7 +5631,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1449839277}
-  m_RootOrder: 2
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -5733,6 +5735,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!225 &974431433
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974431427}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &997025666
 GameObject:
   m_ObjectHideFlags: 0
@@ -6857,7 +6871,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1449839277}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -8077,6 +8091,7 @@ GameObject:
   - component: {fileID: 1401161129}
   - component: {fileID: 1401161130}
   - component: {fileID: 1401161131}
+  - component: {fileID: 1401161132}
   m_Layer: 7
   m_Name: Goods
   m_TagString: Untagged
@@ -8144,6 +8159,8 @@ MonoBehaviour:
   getGoldCanvas: {fileID: 188335516}
   getGoldAnim: {fileID: 188335517}
   getGoldCount: {fileID: 1338439881}
+  countFPS: 30
+  duration: 1
 --- !u!223 &1401161131
 Canvas:
   m_ObjectHideFlags: 0
@@ -8161,10 +8178,22 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!225 &1401161132
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401161128}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1427952078
 GameObject:
   m_ObjectHideFlags: 0
@@ -8429,9 +8458,9 @@ RectTransform:
   m_Children:
   - {fileID: 229179377}
   - {fileID: 580145238}
-  - {fileID: 974431428}
   - {fileID: 1207143749}
   - {fileID: 188335515}
+  - {fileID: 974431428}
   m_Father: {fileID: 187923645}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
