@@ -750,7 +750,9 @@ namespace com.snowballs.SWHJ.presenter
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
-            Popup.Load("Profile/MyInfoPopup", p, (popup, result) => { });
+            // 팝업 접근 
+            // 테스트용 
+            Popup.Load("Profile/testProfile", p, (popup, result) => { });
         }
 
         List<MyCardMainLeaderView.Param> GetLeaderCardParam()

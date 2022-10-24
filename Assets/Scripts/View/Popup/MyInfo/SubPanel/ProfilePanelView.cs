@@ -43,10 +43,11 @@ namespace com.snowballs.SWHJ.view
 
             var profileList = profileStorage.GetProfileList();
             
-            //프로필 전체 Pool
-            foreach (Profile data in profilePools)
-            {
-                if (SBTime.Instance.ServerTime < data.DT_ProfileOpen)
+            //프로필 전체 Pool // 인덱스 접근하기 위해 for문 변경
+            //foreach (Profile data in profilePools)
+            for (int i = 0; i < profilePools.Count; i++)
+                {
+                if (SBTime.Instance.ServerTime < profilePools[i].DT_ProfileOpen)
                 {
                     continue;
                 }
@@ -56,13 +57,23 @@ namespace com.snowballs.SWHJ.view
             
                 ProfileView.Params p = new ProfileView.Params();
 
-                p.code = data.Code;
+                p.code = profilePools[i].Code;
 
-                var targetProfile = myProfileResources.Find(x => x.Code == data.Code);
+                var targetProfile = myProfileResources.Find(x => x.Code == profilePools[i].Code);
+
+                if (i == 1)
+                {
+                    p.isHave = true;
+                    p.isEquipped = true;
+                }
+                else
+                {
+                    p.isHave = targetProfile != null;
+                    p.isEquipped = false;
+                }
                 
-                p.isHave = targetProfile != null;
                 p.profileCode = targetProfile != null ? targetProfile.Code : null;
-                p.imagePath = profileStorage.GetProfileImagePath(data.Code);
+                p.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
                 
                 profileView.Refresh(p, this.OnClickProfile);
             }
@@ -106,6 +117,7 @@ namespace com.snowballs.SWHJ.view
                     p.buttonTextcode = 10304;
                     p.texture = data.texture;
                     p.isLocked = data.isLocked;
+                    p.isEquipped = data.isEquipped;
                 }
                 else
                 {
@@ -115,6 +127,7 @@ namespace com.snowballs.SWHJ.view
                     p.buttonTextcode = 10306;
                     p.texture = data.texture;
                     p.isLocked = data.isLocked;
+                    p.isEquipped = data.isEquipped;
                 }
 
                 infoPopup.Hide();
@@ -156,6 +169,7 @@ namespace com.snowballs.SWHJ.view
                 p.buttonTextcode = 10302;
                 p.texture = data.texture;
                 p.isLocked = data.isLocked;
+                p.isEquipped = data.isEquipped;
 
                 infoPopup.Hide();
                 Popup.Load("Profile/ProfileManagePopup", p, (popup, result) =>
