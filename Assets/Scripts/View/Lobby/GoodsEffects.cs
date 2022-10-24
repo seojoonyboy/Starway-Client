@@ -106,25 +106,28 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
-    public void CopyGold()
+    public void CopyGoods(PaymentItem item)
     {
-        copyGoldPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._gold.transform);
-        copyGoldPoint.transform.localPosition = Vector3.zero;
-        // 위치 조절
-        copyGoldPoint.transform.localPosition = new Vector3(copyGoldPoint.transform.localPosition.x - 28.0f, copyGoldPoint.transform.localPosition.y + 25.0f, 0);
-        // 정적변수로 한개만 만들고 활성/비활성
-        goldLive = true;
+        switch (item)
+        {
+            case PaymentItem.Gold:
+                copyGoldPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._gold.transform);
+                copyGoldPoint.transform.localPosition = Vector3.zero;
+                // 위치 조절
+                copyGoldPoint.transform.localPosition = new Vector3(copyGoldPoint.transform.localPosition.x - 28.0f, copyGoldPoint.transform.localPosition.y + 25.0f, 0);
+                // 정적변수로 한개만 만들고 활성/비활성
+                goldLive = true;
+                break;
+            case PaymentItem.Heart:
+                copyHeartPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._heart.transform);
+                copyHeartPoint.transform.localPosition = Vector3.zero;
+                // 위치 조절
+                copyHeartPoint.transform.localPosition = new Vector3(copyHeartPoint.transform.localPosition.x - 28.0f, copyHeartPoint.transform.localPosition.y + 25.0f, 0);
+                // 정적변수로 한개만 만들고 활성/비활성
+                heartLive = true;
+                break;
+        }
     }
-    public void CopyHeart()
-    {
-        copyHeartPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._heart.transform);
-        copyHeartPoint.transform.localPosition = Vector3.zero;
-        // 위치 조절
-        copyHeartPoint.transform.localPosition = new Vector3(copyHeartPoint.transform.localPosition.x - 28.0f, copyHeartPoint.transform.localPosition.y + 25.0f, 0);
-        // 정적변수로 한개만 만들고 활성/비활성
-        heartLive = true;
-    }
-    
 
     public void ModelAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect)
     {
@@ -176,7 +179,7 @@ public class GoodsEffects : MonoBehaviour
                                 {
                                     if (!goldLive)
                                     {
-                                        CopyGold();
+                                        CopyGoods(PaymentItem.Gold);
                                     }
                                     MoveEffect.GainPointEffect(gTextSequence, copyGoldPoint,0);
 
@@ -231,7 +234,7 @@ public class GoodsEffects : MonoBehaviour
                                 {
                                     if (!heartLive)
                                     {
-                                        CopyHeart();
+                                        CopyGoods(PaymentItem.Heart);
                                     }
                                     MoveEffect.GainPointEffect(hTextSequence, copyHeartPoint,0);
 
