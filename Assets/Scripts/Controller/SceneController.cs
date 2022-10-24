@@ -9,7 +9,6 @@ using UnityEngine.SceneManagement;
 using Assets.Scripts.Particle;
 using DG.Tweening;
 using com.snowballs.SWHJ.client.view;
-using Assets.Scripts.Controller.Scene.SceneChange;
 
 public class SceneController : MonoBehaviour
 {
@@ -49,7 +48,7 @@ public class SceneController : MonoBehaviour
 
     public static void OpenScene(Scene scene, OnOpenComplete callback = null)
     {
-        DOTween.Kill("iconTween");
+        DOTween.Kill("icon");
         DOTween.Kill("sceneChange");
 
         SceneController.openCallback = callback;

@@ -22,8 +22,9 @@ namespace Assets.Scripts.Particle
                 case PaymentItem.Gold:
                     Vector3 goldPosition = hitPosition;
 
-                    imageLoadedView.GoldTextPos.DOShakePosition(1);
-                    imageLoadedView.GoldBgPos.DOShakePosition(1);
+                    //흔들림 처리
+                    //imageLoadedView.GoldTextPos.DOShakePosition(1);
+                    //imageLoadedView.GoldBgPos.DOShakePosition(1);
 
                     goldPosition.z = 0;
                     hitEffect.SetActive(false);

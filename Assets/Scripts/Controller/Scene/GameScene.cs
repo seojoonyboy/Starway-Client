@@ -143,6 +143,11 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private GameObject goodsTailEffect;
         public GameObject _goodsTailEffect => this.goodsTailEffect;
+
+        [SerializeField] private GameObject point;
+        public GameObject _point => this.point;
+
+
         void Start()
         {
             Instance = this;
@@ -483,7 +488,7 @@ namespace com.snowballs.SWHJ.presenter
                     250f, Ease.OutFlash, 
                     new Vector3(0, -580f, 0.0f), 
                     //new Vector3(76f, 222f, 0.0f),
-                    false
+                    true
                 );
             }
         }

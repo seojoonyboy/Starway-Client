@@ -11,6 +11,9 @@ using com.snowballs.SWHJ.type;
 using DG.Tweening;
 using System.Collections;
 using com.snowballs.SWHJ.presenter;
+using Unity.VisualScripting;
+//using Newtonsoft.Json.Linq;
+//using static System.Net.Mime.MediaTypeNames;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -29,6 +32,7 @@ namespace com.snowballs.SWHJ.client.view
         public TextMeshProUGUI RemainTimeText => this.remainTime;
 
         [SerializeField] private GameObject heart;
+        public GameObject _heart => this.heart;
         [SerializeField] private TextMeshProUGUI heartCount;
         [SerializeField] private GoodsItemView heartItemView;
 
@@ -37,6 +41,7 @@ namespace com.snowballs.SWHJ.client.view
         public TextMeshProUGUI RemainHeartCountText => this.heartCount;
 
         [SerializeField] private GameObject gold;
+        public GameObject _gold => this.gold;
         [SerializeField] private TMP_Text goldCount;
         [SerializeField] private GoodsItemView goldItemView;
 
@@ -67,8 +72,10 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text getGoldCount;
 
         public Transform GoldTextPos => this.gold.transform.Find("Count");
+        public Transform HeartTextPos => this.heart.transform.Find("Time");
         public Transform GoldBgPos => this.gold.transform.Find("Background");
         public Transform GoldIconPos => this.gold.transform.Find("Icon");
+        public Transform GoldPointPos => this.gold.transform.Find("Point");
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         
@@ -107,6 +114,11 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.getGoldCount.text = count;
             this.getGoldAnim.Play();
+        }
+
+        public void SetGoldPoint(GameObject copyObj,string count)
+        {
+            copyObj.GetComponent<TextMeshProUGUI>().text = count;
         }
 
         public void HideGetGold()
@@ -441,6 +453,91 @@ namespace com.snowballs.SWHJ.client.view
             
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Diamond, go);
+        }
+
+        public void GoldCount(int count)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            var playerGold = (int)playerStorage.Gold;
+            playerGold = playerGold + count;
+                       
+            UpdateText(playerGold);
+        }
+
+
+        private void Update()
+        {            
+            if(Input.GetKeyDown(KeyCode.J))
+            {
+                Debug.Log("eeeeeeeee");
+                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                var playerGold = (int)playerStorage.Gold;
+                UpdateText(playerGold);                
+            }
+
+            if(Input.GetKeyDown(KeyCode.U))
+            {                
+                           
+            }
+        }
+
+        public void UpdateText(int newValue)
+        {
+            StartCoroutine(CountText(newValue));
+        }
+
+
+        public int countFPS = 30;
+        public float duration = 1f;
+        private int _value;
+        private string NumberFormat = "N0";
+        IEnumerator CountText(int newValue)
+        {
+            WaitForSeconds Wait = new WaitForSeconds(1f / countFPS);
+            int previousValue = _value;
+            int stepAmount;
+
+            if (newValue - previousValue < 0)
+            {
+                stepAmount = Mathf.FloorToInt((newValue - previousValue) / (countFPS * duration));
+            }
+            else
+            {
+                stepAmount = Mathf.CeilToInt((newValue - previousValue) / (countFPS * duration));
+            }
+
+            if (previousValue < newValue)
+            {
+                while (previousValue < newValue)
+                {
+                    previousValue += stepAmount;
+
+                    if (previousValue > newValue)
+                    {
+                        previousValue = newValue;
+                    }
+
+                    goldCount.SetText(previousValue.ToString(NumberFormat));
+
+                    yield return Wait;
+                }
+            }
+            else
+            {
+                while (previousValue > newValue)
+                {
+                    previousValue += stepAmount;
+
+                    if (previousValue > newValue)
+                    {
+                        previousValue = newValue;
+                    }
+
+                    goldCount.SetText(previousValue.ToString(NumberFormat));
+
+                    yield return Wait;
+                }
+            }
         }
 
     }

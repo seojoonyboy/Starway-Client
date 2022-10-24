@@ -37,7 +37,7 @@ namespace com.snowballs.SWHJ.client.view
                 case STATE.On:
                     this.offObj.SetActive(false);
                     this.onObj.SetActive(true);
-                    MenuIconMove.MenuMove(showSequence,MenuView.menuViewInstance._activeObj, onObj);
+                    MoveEffect.SlideMoveXFadeEffect(MenuView.menuViewInstance._activeObj, onObj);
                     break;
             }
         }

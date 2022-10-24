@@ -8,7 +8,13 @@ using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 
 using com.snowballs.SWHJ.presenter;
+
 using Random = UnityEngine.Random;
+
+using TMPro;
+using static EffectsTest;
+using Unity.VisualScripting;
+using Sequence = DG.Tweening.Sequence;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -27,10 +33,20 @@ public class GoodsEffects : MonoBehaviour
     [SerializeField][Range(0.1f, 5f)] float MinAnimDuration;
     [SerializeField][Range(0.1f, 5f)] float MaxAnimDuration;
     
-    
-    
     public static GoodsEffects Instance = null;
 
+    // 재화 획득 카운트 변수
+    [SerializeField] private int goldsCount;
+    [SerializeField] private int heartCount;
+
+    // 복사될 오브젝트를 담아주는 변수
+    GameObject copyGoldPoint;
+    GameObject copyHeartPoint;
+    
+    // 복사할 오브젝트를 한개만 관리할수있도록 해주는 변수
+    static bool goldLive = false;
+    static bool heartLive = false;
+    
     // Start is called before the first frame update
 
     private void Awake()
@@ -59,6 +75,7 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareGold(Vector3 start)
     {
+        goldsCount = 0;
         GameObject gold;
         for (int i = 0; i < goldPrefab.Length; i++)
         {            
@@ -71,6 +88,7 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareHeart(Vector3 start)
     {
+        heartCount = 0;
         GameObject heart;
         for (int i = 0; i < heartPrefab.Length; i++)
         {           
@@ -93,7 +111,29 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
-    // ��ȭ �����̴� �Լ�
+    public void CopyGoods(PaymentItem item)
+    {
+        switch (item)
+        {
+            case PaymentItem.Gold:
+                copyGoldPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._gold.transform);
+                copyGoldPoint.transform.localPosition = Vector3.zero;
+                // 위치 조절
+                copyGoldPoint.transform.localPosition = new Vector3(copyGoldPoint.transform.localPosition.x - 28.0f, copyGoldPoint.transform.localPosition.y + 25.0f, 0);
+                // 정적변수로 한개만 만들고 활성/비활성
+                goldLive = true;
+                break;
+            case PaymentItem.Heart:
+                copyHeartPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._heart.transform);
+                copyHeartPoint.transform.localPosition = Vector3.zero;
+                // 위치 조절
+                copyHeartPoint.transform.localPosition = new Vector3(copyHeartPoint.transform.localPosition.x - 28.0f, copyHeartPoint.transform.localPosition.y + 25.0f, 0);
+                // 정적변수로 한개만 만들고 활성/비활성
+                heartLive = true;
+                break;
+        }
+    }
+
     public void ModelAnimate(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 middle, Vector3 end, bool effect)
     {
         for (int i = 0; i < amount; i++)
@@ -114,29 +154,49 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(gold.transform.localPosition, 0);
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
-                        
-                        Sequence goldSequence = DOTween.Sequence();
-                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly).SetCapacity(200, 100);
-
-                        if(effect)
+                        if (effect)
                         {
-                            GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);                            
+                            GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);
                         }
-                        
 
+                        Sequence goldSequence = DOTween.Sequence();
+                        Sequence gTextSequence = DOTween.Sequence();
+
+                        DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
 
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 1440, 0), 0.86f, RotateMode.FastBeyond360).SetEase(EaseType))
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+                                goldsCount++;
                                 if(effect)
                                 {
-                                    GoodsMove.ShowHitEffect(PaymentItem.Gold, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position);
-                                }                                
-                                gold.SetActive(false);                                                                                          
-                                goldSequence.Kill(gold);                                
-                            });                        
+                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position);
+                                } 
+
+                                gold.SetActive(false);
+
+                                // 점수를 프리팹으로 제작해 
+                                // 해당 Goods 위치에 한개만 복사해 제작후
+                                // 활성화 여부로 관리
+                                if (goldsCount == amount)
+                                {
+                                    if (!goldLive)
+                                    {
+                                        CopyGoods(PaymentItem.Gold);
+                                    }
+                                    MoveEffect.GainPointEffect(gTextSequence, copyGoldPoint,0);
+
+                                    GoodsView.Instance.SetGoldPoint(copyGoldPoint, "+" + string.Format("{0:#,0}", goldsCount * 100));
+                                    GoodsView.Instance.GoldCount(goldsCount * 100);
+                                    
+                                }
+                                goldsQueue.Enqueue(gold);
+                                goldSequence.Kill(true);
+                                
+                            });                       
+
                     }
                     break;
 
@@ -159,20 +219,37 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
                         wayPoints.SetValue(end, 2);
 
+                        GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._heartTailEffect, heart, wayPoints[2]);
 
                         Sequence heartSequence = DOTween.Sequence();
+                        Sequence hTextSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
 
                         if(effect)
-                        {
-                            GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._goodsTailEffect, heart, wayPoints[2]);
-
+                        { 
                             heartSequence
                             .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+                                SBDebug.Log(heartCount);
+                                heartCount++;
                                 GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                                 heart.SetActive(false);
+
+                                // 임시 상수 지정
+                                if (heartCount == 5)
+                                {
+                                    if (!heartLive)
+                                    {
+                                        CopyGoods(PaymentItem.Heart);
+                                    }
+                                    MoveEffect.GainPointEffect(hTextSequence, copyHeartPoint,0);
+
+                                    GoodsView.Instance.SetGoldPoint(copyHeartPoint,"+" + string.Format("{0:#,0}", heartCount * 100));
+                                    GoodsView.Instance.GoldCount(heartCount * 100);
+
+                                }
+                                heartQueue.Enqueue(heart);
                                 heartSequence.Kill(heart);
                             });
                         }                        

@@ -8,7 +8,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Util;
 using com.snowballs.SWHJ.type;
 using Snowballs.Sheets.Data;
-using Assets.Scripts.Controller.Scene.SceneChange;
+using Assets.Scripts.Particle;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -46,7 +46,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime + 1.0f);
+            MoveEffect.SceneMoveEffect(SceneController.Scene.ArtBook, LoadingIndicator.instance.survivalTime);
 
             this.artBookView = (ArtBookView)this.mainSceneView;
 
