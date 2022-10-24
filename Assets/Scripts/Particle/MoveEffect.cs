@@ -7,13 +7,15 @@ using System.Text;
 using System.Threading.Tasks;
 using Coffee.UIEffects;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
 using DG.Tweening;
 using UnityEngine;
+using static EffectsTest;
 using Sequence = DG.Tweening.Sequence;
 
 namespace Assets.Scripts.Particle
 {
-    public class MoveEffect
+    public class MoveEffect : MonoBehaviour
     {
         public enum IconDirection
         {
@@ -69,9 +71,13 @@ namespace Assets.Scripts.Particle
                         sequence.Kill();
                     }));
         }
-       
-        public static void SlideMoveYPointFadeEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
+
+        public static void GainPointEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
         {
+            // 호출 될때 재시작
+            sequence.SetId("Point");
+            DOTween.Restart("Point");
+
             icon.SetActive(true);
             slideMoveYCallback = callback;
 

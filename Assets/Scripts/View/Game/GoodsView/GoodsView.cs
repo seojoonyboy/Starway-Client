@@ -32,6 +32,7 @@ namespace com.snowballs.SWHJ.client.view
         public TextMeshProUGUI RemainTimeText => this.remainTime;
 
         [SerializeField] private GameObject heart;
+        public GameObject _heart => this.heart;
         [SerializeField] private TextMeshProUGUI heartCount;
         [SerializeField] private GoodsItemView heartItemView;
 
@@ -40,6 +41,7 @@ namespace com.snowballs.SWHJ.client.view
         public TextMeshProUGUI RemainHeartCountText => this.heartCount;
 
         [SerializeField] private GameObject gold;
+        public GameObject _gold => this.gold;
         [SerializeField] private TMP_Text goldCount;
         [SerializeField] private GoodsItemView goldItemView;
 
@@ -70,6 +72,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text getGoldCount;
 
         public Transform GoldTextPos => this.gold.transform.Find("Count");
+        public Transform HeartTextPos => this.heart.transform.Find("Time");
         public Transform GoldBgPos => this.gold.transform.Find("Background");
         public Transform GoldIconPos => this.gold.transform.Find("Icon");
         public Transform GoldPointPos => this.gold.transform.Find("Point");
@@ -113,9 +116,9 @@ namespace com.snowballs.SWHJ.client.view
             this.getGoldAnim.Play();
         }
 
-        public void SetGoldPoint(string count)
+        public void SetGoldPoint(GameObject copyObj,string count)
         {
-            this.GoldPointPos.GetComponent<TextMeshProUGUI>().text = count;
+            copyObj.GetComponent<TextMeshProUGUI>().text = count;
         }
 
         public void HideGetGold()
