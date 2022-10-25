@@ -14,6 +14,8 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
     
     private bool _lastPadderActive;
     private float _lastPadderSize;
+
+    public BeforeStartScoreModePopup scoreModePopup;
     
     public class Data
     {
@@ -32,6 +34,8 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         
         public float tweenTimeExpand;
         public float tweenTimeCollapse;
+
+        public Texture2D thumbnailTexture;
         
         /// <summary>
         /// Calculates the size of the cell based on its expansion state
@@ -92,10 +96,18 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         cellView.name = "Cell " + dataIndex.ToString();
 
         // pass in a reference to our data 
-        cellView.SetData(_data[dataIndex], dataIndex, InitializeTween, TweenUpdated, TweenEnd);
+        cellView.SetData(_data[dataIndex], dataIndex, InitializeTween, TweenUpdated, TweenEnd, (stageNumber) =>
+        {
+            this.OnClickStartBtn(stageNumber);
+        });
 
         // return the cell to the scroller
         return cellView;
+    }
+
+    private void OnClickStartBtn(int stageNumber)
+    {
+        this.scoreModePopup.OnTriggerOk();
     }
 
     private void TweenEnd(int dataIndex, int cellViewIndex)

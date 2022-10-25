@@ -923,9 +923,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 973389362}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.presenter.LobbyScene, Assembly-CSharp
-        m_MethodName: TestTimeAttackMode
+      - m_Target: {fileID: 8166202248478891052}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
+        m_MethodName: OnScoreModeBtn
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1330,7 +1330,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &841104202

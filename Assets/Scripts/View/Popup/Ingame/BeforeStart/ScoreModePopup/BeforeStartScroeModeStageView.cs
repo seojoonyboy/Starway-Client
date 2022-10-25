@@ -17,11 +17,14 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI rank1ScoreValueText;
     [SerializeField] private TextMeshProUGUI myScoreValueText;
 
+    [SerializeField] private Image mainImage;
+    
     private BeforeStartScroeModeStageScroller.Data data;
     
     public Action<int, int> initializeTween;
     public Action<int, int, float, float> updateTween;
     public Action<int, int> endTween;
+    private Action<int> onClickStartCallback;
     
     private void Start()
     {
@@ -33,18 +36,29 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         int dataIndex,
         Action<int, int> initializeTween, 
         Action<int, int, float, float> updateTween, 
-        Action<int, int> endTween)
+        Action<int, int> endTween,
+        Action<int> onClickToStart)
     {
         this.dataIndex = dataIndex;
         this.initializeTween = initializeTween;
         this.updateTween = updateTween;
         this.endTween = endTween;
+        this.onClickStartCallback = onClickToStart;
         
         this.data = data;
 
         this.headerText.text = data.headerText;
         this.rank1ScoreValueText.text = data.rank1ScoreText;
         this.myScoreValueText.text = data.myScoreText;
+        
+        float width = 515f;
+        float height = 625f;
+        this.mainImage.sprite = Sprite
+            .Create(
+                data.thumbnailTexture, 
+                new Rect(0.0f, 0.0f, width, height), 
+                new Vector2(0.5f, 0.5f)
+            );
     }
 
     public void OnCellButtonClicked()
@@ -142,24 +156,6 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         yield return new WaitUntil(() => isFinished);
         onFinished?.Invoke();
     }
-    
-    /// <summary>
-    /// Called when the cell's size changes
-    /// </summary>
-    /// <param name="newValue">The new cell size</param>
-    /// <param name="delta">The change in the cell's size</param>
-    private void TweenUpdated(float newValue, float delta)
-    {
-        // update the size of the cell view
-        layoutElement.minHeight += delta; // newValue;
-
-        if (updateTween != null)
-        {
-            // call the update tween on the controller
-            // in order to update the last padder
-            updateTween(dataIndex, cellIndex, newValue, delta);
-        }
-    }
 
     /// <summary>
     /// Called when the cell size has finished tweening
@@ -171,6 +167,12 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
             // tween is completed, so now we can reload the scroller
             endTween(dataIndex, cellIndex);
         }
+    }
+
+    public void OnClickStartBtn()
+    {
+        int dummyStage = 0;
+        this.onClickStartCallback?.Invoke(dummyStage);
     }
 
     private void OnDestroy()

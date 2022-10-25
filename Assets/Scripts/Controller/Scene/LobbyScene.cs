@@ -365,6 +365,57 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(LobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
+        }
+
+        private void OnScoreModeBtnClicked(int arg1, object selfObj)
+        {
+            BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
+
+            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    string json = Resources.Load<TextAsset>("TestStage/timeAttackTest_30_Sec").text;
+                    JObject obj = JObject.Parse(json);
+
+                    InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
+                    InGameController.isScoreModeSelected = true;
+                    InGameController.selectedDummyJsonData = obj;
+            
+                    GameScene.Instance.GoodsView.OffPopupAppearMode();
+
+                    //인게임 진입시작...
+                    GameScene.Instance.MaskController.OnFadeIn(false, () =>
+                    {
+                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                        int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+                        var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                        pathList.Add(imagePath);
+
+                        TextureController.PreloadTexture(pathList, (result) =>
+                        {
+                            //로비로 이동
+                            IngameDesPopup.Params p = new IngameDesPopup.Params();
+                            p.interval = 2f;
+                            p.stageLevel = this._nextPlayInfo.stageLevel;
+                            p.imagePath = imagePath;
+
+                            SceneController.OpenScene(SceneController.Scene.InGame, () =>
+                            {
+                                GameScene.Instance.MaskController.OffMask();
+                                Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                                {
+                                    GameScene.Instance.UnLockBackButton();
+                            
+                                    GameScene.Instance.sceneCam.enabled = false;
+                                    InGameController.IsInGameCameraOn = true;
+                                });
+                            });
+                        });
+                    });
+                }
+            });
         }
 
         private void OnPassIconInitialized(int key, object data)
@@ -2088,48 +2139,6 @@ namespace com.snowballs.SWHJ.presenter
                 SBDebug.Log("RequestTask finished");
                 cb?.Invoke();
             }
-        }
-
-        public void TestTimeAttackMode()
-        {
-            string json = Resources.Load<TextAsset>("TestStage/timeAttackTest_30_Sec").text;
-            JObject obj = JObject.Parse(json);
-
-            InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
-            InGameController.isScoreModeSelected = true;
-            InGameController.selectedDummyJsonData = obj;
-            
-            GameScene.Instance.GoodsView.OffPopupAppearMode();
-
-            //인게임 진입시작...
-            GameScene.Instance.MaskController.OnFadeIn(false, () =>
-            {
-                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-                int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
-                var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-                pathList.Add(imagePath);
-
-                TextureController.PreloadTexture(pathList, (result) =>
-                {
-                    //로비로 이동
-                    IngameDesPopup.Params p = new IngameDesPopup.Params();
-                    p.interval = 2f;
-                    p.stageLevel = this._nextPlayInfo.stageLevel;
-                    p.imagePath = imagePath;
-
-                    SceneController.OpenScene(SceneController.Scene.InGame, () =>
-                    {
-                        GameScene.Instance.MaskController.OffMask();
-                        Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
-                        {
-                            GameScene.Instance.UnLockBackButton();
-                            
-                            GameScene.Instance.sceneCam.enabled = false;
-                            InGameController.IsInGameCameraOn = true;
-                        });
-                    });
-                });
-            });
         }
     }
 }
