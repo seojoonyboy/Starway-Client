@@ -30,21 +30,23 @@ public class RenewMyinfoPopup : Popup
 
     [SerializeField] private Button nicknameChangeBtn;
 
-    [SerializeField] private GameObject myInfoPanel, profilePanel;
-    [SerializeField] private Button myInfoToggleBtn, profileToggleBtn;
+    //[SerializeField] private GameObject myInfoPanel, profilePanel;    
+    //[SerializeField] private Button myInfoToggleBtn, profileToggleBtn;    
 
     [SerializeField] private GameObject profileItem;
     [SerializeField] private Transform profileScrollContent;
 
     [SerializeField] private MyInfoSubPanelView[] subPanelViews;
+    [SerializeField] private TextMeshProUGUI userLevel;
 
     [Header("로컬라이즈 대상 텍스트들")]
     // [SerializeField] private TextMeshProUGUI headerText;
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;
-    [SerializeField] private TextMeshProUGUI subPanelHeader1_on, subPanelHeader2_on;
-    [SerializeField] private TextMeshProUGUI subPanelHeader1_off, subPanelHeader2_off;
-    [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText, cardInvenHeaderText;
-    [SerializeField] private TextMeshProUGUI haveCardNumberText, inventoryStatusText;
+    //[SerializeField] private TextMeshProUGUI subPanelHeader1_on, subPanelHeader2_on;
+    //[SerializeField] private TextMeshProUGUI subPanelHeader1_off, subPanelHeader2_off;
+    //[SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText, cardInvenHeaderText;
+    [SerializeField] private TextMeshProUGUI magazineHeaderText;
+    //[SerializeField] private TextMeshProUGUI haveCardNumberText, inventoryStatusText;    
     [SerializeField] private TextMeshProUGUI gameConfigBtnText;
 
     [SerializeField] private RoundPortraitView portraitView;
@@ -93,23 +95,23 @@ public class RenewMyinfoPopup : Popup
 
     private void _toggle(ToggleType type)
     {
-        this.myInfoPanel.SetActive(type == ToggleType.MyInfo);
-        this.myInfoToggleBtn.transform
-            .Find("Off").gameObject.SetActive(type != ToggleType.MyInfo);
-        this.myInfoToggleBtn.transform
-            .Find("On").gameObject.SetActive(type == ToggleType.MyInfo);
+        //this.myInfoPanel.SetActive(type == ToggleType.MyInfo);
+        //this.myInfoToggleBtn.transform
+        //    .Find("Off").gameObject.SetActive(type != ToggleType.MyInfo);
+        //this.myInfoToggleBtn.transform
+        //    .Find("On").gameObject.SetActive(type == ToggleType.MyInfo);
 
-        this.profilePanel.SetActive(type == ToggleType.Profile);
-        this.profileToggleBtn.transform
-            .Find("Off").gameObject.SetActive(type != ToggleType.Profile);
-        this.profileToggleBtn.transform
-            .Find("On").gameObject.SetActive(type == ToggleType.Profile);
+        //this.profilePanel.SetActive(type == ToggleType.Profile);
+        //this.profileToggleBtn.transform
+        //    .Find("Off").gameObject.SetActive(type != ToggleType.Profile);
+        //this.profileToggleBtn.transform
+        //    .Find("On").gameObject.SetActive(type == ToggleType.Profile);
 
-        MyInfoSubPanelView subPanelView = type == ToggleType.MyInfo ? subPanelViews[0] : subPanelViews[1];
-        subPanelView.Refresh();
+        //MyInfoSubPanelView subPanelView = type == ToggleType.MyInfo ? subPanelViews[0] : subPanelViews[1];
+        //subPanelView.Refresh();
 
-        if (subPanelView is ProfilePanelView)
-            (subPanelView as ProfilePanelView).SetPopup(this);
+        //if (subPanelView is ProfilePanelView)
+        //    (subPanelView as ProfilePanelView).SetPopup(this);
 
         this.currentType = type;
     }
@@ -160,6 +162,9 @@ public class RenewMyinfoPopup : Popup
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         nickNameInputField.text = playerStorage.PlayerName;
         uidInputField.text = playerStorage.PlayerUID;
+
+        userLevel.text = "LV.\n" + playerStorage.GetCurrentNormalStageLevel.ToString();
+        
 
         this.SetLocales();
         this.OnClickMyInfoBtn();
@@ -229,52 +234,52 @@ public class RenewMyinfoPopup : Popup
             this.nickNameHeaderText.text = this.GetSystemLocale(pB.nickNameHeaderLocaleCode.Value);
         }
 
-        if (pB.subPanelHeader1LocaleCode.HasValue)
-        {
-            this.subPanelHeader1_on.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
-            this.subPanelHeader1_off.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
-        }
+        //if (pB.subPanelHeader1LocaleCode.HasValue)
+        //{
+        //    this.subPanelHeader1_on.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
+        //    this.subPanelHeader1_off.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
+        //}
 
-        if (pB.subPanelHeader2LocaleCode.HasValue)
-        {
-            this.subPanelHeader2_on.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
-            this.subPanelHeader2_off.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
-        }
+        //if (pB.subPanelHeader2LocaleCode.HasValue)
+        //{
+        //    this.subPanelHeader2_on.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
+        //    this.subPanelHeader2_off.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
+        //}
 
         if (pB.gameConfigButtonLocaleCode.HasValue)
         {
             this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
         }
 
-        if (pB.leaderCardHeaderLocaleCode.HasValue)
-        {
-            this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
-        }
+        //if (pB.leaderCardHeaderLocaleCode.HasValue)
+        //{
+        //    this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
+        //}
 
         if (pB.magazineHeaderLocaleCode.HasValue)
         {
             this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
 
-        if (pB.cardInvenHeaderLocaleCode.HasValue)
-        {
-            this.cardInvenHeaderText.text = this.GetSystemLocale(pB.cardInvenHeaderLocaleCode.Value);
-        }
+        //if (pB.cardInvenHeaderLocaleCode.HasValue)
+        //{
+        //    this.cardInvenHeaderText.text = this.GetSystemLocale(pB.cardInvenHeaderLocaleCode.Value);
+        //}
 
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
         {
             string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
-            this.haveCardNumberText.text = localeText
-                .Replace("{0}", myCardStorage.MyCardCount.ToString());
+            //this.haveCardNumberText.text = localeText
+            //    .Replace("{0}", myCardStorage.MyCardCount.ToString());
         }
 
         if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
         {
             string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
-            this.inventoryStatusText.text = localeText
-                .Replace("{0}", myCardStorage.MyCardCount.ToString())
-                .Replace("{1}", myCardStorage.AllCardCount.ToString());
+            //this.inventoryStatusText.text = localeText
+            //    .Replace("{0}", myCardStorage.MyCardCount.ToString())
+            //    .Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
     }
 
@@ -484,7 +489,7 @@ public class RenewMyinfoPopup : Popup
 
     public void Profile()
     {
-        MyInfoPopup.Params p = new MyInfoPopup.Params();
+        RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
         p.Code = 2;
         p.nickNameHeaderLocaleCode = 10101;
         p.uidHeaderLocaleCode = 10102;
@@ -531,5 +536,14 @@ public class RenewMyinfoPopup : Popup
         // 팝업 접근 
         // 테스트용 
         Popup.Load("Profile/testProfile", p, (popup, result) => { });
+    }
+
+    public void OnNoticeButton()
+    {
+        Params param = (Params)this.paramBuffer;
+
+        string noticeUrl = GameScene.Instance.NetworkManager.GetNoticeUrl + "?lang=" + GameStorage.PlayerStorage.Locale;
+
+        GameScene.Instance.OpenWebView(noticeUrl);
     }
 }
