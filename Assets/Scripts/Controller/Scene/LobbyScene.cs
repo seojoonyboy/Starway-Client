@@ -470,6 +470,8 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnIngameBtnClicked(int evt, object go)
         {
+            InGameController.isScoreModeSelected = false;
+            
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             GameScene.Instance.GoodsView.OnPopupAppearMode();
             

@@ -1042,6 +1042,42 @@ public class InGameController : BaseController
     
     public void OnClickToLobby()
     {
+        if (InGameController.isScoreModeSelected)
+        {
+            isLocked = true;
+            
+            GameScene.Instance.GoodsView.OffPopupAppearMode();
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+            int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+
+            var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+
+            pathList.Add(imagePath);
+
+            TextureController.PreloadTexture(pathList, (result) =>
+            { 
+                //로비로 이동
+                IngameDesPopup.Params p = new IngameDesPopup.Params();
+                p.isLockBackButton = true;
+                p.interval = 2f;
+                p.stageLevel = selectedStageDto.level;
+                p.imagePath = imagePath;
+
+                Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                {
+                    //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
+                    GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
+                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
+                    SceneController.OpenScene(SceneController.Scene.Lobby);
+                        
+                    GameScene.Instance.UnLockBackButton();
+                    Input.multiTouchEnabled = true;
+                });
+            });
+            return;
+        }
         stageController.lockInput = true;
         
         BroadcastTunnel<string, int>
