@@ -1962,6 +1962,18 @@ namespace com.snowballs.SWHJ.client.model
         public List<CardItem> MyCardResource => this.myCardResource;
 
 
+        // Display 정렬과 필터를 적용하는 내 카드 리스트.
+        private List<CardItem> myCardSortFilterResource;
+        public List<CardItem> MyCardSortFilterResource
+        {
+            get
+            {
+                return this.myCardSortFilterResource;
+            }
+        }
+            
+            //=> this.myCardSortFilterResource;
+
         public Dictionary<int, CardItem> MyCardDictionary { get; private set; }
 
         private List<CardItem> futureCardResource;
@@ -1977,6 +1989,23 @@ namespace com.snowballs.SWHJ.client.model
         public List<CardItem> BattleLeaderCards { get; private set; }
 
         public CardItem selectedCard { get; private set; }
+
+
+
+        #region 필터에 사용 되는 리스트들.
+        ///// 선택된 등급 인덱스.
+        public List<int> GradeSelectedList = new List<int>();
+
+        // 선택된 레벨 구간 인덱스.
+        public List<int> LevelSelectedList = new List<int>();
+
+        // 선택된 멤버 인덱스.
+        public List<int> MemberSelectedList = new List<int>();
+
+        // 선택된 테마 인덱스.
+        public List<int> ThemeSelectedList = new List<int>();
+        #endregion
+
 
         public enum SizeType
         {
@@ -2901,6 +2930,9 @@ namespace com.snowballs.SWHJ.client.model
             // 미래에 나와야 할 카드
             this.futureCardResource = new List<CardItem>();
 
+            // 정렬, 필터에 사용하는 내 카드 리스트.
+            this.myCardSortFilterResource = new List<CardItem>();
+
             #region 카드 테스트로 넣어놓은 코드 
 
             // TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.TEST 로 넣어놓음.
@@ -3040,6 +3072,57 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
+
+        public void SetMySortCardDataList()
+        {
+            myCardSortFilterResource.Clear();
+
+            var enumerator = this.MyCardDictionary.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var cardItem = enumerator.Current.Value;
+
+                    if (cardItem.grade > CardGradeType.None)
+                    {
+                        this.myCardSortFilterResource.Add(cardItem);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+        }
+
+        public void SortMyCardSortFilterList(FilterType type, List<int>filterList)
+        {
+            if (filterList.Count == 0)
+                return; 
+
+            switch(type)
+            {
+                case FilterType.Grade:
+                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.grade - 1));
+                    break;
+
+                case FilterType.Level:
+                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.Exp % 4));
+                    break;
+
+                case FilterType.Member:
+                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.grade));
+                    break;
+
+                case FilterType.Theme:
+                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.grade));
+                    break;
+            }
+
+        }
+
 
         public void CheckFutureCard()
         {

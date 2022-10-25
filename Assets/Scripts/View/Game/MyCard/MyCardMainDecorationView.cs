@@ -15,7 +15,7 @@ namespace com.snowballs.SWHJ.client.view
     {
         public class Params
         {
-            public CardLargeView.Params selectedCard;
+            public CardLargeView.Params selectedDecoCard;
 
             public List<MyCardPartStatusView.Param> partParams;
      
@@ -116,7 +116,17 @@ namespace com.snowballs.SWHJ.client.view
         public void OnRefresh(Params param)
         {
             paramBuffer = param;
-            
+
+            if (param.selectedDecoCard != null)
+            {
+                this.selectedCard.gameObject.SetActive(true);
+                this.selectedCard.Refresh(param.selectedDecoCard);
+            }
+            else
+            {
+                this.selectedCard.gameObject.SetActive(false);
+            }
+
             for(int i = 0; i < parts.Count; i ++)
             {
                 this.parts[i].Refresh(param.partParams[i]);
@@ -149,6 +159,11 @@ namespace com.snowballs.SWHJ.client.view
             Gold,
         }
 
+        public void OnRefreshGachaPrice(string goldPrice, string decoPrice, DecoPaymentType type)
+        {
+          
+        }
+
         public void OnRefreshSelectItem(Params param)
         {
             Debug.Log("Will be change.");
@@ -168,7 +183,7 @@ namespace com.snowballs.SWHJ.client.view
 
             yield return new WaitForSeconds(0.4f);
 
-            this.selectedCard.Refresh(param.selectedCard);
+            this.selectedCard.Refresh(param.selectedDecoCard);
 
             yield return new WaitForSeconds(0.7f);
 

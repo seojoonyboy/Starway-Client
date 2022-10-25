@@ -17,7 +17,8 @@ namespace com.snowballs.SWHJ.client.view
     {
         public enum EVENT
         {
-            Item,
+            Plus,
+            Minus,
         }
 
 
@@ -28,6 +29,15 @@ namespace com.snowballs.SWHJ.client.view
         }
 
         [SerializeField] private Button button;
+
+        [SerializeField] private MyCardLevelItemMinusView minusButton;
+        public MyCardLevelItemMinusView MyCardLevelItemMinusView
+        {
+            get
+            {
+                return this.minusButton;
+            }
+        }
 
         [SerializeField] private TMP_Text count;
 
@@ -42,7 +52,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             public string count;
             public string use;
-            public State state;
+            public State plusState;
+            public MyCardLevelItemMinusView.State minusState;
         }
 
         public void Refresh(Params param)
@@ -50,7 +61,7 @@ namespace com.snowballs.SWHJ.client.view
             this.count.text = param.count;
             this.use.text = param.use;
 
-            switch(param.state)
+            switch(param.plusState)
             {
                 case State.NotAvaliable:
                     this.button.interactable = false;
@@ -60,6 +71,10 @@ namespace com.snowballs.SWHJ.client.view
                     this.button.interactable = true;
                     break;
             }
+
+            this.minusButton.Refresh(param.minusState);
+
+
         }
 
         public void OnClickItem(GameObject go)
@@ -67,7 +82,7 @@ namespace com.snowballs.SWHJ.client.view
             if (pointerDownStart)
                 return;
 
-                this.DoEvent(EVENT.Item, go);
+                this.DoEvent(EVENT.Plus, go);
         }
 
         public void Update()
@@ -79,10 +94,15 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     pointerDownStart = true;
 
+                    if(!this.button.interactable)
+                    {
+                        pointerDown = false;
+                    }
+
                     pointerDownTimer2 += Time.deltaTime;
                     if (pointerDownTimer2 > waitingTime)
                     {
-                        this.DoEvent(EVENT.Item, this.gameObject);
+                        this.DoEvent(EVENT.Plus, this.gameObject);
                         pointerDownTimer2 = 0f;
                     }
                 }

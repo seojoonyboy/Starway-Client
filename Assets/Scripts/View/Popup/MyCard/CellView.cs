@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using EnhancedUI.EnhancedScroller;
+using System;
+using com.snowballs.SWHJ.type;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -20,7 +22,7 @@ namespace com.snowballs.SWHJ.client.view
         /// but through polymorphism we will actually pass the inherited data classes
         /// </summary>
         /// <param name="data"></param>
-        public virtual void SetData(Data data)
+        public virtual void SetData(Data data, Action<FilterType, int, bool> callback = null)
         {
             _data = data;
         }

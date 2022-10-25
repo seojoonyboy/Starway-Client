@@ -422,6 +422,11 @@ namespace com.snowballs.SWHJ.client.view
                 backPlaneMats[0].SetTexture("_BackTex", this.LoadTexture("CARDS/V1/BACKBOARDS/backboard_en"));
             }
 
+
+            // 싸인 이미지 가져와아햠.
+            //backPlaneMats[1].SetTexture("_SignTex", this.LoadTexture(string.Format("CARDS/V1/BACKBOARDS/{0}", (int)param.grade)));
+
+
             if (param.cardParam.backgroundPath == null)
             {
                 this.background.gameObject.SetActive(false);

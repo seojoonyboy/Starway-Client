@@ -138,6 +138,14 @@ namespace com.snowballs.SWHJ.type
 		BattleModeScore = 5,
 	}
 
+	public enum FilterType
+    {
+		Grade,
+		Level,
+		Member,
+		Theme,		
+    }
+
 
 	public enum SortType
 	{
