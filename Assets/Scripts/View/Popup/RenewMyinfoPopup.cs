@@ -1,0 +1,535 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.UI;
+
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.presenter;
+using com.snowballs.SWHJ.type;
+using com.snowballs.SWHJ.view;
+using Snowballs.Network.API;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+
+using DG.Tweening;
+using TMPro;
+using System.Collections.Generic;
+using Snowballs.Sheets;
+
+public class RenewMyinfoPopup : Popup
+{
+    private DOTweenAnimation doTweenAnim;
+
+    [SerializeField] private DOTweenAnimation closeBtnAnim;
+    [SerializeField] private DOTweenAnimation configBtnAnim;
+
+    [SerializeField] private TMPro.TMP_InputField nickNameInputField;
+    [SerializeField] private TMPro.TMP_InputField uidInputField;
+
+    [SerializeField] private Button nicknameChangeBtn;
+
+    [SerializeField] private GameObject myInfoPanel, profilePanel;
+    [SerializeField] private Button myInfoToggleBtn, profileToggleBtn;
+
+    [SerializeField] private GameObject profileItem;
+    [SerializeField] private Transform profileScrollContent;
+
+    [SerializeField] private MyInfoSubPanelView[] subPanelViews;
+
+    [Header("로컬라이즈 대상 텍스트들")]
+    // [SerializeField] private TextMeshProUGUI headerText;
+    [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;
+    [SerializeField] private TextMeshProUGUI subPanelHeader1_on, subPanelHeader2_on;
+    [SerializeField] private TextMeshProUGUI subPanelHeader1_off, subPanelHeader2_off;
+    [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText, cardInvenHeaderText;
+    [SerializeField] private TextMeshProUGUI haveCardNumberText, inventoryStatusText;
+    [SerializeField] private TextMeshProUGUI gameConfigBtnText;
+
+    [SerializeField] private RoundPortraitView portraitView;
+
+    [SerializeField] private List<MyCardMainLeaderView> cards;
+
+    [SerializeField] private GameObject magazineOn;
+    [SerializeField] private GameObject magazineOff;
+    [SerializeField] private RawImage magazineImage;
+
+    private ToggleType currentType;
+    public new class Params : Popup.Params
+    {
+        public Int32? nickNameHeaderLocaleCode;
+        public Int32? uidHeaderLocaleCode;
+
+        public Int32? subPanelHeader1LocaleCode;
+        public Int32? subPanelHeader2LocaleCode;
+
+        public Int32? gameConfigButtonLocaleCode;
+
+        public Int32? leaderCardHeaderLocaleCode;
+        public Int32? magazineHeaderLocaleCode;
+        public Int32? cardInvenHeaderLocaleCode;
+
+        public Int32? haveCardNumberTextLocaleCode;
+        public Int32? inventoryStatusTextLocaleCode;
+
+
+        public List<MyCardMainLeaderView.Param> cardParams;
+        public List<CardGradeType> cardGrade;
+        public WWWFile.DownloadPath magazinePath;
+    }
+
+    public void OnClickMyInfoBtn()
+    {
+        if (this.currentType == ToggleType.MyInfo) return;
+        this._toggle(ToggleType.MyInfo);
+    }
+
+    public void OnClickProfileBtn()
+    {
+        if (this.currentType == ToggleType.Profile) return;
+        this._toggle(ToggleType.Profile);
+    }
+
+    private void _toggle(ToggleType type)
+    {
+        this.myInfoPanel.SetActive(type == ToggleType.MyInfo);
+        this.myInfoToggleBtn.transform
+            .Find("Off").gameObject.SetActive(type != ToggleType.MyInfo);
+        this.myInfoToggleBtn.transform
+            .Find("On").gameObject.SetActive(type == ToggleType.MyInfo);
+
+        this.profilePanel.SetActive(type == ToggleType.Profile);
+        this.profileToggleBtn.transform
+            .Find("Off").gameObject.SetActive(type != ToggleType.Profile);
+        this.profileToggleBtn.transform
+            .Find("On").gameObject.SetActive(type == ToggleType.Profile);
+
+        MyInfoSubPanelView subPanelView = type == ToggleType.MyInfo ? subPanelViews[0] : subPanelViews[1];
+        subPanelView.Refresh();
+
+        if (subPanelView is ProfilePanelView)
+            (subPanelView as ProfilePanelView).SetPopup(this);
+
+        this.currentType = type;
+    }
+
+    public enum ToggleType
+    {
+        None,
+        MyInfo,
+        Profile
+    }
+
+    private void Start()
+    {
+        this.doTweenAnim = GetComponent<DOTweenAnimation>();
+
+        BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+    }
+
+    public override void Close()
+    {
+        base.Close();
+
+        BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+    }
+
+    private void OnProfileChanged(int profileCode)
+    {
+        RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
+
+        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
+
+        WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+        TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+        {
+            portraitViewParams.mainImage = texture;
+            portraitView.Refresh(portraitViewParams);
+        });
+    }
+
+    public override void OnOpen()
+    {
+        Params pB = (Params)paramBuffer;
+
+        base.OnOpen();
+
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        nickNameInputField.text = playerStorage.PlayerName;
+        uidInputField.text = playerStorage.PlayerUID;
+
+        this.SetLocales();
+        this.OnClickMyInfoBtn();
+
+        RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
+
+        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        int equipedProfile = playerStorage.EquipedProfile;
+
+        if (equipedProfile != 0)
+        {
+            var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+            {
+                if (boolRes)
+                    portraitViewParams.mainImage = texture;
+
+                portraitView.Refresh(portraitViewParams);
+            });
+        }
+        else
+        {
+            portraitViewParams.mainImage = null;
+            portraitView.Refresh(portraitViewParams);
+        }
+
+
+
+        for (int i = 0; i < cards.Count; i++)
+        {
+            cards[i].Refresh(pB.cardParams[i]);
+        }
+
+        if (pB.magazinePath != null)
+        {
+            this.magazineImage.SetTexture(pB.magazinePath);
+            this.magazineOn.gameObject.SetActive(true);
+            this.magazineOff.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.magazineOn.gameObject.SetActive(false);
+            this.magazineOff.gameObject.SetActive(true);
+        }
+    }
+
+    private void SetLocales()
+    {
+        Params pB = (Params)paramBuffer;
+
+        /*string headerText = this.GetLocaleHeaderText();
+        if (!string.IsNullOrEmpty(headerText))
+        {
+            this.headerText.text = headerText;
+        }*/
+
+        if (pB.uidHeaderLocaleCode.HasValue)
+        {
+            this.uidHeaderText.text = this.GetSystemLocale(pB.uidHeaderLocaleCode.Value);
+        }
+
+        if (pB.nickNameHeaderLocaleCode.HasValue)
+        {
+            this.nickNameHeaderText.text = this.GetSystemLocale(pB.nickNameHeaderLocaleCode.Value);
+        }
+
+        if (pB.subPanelHeader1LocaleCode.HasValue)
+        {
+            this.subPanelHeader1_on.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
+            this.subPanelHeader1_off.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
+        }
+
+        if (pB.subPanelHeader2LocaleCode.HasValue)
+        {
+            this.subPanelHeader2_on.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
+            this.subPanelHeader2_off.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
+        }
+
+        if (pB.gameConfigButtonLocaleCode.HasValue)
+        {
+            this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
+        }
+
+        if (pB.leaderCardHeaderLocaleCode.HasValue)
+        {
+            this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
+        }
+
+        if (pB.magazineHeaderLocaleCode.HasValue)
+        {
+            this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
+        }
+
+        if (pB.cardInvenHeaderLocaleCode.HasValue)
+        {
+            this.cardInvenHeaderText.text = this.GetSystemLocale(pB.cardInvenHeaderLocaleCode.Value);
+        }
+
+        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
+        if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
+        {
+            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
+            this.haveCardNumberText.text = localeText
+                .Replace("{0}", myCardStorage.MyCardCount.ToString());
+        }
+
+        if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
+        {
+            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
+            this.inventoryStatusText.text = localeText
+                .Replace("{0}", myCardStorage.MyCardCount.ToString())
+                .Replace("{1}", myCardStorage.AllCardCount.ToString());
+        }
+    }
+
+    private void ReOpen()
+    {
+        this.currentType = ToggleType.None;
+        this.OnOpen();
+    }
+
+    public void OnGameSettingsBtn()
+    {
+        GameConfigPopup.Params p = new GameConfigPopup.Params();
+        p.Code = 12;
+        p.gameConfigBtnLocaleCode = 10500;
+
+        p.languageBtnTextLocaleCode = 10501;
+        p.notifyBtnTextLocaleCode = 10505;
+        p.ruleBtnTextLocaleCode = 10514;
+
+        p.PolicyBtnTextLocaleCode = 10515;
+
+        p.serviceBtnTextLocaleCode = 10507;
+        p.couponBtnTextLocaleCode = 10508;
+
+        p.accountConnectBtnTextLocaleCode = 10510;
+        p.logoutBtnTextLocaleCode = 10511;
+        p.leaveBtnTextLocaleCode = 10512;
+
+        p.noticeUrl = GameScene.Instance.NetworkManager.GetNoticeUrl + "?lang=" + GameStorage.PlayerStorage.Locale;
+        p.policyUrl = LocaleController.GetExtraLocale(2);
+        p.termsUrl = LocaleController.GetExtraLocale(1);
+        p.serviceUrl = GameScene.Instance.NetworkManager.GetCSUrl + "?lang=" + GameStorage.PlayerStorage.Locale;
+        p.accountUrl = LocaleController.GetExtraLocale(1);
+
+
+        p.currentVersionTitle = LocaleController.GetSystemLocale(10513);
+        p.currentVersionValue = Application.version;
+        p.neeedUpdateText = LocaleController.GetSystemLocale(10522);// "업그레이드 필요";
+        p.isNeedUpdate = false;
+
+
+        p.currentAccountText = LocaleController.GetSystemLocale(10509);
+        p.guestText = LocaleController.GetSystemLocale(10516);
+        p.snowballText = LocaleController.GetSystemLocale(10521);
+
+        p.isSnowballAccount = string.IsNullOrEmpty(PlayerPrefs.GetString("GUEST"));
+        p.accountCenterText = LocaleController.GetSystemLocale(10510);
+
+
+        p.isCloseBtnNeed = true;
+
+        this.Hide();
+
+        TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_setting", 1);
+
+        Popup.Load("GameConfigPopup", p, (popup, result1) =>
+        {
+            this.Show();
+        });
+    }
+
+    public void OnNicknameChangeBtn()
+    {
+        TextInpupPopup.Params p = new TextInpupPopup.Params();
+        p.Code = 7;
+        p.context1LocaleCode = 10401;
+        p.context3LocaleCode = 10402;
+        p.confirmBtnTextLocaleCode = 10403;
+        p.isCloseBtnNeed = true;
+        p.needCostIcon = true;
+        p.defaultInputVal = GameStorage.Instance.GetStorage<PlayerStorage>().PlayerName;
+        p.defaultButtonInteractable = false;
+        p.placeholderLocaleCode = 15202;
+
+        p.isChangeNickname = true;
+        p.nickname = GameStorage.PlayerStorage.PlayerName;
+
+        this.Hide();
+        Popup.Load("NickName/TextInputPopup", p, (popup, res) =>
+        {
+            if (res.isOnOk)
+            {
+                YesNoPopup.Params ynP = new YesNoPopup.Params();
+                ynP.Code = 8;
+                ynP.contextLocaleCode = 10404;
+                ynP.sideContextLocaleCode = 10405;
+                ynP.yesBtnLocaleCode = 10407;
+                ynP.noBtnLocaleCode = 10406;
+
+                popup.Hide();
+                Popup.Load("System/YesNoPopup", ynP, (popup1, result1) =>
+                {
+                    if (result1.isOnOk)
+                    {
+                        //로딩 show
+                        LoadingIndicator.Show();
+
+                        // 닉네임 설정
+                        TextInpupPopup textInpupPopup = (TextInpupPopup)popup;
+                        var inputStr = textInpupPopup.InputString();
+
+                        string nickname = inputStr;
+                        RequestDto<String> changeReq = new RequestDto<String>(0, nickname, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                        GamePlayer.ChangeNickname(changeReq, (_res) =>
+                        {
+                            //로딩 Hide
+                            LoadingIndicator.Hide();
+
+                            if ((ResponseCode)_res.code == ResponseCode.OK)
+                            {
+                                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                                playerStorage.ConsumeGoods(PaymentItem.FreeDiamond, SBDataSheet.Instance.GameConfig[5].integerValue);
+                                playerStorage.PlayerDto.name = nickname;
+                                this.nickNameInputField.text = nickname;
+
+                                ConfirmPopup.Params cfP = new ConfirmPopup.Params();
+                                cfP.Code = 9;
+                                cfP.contextLocaleCode = 10408;
+                                cfP.yesBtnLocaleCode = 10409;
+                                cfP.isCloseBtnNeed = true;
+
+                                Popup.Load("System/ConfirmPopup", cfP, (popup2, result2) => { this.Show(); });
+                            }
+                            else
+                            {
+                                if ((ResponseCode)_res.code == ResponseCode.GameCurrencyNotEnough)
+                                {
+                                    ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
+                                    cfP.Code = 41;
+                                    cfP.iconImage = GameScene.Instance.DiaIcon();
+                                    cfP.isCloseBtnNeed = false;
+
+                                    Popup.Load("System/ConfirmWithIconPopup", cfP, (popup2, result2) =>
+                                    {
+                                        SceneController.OpenScene(SceneController.Scene.Shop);
+                                        OnTriggerX();
+                                    });
+                                }
+                                if ((ResponseCode)_res.code == ResponseCode.GamePlayerNicknameNotAvailableWord)
+                                {
+                                    this.Hide();
+                                    ViewController.OpenConfirmPopup(10, (isOk) =>
+                                    {
+                                        this.Show();
+                                    });
+                                }
+                                else if ((ResponseCode)_res.code == ResponseCode.GamePlayerDuplicateNickname)
+                                {
+                                    this.Hide();
+                                    ViewController.OpenConfirmPopup(11, (isOk) =>
+                                    {
+                                        this.Show();
+                                    });
+                                }
+                            }
+                        });
+                    }
+                    else
+                    {
+                        this.Show();
+                    }
+                });
+            }
+            else
+            {
+                this.Show();
+            }
+        });
+    }
+
+    public void CopyUserID()
+    {
+        GUIUtility.systemCopyBuffer = this.uidInputField.text;
+
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        string localeText = string.Empty;
+        if (playerStorage.Locale == "ko")
+        {
+            localeText = SBDataSheet.Instance.SystemLocale[12].KoKR;
+        }
+        else if (playerStorage.Locale == "en")
+        {
+            localeText = SBDataSheet.Instance.SystemLocale[12].EnUS;
+        }
+        else
+        {
+            localeText = SBDataSheet.Instance.SystemLocale[12].KoKR;
+        }
+
+#if SBDebug
+        SBDebug.Log("G = " + PlayerPrefs.GetString("GUEST"));
+        SBDebug.Log("R = " + PlayerPrefs.GetString("REFRESH_TOKEN"));
+        SBDebug.Log("E = " + PlayerPrefs.GetString("REFRESH_TOKEN_EXPIRES_IN"));
+#endif
+
+        Toast.Active(localeText, 0.8f);
+    }
+
+    public void OnConfigBtn()
+    {
+        configBtnAnim.DOPlay();
+        configBtnAnim.onComplete.AddListener(() =>
+        {
+            this.OnTriggerOk();
+        });
+    }
+
+    public void Profile()
+    {
+        MyInfoPopup.Params p = new MyInfoPopup.Params();
+        p.Code = 2;
+        p.nickNameHeaderLocaleCode = 10101;
+        p.uidHeaderLocaleCode = 10102;
+        p.subPanelHeader1LocaleCode = 10103;
+        p.subPanelHeader2LocaleCode = 10104;
+        p.leaderCardHeaderLocaleCode = 10105;
+        p.magazineHeaderLocaleCode = 10106;
+        p.cardInvenHeaderLocaleCode = 10107;
+        p.haveCardNumberTextLocaleCode = 10108;
+        p.inventoryStatusTextLocaleCode = 10109;
+        p.gameConfigButtonLocaleCode = 10110;
+
+        p.cardParams = null;
+
+        int magazineDelegateCode = GameStorage.PlayerStorage.GetDelegatePicture;
+        MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
+
+        if (magazineDelegateCode != 0)
+        {
+            if (kind == MagazineKind.STAGE)
+            {
+                var magazineResource = SBDataSheet.Instance
+                    .StageMagazinePicture[magazineDelegateCode]
+                    .GetMagazineResourceBySmallImage();
+
+                p.magazinePath = TextureController.GetTexturePath(magazineResource);
+            }
+            else
+            {
+                var magazineResource = SBDataSheet.Instance
+                 .SpecialMagazinePicture[magazineDelegateCode]
+                 .GetMagazineResourceBySmallImage();
+
+                p.magazinePath = TextureController.GetTexturePath(magazineResource);
+            }
+        }
+        else
+        {
+            p.magazinePath = null;
+        }
+
+        TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
+
+        // 팝업 접근 
+        // 테스트용 
+        Popup.Load("Profile/testProfile", p, (popup, result) => { });
+    }
+}
