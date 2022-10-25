@@ -235,4 +235,14 @@ public class TestPopupScene : MonoBehaviour
             
         });
     }
+
+    public void OpenScoreModePopup()
+    {
+        BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
+
+        Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+        {
+            
+        });
+    }
 }

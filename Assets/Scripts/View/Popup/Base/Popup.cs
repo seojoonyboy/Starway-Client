@@ -286,7 +286,7 @@ public class Popup : View
         this.result.isOnOk = false;
         this.result.isOnX = true;
 
-        CommonProcessController.PlayButtonSound();
+        // CommonProcessController.PlayButtonSound();
 
         this.Close();
     }
