@@ -52,7 +52,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cellIdentifier: Row2
+  toggle1: {fileID: 1845742458667759826}
   text1: {fileID: 1726350301290876769}
+  toggle2: {fileID: 8899888489702656094}
   text2: {fileID: 6503639862990825532}
 --- !u!1 &1356482883114709264
 GameObject:
@@ -562,7 +564,19 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3779903926951493228}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.CellViewRow2, Assembly-CSharp
+        m_MethodName: OnChangeToggle1
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &8513030616780668142
 GameObject:
@@ -726,7 +740,19 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3779903926951493228}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.CellViewRow2, Assembly-CSharp
+        m_MethodName: OnChangeToggle2
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &9092120158099699662
 GameObject:

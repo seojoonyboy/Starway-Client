@@ -15,10 +15,15 @@ namespace com.snowballs.SWHJ.client.view
     {
         public enum EVENT
         {
-            Item,
+            Plus,
+            Minus,
         }
 
-       [SerializeField] private List<MyCardLevelItemView> items;
+        private List<MyCardLevelItemView> items;
+
+        [SerializeField] private MyCardLevelItemView tempItem;
+
+        [SerializeField] private GameObject parent;
 
         public class Params
         {
@@ -28,15 +33,37 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Refresh(Params param)
         {
-            for(int i = 0; i < param.itemParams.Count; i++)
+            if (items == null)
             {
-                this.items[i].Refresh(param.itemParams[i]);
+                items = new List<MyCardLevelItemView>();
 
-                this.items[i].RemoveEvent(MyCardLevelItemView.EVENT.Item);
-                this.items[i].BindEvent(MyCardLevelItemView.EVENT.Item, (evt, arg) =>
+                for (int i = 0; i < param.itemParams.Count; i++)
                 {
-                    this.DoEvent(EVENT.Item, arg);
-                });
+                    var go = Instantiate(tempItem.gameObject);
+                    go.name = i.ToString();
+                    go.transform.gameObject.SetActive(true);
+                    go.transform.SetParent(parent.transform);
+                    go.transform.localPosition = Vector3.zero;
+                    go.transform.localRotation = Quaternion.identity;
+                    go.transform.localScale = Vector3.one;
+
+                    items.Add(go.GetComponent<MyCardLevelItemView>());
+
+                    this.items[i].BindEvent(MyCardLevelItemView.EVENT.Plus, (evt, arg) =>
+                    {
+                        this.DoEvent(EVENT.Plus, arg);
+                    });
+
+                    this.items[i].MyCardLevelItemMinusView.BindEvent(MyCardLevelItemMinusView.EVENT.Minus, (evt, arg) =>
+                    {
+                        this.DoEvent(EVENT.Minus, arg);
+                    });
+                }
+            }
+
+            for (int i = 0; i < param.itemParams.Count; i++)
+            {
+                this.items[i].Refresh(param.itemParams[i]);        
             }
         }
     }

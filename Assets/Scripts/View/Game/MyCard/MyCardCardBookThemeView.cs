@@ -63,7 +63,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
-            return maxCount;
+            return Mathf.CeilToInt((float)maxCount / (float)artistCount);
         }
 
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
@@ -75,12 +75,14 @@ namespace com.snowballs.SWHJ.client.view
         {
             MyCardThemeCellView cellView = scroller.GetCellView(cellViewPrefab) as MyCardThemeCellView;
 
-            cellView.name = dataIndex.ToString();
+            var di = dataIndex * this.artistCount;
+
+            cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.artistCount - 1).ToString();
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
 
             // pass in a reference to our data set with the offset for this cell
-           cellView.SetData(this.onEventListener, artistCount, (rowCellView) =>
+            cellView.SetData(this.onEventListener, di, artistCount, (rowCellView) =>
             {
                 rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
                 {

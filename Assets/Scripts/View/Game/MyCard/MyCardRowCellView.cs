@@ -73,12 +73,15 @@ namespace com.snowballs.SWHJ.client.view
             string input = this.name;
             int cnt = 1;
 
+            // 카드 선택 팝업에서 오류 나서 일단 임시로 주석처리.
+            /*
             if (cnt <= input.Length)
                 result = input.Substring(input.Length - cnt, cnt);
             startPos = -400.0f + (float.Parse(result) * -200.0f);
 
+         
             MoveEffect.SlideMoveYFadeEffect(cardSequence,this.gameObject, startPos);
-
+            */
         }
         public void refresh(MyCardRowCellView.Params param)
         {

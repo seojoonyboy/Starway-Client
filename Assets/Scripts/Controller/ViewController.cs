@@ -14,6 +14,7 @@ using com.snowballs.SWHJ.view;
 using System.Linq;
 using Unity.VisualScripting;
 using Snowballs.Sheets.Data;
+using EnhancedUI;
 
 public static class ViewController
 {
@@ -181,6 +182,204 @@ public static class ViewController
         }
 
         return param;
+    }
+
+
+
+    public static SmallList<Data> AddSmallList(SmallList<Data> data, MyCardFilterPopup.RowType type, string header, FilterType filter, List<string> dataList, List<int> dataListSelect)
+    {
+        int value = 0;
+
+        switch (type)
+        {
+            case MyCardFilterPopup.RowType.Row2:
+                value = 2;
+                break;
+
+            case MyCardFilterPopup.RowType.Row3:
+                value = 3;
+                break;
+        }
+
+        data.Add(new HeaderData() { title = header });
+
+        int count = (int)Math.Ceiling((double)dataList.Count / (double)value);
+
+        switch (type)
+        {
+            case MyCardFilterPopup.RowType.Row3:
+                for (int i = 0; i < count; i++)
+                {
+                    int di = value * i;
+
+                    if (i < count - 1)
+                    {
+                        data.Add(new Row3Data()
+                        {
+                            index1 = di,
+                            text1 = dataList[di],
+                            isOn1 = dataListSelect.Contains(di),
+                            type1 = filter,
+                            index2 = di + 1,
+                            text2 = dataList[di + 1],
+                            isOn2 = dataListSelect.Contains(di + 1),
+                            type2 = filter,
+                            index3 = di + 2,
+                            text3 = dataList[di + 2],
+                            isOn3 = dataListSelect.Contains(di + 2),
+                            type3 = filter
+                        }); ;
+                    }
+                    else
+                    {
+                        if (dataList.Count % value == 1)
+                        {
+                            data.Add(new Row3Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
+                        }
+                        else
+                        {
+                            data.Add(new Row3Data()
+                            {
+                                index1 = di,
+                                text1 = dataList[di],
+                                isOn1 = dataListSelect.Contains(di),
+                                type1 = filter,
+                                index2 = di + 1,
+                                text2 = dataList[di + 1],
+                                isOn2 = dataListSelect.Contains(di + 1),
+                                type2 = filter
+                            });
+                        }
+                    }
+                }
+                break;
+
+            case MyCardFilterPopup.RowType.Row2:
+                for (int i = 0; i < count; i++)
+                {
+                    int di = value * i;
+
+                    if (i < count - 1)
+                    {
+                        data.Add(new Row2Data()
+                        {
+                            index1 = di,
+                            text1 = dataList[di],
+                            isOn1 = dataListSelect.Contains(di),
+                            type1 = filter,
+                            index2 = di + 1,
+                            text2 = dataList[di + 1],
+                            isOn2 = dataListSelect.Contains(di + 1),
+                            type2 = filter
+                        });
+                    }
+                    else
+                    {
+                        data.Add(new Row2Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
+                    }
+                }
+                break;
+        }
+
+        data.Add(new FooterData());
+
+        return data;
+    }
+
+
+    public static MyCardFilterPopup.Params GetMyCardFilterParam()
+    {
+        MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
+        param.Code = 60;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        param.datas = new EnhancedUI.SmallList<Data>();
+
+        int gradeCount = 4;
+        int levelSectionCount = 4;
+        int memeberCount = 8;
+        int themeCount = 23;
+
+        List<string> gradeDataList = new List<string>();
+        for (int i = 0; i < gradeCount; i++)
+        {
+            string str = string.Format("{0}★", i + 1);
+            gradeDataList.Add(str);
+        }
+
+        List<string> levelSectionDataList = new List<string>();
+        for (int i = 0; i < levelSectionCount; i++)
+        {
+            string str = string.Format("{0}단계", i + 1);
+            levelSectionDataList.Add(str);
+        }
+
+        // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!.
+        List<string> memberDataList = new List<string>();
+        for (int i = 0; i < memeberCount; i++)
+        {
+            string str = string.Format("멤버 {0}", i + 1);
+            memberDataList.Add(str);
+        }
+
+        List<string> themeDataList = new List<string>();
+        for (int i = 0; i < themeCount; i++)
+        {
+            string str = string.Format("THE WOLRD EP. {0}", i + 1);
+            themeDataList.Add(str);
+        }
+
+        param.datas = new SmallList<Data>();
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "돌파", FilterType.Grade, gradeDataList, GameStorage.MyCardStorage.GradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "레벨", FilterType.Level, levelSectionDataList, GameStorage.MyCardStorage.LevelSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, GameStorage.MyCardStorage.MemberSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "테마", FilterType.Theme, themeDataList, GameStorage.MyCardStorage.ThemeSelectedList);
+
+
+        param.selectedList = new Dictionary<FilterType, List<int>>();
+        param.selectedList.Add(FilterType.Grade, new List<int>(GameStorage.MyCardStorage.GradeSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Level, new List<int>(GameStorage.MyCardStorage.LevelSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Member, new List<int>(GameStorage.MyCardStorage.MemberSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Theme, new List<int>(GameStorage.MyCardStorage.ThemeSelectedList.ToArray()));
+
+        return param;
+    }
+
+    public static void SetMyCardFilterData(Dictionary<FilterType, List<int>> selectedList)
+    {
+        foreach (var list in selectedList)
+        {
+            switch (list.Key)
+            {
+                case FilterType.Grade:
+
+                    GameStorage.MyCardStorage.GradeSelectedList = list.Value;
+                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Grade, GameStorage.MyCardStorage.GradeSelectedList);
+
+                    break;
+
+                case FilterType.Level:
+
+                    GameStorage.MyCardStorage.LevelSelectedList = list.Value;
+                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Level, GameStorage.MyCardStorage.LevelSelectedList);
+
+                    break;
+
+                case FilterType.Member:
+
+                    GameStorage.MyCardStorage.MemberSelectedList = list.Value;
+                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Member, GameStorage.MyCardStorage.MemberSelectedList);
+
+                    break;
+
+                case FilterType.Theme:
+
+                    GameStorage.MyCardStorage.ThemeSelectedList = list.Value;
+                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Theme, GameStorage.MyCardStorage.ThemeSelectedList);
+
+                    break;
+            }
+        }
     }
 
 
