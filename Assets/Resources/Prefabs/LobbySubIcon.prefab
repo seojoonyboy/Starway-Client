@@ -1131,6 +1131,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 8725620016835217030}
     m_Modifications:
+    - target: {fileID: 882552254809450194, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
+      propertyPath: m_RenderAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2069110134231886529, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
       propertyPath: m_Name
       value: Fx_Bt_03
@@ -1138,6 +1142,10 @@ PrefabInstance:
     - target: {fileID: 2069110134231886529, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085753902440379562, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
+      propertyPath: m_RenderAlignment
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4277428522161042875, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
       propertyPath: m_Pivot.x
@@ -1221,6 +1229,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4277428522161042875, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5297044647947940017, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
+      propertyPath: m_RenderAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5835372951353028222, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5835372951353028222, guid: 7595157acd9866a4a877fba0340134a8, type: 3}
+      propertyPath: InitialModule.startSpeed.minScalar
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
