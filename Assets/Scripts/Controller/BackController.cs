@@ -13,9 +13,9 @@ public class BackController : BaseController
     {
         for (int r = -1; r < stage.rowCount + 1; r++)
             for (int c = -1; c < stage.colCount + 1; c++) {
-                string filename = this.IsAlivedCell(r, c)
+                string filename = IsAlivedCell(this.stage, r, c)
                     ? "111-111-111"
-                    : this.GetBackFilename(r, c);
+                    : GetBackFilename(this.stage, r, c);
                 if (null != filename) {
                     GameObject prefabObject = Instantiate(this.backPrefab, this.transform);
                     prefabObject.name = "T" + r + "x" + c;
@@ -25,7 +25,7 @@ public class BackController : BaseController
             }
     }
 
-    private bool IsAlivedCell(int r, int c)
+    public static bool IsAlivedCell(Stage stage, int r, int c)
     {
         return 
             0 <= r && r < (int)stage.rowCount &&
@@ -33,16 +33,16 @@ public class BackController : BaseController
             CellType.Alive == stage.cells[r, c].type;
     }
 
-    private string GetBackFilename(int r, int c)
+    public static string GetBackFilename(Stage stage, int r, int c)
     {
-        bool LT = this.IsAlivedCell(r-1, c-1);
-        bool  T = this.IsAlivedCell(r-1, c  );
-        bool RT = this.IsAlivedCell(r-1, c+1);
-        bool  L = this.IsAlivedCell(r  , c-1);
-        bool  R = this.IsAlivedCell(r  , c+1);
-        bool LB = this.IsAlivedCell(r+1, c-1);
-        bool  B = this.IsAlivedCell(r+1, c  );
-        bool RB = this.IsAlivedCell(r+1, c+1);
+        bool LT = IsAlivedCell(stage, r-1, c-1);
+        bool  T = IsAlivedCell(stage, r-1, c  );
+        bool RT = IsAlivedCell(stage, r-1, c+1);
+        bool  L = IsAlivedCell(stage, r  , c-1);
+        bool  R = IsAlivedCell(stage, r  , c+1);
+        bool LB = IsAlivedCell(stage, r+1, c-1);
+        bool  B = IsAlivedCell(stage, r+1, c  );
+        bool RB = IsAlivedCell(stage, r+1, c+1);
 
         if      ( LT&&!T&&!RT && !L&&!R && !LB&&!B&&!RB) return "100-000-000";
         else if (!LT&&!T&& RT && !L&&!R && !LB&&!B&&!RB) return "001-000-000";

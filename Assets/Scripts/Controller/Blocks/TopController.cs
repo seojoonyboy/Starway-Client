@@ -23,7 +23,7 @@ public class TopController : BaseController
         TopController self = prefabObject.GetComponent<TopController>();
         self.blockObject = prefabObject.transform.Find("Block").gameObject;
         self.block = block;
-        self.blockObject.GetComponent<SpriteRenderer>().sprite = Resources.Load("Blocks/110/" + self.GetSpriteName(), typeof(Sprite)) as Sprite;
+        self.blockObject.GetComponent<SpriteRenderer>().sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
         self.transform.localPosition = GetPositionByMatrix(row, col);
 
         self.prevNormalPoint = block.normalPoint;
@@ -39,7 +39,7 @@ public class TopController : BaseController
         int point = Math.Max(this.block.normalPoint, this.block.specialPoint);
         if (prevPoint != point) {
             SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-            sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+            sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
             this.prevNormalPoint = block.normalPoint;
             this.prevNormalSidePoint = block.normalSidePoint;
             this.prevSpecialPoint = block.specialPoint;
@@ -52,11 +52,11 @@ public class TopController : BaseController
         yield return null;
     }
 
-    private string GetSpriteName()
+    public static string GetSpriteName(Block block)
     {
-        switch (this.block.type) {
+        switch (block.type) {
             case BlockType.Barricade: {
-                int point = Math.Max(this.block.normalPoint, this.block.specialPoint);
+                int point = Math.Max(block.normalPoint, block.specialPoint);
                 return ((int)block.type).ToString() + "-" + Math.Max(1, point).ToString();
             }
             default: 

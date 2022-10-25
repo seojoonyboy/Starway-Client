@@ -24,7 +24,9 @@ public class AutoplayController : BaseController
     public Text reloadTextObject;
 
     public SpriteRenderer skillPointSpriteRenderer;
-    
+    public SpriteRenderer thumbnailSpriteRenderer;
+    public SpriteRenderer thumbnailSpriteRendererBackWhiteboard;
+
     // public Toggle isAutoPlay;
 
     private int autoplayMaxCount = 10;
@@ -469,6 +471,44 @@ public class AutoplayController : BaseController
     {
         // TODO: 여기에 보유카드 등의 유무 등에 다라 기본 점수에 가산점을 부여해야 한다.
         this.stage.score += basicScore;
+    }
+
+    public void OnClickIMG()
+    {
+        if (null != this.thumbnailSpriteRenderer) {
+            if (false == this.thumbnailSpriteRenderer.enabled) {
+                // 입력 파라메터
+                string rootPath = "Assets/Resources/Blocks/55";
+                string backgroundImage = "background_9x11.png";
+                string stageFilePath = Path.Combine(this.datapathField.text, this.stageName + ".json");
+                // 썸네일을 만들어 스프라이트에 할당한다.
+                StageThumbnail thumbnail = new StageThumbnail(rootPath, backgroundImage);
+
+                var watch = new System.Diagnostics.Stopwatch();
+                Texture2D texture = null;
+
+                watch.Start();
+                try {
+                    texture = thumbnail.Make(stageFilePath);
+                } catch (Exception e) {
+                    Debug.LogError(e.ToString());
+                } finally {
+                    watch.Stop();
+                }
+                Debug.Log("Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms");
+
+                if (null != texture) {
+                    Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+                    this.thumbnailSpriteRenderer.enabled = true;
+                    this.thumbnailSpriteRendererBackWhiteboard.enabled = true;
+                    this.thumbnailSpriteRenderer.sprite = sprite;
+                }
+            } else {
+                this.thumbnailSpriteRenderer.sprite = null;
+                this.thumbnailSpriteRenderer.enabled = false;
+                this.thumbnailSpriteRendererBackWhiteboard.enabled = false;
+            }
+        }
     }
 
 }
