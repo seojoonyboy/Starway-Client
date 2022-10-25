@@ -2037,7 +2037,7 @@ public class StageController : BaseController
             this.isIdling = false;
 
             // 마지막턴이면 인풋락을 걸어준다.
-            if (1 == this.stage.remainTurn)
+            if (1 == this.stage.remainTurn && null != cells[0].block && cells[0].block.IsSpecial)
                 this.lockInput = true;
 
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
