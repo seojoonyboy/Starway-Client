@@ -69,6 +69,11 @@ public static class AssetPathController
         {
             Directory.CreateDirectory(Control.PATH_FOLDER_TMP.ToString());
         }
+
+        if (!Directory.Exists(Control.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString()))
+        {
+            Directory.CreateDirectory(Control.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString());
+        }
     }
 
     private static void Close()
@@ -142,4 +147,10 @@ public static class AssetPathController
     public static readonly string PATH_RESOURCE_ICON_DECO = "UI/MyCard/icon_ticket_deco";
     public static readonly string PATH_RESOURCE_ICON_MILEAGE = "UI/SelectCard/img_co_icon_mileage";
     public static readonly string PATH_RESOURCE_AD_ICON = "UI/InGame/ver2/pop_img_ad";
+
+    public static readonly StringBuilder PATH_FOLDER_SCOREMODE_STAGEFILES =
+        new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/STAGES/NORMAL/TEST/");
+    
+    public static readonly StringBuilder PATH_FOLDER_ASSET_THUMBNAILE_IMAGES =
+        new StringBuilder(Control.PATH_FOLDER_DOCUMENT + "ksndess/smTb/");
 }
