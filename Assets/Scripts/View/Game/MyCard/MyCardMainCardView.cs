@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,15 +14,7 @@ namespace com.snowballs.SWHJ.client.view
 
             Sort,
             Filter,
-        }
-
-        public enum OrderType
-        {
-            Acquired = 1,
-            Update = 2,
-            Grade = 3,
-            Level = 4,
-            BattleModeScore = 5,
+            Order,
         }
 
 
@@ -59,19 +52,43 @@ namespace com.snowballs.SWHJ.client.view
 
         MyCardCellView.OnEventListener onEventListener;
 
+
+        // 스위치 토글
+        [SerializeField] private SwitchToggle switchToggle;
+
+        bool isToggleInit = false;
+
         public void Start()
         {
             this.scroller.Delegate = this;
         }
 
 
-        public void SetData(int maxCount, MyCardCellView.OnEventListener eventListener)
+        public void SetData(int maxCount, OrderType type, MyCardCellView.OnEventListener eventListener)
         {
+            if (!this.isToggleInit)
+            {
+                if (type == OrderType.Desc)
+                {
+                    this.switchToggle.RefreshToggle(false, true);
+                }
+                else
+                {
+                    this.switchToggle.RefreshToggle(true, true);
+                }
+
+                this.isToggleInit = true;
+            }
+
             this.maxCount = maxCount;
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
 
+        public void ReloadData()
+        {
+            this.scroller.ReloadData();
+        }
 
         public void RefreshScroll()
         {
@@ -151,6 +168,15 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Filter, go);
+        }
+
+        public void OnMyCardOrder(SwitchToggle go)
+        {
+
+            SBDebug.Log("@@@@@@@@@@@@@@@@");
+
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Order, go);
         }
     }
 }

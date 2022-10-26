@@ -7363,10 +7363,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1629868992}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookThemeView,
           Assembly-CSharp
-        m_MethodName: OnMyCardFilter
+        m_MethodName: OnThemeFilter
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 250773949}
@@ -7653,7 +7653,20 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1629868992}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookThemeView,
+          Assembly-CSharp
+        m_MethodName: OnThemeOrder
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 257495445}
+          m_ObjectArgumentAssemblyTypeName: SwitchToggle, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &265405367
 GameObject:
@@ -9792,7 +9805,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &329396308
@@ -11159,10 +11172,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1629868992}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookThemeView,
           Assembly-CSharp
-        m_MethodName: OnMyCardSort
+        m_MethodName: OnThemeSort
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 350900685}
@@ -12457,7 +12470,20 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1343667476}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+          Assembly-CSharp
+        m_MethodName: OnMyCardOrder
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 385725934}
+          m_ObjectArgumentAssemblyTypeName: SwitchToggle, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &389378742
 GameObject:
@@ -36447,10 +36473,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1823187208}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookMainView,
           Assembly-CSharp
-        m_MethodName: OnMyCardSort
+        m_MethodName: OnCardBookSort
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 1062219177}
@@ -44413,6 +44439,7 @@ MonoBehaviour:
   cellViewPrefab: {fileID: 4882288614469632413, guid: f7d5bfd01d2f9c642a8cb0a60482d062, type: 3}
   numberOfCellsPerRow: 4
   cellHeight: 380
+  switchToggle: {fileID: 385725934}
 --- !u!1 &1344280833
 GameObject:
   m_ObjectHideFlags: 0
@@ -54687,6 +54714,7 @@ MonoBehaviour:
   scroller: {fileID: 1833771548}
   cellViewPrefab: {fileID: 5427088220273221976, guid: 3e383405c97d7ca4f972081f5446e1d9, type: 3}
   cellHeight: 310
+  switchToggle: {fileID: 257495445}
 --- !u!1 &1635371156
 GameObject:
   m_ObjectHideFlags: 0
@@ -54764,10 +54792,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1823187208}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookMainView,
           Assembly-CSharp
-        m_MethodName: OnMyCardFilter
+        m_MethodName: OnCardBookFilter
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 1635371156}
@@ -59594,7 +59622,20 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1823187208}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookMainView,
+          Assembly-CSharp
+        m_MethodName: OnCardBookOder
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1800806193}
+          m_ObjectArgumentAssemblyTypeName: SwitchToggle, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &1805148687
 GameObject:
@@ -60444,6 +60485,7 @@ MonoBehaviour:
   cellViewPrefab: {fileID: 4882288614469632413, guid: f7d5bfd01d2f9c642a8cb0a60482d062, type: 3}
   numberOfCellsPerRow: 4
   cellHeight: 380
+  switchToggle: {fileID: 1800806193}
 --- !u!1001 &1823826040
 PrefabInstance:
   m_ObjectHideFlags: 0

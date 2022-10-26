@@ -129,13 +129,15 @@ namespace com.snowballs.SWHJ.type
 		Special = 2,
     }
 
-	public enum OrderType
+	public enum SortType
 	{
 		Acquired = 1,
 		Update = 2,
 		Grade = 3,
 		Level = 4,
 		BattleModeScore = 5,
+
+		Complete = 6, 
 	}
 
 	public enum FilterType
@@ -146,10 +148,18 @@ namespace com.snowballs.SWHJ.type
 		Theme,		
     }
 
+	public enum FilterListType
+    {
+		MyCardMain,
+		CardBookMain,
 
-	public enum SortType
+
+    }
+
+
+	public enum OrderType
 	{
-		Asc,
-		Desc,
+		Asc = 1,
+		Desc = 2,
 	}
 }

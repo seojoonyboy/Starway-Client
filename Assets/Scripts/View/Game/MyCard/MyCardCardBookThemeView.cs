@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,8 +12,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             Item,
 
-            Sort,
             Filter,
+            Sort,
+            Order,
         }
 
         // 스크롤
@@ -41,14 +43,31 @@ namespace com.snowballs.SWHJ.client.view
 
         MyCardThemeCellView.OnEventListener onEventListener;
 
+        // 스위치 토글
+        [SerializeField] private SwitchToggle switchToggle;
+
+        bool isToggleInit = false;
+
         public void Start()
         {
             this.scroller.Delegate = this;
         }
 
 
-        public void SetData(int maxCount, int artistCount, MyCardThemeCellView.OnEventListener eventListener)
+        public void SetData(int maxCount, int artistCount, OrderType type, MyCardThemeCellView.OnEventListener eventListener)
         {
+            if (!this.isToggleInit)
+            {
+                if (type == OrderType.Desc)
+                {
+                    this.switchToggle.RefreshToggle(false, true);
+                }
+                else
+                {
+                    this.switchToggle.RefreshToggle(true, true);
+                }
+                this.isToggleInit = true;
+            }
             this.maxCount = maxCount;
             this.artistCount = artistCount;
             this.onEventListener = eventListener;
@@ -102,16 +121,22 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.Item, go);
         }
 
-        public void OnMyCardSort(GameObject go)
+        public void OnThemeFilter(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Filter, go);
+        }
+
+        public void OnThemeSort(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Sort, go);
         }
 
-        public void OnMyCardFilter(GameObject go)
+        public void OnThemeOrder(SwitchToggle go)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Filter, go);
+            this.DoEvent(EVENT.Order, go);
         }
     }
 }

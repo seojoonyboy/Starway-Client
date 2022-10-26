@@ -287,7 +287,7 @@ public static class ViewController
     }
 
 
-    public static MyCardFilterPopup.Params GetMyCardFilterParam()
+    public static MyCardFilterPopup.Params GetMyCardFilterParam(Dictionary<FilterType, List<int>> selectedList = null)
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
         param.Code = 60;
@@ -329,23 +329,99 @@ public static class ViewController
             themeDataList.Add(str);
         }
 
-        param.datas = new SmallList<Data>();
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "돌파", FilterType.Grade, gradeDataList, GameStorage.MyCardStorage.GradeSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "레벨", FilterType.Level, levelSectionDataList, GameStorage.MyCardStorage.LevelSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, GameStorage.MyCardStorage.MemberSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "테마", FilterType.Theme, themeDataList, GameStorage.MyCardStorage.ThemeSelectedList);
+        List<int> gradeSelectedList = new List<int>();
+        List<int> levelSelectedList = new List<int>();
+        List<int> memberSelectedList = new List<int>();
+        List<int> themeSelectedList = new List<int>();
+
+        /*if (!isPopup)
+        {
+            gradeSelectedList = GameStorage.MyCardStorage.GradeSelectedList;
+            levelSelectedList = GameStorage.MyCardStorage.LevelSelectedList;
+            memberSelectedList = GameStorage.MyCardStorage.MemberSelectedList;
+            themeSelectedList = GameStorage.MyCardStorage.ThemeSelectedList;
+        }
+        else
+        {
+            foreach (var list in selectedList)
+            {
+                switch (list.Key)
+                {
+                    case FilterType.Grade:
+
+                        gradeSelectedList = list.Value;
+
+                        break;
+
+                    case FilterType.Level:
+
+                        levelSelectedList = list.Value;
+
+                        break;
+
+                    case FilterType.Member:
+
+                        memberSelectedList = list.Value;
+
+                        break;
+
+                    case FilterType.Theme:
+
+                        themeSelectedList = list.Value;
+
+                        break;
+                }
+            }
+        }*/
+
+        foreach (var list in selectedList)
+        {
+            switch (list.Key)
+            {
+                case FilterType.Grade:
+
+                    gradeSelectedList = list.Value;
+
+                    break;
+
+                case FilterType.Level:
+
+                    levelSelectedList = list.Value;
+
+                    break;
+
+                case FilterType.Member:
+
+                    memberSelectedList = list.Value;
+
+                    break;
+
+                case FilterType.Theme:
+
+                    themeSelectedList = list.Value;
+
+                    break;
+            }
+        }
+
+
+            param.datas = new SmallList<Data>();
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "돌파", FilterType.Grade, gradeDataList, gradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "레벨", FilterType.Level, levelSectionDataList, levelSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "테마", FilterType.Theme, themeDataList, themeSelectedList);
 
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
-        param.selectedList.Add(FilterType.Grade, new List<int>(GameStorage.MyCardStorage.GradeSelectedList.ToArray()));
-        param.selectedList.Add(FilterType.Level, new List<int>(GameStorage.MyCardStorage.LevelSelectedList.ToArray()));
-        param.selectedList.Add(FilterType.Member, new List<int>(GameStorage.MyCardStorage.MemberSelectedList.ToArray()));
-        param.selectedList.Add(FilterType.Theme, new List<int>(GameStorage.MyCardStorage.ThemeSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Level, new List<int>(levelSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Member, new List<int>(memberSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Theme, new List<int>(themeSelectedList.ToArray()));
 
         return param;
     }
 
-    public static void SetMyCardFilterData(Dictionary<FilterType, List<int>> selectedList)
+    /*public static void SetMyCardMainFilterData(Dictionary<FilterType, List<int>> selectedList)
     {
         foreach (var list in selectedList)
         {
@@ -354,32 +430,72 @@ public static class ViewController
                 case FilterType.Grade:
 
                     GameStorage.MyCardStorage.GradeSelectedList = list.Value;
-                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Grade, GameStorage.MyCardStorage.GradeSelectedList);
 
                     break;
 
                 case FilterType.Level:
 
                     GameStorage.MyCardStorage.LevelSelectedList = list.Value;
-                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Level, GameStorage.MyCardStorage.LevelSelectedList);
 
                     break;
 
                 case FilterType.Member:
 
                     GameStorage.MyCardStorage.MemberSelectedList = list.Value;
-                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Member, GameStorage.MyCardStorage.MemberSelectedList);
 
                     break;
 
                 case FilterType.Theme:
 
                     GameStorage.MyCardStorage.ThemeSelectedList = list.Value;
-                    GameStorage.MyCardStorage.SortMyCardSortFilterList(FilterType.Theme, GameStorage.MyCardStorage.ThemeSelectedList);
 
                     break;
             }
         }
+    }*/
+
+    public static List<MyCardStorage.CardItem> GetFilterOrderCardItem(bool isHave, Dictionary<FilterType, List<int>> selectedList)
+    {
+        List<MyCardStorage.CardItem> cardItems = new List<MyCardStorage.CardItem>();
+
+        var enumerator = GameStorage.MyCardStorage.MyCardDictionary.GetEnumerator();
+        while (enumerator.MoveNext())
+        {
+            try
+            {
+                var cardItem = enumerator.Current.Value;
+
+                // 가지고 있는것들만 리스트 만들때.
+                if (isHave)
+                {
+                    if (cardItem.grade > CardGradeType.None)
+                    {
+                        cardItems.Add(cardItem);
+                    }
+                }
+                else
+                {
+                    cardItems.Add(cardItem);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning(e);
+            }
+        }
+
+        foreach (var list in selectedList)
+        {
+            GameStorage.MyCardStorage.CardListFilterling(ref cardItems, list.Key, list.Value);
+            GameStorage.MyCardStorage.CardListSorting(ref cardItems, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+        }
+
+        return cardItems;
+    }
+
+    public static void GetCardListSorting(List<MyCardStorage.CardItem> list, SortType sortType, OrderType orderType)
+    {
+        GameStorage.MyCardStorage.CardListSorting(ref list, sortType, orderType);
     }
 
 

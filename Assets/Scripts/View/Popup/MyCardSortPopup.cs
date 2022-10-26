@@ -1,28 +1,36 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-
 using UnityEngine;
 using UnityEngine.UI;
-
-using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.presenter;
-using Snowballs.Sheets;
-using Snowballs.Sheets.Data;
-using Snowballs.Util;
-
 using TMPro;
 using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.client.view;
-using Snowballs.Network.Dto;
-using com.snowballs.SWHJ.view;
 
 public class MyCardSortPopup : Popup
 {
+    [Serializable]
+    public class ToggleItem
+    {
+        public Toggle toggle;
+        public TMP_Text text;
+    }
+
+    [SerializeField] private List<ToggleItem> toggleItems;
+
+
+    // 현재 팝업에서 선택된 SortType.
+    [HideInInspector]
+    public SortType SelectedSortType = SortType.Acquired;
+
+    public class ItemParam
+    {
+        public string title;
+        public SortType type;
+        public bool isOn;
+    }
+
     public new class Params : Popup.Params
     {
-
+        public List<ItemParam> itemParams;
     }
     
     public override void OnOpen()
@@ -30,5 +38,39 @@ public class MyCardSortPopup : Popup
         base.OnOpen();
 
         Params param = (Params)this.paramBuffer;
+
+        this.SetItems(param);
     }
+
+    public void SetItems(Params param)
+    {
+        for (int i = 0; i < this.toggleItems.Count; i++)
+        {
+            if (i < param.itemParams.Count)
+            {
+                this.toggleItems[i].toggle.gameObject.SetActive(true);
+                this.toggleItems[i].text.text = param.itemParams[i].title;
+                //this.toggleItems[i].toggle.SetIsOnWithoutNotify(param.itemParams[i].isOn);
+
+                if(param.itemParams[i].isOn)
+                {
+                    this.toggleItems[i].toggle.SetIsOnWithoutNotify(param.itemParams[i].isOn);
+                    this.SelectedSortType = param.itemParams[i].type;
+                }
+            }
+            else
+            {
+                this.toggleItems[i].toggle.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    public void OnClickToggle(Toggle toggle)
+    {
+        int index = int.Parse(toggle.gameObject.name);
+
+        Params param = (Params)this.paramBuffer;
+        this.SelectedSortType = param.itemParams[index].type;
+    }
+
 }
