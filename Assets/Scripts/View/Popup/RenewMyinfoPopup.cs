@@ -17,6 +17,7 @@ using DG.Tweening;
 using TMPro;
 using System.Collections.Generic;
 using Snowballs.Sheets;
+using System.Diagnostics;
 
 public class RenewMyinfoPopup : Popup
 {
@@ -546,4 +547,30 @@ public class RenewMyinfoPopup : Popup
 
         GameScene.Instance.OpenWebView(noticeUrl);
     }
+
+    public void onBestCard()
+    {
+        MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
+
+        param.Code = 60;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        param.type = MyCardSelectPopup.PopupType.Decoration;
+
+        this.Hide();
+
+        var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
+        {
+            if (result.isOnOk)
+            {
+                this.Show();
+            }  
+            else
+            {
+                this.Show();
+            }
+        });
+    }
+
+
 }
