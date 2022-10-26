@@ -1109,11 +1109,13 @@ namespace com.snowballs.SWHJ.presenter
                 
                 Popup.Load("Event/Pass/PassOpenNoticePopup", popupParam, (popup, result) =>
                 {
+                    if (result.isOnOk)
+                    {
+                        LobbyView lobbyView = mainSceneView as LobbyView;
+                        var passIconObj = lobbyView.GetPassIconObj(displayList.Code);
+                        passIconObj.GetComponent<LobbySubMenuButtonView>().OnClick();
+                    }
                     cb?.Invoke();
-                    
-                    LobbyView lobbyView = mainSceneView as LobbyView;
-                    var passIconObj = lobbyView.GetPassIconObj(displayList.Code);
-                    passIconObj.GetComponent<LobbySubMenuButtonView>().OnClick();
                 });
             });
             
