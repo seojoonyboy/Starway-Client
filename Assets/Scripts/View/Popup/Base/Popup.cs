@@ -46,6 +46,8 @@ public class Popup : View
 
     #endregion
 
+    
+
     protected virtual void Awake()
     {
         this.result = new Result();
@@ -55,6 +57,8 @@ public class Popup : View
 
     public class Params
     {
+        public Texture2D tex;
+
         public Int32 Code;  //팝업 코드
         public string[] headerArgs;                // Header 문자열에 {0}.. 내용이 있을경우 채워줘야할 문자를 정의.
 
@@ -77,6 +81,8 @@ public class Popup : View
 
 
         public bool isLockBackButton = false;
+        public bool isLock;
+        public bool isEquip;
 
         public BackButtonType backButtonType = BackButtonType.Cancel;
     }

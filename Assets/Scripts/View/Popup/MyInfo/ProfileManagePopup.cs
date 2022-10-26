@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 using TMPro;
 using DG.Tweening;
+using com.snowballs.SWHJ.client.model;
 
 public class ProfileManagePopup : Popup
 {
@@ -27,29 +28,33 @@ public class ProfileManagePopup : Popup
         public bool isLocked;
         public bool isEquipped;
     }
+    public class clickObj : Popup.Params
+    {
+        public Int32 profileCode;
+        public Texture2D texture;
+        public bool isLocked;
+        public bool isEquipped;
+    }
 
     public override void OnOpen()
     {
         base.OnOpen();
 
-        Params pB = (Params)this.paramBuffer;
-        
+        this.profileImage.texture = this.paramBuffer.tex;
+
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
         //{
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
         //}
-        
-        this.profileImage.texture = pB.texture;
-        this.lockObj.SetActive(false);
 
-        if(pB.isEquipped)
+        if (this.paramBuffer.isEquip)
         {
             escButton.SetActive(false);
             equipButton.SetActive(false);
         }
 
-        else if (pB.isLocked)
+        else if (this.paramBuffer.isLock)
         {
             equipBg.SetActive(false);
         }
@@ -57,6 +62,5 @@ public class ProfileManagePopup : Popup
         {
             equipButton.SetActive(true);
         }
-        // this.lockObj.SetActive(pB.isLocked);
     }
 }

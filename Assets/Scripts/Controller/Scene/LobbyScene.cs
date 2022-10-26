@@ -752,7 +752,7 @@ namespace com.snowballs.SWHJ.presenter
 
             // 팝업 접근 
             // 테스트용 
-            Popup.Load("Profile/testProfile", p, (popup, result) => { });
+            Popup.Load("ProfileTest/testProfile", p, (popup, result) => { });
         }
 
         List<MyCardMainLeaderView.Param> GetLeaderCardParam()
