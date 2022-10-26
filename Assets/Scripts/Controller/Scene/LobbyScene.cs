@@ -706,7 +706,8 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnProfileBtnClicked(int evt, object go)
         {
-            MyInfoPopup.Params p = new MyInfoPopup.Params();
+            //MyInfoPopup.Params p = new MyInfoPopup.Params();
+            RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
             p.Code = 2;
             p.nickNameHeaderLocaleCode = 10101;
             p.uidHeaderLocaleCode = 10102;
@@ -752,7 +753,10 @@ namespace com.snowballs.SWHJ.presenter
 
             // 팝업 접근 
             // 테스트용 
-            Popup.Load("ProfileTest/testProfile", p, (popup, result) => { });
+
+            //Popup.Load("Profile/testProfile", p, (popup, result) => { });
+            Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => { });
+
         }
 
         List<MyCardMainLeaderView.Param> GetLeaderCardParam()
