@@ -4,6 +4,9 @@ using Snowballs.Sheets.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Snowballs.Util;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
@@ -432,5 +435,140 @@ public static class TextureController
     }
 
 
+    public static void InitThumbNailImages()
+    {
+        if(SBDataSheet.Instance == null) return;
+        
+        //RemoveUnusedThumbNailImages();
+        WriteThumbNailImages();
+    }
 
+    private static void RemoveUnusedThumbNailImages()
+    {
+        if(SBDataSheet.Instance == null) return;
+        if(SBTime.Instance == null) return;
+        
+        //기간이 지난 ScoreMode에 대한 Image들을 제거한다.
+        var expiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfo.Values
+            .ToList()
+            .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime);
+        
+        if(expiredScoreModeInfoList.Count == 0) return;
+
+        foreach (ScoreModeInfo scoreModeInfo in expiredScoreModeInfoList)
+        {
+            var targetStages = SBDataSheet.Instance.ScoreModeStage.Values
+                .ToList()
+                .FindAll(x => x.Bundle == scoreModeInfo.Code);
+
+            foreach (ScoreModeStage scoreModeStage in targetStages)
+            {
+                var stageFileName = Path.GetFileName(
+                    AssetPathController.PATH_FOLDER_ASSETS + scoreModeStage.CollectionAddress
+                );// xx.json 형태
+
+                string thumbNailImageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + stageFileName;
+
+                if (File.Exists(thumbNailImageFullPath)) { File.Delete(thumbNailImageFullPath); }
+            }
+        }
+    }
+
+    private static bool canMake = true;
+    private static void WriteThumbNailImages()
+    {
+        if(SBDataSheet.Instance == null) return;
+        if(SBTime.Instance == null) return;
+        
+        //기간이 지나지 않은 ScoreMode에 대한 Image들을 생성한다. [이미지 파일이 없는 경우]
+        var noneExpiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfo.Values
+            .ToList()
+            .FindAll(x => x.DT_AdjustEndAt >= SBTime.Instance.ServerTime);
+        
+        if(noneExpiredScoreModeInfoList.Count == 0) return;
+
+        foreach (ScoreModeInfo scoreModeInfo in noneExpiredScoreModeInfoList)
+        {
+            var targetStages = SBDataSheet.Instance.ScoreModeStage.Values
+                .ToList()
+                .FindAll(x => x.Bundle == scoreModeInfo.Code);
+
+            foreach (ScoreModeStage scoreModeStage in targetStages)
+            {
+                if (!canMake) return;
+                canMake = false;
+
+                string stageFileFullPath = AssetPathController.PATH_FOLDER_ASSETS + scoreModeStage.CollectionAddress;
+                string stageFileName = Path.GetFileNameWithoutExtension(stageFileFullPath);
+                var stageFileInfo = new FileInfo(stageFileFullPath);
+                string thumbNailImageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + stageFileName + ".jpg";
+
+                if (!File.Exists(thumbNailImageFullPath))
+                {
+                    SBDebug.Log("WriteThumbNailImages thumbNailImageFullPath not exist " + thumbNailImageFullPath);
+                    SBDebug.Log("create image");
+                    MakeImage(stageFileInfo.CreationTime, stageFileFullPath);
+
+                }
+                else
+                {
+                    var thumbnailFileInfo = new FileInfo(thumbNailImageFullPath);
+                    var timeSpan = thumbnailFileInfo.CreationTime - stageFileInfo.CreationTime;
+
+                    SBDebug.Log("WriteThumbNailImages timeSpan.TotalMinutes : " + timeSpan.TotalMinutes);
+
+
+                    if (Math.Abs(timeSpan.TotalMinutes) > 1)
+                    {
+                        SBDebug.Log("recreate image : " + thumbNailImageFullPath);
+                        MakeImage(stageFileInfo.CreationTime, stageFileFullPath);
+                    }
+                }
+            }
+        }
+        
+        void MakeImage(DateTime createdDateTime, string stageFileFullPath)
+        {
+            string path = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString();
+            string imageName = System.IO.Path.GetFileNameWithoutExtension(stageFileFullPath);
+            string imageFullPath = path + imageName + ".jpg";
+
+            SBDebug.Log("MakeImage #01 path : " + path);
+            SBDebug.Log("MakeImage #02 imageName : " + imageName);
+            SBDebug.Log("MakeImage #03 imageFullPath : " + imageFullPath);
+
+            string rootPath = "Blocks/55/";
+            string backgroundImage = "background_9x11";
+            
+            // 썸네일을 만들어 스프라이트에 할당한다.
+            Artistar.Puzzle.Core.StageThumbnail thumbnail = new Artistar.Puzzle.Core.StageThumbnail(rootPath, backgroundImage);
+
+            var watch = new System.Diagnostics.Stopwatch();
+            Texture2D texture = null;
+
+            watch.Start();
+            try {
+                SBDebug.Log("MakeImage #04");
+                texture = thumbnail.Make(stageFileFullPath);
+                SBDebug.Log("MakeImage #05");
+                byte[] bytes = texture.EncodeToJPG();
+                SBDebug.Log("MakeImage #06 bytes.Length : " + bytes.Length);
+                System.IO.File.WriteAllBytes(
+                    imageFullPath, 
+                    bytes
+                );
+                SBDebug.Log("MakeImage #07");
+                var fileInfo = new FileInfo(imageFullPath);
+                SBDebug.Log("MakeImage #08");
+                fileInfo.CreationTime = createdDateTime;
+                SBDebug.Log("MakeImage #09 fileInfo.CreationTime : " + fileInfo.CreationTime);
+            } catch (Exception e) {
+                SBDebug.LogError(e.Message);
+            } finally {
+                watch.Stop();
+            }
+            
+            //SBDebug.Log("MakeImage #10 Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms. " + imageFullPath);
+        }
+    }
 }

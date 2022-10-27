@@ -490,27 +490,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private IEnumerator WaitScoreModeThumbnailImageDownload()
         {
-            string[] stageFiles = System.IO.Directory.GetFiles(AssetPathController.PATH_FOLDER_SCOREMODE_STAGEFILES.ToString(), "*.json");
-
-            for (int i = 0; i < stageFiles.Length; i++)
-            {
-                if(i > 10) break;
-                
-                System.IO.FileInfo fi = null;
-                try
-                {
-                    fi = new System.IO.FileInfo(stageFiles[i]);
-                    var fileName = System.IO.Path.GetFileName(fi.FullName);
-
-                    this.MakeThumbNailImage(fi.FullName, fileName, fi.CreationTime);
-                }
-                catch (System.IO.FileNotFoundException e)
-                {
-                    Console.WriteLine(e.Message);
-                    continue;
-                }
-            }
-            
+            TextureController.InitThumbNailImages();
             yield return null;
         }
 
@@ -524,85 +504,11 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
-        private void MakeThumbNailImage(string stageFileFullPath, string fileName, DateTime createdAt)
-        {
-            string path = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString();
-            DirectoryInfo di = new DirectoryInfo(path);
-            if (di.Exists == false) { di.Create(); }
-            
-            string imageName = System.IO.Path.GetFileNameWithoutExtension(fileName);
-            string imageFullPath = path + imageName + ".png";
-            // SBDebug.Log("MakeImage #00-0 imageName : " + imageName);
-            // SBDebug.Log("MakeImage #00-1 imageFullPath : " + imageFullPath);
-            
-            if (System.IO.File.Exists(imageFullPath))
-            {
-                //SBDebug.Log("MakeImage #00-2-0 image file not exist : " + imageFullPath);
-                var fileInfo = new FileInfo(imageFullPath);
-                var timeSpan = fileInfo.CreationTime - createdAt;
-                if (timeSpan.TotalMinutes > 1)
-                {
-                    MakeImage(createdAt);
-                }
-            }
-            else
-            {
-                //SBDebug.Log("MakeImage #00-2-1 image file exist : " + imageFullPath);
-                MakeImage(createdAt);
-            }
-
-            void MakeImage(DateTime createdDateTime)
-            {
-                // 입력 파라메터
-                string rootPath = "Blocks/55/";
-                string backgroundImage = "background_9x11";
-                
-                // 썸네일을 만들어 스프라이트에 할당한다.
-                StageThumbnail thumbnail = new StageThumbnail(rootPath, backgroundImage);
-
-                var watch = new System.Diagnostics.Stopwatch();
-                Texture2D texture = null;
-
-                watch.Start();
-                try {
-                    //SBDebug.Log("MakeImage #01");
-                    texture = thumbnail.Make(stageFileFullPath);
-                    //SBDebug.Log("MakeImage #02");
-                    byte[] bytes = texture.EncodeToPNG();
-                    //SBDebug.Log("MakeImage #03");
-                    //SBDebug.Log("MakeImage #03-1 bytes size : " + bytes.Length);
-                    //SBDebug.Log("MakeImage #03-2 fileName : " + imageName + ".png");
-                    System.IO.File.WriteAllBytes(
-                        imageFullPath, 
-                        bytes
-                    );
-                    //SBDebug.Log("MakeImage #04");
-                    var fileInfo = new FileInfo(imageFullPath);
-                    //SBDebug.Log("MakeImage #05");
-                    fileInfo.CreationTime = createdDateTime;
-                    //SBDebug.Log("MakeImage #06");
-                    
-                } catch (Exception e) {
-                    SBDebug.LogError(e.Message);
-                } finally {
-                    //SBDebug.Log("MakeImage #08 finished. " + imageFullPath);
-                    watch.Stop();
-                }
-                SBDebug.Log("MakeImage #09 Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms. " + imageFullPath);
-            }
-        }
-
 
         private IEnumerator LoadLoginScene()
         {
             yield return new WaitForSeconds(1.0f);
-
             SceneController.OpenScene(SceneController.Scene.Login);
-
-            /*AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("Login");
-            while (! asyncLoad.isDone) {
-                yield return null;
-            }*/
         }
     }
 }
