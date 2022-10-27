@@ -9,12 +9,12 @@ public static class AssetPathController
 {
     const int STRING_BUILDER_CAPACITY = 512;
     public static bool IsOpened { private set; get; }
-    
+
     public static void Open()
     {
         Control.Close();
         Control.IsOpened = true;
-        
+
         Control.InitBaseFolders();
     }
 
@@ -24,7 +24,7 @@ public static class AssetPathController
         {
             Directory.CreateDirectory(Control.PATH_ASSETDATA_FOLDER.ToString());
         }
-        
+
         if(!Directory.Exists(Control.PATH_FOLDER_DOCUMENT.ToString()))
         {
             Directory.CreateDirectory(Control.PATH_FOLDER_DOCUMENT.ToString());
@@ -81,7 +81,7 @@ public static class AssetPathController
 
     public static readonly StringBuilder PATH_ASSETDATA_FOLDER =
         new StringBuilder(UnityPath.DocumentPath + "/akjnvuw/");
-    
+
     public static readonly StringBuilder PATH_FOLDER_DOCUMENT =
     new StringBuilder(
 #if BUILTIN_RESOURCE
@@ -92,11 +92,11 @@ public static class AssetPathController
         + "/asiudgasg/", Control.STRING_BUILDER_CAPACITY);         //Base Folder
 
 
-    public static readonly StringBuilder PATH_FOLDER_IMAGE = 
+    public static readonly StringBuilder PATH_FOLDER_IMAGE =
         new StringBuilder(Control.PATH_FOLDER_DOCUMENT + "asodhsg/", Control.STRING_BUILDER_CAPACITY);      //Image
     public static readonly StringBuilder PATH_FOLDER_TITLE_IMAGE =
         new StringBuilder(Control.PATH_FOLDER_IMAGE + "timg/", Control.STRING_BUILDER_CAPACITY);            //Title Image
-    
+
     public static readonly StringBuilder PATH_FOLDER_ASSETS =
         new StringBuilder(
 #if BUILTIN_RESOURCE
@@ -108,7 +108,7 @@ public static class AssetPathController
 
     public static readonly StringBuilder PATH_TUTORIAL_RECORD_FILE_PATH =
         new StringBuilder(Application.persistentDataPath + "/tutorialRecord.json");
-    
+
     public static readonly StringBuilder PATH_FOLDER_ASSET_GRADES =
         new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/GRADES/");
 
@@ -126,13 +126,13 @@ public static class AssetPathController
 
     public static readonly StringBuilder PATH_FOLDER_ASSET_FRAMES_PARTS =
         new StringBuilder(Control.PATH_FOLDER_ASSET_FRAMES + "PARTS/");
-    
+
     public static readonly StringBuilder PATH_FOLDER_TMP =
         new StringBuilder(UnityPath.DocumentPath + "/tmp/", Control.STRING_BUILDER_CAPACITY);              //Assets 다운 받을 때 사용할 임시 폴더
 
     public static readonly StringBuilder PATH_FOLDER_ASSET_TEST =
         new StringBuilder(UnityPath.DocumentPath + "/43dcdc02334d5ec5f6b707f704c96bcf");
-    
+
     //Resource 폴더 경로들...Resources.Load 에 활용
     public static readonly string PATH_RESOURCE_ICON_HEART = "UI/Lobby/Ver3/icon_heart";
     public static readonly string PATH_RESOURCE_ICON_DIAMOND = "UI/Lobby/Ver3/icon_diamond";
@@ -142,4 +142,10 @@ public static class AssetPathController
     public static readonly string PATH_RESOURCE_ICON_DECO = "UI/MyCard/icon_ticket_deco";
     public static readonly string PATH_RESOURCE_ICON_MILEAGE = "UI/SelectCard/img_co_icon_mileage";
     public static readonly string PATH_RESOURCE_AD_ICON = "UI/InGame/ver2/pop_img_ad";
+
+    public static readonly StringBuilder PATH_FOLDER_SCOREMODE_STAGEFILES =
+        new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/STAGES/NORMAL/TEST/");
+    
+    public static readonly StringBuilder PATH_FOLDER_ASSET_THUMBNAILE_IMAGES =
+        new StringBuilder(Application.persistentDataPath + "/thumbNails/");
 }

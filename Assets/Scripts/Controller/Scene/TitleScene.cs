@@ -24,9 +24,9 @@ namespace com.snowballs.SWHJ.presenter
     {
         [SerializeField] private TitleSceneResolutionController resolutionController;
         [SerializeField] private Camera sceneCam;
-        
+
         private readonly string zipPassword = "tmdkshansk";
-        
+
         public enum STATE
         {
             None,
@@ -52,11 +52,11 @@ namespace com.snowballs.SWHJ.presenter
 #endif
             this.ResizingCanvas();
         }
-        
+
         private void ResizingCanvas()
         {
             this.SetState(STATE.ResizingCanvas);
-            
+
             resolutionController.Open(() =>
             {
                 if (GameStorage.UID != 0)
@@ -75,18 +75,18 @@ namespace com.snowballs.SWHJ.presenter
             TitleView titleView = (TitleView)this.mainSceneView;
             string msg = "";
             titleView.UpdateLoadingText(msg);
-            
+
             //CI & BI 재생
             yield return titleView.ShowLogo();
-            
+
             GameScene.Instance.ResolutionController.SetBackgroundDark();
-            
+
             //네트워크 체크...
             this.SetState(STATE.NetworkCheck);
             msg = "Network Check...";
             titleView.UpdateLoadingText(msg);
             yield return WaitNetworkAvailableState();
-            
+
             sceneCam.clearFlags = CameraClearFlags.Depth;
             GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
 
@@ -96,15 +96,15 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.ServerCheck);
             msg = "Server Check...";
             titleView.UpdateLoadingText(msg);
-            
+
             //빌드 버전 체크
             this.SetState(STATE.BuildVersionCheck);
             msg = "BuildVersion Check...";
             titleView.UpdateLoadingText(msg);
-            
+
             //NetworkManager Open
             yield return NetworkManagerOpen();
-            
+
             //title 배경 설정
             yield return DownloadTitleImagesAndVideos();
 
@@ -127,7 +127,7 @@ namespace com.snowballs.SWHJ.presenter
             yield return WaitResourceDataDownload(titleView);
 
             this.SetState(STATE.ResourceDataDownloadFinished);
-            
+
             this.SetState(STATE.AssetDataDownload);
 
             //SBSheet 서버 요청 대기
@@ -135,7 +135,7 @@ namespace com.snowballs.SWHJ.presenter
             titleView.UpdateLoadingText(msg);
             GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
             yield return WaitAssetDataCheck();
-            
+
             msg = "Open Storage...";
             titleView.UpdateLoadingText(msg);
 #if !BUILTIN_RESOURCE
@@ -149,7 +149,7 @@ namespace com.snowballs.SWHJ.presenter
 
             //튜토리얼 매니저 설정
             yield return TutorialManagerOpen();
-            
+
             yield return new WaitForSeconds(0.5f);
 
             // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (2)
@@ -169,7 +169,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if (!isNetworkAvailable)
                 LoadNetworkUnAvailablePopup(p);
-            
+
             void LoadNetworkUnAvailablePopup(Popup.Params p)
             {
                 Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
@@ -210,18 +210,18 @@ namespace com.snowballs.SWHJ.presenter
         {
             yield return GameScene.Instance.DownloadTitleImage();
         }
-        
+
         private Coroutine dummyLoading = null;
         private IEnumerator WaitAssetDataCheck()
         {
             bool isFinished = false;
-            
+
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
             networkManager.TestAssetLoader(() =>
             {
                 isFinished = true;
-            }, 
+            },
             (currentIndex, totalFileCount) =>
             {
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
@@ -238,7 +238,7 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         private AssetsResponse assetList = null;
-        
+
         /// <summary>
         /// 사용자의 빌드 버전과 서버의 최신 버전 대조하고, 다운받아야 할 AssetList 받는다.
         /// </summary>
@@ -260,22 +260,22 @@ namespace com.snowballs.SWHJ.presenter
             });
 
             yield return new WaitUntil(() => responseReceived);
-            
+
             async void RequestAssetsList(Action<bool> isSuccess)
             {
                 //설치되어 있는 에셋 정보를 얻는다.
-                int currentVersion = 0;        
+                int currentVersion = 0;
                 if (PlayerPrefs.HasKey("AssetVersion")) {
                     currentVersion = PlayerPrefs.GetInt("AssetVersion");
                 }
 
                 //test code
                 // currentVersion = 2;
-                
+
                 // 업데이트 해야할 에셋이 있는지 확인하고
                 string assetServerName = GameScene.Instance.NetworkManager.AssetServerName;
                 if (string.IsNullOrEmpty(assetServerName)) assetServerName = "LIVE";
-                
+
                 Debug.Log("Select Asset Server Name : " + assetServerName);
 
                 string appName = CommonProcessController.GetResourceAppName();
@@ -325,7 +325,7 @@ namespace com.snowballs.SWHJ.presenter
 
             DownloadConfirmPopup dcp = (DownloadConfirmPopup)popup;
             dcp.SetContext(
-                this.assetList.totalSize, 
+                this.assetList.totalSize,
                 PlayerPrefs.GetInt("AssetVersion", 0) == 0
             );
 
@@ -354,7 +354,7 @@ namespace com.snowballs.SWHJ.presenter
                             } finally {
                                 // 3.파일 핸들을 닫는다.
                                 fs.Dispose();
-                                
+
                                 // 4.HTTP 요청 닫기, delegate 해제
                                 request.OnStreamingData -= OnData;
                                 request.Dispose();
@@ -389,19 +389,19 @@ namespace com.snowballs.SWHJ.presenter
                     } finally {
                         jobFinished = true;
                     }
-                    
+
                 } else {
                     Debug.Log("에셋 파일 목록 요청을 먼저 해주세요.");
                 }
             }
-            
+
             bool OnData(HTTPRequest req, HTTPResponse res, byte[] dataFragment, int dataFragmentLength)
             {
                 if (res.IsSuccess) {
                     // 파일에 저장하고
                     var fs = req.Tag as System.IO.FileStream;
                     fs.Write(dataFragment, 0, dataFragmentLength);
-                    
+
                     // 진행바를 그리고
                     this.position += (uint)dataFragmentLength;
                     float ratio = (float)this.position / (float)this.assetList.totalSize;
@@ -417,9 +417,9 @@ namespace com.snowballs.SWHJ.presenter
             bool isNetworkAvailbale = false;
             Popup.Params p = new Popup.Params();
             int cnt = 0;
-            
+
             LoadNetworkUnAvailablePopup(p);
-            
+
             void LoadNetworkUnAvailablePopup(Popup.Params p)
             {
                 Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
@@ -485,6 +485,110 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
             return retVal;
+        }
+
+        private IEnumerator WaitScoreModeThumbnailImageDownload()
+        {
+            string[] stageFiles = System.IO.Directory.GetFiles(AssetPathController.PATH_FOLDER_SCOREMODE_STAGEFILES.ToString(), "*.json");
+
+            for (int i = 0; i < stageFiles.Length; i++)
+            {
+                // if(i > 10) break;
+
+                System.IO.FileInfo fi = null;
+                try
+                {
+                    fi = new System.IO.FileInfo(stageFiles[i]);
+                    var fileName = System.IO.Path.GetFileName(fi.FullName);
+
+                    this.MakeThumbNailImage(fi.FullName, fileName, fi.CreationTime);
+                }
+                catch (System.IO.FileNotFoundException e)
+                {
+                    Console.WriteLine(e.Message);
+                    continue;
+                }
+            }
+
+            yield return null;
+        }
+
+        private void DeleteThumbNailImages()
+        {
+            System.IO.DirectoryInfo directory = new DirectoryInfo(AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString());
+
+            foreach (FileInfo file in directory.GetFiles())
+            {
+                file.Delete();
+            }
+        }
+
+        private void MakeThumbNailImage(string stageFileFullPath, string fileName, DateTime createdAt)
+        {
+            string path = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString();
+            DirectoryInfo di = new DirectoryInfo(path);
+            if (di.Exists == false) { di.Create(); }
+
+            string imageName = System.IO.Path.GetFileNameWithoutExtension(fileName);
+            string imageFullPath = path + imageName + ".png";
+            SBDebug.Log("MakeImage #00-0 imageName : " + imageName);
+            SBDebug.Log("MakeImage #00-1 imageFullPath : " + imageFullPath);
+
+            if (System.IO.File.Exists(imageFullPath))
+            {
+                SBDebug.Log("MakeImage #00-2-0 image file not exist : " + imageFullPath);
+                var fileInfo = new FileInfo(imageFullPath);
+                var timeSpan = fileInfo.CreationTime - createdAt;
+                if (timeSpan.TotalMinutes > 1)
+                {
+                    MakeImage(createdAt);
+                }
+            }
+            else
+            {
+                SBDebug.Log("MakeImage #00-2-1 image file exist : " + imageFullPath);
+                MakeImage(createdAt);
+            }
+
+            void MakeImage(DateTime createdDateTime)
+            {
+                // 입력 파라메터
+                string rootPath = "Blocks/55/";
+                string backgroundImage = "background_9x11";
+
+                // 썸네일을 만들어 스프라이트에 할당한다.
+                StageThumbnail thumbnail = new StageThumbnail(rootPath, backgroundImage);
+
+                var watch = new System.Diagnostics.Stopwatch();
+                Texture2D texture = null;
+
+                watch.Start();
+                try {
+                    SBDebug.Log("MakeImage #01");
+                    texture = thumbnail.Make(stageFileFullPath);
+                    SBDebug.Log("MakeImage #02");
+                    byte[] bytes = texture.EncodeToPNG();
+                    SBDebug.Log("MakeImage #03");
+                    SBDebug.Log("MakeImage #03-1 bytes size : " + bytes.Length);
+                    SBDebug.Log("MakeImage #03-2 fileName : " + imageName + ".png");
+                    System.IO.File.WriteAllBytes(
+                        imageFullPath,
+                        bytes
+                    );
+                    SBDebug.Log("MakeImage #04");
+                    var fileInfo = new FileInfo(imageFullPath);
+                    SBDebug.Log("MakeImage #05");
+                    fileInfo.CreationTime = createdDateTime;
+                    SBDebug.Log("MakeImage #06");
+
+                } catch (Exception e) {
+                    SBDebug.LogError("MakeImage #07 : " + e.Message.ToString());
+                } finally {
+                    SBDebug.Log("MakeImage #08 finished. " + imageFullPath);
+                    watch.Stop();
+                }
+                SBDebug.Log("MakeImage #09 Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms. " + imageFullPath);
+            }
         }
 
 
