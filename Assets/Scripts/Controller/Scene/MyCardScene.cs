@@ -2048,7 +2048,13 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.cardParam = card;
 
-                param.expParam = new ExpGaugeView.Params();
+                param.infoType = MyCardRowCellView.InfoType.Level;
+
+                param.levelText = "1/80";
+
+                param.isNew = Cards[dataIndex].IsRedDot;
+
+                /*param.expParam = new ExpGaugeView.Params();
 
                 int currentExp = Cards[dataIndex].Exp;
                 int maxExp = SBDataSheet.Instance.CardGrade[(int)Cards[dataIndex].grade].NeedExp;
@@ -2078,7 +2084,7 @@ namespace com.snowballs.SWHJ.presenter
                         param.showSkillIcon = false;
                         param.isEquip = false;
                         break;
-                }
+                }*/
 
             }
 
@@ -2104,11 +2110,11 @@ namespace com.snowballs.SWHJ.presenter
                 param.cardParam = card;
                 if (Cards[dataIndex].grade == CardGradeType.None)
                 {
-                    param.notText = LocaleController.GetSystemLocale(47);
+                   // param.notText = LocaleController.GetSystemLocale(47);
                 }
                 else
                 {
-                    param.expParam = new ExpGaugeView.Params();
+                   /* param.expParam = new ExpGaugeView.Params();
 
                     int currentExp = Cards[dataIndex].Exp;
                     int maxExp = SBDataSheet.Instance.CardGrade[(int)Cards[dataIndex].grade].NeedExp;
@@ -2138,7 +2144,7 @@ namespace com.snowballs.SWHJ.presenter
                             param.showSkillIcon = false;
                             param.isEquip = false;
                             break;
-                    }
+                    }*/
                 }
             }
 
