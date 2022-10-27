@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Artistar.Puzzle.Core;
 using Newtonsoft.Json.Linq;
 
 using UnityEngine;
