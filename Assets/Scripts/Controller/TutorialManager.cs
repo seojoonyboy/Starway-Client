@@ -67,6 +67,8 @@ public class TutorialManager : MonoBehaviour
         //파일이 없는 상태인 경우 파일을 새로 만든다.
         try
         {
+            if (!this.isOpened) return false;
+            
             string tutorialFilePath = AssetPathController.PATH_TUTORIAL_RECORD_FILE_PATH.ToString();
 
             string jsonStr = String.Empty;
@@ -95,6 +97,8 @@ public class TutorialManager : MonoBehaviour
     {
         try
         {
+            if(!this.isOpened) return String.Empty;
+            
             if (this._tutorialRecord == null) this._tutorialRecord = new TutorialRecord();
 
             string json = JsonConvert.SerializeObject(this._tutorialRecord);
@@ -157,12 +161,6 @@ public class TutorialManager : MonoBehaviour
     private Action ingameVideoFinished;
     public void OpenIngameTutorialVideo(int stageLevel, int code, Action onFinished)
     {
-        try
-        {
-            // this.ClearOutRenderTexture(this.tutorialVideoPlayer.targetTexture);
-        }
-        catch (Exception ex) { }
-
         this.ingameVideoFinished = onFinished;
         if (!this.isOpened)
         {
@@ -195,6 +193,8 @@ public class TutorialManager : MonoBehaviour
     
     public void ClearOutRenderTexture(RenderTexture renderTexture)
     {
+        if(!this.isOpened) return;
+        
         RenderTexture rt = RenderTexture.active;
         RenderTexture.active = renderTexture;
         GL.Clear(true, true, Color.clear);
@@ -205,6 +205,8 @@ public class TutorialManager : MonoBehaviour
     //로비용 튜토리얼 영상 재생
     public void OpenFullScreenTutorialVideo(int code, Action onFinished)
     {
+        if(!this.isOpened) return;
+        
         this.ClearOutRenderTexture(this.tutorialVideoPlayer.targetTexture);
         
         if(!this.isOpened) return;
