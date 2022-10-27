@@ -28,6 +28,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] GameObject equipObj;
 
         [SerializeField] private Int32 code;
+        [SerializeField] private Int32 desCode;
         [SerializeField] private bool isEquip;
         public bool _isEquip => this.isEquip;
         [SerializeField] private bool isLock;
@@ -71,7 +72,8 @@ namespace com.snowballs.SWHJ.client.view
                 this.isLock = data.isLocked;
                 this.isEquip = data.isEquipped;
                 this.index = data.profileIndex;
-                
+                this.desCode = data.desLocale;
+
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
                     this.isTex = texture;
@@ -96,6 +98,7 @@ namespace com.snowballs.SWHJ.client.view
             p.isEquip = this.isEquip;
             p.isLock = this.isLock;
             p.index = this.index;
+            p.contextLocaleCode = this.desCode;
 
 
             Popup.Load("Profile/ProfileManagePopup", p, (popup, result) => { });

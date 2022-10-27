@@ -415,11 +415,11 @@ MonoBehaviour:
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
   buttonText: {fileID: 1918641886708822426}
+  desText: {fileID: 6666777302558198760}
   profileImage: {fileID: 5079426765039774535}
   lockObj: {fileID: 1553320828864346865}
   escButton: {fileID: 8485131257866460758}
   equipButton: {fileID: 6705218664364606429}
-  scroller: {fileID: 0}
 --- !u!114 &1993167501572146233
 MonoBehaviour:
   m_ObjectHideFlags: 0

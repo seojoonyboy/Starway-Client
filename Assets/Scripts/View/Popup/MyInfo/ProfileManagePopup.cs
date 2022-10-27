@@ -11,11 +11,14 @@ using com.snowballs.SWHJ.client.model;
 using System.Web.UI.HtmlControls;
 using EnhancedUI.EnhancedScroller;
 using static MyCardSelectPopup;
+using Snowballs.Sheets;
+using System.Runtime.Remoting.Contexts;
 
 public class ProfileManagePopup : Popup
 {
     [SerializeField] private TextMeshProUGUI buttonText;
-    
+    [SerializeField] private TextMeshProUGUI desText;
+
     [SerializeField] private RawImage profileImage;
     [SerializeField] private GameObject lockObj;
 
@@ -35,8 +38,13 @@ public class ProfileManagePopup : Popup
     {
         base.OnOpen();
 
+        // 텍스트 불러오기
+        string localeDescText = String.Empty;
+        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)this.paramBuffer.contextLocaleCode].KoKR;
         this.profileImage.texture = this.paramBuffer.tex;
-        
+        context.text = localeDescText;
+
+
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
         //{

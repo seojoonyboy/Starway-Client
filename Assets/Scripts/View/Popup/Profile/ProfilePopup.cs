@@ -85,7 +85,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         {
             Item otherPlayerItem = new Item();
             otherPlayerItem.profileCode = profilePools[i].Code;
-            otherPlayerItem.profileIndex = i;
+            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
+            otherPlayerItem.desLocale = profilePools[i].DesLocale;
             if (i == 3)
             {
                 otherPlayerItem.isEquipped = false;
@@ -144,6 +145,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public class Item
     {
         public Int32 profileCode;
+        public Int32 desLocale;
         public int profileIndex;
         public string imagePath;
         public bool isLocked;
