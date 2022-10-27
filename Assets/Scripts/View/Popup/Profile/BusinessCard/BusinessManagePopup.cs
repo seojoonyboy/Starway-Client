@@ -24,23 +24,29 @@ public class BusinessManagePopup : Popup
     [SerializeField] private GameObject escButton;  // 취소
     [SerializeField] private GameObject equipButton;// 장착된버튼
 
+    Params param;
+
     public new class Params : Popup.Params
     {
         public Int32 profileCode;
-        public Int32? buttonTextcode;
+        public Int32 desLocale;
+        public int profileIndex;
         public Texture2D texture;
         public bool isLocked;
         public bool isEquipped;
+        public Int32? buttonTextcode;
     }
     
     public override void OnOpen()
     {
         base.OnOpen();
 
+        param = (Params)this.paramBuffer;
+
         // 텍스트 불러오기
         string localeDescText = String.Empty;
-        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)this.paramBuffer.contextLocaleCode].KoKR;
-        this.profileImage.texture = this.paramBuffer.tex;
+        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)this.param.desLocale].KoKR;
+        this.profileImage.texture = param.texture;
         context.text = localeDescText;
 
 
@@ -50,13 +56,13 @@ public class BusinessManagePopup : Popup
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
         //}
 
-        if (paramBuffer.isEquip)
+        if (param.isEquipped)
         {
             escButton.SetActive(false);
             equipButton.SetActive(false);
         }
 
-        else if (paramBuffer.isLock)
+        else if (param.isLocked)
         {
             Color color = equipButton.GetComponent<Image>().color;
             color.a = 0.0f;
@@ -74,7 +80,7 @@ public class BusinessManagePopup : Popup
         {
             BusinessPopup.instance.data[i].isEquipped = false;
         }
-        BusinessPopup.instance.data[this.paramBuffer.index-1].isEquipped = true;
+        BusinessPopup.instance.data[param.profileCode-1].isEquipped = true;
 
         BusinessPopup.instance._scroller.ReloadData();
 

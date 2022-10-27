@@ -57,7 +57,6 @@ public class Popup : View
 
     public class Params
     {
-        
         public Int32 Code;  //팝업 코드
         public string[] headerArgs;                // Header 문자열에 {0}.. 내용이 있을경우 채워줘야할 문자를 정의.
 
@@ -70,9 +69,6 @@ public class Popup : View
         public Int32? yesBtnLocaleCode;        //  Yes 버튼 텍스트 코드.
         public Int32? noBtnLocaleCode;         //  No 버튼 텍스트 코드.
 
-        public int index;
-        public Texture2D tex;
-
         public bool isCloseBtnNeed;              //  X 버튼.
 
         public string dummyHeaderText = String.Empty;       //상단 제목 더미
@@ -81,10 +77,7 @@ public class Popup : View
         public string dummyYesBtnContext = String.Empty;      //하단에 쪼그만 설명 더미
         public string dummyNoBtnContext = String.Empty;      //하단에 쪼그만 설명 더미
 
-
         public bool isLockBackButton = false;
-        public bool isLock;
-        public bool isEquip;
 
         public BackButtonType backButtonType = BackButtonType.Cancel;
     }

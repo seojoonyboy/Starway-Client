@@ -25,7 +25,7 @@ namespace com.snowballs.SWHJ.client.view
                 return this.di;
             }
         }
-        public void SetData(List <ProfilePopup.Item> data, int startingIndex)
+        public void SetData(List <ProfilePopup.Params> data, int startingIndex)
         {
             // loop through the sub cells to display their data (or disable them if they are outside the bounds of the data)
             for (var i = 0; i < rowCellViews.Length; i++)

@@ -1,5 +1,6 @@
 ﻿using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -8,7 +9,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms.VisualStyles;
 using UnityEngine;
+
+
 
 public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 {
@@ -22,9 +26,11 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     // 한줄에 아이템 개수.
     [SerializeField] private int numberOfCellsPerRow = 3;
 
-    private List<Item> _data;
-    public List<Item> data => this._data;
-    
+    private List<Params> _data;
+    public List<Params> data => this._data;
+
+    Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
+
     public int NumberOfCellsPerRow
     {
         get
@@ -64,8 +70,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public void SetData()
     {
-        Params pB = this.paramBuffer as RankingPopup.Params;
-
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
 
@@ -78,12 +82,12 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
             if (profileResourceData != null) myProfileResources.Add(profileResourceData);
         }
-        _data = new List<Item>();
+        _data = new List<Params>();
         
 
         for (int i = 0; i < profilePools.Count; i++)
         {
-            Item otherPlayerItem = new Item();
+            Params otherPlayerItem = new Params();
             otherPlayerItem.profileCode = profilePools[i].Code;
             otherPlayerItem.profileIndex = profilePools[i].OderIndex;
             otherPlayerItem.desLocale = profilePools[i].DesLocale;
@@ -141,12 +145,43 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         // return the cell to the scroller
         return cellView;
     }
+    public void OpenBusinessFilter()
+    {
+        MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
-    public class Item
+        param = ViewController.GetMyProfileFilterParam(this.profileList);
+
+        var popup = Popup.Load("Profile/BusinessCard/BusinessFilterPopup", param, (popup, result) =>
+        {
+
+            if (result.isOnOk)
+            {
+                //var filterPopup = (MyCardFilterPopup)popup;
+
+                //var param = filterPopup.GetParam();
+
+                //this.selectedList = param.selectedList;
+
+                //cardResource = ViewController.GetFilterOrderCardItem(true, param.selectedList);
+                //ViewController.GetCardListSorting(cardResource, (SortType)GameStorage.MyCardSortType, orderType);
+
+                ////GameStorage.MyCardStorage.SetMySortCardDataList();
+
+                //// ViewController.SetMyCardFilterData(param.selectedList);
+                ////  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
+
+                //this.SetData((Params)this.paramBuffer);
+            }
+        });
+
+    }
+
+    public new class Params : Popup.Params
     {
         public Int32 profileCode;
         public Int32 desLocale;
         public int profileIndex;
+        public Texture2D tex;
         public string imagePath;
         public bool isLocked;
         public bool isEquipped;

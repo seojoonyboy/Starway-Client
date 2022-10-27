@@ -27,29 +27,47 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] GameObject lockObj;
         [SerializeField] GameObject equipObj;
 
-        [SerializeField] private Int32 code;
-        [SerializeField] private Int32 desCode;
-        [SerializeField] private bool isEquip;
-        public bool _isEquip => this.isEquip;
-        [SerializeField] private bool isLock;
-        [SerializeField] private Texture2D isTex;
-        [SerializeField] private int index;
+        private Params _data;
+        public Params data => this._data;
 
-        public class Params
+        public new class Params : Popup.Params
         {
             public Int32 profileCode;
-            public string imagePath;
+            public Int32 desLocale;
+            public int profileIndex;
+            public Texture2D tex;
             public bool isLocked;
             public bool isEquipped;
         }
 
-        public void SetData(BusinessPopup.Item data)
+        BusinessManagePopup.Params GetParams()
+        {
+            BusinessManagePopup.Params param = new BusinessManagePopup.Params();
+
+            param.isLocked = _data.isLocked;
+            param.isEquipped = _data.isEquipped;
+            param.profileIndex = _data.profileIndex;
+            param.profileCode = _data.profileCode;
+            param.desLocale = _data.desLocale;
+            param.texture = _data.tex;
+
+            return param;
+        }
+
+        public void SetData(BusinessPopup.Params data)
         {
             mainIcon.SetActive(data != null);
             frame.SetActive(data != null);
 
             if (data != null)
             {
+                BusinessRowCellView.Params p = new Params();
+                p.profileCode = data.profileCode;
+                p.desLocale = data.desLocale;
+                p.isEquipped = data.isEquipped;
+                p.isLocked = data.isLocked;
+                p.profileIndex = data.profileIndex;
+
                 if (data.isLocked)
                 {
                     lockObj.SetActive(true);
@@ -68,15 +86,9 @@ namespace com.snowballs.SWHJ.client.view
                     equipObj.SetActive(false);
                 }
 
-                this.code = data.profileCode;
-                this.isLock = data.isLocked;
-                this.isEquip = data.isEquipped;
-                this.index = data.profileIndex;
-                this.desCode = data.desLocale;
-
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
-                    this.isTex = texture;
+                    p.tex = texture;
                     if (boolRes)
                     {
                         this.mainIcon.GetComponent<RawImage>().texture = texture;
@@ -91,15 +103,9 @@ namespace com.snowballs.SWHJ.client.view
         }
         public void OnClick()
         {
-            BusinessPopup.Params p = new BusinessPopup.Params();
+            BusinessManagePopup.Params p = new BusinessManagePopup.Params();
 
-            p.tex = this.isTex;
-            p.Code = this.code;
-            p.isEquip = this.isEquip;
-            p.isLock = this.isLock;
-            p.index = this.index;
-            p.contextLocaleCode = this.desCode;
-
+            p = GetParams();
 
             Popup.Load("Profile/BusinessCard/BusinessManagePopup", p, (popup, result) => { });
 

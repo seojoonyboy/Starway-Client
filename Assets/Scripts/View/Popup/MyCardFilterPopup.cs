@@ -23,7 +23,6 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         public Dictionary<FilterType, List<int>> selectedList;
     }
 
-
     public enum RowType
     {
         Row2,
