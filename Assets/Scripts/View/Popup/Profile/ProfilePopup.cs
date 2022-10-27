@@ -100,7 +100,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             else
             {
                 otherPlayerItem.isLocked = false;
-                otherPlayerItem.isEquipped = true;
+                otherPlayerItem.isEquipped = false;
             }
             otherPlayerItem.imagePath= profileStorage.GetProfileImagePath(profilePools[i].Code);
             

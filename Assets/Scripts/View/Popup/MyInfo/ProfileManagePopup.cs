@@ -71,7 +71,7 @@ public class ProfileManagePopup : Popup
     }
     public void OnEquip()
     {
-        ProfilePopup.instance.data[this.paramBuffer.index].isEquipped = true;
+        ProfilePopup.instance.data[this.paramBuffer.index-1].isEquipped = true;
 
         ProfilePopup.instance._scroller.ReloadData();
 
