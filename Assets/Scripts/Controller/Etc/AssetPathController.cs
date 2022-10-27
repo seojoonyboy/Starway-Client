@@ -149,7 +149,7 @@ public static class AssetPathController
     public static readonly string PATH_RESOURCE_AD_ICON = "UI/InGame/ver2/pop_img_ad";
 
     public static readonly StringBuilder PATH_FOLDER_SCOREMODE_STAGEFILES =
-        new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/STAGES/NORMAL/");
+        new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/STAGES/NORMAL/1_100/");
     
     public static readonly StringBuilder PATH_FOLDER_ASSET_THUMBNAILE_IMAGES =
         new StringBuilder(Application.persistentDataPath + "/thumbNails/");
