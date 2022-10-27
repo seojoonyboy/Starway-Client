@@ -29,8 +29,10 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Int32 code;
         [SerializeField] private bool isEquip;
+        public bool _isEquip => this.isEquip;
         [SerializeField] private bool isLock;
         [SerializeField] private Texture2D isTex;
+        [SerializeField] private int index;
 
         public class Params
         {
@@ -48,14 +50,27 @@ namespace com.snowballs.SWHJ.client.view
             if (data != null)
             {
                 if (data.isLocked)
+                {
                     lockObj.SetActive(true);
+                }
+                else if(!data.isLocked)
+                {
+                    lockObj.SetActive(false);
+                }
 
                 if (data.isEquipped)
+                {
                     equipObj.SetActive(true);
+                }
+                else if (!data.isEquipped)
+                {
+                    equipObj.SetActive(false);
+                }
 
                 this.code = data.profileCode;
                 this.isLock = data.isLocked;
                 this.isEquip = data.isEquipped;
+                this.index = data.profileIndex;
                 
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
@@ -80,7 +95,9 @@ namespace com.snowballs.SWHJ.client.view
             p.Code = this.code;
             p.isEquip = this.isEquip;
             p.isLock = this.isLock;
-            
+            p.index = this.index;
+
+
             Popup.Load("Profile/ProfileManagePopup", p, (popup, result) => { });
 
         }

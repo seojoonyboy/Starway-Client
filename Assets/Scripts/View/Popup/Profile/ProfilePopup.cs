@@ -13,7 +13,9 @@ using static MyCardSelectPopup;
 
 public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 {
+    public static ProfilePopup instance = null;
     [SerializeField] private EnhancedScroller scroller;
+    public EnhancedScroller _scroller => this.scroller;
 
     // 스크롤에서 생성되어지는 프리팹
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
@@ -22,14 +24,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private int numberOfCellsPerRow = 4;
 
     private List<Item> _data;
-    public class Items : Popup.Params
-    {
-        public Int32 profileCode;
-        public Texture2D imageTex;
-        public bool isLocked;
-        public bool isEquipped;
-        
-    }
+    public List<Item> data => this._data;
+    
     public int NumberOfCellsPerRow
     {
         get
@@ -53,13 +49,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     ProfileCellView.OnEventListener onEventListener;
 
+   
     public override void OnOpen()
     {
+        instance = this;
+
         this.scroller.Delegate = this;
 
         base.OnOpen();
-
-        Params param = (Params)this.paramBuffer;
 
         SetData();
     }
@@ -88,12 +85,13 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         {
             Item otherPlayerItem = new Item();
             otherPlayerItem.profileCode = profilePools[i].Code;
+            otherPlayerItem.profileIndex = i;
             if (i == 3)
             {
                 otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
             }
-            else if (i == 4)
+            else if (i == 1 || i == 2)
             {
                 otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = false;
@@ -146,6 +144,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public class Item
     {
         public Int32 profileCode;
+        public int profileIndex;
         public string imagePath;
         public bool isLocked;
         public bool isEquipped;
