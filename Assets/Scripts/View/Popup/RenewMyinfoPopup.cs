@@ -30,24 +30,16 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private TMPro.TMP_InputField uidInputField;
 
     [SerializeField] private Button nicknameChangeBtn;
-
-    //[SerializeField] private GameObject myInfoPanel, profilePanel;    
-    //[SerializeField] private Button myInfoToggleBtn, profileToggleBtn;    
-
+    
     [SerializeField] private GameObject profileItem;
     [SerializeField] private Transform profileScrollContent;
 
     [SerializeField] private MyInfoSubPanelView[] subPanelViews;
     [SerializeField] private TextMeshProUGUI userLevel;
 
-    [Header("로컬라이즈 대상 텍스트들")]
-    // [SerializeField] private TextMeshProUGUI headerText;
-    [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;
-    //[SerializeField] private TextMeshProUGUI subPanelHeader1_on, subPanelHeader2_on;
-    //[SerializeField] private TextMeshProUGUI subPanelHeader1_off, subPanelHeader2_off;
-    //[SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText, cardInvenHeaderText;
-    [SerializeField] private TextMeshProUGUI magazineHeaderText;
-    //[SerializeField] private TextMeshProUGUI haveCardNumberText, inventoryStatusText;    
+    [Header("로컬라이즈 대상 텍스트들")]    
+    [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;    
+    [SerializeField] private TextMeshProUGUI magazineHeaderText;    
     [SerializeField] private TextMeshProUGUI gameConfigBtnText;
 
     [SerializeField] private RoundPortraitView portraitView;
@@ -183,13 +175,7 @@ public class RenewMyinfoPopup : Popup
     private void SetLocales()
     {
         Params pB = (Params)paramBuffer;
-
-        /*string headerText = this.GetLocaleHeaderText();
-        if (!string.IsNullOrEmpty(headerText))
-        {
-            this.headerText.text = headerText;
-        }*/
-
+        
         if (pB.uidHeaderLocaleCode.HasValue)
         {
             this.uidHeaderText.text = this.GetSystemLocale(pB.uidHeaderLocaleCode.Value);
@@ -198,54 +184,27 @@ public class RenewMyinfoPopup : Popup
         if (pB.nickNameHeaderLocaleCode.HasValue)
         {
             this.nickNameHeaderText.text = this.GetSystemLocale(pB.nickNameHeaderLocaleCode.Value);
-        }
-
-        //if (pB.subPanelHeader1LocaleCode.HasValue)
-        //{
-        //    this.subPanelHeader1_on.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
-        //    this.subPanelHeader1_off.text = this.GetSystemLocale(pB.subPanelHeader1LocaleCode.Value);
-        //}
-
-        //if (pB.subPanelHeader2LocaleCode.HasValue)
-        //{
-        //    this.subPanelHeader2_on.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
-        //    this.subPanelHeader2_off.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
-        //}
+        }       
 
         if (pB.gameConfigButtonLocaleCode.HasValue)
         {
             this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
         }
-
-        //if (pB.leaderCardHeaderLocaleCode.HasValue)
-        //{
-        //    this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
-        //}
-
+        
         if (pB.magazineHeaderLocaleCode.HasValue)
         {
             //this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
-
-        //if (pB.cardInvenHeaderLocaleCode.HasValue)
-        //{
-        //    this.cardInvenHeaderText.text = this.GetSystemLocale(pB.cardInvenHeaderLocaleCode.Value);
-        //}
-
+       
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
         {
-            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
-            //this.haveCardNumberText.text = localeText
-            //    .Replace("{0}", myCardStorage.MyCardCount.ToString());
+            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);            
         }
 
         if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
         {
-            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
-            //this.inventoryStatusText.text = localeText
-            //    .Replace("{0}", myCardStorage.MyCardCount.ToString())
-            //    .Replace("{1}", myCardStorage.AllCardCount.ToString());
+            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
         }
     }
 
