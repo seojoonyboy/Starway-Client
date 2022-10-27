@@ -144,7 +144,7 @@ namespace com.snowballs.SWHJ.presenter
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
             //튜토리얼 매니저 설정
-            yield return this.TutorialManagerOpen();
+            // yield return this.TutorialManagerOpen();
             
             yield return new WaitForSeconds(0.5f);
 
@@ -494,7 +494,7 @@ namespace com.snowballs.SWHJ.presenter
 
             for (int i = 0; i < stageFiles.Length; i++)
             {
-                // if(i > 10) break;
+                if(i > 10) break;
                 
                 System.IO.FileInfo fi = null;
                 try
