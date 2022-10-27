@@ -353,7 +353,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: https://swhj-asset-live.snowballs.kr/access/live.json
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
@@ -453,7 +453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467020, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -461,11 +461,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_text
-      value: 'Live
-
-        https://swhj-asset-live.snowballs.kr/access/live.json
-
-'
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
@@ -576,7 +572,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-beta.json
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
@@ -676,13 +672,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467020, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_text
-      value: 'Beta
-
-        https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-beta.json'
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
@@ -817,6 +811,10 @@ PrefabInstance:
     - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
@@ -1084,11 +1082,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-alpha.json
+      value: https://swat-asset-dev.snowballs.kr/access/sbswateez-alpha.json
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
-      value: ALPHA
+      value: DEV
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: entryView
@@ -1184,9 +1182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_text
-      value: 'Alpha
-
-        https://swhj-asset-dev.snowballs.kr/access/sbswkimhj-alpha.json'
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_fontAsset
