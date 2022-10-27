@@ -14,6 +14,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 Quantity;
 		public Int32 Image;
 		public Int32 FreeGacha;
+		public Int32 FreeGacha2;
 
 		public ItemProduction GetItemProductionByItem()
 		{
@@ -29,6 +30,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (FreeGacha == default) return null;
 			return SBDataSheet.Instance.CardGacha[FreeGacha];
+		}
+		public CardGacha2 GetCardGacha2ByFreeGacha2()
+		{
+			if (FreeGacha2 == default) return null;
+			return SBDataSheet.Instance.CardGacha2[FreeGacha2];
 		}
 	}
 }
