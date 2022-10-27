@@ -467,7 +467,7 @@ public class RenewMyinfoPopup : Popup
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
 
-        Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => { });
+        Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => { });
     }
 
     public void OnNoticeButton()

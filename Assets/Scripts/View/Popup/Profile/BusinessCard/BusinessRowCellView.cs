@@ -101,7 +101,7 @@ namespace com.snowballs.SWHJ.client.view
             p.contextLocaleCode = this.desCode;
 
 
-            Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => { });
+            Popup.Load("Profile/BusinessCard/BusinessManagePopup", p, (popup, result) => { });
 
         }
     }

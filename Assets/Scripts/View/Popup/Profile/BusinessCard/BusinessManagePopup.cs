@@ -70,9 +70,13 @@ public class BusinessManagePopup : Popup
     }
     public void OnEquip()
     {
-        ProfilePopup.instance.data[this.paramBuffer.index-1].isEquipped = true;
+        for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
+        {
+            BusinessPopup.instance.data[i].isEquipped = false;
+        }
+        BusinessPopup.instance.data[this.paramBuffer.index-1].isEquipped = true;
 
-        ProfilePopup.instance._scroller.ReloadData();
+        BusinessPopup.instance._scroller.ReloadData();
 
     }
 }

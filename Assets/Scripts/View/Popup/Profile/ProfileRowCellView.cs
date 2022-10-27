@@ -101,7 +101,7 @@ namespace com.snowballs.SWHJ.client.view
             p.contextLocaleCode = this.desCode;
 
 
-            Popup.Load("Profile/ProfileManagePopup", p, (popup, result) => { });
+            Popup.Load("Profile/ProfileSetting/ProfileManagePopup", p, (popup, result) => { });
 
         }
     }

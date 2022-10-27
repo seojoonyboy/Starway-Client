@@ -20,7 +20,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
     // 한줄에 아이템 개수.
-    [SerializeField] private int numberOfCellsPerRow = 4;
+    [SerializeField] private int numberOfCellsPerRow = 3;
 
     private List<Item> _data;
     public List<Item> data => this._data;
@@ -45,6 +45,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
 
     private int maxCount;
+    public int _maxCount => this.maxCount;
 
     BusinessCellView.OnEventListener onEventListener;
 
