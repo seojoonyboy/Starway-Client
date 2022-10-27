@@ -8,6 +8,9 @@ using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
 using com.snowballs.SWHJ.client.model;
+using System.Web.UI.HtmlControls;
+using EnhancedUI.EnhancedScroller;
+using static MyCardSelectPopup;
 
 public class ProfileManagePopup : Popup
 {
@@ -17,7 +20,6 @@ public class ProfileManagePopup : Popup
     [SerializeField] private GameObject lockObj;
 
     [SerializeField] private GameObject escButton;  // 취소
-    [SerializeField] private GameObject equipBg;    // 잠금
     [SerializeField] private GameObject equipButton;// 장착된버튼
 
     public new class Params : Popup.Params
@@ -28,39 +30,42 @@ public class ProfileManagePopup : Popup
         public bool isLocked;
         public bool isEquipped;
     }
-    public class clickObj : Popup.Params
-    {
-        public Int32 profileCode;
-        public Texture2D texture;
-        public bool isLocked;
-        public bool isEquipped;
-    }
-
+    
     public override void OnOpen()
     {
         base.OnOpen();
 
         this.profileImage.texture = this.paramBuffer.tex;
-
+        
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
         //{
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
         //}
 
-        if (this.paramBuffer.isEquip)
+        if (paramBuffer.isEquip)
         {
             escButton.SetActive(false);
             equipButton.SetActive(false);
         }
 
-        else if (this.paramBuffer.isLock)
+        else if (paramBuffer.isLock)
         {
-            equipBg.SetActive(false);
+            Color color = equipButton.GetComponent<Image>().color;
+            color.a = 0.0f;
+            equipButton.GetComponent<Image>().color = color;
+            equipButton.GetComponent<Button>().interactable = false;
         }
         else
         {
             equipButton.SetActive(true);
         }
+    }
+    public void OnEquip()
+    {
+        ProfilePopup.instance.data[this.paramBuffer.index].isEquipped = true;
+
+        ProfilePopup.instance._scroller.ReloadData();
+
     }
 }
