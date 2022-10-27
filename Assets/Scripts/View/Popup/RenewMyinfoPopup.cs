@@ -463,6 +463,13 @@ public class RenewMyinfoPopup : Popup
         Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => { });
     }
 
+    public void businessCard()
+    {
+        RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
+
+        Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => { });
+    }
+
     public void OnNoticeButton()
     {
         Params param = (Params)this.paramBuffer;
@@ -479,7 +486,7 @@ public class RenewMyinfoPopup : Popup
         param.Code = 60;
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
-        param.type = MyCardSelectPopup.PopupType.Decoration;
+        param.type = MyCardSelectPopup.PopupType.BestCard;
 
         this.Hide();
 
