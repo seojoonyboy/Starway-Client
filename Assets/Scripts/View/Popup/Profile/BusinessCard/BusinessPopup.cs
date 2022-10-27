@@ -1,0 +1,155 @@
+﻿using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
+using EnhancedUI.EnhancedScroller;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UnityEngine;
+
+public class BusinessPopup :Popup,IEnhancedScrollerDelegate
+{
+    public static BusinessPopup instance = null;
+    [SerializeField] private EnhancedScroller scroller;
+    public EnhancedScroller _scroller => this.scroller;
+
+    // 스크롤에서 생성되어지는 프리팹
+    [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
+
+    // 한줄에 아이템 개수.
+    [SerializeField] private int numberOfCellsPerRow = 4;
+
+    private List<Item> _data;
+    public List<Item> data => this._data;
+    
+    public int NumberOfCellsPerRow
+    {
+        get
+        {
+            return this.numberOfCellsPerRow;
+        }
+    }
+
+    // 기본 Cell의 높이 값.
+    [SerializeField] private float cellHeight;
+
+    public float CellHeight
+    {
+        get
+        {
+            return this.cellHeight;
+        }
+    }
+
+    private int maxCount;
+
+    BusinessCellView.OnEventListener onEventListener;
+
+   
+    public override void OnOpen()
+    {
+        instance = this;
+
+        this.scroller.Delegate = this;
+
+        base.OnOpen();
+
+        SetData();
+    }
+
+
+    public void SetData()
+    {
+        Params pB = this.paramBuffer as RankingPopup.Params;
+
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+
+        var profilePools = profileStorage.GetProfileList();
+
+        int[] profilePlayerDtoCodes = playerStorage.Profiles;
+        List<ProfileResource> myProfileResources = new List<ProfileResource>();
+        foreach (int playerDtoCode in profilePlayerDtoCodes)
+        {
+            var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
+            if (profileResourceData != null) myProfileResources.Add(profileResourceData);
+        }
+        _data = new List<Item>();
+        
+
+        for (int i = 0; i < profilePools.Count; i++)
+        {
+            Item otherPlayerItem = new Item();
+            otherPlayerItem.profileCode = profilePools[i].Code;
+            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
+            otherPlayerItem.desLocale = profilePools[i].DesLocale;
+            if (i == 3)
+            {
+                otherPlayerItem.isEquipped = false;
+                otherPlayerItem.isLocked = true;
+            }
+            else if (i == 1 || i == 2)
+            {
+                otherPlayerItem.isEquipped = false;
+                otherPlayerItem.isLocked = false;
+            }
+            else
+            {
+                otherPlayerItem.isLocked = false;
+                otherPlayerItem.isEquipped = false;
+            }
+            otherPlayerItem.imagePath= profileStorage.GetProfileImagePath(profilePools[i].Code);
+            
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            _data.Add(otherPlayerItem);
+        }
+
+        
+        this.maxCount = profilePools.Count();
+
+        this.scroller.ReloadData();
+    }
+
+    public int GetNumberOfCells(EnhancedScroller scroller)
+    {
+        return Mathf.CeilToInt((float)_data.Count / (float)numberOfCellsPerRow) ;
+    }
+
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+    {
+        return 100f;
+    }
+    public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
+    {
+        BusinessCellView cellView = scroller.GetCellView(cellViewPrefab) as BusinessCellView;
+
+        // data index of the first sub cell
+        var di = dataIndex * this.numberOfCellsPerRow;
+
+        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
+
+        // pass in a reference to our data set with the offset for this cell
+        cellView.SetData(_data, di);
+        
+        // return the cell to the scroller
+        return cellView;
+    }
+
+    public class Item
+    {
+        public Int32 profileCode;
+        public Int32 desLocale;
+        public int profileIndex;
+        public string imagePath;
+        public bool isLocked;
+        public bool isEquipped;
+        public WWWFile.DownloadPath path;
+    }
+}
+
