@@ -985,7 +985,7 @@ public static class CommonProcessController
                 break;
 
             case ATEEZ:
-                appName = "SWHJ";//"SWAT";
+                appName = "SWAT";
                 break;
         }
 
