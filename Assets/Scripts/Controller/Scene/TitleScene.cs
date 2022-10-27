@@ -531,12 +531,12 @@ namespace com.snowballs.SWHJ.presenter
 
             string imageName = System.IO.Path.GetFileNameWithoutExtension(fileName);
             string imageFullPath = path + imageName + ".png";
-            SBDebug.Log("MakeImage #00-0 imageName : " + imageName);
-            SBDebug.Log("MakeImage #00-1 imageFullPath : " + imageFullPath);
+            // SBDebug.Log("MakeImage #00-0 imageName : " + imageName);
+            // SBDebug.Log("MakeImage #00-1 imageFullPath : " + imageFullPath);
 
             if (System.IO.File.Exists(imageFullPath))
             {
-                SBDebug.Log("MakeImage #00-2-0 image file not exist : " + imageFullPath);
+                //SBDebug.Log("MakeImage #00-2-0 image file not exist : " + imageFullPath);
                 var fileInfo = new FileInfo(imageFullPath);
                 var timeSpan = fileInfo.CreationTime - createdAt;
                 if (timeSpan.TotalMinutes > 1)
@@ -546,7 +546,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
-                SBDebug.Log("MakeImage #00-2-1 image file exist : " + imageFullPath);
+                //SBDebug.Log("MakeImage #00-2-1 image file exist : " + imageFullPath);
                 MakeImage(createdAt);
             }
 
@@ -564,27 +564,27 @@ namespace com.snowballs.SWHJ.presenter
 
                 watch.Start();
                 try {
-                    SBDebug.Log("MakeImage #01");
+                    //SBDebug.Log("MakeImage #01");
                     texture = thumbnail.Make(stageFileFullPath);
-                    SBDebug.Log("MakeImage #02");
+                    //SBDebug.Log("MakeImage #02");
                     byte[] bytes = texture.EncodeToPNG();
-                    SBDebug.Log("MakeImage #03");
-                    SBDebug.Log("MakeImage #03-1 bytes size : " + bytes.Length);
-                    SBDebug.Log("MakeImage #03-2 fileName : " + imageName + ".png");
+                    //SBDebug.Log("MakeImage #03");
+                    //SBDebug.Log("MakeImage #03-1 bytes size : " + bytes.Length);
+                    //SBDebug.Log("MakeImage #03-2 fileName : " + imageName + ".png");
                     System.IO.File.WriteAllBytes(
                         imageFullPath,
                         bytes
                     );
-                    SBDebug.Log("MakeImage #04");
+                    //SBDebug.Log("MakeImage #04");
                     var fileInfo = new FileInfo(imageFullPath);
-                    SBDebug.Log("MakeImage #05");
+                    //SBDebug.Log("MakeImage #05");
                     fileInfo.CreationTime = createdDateTime;
-                    SBDebug.Log("MakeImage #06");
+                    //SBDebug.Log("MakeImage #06");
 
                 } catch (Exception e) {
-                    SBDebug.LogError("MakeImage #07 : " + e.Message.ToString());
+                    SBDebug.LogError(e.Message);
                 } finally {
-                    SBDebug.Log("MakeImage #08 finished. " + imageFullPath);
+                    //SBDebug.Log("MakeImage #08 finished. " + imageFullPath);
                     watch.Stop();
                 }
                 SBDebug.Log("MakeImage #09 Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms. " + imageFullPath);
