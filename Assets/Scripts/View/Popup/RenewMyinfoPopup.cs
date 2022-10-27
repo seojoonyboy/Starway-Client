@@ -81,41 +81,7 @@ public class RenewMyinfoPopup : Popup
         public List<CardGradeType> cardGrade;
         public WWWFile.DownloadPath magazinePath;
     }
-
-    public void OnClickMyInfoBtn()
-    {
-        if (this.currentType == ToggleType.MyInfo) return;
-        this._toggle(ToggleType.MyInfo);
-    }
-
-    public void OnClickProfileBtn()
-    {
-        if (this.currentType == ToggleType.Profile) return;
-        this._toggle(ToggleType.Profile);
-    }
-
-    private void _toggle(ToggleType type)
-    {
-        //this.myInfoPanel.SetActive(type == ToggleType.MyInfo);
-        //this.myInfoToggleBtn.transform
-        //    .Find("Off").gameObject.SetActive(type != ToggleType.MyInfo);
-        //this.myInfoToggleBtn.transform
-        //    .Find("On").gameObject.SetActive(type == ToggleType.MyInfo);
-
-        //this.profilePanel.SetActive(type == ToggleType.Profile);
-        //this.profileToggleBtn.transform
-        //    .Find("Off").gameObject.SetActive(type != ToggleType.Profile);
-        //this.profileToggleBtn.transform
-        //    .Find("On").gameObject.SetActive(type == ToggleType.Profile);
-
-        //MyInfoSubPanelView subPanelView = type == ToggleType.MyInfo ? subPanelViews[0] : subPanelViews[1];
-        //subPanelView.Refresh();
-
-        //if (subPanelView is ProfilePanelView)
-        //    (subPanelView as ProfilePanelView).SetPopup(this);
-
-        this.currentType = type;
-    }
+     
 
     public enum ToggleType
     {
@@ -167,8 +133,7 @@ public class RenewMyinfoPopup : Popup
         userLevel.text = "LV.\n" + playerStorage.GetCurrentNormalStageLevel.ToString();
         
 
-        this.SetLocales();
-        this.OnClickMyInfoBtn();
+        this.SetLocales();        
 
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
 
@@ -259,7 +224,7 @@ public class RenewMyinfoPopup : Popup
 
         if (pB.magazineHeaderLocaleCode.HasValue)
         {
-            this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
+            //this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
 
         //if (pB.cardInvenHeaderLocaleCode.HasValue)
