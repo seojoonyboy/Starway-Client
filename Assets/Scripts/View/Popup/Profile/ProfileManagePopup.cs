@@ -14,7 +14,7 @@ using static MyCardSelectPopup;
 using Snowballs.Sheets;
 using System.Runtime.Remoting.Contexts;
 
-public class BusinessManagePopup : Popup
+public class ProfileManagePopup : Popup
 {
     [SerializeField] private TextMeshProUGUI buttonText;
     [SerializeField] private TextMeshProUGUI desText;
@@ -71,9 +71,12 @@ public class BusinessManagePopup : Popup
     }
     public void OnEquip()
     {
-        BusinessPopup.instance.data[this.paramBuffer.index-1].isEquipped = true;
+        for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
+        {
+            ProfilePopup.instance.data[i].isEquipped = false;
+        }
+        ProfilePopup.instance.data[this.paramBuffer.index-1].isEquipped = true;
 
-        BusinessPopup.instance._scroller.ReloadData();
-
+        ProfilePopup.instance._scroller.ReloadData();
     }
 }

@@ -10,11 +10,10 @@ using DG.Tweening;
 using com.snowballs.SWHJ.client.model;
 using System.Web.UI.HtmlControls;
 using EnhancedUI.EnhancedScroller;
-using static MyCardSelectPopup;
 using Snowballs.Sheets;
 using System.Runtime.Remoting.Contexts;
 
-public class ProfileManagePopup : Popup
+public class BusinessManagePopup : Popup
 {
     [SerializeField] private TextMeshProUGUI buttonText;
     [SerializeField] private TextMeshProUGUI desText;

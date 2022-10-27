@@ -407,7 +407,7 @@ GameObject:
   - component: {fileID: 8131577551759730940}
   - component: {fileID: 2873282697575994655}
   - component: {fileID: 741894533370308912}
-  - component: {fileID: 3670541122412009302}
+  - component: {fileID: 8903649269423614057}
   m_Layer: 5
   m_Name: BusinessSlot
   m_TagString: Untagged
@@ -519,8 +519,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3670541122412009302}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.ProfileRowCellView,
+      - m_Target: {fileID: 8903649269423614057}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.BusinessRowCellView,
           Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
@@ -532,7 +532,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &3670541122412009302
+--- !u!114 &8903649269423614057
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -541,7 +541,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5383316120092928791}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76eafa8abe1575540bd4194034762536, type: 3}
+  m_Script: {fileID: 11500000, guid: 7b15b6a86b7ff3d4f8d0ea5fae9b3a93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   mainIcon: {fileID: 4475135501293500066}
@@ -550,9 +550,11 @@ MonoBehaviour:
   lockObj: {fileID: 376971428293378726}
   equipObj: {fileID: 8211889944904872782}
   code: 0
+  desCode: 0
   isEquip: 0
   isLock: 0
   isTex: {fileID: 0}
+  index: 0
 --- !u!1 &7898114893418161285
 GameObject:
   m_ObjectHideFlags: 0

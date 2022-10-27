@@ -111,7 +111,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         }
 
         
-        this.maxCount = profilePools.Count();
+        this.maxCount = profilePools.Count;
 
         this.scroller.ReloadData();
     }

@@ -360,6 +360,7 @@ GameObject:
   - component: {fileID: 6958365953166530338}
   - component: {fileID: 4113765553337707079}
   - component: {fileID: 1993167501572146233}
+  - component: {fileID: 2332927585118653630}
   m_Layer: 5
   m_Name: BusinessManagePopup
   m_TagString: Untagged
@@ -527,6 +528,34 @@ MonoBehaviour:
   optionalRotationMode: 0
   optionalScrambleMode: 0
   optionalString: 
+--- !u!114 &2332927585118653630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317650111090713555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f3050e7b56d8647aa2d925ab1b9fcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  confirmBtn: {fileID: 713208191069926600}
+  cancelBtn: {fileID: 3120486132515364562}
+  closeBtn: {fileID: 0}
+  contextObj: {fileID: 773792485723972208}
+  sideContextObj: {fileID: 0}
+  headerText: {fileID: 8438953201859431304}
+  context: {fileID: 6666777302558198760}
+  sideContext: {fileID: 0}
+  yesBtnText: {fileID: 0}
+  noBtnText: {fileID: 0}
+  buttonText: {fileID: 1918641886708822426}
+  desText: {fileID: 6666777302558198760}
+  profileImage: {fileID: 5079426765039774535}
+  lockObj: {fileID: 1553320828864346865}
+  escButton: {fileID: 8485131257866460758}
+  equipButton: {fileID: 6705218664364606429}
 --- !u!1 &1553320828864346865
 GameObject:
   m_ObjectHideFlags: 0
@@ -1181,7 +1210,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5358398598722863065}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

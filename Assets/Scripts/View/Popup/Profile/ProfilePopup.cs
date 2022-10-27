@@ -46,6 +46,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     }
 
     private int maxCount;
+    public int _maxCount => this.maxCount;
 
     ProfileCellView.OnEventListener onEventListener;
 
@@ -92,11 +93,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
             }
-            else if (i == 1 || i == 2)
-            {
-                otherPlayerItem.isEquipped = false;
-                otherPlayerItem.isLocked = false;
-            }
             else
             {
                 otherPlayerItem.isLocked = false;
@@ -112,7 +108,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         }
 
         
-        this.maxCount = profilePools.Count();
+        this.maxCount = profilePools.Count;
 
         this.scroller.ReloadData();
     }
