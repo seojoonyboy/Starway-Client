@@ -478,7 +478,7 @@ public class AutoplayController : BaseController
         if (null != this.thumbnailSpriteRenderer) {
             if (false == this.thumbnailSpriteRenderer.enabled) {
                 // 입력 파라메터
-                string rootPath = "Assets/Resources/Blocks/55";
+                string rootPath = "Blocks/55";
                 string backgroundImage = "background_9x11.png";
                 string stageFilePath = Path.Combine(this.datapathField.text, this.stageName + ".json");
                 // 썸네일을 만들어 스프라이트에 할당한다.

@@ -6,8 +6,11 @@ using UnityEngine;
 
 namespace Artistar.Puzzle.Core
 {
-    public class StageThumbnail 
+    public class StageThumbnail
     {
+        private const int WIDTH = 515;
+        private const int HEIGHT = 625;
+        
         private class StageThumbnailTexture
         {
             public Texture2D texture;
@@ -51,8 +54,12 @@ namespace Artistar.Puzzle.Core
             int offsetY = (int)((11.0f - (float)stage.rowCount) / 2.0f * 55.0f - 10.0f);
 
             // 배경이미지를 메모리로 로딩하고
-            Texture2D background = new Texture2D(0, 0, TextureFormat.ARGB32, false);
-            background.LoadImage(System.IO.File.ReadAllBytes(Path.Combine(this.rootPath, this.backgroundImage)));
+            Texture2D background = new Texture2D(515, 625, TextureFormat.ARGB32, false);
+            Color[] colorArr = new Color[WIDTH * HEIGHT];
+            for (int row = 0; row < HEIGHT; row++)
+                for (int column = 0; column < WIDTH; column++)
+                    colorArr[row * WIDTH + column] = new Color(0, 0, 0, 0);
+            background.SetPixels(colorArr);
 
             for (int r=0; r<stage.rowCount; r++)
                 for (int c=0; c<stage.colCount; c++) {
@@ -109,38 +116,44 @@ namespace Artistar.Puzzle.Core
 
         private void DrawBlock(Texture2D background, int ox, int oy, int r, int c, string spriteName, bool isFirst=false)
         {
-            string blockFilePath = Path.Combine(this.rootPath, spriteName + ".png");
-            var blockInfo = new FileInfo(blockFilePath);
+            Texture2D blockTexture = Resources.Load<Texture2D>(this.rootPath + spriteName);
             Texture2D tex = null;
             Color[] colors = null;
-            if (blockInfo.Exists) {
-                if (cacheTextures.ContainsKey(blockFilePath)) {
-                    // 캐시에서 찾고
-                    var stageTexture = cacheTextures[blockFilePath];
-                    tex = stageTexture.texture;
-                    colors = stageTexture.colors;
-                } else {
-                    // 없으면 파일에서 찾아서 캐시에 저장 후 사용
-                    tex = new Texture2D(0, 0, TextureFormat.ARGB32, false);
-                    if (tex.LoadImage(System.IO.File.ReadAllBytes(blockFilePath))) {
-                        colors = tex.GetPixels();
-                        cacheTextures.Add(blockFilePath, new StageThumbnailTexture(tex, colors));
-                    }
+
+            string cacheKey = this.rootPath + spriteName;
+            if (blockTexture != null)
+            {
+                if (cacheTextures.ContainsKey(cacheKey))
+                {
+                    var cacheTexture = cacheTextures[cacheKey];
+                    tex = cacheTexture.texture;
+                    colors = cacheTexture.colors;
                 }
-            } else {
-                blockFilePath = Path.Combine(this.rootPath, "random.png");
-                if (cacheTextures.ContainsKey(blockFilePath)) {
-                    var stageTexture = cacheTextures[blockFilePath];
-                    tex = stageTexture.texture;
-                    colors = stageTexture.colors;
-                } else {
-                    tex = new Texture2D(0, 0, TextureFormat.ARGB32, false);
-                    if (tex.LoadImage(System.IO.File.ReadAllBytes(blockFilePath))) {
-                        colors = tex.GetPixels();
-                        cacheTextures.Add(blockFilePath, new StageThumbnailTexture(tex, colors));
-                    }
+                else
+                {
+                    colors = blockTexture.GetPixels();
+                    tex = blockTexture;
+                    
+                    cacheTextures.Add(cacheKey, new StageThumbnailTexture(tex, colors));
                 }
             }
+            else
+            {
+                blockTexture = Resources.Load<Texture2D>(this.rootPath + "random.png");
+                if (cacheTextures.ContainsKey(cacheKey)) {
+                    var cacheTexture = cacheTextures[cacheKey];
+                    tex = cacheTexture.texture;
+                    colors = cacheTexture.colors;
+                } 
+                else 
+                {
+                    tex = blockTexture;
+                    colors = tex.GetPixels();
+                    
+                    cacheTextures.Add(cacheKey, new StageThumbnailTexture(tex, colors));
+                }
+            }
+            
             if (null == tex || null == colors)
                 return;
 

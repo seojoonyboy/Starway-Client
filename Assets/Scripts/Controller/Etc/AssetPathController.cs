@@ -152,5 +152,5 @@ public static class AssetPathController
         new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/STAGES/NORMAL/TEST/");
     
     public static readonly StringBuilder PATH_FOLDER_ASSET_THUMBNAILE_IMAGES =
-        new StringBuilder(Control.PATH_FOLDER_DOCUMENT + "ksndess/smTb/");
+        new StringBuilder(Application.persistentDataPath + "/thumbNails/");
 }

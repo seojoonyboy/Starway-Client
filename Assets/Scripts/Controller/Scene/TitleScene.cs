@@ -526,28 +526,36 @@ namespace com.snowballs.SWHJ.presenter
 
         private void MakeThumbNailImage(string stageFileFullPath, string fileName, DateTime createdAt)
         {
-            //생성시점이 1분 이내인 경우 해당 스테이지 파일에 대한 썸네일이라고 가정함.
-            string imageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + System.IO.Path.GetFileNameWithoutExtension(fileName) + ".png";
-
+            string path = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString();
+            DirectoryInfo di = new DirectoryInfo(path);
+            if (di.Exists == false) { di.Create(); }
+            
+            string imageName = System.IO.Path.GetFileNameWithoutExtension(fileName);
+            string imageFullPath = path + imageName + ".png";
+            SBDebug.Log("MakeImage #00-0 imageName : " + imageName);
+            SBDebug.Log("MakeImage #00-1 imageFullPath : " + imageFullPath);
+            
             if (System.IO.File.Exists(imageFullPath))
             {
+                SBDebug.Log("MakeImage #00-2-0 image file not exist : " + imageFullPath);
                 var fileInfo = new FileInfo(imageFullPath);
                 var timeSpan = fileInfo.CreationTime - createdAt;
                 if (timeSpan.TotalMinutes > 1)
                 {
-                    MakeImage(imageFullPath, createdAt);
+                    MakeImage(createdAt);
                 }
             }
             else
             {
-                MakeImage(imageFullPath, createdAt);
+                SBDebug.Log("MakeImage #00-2-1 image file exist : " + imageFullPath);
+                MakeImage(createdAt);
             }
 
-            void MakeImage(string imageFullPath, DateTime createdDateTime)
+            void MakeImage(DateTime createdDateTime)
             {
                 // 입력 파라메터
-                string rootPath = "Assets/Resources/Blocks/55";
-                string backgroundImage = "background_9x11.png";
+                string rootPath = "Blocks/55/";
+                string backgroundImage = "background_9x11";
                 
                 // 썸네일을 만들어 스프라이트에 할당한다.
                 StageThumbnail thumbnail = new StageThumbnail(rootPath, backgroundImage);
@@ -557,19 +565,30 @@ namespace com.snowballs.SWHJ.presenter
 
                 watch.Start();
                 try {
+                    SBDebug.Log("MakeImage #01");
                     texture = thumbnail.Make(stageFileFullPath);
+                    SBDebug.Log("MakeImage #02");
                     byte[] bytes = texture.EncodeToPNG();
-                    System.IO.File.WriteAllBytes(imageFullPath, bytes);
-                    
+                    SBDebug.Log("MakeImage #03");
+                    SBDebug.Log("MakeImage #03-1 bytes size : " + bytes.Length);
+                    SBDebug.Log("MakeImage #03-2 fileName : " + imageName + ".png");
+                    System.IO.File.WriteAllBytes(
+                        imageFullPath, 
+                        bytes
+                    );
+                    SBDebug.Log("MakeImage #04");
                     var fileInfo = new FileInfo(imageFullPath);
+                    SBDebug.Log("MakeImage #05");
                     fileInfo.CreationTime = createdDateTime;
+                    SBDebug.Log("MakeImage #06");
                     
                 } catch (Exception e) {
-                    Debug.LogError(e.ToString());
+                    SBDebug.LogError("MakeImage #07 : " + e.Message.ToString());
                 } finally {
+                    SBDebug.Log("MakeImage #08 finished. " + imageFullPath);
                     watch.Stop();
                 }
-                Debug.Log("Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms");
+                SBDebug.Log("MakeImage #09 Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms. " + imageFullPath);
             }
         }
 
