@@ -61,7 +61,7 @@ public class BlockController : BaseController
         self.blockObject = prefabObject.transform.Find("Block").gameObject;
         self.block = block;
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
-        sr.sprite = Resources.Load("Blocks/110/" + self.GetSpriteName(), typeof(Sprite)) as Sprite;
+        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
         
         if (block.type == BlockType.CardSkill)
         {
@@ -306,7 +306,7 @@ public class BlockController : BaseController
                 case BlockType.FloorLamp:
                     if (this.prevNormalSidePoint != block.normalSidePoint) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevNormalSidePoint = block.normalSidePoint;
                         Play(
                             IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.NormalExplosion),
@@ -320,7 +320,7 @@ public class BlockController : BaseController
                 case BlockType.PurpleBalloonBox:
                     if (this.prevNormalSidePoint != block.pieces.Count) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevNormalSidePoint = block.pieces.Count;
                         Play(
                             IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.NormalExplosion),
@@ -336,14 +336,14 @@ public class BlockController : BaseController
                 case BlockType.IronBox:
                     if (this.prevSpecialPoint != block.specialPoint) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevSpecialPoint = block.specialPoint;
                     }
                     break;
                 case BlockType.TicketBox:
                     if (null != this.block.clear && this.prevIsCleared != this.block.clear.IsCleared) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevIsCleared = this.block.clear.IsCleared;
                     }
                     break;
@@ -355,7 +355,7 @@ public class BlockController : BaseController
         }
     }
 
-    private string GetSpriteName()
+    public static string GetSpriteName(Block block)
     {
         switch (block.type) {
             case BlockType.Luckyball:
@@ -408,7 +408,7 @@ public class BlockController : BaseController
             case BlockType.Gemstone:
                 return ((int)block.type).ToString() + "-" + Math.Max(1, block.specialPoint).ToString();
             case BlockType.TicketBox:
-                if (null != this.block.clear && this.block.clear.IsCleared)
+                if (null != block.clear && block.clear.IsCleared)
                     return ((int)block.type).ToString() + "-1";
                 else
                     return ((int)block.type).ToString() + "-2";

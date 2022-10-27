@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.Foundation;
+﻿using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
@@ -13,6 +13,13 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class MyCardSelectView : View
     {
+        public enum CardState
+        {
+            Enable,
+            Disable,
+        }
+
+
         public enum ViewState
         {
             LevelUp,
@@ -31,15 +38,25 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        // 임시...
         [SerializeField] private TMP_Text level;
         [SerializeField] private TMP_Text exp;
         [SerializeField] private Image value;
 
 
+        [SerializeField] private Button gradeUpButton;
+        [SerializeField] private Button levelHelpButton;
+
+
+        [SerializeField] private Button enjoyButton;
+        [SerializeField] private Button messageButton;
+        [SerializeField] private Button decoAreaButton;
 
 
         public class Params
         {
+            public CardState cardState;
+
             public bool isEquip;
 
             public CardGradeType grade;
@@ -109,7 +126,16 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject viewObj;
 
-        ViewState state = ViewState.LevelUp;
+        ViewState viewState = ViewState.LevelUp;
+
+        CardState cardState = CardState.Enable;
+
+        [SerializeField] private GameObject detailButtons;
+
+        [SerializeField] private Button levelUpButton;
+        [SerializeField] private Button decoButton;
+
+        [SerializeField] private GameObject blind;
 
         bool isSetScrollPosition;
         public enum EVENT
@@ -125,6 +151,13 @@ namespace com.snowballs.SWHJ.client.view
 
             Back,
 
+            GradeUp,
+            LevelHelp,
+
+            Enjoy,
+            Message,
+            DecoArea,
+
             LevelUp,
             Skill,
             Reward,
@@ -133,7 +166,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void ChangeView(ViewState state)
         {
-            this.state = state;
+            this.viewState = state;
 
             switch (state)
             {
@@ -155,14 +188,36 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public void ChangeCardView(CardState state)
+        {
+            this.cardState = state;
+
+            switch(state)
+            {
+                case CardState.Enable:
+                    this.detailButtons.gameObject.SetActive(true);
+                    this.levelUpButton.gameObject.SetActive(true);
+                    this.decoButton.gameObject.SetActive(true);
+                    this.blind.gameObject.SetActive(false);
+
+                    this.viewObj.transform.localPosition = Vector3.one;
+                    break;
+
+                case CardState.Disable:
+                    this.detailButtons.gameObject.SetActive(false);
+                    this.levelUpButton.gameObject.SetActive(false);
+                    this.decoButton.gameObject.SetActive(false);
+                    this.blind.gameObject.SetActive(true);
+
+                    this.viewObj.transform.localPosition = new Vector3(-3000, 0, 0);
+                    break;
+            }
+        }
 
         public void RefreshSelectCard(Params param, bool isScroll = true)
         {
-            this.exp.text = param.exp;
-
-            //this.value.fillAmount = param.gaugeValue;
-            this.value.DOFillAmount(param.gaugeValue, 0.5f).SetEase(Ease.OutQuint);
-
+            this.RefreshGauge(param);
+                
 
             /////////////////////////////////////
 
@@ -254,6 +309,17 @@ namespace com.snowballs.SWHJ.client.view
 
                 this.scrollrect.verticalNormalizedPosition = 1f - value;
             }
+
+            this.ChangeCardView(param.cardState);
+        }
+
+
+        public void RefreshGauge(Params param)
+        {
+            this.exp.text = param.exp;
+            this.value.DOFillAmount(param.gaugeValue, 0.5f).SetEase(Ease.OutQuint);
+
+            this.level.text = string.Format("{0}/{1}", param.level, 20);
         }
         /*
         public void OnClickEquip(GameObject go)
@@ -298,7 +364,26 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.Back, go);
         }
 
-
+        public void OnClickEnjoy(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Enjoy, go);
+        }
+        public void OnClickMessage(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Message, go);
+        }
+        public void OnClickLevelHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.LevelHelp, go);
+        }
+        public void OnClickDecoArea(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.DecoArea, go);
+        }
 
 
         public void OnClickLevelUp(GameObject go)

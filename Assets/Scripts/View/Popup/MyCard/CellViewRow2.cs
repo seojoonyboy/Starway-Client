@@ -1,34 +1,78 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using EnhancedUI.EnhancedScroller;
 using TMPro;
+using UnityEngine.UI;
+using System;
+using com.snowballs.SWHJ.type;
 
 namespace com.snowballs.SWHJ.client.view
 {
     public class CellViewRow2 : CellView
     {
+        private Row2Data row2Data;
 
-        private Row2Data _row2Data;
 
+        [SerializeField] private Toggle toggle1;
         [SerializeField] private TMP_Text text1;
 
+        [SerializeField] private Toggle toggle2;
         [SerializeField] private TMP_Text text2;
 
-        public override void SetData(Data data)
+        Action<FilterType, int, bool> callback;
+
+        public override void SetData(Data data, Action<FilterType, int, bool> callback = null)
         {
             // call the base SetData to link to the underlying _data
             base.SetData(data);
 
+            this.callback = callback;
+
             // cast the data as headerData and store the reference
-            _row2Data = data as Row2Data;
+            this.row2Data = data as Row2Data;
+
+            this.RefreshCellView();
+        }
+
+        public override void RefreshCellView()
+        {
+            base.RefreshCellView();
 
             // update the Category UI Text field with the data
-            if (!string.IsNullOrEmpty(_row2Data.text1))
-                text1.text = _row2Data.text1;
+            if (!string.IsNullOrEmpty(this.row2Data.text1))
+            {
+                text1.text = this.row2Data.text1;
+                toggle1.gameObject.SetActive(true);
 
-            if (!string.IsNullOrEmpty(_row2Data.text2))
-                text2.text = _row2Data.text2;
+                toggle1.SetIsOnWithoutNotify(this.row2Data.isOn1);
+            }
+            else
+            {
+                toggle1.gameObject.SetActive(false);
+            }
+
+            if (!string.IsNullOrEmpty(this.row2Data.text2))
+            {
+                text2.text = this.row2Data.text2;
+                toggle2.gameObject.SetActive(true);
+
+                toggle2.SetIsOnWithoutNotify(this.row2Data.isOn2);
+            }
+            else
+            {
+                toggle2.gameObject.SetActive(false);
+            }
+        }
+        public void OnChangeToggle1()
+        {
+            SBDebug.Log("toggle1");
+            SBDebug.Log("toggle1 on =" + toggle1.isOn);
+            this.row2Data.isOn1 = toggle1.isOn;
+            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1);
+        }
+        public void OnChangeToggle2()
+        {
+            SBDebug.Log("toggle2");
+            this.row2Data.isOn2 = toggle2.isOn; ;
+            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
         }
     }
 }

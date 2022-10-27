@@ -1237,6 +1237,7 @@ MonoBehaviour:
   cellViewPrefab: {fileID: 4882288614469632413, guid: 205828c084b35f7469ef11b1d9b6f0b9, type: 3}
   numberOfCellsPerRow: 5
   cellHeight: 380
+  switchToggle: {fileID: 4928028710854131514}
 --- !u!114 &2047976880689641358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1565,9 +1566,8 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
-          Assembly-CSharp
+      - m_Target: {fileID: 4820190652991048374}
+        m_TargetAssemblyTypeName: MyCardSelectPopup, Assembly-CSharp
         m_MethodName: OnMyCardFilter
         m_Mode: 2
         m_Arguments:
@@ -4137,7 +4137,19 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4820190652991048374}
+        m_TargetAssemblyTypeName: MyCardSelectPopup, Assembly-CSharp
+        m_MethodName: OnMyCardOrder
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 4928028710854131514}
+          m_ObjectArgumentAssemblyTypeName: SwitchToggle, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!114 &4928028710854131514
 MonoBehaviour:
@@ -5044,9 +5056,8 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
-          Assembly-CSharp
+      - m_Target: {fileID: 4820190652991048374}
+        m_TargetAssemblyTypeName: MyCardSelectPopup, Assembly-CSharp
         m_MethodName: OnMyCardSort
         m_Mode: 2
         m_Arguments:

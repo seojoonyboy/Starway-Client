@@ -1,22 +1,7 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-
 using UnityEngine;
-using UnityEngine.UI;
-
-using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.presenter;
-using Snowballs.Sheets;
-using Snowballs.Sheets.Data;
-using Snowballs.Util;
-
-using TMPro;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
-using Snowballs.Network.Dto;
-using com.snowballs.SWHJ.view;
 using EnhancedUI.EnhancedScroller;
 using EnhancedUI;
 
@@ -29,16 +14,20 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
     public EnhancedScrollerCellView row3CellViewPrefab;
     public EnhancedScrollerCellView footerCellViewPrefab;
 
-    private SmallList<Data> _data;
-
-
-    public GameObject obj;
-
-    public GameObject objParent;
+    [HideInInspector]
+    public SmallList<Data> _data;
 
     public new class Params : Popup.Params
     {
+        public SmallList<Data> datas;
+        public Dictionary<FilterType, List<int>> selectedList;
+    }
 
+
+    public enum RowType
+    {
+        Row2,
+        Row3,
     }
 
 
@@ -50,54 +39,24 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
     public override void OnOpen()
     {
         base.OnOpen();
+
         Params param = (Params)this.paramBuffer;
 
-        LoadData();
-        /*for (int i = 0; i < 100; i++)
-        {
-            var go = Instantiate(obj.gameObject);
-            go.transform.SetParent(objParent.transform);
-            go.transform.localPosition = Vector3.zero;
-            go.transform.localEulerAngles = Vector3.zero;
-            go.transform.localScale = Vector3.one;
-        }*/
+        this.LoadData(param);
     }
 
-    private void LoadData()
+    public Params GetParam()
     {
-        // create some data
-        // note we are using different data class fields for the header, row, and footer rows. This works due to polymorphism.
+        Params param = (Params)this.paramBuffer;
 
-        _data = new SmallList<Data>();
+        return param;
+    }
 
-        _data.Add(new HeaderData() { title = "돌파" });
-        _data.Add(new Row3Data() { text1 = "1★" , text2 = "2★", text3 = "3★" });
-        _data.Add(new Row3Data() { text1 = "4★" });
-        _data.Add(new FooterData());
+    private void LoadData(Params param)
+    {
+        _data = param.datas;
 
-        _data.Add(new HeaderData() { title = "레벨" });
-        _data.Add(new Row3Data() { text1 = "1단계", text2 = "2단계", text3 = "3단계" });
-        _data.Add(new Row3Data() { text1 = "4단계" });
-        _data.Add(new FooterData());
-
-        _data.Add(new HeaderData() { title = "멤버" });
-        _data.Add(new Row3Data() { text1 = "멤버1", text2 = "멤버2", text3 = "멤버3" });
-        _data.Add(new Row3Data() { text1 = "멤버4", text2 = "멤버5", text3 = "멤버6" });
-        _data.Add(new Row3Data() { text1 = "멤버7", text2 = "멤버8"});
-        _data.Add(new FooterData());
-
-        _data.Add(new HeaderData() { title = "테마" });
-        _data.Add(new Row2Data() { text1 = "테마1", text2 = "테마1" });
-        _data.Add(new Row2Data() { text1 = "테마1", text2 = "테마1" });
-        _data.Add(new Row2Data() { text1 = "테마1", text2 = "테마1" });
-        _data.Add(new Row2Data() { text1 = "테마1", text2 = "테마1" });
-        _data.Add(new Row2Data() { text1 = "테마1", text2 = "테마1" });
-        _data.Add(new Row2Data() { text1 = "테마1", text2 = "테마1" });
-        _data.Add(new Row2Data() { text1 = "테마1", text2 = "테마1" });
-        _data.Add(new FooterData());
-
-        // tell the scroller to reload now that we have the data
-        scroller.ReloadData();
+        this.scroller.ReloadData();
     }
 
     public int GetNumberOfCells(EnhancedScroller scroller)
@@ -136,58 +95,41 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         {
             cellView = scroller.GetCellView(headerCellViewPrefab) as CellViewHeader;
 
-            //     cellView.name = dataIndex.ToString();
             if (cellView != null)
             {
                 cellView.dataIndex = dataIndex;
                 cellView.cellIndex = cellIndex;
             }
-
-            //cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
-
         }
         else if (_data[dataIndex] is Row2Data)
         {
             cellView = scroller.GetCellView(row2CellViewPrefab) as CellViewRow2;
 
-            //      cellView.name = dataIndex.ToString();
             if (cellView != null)
             {
                 cellView.dataIndex = dataIndex;
                 cellView.cellIndex = cellIndex;
             }
-
-            //    cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
-
         }
         else if (_data[dataIndex] is Row3Data)
         {
             cellView = scroller.GetCellView(row3CellViewPrefab) as CellViewRow3;
 
-            //    cellView.name = dataIndex.ToString();
             if (cellView != null)
             {
                 cellView.dataIndex = dataIndex;
                 cellView.cellIndex = cellIndex;
             }
-
-            //    cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
-
         }
         else if (_data[dataIndex] is FooterData)
         {
             cellView = scroller.GetCellView(footerCellViewPrefab) as CellViewFooter;
 
-            //
-            // cellView.name = dataIndex.ToString();
             if (cellView != null)
             {
                 cellView.dataIndex = dataIndex;
                 cellView.cellIndex = cellIndex;
-            }
-
-            //    cellView.SetData(this.onGetParamDelegate, this.onClickDelegate);
-          
+            }          
         }
         else
         {
@@ -200,10 +142,64 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
             }
         }
 
-        if(cellView!=null)
-            cellView.SetData(_data[dataIndex]);
+        if (cellView != null)
+        {
+            cellView.SetData(_data[dataIndex], (type, index, isOn) =>
+            {
+                Params param = (Params)this.paramBuffer;
+
+                SBDebug.Log("type = " + type);
+                SBDebug.Log("index = " + index);
+                SBDebug.Log("isOn = " + isOn);
+
+                if (isOn)
+                {
+                    if (!param.selectedList[type].Contains(index))
+                    {
+                        param.selectedList[type].Add(index);
+                    }
+                }
+                else
+                {
+                    if (param.selectedList[type].Contains(index))
+                    {
+                        param.selectedList[type].Remove(index);
+                    }
+                }
+            });
+        }
 
         return cellView;
     }
 
+
+    public void OnClickReset()
+    {
+        Params param = (Params)this.paramBuffer;
+
+        foreach (var list in param.selectedList)
+        {
+            list.Value.Clear();
+        }
+
+        for (int i = 0; i < _data.Count; i++)
+        {
+            if (_data[i] is Row2Data)
+            {
+                var rowData = _data[i] as Row2Data;
+                rowData.isOn1 = false;
+                rowData.isOn2 = false;
+            }
+            else if (_data[i] is Row3Data)
+            {
+                var rowData = _data[i] as Row3Data;
+                rowData.isOn1 = false;
+                rowData.isOn2 = false;
+                rowData.isOn3 = false;
+            }
+        }
+
+        this.scroller.RefreshActiveCellViews();
+
+    }
 }

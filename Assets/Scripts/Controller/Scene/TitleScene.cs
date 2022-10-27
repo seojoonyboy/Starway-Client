@@ -1,22 +1,18 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
-using Newtonsoft.Json.Linq;
+using System.IO;
 
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-using Artistar.Puzzle.Network;
-
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.client.model;
-
+using Newtonsoft.Json.Linq;
 using ICSharpCode.SharpZipLib.Zip;
 using BestHTTP;
-using Snowballs.Network;
+
+using Artistar.Puzzle.Core;
+using Artistar.Puzzle.Network;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.client.model;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -60,7 +56,7 @@ namespace com.snowballs.SWHJ.presenter
             resolutionController.Open(() =>
             {
                 if (GameStorage.UID != 0)
-            {
+                {
 #if APP_GUARD
                      AppGuardUnityManager.Instance.setUserId(GameStorage.UID.ToString());
 #endif
@@ -148,14 +144,16 @@ namespace com.snowballs.SWHJ.presenter
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
             //튜토리얼 매니저 설정
-            yield return TutorialManagerOpen();
+            yield return this.TutorialManagerOpen();
             
             yield return new WaitForSeconds(0.5f);
 
             // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (2)
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
 
-            yield return LoadLoginScene();
+            yield return this.WaitScoreModeThumbnailImageDownload();
+            
+            yield return this.LoadLoginScene();
         }
 
         private IEnumerator WaitNetworkAvailableState()
@@ -435,6 +433,9 @@ namespace com.snowballs.SWHJ.presenter
 
         public bool UnZipFiles(string zipFilePath, string unZipTargetFolderPath, string password, bool isDeleteZipFile)
         {
+            // zip 파일을 받는 경우, 썸네일 이미지를 초기화 해준다. [임시 최적화]
+            this.DeleteThumbNailImages();
+            
             bool retVal = false;
             // ZIP 파일이 있는 경우만 수행.
             if (System.IO.File.Exists(zipFilePath)) {
@@ -485,6 +486,91 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
             return retVal;
+        }
+
+        private IEnumerator WaitScoreModeThumbnailImageDownload()
+        {
+            string[] stageFiles = System.IO.Directory.GetFiles(AssetPathController.PATH_FOLDER_SCOREMODE_STAGEFILES.ToString(), "*.json");
+
+            for (int i = 0; i < stageFiles.Length; i++)
+            {
+                // if(i > 10) break;
+                
+                System.IO.FileInfo fi = null;
+                try
+                {
+                    fi = new System.IO.FileInfo(stageFiles[i]);
+                    var fileName = System.IO.Path.GetFileName(fi.FullName);
+
+                    this.MakeThumbNailImage(fi.FullName, fileName, fi.CreationTime);
+                }
+                catch (System.IO.FileNotFoundException e)
+                {
+                    Console.WriteLine(e.Message);
+                    continue;
+                }
+            }
+            
+            yield return null;
+        }
+
+        private void DeleteThumbNailImages()
+        {
+            System.IO.DirectoryInfo directory = new DirectoryInfo(AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString());
+            
+            foreach (FileInfo file in directory.GetFiles())
+            {
+                file.Delete(); 
+            }
+        }
+
+        private void MakeThumbNailImage(string stageFileFullPath, string fileName, DateTime createdAt)
+        {
+            //생성시점이 1분 이내인 경우 해당 스테이지 파일에 대한 썸네일이라고 가정함.
+            string imageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + System.IO.Path.GetFileNameWithoutExtension(fileName) + ".png";
+
+            if (System.IO.File.Exists(imageFullPath))
+            {
+                var fileInfo = new FileInfo(imageFullPath);
+                var timeSpan = fileInfo.CreationTime - createdAt;
+                if (timeSpan.TotalMinutes > 1)
+                {
+                    MakeImage(imageFullPath, createdAt);
+                }
+            }
+            else
+            {
+                MakeImage(imageFullPath, createdAt);
+            }
+
+            void MakeImage(string imageFullPath, DateTime createdDateTime)
+            {
+                // 입력 파라메터
+                string rootPath = "Assets/Resources/Blocks/55";
+                string backgroundImage = "background_9x11.png";
+                
+                // 썸네일을 만들어 스프라이트에 할당한다.
+                StageThumbnail thumbnail = new StageThumbnail(rootPath, backgroundImage);
+
+                var watch = new System.Diagnostics.Stopwatch();
+                Texture2D texture = null;
+
+                watch.Start();
+                try {
+                    texture = thumbnail.Make(stageFileFullPath);
+                    byte[] bytes = texture.EncodeToPNG();
+                    System.IO.File.WriteAllBytes(imageFullPath, bytes);
+                    
+                    var fileInfo = new FileInfo(imageFullPath);
+                    fileInfo.CreationTime = createdDateTime;
+                    
+                } catch (Exception e) {
+                    Debug.LogError(e.ToString());
+                } finally {
+                    watch.Stop();
+                }
+                Debug.Log("Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms");
+            }
         }
 
 

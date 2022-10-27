@@ -21,14 +21,8 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
-using Coffee.UIEffects;
 using DG.Tweening;
-using Assets.Scripts.Controller.Scene.SceneChange;
 using Assets.Scripts.Particle;
-using UnityEditor.Experimental.GraphView;
-using System.Drawing;
-using Unity.VisualScripting;
-using System.Management.Instrumentation;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -54,6 +48,14 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private GameObject rightVerticalGroup;
         public GameObject _rightVerticalGroup=>this.rightVerticalGroup;
 
+        [SerializeField] private GameObject proFile;
+        public GameObject _proFile => this.proFile;
+
+        DG.Tweening.Sequence lobbyProfile;
+        DG.Tweening.Sequence goodsView;
+
+        public static LobbyScene instance = null;
+
         public enum STATE
         {
             None = 0,
@@ -71,7 +73,8 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            SceneChange.SceneChangeEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime + 1.0f);
+            instance = this;
+            MoveEffect.SceneMoveEffect(SceneController.Scene.Lobby, LoadingIndicator.instance.survivalTime);
 
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
 
@@ -104,12 +107,15 @@ namespace com.snowballs.SWHJ.presenter
             // 상단 아이콘 이펙트 추가
             foreach (Transform rightChild in _rightVerticalGroup.transform)
             {
-                IconAppear.InScene(rightChild.gameObject, IconAppear.Direction.Right);
+                MoveEffect.IconMoveEffect(rightChild.gameObject, MoveEffect.IconDirection.Right);
             }
             foreach (Transform leftChild in _leftVerticalGroup.transform)
             {
-                IconAppear.InScene(leftChild.gameObject, IconAppear.Direction.Left);
+                MoveEffect.IconMoveEffect(leftChild.gameObject, MoveEffect.IconDirection.Left);
             }
+            
+            MoveEffect.SlideMoveYFadeEffect(lobbyProfile, _proFile, 400.0f, -117.0f);
+            MoveEffect.SlideMoveYFadeEffect(goodsView,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
         }
 
@@ -354,6 +360,57 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(LobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
+        }
+
+        private void OnScoreModeBtnClicked(int arg1, object selfObj)
+        {
+            BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
+
+            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    string json = Resources.Load<TextAsset>("TestStage/timeAttackTest_30_Sec").text;
+                    JObject obj = JObject.Parse(json);
+
+                    InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
+                    InGameController.isScoreModeSelected = true;
+                    InGameController.selectedDummyJsonData = obj;
+            
+                    GameScene.Instance.GoodsView.OffPopupAppearMode();
+
+                    //인게임 진입시작...
+                    GameScene.Instance.MaskController.OnFadeIn(false, () =>
+                    {
+                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                        int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+                        var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                        pathList.Add(imagePath);
+
+                        TextureController.PreloadTexture(pathList, (result) =>
+                        {
+                            //로비로 이동
+                            IngameDesPopup.Params p = new IngameDesPopup.Params();
+                            p.interval = 2f;
+                            p.stageLevel = this._nextPlayInfo.stageLevel;
+                            p.imagePath = imagePath;
+
+                            SceneController.OpenScene(SceneController.Scene.InGame, () =>
+                            {
+                                GameScene.Instance.MaskController.OffMask();
+                                Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                                {
+                                    GameScene.Instance.UnLockBackButton();
+                            
+                                    GameScene.Instance.sceneCam.enabled = false;
+                                    InGameController.IsInGameCameraOn = true;
+                                });
+                            });
+                        });
+                    });
+                }
+            });
         }
 
         private void OnPassIconInitialized(int key, object data)
@@ -1053,11 +1110,13 @@ namespace com.snowballs.SWHJ.presenter
                 
                 Popup.Load("Event/Pass/PassOpenNoticePopup", popupParam, (popup, result) =>
                 {
+                    if (result.isOnOk)
+                    {
+                        LobbyView lobbyView = mainSceneView as LobbyView;
+                        var passIconObj = lobbyView.GetPassIconObj(displayList.Code);
+                        passIconObj.GetComponent<LobbySubMenuButtonView>().OnClick();
+                    }
                     cb?.Invoke();
-                    
-                    LobbyView lobbyView = mainSceneView as LobbyView;
-                    var passIconObj = lobbyView.GetPassIconObj(displayList.Code);
-                    passIconObj.GetComponent<LobbySubMenuButtonView>().OnClick();
                 });
             });
             
@@ -2083,48 +2142,6 @@ namespace com.snowballs.SWHJ.presenter
                 SBDebug.Log("RequestTask finished");
                 cb?.Invoke();
             }
-        }
-
-        public void TestTimeAttackMode()
-        {
-            string json = Resources.Load<TextAsset>("TestStage/timeAttackTest_30_Sec").text;
-            JObject obj = JObject.Parse(json);
-
-            InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
-            InGameController.isScoreModeSelected = true;
-            InGameController.selectedDummyJsonData = obj;
-            
-            GameScene.Instance.GoodsView.OffPopupAppearMode();
-
-            //인게임 진입시작...
-            GameScene.Instance.MaskController.OnFadeIn(false, () =>
-            {
-                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-                int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
-                var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-                pathList.Add(imagePath);
-
-                TextureController.PreloadTexture(pathList, (result) =>
-                {
-                    //로비로 이동
-                    IngameDesPopup.Params p = new IngameDesPopup.Params();
-                    p.interval = 2f;
-                    p.stageLevel = this._nextPlayInfo.stageLevel;
-                    p.imagePath = imagePath;
-
-                    SceneController.OpenScene(SceneController.Scene.InGame, () =>
-                    {
-                        GameScene.Instance.MaskController.OffMask();
-                        Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
-                        {
-                            GameScene.Instance.UnLockBackButton();
-                            
-                            GameScene.Instance.sceneCam.enabled = false;
-                            InGameController.IsInGameCameraOn = true;
-                        });
-                    });
-                });
-            });
         }
     }
 }

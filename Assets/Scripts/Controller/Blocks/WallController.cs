@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
@@ -28,11 +27,24 @@ public class WallController : BaseController
         self.block = block;
         self.type = type;
         prefabObject.transform.localPosition = WallControllerType.Horizontal == type
-            ? GetPositionByMatrix(row, col, 0, -55)
+            ? GetPositionByMatrix(row, col, 0, 55)
             : GetPositionByMatrix(row, col, 55, 0);
 
         return self;
     }
 
+    public static string GetSpriteName(Block block, WallControllerType type)
+    {
+        switch (block.type) {
+            case BlockType.Fence: {
+                if (WallControllerType.Vertical == type)
+                    return ((int)block.type).ToString() + "-v";
+                else
+                    return ((int)block.type).ToString() + "-h";
+            }
+            default: 
+                return ((int)block.type).ToString();
+        }
+    }
 
 }

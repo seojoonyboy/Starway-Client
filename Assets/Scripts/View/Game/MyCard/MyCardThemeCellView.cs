@@ -50,7 +50,7 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        public void SetData(OnEventListener handler, int di, Action<MyCardRowCellView> callback = null)
+        public void SetData(OnEventListener handler, int di, int artistCount, Action<MyCardRowCellView> callback = null)
         {
             this.di = di;
             this.onEventListener = handler;
@@ -59,7 +59,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 rowCellViews = new List<MyCardRowCellView>();
 
-                for (int i = 0; i < di; i++)
+                for (int i = 0; i < artistCount; i++)
                 {
                     var go = Instantiate(temp.gameObject);
                     go.transform.gameObject.SetActive(true);

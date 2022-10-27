@@ -1,41 +1,55 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
+using com.snowballs.SWHJ.type;
 
 public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 {
-
-    // ³ë¸»¸ğµå ¸®´õÄ«µå ¸®½ºÆ®.
+    // ë…¸ë§ëª¨ë“œ ë¦¬ë”ì¹´ë“œ ë¦¬ìŠ¤íŠ¸.
     [HideInInspector]
-    public List<int?> normalLeaderList = new List<int?>()
+    public List<MyCardStorage.CardItem> normalLeaderList = new List<MyCardStorage.CardItem>()
     {
         null, null, null
     };
 
-    // ³ë¸»¸ğµå ¸®´õÄ«µå ¸®½ºÆ®.
+    // ë°°í‹€ ë¦¬ë”ì¹´ë“œ ë¦¬ìŠ¤íŠ¸.
     [HideInInspector]
-    public List<int?> battleLeaderList = new List<int?>();
+    public List<MyCardStorage.CardItem> battleLeaderList = new List<MyCardStorage.CardItem>();
+
+
+    // ê¾¸ë¯¸ê¸° ì„ íƒ ì¹´ë“œ.
+    [HideInInspector]
+    public MyCardStorage.CardItem decoCard = null;
+
+
+    // ë‚´ ì •ë³´ ë² ìŠ¤íŠ¸ ì¹´ë“œ ë¦¬ìŠ¤íŠ¸.
+    [HideInInspector]
+    public List<MyCardStorage.CardItem> bestCardList = new List<MyCardStorage.CardItem>();
 
     public enum PopupType
     {
-        NoramlMode, // ÀÏ¹İ¸ğµå ¸®´õ ¼±ÅÃ.
-        BattleMode,  // ¹èÆ²¸ğµå ¸®´õ ¼±ÅÃ.
-        Decoration,   // ²Ù¹Ì±â ¼±ÅÃ.
+        NoramlMode, // ì¼ë°˜ëª¨ë“œ ë¦¬ë” ì„ íƒ.
+        BattleMode,  // ë°°í‹€ëª¨ë“œ ë¦¬ë” ì„ íƒ.
+        Decoration,   // ê¾¸ë¯¸ê¸° ì„ íƒ.
+        BestCard,   // ë‚´ì •ë³´ ë² ìŠ¤íŠ¸ ì¹´ë“œ ì„ íƒ.
     }
 
 
-    // ½ºÅ©·Ñ
+    // ìŠ¤í¬ë¡¤
     [SerializeField] private EnhancedScroller scroller;
 
-    // ½ºÅ©·Ñ¿¡¼­ »ı¼ºµÇ¾îÁö´Â ÇÁ¸®ÆÕ
+    // ìŠ¤í¬ë¡¤ì—ì„œ ìƒì„±ë˜ì–´ì§€ëŠ” í”„ë¦¬íŒ¹
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
-    // ÇÑÁÙ¿¡ ¾ÆÀÌÅÛ °³¼ö.
+    // í•œì¤„ì— ì•„ì´í…œ ê°œìˆ˜.
     [SerializeField] private int numberOfCellsPerRow = 5;
+
+
+    Dictionary<FilterType, List<int>> selectedList = new Dictionary<FilterType, List<int>>();
 
     public int NumberOfCellsPerRow
     {
@@ -45,7 +59,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         }
     }
 
-    // ±âº» CellÀÇ ³ôÀÌ °ª.
+    // ê¸°ë³¸ Cellì˜ ë†’ì´ ê°’.
     [SerializeField] private float cellHeight;
 
     public float CellHeight
@@ -56,17 +70,26 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         }
     }
 
-    // ÃÑ ¾ÆÀÌÅÛ °³¼ö.
+    // ì´ ì•„ì´í…œ ê°œìˆ˜.
     private int maxCount;
+
+    // ìŠ¤ìœ„ì¹˜ í† ê¸€
+    [SerializeField] private SwitchToggle switchToggle;
 
     MyCardCellView.OnEventListener onEventListener;
 
     PopupType popupType = PopupType.NoramlMode;
 
+    List<MyCardStorage.CardItem> cardResource;
+
+    OrderType orderType = OrderType.Desc;
+
     public new class Params : Popup.Params
     {
         public PopupType type;
         public int artistCount;
+
+        public MyCardStorage.CardItem decoCard;
     }
 
     public override void OnOpen()
@@ -75,13 +98,24 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
         base.OnOpen();
 
+        cardResource = ViewController.GetFilterOrderCardItem(true, selectedList);
+
         Params param = (Params)this.paramBuffer;
 
         this.popupType = param.type;
 
-        InitLeader(param);
+        this.InitLeader(param);
 
-        SetData(param);
+        if (orderType == OrderType.Desc)
+        {
+            this.switchToggle.RefreshToggle(false, true);
+        }
+        else
+        {
+            this.switchToggle.RefreshToggle(true, true);
+        }
+
+        this.SetData(param);
     }
 
     void InitLeader(Params param)
@@ -93,7 +127,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 {
                     if (GameStorage.MyCardStorage.LeaderCards[i] != null)
                     {
-                        normalLeaderList[i] = GameStorage.MyCardStorage.MyCardResource.IndexOf(GameStorage.MyCardStorage.LeaderCards[i]);
+                        normalLeaderList[i] = GameStorage.MyCardStorage.LeaderCards[i];
                     }
                     else
                     {
@@ -104,7 +138,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             case PopupType.BattleMode:
 
-                // ÃÊ±âÈ­.
+                // ì´ˆê¸°í™”.
                 for (int i = 0; i < param.artistCount; i++)
                 {
                     this.battleLeaderList.Add(null);
@@ -114,7 +148,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 {
                     if (GameStorage.MyCardStorage.BattleLeaderCards[i] != null)
                     {
-                        battleLeaderList[i] = GameStorage.MyCardStorage.MyCardResource.IndexOf(GameStorage.MyCardStorage.BattleLeaderCards[i]);
+                        battleLeaderList[i] = GameStorage.MyCardStorage.BattleLeaderCards[i];
                     }
                     else
                     {
@@ -126,6 +160,14 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
 
             case PopupType.Decoration:
+                decoCard = param.decoCard;
+                break;
+
+
+            case PopupType.BestCard:
+
+                // bestCardList ì´ˆê¸°í™” ì½”ë“œ ì¶”ê°€ í•„ìš”.
+
                 break;
         }
     }
@@ -134,7 +176,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     {
         MyCardRowCellView.Params param = new MyCardRowCellView.Params();
 
-        var Cards = GameStorage.MyCardStorage.MyCardResource;
+        var Cards = cardResource;
 
         if (dataIndex >= Cards.Count)
         {
@@ -153,7 +195,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             int currentExp = Cards[dataIndex].Exp;
             int maxExp = SBDataSheet.Instance.CardGrade[(int)Cards[dataIndex].grade].NeedExp;
 
-            // ÀÓÀÇ·Î °ñµå ¼³Á¤. GameConfig °°Àº°÷¿¡¼­ °¡Á®¿Í¾ßÇÔ.
+            // ì„ì˜ë¡œ ê³¨ë“œ ì„¤ì •. GameConfig ê°™ì€ê³³ì—ì„œ ê°€ì ¸ì™€ì•¼í•¨.
             if (Cards[dataIndex].grade == GameStorage.MyCardStorage.HighestGrade)
             {
                 param.expParam.status = ExpGaugeView.ExpStatus.Max;
@@ -179,7 +221,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             {
                 case PopupType.NoramlMode:
 
-                    param.isEquip = normalLeaderList.Contains(dataIndex);
+                    param.isEquip = normalLeaderList.Contains(Cards[dataIndex]);
 
                     if (param.isEquip)
                     {
@@ -187,7 +229,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                         {
                             if (normalLeaderList[i] != null)
                             {
-                                if (normalLeaderList[i] == dataIndex)
+                                if (normalLeaderList[i] == Cards[dataIndex])
                                 {
                                     param.equipIndex = i;
                                 }
@@ -199,7 +241,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
                 case PopupType.BattleMode:
 
-                    param.isEquip = battleLeaderList.Contains(dataIndex);
+                    param.isEquip = battleLeaderList.Contains(Cards[dataIndex]);
 
                     if (param.isEquip)
                     {
@@ -207,13 +249,34 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                         {
                             if (battleLeaderList[i] != null)
                             {
-                                if (battleLeaderList[i] == dataIndex)
+                                if (battleLeaderList[i] == Cards[dataIndex])
                                 {
                                     param.equipIndex = i;
                                 }
                             }
                         }
                     }
+
+                    break;
+
+                case PopupType.Decoration:
+
+                    if (decoCard == null)
+                    {
+                        param.isEquip = false;
+                    }
+                    else
+                    {
+                        param.isEquip = (decoCard == Cards[dataIndex]);
+
+                        param.equipIndex = 0;
+                    }
+
+                    break;
+
+                case PopupType.BestCard:
+
+                    // ë² ìŠ¤íŠ¸ ì¹´ë“œ ì¥ë¹„ ì—¬ë¶€ ë°ì´í„° ì…‹íŒ… í•„ìš”.
 
                     break;
             }
@@ -226,7 +289,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public void SetData(Params param)
     {
-        var Cards = GameStorage.MyCardStorage.MyCardResource;
+        var Cards = cardResource;
         this.maxCount = Cards.Count;
 
         this.onEventListener = (cell, view, cellIndex, dataIndex) =>
@@ -234,7 +297,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             int index = cell.Di + dataIndex;
             return GetCardParam(index, param.type);
         };
-
+   
         this.scroller.ReloadData();
     }
 
@@ -279,15 +342,17 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     {
         SBDebug.Log("dataIndex = " + dataIndex);
 
-        switch(popupType)
+        var Cards = cardResource;
+
+        switch (popupType)
         {
             case PopupType.NoramlMode:
 
-                if (this.normalLeaderList.Contains(dataIndex))
+                if (this.normalLeaderList.Contains(Cards[dataIndex]))
                 {
                     for (int i = 0; i < this.normalLeaderList.Count; i++)
                     {
-                        if (this.normalLeaderList[i] == dataIndex)
+                        if (this.normalLeaderList[i] == Cards[dataIndex])
                         {
                             this.normalLeaderList[i] = null;
                             break;
@@ -300,7 +365,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     {
                         if (this.normalLeaderList[i] == null)
                         {
-                            this.normalLeaderList[i] = dataIndex;
+                            this.normalLeaderList[i] = Cards[dataIndex];
                             break;
                         }
                     }
@@ -310,11 +375,11 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             case PopupType.BattleMode:
 
-                if (this.battleLeaderList.Contains(dataIndex))
+                if (this.battleLeaderList.Contains(Cards[dataIndex]))
                 {
                     for (int i = 0; i < this.battleLeaderList.Count; i++)
                     {
-                        if (this.battleLeaderList[i] == dataIndex)
+                        if (this.battleLeaderList[i] == Cards[dataIndex])
                         {
                             this.battleLeaderList[i] = null;
                             break;
@@ -327,15 +392,157 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     {
                         if (this.battleLeaderList[i] == null)
                         {
-                            this.battleLeaderList[i] = dataIndex;
+                            this.battleLeaderList[i] = Cards[dataIndex];
                             break;
                         }
                     }
                 }
 
                 break;
+
+
+            case PopupType.Decoration:
+
+                if(this.decoCard == null)
+                {
+                    this.decoCard = Cards[dataIndex];
+                }
+                else
+                {
+                    if(this.decoCard == Cards[dataIndex])
+                    {
+                        this.decoCard = null;
+                    }
+                    else
+                    {
+                        this.decoCard = Cards[dataIndex];
+                    }
+                }
+
+                break;
+
+            case PopupType.BestCard:
+
+                // bestCardList ë°ì´í„° ì…‹íŒ… í•„ìš”.
+
+                break;
         }
 
         this.scroller.RefreshActiveCellViews();
     }
+
+
+    public void OnMyCardFilter(GameObject go)
+    {
+        MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
+
+        param = ViewController.GetMyCardFilterParam(this.selectedList);
+
+        this.Hide();
+
+        var popup = Popup.Load("MyCardFilterPopup", param, (popup, result) =>
+        {
+            this.Show();
+
+            if (result.isOnOk)
+            {
+                var filterPopup = (MyCardFilterPopup)popup;
+
+                var param = filterPopup.GetParam();
+
+                this.selectedList = param.selectedList;
+
+                cardResource = ViewController.GetFilterOrderCardItem(true, param.selectedList);
+                ViewController.GetCardListSorting(cardResource, (SortType)GameStorage.MyCardSortType, orderType);
+
+                //GameStorage.MyCardStorage.SetMySortCardDataList();
+
+               // ViewController.SetMyCardFilterData(param.selectedList);
+              //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
+
+                this.SetData((Params)this.paramBuffer);
+            }
+        });
+    }
+
+
+    public void OnMyCardSort(GameObject go)
+    {
+        MyCardSortPopup.Params param = new MyCardSortPopup.Params();
+
+        param.Code = 60;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        param.itemParams = this.GetMyCardSortItemParam();
+        this.Hide();
+        var popup = Popup.Load("MyCardSortPopup", param, (popup, result) =>
+        {
+            this.Show();
+            if (result.isOnOk)
+            {
+                var sortPopup = (MyCardSortPopup)popup;
+
+                GameStorage.MyCardSortType = (int)sortPopup.SelectedSortType;
+                ViewController.GetCardListSorting(cardResource, sortPopup.SelectedSortType, orderType);
+
+                //    GameStorage.MyCardStorage.OnSortMyFilterCard(sortPopup.SelectedSortType);
+
+                this.SetData((Params)this.paramBuffer);
+
+            }
+        });
+    }
+
+    List<MyCardSortPopup.ItemParam> GetMyCardSortItemParam()
+    {
+        List<MyCardSortPopup.ItemParam> param = new List<MyCardSortPopup.ItemParam>();
+
+        MyCardSortPopup.ItemParam item1 = new MyCardSortPopup.ItemParam();
+        item1.title = "íšë“";
+        item1.type = SortType.Acquired;
+        item1.isOn = GameStorage.MyCardSortType == (int)item1.type;
+        param.Add(item1);
+
+        MyCardSortPopup.ItemParam item2 = new MyCardSortPopup.ItemParam();
+        item2.title = "ì—…ë°ì´íŠ¸";
+        item2.type = SortType.Update;
+        item2.isOn = GameStorage.MyCardSortType == (int)item2.type; ;
+        param.Add(item2);
+
+        MyCardSortPopup.ItemParam item3 = new MyCardSortPopup.ItemParam();
+        item3.title = "ë“±ê¸‰";
+        item3.type = SortType.Grade;
+        item3.isOn = GameStorage.MyCardSortType == (int)item3.type; ;
+        param.Add(item3);
+
+        MyCardSortPopup.ItemParam item4 = new MyCardSortPopup.ItemParam();
+        item4.title = "ë ˆë²¨";
+        item4.type = SortType.Level;
+        item4.isOn = GameStorage.MyCardSortType == (int)item4.type; ;
+        param.Add(item4);
+
+        MyCardSortPopup.ItemParam item5 = new MyCardSortPopup.ItemParam();
+        item5.title = "ìŠ¤ì½”ì–´ëª¨ë“œ ì ìˆ˜";
+        item5.type = SortType.BattleModeScore;
+        item5.isOn = GameStorage.MyCardSortType == (int)item5.type; ;
+        param.Add(item5);
+
+        return param;
+    }
+
+
+    public void OnMyCardOrder(SwitchToggle go)
+    {
+        GameStorage.MyCardOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
+
+        orderType = (OrderType)GameStorage.MyCardOrderType;
+
+        ViewController.GetCardListSorting(cardResource, (SortType)GameStorage.MyCardSortType, orderType);
+
+        //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
+
+        this.SetData((Params)this.paramBuffer);
+    }
+
+
 }

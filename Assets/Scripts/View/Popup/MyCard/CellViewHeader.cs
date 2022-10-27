@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using TMPro;
+using System;
+using com.snowballs.SWHJ.type;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -13,7 +15,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text title;
 
-        public override void SetData(Data data)
+        public override void SetData(Data data, Action<FilterType, int, bool> callback = null)
         {
             // call the base SetData to link to the underlying _data
             base.SetData(data);
