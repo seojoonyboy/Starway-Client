@@ -541,7 +541,7 @@ RectTransform:
   m_GameObject: {fileID: 6374807359823204010}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.23054887, y: 0.23054887, z: 0.23054887}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6374807360483514878}
@@ -646,13 +646,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 6374807359823204012}
-  backgroundSub: {fileID: 6374807358743949204}
   artist: {fileID: 6374807359708768500}
+  backgroundSub: {fileID: 6374807358743949204}
   decoration: {fileID: 6374807359196952202}
   LT: {fileID: 6374807358788574492}
   RT: {fileID: 6374807360711806802}
   LB: {fileID: 6374807359168748137}
   RB: {fileID: 6374807359322785547}
+  noneBackground: {fileID: 2800000, guid: 4e1a16abd902fa34aa1b48d878376b3b, type: 3}
 --- !u!1 &6374807360711806800
 GameObject:
   m_ObjectHideFlags: 0

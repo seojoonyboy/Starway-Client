@@ -142,7 +142,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public static int MyCardSortType
         {
-            get { return PlayerPrefs.GetInt("MyCardSortType", 0); }
+            get { return PlayerPrefs.GetInt("MyCardSortType", 1); }
             set { PlayerPrefs.SetInt("MyCardSortType", value); }
         }
 
@@ -1962,17 +1962,28 @@ namespace com.snowballs.SWHJ.client.model
         public List<CardItem> MyCardResource => this.myCardResource;
 
 
-        // Display 정렬과 필터를 적용하는 내 카드 리스트.
-        private List<CardItem> myCardSortFilterResource;
-        public List<CardItem> MyCardSortFilterResource
+        // 내카드 메인에 보여지는 필터, 정렬된 카드.
+        private List<CardItem> myCardMainCardResource;
+        public List<CardItem> MyCardMainCardResource
         {
             get
             {
-                return this.myCardSortFilterResource;
+                return this.myCardMainCardResource;
             }
         }
-            
-            //=> this.myCardSortFilterResource;
+
+
+        // 카드 선택 화면에 보여지는 필터, 정렬된 카드
+        private List<CardItem> cardBookMainCardResource;
+        public List<CardItem> CardBookMainCardResource
+        {
+            get
+            {
+                return this.cardBookMainCardResource;
+            }
+        }
+     
+
 
         public Dictionary<int, CardItem> MyCardDictionary { get; private set; }
 
@@ -1994,7 +2005,7 @@ namespace com.snowballs.SWHJ.client.model
 
         #region 필터에 사용 되는 리스트들.
         ///// 선택된 등급 인덱스.
-        public List<int> GradeSelectedList = new List<int>();
+        /*public List<int> GradeSelectedList = new List<int>();
 
         // 선택된 레벨 구간 인덱스.
         public List<int> LevelSelectedList = new List<int>();
@@ -2003,7 +2014,7 @@ namespace com.snowballs.SWHJ.client.model
         public List<int> MemberSelectedList = new List<int>();
 
         // 선택된 테마 인덱스.
-        public List<int> ThemeSelectedList = new List<int>();
+        public List<int> ThemeSelectedList = new List<int>();*/
         #endregion
 
 
@@ -2081,7 +2092,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    var acquiredAt = SBTime.Instance.dtoTimeToServerTime(this.Raw.acquiredAt);
+                    var acquiredAt = (this.grade > CardGradeType.None) ? SBTime.Instance.dtoTimeToServerTime(this.Raw.acquiredAt) : DateTime.MaxValue;
                     return acquiredAt;
                 }
             }
@@ -2916,6 +2927,24 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public void SetMyCardMainCardResource(List<CardItem> cardList)
+        {
+            this.myCardMainCardResource = cardList;
+        }
+
+        public void SetCardBookMainCardResource(List<CardItem> cardList)
+        {
+            this.cardBookMainCardResource = cardList;
+        }
+
+        /*public void ClearFilterSelectedList()
+        {
+            this.GradeSelectedList.Clear();
+            this.LevelSelectedList.Clear();
+            this.MemberSelectedList.Clear();
+            this.ThemeSelectedList.Clear();
+        }*/
+
         public MyCardStorage(CardDto[] cardDto)
         {
             // 마음대로 소팅하고 가지고노는 DisplayList
@@ -2931,7 +2960,10 @@ namespace com.snowballs.SWHJ.client.model
             this.futureCardResource = new List<CardItem>();
 
             // 정렬, 필터에 사용하는 내 카드 리스트.
-            this.myCardSortFilterResource = new List<CardItem>();
+            this.myCardMainCardResource = new List<CardItem>();
+
+        
+            this.cardBookMainCardResource = new List<CardItem>();
 
             #region 카드 테스트로 넣어놓은 코드 
 
@@ -3075,7 +3107,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void SetMySortCardDataList()
         {
-            myCardSortFilterResource.Clear();
+            myCardMainCardResource.Clear();
 
             var enumerator = this.MyCardDictionary.GetEnumerator();
             while (enumerator.MoveNext())
@@ -3086,7 +3118,7 @@ namespace com.snowballs.SWHJ.client.model
 
                     if (cardItem.grade > CardGradeType.None)
                     {
-                        this.myCardSortFilterResource.Add(cardItem);
+                        this.myCardMainCardResource.Add(cardItem);
                     }
                 }
                 catch (Exception e)
@@ -3097,7 +3129,7 @@ namespace com.snowballs.SWHJ.client.model
 
         }
 
-        public void SortMyCardSortFilterList(FilterType type, List<int>filterList)
+        public void CardListFilterling(ref List<CardItem> cardList, FilterType type, List<int>filterList)
         {
             if (filterList.Count == 0)
                 return; 
@@ -3105,22 +3137,21 @@ namespace com.snowballs.SWHJ.client.model
             switch(type)
             {
                 case FilterType.Grade:
-                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.grade - 1));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.grade - 1));
                     break;
 
                 case FilterType.Level:
-                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.Exp % 4));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.Exp % 4));
                     break;
 
                 case FilterType.Member:
-                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.grade));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.grade));
                     break;
 
                 case FilterType.Theme:
-                    myCardSortFilterResource = myCardSortFilterResource.FindAll(x => filterList.Contains((int)x.grade));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.grade));
                     break;
             }
-
         }
 
 
@@ -3622,21 +3653,47 @@ namespace com.snowballs.SWHJ.client.model
             this.selectedCard = card;
         }
 
+        public void CardListSorting(ref List<CardItem> cardList, SortType sortType, OrderType orderType)
+        {
+            switch(sortType)
+            {
+                case SortType.Acquired:
+                    this.OnSortAcquired(ref cardList, orderType);
+                    break;
+
+                case SortType.Update:
+                    OnSortUpdate(ref cardList, orderType);
+                    break;
+
+                case SortType.Grade:
+                    this.OnSortGrade(ref cardList, orderType);
+                    break;
+
+                case SortType.Level:
+                    this.OnSortLevel(ref cardList, orderType);
+                    break;
+
+                case SortType.BattleModeScore:
+                    this.OnSortScore(ref cardList, orderType);
+                    break;
+            }
+        }
+
 
 
         // 획득순.
-        public void OnOrderAcquired()
+        public void OnSortAcquired(ref List<CardItem> cardList, OrderType orderType)
         {
-            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            if (orderType == OrderType.Asc)
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
                 });
             }
             else
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
                 });
@@ -3644,18 +3701,18 @@ namespace com.snowballs.SWHJ.client.model
         }
 
         // 업데이트 순.
-        public void OnOrderUpdate()
+        public void OnSortUpdate(ref List<CardItem> cardList, OrderType orderType)
         {
-            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            if (orderType == OrderType.Asc)
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (l.CardData.UpdateIndex - r.CardData.UpdateIndex);
                 });
             }
             else
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (r.CardData.UpdateIndex - l.CardData.UpdateIndex);
                 });
@@ -3663,18 +3720,18 @@ namespace com.snowballs.SWHJ.client.model
         }
 
         // 등급 순.
-        public void OnOrderGrade()
+        public void OnSortGrade(ref List<CardItem> cardList, OrderType orderType)
         {
-            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            if (orderType == OrderType.Asc)
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (l.Raw.grade > r.Raw.grade) ? 1 : (l.Raw.grade < r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (l.Raw.grade < r.Raw.grade) ? 1 : (l.Raw.grade > r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
@@ -3683,18 +3740,18 @@ namespace com.snowballs.SWHJ.client.model
 
 
         // 레벨 순.
-        public void OnOrderLevel()
+        public void OnSortLevel(ref List<CardItem> cardList, OrderType orderType)
         {
-            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            if (orderType == OrderType.Asc)
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (l.Raw.exp > r.Raw.exp) ? 1 : (l.Raw.exp < r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (l.Raw.exp < r.Raw.exp) ? 1 : (l.Raw.exp > r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
@@ -3702,19 +3759,19 @@ namespace com.snowballs.SWHJ.client.model
         }
 
         // 배틀모드 스코어 순.
-        public void OnOrderScore()
+        public void OnSortScore(ref List<CardItem> cardList, OrderType orderType)
         {
             // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!수정 필요. 임시로 복사한 코드.
-            if ((SortType)GameStorage.MyCardOrderType == SortType.Asc)
+            if (orderType == OrderType.Asc)
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (l.Raw.exp > r.Raw.exp) ? 1 : (l.Raw.exp < r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
-                this.myCardResource.Sort((l, r) =>
+                cardList.Sort((l, r) =>
                 {
                     return (l.Raw.exp < r.Raw.exp) ? 1 : (l.Raw.exp > r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });

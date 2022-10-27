@@ -37,6 +37,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] protected RawImage LB;
         [SerializeField] protected RawImage RB;
 
+        [SerializeField] private Texture noneBackground;
+
         public void Refresh(Params p)
         {
             this.paramBuffer = p;
@@ -56,19 +58,20 @@ namespace com.snowballs.SWHJ.client.view
 
                 if (p.backgroundPath != null)
                 {
-                    this.background.gameObject.SetActive(true);
+                   // this.background.gameObject.SetActive(true);
                     this.background.SetTexture(p.backgroundPath, true);
                 }
                 else
                 {
-                    this.background.gameObject.SetActive(false);
+                    this.background.texture = noneBackground;
+                   // this.background.gameObject.SetActive(false);
                 }
 
 
-                if (p.backgroundPath != null)
+                if (p.backgroundSubPath != null)
                 {
                     this.backgroundSub.gameObject.SetActive(true);
-                    this.backgroundSub.SetTexture(p.backgroundPath, true);
+                    this.backgroundSub.SetTexture(p.backgroundSubPath, true);
                 }
                 else
                 {

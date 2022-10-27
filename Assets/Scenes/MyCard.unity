@@ -2144,6 +2144,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 67087275}
   m_CullTransparentMesh: 1
+--- !u!1 &70592611
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 70592612}
+  - component: {fileID: 70592614}
+  - component: {fileID: 70592613}
+  m_Layer: 5
+  m_Name: Icon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &70592612
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70592611}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 956649384}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -76.7, y: 2}
+  m_SizeDelta: {x: 82, y: 58}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &70592613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70592611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: a8506fe5d95c6b2408eeace439121527, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &70592614
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70592611}
+  m_CullTransparentMesh: 1
 --- !u!1 &73015625
 GameObject:
   m_ObjectHideFlags: 0
@@ -7363,10 +7439,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1629868992}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookThemeView,
           Assembly-CSharp
-        m_MethodName: OnMyCardFilter
+        m_MethodName: OnThemeFilter
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 250773949}
@@ -7653,7 +7729,20 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1629868992}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookThemeView,
+          Assembly-CSharp
+        m_MethodName: OnThemeOrder
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 257495445}
+          m_ObjectArgumentAssemblyTypeName: SwitchToggle, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &265405367
 GameObject:
@@ -9792,7 +9881,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &329396308
@@ -11159,10 +11248,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1629868992}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookThemeView,
           Assembly-CSharp
-        m_MethodName: OnMyCardSort
+        m_MethodName: OnThemeSort
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 350900685}
@@ -12457,7 +12546,20 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1343667476}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+          Assembly-CSharp
+        m_MethodName: OnMyCardOrder
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 385725934}
+          m_ObjectArgumentAssemblyTypeName: SwitchToggle, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &389378742
 GameObject:
@@ -32692,13 +32794,14 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1433046755}
+  - {fileID: 70592612}
   m_Father: {fileID: 6559207920751868472}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 393, y: 0}
-  m_SizeDelta: {x: 227.8, y: 77.9}
+  m_AnchoredPosition: {x: 373.2, y: 0}
+  m_SizeDelta: {x: 286.6, y: 97}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &956649385
 MonoBehaviour:
@@ -32908,7 +33011,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6cabc0e020097f94290fc6f339646080, type: 3}
+  m_Sprite: {fileID: 21300000, guid: cae65ddd7cd012f419735a382b9a1385, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -36447,10 +36550,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1823187208}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookMainView,
           Assembly-CSharp
-        m_MethodName: OnMyCardSort
+        m_MethodName: OnCardBookSort
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 1062219177}
@@ -38127,7 +38230,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 143, y: 0}
-  m_SizeDelta: {x: 227.8, y: 77.9}
+  m_SizeDelta: {x: 98, y: 98}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1119773620
 MonoBehaviour:
@@ -38337,8 +38440,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6cabc0e020097f94290fc6f339646080, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 6748585d838a17a44b0d9cf2a7bba3d4, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -39416,10 +39519,10 @@ RectTransform:
   m_Father: {fileID: 6559207920751868472}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -334.2, y: 0}
-  m_SizeDelta: {x: 104, y: 105}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 200, y: 0}
+  m_SizeDelta: {x: 130, y: 94}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1134753947
 MonoBehaviour:
@@ -39629,7 +39732,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c04dc2b2c53527944aa84c1370bb24d6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3e4f30c5415c6ed498803fed1803ae53, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -41714,8 +41817,7 @@ GameObject:
   - component: {fileID: 1233774814}
   - component: {fileID: 1233774813}
   - component: {fileID: 1233774812}
-  - component: {fileID: 1233774811}
-  - component: {fileID: 1233774810}
+  - component: {fileID: 1233774815}
   m_Layer: 5
   m_Name: Scroller
   m_TagString: Untagged
@@ -41744,49 +41846,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1233774810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1233774808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ShowMaskGraphic: 1
---- !u!114 &1233774811
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1233774808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5bc43b34067924646b0521847588ae64, type: 3}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &1233774812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41835,7 +41894,7 @@ MonoBehaviour:
     m_Left: 0
     m_Right: 0
     m_Top: 0
-    m_Bottom: 50
+    m_Bottom: 30
   loop: 0
   loopWhileDragging: 0
   maxVelocity: 0
@@ -41858,6 +41917,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1233774808}
   m_CullTransparentMesh: 0
+--- !u!114 &1233774815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233774808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 20}
 --- !u!1 &1234422761
 GameObject:
   m_ObjectHideFlags: 0
@@ -44413,6 +44486,7 @@ MonoBehaviour:
   cellViewPrefab: {fileID: 4882288614469632413, guid: f7d5bfd01d2f9c642a8cb0a60482d062, type: 3}
   numberOfCellsPerRow: 4
   cellHeight: 380
+  switchToggle: {fileID: 385725934}
 --- !u!1 &1344280833
 GameObject:
   m_ObjectHideFlags: 0
@@ -48287,8 +48361,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 345, y: 98.36004}
+  m_AnchoredPosition: {x: 41.7, y: 2}
+  m_SizeDelta: {x: 153.06, y: 98.36004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1433046756
 MonoBehaviour:
@@ -48319,8 +48393,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -48337,12 +48411,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.7
+  m_fontSize: 30
   m_fontSizeBase: 31.7
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 30
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -52220,7 +52294,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2}
+  m_AnchoredPosition: {x: 0, y: -60}
   m_SizeDelta: {x: 345, y: 98.36004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1536205628
@@ -52243,7 +52317,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uB3C4\uAC10"
+  m_text: "\uCE74\uB4DC \uB3C4\uAC10"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
   m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
@@ -52252,8 +52326,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -52270,8 +52344,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.7
-  m_fontSizeBase: 31.7
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -54687,6 +54761,7 @@ MonoBehaviour:
   scroller: {fileID: 1833771548}
   cellViewPrefab: {fileID: 5427088220273221976, guid: 3e383405c97d7ca4f972081f5446e1d9, type: 3}
   cellHeight: 310
+  switchToggle: {fileID: 257495445}
 --- !u!1 &1635371156
 GameObject:
   m_ObjectHideFlags: 0
@@ -54764,10 +54839,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1823187208}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookMainView,
           Assembly-CSharp
-        m_MethodName: OnMyCardFilter
+        m_MethodName: OnCardBookFilter
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 1635371156}
@@ -59594,7 +59669,20 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1823187208}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookMainView,
+          Assembly-CSharp
+        m_MethodName: OnCardBookOder
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1800806193}
+          m_ObjectArgumentAssemblyTypeName: SwitchToggle, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &1805148687
 GameObject:
@@ -60444,6 +60532,7 @@ MonoBehaviour:
   cellViewPrefab: {fileID: 4882288614469632413, guid: f7d5bfd01d2f9c642a8cb0a60482d062, type: 3}
   numberOfCellsPerRow: 4
   cellHeight: 380
+  switchToggle: {fileID: 1800806193}
 --- !u!1001 &1823826040
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68012,7 +68101,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 13a46bd333a937141ab2001512c8df4c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4165e841462b2c04bb6437f1bdf76ab2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -72338,7 +72427,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6559207920751868475}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -73041,7 +73130,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2f12a3bea6f46bb4dad54c62f9b185fa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8c448a5bbae7a8740bd51e79c032a9c7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -73085,10 +73174,10 @@ RectTransform:
   m_Father: {fileID: 6559207920751868472}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -454, y: 0}
-  m_SizeDelta: {x: 99, y: 100}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 84.91998, y: 0}
+  m_SizeDelta: {x: 173, y: 94}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6559207921552034160
 MonoBehaviour:

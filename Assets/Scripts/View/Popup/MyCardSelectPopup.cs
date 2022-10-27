@@ -5,6 +5,7 @@ using EnhancedUI.EnhancedScroller;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
+using com.snowballs.SWHJ.type;
 
 public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -47,6 +48,9 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     // 한줄에 아이템 개수.
     [SerializeField] private int numberOfCellsPerRow = 5;
 
+
+    Dictionary<FilterType, List<int>> selectedList = new Dictionary<FilterType, List<int>>();
+
     public int NumberOfCellsPerRow
     {
         get
@@ -69,9 +73,16 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     // 총 아이템 개수.
     private int maxCount;
 
+    // 스위치 토글
+    [SerializeField] private SwitchToggle switchToggle;
+
     MyCardCellView.OnEventListener onEventListener;
 
     PopupType popupType = PopupType.NoramlMode;
+
+    List<MyCardStorage.CardItem> cardResource;
+
+    OrderType orderType = OrderType.Desc;
 
     public new class Params : Popup.Params
     {
@@ -87,11 +98,22 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
         base.OnOpen();
 
+        cardResource = ViewController.GetFilterOrderCardItem(true, selectedList);
+
         Params param = (Params)this.paramBuffer;
 
         this.popupType = param.type;
 
         this.InitLeader(param);
+
+        if (orderType == OrderType.Desc)
+        {
+            this.switchToggle.RefreshToggle(false, true);
+        }
+        else
+        {
+            this.switchToggle.RefreshToggle(true, true);
+        }
 
         this.SetData(param);
     }
@@ -154,7 +176,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     {
         MyCardRowCellView.Params param = new MyCardRowCellView.Params();
 
-        var Cards = GameStorage.MyCardStorage.MyCardSortFilterResource;
+        var Cards = cardResource;
 
         if (dataIndex >= Cards.Count)
         {
@@ -168,7 +190,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             param.cardParam = card;
 
-            param.expParam = new ExpGaugeView.Params();
+            /*param.expParam = new ExpGaugeView.Params();
 
             int currentExp = Cards[dataIndex].Exp;
             int maxExp = SBDataSheet.Instance.CardGrade[(int)Cards[dataIndex].grade].NeedExp;
@@ -193,7 +215,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             param.isRedDot = Cards[dataIndex].IsRedDot;
 
 
-            param.showSkillIcon = false;
+            param.showSkillIcon = false;*/
 
             switch(type)
             {
@@ -267,7 +289,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public void SetData(Params param)
     {
-        var Cards = GameStorage.MyCardStorage.MyCardSortFilterResource;
+        var Cards = cardResource;
         this.maxCount = Cards.Count;
 
         this.onEventListener = (cell, view, cellIndex, dataIndex) =>
@@ -275,7 +297,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             int index = cell.Di + dataIndex;
             return GetCardParam(index, param.type);
         };
-
+   
         this.scroller.ReloadData();
     }
 
@@ -320,7 +342,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     {
         SBDebug.Log("dataIndex = " + dataIndex);
 
-        var Cards = GameStorage.MyCardStorage.MyCardSortFilterResource;
+        var Cards = cardResource;
 
         switch (popupType)
         {
@@ -414,7 +436,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
-        param = ViewController.GetMyCardFilterParam();
+        param = ViewController.GetMyCardFilterParam(this.selectedList);
 
         this.Hide();
 
@@ -428,13 +450,99 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
                 var param = filterPopup.GetParam();
 
-                GameStorage.MyCardStorage.SetMySortCardDataList();
+                this.selectedList = param.selectedList;
 
-                ViewController.SetMyCardFilterData(param.selectedList);
+                cardResource = ViewController.GetFilterOrderCardItem(true, param.selectedList);
+                ViewController.GetCardListSorting(cardResource, (SortType)GameStorage.MyCardSortType, orderType);
+
+                //GameStorage.MyCardStorage.SetMySortCardDataList();
+
+               // ViewController.SetMyCardFilterData(param.selectedList);
+              //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
 
                 this.SetData((Params)this.paramBuffer);
             }
         });
     }
+
+
+    public void OnMyCardSort(GameObject go)
+    {
+        MyCardSortPopup.Params param = new MyCardSortPopup.Params();
+
+        param.Code = 60;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        param.itemParams = this.GetMyCardSortItemParam();
+        this.Hide();
+        var popup = Popup.Load("MyCardSortPopup", param, (popup, result) =>
+        {
+            this.Show();
+            if (result.isOnOk)
+            {
+                var sortPopup = (MyCardSortPopup)popup;
+
+                GameStorage.MyCardSortType = (int)sortPopup.SelectedSortType;
+                ViewController.GetCardListSorting(cardResource, sortPopup.SelectedSortType, orderType);
+
+                //    GameStorage.MyCardStorage.OnSortMyFilterCard(sortPopup.SelectedSortType);
+
+                this.SetData((Params)this.paramBuffer);
+
+            }
+        });
+    }
+
+    List<MyCardSortPopup.ItemParam> GetMyCardSortItemParam()
+    {
+        List<MyCardSortPopup.ItemParam> param = new List<MyCardSortPopup.ItemParam>();
+
+        MyCardSortPopup.ItemParam item1 = new MyCardSortPopup.ItemParam();
+        item1.title = "획득";
+        item1.type = SortType.Acquired;
+        item1.isOn = GameStorage.MyCardSortType == (int)item1.type;
+        param.Add(item1);
+
+        MyCardSortPopup.ItemParam item2 = new MyCardSortPopup.ItemParam();
+        item2.title = "업데이트";
+        item2.type = SortType.Update;
+        item2.isOn = GameStorage.MyCardSortType == (int)item2.type; ;
+        param.Add(item2);
+
+        MyCardSortPopup.ItemParam item3 = new MyCardSortPopup.ItemParam();
+        item3.title = "등급";
+        item3.type = SortType.Grade;
+        item3.isOn = GameStorage.MyCardSortType == (int)item3.type; ;
+        param.Add(item3);
+
+        MyCardSortPopup.ItemParam item4 = new MyCardSortPopup.ItemParam();
+        item4.title = "레벨";
+        item4.type = SortType.Level;
+        item4.isOn = GameStorage.MyCardSortType == (int)item4.type; ;
+        param.Add(item4);
+
+        MyCardSortPopup.ItemParam item5 = new MyCardSortPopup.ItemParam();
+        item5.title = "스코어모드 점수";
+        item5.type = SortType.BattleModeScore;
+        item5.isOn = GameStorage.MyCardSortType == (int)item5.type; ;
+        param.Add(item5);
+
+        return param;
+    }
+
+
+    public void OnMyCardOrder(SwitchToggle go)
+    {
+        GameStorage.MyCardOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
+
+        orderType = (OrderType)GameStorage.MyCardOrderType;
+
+        ViewController.GetCardListSorting(cardResource, (SortType)GameStorage.MyCardSortType, orderType);
+
+        //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
+
+        this.SetData((Params)this.paramBuffer);
+    }
+
 
 }

@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,16 +14,17 @@ namespace com.snowballs.SWHJ.client.view
 
             Sort,
             Filter,
+            Order,
         }
 
-        public enum OrderType
+        /*public enum OrderType
         {
             Acquired = 1,
             Update = 2,
             Grade = 3,
             Level = 4,
             BattleModeScore = 5,
-        }
+        }*/
 
 
         // 스크롤
@@ -59,19 +61,40 @@ namespace com.snowballs.SWHJ.client.view
 
         MyCardCellView.OnEventListener onEventListener;
 
+        // 스위치 토글
+        [SerializeField] private SwitchToggle switchToggle;
+
+        bool isToggleInit = false;
+
         public void Start()
         {
             this.scroller.Delegate = this;
         }
 
 
-        public void SetData(int maxCount, MyCardCellView.OnEventListener eventListener)
+        public void SetData(int maxCount, OrderType type, MyCardCellView.OnEventListener eventListener)
         {
+            if (!this.isToggleInit)
+            {
+                if (type == OrderType.Desc)
+                {
+                    this.switchToggle.RefreshToggle(false, true);
+                }
+                else
+                {
+                    this.switchToggle.RefreshToggle(true, true);
+                }
+                this.isToggleInit = true;
+            }
+
             this.maxCount = maxCount;
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
-
+        public void ReloadData()
+        {
+            this.scroller.ReloadData();
+        }
 
         public void RefreshScroll()
         {
@@ -141,16 +164,22 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.Item, go);
         }
 
-        public void OnMyCardSort(GameObject go)
+        public void OnCardBookFilter(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Filter, go);
+        }
+
+        public void OnCardBookSort(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Sort, go);
         }
 
-        public void OnMyCardFilter(GameObject go)
+        public void OnCardBookOder(SwitchToggle go)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Filter, go);
+            this.DoEvent(EVENT.Order, go);
         }
     }
 }
