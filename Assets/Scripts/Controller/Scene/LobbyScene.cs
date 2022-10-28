@@ -820,11 +820,11 @@ namespace com.snowballs.SWHJ.presenter
         {
             List<MyCardMainLeaderView.Param> param = new List<MyCardMainLeaderView.Param>();
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 8; i++)
             {
                 MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
-
-                var cards = GameStorage.MyCardStorage.LeaderCards;
+                
+                var cards = GameStorage.MyCardStorage.BestLeaderCards;
 
                 if (i < cards.Count)
                 {
