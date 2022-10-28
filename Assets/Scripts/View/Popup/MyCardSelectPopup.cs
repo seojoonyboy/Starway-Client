@@ -208,7 +208,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             param.cardParam = card;
 
-            param.expParam = new ExpGaugeView.Params();
+            /*param.expParam = new ExpGaugeView.Params();
 
             int currentExp = Cards[dataIndex].Exp;
             int maxExp = SBDataSheet.Instance.CardGrade[(int)Cards[dataIndex].grade].NeedExp;
@@ -233,7 +233,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             param.isRedDot = Cards[dataIndex].IsRedDot;
 
 
-            param.showSkillIcon = false;
+            param.showSkillIcon = false;*/
 
             switch(type)
             {

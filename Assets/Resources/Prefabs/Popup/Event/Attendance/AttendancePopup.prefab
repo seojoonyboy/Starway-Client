@@ -738,7 +738,7 @@ RectTransform:
   m_GameObject: {fileID: 4448159341309106878}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6004613945885819341}
@@ -2251,6 +2251,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 5752001907066187445}
     m_Modifications:
+    - target: {fileID: 2631900741778932917, guid: d66c008e4ecf5694fb9d2b90cc6547ea, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3066259102184683403, guid: d66c008e4ecf5694fb9d2b90cc6547ea, type: 3}
       propertyPath: m_Name
       value: 0

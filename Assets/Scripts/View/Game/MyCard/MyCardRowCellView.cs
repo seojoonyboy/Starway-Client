@@ -21,28 +21,37 @@ namespace com.snowballs.SWHJ.client.view
             Item,
         }
 
+        public enum InfoType
+        {
+            None,
+            Level,
+            Name,
+        }
+
+        [Header("Base")]
         [SerializeField] private CardSmallView card;
 
-        [SerializeField] private Image grade;
-        [SerializeField] private SpriteMulti gradeSprites;
-
-        [SerializeField] private Image gradeJewel;
-        [SerializeField] private SpriteMulti gradeJewelSprites;
+        [SerializeField] private GameObject starObj;
+        [SerializeField] private GameObject[] stars;
 
         [SerializeField] private GameObject not;
 
-        [SerializeField] private ExpGaugeView expGauge;
+        [SerializeField] private GameObject equip;
+        [SerializeField] private TMP_Text equipIndex;
+
+        [SerializeField] private GameObject newMark;
+        [SerializeField] private GameObject redMark;
+
+        [SerializeField] private GameObject infoObj;
+
+        [SerializeField] private GameObject infoLevelObj;
+        [SerializeField] private TMP_Text infoLevelText;
+
+        [SerializeField] private GameObject infoNameObj;
+        [SerializeField] private TMP_Text infoNameText;
 
 
-        [SerializeField] private RawImage skill;
-
-        [SerializeField] private Image equip;
-        [SerializeField] private SpriteMulti equipSprites;
-
-        [SerializeField] private GameObject redDot;
-
-
-        [SerializeField] private TMP_Text notText;
+        [Header("Tween")]
         [SerializeField] private float startPos;
         [SerializeField] private float cardNum;
 
@@ -53,18 +62,20 @@ namespace com.snowballs.SWHJ.client.view
         public class Params
         {
             public CardGradeType grade;
-            public ExpGaugeView.Params expParam;
+
             public CardSmallView.Params cardParam;
 
-            public WWWFile.DownloadPath skillIcon;
-
-            public bool showSkillIcon;
             public bool isEquip;
             public int equipIndex;
 
-            public bool isRedDot;
+            public bool isNew;
+            public bool isRed;
 
-            public string notText;
+            public InfoType infoType;
+
+            public string levelText;
+            public string nameText;
+
         }
         private void Awake()
         {
@@ -90,69 +101,76 @@ namespace com.snowballs.SWHJ.client.view
                 this.card.gameObject.SetActive(true);
                 this.card.Refresh(param.cardParam);
 
-                this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade);
-                this.grade.gameObject.SetActive(true);
-
                 if (param.grade == CardGradeType.None)
                 {
-                    this.not.gameObject.SetActive(true);
-                    this.gradeJewel.gameObject.SetActive(false);
-                    this.expGauge.gameObject.SetActive(false);
-                    this.skill.gameObject.SetActive(false);
+                    this.not.gameObject.SetActive(true);          
                     this.equip.gameObject.SetActive(false);
-
-                    this.redDot.gameObject.SetActive(false);
-
-                    this.notText.text = param.notText;
+                    this.redMark.gameObject.SetActive(false);
+                    this.newMark.gameObject.SetActive(false);
+                    this.starObj.gameObject.SetActive(false);
                 }
                 else
                 {
                     this.not.gameObject.SetActive(false);
-      
-                    this.gradeJewel.gameObject.SetActive(true);
-                    this.gradeJewel.sprite = this.gradeJewelSprites.GetSprite((int)param.grade - 1);
 
-                    this.expGauge.gameObject.SetActive(true);
-                    this.expGauge.Refresh(param.expParam);
+                    this.starObj.gameObject.SetActive(true);
 
-                    this.redDot.gameObject.SetActive(param.isRedDot);
-
-                    if (param.showSkillIcon)
+                    for(int i = 0; i < this.stars.Length; i++)
                     {
-                        this.skill.gameObject.SetActive(true);
-                        this.skill.SetTexture(param.skillIcon, true);
+                        if(i < (int)param.grade)
+                        {
+                            this.stars[i].gameObject.SetActive(true);
+                        }
+                        else
+                        {
+                            this.stars[i].gameObject.SetActive(false);
+                        }
                     }
-                    else
-                    {
-                        this.skill.gameObject.SetActive(false);
-                    }
+
+                    this.newMark.gameObject.SetActive(param.isNew);
+                    this.redMark.gameObject.SetActive(param.isRed);
 
                     if (param.isEquip)
                     {
                         this.equip.gameObject.SetActive(true);
-                        this.equip.sprite = this.equipSprites.GetSprite(param.equipIndex);
+                        this.equipIndex.text = (param.equipIndex + 1).ToString();
                     }
                     else
                     {
                         this.equip.gameObject.SetActive(false);
                     }
+
+                    switch(param.infoType)
+                    {
+                        case InfoType.None:
+                            this.infoObj.gameObject.SetActive(false);
+                            break;
+
+                        case InfoType.Level:
+                            this.infoObj.gameObject.SetActive(true);
+                            this.infoLevelObj.gameObject.SetActive(true);
+                            this.infoLevelText.text = param.levelText;
+                            this.infoNameObj.gameObject.SetActive(false);
+                            break;
+
+                        case InfoType.Name:
+                            this.infoObj.gameObject.SetActive(true);
+                            this.infoLevelObj.gameObject.SetActive(false);
+                            this.infoNameObj.gameObject.SetActive(true);
+                            this.infoNameText.text = param.nameText;
+                            break;
+                    }
                 }
-
-
-                //미획득이면 또 처리 추가해줘야함.
-                //
-                //
             }
             else
             {
                 this.card.gameObject.SetActive(false);
+                this.starObj.gameObject.SetActive(false);
                 this.not.gameObject.SetActive(false);
-                this.grade.gameObject.SetActive(false);
-                this.gradeJewel.gameObject.SetActive(false);
-                this.expGauge.gameObject.SetActive(false);
-                this.skill.gameObject.SetActive(false);
+                this.newMark.gameObject.SetActive(false);
+                this.redMark.gameObject.SetActive(false);
+                this.infoObj.gameObject.SetActive(false);
                 this.equip.gameObject.SetActive(false);
-                this.redDot.gameObject.SetActive(false);
             }
         }
 

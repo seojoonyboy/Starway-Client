@@ -144,7 +144,7 @@ namespace com.snowballs.SWHJ.presenter
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
             //튜토리얼 매니저 설정
-            yield return this.TutorialManagerOpen();
+            // yield return this.TutorialManagerOpen();
             
             yield return new WaitForSeconds(0.5f);
 
@@ -490,27 +490,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private IEnumerator WaitScoreModeThumbnailImageDownload()
         {
-            string[] stageFiles = System.IO.Directory.GetFiles(AssetPathController.PATH_FOLDER_SCOREMODE_STAGEFILES.ToString(), "*.json");
-
-            for (int i = 0; i < stageFiles.Length; i++)
-            {
-                // if(i > 10) break;
-                
-                System.IO.FileInfo fi = null;
-                try
-                {
-                    fi = new System.IO.FileInfo(stageFiles[i]);
-                    var fileName = System.IO.Path.GetFileName(fi.FullName);
-
-                    this.MakeThumbNailImage(fi.FullName, fileName, fi.CreationTime);
-                }
-                catch (System.IO.FileNotFoundException e)
-                {
-                    Console.WriteLine(e.Message);
-                    continue;
-                }
-            }
-            
+            TextureController.InitThumbNailImages();
             yield return null;
         }
 
@@ -524,66 +504,11 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
-        private void MakeThumbNailImage(string stageFileFullPath, string fileName, DateTime createdAt)
-        {
-            //생성시점이 1분 이내인 경우 해당 스테이지 파일에 대한 썸네일이라고 가정함.
-            string imageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + System.IO.Path.GetFileNameWithoutExtension(fileName) + ".png";
-
-            if (System.IO.File.Exists(imageFullPath))
-            {
-                var fileInfo = new FileInfo(imageFullPath);
-                var timeSpan = fileInfo.CreationTime - createdAt;
-                if (timeSpan.TotalMinutes > 1)
-                {
-                    MakeImage(imageFullPath, createdAt);
-                }
-            }
-            else
-            {
-                MakeImage(imageFullPath, createdAt);
-            }
-
-            void MakeImage(string imageFullPath, DateTime createdDateTime)
-            {
-                // 입력 파라메터
-                string rootPath = "Assets/Resources/Blocks/55";
-                string backgroundImage = "background_9x11.png";
-                
-                // 썸네일을 만들어 스프라이트에 할당한다.
-                StageThumbnail thumbnail = new StageThumbnail(rootPath, backgroundImage);
-
-                var watch = new System.Diagnostics.Stopwatch();
-                Texture2D texture = null;
-
-                watch.Start();
-                try {
-                    texture = thumbnail.Make(stageFileFullPath);
-                    byte[] bytes = texture.EncodeToPNG();
-                    System.IO.File.WriteAllBytes(imageFullPath, bytes);
-                    
-                    var fileInfo = new FileInfo(imageFullPath);
-                    fileInfo.CreationTime = createdDateTime;
-                    
-                } catch (Exception e) {
-                    Debug.LogError(e.ToString());
-                } finally {
-                    watch.Stop();
-                }
-                Debug.Log("Generated Thumbnail Time: " + watch.ElapsedMilliseconds + " ms");
-            }
-        }
-
 
         private IEnumerator LoadLoginScene()
         {
             yield return new WaitForSeconds(1.0f);
-
             SceneController.OpenScene(SceneController.Scene.Login);
-
-            /*AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("Login");
-            while (! asyncLoad.isDone) {
-                yield return null;
-            }*/
         }
     }
 }

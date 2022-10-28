@@ -60,6 +60,18 @@ namespace Snowballs.Sheets
 		private SheetData<Advertisement> _Advertisement;
 		public SheetData<Advertisement> Advertisement { get { return _Advertisement; } }
 
+		private SheetData<ArtistInfoSon> _ArtistInfoSon;
+		public SheetData<ArtistInfoSon> ArtistInfoSon { get { return _ArtistInfoSon; } }
+
+		private SheetData<ArtistLevelUpInfoSon> _ArtistLevelUpInfoSon;
+		public SheetData<ArtistLevelUpInfoSon> ArtistLevelUpInfoSon { get { return _ArtistLevelUpInfoSon; } }
+
+		private SheetData<ArtistLocaleSon> _ArtistLocaleSon;
+		public SheetData<ArtistLocaleSon> ArtistLocaleSon { get { return _ArtistLocaleSon; } }
+
+		private SheetData<ArtistResourceSon> _ArtistResourceSon;
+		public SheetData<ArtistResourceSon> ArtistResourceSon { get { return _ArtistResourceSon; } }
+
 		private SheetData<ArtistVoice> _ArtistVoice;
 		public SheetData<ArtistVoice> ArtistVoice { get { return _ArtistVoice; } }
 
@@ -68,6 +80,12 @@ namespace Snowballs.Sheets
 
 		private SheetData<Buff> _Buff;
 		public SheetData<Buff> Buff { get { return _Buff; } }
+
+		private SheetData<CardEnhanceItemInfoSon> _CardEnhanceItemInfoSon;
+		public SheetData<CardEnhanceItemInfoSon> CardEnhanceItemInfoSon { get { return _CardEnhanceItemInfoSon; } }
+
+		private SheetData<CardExpSon> _CardExpSon;
+		public SheetData<CardExpSon> CardExpSon { get { return _CardExpSon; } }
 
 		private SheetData<CardExtraResource> _CardExtraResource;
 		public SheetData<CardExtraResource> CardExtraResource { get { return _CardExtraResource; } }
@@ -88,8 +106,27 @@ namespace Snowballs.Sheets
 			return new List<CardFrameBundle>(list.Values);
 		}
 
+		private SheetData<CardFrameBundleSon> _CardFrameBundleSon;
+		public SheetData<CardFrameBundleSon> CardFrameBundleSon { get { return _CardFrameBundleSon; } }
+		public List<CardFrameBundleSon> GetCardFrameBundleSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardFrameBundleSon>();
+			foreach (CardFrameBundleSon data in CardFrameBundleSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardFrameBundleSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardFrameBundleSon[data.Code]);
+				}
+			}
+			return new List<CardFrameBundleSon>(list.Values);
+		}
+
 		private SheetData<CardFrameGacha> _CardFrameGacha;
 		public SheetData<CardFrameGacha> CardFrameGacha { get { return _CardFrameGacha; } }
+
+		private SheetData<CardFrameGachaSon> _CardFrameGachaSon;
+		public SheetData<CardFrameGachaSon> CardFrameGachaSon { get { return _CardFrameGachaSon; } }
 
 		private SheetData<CardFrameLocale> _CardFrameLocale;
 		public SheetData<CardFrameLocale> CardFrameLocale { get { return _CardFrameLocale; } }
@@ -110,8 +147,27 @@ namespace Snowballs.Sheets
 			return new List<CardFramePackage>(list.Values);
 		}
 
+		private SheetData<CardFramePackageSon> _CardFramePackageSon;
+		public SheetData<CardFramePackageSon> CardFramePackageSon { get { return _CardFramePackageSon; } }
+		public List<CardFramePackageSon> GetCardFramePackageSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardFramePackageSon>();
+			foreach (CardFramePackageSon data in CardFramePackageSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardFramePackageSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardFramePackageSon[data.Code]);
+				}
+			}
+			return new List<CardFramePackageSon>(list.Values);
+		}
+
 		private SheetData<CardFrameParts> _CardFrameParts;
 		public SheetData<CardFrameParts> CardFrameParts { get { return _CardFrameParts; } }
+
+		private SheetData<CardFramePartsSon> _CardFramePartsSon;
+		public SheetData<CardFramePartsSon> CardFramePartsSon { get { return _CardFramePartsSon; } }
 
 		private SheetData<CardFrameResource> _CardFrameResource;
 		public SheetData<CardFrameResource> CardFrameResource { get { return _CardFrameResource; } }
@@ -119,8 +175,27 @@ namespace Snowballs.Sheets
 		private SheetData<CardFrameSet> _CardFrameSet;
 		public SheetData<CardFrameSet> CardFrameSet { get { return _CardFrameSet; } }
 
+		private SheetData<CardFrameSetSon> _CardFrameSetSon;
+		public SheetData<CardFrameSetSon> CardFrameSetSon { get { return _CardFrameSetSon; } }
+
 		private SheetData<CardGacha> _CardGacha;
 		public SheetData<CardGacha> CardGacha { get { return _CardGacha; } }
+
+		private SheetData<CardGachaEventSon> _CardGachaEventSon;
+		public SheetData<CardGachaEventSon> CardGachaEventSon { get { return _CardGachaEventSon; } }
+		public List<CardGachaEventSon> GetCardGachaEventSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardGachaEventSon>();
+			foreach (CardGachaEventSon data in CardGachaEventSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardGachaEventSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardGachaEventSon[data.Code]);
+				}
+			}
+			return new List<CardGachaEventSon>(list.Values);
+		}
 
 		private SheetData<CardGachaInfo> _CardGachaInfo;
 		public SheetData<CardGachaInfo> CardGachaInfo { get { return _CardGachaInfo; } }
@@ -136,6 +211,22 @@ namespace Snowballs.Sheets
 				}
 			}
 			return new List<CardGachaInfo>(list.Values);
+		}
+
+		private SheetData<CardGachaLvUpPackageSon> _CardGachaLvUpPackageSon;
+		public SheetData<CardGachaLvUpPackageSon> CardGachaLvUpPackageSon { get { return _CardGachaLvUpPackageSon; } }
+		public List<CardGachaLvUpPackageSon> GetCardGachaLvUpPackageSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardGachaLvUpPackageSon>();
+			foreach (CardGachaLvUpPackageSon data in CardGachaLvUpPackageSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardGachaLvUpPackageSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardGachaLvUpPackageSon[data.Code]);
+				}
+			}
+			return new List<CardGachaLvUpPackageSon>(list.Values);
 		}
 
 		private SheetData<CardGachaPackage> _CardGachaPackage;
@@ -154,6 +245,22 @@ namespace Snowballs.Sheets
 			return new List<CardGachaPackage>(list.Values);
 		}
 
+		private SheetData<CardGachaPackageSon> _CardGachaPackageSon;
+		public SheetData<CardGachaPackageSon> CardGachaPackageSon { get { return _CardGachaPackageSon; } }
+		public List<CardGachaPackageSon> GetCardGachaPackageSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardGachaPackageSon>();
+			foreach (CardGachaPackageSon data in CardGachaPackageSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardGachaPackageSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardGachaPackageSon[data.Code]);
+				}
+			}
+			return new List<CardGachaPackageSon>(list.Values);
+		}
+
 		private SheetData<CardGachaPrice> _CardGachaPrice;
 		public SheetData<CardGachaPrice> CardGachaPrice { get { return _CardGachaPrice; } }
 		public List<CardGachaPrice> GetCardGachaPriceListByBundle(Int32 key)
@@ -169,6 +276,9 @@ namespace Snowballs.Sheets
 			}
 			return new List<CardGachaPrice>(list.Values);
 		}
+
+		private SheetData<CardGachaSon> _CardGachaSon;
+		public SheetData<CardGachaSon> CardGachaSon { get { return _CardGachaSon; } }
 
 		private SheetData<CardGrade> _CardGrade;
 		public SheetData<CardGrade> CardGrade { get { return _CardGrade; } }
@@ -189,11 +299,52 @@ namespace Snowballs.Sheets
 			return new List<CardGradeReward>(list.Values);
 		}
 
+		private SheetData<CardGradeRewardSon> _CardGradeRewardSon;
+		public SheetData<CardGradeRewardSon> CardGradeRewardSon { get { return _CardGradeRewardSon; } }
+		public List<CardGradeRewardSon> GetCardGradeRewardSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardGradeRewardSon>();
+			foreach (CardGradeRewardSon data in CardGradeRewardSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardGradeRewardSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardGradeRewardSon[data.Code]);
+				}
+			}
+			return new List<CardGradeRewardSon>(list.Values);
+		}
+
+		private SheetData<CardGradeSon> _CardGradeSon;
+		public SheetData<CardGradeSon> CardGradeSon { get { return _CardGradeSon; } }
+		public List<CardGradeSon> GetCardGradeSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardGradeSon>();
+			foreach (CardGradeSon data in CardGradeSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardGradeSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardGradeSon[data.Code]);
+				}
+			}
+			return new List<CardGradeSon>(list.Values);
+		}
+
 		private SheetData<CardInfo> _CardInfo;
 		public SheetData<CardInfo> CardInfo { get { return _CardInfo; } }
 
+		private SheetData<CardInfoSon> _CardInfoSon;
+		public SheetData<CardInfoSon> CardInfoSon { get { return _CardInfoSon; } }
+
+		private SheetData<CardLvUpItemInfoSon> _CardLvUpItemInfoSon;
+		public SheetData<CardLvUpItemInfoSon> CardLvUpItemInfoSon { get { return _CardLvUpItemInfoSon; } }
+
 		private SheetData<CardPartsInfo> _CardPartsInfo;
 		public SheetData<CardPartsInfo> CardPartsInfo { get { return _CardPartsInfo; } }
+
+		private SheetData<CardPartsInfoSon> _CardPartsInfoSon;
+		public SheetData<CardPartsInfoSon> CardPartsInfoSon { get { return _CardPartsInfoSon; } }
 
 		private SheetData<CardProfileLocale> _CardProfileLocale;
 		public SheetData<CardProfileLocale> CardProfileLocale { get { return _CardProfileLocale; } }
@@ -218,6 +369,22 @@ namespace Snowballs.Sheets
 				}
 			}
 			return new List<CardSkillSet>(list.Values);
+		}
+
+		private SheetData<CardSkillSetSon> _CardSkillSetSon;
+		public SheetData<CardSkillSetSon> CardSkillSetSon { get { return _CardSkillSetSon; } }
+		public List<CardSkillSetSon> GetCardSkillSetSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardSkillSetSon>();
+			foreach (CardSkillSetSon data in CardSkillSetSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardSkillSetSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardSkillSetSon[data.Code]);
+				}
+			}
+			return new List<CardSkillSetSon>(list.Values);
 		}
 
 		private SheetData<ChallengeStage> _ChallengeStage;
@@ -512,8 +679,62 @@ namespace Snowballs.Sheets
 		private SheetData<ProfileResource> _ProfileResource;
 		public SheetData<ProfileResource> ProfileResource { get { return _ProfileResource; } }
 
+		private SheetData<ProfileSon> _ProfileSon;
+		public SheetData<ProfileSon> ProfileSon { get { return _ProfileSon; } }
+
 		private SheetData<RecommendStore> _RecommendStore;
 		public SheetData<RecommendStore> RecommendStore { get { return _RecommendStore; } }
+
+		private SheetData<ScoreBuffCardSon> _ScoreBuffCardSon;
+		public SheetData<ScoreBuffCardSon> ScoreBuffCardSon { get { return _ScoreBuffCardSon; } }
+		public List<ScoreBuffCardSon> GetScoreBuffCardSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ScoreBuffCardSon>();
+			foreach (ScoreBuffCardSon data in ScoreBuffCardSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ScoreBuffCardSon.ContainsCode(data.Code))
+						list.Add(data.Code, ScoreBuffCardSon[data.Code]);
+				}
+			}
+			return new List<ScoreBuffCardSon>(list.Values);
+		}
+
+		private SheetData<ScoreModeInfoSon> _ScoreModeInfoSon;
+		public SheetData<ScoreModeInfoSon> ScoreModeInfoSon { get { return _ScoreModeInfoSon; } }
+
+		private SheetData<ScoreModeStageSon> _ScoreModeStageSon;
+		public SheetData<ScoreModeStageSon> ScoreModeStageSon { get { return _ScoreModeStageSon; } }
+		public List<ScoreModeStageSon> GetScoreModeStageSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ScoreModeStageSon>();
+			foreach (ScoreModeStageSon data in ScoreModeStageSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ScoreModeStageSon.ContainsCode(data.Code))
+						list.Add(data.Code, ScoreModeStageSon[data.Code]);
+				}
+			}
+			return new List<ScoreModeStageSon>(list.Values);
+		}
+
+		private SheetData<ScoreRewardSon> _ScoreRewardSon;
+		public SheetData<ScoreRewardSon> ScoreRewardSon { get { return _ScoreRewardSon; } }
+		public List<ScoreRewardSon> GetScoreRewardSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ScoreRewardSon>();
+			foreach (ScoreRewardSon data in ScoreRewardSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ScoreRewardSon.ContainsCode(data.Code))
+						list.Add(data.Code, ScoreRewardSon[data.Code]);
+				}
+			}
+			return new List<ScoreRewardSon>(list.Values);
+		}
 
 		private SheetData<SlotItem> _SlotItem;
 		public SheetData<SlotItem> SlotItem { get { return _SlotItem; } }
@@ -592,6 +813,28 @@ namespace Snowballs.Sheets
 		private SheetData<SystemResource> _SystemResource;
 		public SheetData<SystemResource> SystemResource { get { return _SystemResource; } }
 
+		private SheetData<ThemeBonusSon> _ThemeBonusSon;
+		public SheetData<ThemeBonusSon> ThemeBonusSon { get { return _ThemeBonusSon; } }
+		public List<ThemeBonusSon> GetThemeBonusSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ThemeBonusSon>();
+			foreach (ThemeBonusSon data in ThemeBonusSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ThemeBonusSon.ContainsCode(data.Code))
+						list.Add(data.Code, ThemeBonusSon[data.Code]);
+				}
+			}
+			return new List<ThemeBonusSon>(list.Values);
+		}
+
+		private SheetData<ThemeInfoSon> _ThemeInfoSon;
+		public SheetData<ThemeInfoSon> ThemeInfoSon { get { return _ThemeInfoSon; } }
+
+		private SheetData<ThemeLocaleSon> _ThemeLocaleSon;
+		public SheetData<ThemeLocaleSon> ThemeLocaleSon { get { return _ThemeLocaleSon; } }
+
 		private SheetData<TimeChargeItemInfo> _TimeChargeItemInfo;
 		public SheetData<TimeChargeItemInfo> TimeChargeItemInfo { get { return _TimeChargeItemInfo; } }
 
@@ -628,6 +871,26 @@ namespace Snowballs.Sheets
 					_Advertisement = new SheetData<Advertisement>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "ArtistInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ArtistInfoSon>>(json);
+					_ArtistInfoSon = new SheetData<ArtistInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ArtistLevelUpInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ArtistLevelUpInfoSon>>(json);
+					_ArtistLevelUpInfoSon = new SheetData<ArtistLevelUpInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ArtistLocaleSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ArtistLocaleSon>>(json);
+					_ArtistLocaleSon = new SheetData<ArtistLocaleSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ArtistResourceSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ArtistResourceSon>>(json);
+					_ArtistResourceSon = new SheetData<ArtistResourceSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "ArtistVoice": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ArtistVoice>>(json);
 					_ArtistVoice = new SheetData<ArtistVoice>(sheet.rows.ToDictionary(m => m.Code));
@@ -643,6 +906,16 @@ namespace Snowballs.Sheets
 					_Buff = new SheetData<Buff>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardEnhanceItemInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardEnhanceItemInfoSon>>(json);
+					_CardEnhanceItemInfoSon = new SheetData<CardEnhanceItemInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardExpSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardExpSon>>(json);
+					_CardExpSon = new SheetData<CardExpSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardExtraResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardExtraResource>>(json);
 					_CardExtraResource = new SheetData<CardExtraResource>(sheet.rows.ToDictionary(m => m.Code));
@@ -653,9 +926,19 @@ namespace Snowballs.Sheets
 					_CardFrameBundle = new SheetData<CardFrameBundle>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardFrameBundleSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardFrameBundleSon>>(json);
+					_CardFrameBundleSon = new SheetData<CardFrameBundleSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardFrameGacha": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardFrameGacha>>(json);
 					_CardFrameGacha = new SheetData<CardFrameGacha>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardFrameGachaSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardFrameGachaSon>>(json);
+					_CardFrameGachaSon = new SheetData<CardFrameGachaSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardFrameLocale": {
@@ -668,9 +951,19 @@ namespace Snowballs.Sheets
 					_CardFramePackage = new SheetData<CardFramePackage>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardFramePackageSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardFramePackageSon>>(json);
+					_CardFramePackageSon = new SheetData<CardFramePackageSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardFrameParts": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardFrameParts>>(json);
 					_CardFrameParts = new SheetData<CardFrameParts>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardFramePartsSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardFramePartsSon>>(json);
+					_CardFramePartsSon = new SheetData<CardFramePartsSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardFrameResource": {
@@ -683,9 +976,19 @@ namespace Snowballs.Sheets
 					_CardFrameSet = new SheetData<CardFrameSet>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardFrameSetSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardFrameSetSon>>(json);
+					_CardFrameSetSon = new SheetData<CardFrameSetSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardGacha": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardGacha>>(json);
 					_CardGacha = new SheetData<CardGacha>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardGachaEventSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardGachaEventSon>>(json);
+					_CardGachaEventSon = new SheetData<CardGachaEventSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardGachaInfo": {
@@ -693,14 +996,29 @@ namespace Snowballs.Sheets
 					_CardGachaInfo = new SheetData<CardGachaInfo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardGachaLvUpPackageSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardGachaLvUpPackageSon>>(json);
+					_CardGachaLvUpPackageSon = new SheetData<CardGachaLvUpPackageSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardGachaPackage": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardGachaPackage>>(json);
 					_CardGachaPackage = new SheetData<CardGachaPackage>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardGachaPackageSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardGachaPackageSon>>(json);
+					_CardGachaPackageSon = new SheetData<CardGachaPackageSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardGachaPrice": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardGachaPrice>>(json);
 					_CardGachaPrice = new SheetData<CardGachaPrice>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardGachaSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardGachaSon>>(json);
+					_CardGachaSon = new SheetData<CardGachaSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardGrade": {
@@ -713,14 +1031,39 @@ namespace Snowballs.Sheets
 					_CardGradeReward = new SheetData<CardGradeReward>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardGradeRewardSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardGradeRewardSon>>(json);
+					_CardGradeRewardSon = new SheetData<CardGradeRewardSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardGradeSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardGradeSon>>(json);
+					_CardGradeSon = new SheetData<CardGradeSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardInfo>>(json);
 					_CardInfo = new SheetData<CardInfo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardInfoSon>>(json);
+					_CardInfoSon = new SheetData<CardInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardLvUpItemInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardLvUpItemInfoSon>>(json);
+					_CardLvUpItemInfoSon = new SheetData<CardLvUpItemInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardPartsInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardPartsInfo>>(json);
 					_CardPartsInfo = new SheetData<CardPartsInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardPartsInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardPartsInfoSon>>(json);
+					_CardPartsInfoSon = new SheetData<CardPartsInfoSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardProfileLocale": {
@@ -741,6 +1084,11 @@ namespace Snowballs.Sheets
 				case "CardSkillSet": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardSkillSet>>(json);
 					_CardSkillSet = new SheetData<CardSkillSet>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardSkillSetSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardSkillSetSon>>(json);
+					_CardSkillSetSon = new SheetData<CardSkillSetSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "ChallengeStage": {
@@ -948,9 +1296,34 @@ namespace Snowballs.Sheets
 					_ProfileResource = new SheetData<ProfileResource>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "ProfileSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ProfileSon>>(json);
+					_ProfileSon = new SheetData<ProfileSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "RecommendStore": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RecommendStore>>(json);
 					_RecommendStore = new SheetData<RecommendStore>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ScoreBuffCardSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ScoreBuffCardSon>>(json);
+					_ScoreBuffCardSon = new SheetData<ScoreBuffCardSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ScoreModeInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ScoreModeInfoSon>>(json);
+					_ScoreModeInfoSon = new SheetData<ScoreModeInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ScoreModeStageSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ScoreModeStageSon>>(json);
+					_ScoreModeStageSon = new SheetData<ScoreModeStageSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ScoreRewardSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ScoreRewardSon>>(json);
+					_ScoreRewardSon = new SheetData<ScoreRewardSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "SlotItem": {
@@ -1036,6 +1409,21 @@ namespace Snowballs.Sheets
 				case "SystemResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<SystemResource>>(json);
 					_SystemResource = new SheetData<SystemResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ThemeBonusSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ThemeBonusSon>>(json);
+					_ThemeBonusSon = new SheetData<ThemeBonusSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ThemeInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ThemeInfoSon>>(json);
+					_ThemeInfoSon = new SheetData<ThemeInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ThemeLocaleSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ThemeLocaleSon>>(json);
+					_ThemeLocaleSon = new SheetData<ThemeLocaleSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "TimeChargeItemInfo": {
