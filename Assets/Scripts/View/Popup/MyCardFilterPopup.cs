@@ -27,6 +27,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
     {
         Row2,
         Row3,
+        RowT,
     }
 
 

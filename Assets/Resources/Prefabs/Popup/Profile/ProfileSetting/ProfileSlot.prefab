@@ -549,10 +549,6 @@ MonoBehaviour:
   texImage: {fileID: 0}
   lockObj: {fileID: 376971428293378726}
   equipObj: {fileID: 8211889944904872782}
-  code: 0
-  isEquip: 0
-  isLock: 0
-  isTex: {fileID: 0}
 --- !u!1 &7898114893418161285
 GameObject:
   m_ObjectHideFlags: 0

@@ -29,7 +29,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     private List<Params> _data;
     public List<Params> data => this._data;
 
-    Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
+    Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
 
     public int NumberOfCellsPerRow
     {
@@ -54,6 +54,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public int _maxCount => this.maxCount;
 
     BusinessCellView.OnEventListener onEventListener;
+
+    private static int sortCount=-1;
 
    
     public override void OnOpen()
@@ -112,13 +114,25 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
             otherPlayerItem.path = downloadPath;
 
-            _data.Add(otherPlayerItem);
+            if (sortCount == 1)
+            {
+                if (otherPlayerItem.isLocked == true)
+                {
+                    _data.Add(otherPlayerItem);
+                }
+            }
+            else
+            {
+                _data.Add(otherPlayerItem);
+            }
         }
 
         
         this.maxCount = profilePools.Count;
 
         this.scroller.ReloadData();
+
+        sortCount = -1;
     }
 
     public int GetNumberOfCells(EnhancedScroller scroller)
@@ -149,17 +163,35 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
-        param = ViewController.GetMyProfileFilterParam(this.profileList);
+        param = ViewController.GetBusinessFilterParam(this.BusinessList);
 
         var popup = Popup.Load("Profile/BusinessCard/BusinessFilterPopup", param, (popup, result) =>
         {
-
             if (result.isOnOk)
             {
-                //var filterPopup = (MyCardFilterPopup)popup;
+                var filterPopup = (MyCardFilterPopup)popup;
 
-                //var param = filterPopup.GetParam();
+                var param = filterPopup.GetParam();
 
+                if(param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
+                {
+                    if (des[0] == 0)
+                    {
+                        sortCount = des[0];
+                        SetData();
+                    }
+                    else if (des[0] == 1)
+                    {
+                        sortCount = des[0];
+                        SetData();
+                    }
+                    else if (des[0] ==0 && des[1]==1)
+                    {
+
+                        SetData();
+                    }
+                }
+                
                 //this.selectedList = param.selectedList;
 
                 //cardResource = ViewController.GetFilterOrderCardItem(true, param.selectedList);
@@ -168,7 +200,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 ////GameStorage.MyCardStorage.SetMySortCardDataList();
 
                 //// ViewController.SetMyCardFilterData(param.selectedList);
-                ////  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
+                //GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
 
                 //this.SetData((Params)this.paramBuffer);
             }
