@@ -446,38 +446,6 @@ public static class TextureController
     }
 
     /// <summary>
-    /// 직전 만료된 스코어 모드 + 만료되지 않은 ScoreModeInfo의 Code 값 목록을 반환
-    /// </summary>
-    private static List<int> GetDisplayedScoreModeCodes()
-    {
-        List<int> requiredScoreModeCodes = new List<int>();
-
-        var totalScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
-        
-        //만료된 신규모드 정보 목록
-        var expiredScoreModeInfoList = totalScoreModeInfoList
-            .ToList()
-            .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime);
-
-        //가장 마지막에 만료된 정보 목록
-        var lastExpiredScoreModeInfoSon = expiredScoreModeInfoList
-            .OrderBy(x => x.AdjustEndAt)
-            .FirstOrDefault();
-
-        //전체 목록에서 가장 마지막에 만료된 ScoreMode를 제외하고 만료된 것은 모두 대상에서 제외해 준다. 
-        if (lastExpiredScoreModeInfoSon != null)
-        {
-            expiredScoreModeInfoList.Remove(lastExpiredScoreModeInfoSon);
-            totalScoreModeInfoList = totalScoreModeInfoList.Except(expiredScoreModeInfoList).ToList();
-        }
-
-        foreach (ScoreModeInfoSon scoreModeInfo in totalScoreModeInfoList)
-            requiredScoreModeCodes.Add(scoreModeInfo.Code);
-        
-        return requiredScoreModeCodes;
-    }
-
-    /// <summary>
     /// 직전 만료된 스코어 모드를 제외하고 만료된 썸네일 이미지 파일들을 제거해 준다.
     /// </summary>
     private static void RemoveExpiredThumbNailImages()
@@ -522,8 +490,10 @@ public static class TextureController
     {
         if(SBDataSheet.Instance == null) return;
         if(SBTime.Instance == null) return;
+
+        ThumbnailStorage thumbnailStorage = GameStorage.Instance.GetStorage<ThumbnailStorage>();
+        var displayScoreModeCodes = thumbnailStorage.GetDisplayedScoreModeCodes();
         
-        var displayScoreModeCodes = GetDisplayedScoreModeCodes();
         foreach (int scoreModeCode in displayScoreModeCodes)
         {
             var targetStages = SBDataSheet.Instance.ScoreModeStageSon.Values

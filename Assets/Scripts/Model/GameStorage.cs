@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
@@ -6089,4 +6090,88 @@ namespace com.snowballs.SWHJ.client.model
         }
     }
 }
+
+    public class ThumbnailStorage : Storage
+    {
+        private Dictionary<string, string> thumbnailImageDict;
+        public ThumbnailStorage()
+        {
+            this.thumbnailImageDict = new Dictionary<string, string>();
+        }
+
+        /// <summary>
+        /// 직전 만료된 스코어 모드 + 만료되지 않은 ScoreModeInfo의 Code 값 목록을 반환
+        /// </summary>
+        public List<int> GetDisplayedScoreModeCodes()
+        {
+            List<int> requiredScoreModeCodes = new List<int>();
+            
+            var totalScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
+        
+            //만료된 신규모드 정보 목록
+            var expiredScoreModeInfoList = totalScoreModeInfoList
+                .ToList()
+                .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime);
+
+            //가장 마지막에 만료된 정보 목록
+            var lastExpiredScoreModeInfoSon = expiredScoreModeInfoList
+                .OrderBy(x => x.AdjustEndAt)
+                .FirstOrDefault();
+
+            //전체 목록에서 가장 마지막에 만료된 ScoreMode를 제외하고 만료된 것은 모두 대상에서 제외해 준다. 
+            if (lastExpiredScoreModeInfoSon != null)
+            {
+                expiredScoreModeInfoList.Remove(lastExpiredScoreModeInfoSon);
+                totalScoreModeInfoList = totalScoreModeInfoList.Except(expiredScoreModeInfoList).ToList();
+            }
+
+            foreach (ScoreModeInfoSon scoreModeInfo in totalScoreModeInfoList)
+                requiredScoreModeCodes.Add(scoreModeInfo.Code);
+        
+            return requiredScoreModeCodes;
+        }
+
+        //note. Image 파일 생성 시점보다 이후에 호출되어야 함
+        public void UpdateThumbnailDictionary()
+        {
+            this.thumbnailImageDict.Clear();
+
+            string thumbnailDir = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString();
+            var thumbnailFiles = Directory.GetFiles(thumbnailDir);
+
+            foreach (string filePath in thumbnailFiles)
+            {
+                if (File.Exists(filePath))
+                {
+                    string fileName = Path.GetFileNameWithoutExtension(filePath);
+                    this.thumbnailImageDict.Add(fileName, filePath);
+                }
+            }
+        }
+
+        public void GetThumbnailTexture(string collectionAddress, Action<Texture2D> cb)
+        {
+            CoroutineTaskManager.AddTask(_GetTexture(collectionAddress, cb));
+            
+            IEnumerator _GetTexture(string collectionAddress, Action<Texture2D> cb)
+            {
+                string stageFileFullPath = AssetPathController.PATH_FOLDER_ASSETS + collectionAddress;
+                string stageFileName = Path.GetFileNameWithoutExtension(stageFileFullPath);
+                string thumbNailImageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + stageFileName + ".jpg";
+                
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, thumbNailImageFullPath);
+
+                bool isFinished = false;
+                Texture2D texture = null;
+                TextureController.GetTexture(downloadPath, false, (isSuccess, _texture) =>
+                {
+                    texture = _texture;
+                    isFinished = true;
+                });
+
+                yield return new WaitUntil(() => isFinished);
+                cb?.Invoke(texture);
+            }
+        }
+    }
 }

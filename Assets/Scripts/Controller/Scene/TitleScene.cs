@@ -130,7 +130,11 @@ namespace com.snowballs.SWHJ.presenter
             msg = "Wait AssetData Check...";
             titleView.UpdateLoadingText(msg);
             GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
+            GameStorage.Instance.OpenSubStorage(new ThumbnailStorage());
+            
             yield return WaitAssetDataCheck();
+            
+            GameStorage.Instance.GetStorage<ThumbnailStorage>().UpdateThumbnailDictionary();
             
             msg = "Open Storage...";
             titleView.UpdateLoadingText(msg);
