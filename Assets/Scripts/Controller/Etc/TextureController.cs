@@ -449,19 +449,19 @@ public static class TextureController
         if(SBTime.Instance == null) return;
         
         //기간이 지난 ScoreMode에 대한 Image들을 제거한다.
-        var expiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfo.Values
+        var expiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values
             .ToList()
             .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime);
         
         if(expiredScoreModeInfoList.Count == 0) return;
 
-        foreach (ScoreModeInfo scoreModeInfo in expiredScoreModeInfoList)
+        foreach (ScoreModeInfoSon scoreModeInfo in expiredScoreModeInfoList)
         {
-            var targetStages = SBDataSheet.Instance.ScoreModeStage.Values
+            var targetStages = SBDataSheet.Instance.ScoreModeStageSon.Values
                 .ToList()
                 .FindAll(x => x.Bundle == scoreModeInfo.Code);
 
-            foreach (ScoreModeStage scoreModeStage in targetStages)
+            foreach (ScoreModeStageSon scoreModeStage in targetStages)
             {
                 var stageFileName = Path.GetFileName(
                     AssetPathController.PATH_FOLDER_ASSETS + scoreModeStage.CollectionAddress
@@ -481,19 +481,19 @@ public static class TextureController
         if(SBTime.Instance == null) return;
         
         //기간이 지나지 않은 ScoreMode에 대한 Image들을 생성한다. [이미지 파일이 없는 경우]
-        var noneExpiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfo.Values
+        var noneExpiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values
             .ToList()
             .FindAll(x => x.DT_AdjustEndAt >= SBTime.Instance.ServerTime);
         
         if(noneExpiredScoreModeInfoList.Count == 0) return;
 
-        foreach (ScoreModeInfo scoreModeInfo in noneExpiredScoreModeInfoList)
+        foreach (ScoreModeInfoSon scoreModeInfo in noneExpiredScoreModeInfoList)
         {
-            var targetStages = SBDataSheet.Instance.ScoreModeStage.Values
+            var targetStages = SBDataSheet.Instance.ScoreModeStageSon.Values
                 .ToList()
                 .FindAll(x => x.Bundle == scoreModeInfo.Code);
 
-            foreach (ScoreModeStage scoreModeStage in targetStages)
+            foreach (ScoreModeStageSon scoreModeStage in targetStages)
             {
                 if (!canMake) return;
                 canMake = false;
