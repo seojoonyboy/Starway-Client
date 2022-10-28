@@ -6,6 +6,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
+using System.Globalization;
 
 public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -25,10 +26,10 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     [HideInInspector]
     public MyCardStorage.CardItem decoCard = null;
 
-
     // 내 정보 베스트 카드 리스트.
     [HideInInspector]
-    public List<MyCardStorage.CardItem> bestCardList = new List<MyCardStorage.CardItem>();
+    public List<MyCardStorage.CardItem> bestLeaderList = new List<MyCardStorage.CardItem>();
+  
 
     public enum PopupType
     {
@@ -168,6 +169,23 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
                 // bestCardList 초기화 코드 추가 필요.
 
+                for (int i = 0; i < param.artistCount; i++)
+                {
+                    this.bestLeaderList.Add(null);
+                }
+
+                for (int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
+                {
+                    if (GameStorage.MyCardStorage.BestLeaderCards[i] != null)
+                    {
+                        bestLeaderList[i] = GameStorage.MyCardStorage.BestLeaderCards[i];
+                    }
+                    else
+                    {
+                        bestLeaderList[i] = null;
+                    }
+                }
+
                 break;
         }
     }
@@ -277,6 +295,21 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 case PopupType.BestCard:
 
                     // 베스트 카드 장비 여부 데이터 셋팅 필요.
+                    param.isEquip = bestLeaderList.Contains(Cards[dataIndex]);
+
+                    if (param.isEquip)
+                    {
+                        for (int i = 0; i < bestLeaderList.Count; i++)
+                        {
+                            if (bestLeaderList[i] != null)
+                            {
+                                if (bestLeaderList[i] == Cards[dataIndex])
+                                {
+                                    param.equipIndex = i;
+                                }
+                            }
+                        }
+                    }
 
                     break;
             }
@@ -424,6 +457,29 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             case PopupType.BestCard:
 
                 // bestCardList 데이터 셋팅 필요.
+
+                if (this.bestLeaderList.Contains(Cards[dataIndex]))
+                {
+                    for (int i = 0; i < this.bestLeaderList.Count; i++)
+                    {
+                        if (this.bestLeaderList[i] == Cards[dataIndex])
+                        {
+                            this.bestLeaderList[i] = null;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < this.bestLeaderList.Count; i++)
+                    {
+                        if (this.bestLeaderList[i] == null)
+                        {
+                            this.bestLeaderList[i] = Cards[dataIndex];
+                            break;
+                        }
+                    }
+                }
 
                 break;
         }

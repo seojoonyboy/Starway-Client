@@ -1995,9 +1995,13 @@ namespace com.snowballs.SWHJ.client.model
 
         public List<CardItem> PreBattleLeaderCards { get; private set; }
 
+        public List<CardItem> PreBestLeaderCards { get; private set; }
+                
         public List<CardItem> LeaderCards { get; private set; }
 
         public List<CardItem> BattleLeaderCards { get; private set; }
+
+        public List<CardItem> BestLeaderCards { get; private set; }
 
         public CardItem selectedCard { get; private set; }
 
@@ -2927,6 +2931,37 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public void SetBestLeaderCard()
+        {
+            this.BestLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+
+            List<string> temp = new List<string>();
+
+            string[] split = BestCardLeader.Split("&");
+
+            temp = split.ToList();
+
+
+            // 임시임. 수정필요.
+            for (int i = 0; i < 8; i++)
+            {
+                if (temp[i] != "0")
+                {
+                    this.BestLeaderCards[i] = myCardResource.Find(x => x.cardID == int.Parse(temp[i]));
+                }
+                else
+                {
+                    this.BestLeaderCards[i] = null;
+                }
+            }
+        }
+
+        public string BestCardLeader
+        {
+            get { return PlayerPrefs.GetString("BattleCardLeader", "0&0&0&0&0&0&0&0"); }
+            set { PlayerPrefs.SetString("BattleCardLeader", value); }
+        }        
+
         public void SetMyCardMainCardResource(List<CardItem> cardList)
         {
             this.myCardMainCardResource = cardList;
@@ -3080,6 +3115,7 @@ namespace com.snowballs.SWHJ.client.model
 
             this.SetLeaderCard();
             this.SetBattleLeaderCard();
+            this.SetBestLeaderCard();
         }
 
         public void UpdateMyCardDataList()
@@ -3208,6 +3244,20 @@ namespace com.snowballs.SWHJ.client.model
             return isEquip;
         }
 
+        public bool IsEquipBestCard(CardItem card)
+        {
+            bool isEquip = false;
+            for (int i = 0; i < GameStorage.Instance.GetStorage<MyCardStorage>().BestLeaderCards.Count; i++)
+            {
+                if (GameStorage.Instance.GetStorage<MyCardStorage>().BestLeaderCards[i] == card)
+                {
+                    isEquip = true;
+                }
+            }
+
+            return isEquip;
+        }
+
         public bool IsAllEquip()
         {
             bool isAllEquip = true;
@@ -3279,6 +3329,11 @@ namespace com.snowballs.SWHJ.client.model
             this.BattleLeaderCards = cardList;
         }
 
+        public void SetBestLeaderCard(List<CardItem> cardList)
+        {
+            this.BestLeaderCards = cardList;
+        }
+
         public int GetLeaderCardEmptyIndex()
         {
             for (int i = 0; i < this.LeaderCards.Count; i++)
@@ -3297,6 +3352,19 @@ namespace com.snowballs.SWHJ.client.model
             for (int i = 0; i < this.BattleLeaderCards.Count; i++)
             {
                 if (this.BattleLeaderCards[i] == null)
+                {
+                    return i + 1;
+                }
+            }
+
+            return -1;
+        }
+
+        public int GetBestLeaderCardEmptyIndex()
+        {
+            for (int i = 0; i < this.BestLeaderCards.Count; i++)
+            {
+                if (this.BestLeaderCards[i] == null)
                 {
                     return i + 1;
                 }
@@ -3324,6 +3392,20 @@ namespace com.snowballs.SWHJ.client.model
             for (int i = 0; i < this.BattleLeaderCards.Count; i++)
             {
                 if (this.BattleLeaderCards[i] != null)
+                {
+                    count += 1;
+                }
+            }
+
+            return count;
+        }
+
+        public int GetBestLeaderCardCount()
+        {
+            int count = 0;
+            for (int i = 0; i < this.BestLeaderCards.Count; i++)
+            {
+                if (this.BestLeaderCards[i] != null)
                 {
                     count += 1;
                 }
@@ -3389,6 +3471,11 @@ namespace com.snowballs.SWHJ.client.model
         public void ReleaseAllBattleLeader()
         {
             this.BattleLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+        }
+
+        public void ReleaseAllBestLeader()
+        {
+            this.BestLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
         }
 
 
@@ -3469,6 +3556,43 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public void PreAutoBestEuqip()
+        {
+            this.PreBestLeaderCards = this.BestLeaderCards.ToList();
+
+            List<CardItem> list = new List<CardItem>();
+
+            foreach (CardItem card in MyCardDictionary.Values)
+            {
+                list.Add(card);
+            }
+
+            list.Sort((l, r) =>
+            {
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+            });
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].grade > CardGradeType.None)
+                {
+                    if (!IsEquipBattleCard(list[i]))
+                    {
+                        if (this.PreBestLeaderCards != null)
+                        {
+                            for (int j = 0; j < this.PreBestLeaderCards.Count; j++)
+                            {
+                                if (this.PreBestLeaderCards[j] == null)
+                                {
+                                    this.PreBestLeaderCards[j] = list[i];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         public void AutoEquip()
         {
@@ -3533,6 +3657,42 @@ namespace com.snowballs.SWHJ.client.model
                                 if (this.BattleLeaderCards[j] == null)
                                 {
                                     this.BattleLeaderCards[j] = list[i];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        public void AutoBestEquip()
+        {
+            List<CardItem> list = new List<CardItem>();
+
+            foreach (CardItem card in MyCardDictionary.Values)
+            {
+                list.Add(card);
+            }
+
+            list.Sort((l, r) =>
+            {
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+            });
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].grade > CardGradeType.None)
+                {
+                    if (!IsEquipBattleCard(list[i]))
+                    {
+                        if (this.BestLeaderCards != null)
+                        {
+                            for (int j = 0; j < this.BestLeaderCards.Count; j++)
+                            {
+                                if (this.BestLeaderCards[j] == null)
+                                {
+                                    this.BestLeaderCards[j] = list[i];
                                     break;
                                 }
                             }

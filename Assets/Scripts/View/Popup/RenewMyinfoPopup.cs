@@ -50,6 +50,10 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
 
+    MyCardStorage.CardItem selectedDecoCard;
+    MyCardView myCardView;
+    bool isBindEvent = false;
+
     private ToggleType currentType;
     public new class Params : Popup.Params
     {
@@ -487,6 +491,8 @@ public class RenewMyinfoPopup : Popup
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
         param.type = MyCardSelectPopup.PopupType.BestCard;
+        param.decoCard = this.selectedDecoCard;
+        param.artistCount = 8;
 
         this.Hide();
 
@@ -494,6 +500,75 @@ public class RenewMyinfoPopup : Popup
         {
             if (result.isOnOk)
             {
+                var selectPopup = (MyCardSelectPopup)popup;
+
+                List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>();
+                for (int i = 0; i < param.artistCount; i++)
+                {
+                    leader.Add(null);
+                }
+
+                for (int i = 0; i < selectPopup.bestLeaderList.Count; i++)
+                {
+                    if (selectPopup.bestLeaderList[i] != null)
+                    {
+                        MyCardStorage.CardItem card = selectPopup.bestLeaderList[i];
+
+                        leader[i] = card;
+                    }
+                    else
+                    {
+                        leader[i] = null;
+                    }
+                }
+
+                // 서버 통신 추가 필요.                                   
+                GameStorage.MyCardStorage.SetBestLeaderCard(leader);
+
+                // 임시임.
+                string list = string.Empty;
+
+                for (int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
+                {
+                    if (GameStorage.MyCardStorage.BestLeaderCards[i] != null)
+                    {
+                        if (string.IsNullOrEmpty(list))
+                        {
+                            list += string.Format("{0}", GameStorage.MyCardStorage.BestLeaderCards[i].cardID);
+                        }
+                        else
+                        {
+                            list += string.Format("&{0}", GameStorage.MyCardStorage.BestLeaderCards[i].cardID);
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(list))
+                        {
+                            list += string.Format("{0}", "0");
+                        }
+                        else
+                        {
+                            list += string.Format("&{0}", "0");
+                        }
+                    }
+                }
+                GameStorage.MyCardStorage.BestCardLeader = list;
+                //// 임시 여기까지.
+
+                //Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                //this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBestCardParam());
+
+                RenewMyinfoPopup.Params P = new RenewMyinfoPopup.Params();
+
+                P.cardParams = this.GetLeaderCardParam();
+
+                for(int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
+                {
+                    this.cards[i].Refresh(P.cardParams[i]);
+                }
+                               
                 this.Show();
             }  
             else
@@ -503,5 +578,38 @@ public class RenewMyinfoPopup : Popup
         });
     }
 
+    List<MyCardMainLeaderView.Param> GetLeaderCardParam()
+    {
+        List<MyCardMainLeaderView.Param> param = new List<MyCardMainLeaderView.Param>();
 
+        for (int i = 0; i < 8; i++)
+        {
+            MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
+
+            var cards = GameStorage.MyCardStorage.BestLeaderCards;
+
+            if (i < cards.Count)
+            {
+                if (cards[i] != null)
+                {
+                    leader.isEquip = true;
+                    leader.grade = cards[i].grade;
+                    leader.cardParam = ViewController.GetSmallCardView(cards[i]);
+                    leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                }
+                else
+                {
+                    leader.isEquip = false;
+                }
+            }
+            else
+            {
+                leader.isEquip = false;
+            }
+
+            param.Add(leader);
+        }
+
+        return param;
+    }
 }
