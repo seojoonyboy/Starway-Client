@@ -440,7 +440,7 @@ public static class TextureController
         if(SBDataSheet.Instance == null) return;
         
         //RemoveUnusedThumbNailImages();
-        WriteThumbNailImages();
+        //WriteThumbNailImages();
     }
 
     private static void RemoveUnusedThumbNailImages()
