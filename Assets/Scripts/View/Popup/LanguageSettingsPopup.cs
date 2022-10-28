@@ -82,7 +82,7 @@ public class LanguageSettingsPopup : Popup
     {
         base.OnOpen();
 
-        Language[] languages = new[] { Language.ko, Language.en };
+        Language[] languages = new[] { Language.ko, Language.en, Language.jp };
         foreach (Language language in languages)
         {
             GameObject btnObj = Instantiate(poolButton, buttonParent);
