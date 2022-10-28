@@ -438,66 +438,100 @@ public static class TextureController
     public static void InitThumbNailImages()
     {
         if(SBDataSheet.Instance == null) return;
+        if(SBDataSheet.Instance.ScoreModeInfoSon == null) return;
+        if(SBDataSheet.Instance.ScoreModeStageSon == null) return;
         
-        //RemoveUnusedThumbNailImages();
-        //WriteThumbNailImages();
+        RemoveExpiredThumbNailImages();
+        WriteThumbNailImages();
     }
 
-    private static void RemoveUnusedThumbNailImages()
+    /// <summary>
+    /// 직전 만료된 스코어 모드 + 만료되지 않은 ScoreModeInfo의 Code 값 목록을 반환
+    /// </summary>
+    private static List<int> GetDisplayedScoreModeCodes()
+    {
+        List<int> requiredScoreModeCodes = new List<int>();
+
+        var totalScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
+        
+        //만료된 신규모드 정보 목록
+        var expiredScoreModeInfoList = totalScoreModeInfoList
+            .ToList()
+            .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime);
+
+        //가장 마지막에 만료된 정보 목록
+        var lastExpiredScoreModeInfoSon = expiredScoreModeInfoList
+            .OrderBy(x => x.AdjustEndAt)
+            .FirstOrDefault();
+
+        //전체 목록에서 가장 마지막에 만료된 ScoreMode를 제외하고 만료된 것은 모두 대상에서 제외해 준다. 
+        if (lastExpiredScoreModeInfoSon != null)
+        {
+            expiredScoreModeInfoList.Remove(lastExpiredScoreModeInfoSon);
+            totalScoreModeInfoList = totalScoreModeInfoList.Except(expiredScoreModeInfoList).ToList();
+        }
+
+        foreach (ScoreModeInfoSon scoreModeInfo in totalScoreModeInfoList)
+            requiredScoreModeCodes.Add(scoreModeInfo.Code);
+        
+        return requiredScoreModeCodes;
+    }
+
+    /// <summary>
+    /// 직전 만료된 스코어 모드를 제외하고 만료된 썸네일 이미지 파일들을 제거해 준다.
+    /// </summary>
+    private static void RemoveExpiredThumbNailImages()
     {
         if(SBDataSheet.Instance == null) return;
         if(SBTime.Instance == null) return;
         
-        //기간이 지난 ScoreMode에 대한 Image들을 제거한다.
-        var expiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values
+        var totalScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
+        
+        //만료된 신규모드 정보 목록
+        var expiredScoreModeInfoList = totalScoreModeInfoList
             .ToList()
             .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime);
         
-        if(expiredScoreModeInfoList.Count == 0) return;
+        var lastExpiredScoreModeInfoSon = expiredScoreModeInfoList
+            .OrderBy(x => x.AdjustEndAt)
+            .FirstOrDefault();
 
-        foreach (ScoreModeInfoSon scoreModeInfo in expiredScoreModeInfoList)
+        //전체 목록에서 가장 마지막에 만료된 ScoreMode를 제외하고 만료된 것은 모두 대상에서 제외해 준다. 
+        if (lastExpiredScoreModeInfoSon != null) 
+            expiredScoreModeInfoList.Remove(lastExpiredScoreModeInfoSon);
+
+        foreach (ScoreModeInfoSon expiredScoreModeInfo in expiredScoreModeInfoList)
         {
-            var targetStages = SBDataSheet.Instance.ScoreModeStageSon.Values
+            var expiredStages = SBDataSheet.Instance.ScoreModeStageSon.Values
                 .ToList()
-                .FindAll(x => x.Bundle == scoreModeInfo.Code);
+                .FindAll(x => x.Bundle == expiredScoreModeInfo.Code);
 
-            foreach (ScoreModeStageSon scoreModeStage in targetStages)
+            foreach (ScoreModeStageSon expiredStage in expiredStages)
             {
                 var stageFileName = Path.GetFileName(
-                    AssetPathController.PATH_FOLDER_ASSETS + scoreModeStage.CollectionAddress
+                    AssetPathController.PATH_FOLDER_ASSETS + expiredStage.CollectionAddress
                 );// xx.json 형태
 
                 string thumbNailImageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + stageFileName;
-
                 if (File.Exists(thumbNailImageFullPath)) { File.Delete(thumbNailImageFullPath); }
             }
         }
     }
 
-    private static bool canMake = true;
     private static void WriteThumbNailImages()
     {
         if(SBDataSheet.Instance == null) return;
         if(SBTime.Instance == null) return;
         
-        //기간이 지나지 않은 ScoreMode에 대한 Image들을 생성한다. [이미지 파일이 없는 경우]
-        var noneExpiredScoreModeInfoList = SBDataSheet.Instance.ScoreModeInfoSon.Values
-            .ToList()
-            .FindAll(x => x.DT_AdjustEndAt >= SBTime.Instance.ServerTime);
-        
-        if(noneExpiredScoreModeInfoList.Count == 0) return;
-
-        foreach (ScoreModeInfoSon scoreModeInfo in noneExpiredScoreModeInfoList)
+        var displayScoreModeCodes = GetDisplayedScoreModeCodes();
+        foreach (int scoreModeCode in displayScoreModeCodes)
         {
             var targetStages = SBDataSheet.Instance.ScoreModeStageSon.Values
                 .ToList()
-                .FindAll(x => x.Bundle == scoreModeInfo.Code);
-
+                .FindAll(x => x.Bundle == scoreModeCode);
+            
             foreach (ScoreModeStageSon scoreModeStage in targetStages)
             {
-                if (!canMake) return;
-                canMake = false;
-
                 string stageFileFullPath = AssetPathController.PATH_FOLDER_ASSETS + scoreModeStage.CollectionAddress;
                 string stageFileName = Path.GetFileNameWithoutExtension(stageFileFullPath);
                 var stageFileInfo = new FileInfo(stageFileFullPath);
@@ -508,7 +542,6 @@ public static class TextureController
                     SBDebug.Log("WriteThumbNailImages thumbNailImageFullPath not exist " + thumbNailImageFullPath);
                     SBDebug.Log("create image");
                     MakeImage(stageFileInfo.CreationTime, stageFileFullPath);
-
                 }
                 else
                 {

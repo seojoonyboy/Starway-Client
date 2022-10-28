@@ -49,7 +49,7 @@ namespace Snowballs.Network
 
 		private AccessDto accessData;
 
-		public async void TestAssetLoader(Action callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
+		public async void TestAssetLoader(Action<bool> callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
 		{
 			PlayerSheetStorage playerSheetStorage =
 				GameStorage.Instance.GetStorage<PlayerSheetStorage>();
@@ -119,10 +119,10 @@ namespace Snowballs.Network
 					Debug.Log("item(Code:" + item.Code + ") - " + JsonUtility.ToJson(item, true));*
 				}*/
 
-				callback?.Invoke();
+				callback?.Invoke(true);
 			}
 			else
-				callback?.Invoke();
+				callback?.Invoke(false);
 		}
 
 		public void Open(Action initProcessCallback = null)
