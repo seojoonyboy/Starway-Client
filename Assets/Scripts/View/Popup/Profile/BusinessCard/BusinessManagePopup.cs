@@ -30,7 +30,7 @@ public class BusinessManagePopup : Popup
     {
         public Int32 profileCode;
         public Int32 desLocale;
-        public int profileIndex;
+        public int index;
         public Texture2D texture;
         public bool isLocked;
         public bool isEquipped;
@@ -45,7 +45,7 @@ public class BusinessManagePopup : Popup
 
         // 텍스트 불러오기
         string localeDescText = String.Empty;
-        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)this.param.desLocale].KoKR;
+        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
         this.profileImage.texture = param.texture;
         context.text = localeDescText;
 
@@ -80,7 +80,7 @@ public class BusinessManagePopup : Popup
         {
             BusinessPopup.instance.data[i].isEquipped = false;
         }
-        BusinessPopup.instance.data[param.profileCode-1].isEquipped = true;
+        BusinessPopup.instance.data[param.index - 1].isEquipped = true;
 
         BusinessPopup.instance._scroller.ReloadData();
 

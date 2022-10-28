@@ -9,10 +9,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Mvc;
 using System.Windows.Forms.VisualStyles;
+using Unity.VisualScripting;
 using UnityEngine;
-
-
+using UnityEngine.UI;
 
 public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 {
@@ -30,6 +31,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public List<Params> data => this._data;
 
     Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
+
+    [SerializeField] private GameObject filterCheck;
 
     public int NumberOfCellsPerRow
     {
@@ -55,9 +58,15 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     BusinessCellView.OnEventListener onEventListener;
 
-    private static int sortCount=-1;
+    public enum SortType
+    {
+        Get=0,
+        NotGet,
+        None,
+    }
+    public static int sortCount=-1;
 
-   
+
     public override void OnOpen()
     {
         instance = this;
@@ -93,15 +102,10 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileCode = profilePools[i].Code;
             otherPlayerItem.profileIndex = profilePools[i].OderIndex;
             otherPlayerItem.desLocale = profilePools[i].DesLocale;
-            if (i == 3)
+            if (i == 4 || i == 6 )
             {
                 otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
-            }
-            else if (i == 1 || i == 2)
-            {
-                otherPlayerItem.isEquipped = false;
-                otherPlayerItem.isLocked = false;
             }
             else
             {
@@ -114,25 +118,34 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
             otherPlayerItem.path = downloadPath;
 
-            if (sortCount == 1)
+            switch(sortCount)
             {
-                if (otherPlayerItem.isLocked == true)
-                {
+                case (int)SortType.Get:
+                    if (otherPlayerItem.isLocked == false)
+                    {
+                        _data.Add(otherPlayerItem);
+                    }
+                    filterCheck.SetActive(true);
+                    break;
+                case (int)SortType.NotGet:
+                    if (otherPlayerItem.isLocked == true)
+                    {
+                        _data.Add(otherPlayerItem);
+                    }
+                    filterCheck.SetActive(true);
+                    break;
+                default:
                     _data.Add(otherPlayerItem);
-                }
+                    filterCheck.SetActive(false);
+                    break;
             }
-            else
-            {
-                _data.Add(otherPlayerItem);
-            }
+            
         }
 
-        
         this.maxCount = profilePools.Count;
 
         this.scroller.ReloadData();
 
-        sortCount = -1;
     }
 
     public int GetNumberOfCells(EnhancedScroller scroller)
@@ -173,36 +186,32 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
                 var param = filterPopup.GetParam();
 
-                if(param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
+                if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
-                    if (des[0] == 0)
+                    // 아무것도 선택 안됬을때
+                    if (des.Count == 0)
                     {
-                        sortCount = des[0];
+                        sortCount = -1;
                         SetData();
                     }
-                    else if (des[0] == 1)
+                    else
                     {
-                        sortCount = des[0];
-                        SetData();
-                    }
-                    else if (des[0] ==0 && des[1]==1)
-                    {
+                        switch (des[0])
+                        {
+                            case (int)SortType.Get:
+                                sortCount = des[0];
+                                SetData();
+                                break;
 
-                        SetData();
+                            case (int)SortType.NotGet:
+                                sortCount = des[0];
+                                SetData();
+                                break;
+
+                        }
+                        
                     }
                 }
-                
-                //this.selectedList = param.selectedList;
-
-                //cardResource = ViewController.GetFilterOrderCardItem(true, param.selectedList);
-                //ViewController.GetCardListSorting(cardResource, (SortType)GameStorage.MyCardSortType, orderType);
-
-                ////GameStorage.MyCardStorage.SetMySortCardDataList();
-
-                //// ViewController.SetMyCardFilterData(param.selectedList);
-                //GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
-
-                //this.SetData((Params)this.paramBuffer);
             }
         });
 

@@ -544,17 +544,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b15b6a86b7ff3d4f8d0ea5fae9b3a93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slot: {fileID: 5383316120092928791}
   mainIcon: {fileID: 4475135501293500066}
   frame: {fileID: 4587948367734653070}
   texImage: {fileID: 0}
   lockObj: {fileID: 376971428293378726}
   equipObj: {fileID: 8211889944904872782}
-  code: 0
-  desCode: 0
-  isEquip: 0
-  isLock: 0
-  isTex: {fileID: 0}
-  index: 0
 --- !u!1 &7898114893418161285
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,20 +21,21 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class BusinessRowCellView : MonoBehaviour
     {
+        [SerializeField] GameObject slot;
         [SerializeField] GameObject mainIcon;
         [SerializeField] GameObject frame;
         [SerializeField] RawImage texImage;
         [SerializeField] GameObject lockObj;
         [SerializeField] GameObject equipObj;
 
-        private Params _data;
-        public Params data => this._data;
+        private Params _bData;
+        public Params bData => this._bData;
 
         public new class Params : Popup.Params
         {
             public Int32 profileCode;
             public Int32 desLocale;
-            public int profileIndex;
+            public int index;
             public Texture2D tex;
             public bool isLocked;
             public bool isEquipped;
@@ -44,18 +45,19 @@ namespace com.snowballs.SWHJ.client.view
         {
             BusinessManagePopup.Params param = new BusinessManagePopup.Params();
 
-            param.isLocked = _data.isLocked;
-            param.isEquipped = _data.isEquipped;
-            param.profileIndex = _data.profileIndex;
-            param.profileCode = _data.profileCode;
-            param.desLocale = _data.desLocale;
-            param.texture = _data.tex;
+            param.isLocked = _bData.isLocked;
+            param.isEquipped = _bData.isEquipped;
+            param.index = _bData.index;
+            param.profileCode = _bData.profileCode;
+            param.desLocale = _bData.desLocale;
+            param.texture = _bData.tex;
 
             return param;
         }
 
         public void SetData(BusinessPopup.Params data)
         {
+            slot.GetComponent<Button>().interactable=(data != null);
             mainIcon.SetActive(data != null);
             frame.SetActive(data != null);
 
@@ -66,7 +68,7 @@ namespace com.snowballs.SWHJ.client.view
                 p.desLocale = data.desLocale;
                 p.isEquipped = data.isEquipped;
                 p.isLocked = data.isLocked;
-                p.profileIndex = data.profileIndex;
+                p.index = data.profileIndex;
 
                 if (data.isLocked)
                 {
@@ -99,15 +101,16 @@ namespace com.snowballs.SWHJ.client.view
                         this.mainIcon.GetComponent<RawImage>().texture = null;
                     }
                 });
+                _bData = p;
             }
         }
         public void OnClick()
         {
-            BusinessManagePopup.Params p = new BusinessManagePopup.Params();
+            BusinessManagePopup.Params param = new BusinessManagePopup.Params();
 
-            p = GetParams();
+            param = GetParams();
 
-            Popup.Load("Profile/BusinessCard/BusinessManagePopup", p, (popup, result) => { });
+            Popup.Load("Profile/BusinessCard/BusinessManagePopup", param, (popup, result) => { });
 
         }
     }
