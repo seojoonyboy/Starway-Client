@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using Snowballs.Sheets;
+using Snowballs.Util;
+
+namespace Snowballs.Sheets.Data
+{
+	[Serializable]
+	public class ScoreModeInfoSon
+	{
+		public Int32 Code;
+		public Int32 NameLocale;
+		public UInt64 StartAt;
+		public DateTime DT_StartAt
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(StartAt); }
+		}
+		public UInt64 EndAt;
+		public DateTime DT_EndAt
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(EndAt); }
+		}
+		public UInt64 AdjustEndAt;
+		public DateTime DT_AdjustEndAt
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(AdjustEndAt); }
+		}
+		public Int32 BuffCard;
+		public Double SeasonBuff;
+		public Int32 SeasonReward;
+		public Int32 TitleImage;
+		public Int32 RewardBannerImage;
+		public Int32 AllClearLocale;
+		public Int32 AllClearReward;
+		public Int32 Value;
+
+		public EventLocale GetEventLocaleByNameLocale()
+		{
+			if (NameLocale == default) return null;
+			return SBDataSheet.Instance.EventLocale[NameLocale];
+		}
+		public List<ScoreBuffCardSon> GetBuffCard()
+		{
+			if (BuffCard == default) return null;
+			return SBDataSheet.Instance.GetScoreBuffCardSonListByBundle(BuffCard);
+		}
+		public ScoreRewardSon GetScoreRewardSonBySeasonReward()
+		{
+			if (SeasonReward == default) return null;
+			return SBDataSheet.Instance.ScoreRewardSon[SeasonReward];
+		}
+		public EventResource GetEventResourceByTitleImage()
+		{
+			if (TitleImage == default) return null;
+			return SBDataSheet.Instance.EventResource[TitleImage];
+		}
+		public EventResource GetEventResourceByRewardBannerImage()
+		{
+			if (RewardBannerImage == default) return null;
+			return SBDataSheet.Instance.EventResource[RewardBannerImage];
+		}
+		public EventLocale GetEventLocaleByAllClearLocale()
+		{
+			if (AllClearLocale == default) return null;
+			return SBDataSheet.Instance.EventLocale[AllClearLocale];
+		}
+		public ItemProduction GetItemProductionByAllClearReward()
+		{
+			if (AllClearReward == default) return null;
+			return SBDataSheet.Instance.ItemProduction[AllClearReward];
+		}
+	}
+}
