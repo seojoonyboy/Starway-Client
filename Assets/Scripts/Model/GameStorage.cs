@@ -6372,21 +6372,22 @@ namespace com.snowballs.SWHJ.client.model
         
         public void UpdateDisplayList()
         {
-            //note. 일일출석이나 패스처럼 프로토콜로 현재 이벤트 정보를 받을지 확인 필요함
-            this.displayList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
             
-            //현재 진행중인 시즌[여러개일 수 있음]
-            this.NotExpiredSeasons = this.displayList
-                .FindAll(x =>
-                    (x.DT_StartAt < SBTime.Instance.ServerTime) &&
-                    (x.DT_AdjustEndAt > SBTime.Instance.ServerTime)
-                );
+            ////note. 일일출석이나 패스처럼 프로토콜로 현재 이벤트 정보를 받을지 확인 필요함
+            //this.displayList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
+            
+            ////현재 진행중인 시즌[여러개일 수 있음]
+            //this.NotExpiredSeasons = this.displayList
+            //    .FindAll(x =>
+            //        (x.DT_StartAt < SBTime.Instance.ServerTime) &&
+            //        (x.DT_AdjustEndAt > SBTime.Instance.ServerTime)
+            //    );
 
-            //만료된 직전 시즌
-            this.LastExpiredSeason = this.displayList
-                .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime)
-                .OrderBy(x => x.AdjustEndAt)
-                .FirstOrDefault();
+            ////만료된 직전 시즌
+            //this.LastExpiredSeason = this.displayList
+            //    .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime)
+            //    .OrderBy(x => x.AdjustEndAt)
+            //    .FirstOrDefault();
         }
 
         public bool IsAdjustTime(int stageModeInfoCode)

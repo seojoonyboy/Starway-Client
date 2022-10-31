@@ -1087,7 +1087,9 @@ namespace com.snowballs.SWHJ.presenter
             PassOpenNoticePopup.Params popupParam = new PassOpenNoticePopup.Params();
             int eventCode = displayList.Code;
             int openPopupResCode = displayList.passInfo.OpenPopUpRes;
-            
+
+            if (openPopupResCode == 0) return;
+
             string backgroundResAddress = String.Empty;
             if (playerStorage.Locale == "ko")
             {
