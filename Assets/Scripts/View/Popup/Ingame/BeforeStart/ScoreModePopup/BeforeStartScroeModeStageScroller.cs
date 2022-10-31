@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Sheets.Data;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -42,6 +43,8 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
 
         public Texture2D typeTexture;
         public Texture2D thumbnailTexture;
+
+        public ScoreModeStageSon stageData;
 
         /// <summary>
         /// Calculates the size of the cell based on its expansion state

@@ -9,7 +9,7 @@ using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
-
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UI.Extensions;
@@ -22,6 +22,8 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private GameObject seasonInfoView;
     [SerializeField] private Transform content;
 
+    [SerializeField] private TextMeshProUGUI rightTopHeaderText;
+    
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
@@ -34,7 +36,9 @@ public class BeforeStartScoreModePopup : Popup
         Params pB = this.paramBuffer as Params;
         this.SetSeasonData(pB);
         StartCoroutine(this.SetStageData(pB));
-        
+
+        this.rightTopHeaderText.text = LocaleController.GetSystemLocale(400);
+
         // this.SetDummyData();
         // StartCoroutine(this.SetDummyStageData());
     }
@@ -120,19 +124,18 @@ public class BeforeStartScoreModePopup : Popup
         pB.scoreModeInfoCode = 1;
         //end test code
         
-        string[] stageFiles = SBDataSheet.Instance.ScoreModeStageSon.Values
+        var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
             .ToList()
             .FindAll(x => x.Bundle == pB.scoreModeInfoCode)
-            .Select(x => AssetPathController.PATH_FOLDER_ASSETS + x.CollectionAddress)
-            .ToArray();
-
-        List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
-        Coroutine[] coroutines = new Coroutine[stageFiles.Length];
+            .ToList();
         
-        for (int i = 0; i < stageFiles.Length; i++)
+        List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
+        Coroutine[] coroutines = new Coroutine[stageDataList.Count];
+        
+        for (int i = 0; i < stageDataList.Count; i++)
         {
-            string fileFullPath = stageFiles[i];
-            coroutines[i] = StartCoroutine(_SubTask(fileFullPath, i));
+            string fileFullPath = AssetPathController.PATH_FOLDER_ASSETS + stageDataList[i].CollectionAddress;
+            coroutines[i] = StartCoroutine(_SubTask(stageDataList[i], fileFullPath, i));
         }
         
         foreach (Coroutine routine in coroutines)
@@ -143,7 +146,7 @@ public class BeforeStartScoreModePopup : Popup
         this.stageViewScroller.scoreModePopup = this;
         this.stageViewScroller.Refresh(data);
 
-        IEnumerator _SubTask(string stageFullPath, int dataIndex)
+        IEnumerator _SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
         {
             bool isFinished = false;
             
@@ -167,6 +170,8 @@ public class BeforeStartScoreModePopup : Popup
             newData.expandedSize = 480;
 
             newData.isExpanded = false;
+            
+            newData.stageData = stageData;
             
             try
             {

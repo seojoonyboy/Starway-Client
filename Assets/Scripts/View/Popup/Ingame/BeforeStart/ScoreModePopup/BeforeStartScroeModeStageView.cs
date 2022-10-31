@@ -25,6 +25,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private Image typeImage, mainImage;
 
     [SerializeField] private GameObject headerArea, bodyArea;
+    [SerializeField] private Sprite timeAttackIcon, playIcon;
     
     private BeforeStartScroeModeStageScroller.Data data;
     
@@ -72,8 +73,15 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
                 new Rect(0.0f, 0.0f, width, height), 
                 new Vector2(0.5f, 0.5f)
             );
-        
+
+        this.ToggleTypeIcon(data.stageData.StageType);
         this.bodyArea.SetActive(data.isExpanded);
+    }
+
+    private void ToggleTypeIcon(int stageType)
+    {
+        if (stageType == 1) this.typeImage.sprite = this.timeAttackIcon;
+        else if (stageType == 2) this.typeImage.sprite = this.playIcon;
     }
 
     public void OnCellButtonClicked()
