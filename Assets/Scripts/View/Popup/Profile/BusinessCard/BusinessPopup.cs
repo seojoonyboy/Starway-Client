@@ -151,6 +151,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     }
                     filterCheck.SetActive(true);
                     break;
+                default:
+                    filterCheck.SetActive(false);
+                    break;
             }
 
         }
