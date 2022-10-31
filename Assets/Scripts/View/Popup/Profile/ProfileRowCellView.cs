@@ -66,8 +66,8 @@ namespace com.snowballs.SWHJ.client.view
                 p.isEquipped = data.isEquipped;
                 p.isLocked = data.isLocked;
                 p.profileIndex = data.profileIndex;
+                p.tex = data.tex;
                 
-
                 if (data.isLocked)
                 {
                     lockObj.SetActive(true);

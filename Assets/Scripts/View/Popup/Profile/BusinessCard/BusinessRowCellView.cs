@@ -28,10 +28,6 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] GameObject lockObj;
         [SerializeField] GameObject equipObj;
 
-        public Int32 profileCode;
-        public int index;
-
-
         public static BusinessRowCellView instance = null;
 
         private Params _bData;
@@ -79,9 +75,6 @@ namespace com.snowballs.SWHJ.client.view
                 p.isLocked = data.isLocked;
                 p.index = data.profileIndex;
                 p.tex = data.tex;
-
-                index = data.profileIndex;
-                profileCode = data.profileCode;
 
                 if (data.isLocked)
                 {

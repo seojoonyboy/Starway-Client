@@ -80,9 +80,13 @@ public class ProfileManagePopup : Popup
         for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
         {
             ProfilePopup.instance.data[i].isEquipped = false;
+            if (ProfilePopup.instance.data[i].profileIndex==param.profileIndex)
+            {
+                ProfilePopup.instance.data[i].isEquipped = true;
+                //ProfilePopup.afterEquip = ProfilePopup.instance.data[i].profileIndex;
+            }
         }
-        ProfilePopup.instance.data[param.profileIndex - 1].isEquipped = true;
-
+        
         ProfilePopup.instance._scroller.ReloadData();
     }
 }
