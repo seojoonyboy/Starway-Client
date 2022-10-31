@@ -44,7 +44,6 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text mainTopText;
 
-
         [SerializeField] private GameObject selectLeaderTop;
         public GameObject SelectLeaderTop { get { return this.selectLeaderTop; } }
 

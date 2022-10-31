@@ -37,6 +37,28 @@ namespace com.snowballs.SWHJ.client.view
                 return this.myCardSelectLevelView;
             }
         }
+        
+        
+        [SerializeField] private MyCardSelectSkillView myCardSelectSkillView;
+
+        public MyCardSelectSkillView MyCardSelectSkillView
+        {
+            get
+            {
+                return this.myCardSelectSkillView;
+            }
+        }
+
+        [SerializeField] private MyCardSelectRewardView myCardSelectRewardView;
+
+        public MyCardSelectRewardView MyCardSelectRewardView
+        {
+            get
+            {
+                return this.myCardSelectRewardView;
+            }
+        }
+
 
         // 임시...
         [SerializeField] private TMP_Text level;
@@ -125,6 +147,7 @@ namespace com.snowballs.SWHJ.client.view
 
 
         [SerializeField] private GameObject viewObj;
+        [SerializeField] private GameObject lineBarObj;
 
         ViewState viewState = ViewState.LevelUp;
 
@@ -171,19 +194,23 @@ namespace com.snowballs.SWHJ.client.view
             switch (state)
             {
                 case ViewState.LevelUp:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-380, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
 
                 case ViewState.Skill:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-164, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
 
                 case ViewState.Reward:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-6000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-6000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(118, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
 
                 case ViewState.Decorate:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-9000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-9000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(380, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
             }
         }
@@ -200,7 +227,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.decoButton.gameObject.SetActive(true);
                     this.blind.gameObject.SetActive(false);
 
-                    this.viewObj.transform.localPosition = Vector3.one;
+                    this.viewObj.transform.localPosition = new Vector3(0, -133, 0);
                     break;
 
                 case CardState.Disable:
@@ -209,7 +236,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.decoButton.gameObject.SetActive(false);
                     this.blind.gameObject.SetActive(true);
 
-                    this.viewObj.transform.localPosition = new Vector3(-3000, 0, 0);
+                    this.viewObj.transform.localPosition = new Vector3(-3000, -133, 0);
                     break;
             }
         }
@@ -222,7 +249,7 @@ namespace com.snowballs.SWHJ.client.view
             /////////////////////////////////////
 
 
-            this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade - 1);
+        /*    this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade - 1);
             this.gradeText.text = param.gradeText;
 
             this.upgradeRewardText.text = param.upgradeRewardText;
@@ -232,11 +259,11 @@ namespace com.snowballs.SWHJ.client.view
             this.equipButtonText.text = param.equipButtonText;
             this.releaseButtonText.text = param.releaseButtonText;
 
-            this.name.text = param.name;
+            this.name.text = param.name;*/
 
             this.card.Refresh(param.cardParam);
 
-            if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Max)
+         /*   if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Max)
             {
                 this.gauge.gameObject.SetActive(false);
                 this.upgrade.gameObject.SetActive(false);
@@ -258,7 +285,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.gauge.Refresh(param.gaugeParam);
                 }
             }
-
+         */
             for (int i = 0; i < this.skills.Count; i++)
             {
                 if (param.skillParams.Count > i && param.skillParams[i] != null)
@@ -272,7 +299,7 @@ namespace com.snowballs.SWHJ.client.view
                 }
             }
 
-            if (param.isEquip)
+           /* if (param.isEquip)
             {
                 this.releaseButton.gameObject.SetActive(true);
                 this.equipButton.gameObject.SetActive(false);
@@ -290,11 +317,11 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     this.equipButton.interactable = true;
                 }
-            }
+            }*/
 
-            this.redDot.gameObject.SetActive(param.isRedDot);
+          //  this.redDot.gameObject.SetActive(param.isRedDot);
 
-            if (isScroll)
+           /* if (isScroll)
             {
                 float value = ((float)((int)param.grade - 1)) / ((float)(param.skillParams.Count - 3));
 
@@ -308,7 +335,7 @@ namespace com.snowballs.SWHJ.client.view
                 //Debug.Log("value 2 = " + value);
 
                 this.scrollrect.verticalNormalizedPosition = 1f - value;
-            }
+            }*/
 
             this.ChangeCardView(param.cardState);
         }

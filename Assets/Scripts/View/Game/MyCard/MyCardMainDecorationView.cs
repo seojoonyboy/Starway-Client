@@ -82,6 +82,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private ParticleSystem particle;
         [SerializeField] private GameObject particleBackground;
 
+        [SerializeField] private GameObject noneObj;
+        [SerializeField] private GameObject infoObj;
+
         PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
 
         PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
@@ -119,11 +122,15 @@ namespace com.snowballs.SWHJ.client.view
 
             if (param.selectedDecoCard != null)
             {
+                this.noneObj.gameObject.SetActive(false);
+                this.infoObj.gameObject.SetActive(true);
                 this.selectedCard.gameObject.SetActive(true);
                 this.selectedCard.Refresh(param.selectedDecoCard);
             }
             else
             {
+                this.noneObj.gameObject.SetActive(true);
+                this.infoObj.gameObject.SetActive(false);
                 this.selectedCard.gameObject.SetActive(false);
             }
 

@@ -18,42 +18,42 @@ namespace com.snowballs.SWHJ.client.view
             Next,
         }
 
-        public enum RewardState
+        /*public enum RewardState
         {
             None,
             Received,
             Receiveable,
             Next,
-        }
+        }*/
 
 
-        public enum EVENT
+        /*public enum EVENT
         {
             Receive,
-        }
+        }*/
 
         public class Param
         {
             public SkillState skillState;
-            public RewardState rewardState;
+        //    public RewardState rewardState;
 
             public WWWFile.DownloadPath skillPath;
             public string skillTitle;
             public string skillDesc;
 
-            public WWWFile.DownloadPath rewardPath;
+        /*    public WWWFile.DownloadPath rewardPath;
             public string rewardTitle;
             public string rewardType;
             public string rewardValue;
 
-            public string rewardText;
+            public string rewardText;*/
         }
 
         [SerializeField] private RawImage skillIcon;
         [SerializeField] private TMP_Text skillTitle;
         [SerializeField] private TMP_Text skillDesc;
 
-        [SerializeField] private RawImage rewardIcon;
+      /*  [SerializeField] private RawImage rewardIcon;
 
         [SerializeField] private TMP_Text rewardTitle;
         [SerializeField] private TMP_Text rewardType;
@@ -69,7 +69,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Color colorGray;
         [SerializeField] private Color colorWhite;
-        [SerializeField] private Color colorYellow;
+        [SerializeField] private Color colorYellow;*/
         public void Refresh(Param param)
         {
             if(param.skillPath != null)
@@ -77,8 +77,9 @@ namespace com.snowballs.SWHJ.client.view
 
             this.skillDesc.text = param.skillDesc;
 
-            this.rewardText.text = param.rewardText;
+            //this.rewardText.text = param.rewardText;
 
+            /*
             switch(param.skillState)
             {
                 case SkillState.Previous:
@@ -98,16 +99,16 @@ namespace com.snowballs.SWHJ.client.view
                     this.rewardTitle.color = this.skillTitle.color = colorYellow;
                     this.skillIcon.material = null;
                     break;
-            }
+            }*/
 
-            if (param.rewardPath != null)
-                this.rewardIcon.SetTexture(param.rewardPath);
+          //  if (param.rewardPath != null)
+           //     this.rewardIcon.SetTexture(param.rewardPath);
 
-            this.rewardTitle.text = param.rewardTitle;
-            this.rewardType.text = param.rewardType;
-            this.rewardValue.text = param.rewardValue;
+        //    this.rewardTitle.text = param.rewardTitle;
+         //   this.rewardType.text = param.rewardType;
+         //   this.rewardValue.text = param.rewardValue;
 
-            switch(param.rewardState)
+      /*      switch(param.rewardState)
             {
                 case RewardState.Received:
                     this.receiveCheck.gameObject.SetActive(true);
@@ -123,15 +124,15 @@ namespace com.snowballs.SWHJ.client.view
                     this.receiveCheck.gameObject.SetActive(false);
                     this.receiveButton.gameObject.SetActive(false);
                     break;
-            }
+            }*/
         }
 
         // 보상 받기 버튼 클릭.
-        public void OnClickReceiveReward(GameObject go)
+       /* public void OnClickReceiveReward(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Receive, go);
-        }
+        }*/
 
     }
 }

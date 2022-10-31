@@ -29,7 +29,10 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Button button;
 
-        [SerializeField] GameObject parent; 
+        [SerializeField] GameObject parent;
+
+        [SerializeField] GameObject group;
+
         bool pointerDown = false;
         float pointerDownTimer;
         float pointerDownTimer2;
@@ -45,10 +48,12 @@ namespace com.snowballs.SWHJ.client.view
             switch(state)
             {
                 case State.NotAvaliable:
+                    this.group.gameObject.SetActive(false);
                     this.button.interactable = false;
                     break;
 
                 case State.Avaliable:
+                    this.group.gameObject.SetActive(true);
                     this.button.interactable = true;
                     break;
             }

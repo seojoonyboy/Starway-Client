@@ -1,36 +1,48 @@
-﻿using UnityEngine ;
-using UnityEngine.UI ;
-using DG.Tweening ;
+﻿using UnityEngine;
+using UnityEngine.UI;
+using DG.Tweening;
+using TMPro;
 
-public class SwitchToggle : MonoBehaviour {
-   [SerializeField] RectTransform uiHandleRectTransform ;
-   [SerializeField] Color backgroundActiveColor ;
-   [SerializeField] Color handleActiveColor ;
+public class SwitchToggle : MonoBehaviour
+{
+    [SerializeField] RectTransform uiHandleRectTransform;
+    [SerializeField] Color backgroundActiveColor;
+    [SerializeField] Color handleActiveColor;
 
-   Image backgroundImage, handleImage ;
+    Image backgroundImage, handleImage;
 
-   Color backgroundDefaultColor, handleDefaultColor ;
+    Color backgroundDefaultColor, handleDefaultColor;
 
-   Toggle toggle ;
+    Toggle toggle;
 
-   Vector2 handlePosition ;
+    Vector2 handlePosition;
 
-   void Awake ( ) {
-      toggle = GetComponent <Toggle> ( ) ;
+    string asc;
+    string desc;
 
-      handlePosition = uiHandleRectTransform.anchoredPosition ;
+    [SerializeField] private TMP_Text descText;
+    [SerializeField] private TMP_Text ascText;
 
-      backgroundImage = uiHandleRectTransform.parent.GetComponent <Image> ( ) ;
-      handleImage = uiHandleRectTransform.GetComponent <Image> ( ) ;
+    [SerializeField] private TMP_Text selectedText;
 
-      backgroundDefaultColor = backgroundImage.color ;
-      handleDefaultColor = handleImage.color ;
 
-      toggle.onValueChanged.AddListener (OnSwitch) ;
+    void Awake()
+    {
+        toggle = GetComponent<Toggle>();
 
-      if (toggle.isOn)
-         OnSwitch (true) ;
-   }
+        handlePosition = uiHandleRectTransform.anchoredPosition;
+
+        backgroundImage = uiHandleRectTransform.parent.GetComponent<Image>();
+        handleImage = uiHandleRectTransform.GetComponent<Image>();
+
+        backgroundDefaultColor = backgroundImage.color;
+        handleDefaultColor = handleImage.color;
+
+        toggle.onValueChanged.AddListener(OnSwitch);
+
+        if (toggle.isOn)
+            OnSwitch(true);
+    }
 
     public void RefreshToggle(bool isOn, bool isForced)
     {
@@ -45,6 +57,30 @@ public class SwitchToggle : MonoBehaviour {
         }
     }
 
+    public void SetText(string ascText, string descText)
+    {
+        this.asc = this.ascText.text = ascText;
+        this.desc = this.descText.text = descText;
+    }
+
+    void RefreshText()
+    {
+        if (toggle.isOn)
+        {
+            if (this.selectedText != null)
+                this.selectedText.text = asc;
+            // this.ascText.gameObject.SetActive(false);
+            //  this.descText.gameObject.SetActive(true);
+        }
+        else
+        {
+            if (this.selectedText != null)
+                this.selectedText.text = desc;
+            //this.ascText.gameObject.SetActive(true);
+            // this.descText.gameObject.SetActive(false);
+        }
+    }
+
     public bool ToggleIsOn
     {
         get
@@ -54,28 +90,34 @@ public class SwitchToggle : MonoBehaviour {
     }
     void ForcedSwitch(bool on)
     {
-        uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition ; // no anim
+        uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition; // no anim
         //uiHandleRectTransform.DOAnchorPos(on ? handlePosition * -1 : handlePosition, .4f).SetEase(Ease.InOutBack);
 
-        backgroundImage.color = on ? backgroundActiveColor : backgroundDefaultColor ; // no anim
+        backgroundImage.color = on ? backgroundActiveColor : backgroundDefaultColor; // no anim
         //backgroundImage.DOColor(on ? backgroundActiveColor : backgroundDefaultColor, .6f);
 
-        handleImage.color = on ? handleActiveColor : handleDefaultColor ; // no anim
+        handleImage.color = on ? handleActiveColor : handleDefaultColor; // no anim
         //handleImage.DOColor(on ? handleActiveColor : handleDefaultColor, .4f);
+
+        this.RefreshText();
     }
 
-    void OnSwitch (bool on) {
-      //uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition ; // no anim
-      uiHandleRectTransform.DOAnchorPos (on ? handlePosition * -1 : handlePosition, .4f).SetEase (Ease.InOutBack) ;
+    void OnSwitch(bool on)
+    {
+        //uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition ; // no anim
+        uiHandleRectTransform.DOAnchorPos(on ? handlePosition * -1 : handlePosition, .4f).SetEase(Ease.InOutBack);
 
-      //backgroundImage.color = on ? backgroundActiveColor : backgroundDefaultColor ; // no anim
-      backgroundImage.DOColor (on ? backgroundActiveColor : backgroundDefaultColor, .6f) ;
+        //backgroundImage.color = on ? backgroundActiveColor : backgroundDefaultColor ; // no anim
+        backgroundImage.DOColor(on ? backgroundActiveColor : backgroundDefaultColor, .6f);
 
-      //handleImage.color = on ? handleActiveColor : handleDefaultColor ; // no anim
-      handleImage.DOColor (on ? handleActiveColor : handleDefaultColor, .4f) ;
-   }
+        //handleImage.color = on ? handleActiveColor : handleDefaultColor ; // no anim
+        handleImage.DOColor(on ? handleActiveColor : handleDefaultColor, .4f);
 
-   void OnDestroy ( ) {
-      toggle.onValueChanged.RemoveListener (OnSwitch) ;
-   }
+        this.RefreshText();
+    }
+
+    void OnDestroy()
+    {
+        toggle.onValueChanged.RemoveListener(OnSwitch);
+    }
 }

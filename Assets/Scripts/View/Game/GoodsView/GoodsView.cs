@@ -269,7 +269,7 @@ namespace com.snowballs.SWHJ.client.view
             this.decoTicketItemView.gameObject.SetActive(true);
             
             this.heartItemView.gameObject.SetActive(false);
-            this.diamondItemView.gameObject.SetActive(false);
+            this.diamondItemView.gameObject.SetActive(true);
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicketItemView.gameObject.SetActive(false);
             this.mileage.gameObject.SetActive(false);
