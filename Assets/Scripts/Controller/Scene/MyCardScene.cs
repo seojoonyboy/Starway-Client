@@ -76,6 +76,9 @@ namespace com.snowballs.SWHJ.presenter
         private void Start()
         {
             this.BindMainViewEvents();
+
+            // 초기화.
+            this.myCardView.MyCardMainView.MyCardMainCardView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
         }
 
         private void BindMainViewEvents()
@@ -108,6 +111,7 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Plus, (evt, arg) => { this.OnSelectCardLevelPlusItem((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Minus, (evt, arg) => { this.OnSelectCardLevelMinusItem((GameObject)arg); });
 
+            this.myCardView.MyCardSelectView.MyCardSelectRewardView.BindEvent(MyCardSelectRewardView.EVENT.Receive, (evt, arg) => { this.OnReceiveReward((GameObject)arg); });
 
             this.myCardView.MyCardCardBookView.BindEvent(MyCardCardBookView.EVENT.Back, (evt, arg) => { this.OnCardBookBack((GameObject)arg); });
             this.myCardView.MyCardCardBookView.BindEvent(MyCardCardBookView.EVENT.CardBook, (evt, arg) => { this.OnCardBookMain((GameObject)arg); });
@@ -166,8 +170,7 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.SelectCard:
-                    LoadingIndicator.Show();
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    this.OnSelectCardBack(null);
                     break;
             }
         }
@@ -181,11 +184,16 @@ namespace com.snowballs.SWHJ.presenter
         public void OnMainMyCard(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+            GameScene.Instance.InActiveGoodsView();
         }
+
+        DG.Tweening.Sequence goodsView;
 
         public void OnDecoration(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
+            GameScene.Instance.GoodsView.OnGoldDecoMode();
+            MoveEffect.SlideMoveYFadeEffect(goodsView, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
 
         public void OnCardBook(GameObject go)
@@ -378,10 +386,14 @@ namespace com.snowballs.SWHJ.presenter
         public void OnSelectCardSkill(GameObject go)
         {
             this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Skill);
+
+            this.myCardView.MyCardSelectView.MyCardSelectSkillView.Refresh(GetMyCardSelectSkillView());
         }
         public void OnSelectCardReward(GameObject go)
         {
             this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Reward);
+
+            this.myCardView.MyCardSelectView.MyCardSelectRewardView.Refresh(this.GetMyCardSelectRewardView());
         }
         public void OnSelectCardDecorate(GameObject go)
         {
@@ -455,6 +467,62 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
         }
 
+        void OnReceiveReward(GameObject go)
+        {
+            int index = int.Parse(go.name);
+
+            Debug.Log("ReceiveReward = " + index);
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            CardUpgradeDto dto = new CardUpgradeDto(selectedCard.cardID, index + 1);
+
+            RequestDto<CardUpgradeDto> requestDto = new RequestDto<CardUpgradeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+            networkManager.UpgradeReward(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    //GameHistory Ack 체크
+                    HistoryDto dto = new HistoryDto("CardGradeReward", selectedCard.cardID * 100 + index + 1);
+                    RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                    var networkManager = GameScene.Instance.NetworkManager;
+                    networkManager.Ack(requestDto, ackResponse =>
+                    {
+                        if ((ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            LoadingIndicator.Hide();
+
+                            this.selectedCard.ReceiveSkillReward((CardGradeType)(index + 1));
+                          //  this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam(), false);
+                            //  this.myCardView.MyCardMainView.Refresh(this.GetLeaderCardParam());
+                            // this.myCardView.MyCardMainView.RefreshScroll();
+                            this.myCardView.MyCardSelectView.MyCardSelectRewardView.Refresh(this.GetMyCardSelectRewardView());
+
+                            ViewController.OpenRewardPopup(response.data, () =>
+                            {
+                                GameStorage.ItemStorage.GetReward(response.data);
+                            });
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            // 예외 처리 필요. 
+                            // 팝업을 띄우던가
+                        }
+                    });
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
+        }
+
+
 
         MyCardSelectLevelView.Params GetMyCardSelectLevelView()
         {
@@ -493,6 +561,80 @@ namespace com.snowballs.SWHJ.presenter
 
             return param;
         }
+
+
+        MyCardSelectSkillView.Params GetMyCardSelectSkillView()
+        {
+            MyCardSelectSkillView.Params param = new MyCardSelectSkillView.Params();
+
+            param.itemParams = new List<MyCardSkillView.Param>();
+
+            for (int i = 0; i < SBDataSheet.Instance.CardGrade.Values.Count; i++)
+            {
+                MyCardSkillView.Param skillParam = new MyCardSkillView.Param();
+
+                skillParam.skillPath = this.selectedCard.GetSkillIconPath((CardGradeType)(i + 1));
+                skillParam.skillDesc = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
+
+                if (i < (int)this.selectedCard.grade - 1)
+                {
+                    skillParam.skillState = MyCardSkillView.SkillState.Previous;
+                    skillParam.skillTitle = LocaleController.GetSystemLocale(75);
+                }
+                else if (i == (int)this.selectedCard.grade - 1)
+                {
+                    skillParam.skillState = MyCardSkillView.SkillState.Current;
+                    skillParam.skillTitle = LocaleController.GetSystemLocale(50);
+                }
+                else
+                {
+                    skillParam.skillState = MyCardSkillView.SkillState.Next;
+                    skillParam.skillTitle = LocaleController.GetSystemLocale(52);
+                }
+
+                param.itemParams.Add(skillParam);
+            }
+
+            return param;
+        }
+
+        MyCardSelectRewardView.Params GetMyCardSelectRewardView()
+        {
+            MyCardSelectRewardView.Params param = new MyCardSelectRewardView.Params();
+
+            param.itemParams = new List<MyCardRewardItemView.Params>();
+
+            for (int i = 0; i < SBDataSheet.Instance.CardGrade.Values.Count; i++)
+            {
+                MyCardRewardItemView.Params rewardParam = new MyCardRewardItemView.Params();
+                rewardParam.rewardTitle = string.Format("{0}★", i + 1);
+
+                rewardParam.rewardText = this.selectedCard.GetSkillRewardLocale((CardGradeType)(i + 1));
+                rewardParam.rewardPath = this.selectedCard.GetSkillRewardPath((CardGradeType)(i + 1));
+                rewardParam.rewardValue = this.selectedCard.GetSkillRewardValue((CardGradeType)(i + 1)).ConvertCommaString();
+
+                if (i > (int)this.selectedCard.grade - 1)
+                {
+                    rewardParam.rewardState = MyCardRewardItemView.RewardState.NotReceive;
+                }
+                else
+                {
+                    if (this.selectedCard.CheckSkillRewardState((CardGradeType)(i + 1)))
+                    {
+                        rewardParam.rewardState = MyCardRewardItemView.RewardState.Received;
+                    }
+                    else
+                    {
+                        rewardParam.rewardState = MyCardRewardItemView.RewardState.Receiveable;
+                    }
+                }
+
+                param.itemParams.Add(rewardParam);
+            }
+
+            return param;
+        }
+
 
         public void OnCardBookBack(GameObject go)
         {
@@ -556,6 +698,7 @@ namespace com.snowballs.SWHJ.presenter
                     GameStorage.MyCardSortType = (int)sortPopup.SelectedSortType;
                     ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, sortPopup.SelectedSortType, (OrderType)GameStorage.MyCardOrderType);
 
+                    this.myCardView.MyCardMainView.MyCardMainCardView.RefreshSortText(this.GetSortText(sortPopup.SelectedSortType));
                     //    GameStorage.MyCardStorage.OnSortMyFilterCard(sortPopup.SelectedSortType);
 
                     this.MyCardMainSrollerSetData();
@@ -1213,12 +1356,57 @@ namespace com.snowballs.SWHJ.presenter
                     GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, param.selectedList));
                     //      GameStorage.MyCardStorage.SetMySortCardDataList();
                     myCardSelectedList = param.selectedList;
+
+                    this.myCardView.MyCardMainView.MyCardMainCardView.RefreshFilterIcon(this.CheckMyCardMainFilter());
                     //   ViewController.SetMyCardMainFilterData(param.selectedList);
                     //   GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
 
                     this.MyCardMainSrollerSetData();
                 }
             });
+        }
+
+        bool CheckMyCardMainFilter()
+        {
+            foreach (var list in this.myCardSelectedList)
+            {
+                if(list.Value.Count > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        string GetSortText(SortType type)
+        {
+            string sortText = string.Empty;
+
+            switch(type)
+            {
+                case SortType.Acquired:
+                    sortText = "획득순";
+                    break;
+
+                case SortType.Update:
+                    sortText = "업데이트순";
+                    break;
+
+                case SortType.Grade:
+                    sortText = "등급순";
+                    break;
+
+                case SortType.Level:
+                    sortText = "레벨순";
+                    break;
+
+                case SortType.BattleModeScore:
+                    sortText = "스코어순";
+                    break;
+            }
+
+            return sortText;
         }
 
         public void CardBookMainScrollerSetData()
@@ -1638,6 +1826,8 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
 
                     this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
+                    this.myCardView.MyCardSelectView.MyCardSelectSkillView.Refresh(this.GetMyCardSelectSkillView());
+                    this.myCardView.MyCardSelectView.MyCardSelectRewardView.Refresh(this.GetMyCardSelectRewardView());
 
                     this.myCardView.RefreshTop((STATE)this.State);
                     GameScene.Instance.RefreshMenuUI(false);
@@ -1861,26 +2051,26 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         skillParam.skillState = MyCardSkillView.SkillState.Previous;
                         skillParam.skillTitle = LocaleController.GetSystemLocale(75); // "이전 등급 스킬";
-                        skillParam.rewardTitle = LocaleController.GetSystemLocale(76); //  "이전 등급 보상";
+                   //     skillParam.rewardTitle = LocaleController.GetSystemLocale(76); //  "이전 등급 보상";
                     }
                     else if (i == (int)this.selectedCard.grade - 1)
                     {
                         skillParam.skillState = MyCardSkillView.SkillState.Current;
                         skillParam.skillTitle = LocaleController.GetSystemLocale(50);
-                        skillParam.rewardTitle = LocaleController.GetSystemLocale(51);
+                 //       skillParam.rewardTitle = LocaleController.GetSystemLocale(51);
                     }
                     else
                     {
                         skillParam.skillState = MyCardSkillView.SkillState.Next;
                         skillParam.skillTitle = LocaleController.GetSystemLocale(52);
-                        skillParam.rewardTitle = LocaleController.GetSystemLocale(53);
+                    //    skillParam.rewardTitle = LocaleController.GetSystemLocale(53);
                     }
 
-                    skillParam.rewardPath = this.selectedCard.GetSkillRewardPath((CardGradeType)(i + 1));
+                   /* skillParam.rewardPath = this.selectedCard.GetSkillRewardPath((CardGradeType)(i + 1));
                     skillParam.rewardType = this.selectedCard.GetSkillRewardLocale((CardGradeType)(i + 1));
-                    skillParam.rewardValue = this.selectedCard.GetSkillRewardValue((CardGradeType)(i + 1)).ConvertCommaString();
+                    skillParam.rewardValue = this.selectedCard.GetSkillRewardValue((CardGradeType)(i + 1)).ConvertCommaString();*/
 
-                    if (i > (int)this.selectedCard.grade - 1)
+                    /*if (i > (int)this.selectedCard.grade - 1)
                     {
                         skillParam.rewardState = MyCardSkillView.RewardState.Next;
                     }
@@ -1894,10 +2084,10 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             skillParam.rewardState = MyCardSkillView.RewardState.Receiveable;
                         }
-                    }
+                    }*/
 
-                    skillParam.rewardText = LocaleController.GetSystemLocale(54);
-                    param.skillParams.Add(skillParam);
+                    ///skillParam.rewardText = LocaleController.GetSystemLocale(54);
+                   // param.skillParams.Add(skillParam);
                 }
 
                 bool isEquip = false;
