@@ -14,10 +14,14 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
 
     [SerializeField] private TextMeshProUGUI headerText;
     [SerializeField] private TextMeshProUGUI subHeaderText;
-    [SerializeField] private TextMeshProUGUI rank1ScoreValueText;
-    [SerializeField] private TextMeshProUGUI myScoreValueText;
+    [SerializeField] private TextMeshProUGUI startButtonText;
+    
+    [SerializeField] private TextMeshProUGUI rank1ScoreHeaderText, rank1ScoreValueText;
+    [SerializeField] private TextMeshProUGUI myScoreHeaderText, myScoreValueText;
 
-    [SerializeField] private Image mainImage;
+    [SerializeField] private Image typeImage, mainImage;
+
+    [SerializeField] private GameObject headerArea, bodyArea;
     
     private BeforeStartScroeModeStageScroller.Data data;
     
@@ -46,11 +50,17 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         this.onClickStartCallback = onClickToStart;
         
         this.data = data;
-
-        this.headerText.text = data.headerText;
-        this.rank1ScoreValueText.text = data.rank1ScoreText;
-        this.myScoreValueText.text = data.myScoreText;
         
+        this.headerText.text = data.headerText;
+        
+        this.rank1ScoreHeaderText.text = data.rank1ScoreHeaderText;
+        this.rank1ScoreValueText.text = data.rank1ScoreText;
+        
+        this.myScoreHeaderText.text = data.myScoreHeaderText;
+        this.myScoreValueText.text = data.myScoreText;
+
+        this.startButtonText.text = data.startButtonText;
+
         float width = 515f;
         float height = 625f;
         this.mainImage.sprite = Sprite
@@ -59,6 +69,8 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
                 new Rect(0.0f, 0.0f, width, height), 
                 new Vector2(0.5f, 0.5f)
             );
+        
+        this.bodyArea.SetActive(false);
     }
 
     public void OnCellButtonClicked()
@@ -79,6 +91,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
             this.foldCoroutine = StartCoroutine(
                 this.TweenToFold(0.3f, data.tweenType, () => 
                     {
+                        this.bodyArea.SetActive(false);
                         this.TweenCompleted();
                     }
                 )
@@ -86,6 +99,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         }
         else
         {
+            this.bodyArea.SetActive(true);
             
             this.expandCoroutine = StartCoroutine(
                 this.TweenToExpand(0.3f, data.tweenType, () =>

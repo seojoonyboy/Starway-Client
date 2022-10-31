@@ -1,8 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
+
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using com.snowballs.SWHJ.client.model;
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UI.Extensions;
@@ -14,16 +21,62 @@ public class BeforeStartScoreModePopup : Popup
     
     [SerializeField] private GameObject seasonInfoView;
     [SerializeField] private Transform content;
-    
-    public new class Params : Popup.Params { }
+
+    public new class Params : Popup.Params
+    {
+        public int scoreModeInfoCode;
+    }
 
     public override void OnOpen()
     {
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;
-        this.SetDummyData();
-        StartCoroutine(this.SetDummyStageData());
+        this.SetSeasonData(pB);
+        StartCoroutine(this.SetStageData(pB));
+        
+        // this.SetDummyData();
+        // StartCoroutine(this.SetDummyStageData());
+    }
+
+    private void SetSeasonData(Params pB)
+    {
+        ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+        {
+            if (scoreModeStorage.LastExpiredSeason != null)
+            {
+                GameObject infoViewObj = Instantiate(seasonInfoView, content);
+                SeasonInfoView infoView = infoViewObj.GetComponent<SeasonInfoView>();
+                SeasonInfoView.Param viewParam = new SeasonInfoView.Param();
+                viewParam.itemIndex = 0;
+                viewParam.isDummyData = false;
+                viewParam.data = scoreModeStorage.LastExpiredSeason;
+                viewParam.state = SeasonInfoView.State.END;
+                infoView.Refresh(viewParam);
+            }
+
+            if (scoreModeStorage.NotExpiredSeasons != null)
+            {
+                ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
+                    .Find(x => x.Code == pB.scoreModeInfoCode);
+                if (scoreModeInfoSon != null)
+                {
+                    GameObject infoViewObj = Instantiate(seasonInfoView, content);
+                    SeasonInfoView infoView = infoViewObj.GetComponent<SeasonInfoView>();
+                    SeasonInfoView.Param viewParam = new SeasonInfoView.Param();
+                    viewParam.itemIndex = 0;
+                    viewParam.isDummyData = false;
+                    viewParam.data = scoreModeInfoSon;
+                    
+                    bool isAdjustTime = scoreModeStorage.IsAdjustTime(scoreModeInfoSon.Code);
+                    viewParam.state = isAdjustTime ? SeasonInfoView.State.CALCULATE : SeasonInfoView.State.ACTIVE;
+                    
+                    infoView.Refresh(viewParam);
+                }
+            }
+        }
+        
+        this.horizontalScrollSnap.StartingScreen = 1;
     }
 
     private void SetDummyData()
@@ -61,6 +114,96 @@ public class BeforeStartScoreModePopup : Popup
         this.horizontalScrollSnap.StartingScreen = 1;
     }
 
+    private IEnumerator SetStageData(Params pB)
+    {
+        //test code
+        pB.scoreModeInfoCode = 1;
+        //end test code
+        
+        string[] stageFiles = SBDataSheet.Instance.ScoreModeStageSon.Values
+            .ToList()
+            .FindAll(x => x.Bundle == pB.scoreModeInfoCode)
+            .Select(x => AssetPathController.PATH_FOLDER_ASSETS + x.CollectionAddress)
+            .ToArray();
+
+        List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
+        Coroutine[] coroutines = new Coroutine[stageFiles.Length];
+        
+        for (int i = 0; i < stageFiles.Length; i++)
+        {
+            string fileFullPath = stageFiles[i];
+            coroutines[i] = StartCoroutine(_SubTask(fileFullPath, i));
+        }
+        
+        foreach (Coroutine routine in coroutines)
+        {
+            yield return routine;
+        }
+        
+        this.stageViewScroller.scoreModePopup = this;
+        this.stageViewScroller.Refresh(data);
+
+        IEnumerator _SubTask(string stageFullPath, int dataIndex)
+        {
+            bool isFinished = false;
+            
+            System.IO.FileInfo fi = null;
+            
+            BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
+            newData.headerText = "레벨 " + dataIndex;
+            
+            newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
+            newData.rank1ScoreText = "999,999,999";
+
+            newData.myScoreHeaderText = LocaleController.GetSystemLocale(414);
+            newData.myScoreText = "1,500";
+
+            newData.startButtonText = LocaleController.GetSystemLocale(415);
+            
+            newData.tweenType = Ease.OutQuint;
+            newData.collapsedSize = 100;
+            newData.expandedSize = 700;
+
+            newData.isExpanded = false;
+            
+            try
+            {
+                fi = new System.IO.FileInfo(stageFullPath);
+                var fileName = System.IO.Path.GetFileName(fi.FullName);
+                
+                string imageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + System.IO.Path.GetFileNameWithoutExtension(fileName) + ".jpg";
+                if (System.IO.File.Exists(imageFullPath))
+                {
+                    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                        WWWFile.TYPE.Bytes, 
+                        String.Empty,  
+                        imageFullPath
+                    );
+
+                    TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                    {
+                        newData.thumbnailTexture = texture;
+                        isFinished = true;
+                    });
+                }
+                else
+                {
+                    isFinished = true;
+                }
+            }
+            catch (System.IO.FileNotFoundException e)
+            {
+                isFinished = true;
+                SBDebug.LogWarning(e.Message);
+            }
+            
+            yield return new WaitUntil(() => isFinished);
+
+            data.Add(newData);
+        }
+        yield return null;
+    }
+
     private IEnumerator SetDummyStageData()
     {
         string[] stageFiles = System.IO.Directory.GetFiles(AssetPathController.PATH_FOLDER_SCOREMODE_STAGEFILES.ToString(), "*.json");
@@ -95,7 +238,7 @@ public class BeforeStartScoreModePopup : Popup
             
             newData.tweenType = Ease.OutQuint;
             newData.collapsedSize = 100;
-            newData.expandedSize = 400;
+            newData.expandedSize = 700;
 
             newData.isExpanded = false;
             

@@ -171,6 +171,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scroller: {fileID: 6747501401687189248}
   cellViewPrefab: {fileID: 4030908211943277916, guid: b51f1229de00b8746977f55e6feb50ae, type: 3}
+  scoreModePopup: {fileID: 0}
 --- !u!1 &2719161626267403196
 GameObject:
   m_ObjectHideFlags: 0

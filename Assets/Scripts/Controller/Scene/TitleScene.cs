@@ -130,7 +130,11 @@ namespace com.snowballs.SWHJ.presenter
             msg = "Wait AssetData Check...";
             titleView.UpdateLoadingText(msg);
             GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
+            GameStorage.Instance.OpenSubStorage(new ThumbnailStorage());
+            
             yield return WaitAssetDataCheck();
+            
+            GameStorage.Instance.GetStorage<ThumbnailStorage>().UpdateThumbnailDictionary();
             
             msg = "Open Storage...";
             titleView.UpdateLoadingText(msg);
@@ -140,7 +144,8 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.Instance.OpenSubStorage(new StageStorage());
             GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
 
-           GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
+            GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
+            GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
             //튜토리얼 매니저 설정
@@ -151,8 +156,6 @@ namespace com.snowballs.SWHJ.presenter
             // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (2)
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
 
-            yield return this.WaitScoreModeThumbnailImageDownload();
-            
             yield return this.LoadLoginScene();
         }
 
@@ -216,8 +219,11 @@ namespace com.snowballs.SWHJ.presenter
             
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
-            networkManager.TestAssetLoader(() =>
+            networkManager.TestAssetLoader((isDownloadExist) =>
             {
+                // 리소스 다운로드가 발생한 경우 ScoreMode 썸네일을 초기화한다.
+                if(isDownloadExist) TextureController.InitThumbNailImages();
+                
                 isFinished = true;
             }, 
             (currentIndex, totalFileCount) =>
@@ -301,7 +307,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 yield break;
             }
-
+            
 #if BUILTIN_RESOURCE
             bool jobFinished = true;
             yield break;
@@ -381,7 +387,6 @@ namespace com.snowballs.SWHJ.presenter
                         }
                         // 모두 다운로드 하였다.
                         PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
-
                     } catch (Exception e) {
                         Debug.LogException(e);
                     } finally {
@@ -434,7 +439,6 @@ namespace com.snowballs.SWHJ.presenter
         public bool UnZipFiles(string zipFilePath, string unZipTargetFolderPath, string password, bool isDeleteZipFile)
         {
             // zip 파일을 받는 경우, 썸네일 이미지를 초기화 해준다. [임시 최적화]
-            this.DeleteThumbNailImages();
             
             bool retVal = false;
             // ZIP 파일이 있는 경우만 수행.
@@ -487,23 +491,6 @@ namespace com.snowballs.SWHJ.presenter
             }
             return retVal;
         }
-
-        private IEnumerator WaitScoreModeThumbnailImageDownload()
-        {
-            TextureController.InitThumbNailImages();
-            yield return null;
-        }
-
-        private void DeleteThumbNailImages()
-        {
-            System.IO.DirectoryInfo directory = new DirectoryInfo(AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES.ToString());
-            
-            foreach (FileInfo file in directory.GetFiles())
-            {
-                file.Delete(); 
-            }
-        }
-
 
         private IEnumerator LoadLoginScene()
         {

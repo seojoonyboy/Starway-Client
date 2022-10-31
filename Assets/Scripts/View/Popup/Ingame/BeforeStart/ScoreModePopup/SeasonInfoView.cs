@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,8 +21,12 @@ public class SeasonInfoView : MonoBehaviour
     
     public class Param
     {
+        public bool isDummyData = true;
+        
         //TODO Asset Table에서 해당 BattleModeInfo의 값을 전달
         public int itemIndex = 0;
+
+        public ScoreModeInfoSon data;
         
         public string headerText;
         public string seasonTerm;
@@ -31,11 +37,23 @@ public class SeasonInfoView : MonoBehaviour
 
     public void Refresh(Param p)
     {
-        //텍스트 처리
+        if (p.isDummyData)
         {
-            this.headerText.text = p.headerText;
-            this.seasonTermText.text = p.seasonTerm;
-            this.seasonCalcTermText.text = p.seasonCalcTerm;
+            //텍스트 처리
+            {
+                this.headerText.text = p.headerText;
+                this.seasonTermText.text = p.seasonTerm;
+                this.seasonCalcTermText.text = p.seasonCalcTerm;
+            }
+        }
+        else
+        {
+            int eventLocaleCode = p.data.NameLocale;
+            string headerLocaleText = LocaleController.GetEventLocale(eventLocaleCode);
+            
+            this.headerText.text = headerLocaleText;
+            this.seasonTermText.text = "진행 기간 : " + p.data.DT_StartAt + " - " + p.data.DT_EndAt;
+            this.seasonCalcTermText.text = "정산 기간 : " + p.data.DT_EndAt + " - " + p.data.DT_AdjustEndAt;
         }
 
         //화살표 처리

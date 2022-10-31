@@ -366,7 +366,8 @@ namespace com.snowballs.SWHJ.presenter
         private void OnScoreModeBtnClicked(int arg1, object selfObj)
         {
             BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
-
+            p.scoreModeInfoCode = 2;
+            
             Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
             {
                 if (result.isOnOk)

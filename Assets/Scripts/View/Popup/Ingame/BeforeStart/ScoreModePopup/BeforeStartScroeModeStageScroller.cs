@@ -26,8 +26,13 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         public string headerText;
         public string subHeaderText;
 
+        public string startButtonText;
+
         public string rank1ScoreText;
+        public string rank1ScoreHeaderText;
+        
         public string myScoreText;
+        public string myScoreHeaderText;
         
         public float collapsedSize;
         public float expandedSize;
@@ -35,8 +40,9 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         public float tweenTimeExpand;
         public float tweenTimeCollapse;
 
+        public Texture2D typeTexture;
         public Texture2D thumbnailTexture;
-        
+
         /// <summary>
         /// Calculates the size of the cell based on its expansion state
         /// </summary>

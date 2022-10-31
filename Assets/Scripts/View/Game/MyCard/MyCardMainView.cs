@@ -20,9 +20,18 @@ namespace com.snowballs.SWHJ.client.view
         public MyCardMainDecorationView MyCardMainDecorationView { get { return this.myCardMainDecorationView; } }
 
 
-
+        [SerializeField] private GameObject lineBarObj;
         [SerializeField] private GameObject viewObj;
 
+        [SerializeField] private GameObject[] topButtons;
+
+        public ViewState State
+        {
+            get
+            {
+                return state;
+            }
+        }
         ViewState state = ViewState.MyCard;
 
         public enum EVENT
@@ -52,10 +61,23 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ViewState.MyCard:
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+
+                    for(int i = 0; i < this.topButtons.Length; i++)
+                    {
+                        this.topButtons[i].gameObject.SetActive(true);
+                    }
+
                     break;
 
                 case ViewState.Decoration:
                     this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+
+                    for (int i = 0; i < this.topButtons.Length; i++)
+                    {
+                        this.topButtons[i].gameObject.SetActive(false);
+                    }
                     break;
             }
         }
