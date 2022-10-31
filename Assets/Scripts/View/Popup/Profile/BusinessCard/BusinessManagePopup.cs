@@ -26,6 +26,7 @@ public class BusinessManagePopup : Popup
 
     Params param;
 
+
     public new class Params : Popup.Params
     {
         public Int32 profileCode;
@@ -79,10 +80,14 @@ public class BusinessManagePopup : Popup
         for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
         {
             BusinessPopup.instance.data[i].isEquipped = false;
+
+            if (BusinessPopup.instance.data[i].profileIndex == param.index)
+            {
+                BusinessPopup.instance.data[i].isEquipped = true;
+                BusinessPopup.afterEquip = BusinessPopup.instance.data[i].profileIndex;
+            }
         }
-        BusinessPopup.instance.data[param.index - 1].isEquipped = true;
 
         BusinessPopup.instance._scroller.ReloadData();
-
     }
 }

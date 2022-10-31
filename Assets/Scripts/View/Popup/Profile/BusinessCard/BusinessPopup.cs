@@ -25,22 +25,16 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
     // 한줄에 아이템 개수.
-    [SerializeField] private int numberOfCellsPerRow = 3;
+    [SerializeField] private int businessNumberOfCellsPerRow = 3;
 
     private List<Params> _data;
+    private List<Params> getData;
+    private List<Params> notGetData;
     public List<Params> data => this._data;
 
     Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
 
     [SerializeField] private GameObject filterCheck;
-
-    public int NumberOfCellsPerRow
-    {
-        get
-        {
-            return this.numberOfCellsPerRow;
-        }
-    }
 
     // 기본 Cell의 높이 값.
     [SerializeField] private float cellHeight;
@@ -66,6 +60,10 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
     public static int sortCount=-1;
 
+    public static int previousEquip = -1;
+    public static int afterEquip = -1;
+
+    public static int confirmEquip = -1;
 
     public override void OnOpen()
     {
@@ -83,7 +81,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
-
+       
         var profilePools = profileStorage.GetProfileList();
 
         int[] profilePlayerDtoCodes = playerStorage.Profiles;
@@ -94,15 +92,28 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             if (profileResourceData != null) myProfileResources.Add(profileResourceData);
         }
         _data = new List<Params>();
-        
-
+        notGetData= new List<Params>();
+        getData= new List<Params>();
         for (int i = 0; i < profilePools.Count; i++)
         {
             Params otherPlayerItem = new Params();
             otherPlayerItem.profileCode = profilePools[i].Code;
             otherPlayerItem.profileIndex = profilePools[i].OderIndex;
             otherPlayerItem.desLocale = profilePools[i].DesLocale;
-            if (i == 4 || i == 6 )
+
+            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+
+            // 임시 테스트
+            if (otherPlayerItem.profileIndex == 4 || otherPlayerItem.profileIndex == 6)
             {
                 otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
@@ -112,34 +123,36 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isLocked = false;
                 otherPlayerItem.isEquipped = false;
             }
-            otherPlayerItem.imagePath= profileStorage.GetProfileImagePath(profilePools[i].Code);
-            
-            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-            otherPlayerItem.path = downloadPath;
+            if (profilePools[i].OderIndex == confirmEquip)
+            {
+                otherPlayerItem.isEquipped = true;
+                BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
+            }
+            _data.Add(otherPlayerItem);
 
-            switch(sortCount)
+            switch (sortCount)
             {
                 case (int)SortType.Get:
-                    if (otherPlayerItem.isLocked == false)
+                    if (_data[i].isLocked == false)
                     {
-                        _data.Add(otherPlayerItem);
+                        if (profilePools[i].OderIndex == confirmEquip)
+                        {
+                            otherPlayerItem.isEquipped = true;
+                            BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
+                        }
+                        getData.Add(_data[i]);
                     }
                     filterCheck.SetActive(true);
                     break;
                 case (int)SortType.NotGet:
-                    if (otherPlayerItem.isLocked == true)
+                    if (_data[i].isLocked == true)
                     {
-                        _data.Add(otherPlayerItem);
+                        notGetData.Add(_data[i]);
                     }
                     filterCheck.SetActive(true);
                     break;
-                default:
-                    _data.Add(otherPlayerItem);
-                    filterCheck.SetActive(false);
-                    break;
             }
-            
+
         }
 
         this.maxCount = profilePools.Count;
@@ -150,7 +163,18 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public int GetNumberOfCells(EnhancedScroller scroller)
     {
-        return Mathf.CeilToInt((float)_data.Count / (float)numberOfCellsPerRow) ;
+        switch (sortCount)
+        {
+            case (int)SortType.Get:
+                return Mathf.CeilToInt((float)getData.Count / (float)businessNumberOfCellsPerRow);
+                break;
+            case (int)SortType.NotGet:
+                return Mathf.CeilToInt((float)notGetData.Count / (float)businessNumberOfCellsPerRow);
+                break;
+            default:
+                return Mathf.CeilToInt((float)_data.Count / (float)businessNumberOfCellsPerRow);
+                break;
+        }
     }
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
@@ -162,13 +186,23 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         BusinessCellView cellView = scroller.GetCellView(cellViewPrefab) as BusinessCellView;
 
         // data index of the first sub cell
-        var di = dataIndex * this.numberOfCellsPerRow;
+        var di = dataIndex * this.businessNumberOfCellsPerRow;
 
-        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
+        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.businessNumberOfCellsPerRow - 1).ToString();
+        switch (sortCount)
+        {
+            case (int)SortType.Get:
+                cellView.SetData(getData, di);
+                break;
+            case (int)SortType.NotGet:
+                // pass in a reference to our data set with the offset for this cell
+                cellView.SetData(notGetData, di);
+                break;
+            default:
+                cellView.SetData(data, di);
+                break;
+        }
 
-        // pass in a reference to our data set with the offset for this cell
-        cellView.SetData(_data, di);
-        
         // return the cell to the scroller
         return cellView;
     }

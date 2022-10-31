@@ -4640,7 +4640,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7066440632413716817}
   - component: {fileID: 6865255394745333083}
-  - component: {fileID: 146632543769401884}
+  - component: {fileID: 4751915888710848954}
   m_Layer: 5
   m_Name: Businesscard_Image
   m_TagString: Untagged
@@ -4677,7 +4677,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3366161433853151228}
   m_CullTransparentMesh: 1
---- !u!114 &146632543769401884
+--- !u!114 &4751915888710848954
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4686,27 +4686,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 3366161433853151228}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9622642, g: 0.30411178, b: 0.93791807, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1 &3398088029938348221
 GameObject:
   m_ObjectHideFlags: 0
@@ -8838,6 +8835,7 @@ MonoBehaviour:
   magazineOn: {fileID: 4156370422565196597}
   magazineOff: {fileID: 355550946349334155}
   magazineImage: {fileID: 4306257536654428213}
+  businessCardImage: {fileID: 3366161433853151228}
 --- !u!1 &6340305820405107098
 GameObject:
   m_ObjectHideFlags: 0

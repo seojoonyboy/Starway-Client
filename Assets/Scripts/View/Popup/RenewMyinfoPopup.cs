@@ -50,6 +50,8 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
 
+    [SerializeField] private GameObject businessCardImage;
+
     MyCardStorage.CardItem selectedDecoCard;
     MyCardView myCardView;
     bool isBindEvent = false;
@@ -471,7 +473,25 @@ public class RenewMyinfoPopup : Popup
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
 
-        Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => { });
+        Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => { 
+
+            if(result.isOnOk)
+            {
+                BusinessPopup.confirmEquip = BusinessPopup.afterEquip;
+                for (int i = 0; i < BusinessPopup.instance.data.Count; i++)
+                {
+                    if (BusinessPopup.instance.data[i].profileIndex == BusinessPopup.confirmEquip)
+                    {
+                        businessCardImage.GetComponent<RawImage>().texture = BusinessPopup.instance.data[i].tex;
+                    }
+                }
+            }
+            else
+            {
+                BusinessPopup.confirmEquip = BusinessPopup.previousEquip;
+            }
+        
+        });
     }
 
     public void OnNoticeButton()

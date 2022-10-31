@@ -28,9 +28,16 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] GameObject lockObj;
         [SerializeField] GameObject equipObj;
 
+        public Int32 profileCode;
+        public int index;
+
+
+        public static BusinessRowCellView instance = null;
+
         private Params _bData;
         public Params bData => this._bData;
 
+        
         public new class Params : Popup.Params
         {
             public Int32 profileCode;
@@ -61,14 +68,20 @@ namespace com.snowballs.SWHJ.client.view
             mainIcon.SetActive(data != null);
             frame.SetActive(data != null);
 
+
             if (data != null)
             {
                 BusinessRowCellView.Params p = new Params();
+                
                 p.profileCode = data.profileCode;
                 p.desLocale = data.desLocale;
                 p.isEquipped = data.isEquipped;
                 p.isLocked = data.isLocked;
                 p.index = data.profileIndex;
+                p.tex = data.tex;
+
+                index = data.profileIndex;
+                profileCode = data.profileCode;
 
                 if (data.isLocked)
                 {
@@ -78,7 +91,6 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     lockObj.SetActive(false);
                 }
-
                 if (data.isEquipped)
                 {
                     equipObj.SetActive(true);
@@ -94,7 +106,6 @@ namespace com.snowballs.SWHJ.client.view
                     if (boolRes)
                     {
                         this.mainIcon.GetComponent<RawImage>().texture = texture;
-                        
                     }
                     else
                     {
