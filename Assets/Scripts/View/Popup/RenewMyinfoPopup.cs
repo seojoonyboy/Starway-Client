@@ -50,7 +50,10 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
 
+
     [SerializeField] private GameObject businessCardImage;
+    [SerializeField] private TextMeshProUGUI totalCards;
+
 
     MyCardStorage.CardItem selectedDecoCard;
     MyCardView myCardView;
@@ -176,6 +179,11 @@ public class RenewMyinfoPopup : Popup
             this.magazineOn.gameObject.SetActive(false);
             this.magazineOff.gameObject.SetActive(true);
         }
+
+        int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;        
+
+        totalCards.text = "Ä«µå " + count.ToString() + " / 999";
+
     }
 
     private void SetLocales()

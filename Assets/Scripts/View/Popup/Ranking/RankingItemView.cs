@@ -94,7 +94,8 @@ public class RankingItemView : EnhancedScrollerCellView
             
             if ((playerDto != null) && (playerDto.code == (int)ResponseCode.OK))
             {
-                PlayerInfoPopup.Params p = new PlayerInfoPopup.Params();
+                //PlayerInfoPopup.Params p = new PlayerInfoPopup.Params();
+                ReNewPlayerInfoPopup.Params p = new ReNewPlayerInfoPopup.Params();
                 p.Code = 3;
                 
                 p.nickNameHeaderLocaleCode = 10201;
@@ -137,7 +138,8 @@ public class RankingItemView : EnhancedScrollerCellView
                     p.magazinePath = null;
                 }
                 
-                Popup.Load("PlayerInfo/PlayerInfoPopup", p, (popup, result) => { });
+                //Popup.Load("PlayerInfo/PlayerInfoPopup", p, (popup, result) => { });
+                Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) => { });
             }
         });
     }
