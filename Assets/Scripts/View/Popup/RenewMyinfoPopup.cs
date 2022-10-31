@@ -39,7 +39,7 @@ public class RenewMyinfoPopup : Popup
 
     [Header("로컬라이즈 대상 텍스트들")]    
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;    
-    [SerializeField] private TextMeshProUGUI magazineHeaderText;    
+    [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;    
     [SerializeField] private TextMeshProUGUI gameConfigBtnText;
 
     [SerializeField] private RoundPortraitView portraitView;
@@ -198,7 +198,12 @@ public class RenewMyinfoPopup : Popup
         if (pB.nickNameHeaderLocaleCode.HasValue)
         {
             this.nickNameHeaderText.text = this.GetSystemLocale(pB.nickNameHeaderLocaleCode.Value);
-        }       
+        }
+
+        if (pB.leaderCardHeaderLocaleCode.HasValue)
+        {
+            this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
+        }
 
         if (pB.gameConfigButtonLocaleCode.HasValue)
         {
