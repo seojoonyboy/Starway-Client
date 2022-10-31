@@ -150,7 +150,9 @@ public class BeforeStartScoreModePopup : Popup
             System.IO.FileInfo fi = null;
             
             BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
-            newData.headerText = "레벨 " + dataIndex;
+            newData.headerAreaStageNameHeaderText = LocaleController
+                .GetSystemLocale(411)
+                .Replace("{0}", dataIndex.ToString());
             
             newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
             newData.rank1ScoreText = "999,999,999";
@@ -161,8 +163,8 @@ public class BeforeStartScoreModePopup : Popup
             newData.startButtonText = LocaleController.GetSystemLocale(415);
             
             newData.tweenType = Ease.OutQuint;
-            newData.collapsedSize = 100;
-            newData.expandedSize = 700;
+            newData.collapsedSize = 120;
+            newData.expandedSize = 480;
 
             newData.isExpanded = false;
             
@@ -232,13 +234,13 @@ public class BeforeStartScoreModePopup : Popup
             System.IO.FileInfo fi = null;
             
             BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
-            newData.headerText = "레벨 " + dataIndex;
+            newData.headerAreaStageNameHeaderText = "레벨 " + dataIndex;
             newData.rank1ScoreText = "Score : 999,999,999";
             newData.myScoreText = "Score : 1,500";
             
             newData.tweenType = Ease.OutQuint;
-            newData.collapsedSize = 100;
-            newData.expandedSize = 700;
+            newData.collapsedSize = 120;
+            newData.expandedSize = 480;
 
             newData.isExpanded = false;
             

@@ -12,7 +12,10 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     private DG.Tweening.Ease tweenType;
     private LayoutElement layoutElement;
 
-    [SerializeField] private TextMeshProUGUI headerText;
+    //Header 영역
+    [SerializeField] private TextMeshProUGUI headerAreaStageNameHeaderText, headerAreaMyScoreHeaderText;
+    [SerializeField] private TextMeshProUGUI headerAreaMyScoreValueText;
+    
     [SerializeField] private TextMeshProUGUI subHeaderText;
     [SerializeField] private TextMeshProUGUI startButtonText;
     
@@ -51,7 +54,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         
         this.data = data;
         
-        this.headerText.text = data.headerText;
+        this.headerAreaStageNameHeaderText.text = data.headerAreaStageNameHeaderText;
         
         this.rank1ScoreHeaderText.text = data.rank1ScoreHeaderText;
         this.rank1ScoreValueText.text = data.rank1ScoreText;
@@ -70,7 +73,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
                 new Vector2(0.5f, 0.5f)
             );
         
-        this.bodyArea.SetActive(false);
+        this.bodyArea.SetActive(data.isExpanded);
     }
 
     public void OnCellButtonClicked()
@@ -88,10 +91,11 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     {
         if (!data.isExpanded)
         {
+            this.bodyArea.SetActive(false);
+            
             this.foldCoroutine = StartCoroutine(
                 this.TweenToFold(0.3f, data.tweenType, () => 
                     {
-                        this.bodyArea.SetActive(false);
                         this.TweenCompleted();
                     }
                 )

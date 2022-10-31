@@ -23,7 +23,7 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         
         public bool isExpanded;
         
-        public string headerText;
+        public string headerAreaStageNameHeaderText;
         public string subHeaderText;
 
         public string startButtonText;
