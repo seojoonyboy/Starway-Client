@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Artistar.Puzzle.Core;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
+using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,6 +28,11 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
 
     [SerializeField] private GameObject headerArea, bodyArea;
     [SerializeField] private Sprite timeAttackIcon, playIcon;
+
+    [SerializeField] private GameObject timeAttackHeaderObj, missionInfoHeaderObj;
+    [SerializeField] private TextMeshProUGUI timeAttackHeaderValueText, missionHeaderValueText;
+    
+    [SerializeField] private Transform missionIconParent;
     
     private BeforeStartScroeModeStageScroller.Data data;
     
@@ -75,7 +82,97 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
             );
 
         this.ToggleTypeIcon(data.stageData.StageType);
+        this.ToggleSubHeader(data.stageJsonText, data.stageData.StageType);
+        
         this.bodyArea.SetActive(data.isExpanded);
+    }
+
+    private void ToggleSubHeader(string stageJsonText, int stageType)
+    {
+        this.missionInfoHeaderObj.SetActive(false);
+        this.timeAttackHeaderObj.SetActive(false);
+        
+        JObject obj = JObject.Parse(stageJsonText);
+        
+        JObject header = obj["header"] as JObject;
+        int stageMode = null != header["mode"] ? (int)header["mode"] : 0;
+        JArray clears = obj["clears"] as JArray;
+        
+        //타임어택 [미션은 없고 타이머만 존재]
+        if (stageType == 1)
+        {
+            this.timeAttackHeaderObj.SetActive(true);
+
+            if (3 < clears.Count)
+            {
+                int totalSec = (int)clears[3]["total"];
+                timeAttackHeaderValueText.text =
+                    LocaleController
+                        .GetSystemLocale(412)
+                        .Replace("{0}", totalSec.ToString()
+                    );
+            }
+        }
+        //미션이 있음
+        else
+        {
+            this.missionInfoHeaderObj.SetActive(true);
+            
+            if (clears != null)
+            {
+                int index = 0;
+                foreach (var jToken in clears)
+                {
+                    if(index > 2) break;
+                    
+                    var o = (JObject)jToken;
+                    Clear clear = new Clear();
+                    clear.FromJObject(o);
+
+                    string iconPath = GetClearIconName(clear.type);
+                        
+                    if (!string.IsNullOrEmpty(iconPath) && (clear.total != 0))
+                    {
+                        var texture = Resources.Load(
+                            "Blocks/MissionIcon/" + GetClearIconName(clear.type), 
+                            typeof(Texture2D)) as Texture2D;
+
+                        Transform itemTf = this.missionIconParent.GetChild(index);
+                        itemTf.gameObject.SetActive(true);
+                        itemTf.Find("Icon").GetComponent<Image>().sprite = Sprite.Create(
+                            texture, 
+                            new Rect(0, 0, texture.width, texture.height), 
+                            new Vector2(0, 0)
+                        );
+                        itemTf.Find("Num").GetComponent<TextMeshProUGUI>().text = clear.total.ToString();
+                    }
+                    index++;
+                }
+            }
+        }
+        
+        
+        string GetClearIconName(ClearType type)
+        {
+            if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
+            {
+                if (type == ClearType.IronBox) return "427";
+                else if (type == ClearType.Vault) return "426";
+                else return "422";
+            }
+            else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
+            {
+                return "417";
+            }
+
+            if ((int)type == 0)
+            {
+                return String.Empty;
+            }
+            string iconName = ((int)type).ToString();
+            SBDebug.Log("Icon Name : " + iconName);
+            return iconName;
+        }
     }
 
     private void ToggleTypeIcon(int stageType)

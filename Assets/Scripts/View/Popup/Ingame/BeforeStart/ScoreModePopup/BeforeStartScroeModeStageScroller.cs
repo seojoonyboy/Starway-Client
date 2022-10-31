@@ -45,7 +45,8 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         public Texture2D thumbnailTexture;
 
         public ScoreModeStageSon stageData;
-
+        public string stageJsonText;
+        
         /// <summary>
         /// Calculates the size of the cell based on its expansion state
         /// </summary>

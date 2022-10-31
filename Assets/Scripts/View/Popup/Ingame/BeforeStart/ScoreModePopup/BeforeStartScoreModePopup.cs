@@ -175,6 +175,8 @@ public class BeforeStartScoreModePopup : Popup
             
             try
             {
+                newData.stageJsonText = System.IO.File.ReadAllText(stageFullPath);
+                
                 fi = new System.IO.FileInfo(stageFullPath);
                 var fileName = System.IO.Path.GetFileName(fi.FullName);
                 
