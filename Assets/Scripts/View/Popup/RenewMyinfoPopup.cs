@@ -40,7 +40,7 @@ public class RenewMyinfoPopup : Popup
     [Header("로컬라이즈 대상 텍스트들")]    
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;    
     [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;    
-    [SerializeField] private TextMeshProUGUI gameConfigBtnText;
+    //[SerializeField] private TextMeshProUGUI gameConfigBtnText;
 
     [SerializeField] private RoundPortraitView portraitView;
 
@@ -205,16 +205,17 @@ public class RenewMyinfoPopup : Popup
             this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
         }
 
-        if (pB.gameConfigButtonLocaleCode.HasValue)
-        {
-            this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
-        }
+        //if (pB.gameConfigButtonLocaleCode.HasValue)
+        //{
+        //    this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
+        //}
         
         if (pB.magazineHeaderLocaleCode.HasValue)
         {
             //this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
-       
+        
+        
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
         {
