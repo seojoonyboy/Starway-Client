@@ -483,6 +483,7 @@ public class RenewMyinfoPopup : Popup
         Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => { 
             if(result.isOnOk)
             {
+                ProfilePopup.profileSortCount = -1;
                 ProfilePopup.profileConfirmEquip = ProfilePopup.profileAfterEquip;
                 for (int i = 0; i < ProfilePopup.instance.data.Count; i++)
                 {
@@ -491,6 +492,14 @@ public class RenewMyinfoPopup : Popup
                         profileImage.GetComponent<RawImage>().texture = ProfilePopup.instance.data[i].tex;
                     }
                 }
+            }
+            else if (result.isOnX)
+            {
+                ProfilePopup.profileSortCount = -1;
+            }
+            else
+            {
+                ProfilePopup.profileConfirmEquip = ProfilePopup.profilePreviousEquip;
             }
 
         });

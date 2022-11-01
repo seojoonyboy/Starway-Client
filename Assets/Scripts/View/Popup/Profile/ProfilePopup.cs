@@ -361,12 +361,20 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     }
     public void OpenProfileFilter()
     {
+        for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
+        {
+            dataCheck = false;
+            notGetDataCheck = false;
+            getDataCheck = false;
+            profileMemberCount[j] = false;
+        }
+
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
         param = ViewController.GetMyProfileFilterParam(this.profileList);
       
         var popup = Popup.Load("Profile/ProfileSetting/ProfileFilterPopup", param, (popup, result) =>
-        {
+        { 
             if (result.isOnOk)
             {
                 for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
@@ -402,7 +410,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                 break;
 
                         }
-
                     }
                 }
                 
