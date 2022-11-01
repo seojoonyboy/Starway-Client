@@ -24,6 +24,7 @@ public class ProfileManagePopup : Popup
 
     [SerializeField] private GameObject escButton;  // 취소
     [SerializeField] private GameObject equipButton;// 장착된버튼
+    [SerializeField] private GameObject equipLockButton;// 장착된버튼
 
     Params param;
 
@@ -61,14 +62,14 @@ public class ProfileManagePopup : Popup
         {
             escButton.SetActive(false);
             equipButton.SetActive(false);
+            equipLockButton.SetActive(false);
         }
 
         else if (param.isLocked)
         {
-            Color color = equipButton.GetComponent<Image>().color;
-            color.a = 0.0f;
-            equipButton.GetComponent<Image>().color = color;
-            equipButton.GetComponent<Button>().interactable = false;
+            equipButton.SetActive(false);
+            equipLockButton.SetActive(true);
+            equipLockButton.GetComponent<Button>().interactable = false;
         }
         else
         {
