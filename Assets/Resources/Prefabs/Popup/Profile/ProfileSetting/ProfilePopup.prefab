@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6744143319338012188}
   - component: {fileID: 5458322464516668144}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: TopImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1100,7 +1100,7 @@ GameObject:
   - component: {fileID: 3673932057015478702}
   - component: {fileID: 6089903140318029553}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Filter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
