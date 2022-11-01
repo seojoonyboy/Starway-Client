@@ -2195,6 +2195,10 @@ public class StageController : BaseController
             if (AudioController.IsSoundEffect)
                 this.audioChangeBlock.Play();
 
+            // 턴 감소
+            this.stage.TurnCountDown();
+            this.UpdateDashboard();
+
             this.isIdling = false;
 
             // 시작 시간 스타트
