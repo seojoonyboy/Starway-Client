@@ -1,3 +1,4 @@
+using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,6 +16,19 @@ namespace com.snowballs.SWHJ.client.view
 
         bool isBindEvent = false;
 
+
+        [SerializeField] private GameObject viewObj;
+
+        [SerializeField] private GameObject lineBarObj;
+
+        ViewState state = ViewState.BonusScore;
+
+        public enum ViewState
+        {
+            BonusScore,
+            BlockScore,
+        }
+
         public enum EVENT
         {
             Equip,
@@ -22,6 +36,9 @@ namespace com.snowballs.SWHJ.client.view
 
             AutoEquip,
             Release,
+
+            BonusScore,
+            BlockScore,
         }
 
         public class Param
@@ -79,6 +96,34 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public void ChangeView(ViewState state)
+        {
+            this.state = state;
+
+            switch (state)
+            {
+                case ViewState.BonusScore:
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, -545f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+
+                case ViewState.BlockScore:
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -545f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+            }
+        }
+
+        public void initView()
+        {
+            this.state = ViewState.BonusScore;
+
+            this.viewObj.transform.localPosition = new Vector3(0, -545f, 0);
+            this.lineBarObj.transform.localPosition = new Vector3(-245, 0, 0);
+        }
+
+
+
         public void OnAutoEquip(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
@@ -90,6 +135,18 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Release, go);
+        }
+
+        public void OnBonusScore(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.BonusScore, go);
+        }
+
+        public void OnBlockScore(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.BlockScore, go);
         }
     }
 }

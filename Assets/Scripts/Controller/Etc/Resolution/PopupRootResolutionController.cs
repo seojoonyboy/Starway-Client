@@ -33,8 +33,8 @@ public class PopupRootResolutionController : MonoBehaviour
 
         screen.ratio = (float)Math.Round(screen.height / (float)screen.width, 2);
 
-        this.canvasRect.anchorMin = new Vector2(0.5f, 0.5f);
-        this.canvasRect.anchorMax = new Vector2(0.5f, 0.5f);
+      //  this.canvasRect.anchorMin = new Vector2(0.5f, 0.5f);
+      //  this.canvasRect.anchorMax = new Vector2(0.5f, 0.5f);
         
         if (this.IsSuitableRes())
         {
@@ -45,11 +45,11 @@ public class PopupRootResolutionController : MonoBehaviour
             bool isTooLong = screen.ratio > this.maxRatio;
             if (isTooLong)
             {
-                this.canvasRect.sizeDelta = new Vector2(1080, 1920);
+             //   this.canvasRect.sizeDelta = new Vector2(1080, 1920);
             }
             else
             {
-                this.canvasRect.sizeDelta = new Vector2(1080, 1920);
+             //   this.canvasRect.sizeDelta = new Vector2(1080, 1920);
                 this.canvasScaler.referenceResolution = new Vector2(screen.width, screen.height);
             }
             Debug.Log("PopupRootResolutionController UnSuitable Res...");

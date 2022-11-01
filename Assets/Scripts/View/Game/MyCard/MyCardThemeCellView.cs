@@ -66,7 +66,7 @@ namespace com.snowballs.SWHJ.client.view
                     go.transform.SetParent(background.transform);
                     go.transform.localPosition = Vector3.zero;
                     go.transform.localRotation = Quaternion.identity;
-                    go.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+                    go.transform.localScale = new Vector3(0.65f, 0.65f, 0.65f);
 
                     rowCellViews.Add(go.GetComponent<MyCardRowCellView>());
                 }

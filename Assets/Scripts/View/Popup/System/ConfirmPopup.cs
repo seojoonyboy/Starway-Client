@@ -14,5 +14,10 @@ public class ConfirmPopup : Popup
         base.OnOpen(); 
         
         ConfirmPopup.Params pB = (ConfirmPopup.Params)this.paramBuffer;
+
+        if(string.IsNullOrEmpty(pB.sideContext))
+        {
+            this.sideContext.gameObject.SetActive(false);
+        }
     }
 }

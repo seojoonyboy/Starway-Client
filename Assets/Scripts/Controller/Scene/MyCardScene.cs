@@ -59,6 +59,7 @@ namespace com.snowballs.SWHJ.presenter
 
         Dictionary<FilterType, List<int>> myCardSelectedList = new Dictionary<FilterType, List<int>>();
         Dictionary<FilterType, List<int>> cardBookSelectedList = new Dictionary<FilterType, List<int>>();
+        Dictionary<FilterType, List<int>> themeSelectedList = new Dictionary<FilterType, List<int>>();
 
         private void Awake()
         {
@@ -79,6 +80,8 @@ namespace com.snowballs.SWHJ.presenter
 
             // 초기화.
             this.myCardView.MyCardMainView.MyCardMainCardView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
+            this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
+            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
         }
 
         private void BindMainViewEvents()
@@ -114,6 +117,8 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardSelectView.MyCardSelectRewardView.BindEvent(MyCardSelectRewardView.EVENT.Receive, (evt, arg) => { this.OnReceiveReward((GameObject)arg); });
 
             this.myCardView.MyCardCardBookView.BindEvent(MyCardCardBookView.EVENT.Back, (evt, arg) => { this.OnCardBookBack((GameObject)arg); });
+            this.myCardView.MyCardCardBookView.BindEvent(MyCardCardBookView.EVENT.Lobby, (evt, arg) => { this.OnCardBookLobby((GameObject)arg); });
+            this.myCardView.MyCardCardBookView.BindEvent(MyCardCardBookView.EVENT.Help, (evt, arg) => { this.OnCardBookHelp((GameObject)arg); });
             this.myCardView.MyCardCardBookView.BindEvent(MyCardCardBookView.EVENT.CardBook, (evt, arg) => { this.OnCardBookMain((GameObject)arg); });
             this.myCardView.MyCardCardBookView.BindEvent(MyCardCardBookView.EVENT.Theme, (evt, arg) => { this.OnCardBookTheme((GameObject)arg); });
 
@@ -131,6 +136,8 @@ namespace com.snowballs.SWHJ.presenter
 
 
             this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Back, (evt, arg) => { this.OnDeckBack((GameObject)arg); });
+            this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Lobby, (evt, arg) => { this.OnDeckLobby((GameObject)arg); });
+            this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Help, (evt, arg) => { this.OnDeckHelp((GameObject)arg); });
             this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Normal, (evt, arg) => { this.OnDeckNormal((GameObject)arg); });
             this.myCardView.MyCardDeckView.BindEvent(MyCardDeckView.EVENT.Battle, (evt, arg) => { this.OnDeckBattle((GameObject)arg); });
 
@@ -143,6 +150,9 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.Card, (evt, arg) => { this.OnBattleDeckCard((GameObject)arg); });
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.AutoEquip, (evt, arg) => { this.OnBattleDeckAutoEquip((GameObject)arg); });
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.Release, (evt, arg) => { this.OnBattleDeckRelease((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.BonusScore, (evt, arg) => { this.OnBattleDeckBonusScore((GameObject)arg); });
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.BlockScore, (evt, arg) => { this.OnBattleDeckBlockScore((GameObject)arg); });
+
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Empty, (evt, arg) => { this.OnEmpty((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Decoration, (evt, arg) => { this.OnDecoTry((GameObject)arg); });
@@ -257,6 +267,8 @@ namespace com.snowballs.SWHJ.presenter
         public void OnSelectCardEnjoy(GameObject go)
         {
             LoadingIndicator.Show();
+
+            GameStorage.EnjoyCardType = EnjoyCardType.Mine;
 
             UnityEngine.SceneManagement.SceneManager.sceneUnloaded += OnSceneUnloaded;
             StartCoroutine(LoadScene());
@@ -649,6 +661,16 @@ namespace com.snowballs.SWHJ.presenter
 
         }
 
+        public void OnCardBookLobby(GameObject go)
+        {
+            LoadingIndicator.Show();
+            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+        }
+        public void OnCardBookHelp(GameObject go)
+        {
+            
+        }
+
 
         public void OnCardBookMain(GameObject go)
         {
@@ -667,6 +689,15 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardDeckView.gameObject.SetActive(false);
 
             this.StateChange(STATE.Main);
+
+        }
+        public void OnDeckLobby(GameObject go)
+        {
+            LoadingIndicator.Show();
+            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+        }
+        public void OnDeckHelp(GameObject go)
+        {
 
         }
 
@@ -821,6 +852,8 @@ namespace com.snowballs.SWHJ.presenter
                     cardBookSelectedList = param.selectedList;
                     //   GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
 
+                    this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshFilterIcon(this.CheckCardBookMainFilter());
+
                     this.CardBookMainScrollerSetData();
                     /*this.myCardView.MyCardMainView.MyCardMainCardView.SetData(cards.Count, (OrderType)GameStorage.MyCardOrderType, (cell, view, cellIndex, dataIndex) =>
                     {
@@ -852,6 +885,7 @@ namespace com.snowballs.SWHJ.presenter
                     ViewController.GetCardListSorting(GameStorage.MyCardStorage.CardBookMainCardResource, sortPopup.SelectedSortType, (OrderType)GameStorage.MyCardOrderType);
 
                     //    GameStorage.MyCardStorage.OnSortMyFilterCard(sortPopup.SelectedSortType);
+                    this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText(sortPopup.SelectedSortType));
 
                     this.CardBookMainScrollerSetData();
                     /*this.myCardView.MyCardMainView.MyCardMainCardView.SetData(cards.Count, (OrderType)GameStorage.MyCardOrderType, (cell, view, cellIndex, dataIndex) =>
@@ -941,7 +975,11 @@ namespace com.snowballs.SWHJ.presenter
 
             List<int> themeSelectedList = new List<int>();
 
-           // themeSelectedList = list.Value;
+
+            if(this.themeSelectedList.ContainsKey(FilterType.Theme))
+            {
+                themeSelectedList = this.themeSelectedList[FilterType.Theme];
+            }
 
             param.datas = new SmallList<Data>();
             param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "테마", FilterType.Theme, themeDataList, themeSelectedList);
@@ -953,7 +991,17 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (result.isOnOk)
                 {
-                   
+                    var filterPopup = (MyCardFilterPopup)popup;
+
+                    var param = filterPopup.GetParam();
+
+
+                //    GameStorage.MyCardStorage.SetCardBookMainCardResource(ViewController.GetFilterOrderCardItem(false, param.selectedList));
+                    this.themeSelectedList = param.selectedList;
+
+                    this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshFilterIcon(this.CheckCardBookThemeFilter());
+
+               //     this.CardBookMainScrollerSetData();
                 }
             });
         }
@@ -983,7 +1031,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (result.isOnOk)
                 {
+                    var sortPopup = (MyCardSortPopup)popup;
 
+                    GameStorage.MyCardSortType = (int)sortPopup.SelectedSortType;
+                 
+                    this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText(sortPopup.SelectedSortType));
                 }
             });
         }
@@ -1339,6 +1391,17 @@ namespace com.snowballs.SWHJ.presenter
 
         }
 
+        void OnBattleDeckBonusScore(GameObject go)
+        {
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore);
+        }
+
+        void OnBattleDeckBlockScore(GameObject go)
+        {
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BlockScore);
+        }
+
+
         public void OnMyCardFilter(GameObject go)
         {
             MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
@@ -1379,6 +1442,32 @@ namespace com.snowballs.SWHJ.presenter
             return false;
         }
 
+        bool CheckCardBookMainFilter()
+        {
+            foreach (var list in this.cardBookSelectedList)
+            {
+                if (list.Value.Count > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        bool CheckCardBookThemeFilter()
+        {
+            foreach (var list in this.themeSelectedList)
+            {
+                if (list.Value.Count > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         string GetSortText(SortType type)
         {
             string sortText = string.Empty;
@@ -1403,6 +1492,10 @@ namespace com.snowballs.SWHJ.presenter
 
                 case SortType.BattleModeScore:
                     sortText = "스코어순";
+                    break;
+
+                case SortType.Complete:
+                    sortText = "완성도순";
                     break;
             }
 
@@ -1809,6 +1902,11 @@ namespace com.snowballs.SWHJ.presenter
                     }, (cell, dataIndex) =>
                     {
                         OnDecoItemDetail();
+                    }, (dataIndex) =>
+                    {
+                        selectedDecoPackageIndex = dataIndex;
+                      //  this.ScrollViewChanged();
+                      //  this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
                     });
 
                     this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefresh(this.GetDecorateParam());
@@ -2298,43 +2396,48 @@ namespace com.snowballs.SWHJ.presenter
                 param.grade = Cards[dataIndex].grade;
 
                 param.cardParam = card;
+
+                param.nameText = "에이티즈 종호";
+                param.infoType = MyCardRowCellView.InfoType.Name;
+
                 if (Cards[dataIndex].grade == CardGradeType.None)
                 {
-                   // param.notText = LocaleController.GetSystemLocale(47);
+                    // param.notText = LocaleController.GetSystemLocale(47);
                 }
                 else
                 {
-                   /* param.expParam = new ExpGaugeView.Params();
+            
+                    /* param.expParam = new ExpGaugeView.Params();
 
-                    int currentExp = Cards[dataIndex].Exp;
-                    int maxExp = SBDataSheet.Instance.CardGrade[(int)Cards[dataIndex].grade].NeedExp;
+                     int currentExp = Cards[dataIndex].Exp;
+                     int maxExp = SBDataSheet.Instance.CardGrade[(int)Cards[dataIndex].grade].NeedExp;
 
-                    // 임의로 골드 설정. GameConfig 같은곳에서 가져와야함.
-                    if (Cards[dataIndex].grade == GameStorage.MyCardStorage.HighestGrade)
-                    {
-                        param.expParam.status = ExpGaugeView.ExpStatus.Max;
-                    }
-                    else if (currentExp >= maxExp)
-                    {
-                        param.expParam.status = ExpGaugeView.ExpStatus.Over;
-                    }
-                    else
-                    {
-                        param.expParam.status = ExpGaugeView.ExpStatus.Basic;
-                    }
+                     // 임의로 골드 설정. GameConfig 같은곳에서 가져와야함.
+                     if (Cards[dataIndex].grade == GameStorage.MyCardStorage.HighestGrade)
+                     {
+                         param.expParam.status = ExpGaugeView.ExpStatus.Max;
+                     }
+                     else if (currentExp >= maxExp)
+                     {
+                         param.expParam.status = ExpGaugeView.ExpStatus.Over;
+                     }
+                     else
+                     {
+                         param.expParam.status = ExpGaugeView.ExpStatus.Basic;
+                     }
 
-                    param.expParam.expString = string.Format("{0}/{1}", currentExp, maxExp);
-                    param.expParam.expFillValue = (float)currentExp / (float)maxExp;
+                     param.expParam.expString = string.Format("{0}/{1}", currentExp, maxExp);
+                     param.expParam.expFillValue = (float)currentExp / (float)maxExp;
 
-                    param.isRedDot = Cards[dataIndex].IsRedDot;
+                     param.isRedDot = Cards[dataIndex].IsRedDot;
 
-                    switch ((STATE)this.State)
-                    {
-                        case STATE.Main:
-                            param.showSkillIcon = false;
-                            param.isEquip = false;
-                            break;
-                    }*/
+                     switch ((STATE)this.State)
+                     {
+                         case STATE.Main:
+                             param.showSkillIcon = false;
+                             param.isEquip = false;
+                             break;
+                     }*/
                 }
             }
 
