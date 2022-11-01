@@ -198,7 +198,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                     break;
                             }
                         }
-                        if (dataGroup.Count == 0 && getDataCheck == false)
+                        if (getDataGroup.Count == 0 && getDataCheck == false)
                         {
                             profileGetData.Add(otherPlayerItem);
                         }
@@ -227,7 +227,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                     break;
                             }
                         }
-                        if (dataGroup.Count == 0 && notGetDataCheck == false)
+                        if (notGetDataGroup.Count == 0 && notGetDataCheck == false)
                         {
                             profileNotGetData.Add(otherPlayerItem);
                         }
@@ -309,7 +309,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
-        return 100f;
+        return 75f;
     }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {

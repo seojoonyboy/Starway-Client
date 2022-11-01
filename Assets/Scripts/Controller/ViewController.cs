@@ -464,13 +464,21 @@ public static class ViewController
 
         param.datas = new EnhancedUI.SmallList<Data>();
 
-        int gradeCount = 4;
+        int gradeCount = 2;
         int memeberCount = 8;
 
         List<string> gradeDataList = new List<string>();
         for (int i = 0; i < gradeCount; i++)
         {
-            string str = string.Format("멤버 {0}", i+1);
+            string str;
+            if (i==0)
+            {
+                 str = string.Format("획득");
+            }
+            else
+            {
+                str = string.Format("미획득");
+            }
 
             gradeDataList.Add(str);
         }

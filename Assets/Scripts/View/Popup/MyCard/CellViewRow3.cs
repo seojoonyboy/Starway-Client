@@ -32,7 +32,6 @@ namespace com.snowballs.SWHJ.client.view
             // cast the data as headerData and store the reference
             this.row3Data = data as Row3Data;
 
-            SBDebug.Log("확인용 데이터" + BusinessPopup.sortCount);
             if (BusinessPopup.sortCount == 0)
             {
                 toggle1.isOn = true;

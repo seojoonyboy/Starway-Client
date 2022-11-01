@@ -504,6 +504,7 @@ public class RenewMyinfoPopup : Popup
 
             if(result.isOnOk)
             {
+                BusinessPopup.sortCount = -1;
                 BusinessPopup.confirmEquip = BusinessPopup.afterEquip;
                 for (int i = 0; i < BusinessPopup.instance.data.Count; i++)
                 {
@@ -512,6 +513,10 @@ public class RenewMyinfoPopup : Popup
                         businessCardImage.GetComponent<RawImage>().texture = BusinessPopup.instance.data[i].tex;
                     }
                 }
+            }
+            else if(result.isOnX)
+            {
+                BusinessPopup.sortCount = -1;
             }
             else
             {
