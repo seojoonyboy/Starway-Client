@@ -528,6 +528,9 @@ public class BlockController : BaseController
                     yield break;
             }
             // 최종값을 한 번 더 넣어서 스키핑에 의한 부정확을 맞춘다.
+            // 최종위치값으로 넣어준다.
+            toss = tosses[tosses.Count-1];
+            to = GetPositionByMatrix(toss.toRow, toss.toCol);
             this.transform.localPosition = to;
             if (sr) {
                 Color color = sr.color;
