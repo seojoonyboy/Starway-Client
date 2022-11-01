@@ -8972,6 +8972,7 @@ MonoBehaviour:
   magazineOn: {fileID: 4156370422565196597}
   magazineOff: {fileID: 355550946349334155}
   magazineImage: {fileID: 4306257536654428213}
+  profileImage: {fileID: 6558129565938971491}
   businessCardImage: {fileID: 3366161433853151228}
   totalCards: {fileID: 5582425725590566575}
 --- !u!1 &6340305820405107098

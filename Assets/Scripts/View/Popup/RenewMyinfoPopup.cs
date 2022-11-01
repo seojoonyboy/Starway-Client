@@ -50,7 +50,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
 
-
+    [SerializeField] private GameObject profileImage;
     [SerializeField] private GameObject businessCardImage;
     [SerializeField] private TextMeshProUGUI totalCards;
 
@@ -479,7 +479,20 @@ public class RenewMyinfoPopup : Popup
 
         // 팝업 접근 
         // 테스트용 
-        Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => { });
+        Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => { 
+            if(result.isOnOk)
+            {
+                ProfilePopup.profileConfirmEquip = ProfilePopup.profileAfterEquip;
+                for (int i = 0; i < ProfilePopup.instance.data.Count; i++)
+                {
+                    if (ProfilePopup.instance.data[i].profileIndex == ProfilePopup.profileConfirmEquip)
+                    {
+                        profileImage.GetComponent<RawImage>().texture = ProfilePopup.instance.data[i].tex;
+                    }
+                }
+            }
+
+        });
     }
 
     public void businessCard()

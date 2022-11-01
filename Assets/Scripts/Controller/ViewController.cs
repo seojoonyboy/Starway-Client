@@ -429,21 +429,14 @@ public static class ViewController
 
         param.datas = new EnhancedUI.SmallList<Data>();
 
-        int gradeCount = 2;
+        int gradeCount = 4;
         int memeberCount = 8;
 
         List<string> gradeDataList = new List<string>();
         for (int i = 0; i < gradeCount; i++)
         {
-            string str;
-            if (i == 0)
-            {
-                str = string.Format("획득");
-            }
-            else
-            {
-                str = string.Format("미획득");
-            }
+            string str = string.Format("멤버 {0}", i+1);
+
             gradeDataList.Add(str);
         }
 
@@ -478,7 +471,7 @@ public static class ViewController
 
 
         param.datas = new SmallList<Data>();
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
        
 
