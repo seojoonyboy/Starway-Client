@@ -61,8 +61,7 @@ public static class ApiExceptionController
                         return;
                     }
                     else if ((ResponseCode)resData.code == ResponseCode.AuthSuspendAccount ||
-                             (ResponseCode)resData.code == ResponseCode.AuthBlockAccount || (ResponseCode)resData.code == ResponseCode.AuthDropAccount ||
-                             (ResponseCode)resData.code == ResponseCode.AuthInvalidToken || (ResponseCode)resData.code == ResponseCode.AuthExpiredToken || (ResponseCode)resData.code == ResponseCode.AuthSSOVerifyFail)
+                             (ResponseCode)resData.code == ResponseCode.AuthBlockAccount || (ResponseCode)resData.code == ResponseCode.AuthDropAccount)
                     {
                         if (LoadingIndicator.IsShow)
                         {
@@ -76,7 +75,23 @@ public static class ApiExceptionController
 
                         return;
                     }
+                    else if ((ResponseCode)resData.code == ResponseCode.AuthInvalidToken || (ResponseCode)resData.code == ResponseCode.AuthExpiredToken || (ResponseCode)resData.code == ResponseCode.AuthSSOVerifyFail)
+                    {
+                        if (LoadingIndicator.IsShow)
+                        {
+                            LoadingIndicator.Hide();
+                        }
+                        ViewController.OpenConfirmPopup(94, (isOk) =>
+                        {
+                            if (string.IsNullOrEmpty(PlayerPrefs.GetString("GUEST")))
+                            {
+                                CommonProcessController.DeleteUserPlayerPrefs();
+                            }
 
+                            GameScene.Instance.OnRestart();
+
+                        });
+                    }
                     else if ((ResponseCode)resData.code == ResponseCode.GameWaitingResponseADReward)
                     {
                         if (reqData.no > 3)
