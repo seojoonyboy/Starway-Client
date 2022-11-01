@@ -66,11 +66,9 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   scroller: {fileID: 5070103501161665186}
   headerCellViewPrefab: {fileID: 4005278512356809126, guid: eda0d0e9a87cd9f40a4c2d0ed289d15a, type: 3}
-  row2CellViewPrefab: {fileID: 3779903926951493228, guid: f005a506871470943b82676003845374, type: 3}
+  row2CellViewPrefab: {fileID: 3779903926951493228, guid: 0491d44c2a65ad24fa907038344e482d, type: 3}
   row3CellViewPrefab: {fileID: 2212251251735274051, guid: 95a724e18b1423c4e8d9623160674a0f, type: 3}
   footerCellViewPrefab: {fileID: 8960191720302021681, guid: 5de5e1ab3c224584897d295be5e84063, type: 3}
-  obj: {fileID: 8679127748236371802}
-  objParent: {fileID: 4736556881193433166}
 --- !u!1 &134686287117808086
 GameObject:
   m_ObjectHideFlags: 0
