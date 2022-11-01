@@ -6221,8 +6221,10 @@ namespace com.snowballs.SWHJ.client.model
         
         public void UpdateDisplayList()
         {
+            if(SBDataSheet.Instance.ScoreModeInfoSon == null) return;
+            
             //note. 일일출석이나 패스처럼 프로토콜로 현재 이벤트 정보를 받을지 확인 필요함
-            this.displayList = new List<ScoreModeInfoSon>();// SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
+            this.displayList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
             
             //현재 진행중인 시즌[여러개일 수 있음]
             this.NotExpiredSeasons = this.displayList
