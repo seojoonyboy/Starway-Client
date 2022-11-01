@@ -71,7 +71,7 @@ namespace com.snowballs.SWHJ.client.view
         public void OnChangeToggle2()
         {
             SBDebug.Log("toggle2");
-            this.row2Data.isOn2 = toggle2.isOn; ;
+            this.row2Data.isOn2 = toggle2.isOn; 
             this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
         }
     }

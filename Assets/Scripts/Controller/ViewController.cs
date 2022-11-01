@@ -228,13 +228,27 @@ public static class ViewController
                             text3 = dataList[di + 2],
                             isOn3 = dataListSelect.Contains(di + 2),
                             type3 = filter
-                        }); ;
+                        });
                     }
                     else
                     {
                         if (dataList.Count % value == 1)
                         {
                             data.Add(new Row3Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
+                        }
+                        else if(dataList.Count % value == 2)
+                        {
+                            data.Add(new Row3Data()
+                            {
+                                index1 = di,
+                                text1 = dataList[di],
+                                isOn1 = dataListSelect.Contains(di),
+                                type1 = filter,
+                                index2 = di + 1,
+                                text2 = dataList[di + 1],
+                                isOn2 = dataListSelect.Contains(di + 1),
+                                type2 = filter
+                            });
                         }
                         else
                         {
@@ -247,7 +261,11 @@ public static class ViewController
                                 index2 = di + 1,
                                 text2 = dataList[di + 1],
                                 isOn2 = dataListSelect.Contains(di + 1),
-                                type2 = filter
+                                type2 = filter,
+                                index3 = di + 2,
+                                text3 = dataList[di + 2],
+                                isOn3 = dataListSelect.Contains(di + 2),
+                                type3 = filter
                             });
                         }
                     }
@@ -275,7 +293,24 @@ public static class ViewController
                     }
                     else
                     {
-                        data.Add(new Row2Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
+                        if (dataList.Count % value == 1)
+                        {
+                            data.Add(new Row2Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
+                        }
+                        else
+                        {
+                            data.Add(new Row2Data()
+                            {
+                                index1 = di,
+                                text1 = dataList[di],
+                                isOn1 = dataListSelect.Contains(di),
+                                type1 = filter,
+                                index2 = di + 1,
+                                text2 = dataList[di + 1],
+                                isOn2 = dataListSelect.Contains(di + 1),
+                                type2 = filter
+                            });
+                        }
                     }
                 }
                 break;
@@ -429,21 +464,14 @@ public static class ViewController
 
         param.datas = new EnhancedUI.SmallList<Data>();
 
-        int gradeCount = 2;
+        int gradeCount = 4;
         int memeberCount = 8;
 
         List<string> gradeDataList = new List<string>();
         for (int i = 0; i < gradeCount; i++)
         {
-            string str;
-            if (i == 0)
-            {
-                str = string.Format("획득");
-            }
-            else
-            {
-                str = string.Format("미획득");
-            }
+            string str = string.Format("멤버 {0}", i+1);
+
             gradeDataList.Add(str);
         }
 
@@ -478,7 +506,7 @@ public static class ViewController
 
 
         param.datas = new SmallList<Data>();
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
        
 
@@ -614,6 +642,13 @@ public static class ViewController
     public static void GetCardListSorting(List<MyCardStorage.CardItem> list, SortType sortType, OrderType orderType)
     {
         GameStorage.MyCardStorage.CardListSorting(ref list, sortType, orderType);
+    }
+
+
+    public static void SetEnjoyCard(CardDto card)
+    {
+        MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(card);
+        GameStorage.MyCardStorage.SetEnjoyCard(cardItem);
     }
 
 

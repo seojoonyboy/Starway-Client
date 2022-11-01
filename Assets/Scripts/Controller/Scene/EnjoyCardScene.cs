@@ -72,13 +72,15 @@ namespace com.snowballs.SWHJ.presenter
         {
             EnjoyCardView.Params param = new EnjoyCardView.Params();
 
-            param.cardParam = ViewController.GetLargeCardView(GameStorage.MyCardStorage.selectedCard);
+            var cardItem = (GameStorage.EnjoyCardType == type.EnjoyCardType.Mine) ? GameStorage.MyCardStorage.selectedCard : GameStorage.MyCardStorage.enjoyCard;
 
-            param.grade = GameStorage.MyCardStorage.selectedCard.grade;
-            param.name =  LocaleController.GetLocale(GameStorage.MyCardStorage.selectedCard.CardData.GetCardProfileLocaleByNameLocale());
-            param.createdAt = GameStorage.MyCardStorage.selectedCard.AcquiredAt;
-            param.message = GameStorage.MyCardStorage.selectedCard.Message;
-            param.editionNumber = GameStorage.MyCardStorage.selectedCard.UniqueNo;
+            param.cardParam = ViewController.GetLargeCardView(cardItem);
+
+            param.grade = cardItem.grade;
+            param.name =  LocaleController.GetLocale(cardItem.CardData.GetCardProfileLocaleByNameLocale());
+            param.createdAt = cardItem.AcquiredAt;
+            param.message = cardItem.Message;
+            param.editionNumber = cardItem.UniqueNo;
 
             param.isKorean = (LocaleController.GetPlayerLocale().Equals("ko"));
 

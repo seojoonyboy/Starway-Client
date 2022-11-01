@@ -153,7 +153,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
                 SBDebug.Log("isOn = " + isOn);
 
                 if (isOn)
-                {
+                {   
                     if (!param.selectedList[type].Contains(index))
                     {
                         param.selectedList[type].Add(index);

@@ -138,28 +138,29 @@ namespace com.snowballs.SWHJ.client.view
                     else
                     {
                         this.equip.gameObject.SetActive(false);
-                    }
+                    }          
+                }
 
-                    switch(param.infoType)
-                    {
-                        case InfoType.None:
-                            this.infoObj.gameObject.SetActive(false);
-                            break;
 
-                        case InfoType.Level:
-                            this.infoObj.gameObject.SetActive(true);
-                            this.infoLevelObj.gameObject.SetActive(true);
-                            this.infoLevelText.text = param.levelText;
-                            this.infoNameObj.gameObject.SetActive(false);
-                            break;
+                switch (param.infoType)
+                {
+                    case InfoType.None:
+                        this.infoObj.gameObject.SetActive(false);
+                        break;
 
-                        case InfoType.Name:
-                            this.infoObj.gameObject.SetActive(true);
-                            this.infoLevelObj.gameObject.SetActive(false);
-                            this.infoNameObj.gameObject.SetActive(true);
-                            this.infoNameText.text = param.nameText;
-                            break;
-                    }
+                    case InfoType.Level:
+                        this.infoObj.gameObject.SetActive(true);
+                        this.infoLevelObj.gameObject.SetActive(true);
+                        this.infoLevelText.text = param.levelText;
+                        this.infoNameObj.gameObject.SetActive(false);
+                        break;
+
+                    case InfoType.Name:
+                        this.infoObj.gameObject.SetActive(true);
+                        this.infoLevelObj.gameObject.SetActive(false);
+                        this.infoNameObj.gameObject.SetActive(true);
+                        this.infoNameText.text = param.nameText;
+                        break;
                 }
             }
             else

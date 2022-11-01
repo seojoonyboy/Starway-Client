@@ -83,7 +83,7 @@ public class ProfileManagePopup : Popup
             if (ProfilePopup.instance.data[i].profileIndex==param.profileIndex)
             {
                 ProfilePopup.instance.data[i].isEquipped = true;
-                //ProfilePopup.afterEquip = ProfilePopup.instance.data[i].profileIndex;
+                ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileIndex;
             }
         }
         
