@@ -234,7 +234,7 @@ public class StageController : BaseController
                 // 상하좌우 1칸으로 인접되어 있을 경우만 이동가능하다.
                 1 == (Math.Abs(this.fromCell.row - toCell.row) + Math.Abs(this.fromCell.col - toCell.col)))
             {
-                if ((null == toCell || null == toCell.block || BlockAttr.Fixable != toCell.block.attr) &&
+                if ((null == toCell || null == toCell.block || (BlockAttr.Fixable != toCell.block.attr && BlockState.Floating != toCell.block.state)) &&
                     !this.stage.IsDefancedByWall(this.fromCell, toCell))
                 {
                     // 2개의 블록을 교환하고 매치&중력효과를 진행한다.
