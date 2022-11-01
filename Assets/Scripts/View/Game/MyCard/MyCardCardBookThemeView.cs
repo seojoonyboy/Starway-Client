@@ -1,9 +1,12 @@
+using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+
 namespace com.snowballs.SWHJ.client.view
 {
     public class MyCardCardBookThemeView : View, IEnhancedScrollerDelegate
@@ -46,7 +49,15 @@ namespace com.snowballs.SWHJ.client.view
         // 스위치 토글
         [SerializeField] private SwitchToggle switchToggle;
 
+
         bool isToggleInit = false;
+
+
+        [SerializeField] private Image filterImage;
+        [SerializeField] private SpriteMulti filterSprites;
+
+        [SerializeField] private TMP_Text sortText;
+
 
         public void Start()
         {
@@ -58,6 +69,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             if (!this.isToggleInit)
             {
+                this.switchToggle.SetText("오름차", "내림차");
+
                 if (type == OrderType.Desc)
                 {
                     this.switchToggle.RefreshToggle(false, true);
@@ -113,8 +126,23 @@ namespace com.snowballs.SWHJ.client.view
             // return the cell to the scroller
             return cellView;
         }
+        public void RefreshFilterIcon(bool isFilterSelected)
+        {
+            if (isFilterSelected)
+            {
+                filterImage.sprite = filterSprites.GetSprite(1);
+            }
+            else
+            {
+                filterImage.sprite = filterSprites.GetSprite(0);
+            }
+        }
 
-     
+        public void RefreshSortText(string text)
+        {
+            this.sortText.text = text;
+        }
+
         public void OnItem(GameObject go)
         {
             CommonProcessController.PlayButtonSound();

@@ -125,11 +125,14 @@ public class Popup : View
 
         GameObject instance = (GameObject)GameObject.Instantiate(prefab.gameObject, PopupRoot.Instance.popupInstantiateRoot, true);
         RectTransform rect = instance.GetComponent<RectTransform>();
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
+
+        instance.transform.localPosition = Vector3.zero;
+
+        rect.anchorMin = new Vector2(0, 0);
+        rect.anchorMax = new Vector2(1f, 1f);
         rect.offsetMin = new Vector2(0, 0);
         rect.offsetMax = new Vector2(0, 0);
-        instance.transform.localPosition = Vector3.zero;
+ 
 
         //var doTweenAnim = instance.GetComponent<DOTweenAnimation>();
         var doTweenAnim = instance.GetComponent<SequenceTest>();

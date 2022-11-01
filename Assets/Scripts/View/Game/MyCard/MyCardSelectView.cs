@@ -75,6 +75,11 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Button decoAreaButton;
 
 
+        [SerializeField] private GameObject enableMenu;
+        [SerializeField] private GameObject disableMenu;
+
+        [SerializeField] private GameObject disableLineBarObj;
+
         public class Params
         {
             public CardState cardState;
@@ -200,12 +205,26 @@ namespace com.snowballs.SWHJ.client.view
 
                 case ViewState.Skill:
                     this.viewObj.transform.DOLocalMove(new Vector3(-3000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-164, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    if (this.cardState == CardState.Enable)
+                    {
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(-164, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    }
+                    else
+                    {
+                        this.disableLineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    }
                     break;
 
                 case ViewState.Reward:
                     this.viewObj.transform.DOLocalMove(new Vector3(-6000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(118, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    if (this.cardState == CardState.Enable)
+                    {
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(118, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    }
+                    else
+                    {
+                        this.disableLineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    }
                     break;
 
                 case ViewState.Decorate:
@@ -227,7 +246,11 @@ namespace com.snowballs.SWHJ.client.view
                     this.decoButton.gameObject.SetActive(true);
                     this.blind.gameObject.SetActive(false);
 
+                    this.enableMenu.gameObject.SetActive(true);
+                    this.disableMenu.gameObject.SetActive(false);
+
                     this.viewObj.transform.localPosition = new Vector3(0, -133, 0);
+
                     break;
 
                 case CardState.Disable:
@@ -235,6 +258,9 @@ namespace com.snowballs.SWHJ.client.view
                     this.levelUpButton.gameObject.SetActive(false);
                     this.decoButton.gameObject.SetActive(false);
                     this.blind.gameObject.SetActive(true);
+
+                    this.enableMenu.gameObject.SetActive(false);
+                    this.disableMenu.gameObject.SetActive(true);
 
                     this.viewObj.transform.localPosition = new Vector3(-3000, -133, 0);
                     break;

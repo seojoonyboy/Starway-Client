@@ -23,11 +23,15 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject viewObj;
 
+        [SerializeField] private GameObject lineBarObj;
+
         ViewState state = ViewState.CardBook;
 
         public enum EVENT
         {
             Back,
+            Lobby,
+            Help,
 
             CardBook,
             Theme,
@@ -49,10 +53,12 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ViewState.CardBook:
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
 
                 case ViewState.Theme:
                     this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
             }
         }
@@ -62,6 +68,20 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Back, go);
         }
+
+        public void OnLobby(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Lobby, go);
+        }
+
+
+        public void OnHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Help, go);
+        }
+
 
         public void OnCardBook(GameObject go)
         {

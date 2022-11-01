@@ -412,14 +412,20 @@ namespace com.snowballs.SWHJ.presenter
 
             if (Input.GetKeyDown(KeyCode.F2))
             {
-                GameStorage.PlayerStorage.Subscription.isMembership = true;
+                /*GameStorage.PlayerStorage.Subscription.isMembership = true;
                 GameStorage.PlayerStorage.Subscription.expiredAt = "2022-11-01T00:00:00";
 
                 int heartItemProductionCode = (int)PaymentItem.Heart;
                 int timeChargeInfoCode = SBDataSheet.Instance.UsableItemInfo[heartItemProductionCode].TimeChargeInfo;
 
                 GameStorage.PlayerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
-                GameScene.Instance.HeartAutoCharger.CheckCondition();
+                GameScene.Instance.HeartAutoCharger.CheckCondition();*/
+
+
+                ViewController.OpenConfirmPopup("안내", "동해물과 동해물과 동해물과 동해물과", (isOk) =>
+                {
+
+                });
             }
 
             if (Input.GetKeyDown(KeyCode.F4))

@@ -1,9 +1,12 @@
+using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+
 namespace com.snowballs.SWHJ.client.view
 {
     public class MyCardCardBookMainView : View, IEnhancedScrollerDelegate
@@ -66,6 +69,12 @@ namespace com.snowballs.SWHJ.client.view
 
         bool isToggleInit = false;
 
+
+        [SerializeField] private Image filterImage;
+        [SerializeField] private SpriteMulti filterSprites;
+
+        [SerializeField] private TMP_Text sortText;
+
         public void Start()
         {
             this.scroller.Delegate = this;
@@ -76,6 +85,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             if (!this.isToggleInit)
             {
+
+                this.switchToggle.SetText("오름차", "내림차");
+
                 if (type == OrderType.Desc)
                 {
                     this.switchToggle.RefreshToggle(false, true);
@@ -136,28 +148,22 @@ namespace com.snowballs.SWHJ.client.view
             return cellView;
         }
 
-        public void RefreshOderText(OrderType type)
+        public void RefreshFilterIcon(bool isFilterSelected)
         {
-            switch(type)
+            if (isFilterSelected)
             {
-                /*case OrderType.UpdateAsc:
-                    this.orderText.text = LocaleController.GetSystemLocale(43);
-                    break;
-
-                case OrderType.UpdateDesc:
-                    this.orderText.text = LocaleController.GetSystemLocale(44);
-                    break;
-
-                case OrderType.GradeAsc:
-                    this.orderText.text = LocaleController.GetSystemLocale(45);
-                    break;
-
-                case OrderType.GradeDesc:
-                    this.orderText.text = LocaleController.GetSystemLocale(46);
-                    break;*/
+                filterImage.sprite = filterSprites.GetSprite(1);
+            }
+            else
+            {
+                filterImage.sprite = filterSprites.GetSprite(0);
             }
         }
 
+        public void RefreshSortText(string text)
+        {
+            this.sortText.text = text;
+        }
         public void OnItem(GameObject go)
         {
             CommonProcessController.PlayButtonSound();

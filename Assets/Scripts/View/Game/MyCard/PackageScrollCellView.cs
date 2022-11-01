@@ -17,6 +17,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text remainingTime;
 
+        [SerializeField] private GameObject remainingTimeObj;
+
         [SerializeField] private GameObject redDot;
 
         public delegate Params OnGetParamDelegate(PackageScrollCellView view, int dataIndex);
@@ -82,14 +84,17 @@ namespace com.snowballs.SWHJ.client.view
 
                 if(p.endTime == DateTime.MaxValue)
                 {
+                    this.remainingTimeObj.gameObject.SetActive(false);
                     this.remainingTime.text = string.Empty;
                 }
                 else if (remainingTime.TotalDays >= 1)
                 {
+                    this.remainingTimeObj.gameObject.SetActive(true);
                     this.remainingTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Day), remainingTime.Days);  
                 }  
                 else
                 {
+                    this.remainingTimeObj.gameObject.SetActive(true);
                     var signal = new CancellableSignal(() =>
                     {
                         return this == null;

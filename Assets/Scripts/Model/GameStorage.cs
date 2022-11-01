@@ -212,6 +212,8 @@ namespace com.snowballs.SWHJ.client.model
 
         public static MagazineType MagazinePageType = MagazineType.Level;
 
+        public static EnjoyCardType EnjoyCardType = EnjoyCardType.Mine;
+
         private void Start()
         {
             this.Open();
@@ -2002,7 +2004,8 @@ namespace com.snowballs.SWHJ.client.model
 
         public CardItem selectedCard { get; private set; }
 
-
+        // 남의 카드 감상모드 보기위해 셋팅하는 카드.
+        public CardItem enjoyCard { get; private set; }
 
         #region 필터에 사용 되는 리스트들.
         ///// 선택된 등급 인덱스.
@@ -3653,6 +3656,12 @@ namespace com.snowballs.SWHJ.client.model
         {
             this.selectedCard = card;
         }
+
+        public void SetEnjoyCard(CardItem card)
+        {
+            this.enjoyCard = card;
+        }
+
 
         public void CardListSorting(ref List<CardItem> cardList, SortType sortType, OrderType orderType)
         {
@@ -6213,7 +6222,7 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdateDisplayList()
         {
             //note. 일일출석이나 패스처럼 프로토콜로 현재 이벤트 정보를 받을지 확인 필요함
-            this.displayList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
+            this.displayList = new List<ScoreModeInfoSon>();// SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
             
             //현재 진행중인 시즌[여러개일 수 있음]
             this.NotExpiredSeasons = this.displayList

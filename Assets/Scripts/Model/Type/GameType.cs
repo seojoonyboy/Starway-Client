@@ -129,6 +129,12 @@ namespace com.snowballs.SWHJ.type
 		Special = 2,
     }
 
+	public enum EnjoyCardType
+    {
+		Mine = 1,
+		Yours = 2,
+    }
+
 	public enum SortType
 	{
 		Acquired = 1,
