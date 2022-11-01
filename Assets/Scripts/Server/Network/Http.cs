@@ -426,7 +426,8 @@ namespace Snowballs.Network
 				request.RawData = System.Text.Encoding.UTF8.GetBytes(sendData);
 			}
 
-			request.Timeout = new TimeSpan(0, 0, 10);
+			// 타임아웃 30초로 수정.
+			request.Timeout = new TimeSpan(0, 0, 30);
 			request.Send();
 		}
 

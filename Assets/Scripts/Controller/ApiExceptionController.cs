@@ -61,7 +61,8 @@ public static class ApiExceptionController
                         return;
                     }
                     else if ((ResponseCode)resData.code == ResponseCode.AuthSuspendAccount ||
-                             (ResponseCode)resData.code == ResponseCode.AuthBlockAccount || (ResponseCode)resData.code == ResponseCode.AuthDropAccount)
+                             (ResponseCode)resData.code == ResponseCode.AuthBlockAccount || (ResponseCode)resData.code == ResponseCode.AuthDropAccount ||
+                             (ResponseCode)resData.code == ResponseCode.AuthInvalidToken || (ResponseCode)resData.code == ResponseCode.AuthExpiredToken || (ResponseCode)resData.code == ResponseCode.AuthSSOVerifyFail)
                     {
                         if (LoadingIndicator.IsShow)
                         {
