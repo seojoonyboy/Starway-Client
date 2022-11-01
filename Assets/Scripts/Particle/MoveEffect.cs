@@ -1,16 +1,7 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Management.Instrumentation;
-using System.Text;
-using System.Threading.Tasks;
-using Coffee.UIEffects;
+﻿using Coffee.UIEffects;
 using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
 using DG.Tweening;
 using UnityEngine;
-using static EffectsTest;
 using Sequence = DG.Tweening.Sequence;
 
 namespace Assets.Scripts.Particle

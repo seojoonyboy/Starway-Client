@@ -2,12 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
-using TMPro;
-using System.Runtime.Remoting;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
-using Artistar.Network;
-using com.snowballs.SWHJ.client.view;
 using Assets.Scripts.Particle;
 
 public class GoldEffect : MonoBehaviour

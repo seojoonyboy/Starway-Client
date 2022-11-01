@@ -1,9 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using Unity.VisualScripting;
 
 public class EffectsTest : MonoBehaviour
 {
