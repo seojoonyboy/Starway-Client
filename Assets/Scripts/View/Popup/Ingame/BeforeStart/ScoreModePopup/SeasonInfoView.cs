@@ -70,8 +70,21 @@ public class SeasonInfoView : MonoBehaviour
             }
         }
         
+        seasonInfoDetailViewButton.onClick.RemoveAllListeners();
+        seasonInfoDetailViewButton.onClick.AddListener(() => this.OnClickSeasonDetailButton(p.data.Code));
+        
         //버튼 활성화 유무 처리
         this.SetState(p.state);
+    }
+
+    private void OnClickSeasonDetailButton(int scoreModeInfoCode)
+    {
+        SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
+        p.scoreModeInfoCode = scoreModeInfoCode;
+        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+        {
+            
+        });
     }
 
     private void SetState(State state)

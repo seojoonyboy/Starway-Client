@@ -146,6 +146,7 @@ namespace com.snowballs.SWHJ.presenter
 
             GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
             GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
+            GameStorage.Instance.OpenSubStorage(new SeasonBuffStorage());
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
             //튜토리얼 매니저 설정

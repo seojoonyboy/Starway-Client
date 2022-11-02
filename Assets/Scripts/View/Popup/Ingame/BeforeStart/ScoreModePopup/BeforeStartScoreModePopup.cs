@@ -46,6 +46,7 @@ public class BeforeStartScoreModePopup : Popup
     private void SetSeasonData(Params pB)
     {
         ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+        int pageNumber = 0;
         {
             if (scoreModeStorage.LastExpiredSeason != null)
             {
@@ -57,6 +58,8 @@ public class BeforeStartScoreModePopup : Popup
                 viewParam.data = scoreModeStorage.LastExpiredSeason;
                 viewParam.state = SeasonInfoView.State.END;
                 infoView.Refresh(viewParam);
+
+                pageNumber++;
             }
 
             if (scoreModeStorage.NotExpiredSeasons != null)
@@ -76,11 +79,12 @@ public class BeforeStartScoreModePopup : Popup
                     viewParam.state = isAdjustTime ? SeasonInfoView.State.CALCULATE : SeasonInfoView.State.ACTIVE;
                     
                     infoView.Refresh(viewParam);
+                    
+                    pageNumber++;
                 }
             }
         }
-        
-        this.horizontalScrollSnap.StartingScreen = 1;
+        if(pageNumber == 2) this.horizontalScrollSnap.StartingScreen = 1;
     }
 
     private void SetDummyData()

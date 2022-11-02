@@ -170,7 +170,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
                 return String.Empty;
             }
             string iconName = ((int)type).ToString();
-            SBDebug.Log("Icon Name : " + iconName);
+            // SBDebug.Log("Icon Name : " + iconName);
             return iconName;
         }
     }

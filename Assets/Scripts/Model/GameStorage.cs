@@ -110,6 +110,22 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static ScoreModeStorage ScoreModeStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ScoreModeStorage>();
+            }
+        }
+
+        public static SeasonBuffStorage SeasonBuffStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<SeasonBuffStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -3033,7 +3049,7 @@ namespace com.snowballs.SWHJ.client.model
                 dic = cardDto.ToDictionary(x => x.code);
             }
 
-            foreach (var item in SBDataSheet.Instance.CardInfo.Values)
+            foreach (var item in SBDataSheet.Instance.CardInfoSon.Values)
             {
                 CardItem cardItem = null;
 
@@ -3066,7 +3082,9 @@ namespace com.snowballs.SWHJ.client.model
                 try
                 {
                     var cardItem = enumerator.Current.Value;
-
+                    this.cardResource.Add(cardItem);
+                    
+                    /*
                     if (SBTime.Instance.ServerTime >= cardItem.CardData.DT_CardOpen)
                     {
                         this.cardResource.Add(cardItem);
@@ -3075,6 +3093,7 @@ namespace com.snowballs.SWHJ.client.model
                     {
                         this.futureCardResource.Add(cardItem);
                     }
+                    */
                 }
                 catch (Exception e)
                 {
@@ -6249,6 +6268,57 @@ namespace com.snowballs.SWHJ.client.model
                 (targetSeason.DT_AdjustEndAt > SBTime.Instance.ServerTime))
                 return true;
             else return false;
+        }
+
+        public ScoreModeInfoSon GetScoreModeInfo(int scoreModeInfoCode)
+        {
+            return this.displayList.Find(x => x.Code == scoreModeInfoCode);
+        }
+    }
+
+    public class SeasonBuffStorage : Storage
+    {
+        public List<CardInfoSon> displayList;
+        
+        public SeasonBuffStorage()
+        {
+            this.displayList = new List<CardInfoSon>();
+            
+            if(SBDataSheet.Instance.CardInfoSon == null) return;
+            if(SBDataSheet.Instance.ArtistInfoSon == null) return;
+            
+            List<CardInfoSon> assetCardInfoList = SBDataSheet.Instance.CardInfoSon.Values.ToList();
+            List<ArtistInfoSon> availableArtistInfoSons = SBDataSheet.Instance.ArtistInfoSon.Values
+                .ToList()
+                .FindAll(x => x.UseBool == true);
+
+            var query =
+                from assetCard in assetCardInfoList
+                where availableArtistInfoSons.Exists(x => x.Code == assetCard.Code)
+                select assetCard;
+            
+            this.displayList = query.ToList();
+        }
+
+        public List<CardInfoSon> GetCurrentSeasonBuffList(int scoreModeInfoCode)
+        {
+            if (this.displayList == null) return null;
+            if (SBDataSheet.Instance.ScoreModeInfoSon == null) return null;
+            if (SBDataSheet.Instance.ScoreBuffCardSon == null) return null;
+            
+            var scoreModeInfo = GameStorage.ScoreModeStorage.GetScoreModeInfo(scoreModeInfoCode);
+            if (scoreModeInfo == null) return null;
+
+            int scoreBuffCardSonCode = scoreModeInfo.BuffCard;
+            var scoreBuffCardSon = SBDataSheet.Instance.ScoreBuffCardSon.Values
+                .ToList()
+                .Find(x => x.Bundle == scoreBuffCardSonCode);
+            if (scoreBuffCardSon == null) return null;
+            
+            int themeInfoSonCode = scoreBuffCardSon.BuffTheme;
+            
+            var result = this.displayList.FindAll(x => x.ThemeCode == themeInfoSonCode);
+            return result;
         }
     }
 }
