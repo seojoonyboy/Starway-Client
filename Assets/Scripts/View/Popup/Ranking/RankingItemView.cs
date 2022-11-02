@@ -62,16 +62,17 @@ public class RankingItemView : EnhancedScrollerCellView
         this.top1Icon.gameObject.SetActive(rankNum == 1);
         this.top2Icon.gameObject.SetActive(rankNum == 2);
         this.top3Icon.gameObject.SetActive(rankNum == 3);
-        this.normalRankIcon.gameObject.SetActive(rankNum >= 4);
-
+        //this.normalRankIcon.gameObject.SetActive(rankNum >= 4);
+      
         if (rankNum < 4)
         {
             this.normalRankNumText.gameObject.SetActive(false);
         }
         else
         {
-            this.normalRankNumText.gameObject.SetActive(true);
+            //this.normalRankNumText.gameObject.SetActive(true);
             this.normalRankNumText.text = rankNum.ToString();
+            this.normalRankNumText.color = Color.black;
         }
     }
 

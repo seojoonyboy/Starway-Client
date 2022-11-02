@@ -65,8 +65,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
                 otherPlayerItem.rankNum = players[i].rank;
                 otherPlayerItem.starWayScore = players[i].challenge;       //도전모드(스타웨이) 레벨
                 otherPlayerItem.level = players[i].stage;
-                otherPlayerItem.profileCode = players[i].profile;
-                
+                otherPlayerItem.profileCode = players[i].profile;                              
                 _data.Add(otherPlayerItem);
             }
         }
