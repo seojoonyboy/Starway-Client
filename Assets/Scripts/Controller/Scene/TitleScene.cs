@@ -79,7 +79,7 @@ namespace com.snowballs.SWHJ.presenter
             
             //네트워크 체크...
             this.SetState(STATE.NetworkCheck);
-            msg = "Network Check...";
+            msg = "Checking Network";
             titleView.UpdateLoadingText(msg);
             yield return WaitNetworkAvailableState();
             
@@ -90,12 +90,12 @@ namespace com.snowballs.SWHJ.presenter
 
             //server 체크
             this.SetState(STATE.ServerCheck);
-            msg = "Server Check...";
+            msg = "Checking Server";
             titleView.UpdateLoadingText(msg);
             
             //빌드 버전 체크
             this.SetState(STATE.BuildVersionCheck);
-            msg = "BuildVersion Check...";
+            msg = "Checking BuildVersion";
             titleView.UpdateLoadingText(msg);
             
             //NetworkManager Open
@@ -112,7 +112,7 @@ namespace com.snowballs.SWHJ.presenter
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
 
             this.SetState(STATE.ResourceDataDownload);
-            msg = "Resource Data Check...";
+            msg = "Checking Resource Data";
             titleView.UpdateLoadingText(msg);
             yield return WaitRequestResourceDataList();
 
@@ -127,7 +127,7 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.AssetDataDownload);
 
             //SBSheet 서버 요청 대기
-            msg = "Wait AssetData Check...";
+            msg = "Checking AssetData";
             titleView.UpdateLoadingText(msg);
             GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
             GameStorage.Instance.OpenSubStorage(new ThumbnailStorage());
@@ -136,7 +136,7 @@ namespace com.snowballs.SWHJ.presenter
             
             GameStorage.Instance.GetStorage<ThumbnailStorage>().UpdateThumbnailDictionary();
             
-            msg = "Open Storage...";
+            msg = "Opening Storage";
             titleView.UpdateLoadingText(msg);
 #if !BUILTIN_RESOURCE
             GameStorage.Instance.OpenSubStorage(new CardStorage());

@@ -229,7 +229,7 @@ namespace com.snowballs.SWHJ.presenter
         private IEnumerator LoadTitleScene()
         {
             EntryView entryView = (EntryView)this.mainSceneView;
-            entryView.UpdateLoadingText(string.Format("Load Title Scene..."));
+            entryView.UpdateLoadingText(string.Format("Loading Title Scene"));
         
             yield return new WaitForSeconds(1.0f);
             
