@@ -1,18 +1,19 @@
-using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.view;
-using EnhancedUI.EnhancedScroller;
-
 using UnityEngine;
-using Unity.VisualScripting;
-using UnityEngine.UI;
+
+using TMPro;
+
+using EnhancedUI.EnhancedScroller;
+using com.snowballs.SWHJ.client.view;
 
 public class SeasonDetailBuffListScroller : View, IEnhancedScrollerDelegate
 {
+    [SerializeField] private TextMeshProUGUI headerText;
+    
     [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     
-    MyCardCellView.OnEventListener onEventListener;
+    private MyCardCellView.OnEventListener onEventListener;
     
     // 한줄에 아이템 개수.
     [SerializeField] private int numberOfCellsPerRow = 5;
@@ -34,6 +35,12 @@ public class SeasonDetailBuffListScroller : View, IEnhancedScrollerDelegate
     public void Start()
     {
         this.scroller.Delegate = this;
+        this.InitLocales();
+    }
+    
+    private void InitLocales()
+    {
+        this.headerText.text = LocaleController.GetSystemLocale(452);
     }
     
     public void SetData(int maxCount, MyCardCellView.OnEventListener eventListener)

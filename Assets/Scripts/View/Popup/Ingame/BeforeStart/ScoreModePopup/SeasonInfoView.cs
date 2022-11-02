@@ -1,10 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
-using Snowballs.Sheets;
-using Snowballs.Sheets.Data;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using Snowballs.Sheets.Data;
 
 public class SeasonInfoView : MonoBehaviour
 {
