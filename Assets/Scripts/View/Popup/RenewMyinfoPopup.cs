@@ -109,7 +109,7 @@ public class RenewMyinfoPopup : Popup
     {
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
 
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
 
         WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
@@ -138,8 +138,10 @@ public class RenewMyinfoPopup : Popup
 
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
 
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         int equipedProfile = playerStorage.EquipedProfile;
+
+        UnityEngine.Debug.Log("equipedProfile" + equipedProfile);
 
         if (equipedProfile != 0)
         {
@@ -489,7 +491,8 @@ public class RenewMyinfoPopup : Popup
                 {
                     if (ProfilePopup.instance.data[i].profileIndex == ProfilePopup.profileConfirmEquip)
                     {
-                        profileImage.GetComponent<RawImage>().texture = ProfilePopup.instance.data[i].tex;
+                        profileImage.GetComponent<RawImage>().texture = ProfilePopup.instance.data[i].tex;                        
+
                     }
                 }
             }
