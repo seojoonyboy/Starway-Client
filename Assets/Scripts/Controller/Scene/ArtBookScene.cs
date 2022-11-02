@@ -124,6 +124,11 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
         }
+        public void onLobby()
+        {
+            LoadingIndicator.Show();
+            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+        }
 
 
         // 현재 선택된 매거진 코드.
@@ -138,13 +143,16 @@ namespace com.snowballs.SWHJ.presenter
             switch (to)
             {
                 case STATE.ResizingCanvas:
+                    
                     resolutionController.Open(() =>
                     {
                         this.StateChange(STATE.ResizingCanvasFinished);
                     });
+                    GameScene.Instance.RefreshMenuUI(false);
                     break;
 
                 case STATE.ResizingCanvasFinished:
+                    
                     ((ArtBookView)this.mainSceneView).Refresh();
 
                     if (GameStorage.SelectedMagazineCode == 0)
@@ -163,10 +171,11 @@ namespace com.snowballs.SWHJ.presenter
                         this.selectedPictureDataIndex = GameStorage.SelectedPictureDataIndex;
                         this.StateChange(STATE.Enjoy);
                     }
-
+                    GameScene.Instance.RefreshMenuUI(false);
                     break;
 
                 case STATE.TutorialCheck:
+                    GameScene.Instance.RefreshMenuUI(false);
                     //SB_TUTORIAL 매거진 씬 첫 진입인 경우 -> 튜토리얼 재생
                     if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(52))
                     {
@@ -176,9 +185,10 @@ namespace com.snowballs.SWHJ.presenter
                         });
                     }
                     else this.StateChange(STATE.Main);
+
                     break;
                 case STATE.Main:
-
+                    
                     this.artBookView.ArtBookMainView.gameObject.SetActive(true);
                     this.artBookView.Top.gameObject.SetActive(true);
                     this.artBookView.Bottom.gameObject.SetActive(true);
@@ -197,7 +207,7 @@ namespace com.snowballs.SWHJ.presenter
                             this.SetMainSpecialMagazine();
                             break;
                     }
-
+                    GameScene.Instance.RefreshMenuUI(false);
                     break;
 
                 case STATE.Enjoy:
@@ -332,7 +342,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     break;
                 case STATE.All:
-
+                    
                     LoadingIndicator.Show();
 
                     if (type == MagazineType.Level)
