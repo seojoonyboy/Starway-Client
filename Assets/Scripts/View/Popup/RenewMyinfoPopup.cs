@@ -131,7 +131,7 @@ public class RenewMyinfoPopup : Popup
         nickNameInputField.text = playerStorage.PlayerName;
         uidInputField.text = playerStorage.PlayerUID;
 
-        userLevel.text = "LV.\n" + playerStorage.GetCurrentNormalStageLevel.ToString();
+        userLevel.text = playerStorage.GetCurrentNormalStageLevel.ToString();
         
 
         this.SetLocales();        
@@ -209,10 +209,10 @@ public class RenewMyinfoPopup : Popup
         //{
         //    this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
         //}
-        
+
         if (pB.magazineHeaderLocaleCode.HasValue)
         {
-            //this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
+            this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
         
         
