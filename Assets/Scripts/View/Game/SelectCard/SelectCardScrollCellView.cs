@@ -24,6 +24,9 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
     public delegate Param OnGetParamDelegate(SelectCardScrollCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
 
+    public delegate void OnClickRewardDelegate(SelectCardScrollCellView view, int dataIndex);
+    OnClickRewardDelegate onClickRewardDelegate;
+
     public class Param
     {
         public string index;
@@ -46,8 +49,8 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             var p = this.onGetParamDelegate(this, this.dataIndex);
 
             this.background.SetTexture(p.background, true);
-          //  this.background.rectTransform.anchoredPosition = p.trans.anchoredPosition;
-          //  this.background.rectTransform.sizeDelta = p.trans.rect.size ;
+            //  this.background.rectTransform.anchoredPosition = p.trans.anchoredPosition;
+            //  this.background.rectTransform.sizeDelta = p.trans.rect.size ;
 
             this.title.text = p.title;
             this.desc.text = p.desc;
@@ -127,7 +130,7 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
     bool isInstantiate;
 
-    public void SetData(OnGetParamDelegate onGetParamDelegate)
+    public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickRewardDelegate onClickRewardDelegate)
     {
         if (this.isInstantiate)
         {
@@ -136,10 +139,20 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
         }
 
         this.onGetParamDelegate = onGetParamDelegate;
+        this.onClickRewardDelegate = onClickRewardDelegate;
 
         this.isInstantiate = true;
         this.RefreshCellView();
 
     }
 
+
+    public void OnReward(GameObject go)
+    {
+        if (this.onClickRewardDelegate != null)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.onClickRewardDelegate(this, this.dataIndex);
+        }
+    }
 }

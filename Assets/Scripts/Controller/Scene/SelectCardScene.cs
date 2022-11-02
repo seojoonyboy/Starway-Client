@@ -127,7 +127,6 @@ namespace com.snowballs.SWHJ.presenter
 
             this.selectCardView.BindEvent(SelectCardView.EVENT.SubscriptionGacha, (evt, arg) => { this.OnSubscriptionGacha((GameObject)arg); });
             this.selectCardView.BindEvent(SelectCardView.EVENT.ADGacha, (evt, arg) => { this.OnADGacha((GameObject)arg); });
-
         }
 
         private void RemoveMainViewEvents()
@@ -187,6 +186,10 @@ namespace com.snowballs.SWHJ.presenter
             this.selectCardView.ScrollerView.SetData(displayList.Count, width, (cell, dataIndex) =>
             {
                 return this.GetSelectCardParam(dataIndex);
+            }, (cell, dataIndex) =>
+            {
+                SBDebug.Log("dataIndex = " + dataIndex);
+                this.OpenRewardInfoPopup(dataIndex);
             }, (dataIndex) =>
             {
                 selectedGachaIndex = dataIndex;
@@ -1564,6 +1567,102 @@ namespace com.snowballs.SWHJ.presenter
                 }
             });
         }*/
+
+        public void OpenRewardInfoPopup(int dataIndex)
+        {
+            GachaEventRewardPopup.Params param = new GachaEventRewardPopup.Params();
+
+            Popup popup = null;
+
+            param.isCloseBtnNeed = true;
+
+            param.items = new List<GachaEventRewardCellView.Param>();
+
+            for (int i = 0; i < 2; i++)
+            {
+                GachaEventRewardCellView.Param itemParam = new GachaEventRewardCellView.Param();
+                itemParam.title = (i + 1).ToString() + " 달성 보상";
+                itemParam.desc = "동해물가가가가가가가가가";
+                itemParam.viewType = GachaEventRewardCellView.ViewType.Receive;
+
+                param.items.Add(itemParam);
+            }
+
+            param.onClickReceiveDelegate = (view, dataIndex) =>
+            {
+                SBDebug.Log("dataIndex = " + dataIndex);
+
+                if(dataIndex == 1)
+                {
+                    this.OpenSelectEventCardPopup(popup);
+                }
+                else
+                {
+                    popup.Close();
+                }
+            };
+
+             popup = Popup.Load("GachaEventRewardPopup", param, (popup, result) =>
+             {
+                if (result.isOnOk)
+                {
+
+                }
+            }, (pop) =>
+            {
+                GachaEventRewardPopup popup = pop as GachaEventRewardPopup;
+
+                popup.BindEvent(GachaEventRewardPopup.EVENT.Receive, (e, arg) => { this.OnReceiveGachaEventReward(popup); });
+            });
+        }
+
+        void OpenSelectEventCardPopup(Popup pop)
+        {
+            SelectEventCardPopup.Params param = new SelectEventCardPopup.Params();
+
+            param.items = GetCardParam(0);
+            param.isCloseBtnNeed = true;
+            pop.Hide();
+
+            var popup = Popup.Load("SelectEventCardPopup", param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    var selectEventCardPopup = (SelectEventCardPopup)popup;
+
+                    SBDebug.Log("selectEventCardPopup.SelectedIndex = " + selectEventCardPopup.SelectedIndex);
+                    pop.Close();
+                }
+                else
+                {
+                    pop.Show();
+                }
+            });
+        }
+
+        List<SelectEventCardRowCellView.Params> GetCardParam(int dataIndex)
+        {
+            List<SelectEventCardRowCellView.Params> param = new List<SelectEventCardRowCellView.Params>();
+
+            for (int i = 0; i < 7; i++)
+            {
+                SelectEventCardRowCellView.Params item = new SelectEventCardRowCellView.Params();
+                item.cardParam = ViewController.GetSmallCardView(GameStorage.MyCardStorage.MyCardResource[i]);
+                item.nameText = "에이티즈 종호";
+                item.isSelected = false;
+                item.isCount = false;
+
+                param.Add(item);
+            }
+
+            return param;
+        }
+
+
+        void OnReceiveGachaEventReward(GachaEventRewardPopup popup)
+        {
+
+        }
 
         public void OnProbability(GameObject go)
         {
