@@ -110,8 +110,8 @@ namespace com.snowballs.SWHJ.client.view
 
             this.allButtonNew.SetActive(param.isAllButtonNew);
 
-            this.onLobby.gameObject.SetActive(!param.isLobby);
-            this.offLobby.gameObject.SetActive(param.isLobby);
+            //this.onLobby.gameObject.SetActive(!param.isLobby);
+            //this.offLobby.gameObject.SetActive(param.isLobby);
 
             this.leftButton.interactable = param.isLeft;
             this.rightButton.interactable = param.isRight;
