@@ -62,15 +62,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 773ec3427e96e664b874c9ce547ace62, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -5719,7 +5719,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 20}
   m_SizeDelta: {x: 250, y: 50}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &729928638779538540
@@ -6253,7 +6253,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -232, y: 0}
+  m_AnchoredPosition: {x: -196, y: 0}
   m_SizeDelta: {x: 85, y: 52}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &5732466039076211948
@@ -7060,8 +7060,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 773ec3427e96e664b874c9ce547ace62, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -7342,11 +7342,11 @@ MonoBehaviour:
   profileItem: {fileID: 5383316120092928791, guid: c1155997df163814eb49c15d0ce649f9, type: 3}
   profileScrollContent: {fileID: 0}
   subPanelViews: []
-  userLevel: {fileID: 0}
+  userLevel: {fileID: 3128413491820762392}
   nickNameHeaderText: {fileID: 6820147747879162912}
   uidHeaderText: {fileID: 5838204371179295392}
-  leaderCardHeaderText: {fileID: 0}
-  magazineHeaderText: {fileID: 0}
+  leaderCardHeaderText: {fileID: 7999133980898764092}
+  magazineHeaderText: {fileID: 6709486173690702786}
   portraitView: {fileID: 4540989915664363190}
   cards:
   - {fileID: 954484169422560601}
@@ -7360,7 +7360,7 @@ MonoBehaviour:
   magazineOn: {fileID: 2529021078672443846}
   magazineOff: {fileID: 7993546177831403364}
   magazineImage: {fileID: 7432523167946265895}
-  profileImage: {fileID: 6558129565938971491}
+  profileImage: {fileID: 4675420601043754308}
   businessCardImage: {fileID: 3366161433853151228}
   totalCards: {fileID: 5582425725590566575}
 --- !u!1 &6340305820405107098
@@ -9434,7 +9434,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -191.4, y: 37.8}
+  m_AnchoredPosition: {x: -144.6, y: 37.8}
   m_SizeDelta: {x: 100, y: 70}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &7199526544933785379
