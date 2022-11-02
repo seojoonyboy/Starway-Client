@@ -1,17 +1,52 @@
-using System.Collections;
 using System.Collections.Generic;
-using EnhancedUI.EnhancedScroller;
 using UnityEngine;
 
-public class SeasonDetailMyCardListScroller : MonoBehaviour
+using TMPro;
+
+using EnhancedUI.EnhancedScroller;
+using com.snowballs.SWHJ.client.view;
+
+public class SeasonDetailMyCardListScroller : View, IEnhancedScrollerDelegate
 {
-    private List<Data> _data;
+    [SerializeField] private TextMeshProUGUI headerText;
     
     [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     
-    public class Data
+    private MyCardCellView.OnEventListener onEventListener;
+    
+    // 한줄에 아이템 개수.
+    [SerializeField] private int numberOfCellsPerRow = 5;
+    
+    // 기본 Cell의 높이 값.
+    [SerializeField] private float cellHeight;
+    
+    // 총 아이템 개수.
+    private int maxCount;
+    
+    public void Start()
+    {
+        this.scroller.Delegate = this;
+        this.InitLocales();
+    }
+
+    private void InitLocales()
     {
         
+    }
+
+    public int GetNumberOfCells(EnhancedScroller scroller)
+    {
+        return Mathf.CeilToInt(((float)this.maxCount / (float)numberOfCellsPerRow));
+    }
+
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+    {
+        return this.cellHeight;
+    }
+
+    public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
+    {
+        throw new System.NotImplementedException();
     }
 }
