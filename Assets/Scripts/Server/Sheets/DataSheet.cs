@@ -487,6 +487,15 @@ namespace Snowballs.Sheets
 		private SheetData<GoldStore> _GoldStore;
 		public SheetData<GoldStore> GoldStore { get { return _GoldStore; } }
 
+		private SheetData<IDCardInfoSon> _IDCardInfoSon;
+		public SheetData<IDCardInfoSon> IDCardInfoSon { get { return _IDCardInfoSon; } }
+
+		private SheetData<IDCardResourceSon> _IDCardResourceSon;
+		public SheetData<IDCardResourceSon> IDCardResourceSon { get { return _IDCardResourceSon; } }
+
+		private SheetData<IndicatorInfoSon> _IndicatorInfoSon;
+		public SheetData<IndicatorInfoSon> IndicatorInfoSon { get { return _IndicatorInfoSon; } }
+
 		private SheetData<ItemBox> _ItemBox;
 		public SheetData<ItemBox> ItemBox { get { return _ItemBox; } }
 		public List<ItemBox> GetItemBoxListByBundle(Int32 key)
@@ -1169,6 +1178,21 @@ namespace Snowballs.Sheets
 				case "GoldStore": {
 					var sheet = JsonUtility.FromJson<SheetInfo<GoldStore>>(json);
 					_GoldStore = new SheetData<GoldStore>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "IDCardInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<IDCardInfoSon>>(json);
+					_IDCardInfoSon = new SheetData<IDCardInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "IDCardResourceSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<IDCardResourceSon>>(json);
+					_IDCardResourceSon = new SheetData<IDCardResourceSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "IndicatorInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<IndicatorInfoSon>>(json);
+					_IndicatorInfoSon = new SheetData<IndicatorInfoSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "ItemBox": {
