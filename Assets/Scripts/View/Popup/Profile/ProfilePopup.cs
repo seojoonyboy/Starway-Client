@@ -115,7 +115,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public void SetData()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 
         var profilePools = profileStorage.GetProfileList();
 
@@ -142,6 +142,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileCode = profilePools[i].Code;
             otherPlayerItem.profileIndex = profilePools[i].OderIndex;
             otherPlayerItem.desLocale = profilePools[i].DesLocale;
+            otherPlayerItem.artistCode = profilePools[i].ArtistCode;
 
             otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
 
@@ -153,7 +154,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.tex = texture;
             });
-            otherPlayerItem.artistCode = 0;
+            
 
             // 임시 테스트
             if (otherPlayerItem.profileIndex == 4 || otherPlayerItem.profileIndex == 6)
@@ -309,7 +310,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
-        return 75f;
+        return 200f;
     }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {

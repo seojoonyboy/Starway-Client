@@ -501,7 +501,7 @@ namespace com.snowballs.SWHJ.presenter
                 isInit = true;
             }
 
-            GameScene.Instance.RefreshMenuUI(true);
+            GameScene.Instance.RefreshMenuUI(false);
 
         }
 

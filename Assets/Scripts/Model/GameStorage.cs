@@ -4245,6 +4245,76 @@ namespace com.snowballs.SWHJ.client.model
         }
     }
 
+    public class ProfileSonStorage : Storage
+    {
+        public ProfileSonStorage() { }
+
+        public ProfileSon GetProfileData(Int32 playerDtoProfileCode)
+        {
+            try
+            {
+                return SBDataSheet.Instance.ProfileSon[playerDtoProfileCode];
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public ProfileResource GetProfileResourceData(Int32 playerDtoProfileCode)
+        {
+            try
+            {
+                int connectionCode = SBDataSheet.Instance.ItemProduction[playerDtoProfileCode].ConnectCode;
+                return SBDataSheet.Instance.ProfileSon[connectionCode].GetProfileResourceByImage();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public List<ProfileResource> GetProfilePoolResources()
+        {
+            var list = SBDataSheet.Instance.ProfileResource.Values.ToList();
+            return list;
+        }
+
+        public List<ProfileSon> GetProfileList()
+        {
+            var list = SBDataSheet.Instance.ProfileSon.Values.ToList();
+
+            list.Sort((l, r) =>
+            {
+                return (l.OderIndex - r.OderIndex);
+            });
+
+            return list;
+        }
+
+        public string GetProfileImagePath(Int32 playerDtoProfileCode)
+        {
+            try
+            {
+                var imageResourceData = SBDataSheet.Instance
+                    .ProfileSon[playerDtoProfileCode]
+                    .GetProfileResourceByImage();
+
+                string path = AssetPathController.PATH_FOLDER_ASSETS + imageResourceData.Address;// + ".png";
+                return path;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public string GetProfileImagePath(ProfileResource profileResource)
+        {
+            string path = AssetPathController.PATH_FOLDER_ASSETS + profileResource.Address;// + ".png";
+            return path;
+        }
+    }
 
     public class StoreStorage : Storage
     {
