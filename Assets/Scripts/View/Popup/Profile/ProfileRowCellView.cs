@@ -68,6 +68,7 @@ namespace com.snowballs.SWHJ.client.view
                 p.profileIndex = data.profileIndex;
                 p.tex = data.tex;
                 
+                // 각각의 칸 마다 잠금,장착 이미지 판단
                 if (data.isLocked)
                 {
                     lockObj.SetActive(true);

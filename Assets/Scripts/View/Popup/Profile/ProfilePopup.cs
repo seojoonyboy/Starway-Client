@@ -13,7 +13,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Razor.Parser.SyntaxTree;
-using System.Windows.Forms.VisualStyles;
 using UnityEngine;
 
 public class ProfilePopup :Popup,IEnhancedScrollerDelegate
@@ -27,20 +26,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     // 한줄에 아이템 개수.
     [SerializeField] private int numberOfCellsPerRow = 4;
-
-    private List<Params> _data;
-    private List<Params> profileGetData;
-    private List<Params> profileNotGetData;
-    public List<Params> data => this._data;
-
-    private List<Params> dataGroup;
-    private List<Params> getDataGroup;
-    private List<Params> notGetDataGroup;
-
-    Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
-
-    [SerializeField] private GameObject filterCheck;
-
     public int NumberOfCellsPerRow
     {
         get
@@ -48,22 +33,15 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             return this.numberOfCellsPerRow;
         }
     }
+    Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
+
+    [SerializeField] private GameObject filterCheck;
 
     // 기본 Cell의 높이 값.
-    [SerializeField] private float cellHeight;
-
-    public float CellHeight
-    {
-        get
-        {
-            return this.cellHeight;
-        }
-    }
+    [SerializeField] private float cellHeight = 70.0f;
 
     private int maxCount;
     public int _maxCount => this.maxCount;
-
-    ProfileCellView.OnEventListener onEventListener;
 
     public enum ProfileSortType
     {
@@ -83,15 +61,20 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         YS,
         SIZE,
     }
+    // 정렬 여부 저장
     public static int profileSortCount = -1;
     public static bool[] profileMemberCount = new bool[8];
-
-    public static int profilePreviousEquip = -1;
+    // 장착 여부 저장
     public static int profileAfterEquip = -1;
+    // 정렬된 데이터들을 저장하는 리스트
+    private List<Params> _data;
+    private List<Params> profileGetData;
+    private List<Params> profileNotGetData;
+    public List<Params> data => this._data;
 
-    public static int profileConfirmEquip = -1;
-
-    public List<int> checkList;
+    private List<Params> dataGroup;
+    private List<Params> getDataGroup;
+    private List<Params> notGetDataGroup;
 
     bool dataCheck = false;
     bool getDataCheck = false;
@@ -114,27 +97,19 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     public void SetData()
     {
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 
         var profilePools = profileStorage.GetProfileList();
 
-        int[] profilePlayerDtoCodes = playerStorage.Profiles;
-        List<ProfileResource> myProfileResources = new List<ProfileResource>();
-        foreach (int playerDtoCode in profilePlayerDtoCodes)
-        {
-            var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
-            if (profileResourceData != null) myProfileResources.Add(profileResourceData);
-        }
-        _data = new List<Params>();
-        profileGetData = new List<Params>();
-        profileNotGetData = new List<Params>();
-
-        dataGroup = new List<Params>();
-        getDataGroup = new List<Params>();
-        notGetDataGroup = new List<Params>();
-
-        checkList =new List<int>();
+        //int[] profilePlayerDtoCodes = playerStorage.Profiles;
+        //List<ProfileResource> myProfileResources = new List<ProfileResource>();
+        //foreach (int playerDtoCode in profilePlayerDtoCodes)
+        //{
+        //    var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
+        //    if (profileResourceData != null) myProfileResources.Add(profileResourceData);
+        //}
+        InitList();
 
         for (int i = 0; i < profilePools.Count; i++)
         {
@@ -143,7 +118,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileIndex = profilePools[i].OderIndex;
             otherPlayerItem.desLocale = profilePools[i].DesLocale;
             otherPlayerItem.artistCode = profilePools[i].ArtistCode;
-
+            
             otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
@@ -155,11 +130,9 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.tex = texture;
             });
             
-
             // 임시 테스트
             if (otherPlayerItem.profileIndex == 4 || otherPlayerItem.profileIndex == 6)
             {
-                otherPlayerItem.artistCode = 2;
                 otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
             }
@@ -168,21 +141,20 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isLocked = false;
                 otherPlayerItem.isEquipped = false;
             }
-            if (profilePools[i].OderIndex == profileConfirmEquip)
+            if (otherPlayerItem.profileCode == RenewMyinfoPopup.profileChoose)
             {
                 otherPlayerItem.isEquipped = true;
-                BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
             }
 
             switch (profileSortCount)
             {
                 case (int)ProfileSortType.ProfileGet:
-                    if (otherPlayerItem.isLocked == false)
+                    if (!otherPlayerItem.isLocked)
                     {
-                        if (profilePools[i].OderIndex == profileConfirmEquip)
+                        filterCheck.SetActive(true);
+                        if (otherPlayerItem.profileCode == RenewMyinfoPopup.profileChoose)
                         {
                             otherPlayerItem.isEquipped = true;
-                            BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
                         }
                         for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
                         {
@@ -198,20 +170,20 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                     break;
                             }
                         }
-                        if (getDataGroup.Count == 0 && getDataCheck == false)
+                        if (getDataGroup.Count == 0 && !getDataCheck)
                         {
                             profileGetData.Add(otherPlayerItem);
                         }
                     }
-                    filterCheck.SetActive(true);
+                    
                     break;
                 case (int)ProfileSortType.ProfileNotGet:
-                    if (otherPlayerItem.isLocked == true)
+                    if (otherPlayerItem.isLocked)
                     {
-                        if (profilePools[i].OderIndex == profileConfirmEquip)
+                        filterCheck.SetActive(true);
+                        if (otherPlayerItem.profileCode == RenewMyinfoPopup.profileChoose)
                         {
                             otherPlayerItem.isEquipped = true;
-                            BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
                         }
                         for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
                         {
@@ -227,20 +199,20 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                     break;
                             }
                         }
-                        if (notGetDataGroup.Count == 0 && notGetDataCheck == false)
+                        if (notGetDataGroup.Count == 0 && !notGetDataCheck)
                         {
                             profileNotGetData.Add(otherPlayerItem);
                         }
                     }
-                    filterCheck.SetActive(true);
+               
                     break;
                 default:
-                    if (profilePools[i].OderIndex == profileConfirmEquip)
+                    filterCheck.SetActive(true);
+                    if (otherPlayerItem.profileCode == RenewMyinfoPopup.profileChoose)
                     {
                         otherPlayerItem.isEquipped = true;
-                        BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
                     }
-                    
+
                     for (int j = 0; j < (int)ProfileMemberType.SIZE;j++)
                     {
                         switch (profileMemberCount[j])
@@ -255,14 +227,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                 break;
                         }
                     }
+                    if (dataGroup.Count == 0 && !dataCheck)
+                    {
+                        data.Add(otherPlayerItem);
+                        filterCheck.SetActive(false);
+                    }
                     break;
             }
-            if (dataGroup.Count == 0 && dataCheck == false)
-            {
-                data.Add(otherPlayerItem);
-            }
         }
-
 
         this.maxCount = profilePools.Count;
 
@@ -304,12 +276,10 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 }
                 break;
         }
-        
     }
-
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
-        return 70f;
+        return cellHeight;
     }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
@@ -361,13 +331,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     }
     public void OpenProfileFilter()
     {
-        for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
-        {
-            dataCheck = false;
-            notGetDataCheck = false;
-            getDataCheck = false;
-            profileMemberCount[j] = false;
-        }
+        RefreshCheckData();
 
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
@@ -385,13 +349,12 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
                 var param = filterPopup.GetParam();
 
-                //checkList.Add(param.selectedList[0]);
-
                 if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
                     // 아무것도 선택 안됬을때
                     if (des.Count == 0)
                     {
+                        filterCheck.SetActive(false);
                         profileSortCount = -1;
                         ProfileSortSetting(param);
                     }
@@ -408,7 +371,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                 profileSortCount = des[0];
                                 ProfileSortSetting(param);
                                 break;
-
                         }
                     }
                 }
@@ -466,17 +428,27 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             }
         }
     }
-
-    //MemberSort(profilePools, otherPlayerItem, i, profileGetData);
-    public void MemberSort(List<Profile> profilePools, ProfilePopup.Params otherPlayerItem,int i, List<Params> _data,int j)
+    public void RefreshCheckData()
     {
-        switch (profileMemberCount[j])
+        for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
         {
-            case true:
-                if(_data[i].artistCode==j)
-                    dataGroup.Add(_data[i]);
-                break;
+            dataCheck = false;
+            notGetDataCheck = false;
+            getDataCheck = false;
+            profileMemberCount[j] = false;
         }
+    }
+    public void InitList()
+    {
+        _data = new List<Params>();
+        profileGetData = new List<Params>();
+        profileNotGetData = new List<Params>();
+
+        dataGroup = new List<Params>();
+        getDataGroup = new List<Params>();
+        notGetDataGroup = new List<Params>();
+
+
     }
     public new class Params : Popup.Params
     {

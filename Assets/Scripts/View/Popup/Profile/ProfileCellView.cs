@@ -17,14 +17,6 @@ namespace com.snowballs.SWHJ.client.view
         public delegate ProfileRowCellView.Params OnEventListener(ProfileCellView cellView, ProfileRowCellView view, int cellIndex, int dataIndex);
         OnEventListener onEventListener;
 
-        int di;
-        public int Di
-        {
-            get
-            {
-                return this.di;
-            }
-        }
         public void SetData(List <ProfilePopup.Params> data, int startingIndex)
         {
             // loop through the sub cells to display their data (or disable them if they are outside the bounds of the data)

@@ -933,7 +933,6 @@ MonoBehaviour:
   numberOfCellsPerRow: 4
   filterCheck: {fileID: 7417987072672361899}
   cellHeight: 100
-  checkList: 
 --- !u!1 &2631424614949487058
 GameObject:
   m_ObjectHideFlags: 0

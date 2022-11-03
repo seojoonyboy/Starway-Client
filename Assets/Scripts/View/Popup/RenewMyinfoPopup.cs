@@ -434,6 +434,7 @@ public class RenewMyinfoPopup : Popup
         });
     }
 
+    public static Int32 profileChoose = -1;
     public void Profile()
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
@@ -499,9 +500,10 @@ public class RenewMyinfoPopup : Popup
                 //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
                 GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.profileAfterEquip;
+                profileChoose = GameStorage.PlayerStorage.PlayerDto.profile;
 
-                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", ProfilePopup.profileAfterEquip);
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", ProfilePopup.profileAfterEquip);
                 //});
             }
             else if (result.isOnX)

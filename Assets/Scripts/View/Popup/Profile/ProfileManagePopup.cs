@@ -13,6 +13,7 @@ using EnhancedUI.EnhancedScroller;
 using static MyCardSelectPopup;
 using Snowballs.Sheets;
 using System.Runtime.Remoting.Contexts;
+using com.snowballs.SWHJ.Ext.Event;
 
 public class ProfileManagePopup : Popup
 {
@@ -45,15 +46,8 @@ public class ProfileManagePopup : Popup
 
         param = (Params)this.paramBuffer;
 
-        // 텍스트 불러오기
-        string localeDescText = String.Empty;
-        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
-        this.profileImage.texture = param.texture;
-        context.text = localeDescText;
-
-        string headerDescText = String.Empty;
-        headerDescText = SBDataSheet.Instance.SystemLocale[10104].KoKR;
-        headerText.text = headerDescText;
+        TextSetting();
+        ButtonImageSetting(param);
 
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
@@ -61,14 +55,31 @@ public class ProfileManagePopup : Popup
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
         //}
 
-        if (param.isEquipped)
+    }
+    public void TextSetting()
+    {
+        // 텍스트 불러오기
+        string localeDescText = String.Empty;
+        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
+        this.profileImage.texture = param.texture;
+        context.text = localeDescText;
+
+        // 헤더 텍스트
+        string headerDescText = String.Empty;
+        headerDescText = SBDataSheet.Instance.SystemLocale[10104].KoKR;
+        headerText.text = headerDescText;
+
+    }
+    // 프로필의 장착/잠금 여부에 따라 버튼이미지 활성화
+    public void ButtonImageSetting(ProfileManagePopup.Params p)
+    {
+        if (p.isEquipped)
         {
             escButton.SetActive(false);
             equipButton.SetActive(false);
             equipLockButton.SetActive(false);
         }
-
-        else if (param.isLocked)
+        else if (p.isLocked)
         {
             equipButton.SetActive(false);
             equipLockButton.SetActive(true);
@@ -79,8 +90,10 @@ public class ProfileManagePopup : Popup
             equipButton.SetActive(true);
         }
     }
+
     public void OnEquip()
     {
+        // 장착된거를 프로필 코드를 기준으로 확인
         for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
         {
             ProfilePopup.instance.data[i].isEquipped = false;
@@ -90,7 +103,7 @@ public class ProfileManagePopup : Popup
                 ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileCode;
             }
         }
-        
+        // 스크롤 리로딩
         ProfilePopup.instance._scroller.ReloadData();
     }
 }
