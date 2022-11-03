@@ -77,7 +77,7 @@ namespace com.snowballs.SWHJ.presenter
             param.cardParam = ViewController.GetLargeCardView(cardItem);
 
             param.grade = cardItem.grade;
-            param.name =  LocaleController.GetLocale(cardItem.CardData.GetCardProfileLocaleByNameLocale());
+            param.name = "이름표시추가예정";// LocaleController.GetLocale(cardItem.CardData.GetCardProfileLocaleByNameLocale());
             param.createdAt = cardItem.AcquiredAt;
             param.message = cardItem.Message;
             param.editionNumber = cardItem.UniqueNo;

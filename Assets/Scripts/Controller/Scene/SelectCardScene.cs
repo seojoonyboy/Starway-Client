@@ -1349,7 +1349,7 @@ namespace com.snowballs.SWHJ.presenter
 
             gachaParam.artistPath = data.GetArtistPath(MyCardStorage.SizeType.Large);
             gachaParam.grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
-            gachaParam.title = LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
+            gachaParam.title = "이름표시추가예정";//LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
             gachaParam.isNew = gachaResult[0].isNew;
             gachaParam.isMaxGrade = data.grade == GameStorage.MyCardStorage.HighestGrade;
             gachaParam.isBonus = false;
@@ -1401,7 +1401,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 gachaParam.artistPath = data.GetArtistPath(MyCardStorage.SizeType.Large);
                 gachaParam.grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
-                gachaParam.title = LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
+                gachaParam.title = "이름표시추가예정";// LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
                 gachaParam.isNew = gachaResult[i].isNew;
                 gachaParam.isMaxGrade = data.grade == GameStorage.MyCardStorage.HighestGrade;
                 gachaParam.isBonus = (i == 10) ? true : false;
@@ -1718,8 +1718,8 @@ namespace com.snowballs.SWHJ.presenter
                 if (cardList[i].EventBoolean)
                 {
                     ProbabilityPopup.EventCardInfo item = new ProbabilityPopup.EventCardInfo();
-                    item.artist = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].GetArtistPath(MyCardStorage.SizeType.Small);
-                    item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].CardName;
+                    item.artist = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].GetArtistPath(MyCardStorage.SizeType.Small);
+                    item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].CardName;
 
                     gachaPackageInfo.Add(item);
                 }
@@ -1732,7 +1732,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 ProbabilityPopup.ProbabilityInfo item = new ProbabilityPopup.ProbabilityInfo();
 
-                item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].CardName;
+                item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].CardName;
 
                 //  double percentage =  ((double)allProbability / (double)cardList[i].Probability)
 

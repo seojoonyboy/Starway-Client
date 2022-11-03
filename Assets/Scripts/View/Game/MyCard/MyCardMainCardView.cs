@@ -18,6 +18,8 @@ namespace com.snowballs.SWHJ.client.view
             Sort,
             Filter,
             Order,
+
+            SelectCard,
         }
 
 
@@ -67,6 +69,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text sortText;
 
+        [SerializeField] private GameObject noneCard;
+
         public void Start()
         {
             this.scroller.Delegate = this;
@@ -92,6 +96,16 @@ namespace com.snowballs.SWHJ.client.view
             }
 
             this.maxCount = maxCount;
+
+            if(maxCount == 0)
+            {
+                this.noneCard.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.noneCard.gameObject.SetActive(false);
+            }
+
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
@@ -178,11 +192,14 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnMyCardOrder(SwitchToggle go)
         {
-
-            SBDebug.Log("@@@@@@@@@@@@@@@@");
-
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Order, go);
+        }
+
+        public void OnSelectCard(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.SelectCard, go);
         }
     }
 }

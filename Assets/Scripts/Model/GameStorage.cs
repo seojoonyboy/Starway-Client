@@ -126,6 +126,23 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static ArtistStorage ArtistStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ArtistStorage>();
+            }
+        }
+
+
+        public static ThemeStorage ThemeStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ThemeStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -2057,7 +2074,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             public CardDto Raw { get; private set; }
 
-            public CardInfo CardData { get; private set; }
+            public CardInfoSon CardData { get; private set; }
 
             public CardGradeType grade
             {
@@ -2133,7 +2150,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    return LocaleController.GetLocale(this.CardData.GetCardProfileLocaleByNameLocale());
+                    return string.Format("{0} {1}", LocaleController.GetLocale(this.CardData.GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle()), LocaleController.GetLocale(this.CardData.GetThemeInfoSonByThemeCode().GetThemeLocaleSonByNameLocle()));
                 }
             }
 
@@ -2829,7 +2846,7 @@ namespace com.snowballs.SWHJ.client.model
             public CardItem(CardDto card)
             {
                 this.Raw = card;
-                this.CardData = SBDataSheet.Instance.CardInfo[(int)card.code];
+                this.CardData = SBDataSheet.Instance.CardInfoSon[(int)card.code];
             }
         }
 
@@ -4367,7 +4384,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public StoreStorage()
         {
-            //////////////////////// 추천 상점.
+            //////////////////////// 추천 상점.ca
             var recommendStoreSheetData = SBDataSheet.Instance.RecommendStore;
 
             RecommendStoreMap = new Dictionary<int, RecommendStoreData>();
@@ -4474,11 +4491,11 @@ namespace com.snowballs.SWHJ.client.model
 
             //////////////////// 프레임 가차.
             ///
-            var cardFrameGachaSheetData = SBDataSheet.Instance.CardFrameGacha;
+            var cardFrameGachaSheetData = SBDataSheet.Instance.CardFrameGachaSon;
 
             CardFrameGachaMap = new Dictionary<int, CardFrameGachaData>();
 
-            foreach (CardFrameGacha data in cardFrameGachaSheetData.Values)
+            foreach (CardFrameGachaSon data in cardFrameGachaSheetData.Values)
             {
                 CardFrameGachaData storeData = new CardFrameGachaData(data);
                 CardFrameGachaMap.Add(data.Code, storeData);
@@ -4488,11 +4505,11 @@ namespace com.snowballs.SWHJ.client.model
 
             ////////////////////카드 가차.
 
-            var cardGachaSheetData = SBDataSheet.Instance.CardGacha;
+            var cardGachaSheetData = SBDataSheet.Instance.CardGachaSon;
 
             CardGachaMap = new Dictionary<int, CardGachaData>();
 
-            foreach (CardGacha data in cardGachaSheetData.Values)
+            foreach (CardGachaSon data in cardGachaSheetData.Values)
             {
                 CardGachaData storeData = new CardGachaData(data);
                 CardGachaMap.Add(data.Code, storeData);
@@ -4713,9 +4730,9 @@ namespace com.snowballs.SWHJ.client.model
 
         public class CardFrameGachaData
         {
-            public CardFrameGacha StoreData;
+            public CardFrameGachaSon StoreData;
 
-            public CardFrameGachaData(CardFrameGacha data)
+            public CardFrameGachaData(CardFrameGachaSon data)
             {
                 this.StoreData = data;
             }
@@ -4770,9 +4787,9 @@ namespace com.snowballs.SWHJ.client.model
 
         public class CardGachaData
         {
-            public CardGacha StoreData;
+            public CardGachaSon StoreData;
 
-            public CardGachaData(CardGacha data)
+            public CardGachaData(CardGachaSon data)
             {
                 this.StoreData = data;
             }
@@ -6497,6 +6514,173 @@ namespace com.snowballs.SWHJ.client.model
         public ScoreModeInfoSon GetScoreModeInfo(int scoreModeInfoCode)
         {
             return this.displayList.Find(x => x.Code == scoreModeInfoCode);
+        }
+    }
+
+    public class ArtistStorage : Storage
+    {
+        public Dictionary<int, ArtistInfoData> ArtistInfoMap { get; private set; }
+
+        public List<ArtistInfoData> ArtistInfoDisplayList;
+
+        public ArtistStorage()
+        {
+            var artistInfoSheetData = SBDataSheet.Instance.ArtistInfoSon;
+
+            ArtistInfoMap = new Dictionary<int, ArtistInfoData>();
+
+            foreach (ArtistInfoSon data in artistInfoSheetData.Values)
+            {
+                ArtistInfoData artistData = new ArtistInfoData(data);
+                ArtistInfoMap.Add(data.Code, artistData);
+            }
+
+            ArtistInfoDisplayList = new List<ArtistInfoData>();
+            UpdateArtistInfoDataList();
+        }
+
+        public class ArtistInfoData
+        {
+            public ArtistInfoSon ArtisData;
+
+            public ArtistInfoData(ArtistInfoSon data)
+            {
+                this.ArtisData = data;
+            }
+        }
+
+        public void UpdateArtistInfoDataList()
+        {
+            List<ArtistInfoData> datas = new List<ArtistInfoData>();
+
+            var enumerator = ArtistInfoMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            /*datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });*/
+
+            ArtistInfoDisplayList = new List<ArtistInfoData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    if (data.ArtisData.UseBool)
+                    {
+                        ArtistInfoDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+        public int DisplayArtistCount
+        {
+            get
+            {
+                return this.ArtistInfoDisplayList.Count;
+            }
+        }
+    }
+
+
+    public class ThemeStorage : Storage
+    {
+        public Dictionary<int, ThemeInfoData> ThemeInfoMap { get; private set; }
+
+        public List<ThemeInfoData> ThemeInfoDisplayList;
+
+        public ThemeStorage()
+        {
+            var themeInfoSheetData = SBDataSheet.Instance.ThemeInfoSon;
+
+            ThemeInfoMap = new Dictionary<int, ThemeInfoData>();
+
+            foreach (ThemeInfoSon data in themeInfoSheetData.Values)
+            {
+                ThemeInfoData artistData = new ThemeInfoData(data);
+                ThemeInfoMap.Add(data.Code, artistData);
+            }
+
+            ThemeInfoDisplayList = new List<ThemeInfoData>();
+            UpdateThemeInfoDataList();
+        }
+
+        public class ThemeInfoData
+        {
+            public ThemeInfoSon ThemeData;
+
+            public ThemeInfoData(ThemeInfoSon data)
+            {
+                this.ThemeData = data;
+            }
+        }
+
+        public void UpdateThemeInfoDataList()
+        {
+            List<ThemeInfoData> datas = new List<ThemeInfoData>();
+
+            var enumerator = ThemeInfoMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            /*datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });*/
+
+            ThemeInfoDisplayList = new List<ThemeInfoData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    ThemeInfoDisplayList.Add(data);
+
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+        public int ThemeCount
+        {
+            get
+            {
+                return this.ThemeInfoDisplayList.Count;
+            }
         }
     }
 

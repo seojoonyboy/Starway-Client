@@ -7,6 +7,7 @@ using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
 using System.Globalization;
+using TMPro;
 
 public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -77,6 +78,12 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     // 스위치 토글
     [SerializeField] private SwitchToggle switchToggle;
 
+
+    [SerializeField] private GameObject topMenus;
+    [SerializeField] private GameObject cardView;
+
+    [SerializeField] private TMP_Text noneText;
+
     MyCardCellView.OnEventListener onEventListener;
 
     PopupType popupType = PopupType.NoramlMode;
@@ -90,6 +97,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         public PopupType type;
         public int artistCount;
 
+        public string noneText;
+
         public MyCardStorage.CardItem decoCard;
     }
 
@@ -102,6 +111,23 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         cardResource = ViewController.GetFilterOrderCardItem(true, selectedList);
 
         Params param = (Params)this.paramBuffer;
+
+        if (cardResource.Count == 0)
+        {
+            this.noneText.gameObject.SetActive(true);
+            this.noneText.text = param.noneText;
+            this.topMenus.gameObject.SetActive(false);
+            this.cardView.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.noneText.gameObject.SetActive(false);
+
+            this.topMenus.gameObject.SetActive(true);
+            this.cardView.gameObject.SetActive(true);
+        }
+
+
 
         this.popupType = param.type;
 

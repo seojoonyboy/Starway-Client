@@ -332,8 +332,8 @@ public static class ViewController
 
         int gradeCount = 4;
         int levelSectionCount = 4;
-        int memeberCount = 8;
-        int themeCount = 23;
+        int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
+        int themeCount = GameStorage.ThemeStorage.ThemeCount;
 
         List<string> gradeDataList = new List<string>();
         for (int i = 0; i < gradeCount; i++)
@@ -349,18 +349,19 @@ public static class ViewController
             levelSectionDataList.Add(str);
         }
 
-        // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!.
+        // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!
+
         List<string> memberDataList = new List<string>();
         for (int i = 0; i < memeberCount; i++)
         {
-            string str = string.Format("멤버 {0}", i + 1);
+            string str = LocaleController.GetLocale(GameStorage.ArtistStorage.ArtistInfoDisplayList[i].ArtisData.GetArtistLocaleSonByNameLocle()); // string.Format("멤버 {0}", i + 1);
             memberDataList.Add(str);
         }
 
         List<string> themeDataList = new List<string>();
         for (int i = 0; i < themeCount; i++)
         {
-            string str = string.Format("THE WOLRD EP. {0}", i + 1);
+            string str = LocaleController.GetLocale(GameStorage.ThemeStorage.ThemeInfoDisplayList[i].ThemeData.GetThemeLocaleSonByNameLocle());// string.Format("THE WOLRD EP. {0}", i + 1);
             themeDataList.Add(str);
         }
 
@@ -440,7 +441,7 @@ public static class ViewController
         }
 
 
-            param.datas = new SmallList<Data>();
+        param.datas = new SmallList<Data>();
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "돌파", FilterType.Grade, gradeDataList, gradeSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "레벨", FilterType.Level, levelSectionDataList, levelSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
@@ -1154,7 +1155,7 @@ public static class ViewController
 
             item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
             item.grade = (CardGradeType)cards[i].grade;
-            item.title = LocaleController.GetLocale(rewardCardData.CardData.GetCardProfileLocaleByNameLocale());
+            item.title = "이름표시추가예정";// LocaleController.GetLocale(rewardCardData.CardData.GetCardProfileLocaleByNameLocale());
             item.isNew = rewardCardData.grade == CardGradeType.None;
             item.isMaxGrade = (CardGradeType)cards[i].grade == GameStorage.MyCardStorage.HighestGrade;
 

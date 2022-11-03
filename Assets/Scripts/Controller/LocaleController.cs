@@ -259,6 +259,52 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetLocale(ThemeLocaleSon locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetLocale(ArtistLocaleSon locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
     public static string GetEventLocale(int eventLocaleCode)
     {
         string result = string.Empty;
