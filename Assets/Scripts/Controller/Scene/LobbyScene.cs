@@ -777,6 +777,7 @@ namespace com.snowballs.SWHJ.presenter
             p.haveCardNumberTextLocaleCode = 10108;
             p.inventoryStatusTextLocaleCode = 10109;
             p.gameConfigButtonLocaleCode = 10110;
+            p.totalCardCode = 10208;
 
             p.cardParams = this.GetLeaderCardParam();
 

@@ -17,7 +17,7 @@ using DG.Tweening;
 using TMPro;
 using System.Collections.Generic;
 using Snowballs.Sheets;
-using System.Diagnostics;
+
 
 public class RenewMyinfoPopup : Popup
 {
@@ -39,7 +39,8 @@ public class RenewMyinfoPopup : Popup
 
     [Header("로컬라이즈 대상 텍스트들")]    
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;    
-    [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;    
+    [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;
+    [SerializeField] private TextMeshProUGUI profileText, businesscardText;
     //[SerializeField] private TextMeshProUGUI gameConfigBtnText;
 
     [SerializeField] private RoundPortraitView portraitView;
@@ -52,7 +53,7 @@ public class RenewMyinfoPopup : Popup
 
     [SerializeField] private GameObject profileImage;
     [SerializeField] private GameObject businessCardImage;
-    [SerializeField] private TextMeshProUGUI totalCards;
+    [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
 
 
     MyCardStorage.CardItem selectedDecoCard;
@@ -76,6 +77,7 @@ public class RenewMyinfoPopup : Popup
 
         public Int32? haveCardNumberTextLocaleCode;
         public Int32? inventoryStatusTextLocaleCode;
+        public Int32? totalCardCode;
 
 
         public List<MyCardMainLeaderView.Param> cardParams;
@@ -184,7 +186,7 @@ public class RenewMyinfoPopup : Popup
 
         int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;        
 
-        totalCards.text = "카드 " + count.ToString() + " / 999";
+        //totalCards.text = "카드 " + count.ToString() + " / 999";
 
     }
 
@@ -216,7 +218,11 @@ public class RenewMyinfoPopup : Popup
         {
             this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
-        
+
+        if(pB.subPanelHeader2LocaleCode.HasValue)
+        {
+            this.profileText.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
+        }
         
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
@@ -228,6 +234,28 @@ public class RenewMyinfoPopup : Popup
         {
             string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
         }
+        
+        string _localeText = this.GetSystemLocale(pB.totalCardCode.Value);
+        
+
+        this.totalValue.text = _localeText
+               .Replace("{0}", myCardStorage.MyCardCount.ToString())
+              .Replace("{1}", myCardStorage.AllCardCount.ToString());
+
+        Debug.Log(totalValue.text);
+
+        if ((pB.totalCardCode.HasValue))
+        {
+            
+            this.totalValue.text = _localeText
+                 .Replace("{0}", myCardStorage.MyCardCount.ToString())
+                .Replace("{1}", myCardStorage.AllCardCount.ToString());
+        }
+        //this.totalValue.text = "999 / 999";
+        //Debug.Log("보유 수 : " + myCardStorage.MyCardCount);
+        //Debug.Log("전체 수 : " + myCardStorage.AllCardCount);
+
+        this.totalHeader.text = "카드";
     }
 
     private void ReOpen()
