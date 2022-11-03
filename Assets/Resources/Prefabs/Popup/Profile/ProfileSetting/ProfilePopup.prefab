@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6744143319338012188}
   - component: {fileID: 5458322464516668144}
   m_Layer: 5
-  m_Name: TopImage
+  m_Name: TopTitleBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25,18 +25,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1579570286230522552}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2631424614717587249}
-  m_RootOrder: 6
+  m_Father: {fileID: 2631424614429225481}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -178.8, y: 862.1}
-  m_SizeDelta: {x: 11.6017, y: 50}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 180, y: -1.9997559}
+  m_SizeDelta: {x: 12, y: 46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6744143319338012188
 CanvasRenderer:
@@ -110,7 +110,7 @@ RectTransform:
   m_Children:
   - {fileID: 446757025668924548}
   m_Father: {fileID: 2631424614717587249}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -632,17 +632,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2631424614429225480}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8451625693282717492}
   m_Father: {fileID: 2631424614717587249}
-  m_RootOrder: 2
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5, y: 866}
+  m_AnchoredPosition: {x: -5, y: 865.99976}
   m_SizeDelta: {x: 630.35, y: 94.5799}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2631424614429225487
@@ -673,7 +674,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uD504\uB85C\uD544 \uC120\uD0DD\n"
+  m_text: "\uD504\uB85C\uD544\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_sharedMaterial: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
@@ -774,11 +775,10 @@ RectTransform:
   m_Children:
   - {fileID: 4727931197175247551}
   - {fileID: 2631424614949487059}
-  - {fileID: 2631424614429225481}
   - {fileID: 4185536688696928316}
   - {fileID: 6350220627942838827}
   - {fileID: 8649651876966993088}
-  - {fileID: 8451625693282717492}
+  - {fileID: 2631424614429225481}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -923,10 +923,10 @@ MonoBehaviour:
   closeBtn: {fileID: 0}
   contextObj: {fileID: 0}
   sideContextObj: {fileID: 0}
-  headerText: {fileID: 0}
+  headerText: {fileID: 2631424614429225486}
   context: {fileID: 0}
-  sideContext: {fileID: 0}
-  yesBtnText: {fileID: 0}
+  sideContext: {fileID: 1972690209546091260}
+  yesBtnText: {fileID: 870584246703800528}
   noBtnText: {fileID: 0}
   scroller: {fileID: 5387351335407168980}
   cellViewPrefab: {fileID: 7412965174767370903, guid: 151de7a2360de2349a70bc8689ad727e, type: 3}
@@ -1120,7 +1120,7 @@ RectTransform:
   - {fileID: 8011743983412091333}
   - {fileID: 3541256633684372060}
   m_Father: {fileID: 2631424614717587249}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1233,7 +1233,7 @@ GameObject:
   - component: {fileID: 7977593036656924157}
   - component: {fileID: 1972690209546091260}
   m_Layer: 5
-  m_Name: Label
+  m_Name: FilterText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1368,7 +1368,7 @@ GameObject:
   - component: {fileID: 7081541998457067963}
   - component: {fileID: 870584246703800528}
   m_Layer: 5
-  m_Name: Text
+  m_Name: ConfirmText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1692,7 +1692,7 @@ RectTransform:
   m_Children:
   - {fileID: 8972158664761991333}
   m_Father: {fileID: 2631424614717587249}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.05, y: 0.2}
   m_AnchorMax: {x: 0.95, y: 0.85}

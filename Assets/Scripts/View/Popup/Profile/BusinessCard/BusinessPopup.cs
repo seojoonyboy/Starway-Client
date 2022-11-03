@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Web.Mvc;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 using UnityEngine.UI;
 
 public class BusinessPopup :Popup,IEnhancedScrollerDelegate
@@ -36,13 +37,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private GameObject filterCheck;
 
     // 기본 Cell의 높이 값.
-    [SerializeField] private float cellHeight;
+    [SerializeField] private float buscellheight=70.0f;
 
-    public float CellHeight
+    public float Buscellheight
     {
         get
         {
-            return this.cellHeight;
+            return this.buscellheight;
         }
     }
 
@@ -71,7 +72,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         this.scroller.Delegate = this;
 
         base.OnOpen();
-
+        TextSetting();
         SetData();
     }
 
@@ -79,8 +80,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public void SetData()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
-       
+        
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+
         var profilePools = profileStorage.GetProfileList();
 
         int[] profilePlayerDtoCodes = playerStorage.Profiles;
@@ -181,7 +183,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
-        return 75f;
+        return buscellheight;
     }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
@@ -252,7 +254,59 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         });
 
     }
+    public void TextSetting()
+    {
+        // 헤더 버튼 39->수정
+        string headText = String.Empty;
 
+        switch (LocaleController.GetPlayerLocale())
+        {
+            case "ko":
+                headText = SBDataSheet.Instance.SystemLocale[39].KoKR;
+                break;
+            case "en":
+                headText = SBDataSheet.Instance.SystemLocale[39].EnUS;
+                break;
+            case "jp":
+                headText = SBDataSheet.Instance.SystemLocale[39].JpJP;
+                break;
+        }
+        headerText.text = headText;
+
+        // 확인 버튼 //추후 나오면 수정
+        string confirmText = String.Empty;
+
+        switch (LocaleController.GetPlayerLocale())
+        {
+            case "ko":
+                confirmText = SBDataSheet.Instance.SystemLocale[10302].KoKR;
+                break;
+            case "en":
+                confirmText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
+                break;
+            case "jp":
+                confirmText = SBDataSheet.Instance.SystemLocale[10302].JpJP;
+                break;
+        }
+        yesBtnText.text = confirmText;
+
+        // 필터 버튼 // 10302->수정 
+        string filterText = String.Empty;
+
+        switch (LocaleController.GetPlayerLocale())
+        {
+            case "ko":
+                filterText = SBDataSheet.Instance.SystemLocale[10302].KoKR;
+                break;
+            case "en":
+                filterText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
+                break;
+            case "jp":
+                filterText = SBDataSheet.Instance.SystemLocale[10302].JpJP;
+                break;
+        }
+        sideContext.text = filterText;
+    }
     public new class Params : Popup.Params
     {
         public Int32 profileCode;
