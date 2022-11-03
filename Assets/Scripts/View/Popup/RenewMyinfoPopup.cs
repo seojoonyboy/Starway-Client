@@ -540,34 +540,40 @@ public class RenewMyinfoPopup : Popup
             }
         });
     }
-
+    public static Int32 businessChoose = -1;
     public void businessCard()
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
 
-        Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => { 
+        Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => {
 
-            if(result.isOnOk)
+            if (result.isOnOk)
             {
                 BusinessPopup.sortCount = -1;
-                BusinessPopup.confirmEquip = BusinessPopup.afterEquip;
-                for (int i = 0; i < BusinessPopup.instance.data.Count; i++)
-                {
-                    if (BusinessPopup.instance.data[i].profileIndex == BusinessPopup.confirmEquip)
-                    {
-                        businessCardImage.GetComponent<RawImage>().texture = BusinessPopup.instance.data[i].tex;
-                    }
-                }
+
+            //    CodeDto codeDto = new CodeDto(BusinessPopup.afterEquip);
+            //    RequestDto<CodeDto> req = new RequestDto<CodeDto>(
+            //        1,
+            //        codeDto,
+            //        Guid.NewGuid().ToString(),
+            //        SBTime.Instance.ISOServerTime
+            //    );
+            //    //GamePlayer.ChangeProfile(req, dto =>
+            //    //{
+            //    //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
+
+            //    GameStorage.PlayerStorage.PlayerDto.profile = BusinessPopup.afterEquip;
+            //    profileChoose = GameStorage.PlayerStorage.PlayerDto.profile;
+
+            //    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+            //    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);
+            //    //});
             }
-            else if(result.isOnX)
+            else if (result.isOnX)
             {
                 BusinessPopup.sortCount = -1;
             }
-            else
-            {
-                BusinessPopup.confirmEquip = BusinessPopup.previousEquip;
-            }
-        
+
         });
     }
 

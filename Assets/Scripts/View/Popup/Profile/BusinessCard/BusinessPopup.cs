@@ -60,10 +60,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
     public static int sortCount=-1;
 
-    public static int previousEquip = -1;
     public static int afterEquip = -1;
-
-    public static int confirmEquip = -1;
 
     public override void OnOpen()
     {
@@ -124,10 +121,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isLocked = false;
                 otherPlayerItem.isEquipped = false;
             }
-            if (profilePools[i].OderIndex == confirmEquip)
+            if (otherPlayerItem.profileCode == RenewMyinfoPopup.businessChoose)
             {
                 otherPlayerItem.isEquipped = true;
-                BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
             }
             _data.Add(otherPlayerItem);
 
@@ -136,10 +132,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 case (int)SortType.Get:
                     if (_data[i].isLocked == false)
                     {
-                        if (profilePools[i].OderIndex == confirmEquip)
+                        if (otherPlayerItem.profileCode == RenewMyinfoPopup.businessChoose)
                         {
                             otherPlayerItem.isEquipped = true;
-                            BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
                         }
                         getData.Add(_data[i]);
                     }

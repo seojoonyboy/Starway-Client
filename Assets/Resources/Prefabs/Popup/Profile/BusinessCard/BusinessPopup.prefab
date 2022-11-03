@@ -702,7 +702,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5, y: 866}
+  m_AnchoredPosition: {x: -40, y: 866}
   m_SizeDelta: {x: 630.35, y: 94.5799}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2631424614429225487
@@ -796,7 +796,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 241.61871, y: 0, z: 129.93561, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -990,7 +990,7 @@ MonoBehaviour:
   cellViewPrefab: {fileID: -8101432448688650069, guid: 5b68e2ce0fc504b4f90bd9007980e68a, type: 3}
   businessNumberOfCellsPerRow: 3
   filterCheck: {fileID: 3739189819561028968}
-  cellHeight: 100
+  buscellheight: 70
 --- !u!1 &2631424614949487058
 GameObject:
   m_ObjectHideFlags: 0
@@ -1255,7 +1255,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 180, y: -2}
+  m_AnchoredPosition: {x: 234.77496, y: 0}
   m_SizeDelta: {x: 12, y: 46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8490546518842549934
