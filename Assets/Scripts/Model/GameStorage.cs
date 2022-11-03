@@ -6274,6 +6274,12 @@ namespace com.snowballs.SWHJ.client.model
         {
             return this.displayList.Find(x => x.Code == scoreModeInfoCode);
         }
+
+        public bool IsCurrentSeason(int scoreModeInfoCode)
+        {
+            if (this.NotExpiredSeasons == null) return false;
+            return this.NotExpiredSeasons[0].Code == scoreModeInfoCode;
+        }
     }
 
     public class SeasonBuffStorage : Storage
