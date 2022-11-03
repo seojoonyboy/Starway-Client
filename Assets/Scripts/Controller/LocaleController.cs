@@ -45,6 +45,9 @@ public class LocaleController : MonoBehaviour
                     case "en":
                         result = locale.EnUS;
                         break;
+                    case "jp":
+                        result = locale.JpJP;
+                        break;
                 }
             }
             else
@@ -53,9 +56,13 @@ public class LocaleController : MonoBehaviour
                 {
                     result = locale.KoKR;
                 }
-                else
+                else if(Application.systemLanguage == SystemLanguage.English)
                 {
                     result = locale.EnUS;
+                }
+                else
+                {
+                    result = locale.JpJP;
                 }
             }         
         }
@@ -80,6 +87,9 @@ public class LocaleController : MonoBehaviour
                             break;
                         case "en":
                             result = SBDataSheet.Instance.SystemLocale[code].EnUS;
+                            break;
+                        case "jp":
+                            result = SBDataSheet.Instance.SystemLocale[code].JpJP;
                             break;
                     }
                 }
@@ -106,6 +116,9 @@ public class LocaleController : MonoBehaviour
                             break;
                         case "en":
                             result = SBDataSheet.Instance.MagazineLocale[code].EnUS;
+                            break;
+                        case "jp":
+                            result = SBDataSheet.Instance.MagazineLocale[code].JpJP;
                             break;
                     }
                 }
@@ -134,6 +147,9 @@ public class LocaleController : MonoBehaviour
                         case "en":
                             result = SBDataSheet.Instance.ExtraLocale[code].EnUS;
                             break;
+                        case "jp":
+                            result = SBDataSheet.Instance.ExtraLocale[code].JpJP;
+                            break;
                     }
                 }
             }
@@ -160,6 +176,9 @@ public class LocaleController : MonoBehaviour
                     case "en":
                         result = locale.EnUS;
                         break;
+                    case "jp":
+                        result = locale.JpJP;
+                        break;
                 }
             }
         }
@@ -182,6 +201,9 @@ public class LocaleController : MonoBehaviour
                         break;
                     case "en":
                         result = locale.EnUS;
+                        break;
+                    case "jp":
+                        result = locale.JpJP;
                         break;
                 }
             }
@@ -206,6 +228,9 @@ public class LocaleController : MonoBehaviour
                     case "en":
                         result = locale.EnUS;
                         break;
+                    case "jp":
+                        result = locale.JpJP;
+                        break;
                 }
             }
         }
@@ -229,6 +254,9 @@ public class LocaleController : MonoBehaviour
                     case "en":
                         result = locale.EnUS;
                         break;
+                    case "jp":
+                        result = locale.JpJP;
+                        break;
                 }
             }
         }
@@ -251,6 +279,9 @@ public class LocaleController : MonoBehaviour
                         break;
                     case "en":
                         result = locale.EnUS;
+                        break;
+                    case "jp":
+                        result = locale.JpJP;
                         break;
                 }
             }
@@ -299,9 +330,13 @@ public class LocaleController : MonoBehaviour
 
             return text;
         }
-        else
+        else if(GameStorage.UserAccountLanguage == Language.en)
         {
             return data.Find(x => x["code"].ToString() == code.ToString())["en"].ToString();
+        }
+        else
+        {
+            return data.Find(x => x["code"].ToString() == code.ToString())["jp"].ToString();
         }
     }
 }
