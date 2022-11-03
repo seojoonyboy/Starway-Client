@@ -23,11 +23,11 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         public Dictionary<FilterType, List<int>> selectedList;
     }
 
-
     public enum RowType
     {
         Row2,
         Row3,
+        RowT,
     }
 
 
@@ -153,7 +153,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
                 SBDebug.Log("isOn = " + isOn);
 
                 if (isOn)
-                {
+                {   
                     if (!param.selectedList[type].Contains(index))
                     {
                         param.selectedList[type].Add(index);

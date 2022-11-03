@@ -29,6 +29,17 @@ namespace com.snowballs.SWHJ.client.view
             // cast the data as headerData and store the reference
             this.row2Data = data as Row2Data;
 
+            if (ProfilePopup.profileSortCount == 0)
+            {
+                toggle1.isOn = true;
+                this.row2Data.isOn1 = toggle1.isOn;
+            }
+            if (ProfilePopup.profileSortCount == 1)
+            {
+                toggle2.isOn = true;
+                this.row2Data.isOn2 = toggle2.isOn;
+            }
+
             this.RefreshCellView();
         }
 
@@ -71,8 +82,36 @@ namespace com.snowballs.SWHJ.client.view
         public void OnChangeToggle2()
         {
             SBDebug.Log("toggle2");
-            this.row2Data.isOn2 = toggle2.isOn; ;
+            this.row2Data.isOn2 = toggle2.isOn; 
             this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
+        }
+
+        public void OnProfileChangeToggle1()
+        {
+            SBDebug.Log("toggle1 on!! =" + toggle1.isOn);
+            this.row2Data.isOn1 = toggle1.isOn;
+            if (toggle2.isOn == true)
+            {
+                toggle2.isOn = !toggle1.isOn;
+                this.row2Data.isOn2 = toggle2.isOn;
+            }
+
+            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1);
+            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
+        }
+        public void OnProfileChangeToggle2()
+        {
+            SBDebug.Log("toggle2 on!! =" + toggle2.isOn);
+            this.row2Data.isOn2 = toggle2.isOn;
+
+            if (toggle1.isOn == true)
+            {
+                toggle1.isOn = !toggle2.isOn;
+                this.row2Data.isOn1 = toggle1.isOn;
+            }
+
+            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
+            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1);
         }
     }
 }

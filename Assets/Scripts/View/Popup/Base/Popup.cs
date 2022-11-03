@@ -46,6 +46,8 @@ public class Popup : View
 
     #endregion
 
+    
+
     protected virtual void Awake()
     {
         this.result = new Result();
@@ -74,7 +76,6 @@ public class Popup : View
         public string dummySideContext = String.Empty;      //하단에 쪼그만 설명 더미
         public string dummyYesBtnContext = String.Empty;      //하단에 쪼그만 설명 더미
         public string dummyNoBtnContext = String.Empty;      //하단에 쪼그만 설명 더미
-
 
         public bool isLockBackButton = false;
 

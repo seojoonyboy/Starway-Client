@@ -764,7 +764,8 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnProfileBtnClicked(int evt, object go)
         {
-            MyInfoPopup.Params p = new MyInfoPopup.Params();
+            //MyInfoPopup.Params p = new MyInfoPopup.Params();
+            RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
             p.Code = 2;
             p.nickNameHeaderLocaleCode = 10101;
             p.uidHeaderLocaleCode = 10102;
@@ -808,18 +809,23 @@ namespace com.snowballs.SWHJ.presenter
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
-            Popup.Load("Profile/MyInfoPopup", p, (popup, result) => { });
+            // 팝업 접근 
+            // 테스트용 
+
+            //Popup.Load("Profile/testProfile", p, (popup, result) => { });
+            Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => { });
+
         }
 
         List<MyCardMainLeaderView.Param> GetLeaderCardParam()
         {
             List<MyCardMainLeaderView.Param> param = new List<MyCardMainLeaderView.Param>();
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 8; i++)
             {
                 MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
-
-                var cards = GameStorage.MyCardStorage.LeaderCards;
+                
+                var cards = GameStorage.MyCardStorage.BestLeaderCards;
 
                 if (i < cards.Count)
                 {
@@ -1081,7 +1087,9 @@ namespace com.snowballs.SWHJ.presenter
             PassOpenNoticePopup.Params popupParam = new PassOpenNoticePopup.Params();
             int eventCode = displayList.Code;
             int openPopupResCode = displayList.passInfo.OpenPopUpRes;
-            
+
+            if (openPopupResCode == 0) return;
+
             string backgroundResAddress = String.Empty;
             if (playerStorage.Locale == "ko")
             {
@@ -1771,11 +1779,12 @@ namespace com.snowballs.SWHJ.presenter
         private void ProfileInit()
         {
             GameStorage.Instance.OpenSubStorage(new ProfileStorage());
-            
+            GameStorage.Instance.OpenSubStorage(new ProfileSonStorage());
+
             RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
             
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+            ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
             
             int equipedProfile = playerStorage.EquipedProfile;
 

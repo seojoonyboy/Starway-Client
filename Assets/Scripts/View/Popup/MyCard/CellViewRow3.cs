@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.UI;
 using System;
 using com.snowballs.SWHJ.type;
+using Unity.VisualScripting;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -30,6 +31,17 @@ namespace com.snowballs.SWHJ.client.view
 
             // cast the data as headerData and store the reference
             this.row3Data = data as Row3Data;
+
+            if (BusinessPopup.sortCount == 0)
+            {
+                toggle1.isOn = true;
+                this.row3Data.isOn1 = toggle1.isOn;
+            }
+            if (BusinessPopup.sortCount == 1)
+            {
+                toggle2.isOn = true;
+                this.row3Data.isOn2 = toggle2.isOn;
+            }
 
             this.RefreshCellView();
         }
@@ -79,6 +91,34 @@ namespace com.snowballs.SWHJ.client.view
             SBDebug.Log("toggle1 on =" + toggle1.isOn);
             this.row3Data.isOn1 = toggle1.isOn;
             this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1);
+        }
+        // «¡∑Œ«  »πµÊ/πÃ»πµÊ ¿Œ«— ºˆ¡§ 
+        public void OnProfileChangeToggle1()
+        {
+            SBDebug.Log("toggle1 on!! =" + toggle1.isOn);
+            this.row3Data.isOn1 = toggle1.isOn;
+            if (toggle2.isOn == true)
+            {
+                toggle2.isOn = !toggle1.isOn;
+                this.row3Data.isOn2 = toggle2.isOn;
+            }
+
+            this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1);
+            this.callback(this.row3Data.type2, this.row3Data.index2, this.row3Data.isOn2);
+        }
+        public void OnProfileChangeToggle2()
+        {
+            SBDebug.Log("toggle2 on!! =" + toggle2.isOn);
+            this.row3Data.isOn2 = toggle2.isOn;
+
+            if (toggle1.isOn == true)
+            {
+                toggle1.isOn = !toggle2.isOn;
+                this.row3Data.isOn1 = toggle1.isOn;
+            }
+
+            this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1);
+            this.callback(this.row3Data.type2, this.row3Data.index2, this.row3Data.isOn2);
         }
 
         public void OnChangeToggle2()

@@ -456,6 +456,125 @@ public static class ViewController
         return param;
     }
 
+    public static MyCardFilterPopup.Params GetMyProfileFilterParam(Dictionary<FilterType, List<int>> selectedList = null)
+    {
+        MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
+        param.Code = 60;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        param.datas = new EnhancedUI.SmallList<Data>();
+
+        int gradeCount = 2;
+        int memeberCount = 8;
+
+        List<string> gradeDataList = new List<string>();
+        for (int i = 0; i < gradeCount; i++)
+        {
+            string str;
+            if (i==0)
+            {
+                 str = string.Format("획득");
+            }
+            else
+            {
+                str = string.Format("미획득");
+            }
+
+            gradeDataList.Add(str);
+        }
+
+        // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!.
+        List<string> memberDataList = new List<string>();
+        for (int i = 0; i < memeberCount; i++)
+        {
+            string str = string.Format("멤버 {0}", i + 1);
+            memberDataList.Add(str);
+        }
+
+        List<int> gradeSelectedList = new List<int>();
+        List<int> memberSelectedList = new List<int>();
+
+        foreach (var list in selectedList)
+        {
+            switch (list.Key)
+            {
+                case FilterType.Grade:
+
+                    gradeSelectedList = list.Value;
+
+                    break;
+
+                case FilterType.Member:
+
+                    memberSelectedList = list.Value;
+
+                    break;
+            }
+        }
+
+
+        param.datas = new SmallList<Data>();
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
+       
+
+        param.selectedList = new Dictionary<FilterType, List<int>>();
+        param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));
+        param.selectedList.Add(FilterType.Member, new List<int>(memberSelectedList.ToArray()));
+
+        return param;
+    }
+
+    public static MyCardFilterPopup.Params GetBusinessFilterParam(Dictionary<FilterType, List<int>> selectedList = null)
+    {
+        MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
+        param.Code = 60;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        param.datas = new EnhancedUI.SmallList<Data>();
+
+        int gradeCount = 2;
+
+        List<string> gradeDataList = new List<string>();
+        for (int i = 0; i < gradeCount; i++)
+        {
+            string str;
+            if (i == 0)
+            {
+                str = string.Format("획득");
+            }
+            else
+            {
+                str = string.Format("미획득");
+            }
+            gradeDataList.Add(str);
+        }
+
+        List<int> gradeSelectedList = new List<int>();
+
+        foreach (var list in selectedList)
+        {
+            switch (list.Key)
+            {
+                case FilterType.Grade:
+
+                    gradeSelectedList = list.Value;
+
+                    break;
+            }
+        }
+
+
+        param.datas = new SmallList<Data>();
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
+
+
+        param.selectedList = new Dictionary<FilterType, List<int>>();
+        param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));
+
+        return param;
+    }
+
     /*public static void SetMyCardMainFilterData(Dictionary<FilterType, List<int>> selectedList)
     {
         foreach (var list in selectedList)

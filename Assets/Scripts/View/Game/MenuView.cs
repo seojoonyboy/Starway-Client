@@ -48,8 +48,8 @@ namespace com.snowballs.SWHJ.client.view
             switch (scene)
             {
                 case SceneController.Scene.ArtBook:
-                    if (!this.gameObject.activeInHierarchy)
-                        this.gameObject.SetActive(true);
+                    if (this.gameObject.activeInHierarchy)
+                        this.gameObject.SetActive(false);
                     this.artBookItem.RefreshState(MenuItemView.STATE.On);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
@@ -89,8 +89,8 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case SceneController.Scene.Shop:
-                    if (!this.gameObject.activeInHierarchy)
-                        this.gameObject.SetActive(true);
+                    if (this.gameObject.activeInHierarchy)
+                        this.gameObject.SetActive(false);
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);

@@ -21,6 +21,9 @@ public class LocaleController : MonoBehaviour
             case Language.en:
                 return "ENGLISH";
 
+            case Language.jp:
+                return "JAPANESE";
+
             default:
                 return string.Empty;
         }

@@ -1,4 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using DG.Tweening;
@@ -86,6 +87,7 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickSpecial(GameObject go)
         {
             this.DoEvent(EVENT.Special, go);
+            GameScene.Instance.RefreshMenuUI(false);
         }
         public void OnClickLevel(GameObject go)
         {
