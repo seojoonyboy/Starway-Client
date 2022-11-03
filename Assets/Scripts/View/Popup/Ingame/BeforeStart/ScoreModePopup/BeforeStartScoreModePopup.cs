@@ -138,7 +138,7 @@ public class BeforeStartScoreModePopup : Popup
     {
         var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
             .ToList()
-            .FindAll(x => x.Bundle == pB.scoreModeInfoCode)
+            .FindAll(x => x.Bundle == 1)        //TODO pB.ScoreMode로 변경
             .ToList();
         
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
