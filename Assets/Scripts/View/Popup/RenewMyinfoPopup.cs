@@ -141,6 +141,8 @@ public class RenewMyinfoPopup : Popup
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         int equipedProfile = playerStorage.EquipedProfile;
 
+        UnityEngine.Debug.Log("equipedProfile" + equipedProfile);
+
         if (equipedProfile != 0)
         {
             var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
@@ -484,30 +486,24 @@ public class RenewMyinfoPopup : Popup
             if(result.isOnOk)
             {
                 ProfilePopup.profileSortCount = -1;
+                ProfilePopup.profileConfirmEquip = ProfilePopup.profileAfterEquip;
+                for (int i = 0; i < ProfilePopup.instance.data.Count; i++)
+                {
+                    if (ProfilePopup.instance.data[i].profileIndex == ProfilePopup.profileConfirmEquip)
+                    {
+                        profileImage.GetComponent<RawImage>().texture = ProfilePopup.instance.data[i].tex;                        
 
-                CodeDto codeDto = new CodeDto(ProfilePopup.profileAfterEquip);
-                RequestDto<CodeDto> req = new RequestDto<CodeDto>(
-                    1,
-                    codeDto,
-                    Guid.NewGuid().ToString(),
-                    SBTime.Instance.ISOServerTime
-                );
-                //GamePlayer.ChangeProfile(req, dto =>
-                //{
-                //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-
-                GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.profileAfterEquip;
-
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", ProfilePopup.profileAfterEquip);
-                //});
-
+                    }
+                }
             }
             else if (result.isOnX)
             {
                 ProfilePopup.profileSortCount = -1;
             }
-           
+            else
+            {
+                ProfilePopup.profileConfirmEquip = ProfilePopup.profilePreviousEquip;
+            }
 
         });
     }
