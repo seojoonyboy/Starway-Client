@@ -388,6 +388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7475202908113409954}
+  - component: {fileID: 7886919919546124723}
   m_Layer: 5
   m_Name: SeasonInfoPanel
   m_TagString: Untagged
@@ -419,6 +420,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -128.01}
   m_SizeDelta: {x: 1081.3, y: 1664}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7886919919546124723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661092218693807988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce07284100325aa4cb0549c458536044, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buffListScroller: {fileID: 3035067555242585133}
+  myCardListScroller: {fileID: 5234957826218006072}
+  panelToggleButton: {fileID: 4791344061220224951}
+  activatedHeaderText: {fileID: 2462215159306525086}
+  deActivatedHeaderText: {fileID: 8922531228434029929}
+  toggleOnUI: {fileID: 6274258805830553997}
+  toggleOffUI: {fileID: 4581067681372062176}
 --- !u!1 &1681159348852687508
 GameObject:
   m_ObjectHideFlags: 0
@@ -1840,20 +1860,11 @@ MonoBehaviour:
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
   subMenuLineObj: {fileID: 7472598366700152100}
-  seasonInfoPanel: {fileID: 7475202908113409954}
-  rankingPanel: {fileID: 7136691886590823743}
-  rewardPanel: {fileID: 4087778665395517538}
-  on_seasonInfoHeaderText: {fileID: 2462215159306525086}
-  on_rankingHeaderText: {fileID: 913696699114566734}
-  on_rewardHeaderText: {fileID: 7710639779084590869}
-  off_seasonInfoHeaderText: {fileID: 8922531228434029929}
-  off_rankingHeaderText: {fileID: 4607109641676488240}
-  off_rewardHeaderText: {fileID: 7676813203766622296}
-  seasonInfoToggleButton: {fileID: 4791344061220224951}
-  rankingToggleButton: {fileID: 4992051961525545964}
-  rewardToggleButton: {fileID: 7326314574092994114}
   buffListScroller: {fileID: 3035067555242585133}
   myCardListScroller: {fileID: 5234957826218006072}
+  mainView: {fileID: 7886919919546124723}
+  rankingView: {fileID: 4207014343884699558}
+  rewardView: {fileID: 3230537059483411641}
   rewardBannerImage: {fileID: 6903437011647879828}
 --- !u!114 &3755547175994003737
 MonoBehaviour:
@@ -2620,13 +2631,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7136691886590823743}
+  - component: {fileID: 4207014343884699558}
   m_Layer: 5
   m_Name: RankingPanal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7136691886590823743
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2649,6 +2661,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -128.01}
   m_SizeDelta: {x: 1080, y: 1664}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4207014343884699558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5630406908842392160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db7895ed6125bb5459f347335bac4588, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rewardBannerImage: {fileID: 6903437011647879828}
+  rankingScroller: {fileID: 6306470327191201465}
+  panelToggleButton: {fileID: 4992051961525545964}
+  activatedHeaderText: {fileID: 913696699114566734}
+  deActivatedHeaderText: {fileID: 4607109641676488240}
+  toggleOnUI: {fileID: 311815572908272918}
+  toggleOffUI: {fileID: 8774840622815980988}
 --- !u!1 &5716027274124980844
 GameObject:
   m_ObjectHideFlags: 0
@@ -3732,6 +3763,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4087778665395517538}
+  - component: {fileID: 3230537059483411641}
   m_Layer: 5
   m_Name: RewardPanal
   m_TagString: Untagged
@@ -3760,6 +3792,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -128.01}
   m_SizeDelta: {x: 1080, y: 1664}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3230537059483411641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8067098231325474914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b171201648c54e40a0e48b4a5f5d89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rewardScroller: {fileID: 8349621651140581769}
+  panelToggleButton: {fileID: 7326314574092994114}
+  activatedHeaderText: {fileID: 7710639779084590869}
+  deActivatedHeaderText: {fileID: 7676813203766622296}
+  toggleOnUI: {fileID: 1847136901305563437}
+  toggleOffUI: {fileID: 905432044931467399}
 --- !u!1 &8369988112519852581
 GameObject:
   m_ObjectHideFlags: 0
