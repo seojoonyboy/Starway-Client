@@ -279,6 +279,21 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetEventResource(int eventResourceCode)
+    {
+        string result = String.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage.Locale == "ko")
+                result = SBDataSheet.Instance.EventResource[eventResourceCode].KoKRAddress;
+            else if (GameStorage.PlayerStorage.Locale == "en")
+                result = SBDataSheet.Instance.EventResource[eventResourceCode].EnUSAddress;
+        }
+
+        return result;
+    }
+
     public static string GetPlayerLocale()
     {
         return GameStorage.PlayerStorage.Locale;

@@ -219,10 +219,23 @@ public class SeasonInfoView : MonoBehaviour
     {
         SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
         p.scoreModeInfoCode = scoreModeInfoCode;
-        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+
+        string bannerTextureFilePath = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfoCode);
+        if (!string.IsNullOrEmpty(bannerTextureFilePath))
         {
-            
-        });
+            WWWFile.DownloadPath downloadPath =
+                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, bannerTextureFilePath);
+            TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+            {
+                p.rewardBannerTexture = texture;
+                
+                Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) => { });
+            });
+        }
+        else
+        {
+            Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) => { });
+        }
     }
 
     private void SetState()

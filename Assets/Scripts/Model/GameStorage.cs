@@ -6280,6 +6280,17 @@ namespace com.snowballs.SWHJ.client.model
             if (this.NotExpiredSeasons == null) return false;
             return this.NotExpiredSeasons[0].Code == scoreModeInfoCode;
         }
+
+        public string GetBannerTexturePath(int scoreModeInfoCode)
+        {
+            var scoreModeInfo = this.displayList.Find(x => x.Code == scoreModeInfoCode);
+            if(scoreModeInfo == null) return String.Empty;
+
+            int bannerImageCode = scoreModeInfo.RewardBannerImage;
+            string subPath = LocaleController.GetEventResource(bannerImageCode);
+            if (string.IsNullOrEmpty(subPath)) { return String.Empty; }
+            return AssetPathController.PATH_FOLDER_ASSETS + subPath;
+        }
     }
 
     public class SeasonBuffStorage : Storage

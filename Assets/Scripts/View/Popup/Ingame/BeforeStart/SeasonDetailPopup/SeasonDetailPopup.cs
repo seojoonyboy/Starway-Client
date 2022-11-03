@@ -18,10 +18,13 @@ public class SeasonDetailPopup : Popup
 
     [SerializeField] private SeasonDetailBuffListScroller buffListScroller;
     [SerializeField] private SeasonDetailMyCardListScroller myCardListScroller;
+
+    [SerializeField] private Image rewardBannerImage;
     
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
+        public Texture2D rewardBannerTexture;
     }
     
     public override void OnOpen()
@@ -33,6 +36,13 @@ public class SeasonDetailPopup : Popup
         
         this.InitLocales();
         this.ToggleMenu(0);
+        
+        this.rewardBannerImage.sprite = Sprite.Create(
+            pB.rewardBannerTexture,
+            new Rect(0.0f, 0.0f, pB.rewardBannerTexture.width, pB.rewardBannerTexture.height), 
+            new Vector2(0.5f, 0.5f), 
+            100.0f
+        );
     }
 
     private void InitLocales()
