@@ -15,7 +15,7 @@ using com.snowballs.SWHJ.client.model;
 
 public class BeforeStartScoreModePopup : Popup
 {
-    [SerializeField] private HorizontalScrollSnap horizontalScrollSnap;
+    [SerializeField] private HorizontalScrollSnap seasonInfoScroller;
     [SerializeField] private BeforeStartScroeModeStageScroller stageViewScroller;
     
     [SerializeField] private GameObject seasonInfoView;
@@ -49,7 +49,7 @@ public class BeforeStartScoreModePopup : Popup
     private void SetSeasonData(Params pB)
     {
         GameObject[] items = null;
-        this.horizontalScrollSnap.RemoveAllChildren(out items);
+        this.seasonInfoScroller.RemoveAllChildren(out items);
         foreach (GameObject item in items) { Destroy(item); }
         
         ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
@@ -94,9 +94,9 @@ public class BeforeStartScoreModePopup : Popup
                 }
             }
         }
-        if (pageNumber == 2) this.horizontalScrollSnap.StartingScreen = 1;
-        this.horizontalScrollSnap.CurrentPage = 1;
-        this.horizontalScrollSnap.UpdateLayout();
+        if (pageNumber == 2) this.seasonInfoScroller.StartingScreen = 1;
+        this.seasonInfoScroller.CurrentPage = 1;
+        this.seasonInfoScroller.UpdateLayout();
     }
 
     private void SetDummyData()
@@ -113,7 +113,7 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.state = SeasonInfoView.State.END;
             infoView.Refresh(viewParam);
             
-            this.horizontalScrollSnap.AddChild(infoViewObj);
+            this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
         //item 1
@@ -128,10 +128,10 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.state = SeasonInfoView.State.ACTIVE;
             infoView.Refresh(viewParam);
             
-            this.horizontalScrollSnap.AddChild(infoViewObj);
+            this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
-        this.horizontalScrollSnap.StartingScreen = 1;
+        this.seasonInfoScroller.StartingScreen = 1;
     }
 
     private IEnumerator SetStageData(Params pB)

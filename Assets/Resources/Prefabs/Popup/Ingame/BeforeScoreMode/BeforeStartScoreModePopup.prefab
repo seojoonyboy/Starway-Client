@@ -423,7 +423,7 @@ MonoBehaviour:
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
-  horizontalScrollSnap: {fileID: 4946220895576983348}
+  seasonInfoScroller: {fileID: 4946220895576983348}
   stageViewScroller: {fileID: 6538263454177524582}
   seasonInfoView: {fileID: 9182539590129585045, guid: f2919a44e190f014a8c582d8f17cd659, type: 3}
   content: {fileID: 8353448194833814321}
