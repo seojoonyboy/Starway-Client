@@ -172,7 +172,7 @@ public class GameConfigPopup : Popup
         if (!string.IsNullOrEmpty(PlayerPrefs.GetString("GUEST")))
         {
             this.logoutBtn.gameObject.SetActive(false);
-            this.leaveBtn.transform.localPosition = new Vector3(0, -178f, 0);
+            //this.leaveBtn.transform.localPosition = new Vector3(0, -178f, 0);
         }
 
         this.languageText.text = LocaleController.GetLanguageString(GameStorage.PlayerStorage.PlayerLocale);
