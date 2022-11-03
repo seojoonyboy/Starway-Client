@@ -23,6 +23,8 @@ public class RankingItemView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI normalRankNumText;
     [SerializeField] private TextMeshProUGUI starWayRankText;
     [SerializeField] private TextMeshProUGUI levelText;
+    [SerializeField] private Image BG;    
+    [SerializeField] private Image BG2;    
 
     private RankingPopup.Item _data;
     public RankingPopup.Item Data => this._data;
@@ -61,18 +63,45 @@ public class RankingItemView : EnhancedScrollerCellView
         
         this.top1Icon.gameObject.SetActive(rankNum == 1);
         this.top2Icon.gameObject.SetActive(rankNum == 2);
-        this.top3Icon.gameObject.SetActive(rankNum == 3);
+        this.top3Icon.gameObject.SetActive(rankNum == 3);               
         //this.normalRankIcon.gameObject.SetActive(rankNum >= 4);
-      
+        
         if (rankNum < 4)
         {
             this.normalRankNumText.gameObject.SetActive(false);
+            MyRank();
         }
         else
         {
-            //this.normalRankNumText.gameObject.SetActive(true);
+            MyRank();
+            this.normalRankNumText.gameObject.SetActive(true);
             this.normalRankNumText.text = rankNum.ToString();
-            this.normalRankNumText.color = Color.black;
+            if(this.Data.myRankNum)
+            {
+                this.normalRankNumText.color = Color.white;
+                this.normalRankIcon.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.normalRankNumText.color = Color.black;
+                this.normalRankIcon.gameObject.SetActive(false);                
+            }            
+        }
+
+      
+    }
+
+    public void MyRank()
+    {
+        if (this.Data.myRankNum)
+        {
+            this.BG.gameObject.SetActive(true);
+            this.BG2.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.BG.gameObject.SetActive(false);
+            this.BG2.gameObject.SetActive(true);
         }
     }
 

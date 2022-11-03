@@ -985,7 +985,7 @@ PrefabInstance:
     - target: {fileID: 878197997088985337, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
     - target: {fileID: 878197997088985337, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_fontColor.b
       value: 0
@@ -1001,7 +1001,7 @@ PrefabInstance:
     - target: {fileID: 878197997088985337, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
     - target: {fileID: 878197997088985337, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4278190080

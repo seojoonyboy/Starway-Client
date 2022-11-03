@@ -16,6 +16,8 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private RankingItemView myRankView;
+
+    public static RankPlayerDto _player = null;
     public new class Params : Popup.Params
     {
         public RankDto rankDto;
@@ -35,6 +37,9 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         
         //내 랭킹
         var player = pB.rankDto.player;
+
+        _player = player;
+
         Item myItem = new Item();
         myItem.no = player.no;
         myItem.nickName = player.name;
@@ -49,6 +54,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         }
         myItem.starWayScore = player.challenge;
         myItem.profileCode = player.profile;
+        myItem.myRankNum = true;
         
         this.myRankView.SetData(myItem);
         
@@ -60,13 +66,21 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
             for (int i = 0; i < players.Length; i++)
             {
                 Item otherPlayerItem = new Item();
-                otherPlayerItem.no = players[i].no;
-                otherPlayerItem.nickName = players[i].name;
+                otherPlayerItem.no = players[i].no;                
+                otherPlayerItem.nickName = players[i].name;               
                 otherPlayerItem.rankNum = players[i].rank;
                 otherPlayerItem.starWayScore = players[i].challenge;       //도전모드(스타웨이) 레벨
                 otherPlayerItem.level = players[i].stage;
-                otherPlayerItem.profileCode = players[i].profile;                              
-                _data.Add(otherPlayerItem);
+                otherPlayerItem.profileCode = players[i].profile;
+                if (otherPlayerItem.nickName == myItem.nickName)
+                {
+                    otherPlayerItem.myRankNum = true;
+                }
+                else
+                {
+                    otherPlayerItem.myRankNum = false;
+                }
+                _data.Add(otherPlayerItem);                
             }
         }
         
@@ -110,5 +124,6 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         public Int32? starWayScore;
         public Int32 level;
         public Int32 profileCode;
+        public bool myRankNum;
     }
 }
