@@ -51,6 +51,9 @@ public class ProfileManagePopup : Popup
         this.profileImage.texture = param.texture;
         context.text = localeDescText;
 
+        string headerDescText = String.Empty;
+        headerDescText = SBDataSheet.Instance.SystemLocale[10104].KoKR;
+        headerText.text = headerDescText;
 
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
@@ -81,10 +84,10 @@ public class ProfileManagePopup : Popup
         for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
         {
             ProfilePopup.instance.data[i].isEquipped = false;
-            if (ProfilePopup.instance.data[i].profileIndex==param.profileIndex)
+            if (ProfilePopup.instance.data[i].profileCode == param.profileCode)
             {
                 ProfilePopup.instance.data[i].isEquipped = true;
-                ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileIndex;
+                ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileCode;
             }
         }
         

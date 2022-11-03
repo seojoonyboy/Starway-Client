@@ -136,7 +136,7 @@ public class HeartAutoCharger : MonoBehaviour
                 TimeSpan returnTimeSpan = now - this.focusOutTime.Value;
                 if (returnTimeSpan.TotalMinutes * 60 >= restartConfigValue)
                 {
-                    GameScene.Instance.OnRestart();
+                    //GameScene.Instance.OnRestart();
                     return;
                 }
 

@@ -1784,7 +1784,7 @@ namespace com.snowballs.SWHJ.presenter
             RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
             
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+            ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
             
             int equipedProfile = playerStorage.EquipedProfile;
 

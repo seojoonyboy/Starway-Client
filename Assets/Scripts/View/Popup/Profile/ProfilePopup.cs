@@ -133,8 +133,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         dataGroup = new List<Params>();
         getDataGroup = new List<Params>();
         notGetDataGroup = new List<Params>();
-        checkList=new List<int>();
 
+        checkList =new List<int>();
 
         for (int i = 0; i < profilePools.Count; i++)
         {
@@ -173,7 +173,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isEquipped = true;
                 BusinessPopup.previousEquip = otherPlayerItem.profileIndex;
             }
-            
 
             switch (profileSortCount)
             {
@@ -310,7 +309,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
-        return 200f;
+        return 70f;
     }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
