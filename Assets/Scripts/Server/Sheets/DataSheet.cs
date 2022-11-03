@@ -337,6 +337,9 @@ namespace Snowballs.Sheets
 		private SheetData<CardInfoSon> _CardInfoSon;
 		public SheetData<CardInfoSon> CardInfoSon { get { return _CardInfoSon; } }
 
+		private SheetData<CardLvGradeSon> _CardLvGradeSon;
+		public SheetData<CardLvGradeSon> CardLvGradeSon { get { return _CardLvGradeSon; } }
+
 		private SheetData<CardLvUpItemInfoSon> _CardLvUpItemInfoSon;
 		public SheetData<CardLvUpItemInfoSon> CardLvUpItemInfoSon { get { return _CardLvUpItemInfoSon; } }
 
@@ -1058,6 +1061,11 @@ namespace Snowballs.Sheets
 				case "CardInfoSon": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardInfoSon>>(json);
 					_CardInfoSon = new SheetData<CardInfoSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardLvGradeSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardLvGradeSon>>(json);
+					_CardLvGradeSon = new SheetData<CardLvGradeSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardLvUpItemInfoSon": {
