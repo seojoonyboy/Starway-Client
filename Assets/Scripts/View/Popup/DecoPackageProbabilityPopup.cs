@@ -8,11 +8,13 @@ public class DecoPackageProbabilityPopup : Popup
 {
     public new class Params : Popup.Params
     {
+        public string setProbabilityTitle;
         public string setProbabilityValue;
         public string setNameText;
         public string setProbabilityText;
         public List<PackageSetProbabilityView.Param> setItemsParam;
 
+        public string partsProbabilityTitle;
         public string partsProbabilityValue;
         public string partsTypeText;
         public string partsNameText;
@@ -25,11 +27,13 @@ public class DecoPackageProbabilityPopup : Popup
     [SerializeField] private GameObject partsContents;
 
     [SerializeField] private PackageSetProbabilityView setItem;
+    [SerializeField] private TMP_Text setProbabilityTitle;
     [SerializeField] private TMP_Text setProbabilityValue;
     [SerializeField] private TMP_Text setNameText;
     [SerializeField] private TMP_Text setProbabilityText;
 
     [SerializeField] private PackageProbabilityView partsItem;
+    [SerializeField] private TMP_Text partsProbabilityTitle;
     [SerializeField] private TMP_Text partsProbabilityValue;
     [SerializeField] private TMP_Text partsTypeText;
     [SerializeField] private TMP_Text partsNameText;
@@ -45,6 +49,7 @@ public class DecoPackageProbabilityPopup : Popup
         if (param.setItemsParam.Count > 0)
         {
             this.setContents.gameObject.SetActive(true);
+            this.setProbabilityTitle.text = param.setProbabilityTitle;
             this.setProbabilityValue.text = param.setProbabilityValue;
             this.setNameText.text = param.setNameText;
             this.setProbabilityText.text = param.setProbabilityText;
@@ -64,7 +69,7 @@ public class DecoPackageProbabilityPopup : Popup
         if (param.partItemsParam.Count > 0)
         {
             this.partsContents.gameObject.SetActive(true);
-            this.partsProbabilityValue.text = param.partsProbabilityValue;
+            this.partsProbabilityTitle.text = param.partsProbabilityTitle;
             this.partsTypeText.text = param.partsTypeText;
             this.partsNameText.text = param.partsNameText;
             this.partsProbabilityText.text = param.partsProbabilityText;

@@ -4027,11 +4027,11 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
 
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().ImageAddress;
             string path = string.Empty;
             switch (type)
             {
@@ -4056,10 +4056,10 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
             string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
 
             return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
@@ -4074,11 +4074,11 @@ namespace com.snowballs.SWHJ.client.model
             List<WWWFile.DownloadPath> list = new List<WWWFile.DownloadPath>();
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
 
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
             if (!String.IsNullOrEmpty(stringPath))
             {
                 string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -4086,7 +4086,7 @@ namespace com.snowballs.SWHJ.client.model
                 list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
             }
 
-            stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
+            stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
             if (!String.IsNullOrEmpty(stringPath))
             {
                 string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -4094,7 +4094,7 @@ namespace com.snowballs.SWHJ.client.model
                 list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
             }
 
-            stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
+            stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
             if (!String.IsNullOrEmpty(stringPath))
             {
                 string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -4114,7 +4114,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
 
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
@@ -4122,7 +4122,7 @@ namespace com.snowballs.SWHJ.client.model
             if (cardFrame == null)
                 return null;
 
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardExtraResourceByIconImage().Address;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardExtraResourceByIconImage().Address;
             string path = string.Empty;
 
             path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
@@ -4140,21 +4140,21 @@ namespace com.snowballs.SWHJ.client.model
             return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
         }
 
-        public CardFrameParts GetCardFramePartsData(int bundleId, CardPartsType parts)
+        public CardFramePartsSon GetCardFramePartsData(int bundleId, CardPartsType parts)
         {
             if (bundleId == -1)
             {
                 return null;
             }
 
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
 
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
 
             if (cardFrame == null)
                 return null;
 
-            var data = cardFrame.GetCardFramePartsByPartsCode();
+            var data = cardFrame.GetCardFramePartsSonByPartsCode();
 
             return data;
         }

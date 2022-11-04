@@ -1771,13 +1771,14 @@ namespace com.snowballs.SWHJ.presenter
 
             int setPercentage = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.SetProbability;
 
-            param.setProbabilityValue = string.Format(LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale()), setPercentage);
+            param.setProbabilityTitle = "세트 테두리 등장 확률"; //string.Format(LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale()), setPercentage);
+            param.setProbabilityValue = string.Format("{0}%", setPercentage);//string.Format(LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale()), setPercentage);
             param.setNameText = LocaleController.GetSystemLocale(13202); //LocaleController.GetLocale(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetProductLocaleByNameLocale());
             param.setProbabilityText = LocaleController.GetSystemLocale(localeData[2].GetSystemLocaleByDesLocale());
 
             //var decoCount = GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
 
-            var data = SBDataSheet.Instance.GetCardFramePackageSonListByBundle(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].Code);
+            var data = SBDataSheet.Instance.GetCardFramePackageSonListByBundle(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.PackageCode);
 
             // 가챠 세트 가중치 총합.
             int allProbability = 0;
@@ -1810,8 +1811,8 @@ namespace com.snowballs.SWHJ.presenter
 
 
             int randomPercentage = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.RandomProbability;
-
-            param.partsProbabilityValue = string.Format(LocaleController.GetSystemLocale(localeData[3].GetSystemLocaleByDesLocale()), randomPercentage);
+            param.partsProbabilityTitle = "랜덤 테두리 등장 확률";// string.Format(LocaleController.GetSystemLocale(localeData[3].GetSystemLocaleByDesLocale()), randomPercentage);
+            param.partsProbabilityValue = string.Format("{0}%", randomPercentage);// string.Format(LocaleController.GetSystemLocale(localeData[3].GetSystemLocaleByDesLocale()), randomPercentage);
             param.partsTypeText = LocaleController.GetSystemLocale(localeData[4].GetSystemLocaleByDesLocale());
             param.partsNameText = LocaleController.GetSystemLocale(localeData[5].GetSystemLocaleByDesLocale());
             param.partsProbabilityText = LocaleController.GetSystemLocale(localeData[6].GetSystemLocaleByDesLocale());
@@ -2545,7 +2546,7 @@ namespace com.snowballs.SWHJ.presenter
         DecoPackageInfoPopup.Params GetDecoPackageInfo()
         {
 
-            var data = SBDataSheet.Instance.GetCardFramePackageSonListByBundle(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].Code);
+            var data = SBDataSheet.Instance.GetCardFramePackageSonListByBundle(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.PackageCode);
 
             DecoPackageInfoPopup.Params param = new DecoPackageInfoPopup.Params();
 
