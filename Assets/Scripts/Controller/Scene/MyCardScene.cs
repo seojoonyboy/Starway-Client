@@ -81,7 +81,7 @@ namespace com.snowballs.SWHJ.presenter
             // 초기화.
             this.myCardView.MyCardMainView.MyCardMainCardView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
-            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
+            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardThemeSortType));
         }
 
         private void BindMainViewEvents()
@@ -130,7 +130,7 @@ namespace com.snowballs.SWHJ.presenter
 
 
 
-            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Item, (evt, arg) => { this.OnThemeCard((GameObject)arg); });
+            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Item, (evt, arg) => { this.OnThemeCard((MyCardCardBookThemeView.ThemeInfo)arg); });
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Filter, (evt, arg) => { this.OnThemeFilter((GameObject)arg); });
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Sort, (evt, arg) => { this.OnThemeSort((GameObject)arg); });
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Order, (evt, arg) => { this.OnThemeOrder((SwitchToggle)arg); });
@@ -588,7 +588,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.itemParams = new List<MyCardSkillView.Param>();
 
-            for (int i = 0; i < SBDataSheet.Instance.CardGradeSon.Values.Count; i++)
+            for (int i = 0; i < GameStorage.MyCardStorage.GradeMaxValue; i++)
             {
                 MyCardSkillView.Param skillParam = new MyCardSkillView.Param();
 
@@ -623,7 +623,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.itemParams = new List<MyCardRewardItemView.Params>();
 
-            for (int i = 0; i < SBDataSheet.Instance.CardGradeSon.Values.Count; i++)
+            for (int i = 0; i < GameStorage.MyCardStorage.GradeMaxValue; i++)
             {
                 MyCardRewardItemView.Params rewardParam = new MyCardRewardItemView.Params();
                 rewardParam.rewardTitle = string.Format("{0}★", i + 1);
@@ -930,17 +930,18 @@ namespace com.snowballs.SWHJ.presenter
 
         
 
-        void OnThemeCard(GameObject go)
+        void OnThemeCard(MyCardCardBookThemeView.ThemeInfo info)
         {
-            int index = int.Parse(go.name);
+        //    int index = int.Parse(go.name);
 
-            SBDebug.Log("index = " + index);
+            SBDebug.Log("themeIndex = " + info.themeIndex);
+            SBDebug.Log("cardIndex = " + info.cardIndex);
 
             switch ((STATE)this.State)
             {
                 case STATE.CardBook:
 
-                    selectedCard = GameStorage.MyCardStorage.CardResources[index];
+                    selectedCard = GameStorage.ThemeStorage.ThemeSortList[info.themeIndex].CardItems[info.cardIndex];//  GameStorage.MyCardStorage.CardResources[index];
                     GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
 
                    /* if (selectedCard.grade == CardGradeType.None)
@@ -971,12 +972,12 @@ namespace com.snowballs.SWHJ.presenter
 
             param.datas = new EnhancedUI.SmallList<Data>();
 
-            int themeCount = 74;
+            int themeCount = GameStorage.ThemeStorage.ThemeCount;
 
             List<string> themeDataList = new List<string>();
             for (int i = 0; i < themeCount; i++)
             {
-                string str = string.Format("THE WOLRD EP. {0}", i + 1);
+                string str = LocaleController.GetLocale(GameStorage.ThemeStorage.ThemeInfoDisplayList[i].ThemeData.GetThemeLocaleSonByNameLocle());
                 themeDataList.Add(str);
             }
 
@@ -1002,13 +1003,12 @@ namespace com.snowballs.SWHJ.presenter
 
                     var param = filterPopup.GetParam();
 
-
-                //    GameStorage.MyCardStorage.SetCardBookMainCardResource(ViewController.GetFilterOrderCardItem(false, param.selectedList));
                     this.themeSelectedList = param.selectedList;
+                    GameStorage.ThemeStorage.SetSortThemeList(ViewController.GetFilterOrderThemeItem(this.themeSelectedList));
 
                     this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshFilterIcon(this.CheckCardBookThemeFilter());
 
-               //     this.CardBookMainScrollerSetData();
+                    this.CardBookThemeScrollerSetData();
                 }
             });
         }
@@ -1025,13 +1025,13 @@ namespace com.snowballs.SWHJ.presenter
             MyCardSortPopup.ItemParam item1 = new MyCardSortPopup.ItemParam();
             item1.title = "완성도";
             item1.type = SortType.Complete;
-            item1.isOn = GameStorage.MyCardSortType == (int)item1.type;
+            item1.isOn = GameStorage.MyCardThemeSortType == (int)item1.type;
             param.itemParams.Add(item1);
 
             MyCardSortPopup.ItemParam item2 = new MyCardSortPopup.ItemParam();
             item2.title = "업데이트";
             item2.type = SortType.Update;
-            item2.isOn = GameStorage.MyCardSortType == (int)item2.type; ;
+            item2.isOn = GameStorage.MyCardThemeSortType == (int)item2.type; ;
             param.itemParams.Add(item2);
 
             var popup = Popup.Load("MyCardSortPopup", param, (popup, result) =>
@@ -1040,16 +1040,22 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     var sortPopup = (MyCardSortPopup)popup;
 
-                    GameStorage.MyCardSortType = (int)sortPopup.SelectedSortType;
+                    GameStorage.MyCardThemeSortType = (int)sortPopup.SelectedSortType;
                  
                     this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText(sortPopup.SelectedSortType));
+
+                    GameStorage.ThemeStorage.SetSortThemeList(ViewController.GetFilterOrderThemeItem(this.themeSelectedList));
+                    this.CardBookThemeScrollerSetData();
                 }
             });
         }
 
         void OnThemeOrder(SwitchToggle go)
         {
+            GameStorage.MyCardThemeOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
 
+            GameStorage.ThemeStorage.SetSortThemeList(ViewController.GetFilterOrderThemeItem(this.themeSelectedList));
+            this.CardBookThemeScrollerSetData();
         }
 
         void OnNormalDeckEquip(GameObject go)
@@ -1076,6 +1082,7 @@ namespace com.snowballs.SWHJ.presenter
                          null, null, null
                     };
 
+                    bool isAllNull = true;
                     for (int i = 0; i < selectPopup.normalLeaderList.Count; i++)
                     {
                         if (selectPopup.normalLeaderList[i] != null)
@@ -1087,11 +1094,18 @@ namespace com.snowballs.SWHJ.presenter
                             delegateDto.Add(dtd);
 
                             leader[i] = card;
+
+                            isAllNull = false;
                         }
                         else
                         {
                             leader[i] = null;
                         }
+                    }
+
+                    if(GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
+                    {
+                        return;
                     }
 
                     CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
@@ -1524,6 +1538,17 @@ namespace com.snowballs.SWHJ.presenter
                 return this.GetAllCardParam(index);
             });
         }
+        public void CardBookThemeScrollerSetData()
+        {
+            var themeList = GameStorage.ThemeStorage.ThemeSortList;
+            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.SetData(themeList.Count, (OrderType)GameStorage.MyCardThemeOrderType, (cell, cellIndex, dataIndex) =>
+            {
+                // 해당 리스트, 배열의 아이템 인덱스 값.
+              //  int index = cell.Di + dataIndex;
+                return this.GetMyCardThemeCellViewParam(dataIndex);
+            });
+        }
+
 
         public void MyCardMainSrollerSetData()
         {
@@ -1954,6 +1979,8 @@ namespace com.snowballs.SWHJ.presenter
                     ViewController.GetCardListSorting(GameStorage.MyCardStorage.CardBookMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
                     var cards = GameStorage.MyCardStorage.CardBookMainCardResource;
 
+                    string countText = string.Format("{0}/{1}", GameStorage.MyCardStorage.MyCardCount, GameStorage.MyCardStorage.AllCardCount);
+                    this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshAllCount(countText);
                     this.CardBookMainScrollerSetData();
                     //  this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefresh(this.GetDecorateParam());
                     //   this.RefreshFrameGachaValue();
@@ -1961,21 +1988,22 @@ namespace com.snowballs.SWHJ.presenter
 
                     //     var cardResources = GameStorage.MyCardStorage.CardResources;
 
-                    this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.SetData(cards.Count, 8, (OrderType)GameStorage.MyCardOrderType, (cell, view, cellIndex, dataIndex) =>
+                    string themeCountText = string.Format("{0}/{1}", GameStorage.ThemeStorage.ThemeAchieveCount, GameStorage.ThemeStorage.ThemeCount);
+                    this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshAllCount(themeCountText);
+                    GameStorage.ThemeStorage.SetSortThemeList(ViewController.GetFilterOrderThemeItem(this.themeSelectedList));
+                    this.CardBookThemeScrollerSetData();
+                    /*this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.SetData(count, (OrderType)GameStorage.MyCardOrderType, (cell, view, cellIndex, dataIndex) =>
                     {
                         // 해당 리스트, 배열의 아이템 인덱스 값.
                         int index = cell.Di + dataIndex;
 
                         return this.GetAllCardParam(index);
-                    });
-
+                    });*/
 
                     this.myCardView.RefreshTop((STATE)this.State);
 
                  //   GameScene.Instance.RefreshMenuUI(false);
                 //    GameScene.Instance.InActiveGoodsView();
-
-
 
                     break;
 
@@ -2109,9 +2137,17 @@ namespace com.snowballs.SWHJ.presenter
                 ////////////////////////////
                 param.grade = this.selectedCard.grade;
 
+                param.artistNamePath = TextureController.GetTexturePath(this.selectedCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
+
                 param.cardParam = GetLargeCardParam(this.selectedCard);
 
-                param.name = "이름표시추가예정";//LocaleController.GetLocale(this.selectedCard.CardData.GetCardProfileLocaleByNameLocale());
+                param.themeText = LocaleController.GetLocale(this.selectedCard.ThemeData.GetThemeLocaleSonByNameLocle());
+                param.cardText = this.selectedCard.CardName;
+
+                param.levelTitle = "LV.";
+                param.levelText = string.Format("{0}/{1}", this.selectedCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                param.levelSection = this.selectedCard.LevelSection;
+
 
                 param.gaugeParam = new ExpGaugeView.Params();
 
@@ -2458,6 +2494,95 @@ namespace com.snowballs.SWHJ.presenter
             return param;
         }
 
+        MyCardThemeCellView.Params GetMyCardThemeCellViewParam(int dataIndex)
+        {
+            MyCardThemeCellView.Params param = new MyCardThemeCellView.Params();
+
+            param.themeTitle = LocaleController.GetLocale(GameStorage.ThemeStorage.ThemeSortList[dataIndex].ThemeData.GetThemeLocaleSonByNameLocle());
+
+            if (GameStorage.ThemeStorage.ThemeSortList[dataIndex].ThemeData.RewardBool)
+            {
+                // 보상 여부에 따른 추가 코드 필요.
+                if (GameStorage.ThemeStorage.ThemeSortList[dataIndex].IsAchieve)
+                {
+                    param.state = MyCardThemeCellView.RewardState.Avaliable;
+                }
+                else
+                {
+                    param.state = MyCardThemeCellView.RewardState.NotAvaliable;
+                }
+            }
+            else
+            {
+                param.state = MyCardThemeCellView.RewardState.None;
+            }
+
+            param.items = new List<MyCardRowCellView.Params>();
+
+            for(int i =0; i < GameStorage.ThemeStorage.ThemeSortList[dataIndex].CardItems.Count; i++)
+            {
+                MyCardRowCellView.Params itemParam = GetCardBookThemeCardParam(dataIndex, i);
+                param.items.Add(itemParam);
+            }
+
+            return param;
+        }
+
+        MyCardRowCellView.Params GetCardBookThemeCardParam(int themeIndex, int cardIndex)
+        {
+            MyCardRowCellView.Params param = new MyCardRowCellView.Params();
+
+            var cards = GameStorage.ThemeStorage.ThemeSortList[themeIndex].CardItems;
+            var card = GameStorage.ThemeStorage.ThemeSortList[themeIndex].CardItems[cardIndex];
+
+            if(cardIndex >= cards.Count)
+            {
+                param.cardParam = null;
+            }
+            else
+            {
+                CardSmallView.Params cardParam = ViewController.GetSmallCardView(cards[cardIndex]);
+
+                param.grade = cards[cardIndex].grade;
+
+                param.cardParam = cardParam;
+
+               // param.nameText = cards[cardIndex].CardName; // "에이티즈 종호";
+                param.infoType = MyCardRowCellView.InfoType.None;
+            }
+
+            /*
+            var Cards = GameStorage.MyCardStorage.CardBookMainCardResource;
+
+            if (dataIndex >= Cards.Count)
+            {
+                param.cardParam = null;
+            }
+            else
+            {
+                CardSmallView.Params card = ViewController.GetSmallCardView(Cards[dataIndex]);
+
+                param.grade = Cards[dataIndex].grade;
+
+                param.cardParam = card;
+
+                param.nameText = Cards[dataIndex].CardName; // "에이티즈 종호";
+                param.infoType = MyCardRowCellView.InfoType.Name;
+
+                if (Cards[dataIndex].grade == CardGradeType.None)
+                {
+                    // param.notText = LocaleController.GetSystemLocale(47);
+                }
+                else
+                {
+
+
+                }
+            }*/
+
+            return param;
+        }
+
 
         PackageScrollCellView.Params GetDecorateSetParam(int dataIndex)
         {
@@ -2696,10 +2821,22 @@ namespace com.snowballs.SWHJ.presenter
 
         void RefreshFrameGachaValue()
         {
-            int goldPrice = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.Gold && x.LockCount == CheckLockCount()).Value;
-            int ticketPrice = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.DecoTicket && x.LockCount == CheckLockCount()).Value;
+            int goldPrice = 0;
+            int ticketPrice = 0;
 
-            MyCardMainDecorationView.DecoPaymentType type = (GameStorage.Instance.GetStorage<PlayerStorage>().DecoTicket >= ticketPrice) ? MyCardMainDecorationView.DecoPaymentType.DecoTicket : MyCardMainDecorationView.DecoPaymentType.Gold;
+            MyCardMainDecorationView.DecoPaymentType type;
+
+            if (this.selectedDecoCard != null)
+            {
+                goldPrice = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.Gold && x.LockCount == CheckLockCount()).Value;
+                ticketPrice = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.DecoTicket && x.LockCount == CheckLockCount()).Value;
+
+                type = (GameStorage.Instance.GetStorage<PlayerStorage>().DecoTicket >= ticketPrice) ? MyCardMainDecorationView.DecoPaymentType.DecoTicket : MyCardMainDecorationView.DecoPaymentType.Gold;
+            }
+            else
+            {
+                type = MyCardMainDecorationView.DecoPaymentType.Gold;
+            }
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefreshGachaPrice(goldPrice.ConvertCommaString(), ticketPrice.ConvertCommaString(), type);
         }

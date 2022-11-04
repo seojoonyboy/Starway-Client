@@ -42,7 +42,7 @@ namespace com.snowballs.SWHJ.client.view
         private int maxCount;
 
         // 총 아티스트 수.
-        private int artistCount;
+        //private int artistCount;
 
         MyCardThemeCellView.OnEventListener onEventListener;
 
@@ -58,14 +58,18 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text sortText;
 
-
+        [SerializeField] private TMP_Text allCount;
         public void Start()
         {
             this.scroller.Delegate = this;
         }
 
+        public void RefreshAllCount(string countText)
+        {
+            this.allCount.text = countText;
+        }
 
-        public void SetData(int maxCount, int artistCount, OrderType type, MyCardThemeCellView.OnEventListener eventListener)
+        public void SetData(int maxCount, OrderType type, MyCardThemeCellView.OnEventListener eventListener)
         {
             if (!this.isToggleInit)
             {
@@ -81,8 +85,8 @@ namespace com.snowballs.SWHJ.client.view
                 }
                 this.isToggleInit = true;
             }
+
             this.maxCount = maxCount;
-            this.artistCount = artistCount;
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
@@ -95,7 +99,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
-            return Mathf.CeilToInt((float)maxCount / (float)artistCount);
+            return this.maxCount;
         }
 
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
@@ -107,24 +111,34 @@ namespace com.snowballs.SWHJ.client.view
         {
             MyCardThemeCellView cellView = scroller.GetCellView(cellViewPrefab) as MyCardThemeCellView;
 
-            var di = dataIndex * this.artistCount;
+            var di = dataIndex;
 
-            cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.artistCount - 1).ToString();
+            cellView.name = dataIndex.ToString();
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
 
             // pass in a reference to our data set with the offset for this cell
-            cellView.SetData(this.onEventListener, di, artistCount, (rowCellView) =>
+            cellView.SetData(this.onEventListener, di, 8, (rowCellView) =>
             {
                 rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
                 {
+                    SBDebug.Log("@@@@@@@@@@@@@@");
+                    ThemeInfo info = new ThemeInfo();
+                    info.themeIndex = dataIndex;
+                    info.cardIndex = int.Parse(rowCellView.name);
                     CommonProcessController.PlayButtonSound();
-                    this.DoEvent(EVENT.Item, arg);
+                    this.DoEvent(EVENT.Item, info);
                 });
             });
 
             // return the cell to the scroller
             return cellView;
+        }
+
+        public class ThemeInfo
+        {
+            public int themeIndex;
+            public int cardIndex;
         }
         public void RefreshFilterIcon(bool isFilterSelected)
         {
@@ -145,6 +159,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnItem(GameObject go)
         {
+            SBDebug.Log("###########");
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Item, go);
         }

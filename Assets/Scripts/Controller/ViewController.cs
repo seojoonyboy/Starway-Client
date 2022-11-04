@@ -330,8 +330,8 @@ public static class ViewController
 
         param.datas = new EnhancedUI.SmallList<Data>();
 
-        int gradeCount = 4;
-        int levelSectionCount = 4;
+        int gradeCount = GameStorage.MyCardStorage.GradeMaxValue;
+        int levelSectionCount = SBDataSheet.Instance.CardLvGradeSon.Values.Count;
         int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
         int themeCount = GameStorage.ThemeStorage.ThemeCount;
 
@@ -345,7 +345,7 @@ public static class ViewController
         List<string> levelSectionDataList = new List<string>();
         for (int i = 0; i < levelSectionCount; i++)
         {
-            string str = string.Format("{0}단계", i + 1);
+            string str = LocaleController.GetLocale(SBDataSheet.Instance.CardLvGradeSon[i + 1].GetCardProfileLocaleByLocale());  //string.Format("{0}단계", i + 1);
             levelSectionDataList.Add(str);
         }
 
@@ -646,6 +646,37 @@ public static class ViewController
         }
 
         return cardItems;
+    }
+
+
+    public static List<ThemeStorage.ThemeInfoData> GetFilterOrderThemeItem(Dictionary<FilterType, List<int>> selectedList)
+    {
+        List<ThemeStorage.ThemeInfoData> themeItems = new List<ThemeStorage.ThemeInfoData>();
+
+        var enumerator = GameStorage.ThemeStorage.ThemeInfoMap.GetEnumerator();
+        while (enumerator.MoveNext())
+        {
+            try
+            {
+                var themeItem = enumerator.Current.Value;
+
+                themeItems.Add(themeItem);
+                
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning(e);
+            }
+        }
+
+        foreach (var list in selectedList)
+        {
+            GameStorage.ThemeStorage.ThemeListFilterling(ref themeItems, list.Key, list.Value);        
+        }
+
+        GameStorage.ThemeStorage.ThemeListSorting(ref themeItems, (SortType)GameStorage.MyCardThemeSortType, (OrderType)GameStorage.MyCardThemeOrderType);
+
+        return themeItems;
     }
 
     public static void GetCardListSorting(List<MyCardStorage.CardItem> list, SortType sortType, OrderType orderType)

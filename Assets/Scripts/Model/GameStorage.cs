@@ -180,6 +180,18 @@ namespace com.snowballs.SWHJ.client.model
             set { PlayerPrefs.SetInt("MyCardSortType", value); }
         }
 
+        public static int MyCardThemeSortType
+        {
+            get { return PlayerPrefs.GetInt("MyCardThemeSortType", 1); }
+            set { PlayerPrefs.SetInt("MyCardThemeSortType", value); }
+        }
+
+        public static int MyCardThemeOrderType
+        {
+            get { return PlayerPrefs.GetInt("MyCardThemeOrderType", 1); }
+            set { PlayerPrefs.SetInt("MyCardThemeOrderType", value); }
+        }
+
         public static int UID
         {
             get { return PlayerPrefs.GetInt("UID", 0); }
@@ -2076,6 +2088,10 @@ namespace com.snowballs.SWHJ.client.model
 
             public CardInfoSon CardData { get; private set; }
 
+            public ArtistInfoSon ArtistData { get; private set; }
+
+            public ThemeInfoSon ThemeData { get; private set; }
+
             public CardGradeType grade
             {
                 get
@@ -2213,6 +2229,22 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
+            public int Level
+            {
+                get
+                {
+                    return (this.grade > CardGradeType.None) ? 1 : 0 ;
+                }
+            }
+            // 임시. 레벨 급간.
+            public int LevelSection
+            {
+                get
+                {
+                    return 1;
+                }
+            }
+
             public void SetCard(CardDto card)
             {
                 //Raw = card;
@@ -2344,8 +2376,6 @@ namespace com.snowballs.SWHJ.client.model
                 }
         
             }
-
-
 
             public WWWFile.DownloadPath GetSkillIconPath(CardGradeType grade)
             {
@@ -2847,6 +2877,8 @@ namespace com.snowballs.SWHJ.client.model
             {
                 this.Raw = card;
                 this.CardData = SBDataSheet.Instance.CardInfoSon[(int)card.code];
+                this.ArtistData = SBDataSheet.Instance.ArtistInfoSon[this.CardData.ArtistCode];
+                this.ThemeData = SBDataSheet.Instance.ThemeInfoSon[this.CardData.ThemeCode];
             }
         }
 
@@ -3134,24 +3166,26 @@ namespace com.snowballs.SWHJ.client.model
                 try
                 {
                     var cardItem = enumerator.Current.Value;
-                    this.cardResource.Add(cardItem);
                     
-                    /*
                     if (SBTime.Instance.ServerTime >= cardItem.CardData.DT_CardOpen)
                     {
                         this.cardResource.Add(cardItem);
+
+                        GameStorage.ThemeStorage.ThemeInfoMap[cardItem.CardData.ThemeCode].AddCardItem(cardItem);
                     }
                     else
                     {
                         this.futureCardResource.Add(cardItem);
                     }
-                    */
+                    
                 }
                 catch (Exception e)
                 {
                     Debug.LogWarning(e);
                 }
             }
+
+            this.UpdateMyCardDataList();
 
             this.SetLeaderCard();
             this.SetBattleLeaderCard();
@@ -3217,15 +3251,15 @@ namespace com.snowballs.SWHJ.client.model
                     break;
 
                 case FilterType.Level:
-                    cardList = cardList.FindAll(x => filterList.Contains((int)x.Exp % 4));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.LevelSection -1));
                     break;
 
                 case FilterType.Member:
-                    cardList = cardList.FindAll(x => filterList.Contains((int)x.grade));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.ArtistData.Code - 1));
                     break;
 
                 case FilterType.Theme:
-                    cardList = cardList.FindAll(x => filterList.Contains((int)x.grade));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.ThemeData.Code - 1));
                     break;
             }
         }
@@ -4185,27 +4219,28 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public int GradeMaxValue
+        {
+            get
+            {
+                return SBDataSheet.Instance.GameConfig[14].integerValue;
+            }
+        }
+
         public int AllCardCount
         {
             get
             {
-               return this.myCardResource.Count;
+               return this.cardResource.Count;
             }
         }
+
 
         public int MyCardCount
         {
             get
             {
-                int count = 0;
-                for(int i = 0; i < this.myCardResource.Count; i++)
-                {
-                    if(this.myCardResource[i].grade > CardGradeType.None)
-                    {
-                        count += 1;
-                    }
-                }
-                return count;
+                return this.myCardResource.Count;
             }
         }
     }
@@ -6641,6 +6676,13 @@ namespace com.snowballs.SWHJ.client.model
     {
         public Dictionary<int, ThemeInfoData> ThemeInfoMap { get; private set; }
 
+        // 테마정보에 따른 카드정보들.
+       // public Dictionary<int, List<MyCardStorage.CardItem>> ThemeCardMap { get; private set; }
+
+        // 내 카드에서 보여줘야하는 필터, 소팅되는 테마 리스트들
+        public List<ThemeInfoData> ThemeSortList { get; private set; }
+        
+
         public List<ThemeInfoData> ThemeInfoDisplayList;
 
         public ThemeStorage()
@@ -6648,11 +6690,13 @@ namespace com.snowballs.SWHJ.client.model
             var themeInfoSheetData = SBDataSheet.Instance.ThemeInfoSon;
 
             ThemeInfoMap = new Dictionary<int, ThemeInfoData>();
+            //ThemeCardMap = new Dictionary<int, List<MyCardStorage.CardItem>>();
 
             foreach (ThemeInfoSon data in themeInfoSheetData.Values)
             {
                 ThemeInfoData artistData = new ThemeInfoData(data);
                 ThemeInfoMap.Add(data.Code, artistData);
+                //ThemeCardMap.Add(data.Code, new List<MyCardStorage.CardItem>());
             }
 
             ThemeInfoDisplayList = new List<ThemeInfoData>();
@@ -6663,10 +6707,60 @@ namespace com.snowballs.SWHJ.client.model
         {
             public ThemeInfoSon ThemeData;
 
+            public List<MyCardStorage.CardItem> CardItems;
+
+
+
             public ThemeInfoData(ThemeInfoSon data)
             {
                 this.ThemeData = data;
+                this.CardItems = new List<MyCardStorage.CardItem>();
             }
+
+            public void AddCardItem(MyCardStorage.CardItem card)
+            {
+                this.CardItems.Add(card);
+            }
+
+            public int AchieveCardCount
+            {
+                get
+                {
+                    int count = 0;
+                    for(int i =0; i < CardItems.Count; i++)
+                    {
+                        if(CardItems[i].grade > CardGradeType.None)
+                        {
+                            count += 1;
+                        }
+                    }
+
+                    return count;
+                }
+            }
+
+            public bool IsAchieve
+            {
+                get
+                {
+                    bool isAchieve = true;
+                    for (int i = 0; i < CardItems.Count; i++)
+                    {
+                        if (CardItems[i].grade <= CardGradeType.None)
+                        {
+                            isAchieve = false;
+                            break;
+                        }
+                    }
+
+                    return isAchieve;
+                }
+            }
+        }
+
+        public void SetSortThemeList(List<ThemeInfoData> themeList)
+        {
+            this.ThemeSortList = themeList;
         }
 
         public void UpdateThemeInfoDataList()
@@ -6710,11 +6804,95 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+
+        public void ThemeListFilterling(ref List<ThemeStorage.ThemeInfoData> themeList, FilterType type, List<int> filterList)
+        {
+            if (filterList.Count == 0)
+                return;
+            
+            switch (type)
+            {
+                case FilterType.Theme:
+                    themeList = themeList.FindAll(x => filterList.Contains((int)x.ThemeData.Code - 1));
+                    break;
+            }
+        }
+
+        public void ThemeListSorting(ref List<ThemeStorage.ThemeInfoData> themeList, SortType sortType, OrderType orderType)
+        {
+            switch (sortType)
+            {
+                case SortType.Complete:
+                    this.OnSortComplete(ref themeList, orderType);
+                    break;
+
+                case SortType.Update:
+                    OnSortUpdate(ref themeList, orderType);
+                    break;
+            }
+        }
+
+        // 완성도 순.
+        public void OnSortComplete(ref List<ThemeStorage.ThemeInfoData> themeList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (l.AchieveCardCount > r.AchieveCardCount) ? 1 : (l.AchieveCardCount < r.AchieveCardCount) ? -1 : l.ThemeData.Code.CompareTo(r.ThemeData.Code);
+                });
+            }
+            else
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (l.AchieveCardCount < r.AchieveCardCount) ? 1 : (l.AchieveCardCount > r.AchieveCardCount) ? -1 : l.ThemeData.Code.CompareTo(r.ThemeData.Code);
+                });
+            }
+        }
+
+        // 업데이트 순.
+        public void OnSortUpdate(ref List<ThemeStorage.ThemeInfoData> themeList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (l.ThemeData.Code - r.ThemeData.Code);
+                });
+            }
+            else
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (r.ThemeData.Code - l.ThemeData.Code);
+                });
+            }
+        }
+
+
         public int ThemeCount
         {
             get
             {
                 return this.ThemeInfoDisplayList.Count;
+            }
+        }
+
+
+        public int ThemeAchieveCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < this.ThemeInfoDisplayList.Count; i++)
+                {
+                    if (this.ThemeInfoDisplayList[i].IsAchieve)
+                    {
+                        count += 1;
+                    }
+                }
+                return count;
             }
         }
     }

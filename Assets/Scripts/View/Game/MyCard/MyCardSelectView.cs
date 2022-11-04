@@ -66,8 +66,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image value;
 
 
-        [SerializeField] private Button gradeUpButton;
-        [SerializeField] private Button levelHelpButton;
+
 
 
         [SerializeField] private Button enjoyButton;
@@ -83,6 +82,18 @@ namespace com.snowballs.SWHJ.client.view
         public class Params
         {
             public CardState cardState;
+
+            public WWWFile.DownloadPath artistNamePath;
+
+            public string themeText;
+            public string cardText;
+
+            public string levelTitle;
+            public string levelText;
+
+            public string expText;
+
+            public int levelSection;
 
             public bool isEquip;
 
@@ -164,6 +175,31 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Button decoButton;
 
         [SerializeField] private GameObject blind;
+
+
+        [Header("TopInfo")]
+        [SerializeField] private RawImage artistName;
+        [SerializeField] private TMP_Text themeText;
+        [SerializeField] private TMP_Text cardText;
+
+        [SerializeField] private GameObject starObj;
+        [SerializeField] private GameObject[] stars;
+
+        [SerializeField] private GameObject gradeUpButton;
+        [SerializeField] private GameObject gradeUpNew;
+
+        [SerializeField] private TMP_Text levelTitle;
+        [SerializeField] private TMP_Text levelText;
+
+        [SerializeField] private TMP_Text expText;
+
+        [SerializeField] private GameObject levelSectionObj;
+        [SerializeField] private TMP_Text levelSection;
+        [SerializeField] private GameObject[] levelIcons;
+        [SerializeField] private GameObject levelHelpButton;
+
+        [SerializeField] private GameObject blockScoreGroup;
+        [SerializeField] private GameObject bonusScoreGroup;
 
         bool isSetScrollPosition;
         public enum EVENT
@@ -270,22 +306,57 @@ namespace com.snowballs.SWHJ.client.view
         public void RefreshSelectCard(Params param, bool isScroll = true)
         {
             this.RefreshGauge(param);
-                
+
+            this.artistName.SetTexture(param.artistNamePath, true);
+
+            this.themeText.text = param.themeText;
+            this.cardText.text = param.cardText;
+
+            this.levelTitle.text = param.levelTitle;
+            this.levelText.text = param.levelText;
+
+            for (int i = 0; i < this.stars.Length; i++)
+            {
+                if (i < (int)param.grade)
+                {
+                    this.stars[i].gameObject.SetActive(true);
+                }
+                else
+                {
+                    this.stars[i].gameObject.SetActive(false);
+                }
+            }
+
+            switch(param.cardState)
+            {
+                case CardState.Disable:
+                    this.gradeUpButton.gameObject.SetActive(false);
+                    this.levelSectionObj.gameObject.SetActive(false);
+                    this.levelHelpButton.gameObject.SetActive(false);
+                    this.blockScoreGroup.gameObject.SetActive(false);
+                    this.bonusScoreGroup.gameObject.SetActive(false);
+                    this.expText.gameObject.SetActive(false);
+
+                    break;
+
+                case CardState.Enable:
+                    break;
+            }
 
             /////////////////////////////////////
 
 
-        /*    this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade - 1);
-            this.gradeText.text = param.gradeText;
+            /*    this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade - 1);
+                this.gradeText.text = param.gradeText;
 
-            this.upgradeRewardText.text = param.upgradeRewardText;
-            this.upgradeText.text = param.upgradeText;
+                this.upgradeRewardText.text = param.upgradeRewardText;
+                this.upgradeText.text = param.upgradeText;
 
-            this.decoButtonText.text = param.decoButtonText;
-            this.equipButtonText.text = param.equipButtonText;
-            this.releaseButtonText.text = param.releaseButtonText;
+                this.decoButtonText.text = param.decoButtonText;
+                this.equipButtonText.text = param.equipButtonText;
+                this.releaseButtonText.text = param.releaseButtonText;
 
-            this.name.text = param.name;*/
+                this.name.text = param.name;*/
 
             this.card.Refresh(param.cardParam);
 

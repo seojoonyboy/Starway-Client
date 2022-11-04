@@ -1,7 +1,10 @@
+using com.snowballs.SWHJ.Foundation;
 using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -13,6 +16,22 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject background;
 
+        [SerializeField] private TMP_Text themeTitle;
+
+        [SerializeField] private GameObject rewardObj;
+
+        [SerializeField] private Button receiveButton;
+        [SerializeField] private Image receiveButtonImgae;
+        [SerializeField] private SpriteMulti receiveButtonSprites;
+
+        [SerializeField] private GameObject alreadyButton;
+        public enum RewardState
+        {
+            None, // 보상이 없는상태.
+            NotAvaliable, // 보상을 받을수 없는상태.
+            Avaliable, // 보상을 받을수 있는 상태.
+            Received, // 보상을 받은 상태.
+        }
         // 해당 맨앞 아이템의 dataIndex. 한줄에 4개면 0,4,8,12... 로 늘어나간다.
         int di;
 
@@ -27,11 +46,15 @@ namespace com.snowballs.SWHJ.client.view
         // BindEvent 한번만 해줘야해서 해줬는지 안했는지 판별하는 변수.
         bool isBindEvent = false;
 
-        public delegate MyCardRowCellView.Params OnEventListener(MyCardThemeCellView cellView, MyCardRowCellView view, int cellIndex, int dataIndex);
+        public delegate MyCardThemeCellView.Params OnEventListener(MyCardThemeCellView cellView, int cellIndex, int dataIndex);
         OnEventListener onEventListener;
 
-        public class Param
+        public class Params
         {
+            public string themeTitle;
+            public List<MyCardRowCellView.Params> items;
+            public RewardState state;
+
             public void Dispose()
             {
 
@@ -42,10 +65,44 @@ namespace com.snowballs.SWHJ.client.view
         {
             if (this.onEventListener != null)
             {
+                this.themeTitle.text = this.onEventListener(this, this.cellIndex, this.dataIndex).themeTitle;
+
+                switch(this.onEventListener(this, this.cellIndex, this.dataIndex).state)
+                {
+                    case RewardState.None:
+                        this.rewardObj.gameObject.SetActive(false);
+                        break;
+
+                    case RewardState.NotAvaliable:
+                        this.rewardObj.gameObject.SetActive(true);
+
+                        this.receiveButton.gameObject.SetActive(true);
+                        this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(0);
+
+                        this.alreadyButton.gameObject.SetActive(false);
+                        break;
+
+                    case RewardState.Avaliable:
+                        this.rewardObj.gameObject.SetActive(true);
+
+                        this.receiveButton.gameObject.SetActive(true);
+                        this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(1);
+
+                        this.alreadyButton.gameObject.SetActive(false);
+                        break;
+                    case RewardState.Received:
+                        this.rewardObj.gameObject.SetActive(true);
+
+                        this.receiveButton.gameObject.SetActive(false);
+
+                        this.alreadyButton.gameObject.SetActive(true);
+                        break;
+                }
+
                 for (var i = 0; i < rowCellViews.Count; i++)
                 {
-                    rowCellViews[i].gameObject.name = (di + i).ToString();
-                    rowCellViews[i].refresh(this.onEventListener(this, rowCellViews[i], this.dataIndex, i));
+                    rowCellViews[i].gameObject.name = (i).ToString();
+                    rowCellViews[i].refresh(this.onEventListener(this, this.cellIndex, this.dataIndex).items[i]);
                 }
             }
         }

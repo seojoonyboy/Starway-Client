@@ -89,6 +89,18 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Button leftDecoButton;
         [SerializeField] private Button rightDecoButton;
 
+
+
+        [SerializeField] private GameObject goldPayButton;
+        [SerializeField] private TMP_Text decoGoldPayValue;
+
+        [SerializeField] private GameObject ticketPayButton;
+        [SerializeField] private TMP_Text decoTicketPayValue;
+
+        [SerializeField] private Button releaseButton;
+
+        [SerializeField] private Button decoButton;
+
         PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
 
         PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
@@ -136,12 +148,16 @@ namespace com.snowballs.SWHJ.client.view
                 this.infoObj.gameObject.SetActive(true);
                 this.selectedCard.gameObject.SetActive(true);
                 this.selectedCard.Refresh(param.selectedDecoCard);
+                this.releaseButton.interactable = true;
+                this.decoButton.interactable = true;
             }
             else
             {
                 this.noneObj.gameObject.SetActive(true);
                 this.infoObj.gameObject.SetActive(false);
                 this.selectedCard.gameObject.SetActive(false);
+                this.releaseButton.interactable = false;
+                this.decoButton.interactable = false;
             }
 
             for(int i = 0; i < parts.Count; i ++)
@@ -178,7 +194,19 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnRefreshGachaPrice(string goldPrice, string decoPrice, DecoPaymentType type)
         {
-          
+            this.decoGoldPayValue.text = goldPrice;
+            this.decoTicketPayValue.text = decoPrice;
+
+            if (type == DecoPaymentType.Gold)
+            {
+                this.goldPayButton.gameObject.SetActive(true);
+                this.ticketPayButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                this.goldPayButton.gameObject.SetActive(false);
+                this.ticketPayButton.gameObject.SetActive(true);
+            }
         }
 
         public void OnRefreshSelectItem(Params param)

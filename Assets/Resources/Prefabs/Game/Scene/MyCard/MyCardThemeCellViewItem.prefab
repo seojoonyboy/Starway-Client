@@ -2438,7 +2438,7 @@ RectTransform:
   m_GameObject: {fileID: 7882466746892678370}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.05, y: 1.05, z: 1.05}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4566518232950809650}
@@ -2588,6 +2588,12 @@ MonoBehaviour:
   cellIdentifier: 
   temp: {fileID: 4123259240876145340}
   background: {fileID: 8871841745615601265}
+  themeTitle: {fileID: 3695487790551111702}
+  rewardObj: {fileID: 6926652406195530446}
+  receiveButton: {fileID: 5677360839251624414}
+  receiveButtonImgae: {fileID: 3461122452565065360}
+  receiveButtonSprites: {fileID: 9046096495065984707}
+  alreadyButton: {fileID: 276837380307963819}
 --- !u!1 &8286479082381411875
 GameObject:
   m_ObjectHideFlags: 0
