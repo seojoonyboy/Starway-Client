@@ -102,7 +102,7 @@ public class SeasonInfoView : MonoBehaviour
         }
         
         seasonInfoDetailViewButton.onClick.RemoveAllListeners();
-        seasonInfoDetailViewButton.onClick.AddListener(() => this.OnClickSeasonDetailButton(p.data.Code));
+        seasonInfoDetailViewButton.onClick.AddListener(() => this.OnClickSeasonDetailButton(p.data));
         
         //버튼 활성화 유무 처리
         this.SetState();
@@ -215,12 +215,13 @@ public class SeasonInfoView : MonoBehaviour
         this.calculateButtonText.text = LocaleController.GetSystemLocale(407);
     }
 
-    private void OnClickSeasonDetailButton(int scoreModeInfoCode)
+    private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
     {
         SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
-        p.scoreModeInfoCode = scoreModeInfoCode;
-
-        string bannerTextureFilePath = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfoCode);
+        p.scoreModeInfoCode = scoreModeInfo.Code;
+        p.data = scoreModeInfo;
+        
+        string bannerTextureFilePath = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfo.Code);
         if (!string.IsNullOrEmpty(bannerTextureFilePath))
         {
             WWWFile.DownloadPath downloadPath =

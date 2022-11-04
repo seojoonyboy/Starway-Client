@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using DG.Tweening;
+using Snowballs.Sheets.Data;
 
 public class SeasonDetailPopup : Popup
 {
@@ -15,6 +16,7 @@ public class SeasonDetailPopup : Popup
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
+        public ScoreModeInfoSon data;
         public Texture2D rewardBannerTexture;
     }
     
@@ -27,6 +29,7 @@ public class SeasonDetailPopup : Popup
         {
             SeasonDetailMainView.Param mainViewParam = new SeasonDetailMainView.Param();
             mainViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+            mainViewParam.data = pB.data;
             this.mainView.InitScroller(mainViewParam);
         }
 

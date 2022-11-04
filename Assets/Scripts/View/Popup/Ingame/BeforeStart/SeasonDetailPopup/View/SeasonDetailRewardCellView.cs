@@ -22,35 +22,47 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TextMeshProUGUI textTypeText;
 
         [SerializeField] private Transform rewardIconParent;
+
+        private int dataIndex;
         
-        public class Param
-        {
-            public int scoreModeInfoCode;
-        }
-        
-        public void SetData(SeasonDetailRewardScroller.RowData rowData)
+        public void SetData(SeasonDetailRewardScroller.RowData rowData, SeasonDetailRewardScroller scroller, int dataIndex)
         {
             this.Reset();
-            
-            bool isRangeRank = rowData.rewardData.MinRank == 0;
-            if(isRangeRank) this.SetRangeRankUI(rowData);
-            else this.SetNoneRangeRankUI(rowData);
+
+            this.dataIndex = dataIndex;
+            var rankResult = scroller.GetRankRangeResult(this.dataIndex);
+            this.SetRankUI(rankResult);
+            this.SetRewards(rowData);
         }
 
-        private void SetNoneRangeRankUI(SeasonDetailRewardScroller.RowData data)
+        private void SetRankUI(SeasonDetailRewardScroller.RankCalcResult result)
         {
-            this.iconTypeObj.SetActive(true);
-            
-            if(data.rewardData.MinRank == 1) this.rank1TypeObj.SetActive(true);
-            else if(data.rewardData.MinRank == 2) this.rank2TypeObj.SetActive(true);
-            else if(data.rewardData.MinRank == 3) this.rank3TypeObj.SetActive(true);
-            
-            this.SetRewards(data);
-        }
-        
-        private void SetRangeRankUI(SeasonDetailRewardScroller.RowData data)
-        {
-            this.SetRewards(data);
+            if(result == null) return;
+
+            if (result.isRange)
+            {
+                this.textTypeObj.SetActive(true);
+                this.textTypeText.text = result.from + "-" + result.to;
+            }
+            else
+            {
+                if (result.rank.HasValue)
+                {
+                    this.iconTypeObj.SetActive(true);
+                    
+                    if(result.rank.Value == 1) this.rank1TypeObj.SetActive(true);
+                    else if(result.rank.Value == 2) this.rank2TypeObj.SetActive(true);
+                    else if(result.rank.Value == 3) this.rank3TypeObj.SetActive(true);
+                }
+                else
+                {
+                    if (result.upper.HasValue)
+                    {
+                        this.textTypeObj.SetActive(true);
+                        this.textTypeText.text = "상위 " + result.upper.Value + "%";
+                    }
+                }
+            }
         }
 
         private void SetRewards(SeasonDetailRewardScroller.RowData data)

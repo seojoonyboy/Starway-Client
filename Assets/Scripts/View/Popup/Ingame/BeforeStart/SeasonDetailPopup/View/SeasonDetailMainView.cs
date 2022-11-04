@@ -7,9 +7,12 @@ using UnityEngine.UI;
 using TMPro;
 
 using com.snowballs.SWHJ.client.view;
+using Snowballs.Sheets.Data;
 
 public class SeasonDetailMainView : View
 {
+    [SerializeField] private SeasonDetailSeasonInfoView seasonInfoView;
+    
     [SerializeField] private SeasonDetailBuffListScroller buffListScroller;
     [SerializeField] private SeasonDetailMyCardListScroller myCardListScroller;
 
@@ -22,12 +25,21 @@ public class SeasonDetailMainView : View
     
     public class Param
     {
+        public ScoreModeInfoSon data;
         public int scoreModeInfoCode;
     }
     
     public void InitLocales()
     {
         this.activatedHeaderText.text = this.deActivatedHeaderText.text = LocaleController.GetSystemLocale(450);
+    }
+
+    public void InitSeasonInfo(ScoreModeInfoSon data)
+    {
+        SeasonDetailSeasonInfoView.Param seasonInfoViewParam = new SeasonDetailSeasonInfoView.Param();
+        seasonInfoViewParam.data = data;
+        
+        this.seasonInfoView.Refresh(seasonInfoViewParam);
     }
 
     public void ToggleUI(bool isOn)
@@ -57,6 +69,8 @@ public class SeasonDetailMainView : View
                 int index = cell.Di + dataIndex;
                 return this.GetAllCardParam(index);
             });
+        
+        this.InitSeasonInfo(p.data);
     }
     
     private MyCardRowCellView.Params GetAllCardParam(int dataIndex)
