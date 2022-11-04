@@ -3,20 +3,19 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
+using TMPro;
 using DG.Tweening;
-using EnhancedUI.EnhancedScroller;
+
+using UnityEngine;
+using UnityEngine.UI.Extensions;
 
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UI.Extensions;
 
 public class BeforeStartScoreModePopup : Popup
 {
-    [SerializeField] private HorizontalScrollSnap horizontalScrollSnap;
+    [SerializeField] private HorizontalScrollSnap seasonInfoScroller;
     [SerializeField] private BeforeStartScroeModeStageScroller stageViewScroller;
     
     [SerializeField] private GameObject seasonInfoView;
@@ -34,20 +33,29 @@ public class BeforeStartScoreModePopup : Popup
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;
+        
         this.SetSeasonData(pB);
         StartCoroutine(this.SetStageData(pB));
 
         this.rightTopHeaderText.text = LocaleController.GetSystemLocale(400);
+    }
 
-        // this.SetDummyData();
-        // StartCoroutine(this.SetDummyStageData());
+    public void RefreshSeasonInfoView()
+    {
+        Params pB = this.paramBuffer as Params;
+        this.SetSeasonData(pB);
     }
 
     private void SetSeasonData(Params pB)
     {
+        GameObject[] items = null;
+        this.seasonInfoScroller.RemoveAllChildren(out items);
+        foreach (GameObject item in items) { Destroy(item); }
+        
         ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
         int pageNumber = 0;
         {
+            //이전 시즌
             if (scoreModeStorage.LastExpiredSeason != null)
             {
                 GameObject infoViewObj = Instantiate(seasonInfoView, content);
@@ -57,11 +65,12 @@ public class BeforeStartScoreModePopup : Popup
                 viewParam.isDummyData = false;
                 viewParam.data = scoreModeStorage.LastExpiredSeason;
                 viewParam.state = SeasonInfoView.State.END;
+                viewParam.parentPopup = this;
                 infoView.Refresh(viewParam);
 
                 pageNumber++;
             }
-
+            //현재 시즌
             if (scoreModeStorage.NotExpiredSeasons != null)
             {
                 ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
@@ -71,8 +80,9 @@ public class BeforeStartScoreModePopup : Popup
                     GameObject infoViewObj = Instantiate(seasonInfoView, content);
                     SeasonInfoView infoView = infoViewObj.GetComponent<SeasonInfoView>();
                     SeasonInfoView.Param viewParam = new SeasonInfoView.Param();
-                    viewParam.itemIndex = 0;
+                    viewParam.itemIndex = 1; 
                     viewParam.isDummyData = false;
+                    viewParam.parentPopup = this;
                     viewParam.data = scoreModeInfoSon;
                     
                     bool isAdjustTime = scoreModeStorage.IsAdjustTime(scoreModeInfoSon.Code);
@@ -84,7 +94,9 @@ public class BeforeStartScoreModePopup : Popup
                 }
             }
         }
-        if(pageNumber == 2) this.horizontalScrollSnap.StartingScreen = 1;
+        if (pageNumber == 2) this.seasonInfoScroller.StartingScreen = 1;
+        this.seasonInfoScroller.CurrentPage = 1;
+        this.seasonInfoScroller.UpdateLayout();
     }
 
     private void SetDummyData()
@@ -101,7 +113,7 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.state = SeasonInfoView.State.END;
             infoView.Refresh(viewParam);
             
-            this.horizontalScrollSnap.AddChild(infoViewObj);
+            this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
         //item 1
@@ -116,21 +128,17 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.state = SeasonInfoView.State.ACTIVE;
             infoView.Refresh(viewParam);
             
-            this.horizontalScrollSnap.AddChild(infoViewObj);
+            this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
-        this.horizontalScrollSnap.StartingScreen = 1;
+        this.seasonInfoScroller.StartingScreen = 1;
     }
 
     private IEnumerator SetStageData(Params pB)
     {
-        //test code
-        pB.scoreModeInfoCode = 1;
-        //end test code
-        
         var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
             .ToList()
-            .FindAll(x => x.Bundle == pB.scoreModeInfoCode)
+            .FindAll(x => x.Bundle == 1)        //TODO pB.ScoreMode로 변경
             .ToList();
         
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();

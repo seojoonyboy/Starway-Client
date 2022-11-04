@@ -6515,6 +6515,41 @@ namespace com.snowballs.SWHJ.client.model
         {
             return this.displayList.Find(x => x.Code == scoreModeInfoCode);
         }
+
+        public bool IsCurrentSeason(int scoreModeInfoCode)
+        {
+            if (this.NotExpiredSeasons == null) return false;
+            return this.NotExpiredSeasons[0].Code == scoreModeInfoCode;
+        }
+
+        public string GetBannerTexturePath(int scoreModeInfoCode)
+        {
+            var scoreModeInfo = this.displayList.Find(x => x.Code == scoreModeInfoCode);
+            if(scoreModeInfo == null) return String.Empty;
+
+            int bannerImageCode = scoreModeInfo.RewardBannerImage;
+            string subPath = LocaleController.GetEventResource(bannerImageCode);
+            if (string.IsNullOrEmpty(subPath)) { return String.Empty; }
+            return AssetPathController.PATH_FOLDER_ASSETS + subPath;
+        }
+
+        //전체 Asset 보상 정보
+        public List<ScoreRewardSon> GetTotalRewardInfo(int scoreModeInfoCode)
+        {
+            if (SBDataSheet.Instance.ScoreModeInfoSon == null) return null;
+            if (SBDataSheet.Instance.ScoreRewardSon == null) return null;
+            
+            var targetScoreModeInfo = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList().Find(x => x.Code == scoreModeInfoCode);
+            if (targetScoreModeInfo == null) return null;
+
+            int scoreModeRewardCode = targetScoreModeInfo.SeasonReward;
+            var scoreRewardSons = SBDataSheet.Instance.ScoreRewardSon.Values
+                .OrderBy(x => x.Code)
+                .ToList()
+                .FindAll(x => x.Bundle == scoreModeRewardCode);
+
+            return scoreRewardSons;
+        }
     }
 
     public class ArtistStorage : Storage
