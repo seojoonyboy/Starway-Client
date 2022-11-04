@@ -851,6 +851,7 @@ GameObject:
   - component: {fileID: 724574980}
   - component: {fileID: 724574979}
   - component: {fileID: 724574978}
+  - component: {fileID: 724574981}
   m_Layer: 5
   m_Name: SkipStageTestButton
   m_TagString: Untagged
@@ -973,6 +974,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 724574976}
   m_CullTransparentMesh: 1
+--- !u!225 &724574981
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724574976}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &732598902
 GameObject:
   m_ObjectHideFlags: 0
@@ -1726,6 +1739,8 @@ MonoBehaviour:
   leftVerticalGroup: {fileID: 48907509}
   rightVerticalGroup: {fileID: 1861125866}
   proFile: {fileID: 1285860198}
+  gameStart: {fileID: 1563708546}
+  timeAttack: {fileID: 724574976}
 --- !u!222 &973389365
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2759,6 +2774,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1563708546}
   m_CullTransparentMesh: 1
+--- !u!225 &1563708554
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563708546}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1584615789
 GameObject:
   m_ObjectHideFlags: 0

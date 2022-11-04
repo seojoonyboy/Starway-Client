@@ -21,8 +21,9 @@ namespace Assets.Scripts.Particle
     {
         public enum IconDirection
         {
-            Right=300,
-            Left=-300
+            Right = 300,
+            Left = -300,
+            Low = 600,
         }
 
         // SlideMoveEffect
@@ -140,9 +141,13 @@ namespace Assets.Scripts.Particle
             // Dotween.Kill로 접근할수 있게 id설정
             iconSequence.SetId("icon");
             iconMoveCallback = callback;
-
+            var loc = 0;
+            if(direction== IconDirection.Low)
+            {
+                loc = 300;
+            }
             iconSequence = DOTween.Sequence()
-                .Append(icon.transform.DOLocalMoveX(0, iconSpeed).From((float)direction, false))
+                .Append(icon.transform.DOLocalMoveX(loc, iconSpeed).From((float)direction, false))
                 .Join(icon.transform.DOScale(1, scaleSpeed).From(0).SetEase(Ease.OutBounce))
                 .Join(icon.GetComponent<CanvasGroup>().DOFade(1, fadeSpeed).From(0).OnComplete(()=>
                 {

@@ -51,6 +51,9 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private GameObject proFile;
         public GameObject _proFile => this.proFile;
 
+        [SerializeField] private GameObject gameStart;
+        [SerializeField] private GameObject timeAttack;
+
         DG.Tweening.Sequence lobbyProfile;
         DG.Tweening.Sequence goodsView;
 
@@ -113,7 +116,10 @@ namespace com.snowballs.SWHJ.presenter
             {
                 MoveEffect.IconMoveEffect(leftChild.gameObject, MoveEffect.IconDirection.Left);
             }
+
             
+            MoveEffect.IconMoveEffect(timeAttack, MoveEffect.IconDirection.Low);
+
             MoveEffect.SlideMoveYFadeEffect(lobbyProfile, _proFile, 400.0f, -117.0f);
             MoveEffect.SlideMoveYFadeEffect(goodsView,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
@@ -935,6 +941,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.UpdateStageButton:
                     this.InitStartButton(lobbyView);
+                    MoveEffect.IconMoveEffect(gameStart, MoveEffect.IconDirection.Low);
                     break;
 
                 case STATE.AckCheck:
