@@ -6,7 +6,6 @@ using com.snowballs.SWHJ.client.view;
 
 public class SeasonDetailRankingView : View
 {
-    [SerializeField] private Image rewardBannerImage;
     [SerializeField] private SeasonDetailRankingScroller rankingScroller;
 
     [SerializeField] private Button panelToggleButton;
@@ -18,7 +17,6 @@ public class SeasonDetailRankingView : View
     public class Param
     {
         public int scoreModeInfoCode;
-        public Texture2D rewardBannerTexture;
     }
     
     public void InitLocales()
@@ -44,11 +42,6 @@ public class SeasonDetailRankingView : View
     
     public void InitScroller(Param p)
     {
-        this.rewardBannerImage.sprite = Sprite.Create(
-            p.rewardBannerTexture,
-            new Rect(0.0f, 0.0f, p.rewardBannerTexture.width, p.rewardBannerTexture.height), 
-            new Vector2(0.5f, 0.5f), 
-            100.0f
-        );
+        
     }
 }

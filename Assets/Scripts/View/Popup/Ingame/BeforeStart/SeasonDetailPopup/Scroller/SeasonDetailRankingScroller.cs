@@ -6,23 +6,19 @@ using TMPro;
 using EnhancedUI.EnhancedScroller;
 
 using com.snowballs.SWHJ.client.view;
+using Snowballs.Sheets.Data;
 
 public class SeasonDetailRankingScroller : View, IEnhancedScrollerDelegate
 {
     [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-    
-    private MyCardCellView.OnEventListener onEventListener;
-    
+
     // 한줄에 아이템 개수.
     [SerializeField] private int numberOfCellsPerRow = 5;
     
     // 기본 Cell의 높이 값.
     [SerializeField] private float cellHeight;
-    
-    // 총 아이템 개수.
-    private int maxCount;
-    
+
     public void Start()
     {
         this.scroller.Delegate = this;
@@ -33,18 +29,20 @@ public class SeasonDetailRankingScroller : View, IEnhancedScrollerDelegate
     {
         
     }
-    
-    public void SetData(int maxCount, MyCardCellView.OnEventListener eventListener)
+
+    public class Param
     {
-        this.maxCount = maxCount;
-        this.onEventListener = eventListener;
+        public int scoreModeInfoCode;
+    }
+    
+    public void SetData(Param p)
+    {
         this.scroller.ReloadData();
     }
 
-    
     public int GetNumberOfCells(EnhancedScroller scroller)
     {
-        return Mathf.CeilToInt(((float)this.maxCount / (float)numberOfCellsPerRow));
+        return 0;
     }
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
@@ -54,6 +52,12 @@ public class SeasonDetailRankingScroller : View, IEnhancedScrollerDelegate
 
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
-        throw new System.NotImplementedException();
+        SeasonDetailRewardCellView cellView = scroller.GetCellView(cellViewPrefab) as SeasonDetailRewardCellView;
+        cellView.name = "Cell " + dataIndex;
+        cellView.dataIndex = dataIndex;
+        cellView.cellIndex = cellIndex;
+
+        // return the cell to the scroller
+        return cellView;
     }
 }

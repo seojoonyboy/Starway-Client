@@ -33,13 +33,13 @@ public class SeasonDetailPopup : Popup
         {
             SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
             rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
-            rankingViewParam.rewardBannerTexture = pB.rewardBannerTexture;
             this.rankingView.InitScroller(rankingViewParam);
         }
 
         {
             SeasonDetailRewardView.Param rewardViewParam = new SeasonDetailRewardView.Param();
             rewardViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+            rewardViewParam.rewardBannerTexture = pB.rewardBannerTexture;
             this.rewardView.InitScroller(rewardViewParam);
         }
         
