@@ -104,18 +104,18 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ToggleType.Mileage:
                     this.mileagePanelView.Refresh();
-                    MoveEffect.categotyEffect(this.mileageToggleBtn.transform.Find("On").gameObject);
-                    MoveEffect.categoty2Effect(this.mileageToggleBtn.transform.Find("Image").gameObject);
+                    MoveEffect.CategotyEffect(this.mileageToggleBtn.transform.Find("On").gameObject);
+                    MoveEffect.shopParticleEffect(this.mileageToggleBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Recommend:
                     this.recommendPanelView.Refresh();
-                    MoveEffect.categotyEffect(this.recommendPanelBtn.transform.Find("On").gameObject);
-                    MoveEffect.categoty2Effect(this.recommendPanelBtn.transform.Find("Image").gameObject);
+                    MoveEffect.CategotyEffect(this.recommendPanelBtn.transform.Find("On").gameObject);
+                    MoveEffect.shopParticleEffect(this.recommendPanelBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Resource:
                     this.resourcePanelView.Refresh();
-                    MoveEffect.categotyEffect(this.resourcePanelBtn.transform.Find("On").gameObject);
-                    MoveEffect.categoty2Effect(this.resourcePanelBtn.transform.Find("Image").gameObject);
+                    MoveEffect.CategotyEffect(this.resourcePanelBtn.transform.Find("On").gameObject);
+                    MoveEffect.shopParticleEffect(this.resourcePanelBtn.transform.Find("Image").gameObject);
                     break;
             }
             
