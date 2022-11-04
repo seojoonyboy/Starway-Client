@@ -4891,6 +4891,7 @@ GameObject:
   - component: {fileID: 4822130191919662801}
   - component: {fileID: 8805233137544521889}
   - component: {fileID: 8109986506558147916}
+  - component: {fileID: 4095903398445937613}
   m_Layer: 5
   m_Name: InnerBg
   m_TagString: Untagged
@@ -4964,6 +4965,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &4095903398445937613
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3941306493110236907}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &4072808635910328079
 GameObject:
   m_ObjectHideFlags: 0
@@ -7502,6 +7515,7 @@ MonoBehaviour:
   businessCardImage: {fileID: 3366161433853151228}
   totalHeader: {fileID: 5582425725590566575}
   totalValue: {fileID: 4274007967722991047}
+  popup: {fileID: 3941306493110236907}
 --- !u!1 &6340305820405107098
 GameObject:
   m_ObjectHideFlags: 0

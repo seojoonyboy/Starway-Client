@@ -17,7 +17,7 @@ using DG.Tweening;
 using TMPro;
 using System.Collections.Generic;
 using Snowballs.Sheets;
-
+using Assets.Scripts.Particle;
 
 public class RenewMyinfoPopup : Popup
 {
@@ -54,6 +54,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject profileImage;
     [SerializeField] private GameObject businessCardImage;
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
+    [SerializeField] private GameObject popup;
 
 
     MyCardStorage.CardItem selectedDecoCard;
@@ -98,6 +99,7 @@ public class RenewMyinfoPopup : Popup
         this.doTweenAnim = GetComponent<DOTweenAnimation>();
 
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        MoveEffect.Show(popup);
     }
 
     public override void Close()
