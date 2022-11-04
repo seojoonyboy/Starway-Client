@@ -9,6 +9,8 @@ using Coffee.UIEffects;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 using DG.Tweening;
+using StansAssets.Foundation.Extensions;
+using Unity.VisualScripting;
 using UnityEngine;
 using static EffectsTest;
 using Sequence = DG.Tweening.Sequence;
@@ -43,15 +45,24 @@ namespace Assets.Scripts.Particle
         public delegate void SceneMoveComplete();
         public static SceneMoveComplete sceneMoveCallback { private set; get; }
 
+
         public delegate void CategoryComplete();
         public static CategoryComplete categoryCallback { private set; get; }
+
+        public delegate void PopUpComplete();
+        public static PopUpComplete popupCallback { private set; get; }
+
 
         public static Sequence iconSequence;
         public static Sequence menuSequence;
         public static Sequence cardSequence;
         public static Sequence sceneChangeSequence;
+
         public static Sequence changeEffectSequence;
-        public static Sequence changeEffectSequence2;
+        public static Sequence shopParticleEffectSequence;
+
+        public static Sequence popupSequence;
+
 
         public static void SlideMoveXFadeEffect(GameObject icon,GameObject choseObj, SlideMoveXComplete callback=null)
         {
@@ -76,7 +87,7 @@ namespace Assets.Scripts.Particle
                         sequence.Kill();
                     }));
         }
-        public static void categotyEffect(GameObject icon, CategoryComplete callback = null)
+        public static void CategotyEffect(GameObject icon, CategoryComplete callback = null)
         {
             changeEffectSequence.SetId("Category");
             categoryCallback = callback;
@@ -88,18 +99,19 @@ namespace Assets.Scripts.Particle
                         DOTween.Kill("Category");
                     }));
         }
-        public static void categoty2Effect(GameObject icon, CategoryComplete callback = null)
+        // 수정 예정
+        public static void ShopParticleEffect(GameObject icon, CategoryComplete callback = null)
         {
             icon.SetActive(true);
-            changeEffectSequence2.SetId("Category2");
+            shopParticleEffectSequence.SetId("ShopParticle");
             categoryCallback = callback;
 
-            changeEffectSequence2 = DOTween.Sequence()
+            shopParticleEffectSequence = DOTween.Sequence()
                     .Append(icon.transform.DOShakeScale(1f).SetEase(Ease.OutBounce))
                     .Join(icon.GetComponent<CanvasGroup>().DOFade(0, 1).From(1).OnComplete(() =>
                     //.Join(icon.transform.DOShakeScale(0.5).OnComplete(()=>
                     {
-                        DOTween.Kill("Category2");
+                        DOTween.Kill("ShopParticle");
                         icon.SetActive(false);
                     }));
         }
@@ -177,6 +189,42 @@ namespace Assets.Scripts.Particle
             endValue, duration+ sceneSurviveTime).OnComplete(() =>
             { sceneChangeSequence.Kill(); }
             ));
+        }
+
+        public static void Show(GameObject popupName, PopUpComplete callback = null)
+        {
+         
+            popupSequence.SetId("popup");
+
+            popupCallback = callback;
+
+            popupSequence = DOTween.Sequence().OnStart(() => 
+            {
+                popupName.GetComponent<CanvasGroup>().alpha = 0;
+                popupName.transform.localScale = new Vector3(1, 0.4f, 1);
+                popupName.transform.localPosition = Vector3.back * 3;                
+            })
+            .Join(popupName.transform.DOMoveZ(1, .1f)).SetEase(Ease.InBack)
+            .Join(popupName.GetComponent<CanvasGroup>().DOFade(1, .5f))
+            .Join(popupName.transform.DOScaleY(1, .3f).SetEase(Ease.InOutQuad))
+            .SetDelay(.1f).OnComplete(() =>
+            {
+                DOTween.Kill("popup");
+            });
+
+            //popupSequence = DOTween.Sequence().OnStart(() =>
+            //{
+            //    //transform.localScale = new Vector3(1, 0, 1);
+            //    //transform.localPosition = Vector3.back * 3;
+            //    //GetComponent<CanvasGroup>().alpha = 0;
+            //    //GetComponent<Material>().SetAlpha(0);
+
+            //})
+            //.Append(transform.DOScale(1f, .2f).SetEase(curve))            
+            //.Join(transform.DOScaleY(.5f, .2f).SetEase(curve))
+            //.Join(transform.DOMoveZ(1, .1f)).SetEase(curve)
+            //.Join(transform.DOScaleY(1, .2f).SetEase(curve))
+            //.SetDelay(0.2f);
         }
 
     }
