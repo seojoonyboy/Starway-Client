@@ -100,17 +100,19 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public void SetData()
     {
         //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
-
-        var profilePools = profileStorage.GetProfileList();
-
         //int[] profilePlayerDtoCodes = playerStorage.Profiles;
         //List<ProfileResource> myProfileResources = new List<ProfileResource>();
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+
         //foreach (int playerDtoCode in profilePlayerDtoCodes)
         //{
         //    var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
         //    if (profileResourceData != null) myProfileResources.Add(profileResourceData);
         //}
+
+        
+        var profilePools = profileStorage.GetProfileList();
+
         InitList();
 
         for (int i = 0; i < profilePools.Count; i++)
@@ -120,9 +122,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileIndex = profilePools[i].OderIndex;
             otherPlayerItem.desLocale = profilePools[i].DesLocale;
             otherPlayerItem.artistCode = profilePools[i].ArtistCode;
-            
+
+
+            //var targetProfile = myProfileResources.Find(x => x.Code == profilePools[i].Code);
+            //otherPlayerItem.profileCode = targetProfile != null ? targetProfile.Code : 0;
+
             otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
 
+           
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
             otherPlayerItem.path = downloadPath;

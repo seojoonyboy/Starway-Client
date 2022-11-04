@@ -42,11 +42,16 @@ namespace Assets.Scripts.Particle
 
         public delegate void SceneMoveComplete();
         public static SceneMoveComplete sceneMoveCallback { private set; get; }
-        
+
+        public delegate void CategoryComplete();
+        public static CategoryComplete categoryCallback { private set; get; }
+
         public static Sequence iconSequence;
         public static Sequence menuSequence;
         public static Sequence cardSequence;
         public static Sequence sceneChangeSequence;
+        public static Sequence changeEffectSequence;
+        public static Sequence changeEffectSequence2;
 
         public static void SlideMoveXFadeEffect(GameObject icon,GameObject choseObj, SlideMoveXComplete callback=null)
         {
@@ -71,7 +76,33 @@ namespace Assets.Scripts.Particle
                         sequence.Kill();
                     }));
         }
+        public static void categotyEffect(GameObject icon, CategoryComplete callback = null)
+        {
+            changeEffectSequence.SetId("Category");
+            categoryCallback = callback;
 
+            changeEffectSequence = DOTween.Sequence()
+                    .Append(icon.transform.DOScaleX(1,0.5f).From(0).SetEase(Ease.OutBounce).OnComplete(()=>
+                    //.Join(icon.transform.DOShakeScale(0.5).OnComplete(()=>
+                    {
+                        DOTween.Kill("Category");
+                    }));
+        }
+        public static void categoty2Effect(GameObject icon, CategoryComplete callback = null)
+        {
+            icon.SetActive(true);
+            changeEffectSequence2.SetId("Category2");
+            categoryCallback = callback;
+
+            changeEffectSequence2 = DOTween.Sequence()
+                    .Append(icon.transform.DOShakeScale(1f).SetEase(Ease.OutBounce))
+                    .Join(icon.GetComponent<CanvasGroup>().DOFade(0, 1).From(1).OnComplete(() =>
+                    //.Join(icon.transform.DOShakeScale(0.5).OnComplete(()=>
+                    {
+                        DOTween.Kill("Category2");
+                        icon.SetActive(false);
+                    }));
+        }
         public static void GainPointEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
         {
             // 호출 될때 재시작

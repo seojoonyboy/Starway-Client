@@ -1,3 +1,4 @@
+using Assets.Scripts.Particle;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,8 +15,12 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject block;
         [SerializeField] private Image background;
         [SerializeField] private TMP_Text message;
+        [SerializeField] private Image whiteBackground;
 
         public static float ShowTime = 3f;
+        public static float whiteShowTime = 0.5f;
+
+        public float fadeTime = 0.05f;
 
         bool isActive = false;
         bool isFade = false;
@@ -45,12 +50,18 @@ namespace com.snowballs.SWHJ.client.view
 
             this.progress = (0 < this.timeLength) ? Mathf.Clamp01((Time.unscaledTime - this.timeStart) / this.timeLength) : 1f;
 
+            if (progress > fadeTime)
+            {
+                this.whiteBackground.canvasRenderer.SetAlpha(0);
+            }
+
             if (this.isFade)
             {
                 float alpha = 1 - this.progress;
 
                 this.background.canvasRenderer.SetAlpha(alpha);
                 this.message.canvasRenderer.SetAlpha(alpha);
+                
 
                 if (this.progress == 1f)
                     this.Complete();
@@ -68,7 +79,7 @@ namespace com.snowballs.SWHJ.client.view
                 return;
 
             Toast.instance.gameObject.SetActive(true);
-
+            
             Toast.instance.block.SetActive(isBlock);
 
             Toast.instance.isActive = true;
