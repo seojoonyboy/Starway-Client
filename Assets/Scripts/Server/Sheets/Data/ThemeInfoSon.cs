@@ -12,6 +12,9 @@ namespace Snowballs.Sheets.Data
 		public Int32 NameLocle;
 		public Int32 ThemeSlot;
 		public Int32 ThemeBonusCount;
+		public Boolean RewardBool;
+		public Int32 Item;
+		public Int32 Value;
 
 		public ThemeLocaleSon GetThemeLocaleSonByNameLocle()
 		{
@@ -22,6 +25,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (ThemeBonusCount == default) return null;
 			return SBDataSheet.Instance.GetThemeBonusSonListByBundle(ThemeBonusCount);
+		}
+		public ItemProduction GetItemProductionByItem()
+		{
+			if (Item == default) return null;
+			return SBDataSheet.Instance.ItemProduction[Item];
 		}
 	}
 }

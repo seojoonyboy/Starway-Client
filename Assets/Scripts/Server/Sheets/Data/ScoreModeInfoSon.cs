@@ -44,10 +44,10 @@ namespace Snowballs.Sheets.Data
 			if (BuffCard == default) return null;
 			return SBDataSheet.Instance.GetScoreBuffCardSonListByBundle(BuffCard);
 		}
-		public ScoreRewardSon GetScoreRewardSonBySeasonReward()
+		public List<ScoreRewardSon> GetSeasonReward()
 		{
 			if (SeasonReward == default) return null;
-			return SBDataSheet.Instance.ScoreRewardSon[SeasonReward];
+			return SBDataSheet.Instance.GetScoreRewardSonListByBundle(SeasonReward);
 		}
 		public EventResource GetEventResourceByTitleImage()
 		{
