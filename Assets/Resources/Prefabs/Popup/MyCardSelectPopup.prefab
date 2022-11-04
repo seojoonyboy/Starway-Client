@@ -4166,6 +4166,9 @@ MonoBehaviour:
   uiHandleRectTransform: {fileID: 8705061960368883158}
   backgroundActiveColor: {r: 0.6313726, g: 0.21176471, b: 1, a: 1}
   handleActiveColor: {r: 1, g: 1, b: 1, a: 1}
+  descText: {fileID: 0}
+  ascText: {fileID: 0}
+  selectedText: {fileID: 0}
 --- !u!1 &6944779357447883608
 GameObject:
   m_ObjectHideFlags: 0

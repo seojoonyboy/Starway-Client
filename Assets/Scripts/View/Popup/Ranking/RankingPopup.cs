@@ -6,6 +6,7 @@ using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
+using Assets.Scripts.Particle;
 
 public class RankingPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -16,6 +17,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private RankingItemView myRankView;
+    [SerializeField] private GameObject ranking;
 
     public static RankPlayerDto _player = null;
     public new class Params : Popup.Params
@@ -23,10 +25,15 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         public RankDto rankDto;
     }
 
+    private void Start()
+    {
+        MoveEffect.Show(ranking);
+    }
+
     public override void OnOpen()
     {
         base.OnOpen();
-
+        
         scroller.Delegate = this;
         this.LoadData();
     }
