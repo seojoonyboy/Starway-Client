@@ -1,10 +1,17 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
 using System.Diagnostics;
+using System.Linq;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
+using Unity.VisualScripting;
+using UnityEngine.UI;
 using Debug = UnityEngine.Debug;
+using Random = UnityEngine.Random;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -13,13 +20,12 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] float rotateSpeed = 5;
 
         [SerializeField] private GameObject loadingGaugeObj;
+        [SerializeField] private Image portraitImage;
       
         public static LoadingIndicator instance;
 
-        // ½Ã°£ ÃøÁ¤
         static Stopwatch sw;
 
-        // Show->Hide ½Ã°£ ÃøÁ¤
         [SerializeField] private float _survivalTime=0;
         public float survivalTime
         {
@@ -28,6 +34,8 @@ namespace com.snowballs.SWHJ.client.view
                 return this._survivalTime;
             }
         }
+        
+        private Dictionary<int, Texture2D> loadingIndicatorPortraitDict;
 
 
         float rotate;
@@ -40,7 +48,38 @@ namespace com.snowballs.SWHJ.client.view
             {
                 LoadingIndicator.instance = this;
                 LoadingIndicator.instance.InActive();
+
+                this.InitPortraitDict();
             }
+        }
+
+        private void InitPortraitDict()
+        {
+            if(SBDataSheet.Instance.IndicatorInfoSon == null) return;
+            
+            this.loadingIndicatorPortraitDict = new Dictionary<int, Texture2D>();
+
+            var indicatorInfoSons = SBDataSheet.Instance.IndicatorInfoSon.Values;
+            foreach (IndicatorInfoSon indicatorInfoSon in indicatorInfoSons)
+            {
+                string texturePath = LocaleController.GetIndicatorInfoLocalePath(indicatorInfoSon);
+                WWWFile.DownloadPath downloadPath =
+                    new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, texturePath);
+                
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    if(isSuccess)
+                        this.loadingIndicatorPortraitDict.Add(indicatorInfoSon.Code, texture);
+                });
+            }
+        }
+
+        public Texture2D GetRandomPortraitTexture()
+        {
+            if (this.loadingIndicatorPortraitDict == null) return null;
+            
+            int rndIndex = Random.Range(0, this.loadingIndicatorPortraitDict.Count - 1);
+            return this.loadingIndicatorPortraitDict[rndIndex];
         }
 
         public static void Show()
@@ -48,7 +87,18 @@ namespace com.snowballs.SWHJ.client.view
             if(LoadingIndicator.instance != null)
             {
                 sw.Reset();
+
+                var targetTexture = LoadingIndicator.instance.GetRandomPortraitTexture();
+                if (targetTexture != null)
+                {
+                    LoadingIndicator.instance.portraitImage.sprite = Sprite.Create(
+                        targetTexture,
+                        new Rect(0.0f, 0.0f, targetTexture.width, targetTexture.height),
+                        new Vector2(0.5f, 0.5f)
+                    );
+                }
                 LoadingIndicator.instance.Active();
+                
                 sw.Start();
             }
         }
@@ -74,7 +124,7 @@ namespace com.snowballs.SWHJ.client.view
                 return false;
             }
         }
-        // È°¼ºÈ­ ¿©ºÎ Ã¼Å© ÇÔ¼ö
+        // È°ï¿½ï¿½È­ ï¿½ï¿½ï¿½ï¿½ Ã¼Å© ï¿½Ô¼ï¿½
         public static bool ActiveCheck()
         {
             return LoadingIndicator.instance.gameObject.activeSelf;

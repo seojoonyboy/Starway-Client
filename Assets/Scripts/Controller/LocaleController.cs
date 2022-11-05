@@ -415,4 +415,27 @@ public class LocaleController : MonoBehaviour
 
         return result;
     }
+
+    public static string GetIndicatorInfoLocalePath(IndicatorInfoSon indicatorInfoSon)
+    {
+        string result = String.Empty;
+        if (SBDataSheet.Instance == null) return result;
+        if (SBDataSheet.Instance.IndicatorInfoSon == null) return result;
+        if (SBDataSheet.Instance.TutorialResource == null) return result;
+        
+        int tutorialResourceCode = indicatorInfoSon.Image;
+
+        if (GameStorage.PlayerStorage.Locale == "ko")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.TutorialResource[tutorialResourceCode].KoKRAddress;
+        }
+        else if (GameStorage.PlayerStorage.Locale == "en")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.TutorialResource[tutorialResourceCode].EnUSAddress;
+        }
+        
+        return result;
+    }
 }
