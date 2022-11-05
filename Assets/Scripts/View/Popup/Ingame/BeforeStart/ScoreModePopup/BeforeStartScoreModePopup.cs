@@ -25,9 +25,11 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private Transform content;
 
     [SerializeField] private TextMeshProUGUI rightTopHeaderText;
-
-    [SerializeField] private BeforeStartScoreModeUserInfoView userInfoView;
     
+    [SerializeField] private TextMeshProUGUI footerMissionText;
+    [SerializeField] private TextMeshProUGUI footerMissionButtonText;
+    
+    [SerializeField] private BeforeStartScoreModeUserInfoView userInfoView;
     private LobbyView lobbyView;
     
     public new class Params : Popup.Params
@@ -45,10 +47,18 @@ public class BeforeStartScoreModePopup : Popup
         
         this.SetSeasonData(pB);
         this.RefreshUserInfoView();
+        this.InitLocales(pB);
         
         StartCoroutine(this.SetStageData(pB));
+    }
 
+    private void InitLocales(Params p)
+    {
         this.rightTopHeaderText.text = LocaleController.GetSystemLocale(400);
+
+        int eventLocaleCode = GameStorage.ScoreModeStorage.GetScoreModeInfo(p.scoreModeInfoCode).AllClearLocale;
+        this.footerMissionText.text = LocaleController.GetEventLocale(eventLocaleCode);
+        this.footerMissionButtonText.text = LocaleController.GetSystemLocale(416);
     }
 
     public void RefreshSeasonInfoView()
