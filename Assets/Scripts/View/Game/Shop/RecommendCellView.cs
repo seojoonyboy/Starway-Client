@@ -1,4 +1,6 @@
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using DG.Tweening;
@@ -50,18 +52,22 @@ namespace com.snowballs.SWHJ.client.view
 
             public string revoke;
         }
-
+        DG.Tweening.Sequence shopGoods;
+        
         public enum EVENT
         {
             OnPackage,
         }
 
+        public DG.Tweening.Sequence popupSequence;
         public override void RefreshCellView()
         {
             if (this.onGetParamDelegate != null)
             {
                 var param = this.onGetParamDelegate(this, this.dataIndex);
 
+                StartCoroutine(WaitEffect());
+                
                 switch (param.productType)
                 {
                     case RecommendProductType.None:
@@ -101,6 +107,12 @@ namespace com.snowballs.SWHJ.client.view
 
         bool isInstantiate;
 
+        IEnumerator WaitEffect()
+        {
+            yield return null;
+            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.SHOP,this.gameObject,0,0,this.gameObject.name);
+        }
+
         public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickDelegate onClickDelegate, OnDetailDelegate onDetailDelegate)
         {
             if (this.isInstantiate)
@@ -115,6 +127,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.isInstantiate = true;
             this.RefreshCellView();
+           
         }
 
 

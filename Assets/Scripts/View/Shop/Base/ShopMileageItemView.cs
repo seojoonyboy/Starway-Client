@@ -1,4 +1,5 @@
 
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
@@ -35,7 +36,7 @@ namespace com.snowballs.SWHJ.view
         public void Refresh(Params param)
         {
             base.Refresh(param);
-
+            
             this.remainingCount.text = param.remainingCount;
 
             if (param.isSoldOut)
