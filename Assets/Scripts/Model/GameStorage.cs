@@ -470,6 +470,29 @@ namespace com.snowballs.SWHJ.client.model
         public bool IsADMoveCount = false;
 
         public int ADMoveCount = 0;
+
+        public string GetClearIconName(Artistar.Puzzle.Core.ClearType type)
+        {
+            if (((int)type >= (int)Artistar.Puzzle.Core.ClearType.RedWoodbox) && 
+                ((int)type <= (int)Artistar.Puzzle.Core.ClearType.ColoredWoodbox))
+            {
+                if (type == Artistar.Puzzle.Core.ClearType.IronBox) return "427";
+                else if (type == Artistar.Puzzle.Core.ClearType.Vault) return "426";
+                else return "422";
+            }
+            else if (((int)type >= (int)Artistar.Puzzle.Core.ClearType.BalloonBox) && 
+                     ((int)type <= (int)Artistar.Puzzle.Core.ClearType.PurpleBalloonBox))
+            {
+                return "417";
+            }
+
+            if ((int)type == 0)
+            {
+                return String.Empty;
+            }
+            string iconName = ((int)type).ToString();
+            return iconName;
+        }
     }
 
     public class ADStorage : Storage

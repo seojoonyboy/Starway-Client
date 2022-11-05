@@ -297,6 +297,19 @@ public class BeforeStartScoreModePopup : Popup
         yield return null;
     }
 
+    public void OnStartButton(ScoreModeStageSon scoreModeStageSon, Texture2D thumbnailTexture, string stageJsonText)
+    {
+        BeforeStartScoreModeDetailPopup.Params popupParam = new BeforeStartScoreModeDetailPopup.Params();
+        popupParam.scoreModeInfo = scoreModeStageSon;
+        popupParam.thumbnailTexure = thumbnailTexture;
+        popupParam.stageJsonData = stageJsonText;
+        
+        Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>
+        {
+            
+        });
+    }
+
     public override void OnTriggerOk()
     {
         base.OnTriggerOk();
