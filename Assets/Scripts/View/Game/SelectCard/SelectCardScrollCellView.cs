@@ -21,6 +21,12 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
     [SerializeField] private TMP_Text remainingTime;
 
+    [SerializeField] private GameObject eventObj;
+    [SerializeField] private GameObject receiveIcon;
+    [SerializeField] private TMP_Text eventDescText;
+    [SerializeField] private TMP_Text maxValueText;
+    [SerializeField] private TMP_Text valueText;
+
     public delegate Param OnGetParamDelegate(SelectCardScrollCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
 
@@ -34,6 +40,12 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
         public string title;
         public string desc;
+
+        public bool isGachaEvent;
+        public bool isReceiveAvaliable;
+        public string eventDescText;
+        public string maxValueText;
+        public string valueText;
 
         public Func<DateTime> timeFunc;
         public DateTime endTime;
@@ -54,6 +66,15 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
             this.title.text = p.title;
             this.desc.text = p.desc;
+
+            this.eventObj.gameObject.SetActive(p.isGachaEvent);
+            if(p.isGachaEvent)
+            {
+                this.receiveIcon.gameObject.SetActive(p.isReceiveAvaliable);
+                this.eventDescText.text = p.eventDescText;
+                this.maxValueText.text = p.maxValueText;
+                this.valueText.text = p.valueText;
+            }
 
             var now = p.timeFunc();
             var remainingTime = p.endTime - now;

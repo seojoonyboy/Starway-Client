@@ -157,6 +157,7 @@ namespace com.snowballs.SWHJ.presenter
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Empty, (evt, arg) => { this.OnEmpty((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Decoration, (evt, arg) => { this.OnDecoTry((GameObject)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Area, (evt, arg) => { this.OnDecoArea((GameObject)arg); });
 
             for (int i = 0; i < this.myCardView.MyCardMainView.MyCardMainDecorationView.Parts.Count; i++)
             {
@@ -383,7 +384,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnSelectCardDecoArea(GameObject go)
         {
-            DecoAreaPopup.Params param = this.GetDecoAreaParam();
+            DecoAreaPopup.Params param = this.GetDecoAreaParam(true);
 
             param.Code = 66;
 
@@ -593,22 +594,23 @@ namespace com.snowballs.SWHJ.presenter
                 MyCardSkillView.Param skillParam = new MyCardSkillView.Param();
 
                 skillParam.skillPath = this.selectedCard.GetSkillIconPath((CardGradeType)(i + 1));
+                skillParam.skillTitle = string.Format("{0}★", i + 1);
                 skillParam.skillDesc = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
 
                 if (i < (int)this.selectedCard.grade - 1)
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Previous;
-                    skillParam.skillTitle = LocaleController.GetSystemLocale(75);
+                  //  skillParam.skillTitle = LocaleController.GetSystemLocale(75);
                 }
                 else if (i == (int)this.selectedCard.grade - 1)
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Current;
-                    skillParam.skillTitle = LocaleController.GetSystemLocale(50);
+                //    skillParam.skillTitle = LocaleController.GetSystemLocale(50);
                 }
                 else
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Next;
-                    skillParam.skillTitle = LocaleController.GetSystemLocale(52);
+                //    skillParam.skillTitle = LocaleController.GetSystemLocale(52);
                 }
 
                 param.itemParams.Add(skillParam);
@@ -1613,6 +1615,8 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
+
+
         void OnDecoTry(GameObject go)
         {
             int frameGachaCode = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].Code;
@@ -1624,7 +1628,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (partStatus[i] == MyCardPartStatusView.PartStatus.Lock)
                 {
-                    CardPartsInfo info = GameStorage.MyCardStorage.GetCardPartsInfoByIndex(i + 1);
+                    CardPartsInfoSon info = GameStorage.MyCardStorage.GetCardPartsInfoByIndex(i + 1);
                     locks.Add(info.Code);
                 }
             }
@@ -2137,6 +2141,8 @@ namespace com.snowballs.SWHJ.presenter
                 ////////////////////////////
                 param.grade = this.selectedCard.grade;
 
+                param.levelSection = this.selectedCard.LevelSection;
+
                 param.artistNamePath = TextureController.GetTexturePath(this.selectedCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
 
                 param.cardParam = GetLargeCardParam(this.selectedCard);
@@ -2148,6 +2154,19 @@ namespace com.snowballs.SWHJ.presenter
                 param.levelText = string.Format("{0}/{1}", this.selectedCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                 param.levelSection = this.selectedCard.LevelSection;
 
+                param.scoreModeTitle = "스코어 모드 블럭 제거 점수";
+                param.levelScoreTitle = "레벨업 점수";
+                param.levelScore = string.Format("+{0}", this.selectedCard.BlockRemoveScore.ConvertCommaString());
+
+                param.gradeValueTitle = string.Format("{0}단계 돌파 배율", this.selectedCard.LevelSection);
+                param.gradeValue = string.Format("X{0}", this.selectedCard.GradeRatio.ConvertCommaString(1));
+
+                param.totalTitle = "총 : ";
+                param.totalScore = ((double)this.selectedCard.BlockRemoveScore * this.selectedCard.GradeRatio).ConvertCommaString(1);
+
+                param.scoreModeBonusTitle = "스코어 모드 보너스 점수";
+                param.decoBonusTitle = "카드 꾸미기 보너스";
+                param.decoBonusScore = this.selectedCard.DecoScore.ConvertCommaString();
 
                 param.gaugeParam = new ExpGaugeView.Params();
 
@@ -2160,9 +2179,9 @@ namespace com.snowballs.SWHJ.presenter
 
                 if (this.selectedCard.grade != CardGradeType.None)
                 {
-                    param.gradeText = this.selectedCard.GradeText;
+                   // param.gradeText = this.selectedCard.GradeText;
 
-                    int currentExp = this.selectedCard.Exp;
+                    /*int currentExp = this.selectedCard.Exp;
                     int maxExp = 0;// SBDataSheet.Instance.CardGradeSon[(int)this.selectedCard.grade].;
 
                     if (this.selectedCard.grade == GameStorage.MyCardStorage.HighestGrade)
@@ -2179,7 +2198,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
 
                     param.gaugeParam.expString = string.Format("{0}/{1}", currentExp, maxExp);
-                    param.gaugeParam.expFillValue = (float)currentExp / (float)maxExp;
+                    param.gaugeParam.expFillValue = (float)currentExp / (float)maxExp;*/
                 }
                 else
                 {
@@ -2277,8 +2296,40 @@ namespace com.snowballs.SWHJ.presenter
 
             param.selectedDecoCard = GetLargeCardParam(this.selectedDecoCard);
 
+            if (this.selectedDecoCard != null)
+            {
+                param.namePath = TextureController.GetTexturePath(this.selectedDecoCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
+
+                param.themeText = LocaleController.GetLocale(this.selectedDecoCard.ThemeData.GetThemeLocaleSonByNameLocle());
+                param.cardText = this.selectedDecoCard.CardName;
+
+                param.levelTitle = "LV.";
+                param.levelText = string.Format("{0}/{1}", this.selectedDecoCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                param.levelSection = this.selectedDecoCard.LevelSection;
+
+
+                param.decoTitle = string.Format("{0}단계 꾸미기 영역", this.selectedDecoCard.LevelSection);
+                param.decoText = this.selectedDecoCard.PartOpenCount.ToString();
+
+                param.bonusTitle = "카드 꾸미기 보너스";
+                param.bonusScore = this.selectedDecoCard.DecoScore.ConvertCommaString();
+
+                param.grade = this.selectedDecoCard.grade;
+                // param.bonusMaxTitle = "꾸미기 점수 MAX";
+                // param.bonusMaxScore = "10,000";
+            }
 
             param.partParams = new List<MyCardPartStatusView.Param>();
+
+            List<CardPartsInfoSon> dataList = new List<CardPartsInfoSon>();
+            foreach(CardPartsInfoSon info in SBDataSheet.Instance.CardPartsInfoSon.Values)
+            {
+                dataList.Add(info);
+            }
+            dataList.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });
 
             partStatus = new List<MyCardPartStatusView.PartStatus>();
 
@@ -2289,72 +2340,62 @@ namespace com.snowballs.SWHJ.presenter
                 item.needText = LocaleController.GetSystemLocale(80);
                 item.partLockText = LocaleController.GetSystemLocale(69);// "파츠 고정";
 
-                switch (i)
+                var data = dataList[i];
+
+                switch (data.Code)
                 {
-                    // 테두리.
-                    case 0:
-                        item.partsType = CardPartsType.BackgroundSub;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(61);
-                        item.openGradeText = "텍스트 추가 예정";//LocaleController.GetLocale(SBDataSheet.Instance.CardGradeSon[SBDataSheet.Instance.CardPartsInfoSon[(int)item.partsType].GetCardGradeSonByOpenLevel().Code].GetCardExtraResourceBySkillRange());
-                        break;
-
-                    // 배경.
+                    // 좌상단.
                     case 1:
-                        item.partsType = CardPartsType.Background;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(62);
-                        item.openGradeText = "텍스트 추가 예정"; //LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[SBDataSheet.Instance.CardPartsInfo[(int)item.partsType].GetCardGradeByGrade().Code].GetCardProfileLocaleByNameLocle());
-                        break;
-
-                    // 왼쪽 상단.
-                    case 2:
                         item.partsType = CardPartsType.UpperLeft;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(63);
-                        item.openGradeText = "텍스트 추가 예정"; //LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[SBDataSheet.Instance.CardPartsInfo[(int)item.partsType].GetCardGradeByGrade().Code].GetCardProfileLocaleByNameLocle());
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+             
                         break;
 
-                    // 오른쪽 상단.
-                    case 3:
+                    // 우상단.
+                    case 2:
                         item.partsType = CardPartsType.UpperRight;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(64);
-                        item.openGradeText = "텍스트 추가 예정"; // LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[SBDataSheet.Instance.CardPartsInfo[(int)item.partsType].GetCardGradeByGrade().Code].GetCardProfileLocaleByNameLocle());
-                        break;
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                                        break;
 
-                    // 왼쪽 하단.
-                    case 4:
+                    // 좌하단.
+                    case 3:
                         item.partsType = CardPartsType.BottomLeft;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(65);
-                        item.openGradeText = "텍스트 추가 예정"; //LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[SBDataSheet.Instance.CardPartsInfo[(int)item.partsType].GetCardGradeByGrade().Code].GetCardProfileLocaleByNameLocle());
-                        break;
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                                         break;
 
-                    // 오른쪽 하단.
-                    case 5:
+                    // 우하단
+                    case 4:
                         item.partsType = CardPartsType.BottomRight;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(66);
-                        item.openGradeText = "텍스트 추가 예정"; //LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[SBDataSheet.Instance.CardPartsInfo[(int)item.partsType].GetCardGradeByGrade().Code].GetCardProfileLocaleByNameLocle());
-                        break;
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                                break;
 
                     // 장식.
-                    case 6:
+                    case 5:
                         item.partsType = CardPartsType.Decoration;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(67);
-                        item.openGradeText = "텍스트 추가 예정"; //LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[SBDataSheet.Instance.CardPartsInfo[(int)item.partsType].GetCardGradeByGrade().Code].GetCardProfileLocaleByNameLocle());
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                              break;
+
+                    // 배경1.
+                    case 6:
+                        item.partsType = CardPartsType.Background;
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                           break;
+
+                    // 배경2.
+                    case 7:
+                        item.partsType = CardPartsType.BackgroundSub;
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
                         break;
 
                     // 내부 효과.
-                    case 7:
+                    case 8:
                         item.partsType = CardPartsType.Effect;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.grade, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        item.partName = LocaleController.GetSystemLocale(68);
-                        item.openGradeText = "텍스트 추가 예정"; //LocaleController.GetLocale(SBDataSheet.Instance.CardGrade[SBDataSheet.Instance.CardPartsInfo[(int)item.partsType].GetCardGradeByGrade().Code].GetCardProfileLocaleByNameLocle());
-                        break;
+                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                       break;
                 }
+
+                item.partName = LocaleController.GetLocale(data.GetCardProfileLocaleByName());// LocaleController.GetSystemLocale(61);
+                item.openGradeText = string.Format("Lv.{0}", data.OpenLevel);
 
                 partStatus.Add(item.status);
 
@@ -2718,9 +2759,9 @@ namespace com.snowballs.SWHJ.presenter
         }
 
 
-        void OnDecoArea()
+        void OnDecoArea(GameObject go)
         {
-            DecoAreaPopup.Params param = this.GetDecoAreaParam();
+            DecoAreaPopup.Params param = this.GetDecoAreaParam(false);
 
             param.Code = 66;
 
@@ -2733,7 +2774,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        DecoAreaPopup.Params GetDecoAreaParam()
+        DecoAreaPopup.Params GetDecoAreaParam(bool isSelectCard)
         {
             DecoAreaPopup.Params param = new DecoAreaPopup.Params();
 
@@ -2741,35 +2782,39 @@ namespace com.snowballs.SWHJ.presenter
 
             var localeData = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
 
+            var card = (isSelectCard) ? this.selectedCard : this.selectedDecoCard;
+
             // param.contextLocaleCode = localeData[0].DesLocale;
 
-            param.grade = this.selectedDecoCard.grade;
-            param.gradeText = this.selectedDecoCard.GradeText;
+            param.grade = card.grade;
+            //  param.gradeText = this.selectedDecoCard.GradeText;
+
+            param.levelSection = card.LevelSection;
 
             param.descText = LocaleController.GetSystemLocale(localeData[8].GetSystemLocaleByDesLocale());
 
             param.parts = new List<DecoAreaItemView.Param>();
 
-            int partsCount = 8;
+            int partsCount = SBDataSheet.Instance.CardPartsInfoSon.Values.Count;
 
             for (int i = 0; i < partsCount; i++)
             {
                 DecoAreaItemView.Param itemParam = new DecoAreaItemView.Param();
 
-                if (i < this.selectedDecoCard.MaxPartsCount)
+                if (i < card.MaxPartsCount)
                 {
-                    CardPartsInfo info = GameStorage.MyCardStorage.GetCardPartsInfoByIndex(i + 1);
+                    CardPartsInfoSon info = GameStorage.MyCardStorage.GetCardPartsInfoByIndex(i + 1);
 
                     var partType = (CardPartsType)info.Code;
 
-                    if (this.selectedDecoCard.GetPartEquip(partType))
+                    if (card.GetPartEquip(partType))
                     {
                         itemParam.state = DecoAreaItemView.State.Equip;
                         itemParam.title = LocaleController.GetLocale(info.GetCardProfileLocaleByName());
 
-                        itemParam.itemPath = GameStorage.MyCardStorage.GetPartsIconPathByCode(this.selectedDecoCard.GetPartPackageId(partType), partType);
+                        itemParam.itemPath = GameStorage.MyCardStorage.GetPartsIconPathByCode(card.GetPartPackageId(partType), partType);
 
-                        itemParam.itemName = LocaleController.GetLocale(SBDataSheet.Instance.CardFramePartsSon[this.selectedDecoCard.GetPartPackageId(partType)].GetCardFrameLocaleByNameLocale());
+                        itemParam.itemName = LocaleController.GetLocale(SBDataSheet.Instance.CardFramePartsSon[card.GetPartPackageId(partType)].GetCardFrameLocaleByNameLocale());
                     }
                     else
                     {

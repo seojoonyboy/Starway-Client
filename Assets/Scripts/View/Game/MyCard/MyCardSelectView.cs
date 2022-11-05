@@ -95,6 +95,20 @@ namespace com.snowballs.SWHJ.client.view
 
             public int levelSection;
 
+            public string scoreModeTitle;
+            public string levelScoreTitle;
+            public string levelScore;
+
+            public string gradeValueTitle;
+            public string gradeValue;
+
+            public string totalTitle;
+            public string totalScore;
+
+            public string scoreModeBonusTitle;
+            public string decoBonusTitle;
+            public string decoBonusScore;
+
             public bool isEquip;
 
             public CardGradeType grade;
@@ -199,6 +213,20 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject levelHelpButton;
 
         [SerializeField] private GameObject blockScoreGroup;
+        [SerializeField] private TMP_Text scoreModeTitle;
+        [SerializeField] private TMP_Text levelScoreTitle;
+        [SerializeField] private TMP_Text levelScore;
+
+        [SerializeField] private TMP_Text gradeValueTitle;
+        [SerializeField] private TMP_Text gradeValue;
+
+        [SerializeField] private TMP_Text totalTitle;
+        [SerializeField] private TMP_Text totalScore;
+
+        [SerializeField] private TMP_Text scoreModeBonusTitle;
+        [SerializeField] private TMP_Text decoBonusTitle;
+        [SerializeField] private TMP_Text decoBonusScore;
+
         [SerializeField] private GameObject bonusScoreGroup;
 
         bool isSetScrollPosition;
@@ -315,6 +343,8 @@ namespace com.snowballs.SWHJ.client.view
             this.levelTitle.text = param.levelTitle;
             this.levelText.text = param.levelText;
 
+
+
             for (int i = 0; i < this.stars.Length; i++)
             {
                 if (i < (int)param.grade)
@@ -340,6 +370,27 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case CardState.Enable:
+                    this.gradeUpButton.gameObject.SetActive(true);
+                    this.levelSectionObj.gameObject.SetActive(true);
+                    this.levelHelpButton.gameObject.SetActive(true);
+                    this.blockScoreGroup.gameObject.SetActive(true);
+                    this.bonusScoreGroup.gameObject.SetActive(true);
+                    this.expText.gameObject.SetActive(true);
+
+                    this.scoreModeTitle.text = param.scoreModeTitle;
+                    this.levelScoreTitle.text = param.levelScoreTitle;
+                    this.levelScore.text = param.levelScore;
+
+                    this.gradeValueTitle.text = param.gradeValueTitle;
+                    this.gradeValue.text = param.gradeValue;
+
+                    this.totalTitle.text = param.totalTitle;
+                    this.totalScore.text = param.totalScore;
+
+                    this.scoreModeBonusTitle.text = param.scoreModeBonusTitle;
+                    this.decoBonusTitle.text = param.decoBonusTitle;
+                    this.decoBonusScore.text = param.decoBonusScore;
+
                     break;
             }
 

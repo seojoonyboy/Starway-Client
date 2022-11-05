@@ -15,6 +15,27 @@ namespace com.snowballs.SWHJ.client.view
     {
         public class Params
         {
+            public WWWFile.DownloadPath namePath;
+
+            public string themeText;
+            public string cardText;
+
+            public string levelTitle;
+            public string levelText;
+
+            public string decoTitle;
+            public string decoText;
+
+            public string bonusTitle;
+            public string bonusScore;
+
+            public string bonusMaxTitle;
+            public string bonusMaxScore;
+
+            public string expText;
+
+            public int levelSection;
+
             public CardLargeView.Params selectedDecoCard;
 
             public List<MyCardPartStatusView.Param> partParams;
@@ -86,6 +107,37 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject noneObj;
         [SerializeField] private GameObject infoObj;
 
+
+        [Header("Info")]
+        [SerializeField] private RawImage nameImage;
+
+        [SerializeField] private TMP_Text themeText;
+        [SerializeField] private TMP_Text cardText;
+
+        [SerializeField] private GameObject starObj;
+        [SerializeField] private GameObject[] stars;
+
+      //  [SerializeField] private GameObject gradeUpButton;
+      //  [SerializeField] private GameObject gradeUpNew;
+
+        [SerializeField] private TMP_Text levelTitle;
+        [SerializeField] private TMP_Text levelText;
+
+        [SerializeField] private TMP_Text decoTitle;
+        [SerializeField] private TMP_Text decoCount;
+
+        [SerializeField] private TMP_Text bonusTitle;
+        [SerializeField] private TMP_Text bonusScore;
+
+        [SerializeField] private TMP_Text bonusMaxTitle;
+        [SerializeField] private TMP_Text bonusMaxScore;
+
+        /*  [SerializeField] private GameObject levelSectionObj;
+          [SerializeField] private TMP_Text levelSection;
+          [SerializeField] private GameObject[] levelIcons;
+          [SerializeField] private GameObject levelHelpButton;*/
+
+
         [SerializeField] private Button leftDecoButton;
         [SerializeField] private Button rightDecoButton;
 
@@ -144,6 +196,35 @@ namespace com.snowballs.SWHJ.client.view
 
             if (param.selectedDecoCard != null)
             {
+                this.nameImage.SetTexture(param.namePath);
+
+                this.themeText.text = param.themeText;
+                this.cardText.text = param.cardText;
+
+                for (int i = 0; i < this.stars.Length; i++)
+                {
+                    if (i < (int)param.grade)
+                    {
+                        this.stars[i].gameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        this.stars[i].gameObject.SetActive(false);
+                    }
+                }
+
+                this.levelTitle.text = param.levelTitle;
+                this.levelText.text = param.levelText;
+
+                this.decoTitle.text = param.decoTitle;
+                this.decoCount.text = param.decoText;
+
+                this.bonusTitle.text = param.bonusTitle;
+                this.bonusScore.text = param.bonusScore;
+
+                this.bonusMaxTitle.text = param.bonusMaxTitle;
+                this.bonusMaxScore.text = param.bonusMaxScore;
+
                 this.noneObj.gameObject.SetActive(false);
                 this.infoObj.gameObject.SetActive(true);
                 this.selectedCard.gameObject.SetActive(true);
