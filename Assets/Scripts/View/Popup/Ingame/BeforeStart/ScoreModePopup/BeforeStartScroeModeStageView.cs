@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Artistar.Puzzle.Core;
+using com.snowballs.SWHJ.client.model;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using Newtonsoft.Json.Linq;
@@ -129,12 +130,12 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
                     Clear clear = new Clear();
                     clear.FromJObject(o);
 
-                    string iconPath = GetClearIconName(clear.type);
-                        
+                    string iconPath = GameStorage.StageStorage.GetClearIconName(clear.type);
+                    
                     if (!string.IsNullOrEmpty(iconPath) && (clear.total != 0))
                     {
                         var texture = Resources.Load(
-                            "Blocks/MissionIcon/" + GetClearIconName(clear.type), 
+                            "Blocks/MissionIcon/" + GameStorage.StageStorage.GetClearIconName(clear.type), 
                             typeof(Texture2D)) as Texture2D;
 
                         Transform itemTf = this.missionIconParent.GetChild(index);
@@ -149,29 +150,6 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
                     index++;
                 }
             }
-        }
-        
-        
-        string GetClearIconName(ClearType type)
-        {
-            if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
-            {
-                if (type == ClearType.IronBox) return "427";
-                else if (type == ClearType.Vault) return "426";
-                else return "422";
-            }
-            else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
-            {
-                return "417";
-            }
-
-            if ((int)type == 0)
-            {
-                return String.Empty;
-            }
-            string iconName = ((int)type).ToString();
-            // SBDebug.Log("Icon Name : " + iconName);
-            return iconName;
         }
     }
 
@@ -294,8 +272,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
 
     public void OnClickStartBtn()
     {
-        int dummyStage = 0;
-        this.onClickStartCallback?.Invoke(dummyStage);
+        this.onClickStartCallback?.Invoke(this.dataIndex);
     }
 
     private void OnDestroy()

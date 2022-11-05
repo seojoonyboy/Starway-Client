@@ -106,18 +106,22 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         cellView.name = "Cell " + dataIndex.ToString();
 
         // pass in a reference to our data 
-        cellView.SetData(_data[dataIndex], dataIndex, InitializeTween, TweenUpdated, TweenEnd, (stageNumber) =>
+        cellView.SetData(_data[dataIndex], dataIndex, InitializeTween, TweenUpdated, TweenEnd, (dataIndex) =>
         {
-            this.OnClickStartBtn(stageNumber);
+            this.OnClickStartBtn(
+                _data[dataIndex].stageData, 
+                _data[dataIndex].thumbnailTexture, 
+                _data[dataIndex].stageJsonText
+            );
         });
 
         // return the cell to the scroller
         return cellView;
     }
 
-    private void OnClickStartBtn(int stageNumber)
+    private void OnClickStartBtn(ScoreModeStageSon scoreModeStageSon, Texture2D thumbnailTexture, string stageJsonText)
     {
-        this.scoreModePopup.OnTriggerOk();
+        this.scoreModePopup.OnStartButton(scoreModeStageSon, thumbnailTexture, stageJsonText);
     }
 
     private void TweenEnd(int dataIndex, int cellViewIndex)
