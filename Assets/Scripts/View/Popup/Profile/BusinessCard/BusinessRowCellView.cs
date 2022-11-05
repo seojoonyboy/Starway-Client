@@ -23,7 +23,6 @@ namespace com.snowballs.SWHJ.client.view
     {
         [SerializeField] GameObject slot;
         [SerializeField] GameObject mainIcon;
-        [SerializeField] GameObject frame;
         [SerializeField] RawImage texImage;
         [SerializeField] GameObject lockObj;
         [SerializeField] GameObject equipObj;
@@ -62,8 +61,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             slot.GetComponent<Button>().interactable=(data != null);
             mainIcon.SetActive(data != null);
-            frame.SetActive(data != null);
-
+            
 
             if (data != null)
             {

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.view;
 using TMPro;
 using Unity.VisualScripting;
@@ -11,6 +12,9 @@ namespace com.snowballs.SWHJ.client.view
     public class ShopView : View
     {
         [SerializeField] private ShopMileagePanelView mileagePanelView;
+        public ParticleSystem particle;
+        public ParticleSystem particle2;
+        public ParticleSystem particle3;
         public ShopMileagePanelView MileagePanelView
         {
             get
@@ -57,6 +61,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this._Toggle(ToggleType.Recommend);
+            particle.Play();
             this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
         }
         
@@ -64,6 +69,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this._Toggle(ToggleType.Resource);
+            particle2.Play();
             this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
         }
 
@@ -71,6 +77,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this._Toggle(ToggleType.Mileage);
+            particle3.Play();
             this.DoEvent(ToggleType.Mileage, this.mileageToggleBtn.gameObject);
         }
 
@@ -82,9 +89,11 @@ namespace com.snowballs.SWHJ.client.view
             this.resourcePanelView.gameObject.SetActive(type == ToggleType.Resource);
             this.recommendPanelView.gameObject.SetActive(type == ToggleType.Recommend);
 
+           
+
             this.mileageToggleBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Mileage);
             this.mileageToggleBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Mileage);
-            
+
             this.resourcePanelBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Resource);
             this.resourcePanelBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Resource);
             
@@ -95,12 +104,18 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ToggleType.Mileage:
                     this.mileagePanelView.Refresh();
+                    MoveEffect.CategotyEffect(this.mileageToggleBtn.transform.Find("On").gameObject);
+                    MoveEffect.ShopParticleEffect(this.mileageToggleBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Recommend:
                     this.recommendPanelView.Refresh();
+                    MoveEffect.CategotyEffect(this.recommendPanelBtn.transform.Find("On").gameObject);
+                    MoveEffect.ShopParticleEffect(this.recommendPanelBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Resource:
                     this.resourcePanelView.Refresh();
+                    MoveEffect.CategotyEffect(this.resourcePanelBtn.transform.Find("On").gameObject);
+                    MoveEffect.ShopParticleEffect(this.resourcePanelBtn.transform.Find("Image").gameObject);
                     break;
             }
             

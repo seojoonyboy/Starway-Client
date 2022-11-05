@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
@@ -32,6 +33,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI adHeaderText;
     [SerializeField] private TextMeshProUGUI adContext;
     [SerializeField] private TextMeshProUGUI adViewText;
+    [SerializeField] private GameObject mailBox;
 
     public new class Params : Popup.Params
     {
@@ -47,6 +49,11 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         public Int32? footerDescLocaleCode;
 
         public bool isADAvailable;
+    }
+
+    private void Start()
+    {
+        MoveEffect.Show(mailBox);
     }
 
     public override void OnOpen()

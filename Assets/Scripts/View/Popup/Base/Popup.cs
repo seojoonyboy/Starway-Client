@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Video;
+using Assets.Scripts.Particle;
 
 public class Popup : View
 {
@@ -141,7 +142,7 @@ public class Popup : View
         {
             //instance.transform.localScale = Vector3.zero;
             //doTweenAnim.DOPlay();
-            doTweenAnim.Show();
+            doTweenAnim.Show();            
             //doTweenAnim.DOLocalMoveY();                             
             //doTweenAnim.DOLocalMoveX();
         }
