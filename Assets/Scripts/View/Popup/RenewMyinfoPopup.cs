@@ -79,6 +79,8 @@ public class RenewMyinfoPopup : Popup
         public Int32? haveCardNumberTextLocaleCode;
         public Int32? inventoryStatusTextLocaleCode;
         public Int32? totalCardCode;
+        public Int32? profileChange;
+        public Int32? businessCardChange;
 
 
         public List<MyCardMainLeaderView.Param> cardParams;
@@ -209,6 +211,8 @@ public class RenewMyinfoPopup : Popup
             this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
         }
 
+        Debug.Log("leaderCardHeaderText : " + this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value));
+
         //if (pB.gameConfigButtonLocaleCode.HasValue)
         //{
         //    this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
@@ -219,21 +223,31 @@ public class RenewMyinfoPopup : Popup
             this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
 
-        if(pB.subPanelHeader2LocaleCode.HasValue)
+        if(pB.profileChange.HasValue)
         {
-            this.profileText.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
+            this.profileText.text = this.GetSystemLocale(pB.profileChange.Value);
+        }
+
+        if(pB.businessCardChange.HasValue)
+        {
+            this.businesscardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
         }
         
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
         {
-            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);            
+            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
+
+            this.totalValue.text = localeText
+                 .Replace("{0}", myCardStorage.MyCardCount.ToString())
+                .Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
 
         if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
         {
             string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
         }
+
         
         string _localeText = this.GetSystemLocale(pB.totalCardCode.Value);
         
@@ -244,14 +258,14 @@ public class RenewMyinfoPopup : Popup
 
         
 
-        if ((pB.totalCardCode.HasValue))
-        {
+        //if ((pB.totalCardCode.HasValue))
+        //{
             
-            this.totalValue.text = _localeText
-                 .Replace("{0}", myCardStorage.MyCardCount.ToString())
-                .Replace("{1}", myCardStorage.AllCardCount.ToString());
-        }
-        this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
+        //    this.totalValue.text = _localeText
+        //         .Replace("{0}", myCardStorage.MyCardCount.ToString())
+        //        .Replace("{1}", myCardStorage.AllCardCount.ToString());
+        //}
+        //this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
         //Debug.Log("보유 수 : " + myCardStorage.MyCardCount);
         //Debug.Log("전체 수 : " + myCardStorage.AllCardCount);
 
