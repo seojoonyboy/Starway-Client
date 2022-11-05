@@ -72,7 +72,8 @@ public class TextInpupPopup : Popup
         if (pB.needCostIcon)
         {
             this.costIconGroupObj.SetActive(true);
-            Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_DIAMOND.ToString());
+            //Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_DIAMOND.ToString());
+            Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_COIN.ToString());
             confirmBtnIcon.sprite = spr;
         }
         else { this.costIconGroupObj.SetActive(false); }
@@ -93,22 +94,27 @@ public class TextInpupPopup : Popup
         }
 
         this.confirmButton.interactable = pB.defaultButtonInteractable;
-        this.inputField.onValueChanged.AddListener(this.OnInputFieldChanged);
+        this.inputField.onValueChanged.AddListener(this.OnInputFieldChanged);        
     }
 
     private void OnInputFieldChanged(string inputText)
     {
         Params param = (Params)this.paramBuffer;
-
+        
         if (!this.confirmButton.interactable)
+        {            
             this.confirmButton.interactable = true;
+        }            
 
         if (param.isChangeNickname)
-        {
+        {            
             if (inputField.text.Equals(param.nickname))
-            {
+            {                
                 if (this.confirmButton.interactable)
+                {                    
                     this.confirmButton.interactable = false;
+                    this.confirmBtnText.color = Color.black;
+                }                    
             }
         }
     }
