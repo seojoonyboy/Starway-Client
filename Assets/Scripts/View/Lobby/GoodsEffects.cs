@@ -186,7 +186,7 @@ public class GoodsEffects : MonoBehaviour
                                     {
                                         CopyGoods(PaymentItem.Gold);
                                     }
-                                    MoveEffect.GainPointEffect(gTextSequence, copyGoldPoint,0);
+                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,copyGoldPoint,0);
 
                                     GoodsView.Instance.SetGoldPoint(copyGoldPoint, "+" + string.Format("{0:#,0}", goldsCount * 100));
                                     GoodsView.Instance.GoldCount(goldsCount * 100);
@@ -222,7 +222,6 @@ public class GoodsEffects : MonoBehaviour
                         GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._heartTailEffect, heart, wayPoints[2]);
 
                         Sequence heartSequence = DOTween.Sequence();
-                        Sequence hTextSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
 
                         if(effect)
@@ -243,7 +242,7 @@ public class GoodsEffects : MonoBehaviour
                                     {
                                         CopyGoods(PaymentItem.Heart);
                                     }
-                                    MoveEffect.GainPointEffect(hTextSequence, copyHeartPoint,0);
+                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,copyHeartPoint,0);
 
                                     GoodsView.Instance.SetGoldPoint(copyHeartPoint,"+" + string.Format("{0:#,0}", heartCount * 100));
                                     GoodsView.Instance.GoldCount(heartCount * 100);

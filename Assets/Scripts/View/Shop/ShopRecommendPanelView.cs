@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
@@ -41,7 +42,7 @@ namespace com.snowballs.SWHJ.view
         }
 
         public List<RecommendProductType> ProductTypeList;
-
+        
         public void Start()
         {
             this.scroller.Delegate = this;
@@ -92,14 +93,14 @@ namespace com.snowballs.SWHJ.view
 
         public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
         {
-                RecommendCellView cellView = scroller.GetCellView(recommendCellViewPrefab) as RecommendCellView;
+            RecommendCellView cellView = scroller.GetCellView(recommendCellViewPrefab) as RecommendCellView;
 
-                cellView.name = dataIndex.ToString();
-                cellView.dataIndex = dataIndex;
-                cellView.cellIndex = cellIndex;
+            cellView.name = dataIndex.ToString();
+            cellView.dataIndex = dataIndex;
+            cellView.cellIndex = cellIndex;
+            cellView.SetData(this.onGetParamDelegate, onClickDelegate, this.onDetailDelegate);
 
-                cellView.SetData(this.onGetParamDelegate, onClickDelegate, this.onDetailDelegate);
-                return cellView;
+            return cellView;
         }
         public void OnClickRecommend(GameObject go)
         {

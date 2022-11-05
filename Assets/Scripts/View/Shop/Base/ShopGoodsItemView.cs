@@ -1,7 +1,10 @@
 
+using Assets.Scripts.Particle;
+using BestHTTP.Extensions;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -35,6 +38,7 @@ namespace com.snowballs.SWHJ.view
 
         public void Refresh(Param param)
         {
+            StartCoroutine(WaitEffect(param));
             if (this.background != null)
             {
                 this.background.SetTexture(param.background, true);
@@ -69,6 +73,22 @@ namespace com.snowballs.SWHJ.view
                 if (this.bonus != null)
                     this.bonus.gameObject.SetActive(true);
             }
+        }
+        IEnumerator WaitEffect(Param p)
+        {
+            yield return null;
+            if(p.payment==PaymentItem.None)
+            {
+                int i = this.gameObject.name.ToInt32();
+                i = i + 5;
+                MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOLDDIA, this.gameObject, 0, 0, i.ToString());
+            }
+            else if(p.payment==PaymentItem.Mileage)
+            {
+                MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.MILEAGE, this.gameObject, 0, 0, this.gameObject.name);
+            }
+            else
+                MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOLDDIA, this.gameObject, 0, 0, this.gameObject.name);
         }
         public virtual void Refresh() { }
     }
