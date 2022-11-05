@@ -251,7 +251,7 @@ public class RenewMyinfoPopup : Popup
                  .Replace("{0}", myCardStorage.MyCardCount.ToString())
                 .Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
-        //this.totalValue.text = "999 / 999";
+        this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
         //Debug.Log("보유 수 : " + myCardStorage.MyCardCount);
         //Debug.Log("전체 수 : " + myCardStorage.AllCardCount);
 
