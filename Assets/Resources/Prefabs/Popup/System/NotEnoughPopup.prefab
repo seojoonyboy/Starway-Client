@@ -1166,6 +1166,7 @@ GameObject:
   - component: {fileID: 694879193051759184}
   - component: {fileID: 7864659047435472724}
   - component: {fileID: 4093742167170301831}
+  - component: {fileID: 5648161513252080316}
   m_Layer: 5
   m_Name: ConfirmBtn
   m_TagString: Untagged
@@ -1419,6 +1420,20 @@ MonoBehaviour:
   optionalRotationMode: 0
   optionalScrambleMode: 0
   optionalString: 
+--- !u!114 &5648161513252080316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6715075776031487340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66b86ad304256ae40817a13762d341e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0.8509804, g: 0.8509804, b: 0.8509804, a: 1}
+  _effectDuration: 0.3
 --- !u!1 &7193556001656177632
 GameObject:
   m_ObjectHideFlags: 0

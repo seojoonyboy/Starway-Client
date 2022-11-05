@@ -144,9 +144,7 @@ public class RenewMyinfoPopup : Popup
 
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         int equipedProfile = playerStorage.EquipedProfile;
-
-        UnityEngine.Debug.Log("equipedProfile" + equipedProfile);
-
+        
         if (equipedProfile != 0)
         {
             var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
@@ -244,7 +242,7 @@ public class RenewMyinfoPopup : Popup
                .Replace("{0}", myCardStorage.MyCardCount.ToString())
               .Replace("{1}", myCardStorage.AllCardCount.ToString());
 
-        Debug.Log(totalValue.text);
+        
 
         if ((pB.totalCardCode.HasValue))
         {
@@ -328,7 +326,8 @@ public class RenewMyinfoPopup : Popup
         p.isCloseBtnNeed = true;
         p.needCostIcon = true;
         p.defaultInputVal = GameStorage.Instance.GetStorage<PlayerStorage>().PlayerName;
-        p.defaultButtonInteractable = false;
+        //p.defaultButtonInteractable = false;
+        p.defaultButtonInteractable = true;
         p.placeholderLocaleCode = 15202;
 
         p.isChangeNickname = true;
