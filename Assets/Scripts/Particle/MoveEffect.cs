@@ -1,8 +1,7 @@
-﻿using Coffee.UIEffects;
+﻿using BestHTTP.Extensions;
+using Coffee.UIEffects;
 using com.snowballs.SWHJ.client.view;
 using DG.Tweening;
-using StansAssets.Foundation.Extensions;
-using Unity.VisualScripting;
 using UnityEngine;
 using Sequence = DG.Tweening.Sequence;
 
@@ -16,6 +15,14 @@ namespace Assets.Scripts.Particle
             Left = -300,
             Low = 600,
         }
+        public enum MOVETYPE
+        {
+            PROFILE,
+            GOODS,
+            SHOP,
+            GOLDDIA,
+            MILEAGE
+        }
 
         // SlideMoveEffect
         // 로딩시간이 너무 짧아서 이동 자연스럽게 하기위해 시간 추가
@@ -25,11 +32,11 @@ namespace Assets.Scripts.Particle
         private const float endValue = 0;
         private const float sceneSurviveTime = 1.0f;
 
-        public delegate void SlideMoveXComplete();
-        public static SlideMoveXComplete slideMoveXCallback { private set; get; }
+        public delegate void MenuIconMoveComplete();
+        public static MenuIconMoveComplete menuIconMoveCallback { private set; get; }
 
-        public delegate void SlideMoveYComplete();
-        public static SlideMoveYComplete slideMoveYCallback { private set; get; }
+        public delegate void MoveYComplete();
+        public static MoveYComplete moveYCallback { private set; get; }
 
         public delegate void IconMoveComplete();
         public static IconMoveComplete iconMoveCallback{ private set; get; }
@@ -45,8 +52,10 @@ namespace Assets.Scripts.Particle
         public static PopUpComplete popupCallback { private set; get; }
 
 
-        public static Sequence iconSequence;
         public static Sequence menuSequence;
+        public static Sequence[] moveYSequence = new Sequence[5];
+
+        public static Sequence iconSequence;
         public static Sequence cardSequence;
         public static Sequence sceneChangeSequence;
 
@@ -56,10 +65,10 @@ namespace Assets.Scripts.Particle
         public static Sequence popupSequence;
 
 
-        public static void SlideMoveXFadeEffect(GameObject icon,GameObject choseObj, SlideMoveXComplete callback=null)
+        public static void MenuIconMoveEffect(GameObject icon,GameObject choseObj, MenuIconMoveComplete callback =null)
         {
             menuSequence.SetId("Menu");
-            slideMoveXCallback = callback;
+            menuIconMoveCallback = callback;
 
             menuSequence = DOTween.Sequence()
                     .Append(icon.transform.DOMoveX(choseObj.transform.position.x, LoadingIndicator.instance.survivalTime + slideSurviveTime).SetEase(Ease.Linear))
@@ -68,17 +77,65 @@ namespace Assets.Scripts.Particle
                         DOTween.Kill("Menu");
                     }));
         }
-        public static void SlideMoveYFadeEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
-        {
-            slideMoveYCallback = callback;
 
-            sequence = DOTween.Sequence()
+        public static void MoveYEffect(MOVETYPE moveType, GameObject icon, float startPos = 0.0f, float returnPos = 0.0f, string index = "", int GoldDiaNum = 0, MoveYComplete callback = null)
+        {
+            moveYCallback = callback;
+
+            switch (moveType)
+            {
+                case MOVETYPE.SHOP:
+                    moveYSequence[0].SetId("Shop");
+                    int i = index.ToInt32();
+                    moveYSequence[0] = DOTween.Sequence()
+                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0))
+                    .Join(icon.transform.DOLocalMoveY(-500 * i, 1).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    {
+                        //DOTween.Kill("Shop");
+                    });
+                    break;
+                case MOVETYPE.GOLDDIA:
+                    moveYSequence[1].SetId("GoldDia");
+                    i = index.ToInt32();
+                    moveYSequence[1] = DOTween.Sequence()
+                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0))
+                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    {
+                        //DOTween.Kill("GoldDia");
+                    });
+                    break;
+                case MOVETYPE.MILEAGE:
+                    moveYSequence[2].SetId("Mileage");
+                    i = index.ToInt32();
+                    moveYSequence[2] = DOTween.Sequence()
+                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0))
+                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    {
+                        //DOTween.Kill("Mileage");
+                    });
+                    break;
+                case MOVETYPE.GOODS:
+                    moveYSequence[3].SetId("Goods");
+                    icon.SetActive(true);
+                    moveYSequence[3] = DOTween.Sequence()
+                    .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
+                    .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
+                    {
+                        //DOTween.Kill("Goods");
+                    }));
+                    break;
+                default:
+                    moveYSequence[4].SetId("default");
+                    moveYSequence[4] = DOTween.Sequence()
                     .Append(icon.transform.DOLocalMoveY(returnPos, 0.5f).From(startPos, false))
                     .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
                     {
-                        sequence.Kill();
+                        //DOTween.Kill("default");
                     }));
+                    break;
+            }
         }
+
         public static void CategotyEffect(GameObject icon, CategoryComplete callback = null)
         {
             changeEffectSequence.SetId("Category");
@@ -105,24 +162,6 @@ namespace Assets.Scripts.Particle
                     {
                         DOTween.Kill("ShopParticle");
                         icon.SetActive(false);
-                    }));
-        }
-        public static void GainPointEffect(Sequence sequence, GameObject icon, float startPos, float returnPos = 0.0f, SlideMoveYComplete callback = null)
-        {
-            // 호출 될때 재시작
-            // 정적으로 호출된 변수들은 호출될때 DOTween으로 호출
-            sequence.SetId("Point");
-            DOTween.Restart("Point");
-
-            icon.SetActive(true);
-            slideMoveYCallback = callback;
-
-            sequence = DOTween.Sequence()
-                    .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
-                    .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 2).From(0).OnComplete(() =>
-                    {
-                        icon.SetActive(false);
-                        sequence.Kill();
                     }));
         }
         public static void IconMoveEffect(GameObject icon, IconDirection direction,
@@ -189,16 +228,16 @@ namespace Assets.Scripts.Particle
 
         public static void Show(GameObject popupName, PopUpComplete callback = null)
         {
-         
+
             popupSequence.SetId("popup");
 
             popupCallback = callback;
 
-            popupSequence = DOTween.Sequence().OnStart(() => 
+            popupSequence = DOTween.Sequence().OnStart(() =>
             {
                 popupName.GetComponent<CanvasGroup>().alpha = 0;
                 popupName.transform.localScale = new Vector3(1, 0.4f, 1);
-                popupName.transform.localPosition = Vector3.back * 3;                
+                popupName.transform.localPosition = Vector3.back * 3;
             })
             .Join(popupName.transform.DOMoveZ(1, .1f)).SetEase(Ease.InBack)
             .Join(popupName.GetComponent<CanvasGroup>().DOFade(1, .5f))
@@ -216,7 +255,7 @@ namespace Assets.Scripts.Particle
             //    //GetComponent<Material>().SetAlpha(0);
 
             //})
-            //.Append(transform.DOScale(1f, .2f).SetEase(curve))            
+            //.Append(transform.DOScale(1f, .2f).SetEase(curve))
             //.Join(transform.DOScaleY(.5f, .2f).SetEase(curve))
             //.Join(transform.DOMoveZ(1, .1f)).SetEase(curve)
             //.Join(transform.DOScaleY(1, .2f).SetEase(curve))

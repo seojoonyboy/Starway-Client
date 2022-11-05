@@ -1,3 +1,4 @@
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using System.Collections;
@@ -49,6 +50,7 @@ namespace com.snowballs.SWHJ.view
             for (int i = 0; i < goldItems.Count; i++)
             {
                 this.goldItems[i].Refresh(param.goldItemParams[i]);
+                
             }
 
             for (int i = 0; i < diamondItems.Count; i++)
@@ -66,7 +68,7 @@ namespace com.snowballs.SWHJ.view
                 this.adImage.gameObject.SetActive(false);
             }
         }
-
+        
         public void OnClickAd(GameObject go)
         {
             this.DoEvent(EVENT.Ad, go);

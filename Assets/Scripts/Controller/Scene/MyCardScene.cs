@@ -210,7 +210,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
             GameScene.Instance.GoodsView.OnGoldDecoMode();
-            MoveEffect.SlideMoveYFadeEffect(goodsView, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
 
         public void OnCardBook(GameObject go)
