@@ -39,10 +39,13 @@ public class BeforeStartScoreModeDetailPopup : Popup
     [SerializeField] private GameObject timeAttackDashBoard;
     [SerializeField] private GameObject scoreModeDashBoard;
     [SerializeField] private Transform missionIconParent;
+
+    private int stageCode;
+    private string stageJsonData;
     
     public new class Params : Popup.Params
     {
-        public ScoreModeStageSon scoreModeInfo;
+        public ScoreModeStageSon scoreModeStageSon;
         public string stageJsonData;
         public Texture2D thumbnailTexure;
     }
@@ -52,6 +55,9 @@ public class BeforeStartScoreModeDetailPopup : Popup
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;
+        this.stageCode = pB.scoreModeStageSon.Code;
+        this.stageJsonData = pB.stageJsonData;
+        
         this.InitThumbnailImage(pB);
         this.InitLocales(pB);
         this.InitDashBoard(pB);
@@ -64,7 +70,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
         int stageMode = null != header["mode"] ? (int)header["mode"] : 0;
         JArray clears = obj["clears"] as JArray;
         
-        var type = p.scoreModeInfo.StageType;
+        var type = p.scoreModeStageSon.StageType;
         bool isTimeAttack = type == 1;
         if (isTimeAttack)
         {
@@ -122,7 +128,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
     {
         this.battleModeHeaderText.text = LocaleController.GetSystemLocale(400);
         this.levelHeaderText.text = LocaleController.GetSystemLocale(411)
-            .Replace("{0}", p.scoreModeInfo.Code.ToString());
+            .Replace("{0}", p.scoreModeStageSon.Code.ToString());
 
         this.boosterItemHeaderText.text = LocaleController.GetSystemLocale(450);
         this.startButtonText.text = LocaleController.GetSystemLocale(415);
@@ -141,6 +147,24 @@ public class BeforeStartScoreModeDetailPopup : Popup
             new Rect(0.0f, 0.0f, width, height), 
             new Vector2(0.5f, 0.5f)
         );
+    }
+
+    public void OnClickStartBtn()
+    {
+        result.args = new StartResult(this.stageCode, this.stageJsonData);
+        this.OnTriggerOk();
+    }
+
+    public class StartResult
+    {
+        public int stageCode;
+        public string stageJsonText;
+
+        public StartResult(int stageCode, string stageJsonText)
+        {
+            this.stageCode = stageCode;
+            this.stageJsonText = stageJsonText;
+        }
     }
 
     public void OnClickCloseBtn()
