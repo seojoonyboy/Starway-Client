@@ -1317,6 +1317,7 @@ MonoBehaviour:
   scroller: {fileID: 3381975570255360652}
   cellViewPrefab: {fileID: 6260379388293651189, guid: 1ee2f45b6df2f0d42ac1cd88e58c322b, type: 3}
   cellHeight: 120
+  period: {fileID: 3092427870386666019}
 --- !u!114 &2047976880689641358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2586,7 +2587,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 2022.12.31 14:00 ~ 2022.12.31 14:00
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
   m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
