@@ -40,6 +40,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
     [SerializeField] private GameObject scoreModeDashBoard;
     [SerializeField] private Transform missionIconParent;
 
+    [SerializeField] private BoosterItemView[] boosterItemViews;
+    
     private int stageCode;
     private string stageJsonData;
     

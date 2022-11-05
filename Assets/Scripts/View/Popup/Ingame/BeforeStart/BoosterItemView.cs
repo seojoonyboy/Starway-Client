@@ -64,6 +64,8 @@ public class BoosterItemView : MonoBehaviour
 
     private void Start()
     {
+        if(parmBuffer == null) return;
+        
         if (parmBuffer.state == State.Unlimited)
         {
             this.isSelected = true;
