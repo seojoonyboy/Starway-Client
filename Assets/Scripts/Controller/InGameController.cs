@@ -423,14 +423,29 @@ public class InGameController : BaseController
             this.OpenStageClearPopup();
             return;
         }
-        
-        //턴 수가 남았는가?
-        if (this.stage.remainTurn <= 0)
+
+        if (!InGameController.isScoreModeSelected)
         {
-            this.isPopupAppeared = true;
-            stageController.lockInput = true;
-            this.OpenGameOverPopup();
-            return;
+            CheckRemainTurn();
+        }
+        else
+        {
+            if (this.stage.mode == Mode.NormalAndTime)
+            {
+                CheckRemainTurn();
+            }
+        }
+
+        void CheckRemainTurn()
+        {
+            //턴 수가 남았는가?
+            if (this.stage.remainTurn <= 0)
+            {
+                this.isPopupAppeared = true;
+                stageController.lockInput = true;
+                this.OpenGameOverPopup();
+                return;
+            }
         }
     }
 

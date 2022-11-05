@@ -5,13 +5,16 @@ using System.Linq;
 
 using TMPro;
 using DG.Tweening;
+using Newtonsoft.Json.Linq;
 
 using UnityEngine;
 using UnityEngine.UI.Extensions;
 
+using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -22,10 +25,13 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private Transform content;
 
     [SerializeField] private TextMeshProUGUI rightTopHeaderText;
+
+    private LobbyView lobbyView;
     
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
+        public LobbyView lobbyView;
     }
 
     public override void OnOpen()
@@ -33,6 +39,7 @@ public class BeforeStartScoreModePopup : Popup
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;
+        this.lobbyView = pB.lobbyView;
         
         this.SetSeasonData(pB);
         StartCoroutine(this.SetStageData(pB));
@@ -300,13 +307,25 @@ public class BeforeStartScoreModePopup : Popup
     public void OnStartButton(ScoreModeStageSon scoreModeStageSon, Texture2D thumbnailTexture, string stageJsonText)
     {
         BeforeStartScoreModeDetailPopup.Params popupParam = new BeforeStartScoreModeDetailPopup.Params();
-        popupParam.scoreModeInfo = scoreModeStageSon;
+        popupParam.scoreModeStageSon = scoreModeStageSon;
         popupParam.thumbnailTexure = thumbnailTexture;
         popupParam.stageJsonData = stageJsonText;
         
         Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>
         {
-            
+            if (result.isOnOk)
+            {
+                this.OnTriggerX();
+                
+                BeforeStartScoreModeDetailPopup.StartResult args =
+                    (BeforeStartScoreModeDetailPopup.StartResult)result.args;
+                
+                InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
+                InGameController.isScoreModeSelected = true;
+                InGameController.selectedDummyJsonData = JObject.Parse(args.stageJsonText);
+                
+                this.lobbyView.OnScoreModeStartBtn();
+            }
         });
     }
 
