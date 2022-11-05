@@ -66,6 +66,8 @@ public class SeasonInfoView : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F1)) OnEndTime();
     }
 
+    private bool isInitTimer = false;
+    
     public void Refresh(Param p)
     {
         this.data = p.data;
@@ -106,12 +108,14 @@ public class SeasonInfoView : MonoBehaviour
         
         //버튼 활성화 유무 처리
         this.SetState();
-        this.InitTimer();
+        
+        if(isInitTimer) this.InitTimer();
     }
 
     private Coroutine timerCoroutine;
     private void InitTimer()
     {
+        this.isInitTimer = true;
         if(!this.IsCurrentSeason()) return;
         
         var signal = new CancellableSignal(() => { return this == null; });
