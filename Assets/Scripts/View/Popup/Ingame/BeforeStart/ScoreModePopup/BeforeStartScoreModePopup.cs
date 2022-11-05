@@ -26,6 +26,8 @@ public class BeforeStartScoreModePopup : Popup
 
     [SerializeField] private TextMeshProUGUI rightTopHeaderText;
 
+    [SerializeField] private BeforeStartScoreModeUserInfoView userInfoView;
+    
     private LobbyView lobbyView;
     
     public new class Params : Popup.Params
@@ -42,6 +44,8 @@ public class BeforeStartScoreModePopup : Popup
         this.lobbyView = pB.lobbyView;
         
         this.SetSeasonData(pB);
+        this.RefreshUserInfoView();
+        
         StartCoroutine(this.SetStageData(pB));
 
         this.rightTopHeaderText.text = LocaleController.GetSystemLocale(400);
@@ -51,6 +55,16 @@ public class BeforeStartScoreModePopup : Popup
     {
         Params pB = this.paramBuffer as Params;
         this.SetSeasonData(pB);
+    }
+
+    public void RefreshUserInfoView()
+    {
+        BeforeStartScoreModeUserInfoView.Param infoViewParam = new BeforeStartScoreModeUserInfoView.Param();
+        infoViewParam.userNickname = "닉네임을열두글자입니다.";
+        infoViewParam.scoreValue = 99999999;
+        infoViewParam.rankValue = 10;
+        infoViewParam.rankPercentage = 20;
+        this.userInfoView.Refresh(infoViewParam);
     }
 
     private void SetSeasonData(Params pB)
