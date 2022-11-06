@@ -15,6 +15,7 @@ public class GachaEventRewardCellView : EnhancedScrollerCellView
 
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text desc;
+
     [SerializeField] private Button receiveButton;
 
     public delegate Param OnGetParamDelegate(GachaEventRewardCellView view, int dataIndex);

@@ -72,7 +72,7 @@ public static class ViewController
 
         param.decorationPath = cardItem.GetDecorationPath(MyCardStorage.SizeType.Large);
 
-        param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Large);
+        param.backgroundSubPath = cardItem.GetBackgroundSubPath(MyCardStorage.SizeType.Large);
 
         param.effectPath = cardItem.GetEffectPath();
 

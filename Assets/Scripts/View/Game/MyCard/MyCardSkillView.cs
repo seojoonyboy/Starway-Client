@@ -75,6 +75,7 @@ namespace com.snowballs.SWHJ.client.view
             if(param.skillPath != null)
                 this.skillIcon.SetTexture(param.skillPath);
 
+            this.skillTitle.text = param.skillTitle;
             this.skillDesc.text = param.skillDesc;
 
             //this.rewardText.text = param.rewardText;

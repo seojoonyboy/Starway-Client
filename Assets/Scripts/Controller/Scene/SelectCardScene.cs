@@ -222,6 +222,18 @@ namespace com.snowballs.SWHJ.presenter
 
             param.background = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex].ProductImagePath;
             // param.trans = resolutionController.FixedBgRect;
+            param.isGachaEvent = data.StoreData.EventBool;
+
+            if(data.StoreData.EventBool)
+            {
+                var eventData = data.StoreData.GetCardGachaEvent();
+
+                param.isReceiveAvaliable = false;
+                param.eventDescText = string.Format(LocaleController.GetLocale(eventData.First().GetProductLocaleByGachaEventLocale()), eventData.First().GachaCount);
+                param.maxValueText = string.Format("/{0}",  eventData.Last().GachaCount);
+                param.valueText = "0";
+            }
+
             param.title = LocaleController.GetLocale(data.StoreData.GetProductLocaleByNameLocale());
             param.desc = LocaleController.GetLocale(data.StoreData.GetProductLocaleByDesLocale());
 
@@ -1576,13 +1588,18 @@ namespace com.snowballs.SWHJ.presenter
 
             param.isCloseBtnNeed = true;
 
-            param.items = new List<GachaEventRewardCellView.Param>();
+            var data = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex];
+            var eventData = data.StoreData.GetCardGachaEvent();
 
-            for (int i = 0; i < 2; i++)
+            param.items = new List<GachaEventRewardCellView.Param>();
+            param.period = string.Format("{0} ~ {1}", data.SellEndAt.ToString("yyyy-MM-dd HH:mm"), data.SellEndAt.ToString("yyyy-MM-dd HH:mm"));
+     
+            for (int i = 0; i < eventData.Count; i++)
             {
                 GachaEventRewardCellView.Param itemParam = new GachaEventRewardCellView.Param();
-                itemParam.title = (i + 1).ToString() + " 달성 보상";
-                itemParam.desc = "동해물가가가가가가가가가";
+                itemParam.title = string.Format("●카드뽑기 {0}회", eventData[i].GachaCount);
+                itemParam.desc = string.Format(LocaleController.GetLocale(eventData[i].GetProductLocaleByGachaEventLocale()), eventData[i].GachaCount);
+          
                 itemParam.viewType = GachaEventRewardCellView.ViewType.Receive;
 
                 param.items.Add(itemParam);
@@ -1592,12 +1609,13 @@ namespace com.snowballs.SWHJ.presenter
             {
                 SBDebug.Log("dataIndex = " + dataIndex);
 
-                if(dataIndex == 1)
+                if(eventData[dataIndex].RewardType == 2)
                 {
-                    this.OpenSelectEventCardPopup(popup);
+                    this.OpenSelectEventCardPopup(popup, data);
                 }
                 else
                 {
+                    // 랜덤선택 서버 api.
                     popup.Close();
                 }
             };
@@ -1616,11 +1634,33 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        void OpenSelectEventCardPopup(Popup pop)
+        void OpenSelectEventCardPopup(Popup pop, StoreStorage.CardGachaData data)
         {
             SelectEventCardPopup.Params param = new SelectEventCardPopup.Params();
 
-            param.items = GetCardParam(0);
+            List<SelectEventCardRowCellView.Params> cardParams = new List<SelectEventCardRowCellView.Params>();
+            var cardList = data.StoreData.GetPackageCode();
+
+            for (int i = 0; i < cardList.Count; i++)
+            {
+                if (cardList[i].EventBoolean)
+                {
+                    SelectEventCardRowCellView.Params itemParam = new SelectEventCardRowCellView.Params();
+
+                    itemParam.cardParam = new CardSmallView.Params();
+
+                    CardDto dto = new CardDto(cardList[i].CardCode, 0, 0, null, null, "", "", "");
+                    MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(dto);
+
+                    itemParam.cardParam = ViewController.GetSmallCardView(cardItem);
+                    itemParam.nameText = cardItem.CardName;
+                    itemParam.isSelected = false;
+                    itemParam.isCount = false;
+                    cardParams.Add(itemParam);
+                }
+            }
+
+            param.items = cardParams;
             param.isCloseBtnNeed = true;
             pop.Hide();
 

@@ -6,6 +6,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
+using TMPro;
 
 public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -17,6 +18,8 @@ public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
 
     // 기본 Cell의 높이 값.
     [SerializeField] private float cellHeight;
+
+    [SerializeField] private TMP_Text period;
 
     GachaEventRewardCellView.OnGetParamDelegate onGetParamDelegate;
     GachaEventRewardCellView.OnClickReceiveDelegate onClickReceiveDelegate;
@@ -36,6 +39,7 @@ public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
     public new class Params : Popup.Params
     {
         public List<GachaEventRewardCellView.Param> items;
+        public string period;
         public GachaEventRewardCellView.OnClickReceiveDelegate onClickReceiveDelegate;
     }
 
@@ -62,17 +66,19 @@ public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
     {
         var items = param.items;
         this.maxCount = items.Count;
+        this.period.text = param.period;
 
         this.onClickReceiveDelegate = (view, dataIndex) =>
         {
             param.onClickReceiveDelegate(view, dataIndex);
         };
 
-        /*this.onGetParamDelegate = (cell, view, cellIndex, dataIndex) =>
-        {        
-            int index = cell.Di + dataIndex;
-            return GetCardParam(index, param.type);
-        };*/
+        this.onGetParamDelegate = (view, dataIndex) =>
+        {
+            return param.items[dataIndex];
+           // int index = cell.Di + dataIndex;
+           //  return GetCardParam(index, param.type);
+        };
    
         this.scroller.ReloadData();
     }

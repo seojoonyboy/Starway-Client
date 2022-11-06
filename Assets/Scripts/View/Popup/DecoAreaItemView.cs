@@ -24,7 +24,12 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text title;
         [SerializeField] private RawImage itemIcon;
+
+        [SerializeField] private GameObject onObj;
         [SerializeField] private TMP_Text itemName;
+
+        [SerializeField] private GameObject noneObj;
+        [SerializeField] private TMP_Text noneItemName;
 
         public void Refresh(Param param)
         {
@@ -40,7 +45,10 @@ namespace com.snowballs.SWHJ.client.view
                     this.title.text = param.title;
 
                     this.itemIcon.gameObject.SetActive(false);
-                    this.itemName.text = param.itemName;
+
+                    this.noneObj.gameObject.SetActive(true);
+                    this.onObj.gameObject.SetActive(false);
+                    this.itemName.text = this.noneItemName.text = param.itemName;
                     break;
 
                 case State.Equip:
@@ -49,8 +57,12 @@ namespace com.snowballs.SWHJ.client.view
                     this.title.text = param.title;
 
                     this.itemIcon.gameObject.SetActive(true);
+
+                    this.noneObj.gameObject.SetActive(false);
+                    this.onObj.gameObject.SetActive(true);
+
                     this.itemIcon.SetTexture(param.itemPath);
-                    this.itemName.text = param.itemName;
+                    this.itemName.text = this.noneItemName.text = param.itemName;
                     break;
             }
         }
