@@ -4555,7 +4555,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: dc3c24cefd9c1c44cacc4d21965a2481, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4e799c11004e1bd4b932275a54d36007, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -8843,6 +8843,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotateSpeed: 5
   loadingGaugeObj: {fileID: 906881530}
+  portraitImage: {fileID: 0}
   _survivalTime: 0
 --- !u!1 &1477648530
 GameObject:
