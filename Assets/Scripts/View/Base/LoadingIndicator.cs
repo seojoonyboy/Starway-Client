@@ -21,6 +21,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject loadingGaugeObj;
         [SerializeField] private Image portraitImage;
+        public Image PortraitImage => this.portraitImage;
       
         public static LoadingIndicator instance;
 
@@ -48,29 +49,31 @@ namespace com.snowballs.SWHJ.client.view
             {
                 LoadingIndicator.instance = this;
                 LoadingIndicator.instance.InActive();
-
-                this.InitPortraitDict();
             }
         }
 
-        private void InitPortraitDict()
+        public void InitPortraitDict()
         {
             if(SBDataSheet.Instance.IndicatorInfoSon == null) return;
             
             this.loadingIndicatorPortraitDict = new Dictionary<int, Texture2D>();
 
             var indicatorInfoSons = SBDataSheet.Instance.IndicatorInfoSon.Values;
+            int index = 0;
             foreach (IndicatorInfoSon indicatorInfoSon in indicatorInfoSons)
             {
                 string texturePath = LocaleController.GetIndicatorInfoLocalePath(indicatorInfoSon);
                 WWWFile.DownloadPath downloadPath =
                     new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, texturePath);
-                
+
+                var copyIndex = index;
                 TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
                 {
                     if(isSuccess)
-                        this.loadingIndicatorPortraitDict.Add(indicatorInfoSon.Code, texture);
+                        this.loadingIndicatorPortraitDict.Add(copyIndex, texture);
                 });
+
+                index++;
             }
         }
 

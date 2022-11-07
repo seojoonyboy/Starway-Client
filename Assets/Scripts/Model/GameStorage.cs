@@ -3,8 +3,9 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
-using UnityEngine;
 
+using UnityEngine;
+using Random = UnityEngine.Random;
 
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -13,12 +14,10 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.type;
+using com.snowballs.SWHJ.client.view;
 using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.presenter;
-using Unity.Services.Analytics.Internal;
-using Random = UnityEngine.Random;
 
 namespace com.snowballs.SWHJ.client.model
 {

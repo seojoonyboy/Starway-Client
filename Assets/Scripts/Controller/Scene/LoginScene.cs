@@ -125,6 +125,7 @@ public class LoginScene : Scene
                 GameStorage.PlayerStorage.InitDataSetTime(response.time);
 
                 this.GetCardList();
+                LoadingIndicator.instance.InitPortraitDict();
             }
         }, () =>
         {

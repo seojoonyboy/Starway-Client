@@ -8867,7 +8867,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotateSpeed: 5
   loadingGaugeObj: {fileID: 906881530}
-  portraitImage: {fileID: 0}
+  portraitImage: {fileID: 1511014289}
   _survivalTime: 0
 --- !u!1 &1477648530
 GameObject:
