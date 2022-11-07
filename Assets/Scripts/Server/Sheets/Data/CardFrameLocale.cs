@@ -12,5 +12,6 @@ namespace Snowballs.Sheets.Data
 		public String KoKR;
 		public String EnUS;
 		public String JaJP;
+		public String ThTH;
 	}
 }
