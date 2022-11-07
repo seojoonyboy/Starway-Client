@@ -6,6 +6,7 @@ using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view.ingame;
 using DG.Tweening;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -895,13 +896,13 @@ public class StageController : BaseController
     {
         InGameController inGameController = GetComponent<InGameController>();
         if (inGameController) {
-            foreach (Image image in inGameController.missionIcons) {
-                if (!image.gameObject.activeSelf) continue;
-                if (image.sprite == null) continue;
-                if (image.sprite.name.Contains(targetMissionImageName)) {
+            foreach (IngameMissionUIView uiView in inGameController.SelectedUpperUIView.GetMissionViews()) {
+                if (!uiView.gameObject.activeSelf) continue;
+                if (uiView.IconImage.sprite == null) continue;
+                if (uiView.IconImage.sprite.name.Contains(targetMissionImageName)) {
                     GameObject tailPrefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.MissionTail);
                     GameObject tailObj = Instantiate(tailPrefab, self.transform);
-                    Mission.OnTweenEffect(tailObj, self.transform, image.gameObject, image, () => { cb?.Invoke(); }); 
+                    Mission.OnTweenEffect(tailObj, self.transform, uiView.gameObject, uiView.IconImage, () => { cb?.Invoke(); }); 
                 } else {
                     cb?.Invoke();
                 }

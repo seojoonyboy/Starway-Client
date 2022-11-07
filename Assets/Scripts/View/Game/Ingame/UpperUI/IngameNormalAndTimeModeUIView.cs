@@ -1,0 +1,37 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace com.snowballs.SWHJ.client.view.ingame
+{
+    public class IngameNormalAndTimeModeUIView : IngameUpperUIView
+    {
+        [SerializeField] private TextMeshProUGUI prevScoreHeaderText;
+        [SerializeField] private TextMeshProUGUI prevScoreValueText;
+        
+        [SerializeField] private TextMeshProUGUI currentScoreHeaderText;
+        [SerializeField] private TextMeshProUGUI currentScoreValueText;
+
+        [SerializeField] private TextMeshProUGUI moveCountHeaderText;
+        [SerializeField] private Image moveCountLeftValue;
+        [SerializeField] private Image moveCountRightValue;
+
+        [SerializeField] private Transform missionIconParent;
+        
+        [SerializeField] private TextMeshProUGUI remainTimeValueText;
+
+        private void Start()
+        {
+            this.remainTimeValueText.text = string.Empty;
+        }
+
+        public void UpdatePlayTime(float playTimeSec)
+        {
+            var timeSpan = TimeSpan.FromSeconds(playTimeSec);
+            this.remainTimeValueText.text = string.Format("{0:hh\\:mm\\:ss}", timeSpan);
+        }
+    }
+}
