@@ -93,6 +93,9 @@ public class InGameController : BaseController
 
     private IngameUpperUIView selectedUpperUIView;
     public IngameUpperUIView SelectedUpperUIView => this.selectedUpperUIView;
+
+    [SerializeField] private IngameAnimController ingameAnimController;
+    public IngameAnimController IngameAnimController => this.ingameAnimController;
     
     // 게임 STATE
     public enum STATE
@@ -148,7 +151,8 @@ public class InGameController : BaseController
             portraitView.Refresh(roundPortraitParams);
         });
 
-        this.InitSkillCards();
+        CoroutineTaskManager.AddTask(this.InitSkillCards());
+        
         this.SetBoosterItems();
 
         this.RefreshBGMButton();
@@ -175,9 +179,13 @@ public class InGameController : BaseController
         }
         else if (this.stage.mode == Mode.TimeAttack)
         {
+            this.ingameAnimController.AppearStartAnim();
+            
             var signal = new CancellableSignal(() => { return this == null; });
             CoroutineTaskManager.AddTask(UpdateRemainTimeUITask(signal));
         }
+        
+        
 
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
@@ -362,9 +370,11 @@ public class InGameController : BaseController
             }
         }
     }
-
-    private void InitSkillCards()
+    
+    private IEnumerator InitSkillCards()
     {
+        yield return new WaitForSeconds(3.0f);
+        
         this.normalCardSkillController.gameObject.SetActive(false);
         this.rotationCardSkillController.gameObject.SetActive(false);
         
@@ -495,6 +505,7 @@ public class InGameController : BaseController
 
     private void OnTimeOut(StageController controller)
     {
+        this.ingameAnimController.AppearTimeOutAnim();
         SBDebug.Log("OnTimeOut");
     }
 
@@ -1602,14 +1613,16 @@ public class InGameController : BaseController
     {
         IngameTimeAttackModeUIView uiView = this.selectedUpperUIView as IngameTimeAttackModeUIView;
         
-        var wfef = new WaitForSeconds(1.0f);
+        var wfef = new WaitForEndOfFrame();
         
         do
         {
             yield return wfef;
             if (DateTime.MinValue != this.stage.startDate && !this.stage.IsCleared)
             {
-                if(uiView != null) uiView.UpdateRemainTime(this.stage.totalClearTime - this.stage.lastSeconds, this.stage.totalClearTime);
+                TimeSpan diff = DateTime.Now - this.stage.startDate;
+                float passedSeconds = (float)diff.TotalSeconds;
+                if(uiView != null) uiView.UpdateRemainTime(this.stage.totalClearTime - passedSeconds, this.stage.totalClearTime);
             }
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
         }
