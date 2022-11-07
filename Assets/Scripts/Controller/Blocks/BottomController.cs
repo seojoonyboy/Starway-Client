@@ -26,7 +26,7 @@ public class BottomController : BaseController
     {
         GameObject prefab = Resources.Load<GameObject>("Prefabs/bottomPrefab");
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
-        prefabObject.name = "BB" + block.ToString();
+        prefabObject.name = "BB-" + block.ToString();
 
         BottomController self = prefabObject.GetComponent<BottomController>();
         self.blockObject = prefabObject.transform.Find("Block").gameObject;

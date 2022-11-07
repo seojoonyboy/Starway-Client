@@ -20,9 +20,9 @@ namespace com.snowballs.SWHJ.presenter
     {
         [SerializeField] private TitleSceneResolutionController resolutionController;
         [SerializeField] private Camera sceneCam;
-        
+
         private readonly string zipPassword = "tmdkshansk";
-        
+
         public enum STATE
         {
             None,
@@ -48,11 +48,11 @@ namespace com.snowballs.SWHJ.presenter
 #endif
             this.ResizingCanvas();
         }
-        
+
         private void ResizingCanvas()
         {
             this.SetState(STATE.ResizingCanvas);
-            
+
             resolutionController.Open(() =>
             {
                 if (GameStorage.UID != 0)
@@ -71,18 +71,18 @@ namespace com.snowballs.SWHJ.presenter
             TitleView titleView = (TitleView)this.mainSceneView;
             string msg = "";
             titleView.UpdateLoadingText(msg);
-            
+
             //CI & BI 재생
             yield return titleView.ShowLogo();
-            
+
             GameScene.Instance.ResolutionController.SetBackgroundDark();
-            
+
             //네트워크 체크...
             this.SetState(STATE.NetworkCheck);
             msg = "Checking Network";
             titleView.UpdateLoadingText(msg);
             yield return WaitNetworkAvailableState();
-            
+
             sceneCam.clearFlags = CameraClearFlags.Depth;
             GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
 
@@ -92,15 +92,15 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.ServerCheck);
             msg = "Checking Server";
             titleView.UpdateLoadingText(msg);
-            
+
             //빌드 버전 체크
             this.SetState(STATE.BuildVersionCheck);
             msg = "Checking BuildVersion";
             titleView.UpdateLoadingText(msg);
-            
+
             //NetworkManager Open
             yield return NetworkManagerOpen();
-            
+
             //title 배경 설정
             yield return DownloadTitleImagesAndVideos();
 
@@ -123,7 +123,7 @@ namespace com.snowballs.SWHJ.presenter
             yield return WaitResourceDataDownload(titleView);
 
             this.SetState(STATE.ResourceDataDownloadFinished);
-            
+
             this.SetState(STATE.AssetDataDownload);
 
             //SBSheet 서버 요청 대기
@@ -131,11 +131,11 @@ namespace com.snowballs.SWHJ.presenter
             titleView.UpdateLoadingText(msg);
             GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
             GameStorage.Instance.OpenSubStorage(new ThumbnailStorage());
-            
+
             yield return WaitAssetDataCheck();
-            
+
             GameStorage.Instance.GetStorage<ThumbnailStorage>().UpdateThumbnailDictionary();
-            
+
             msg = "Opening Storage";
             titleView.UpdateLoadingText(msg);
 #if !BUILTIN_RESOURCE
@@ -156,7 +156,7 @@ namespace com.snowballs.SWHJ.presenter
 
             yield return new WaitForSeconds(0.5f);
 
-            // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (2)
+            // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
 
             yield return this.LoadLoginScene();
@@ -173,7 +173,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if (!isNetworkAvailable)
                 LoadNetworkUnAvailablePopup(p);
-            
+
             void LoadNetworkUnAvailablePopup(Popup.Params p)
             {
                 Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
@@ -214,21 +214,21 @@ namespace com.snowballs.SWHJ.presenter
         {
             yield return GameScene.Instance.DownloadTitleImage();
         }
-        
+
         private Coroutine dummyLoading = null;
         private IEnumerator WaitAssetDataCheck()
         {
             bool isFinished = false;
-            
+
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
             networkManager.TestAssetLoader((isDownloadExist) =>
             {
                 // 리소스 다운로드가 발생한 경우 ScoreMode 썸네일을 초기화한다.
                 if(isDownloadExist) TextureController.InitThumbNailImages();
-                
+
                 isFinished = true;
-            }, 
+            },
             (currentIndex, totalFileCount) =>
             {
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
@@ -245,7 +245,7 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         private AssetsResponse assetList = null;
-        
+
         /// <summary>
         /// 사용자의 빌드 버전과 서버의 최신 버전 대조하고, 다운받아야 할 AssetList 받는다.
         /// </summary>
@@ -267,22 +267,22 @@ namespace com.snowballs.SWHJ.presenter
             });
 
             yield return new WaitUntil(() => responseReceived);
-            
+
             async void RequestAssetsList(Action<bool> isSuccess)
             {
                 //설치되어 있는 에셋 정보를 얻는다.
-                int currentVersion = 0;        
+                int currentVersion = 0;
                 if (PlayerPrefs.HasKey("AssetVersion")) {
                     currentVersion = PlayerPrefs.GetInt("AssetVersion");
                 }
 
                 //test code
                 // currentVersion = 2;
-                
+
                 // 업데이트 해야할 에셋이 있는지 확인하고
                 string assetServerName = GameScene.Instance.NetworkManager.AssetServerName;
                 if (string.IsNullOrEmpty(assetServerName)) assetServerName = "LIVE";
-                
+
                 Debug.Log("Select Asset Server Name : " + assetServerName);
 
                 string appName = CommonProcessController.GetResourceAppName();
@@ -310,7 +310,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 yield break;
             }
-            
+
 #if BUILTIN_RESOURCE
             bool jobFinished = true;
             yield break;
@@ -332,7 +332,7 @@ namespace com.snowballs.SWHJ.presenter
 
             DownloadConfirmPopup dcp = (DownloadConfirmPopup)popup;
             dcp.SetContext(
-                this.assetList.totalSize, 
+                this.assetList.totalSize,
                 PlayerPrefs.GetInt("AssetVersion", 0) == 0
             );
 
@@ -361,7 +361,7 @@ namespace com.snowballs.SWHJ.presenter
                             } finally {
                                 // 3.파일 핸들을 닫는다.
                                 fs.Dispose();
-                                
+
                                 // 4.HTTP 요청 닫기, delegate 해제
                                 request.OnStreamingData -= OnData;
                                 request.Dispose();
@@ -395,19 +395,19 @@ namespace com.snowballs.SWHJ.presenter
                     } finally {
                         jobFinished = true;
                     }
-                    
+
                 } else {
                     Debug.Log("에셋 파일 목록 요청을 먼저 해주세요.");
                 }
             }
-            
+
             bool OnData(HTTPRequest req, HTTPResponse res, byte[] dataFragment, int dataFragmentLength)
             {
                 if (res.IsSuccess) {
                     // 파일에 저장하고
                     var fs = req.Tag as System.IO.FileStream;
                     fs.Write(dataFragment, 0, dataFragmentLength);
-                    
+
                     // 진행바를 그리고
                     this.position += (uint)dataFragmentLength;
                     float ratio = (float)this.position / (float)this.assetList.totalSize;
@@ -423,9 +423,9 @@ namespace com.snowballs.SWHJ.presenter
             bool isNetworkAvailbale = false;
             Popup.Params p = new Popup.Params();
             int cnt = 0;
-            
+
             LoadNetworkUnAvailablePopup(p);
-            
+
             void LoadNetworkUnAvailablePopup(Popup.Params p)
             {
                 Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
@@ -442,7 +442,7 @@ namespace com.snowballs.SWHJ.presenter
         public bool UnZipFiles(string zipFilePath, string unZipTargetFolderPath, string password, bool isDeleteZipFile)
         {
             // zip 파일을 받는 경우, 썸네일 이미지를 초기화 해준다. [임시 최적화]
-            
+
             bool retVal = false;
             // ZIP 파일이 있는 경우만 수행.
             if (System.IO.File.Exists(zipFilePath)) {

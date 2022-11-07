@@ -184,6 +184,52 @@ namespace Artistar.Puzzle.Core
             }
         }
 
+        public bool IsMovable {
+            get {
+                return
+                    // 일반블록
+                    this.type == BlockType.Red ||
+                    this.type == BlockType.Blue ||
+                    this.type == BlockType.Green ||
+                    this.type == BlockType.Yellow ||
+                    this.type == BlockType.Purple ||
+                    this.type == BlockType.Pink ||
+                    this.type == BlockType.Brown ||
+                    // 특수블록
+                    this.type == BlockType.PaperPlane ||
+                    this.type == BlockType.Rocket||
+                    this.type == BlockType.Bomb ||
+                    this.type == BlockType.Mirrorball ||
+                    this.type == BlockType.ShootingStar ||
+                    // 특수블록조합
+                    // this.type == BlockType.RocketRocket ||
+                    // this.type == BlockType.RocketPaperPlane ||
+                    // this.type == BlockType.RocketBomb ||
+                    // this.type == BlockType.RocketMirrorball ||
+                    // this.type == BlockType.PaperPlanePaperPlane ||
+                    // this.type == BlockType.PaperPlaneBomb ||
+                    // this.type == BlockType.PaperPlaneMirrorball ||
+                    // this.type == BlockType.BombBomb ||
+                    // this.type == BlockType.BombMirrorball ||
+                    // this.type == BlockType.MirrorballMirrorball ||
+                    // 미션블록
+                    this.type == BlockType.Trophy ||
+                    this.type == BlockType.Luckyball ||
+                    this.type == BlockType.Gemstone ||
+                    this.type == BlockType.TeaCup ||
+                    this.type == BlockType.Vase ||
+                    this.type == BlockType.Pumpkin ||
+                    this.type == BlockType.Lantern ||
+                    this.type == BlockType.Coconut ||
+                    this.type == BlockType.CannedSoda ||
+                    this.type == BlockType.CannedFood ||
+                    this.type == BlockType.JewelStash ||
+                    // 기타
+                    this.type == BlockType.CardSkill
+                    ;
+            }
+        }
+
         private static uint _uniqKey = 0;
         private uint uniqKey = 0;
 

@@ -100,12 +100,32 @@ namespace Artistar.Puzzle.Core
                 for (int c = 0; c < this.stage.colCount; c++) {
                     Cell cell = this.stage.cells[r, c];
                     if (CellType.Alive == cell.type && null != cell.block && cell.block.IsSpecial) {
+                        // 특수블록이 미러볼인데 4방에 일반블럭이 없다면 스킵
+                        if (BlockType.Mirrorball == cell.block.type) {
+                            Block tb = this.GetBlock(r-1,c);
+                            Block bb = this.GetBlock(r+1,c);
+                            Block lb = this.GetBlock(r,c-1);
+                            Block rb = this.GetBlock(r,c+1);
+                            if ((null == tb || !tb.IsNormal) &&
+                                (null == bb || !bb.IsNormal) &&
+                                (null == lb || !lb.IsNormal) &&
+                                (null == rb || !rb.IsNormal))
+                                continue;
+                        }
                         this.hints.Add(new HintResult(cell, null, HintType.TouchSpecial, null));
                         n++;
                         if (count <= n)
                             return;
                     }
                 }
+        }
+
+        private Block GetBlock(int r, int c)
+        {
+            if (0 <= r && r < this.stage.rowCount && 0 <= c && c < this.stage.colCount)
+                return this.stage.cells[r, c].block;
+            else
+                return null;
         }
 
         private void GetMatchNormalBlocks(int count = 9999)

@@ -54,7 +54,7 @@ public class AutoplayController : BaseController
         BaseController.stageController.delegateClearStage = this.ClearStage;
         BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
         BaseController.stageController.delegateCalcScore = this.CalcScore;
-        BaseController.stageController.delegateTimeout = this.UpdateTimeout;        
+        BaseController.stageController.delegateTimeout = this.UpdateTimeout;
 
         this.Init();
         this.LoadStage();
@@ -135,8 +135,8 @@ public class AutoplayController : BaseController
     {
         JObject obj = this.stage.ToJObject();
         string filePath =
-            this.datapathField.text + "/" + 
-            this.stageName + 
+            this.datapathField.text + "/" +
+            this.stageName +
             DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".log";
         File.WriteAllText(filePath, obj.ToString(), System.Text.Encoding.UTF8);
         // 하단에 메시지를 넣고
@@ -321,11 +321,11 @@ public class AutoplayController : BaseController
                 ?
                     "[" + this.stage.mode + "] " +
                     this.stage.remainTurn.ToString() + "/" +
-                    this.stage.totalTurn.ToString() + 
+                    this.stage.totalTurn.ToString() +
                     clears
                 :
                     "[" + this.stage.mode + "] " +
-                    this.stage.remainTurn.ToString() + 
+                    this.stage.remainTurn.ToString() +
                     clears;
         } else if (this.stage.mode == Mode.TimeAttack) {
             int lastSeconds = Math.Min((int)this.stage.lastSeconds, this.stage.totalClearTime);
@@ -333,9 +333,9 @@ public class AutoplayController : BaseController
             this.dashboardObject.text =
                 "[" + this.stage.mode + "] " +
                 "SEC:" +
-                lastSeconds.ToString() + "/" + 
+                lastSeconds.ToString() + "/" +
                 this.stage.totalClearTime.ToString() +
-                " SCO:" + 
+                " SCO:" +
                 this.stage.score.ToString();
         } else {
             // 일반+플레이타임 모드
@@ -346,12 +346,12 @@ public class AutoplayController : BaseController
             this.dashboardObject.text =
                 "[" + this.stage.mode + "] " +
                 this.stage.remainTurn.ToString() + "/" +
-                this.stage.totalTurn.ToString() + 
+                this.stage.totalTurn.ToString() +
                 clears +
                 " - SEC:" + (int)this.stage.lastSeconds +
                 " SCO:" + this.stage.score.ToString();
         }
-        
+
         if (this.stage.mode == Mode.TimeAttack) {
             if (this.stage.lastSeconds < this.stage.totalClearTime)
                 this.dashboardObject.color = new Color(1f,1f,1f);
@@ -398,17 +398,17 @@ public class AutoplayController : BaseController
             average = (float)total / (float)this.autoplayTurns.Count;
         }
         double standardDeviation = AutoplayController.standardDeviation(this.autoplayTurns);
-        this.dashboard2Object.text = 
-            "TURNS " + turnsStr + "   " + 
+        this.dashboard2Object.text =
+            "TURNS " + turnsStr + "   " +
             string.Format("{0:F1}", average) + "/" +
-            string.Format("{0:F1}", standardDeviation) + "/" + 
+            string.Format("{0:F1}", standardDeviation) + "/" +
             count.ToString();
         // 스테이지 다시 시작
         // if (count < this.autoplayMaxCount)
         //     this.LoadStage();
         this.isAutoplaying = false;
     }
-    
+
     private void OnApplicationFocus(bool focused)
 	{
         if (focused) {
@@ -467,7 +467,7 @@ public class AutoplayController : BaseController
         Debug.Log("TIMEOUT");
     }
 
-    private void CalcScore(StageController controller, double basicScore) 
+    private void CalcScore(StageController controller, double basicScore)
     {
         // TODO: 여기에 보유카드 등의 유무 등에 다라 기본 점수에 가산점을 부여해야 한다.
         this.stage.score += basicScore;
@@ -478,7 +478,7 @@ public class AutoplayController : BaseController
         if (null != this.thumbnailSpriteRenderer) {
             if (false == this.thumbnailSpriteRenderer.enabled) {
                 // 입력 파라메터
-                string rootPath = "Blocks/55";
+                string rootPath = "Blocks/55/";
                 string backgroundImage = "background_9x11.png";
                 string stageFilePath = Path.Combine(this.datapathField.text, this.stageName + ".json");
                 // 썸네일을 만들어 스프라이트에 할당한다.

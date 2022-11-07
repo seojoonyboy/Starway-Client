@@ -29,8 +29,8 @@ public class BlockController : BaseController
 
     [HideInInspector]
     public static int gravityCount = 0;
-    [HideInInspector]
-    public bool isGraviting = false;
+    private bool isGraviting = false;
+    // public bool IsGraviting { get { return this.isGraviting; } }
 
     // 외부의 공격에 포인트변화를 알기 위한 값들
     private int prevNormalPoint = 0;
@@ -42,6 +42,9 @@ public class BlockController : BaseController
 
     // 도시락 클리어 조건 검색에 사용된다.
     private bool prevIsCleared = false;
+
+    [HideInInspector]
+    public Coroutine coGravity = null;
 
     private static System.Random Random = new System.Random();
 
@@ -55,7 +58,7 @@ public class BlockController : BaseController
 
         // 프리팹으로 부터 생성하고
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
-        prefabObject.name = "B" + block.ToString();
+        prefabObject.name = "B-" + block.ToString();
         // 블록콘트롤러 설정
         BlockController self = prefabObject.GetComponent<BlockController>();
         self.blockObject = prefabObject.transform.Find("Block").gameObject;
@@ -88,25 +91,11 @@ public class BlockController : BaseController
             
         }
         
-        if ((int)block.type / 100 == 5)
-        {
+        if ((int)block.type / 100 == 5) {
             sr.enabled = false;  
         }
 
-        // 세탁기는 55픽셀 우하단으로
-        if (BlockType.Stand == block.type ||
-            BlockType.Pizza == block.type ||
-            BlockType.Fridge == block.type ||
-            BlockType.Fishbowl == block.type ||
-            BlockType.RainbowBalloonBox == block.type ||
-            BlockType.RedBalloonBox == block.type ||
-            BlockType.YellowBalloonBox == block.type ||
-            BlockType.GreenBalloonBox == block.type ||
-            BlockType.PurpleBalloonBox == block.type ||
-            BlockType.Vault == block.type)
-            self.transform.localPosition = GetPositionByMatrix(row, col, 55f, 55f);
-        else
-            self.transform.localPosition = GetPositionByMatrix(row, col);
+        self.transform.localPosition = self.GetLocalPosition(row, col);
 
         // 제네시스 블럭에서 생성된 경우 처음 시작은 투명하게
         if (isGenesis) {
@@ -218,6 +207,24 @@ public class BlockController : BaseController
 
             return prefabObjectCreation;
         }
+    }
+
+    public Vector3 GetLocalPosition(int row, int col)
+    {
+        // 세탁기는 55픽셀 우하단으로
+        if (BlockType.Stand == block.type ||
+            BlockType.Pizza == block.type ||
+            BlockType.Fridge == block.type ||
+            BlockType.Fishbowl == block.type ||
+            BlockType.RainbowBalloonBox == block.type ||
+            BlockType.RedBalloonBox == block.type ||
+            BlockType.YellowBalloonBox == block.type ||
+            BlockType.GreenBalloonBox == block.type ||
+            BlockType.PurpleBalloonBox == block.type ||
+            BlockType.Vault == block.type)
+            return GetPositionByMatrix(row, col, 55f, 55f);
+        else
+            return GetPositionByMatrix(row, col);
     }
 
     public static void AddCombineEffect(BlockType blockType1, BlockType blockType2, Transform parent)
@@ -467,7 +474,7 @@ public class BlockController : BaseController
                 GetPositionByMatrix(tosses[0].fromRow, tosses[0].fromCol).x;
             float endX = GetPositionByMatrix(tosses[tosses.Count-1].toRow, tosses[tosses.Count-1].toCol).x;
             
-            while (tick <= endTick) {
+            while (tick < endTick) {
 
                 // 이징 곡선을 적용하여 현재 위치를 얻는다.
                 float offset = this.EaseOutBack(0, tosses.Count, tick/endTick);
@@ -528,6 +535,9 @@ public class BlockController : BaseController
                     yield break;
             }
             // 최종값을 한 번 더 넣어서 스키핑에 의한 부정확을 맞춘다.
+            // 최종위치값으로 넣어준다.
+            toss = tosses[tosses.Count-1];
+            to = GetPositionByMatrix(toss.toRow, toss.toCol);
             this.transform.localPosition = to;
             if (sr) {
                 Color color = sr.color;
@@ -540,6 +550,7 @@ public class BlockController : BaseController
             block.state = BlockState.Fixed;
             BlockController.gravityCount--;
             this.isGraviting = false;
+            this.coGravity = null;
         }
     }
 
@@ -550,6 +561,8 @@ public class BlockController : BaseController
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
         try {
+            // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
+            this.gameObject.name = "Removing_" + this.gameObject.name;
             float tick = 0;
             Vector3 from = new Vector3(this.transform.localPosition.x, this.transform.localPosition.y, this.transform.localPosition.z);
             Vector3 to = GetPositionByMatrix(toRow, toCol);
@@ -582,6 +595,8 @@ public class BlockController : BaseController
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
         try {
+            // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
+            this.gameObject.name = "Removing_" + this.gameObject.name;
             float tick = 0;
             Vector3 from = new Vector3(this.transform.localPosition.x, this.transform.localPosition.y, this.transform.localPosition.z);
             Vector3 to = GetPositionByMatrix(toRow, toCol);
@@ -632,6 +647,8 @@ public class BlockController : BaseController
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
         try {
+            // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
+            this.gameObject.name = "Removing_" + this.gameObject.name;
             switch (this.block.type) {
                 case BlockType.Red:
                     Play(IngameFxResource.Instance.GetPrefab(
@@ -911,7 +928,7 @@ public class BlockController : BaseController
         // 블록콘트롤러 설정
         this.block = newBlock;
         this.blockObject.GetComponent<SpriteRenderer>().sprite = Resources.Load("Blocks/110/" + (int)block.type, typeof(Sprite)) as Sprite;
-        this.name = "B" + newBlock.ToString();
+        this.name = "B-" + newBlock.ToString();
     }
 
     public void showGemstoneChangeEffect()
