@@ -21,6 +21,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField]
         private RawImage background;
 
+        [SerializeField]
+        private RawImage backgroundSub;
+
         public GameObject cardObj;
 
         public GameObject markPlaneObj;
@@ -411,7 +414,7 @@ namespace com.snowballs.SWHJ.client.view
             var backPlaneMats = new List<Material>();
             this.backboardPlaneObj.GetComponent<MeshRenderer>().GetMaterials(backPlaneMats);
 
-            backPlaneMats[0].SetTexture("_HoloTex", this.LoadTexture(string.Format("CARDS/V1/BACKBOARDS/{0}", (int)param.grade)));
+            /*backPlaneMats[0].SetTexture("_HoloTex", this.LoadTexture(string.Format("CARDS/V1/BACKBOARDS/{0}", (int)param.grade)));
 
             if (param.isKorean)
             {
@@ -420,7 +423,7 @@ namespace com.snowballs.SWHJ.client.view
             else
             {
                 backPlaneMats[0].SetTexture("_BackTex", this.LoadTexture("CARDS/V1/BACKBOARDS/backboard_en"));
-            }
+            }*/
 
 
             // 싸인 이미지 가져와아햠.
@@ -433,11 +436,28 @@ namespace com.snowballs.SWHJ.client.view
             }
             else
             {
-                isAllNull = false;
-                this.background.SetTexture(param.cardParam.backgroundPath, true);
+                if (param.cardParam.backgroundPath != null)
+                {
+                    isAllNull = false;
+                    this.background.SetTexture(param.cardParam.backgroundPath, true);
+                }
             }
 
-            if(isAllNull)
+            if (param.cardParam.backgroundSubPath == null)
+            {
+                this.backgroundSub.gameObject.SetActive(false);
+            }
+            else
+            {
+                if (param.cardParam.backgroundSubPath != null)
+                {
+                    isAllNull = false;
+                    this.backgroundSub.SetTexture(param.cardParam.backgroundSubPath, true);
+                }
+            }
+
+
+            if (isAllNull)
             {
                 markPlaneObj.transform.localPosition = new Vector3(0, 0, -0.0001f);
             }

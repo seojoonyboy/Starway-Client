@@ -2126,7 +2126,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     if(preExp < goals[i])
                     {
-                     //   goal = goals[i];
                         level = i + 1;
                         break;
                     }
@@ -2429,7 +2428,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.infoType = MyCardRowCellView.InfoType.Level;
 
-                param.levelText = "1/80";
+                param.levelText = string.Format("{0}/{1}", Cards[dataIndex].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
 
                 param.isNew = Cards[dataIndex].IsRedDot;
 

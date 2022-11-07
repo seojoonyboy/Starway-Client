@@ -145,8 +145,8 @@ public class LoginScene : Scene
                 // 임시용.
                 PartDto[] part = new PartDto[]
                 {
-                new PartDto(6, 6),
-                new PartDto(7, 7),
+                new PartDto(6, 7),
+                new PartDto(7, 6),
                 };
 
                 CardDto[] cardDto = new CardDto[2]

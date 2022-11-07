@@ -11,5 +11,7 @@ namespace EnhancedScrollerDemos.MultipleCellTypesDemo
     /// </summary>
     public class CellViewFooter : CellView
     {
+
+
     }
 }

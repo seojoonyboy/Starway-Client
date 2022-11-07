@@ -73,7 +73,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
         if (_data[dataIndex] is HeaderData)
         {
             // header views
-            return 70f;
+            return 86f;
         }
         else if (_data[dataIndex] is Row2Data || _data[dataIndex] is Row3Data)
         {

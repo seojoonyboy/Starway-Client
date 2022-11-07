@@ -27,6 +27,7 @@ namespace Snowballs.Sheets.Data
 		}
 		public Int32 BuffCard;
 		public Double SeasonBuff;
+		public Int32 SeasonStage;
 		public Int32 SeasonReward;
 		public Int32 TitleImage;
 		public Int32 RewardBannerImage;
@@ -43,6 +44,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (BuffCard == default) return null;
 			return SBDataSheet.Instance.GetScoreBuffCardSonListByBundle(BuffCard);
+		}
+		public List<ScoreModeStageSon> GetSeasonStage()
+		{
+			if (SeasonStage == default) return null;
+			return SBDataSheet.Instance.GetScoreModeStageSonListByBundle(SeasonStage);
 		}
 		public List<ScoreRewardSon> GetSeasonReward()
 		{
