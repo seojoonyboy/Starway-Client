@@ -7487,9 +7487,6 @@ MonoBehaviour:
   configBtnAnim: {fileID: 3965575935165730229}
   nickNameInputField: {fileID: 448273916583766685}
   uidInputField: {fileID: 6594361755006984560}
-  nicknameChangeBtn: {fileID: 4789800474055880581}
-  profileItem: {fileID: 5383316120092928791, guid: c1155997df163814eb49c15d0ce649f9, type: 3}
-  profileScrollContent: {fileID: 0}
   subPanelViews: []
   userLevel: {fileID: 3128413491820762392}
   nickNameHeaderText: {fileID: 6820147747879162912}
