@@ -80,6 +80,8 @@ namespace Assets.Scripts.Particle
 
         public static void MoveYEffect(MOVETYPE moveType, GameObject icon, float startPos = 0.0f, float returnPos = 0.0f, string index = "", int GoldDiaNum = 0, MoveYComplete callback = null)
         {
+            if(SceneController.currentSceneSceneId == SceneController.Scene.Game) return;
+            
             moveYCallback = callback;
 
             switch (moveType)
