@@ -42,7 +42,7 @@ namespace Assets.Scripts.Particle
         // SceneChangeEffectNumReset
         // 상수지정
         private const float endValue = 0;
-        private const float sceneSurviveTime = 1.0f;
+        private const float sceneSurviveTime = 0.5f;
 
         public delegate void MenuIconMoveComplete();
         public static MenuIconMoveComplete menuIconMoveCallback { private set; get; }
