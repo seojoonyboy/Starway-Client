@@ -72,6 +72,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     private List<Params> profileGetData;
     private List<Params> profileNotGetData;
     public List<Params> data => this._data;
+    public List<Params> getData => this.profileGetData;
 
     private List<Params> dataGroup;
     private List<Params> getDataGroup;
@@ -95,7 +96,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         TextSetting();
         SetData();
     }
-
 
     public void SetData()
     {

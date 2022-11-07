@@ -231,7 +231,7 @@ namespace com.snowballs.SWHJ.presenter
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
                 float ratio = ((float)currentIndex / totalFileCount);
                 titleView.UpdateLoadingText(
-                    string.Format("Loading... {0}/{1}", currentIndex, totalFileCount)
+                    string.Format("DOWNLOAD...")
                 );
                 titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
             },

@@ -14,6 +14,7 @@ using static MyCardSelectPopup;
 using Snowballs.Sheets;
 using System.Runtime.Remoting.Contexts;
 using com.snowballs.SWHJ.Ext.Event;
+using static ProfilePopup;
 
 public class ProfileManagePopup : Popup
 {
@@ -165,15 +166,34 @@ public class ProfileManagePopup : Popup
     public void OnEquip()
     {
         // 장착된거를 프로필 코드를 기준으로 확인
-        for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
+        
+        switch (ProfilePopup.profileSortCount)
         {
-            ProfilePopup.instance.data[i].isEquipped = false;
-            if (ProfilePopup.instance.data[i].profileCode == param.profileCode)
-            {
-                ProfilePopup.instance.data[i].isEquipped = true;
-                ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileCode;
-            }
+            case (int)ProfileSortType.ProfileGet:
+                for (int i = 0; i < ProfilePopup.instance.getData.Count; i++)
+                {
+                    ProfilePopup.instance.getData[i].isEquipped = false;
+                    if (ProfilePopup.instance.getData[i].profileCode == param.profileCode)
+                    {
+                        ProfilePopup.instance.getData[i].isEquipped = true;
+                        ProfilePopup.profileAfterEquip = ProfilePopup.instance.getData[i].profileCode;
+                    }
+                }
+                break;
+            default:
+                for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
+                {
+                    ProfilePopup.instance.data[i].isEquipped = false;
+                    if (ProfilePopup.instance.data[i].profileCode == param.profileCode)
+                    {
+                        ProfilePopup.instance.data[i].isEquipped = true;
+                        ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileCode;
+                    }
+                }
+                break;
         }
+            
+        
         // 스크롤 리로딩
         ProfilePopup.instance._scroller.ReloadData();
     }
