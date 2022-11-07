@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +8,7 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class EntryView : View
     {
-        [SerializeField] private Text loadingText;
+        [SerializeField] private TextMeshProUGUI loadingText;
         [SerializeField] private GameObject selectServerModal;
         
         public enum EVENT

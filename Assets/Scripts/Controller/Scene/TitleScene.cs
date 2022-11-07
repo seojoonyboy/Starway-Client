@@ -117,7 +117,7 @@ namespace com.snowballs.SWHJ.presenter
             yield return WaitRequestResourceDataList();
 
 #if !BUILTIN_RESOURCE
-            msg = "Loading...";
+            msg = "DOWNLOAD...";
             titleView.UpdateLoadingText(msg);
 #endif
             yield return WaitResourceDataDownload(titleView);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,8 +10,8 @@ public class GaugeBar : MonoBehaviour
     [SerializeField] private Image gaugeBarImage;
     [SerializeField] private RectTransform gaugeBarRect;
     
-    [SerializeField] private Text loadingMsg;
-    [SerializeField] private Text headerText;
+    [SerializeField] private TextMeshProUGUI loadingMsg;
+    [SerializeField] private TextMeshProUGUI headerText;
 
     private float curProgress = 0;
 
