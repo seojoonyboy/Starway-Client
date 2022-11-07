@@ -26,5 +26,10 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.iconImage.sprite = p.iconSpriteImage;
             this.amountValueText.text = "x" + p.amount;
         }
+
+        public void UpdateAmount(int amount)
+        {
+            this.amountValueText.text = "x" + amount;
+        }
     }
 }

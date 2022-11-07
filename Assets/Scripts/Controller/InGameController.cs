@@ -1255,7 +1255,11 @@ public class InGameController : BaseController
         for (int i = 0; i < this.stage.clears.Count; i++)
         {
             //목표는 최대 3개
-            if(i < MAX_MISSION_COUNT) this.clears[i].text = this.stage.clears[i].remain.ToString();
+            if (i < MAX_MISSION_COUNT)
+            {
+                if(this.selectedUpperUIView != null)
+                    this.selectedUpperUIView.UpdateMissionCount(this.stage);
+            }
         }
     }
 

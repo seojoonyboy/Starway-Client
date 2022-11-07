@@ -48,5 +48,15 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             return this.missionViews;
         }
+
+        public virtual void UpdateMissionCount(Stage stage)
+        {
+            if(missionViews.Length == 0) return;
+
+            for (int i = 0; i < MAX_MISSION_COUNT; i++)
+            {
+                missionViews[i].UpdateAmount(stage.clears[i].remain);
+            }
+        }
     }
 }
