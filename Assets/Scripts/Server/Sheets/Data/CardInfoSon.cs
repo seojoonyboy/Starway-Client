@@ -44,10 +44,10 @@ namespace Snowballs.Sheets.Data
 			if (Image == default) return null;
 			return SBDataSheet.Instance.CardResource[Image];
 		}
-		public List<CardSkillSet> GetCardSkillSet()
+		public List<CardSkillSetSon> GetCardSkillSet()
 		{
 			if (CardSkillSet == default) return null;
-			return SBDataSheet.Instance.GetCardSkillSetListByBundle(CardSkillSet);
+			return SBDataSheet.Instance.GetCardSkillSetSonListByBundle(CardSkillSet);
 		}
 		public ProfileResource GetProfileResourceBySkillBlockIcon()
 		{
@@ -59,10 +59,10 @@ namespace Snowballs.Sheets.Data
 			if (GradeRatio == default) return null;
 			return SBDataSheet.Instance.GetCardGradeSonListByBundle(GradeRatio);
 		}
-		public CardFrameSet GetCardFrameSetByFullPartsCardFrame()
+		public CardFrameSetSon GetCardFrameSetSonByFullPartsCardFrame()
 		{
 			if (FullPartsCardFrame == default) return null;
-			return SBDataSheet.Instance.CardFrameSet[FullPartsCardFrame];
+			return SBDataSheet.Instance.CardFrameSetSon[FullPartsCardFrame];
 		}
 		public List<CardGradeRewardSon> GetGradeRewardBundle()
 		{
