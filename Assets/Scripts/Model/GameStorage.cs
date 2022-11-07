@@ -2115,6 +2115,8 @@ namespace com.snowballs.SWHJ.client.model
 
             public ThemeInfoSon ThemeData { get; private set; }
 
+            public List<ArtistLevelUpInfoSon> ArtistLevelUpInfoData { get; private set; }
+
             public CardGradeType grade
             {
                 get

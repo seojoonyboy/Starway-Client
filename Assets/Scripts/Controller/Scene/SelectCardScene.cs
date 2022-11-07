@@ -229,8 +229,8 @@ namespace com.snowballs.SWHJ.presenter
                 var eventData = data.StoreData.GetCardGachaEvent();
 
                 param.isReceiveAvaliable = false;
-                param.eventDescText = string.Format(LocaleController.GetLocale(eventData.First().GetProductLocaleByGachaEventLocale()), eventData.First().GachaCount);
-                param.maxValueText = string.Format("/{0}",  eventData.Last().GachaCount);
+                param.eventDescText = string.Format(LocaleController.GetLocale(eventData.First().GetProductLocaleByGachaEventLocale()), eventData.First().Value);
+                param.maxValueText = string.Format("/{0}",  eventData.Last().Value);
                 param.valueText = "0";
             }
 
@@ -1597,8 +1597,8 @@ namespace com.snowballs.SWHJ.presenter
             for (int i = 0; i < eventData.Count; i++)
             {
                 GachaEventRewardCellView.Param itemParam = new GachaEventRewardCellView.Param();
-                itemParam.title = string.Format("●카드뽑기 {0}회", eventData[i].GachaCount);
-                itemParam.desc = string.Format(LocaleController.GetLocale(eventData[i].GetProductLocaleByGachaEventLocale()), eventData[i].GachaCount);
+                itemParam.title = string.Format("●카드뽑기 {0}회", eventData[i].Value);
+                itemParam.desc = string.Format(LocaleController.GetLocale(eventData[i].GetProductLocaleByGachaEventLocale()), eventData[i].Value);
           
                 itemParam.viewType = GachaEventRewardCellView.ViewType.Receive;
 
