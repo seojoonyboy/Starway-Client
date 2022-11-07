@@ -57,7 +57,7 @@ public class IngameAnimController : MonoBehaviour
         }
     }
 
-    public void AppearTimeOutAnim()
+    public void AppearTimeOutAnim(Action cb)
     {
         if(this.animCoroutine != null) CoroutineTaskManager.RemoveTask(this.animCoroutine);
         this.animCoroutine = CoroutineTaskManager.AddTask(_task());
@@ -83,6 +83,8 @@ public class IngameAnimController : MonoBehaviour
             localPosition = new Vector3(beginX, localPosition.y, 0);
             this.timeOutAnimObj.transform.localPosition = localPosition;
             this.timeOutAnimObj.SetActive(false);
+            
+            cb?.Invoke();
         }
     }
 

@@ -1,58 +1,54 @@
-using com.snowballs.SWHJ.client.view;
 using System.Collections;
-using System.Collections.Generic;
-using com.snowballs.SWHJ.client.model;
-using TMPro;
+using Artistar.Puzzle.Core;
 using UnityEngine;
-using UnityEngine.UI;
-
+using com.snowballs.SWHJ.client.view.ingame;
 public class ResultSuccessPopup : Popup
 {
-    [SerializeField] private RawImage mainImage;
-    
-    [SerializeField] private RectTransform stretchedFooterPanel;
-    [SerializeField] private Image footerImage;
+    [SerializeField] private IngameNormalModeResultView normalResultView;
+    [SerializeField] private IngameNormalAndTimeModeResultView normalAndTimeResultView;
+    [SerializeField] private IngameTimeAttackModeResultView timeAttackResultView;
 
-    [SerializeField] private GameObject[] particleRow1;
-    [SerializeField] private GameObject[] particleRow2;
-    [SerializeField] private GameObject[] particleRow3;
-    [SerializeField] private GameObject[] stageClearIcons;
+    private IngameResultView selecteResultView;
+    
+    public new class Params : Popup.Params
+    {
+        public InGameController ingameController;
+        public Artistar.Puzzle.Core.Mode stageMode;
+    }
     
     public override void OnOpen()
     {
         base.OnOpen();
 
-        StartCoroutine(DoParticle());
-
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        if (playerStorage.Locale == "ko")
+        Params pB = this.paramBuffer as Params;
+        if (pB.stageMode == Mode.Normal)
         {
-            stageClearIcons[0].gameObject.SetActive(true);
+            this.selecteResultView = this.normalResultView;
+            IngameNormalModeResultView.Params viewParam = new IngameNormalModeResultView.Params();
+            viewParam.onClickToExitCallback = this.OnClickExitButton;
+            this.normalResultView.Refresh(viewParam);
         }
-        else
+        else if (pB.stageMode == Mode.NormalAndTime)
         {
-            stageClearIcons[1].gameObject.SetActive(true);
+            this.selecteResultView = this.normalAndTimeResultView;
+            IngameNormalAndTimeModeResultView.Params viewParam = new IngameNormalAndTimeModeResultView.Params();
+            viewParam.onClickToExitCallback = this.OnClickExitButton;
+            this.normalAndTimeResultView.Refresh(viewParam);
         }
+        else if (pB.stageMode == Mode.TimeAttack)
+        {
+            this.selecteResultView = this.timeAttackResultView;
+            IngameTimeAttackModeResultView.Params viewParam = new IngameTimeAttackModeResultView.Params();
+            viewParam.onClickToExitCallback = this.OnClickExitButton;
+            this.timeAttackResultView.Refresh(viewParam);
+        }
+        else this.selecteResultView = this.normalResultView;
+        
+        this.selecteResultView.gameObject.SetActive(true);
     }
 
-    IEnumerator DoParticle()
+    public void OnClickExitButton()
     {
-        yield return new WaitForSeconds(0.8f);
-        foreach (var particle in this.particleRow1)
-        {
-            particle.SetActive(true);
-        }
-
-        yield return new WaitForSeconds(0.2f);
-        foreach (var particle in this.particleRow2)
-        {
-            particle.SetActive(true);
-        }
-
-        yield return new WaitForSeconds(0.1f);
-        foreach (var particle in this.particleRow3)
-        {
-            particle.SetActive(true);
-        }
+        this.OnTriggerOk();
     }
 }

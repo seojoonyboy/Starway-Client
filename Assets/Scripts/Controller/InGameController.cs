@@ -505,7 +505,11 @@ public class InGameController : BaseController
 
     private void OnTimeOut(StageController controller)
     {
-        this.ingameAnimController.AppearTimeOutAnim();
+        this.ingameAnimController.AppearTimeOutAnim(() =>
+        {
+            this.OpenStageClearPopup();
+        });
+        
         SBDebug.Log("OnTimeOut");
     }
 
@@ -1272,6 +1276,8 @@ public class InGameController : BaseController
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
+            p.ingameController = this;
+            p.stageMode = this.stage.mode;
             p.isLockBackButton = true;
             p.Code = 26;
 
@@ -1287,43 +1293,47 @@ public class InGameController : BaseController
                 
                 GameScene.Instance.GoodsView.gameObject.SetActive(false);
                 
-                this.SubmitResult((isSuccess) =>
-                {
-                    if (isSuccess)
-                    {
-                        SBDebug.Log("<color=green>클리어 관련 서버 요청 처리 성공</color>");
-                    }
-                    else
-                    {
-                        SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
-                    }
-
-                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-
-                    int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
-
-                    var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-
-                    pathList.Add(imagePath);
-
-                    TextureController.PreloadTexture(pathList, (result) =>
-                    {
-                        //로비로 이동
-                        IngameDesPopup.Params p = new IngameDesPopup.Params();
-                        p.interval = 2f;
-                        p.stageLevel = selectedStageDto.level;
-                        p.imagePath = imagePath;
-                        p.isLockBackButton = true;
-
-                        Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
-                        {
-                            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
-                            
-                            GameScene.Instance.UnLockBackButton();
-                            Input.multiTouchEnabled = true;
-                        });
-                    });
-                }, StageState.COMPLETE);
+                // this.SubmitResult((isSuccess) =>
+                // {
+                //     if (isSuccess)
+                //     {
+                //         SBDebug.Log("<color=green>클리어 관련 서버 요청 처리 성공</color>");
+                //     }
+                //     else
+                //     {
+                //         SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
+                //     }
+                //
+                //     List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                //
+                //     int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+                //
+                //     var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                //
+                //     pathList.Add(imagePath);
+                //
+                //     TextureController.PreloadTexture(pathList, (result) =>
+                //     {
+                //         //로비로 이동
+                //         IngameDesPopup.Params p = new IngameDesPopup.Params();
+                //         p.interval = 2f;
+                //         p.stageLevel = selectedStageDto.level;
+                //         p.imagePath = imagePath;
+                //         p.isLockBackButton = true;
+                //
+                //         Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                //         {
+                //             SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                //             
+                //             GameScene.Instance.UnLockBackButton();
+                //             Input.multiTouchEnabled = true;
+                //         });
+                //     });
+                // }, StageState.COMPLETE);
+                
+                SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                GameScene.Instance.UnLockBackButton();
+                Input.multiTouchEnabled = true;
             });
         }));
 
