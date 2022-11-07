@@ -10,6 +10,7 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 Bundle;
+		public Int32 Grade;
 		public Double GradeRatio;
 		public Int32 SkillRange;
 
