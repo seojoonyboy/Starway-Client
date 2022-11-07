@@ -32,6 +32,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
     [SerializeField] private TextMeshProUGUI myScoreText;
 
     [SerializeField] private TextMeshProUGUI boosterItemHeaderText;
+
+    [SerializeField] private TextMeshProUGUI timeAttackDashBoardHeaderValueText;
     
     [SerializeField] private TextMeshProUGUI startButtonText;
     [SerializeField] private TextMeshProUGUI autoEquipButtonText;
@@ -80,10 +82,9 @@ public class BeforeStartScoreModeDetailPopup : Popup
             this.scoreModeDashBoard.SetActive(false);
             
             int totalSec = (int)clears[3]["total"];
-
             if (3 < clears.Count)
             {
-                this.totalTimeHeaderText.text = LocaleController
+                this.timeAttackDashBoardHeaderValueText.text = LocaleController
                     .GetSystemLocale(412)
                     .Replace("{0}", totalSec.ToString());
             }
