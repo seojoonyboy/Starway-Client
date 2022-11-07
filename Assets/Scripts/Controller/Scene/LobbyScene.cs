@@ -777,13 +777,15 @@ namespace com.snowballs.SWHJ.presenter
             p.uidHeaderLocaleCode = 10102;
             p.subPanelHeader1LocaleCode = 10103;
             p.subPanelHeader2LocaleCode = 10104;
-            p.leaderCardHeaderLocaleCode = 10105;
-            p.magazineHeaderLocaleCode = 10106;
+            p.leaderCardHeaderLocaleCode = 10113;
+            p.magazineHeaderLocaleCode = 10114;
             p.cardInvenHeaderLocaleCode = 10107;
             p.haveCardNumberTextLocaleCode = 10108;
             p.inventoryStatusTextLocaleCode = 10109;
             p.gameConfigButtonLocaleCode = 10110;
             p.totalCardCode = 10208;
+            p.profileChange = 10111;
+            p.businessCardChange = 10111;
 
             p.cardParams = this.GetLeaderCardParam();
 

@@ -257,21 +257,7 @@ namespace Assets.Scripts.Particle
             .SetDelay(.1f).OnComplete(() =>
             {
                 DOTween.Kill("popup");
-            });
-
-            //popupSequence = DOTween.Sequence().OnStart(() =>
-            //{
-            //    //transform.localScale = new Vector3(1, 0, 1);
-            //    //transform.localPosition = Vector3.back * 3;
-            //    //GetComponent<CanvasGroup>().alpha = 0;
-            //    //GetComponent<Material>().SetAlpha(0);
-
-            //})
-            //.Append(transform.DOScale(1f, .2f).SetEase(curve))            
-            //.Join(transform.DOScaleY(.5f, .2f).SetEase(curve))
-            //.Join(transform.DOMoveZ(1, .1f)).SetEase(curve)
-            //.Join(transform.DOScaleY(1, .2f).SetEase(curve))
-            //.SetDelay(0.2f);
+            });          
         }
 
     }
