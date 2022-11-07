@@ -64,6 +64,7 @@ namespace com.snowballs.SWHJ.client.view
 
 
             Empty,
+            Release,
         }
 
 
@@ -420,6 +421,22 @@ namespace com.snowballs.SWHJ.client.view
             CompleteCallback(this.pageIndex);
             this.CheckArrowButton();
         }
+
+
+        public void JumpToDataIndexImmediate(int index)
+        {
+            this.pageIndex = index;
+
+            this.isTween = true;
+            this.scroller.JumpToDataIndex(this.pageIndex, 0, 0, false, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Closest, jumpComplete: () =>
+            {
+                StartCoroutine(ScorllEnd());
+            });
+
+            this.CheckArrowButton();
+        }
+
+
         IEnumerator ScorllEnd()
         {
             yield return new WaitForSeconds(0.1f);
@@ -522,6 +539,12 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Empty, go);
+        }
+
+        public void OnClickRelease(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Release, go);
         }
     }
 }

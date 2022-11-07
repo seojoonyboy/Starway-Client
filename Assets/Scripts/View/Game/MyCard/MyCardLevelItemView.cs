@@ -26,7 +26,10 @@ namespace com.snowballs.SWHJ.client.view
         {
             NotAvaliable,
             Avaliable,
+            Max,
         }
+
+        [SerializeField] private RawImage itemImage;
 
         [SerializeField] private Button button;
 
@@ -43,6 +46,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text use;
 
+        [SerializeField] private GameObject maxObj;
+
         bool pointerDown = false;
         float pointerDownTimer;
         float pointerDownTimer2;
@@ -50,6 +55,7 @@ namespace com.snowballs.SWHJ.client.view
         float waitingTime = 0.1f;
         public class Params
         {
+            public WWWFile.DownloadPath itemPath;
             public string count;
             public string use;
             public State plusState;
@@ -58,16 +64,24 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Refresh(Params param)
         {
+            this.itemImage.SetTexture(param.itemPath);
             this.count.text = param.count;
             this.use.text = param.use;
 
             switch(param.plusState)
             {
                 case State.NotAvaliable:
+                    this.maxObj.gameObject.SetActive(false);
                     this.button.interactable = false;
+                    break;
+                case State.Max:
+                    this.maxObj.gameObject.SetActive(true);
+                    this.button.interactable = false;
+
                     break;
 
                 case State.Avaliable:
+                    this.maxObj.gameObject.SetActive(false);
                     this.button.interactable = true;
                     break;
             }

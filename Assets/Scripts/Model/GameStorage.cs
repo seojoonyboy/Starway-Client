@@ -2140,7 +2140,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    return (int)this.Raw.exp - this.UpgradeExp();
+                    return (int)this.Raw.exp;// - this.UpgradeExp();
                 }
                 set
                 {
@@ -2253,6 +2253,11 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
+            public int LevelUpBlockRemoveScore(int level)
+            {
+                return this.CardData.DefaultCardPower + (this.CardData.LvUpPower * (level - 1));
+            }
+
             public double GradeRatio
             {
                 get
@@ -2291,6 +2296,21 @@ namespace com.snowballs.SWHJ.client.model
 
                     return 1;
                 }
+            }
+
+            public int LevelUpLevelSection(int level)
+            {
+
+                var data = SBDataSheet.Instance.CardLvGradeSon;
+                foreach (CardLvGradeSon gradeData in data.Values)
+                {
+                    if (level >= gradeData.MinLv && level <= gradeData.MaxLv)
+                    {
+                        return gradeData.Code;
+                    }
+                }
+
+                return 1;
             }
 
             public int PartOpenCount
@@ -2953,6 +2973,8 @@ namespace com.snowballs.SWHJ.client.model
                 this.CardData = SBDataSheet.Instance.CardInfoSon[(int)card.code];
                 this.ArtistData = SBDataSheet.Instance.ArtistInfoSon[this.CardData.ArtistCode];
                 this.ThemeData = SBDataSheet.Instance.ThemeInfoSon[this.CardData.ThemeCode];
+
+                this.ArtistLevelUpInfoData = SBDataSheet.Instance.ArtistLevelUpInfoSon.Values.ToList().FindAll(x => x.ArtistCode == this.ArtistData.Code);
             }
         }
 
@@ -3041,6 +3063,101 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public double BattleLeaderCardTotalLevelScore
+        {
+            get
+            {
+                double totalLevelScore = 0;
+
+                for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+                {
+                    if (this.BattleLeaderCards[i] != null)
+                    {
+                        totalLevelScore +=(double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio;
+                    }
+                }               
+
+                return totalLevelScore;
+            }
+        }
+
+        public int BattleLeaderCardTotalDecoScore
+        {
+            get
+            {
+                int totalDecoScore = 0;
+
+                for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+                {
+                    if (this.BattleLeaderCards[i] != null)
+                    {
+                        totalDecoScore += this.BattleLeaderCards[i].DecoScore;
+                    }
+                }
+
+                return totalDecoScore;
+            }
+        }
+
+        public int BattleLeaderCardTotalThemeScore
+        {
+            get
+            {
+                int score = 0;
+
+                // 테마데이터 , 해당 테마에 총 장착된 카드수
+                Dictionary<ThemeInfoSon, int> themeScore = new Dictionary<ThemeInfoSon, int>();
+
+                for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+                {
+                    if (this.BattleLeaderCards[i] != null)
+                    {
+                        if (themeScore.ContainsKey(this.BattleLeaderCards[i].ThemeData))
+                        {
+                            themeScore[this.BattleLeaderCards[i].ThemeData] += 1;
+                        }
+                        else
+                        {
+                            themeScore.Add(this.BattleLeaderCards[i].ThemeData, 1);
+                        }
+                    }
+                }
+
+                var enumerator = themeScore.GetEnumerator();
+                while (enumerator.MoveNext())
+                {
+                    try
+                    {
+                        var data = enumerator.Current;
+
+                        var bonusList = data.Key.GetThemeBonusCount();
+
+                        int bonus = 0;
+
+                        for (int i = 0; i < bonusList.Count; i++)
+                        {
+                            if (data.Value >= bonusList[i].CardCount)
+                            {
+                                bonus = bonusList[i].BonusScore;
+                            }
+                            else
+                            {
+                                break;
+                            }
+                        }
+
+                        score += bonus;
+
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogWarning(e);
+                    }
+                }
+
+                return score;
+            }
+        }
 
         // 서버아직이라 임시로 사용하는 데이터.
         public string BattleCardLeader
@@ -3098,6 +3215,7 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
+
 
         public string BestCardLeader
         {

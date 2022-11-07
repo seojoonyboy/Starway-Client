@@ -21,6 +21,21 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject lineBarObj;
 
+        [SerializeField] private TMP_Text scoreModeTitle;
+        [SerializeField] private TMP_Text blockScoreTitle;
+
+        [SerializeField] private TMP_Text cardDecoTitle;
+        [SerializeField] private TMP_Text cardDecoScore;
+
+        [SerializeField] private TMP_Text themeTitle;
+        [SerializeField] private TMP_Text themeScore;
+
+        [SerializeField] private TMP_Text totalTitle;
+        [SerializeField] private TMP_Text totalScore;
+
+        [SerializeField] private TMP_Text levelUpScoreTitle;
+        [SerializeField] private TMP_Text levelUpScore;
+
         ViewState state = ViewState.BonusScore;
 
         public enum ViewState
@@ -44,6 +59,21 @@ namespace com.snowballs.SWHJ.client.view
         public class Param
         {
             public List<MyCardMainLeaderView.Param> items;
+
+            public string scoreModeTitle;
+            public string blockScoreTitle;
+
+            public string cardDecoTitle;
+            public string cardDecoScore;
+
+            public string themeTitle;
+            public string themeScore;
+
+            public string totalTitle;
+            public string totalScore;
+
+            public string levelUpScoreTitle;
+            public string levelUpScore;
         }
 
         public void Refresh(Param param)
@@ -94,6 +124,21 @@ namespace com.snowballs.SWHJ.client.view
                     cellViews[i].Refresh(param.items[i]);
                 }
             }
+
+            this.scoreModeTitle.text = param.scoreModeTitle;
+            this.blockScoreTitle.text = param.blockScoreTitle;
+
+            this.cardDecoTitle.text = param.cardDecoTitle;
+            this.cardDecoScore.text = param.cardDecoScore;
+
+            this.themeTitle.text = param.themeTitle;
+            this.themeScore.text = param.themeScore;
+
+            this.totalTitle.text = param.totalTitle;
+            this.totalScore.text = param.totalScore;
+
+            this.levelUpScoreTitle.text = param.levelUpScoreTitle;
+            this.levelUpScore.text = param.levelUpScore;
         }
 
         public void ChangeView(ViewState state)

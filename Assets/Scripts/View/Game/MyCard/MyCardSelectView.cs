@@ -60,11 +60,21 @@ namespace com.snowballs.SWHJ.client.view
         }
 
 
+        [SerializeField] private MyCardSelectDecorationView myCardSelectDecorationView;
+
+        public MyCardSelectDecorationView MyCardSelectDecorationView
+        {
+            get
+            {
+                return this.myCardSelectDecorationView;
+            }
+        }
+
         // 임시...
         [SerializeField] private TMP_Text level;
         [SerializeField] private TMP_Text exp;
         [SerializeField] private Image value;
-
+        [SerializeField] private SpriteMulti valueSprites;
 
 
 
@@ -93,7 +103,10 @@ namespace com.snowballs.SWHJ.client.view
 
             public string expText;
 
+            public string levelSectionText;
+
             public int levelSection;
+            public int levelUplevelSection;
 
             public string scoreModeTitle;
             public string levelScoreTitle;
@@ -135,9 +148,13 @@ namespace com.snowballs.SWHJ.client.view
             /// <summary>
             /// 
             /// </summary>
-            public string level;
+        //    public string level;
             public string exp;
             public float gaugeValue;
+
+           // public int gaugeColor;
+
+            public bool isUesExp;
         }
 
         [SerializeField] private Image grade;
@@ -192,6 +209,9 @@ namespace com.snowballs.SWHJ.client.view
 
 
         [Header("TopInfo")]
+        [SerializeField] private Color normalColor;
+        [SerializeField] private Color upColor;
+
         [SerializeField] private RawImage artistName;
         [SerializeField] private TMP_Text themeText;
         [SerializeField] private TMP_Text cardText;
@@ -209,7 +229,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject levelSectionObj;
         [SerializeField] private TMP_Text levelSection;
-        [SerializeField] private GameObject[] levelIcons;
+        [SerializeField] private Image[] levelIcons;
+        [SerializeField] private SpriteMulti levelIconsSprites;
         [SerializeField] private GameObject levelHelpButton;
 
         [SerializeField] private GameObject blockScoreGroup;
@@ -242,6 +263,8 @@ namespace com.snowballs.SWHJ.client.view
             Release,*/
 
             Back,
+            Help,
+            Lobby, 
 
             GradeUp,
             LevelHelp,
@@ -391,6 +414,24 @@ namespace com.snowballs.SWHJ.client.view
                     this.decoBonusTitle.text = param.decoBonusTitle;
                     this.decoBonusScore.text = param.decoBonusScore;
 
+                    this.levelSection.text = param.levelSectionText;
+
+                    for (int i = 0; i < this.levelIcons.Length; i++)
+                    {
+                        if (i < (int)param.levelSection)
+                        {
+                            this.levelIcons[i].sprite = this.levelIconsSprites.GetSprite(1);
+                        }
+                        else if (i < (int)param.levelUplevelSection)
+                        {
+                            this.levelIcons[i].sprite = this.levelIconsSprites.GetSprite(2);
+                        }
+                        else
+                        {
+                            this.levelIcons[i].sprite = this.levelIconsSprites.GetSprite(0);
+                        }
+                    }
+
                     break;
             }
 
@@ -494,7 +535,9 @@ namespace com.snowballs.SWHJ.client.view
             this.exp.text = param.exp;
             this.value.DOFillAmount(param.gaugeValue, 0.5f).SetEase(Ease.OutQuint);
 
-            this.level.text = string.Format("{0}/{1}", param.level, 20);
+            this.value.sprite = this.valueSprites.GetSprite((param.isUesExp) ? 1 : 0);
+
+            this.level.text = param.levelText;//string.Format("{0}/{1}", param.level, 20);
         }
         /*
         public void OnClickEquip(GameObject go)
@@ -537,6 +580,18 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Back, go);
+        }
+
+        public void OnClickHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Help, go);
+        }
+
+        public void OnClickLobby(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Lobby, go);
         }
 
         public void OnClickEnjoy(GameObject go)
