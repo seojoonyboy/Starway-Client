@@ -103,7 +103,7 @@ public class BusinessManagePopup : Popup
                 localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
                 break;
             case "jp":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JpJP;
+                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
                 break;
         }
         this.profileImage.texture = param.texture;
@@ -120,7 +120,7 @@ public class BusinessManagePopup : Popup
                 headerDescText = SBDataSheet.Instance.SystemLocale[10104].EnUS;
                 break;
             case "jp":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JpJP;
+                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JaJP;
                 break;
         }
         headerText.text = headerDescText;
@@ -136,7 +136,7 @@ public class BusinessManagePopup : Popup
                 equipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
                 break;
             case "jp":
-                equipText = SBDataSheet.Instance.SystemLocale[56].JpJP;
+                equipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
                 break;
         }
         yesBtnText.text = equipText;
@@ -152,7 +152,7 @@ public class BusinessManagePopup : Popup
                 notEquipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
                 break;
             case "jp":
-                notEquipText = SBDataSheet.Instance.SystemLocale[56].JpJP;
+                notEquipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
                 break;
         }
         nonEquipText.text = notEquipText;
@@ -168,7 +168,7 @@ public class BusinessManagePopup : Popup
                 cancleText = SBDataSheet.Instance.SystemLocale[10406].EnUS;
                 break;
             case "jp":
-                cancleText = SBDataSheet.Instance.SystemLocale[10406].JpJP;
+                cancleText = SBDataSheet.Instance.SystemLocale[10406].JaJP;
                 break;
         }
         noBtnText.text = cancleText;

@@ -11,6 +11,6 @@ namespace Snowballs.Sheets.Data
 		public Int32 Code;
 		public String KoKR;
 		public String EnUS;
-		public String JpJP;
+		public String JaJP;
 	}
 }

@@ -473,7 +473,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 confirmText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
                 break;
             case "jp":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].JpJP;
+                confirmText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
                 break;
         }
         yesBtnText.text = confirmText;
@@ -490,7 +490,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 filterText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
                 break;
             case "jp":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].JpJP;
+                filterText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
                 break;
         }
         sideContext.text = filterText;
