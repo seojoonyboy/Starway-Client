@@ -24,6 +24,9 @@ public class LocaleController : MonoBehaviour
             case Language.jp:
                 return "JAPANESE";
 
+            case Language.th:
+                return "TURKISH";
+
             default:
                 return string.Empty;
         }
@@ -48,6 +51,9 @@ public class LocaleController : MonoBehaviour
                     case "jp":
                         result = locale.JaJP;
                         break;
+                    case "th":
+                        result = locale.ThTH;
+                        break;
                 }
             }
             else
@@ -60,9 +66,14 @@ public class LocaleController : MonoBehaviour
                 {
                     result = locale.EnUS;
                 }
+                else if(Application.systemLanguage == SystemLanguage.Japanese)
+                {
+                    result = locale.JaJP;
+                }
                 else
                 {
                     result = locale.JaJP;
+                    result = locale.ThTH;
                 }
             }         
         }
@@ -90,6 +101,9 @@ public class LocaleController : MonoBehaviour
                             break;
                         case "jp":
                             result = SBDataSheet.Instance.SystemLocale[code].JaJP;
+                            break;
+                        case "th":
+                            result = SBDataSheet.Instance.SystemLocale[code].ThTH;
                             break;
                     }
                 }
@@ -119,6 +133,9 @@ public class LocaleController : MonoBehaviour
                             break;
                         case "jp":
                             result = SBDataSheet.Instance.MagazineLocale[code].JaJP;
+                            break;
+                        case "th":
+                            result = SBDataSheet.Instance.MagazineLocale[code].ThTH;
                             break;
                     }
                 }
@@ -150,6 +167,9 @@ public class LocaleController : MonoBehaviour
                         case "jp":
                             result = SBDataSheet.Instance.ExtraLocale[code].JaJP;
                             break;
+                        case "th":
+                            result = SBDataSheet.Instance.ExtraLocale[code].ThTH;
+                            break;
                     }
                 }
             }
@@ -179,6 +199,9 @@ public class LocaleController : MonoBehaviour
                     case "jp":
                         result = locale.JaJP;
                         break;
+                    case "th":
+                        result = locale.ThTH;
+                        break;
                 }
             }
         }
@@ -204,6 +227,9 @@ public class LocaleController : MonoBehaviour
                         break;
                     case "jp":
                         result = locale.JaJP;
+                        break;
+                    case "th":
+                        result = locale.ThTH;
                         break;
                 }
             }
@@ -231,6 +257,9 @@ public class LocaleController : MonoBehaviour
                     case "jp":
                         result = locale.JaJP;
                         break;
+                    case "th":
+                        result = locale.ThTH;
+                        break;
                 }
             }
         }
@@ -256,6 +285,9 @@ public class LocaleController : MonoBehaviour
                         break;
                     case "jp":
                         result = locale.JaJP;
+                        break;
+                    case "th":
+                        result = locale.ThTH;
                         break;
                 }
             }
@@ -283,6 +315,9 @@ public class LocaleController : MonoBehaviour
                     case "jp":
                         result = locale.JaJP;
                         break;
+                    case "th":
+                        result = locale.ThTH;
+                        break;
                 }
             }
         }
@@ -309,6 +344,10 @@ public class LocaleController : MonoBehaviour
             {
                 result = SBDataSheet.Instance.EventLocale[eventLocaleCode].JaJP;
             }
+            else if (playerStorage.Locale == "th")
+            {
+                result = SBDataSheet.Instance.EventLocale[eventLocaleCode].ThTH;
+            }
         }
         return result;
     }
@@ -334,9 +373,13 @@ public class LocaleController : MonoBehaviour
         {
             return data.Find(x => x["code"].ToString() == code.ToString())["en"].ToString();
         }
-        else
+        else if(GameStorage.UserAccountLanguage == Language.jp)
         {
             return data.Find(x => x["code"].ToString() == code.ToString())["jp"].ToString();
+        }
+        else
+        {
+            return data.Find(x => x["code"].ToString() == code.ToString())["th"].ToString();
         }
     }
 }

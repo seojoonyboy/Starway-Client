@@ -13,5 +13,6 @@ namespace Snowballs.Sheets.Data
 		public String EnUS;
 		public String JaJP;
 		public String ThTH;
-	}
+
+    }
 }

@@ -31,10 +31,10 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private TMPro.TMP_InputField nickNameInputField;
     [SerializeField] private TMPro.TMP_InputField uidInputField;
 
-    [SerializeField] private Button nicknameChangeBtn;
+    //[SerializeField] private Button nicknameChangeBtn;
     
-    [SerializeField] private GameObject profileItem;
-    [SerializeField] private Transform profileScrollContent;
+    //[SerializeField] private GameObject profileItem;
+    //[SerializeField] private Transform profileScrollContent;
 
     [SerializeField] private MyInfoSubPanelView[] subPanelViews;
     [SerializeField] private TextMeshProUGUI userLevel;
