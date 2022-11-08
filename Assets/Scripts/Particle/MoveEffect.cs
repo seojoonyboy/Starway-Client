@@ -77,6 +77,7 @@ namespace Assets.Scripts.Particle
         public static Sequence shopParticleEffectSequence;
 
         public static Sequence popupSequence;
+        public static Sequence popupFadeSequence;
 
 
         public static void MenuIconMoveEffect(GameObject icon,GameObject choseObj, MenuIconMoveComplete callback =null)
@@ -248,6 +249,20 @@ namespace Assets.Scripts.Particle
             x => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = x,
             endValue, duration+ sceneSurviveTime).OnComplete(() =>
             { sceneChangeSequence.Kill(); }
+            ));
+        }
+        public static void PopupFadeEffect(GameObject image,float duration)
+        {
+            popupFadeSequence.SetId("popupFade");
+            image.GetComponent<UITransitionEffect>().effectFactor = 1.0f;
+
+            popupFadeSequence.Rewind();
+
+            popupFadeSequence = DOTween.Sequence()
+                .Append(DOTween.To(() => image.GetComponent<UITransitionEffect>().effectFactor,
+            x => image.GetComponent<UITransitionEffect>().effectFactor = x,
+            endValue, duration ).OnComplete(() =>
+            { DOTween.Kill("popupFade"); }
             ));
         }
 

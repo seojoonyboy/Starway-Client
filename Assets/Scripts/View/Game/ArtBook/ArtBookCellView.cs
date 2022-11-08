@@ -88,6 +88,7 @@ public class ArtBookCellView : EnhancedScrollerCellView
                 if (p.type == MagazineType.Level)
                 {
                     this.topBackground.sprite = this.topBackgroundSprites.GetSprite(1);
+                    //this.title.color=Color32(#565656);
                 }
                 else
                 {
