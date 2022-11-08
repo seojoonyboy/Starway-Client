@@ -713,6 +713,22 @@ namespace Snowballs.Sheets
 			return new List<ScoreBuffCardSon>(list.Values);
 		}
 
+		private SheetData<ScoreModeFaleImageSon> _ScoreModeFaleImageSon;
+		public SheetData<ScoreModeFaleImageSon> ScoreModeFaleImageSon { get { return _ScoreModeFaleImageSon; } }
+		public List<ScoreModeFaleImageSon> GetScoreModeFaleImageSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ScoreModeFaleImageSon>();
+			foreach (ScoreModeFaleImageSon data in ScoreModeFaleImageSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ScoreModeFaleImageSon.ContainsCode(data.Code))
+						list.Add(data.Code, ScoreModeFaleImageSon[data.Code]);
+				}
+			}
+			return new List<ScoreModeFaleImageSon>(list.Values);
+		}
+
 		private SheetData<ScoreModeInfoSon> _ScoreModeInfoSon;
 		public SheetData<ScoreModeInfoSon> ScoreModeInfoSon { get { return _ScoreModeInfoSon; } }
 
@@ -1341,6 +1357,11 @@ namespace Snowballs.Sheets
 				case "ScoreBuffCardSon": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ScoreBuffCardSon>>(json);
 					_ScoreBuffCardSon = new SheetData<ScoreBuffCardSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ScoreModeFaleImageSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ScoreModeFaleImageSon>>(json);
+					_ScoreModeFaleImageSon = new SheetData<ScoreModeFaleImageSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "ScoreModeInfoSon": {
