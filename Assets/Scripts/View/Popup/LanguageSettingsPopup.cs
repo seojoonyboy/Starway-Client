@@ -87,12 +87,13 @@ public class LanguageSettingsPopup : Popup
         {
             GameObject btnObj = Instantiate(poolButton, buttonParent);
             btnObj.SetActive(true);
+            btnObj.transform.Find("Image").gameObject.SetActive(false);
             btnObj.name = language.ToString();
             btnObj
                 .transform
                 .Find("Text")
                 .GetComponent<TMP_Text>().text = LocaleController.GetLanguageString(language);
-
+            
             Button btnComp = btnObj.GetComponent<Button>();
             DOTweenAnimation tweenAnimation = btnObj.GetComponent<DOTweenAnimation>();
             tweenAnimation.onComplete.AddListener(() =>
@@ -103,6 +104,11 @@ public class LanguageSettingsPopup : Popup
             if (language == GameStorage.PlayerStorage.PlayerLocale)
             {
                 btnComp.interactable = false;
+                btnComp
+                .transform
+                .Find("Text")
+                .GetComponent<TMP_Text>().color = Color.white;
+                btnComp.transform.Find("Image").gameObject.SetActive(true);
             }
         }
     }
