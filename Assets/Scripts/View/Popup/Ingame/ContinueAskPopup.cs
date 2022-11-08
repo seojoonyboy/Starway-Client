@@ -15,6 +15,7 @@ using Snowballs.Util;
 using TMPro;
 using Random = UnityEngine.Random;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Foundation;
 using Snowballs.Network.Dto;
 using com.snowballs.SWHJ.type;
 
@@ -28,6 +29,8 @@ public class ContinueAskPopup : Popup
 
     [SerializeField] private RawImage mainImage;
     [SerializeField] private RawImage packageBanner;
+    [SerializeField] private Image buttonIconImage;
+    
     [SerializeField] private Sprite[] mainDescImagePools;
 
     [SerializeField] private PackageItemView packageItem;
@@ -35,8 +38,12 @@ public class ContinueAskPopup : Popup
     [SerializeField] private TMP_Text revokeText;
 
     [SerializeField] private GameObject blockPanel;
+    [SerializeField] private SpriteMulti paymentSprites;
+    
     public new class Params : Popup.Params
     {
+        public int currencyItemCode;
+        
         public StoreStorage.RecommendStoreData recommendStoreData;
         public PackageItemView.Params packageParam;
 
@@ -89,6 +96,8 @@ public class ContinueAskPopup : Popup
         {
             this.packageItem.gameObject.SetActive(true);
             this.packageItem.Refresh(pB.packageParam);
+            
+            this.buttonIconImage.sprite = this.paymentSprites.GetSprite((int)pB.currencyItemCode);
         }
         else
         {

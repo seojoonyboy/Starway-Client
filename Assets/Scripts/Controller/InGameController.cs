@@ -688,7 +688,7 @@ public class InGameController : BaseController
         });
     }
     
-    public void RequestGoldConsumeProtocol(int stagePurchaseInfoCode, int priceValue, ArrayList textures)
+    public void RequestPaymentItemConsumeProtocol(int stagePurchaseInfoCode, int priceValue, ArrayList textures)
     {
         LoadingIndicator.Show();
         
@@ -698,12 +698,15 @@ public class InGameController : BaseController
         int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
             .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
         Debug.Log("GameStage.BuyChance buyNo : " + buyNo);
+
+        int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
+        int beforeCurrency = GameStorage.PlayerStorage.GetCurrencyItemValue((PaymentItem)itemProductionCode);
         
         StageChanceDto stageChanceDto =
             new StageChanceDto(
                 stagePurchaseInfoCode, 
                 buyNo, 
-                (Int32)playerStorage.Gold
+                beforeCurrency
             );
 
         ushort stageChangeRequestCount = 0;
@@ -746,7 +749,7 @@ public class InGameController : BaseController
                                 this.stage.retryCount++;
                                 GameScene.Instance.sceneCam.enabled = false;
                                 
-                                playerStorage.ConsumeGoods(PaymentItem.Gold, priceValue);
+                                playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
                                 isPopupAppeared = false;
                             }
                             else
@@ -783,7 +786,7 @@ public class InGameController : BaseController
                     this.stage.retryCount++;
                     GameScene.Instance.sceneCam.enabled = false;
                 
-                    playerStorage.ConsumeGoods(PaymentItem.Gold, priceValue);
+                    playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
                     Debug.Log("After Consume Gold : " + playerStorage.Gold);
                     
                     isPopupAppeared = false;
@@ -916,10 +919,11 @@ public class InGameController : BaseController
                 else if (this.stage.retryCount == 1) stagePurchaseInfoCode = 2;
                 else if (this.stage.retryCount == 2) stagePurchaseInfoCode = 3;
                 else stagePurchaseInfoCode = 1;
-
+                
+                csParams.currencyItemCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
                 
                 int targetPrice = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceValue;
-                this.RequestGoldConsumeProtocol(stagePurchaseInfoCode, targetPrice, textures);
+                this.RequestPaymentItemConsumeProtocol(stagePurchaseInfoCode, targetPrice, textures);
                 
                 this.isPopupAppeared = true;
 
