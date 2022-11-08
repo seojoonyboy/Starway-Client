@@ -19,10 +19,11 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private TextMeshProUGUI touchToExitText;
 
         private Action onClickToExitCallback;
-
+        private Coroutine scoreCoroutine;
+        
         public class Params
         {
-            public int levelScore;
+            public double normalBlockScore;
             public int decoBonusScore;
             
             public int finalScore;
@@ -35,7 +36,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
-            this.InitScores(p);
+            
+            this.scoreCoroutine = 
+                CoroutineTaskManager.AddTask(this.InitScores(p));
         }
         
         public void InitLocales()
@@ -52,13 +55,58 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.touchToExitText.text = LocaleController.GetSystemLocale(477);
         }
 
-        public void InitScores(Params p)
+        IEnumerator InitScores(Params p)
         {
-            this.levelValueText.text = "+" + p.levelScore;
-            this.decoBonusValueText.text = "+" + p.decoBonusScore;
+            //일반 블록 점수
+            {
+                this.TextIncreaseEffect(0, (int)p.normalBlockScore, 2.0f, (amount) =>
+                {
+                    this.levelValueText.text = "+" + amount;
+                }, () =>
+                {
+                    this.levelValueText.text = "+" + p.normalBlockScore.ConvertCommaString(1);
+                });
+            }
+            yield return new WaitForSeconds(0.1f);
+
+            //꾸미기 점수
+            {
+                this.TextIncreaseEffect(0, p.decoBonusScore, 2.0f, (amount) =>
+                {
+                    this.decoBonusValueText.text = "+" + amount;
+                }, () =>
+                {
+                    this.decoBonusValueText.text = "+" + p.decoBonusScore.ConvertCommaString();
+                });
+                this.decoBonusValueText.text = "+" + p.decoBonusScore;
+            }
+            yield return new WaitForSeconds(0.1f);
             
-            this.finalScoreValueText.text = p.finalScore.ConvertCommaString();
-            this.goldBonusRewardValueText.text = p.goldReward.ConvertCommaString();
+            //최종 점수
+            {
+                this.TextIncreaseEffect(0, p.finalScore, 2.0f, (amount) =>
+                {
+                    this.finalScoreValueText.text = "+" + amount;
+                }, () =>
+                {
+                    this.finalScoreValueText.text = "+" + p.finalScore.ConvertCommaString();
+                });
+                this.finalScoreValueText.text = "+" + p.decoBonusScore;
+            }
+            yield return new WaitForSeconds(0.1f);
+            
+            //골드 획득
+            {
+                this.TextIncreaseEffect(0, p.goldReward, 2.0f, (amount) =>
+                {
+                    this.goldBonusRewardValueText.text = "+" + amount;
+                }, () =>
+                {
+                    this.goldBonusRewardValueText.text = "+" + p.goldReward.ConvertCommaString();
+                });
+                this.goldBonusRewardValueText.text = "+" + p.goldReward;
+            }
+            yield return new WaitForSeconds(0.1f);
         }
         
         public override void OnClickToExit()

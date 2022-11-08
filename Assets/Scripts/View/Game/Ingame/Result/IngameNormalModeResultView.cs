@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Artistar.Puzzle.Core;
 using TMPro;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         public class Params
         {
             public Action onClickToExitCallback;
+            public double normalBlockScore;
         }
         
         public void Refresh(Params p)

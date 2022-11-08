@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.Foundation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,8 +17,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private TextMeshProUGUI currentScoreValueText;
 
         [SerializeField] private TextMeshProUGUI moveCountHeaderText;
-        [SerializeField] private Image moveCountLeftValue;
-        [SerializeField] private Image moveCountRightValue;
+        [SerializeField] private TextMeshProUGUI moveCountValueText;
 
         [SerializeField] private Transform missionIconParent;
         
@@ -32,6 +32,29 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             var timeSpan = TimeSpan.FromSeconds(playTimeSec);
             this.remainTimeValueText.text = string.Format("{0:hh\\:mm\\:ss}", timeSpan);
+        }
+
+        private double prevScore;
+        public override void UpdateScoreValue(double newScore)
+        {
+            base.UpdateScoreValue(newScore);
+            
+            this.TextIncreaseEffect(
+                (int)this.prevScore, 
+                (int)newScore, 
+                0.5f,
+                (amount) =>
+                {
+                    this.currentScoreValueText.text = amount.ConvertCommaString();
+                },
+                () => { });
+            prevScore = newScore;
+        }
+        
+        public override void UpdateRemainMoveCount(int remainMoveCount)
+        {
+            base.UpdateRemainMoveCount(remainMoveCount);
+            this.moveCountValueText.text = string.Format("{0:D3}", remainMoveCount);
         }
     }
 }

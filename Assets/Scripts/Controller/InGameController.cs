@@ -134,6 +134,8 @@ public class InGameController : BaseController
         // 스테이지를 로딩 한다.
         if (!InGameController.isScoreModeSelected) this.LoadStage();
         else this.LoadDummyStage();
+        
+        this.UpdateMoveCountUI();
 
         // Swap 이후 모든 블록 처리가 끝난 시점에 대한 Delegate
         stageController.delegateCheckResultModalNeed = this.CheckResultModalNeedCondition;
@@ -297,6 +299,13 @@ public class InGameController : BaseController
                 }
             }
         }
+    }
+
+    public void UpdateMoveCountUI()
+    {
+        int remainTurn = this.stage.remainTurn;
+        if (this.selectedUpperUIView != null)
+            this.selectedUpperUIView.UpdateRemainMoveCount(remainTurn);
     }
 
 
@@ -501,6 +510,14 @@ public class InGameController : BaseController
         
         BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
         BaseController.stageController.delegateTimeout = this.OnTimeOut;
+        BaseController.stageController.delegateCalcScore = this.CalcScore;
+    }
+
+    private void CalcScore(StageController self, double score)
+    {
+        this.stage.score += score;
+        this.SelectedUpperUIView.UpdateScoreValue(this.stage.score);
+        // SBDebug.Log("SJW #01 CurrentScore : " + this.stage.score);
     }
 
     private void OnTimeOut(StageController controller)
@@ -1264,12 +1281,6 @@ public class InGameController : BaseController
     {
         // 남은 턴을 화면에 넣어주고
         int remainTurn = this.stage.remainTurn;
-        int turn10 = remainTurn / 10;
-        int turn1 = remainTurn % 10;
-        Image sr10 = this.turns[0].GetComponent<Image>();
-        sr10.sprite = this.numbers[turn10];
-        Image sr1 = this.turns[1].GetComponent<Image>();
-        sr1.sprite = this.numbers[turn1];
         for (int i = 0; i < this.stage.clears.Count; i++)
         {
             //목표는 최대 3개
@@ -1279,6 +1290,8 @@ public class InGameController : BaseController
                     this.selectedUpperUIView.UpdateMissionCount(this.stage);
             }
         }
+
+        this.UpdateMoveCountUI();
     }
 
     private void OpenStageClearPopup()
@@ -1291,6 +1304,7 @@ public class InGameController : BaseController
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
             p.ingameController = this;
+            p.stage = this.stage;
             p.stageMode = this.stage.mode;
             p.isLockBackButton = true;
             p.Code = 26;
