@@ -35,10 +35,21 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.remainTimeValueText.text = string.Format("{0:hh\\:mm\\:ss}", timeSpan);
         }
 
+        private double prevScore;
         public override void UpdateScoreValue(double newScore)
         {
             base.UpdateScoreValue(newScore);
-            this.currentScoreValueText.text = newScore.ConvertCommaString(1);
+            
+            this.TextIncreaseEffect(
+                (int)this.prevScore, 
+                (int)newScore, 
+                0.5f,
+                (amount) =>
+                {
+                    this.currentScoreValueText.text = amount.ConvertCommaString();
+                },
+                () => { });
+            prevScore = newScore;
         }
     }
 }
