@@ -1065,10 +1065,15 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.Bomb:
-                // 1.25초 후에 폭탄이 터진다.
                 BlockController controllerBomb = this.FindBlockController(me.block);
                 if (null != controllerBomb)
                     yield return StartCoroutine(controllerBomb.Explode());
+                
+                IngameFxResource.Instance.InstantiateExplodeObj(
+                    me.block.type, 
+                    controllerBomb.transform.position
+                );
+                
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 // 특수블록 사용 효과음
@@ -1134,8 +1139,10 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
-                //애니메이션 3초간 대기
                 BlockController controller2 = this.FindBlockController(me.block);
+                
+                IngameFxResource.Instance.InstantiateExplodeObj(me.block.type, controller2.transform.position);
+                
                 if (null != controller2)
                    yield return StartCoroutine(controller2.Explode());
                 match = new SpecialMatch(this.stage, excludedBlocks);

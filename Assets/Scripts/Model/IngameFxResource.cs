@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Artistar.Puzzle.Core;
+using UnityEditor;
 using UnityEngine;
 
 public class IngameFxResource : MonoBehaviour
@@ -49,6 +51,21 @@ public class IngameFxResource : MonoBehaviour
     [SerializeField] private GameObject fxBlockPang_Barricade;
 
     [SerializeField] private GameObject missionTailEffectPrefab;
+
+    [Header("Ver2 Block")]
+    [SerializeField] private GameObject fxBlockPang_714;
+    [SerializeField] private GameObject fxBlockPang_730;
+    [SerializeField] private GameObject fxBlockPang_731;
+    [SerializeField] private GameObject fxBlockPang_732;
+    [SerializeField] private GameObject fxBlockPang_733;
+    
+    [SerializeField] private GameObject fxBlockPang_7031;
+    [SerializeField] private GameObject fxBlockPang_7033;
+    [SerializeField] private GameObject fxBlockPang_7041;
+    [SerializeField] private GameObject fxBlockPang_7071;
+    [SerializeField] private GameObject fxBlockPang_7103;
+    [SerializeField] private GameObject fxBlockPang_7123;
+    
     void Awake()
     {
         IngameFxResource._instance = this;
@@ -208,5 +225,92 @@ public class IngameFxResource : MonoBehaviour
         BlockPang_Barricade,
         
         MissionTail
+    }
+
+    public GameObject GetPrefab(BlockType blockType)
+    {
+        GameObject targetPrefab = null;
+        switch (blockType)
+        {
+            case BlockType.Luckyball:
+                targetPrefab = this.fxBlockPang_LuckyBall;
+                break;
+            
+            case BlockType.IronBox:
+                targetPrefab = this.fxBlockPang_714;
+                break;
+            
+            case BlockType.RedWoodbox:
+                targetPrefab = this.fxBlockPang_730;
+                break;
+            case BlockType.YellowWoodbox:
+                targetPrefab = this.fxBlockPang_731;
+                break;
+            case BlockType.GreenWoodbox:
+                targetPrefab = this.fxBlockPang_732;
+                break;
+            case BlockType.PurpleWoodbox:
+                targetPrefab = this.fxBlockPang_733;
+                break;
+            
+            case BlockType.TeaCup:
+                targetPrefab = this.fxBlockPang_7031;
+                break;
+            case BlockType.Pumpkin:
+                targetPrefab = this.fxBlockPang_7033;
+                break;
+            
+            case BlockType.Snow:
+                targetPrefab = this.fxBlockPang_7041;
+                break;
+            case BlockType.Grass:
+                targetPrefab = this.fxBlockPang_Grass;
+                break;
+            
+            case BlockType.Coconut:
+                targetPrefab = this.fxBlockPang_7071;
+                break;
+            
+            case BlockType.TopiaryWinter:
+                targetPrefab = this.fxBlockPang_7103;
+                break;
+            
+            case BlockType.Fishbowl:
+                targetPrefab = this.fxBlockPang_7123;
+                break;
+            
+            case BlockType.Stand:
+                targetPrefab = this.fxBlockPang_Stand;
+                break;
+            
+            case BlockType.Bomb:
+                targetPrefab = this.fxBombSingleActPrefab;
+                break;
+            
+            case BlockType.ShootingStar:
+                targetPrefab = this.fxStarRayActPrefab;
+                break;
+            
+            default:
+                targetPrefab = this.fxBlockPang_LuckyBall;
+                break;
+        }
+
+        return targetPrefab;
+    }
+
+    public void InstantiateExplodeObj(BlockType blockType, Vector3 pos)
+    {
+        GameObject targetPrefab = this.GetPrefab(blockType);
+        GameObject prefabObj = Instantiate(targetPrefab);
+        prefabObj.transform.position = pos;
+
+        StartCoroutine(DestroyAfter( prefabObj,1.0f));
+        
+        IEnumerator DestroyAfter(GameObject obj, float duration)
+        {
+            yield return new WaitForSeconds(duration);
+            if(obj != null) Destroy(obj);
+        }
     }
 }
