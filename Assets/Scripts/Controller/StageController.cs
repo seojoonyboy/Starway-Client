@@ -1222,7 +1222,7 @@ public class StageController : BaseController
                     FindBlockController(me.block).transform);
                 // 0.5초간 애니메이션이 있고 난 후
                 BlockController controllerRocketRocket = this.FindBlockController(me.block);
-                yield return StartCoroutine(controllerRocketRocket.Explode(0.5f));
+                yield return StartCoroutine(controllerRocketRocket.Explode());
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 if (AudioController.IsSoundEffect)
@@ -1291,7 +1291,7 @@ public class StageController : BaseController
                 // 0.5초간 애니메이션이 있고 난 후
                 BlockController controller3 = this.FindBlockController(me.block);
                 if (null != controller3)
-                    yield return StartCoroutine(controller3.Explode(0.5f));
+                    yield return StartCoroutine(controller3.Explode());
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 if (AudioController.IsSoundEffect)
@@ -1577,7 +1577,7 @@ public class StageController : BaseController
                     FindBlockController(me.block)?.transform);
                 BlockController controller11 = this.FindBlockController(me.block);
                 if (null != controller11)
-                    yield return StartCoroutine(controller11.Explode(1.25f));
+                    yield return StartCoroutine(controller11.Explode());
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 if (AudioController.IsSoundEffect)
