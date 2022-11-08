@@ -1126,7 +1126,7 @@ public class StageController : BaseController
                 // 1.25초 후에 폭탄이 터진다.
                 BlockController controllerBomb = this.FindBlockController(me.block);
                 if (null != controllerBomb)
-                    yield return StartCoroutine(controllerBomb.Explode(1.0f));
+                    yield return StartCoroutine(controllerBomb.Explode());
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 // 특수블록 사용 효과음
@@ -1195,7 +1195,7 @@ public class StageController : BaseController
                 //애니메이션 3초간 대기
                 BlockController controller2 = this.FindBlockController(me.block);
                 if (null != controller2)
-                   yield return StartCoroutine(controller2.Explode(3.0f));
+                   yield return StartCoroutine(controller2.Explode());
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 if (AudioController.IsSoundEffect)
