@@ -37,6 +37,7 @@ namespace com.snowballs.SWHJ.client.view
         public enum EVENT
         {
             Back,
+            Help, 
 
             MyCard,
             Decoration,
@@ -53,15 +54,17 @@ namespace com.snowballs.SWHJ.client.view
         }
 
 
-        public void ChangeView(ViewState state)
+        public void ChangeView(ViewState state, bool isImmediate = false)
         {
             this.state = state;
-            
+
+            float time = (isImmediate) ? 0 : 0.5f;
+
             switch(state)
             {
                 case ViewState.MyCard:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     for(int i = 0; i < this.topButtons.Length; i++)
                     {
@@ -71,8 +74,8 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case ViewState.Decoration:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     for (int i = 0; i < this.topButtons.Length; i++)
                     {
@@ -110,6 +113,12 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Deck, go);
+        }
+
+        public void OnHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Help, go);
         }
     }
 }
