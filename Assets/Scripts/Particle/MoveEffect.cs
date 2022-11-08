@@ -176,7 +176,7 @@ namespace Assets.Scripts.Particle
             var loc = 0;
             if(direction== IconDirection.Low)
             {
-                loc = 300;
+                loc = 500;
             }
             iconSequence = DOTween.Sequence()
                 .Append(icon.transform.DOLocalMoveX(loc, iconSpeed).From((float)direction, false))
