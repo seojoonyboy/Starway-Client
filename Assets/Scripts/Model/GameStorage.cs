@@ -589,7 +589,7 @@ namespace com.snowballs.SWHJ.client.model
         
         public class EventInfo { }
     }
-
+    
     public class PlayerStorage : Storage
     {
         private PlayerDto playerDto;

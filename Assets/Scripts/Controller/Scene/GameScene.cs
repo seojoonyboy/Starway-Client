@@ -147,6 +147,8 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private GameObject point;
         public GameObject _point => this.point;
 
+        public static int dummyDiaCount = 0;
+
 
         void Start()
         {
@@ -464,6 +466,8 @@ namespace com.snowballs.SWHJ.presenter
 
             if (Input.GetKeyDown(KeyCode.F7))
             {
+                GameStorage.PlayerStorage.StageClearGoldCount += 500;
+                
                 this.GoodsEffects.ModelGoods(
                     10, 
                     PaymentItem.Gold, 
@@ -472,10 +476,14 @@ namespace com.snowballs.SWHJ.presenter
                     //new Vector3(76f, 222f, 0.0f),
                     true
                 );
+                
             }
 
             if (Input.GetKeyDown(KeyCode.F8))
             {
+                dummyDiaCount = 500;
+
+                RefreshGoodsView();
                 this.GoodsEffects.ModelGoods(
                     5, 
                     PaymentItem.FreeDiamond, 

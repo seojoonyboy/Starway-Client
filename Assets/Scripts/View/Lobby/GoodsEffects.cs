@@ -15,6 +15,8 @@ using TMPro;
 using static EffectsTest;
 using Unity.VisualScripting;
 using Sequence = DG.Tweening.Sequence;
+using com.snowballs.SWHJ.client.model;
+using System.Management;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -38,15 +40,18 @@ public class GoodsEffects : MonoBehaviour
     // 재화 획득 카운트 변수
     [SerializeField] private int goldsCount;
     [SerializeField] private int heartCount;
+    [SerializeField] private int diaCount;
 
     // 복사될 오브젝트를 담아주는 변수
     GameObject copyGoldPoint;
     GameObject copyHeartPoint;
+    GameObject copyDiaPoint;
     
     // 복사할 오브젝트를 한개만 관리할수있도록 해주는 변수
     static bool goldLive = false;
     static bool heartLive = false;
-    
+    static bool diaLive = false;
+
     // Start is called before the first frame update
 
     private void Awake()
@@ -88,7 +93,6 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareHeart(Vector3 start)
     {
-        heartCount = 0;
         GameObject heart;
         for (int i = 0; i < heartPrefab.Length; i++)
         {           
@@ -101,6 +105,7 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareDiamond(Vector3 start)
     {
+        diaCount = 0;
         GameObject diamond;
         for (int i = 0; i < diamondPrefab.Length; i++)
         {                        
@@ -123,13 +128,13 @@ public class GoodsEffects : MonoBehaviour
                 // 정적변수로 한개만 만들고 활성/비활성
                 goldLive = true;
                 break;
-            case PaymentItem.Heart:
-                copyHeartPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._heart.transform);
-                copyHeartPoint.transform.localPosition = Vector3.zero;
+            case PaymentItem.FreeDiamond:
+                copyDiaPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._dia.transform);
+                copyDiaPoint.transform.localPosition = Vector3.zero;
                 // 위치 조절
-                copyHeartPoint.transform.localPosition = new Vector3(copyHeartPoint.transform.localPosition.x - 28.0f, copyHeartPoint.transform.localPosition.y + 25.0f, 0);
+                copyDiaPoint.transform.localPosition = new Vector3(copyDiaPoint.transform.localPosition.x - 28.0f, copyDiaPoint.transform.localPosition.y + 25.0f, 0);
                 // 정적변수로 한개만 만들고 활성/비활성
-                heartLive = true;
+                diaLive = true;
                 break;
         }
     }
@@ -160,8 +165,7 @@ public class GoodsEffects : MonoBehaviour
                         }
 
                         Sequence goldSequence = DOTween.Sequence();
-                        Sequence gTextSequence = DOTween.Sequence();
-
+                        
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
 
                         goldSequence
@@ -186,17 +190,21 @@ public class GoodsEffects : MonoBehaviour
                                     {
                                         CopyGoods(PaymentItem.Gold);
                                     }
-                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,copyGoldPoint,0);
+                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyGoldPoint, 0);
 
-                                    GoodsView.Instance.SetGoldPoint(copyGoldPoint, "+" + string.Format("{0:#,0}", goldsCount * 100));
-                                    GoodsView.Instance.GoldCount(goldsCount * 100);
+                                    GoodsView.Instance.SetGoldPoint(copyGoldPoint, "+" + string.Format("{0:#,0}", GameStorage.PlayerStorage.StageClearGoldCount), () =>
+                                    {
+                                        GameStorage.PlayerStorage.StageClearGoldCount = 0;
+                                    });
                                     
-                                }
-                                goldsQueue.Enqueue(gold);
-                                goldSequence.Kill(true);
-                                
-                            });                       
+                                    GoodsView.Instance.GoldCount(PaymentItem.Gold,GameStorage.PlayerStorage.StageClearGoldCount); 
 
+                                    goldsQueue.Enqueue(gold);
+                                    goldSequence.Kill(true);
+                                }
+                                
+                            });
+                        
                     }
                     break;
 
@@ -242,10 +250,10 @@ public class GoodsEffects : MonoBehaviour
                                     {
                                         CopyGoods(PaymentItem.Heart);
                                     }
-                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,copyHeartPoint,0);
+                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyHeartPoint,0);
 
                                     GoodsView.Instance.SetGoldPoint(copyHeartPoint,"+" + string.Format("{0:#,0}", heartCount * 100));
-                                    GoodsView.Instance.GoldCount(heartCount * 100);
+                                    GoodsView.Instance.GoldCount(PaymentItem.Gold,heartCount * 100);
 
                                 }
                                 heartQueue.Enqueue(heart);
@@ -295,10 +303,31 @@ public class GoodsEffects : MonoBehaviour
                             .Append(diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
                             .OnComplete(() =>
                             {
-                                if(effect)
+                                diaCount++;
+                                if (effect)
                                 {
                                     GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect, GoodsView.Instance.FreeDiamondIconPos.position);
-                                }                                
+                                }
+
+                                if (diaCount == amount)
+                                {
+                                    if (!diaLive)
+                                    {
+                                        CopyGoods(PaymentItem.FreeDiamond);
+                                    }
+                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyDiaPoint, 0);
+
+                                    GoodsView.Instance.SetDiaPoint(copyDiaPoint, "+" + string.Format("{0:#,0}", GameScene.dummyDiaCount), () =>
+                                    {
+                                        GameScene.dummyDiaCount = 0;
+                                    });
+
+                                    GoodsView.Instance.GoldCount(PaymentItem.FreeDiamond,GameScene.dummyDiaCount);
+
+                                    DiamondQueue.Enqueue(diamond);
+                                    diamondSequence.Kill(true);
+                                }
+
                                 diamond.SetActive(false);                                
                                 diamondSequence.Kill(diamond);
                             });                       

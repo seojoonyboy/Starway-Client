@@ -1615,14 +1615,16 @@ namespace com.snowballs.SWHJ.presenter
 
             GameScene.Instance.GoodsView.ShowGetGold(countString);
 
-            int count = GameStorage.PlayerStorage.StageClearGoldCount / 5;
+            int count = GameStorage.PlayerStorage.StageClearGoldCount / 100;
 
-            if(count > 20)
+            if(GameStorage.PlayerStorage.StageClearGoldCount<1000 && GameStorage.PlayerStorage.StageClearGoldCount > 0)
             {
-                count = 20;
+                count = 5;
             }
-
-            GameStorage.PlayerStorage.StageClearGoldCount = 0;
+            else if (GameStorage.PlayerStorage.StageClearGoldCount <10000 && GameStorage.PlayerStorage.StageClearGoldCount > 1000)
+            {
+                count = 10;
+            }
 
             GameScene.Instance.GoodsEffects.ModelGoods(
                 count, 
