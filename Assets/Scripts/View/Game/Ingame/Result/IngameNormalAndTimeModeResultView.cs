@@ -25,7 +25,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private Action onClickToExitCallback;
         public class Params
         {
-            public int levelScore;
+            public double normalBlockScore;
             public int decoBonusScore;
             public DateTime finishTime;
             public int themeBonusScore;
@@ -60,7 +60,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         public void InitScores(Params p)
         {
-            this.levelValueText.text = "+" + p.levelScore;
+            this.levelValueText.text = "+" + p.normalBlockScore.ConvertCommaString(1);
             this.decoBonusValueText.text = "+" + p.decoBonusScore;
             this.finishTimeValueText.text = p.finishTime.ToString("hh:mm:ss");
             this.themeBonusValueText.text = "+" + p.themeBonusScore;

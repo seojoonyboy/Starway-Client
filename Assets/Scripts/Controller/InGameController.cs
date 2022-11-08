@@ -501,6 +501,14 @@ public class InGameController : BaseController
         
         BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
         BaseController.stageController.delegateTimeout = this.OnTimeOut;
+        BaseController.stageController.delegateCalcScore = this.CalcScore;
+    }
+
+    private void CalcScore(StageController self, double score)
+    {
+        this.stage.score += score;
+        this.SelectedUpperUIView.UpdateScoreValue(this.stage.score);
+        // SBDebug.Log("SJW #01 CurrentScore : " + this.stage.score);
     }
 
     private void OnTimeOut(StageController controller)
@@ -1277,6 +1285,7 @@ public class InGameController : BaseController
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
             p.ingameController = this;
+            p.stage = this.stage;
             p.stageMode = this.stage.mode;
             p.isLockBackButton = true;
             p.Code = 26;

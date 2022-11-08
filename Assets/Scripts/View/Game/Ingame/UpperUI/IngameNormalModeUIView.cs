@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using Artistar.Puzzle.Core;
+using com.snowballs.SWHJ.Foundation;
 using TMPro;
 
 namespace com.snowballs.SWHJ.client.view.ingame
@@ -15,7 +16,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         [SerializeField] private Image moveCountLeftValue;
         [SerializeField] private Image moveCountRightValue;
-
+        
         public override void InitMissionIcons(Stage stageData)
         {
             base.InitMissionIcons(stageData);

@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-
+using com.snowballs.SWHJ.Foundation;
 using TMPro;
 
 using UnityEngine;
@@ -37,6 +37,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
             float ratio = remainTime / totalClearTimeSec;
             this.timeValueImage.fillAmount = ratio;
+        }
+
+        public override void UpdateScoreValue(double newScore)
+        {
+            base.UpdateScoreValue(newScore);
+            this.currentScoreValueText.text = newScore.ConvertCommaString(1);
         }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.Foundation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,6 +33,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             var timeSpan = TimeSpan.FromSeconds(playTimeSec);
             this.remainTimeValueText.text = string.Format("{0:hh\\:mm\\:ss}", timeSpan);
+        }
+
+        public override void UpdateScoreValue(double newScore)
+        {
+            base.UpdateScoreValue(newScore);
+            this.currentScoreValueText.text = newScore.ConvertCommaString(1);
         }
     }
 }

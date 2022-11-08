@@ -58,5 +58,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 missionViews[i].UpdateAmount(stage.clears[i].remain);
             }
         }
+
+        public virtual void UpdateScoreValue(double newScore) { }
     }
 }

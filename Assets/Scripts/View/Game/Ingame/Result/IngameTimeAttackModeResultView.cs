@@ -22,7 +22,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         public class Params
         {
-            public int levelScore;
+            public double normalBlockScore;
             public int decoBonusScore;
             
             public int finalScore;
@@ -54,7 +54,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         public void InitScores(Params p)
         {
-            this.levelValueText.text = "+" + p.levelScore;
+            this.levelValueText.text = "+" + p.normalBlockScore.ConvertCommaString(1);
             this.decoBonusValueText.text = "+" + p.decoBonusScore;
             
             this.finalScoreValueText.text = p.finalScore.ConvertCommaString();
