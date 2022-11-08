@@ -15,6 +15,7 @@ using System.Linq;
 using Unity.VisualScripting;
 using Snowballs.Sheets.Data;
 using EnhancedUI;
+using BestHTTP.SecureProtocol.Org.BouncyCastle.Asn1.Pkcs;
 
 public static class ViewController
 {
@@ -236,7 +237,7 @@ public static class ViewController
                         {
                             data.Add(new Row3Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
                         }
-                        else if(dataList.Count % value == 2)
+                        else if (dataList.Count % value == 2)
                         {
                             data.Add(new Row3Data()
                             {
@@ -440,7 +441,7 @@ public static class ViewController
         }
 
 
-            param.datas = new SmallList<Data>();
+        param.datas = new SmallList<Data>();
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "돌파", FilterType.Grade, gradeDataList, gradeSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "레벨", FilterType.Level, levelSectionDataList, levelSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
@@ -471,9 +472,9 @@ public static class ViewController
         for (int i = 0; i < gradeCount; i++)
         {
             string str;
-            if (i==0)
+            if (i == 0)
             {
-                 str = string.Format("획득");
+                str = string.Format("획득");
             }
             else
             {
@@ -516,7 +517,7 @@ public static class ViewController
         param.datas = new SmallList<Data>();
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
-       
+
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
         param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));
@@ -886,7 +887,7 @@ public static class ViewController
 
         var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
-       // popup.contextLocaleCode = data[0].DesLocale;
+        // popup.contextLocaleCode = data[0].DesLocale;
         popup.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
 
         popup.goldSoreDataParams = GameStorage.StoreStorage.GoldStoreDisplayList;
@@ -973,7 +974,7 @@ public static class ViewController
 
 
 
-    public static void OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType type ,Action<bool> callback = null)
+    public static void OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType type, Action<bool> callback = null)
     {
         NotEnoughGoldPopup.Params popup = new NotEnoughGoldPopup.Params();
         popup.Code = 33;
@@ -1015,7 +1016,7 @@ public static class ViewController
     public static void OpenRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false, string headerText = null)
     {
         // 카드가 있을경우 카드 먼저 보여준다.
-        if(rewards.cards != null && rewards.cards.Length > 0 && !isSkipCard)
+        if (rewards.cards != null && rewards.cards.Length > 0 && !isSkipCard)
         {
             ViewController.OpenCardRewardPopup(rewards, () =>
             {
@@ -1205,7 +1206,7 @@ public static class ViewController
                             {
                                 item.isMileage = true;
                                 item.mileageCount = (int)cardItems[j].count - item.getCount;
-                            }  
+                            }
                         }
                     }
                 }
@@ -1224,7 +1225,7 @@ public static class ViewController
     {
         if (GameStorage.MagazineStorage.SpecialMagazineRewards.Count == 0)
         {
-            if(callback != null)
+            if (callback != null)
                 callback();
 
             return;
@@ -1304,7 +1305,7 @@ public static class ViewController
         });
     }
 
-        public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
+    public static void OpenNotEnoughPopup(int popupCode, Action<bool> callback = null)
     {
         NotEnoughPopup.Params popup = new NotEnoughPopup.Params();
         popup.Code = popupCode;
@@ -1341,7 +1342,7 @@ public static class ViewController
         var popup = Popup.Load("System/YesNoPopup", popupParams, (pop, result) =>
         {
             if (callback != null)
-                callback(result.isOnOk);           
+                callback(result.isOnOk);
         });
 
         return popup;
@@ -1388,7 +1389,7 @@ public static class ViewController
     }
 
 
-    public static void OpenApiErrorPopup( Action<bool> callback = null)
+    public static void OpenApiErrorPopup(Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
@@ -1473,7 +1474,7 @@ public static class ViewController
         });
     }
 
-    public static void OpenConfirmPopup(int code,  Action<bool> callback = null)
+    public static void OpenConfirmPopup(int code, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
@@ -1545,5 +1546,106 @@ public static class ViewController
         });
     }
 
+    public static void iconStateCheck(myinfoType Type, GameObject _lockObj, GameObject _equipObj, object bData = null)
+    {
+        switch (Type)
+        {
+            case myinfoType.Profile:
+                var profileData = (bData as ProfilePopup.Params);
+                switch (profileData.isLocked, profileData.isEquipped)
+                {
+                    case (true, true):
+                        _lockObj.SetActive(true);
+                        _equipObj.SetActive(true);
+                        break;
+                    case (false, true):
+                        _lockObj.SetActive(false);
+                        _equipObj.SetActive(true);
+                        break;
+                    case (true, false):
+                        _lockObj.SetActive(true);
+                        _equipObj.SetActive(false);
+                        break;
+                    case (false, false):
+                        _lockObj.SetActive(false);
+                        _equipObj.SetActive(false);
+                        break;
+                }
+                break;
+            case myinfoType.BusinessCard:
+                var businessData = (bData as BusinessPopup.Params);
+                switch (businessData.isLocked, businessData.isEquipped)
+                {
+                    case (true, true):
+                        _lockObj.SetActive(true);
+                        _equipObj.SetActive(true);
+                        break;
+                    case (false, true):
+                        _lockObj.SetActive(false);
+                        _equipObj.SetActive(true);
+                        break;
+                    case (true, false):
+                        _lockObj.SetActive(true);
+                        _equipObj.SetActive(false);
+                        break;
+                    case (false, false):
+                        _lockObj.SetActive(false);
+                        _equipObj.SetActive(false);
+                        break;
+                }
+                break;
+        }
 
+
+
+    }
+    public static void ButtonImageSetting(myinfoType Type, object Data, GameObject esc, GameObject equip, GameObject equipLock)
+    {
+        switch (Type)
+        {
+            case myinfoType.Profile:
+                var profileData = (Data as ProfileManagePopup.Params);
+                switch (profileData.isEquipped, profileData.isLocked)
+                {
+                    case (true, true):
+                        break;
+                    case (true, false):
+                        esc.SetActive(false);
+                        equip.SetActive(false);
+                        equipLock.SetActive(false);
+                        break;
+                    case (false, true):
+                        equip.SetActive(false);
+                        equipLock.SetActive(true);
+                        equipLock.GetComponent<UnityEngine.UI.Button>().interactable = false;
+                        break;
+                    case (false, false):
+                        equip.SetActive(true);
+                        break;
+                }
+                break;
+            case myinfoType.BusinessCard:
+                var businessData = (Data as BusinessManagePopup.Params);
+                switch (businessData.isEquipped, businessData.isLocked)
+                {
+                    case (true, true):
+                        break;
+                    case (true, false):
+                        esc.SetActive(false);
+                        equip.SetActive(false);
+                        equipLock.SetActive(false);
+                        break;
+                    case (false, true):
+                        equip.SetActive(false);
+                        equipLock.SetActive(true);
+                        equipLock.GetComponent<UnityEngine.UI.Button>().interactable = false;
+                        break;
+                    case (false, false):
+                        equip.SetActive(true);
+                        break;
+                }
+                break;
+
+        }
+    }
 }

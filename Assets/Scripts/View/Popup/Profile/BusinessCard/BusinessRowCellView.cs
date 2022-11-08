@@ -62,35 +62,17 @@ namespace com.snowballs.SWHJ.client.view
             slot.GetComponent<Button>().interactable=(data != null);
             mainIcon.SetActive(data != null);
             
-
             if (data != null)
             {
                 BusinessRowCellView.Params p = new Params();
                 
                 p.profileCode = data.profileCode;
-                p.desLocale = data.desLocale;
                 p.isEquipped = data.isEquipped;
                 p.isLocked = data.isLocked;
                 p.index = data.profileIndex;
                 p.tex = data.tex;
 
-                if (data.isLocked)
-                {
-                    lockObj.SetActive(true);
-                }
-                else if(!data.isLocked)
-                {
-                    lockObj.SetActive(false);
-                }
-                if (data.isEquipped)
-                {
-                    equipObj.SetActive(true);
-                }
-                else if (!data.isEquipped)
-                {
-                    equipObj.SetActive(false);
-                }
-
+                ViewController.iconStateCheck(myinfoType.BusinessCard, lockObj, equipObj, data);
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
                     p.tex = texture;

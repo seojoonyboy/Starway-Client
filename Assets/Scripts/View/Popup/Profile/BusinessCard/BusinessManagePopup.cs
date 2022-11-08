@@ -12,6 +12,7 @@ using System.Web.UI.HtmlControls;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using System.Runtime.Remoting.Contexts;
+using static ProfilePopup;
 
 public class BusinessManagePopup : Popup
 {
@@ -27,6 +28,7 @@ public class BusinessManagePopup : Popup
 
     Params param;
 
+    public static bool equipOn=false;
 
     public new class Params : Popup.Params
     {
@@ -46,66 +48,32 @@ public class BusinessManagePopup : Popup
         param = (Params)this.paramBuffer;
 
         // 텍스트 불러오기
-        
-        this.profileImage.texture = param.texture;
-
+      
         TextSetting();
+        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.BusinessCard, param, escButton, equipButton, equipLockButton);
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
         //{
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
         //}
-
-        if (param.isEquipped)
-        {
-            escButton.SetActive(false);
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(false);
-        }
-
-        else if (param.isLocked)
-        {
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(true);
-            equipLockButton.GetComponent<Button>().interactable = false;
-        }
-        else
-        {
-            equipButton.SetActive(true);
-        }
-    }
-    public void OnEquip()
-    {
-        for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
-        {
-            BusinessPopup.instance.data[i].isEquipped = false;
-
-            if (BusinessPopup.instance.data[i].profileCode == param.profileCode)
-            {
-                BusinessPopup.instance.data[i].isEquipped = true;
-                BusinessPopup.afterEquip = BusinessPopup.instance.data[i].profileCode;
-            }
-        }
-
-        BusinessPopup.instance._scroller.ReloadData();
     }
     private void TextSetting()
     {
         // 텍스트 불러오기
         string localeDescText = String.Empty;
 
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
-                break;
-            case "en":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
-                break;
-            case "jp":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JpJP;
-                break;
-        }
+        //switch (LocaleController.GetPlayerLocale())
+        //{
+        //    case "ko":
+        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
+        //        break;
+        //    case "en":
+        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
+        //        break;
+        //    case "jp":
+        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
+        //        break;
+        //}
         this.profileImage.texture = param.texture;
         context.text = localeDescText;
 
@@ -120,7 +88,7 @@ public class BusinessManagePopup : Popup
                 headerDescText = SBDataSheet.Instance.SystemLocale[10104].EnUS;
                 break;
             case "jp":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JpJP;
+                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JaJP;
                 break;
         }
         headerText.text = headerDescText;
@@ -136,7 +104,7 @@ public class BusinessManagePopup : Popup
                 equipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
                 break;
             case "jp":
-                equipText = SBDataSheet.Instance.SystemLocale[56].JpJP;
+                equipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
                 break;
         }
         yesBtnText.text = equipText;
@@ -152,7 +120,7 @@ public class BusinessManagePopup : Popup
                 notEquipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
                 break;
             case "jp":
-                notEquipText = SBDataSheet.Instance.SystemLocale[56].JpJP;
+                notEquipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
                 break;
         }
         nonEquipText.text = notEquipText;
@@ -168,10 +136,41 @@ public class BusinessManagePopup : Popup
                 cancleText = SBDataSheet.Instance.SystemLocale[10406].EnUS;
                 break;
             case "jp":
-                cancleText = SBDataSheet.Instance.SystemLocale[10406].JpJP;
+                cancleText = SBDataSheet.Instance.SystemLocale[10406].JaJP;
                 break;
         }
         noBtnText.text = cancleText;
 
+    }
+    public void OnEquip()
+    {
+        equipOn = true;
+        switch (BusinessPopup.sortCount)
+        {
+            case (int)BusinessPopup.SortType.Get:
+                for (int i = 0; i < BusinessPopup.instance._getData.Count; i++)
+                {
+                    BusinessPopup.instance._getData[i].isEquipped = false;
+                    if (BusinessPopup.instance._getData[i].profileCode == param.profileCode)
+                    {
+                        BusinessPopup.instance._getData[i].isEquipped = true;
+                        BusinessPopup.afterEquip = BusinessPopup.instance._getData[i].profileCode;
+                    }
+                }
+                break;
+            default:
+                for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
+                {
+                    BusinessPopup.instance.data[i].isEquipped = false;
+                    if (BusinessPopup.instance.data[i].profileCode == param.profileCode)
+                    {
+                        BusinessPopup.instance.data[i].isEquipped = true;
+                        BusinessPopup.afterEquip = BusinessPopup.instance.data[i].profileCode;
+                    }
+                }
+                break;
+        }
+
+        BusinessPopup.instance._scroller.ReloadData();
     }
 }

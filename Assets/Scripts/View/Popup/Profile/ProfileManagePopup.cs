@@ -48,7 +48,8 @@ public class ProfileManagePopup : Popup
         param = (Params)this.paramBuffer;
 
         TextSetting();
-        ButtonImageSetting(param);
+        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
+        //ButtonImageSetting(param);
 
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
@@ -71,7 +72,7 @@ public class ProfileManagePopup : Popup
                 localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
                 break;
             case "jp":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JpJP;
+                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
                 break;
         }
         this.profileImage.texture = param.texture;
@@ -88,7 +89,7 @@ public class ProfileManagePopup : Popup
                 headerDescText = SBDataSheet.Instance.SystemLocale[10104].EnUS;
                 break;
             case "jp":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JpJP;
+                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JaJP;
                 break;
         }
         headerText.text = headerDescText;
@@ -104,7 +105,7 @@ public class ProfileManagePopup : Popup
                 equipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
                 break;
             case "jp":
-                equipText = SBDataSheet.Instance.SystemLocale[56].JpJP;
+                equipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
                 break;
         }
         yesBtnText.text = equipText;
@@ -120,7 +121,7 @@ public class ProfileManagePopup : Popup
                 notEquipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
                 break;
             case "jp":
-                notEquipText = SBDataSheet.Instance.SystemLocale[56].JpJP;
+                notEquipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
                 break;
         }
         nonEquipText.text = notEquipText;
@@ -136,37 +137,17 @@ public class ProfileManagePopup : Popup
                 cancleText = SBDataSheet.Instance.SystemLocale[10406].EnUS;
                 break;
             case "jp":
-                cancleText = SBDataSheet.Instance.SystemLocale[10406].JpJP;
+                cancleText = SBDataSheet.Instance.SystemLocale[10406].JaJP;
                 break;
         }
         noBtnText.text = cancleText;
 
     }
     // 프로필의 장착/잠금 여부에 따라 버튼이미지 활성화
-    public void ButtonImageSetting(ProfileManagePopup.Params p)
-    {
-        if (p.isEquipped)
-        {
-            escButton.SetActive(false);
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(false);
-        }
-        else if (p.isLocked)
-        {
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(true);
-            equipLockButton.GetComponent<Button>().interactable = false;
-        }
-        else
-        {
-            equipButton.SetActive(true);
-        }
-    }
-
+   
     public void OnEquip()
     {
         // 장착된거를 프로필 코드를 기준으로 확인
-        
         switch (ProfilePopup.profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet:
@@ -193,7 +174,6 @@ public class ProfileManagePopup : Popup
                 break;
         }
             
-        
         // 스크롤 리로딩
         ProfilePopup.instance._scroller.ReloadData();
     }

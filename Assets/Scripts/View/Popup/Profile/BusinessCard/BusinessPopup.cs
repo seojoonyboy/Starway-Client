@@ -31,6 +31,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     private List<Params> getData;
     private List<Params> notGetData;
     public List<Params> data => this._data;
+    public List<Params> _getData => this.getData;
 
     Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
 
@@ -60,7 +61,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
     public static int sortCount=-1;
 
-    public static int afterEquip = -1;
+    public static Int32 afterEquip = -1;
 
     public override void OnOpen()
     {
@@ -76,30 +77,27 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public void SetData()
     {
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
-        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+        IDCardInfoStorage idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
 
-        var profilePools = profileStorage.GetProfileList();
+        var idCardPools = idCardStorage.GetIDCardist();
 
-        int[] profilePlayerDtoCodes = playerStorage.Profiles;
-        List<ProfileResource> myProfileResources = new List<ProfileResource>();
-        foreach (int playerDtoCode in profilePlayerDtoCodes)
-        {
-            var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
-            if (profileResourceData != null) myProfileResources.Add(profileResourceData);
-        }
-        _data = new List<Params>();
-        notGetData= new List<Params>();
-        getData= new List<Params>();
-        for (int i = 0; i < profilePools.Count; i++)
+        //int[] profilePlayerDtoCodes = playerStorage.Profiles;
+        //List<ProfileResource> myProfileResources = new List<ProfileResource>();
+        //foreach (int playerDtoCode in profilePlayerDtoCodes)
+        //{
+        //    var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
+        //    if (profileResourceData != null) myProfileResources.Add(profileResourceData);
+        //}
+        InitList();
+        for (int i = 0; i < idCardPools.Count; i++)
         {
             Params otherPlayerItem = new Params();
-            otherPlayerItem.profileCode = profilePools[i].Code;
-            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
-            otherPlayerItem.desLocale = profilePools[i].DesLocale;
+            otherPlayerItem.profileCode = idCardPools[i].Code;
+            otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
 
-            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
+            otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
@@ -111,7 +109,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             });
 
             // 임시 테스트
-            if (otherPlayerItem.profileIndex == 4 || otherPlayerItem.profileIndex == 6)
+            if (otherPlayerItem.profileIndex == 1)
             {
                 otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
@@ -121,24 +119,20 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isLocked = false;
                 otherPlayerItem.isEquipped = false;
             }
-            if (otherPlayerItem.profileCode == RenewMyinfoPopup.businessChoose)
-            {
-                otherPlayerItem.isEquipped = true;
-            }
             _data.Add(otherPlayerItem);
 
             switch (sortCount)
             {
                 case (int)SortType.Get:
+                    filterCheck.SetActive(true);
                     if (_data[i].isLocked == false)
                     {
-                        if (otherPlayerItem.profileCode == RenewMyinfoPopup.businessChoose)
+                        if (otherPlayerItem.profileCode == GameStorage.PlayerStorage.idCard.Code)
                         {
                             otherPlayerItem.isEquipped = true;
                         }
                         getData.Add(_data[i]);
                     }
-                    filterCheck.SetActive(true);
                     break;
                 case (int)SortType.NotGet:
                     if (_data[i].isLocked == true)
@@ -148,16 +142,48 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     filterCheck.SetActive(true);
                     break;
                 default:
+                    if (otherPlayerItem.profileCode == GameStorage.PlayerStorage.idCard.Code)
+                    {
+                        otherPlayerItem.isEquipped = true;
+                    }
                     filterCheck.SetActive(false);
                     break;
             }
 
         }
 
-        this.maxCount = profilePools.Count;
+        this.maxCount = idCardPools.Count;
 
         this.scroller.ReloadData();
 
+    }
+    public void FilterCheck(Params p)
+    {
+        switch (sortCount)
+        {
+            case (int)SortType.Get:
+                filterCheck.SetActive(true);
+                if (!p.isLocked)
+                {
+                    if (p.profileCode == GameStorage.PlayerStorage.idCard.Code)
+                    {
+                        p.isEquipped = true;
+                    }
+                    getData.Add(p);
+                }
+                break;
+            case (int)SortType.NotGet:
+                filterCheck.SetActive(true);
+                if (p.isLocked)
+                {
+                    notGetData.Add(p);
+                }
+                break;
+            default:
+                filterCheck.SetActive(false);
+                data.Add(p);
+                break;
+        }
     }
 
     public int GetNumberOfCells(EnhancedScroller scroller)
@@ -263,7 +289,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 headText = SBDataSheet.Instance.SystemLocale[39].EnUS;
                 break;
             case "jp":
-                headText = SBDataSheet.Instance.SystemLocale[39].JpJP;
+                headText = SBDataSheet.Instance.SystemLocale[39].JaJP;
                 break;
         }
         headerText.text = headText;
@@ -280,7 +306,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 confirmText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
                 break;
             case "jp":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].JpJP;
+                confirmText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
                 break;
         }
         yesBtnText.text = confirmText;
@@ -297,15 +323,21 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 filterText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
                 break;
             case "jp":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].JpJP;
+                filterText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
                 break;
         }
         sideContext.text = filterText;
     }
+    public void InitList()
+    {
+        _data = new List<Params>();
+        notGetData = new List<Params>();
+        getData = new List<Params>();
+    }
+
     public new class Params : Popup.Params
     {
         public Int32 profileCode;
-        public Int32 desLocale;
         public int profileIndex;
         public Texture2D tex;
         public string imagePath;

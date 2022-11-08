@@ -17,14 +17,6 @@ namespace com.snowballs.SWHJ.client.view
         public delegate BusinessRowCellView.Params OnEventListener(BusinessCellView cellView, BusinessRowCellView view, int cellIndex, int dataIndex);
         OnEventListener onEventListener;
 
-        int di;
-        public int Di
-        {
-            get
-            {
-                return this.di;
-            }
-        }
         public void SetData(List <BusinessPopup.Params> data, int startingIndex)
         {
             // loop through the sub cells to display their data (or disable them if they are outside the bounds of the data)

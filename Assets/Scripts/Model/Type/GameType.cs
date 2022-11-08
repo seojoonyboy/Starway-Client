@@ -169,4 +169,9 @@ namespace com.snowballs.SWHJ.type
 		Asc = 1,
 		Desc = 2,
 	}
+	public enum myinfoType
+	{
+		Profile,
+		BusinessCard,
+	}
 }

@@ -18,6 +18,8 @@ using TMPro;
 using System.Collections.Generic;
 using Snowballs.Sheets;
 using Assets.Scripts.Particle;
+using Snowballs.Sheets.Data;
+using BestHTTP.Extensions;
 
 public class RenewMyinfoPopup : Popup
 {
@@ -101,6 +103,12 @@ public class RenewMyinfoPopup : Popup
         this.doTweenAnim = GetComponent<DOTweenAnimation>();
 
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+
+        if (BusinessManagePopup.equipOn)
+        {
+            businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
+                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+        }
         MoveEffect.Show(popup);
     }
 
@@ -477,7 +485,6 @@ public class RenewMyinfoPopup : Popup
         });
     }
 
-    public static Int32 profileChoose = -1;
     public void Profile()
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
@@ -543,7 +550,6 @@ public class RenewMyinfoPopup : Popup
                 //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
                 GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.profileAfterEquip;
-                profileChoose = GameStorage.PlayerStorage.PlayerDto.profile;
 
                 CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", ProfilePopup.profileAfterEquip);
@@ -555,7 +561,7 @@ public class RenewMyinfoPopup : Popup
             }
         });
     }
-    public static Int32 businessChoose = -1;
+
     public void businessCard()
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
@@ -566,23 +572,26 @@ public class RenewMyinfoPopup : Popup
             {
                 BusinessPopup.sortCount = -1;
 
-            //    CodeDto codeDto = new CodeDto(BusinessPopup.afterEquip);
-            //    RequestDto<CodeDto> req = new RequestDto<CodeDto>(
-            //        1,
-            //        codeDto,
-            //        Guid.NewGuid().ToString(),
-            //        SBTime.Instance.ISOServerTime
-            //    );
-            //    //GamePlayer.ChangeProfile(req, dto =>
-            //    //{
-            //    //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
+                //CodeDto codeDto = new CodeDto(BusinessPopup.afterEquip);
+                //RequestDto<CodeDto> req = new RequestDto<CodeDto>(
+                //    1,
+                //    codeDto,
+                //    Guid.NewGuid().ToString(),
+                //    SBTime.Instance.ISOServerTime
+                //);
+                //GamePlayer.ChangeProfile(req, dto =>
+                //{
+                //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
-            //    GameStorage.PlayerStorage.PlayerDto.profile = BusinessPopup.afterEquip;
-            //    profileChoose = GameStorage.PlayerStorage.PlayerDto.profile;
+                GameStorage.PlayerStorage.idCard.Code = BusinessPopup.afterEquip;
 
-            //    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-            //    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);
-            //    //});
+                businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
+            TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+
+
+                //CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+                //BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);
+                //    //});
             }
             else if (result.isOnX)
             {

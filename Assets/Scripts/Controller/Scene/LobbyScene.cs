@@ -822,7 +822,8 @@ namespace com.snowballs.SWHJ.presenter
             // 테스트용 
 
             //Popup.Load("Profile/testProfile", p, (popup, result) => { });
-            Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => { });
+            Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
+            });
 
         }
 
@@ -1790,6 +1791,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             GameStorage.Instance.OpenSubStorage(new ProfileStorage());
             GameStorage.Instance.OpenSubStorage(new ProfileSonStorage());
+            GameStorage.Instance.OpenSubStorage(new IDCardInfoStorage());
 
             RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
             

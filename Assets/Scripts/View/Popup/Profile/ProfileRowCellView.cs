@@ -57,7 +57,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             mainIcon.SetActive(data != null);
             frame.SetActive(data != null);
-            
+
             if (data != null)
             {
                 ProfileRowCellView.Params p = new Params();
@@ -67,33 +67,15 @@ namespace com.snowballs.SWHJ.client.view
                 p.isLocked = data.isLocked;
                 p.profileIndex = data.profileIndex;
                 p.tex = data.tex;
-                
                 // 각각의 칸 마다 잠금,장착 이미지 판단
-                if (data.isLocked)
-                {
-                    lockObj.SetActive(true);
-                }
-                else if(!data.isLocked)
-                {
-                    lockObj.SetActive(false);
-                }
-
-                if (data.isEquipped)
-                {
-                    equipObj.SetActive(true);
-                }
-                else if (!data.isEquipped)
-                {
-                    equipObj.SetActive(false);
-                }
-
+                ViewController.iconStateCheck(myinfoType.Profile, lockObj, equipObj,data);
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
                     p.tex = texture;
                     if (boolRes)
                     {
                         this.mainIcon.GetComponent<RawImage>().texture = texture;
-                        
+
                     }
                     else
                     {
