@@ -31,6 +31,8 @@ namespace Snowballs.Sheets.Data
 		public Int32 SeasonReward;
 		public Int32 TitleImage;
 		public Int32 RewardBannerImage;
+		public Int32 ResultImage;
+		public Int32 FaleImage;
 		public Int32 AllClearLocale;
 		public Int32 AllClearReward;
 		public Int32 Value;
@@ -64,6 +66,16 @@ namespace Snowballs.Sheets.Data
 		{
 			if (RewardBannerImage == default) return null;
 			return SBDataSheet.Instance.EventResource[RewardBannerImage];
+		}
+		public EventResource GetEventResourceByResultImage()
+		{
+			if (ResultImage == default) return null;
+			return SBDataSheet.Instance.EventResource[ResultImage];
+		}
+		public List<ScoreModeFaleImageSon> GetFaleImage()
+		{
+			if (FaleImage == default) return null;
+			return SBDataSheet.Instance.GetScoreModeFaleImageSonListByBundle(FaleImage);
 		}
 		public EventLocale GetEventLocaleByAllClearLocale()
 		{
