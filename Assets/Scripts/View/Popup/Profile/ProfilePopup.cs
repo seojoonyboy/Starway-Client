@@ -1,4 +1,5 @@
-﻿using com.snowballs.SWHJ.client.model;
+﻿using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
@@ -76,6 +77,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public List<Params> data => this._data;
     public List<Params> getData => this.profileGetData;
 
+    [SerializeField] private GameObject bg;
+
     bool dataCheck = false;
     bool getDataCheck = false;
     bool notGetDataCheck = false;
@@ -83,7 +86,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public override void OnOpen()
     {
         instance = this;
-
+        
         this.scroller.Delegate = this;
         for (int i = 0; i < 8; i++)
         {
@@ -93,8 +96,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         TextSetting();
         SetData();
+        MoveEffect.PopupFadeEffect(bg, 1.0f);
     }
-
     public void SetData()
     {
         //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
