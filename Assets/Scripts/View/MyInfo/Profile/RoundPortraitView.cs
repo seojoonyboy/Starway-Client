@@ -28,7 +28,7 @@ namespace com.snowballs.SWHJ.view
             if (p.mainImage != null)
                 this.mainImage.texture = p.mainImage;
             else
-                this.mainImage.texture = Resources.Load("UI/MyInfo/default") as Texture2D;
+                this.mainImage.texture = Resources.Load("New_UI/10.lobby/dummy_profile") as Texture2D;
 
             if (p.frameImage != null)
                 this.frameImage.texture = p.frameImage;
