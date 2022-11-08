@@ -17,8 +17,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private TextMeshProUGUI currentScoreValueText;
 
         [SerializeField] private TextMeshProUGUI moveCountHeaderText;
-        [SerializeField] private Image moveCountLeftValue;
-        [SerializeField] private Image moveCountRightValue;
+        [SerializeField] private TextMeshProUGUI moveCountValueText;
 
         [SerializeField] private Transform missionIconParent;
         
@@ -50,6 +49,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 },
                 () => { });
             prevScore = newScore;
+        }
+        
+        public override void UpdateRemainMoveCount(int remainMoveCount)
+        {
+            base.UpdateRemainMoveCount(remainMoveCount);
+            this.moveCountValueText.text = string.Format("{0:D3}", remainMoveCount);
         }
     }
 }

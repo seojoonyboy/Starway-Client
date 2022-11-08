@@ -61,7 +61,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
             }
         }
 
-        public virtual void UpdateScoreValue(double newScore) { }
+        public virtual void UpdateScoreValue(double newScore) { } 
+        public virtual void UpdateRemainMoveCount(int remainMoveCount) { }
 
         protected const int countFPS = 30;
 
