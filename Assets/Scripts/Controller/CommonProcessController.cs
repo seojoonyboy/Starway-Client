@@ -800,6 +800,12 @@ public static class CommonProcessController
             case StageMode.INFINITE:
                 return "Infinite";
 
+            case StageMode.HARD:
+                return "Hard";
+
+            case StageMode.STARWAY:
+                return "Starway";
+
             default:
                 return "Normal";
         }

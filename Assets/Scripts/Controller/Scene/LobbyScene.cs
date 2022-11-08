@@ -653,7 +653,21 @@ namespace com.snowballs.SWHJ.presenter
                     .CollectionAddress;
                 stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
             }
-            
+            //else if (this._nextPlayInfo.stageMode == StageMode.HARD)
+            //{
+            //    string stageFileLocaleAddress = SBDataSheet.Instance
+            //        .ChallengeStage[this._nextPlayInfo.stageLevel]
+            //        .CollectionAddress;
+            //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
+            //}
+            //else if (this._nextPlayInfo.stageMode == StageMode.STARWAY)
+            //{
+            //    string stageFileLocaleAddress = SBDataSheet.Instance
+            //        .ChallengeStage[this._nextPlayInfo.stageLevel]
+            //        .CollectionAddress;
+            //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
+            //}
+
             try {
                 string json = String.Empty;
                 if (File.Exists(stageFilePath))

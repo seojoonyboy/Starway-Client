@@ -548,6 +548,20 @@ public class InGameController : BaseController
                 .CollectionAddress;
             stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
         }
+        //else if (stageMode == StageMode.HARD)
+        //{
+        //    string stageFileLocaleAddress = SBDataSheet.Instance
+        //        .StageInfo[stageLevel]
+        //        .CollectionAddress;
+        //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
+        //}
+        //else if (stageMode == StageMode.STARWAY)
+        //{
+        //    string stageFileLocaleAddress = SBDataSheet.Instance
+        //        .StageInfo[stageLevel]
+        //        .CollectionAddress;
+        //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
+        //}
 
         try {
             string json = String.Empty;

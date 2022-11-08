@@ -16,5 +16,9 @@ namespace Snowballs.Network.Dto
 		CHALLENGE = 1,
 		/// <summary>INFINITE: 2</summary>
 		INFINITE = 2,
+
+		HARD = 3,
+
+		STARWAY = 4,
 	}
 }

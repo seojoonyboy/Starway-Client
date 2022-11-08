@@ -15,12 +15,17 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject normalStageButtonObj;
         [SerializeField] private GameObject challengeStageButtonObj;
         [SerializeField] private GameObject infiniteStageButtonObj;
+        [SerializeField] private GameObject HardStageButtonObj;
+        [SerializeField] private GameObject StarwayStageButtonObj;
 
         [SerializeField] private TextMeshProUGUI normalStageHeaderText;
         [SerializeField] private TextMeshProUGUI normalStageValueText;
         
         [SerializeField] private TextMeshProUGUI challengeStageValueText;
         [SerializeField] private TextMeshProUGUI challengeStageHeaderText;
+        
+        [SerializeField] private TextMeshProUGUI HardStageValueText;
+        [SerializeField] private TextMeshProUGUI StarwayStageValueText;
 
         [SerializeField] private Image normalStageButtonImage;
         [SerializeField] private SpriteMulti normalSprties;
@@ -75,6 +80,30 @@ namespace com.snowballs.SWHJ.client.view
                         level
                     );
                     break;
+
+                //case StageMode.HARD:
+                //    if (playerLocale == "en")
+                //        this.challengeStageHeaderText.text = SBDataSheet.Instance.SystemLocale[2].EnUS;
+                //    else if (playerLocale == "ko")
+                //        this.challengeStageHeaderText.text = SBDataSheet.Instance.SystemLocale[2].KoKR;
+                //    this.challengeStageButtonObj.SetActive(true);
+                //    this.challengeStageValueText.text = string.Format(
+                //        "{0}",
+                //        level
+                //    );
+                //    break;
+
+                //case StageMode.STARWAY:
+                //    if (playerLocale == "en")
+                //        this.challengeStageHeaderText.text = SBDataSheet.Instance.SystemLocale[2].EnUS;
+                //    else if (playerLocale == "ko")
+                //        this.challengeStageHeaderText.text = SBDataSheet.Instance.SystemLocale[2].KoKR;
+                //    this.challengeStageButtonObj.SetActive(true);
+                //    this.challengeStageValueText.text = string.Format(
+                //        "{0}",
+                //        level
+                //    );
+                //    break;
             }
         }
     }
