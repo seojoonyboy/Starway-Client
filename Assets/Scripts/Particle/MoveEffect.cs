@@ -272,10 +272,7 @@ namespace Assets.Scripts.Particle
             .Join(popupName.transform.DOMoveZ(1, .1f)).SetEase(Ease.InBack)
             .Join(popupName.GetComponent<CanvasGroup>().DOFade(1, .5f))
             .Join(popupName.transform.DOScaleY(1, .3f).SetEase(Ease.InOutQuad))
-            .SetDelay(.1f).OnComplete(() =>
-            {
-                DOTween.Kill("popup");
-            });
+            .SetDelay(.1f).OnComplete(() => { DOTween.Kill("popup"); });
 
             //popupSequence = DOTween.Sequence().OnStart(() =>
             //{
@@ -290,6 +287,6 @@ namespace Assets.Scripts.Particle
             //.Join(transform.DOMoveZ(1, .1f)).SetEase(curve)
             //.Join(transform.DOScaleY(1, .2f).SetEase(curve))
             //.SetDelay(0.2f);        }
-
+        }
     }
 }
