@@ -1010,6 +1010,14 @@ namespace com.snowballs.SWHJ.presenter
                     SBDebug.Log("SJW TEST Heart Number : " + heartNumber.ToString());
                     
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
+
+                    if (SceneController.previousSceneId == SceneController.Scene.InGame)
+                    {
+                        if (InGameController.isScoreModeSelected)
+                        {
+                            lobbyView.OnScoreModeBtn();
+                        }
+                    }
                     break;
             }
         }
