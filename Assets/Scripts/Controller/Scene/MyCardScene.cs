@@ -105,6 +105,9 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Back, (evt, arg) => { this.OnSelectCardBack((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Help, (evt, arg) => { this.OnSelectCardHelp((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Lobby, (evt, arg) => { this.OnSelectCardLobby((GameObject)arg); });
+
+            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.GradeUp, (evt, arg) => { this.OnSelectCardGradeUp((GameObject)arg); });
+
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Enjoy, (evt, arg) => { this.OnSelectCardEnjoy((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Message, (evt, arg) => { this.OnSelectCardMessage((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.LevelHelp, (evt, arg) => { this.OnSelectCardLevelHelp((GameObject)arg); });
@@ -118,6 +121,8 @@ namespace com.snowballs.SWHJ.presenter
 
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Plus, (evt, arg) => { this.OnSelectCardLevelPlusItem((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Minus, (evt, arg) => { this.OnSelectCardLevelMinusItem((GameObject)arg); });
+            this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.LevelUp, (evt, arg) => { this.OnSelectCardTryLevelUp((GameObject)arg); });
+
 
             this.myCardView.MyCardSelectView.MyCardSelectRewardView.BindEvent(MyCardSelectRewardView.EVENT.Receive, (evt, arg) => { this.OnReceiveReward((GameObject)arg); });
 
@@ -191,6 +196,14 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.SelectCard:
                     this.OnSelectCardBack(null);
+                    break;
+
+                case STATE.CardBook:
+                    this.OnCardBookBack(null);
+                    break;
+
+                case STATE.Deck:
+                    this.OnDeckBack(null);
                     break;
             }
         }
@@ -306,6 +319,66 @@ namespace com.snowballs.SWHJ.presenter
             LoadingIndicator.Show();
             SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
         }
+
+        public void OnSelectCardGradeUp(GameObject go)
+        {
+            CardGradeUpPopup.Params param = this.GetCardGradeUpPopupParam();
+
+            var popup = Popup.Load("CardGradeUpPopup", param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    // 서버 통신 후 
+
+                    this.OpenCardGradeUpResultPopup();
+                }
+            });
+        }
+
+        void OpenCardGradeUpResultPopup()
+        {
+            CardGradeUpResultPopup.Params param = new CardGradeUpResultPopup.Params();
+
+            param.Code = 60;
+
+            param.cardParam = ViewController.GetLargeCardView(this.selectedCard);
+            param.resultGrade = 3;
+            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", 1.5f, 2.2f);
+            param.rewardDesc = "돌파 보상 > 카드 스킬, 보상 해금";
+
+            var popup = Popup.Load("CardGradeUpResultPopup", param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    
+                }
+            });
+        }
+
+
+        CardGradeUpPopup.Params GetCardGradeUpPopupParam()
+        {
+            CardGradeUpPopup.Params param = new CardGradeUpPopup.Params();
+
+            param.Code = 60;
+
+            param.itemPath = TextureController.GetTexturePath(this.selectedCard.CardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
+
+            param.isAvaliable = true;
+
+            param.leftGrade = (int)this.selectedCard.grade;
+            param.rightGrade = param.leftGrade + 1;
+
+            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", 1.5f, 2.2f);
+            param.rewardDesc = "돌파 보상 > 카드 스킬, 보상 해금";
+
+            param.countTitle = "보유카드";
+            param.countMaxValue = "/4";
+            param.countValue = "0";
+
+            return param;
+        }
+
 
         public void OnSelectCardHelp(GameObject go)
         {
@@ -527,6 +600,7 @@ namespace com.snowballs.SWHJ.presenter
         public void LevelItemInit()
         {
             this.isMaxExp = false;
+            this.isOverExp = false;
             this.preExp = 0;
             this.useLevelItem.Clear();
         }
@@ -547,10 +621,16 @@ namespace com.snowballs.SWHJ.presenter
             if(preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 isMaxExp = true;
+
+                if(preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                {
+                    isOverExp = true;
+                }
             }
             else
             {
                 isMaxExp = false;
+                isOverExp = false;
             }
 
             // 이것도 임시임. 따로 게이지만 Refresh 하도록 해야 소비가 적음.
@@ -559,6 +639,7 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         bool isMaxExp = false;
+        bool isOverExp = false;
 
         public void OnSelectCardLevelMinusItem(GameObject go)
         {
@@ -572,16 +653,99 @@ namespace com.snowballs.SWHJ.presenter
             if (preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 isMaxExp = true;
+
+                if (preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                {
+                    isOverExp = true;
+                }
             }
             else
             {
                 isMaxExp = false;
+                isOverExp = false;
             }
 
             // 이것도 임시임. 따로 게이지만 Refresh 하도록 해야 소비가 적음.
             this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
         }
+
+        public void OnSelectCardTryLevelUp(GameObject go)
+        {
+            int price = 0;
+            for (int i = 0; i < useLevelItem.Count; i++)
+            {
+                if (useLevelItem[i].count > 0)
+                {
+                    var levelUpInfodata = SBDataSheet.Instance.ArtistLevelUpInfoSon.Values.ToList().Find(x => x.LevelUpItem == useLevelItem[i].code);
+
+                    price += levelUpInfodata.UseItemValue * useLevelItem[i].count;
+                }
+            }
+
+            if(GameStorage.PlayerStorage.Gold < price)
+            {
+                Toast.Active("골드가 부족합니다", 0.5f);
+                return;
+            }
+
+
+            if (isOverExp)
+            {
+                ViewController.OpenConfirmPopup("경험치 초과", "레벨업에 필요한 경험치가\n초과되었습니다.\n\n그대로 진행하시겠습니까?", (isOk) =>
+                {
+                    if (isOk)
+                    {
+                        CardLevelUpResultPopup.Params param = new CardLevelUpResultPopup.Params();
+
+                        param.viewType = CardLevelUpResultPopup.ViewType.StepUp;
+
+                        param.previousLevel = string.Format("LV. {0}" , this.selectedCard.Level);
+                        param.previousSectionLevel = this.selectedCard.LevelSection;
+                        param.previousSectionLevelText = string.Format("{0}단계", param.previousSectionLevel);
+
+                        param.currentLevel = string.Format("LV. {0}", this.selectedCard.Level + 3);
+                        param.currentSectionLevel = this.selectedCard.LevelSection + 2;
+                        param.currentSectionLevelText = string.Format("{0}단계", param.currentSectionLevel);
+
+                        param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", 1000);
+                        param.decoAreaCountDesc = string.Format("꾸미기 영역 증가 <color=#C93C3C>+{0}</color> 증가", 2);
+
+                        param.Code = 66;
+
+                        var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
+                        {
+                            if (result.isOnOk)
+                            {
+
+                            }
+                        });
+                    }
+                });
+            }
+            else
+            {
+                CardLevelUpResultPopup.Params param = new CardLevelUpResultPopup.Params();
+
+                param.viewType = CardLevelUpResultPopup.ViewType.NoneStep;
+
+                param.previousLevel = string.Format("LV. {0}", this.selectedCard.Level);
+                param.currentLevel = string.Format("LV. {0}", this.selectedCard.Level + 3);
+                param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", 1000);
+
+
+                param.Code = 66;
+
+                var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+
+                    }
+                });
+            }
+        }
+
 
         void OnReceiveReward(GameObject go)
         {
@@ -2318,6 +2482,8 @@ namespace com.snowballs.SWHJ.presenter
                 MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
 
                 var cards = GameStorage.MyCardStorage.BattleLeaderCards;
+
+                leader.index = (i + 1).ToString();
 
                 if (i < cards.Count)
                 {

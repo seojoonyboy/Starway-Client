@@ -76,6 +76,8 @@ namespace com.snowballs.SWHJ.presenter
 
             param.cardParam = ViewController.GetLargeCardView(cardItem);
 
+            param.signPath = TextureController.GetTexturePath(cardItem.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonBySignImage());
+
             param.grade = cardItem.grade;
             param.name = cardItem.CardName;
             param.createdAt = cardItem.AcquiredAt;

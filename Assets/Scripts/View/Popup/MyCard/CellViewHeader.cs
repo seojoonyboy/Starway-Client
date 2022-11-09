@@ -15,7 +15,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text title;
 
-        public override void SetData(Data data, Action<FilterType, int, bool> callback = null)
+        public override void SetData(Data data, Action<FilterType, int, bool, int> callback = null)
         {
             // call the base SetData to link to the underlying _data
             base.SetData(data);

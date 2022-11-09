@@ -150,10 +150,13 @@ public class LoginScene : Scene
                 new PartDto(7, 6),
                 };
 
-                CardDto[] cardDto = new CardDto[2]
+                CardDto[] cardDto = new CardDto[]
                 {
                     new CardDto(1, 0, 1, null, null, "", "", "2022-11-03T12:42:11.565Z"),
-                    new CardDto(4, 0, 3, null, part, "", "", "2022-11-02T12:42:11.565Z")
+                    new CardDto(4, 0, 3, null, part, "", "", "2022-11-02T12:42:11.565Z"),
+                   // new CardDto(11, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
+                    new CardDto(10, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
+                   // new CardDto(12, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
                 };
                 
                 GameStorage.Instance.OpenSubStorage(new MyCardStorage(cardDto));
