@@ -6879,6 +6879,132 @@ namespace com.snowballs.SWHJ.client.model
 
             return scoreRewardSons;
         }
+
+        public Dictionary<int, TextureData> scoreModeImageSetDataDict;
+
+        public class TextureData
+        {
+            public int scoreModeInfoCode;
+            
+            public string resultBackgroundImageFullPath;
+            public string titleImageFullPath;
+            public Dictionary<int, string> resultSmallImageFullPath;
+
+            public TextureData(int scoreModeInfoCode)
+            {
+                this.scoreModeInfoCode = scoreModeInfoCode;
+                this.resultSmallImageFullPath = new Dictionary<int, string>();
+            }
+
+            public void SetTitleImagePath(int eventResourceCode, Action cb = null)
+            {
+                this.GetEventResourceFullPath(eventResourceCode, (textureFullPath) =>
+                {
+                    this.titleImageFullPath = textureFullPath;
+                });
+            }
+
+            public void SetResultBackgroundImage(int eventResourceCode, Action cb = null)
+            {
+                this.GetEventResourceFullPath(eventResourceCode, (textureFullPath) =>
+                {
+                    this.resultBackgroundImageFullPath = textureFullPath;
+                });
+            }
+
+            private void GetEventResourceFullPath(int eventResourceCode, Action<string> cb = null)
+            {
+                if(SBDataSheet.Instance.EventResource == null) return;
+                
+                string subResourcePath = LocaleController.GetEventResource(eventResourceCode);
+                string imageFullPath = AssetPathController.PATH_FOLDER_ASSETS + subResourcePath;
+
+                cb?.Invoke(imageFullPath);
+            }
+
+            private Coroutine smallImageDownloadCoroutine;
+            public void SetResultSmallImagesPath(int scoreModeInfoCode)
+            {
+                if(SBDataSheet.Instance.ScoreModeInfoSon == null) return;
+                
+                ScoreModeInfoSon scoreModeInfoSon = SBDataSheet.Instance.ScoreModeInfoSon[scoreModeInfoCode];
+                var scoreModeFinalImageSons = scoreModeInfoSon.GetFaleImage();
+                
+                CoroutineTaskManager.AddTask(task(scoreModeFinalImageSons));
+
+                IEnumerator task(List<ScoreModeFaleImageSon> list)
+                {
+                    Coroutine[] coroutines = new Coroutine[list.Count];
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        coroutines[i] = CoroutineTaskManager.AddTask(downloadTask(list[i]));
+                    }
+                    
+                    foreach (Coroutine routine in coroutines) { yield return routine; }
+                }
+
+                IEnumerator downloadTask(ScoreModeFaleImageSon imageSon)
+                {
+                    bool isFinished = false;
+                    int eventResourceCode = imageSon.Image;
+                    this.GetEventResourceFullPath(eventResourceCode, (texture) =>
+                    {
+                        this.resultSmallImageFullPath.Add(eventResourceCode, texture);
+                        isFinished = true;
+                    });
+
+                    yield return new WaitUntil(() => isFinished);
+                }
+            }
+        }
+
+        public void InitImageSetDataDict()
+        {
+            if(SBDataSheet.Instance.ScoreModeInfoSon == null) return;
+            if(SBDataSheet.Instance.ScoreModeFaleImageSon == null) return;
+
+            this.scoreModeImageSetDataDict = new Dictionary<int, TextureData>();
+
+            foreach (ScoreModeInfoSon scoreModeInfoSon in this.displayList)
+            {
+                int scoreModeInfoCode = scoreModeInfoSon.Code;
+                
+                int tileImageEventResourceCode = scoreModeInfoSon.TitleImage;
+                int resultImageEventResourceCode = scoreModeInfoSon.ResultImage;
+                
+                TextureData textureData = new TextureData(scoreModeInfoCode);
+                textureData.SetTitleImagePath(tileImageEventResourceCode);
+                textureData.SetResultBackgroundImage(resultImageEventResourceCode);
+                textureData.SetResultSmallImagesPath(scoreModeInfoCode);
+                
+                this.scoreModeImageSetDataDict.Add(scoreModeInfoCode, textureData);
+            }
+        }
+
+        public string GetResultSmallTexturePath(int scoreModeInfoCode, int imageCode)
+        {
+            if (this.scoreModeImageSetDataDict == null) return null;
+            if (!this.scoreModeImageSetDataDict.ContainsKey(scoreModeInfoCode)) return null;
+            if (!this.scoreModeImageSetDataDict[scoreModeInfoCode].resultSmallImageFullPath.ContainsKey(imageCode)) return null;
+            
+            return this.scoreModeImageSetDataDict[scoreModeInfoCode].resultSmallImageFullPath[imageCode];
+        }
+
+        public string GetTitleTexturePath(int scoreModeInfoCode)
+        {
+            if (this.scoreModeImageSetDataDict == null) return null;
+            if (!this.scoreModeImageSetDataDict.ContainsKey(scoreModeInfoCode)) return null;
+
+            return this.scoreModeImageSetDataDict[scoreModeInfoCode].titleImageFullPath;
+        }
+
+        public string GetResultBackgroundTexturePath(int scoreModeInfoCode)
+        {
+            if (this.scoreModeImageSetDataDict == null) return null;
+            if (!this.scoreModeImageSetDataDict.ContainsKey(scoreModeInfoCode)) return null;
+
+            return this.scoreModeImageSetDataDict[scoreModeInfoCode].resultBackgroundImageFullPath;
+        }
     }
 
     public class ArtistStorage : Storage

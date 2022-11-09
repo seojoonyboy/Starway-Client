@@ -933,6 +933,8 @@ namespace com.snowballs.SWHJ.presenter
                     this.ProfileInit();
                     this.SetSideMenus();
                     
+                    GameStorage.ScoreModeStorage.InitImageSetDataDict();
+                    
                     this.StateChange(STATE.MagazineReceiveEvent);
                     break;
 
