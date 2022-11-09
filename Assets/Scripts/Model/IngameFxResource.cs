@@ -270,6 +270,10 @@ public class IngameFxResource : MonoBehaviour
                 targetPrefab = this.fxBlockPang_7071;
                 break;
             
+            case BlockType.TopiarySpring:
+                targetPrefab = this.fxBlockPang_Grass;
+                break;
+            
             case BlockType.TopiaryWinter:
                 targetPrefab = this.fxBlockPang_7103;
                 break;
@@ -291,7 +295,7 @@ public class IngameFxResource : MonoBehaviour
                 break;
             
             default:
-                targetPrefab = this.fxBlockPang_LuckyBall;
+                targetPrefab = this.fxBlockPang01Prefab;
                 break;
         }
 
