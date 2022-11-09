@@ -15,6 +15,7 @@ namespace Assets.Scripts.Particle
             Right = 300,
             Left = -300,
             Low = 600,
+            Rank = -600
         }
         public enum MOVETYPE
         {
@@ -191,6 +192,10 @@ namespace Assets.Scripts.Particle
             if(direction== IconDirection.Low)
             {
                 loc = 500;
+            }
+            if (direction == IconDirection.Rank)
+            {
+                loc = -500;
             }
             iconSequence = DOTween.Sequence()
                 .Append(icon.transform.DOLocalMoveX(loc, iconSpeed).From((float)direction, false))
