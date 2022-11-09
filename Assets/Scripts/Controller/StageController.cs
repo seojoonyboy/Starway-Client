@@ -1124,13 +1124,15 @@ public class StageController : BaseController
                 break;
             case BlockType.Bomb:
                 BlockController controllerBomb = this.FindBlockController(me.block);
-                IngameFxResource.Instance.InstantiateExplodeObj(
-                    me.block.type, 
-                    controllerBomb.transform.position
-                );
                 
                 if (null != controllerBomb)
+                {
+                    IngameFxResource.Instance.InstantiateExplodeObj(
+                        BlockType.Bomb, 
+                        controllerBomb.transform.position
+                    );
                     yield return StartCoroutine(controllerBomb.Explode());
+                }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
@@ -1198,11 +1200,16 @@ public class StageController : BaseController
                 break;
             case BlockType.ShootingStar:
                 BlockController controller2 = this.FindBlockController(me.block);
-                
-                IngameFxResource.Instance.InstantiateExplodeObj(me.block.type, controller2.transform.position);
-                
+
                 if (null != controller2)
-                   yield return StartCoroutine(controller2.Explode());
+                {
+                    IngameFxResource.Instance.InstantiateExplodeObj(
+                        BlockType.ShootingStar, 
+                        controller2.transform.position
+                    );
+                    yield return StartCoroutine(controller2.Explode());
+                }
+
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 if (AudioController.IsSoundEffect)
