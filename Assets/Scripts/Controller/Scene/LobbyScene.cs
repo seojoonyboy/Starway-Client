@@ -53,6 +53,7 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private GameObject gameStart;
         [SerializeField] private GameObject timeAttack;
+        [SerializeField] private GameObject reRank;
 
         DG.Tweening.Sequence lobbyProfile;
         DG.Tweening.Sequence goodsView;
@@ -119,6 +120,7 @@ namespace com.snowballs.SWHJ.presenter
 
             
             MoveEffect.IconMoveEffect(timeAttack, MoveEffect.IconDirection.Low);
+            MoveEffect.IconMoveEffect(reRank, MoveEffect.IconDirection.Rank);
 
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
