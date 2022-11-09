@@ -42,6 +42,7 @@ public class InGameController : BaseController
     public static StageDto selectedStageDto;
     public static Int32? selectedStageNo;
     public static JObject selectedDummyJsonData;
+    public static int selectedScoreModeInfoCode;
     public static bool isScoreModeSelected = false;
 
     // 세팅 메뉴 관련
@@ -1300,6 +1301,9 @@ public class InGameController : BaseController
 
     private void OpenStageClearPopup()
     {
+        if(this.isPopupAppeared) return;
+        
+        this.isPopupAppeared = true;
         InGameController.isLocked = true;
         
         StartCoroutine(WaitSec(1.0f, () =>
@@ -1307,7 +1311,7 @@ public class InGameController : BaseController
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
-            p.ingameController = this;
+            p.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
             p.stage = this.stage;
             p.stageMode = this.stage.mode;
             p.isLockBackButton = true;
