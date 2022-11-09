@@ -672,17 +672,6 @@ public class BlockController : BaseController
                         IngameFxResource.PrefabType.Explosion_Normal_Block_Brown),
                         this.transform.localPosition);
                     break;
-                case BlockType.Bomb:
-                    var bombObj = Play(
-                        IngameFxResource.Instance.GetPrefab(
-                            IngameFxResource.PrefabType.BombSmallExplosion), 
-                            this.transform.localPosition,
-                            false);
-                    CoroutineTaskManager.AddTask(WaitForSec(1.0f, () =>
-                    {
-                        Destroy(bombObj);
-                    }));
-                    break;
                 case BlockType.Rocket:
                     var crossObj = Play(IngameFxResource.Instance.GetPrefab(
                         IngameFxResource.PrefabType.RocketExplosion),
@@ -694,17 +683,6 @@ public class BlockController : BaseController
                 case BlockType.PaperPlane:
                     break;
                 case BlockType.Mirrorball:
-                    break;
-                case BlockType.ShootingStar:
-                    var finaleObj = Play(
-                        IngameFxResource.Instance.GetPrefab(
-                            IngameFxResource.PrefabType.StarRayExplosion), 
-                            this.transform.localPosition,
-                            false);
-                    CoroutineTaskManager.AddTask(WaitForSec(duration, () =>
-                    {
-                        Destroy(finaleObj);
-                    }));
                     break;
                 case BlockType.BombBomb:
                     var bombBombObj = Play(
