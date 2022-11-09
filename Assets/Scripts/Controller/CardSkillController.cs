@@ -63,7 +63,7 @@ public class CardSkillController : BaseController
         }
 
         // TODO: 사용한 아이템 차감 루틴을 넣어주세요.
-        StartCoroutine(this.SetBoosterItem(type));
+        this.SetBoosterItem(type);
     }
 
     // 일반블록을 가진 셀을 모두 얻고
@@ -81,7 +81,7 @@ public class CardSkillController : BaseController
         return cells;
     }
 
-    private IEnumerator SetBoosterItem(BlockType type)
+    private void SetBoosterItem(BlockType type)
     {
         List<Cell> cells = this.getNormalCells();
         StageController sc = stageController;
@@ -89,12 +89,11 @@ public class CardSkillController : BaseController
             // 랜덤으로 셀을 하나 얻고
             Cell cell = cells[Random.Next(0, cells.Count)];
             Block oldBlock = cell.block;
-
             oldBlock.state = BlockState.Floating;
             try {
                 // 기존 블록을 폭파시키고
                 BlockController controller = sc.FindBlockController(oldBlock);
-                yield return StartCoroutine(controller.Explode());
+                Destroy(controller.gameObject);
                 cell.block = null;
 
                 // 새 블록을 하나 메모리에 생성 후
