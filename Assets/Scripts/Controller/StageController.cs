@@ -1006,7 +1006,7 @@ public class StageController : BaseController
 
         // CAUTION: 터트려야 할 때는 고정상태로 하여 중력효과를 받지 못하도록 설정한다.
         //          모든 특수블럭 터트림은 일단 플로팅 상태로 셋팅..
-//        me.block.attr = BlockAttr.Fixable;
+        me.block.attr = BlockAttr.Fixable;
         me.block.state = BlockState.Floating;
 
         // CAUTION: 중력효과가 진행중이라면 대기한다. 조정이 필요하다.
@@ -1074,14 +1074,10 @@ public class StageController : BaseController
                 break;
             case BlockType.Bomb:
                 BlockController controllerBomb = this.FindBlockController(me.block);
-                if (null != controllerBomb)
+                if (null != controllerBomb) {
                     yield return StartCoroutine(controllerBomb.Explode());
-                
-                IngameFxResource.Instance.InstantiateExplodeObj(
-                    me.block.type, 
-                    controllerBomb.transform.position
-                );
-                
+                    IngameFxResource.Instance.InstantiateExplodeObj(me.block.type, controllerBomb.transform.position);
+                }
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 // 특수블록 사용 효과음
@@ -1150,11 +1146,10 @@ public class StageController : BaseController
                 break;
             case BlockType.ShootingStar:
                 BlockController controller2 = this.FindBlockController(me.block);
-                
-                IngameFxResource.Instance.InstantiateExplodeObj(me.block.type, controller2.transform.position);
-                
-                if (null != controller2)
-                   yield return StartCoroutine(controller2.Explode());
+                if (null != controller2) {
+                    yield return StartCoroutine(controller2.Explode());
+                    // IngameFxResource.Instance.InstantiateExplodeObj(me.block.type, controller2.transform.position);
+                }
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 if (AudioController.IsSoundEffect)
@@ -1902,7 +1897,7 @@ public class StageController : BaseController
                         }
 
                         // 보안관을 심어준다.
-                        if (1 == this.gravityStackCount && 0 < this.stage.turn && 0 == this.specialAttackingCount) {
+                        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
                             var srcCells = new Dictionary<string, Cell>();
                             for (int r = 0; r < this.stage.rowCount; r++)
                                 for (int c = 0; c < this.stage.colCount; c++) {
