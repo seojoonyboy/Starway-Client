@@ -170,29 +170,8 @@ namespace com.snowballs.SWHJ.presenter
             this.goodsView.gameObject.SetActive(false);
             this.menuView.gameObject.SetActive(false);
 
-            if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
-            {
-                newMark.gameObject.SetActive(true);
-            }
-            else
-            {
-                if (GameStorage.ADStorage.IsEnable(type.ADType.Message))
-                {
-                    var now = SBTime.Instance.ServerTime;
-                    if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
-                    {
-                        newMark.gameObject.SetActive(true);
-                    }
-                    else
-                    {
-                        newMark.gameObject.SetActive(false);
-                    }
-                }
-                else
-                {
-                    newMark.gameObject.SetActive(false);
-                }
-            }
+                        
+            
 
             resolutionController.Open(() => { });
             
