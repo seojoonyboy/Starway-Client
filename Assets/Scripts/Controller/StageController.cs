@@ -1124,14 +1124,14 @@ public class StageController : BaseController
                 break;
             case BlockType.Bomb:
                 BlockController controllerBomb = this.FindBlockController(me.block);
-                if (null != controllerBomb)
-                    yield return StartCoroutine(controllerBomb.Explode());
-                
                 IngameFxResource.Instance.InstantiateExplodeObj(
                     me.block.type, 
                     controllerBomb.transform.position
                 );
                 
+                if (null != controllerBomb)
+                    yield return StartCoroutine(controllerBomb.Explode());
+
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 // 특수블록 사용 효과음
