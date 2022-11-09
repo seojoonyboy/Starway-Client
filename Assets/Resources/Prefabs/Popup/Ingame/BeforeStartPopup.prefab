@@ -4094,13 +4094,22 @@ MonoBehaviour:
   - {fileID: 2034176955046594636}
   hardIcon_kr: {fileID: 6058206453415874918}
   hardIcon_en: {fileID: 7810341493779355541}
-  background: {fileID: 4836192169514252243}
-  backgrounds:
-  - {fileID: 21300000, guid: 62b572895607e5c408dbea8502fddf3a, type: 3}
-  - {fileID: 21300000, guid: 62b572895607e5c408dbea8502fddf3a, type: 3}
+  headerImage: {fileID: 967583910734080083}
+  headers:
+  - {fileID: 21300000, guid: 938db4baa02a177449dc2b21990672c3, type: 3}
+  - {fileID: 21300000, guid: d07c2afe2be5cc240bc86777af1102a2, type: 3}
+  missionBG: {fileID: 8368788396044368493}
+  missions:
+  - {fileID: 21300000, guid: c454106a71969e94b9682dc02415bc97, type: 3}
+  - {fileID: 21300000, guid: b099882e3ea065e4a95a978e05e6c484, type: 3}
+  BoosterBG: {fileID: 786502721696665536}
+  Boosters:
+  - {fileID: 21300000, guid: d8b9e2cf8f88a2245be6d3474835ad8b, type: 3}
+  - {fileID: 21300000, guid: 9907de25b0ff97c47ac37ecbabfce47a, type: 3}
+  hardImage: {fileID: 1932517251205770054}
   middle: {fileID: 5467025661048600599}
   blockPanel: {fileID: 7541140174208799540}
-  ease: 0
+  ease: 4
 --- !u!114 &3755547175994003737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4683,7 +4692,7 @@ GameObject:
   - component: {fileID: 7657024835870060924}
   - component: {fileID: 967583910734080083}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Header_Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
