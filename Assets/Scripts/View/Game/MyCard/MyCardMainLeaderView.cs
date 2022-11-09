@@ -2,6 +2,7 @@ using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,11 +19,14 @@ namespace com.snowballs.SWHJ.client.view
 
         public class Param
         {
+            public string index;
             public bool isEquip;
             public CardGradeType grade;
             public CardSmallView.Params cardParam;
             public WWWFile.DownloadPath skillIcon;
         }
+
+        [SerializeField] TMP_Text index;
 
         [SerializeField] private GameObject on;
         [SerializeField] private GameObject off;
@@ -39,6 +43,11 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Refresh(Param param)
         {
+            if (this.index != null)
+            {
+                this.index.text = param.index;
+            }
+
             if(param.isEquip)
             {
                 this.on.SetActive(true);

@@ -25,7 +25,7 @@ Shader "Artistar/BackRenderTexture2"
         void surf(Input IN, inout SurfaceOutputStandard o)
         {
             fixed4 title = tex2D(_TitleTex, IN.uv_TitleTex);
-            fixed4 sign = tex2D(_SignTex, IN.uv_SignTex);
+            fixed4 sign = tex2D(_SignTex, IN.uv_SignTex * 1.5f);
 
             fixed4 emission = 0;
             emission = lerp(title, emission, emission.a);

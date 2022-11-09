@@ -17,9 +17,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Toggle toggle2;
         [SerializeField] private TMP_Text text2;
 
-        Action<FilterType, int, bool> callback;
+        Action<FilterType, int, bool, int> callback;
 
-        public override void SetData(Data data, Action<FilterType, int, bool> callback = null)
+        public override void SetData(Data data, Action<FilterType, int, bool, int> callback = null)
         {
             // call the base SetData to link to the underlying _data
             base.SetData(data);
@@ -77,13 +77,13 @@ namespace com.snowballs.SWHJ.client.view
             SBDebug.Log("toggle1");
             SBDebug.Log("toggle1 on =" + toggle1.isOn);
             this.row2Data.isOn1 = toggle1.isOn;
-            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1);
+            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1, this.row2Data.toggleGroup1);
         }
         public void OnChangeToggle2()
         {
             SBDebug.Log("toggle2");
             this.row2Data.isOn2 = toggle2.isOn; 
-            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
+            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2, this.row2Data.toggleGroup2);
         }
 
         public void OnProfileChangeToggle1()
@@ -96,8 +96,8 @@ namespace com.snowballs.SWHJ.client.view
                 this.row2Data.isOn2 = toggle2.isOn;
             }
 
-            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1);
-            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
+            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1, this.row2Data.toggleGroup1);
+            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2, this.row2Data.toggleGroup2);
         }
         public void OnProfileChangeToggle2()
         {
@@ -110,8 +110,8 @@ namespace com.snowballs.SWHJ.client.view
                 this.row2Data.isOn1 = toggle1.isOn;
             }
 
-            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2);
-            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1);
+            this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2, this.row2Data.toggleGroup2);
+            this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1, this.row2Data.toggleGroup1);
         }
     }
 }

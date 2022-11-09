@@ -594,6 +594,21 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.Lobby, go);
         }
 
+
+        public void OnClickGradeUp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.GradeUp, go);
+        }
+
+        public void OnClickLevelHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.LevelHelp, go);
+        }
+
+
+
         public void OnClickEnjoy(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
@@ -604,11 +619,7 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Message, go);
         }
-        public void OnClickLevelHelp(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.LevelHelp, go);
-        }
+
         public void OnClickDecoArea(GameObject go)
         {
             CommonProcessController.PlayButtonSound();

@@ -21,8 +21,8 @@ Material:
     m_TexEnvs:
     - _BackgroundTex:
         m_Texture: {fileID: 8400000, guid: 7007c54aae27243948e9ea0dd827c711, type: 2}
-        m_Scale: {x: 0.6, y: 1}
-        m_Offset: {x: 0.198, y: 0}
+        m_Scale: {x: 0.645, y: 1}
+        m_Offset: {x: 0.1775, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}

@@ -207,6 +207,8 @@ public static class TextureController
             if (TextureController.CheckTexture(image) != null)
             {
                 Texture2D texture = TextureController.CheckTexture(image);
+              //  texture.wrapMode = TextureWrapMode.Clamp;
+              //  texture.Apply();
                 if (null != handleResult)
                     handleResult(true, texture);
 
@@ -225,6 +227,8 @@ public static class TextureController
                 else
                 {
                     Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
+                  //  texture.wrapMode = TextureWrapMode.Clamp;
+                    //texture.Apply();
                     TextureController.AddTexture(image, texture);
 
                     if (null != handleResult)
@@ -247,7 +251,8 @@ public static class TextureController
                 {
                     Texture2D texture = ((DownloadHandlerTexture)webRequest.downloadHandler).texture;
                     //TextureController.AddTexture(image, texture);
-
+                   // texture.wrapMode = TextureWrapMode.Clamp;
+                 //   texture.Apply();
                     if (null != handleResult)
                         handleResult(true, texture);
                 }
