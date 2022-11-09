@@ -656,11 +656,21 @@ namespace com.snowballs.SWHJ.client.model
         
         public class EventInfo { }
     }
-
+    
     public class PlayerStorage : Storage
     {
         private PlayerDto playerDto;
         public PlayerDto PlayerDto => this.playerDto;
+
+        // 추후에 PlayerDto에서 받아오도록 변경
+        private IDCardInfoSon _idCard;
+        public IDCardInfoSon idCard
+        {
+            get
+            {
+                return _idCard;
+            }
+        }
 
         private UsableItemDto gold;
         private UsableItemDto diamond;
@@ -1027,6 +1037,7 @@ namespace com.snowballs.SWHJ.client.model
         public PlayerStorage(PlayerDto playerDto)
         {
             this.playerDto = playerDto;
+            this._idCard = new IDCardInfoSon();
             this.UpdatePlayerResource(this.playerDto.usableItems);
             this.UpdateActiveItemInfo(this.playerDto.activeItems);
             this.LoadCountings(this.playerDto.countings);
@@ -4580,6 +4591,76 @@ namespace com.snowballs.SWHJ.client.model
         public string GetProfileImagePath(ProfileResource profileResource)
         {
             string path = AssetPathController.PATH_FOLDER_ASSETS + profileResource.Address;// + ".png";
+            return path;
+        }
+    }
+    public class IDCardInfoStorage : Storage
+    {
+        public IDCardInfoStorage() { }
+
+        public IDCardInfoSon GetIDCardData(Int32 playerDtoCardCode)
+        {
+            try
+            {
+                return SBDataSheet.Instance.IDCardInfoSon[playerDtoCardCode];
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public IDCardResourceSon GetIDCardeResourceData(Int32 playerDtoProfileCode)
+        {
+            try
+            {
+                int connectionCode = SBDataSheet.Instance.ItemProduction[playerDtoProfileCode].ConnectCode;
+                return SBDataSheet.Instance.IDCardInfoSon[connectionCode].GetIDCardResourceSonByImage();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public List<IDCardResourceSon> GetIDCardPoolResources()
+        {
+            var list = SBDataSheet.Instance.IDCardResourceSon.Values.ToList();
+            return list;
+        }
+
+        public List<IDCardInfoSon> GetIDCardist()
+        {
+            var list = SBDataSheet.Instance.IDCardInfoSon.Values.ToList();
+
+            list.Sort((l, r) =>
+            {
+                return (l.OderIndex - r.OderIndex);
+            });
+
+            return list;
+        }
+
+        public string GetIDCardImagePath(Int32 playerDtoIDCardCode)
+        {
+            try
+            {
+                var imageResourceData = SBDataSheet.Instance
+                    .IDCardInfoSon[playerDtoIDCardCode]
+                    .GetIDCardResourceSonByImage();
+
+                string path = AssetPathController.PATH_FOLDER_ASSETS + imageResourceData.Address;// + ".png";
+                return path;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public string GetIDCardImagePath(IDCardResourceSon idCardResource)
+        {
+            string path = AssetPathController.PATH_FOLDER_ASSETS + idCardResource.Address;// + ".png";
             return path;
         }
     }

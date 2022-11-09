@@ -1,5 +1,6 @@
 ﻿using BestHTTP.Extensions;
 using Coffee.UIEffects;
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using DG.Tweening;
 using UnityEngine;
@@ -19,6 +20,7 @@ namespace Assets.Scripts.Particle
         {
             PROFILE,
             GOODS,
+            Points,
             SHOP,
             GOLDDIA,
             MILEAGE
@@ -30,7 +32,7 @@ namespace Assets.Scripts.Particle
         // SceneChangeEffectNumReset
         // 상수지정
         private const float endValue = 0;
-        private const float sceneSurviveTime = 1.0f;
+        private const float sceneSurviveTime = 0.5f;
 
         public delegate void MenuIconMoveComplete();
         public static MenuIconMoveComplete menuIconMoveCallback { private set; get; }
@@ -53,7 +55,7 @@ namespace Assets.Scripts.Particle
 
 
         public static Sequence menuSequence;
-        public static Sequence[] moveYSequence = new Sequence[5];
+        public static Sequence[] moveYSequence = new Sequence[6];
 
         public static Sequence iconSequence;
         public static Sequence cardSequence;
@@ -63,6 +65,7 @@ namespace Assets.Scripts.Particle
         public static Sequence shopParticleEffectSequence;
 
         public static Sequence popupSequence;
+        public static Sequence popupFadeSequence;
 
 
         public static void MenuIconMoveEffect(GameObject icon,GameObject choseObj, MenuIconMoveComplete callback =null)
@@ -81,7 +84,7 @@ namespace Assets.Scripts.Particle
         public static void MoveYEffect(MOVETYPE moveType, GameObject icon, float startPos = 0.0f, float returnPos = 0.0f, string index = "", int GoldDiaNum = 0, MoveYComplete callback = null)
         {
             if(SceneController.currentSceneSceneId == SceneController.Scene.Game) return;
-            
+
             moveYCallback = callback;
 
             switch (moveType)
@@ -123,16 +126,27 @@ namespace Assets.Scripts.Particle
                     .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
                     .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
                     {
-                        //DOTween.Kill("Goods");
+                        DOTween.Kill("Goods");
+                    }));
+                    break;
+                case MOVETYPE.Points:
+                    moveYSequence[4].SetId("Points");
+                    icon.SetActive(true);
+                    moveYSequence[4] = DOTween.Sequence()
+                    .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
+                    .Join(icon.GetComponent<CanvasGroup>().DOFade(0, 2).From(1).OnComplete(() =>
+                    {
+                        DOTween.Kill("Points");
+                        GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     }));
                     break;
                 default:
-                    moveYSequence[4].SetId("default");
-                    moveYSequence[4] = DOTween.Sequence()
+                    moveYSequence[5].SetId("default");
+                    moveYSequence[5] = DOTween.Sequence()
                     .Append(icon.transform.DOLocalMoveY(returnPos, 0.5f).From(startPos, false))
                     .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
                     {
-                        //DOTween.Kill("default");
+                        DOTween.Kill("default");
                     }));
                     break;
             }
@@ -227,6 +241,20 @@ namespace Assets.Scripts.Particle
             { sceneChangeSequence.Kill(); }
             ));
         }
+        public static void PopupFadeEffect(GameObject image,float duration)
+        {
+            popupFadeSequence.SetId("popupFade");
+            image.GetComponent<UITransitionEffect>().effectFactor = 1.0f;
+
+            popupFadeSequence.Rewind();
+
+            popupFadeSequence = DOTween.Sequence()
+                .Append(DOTween.To(() => image.GetComponent<UITransitionEffect>().effectFactor,
+            x => image.GetComponent<UITransitionEffect>().effectFactor = x,
+            endValue, duration ).OnComplete(() =>
+            { DOTween.Kill("popupFade"); }
+            ));
+        }
 
         public static void Show(GameObject popupName, PopUpComplete callback = null)
         {
@@ -261,8 +289,7 @@ namespace Assets.Scripts.Particle
             //.Join(transform.DOScaleY(.5f, .2f).SetEase(curve))
             //.Join(transform.DOMoveZ(1, .1f)).SetEase(curve)
             //.Join(transform.DOScaleY(1, .2f).SetEase(curve))
-            //.SetDelay(0.2f);
-        }
+            //.SetDelay(0.2f);        }
 
     }
 }

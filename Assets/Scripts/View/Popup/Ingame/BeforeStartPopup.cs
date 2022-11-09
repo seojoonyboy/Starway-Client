@@ -67,7 +67,7 @@ public class BeforeStartPopup : Popup
     {
         Input.multiTouchEnabled = false;
 
-        this.FooterPanelResizing();
+        //this.FooterPanelResizing();
 
         base.OnOpen();
 
@@ -283,16 +283,18 @@ public class BeforeStartPopup : Popup
     private void FooterPanelResizing()
     {
         Vector2 refResolution = GetComponentInParent<CanvasScaler>().referenceResolution;
-        if (Screen.width < 1080) stretchedFooterPanel.sizeDelta = new Vector2(1080, stretchedFooterPanel.sizeDelta.y);
+        if (Screen.width < 1080) stretchedFooterPanel.sizeDelta = new Vector2(997.56f, stretchedFooterPanel.sizeDelta.y);
         else stretchedFooterPanel.sizeDelta = new Vector2(refResolution.x, stretchedFooterPanel.sizeDelta.y);
+        
+        //stretchedFooterPanel.pivot = new Vector2(0.5f, 1.0f);
+        stretchedFooterPanel.pivot = new Vector2(0.5f, 0.5f);
 
-        stretchedFooterPanel.pivot = new Vector2(0.5f, 1.0f);
-
-        Vector2 bottomPos = PopupRoot.Instance.transform.Find("Bottom").localPosition;
+        Vector2 bottomPos = PopupRoot.Instance.transform.Find("Bottom").localPosition;        
+        
         stretchedFooterPanel.localPosition = new Vector3(
             bottomPos.x,
             bottomPos.y + stretchedFooterPanel.sizeDelta.y
-        );
+        );                
     }
 
     public void OnClickADConfirmButton()

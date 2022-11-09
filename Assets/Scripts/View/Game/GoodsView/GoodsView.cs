@@ -48,6 +48,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject diamond;
         [SerializeField] private TMP_Text diamondCount;
         [SerializeField] private GoodsItemView diamondItemView;
+        public GameObject _dia => this.diamond;
 
         [SerializeField] private GameObject decoTicket;
         [SerializeField] private TMP_Text decoTicketCount;
@@ -115,8 +116,12 @@ namespace com.snowballs.SWHJ.client.view
             this.getGoldCount.text = count;
             this.getGoldAnim.Play();
         }
-
-        public void SetGoldPoint(GameObject copyObj,string count)
+        public delegate void completeCallback();
+        public void SetGoldPoint(GameObject copyObj,string count, completeCallback callback=null)
+        {
+            copyObj.GetComponent<TextMeshProUGUI>().text = count;
+        }
+        public void SetDiaPoint(GameObject copyObj, string count, completeCallback callback = null)
         {
             copyObj.GetComponent<TextMeshProUGUI>().text = count;
         }
@@ -455,16 +460,27 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.Diamond, go);
         }
 
-        public void GoldCount(int count)
+        public void GoldCount(PaymentItem goods,int count)
         {
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            var playerGold = (int)playerStorage.Gold;
-            playerGold = playerGold + count;
-                       
-            UpdateText(playerGold);
+            switch (goods)
+            {
+                case PaymentItem.Gold:
+                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    var playerGold = (int)playerStorage.Gold;
+                    playerGold = playerGold + count;
+
+                    UpdateText(PaymentItem.Gold,goldCount, playerGold);
+                    break;
+                case PaymentItem.FreeDiamond:
+                    playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    var playerDia = (int)playerStorage.Diamond;
+                    playerDia = playerDia + count;
+
+                    UpdateText(PaymentItem.FreeDiamond,diamondCount, playerDia);
+                    break;
+
+            }
         }
-
-
         private void Update()
         {            
             if(Input.GetKeyDown(KeyCode.J))
@@ -472,7 +488,7 @@ namespace com.snowballs.SWHJ.client.view
                 Debug.Log("eeeeeeeee");
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 var playerGold = (int)playerStorage.Gold;
-                UpdateText(playerGold);                
+                //UpdateText(g,playerGold);                
             }
 
             if(Input.GetKeyDown(KeyCode.U))
@@ -481,20 +497,39 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        public void UpdateText(int newValue)
+        public void UpdateText(PaymentItem goods,TMP_Text goodsText,int newValue)
         {
-            StartCoroutine(CountText(newValue));
+            StartCoroutine(CountText(goods,goodsText, newValue));
         }
 
 
         public int countFPS = 30;
         public float duration = 1f;
-        private int _value;
         private string NumberFormat = "N0";
-        IEnumerator CountText(int newValue)
+        IEnumerator CountText(PaymentItem goods,TMP_Text goodsText,int newValue)
         {
             WaitForSeconds Wait = new WaitForSeconds(1f / countFPS);
-            int previousValue = _value;
+            int previousValue;
+            switch (goods)
+            {
+                case PaymentItem.Gold:
+                    previousValue= (int)GameStorage.PlayerStorage.Gold;
+                    break;
+                case PaymentItem.FreeDiamond:
+                    previousValue = (int)GameStorage.PlayerStorage.Diamond;
+                    break;
+                default:
+                    previousValue = (int)GameStorage.PlayerStorage.Heart;
+                    break;
+            }
+            //if(goods==PaymentItem.Gold)
+            //{
+            //    previousValue = (int)GameStorage.PlayerStorage.Gold;
+            //}
+            //else
+            //{
+            //    previousValue = (int)GameStorage.PlayerStorage.Diamond;
+            //}
             int stepAmount;
 
             if (newValue - previousValue < 0)
@@ -517,7 +552,7 @@ namespace com.snowballs.SWHJ.client.view
                         previousValue = newValue;
                     }
 
-                    goldCount.SetText(previousValue.ToString(NumberFormat));
+                    goodsText.SetText(previousValue.ToString(NumberFormat));
 
                     yield return Wait;
                 }
@@ -533,7 +568,7 @@ namespace com.snowballs.SWHJ.client.view
                         previousValue = newValue;
                     }
 
-                    goldCount.SetText(previousValue.ToString(NumberFormat));
+                    goodsText.SetText(previousValue.ToString(NumberFormat));
 
                     yield return Wait;
                 }

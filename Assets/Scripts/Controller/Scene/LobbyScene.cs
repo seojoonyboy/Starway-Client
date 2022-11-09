@@ -785,13 +785,15 @@ namespace com.snowballs.SWHJ.presenter
             p.uidHeaderLocaleCode = 10102;
             p.subPanelHeader1LocaleCode = 10103;
             p.subPanelHeader2LocaleCode = 10104;
-            p.leaderCardHeaderLocaleCode = 10105;
-            p.magazineHeaderLocaleCode = 10106;
+            p.leaderCardHeaderLocaleCode = 10113;
+            p.magazineHeaderLocaleCode = 10114;
             p.cardInvenHeaderLocaleCode = 10107;
             p.haveCardNumberTextLocaleCode = 10108;
             p.inventoryStatusTextLocaleCode = 10109;
             p.gameConfigButtonLocaleCode = 10110;
             p.totalCardCode = 10208;
+            p.profileChange = 10111;
+            p.businessCardChange = 10111;
 
             p.cardParams = this.GetLeaderCardParam();
 
@@ -828,7 +830,8 @@ namespace com.snowballs.SWHJ.presenter
             // 테스트용 
 
             //Popup.Load("Profile/testProfile", p, (popup, result) => { });
-            Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => { });
+            Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
+            });
 
         }
 
@@ -1620,14 +1623,16 @@ namespace com.snowballs.SWHJ.presenter
 
             GameScene.Instance.GoodsView.ShowGetGold(countString);
 
-            int count = GameStorage.PlayerStorage.StageClearGoldCount / 5;
+            int count = GameStorage.PlayerStorage.StageClearGoldCount / 100;
 
-            if(count > 20)
+            if(GameStorage.PlayerStorage.StageClearGoldCount<1000 && GameStorage.PlayerStorage.StageClearGoldCount > 0)
             {
-                count = 20;
+                count = 5;
             }
-
-            GameStorage.PlayerStorage.StageClearGoldCount = 0;
+            else if (GameStorage.PlayerStorage.StageClearGoldCount <10000 && GameStorage.PlayerStorage.StageClearGoldCount > 1000)
+            {
+                count = 10;
+            }
 
             GameScene.Instance.GoodsEffects.ModelGoods(
                 count, 
@@ -1796,6 +1801,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             GameStorage.Instance.OpenSubStorage(new ProfileStorage());
             GameStorage.Instance.OpenSubStorage(new ProfileSonStorage());
+            GameStorage.Instance.OpenSubStorage(new IDCardInfoStorage());
 
             RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
             

@@ -1020,6 +1020,10 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4278190080
       objectReference: {fileID: 0}
+    - target: {fileID: 889223758340424129, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: a02531fcc8d4123429393e5b9809ce6d, type: 3}
     - target: {fileID: 1239375296773767997, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1156,6 +1160,14 @@ PrefabInstance:
       propertyPath: m_TargetGraphic
       value: 
       objectReference: {fileID: 8236514536077335967}
+    - target: {fileID: 6344135170049987236, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: c60be9905ac6508489051e204f60d154, type: 3}
+    - target: {fileID: 7746512143576375346, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: fe26e7599f6d17945b3c4f01faad0623, type: 3}
     - target: {fileID: 9012979518792708737, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_Texture
       value: 

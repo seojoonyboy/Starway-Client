@@ -10,7 +10,7 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class TitleView : View
     {
-        [SerializeField] private Text loadingText;
+        [SerializeField] private TMP_Text loadingText;
         
         public GaugeBar downloadGaugeBar;
         

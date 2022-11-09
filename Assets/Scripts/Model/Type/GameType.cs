@@ -32,7 +32,8 @@ namespace com.snowballs.SWHJ.type
 		None = 0,
 		ko = 1,
 		en = 2,
-		jp = 3
+		jp = 3,
+		th = 4
 	}
 
 	// 재화나 아이템. UsableItemInfo
@@ -168,5 +169,10 @@ namespace com.snowballs.SWHJ.type
 	{
 		Asc = 1,
 		Desc = 2,
+	}
+	public enum myinfoType
+	{
+		Profile,
+		BusinessCard,
 	}
 }

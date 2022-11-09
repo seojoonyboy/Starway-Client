@@ -14,6 +14,7 @@ using static MyCardSelectPopup;
 using Snowballs.Sheets;
 using System.Runtime.Remoting.Contexts;
 using com.snowballs.SWHJ.Ext.Event;
+using static ProfilePopup;
 
 public class ProfileManagePopup : Popup
 {
@@ -47,7 +48,8 @@ public class ProfileManagePopup : Popup
         param = (Params)this.paramBuffer;
 
         TextSetting();
-        ButtonImageSetting(param);
+        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
+        //ButtonImageSetting(param);
 
         // 취소 버튼 텍스트적용 하기위해 주석처리
         //if (pB.buttonTextcode.HasValue)
@@ -142,38 +144,36 @@ public class ProfileManagePopup : Popup
 
     }
     // 프로필의 장착/잠금 여부에 따라 버튼이미지 활성화
-    public void ButtonImageSetting(ProfileManagePopup.Params p)
-    {
-        if (p.isEquipped)
-        {
-            escButton.SetActive(false);
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(false);
-        }
-        else if (p.isLocked)
-        {
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(true);
-            equipLockButton.GetComponent<Button>().interactable = false;
-        }
-        else
-        {
-            equipButton.SetActive(true);
-        }
-    }
-
+   
     public void OnEquip()
     {
         // 장착된거를 프로필 코드를 기준으로 확인
-        for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
+        switch (ProfilePopup.profileSortCount)
         {
-            ProfilePopup.instance.data[i].isEquipped = false;
-            if (ProfilePopup.instance.data[i].profileCode == param.profileCode)
-            {
-                ProfilePopup.instance.data[i].isEquipped = true;
-                ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileCode;
-            }
+            case (int)ProfileSortType.ProfileGet:
+                for (int i = 0; i < ProfilePopup.instance.getData.Count; i++)
+                {
+                    ProfilePopup.instance.getData[i].isEquipped = false;
+                    if (ProfilePopup.instance.getData[i].profileCode == param.profileCode)
+                    {
+                        ProfilePopup.instance.getData[i].isEquipped = true;
+                        ProfilePopup.profileAfterEquip = ProfilePopup.instance.getData[i].profileCode;
+                    }
+                }
+                break;
+            default:
+                for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
+                {
+                    ProfilePopup.instance.data[i].isEquipped = false;
+                    if (ProfilePopup.instance.data[i].profileCode == param.profileCode)
+                    {
+                        ProfilePopup.instance.data[i].isEquipped = true;
+                        ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileCode;
+                    }
+                }
+                break;
         }
+            
         // 스크롤 리로딩
         ProfilePopup.instance._scroller.ReloadData();
     }

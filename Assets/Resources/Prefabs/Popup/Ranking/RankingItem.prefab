@@ -76,7 +76,9 @@ MonoBehaviour:
   top3Icon: {fileID: 889223758340424129}
   normalRankNumText: {fileID: 878197997088985337}
   starWayRankText: {fileID: 4075107240929229074}
+  starwayHeader: {fileID: 8189080824401617853}
   levelText: {fileID: 8296070392645407561}
+  levelHeader: {fileID: 3543252203418923815}
   BG: {fileID: 540044143922013564}
   BG2: {fileID: 5231152070682409228}
 --- !u!114 &5092242674142580951
@@ -515,7 +517,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: b19b4e802b382884c9c9ac4192e444cc, type: 3}
+  m_Texture: {fileID: 2800000, guid: c60be9905ac6508489051e204f60d154, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -723,7 +725,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 58d349ab8e546c7498240f7250ef0c88, type: 3}
+  m_Texture: {fileID: 2800000, guid: a02531fcc8d4123429393e5b9809ce6d, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1396,7 +1398,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: ce183bcf1228d1d4aa88e1dcd3f4832a, type: 3}
+  m_Texture: {fileID: 2800000, guid: fe26e7599f6d17945b3c4f01faad0623, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0

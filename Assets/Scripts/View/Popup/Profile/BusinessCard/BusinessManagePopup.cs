@@ -12,6 +12,7 @@ using System.Web.UI.HtmlControls;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using System.Runtime.Remoting.Contexts;
+using static ProfilePopup;
 
 public class BusinessManagePopup : Popup
 {
@@ -21,12 +22,13 @@ public class BusinessManagePopup : Popup
     [SerializeField] private RawImage profileImage;
     [SerializeField] private GameObject lockObj;
 
-    [SerializeField] private GameObject escButton;  // Ãë¼Ò
-    [SerializeField] private GameObject equipButton;// ÀåÂøµÈ¹öÆ°
-    [SerializeField] private GameObject equipLockButton;// ÀåÂøµÈ¹öÆ°
+    [SerializeField] private GameObject escButton;  // ï¿½ï¿½ï¿½ï¿½
+    [SerializeField] private GameObject equipButton;// ï¿½ï¿½ï¿½ï¿½ï¿½È¹ï¿½Æ°
+    [SerializeField] private GameObject equipLockButton;// ï¿½ï¿½ï¿½ï¿½ï¿½È¹ï¿½Æ°
 
     Params param;
 
+    public static bool equipOn=false;
 
     public new class Params : Popup.Params
     {
@@ -45,53 +47,19 @@ public class BusinessManagePopup : Popup
 
         param = (Params)this.paramBuffer;
 
-        // ÅØ½ºÆ® ºÒ·¯¿À±â
-        
-        this.profileImage.texture = param.texture;
+        // ï¿½Ø½ï¿½Æ® ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½
 
         TextSetting();
-        // Ãë¼Ò ¹öÆ° ÅØ½ºÆ®Àû¿ë ÇÏ±âÀ§ÇØ ÁÖ¼®Ã³¸®
+        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.BusinessCard, param, escButton, equipButton, equipLockButton);
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½Ø½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¼ï¿½Ã³ï¿½ï¿½
         //if (pB.buttonTextcode.HasValue)
         //{
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
         //}
-
-        if (param.isEquipped)
-        {
-            escButton.SetActive(false);
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(false);
-        }
-
-        else if (param.isLocked)
-        {
-            equipButton.SetActive(false);
-            equipLockButton.SetActive(true);
-            equipLockButton.GetComponent<Button>().interactable = false;
-        }
-        else
-        {
-            equipButton.SetActive(true);
-        }
-    }
-    public void OnEquip()
-    {
-        for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
-        {
-            BusinessPopup.instance.data[i].isEquipped = false;
-
-            if (BusinessPopup.instance.data[i].profileCode == param.profileCode)
-            {
-                BusinessPopup.instance.data[i].isEquipped = true;
-                BusinessPopup.afterEquip = BusinessPopup.instance.data[i].profileCode;
-            }
-        }
-
-        BusinessPopup.instance._scroller.ReloadData();
     }
     private void TextSetting()
     {
-        // ÅØ½ºÆ® ºÒ·¯¿À±â
+        // ï¿½Ø½ï¿½Æ® ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½
         string localeDescText = String.Empty;
 
         switch (LocaleController.GetPlayerLocale())
@@ -109,7 +77,7 @@ public class BusinessManagePopup : Popup
         this.profileImage.texture = param.texture;
         context.text = localeDescText;
 
-        // Çì´õ ÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®
         string headerDescText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -125,7 +93,7 @@ public class BusinessManagePopup : Popup
         }
         headerText.text = headerDescText;
 
-        // ÀåÂøÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ï¿½Ø½ï¿½Æ®
         string equipText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -141,7 +109,7 @@ public class BusinessManagePopup : Popup
         }
         yesBtnText.text = equipText;
 
-        // ºñÀåÂøÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø½ï¿½Æ®
         string notEquipText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -157,7 +125,7 @@ public class BusinessManagePopup : Popup
         }
         nonEquipText.text = notEquipText;
 
-        // Ãë¼ÒÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ï¿½Ø½ï¿½Æ®
         string cancleText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -173,5 +141,36 @@ public class BusinessManagePopup : Popup
         }
         noBtnText.text = cancleText;
 
+    }
+    public void OnEquip()
+    {
+        equipOn = true;
+        switch (BusinessPopup.sortCount)
+        {
+            case (int)BusinessPopup.SortType.Get:
+                for (int i = 0; i < BusinessPopup.instance._getData.Count; i++)
+                {
+                    BusinessPopup.instance._getData[i].isEquipped = false;
+                    if (BusinessPopup.instance._getData[i].profileCode == param.profileCode)
+                    {
+                        BusinessPopup.instance._getData[i].isEquipped = true;
+                        BusinessPopup.afterEquip = BusinessPopup.instance._getData[i].profileCode;
+                    }
+                }
+                break;
+            default:
+                for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
+                {
+                    BusinessPopup.instance.data[i].isEquipped = false;
+                    if (BusinessPopup.instance.data[i].profileCode == param.profileCode)
+                    {
+                        BusinessPopup.instance.data[i].isEquipped = true;
+                        BusinessPopup.afterEquip = BusinessPopup.instance.data[i].profileCode;
+                    }
+                }
+                break;
+        }
+
+        BusinessPopup.instance._scroller.ReloadData();
     }
 }

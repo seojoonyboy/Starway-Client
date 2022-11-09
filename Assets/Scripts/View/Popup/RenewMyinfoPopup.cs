@@ -18,6 +18,8 @@ using TMPro;
 using System.Collections.Generic;
 using Snowballs.Sheets;
 using Assets.Scripts.Particle;
+using Snowballs.Sheets.Data;
+using BestHTTP.Extensions;
 
 public class RenewMyinfoPopup : Popup
 {
@@ -29,10 +31,10 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private TMPro.TMP_InputField nickNameInputField;
     [SerializeField] private TMPro.TMP_InputField uidInputField;
 
-    [SerializeField] private Button nicknameChangeBtn;
+    //[SerializeField] private Button nicknameChangeBtn;
     
-    [SerializeField] private GameObject profileItem;
-    [SerializeField] private Transform profileScrollContent;
+    //[SerializeField] private GameObject profileItem;
+    //[SerializeField] private Transform profileScrollContent;
 
     [SerializeField] private MyInfoSubPanelView[] subPanelViews;
     [SerializeField] private TextMeshProUGUI userLevel;
@@ -79,6 +81,8 @@ public class RenewMyinfoPopup : Popup
         public Int32? haveCardNumberTextLocaleCode;
         public Int32? inventoryStatusTextLocaleCode;
         public Int32? totalCardCode;
+        public Int32? profileChange;
+        public Int32? businessCardChange;
 
 
         public List<MyCardMainLeaderView.Param> cardParams;
@@ -99,6 +103,12 @@ public class RenewMyinfoPopup : Popup
         this.doTweenAnim = GetComponent<DOTweenAnimation>();
 
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+
+        if (BusinessManagePopup.equipOn)
+        {
+            businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
+                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+        }
         MoveEffect.Show(popup);
     }
 
@@ -209,6 +219,8 @@ public class RenewMyinfoPopup : Popup
             this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
         }
 
+        Debug.Log("leaderCardHeaderText : " + this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value));
+
         //if (pB.gameConfigButtonLocaleCode.HasValue)
         //{
         //    this.gameConfigBtnText.text = this.GetSystemLocale(pB.gameConfigButtonLocaleCode.Value);
@@ -219,21 +231,31 @@ public class RenewMyinfoPopup : Popup
             this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
         }
 
-        if(pB.subPanelHeader2LocaleCode.HasValue)
+        if(pB.profileChange.HasValue)
         {
-            this.profileText.text = this.GetSystemLocale(pB.subPanelHeader2LocaleCode.Value);
+            this.profileText.text = this.GetSystemLocale(pB.profileChange.Value);
+        }
+
+        if(pB.businessCardChange.HasValue)
+        {
+            this.businesscardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
         }
         
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
         {
-            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);            
+            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
+
+            this.totalValue.text = localeText
+                 .Replace("{0}", myCardStorage.MyCardCount.ToString())
+                .Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
 
         if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
         {
             string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
         }
+
         
         string _localeText = this.GetSystemLocale(pB.totalCardCode.Value);
         
@@ -244,14 +266,14 @@ public class RenewMyinfoPopup : Popup
 
         
 
-        if ((pB.totalCardCode.HasValue))
-        {
+        //if ((pB.totalCardCode.HasValue))
+        //{
             
-            this.totalValue.text = _localeText
-                 .Replace("{0}", myCardStorage.MyCardCount.ToString())
-                .Replace("{1}", myCardStorage.AllCardCount.ToString());
-        }
-        //this.totalValue.text = "999 / 999";
+        //    this.totalValue.text = _localeText
+        //         .Replace("{0}", myCardStorage.MyCardCount.ToString())
+        //        .Replace("{1}", myCardStorage.AllCardCount.ToString());
+        //}
+        //this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
         //Debug.Log("보유 수 : " + myCardStorage.MyCardCount);
         //Debug.Log("전체 수 : " + myCardStorage.AllCardCount);
 
@@ -463,7 +485,6 @@ public class RenewMyinfoPopup : Popup
         });
     }
 
-    public static Int32 profileChoose = -1;
     public void Profile()
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
@@ -529,7 +550,6 @@ public class RenewMyinfoPopup : Popup
                 //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
                 GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.profileAfterEquip;
-                profileChoose = GameStorage.PlayerStorage.PlayerDto.profile;
 
                 CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", ProfilePopup.profileAfterEquip);
@@ -541,7 +561,7 @@ public class RenewMyinfoPopup : Popup
             }
         });
     }
-    public static Int32 businessChoose = -1;
+
     public void businessCard()
     {
         RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
@@ -552,23 +572,26 @@ public class RenewMyinfoPopup : Popup
             {
                 BusinessPopup.sortCount = -1;
 
-            //    CodeDto codeDto = new CodeDto(BusinessPopup.afterEquip);
-            //    RequestDto<CodeDto> req = new RequestDto<CodeDto>(
-            //        1,
-            //        codeDto,
-            //        Guid.NewGuid().ToString(),
-            //        SBTime.Instance.ISOServerTime
-            //    );
-            //    //GamePlayer.ChangeProfile(req, dto =>
-            //    //{
-            //    //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
+                //CodeDto codeDto = new CodeDto(BusinessPopup.afterEquip);
+                //RequestDto<CodeDto> req = new RequestDto<CodeDto>(
+                //    1,
+                //    codeDto,
+                //    Guid.NewGuid().ToString(),
+                //    SBTime.Instance.ISOServerTime
+                //);
+                //GamePlayer.ChangeProfile(req, dto =>
+                //{
+                //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
-            //    GameStorage.PlayerStorage.PlayerDto.profile = BusinessPopup.afterEquip;
-            //    profileChoose = GameStorage.PlayerStorage.PlayerDto.profile;
+                GameStorage.PlayerStorage.idCard.Code = BusinessPopup.afterEquip;
 
-            //    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-            //    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);
-            //    //});
+                businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
+            TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+
+
+                //CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+                //BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);
+                //    //});
             }
             else if (result.isOnX)
             {

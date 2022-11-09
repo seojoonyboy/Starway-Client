@@ -17,37 +17,37 @@ using System;
 
 public class LanguageSettingsPopup : Popup
 {
-   // [SerializeField] private Button closeBtn;
+    // [SerializeField] private Button closeBtn;
 
     [SerializeField] private GameObject poolButton;
     [SerializeField] private Transform buttonParent;
-    
+
     [SerializeField] private Color deactiveColor;
     public new class Params : Popup.Params { }
 
 
-        public void OnLanguageBtn(string lang)
-        {
+    public void OnLanguageBtn(string lang)
+    {
         LoadingIndicator.Show();
-        
+
         SettingDto settingDto = new SettingDto(lang, GetPrevPushSetting());
         RequestDto<SettingDto> requestDto = new RequestDto<SettingDto>(
-            0, 
+            0,
             settingDto,
             Guid.NewGuid().ToString(),
             SBTime.Instance.ISOServerTime
         );
-        
+
         GamePlayer.ChangeSetting(requestDto, dto =>
         {
             LoadingIndicator.Hide();
-            
+
             bool isSuccess = (ResponseCode)dto.code == ResponseCode.OK;
             if (isSuccess)
             {
                 GameStorage.PlayerStorage.SetPlayerLocale(lang);
 
-                GameStorage.UserAccountLanguage = (lang == "ko") ? Language.ko : Language.en;                
+                GameStorage.UserAccountLanguage = (lang == "ko") ? Language.ko : Language.en;
 
                 //toast message
                 Toast.Active(string.Format(LocaleController.GetSystemLocale(13), lang), 0.8f);
@@ -58,7 +58,7 @@ public class LanguageSettingsPopup : Popup
 
                 SceneController.OpenScene(SceneController.Scene.Lobby);
 
-   
+
             }
             else
             {
@@ -67,7 +67,7 @@ public class LanguageSettingsPopup : Popup
                 cfP.context = string.Format("에러 코드 : {0}", dto.code);
                 Popup.Load("System/ConfirmPopup", cfP, (popup2, result2) =>
                 {
-                    
+
                 });
             }
         });
@@ -82,17 +82,18 @@ public class LanguageSettingsPopup : Popup
     {
         base.OnOpen();
 
-        Language[] languages = new[] { Language.ko, Language.en, Language.jp };
+        Language[] languages = new[] { Language.ko, Language.en, Language.jp, Language.th };
         foreach (Language language in languages)
         {
             GameObject btnObj = Instantiate(poolButton, buttonParent);
             btnObj.SetActive(true);
+            btnObj.transform.Find("Image").gameObject.SetActive(false);
             btnObj.name = language.ToString();
             btnObj
                 .transform
                 .Find("Text")
                 .GetComponent<TMP_Text>().text = LocaleController.GetLanguageString(language);
-
+            
             Button btnComp = btnObj.GetComponent<Button>();
             DOTweenAnimation tweenAnimation = btnObj.GetComponent<DOTweenAnimation>();
             tweenAnimation.onComplete.AddListener(() =>
@@ -100,9 +101,14 @@ public class LanguageSettingsPopup : Popup
                 OnLanguageBtn(language.ToString());
             });
 
-            if(language == GameStorage.PlayerStorage.PlayerLocale)
+            if (language == GameStorage.PlayerStorage.PlayerLocale)
             {
                 btnComp.interactable = false;
+                btnComp
+                .transform
+                .Find("Text")
+                .GetComponent<TMP_Text>().color = Color.white;
+                btnComp.transform.Find("Image").gameObject.SetActive(true);
             }
         }
     }

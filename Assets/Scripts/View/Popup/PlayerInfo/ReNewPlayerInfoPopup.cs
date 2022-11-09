@@ -182,6 +182,8 @@ public class ReNewPlayerInfoPopup : Popup
             this.starWayHeaderText.text = GetSystemLocale(pB.starWayHeaderLocaleCode.Value);
         }
 
-        this.haveCardNumberText.text = "카드 " + pB.playerDto.collectCount.ToString() + " / 999";
+        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
+
+        this.haveCardNumberText.text = "카드 " + myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
     }
 }

@@ -21,13 +21,15 @@ public class RankingItemView : EnhancedScrollerCellView
     [SerializeField] private RawImage normalRankIcon, top1Icon, top2Icon, top3Icon;
     
     [SerializeField] private TextMeshProUGUI normalRankNumText;
-    [SerializeField] private TextMeshProUGUI starWayRankText;
-    [SerializeField] private TextMeshProUGUI levelText;
+    [SerializeField] private TextMeshProUGUI starWayRankText, starwayHeader;
+    [SerializeField] private TextMeshProUGUI levelText, levelHeader;
     [SerializeField] private Image BG;    
     [SerializeField] private Image BG2;    
 
     private RankingPopup.Item _data;
     public RankingPopup.Item Data => this._data;
+
+    Color color;
     public void SetData(RankingPopup.Item data)
     {
         this._data = data;
@@ -97,11 +99,19 @@ public class RankingItemView : EnhancedScrollerCellView
         {
             this.BG.gameObject.SetActive(true);
             this.BG2.gameObject.SetActive(false);
+           
+            ColorUtility.TryParseHtmlString("#E89B15", out color);
+            starwayHeader.color = color;
+            levelHeader.color = color;
         }
         else
         {
             this.BG.gameObject.SetActive(false);
             this.BG2.gameObject.SetActive(true);
+            ColorUtility.TryParseHtmlString("#EAC955", out color);
+            starwayHeader.color = color;
+            levelHeader.color = color;
+
         }
     }
 
