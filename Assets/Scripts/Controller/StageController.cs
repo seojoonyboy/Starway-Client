@@ -69,6 +69,7 @@ public class StageController : BaseController
     public uint dirtyCount = 0;
     private uint gravityStackCount = 0;
     private bool isGraviting = false;
+    private int specialAttackingCount = 0;
     [HideInInspector]
     public bool isIdling = true;
 
@@ -263,6 +264,7 @@ public class StageController : BaseController
         this.dirtyCount = 0;
         this.gravityStackCount = 0;
         this.isGraviting = false;
+        this.specialAttackingCount = 0;
         this.isIdling = true;
         this.spanTime = 0f;
         this.stage.Clear();
@@ -976,7 +978,11 @@ public class StageController : BaseController
         
         List<TemporatedCell> temps = new List<TemporatedCell>();
         // 셀내 블록을 락 상태로
+        void _beginLock() {
+            this.specialAttackingCount++;
+        }
         void _AddLock(List<Cell> cells) {
+            
             if (null != cells)
                 foreach (Cell c in cells)
                     if (null != c.block) {
@@ -985,9 +991,9 @@ public class StageController : BaseController
                         temps.Add(tc);
                     }
         }
-        
         // 언락한다.
         void _UnlockAll() {
+            this.specialAttackingCount--;
             foreach (var tc in temps)
                 tc.Leave();
         }
@@ -1022,6 +1028,7 @@ public class StageController : BaseController
                 // cells2 : 제자리 4방 셀
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
+                _beginLock();
                 try {
                     BlockController controllerPaperPlane = this.FindBlockController(me.block);
                     if (null != controllerPaperPlane)
@@ -1053,6 +1060,7 @@ public class StageController : BaseController
                     this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     this.stage.RemoveBlock(me);
                     _AttackBlocks(result.cells1, ref specialCells);
@@ -1077,6 +1085,7 @@ public class StageController : BaseController
                 // 바탕에 깔린 블럭 삭제하고
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     this.stage.RemoveBlock(me);
                     _AttackBlocks(result.cells1, ref specialCells);
@@ -1096,6 +1105,7 @@ public class StageController : BaseController
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me, targetBlockType);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     if (null != result.cells1)
                         foreach (Cell c in result.cells1) {
@@ -1144,6 +1154,7 @@ public class StageController : BaseController
                     this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     this.stage.RemoveBlock(me);
                     _AttackBlocks(result.cells1, ref specialCells);
@@ -1171,6 +1182,7 @@ public class StageController : BaseController
                     this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     for (int c = me.col-1; c<=me.col+1; c++)
                         for (int r = me.row-1; r<=me.row+1; r++)
@@ -1201,6 +1213,7 @@ public class StageController : BaseController
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
                 _AddLock(result.cells3);
+                _beginLock();
                 try {
                     BlockController controller6 = this.FindBlockController(me.block);
                     if (null != controller6)
@@ -1240,6 +1253,7 @@ public class StageController : BaseController
                     this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     for (int c = me.col-2; c<=me.col+2; c++)
                         for (int r = me.row-2; r<=me.row+2; r++)
@@ -1272,6 +1286,7 @@ public class StageController : BaseController
                 // cells2 : 십자폭탄으로 터지는 블록들
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
+                _beginLock();
                 try {
                     var controllers = new List<BlockController>();
                     try {
@@ -1328,6 +1343,7 @@ public class StageController : BaseController
                     this.audioAddSpecialBlock.Play();
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
+                _beginLock();
                 try {
                     BlockController controller8 = this.FindBlockController(me.block);
                     if (null != controller8)
@@ -1374,6 +1390,7 @@ public class StageController : BaseController
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
                 _AddLock(result.cells3);
+                _beginLock();
                 try {
                     BlockController controller9 = this.FindBlockController(me.block);
                     if (null != controller9)
@@ -1419,6 +1436,7 @@ public class StageController : BaseController
                 _AddLock(result.cells3);
                 //_AddLock(result.cells4);
                 _AddLock(result.cells5);
+                _beginLock();
                 try {
                     /*
                     BlockController controller = this.FindBlockController(me.block);
@@ -1526,6 +1544,7 @@ public class StageController : BaseController
                     this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     this.stage.RemoveBlock(me);
                     _AttackBlocks(result.cells1, ref specialCells);
@@ -1556,6 +1575,7 @@ public class StageController : BaseController
                 // cells2 : 폭탄으로 제거된 셀들
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
+                _beginLock();
                 try {
                     var controllers = new List<BlockController>();
                     try {
@@ -1609,6 +1629,7 @@ public class StageController : BaseController
                     this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
+                _beginLock();
                 try {
                     this.stage.RemoveBlock(me);
                     _AttackBlocks(result.cells1, ref specialCells);
@@ -1622,57 +1643,58 @@ public class StageController : BaseController
 
             // 카드스킬블록
             case BlockType.CardSkill: {
-                    CardSkillMatch match2 = new CardSkillMatch(this.stage, excludedBlocks);
-                    CardSkillMatchResult result2 = match2.Analyse3(me);
-                    if (AudioController.IsSoundEffect)
-                        this.audioUseSpecialBlock.Play();
-                    _AttackBottomBlock(me);
-                    _AddLock(result2.cells);
-                    try {
-                        // 제거 직전 깜빡이 효과 보여주고
-                        var removeEffectTexture = me.block.skillBlockBeforeRemoveEffectTexture;
-                        foreach (Cell cell in result2.cells)
-                        {
-                            BlockController blockController = this.FindBlockController(cell.block);
-                            if (blockController == null)
-                                continue;
-                            GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
-                            GameObject effectObj = Instantiate(effect, blockController.transform);
-                            effectObj.name = "BeforeRemoveSkillBlock";
+                CardSkillMatch match2 = new CardSkillMatch(this.stage, excludedBlocks);
+                CardSkillMatchResult result2 = match2.Analyse3(me);
+                if (AudioController.IsSoundEffect)
+                    this.audioUseSpecialBlock.Play();
+                _AttackBottomBlock(me);
+                _AddLock(result2.cells);
+                _beginLock();
+                try {
+                    // 제거 직전 깜빡이 효과 보여주고
+                    var removeEffectTexture = me.block.skillBlockBeforeRemoveEffectTexture;
+                    foreach (Cell cell in result2.cells)
+                    {
+                        BlockController blockController = this.FindBlockController(cell.block);
+                        if (blockController == null)
+                            continue;
+                        GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
+                        GameObject effectObj = Instantiate(effect, blockController.transform);
+                        effectObj.name = "BeforeRemoveSkillBlock";
 
-                            Scene scene = SceneManager.GetActiveScene();
-                            if (scene.name.Contains("Test")) {
-                                SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
-                                Sprite dummyImage = Resources.Load<Sprite>("Blocks/CardSkill/block_tile_emerald");
-                                effectSr.sprite = dummyImage;
-                                effectSr.transform.localScale = new Vector3( 1, 1, 1.0f);
-                            } else {
-                                SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
-                                effectSr.sprite = Sprite.Create(
-                                    removeEffectTexture, 
-                                    new Rect(0.0f, 0.0f, removeEffectTexture.width, removeEffectTexture.height), 
-                                    new Vector2(0.5f, 0.5f)
-                                );
-                                effectSr.transform.localScale = new Vector3(1, 1, 1.0f);
-                            }
-                            SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
-                            selfDestroy.interval = 1.5f;
+                        Scene scene = SceneManager.GetActiveScene();
+                        if (scene.name.Contains("Test")) {
+                            SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
+                            Sprite dummyImage = Resources.Load<Sprite>("Blocks/CardSkill/block_tile_emerald");
+                            effectSr.sprite = dummyImage;
+                            effectSr.transform.localScale = new Vector3( 1, 1, 1.0f);
+                        } else {
+                            SpriteRenderer effectSr = effectObj.transform.Find("Front").GetComponent<SpriteRenderer>();
+                            effectSr.sprite = Sprite.Create(
+                                removeEffectTexture, 
+                                new Rect(0.0f, 0.0f, removeEffectTexture.width, removeEffectTexture.height), 
+                                new Vector2(0.5f, 0.5f)
+                            );
+                            effectSr.transform.localScale = new Vector3(1, 1, 1.0f);
                         }
-                        
-                        yield return new WaitForSeconds(0.8f);
-                        
-                        // 카드스킬블록을 제거하고
-                        BlockController controller13 = this.FindBlockController(me.block);
-                        if (null != controller13)
-                            yield return StartCoroutine(controller13.Explode());
-                        this.stage.RemoveBlock(me);
-                        // if (AudioController.IsSoundEffect)
-                        //     this.audioRemoveBlock.Play();
-                        _AttackBlocks(result2.cells, ref specialCells);
-                        this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
-                    } finally {
-                        _UnlockAll();
+                        SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
+                        selfDestroy.interval = 1.5f;
                     }
+                    
+                    yield return new WaitForSeconds(0.8f);
+                    
+                    // 카드스킬블록을 제거하고
+                    BlockController controller13 = this.FindBlockController(me.block);
+                    if (null != controller13)
+                        yield return StartCoroutine(controller13.Explode());
+                    this.stage.RemoveBlock(me);
+                    // if (AudioController.IsSoundEffect)
+                    //     this.audioRemoveBlock.Play();
+                    _AttackBlocks(result2.cells, ref specialCells);
+                    this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
+                } finally {
+                    _UnlockAll();
+                }
             }
             break;
 
@@ -1873,7 +1895,7 @@ public class StageController : BaseController
                         }
 
                         // 보안관을 심어준다.
-                        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
+                        if (1 == this.gravityStackCount && 0 < this.stage.turn && 0 == this.specialAttackingCount) {
                             var srcCells = new Dictionary<string, Cell>();
                             for (int r = 0; r < this.stage.rowCount; r++)
                                 for (int c = 0; c < this.stage.colCount; c++) {
