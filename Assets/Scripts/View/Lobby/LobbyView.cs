@@ -26,6 +26,8 @@ namespace com.snowballs.SWHJ.client.view
         public Texture2D passKeyIconTexture;
 
         public List<GameObject> lobbyIconObjs;
+
+        public static LobbyView instance = null;        
         
         public enum EVENT
         {
@@ -39,6 +41,10 @@ namespace com.snowballs.SWHJ.client.view
             PassIconInit = 7,
             ScoreModeBtnClicked = 8,
             ScoreModeStartBtnClicked = 9
+        }
+        private void Awake()
+        {
+            instance = this;
         }
 
         public GameObject GetLobbyIconObj(int lobbyIconCode)
