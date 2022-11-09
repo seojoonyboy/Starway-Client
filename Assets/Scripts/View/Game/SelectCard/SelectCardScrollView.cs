@@ -48,6 +48,7 @@ namespace com.snowballs.SWHJ.view
         }
 
         SelectCardScrollCellView.OnGetParamDelegate onGetParamDelegate;
+        SelectCardScrollCellView.OnClickRewardDelegate onClickRewardDelegate;
 
         public override void Refresh()
         {
@@ -56,7 +57,7 @@ namespace com.snowballs.SWHJ.view
 
         Action<int> CompleteCallback;
 
-        public void SetData(int maxCount, float width , SelectCardScrollCellView.OnGetParamDelegate onGetParamDelegate, Action<int> CompleteCallback)
+        public void SetData(int maxCount, float width , SelectCardScrollCellView.OnGetParamDelegate onGetParamDelegate, SelectCardScrollCellView.OnClickRewardDelegate onClickRewardDelegate, Action<int> CompleteCallback)
         {
             this.cellWidth = width;
 
@@ -75,6 +76,7 @@ namespace com.snowballs.SWHJ.view
             };
 
             this.onGetParamDelegate = onGetParamDelegate;
+            this.onClickRewardDelegate = onClickRewardDelegate;
 
             this.CompleteCallback = CompleteCallback;
 
@@ -133,7 +135,7 @@ namespace com.snowballs.SWHJ.view
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
 
-            cellView.SetData(this.onGetParamDelegate);
+            cellView.SetData(this.onGetParamDelegate, this.onClickRewardDelegate);
             return cellView;
         }
 

@@ -328,6 +328,7 @@ public class HeartAutoCharger : MonoBehaviour
                 if (playerStorage.Heart >= this.chargeStandard)
                 {
                     this.heartTimerText.text = "MAX";
+                    this.heartTimerText.gameObject.SetActive(false);
                 }
 
                 if (playerStorage.Heart > 99)

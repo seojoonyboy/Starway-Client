@@ -21,8 +21,17 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
     [SerializeField] private TMP_Text remainingTime;
 
+    [SerializeField] private GameObject eventObj;
+    [SerializeField] private GameObject receiveIcon;
+    [SerializeField] private TMP_Text eventDescText;
+    [SerializeField] private TMP_Text maxValueText;
+    [SerializeField] private TMP_Text valueText;
+
     public delegate Param OnGetParamDelegate(SelectCardScrollCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
+
+    public delegate void OnClickRewardDelegate(SelectCardScrollCellView view, int dataIndex);
+    OnClickRewardDelegate onClickRewardDelegate;
 
     public class Param
     {
@@ -31,6 +40,12 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
         public string title;
         public string desc;
+
+        public bool isGachaEvent;
+        public bool isReceiveAvaliable;
+        public string eventDescText;
+        public string maxValueText;
+        public string valueText;
 
         public Func<DateTime> timeFunc;
         public DateTime endTime;
@@ -46,11 +61,20 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             var p = this.onGetParamDelegate(this, this.dataIndex);
 
             this.background.SetTexture(p.background, true);
-          //  this.background.rectTransform.anchoredPosition = p.trans.anchoredPosition;
-          //  this.background.rectTransform.sizeDelta = p.trans.rect.size ;
+            //  this.background.rectTransform.anchoredPosition = p.trans.anchoredPosition;
+            //  this.background.rectTransform.sizeDelta = p.trans.rect.size ;
 
             this.title.text = p.title;
             this.desc.text = p.desc;
+
+            this.eventObj.gameObject.SetActive(p.isGachaEvent);
+            if(p.isGachaEvent)
+            {
+                this.receiveIcon.gameObject.SetActive(p.isReceiveAvaliable);
+                this.eventDescText.text = p.eventDescText;
+                this.maxValueText.text = p.maxValueText;
+                this.valueText.text = p.valueText;
+            }
 
             var now = p.timeFunc();
             var remainingTime = p.endTime - now;
@@ -127,7 +151,7 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
     bool isInstantiate;
 
-    public void SetData(OnGetParamDelegate onGetParamDelegate)
+    public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickRewardDelegate onClickRewardDelegate)
     {
         if (this.isInstantiate)
         {
@@ -136,10 +160,20 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
         }
 
         this.onGetParamDelegate = onGetParamDelegate;
+        this.onClickRewardDelegate = onClickRewardDelegate;
 
         this.isInstantiate = true;
         this.RefreshCellView();
 
     }
 
+
+    public void OnReward(GameObject go)
+    {
+        if (this.onClickRewardDelegate != null)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.onClickRewardDelegate(this, this.dataIndex);
+        }
+    }
 }

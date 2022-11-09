@@ -73,7 +73,7 @@ public static class ViewController
 
         param.decorationPath = cardItem.GetDecorationPath(MyCardStorage.SizeType.Large);
 
-        param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Large);
+        param.backgroundSubPath = cardItem.GetBackgroundSubPath(MyCardStorage.SizeType.Large);
 
         param.effectPath = cardItem.GetEffectPath();
 
@@ -331,10 +331,10 @@ public static class ViewController
 
         param.datas = new EnhancedUI.SmallList<Data>();
 
-        int gradeCount = 4;
-        int levelSectionCount = 4;
-        int memeberCount = 8;
-        int themeCount = 23;
+        int gradeCount = GameStorage.MyCardStorage.GradeMaxValue;
+        int levelSectionCount = SBDataSheet.Instance.CardLvGradeSon.Values.Count;
+        int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
+        int themeCount = GameStorage.ThemeStorage.ThemeCount;
 
         List<string> gradeDataList = new List<string>();
         for (int i = 0; i < gradeCount; i++)
@@ -346,22 +346,23 @@ public static class ViewController
         List<string> levelSectionDataList = new List<string>();
         for (int i = 0; i < levelSectionCount; i++)
         {
-            string str = string.Format("{0}단계", i + 1);
+            string str = LocaleController.GetLocale(SBDataSheet.Instance.CardLvGradeSon[i + 1].GetCardProfileLocaleByLocale());  //string.Format("{0}단계", i + 1);
             levelSectionDataList.Add(str);
         }
 
-        // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!.
+        // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!
+
         List<string> memberDataList = new List<string>();
         for (int i = 0; i < memeberCount; i++)
         {
-            string str = string.Format("멤버 {0}", i + 1);
+            string str = LocaleController.GetLocale(GameStorage.ArtistStorage.ArtistInfoDisplayList[i].ArtisData.GetArtistLocaleSonByNameLocle()); // string.Format("멤버 {0}", i + 1);
             memberDataList.Add(str);
         }
 
         List<string> themeDataList = new List<string>();
         for (int i = 0; i < themeCount; i++)
         {
-            string str = string.Format("THE WOLRD EP. {0}", i + 1);
+            string str = LocaleController.GetLocale(GameStorage.ThemeStorage.ThemeInfoDisplayList[i].ThemeData.GetThemeLocaleSonByNameLocle());// string.Format("THE WOLRD EP. {0}", i + 1);
             themeDataList.Add(str);
         }
 
@@ -646,6 +647,37 @@ public static class ViewController
         }
 
         return cardItems;
+    }
+
+
+    public static List<ThemeStorage.ThemeInfoData> GetFilterOrderThemeItem(Dictionary<FilterType, List<int>> selectedList)
+    {
+        List<ThemeStorage.ThemeInfoData> themeItems = new List<ThemeStorage.ThemeInfoData>();
+
+        var enumerator = GameStorage.ThemeStorage.ThemeInfoMap.GetEnumerator();
+        while (enumerator.MoveNext())
+        {
+            try
+            {
+                var themeItem = enumerator.Current.Value;
+
+                themeItems.Add(themeItem);
+                
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning(e);
+            }
+        }
+
+        foreach (var list in selectedList)
+        {
+            GameStorage.ThemeStorage.ThemeListFilterling(ref themeItems, list.Key, list.Value);        
+        }
+
+        GameStorage.ThemeStorage.ThemeListSorting(ref themeItems, (SortType)GameStorage.MyCardThemeSortType, (OrderType)GameStorage.MyCardThemeOrderType);
+
+        return themeItems;
     }
 
     public static void GetCardListSorting(List<MyCardStorage.CardItem> list, SortType sortType, OrderType orderType)
@@ -1155,7 +1187,7 @@ public static class ViewController
 
             item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
             item.grade = (CardGradeType)cards[i].grade;
-            item.title = LocaleController.GetLocale(rewardCardData.CardData.GetCardProfileLocaleByNameLocale());
+            item.title = "이름표시추가예정";// LocaleController.GetLocale(rewardCardData.CardData.GetCardProfileLocaleByNameLocale());
             item.isNew = rewardCardData.grade == CardGradeType.None;
             item.isMaxGrade = (CardGradeType)cards[i].grade == GameStorage.MyCardStorage.HighestGrade;
 

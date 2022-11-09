@@ -72,7 +72,6 @@ public class LocaleController : MonoBehaviour
                 }
                 else
                 {
-                    result = locale.JaJP;
                     result = locale.ThTH;
                 }
             }         
@@ -315,6 +314,52 @@ public class LocaleController : MonoBehaviour
                     case "jp":
                         result = locale.JaJP;
                         break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetLocale(ThemeLocaleSon locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static string GetLocale(ArtistLocaleSon locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
                     case "th":
                         result = locale.ThTH;
                         break;
@@ -352,6 +397,21 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetEventResource(int eventResourceCode)
+    {
+        string result = String.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage.Locale == "ko")
+                result = SBDataSheet.Instance.EventResource[eventResourceCode].KoKRAddress;
+            else if (GameStorage.PlayerStorage.Locale == "en")
+                result = SBDataSheet.Instance.EventResource[eventResourceCode].EnUSAddress;
+        }
+
+        return result;
+    }
+
     public static string GetPlayerLocale()
     {
         return GameStorage.PlayerStorage.Locale;
@@ -381,5 +441,43 @@ public class LocaleController : MonoBehaviour
         {
             return data.Find(x => x["code"].ToString() == code.ToString())["th"].ToString();
         }
+    }
+
+    public static string GetItemResourceLocale(ItemResource itemResource)
+    {
+        string result = String.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage.Locale == "ko")
+                result = itemResource.KoKRAddress;
+            else if (GameStorage.PlayerStorage.Locale == "en")
+                result = itemResource.EnUSAddress;
+        }
+
+        return result;
+    }
+
+    public static string GetIndicatorInfoLocalePath(IndicatorInfoSon indicatorInfoSon)
+    {
+        string result = String.Empty;
+        if (SBDataSheet.Instance == null) return result;
+        if (SBDataSheet.Instance.IndicatorInfoSon == null) return result;
+        if (SBDataSheet.Instance.TutorialResource == null) return result;
+        
+        int tutorialResourceCode = indicatorInfoSon.Image;
+
+        if (GameStorage.PlayerStorage.Locale == "ko")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.TutorialResource[tutorialResourceCode].KoKRAddress;
+        }
+        else if (GameStorage.PlayerStorage.Locale == "en")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.TutorialResource[tutorialResourceCode].EnUSAddress;
+        }
+        
+        return result;
     }
 }

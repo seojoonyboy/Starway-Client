@@ -20,7 +20,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BackTex:
-        m_Texture: {fileID: 2800000, guid: 310da30a21d229248b5dde0a002f4f76, type: 3}
+        m_Texture: {fileID: 2800000, guid: aae39782ebb349743a28c241d1d3fe51, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -44,7 +44,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _HoloTex:
-        m_Texture: {fileID: 2800000, guid: fc400c23aa96c4c13903b4c43f1b6c1f, type: 3}
+        m_Texture: {fileID: 2800000, guid: 566b4564b42471a4b837bb8994010168, type: 3}
         m_Scale: {x: 0.8, y: 0.8}
         m_Offset: {x: 0.1, y: 0.1}
     - _MainTex:

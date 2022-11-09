@@ -125,6 +125,7 @@ public class LoginScene : Scene
                 GameStorage.PlayerStorage.InitDataSetTime(response.time);
 
                 this.GetCardList();
+                LoadingIndicator.instance.InitPortraitDict();
             }
         }, () =>
         {
@@ -140,8 +141,24 @@ public class LoginScene : Scene
         networkManager.GetCardList((response) =>
         {
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
-            {
-                GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
+            {         
+                
+                // 임시용.
+                PartDto[] part = new PartDto[]
+                {
+                new PartDto(6, 7),
+                new PartDto(7, 6),
+                };
+
+                CardDto[] cardDto = new CardDto[2]
+                {
+                    new CardDto(1, 0, 1, null, null, "", "", "2022-11-03T12:42:11.565Z"),
+                    new CardDto(4, 0, 3, null, part, "", "", "2022-11-02T12:42:11.565Z")
+                };
+                
+                GameStorage.Instance.OpenSubStorage(new MyCardStorage(cardDto));
+
+                //GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
                 GetMagazineList();
             }
             else

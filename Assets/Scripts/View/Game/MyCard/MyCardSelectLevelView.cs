@@ -25,9 +25,16 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject parent;
 
+        [SerializeField] private TMP_Text price;
+
+        [SerializeField] private Button levelUpButton;
+
         public class Params
         {
             public List<MyCardLevelItemView.Params> itemParams;
+
+            public string price;
+            public bool isLevelUp;
         }
 
 
@@ -60,6 +67,11 @@ namespace com.snowballs.SWHJ.client.view
                     });
                 }
             }
+
+
+            this.price.text = param.price;
+            this.levelUpButton.interactable = param.isLevelUp;
+
 
             for (int i = 0; i < param.itemParams.Count; i++)
             {

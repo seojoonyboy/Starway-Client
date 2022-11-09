@@ -60,14 +60,23 @@ namespace com.snowballs.SWHJ.client.view
         }
 
 
+        [SerializeField] private MyCardSelectDecorationView myCardSelectDecorationView;
+
+        public MyCardSelectDecorationView MyCardSelectDecorationView
+        {
+            get
+            {
+                return this.myCardSelectDecorationView;
+            }
+        }
+
         // 임시...
         [SerializeField] private TMP_Text level;
         [SerializeField] private TMP_Text exp;
         [SerializeField] private Image value;
+        [SerializeField] private SpriteMulti valueSprites;
 
 
-        [SerializeField] private Button gradeUpButton;
-        [SerializeField] private Button levelHelpButton;
 
 
         [SerializeField] private Button enjoyButton;
@@ -83,6 +92,35 @@ namespace com.snowballs.SWHJ.client.view
         public class Params
         {
             public CardState cardState;
+
+            public WWWFile.DownloadPath artistNamePath;
+
+            public string themeText;
+            public string cardText;
+
+            public string levelTitle;
+            public string levelText;
+
+            public string expText;
+
+            public string levelSectionText;
+
+            public int levelSection;
+            public int levelUplevelSection;
+
+            public string scoreModeTitle;
+            public string levelScoreTitle;
+            public string levelScore;
+
+            public string gradeValueTitle;
+            public string gradeValue;
+
+            public string totalTitle;
+            public string totalScore;
+
+            public string scoreModeBonusTitle;
+            public string decoBonusTitle;
+            public string decoBonusScore;
 
             public bool isEquip;
 
@@ -110,9 +148,13 @@ namespace com.snowballs.SWHJ.client.view
             /// <summary>
             /// 
             /// </summary>
-            public string level;
+        //    public string level;
             public string exp;
             public float gaugeValue;
+
+           // public int gaugeColor;
+
+            public bool isUesExp;
         }
 
         [SerializeField] private Image grade;
@@ -165,6 +207,49 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject blind;
 
+
+        [Header("TopInfo")]
+        [SerializeField] private Color normalColor;
+        [SerializeField] private Color upColor;
+
+        [SerializeField] private RawImage artistName;
+        [SerializeField] private TMP_Text themeText;
+        [SerializeField] private TMP_Text cardText;
+
+        [SerializeField] private GameObject starObj;
+        [SerializeField] private GameObject[] stars;
+
+        [SerializeField] private GameObject gradeUpButton;
+        [SerializeField] private GameObject gradeUpNew;
+
+        [SerializeField] private TMP_Text levelTitle;
+        [SerializeField] private TMP_Text levelText;
+
+        [SerializeField] private TMP_Text expText;
+
+        [SerializeField] private GameObject levelSectionObj;
+        [SerializeField] private TMP_Text levelSection;
+        [SerializeField] private Image[] levelIcons;
+        [SerializeField] private SpriteMulti levelIconsSprites;
+        [SerializeField] private GameObject levelHelpButton;
+
+        [SerializeField] private GameObject blockScoreGroup;
+        [SerializeField] private TMP_Text scoreModeTitle;
+        [SerializeField] private TMP_Text levelScoreTitle;
+        [SerializeField] private TMP_Text levelScore;
+
+        [SerializeField] private TMP_Text gradeValueTitle;
+        [SerializeField] private TMP_Text gradeValue;
+
+        [SerializeField] private TMP_Text totalTitle;
+        [SerializeField] private TMP_Text totalScore;
+
+        [SerializeField] private TMP_Text scoreModeBonusTitle;
+        [SerializeField] private TMP_Text decoBonusTitle;
+        [SerializeField] private TMP_Text decoBonusScore;
+
+        [SerializeField] private GameObject bonusScoreGroup;
+
         bool isSetScrollPosition;
         public enum EVENT
         {
@@ -178,6 +263,8 @@ namespace com.snowballs.SWHJ.client.view
             Release,*/
 
             Back,
+            Help,
+            Lobby, 
 
             GradeUp,
             LevelHelp,
@@ -270,22 +357,98 @@ namespace com.snowballs.SWHJ.client.view
         public void RefreshSelectCard(Params param, bool isScroll = true)
         {
             this.RefreshGauge(param);
-                
+
+            this.artistName.SetTexture(param.artistNamePath, true);
+
+            this.themeText.text = param.themeText;
+            this.cardText.text = param.cardText;
+
+            this.levelTitle.text = param.levelTitle;
+            this.levelText.text = param.levelText;
+
+
+
+            for (int i = 0; i < this.stars.Length; i++)
+            {
+                if (i < (int)param.grade)
+                {
+                    this.stars[i].gameObject.SetActive(true);
+                }
+                else
+                {
+                    this.stars[i].gameObject.SetActive(false);
+                }
+            }
+
+            switch(param.cardState)
+            {
+                case CardState.Disable:
+                    this.gradeUpButton.gameObject.SetActive(false);
+                    this.levelSectionObj.gameObject.SetActive(false);
+                    this.levelHelpButton.gameObject.SetActive(false);
+                    this.blockScoreGroup.gameObject.SetActive(false);
+                    this.bonusScoreGroup.gameObject.SetActive(false);
+                    this.expText.gameObject.SetActive(false);
+
+                    break;
+
+                case CardState.Enable:
+                    this.gradeUpButton.gameObject.SetActive(true);
+                    this.levelSectionObj.gameObject.SetActive(true);
+                    this.levelHelpButton.gameObject.SetActive(true);
+                    this.blockScoreGroup.gameObject.SetActive(true);
+                    this.bonusScoreGroup.gameObject.SetActive(true);
+                    this.expText.gameObject.SetActive(true);
+
+                    this.scoreModeTitle.text = param.scoreModeTitle;
+                    this.levelScoreTitle.text = param.levelScoreTitle;
+                    this.levelScore.text = param.levelScore;
+
+                    this.gradeValueTitle.text = param.gradeValueTitle;
+                    this.gradeValue.text = param.gradeValue;
+
+                    this.totalTitle.text = param.totalTitle;
+                    this.totalScore.text = param.totalScore;
+
+                    this.scoreModeBonusTitle.text = param.scoreModeBonusTitle;
+                    this.decoBonusTitle.text = param.decoBonusTitle;
+                    this.decoBonusScore.text = param.decoBonusScore;
+
+                    this.levelSection.text = param.levelSectionText;
+
+                    for (int i = 0; i < this.levelIcons.Length; i++)
+                    {
+                        if (i < (int)param.levelSection)
+                        {
+                            this.levelIcons[i].sprite = this.levelIconsSprites.GetSprite(1);
+                        }
+                        else if (i < (int)param.levelUplevelSection)
+                        {
+                            this.levelIcons[i].sprite = this.levelIconsSprites.GetSprite(2);
+                        }
+                        else
+                        {
+                            this.levelIcons[i].sprite = this.levelIconsSprites.GetSprite(0);
+                        }
+                    }
+
+                    break;
+            }
 
             /////////////////////////////////////
 
 
-        /*    this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade - 1);
-            this.gradeText.text = param.gradeText;
+            /*    this.grade.sprite = this.gradeSprites.GetSprite((int)param.grade - 1);
+                this.gradeText.text = param.gradeText;
 
-            this.upgradeRewardText.text = param.upgradeRewardText;
-            this.upgradeText.text = param.upgradeText;
+                this.upgradeRewardText.text = param.upgradeRewardText;
+                this.upgradeText.text = param.upgradeText;
 
-            this.decoButtonText.text = param.decoButtonText;
-            this.equipButtonText.text = param.equipButtonText;
-            this.releaseButtonText.text = param.releaseButtonText;
+                this.decoButtonText.text = param.decoButtonText;
+                this.equipButtonText.text = param.equipButtonText;
+                this.releaseButtonText.text = param.releaseButtonText;
 
-            this.name.text = param.name;*/
+                this.name.text = param.name;*/
 
             this.card.Refresh(param.cardParam);
 
@@ -372,7 +535,9 @@ namespace com.snowballs.SWHJ.client.view
             this.exp.text = param.exp;
             this.value.DOFillAmount(param.gaugeValue, 0.5f).SetEase(Ease.OutQuint);
 
-            this.level.text = string.Format("{0}/{1}", param.level, 20);
+            this.value.sprite = this.valueSprites.GetSprite((param.isUesExp) ? 1 : 0);
+
+            this.level.text = param.levelText;//string.Format("{0}/{1}", param.level, 20);
         }
         /*
         public void OnClickEquip(GameObject go)
@@ -415,6 +580,18 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Back, go);
+        }
+
+        public void OnClickHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Help, go);
+        }
+
+        public void OnClickLobby(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Lobby, go);
         }
 
         public void OnClickEnjoy(GameObject go)

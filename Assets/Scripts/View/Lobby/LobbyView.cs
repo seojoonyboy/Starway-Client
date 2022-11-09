@@ -37,7 +37,8 @@ namespace com.snowballs.SWHJ.client.view
             RankingBtnClicked = 5,
             PackageBtnClicked = 6,
             PassIconInit = 7,
-            ScoreModeBtnClicked = 8
+            ScoreModeBtnClicked = 8,
+            ScoreModeStartBtnClicked = 9
         }
 
         public GameObject GetLobbyIconObj(int lobbyIconCode)
@@ -162,6 +163,11 @@ namespace com.snowballs.SWHJ.client.view
         public void OnScoreModeBtn()
         {
             this.DoEvent(EVENT.ScoreModeBtnClicked, this);
+        }
+
+        public void OnScoreModeStartBtn()
+        {
+            this.DoEvent(EVENT.ScoreModeStartBtnClicked, this);
         }
 
         public void SetPassResource(int passID, GameObject passIconObj)

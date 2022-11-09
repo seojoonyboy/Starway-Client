@@ -22,9 +22,9 @@ public class BusinessManagePopup : Popup
     [SerializeField] private RawImage profileImage;
     [SerializeField] private GameObject lockObj;
 
-    [SerializeField] private GameObject escButton;  // Ãë¼Ò
-    [SerializeField] private GameObject equipButton;// ÀåÂøµÈ¹öÆ°
-    [SerializeField] private GameObject equipLockButton;// ÀåÂøµÈ¹öÆ°
+    [SerializeField] private GameObject escButton;  // ï¿½ï¿½ï¿½ï¿½
+    [SerializeField] private GameObject equipButton;// ï¿½ï¿½ï¿½ï¿½ï¿½È¹ï¿½Æ°
+    [SerializeField] private GameObject equipLockButton;// ï¿½ï¿½ï¿½ï¿½ï¿½È¹ï¿½Æ°
 
     Params param;
 
@@ -47,11 +47,11 @@ public class BusinessManagePopup : Popup
 
         param = (Params)this.paramBuffer;
 
-        // ÅØ½ºÆ® ºÒ·¯¿À±â
-      
+        // ï¿½Ø½ï¿½Æ® ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½
+
         TextSetting();
         ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.BusinessCard, param, escButton, equipButton, equipLockButton);
-        // Ãë¼Ò ¹öÆ° ÅØ½ºÆ®Àû¿ë ÇÏ±âÀ§ÇØ ÁÖ¼®Ã³¸®
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½Ø½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¼ï¿½Ã³ï¿½ï¿½
         //if (pB.buttonTextcode.HasValue)
         //{
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
@@ -59,25 +59,25 @@ public class BusinessManagePopup : Popup
     }
     private void TextSetting()
     {
-        // ÅØ½ºÆ® ºÒ·¯¿À±â
+        // ï¿½Ø½ï¿½Æ® ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½
         string localeDescText = String.Empty;
 
-        //switch (LocaleController.GetPlayerLocale())
-        //{
-        //    case "ko":
-        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
-        //        break;
-        //    case "en":
-        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
-        //        break;
-        //    case "jp":
-        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
-        //        break;
-        //}
+        switch (LocaleController.GetPlayerLocale())
+        {
+            case "ko":
+                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
+                break;
+            case "en":
+                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
+                break;
+            case "jp":
+                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
+                break;
+        }
         this.profileImage.texture = param.texture;
         context.text = localeDescText;
 
-        // Çì´õ ÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®
         string headerDescText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -93,7 +93,7 @@ public class BusinessManagePopup : Popup
         }
         headerText.text = headerDescText;
 
-        // ÀåÂøÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ï¿½Ø½ï¿½Æ®
         string equipText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -109,7 +109,7 @@ public class BusinessManagePopup : Popup
         }
         yesBtnText.text = equipText;
 
-        // ºñÀåÂøÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø½ï¿½Æ®
         string notEquipText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -125,7 +125,7 @@ public class BusinessManagePopup : Popup
         }
         nonEquipText.text = notEquipText;
 
-        // Ãë¼ÒÅØ½ºÆ®
+        // ï¿½ï¿½ï¿½ï¿½ï¿½Ø½ï¿½Æ®
         string cancleText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {

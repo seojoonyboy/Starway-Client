@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-
+using com.snowballs.SWHJ.client.view;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -35,6 +35,7 @@ public class MaskController : MonoBehaviour
     private IEnumerator _fadeIn(float duration, bool isAutoDeactive, Action callback)
     {
         this.maskImage.gameObject.SetActive(true);
+        this.portrait.GetComponent<Image>().sprite = LoadingIndicator.instance.PortraitImage.sprite;
         this.portrait.SetActive(true);
         
         bool isFinishedTextureScaling1 = false;

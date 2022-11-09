@@ -127,7 +127,6 @@ namespace com.snowballs.SWHJ.presenter
 
             this.selectCardView.BindEvent(SelectCardView.EVENT.SubscriptionGacha, (evt, arg) => { this.OnSubscriptionGacha((GameObject)arg); });
             this.selectCardView.BindEvent(SelectCardView.EVENT.ADGacha, (evt, arg) => { this.OnADGacha((GameObject)arg); });
-
         }
 
         private void RemoveMainViewEvents()
@@ -187,6 +186,10 @@ namespace com.snowballs.SWHJ.presenter
             this.selectCardView.ScrollerView.SetData(displayList.Count, width, (cell, dataIndex) =>
             {
                 return this.GetSelectCardParam(dataIndex);
+            }, (cell, dataIndex) =>
+            {
+                SBDebug.Log("dataIndex = " + dataIndex);
+                this.OpenRewardInfoPopup(dataIndex);
             }, (dataIndex) =>
             {
                 selectedGachaIndex = dataIndex;
@@ -219,6 +222,18 @@ namespace com.snowballs.SWHJ.presenter
 
             param.background = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex].ProductImagePath;
             // param.trans = resolutionController.FixedBgRect;
+            param.isGachaEvent = data.StoreData.EventBool;
+
+            if(data.StoreData.EventBool)
+            {
+                var eventData = data.StoreData.GetCardGachaEvent();
+
+                param.isReceiveAvaliable = false;
+                param.eventDescText = string.Format(LocaleController.GetLocale(eventData.First().GetProductLocaleByGachaEventLocale()), eventData.First().Value);
+                param.maxValueText = string.Format("/{0}",  eventData.Last().Value);
+                param.valueText = "0";
+            }
+
             param.title = LocaleController.GetLocale(data.StoreData.GetProductLocaleByNameLocale());
             param.desc = LocaleController.GetLocale(data.StoreData.GetProductLocaleByDesLocale());
 
@@ -1346,7 +1361,7 @@ namespace com.snowballs.SWHJ.presenter
 
             gachaParam.artistPath = data.GetArtistPath(MyCardStorage.SizeType.Large);
             gachaParam.grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
-            gachaParam.title = LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
+            gachaParam.title = "이름표시추가예정";//LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
             gachaParam.isNew = gachaResult[0].isNew;
             gachaParam.isMaxGrade = data.grade == GameStorage.MyCardStorage.HighestGrade;
             gachaParam.isBonus = false;
@@ -1398,7 +1413,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 gachaParam.artistPath = data.GetArtistPath(MyCardStorage.SizeType.Large);
                 gachaParam.grade = (data.grade == CardGradeType.None) ? CardGradeType.Emerald : data.grade;
-                gachaParam.title = LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
+                gachaParam.title = "이름표시추가예정";// LocaleController.GetLocale(data.CardData.GetCardProfileLocaleByNameLocale());
                 gachaParam.isNew = gachaResult[i].isNew;
                 gachaParam.isMaxGrade = data.grade == GameStorage.MyCardStorage.HighestGrade;
                 gachaParam.isBonus = (i == 10) ? true : false;
@@ -1565,6 +1580,130 @@ namespace com.snowballs.SWHJ.presenter
             });
         }*/
 
+        public void OpenRewardInfoPopup(int dataIndex)
+        {
+            GachaEventRewardPopup.Params param = new GachaEventRewardPopup.Params();
+
+            Popup popup = null;
+
+            param.isCloseBtnNeed = true;
+
+            var data = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex];
+            var eventData = data.StoreData.GetCardGachaEvent();
+
+            param.items = new List<GachaEventRewardCellView.Param>();
+            param.period = string.Format("{0} ~ {1}", data.SellEndAt.ToString("yyyy-MM-dd HH:mm"), data.SellEndAt.ToString("yyyy-MM-dd HH:mm"));
+     
+            for (int i = 0; i < eventData.Count; i++)
+            {
+                GachaEventRewardCellView.Param itemParam = new GachaEventRewardCellView.Param();
+                itemParam.title = string.Format("●카드뽑기 {0}회", eventData[i].Value);
+                itemParam.desc = string.Format(LocaleController.GetLocale(eventData[i].GetProductLocaleByGachaEventLocale()), eventData[i].Value);
+          
+                itemParam.viewType = GachaEventRewardCellView.ViewType.Receive;
+
+                param.items.Add(itemParam);
+            }
+
+            param.onClickReceiveDelegate = (view, dataIndex) =>
+            {
+                SBDebug.Log("dataIndex = " + dataIndex);
+
+                if(eventData[dataIndex].RewardType == 2)
+                {
+                    this.OpenSelectEventCardPopup(popup, data);
+                }
+                else
+                {
+                    // 랜덤선택 서버 api.
+                    popup.Close();
+                }
+            };
+
+             popup = Popup.Load("GachaEventRewardPopup", param, (popup, result) =>
+             {
+                if (result.isOnOk)
+                {
+
+                }
+            }, (pop) =>
+            {
+                GachaEventRewardPopup popup = pop as GachaEventRewardPopup;
+
+                popup.BindEvent(GachaEventRewardPopup.EVENT.Receive, (e, arg) => { this.OnReceiveGachaEventReward(popup); });
+            });
+        }
+
+        void OpenSelectEventCardPopup(Popup pop, StoreStorage.CardGachaData data)
+        {
+            SelectEventCardPopup.Params param = new SelectEventCardPopup.Params();
+
+            List<SelectEventCardRowCellView.Params> cardParams = new List<SelectEventCardRowCellView.Params>();
+            var cardList = data.StoreData.GetPackageCode();
+
+            for (int i = 0; i < cardList.Count; i++)
+            {
+                if (cardList[i].EventBoolean)
+                {
+                    SelectEventCardRowCellView.Params itemParam = new SelectEventCardRowCellView.Params();
+
+                    itemParam.cardParam = new CardSmallView.Params();
+
+                    CardDto dto = new CardDto(cardList[i].CardCode, 0, 0, null, null, "", "", "");
+                    MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(dto);
+
+                    itemParam.cardParam = ViewController.GetSmallCardView(cardItem);
+                    itemParam.nameText = cardItem.CardName;
+                    itemParam.isSelected = false;
+                    itemParam.isCount = false;
+                    cardParams.Add(itemParam);
+                }
+            }
+
+            param.items = cardParams;
+            param.isCloseBtnNeed = true;
+            pop.Hide();
+
+            var popup = Popup.Load("SelectEventCardPopup", param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    var selectEventCardPopup = (SelectEventCardPopup)popup;
+
+                    SBDebug.Log("selectEventCardPopup.SelectedIndex = " + selectEventCardPopup.SelectedIndex);
+                    pop.Close();
+                }
+                else
+                {
+                    pop.Show();
+                }
+            });
+        }
+
+        List<SelectEventCardRowCellView.Params> GetCardParam(int dataIndex)
+        {
+            List<SelectEventCardRowCellView.Params> param = new List<SelectEventCardRowCellView.Params>();
+
+            for (int i = 0; i < 7; i++)
+            {
+                SelectEventCardRowCellView.Params item = new SelectEventCardRowCellView.Params();
+                item.cardParam = ViewController.GetSmallCardView(GameStorage.MyCardStorage.MyCardResource[i]);
+                item.nameText = "에이티즈 종호";
+                item.isSelected = false;
+                item.isCount = false;
+
+                param.Add(item);
+            }
+
+            return param;
+        }
+
+
+        void OnReceiveGachaEventReward(GachaEventRewardPopup popup)
+        {
+
+        }
+
         public void OnProbability(GameObject go)
         {
             ProbabilityPopup.Params param = new ProbabilityPopup.Params();
@@ -1619,8 +1758,8 @@ namespace com.snowballs.SWHJ.presenter
                 if (cardList[i].EventBoolean)
                 {
                     ProbabilityPopup.EventCardInfo item = new ProbabilityPopup.EventCardInfo();
-                    item.artist = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].GetArtistPath(MyCardStorage.SizeType.Small);
-                    item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].CardName;
+                    item.artist = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].GetArtistPath(MyCardStorage.SizeType.Small);
+                    item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].CardName;
 
                     gachaPackageInfo.Add(item);
                 }
@@ -1633,7 +1772,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 ProbabilityPopup.ProbabilityInfo item = new ProbabilityPopup.ProbabilityInfo();
 
-                item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoByCardCode().Code].CardName;
+                item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].CardName;
 
                 //  double percentage =  ((double)allProbability / (double)cardList[i].Probability)
 

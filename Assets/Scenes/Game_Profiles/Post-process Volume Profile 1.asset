@@ -1,5 +1,28 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3925667147190309162
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c50ba8817f48a1e4d8b75da6a126ec00, type: 3}
+  m_Name: CustomTexture
+  m_EditorClassIdentifier: 
+  active: 1
+  enabled:
+    overrideState: 1
+    value: 0
+  texture:
+    overrideState: 0
+    value: {fileID: 0}
+    defaultState: 1
+  threshold:
+    overrideState: 0
+    value: 0.55
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16,6 +39,9 @@ MonoBehaviour:
   - {fileID: 2901619231432579960}
   - {fileID: 1911115370114961866}
   - {fileID: 921904774432078276}
+  - {fileID: 8248231613143744411}
+  - {fileID: -3925667147190309162}
+  - {fileID: 5226531550286580613}
 --- !u!114 &921904774432078276
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -128,3 +154,56 @@ MonoBehaviour:
     value: {fileID: 0}
     defaultState: 1
   t: 0
+--- !u!114 &5226531550286580613
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea69ae5f149bcb47aa50dec149094a4, type: 3}
+  m_Name: LimitlessGlitch21
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  range:
+    overrideState: 0
+    value: 0.05
+  noiseQuality:
+    overrideState: 0
+    value: 250
+  noiseIntensity:
+    overrideState: 0
+    value: 0.0088
+  offsetIntensity:
+    overrideState: 0
+    value: 0.02
+  colorOffsetIntensity:
+    overrideState: 0
+    value: 1.3
+--- !u!114 &8248231613143744411
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b94fcd11afffcb142908bfcb1e261fba, type: 3}
+  m_Name: MotionBlur
+  m_EditorClassIdentifier: 
+  active: 0
+  enabled:
+    overrideState: 1
+    value: 1
+  shutterAngle:
+    overrideState: 1
+    value: 171
+  sampleCount:
+    overrideState: 1
+    value: 32

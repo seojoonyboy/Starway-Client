@@ -7,6 +7,10 @@ using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
 using System.Globalization;
+using TMPro;
+using UnityEngine.UI;
+using com.snowballs.SWHJ.Foundation;
+using System.Linq;
 
 public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -74,8 +78,20 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     // 총 아이템 개수.
     private int maxCount;
 
+    [SerializeField] private Image filterImage;
+    [SerializeField] private SpriteMulti filterSprites;
+
+    [SerializeField] private TMP_Text sortText;
+
     // 스위치 토글
     [SerializeField] private SwitchToggle switchToggle;
+
+
+
+    [SerializeField] private GameObject topMenus;
+    [SerializeField] private GameObject cardView;
+
+    [SerializeField] private TMP_Text noneText;
 
     MyCardCellView.OnEventListener onEventListener;
 
@@ -90,6 +106,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         public PopupType type;
         public int artistCount;
 
+        public string noneText;
+
         public MyCardStorage.CardItem decoCard;
     }
 
@@ -103,9 +121,28 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
         Params param = (Params)this.paramBuffer;
 
+        if (cardResource.Count == 0)
+        {
+            this.noneText.gameObject.SetActive(true);
+            this.noneText.text = param.noneText;
+            this.topMenus.gameObject.SetActive(false);
+            this.cardView.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.noneText.gameObject.SetActive(false);
+
+            this.topMenus.gameObject.SetActive(true);
+            this.cardView.gameObject.SetActive(true);
+        }
+
+
+
         this.popupType = param.type;
 
         this.InitLeader(param);
+
+        this.switchToggle.SetText("오름차", "내림차");
 
         if (orderType == OrderType.Desc)
         {
@@ -116,7 +153,25 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             this.switchToggle.RefreshToggle(true, true);
         }
 
+        this.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
+
         this.SetData(param);
+    }
+    public void RefreshFilterIcon(bool isFilterSelected)
+    {
+        if (isFilterSelected)
+        {
+            filterImage.sprite = filterSprites.GetSprite(1);
+        }
+        else
+        {
+            filterImage.sprite = filterSprites.GetSprite(0);
+        }
+    }
+
+    public void RefreshSortText(string text)
+    {
+        this.sortText.text = text;
     }
 
     void InitLeader(Params param)
@@ -208,6 +263,10 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             param.cardParam = card;
 
+            param.infoType = MyCardRowCellView.InfoType.Level;
+
+            param.levelText = string.Format("{0}/{1}", Cards[dataIndex].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+
             /*param.expParam = new ExpGaugeView.Params();
 
             int currentExp = Cards[dataIndex].Exp;
@@ -235,7 +294,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             param.showSkillIcon = false;*/
 
-            switch(type)
+            switch (type)
             {
                 case PopupType.NoramlMode:
 
@@ -511,6 +570,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 cardResource = ViewController.GetFilterOrderCardItem(true, param.selectedList);
                 ViewController.GetCardListSorting(cardResource, (SortType)GameStorage.MyCardSortType, orderType);
 
+                this.RefreshFilterIcon(this.CheckMyCardFilter());
                 //GameStorage.MyCardStorage.SetMySortCardDataList();
 
                // ViewController.SetMyCardFilterData(param.selectedList);
@@ -519,6 +579,19 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 this.SetData((Params)this.paramBuffer);
             }
         });
+    }
+
+    bool CheckMyCardFilter()
+    {
+        foreach (var list in this.selectedList)
+        {
+            if (list.Value.Count > 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 
@@ -541,13 +614,48 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 GameStorage.MyCardSortType = (int)sortPopup.SelectedSortType;
                 ViewController.GetCardListSorting(cardResource, sortPopup.SelectedSortType, orderType);
 
-                //    GameStorage.MyCardStorage.OnSortMyFilterCard(sortPopup.SelectedSortType);
+                this.RefreshSortText(this.GetSortText(sortPopup.SelectedSortType));
 
                 this.SetData((Params)this.paramBuffer);
 
             }
         });
     }
+
+    string GetSortText(SortType type)
+    {
+        string sortText = string.Empty;
+
+        switch (type)
+        {
+            case SortType.Acquired:
+                sortText = "획득순";
+                break;
+
+            case SortType.Update:
+                sortText = "업데이트순";
+                break;
+
+            case SortType.Grade:
+                sortText = "등급순";
+                break;
+
+            case SortType.Level:
+                sortText = "레벨순";
+                break;
+
+            case SortType.BattleModeScore:
+                sortText = "스코어순";
+                break;
+
+            case SortType.Complete:
+                sortText = "완성도순";
+                break;
+        }
+
+        return sortText;
+    }
+
 
     List<MyCardSortPopup.ItemParam> GetMyCardSortItemParam()
     {

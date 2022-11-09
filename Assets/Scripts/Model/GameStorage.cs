@@ -3,8 +3,9 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
-using UnityEngine;
 
+using UnityEngine;
+using Random = UnityEngine.Random;
 
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -13,12 +14,10 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.type;
+using com.snowballs.SWHJ.client.view;
 using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.presenter;
-using Unity.Services.Analytics.Internal;
-using Random = UnityEngine.Random;
 
 namespace com.snowballs.SWHJ.client.model
 {
@@ -110,6 +109,39 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static ScoreModeStorage ScoreModeStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ScoreModeStorage>();
+            }
+        }
+
+        public static SeasonBuffStorage SeasonBuffStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<SeasonBuffStorage>();
+            }
+        }
+
+        public static ArtistStorage ArtistStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ArtistStorage>();
+            }
+        }
+
+
+        public static ThemeStorage ThemeStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ThemeStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -145,6 +177,18 @@ namespace com.snowballs.SWHJ.client.model
         {
             get { return PlayerPrefs.GetInt("MyCardSortType", 1); }
             set { PlayerPrefs.SetInt("MyCardSortType", value); }
+        }
+
+        public static int MyCardThemeSortType
+        {
+            get { return PlayerPrefs.GetInt("MyCardThemeSortType", 1); }
+            set { PlayerPrefs.SetInt("MyCardThemeSortType", value); }
+        }
+
+        public static int MyCardThemeOrderType
+        {
+            get { return PlayerPrefs.GetInt("MyCardThemeOrderType", 1); }
+            set { PlayerPrefs.SetInt("MyCardThemeOrderType", value); }
         }
 
         public static int UID
@@ -454,6 +498,29 @@ namespace com.snowballs.SWHJ.client.model
         public bool IsADMoveCount = false;
 
         public int ADMoveCount = 0;
+
+        public string GetClearIconName(Artistar.Puzzle.Core.ClearType type)
+        {
+            if (((int)type >= (int)Artistar.Puzzle.Core.ClearType.RedWoodbox) && 
+                ((int)type <= (int)Artistar.Puzzle.Core.ClearType.ColoredWoodbox))
+            {
+                if (type == Artistar.Puzzle.Core.ClearType.IronBox) return "427";
+                else if (type == Artistar.Puzzle.Core.ClearType.Vault) return "426";
+                else return "422";
+            }
+            else if (((int)type >= (int)Artistar.Puzzle.Core.ClearType.BalloonBox) && 
+                     ((int)type <= (int)Artistar.Puzzle.Core.ClearType.PurpleBalloonBox))
+            {
+                return "417";
+            }
+
+            if ((int)type == 0)
+            {
+                return String.Empty;
+            }
+            string iconName = ((int)type).ToString();
+            return iconName;
+        }
     }
 
     public class ADStorage : Storage
@@ -2052,7 +2119,13 @@ namespace com.snowballs.SWHJ.client.model
         {
             public CardDto Raw { get; private set; }
 
-            public CardInfo CardData { get; private set; }
+            public CardInfoSon CardData { get; private set; }
+
+            public ArtistInfoSon ArtistData { get; private set; }
+
+            public ThemeInfoSon ThemeData { get; private set; }
+
+            public List<ArtistLevelUpInfoSon> ArtistLevelUpInfoData { get; private set; }
 
             public CardGradeType grade
             {
@@ -2078,7 +2151,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    return (int)this.Raw.exp - this.UpgradeExp();
+                    return (int)this.Raw.exp;// - this.UpgradeExp();
                 }
                 set
                 {
@@ -2128,7 +2201,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    return LocaleController.GetLocale(this.CardData.GetCardProfileLocaleByNameLocale());
+                    return string.Format("{0} {1}", LocaleController.GetLocale(this.CardData.GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle()), LocaleController.GetLocale(this.CardData.GetThemeInfoSonByThemeCode().GetThemeLocaleSonByNameLocle()));
                 }
             }
 
@@ -2187,7 +2260,93 @@ namespace com.snowballs.SWHJ.client.model
                 get
                 { 
                     // 추후 공식 적용 예정. (돌파, 레벨에 따른)
-                    return 100;
+                    return this.CardData.DefaultCardPower + (this.CardData.LvUpPower * (this.Level - 1));
+                }
+            }
+
+            public int LevelUpBlockRemoveScore(int level)
+            {
+                return this.CardData.DefaultCardPower + (this.CardData.LvUpPower * (level - 1));
+            }
+
+            public double GradeRatio
+            {
+                get
+                {
+                    // 추후 공식 적용 예정. (돌파, 레벨에 따른)
+
+                    if(this.grade == CardGradeType.None)
+                    {
+                        return 0d;
+                    }
+
+                    return this.CardData.GetGradeRatio()[(int)this.grade - 1].GradeRatio;
+                }
+            }
+
+            public int Level
+            {
+                get
+                {
+                    return (this.grade > CardGradeType.None) ? 1 : 0 ;
+                }
+            }
+            // 임시. 레벨 급간.
+            public int LevelSection
+            {
+                get
+                {
+                    var data = SBDataSheet.Instance.CardLvGradeSon;
+                     foreach (CardLvGradeSon gradeData in data.Values)
+                    {
+                        if(Level >= gradeData.MinLv && Level <= gradeData.MaxLv)
+                        {
+                            return gradeData.Code;
+                        }
+                    }
+
+                    return 1;
+                }
+            }
+
+            public int LevelUpLevelSection(int level)
+            {
+
+                var data = SBDataSheet.Instance.CardLvGradeSon;
+                foreach (CardLvGradeSon gradeData in data.Values)
+                {
+                    if (level >= gradeData.MinLv && level <= gradeData.MaxLv)
+                    {
+                        return gradeData.Code;
+                    }
+                }
+
+                return 1;
+            }
+
+            public int PartOpenCount
+            {
+                get
+                {
+                    return SBDataSheet.Instance.CardPartsInfoSon.Values.ToList().FindAll(x => Level >= x.OpenLevel).Count;
+                }
+            }
+
+            public int DecoScore
+            {
+                get
+                {
+                    int score = 0;
+                    if (Raw.parts != null)
+                    {
+                        foreach (PartDto part in Raw.parts)
+                        {
+                            score += SBDataSheet.Instance.CardFramePartsSon[part.code].FrameBonusScore;
+                        }
+
+                    }
+
+                    return score;
                 }
             }
 
@@ -2323,8 +2482,6 @@ namespace com.snowballs.SWHJ.client.model
         
             }
 
-
-
             public WWWFile.DownloadPath GetSkillIconPath(CardGradeType grade)
             {
                 string stringPath = CardData.GetCardSkillSet().Find(x => x.GradeType == (int)grade).GetCardSkillBySkillType().GetCardExtraResourceByIconImage().Address;
@@ -2437,7 +2594,7 @@ namespace com.snowballs.SWHJ.client.model
                   //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                    // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Background);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
                     string path = string.Empty;
                     switch (type)
                     {
@@ -2474,7 +2631,7 @@ namespace com.snowballs.SWHJ.client.model
                     //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                     // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Background);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
                     string path = string.Empty;
                     switch (type)
                     {
@@ -2511,7 +2668,7 @@ namespace com.snowballs.SWHJ.client.model
                   //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                    // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.UpperLeft);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
                     string path = string.Empty;
                     switch (type)
                     {
@@ -2548,7 +2705,7 @@ namespace com.snowballs.SWHJ.client.model
                   //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                    // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.UpperRight);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
                     string path = string.Empty;
                     switch (type)
                     {
@@ -2584,7 +2741,7 @@ namespace com.snowballs.SWHJ.client.model
                   //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                 //    var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.BottomLeft);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
                     string path = string.Empty;
                     switch (type)
                     {
@@ -2621,7 +2778,7 @@ namespace com.snowballs.SWHJ.client.model
                   //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                  //   var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.BottomRight);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
                     string path = string.Empty;
                     switch (type)
                     {
@@ -2658,7 +2815,7 @@ namespace com.snowballs.SWHJ.client.model
                    // var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                   //  var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Decoration);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
                     string path = string.Empty;
                     switch (type)
                     {
@@ -2733,7 +2890,7 @@ namespace com.snowballs.SWHJ.client.model
                 //    var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
                   //  var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectScriptAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
+                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectScriptAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
                     string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
 
                     return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
@@ -2760,7 +2917,7 @@ namespace com.snowballs.SWHJ.client.model
                                        //배경 카드 프레임.
                                        //     var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
 
-                        var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectTexture1Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
+                        var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectTexture1Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
                         if (!String.IsNullOrEmpty(stringPath))
                         {
                             string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -2768,7 +2925,7 @@ namespace com.snowballs.SWHJ.client.model
                             list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
                         }
 
-                        stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectTexture2Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
+                        stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectTexture2Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
                         if (!String.IsNullOrEmpty(stringPath))
                         {
                             string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -2776,7 +2933,7 @@ namespace com.snowballs.SWHJ.client.model
                             list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
                         }
 
-                        stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().EffectTexture3Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
+                        stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectTexture3Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
                         if (!String.IsNullOrEmpty(stringPath))
                         {
                             string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -2808,9 +2965,9 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     int count = 0;
 
-                    foreach (CardPartsInfo info in SBDataSheet.Instance.CardPartsInfo.Values)
+                    foreach (CardPartsInfoSon info in SBDataSheet.Instance.CardPartsInfoSon.Values)
                     {
-                        if ((int)this.grade >= info.Grade)
+                        if ((int)this.Level >= info.OpenLevel)
                         {
                             count += 1;
                         }
@@ -2824,7 +2981,11 @@ namespace com.snowballs.SWHJ.client.model
             public CardItem(CardDto card)
             {
                 this.Raw = card;
-                this.CardData = SBDataSheet.Instance.CardInfo[(int)card.code];
+                this.CardData = SBDataSheet.Instance.CardInfoSon[(int)card.code];
+                this.ArtistData = SBDataSheet.Instance.ArtistInfoSon[this.CardData.ArtistCode];
+                this.ThemeData = SBDataSheet.Instance.ThemeInfoSon[this.CardData.ThemeCode];
+
+                this.ArtistLevelUpInfoData = SBDataSheet.Instance.ArtistLevelUpInfoSon.Values.ToList().FindAll(x => x.ArtistCode == this.ArtistData.Code);
             }
         }
 
@@ -2913,6 +3074,101 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public double BattleLeaderCardTotalLevelScore
+        {
+            get
+            {
+                double totalLevelScore = 0;
+
+                for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+                {
+                    if (this.BattleLeaderCards[i] != null)
+                    {
+                        totalLevelScore +=(double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio;
+                    }
+                }               
+
+                return totalLevelScore;
+            }
+        }
+
+        public int BattleLeaderCardTotalDecoScore
+        {
+            get
+            {
+                int totalDecoScore = 0;
+
+                for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+                {
+                    if (this.BattleLeaderCards[i] != null)
+                    {
+                        totalDecoScore += this.BattleLeaderCards[i].DecoScore;
+                    }
+                }
+
+                return totalDecoScore;
+            }
+        }
+
+        public int BattleLeaderCardTotalThemeScore
+        {
+            get
+            {
+                int score = 0;
+
+                // 테마데이터 , 해당 테마에 총 장착된 카드수
+                Dictionary<ThemeInfoSon, int> themeScore = new Dictionary<ThemeInfoSon, int>();
+
+                for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+                {
+                    if (this.BattleLeaderCards[i] != null)
+                    {
+                        if (themeScore.ContainsKey(this.BattleLeaderCards[i].ThemeData))
+                        {
+                            themeScore[this.BattleLeaderCards[i].ThemeData] += 1;
+                        }
+                        else
+                        {
+                            themeScore.Add(this.BattleLeaderCards[i].ThemeData, 1);
+                        }
+                    }
+                }
+
+                var enumerator = themeScore.GetEnumerator();
+                while (enumerator.MoveNext())
+                {
+                    try
+                    {
+                        var data = enumerator.Current;
+
+                        var bonusList = data.Key.GetThemeBonusCount();
+
+                        int bonus = 0;
+
+                        for (int i = 0; i < bonusList.Count; i++)
+                        {
+                            if (data.Value >= bonusList[i].CardCount)
+                            {
+                                bonus = bonusList[i].BonusScore;
+                            }
+                            else
+                            {
+                                break;
+                            }
+                        }
+
+                        score += bonus;
+
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogWarning(e);
+                    }
+                }
+
+                return score;
+            }
+        }
 
         // 서버아직이라 임시로 사용하는 데이터.
         public string BattleCardLeader
@@ -2970,6 +3226,7 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
+
 
         public string BestCardLeader
         {
@@ -3079,7 +3336,7 @@ namespace com.snowballs.SWHJ.client.model
                 dic = cardDto.ToDictionary(x => x.code);
             }
 
-            foreach (var item in SBDataSheet.Instance.CardInfo.Values)
+            foreach (var item in SBDataSheet.Instance.CardInfoSon.Values)
             {
                 CardItem cardItem = null;
 
@@ -3112,21 +3369,26 @@ namespace com.snowballs.SWHJ.client.model
                 try
                 {
                     var cardItem = enumerator.Current.Value;
-
+                    
                     if (SBTime.Instance.ServerTime >= cardItem.CardData.DT_CardOpen)
                     {
                         this.cardResource.Add(cardItem);
+
+                        GameStorage.ThemeStorage.ThemeInfoMap[cardItem.CardData.ThemeCode].AddCardItem(cardItem);
                     }
                     else
                     {
                         this.futureCardResource.Add(cardItem);
                     }
+                    
                 }
                 catch (Exception e)
                 {
                     Debug.LogWarning(e);
                 }
             }
+
+            this.UpdateMyCardDataList();
 
             this.SetLeaderCard();
             this.SetBattleLeaderCard();
@@ -3192,15 +3454,15 @@ namespace com.snowballs.SWHJ.client.model
                     break;
 
                 case FilterType.Level:
-                    cardList = cardList.FindAll(x => filterList.Contains((int)x.Exp % 4));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.LevelSection -1));
                     break;
 
                 case FilterType.Member:
-                    cardList = cardList.FindAll(x => filterList.Contains((int)x.grade));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.ArtistData.Code - 1));
                     break;
 
                 case FilterType.Theme:
-                    cardList = cardList.FindAll(x => filterList.Contains((int)x.grade));
+                    cardList = cardList.FindAll(x => filterList.Contains((int)x.ThemeData.Code - 1));
                     break;
             }
         }
@@ -4002,11 +4264,11 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
 
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().ImageAddress;
             string path = string.Empty;
             switch (type)
             {
@@ -4031,10 +4293,10 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
             string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
 
             return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
@@ -4049,11 +4311,11 @@ namespace com.snowballs.SWHJ.client.model
             List<WWWFile.DownloadPath> list = new List<WWWFile.DownloadPath>();
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
 
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
             if (!String.IsNullOrEmpty(stringPath))
             {
                 string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -4061,7 +4323,7 @@ namespace com.snowballs.SWHJ.client.model
                 list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
             }
 
-            stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
+            stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
             if (!String.IsNullOrEmpty(stringPath))
             {
                 string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -4069,7 +4331,7 @@ namespace com.snowballs.SWHJ.client.model
                 list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
             }
 
-            stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
+            stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
             if (!String.IsNullOrEmpty(stringPath))
             {
                 string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
@@ -4089,7 +4351,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
 
             //배경 카드 프레임.
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
@@ -4097,7 +4359,7 @@ namespace com.snowballs.SWHJ.client.model
             if (cardFrame == null)
                 return null;
 
-            var stringPath = cardFrame.GetCardFramePartsByPartsCode().GetCardExtraResourceByIconImage().Address;
+            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardExtraResourceByIconImage().Address;
             string path = string.Empty;
 
             path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
@@ -4107,7 +4369,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public WWWFile.DownloadPath GetPartsIconPathByCode(int code, CardPartsType parts)
         {
-            var stringPath = SBDataSheet.Instance.CardFrameParts[code].GetCardExtraResourceByIconImage().Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardExtraResourceByIconImage().Address;
+            var stringPath = SBDataSheet.Instance.CardFramePartsSon[code].GetCardExtraResourceByIconImage().Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardExtraResourceByIconImage().Address;
             string path = string.Empty;
 
             path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); // stringPath + SmallImage;
@@ -4115,34 +4377,39 @@ namespace com.snowballs.SWHJ.client.model
             return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
         }
 
-        public CardFrameParts GetCardFramePartsData(int bundleId, CardPartsType parts)
+        public CardFramePartsSon GetCardFramePartsData(int bundleId, CardPartsType parts)
         {
             if (bundleId == -1)
             {
                 return null;
             }
 
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(bundleId);
+            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
 
             var cardFrame = cardFrames.Find(x => x.PartsType == (int)parts);
 
             if (cardFrame == null)
                 return null;
 
-            var data = cardFrame.GetCardFramePartsByPartsCode();
+            var data = cardFrame.GetCardFramePartsSonByPartsCode();
 
             return data;
         }
 
 
-        public bool IsPartOpen(CardGradeType grade, CardPartsType type)
+        /*public bool IsPartOpen(CardGradeType grade, CardPartsType type)
         {
             return (grade >= (CardGradeType)SBDataSheet.Instance.CardPartsInfo[(int)type].GetCardGradeByGrade().Code);
+        }*/
+
+        public bool IsPartOpen(int level, CardPartsType type)
+        {
+            return (level >= SBDataSheet.Instance.CardPartsInfoSon[(int)type].OpenLevel);
         }
 
-        public CardPartsInfo GetCardPartsInfoByIndex(int orderIndex)
+        public CardPartsInfoSon GetCardPartsInfoByIndex(int orderIndex)
         {
-            foreach (CardPartsInfo info in SBDataSheet.Instance.CardPartsInfo.Values)
+            foreach (CardPartsInfoSon info in SBDataSheet.Instance.CardPartsInfoSon.Values)
             {
                 if (info.OrderIndex == orderIndex)
                 {
@@ -4156,7 +4423,15 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return (CardGradeType)SBDataSheet.Instance.CardGrade.Values.Last().Code;
+                return (CardGradeType)SBDataSheet.Instance.GameConfig[14].integerValue;// SBDataSheet.Instance.CardGrade.Values.Last().Code;
+            }
+        }
+
+        public int GradeMaxValue
+        {
+            get
+            {
+                return SBDataSheet.Instance.GameConfig[14].integerValue;
             }
         }
 
@@ -4164,23 +4439,16 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-               return this.myCardResource.Count;
+               return this.cardResource.Count;
             }
         }
+
 
         public int MyCardCount
         {
             get
             {
-                int count = 0;
-                for(int i = 0; i < this.myCardResource.Count; i++)
-                {
-                    if(this.myCardResource[i].grade > CardGradeType.None)
-                    {
-                        count += 1;
-                    }
-                }
-                return count;
+                return this.myCardResource.Count;
             }
         }
     }
@@ -4429,7 +4697,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public StoreStorage()
         {
-            //////////////////////// 추천 상점.
+            //////////////////////// 추천 상점.ca
             var recommendStoreSheetData = SBDataSheet.Instance.RecommendStore;
 
             RecommendStoreMap = new Dictionary<int, RecommendStoreData>();
@@ -4536,11 +4804,11 @@ namespace com.snowballs.SWHJ.client.model
 
             //////////////////// 프레임 가차.
             ///
-            var cardFrameGachaSheetData = SBDataSheet.Instance.CardFrameGacha;
+            var cardFrameGachaSheetData = SBDataSheet.Instance.CardFrameGachaSon;
 
             CardFrameGachaMap = new Dictionary<int, CardFrameGachaData>();
 
-            foreach (CardFrameGacha data in cardFrameGachaSheetData.Values)
+            foreach (CardFrameGachaSon data in cardFrameGachaSheetData.Values)
             {
                 CardFrameGachaData storeData = new CardFrameGachaData(data);
                 CardFrameGachaMap.Add(data.Code, storeData);
@@ -4550,11 +4818,11 @@ namespace com.snowballs.SWHJ.client.model
 
             ////////////////////카드 가차.
 
-            var cardGachaSheetData = SBDataSheet.Instance.CardGacha;
+            var cardGachaSheetData = SBDataSheet.Instance.CardGachaSon;
 
             CardGachaMap = new Dictionary<int, CardGachaData>();
 
-            foreach (CardGacha data in cardGachaSheetData.Values)
+            foreach (CardGachaSon data in cardGachaSheetData.Values)
             {
                 CardGachaData storeData = new CardGachaData(data);
                 CardGachaMap.Add(data.Code, storeData);
@@ -4775,9 +5043,9 @@ namespace com.snowballs.SWHJ.client.model
 
         public class CardFrameGachaData
         {
-            public CardFrameGacha StoreData;
+            public CardFrameGachaSon StoreData;
 
-            public CardFrameGachaData(CardFrameGacha data)
+            public CardFrameGachaData(CardFrameGachaSon data)
             {
                 this.StoreData = data;
             }
@@ -4832,9 +5100,9 @@ namespace com.snowballs.SWHJ.client.model
 
         public class CardGachaData
         {
-            public CardGacha StoreData;
+            public CardGachaSon StoreData;
 
-            public CardGachaData(CardGacha data)
+            public CardGachaData(CardGachaSon data)
             {
                 this.StoreData = data;
             }
@@ -6532,26 +6800,17 @@ namespace com.snowballs.SWHJ.client.model
         
         public void UpdateDisplayList()
         {
-
+            if(SBDataSheet.Instance.ScoreModeInfoSon == null) return;
+            
             //note. 일일출석이나 패스처럼 프로토콜로 현재 이벤트 정보를 받을지 확인 필요함
-            //this.displayList = new List<ScoreModeInfoSon>();// SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
-
+            this.displayList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
             
-            ////note. 일일출석이나 패스처럼 프로토콜로 현재 이벤트 정보를 받을지 확인 필요함
-            //this.displayList = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList();
-            
-            ////현재 진행중인 시즌[여러개일 수 있음]
-            //this.NotExpiredSeasons = this.displayList
-            //    .FindAll(x =>
-            //        (x.DT_StartAt < SBTime.Instance.ServerTime) &&
-            //        (x.DT_AdjustEndAt > SBTime.Instance.ServerTime)
-            //    );
-
-            ////만료된 직전 시즌
-            //this.LastExpiredSeason = this.displayList
-            //    .FindAll(x => x.DT_AdjustEndAt < SBTime.Instance.ServerTime)
-            //    .OrderBy(x => x.AdjustEndAt)
-            //    .FirstOrDefault();
+            //현재 진행중인 시즌[여러개일 수 있음]
+            this.NotExpiredSeasons = this.displayList
+                .FindAll(x =>
+                    (x.DT_StartAt < SBTime.Instance.ServerTime) &&
+                    (x.DT_AdjustEndAt > SBTime.Instance.ServerTime)
+                );
         }
 
         public bool IsAdjustTime(int stageModeInfoCode)
@@ -6563,6 +6822,402 @@ namespace com.snowballs.SWHJ.client.model
                 (targetSeason.DT_AdjustEndAt > SBTime.Instance.ServerTime))
                 return true;
             else return false;
+        }
+
+        public ScoreModeInfoSon GetScoreModeInfo(int scoreModeInfoCode)
+        {
+            return this.displayList.Find(x => x.Code == scoreModeInfoCode);
+        }
+
+        public bool IsCurrentSeason(int scoreModeInfoCode)
+        {
+            if (this.NotExpiredSeasons == null) return false;
+            return this.NotExpiredSeasons[0].Code == scoreModeInfoCode;
+        }
+
+        public string GetBannerTexturePath(int scoreModeInfoCode)
+        {
+            var scoreModeInfo = this.displayList.Find(x => x.Code == scoreModeInfoCode);
+            if(scoreModeInfo == null) return String.Empty;
+
+            int bannerImageCode = scoreModeInfo.RewardBannerImage;
+            string subPath = LocaleController.GetEventResource(bannerImageCode);
+            if (string.IsNullOrEmpty(subPath)) { return String.Empty; }
+            return AssetPathController.PATH_FOLDER_ASSETS + subPath;
+        }
+
+        //전체 Asset 보상 정보
+        public List<ScoreRewardSon> GetTotalRewardInfo(int scoreModeInfoCode)
+        {
+            if (SBDataSheet.Instance.ScoreModeInfoSon == null) return null;
+            if (SBDataSheet.Instance.ScoreRewardSon == null) return null;
+            
+            var targetScoreModeInfo = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList().Find(x => x.Code == scoreModeInfoCode);
+            if (targetScoreModeInfo == null) return null;
+
+            int scoreModeRewardCode = targetScoreModeInfo.SeasonReward;
+            var scoreRewardSons = SBDataSheet.Instance.ScoreRewardSon.Values
+                .OrderBy(x => x.Code)
+                .ToList()
+                .FindAll(x => x.Bundle == scoreModeRewardCode);
+
+            return scoreRewardSons;
+        }
+    }
+
+    public class ArtistStorage : Storage
+    {
+        public Dictionary<int, ArtistInfoData> ArtistInfoMap { get; private set; }
+
+        public List<ArtistInfoData> ArtistInfoDisplayList;
+
+        public ArtistStorage()
+        {
+            var artistInfoSheetData = SBDataSheet.Instance.ArtistInfoSon;
+
+            ArtistInfoMap = new Dictionary<int, ArtistInfoData>();
+
+            foreach (ArtistInfoSon data in artistInfoSheetData.Values)
+            {
+                ArtistInfoData artistData = new ArtistInfoData(data);
+                ArtistInfoMap.Add(data.Code, artistData);
+            }
+
+            ArtistInfoDisplayList = new List<ArtistInfoData>();
+            UpdateArtistInfoDataList();
+        }
+
+        public class ArtistInfoData
+        {
+            public ArtistInfoSon ArtisData;
+
+            public ArtistInfoData(ArtistInfoSon data)
+            {
+                this.ArtisData = data;
+            }
+        }
+
+        public void UpdateArtistInfoDataList()
+        {
+            List<ArtistInfoData> datas = new List<ArtistInfoData>();
+
+            var enumerator = ArtistInfoMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            /*datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });*/
+
+            ArtistInfoDisplayList = new List<ArtistInfoData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    if (data.ArtisData.UseBool)
+                    {
+                        ArtistInfoDisplayList.Add(data);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+        public int DisplayArtistCount
+        {
+            get
+            {
+                return this.ArtistInfoDisplayList.Count;
+            }
+        }
+    }
+
+
+    public class ThemeStorage : Storage
+    {
+        public Dictionary<int, ThemeInfoData> ThemeInfoMap { get; private set; }
+
+        // 테마정보에 따른 카드정보들.
+       // public Dictionary<int, List<MyCardStorage.CardItem>> ThemeCardMap { get; private set; }
+
+        // 내 카드에서 보여줘야하는 필터, 소팅되는 테마 리스트들
+        public List<ThemeInfoData> ThemeSortList { get; private set; }
+        
+
+        public List<ThemeInfoData> ThemeInfoDisplayList;
+
+        public ThemeStorage()
+        {
+            var themeInfoSheetData = SBDataSheet.Instance.ThemeInfoSon;
+
+            ThemeInfoMap = new Dictionary<int, ThemeInfoData>();
+            //ThemeCardMap = new Dictionary<int, List<MyCardStorage.CardItem>>();
+
+            foreach (ThemeInfoSon data in themeInfoSheetData.Values)
+            {
+                ThemeInfoData artistData = new ThemeInfoData(data);
+                ThemeInfoMap.Add(data.Code, artistData);
+                //ThemeCardMap.Add(data.Code, new List<MyCardStorage.CardItem>());
+            }
+
+            ThemeInfoDisplayList = new List<ThemeInfoData>();
+            UpdateThemeInfoDataList();
+        }
+
+        public class ThemeInfoData
+        {
+            public ThemeInfoSon ThemeData;
+
+            public List<MyCardStorage.CardItem> CardItems;
+
+
+
+            public ThemeInfoData(ThemeInfoSon data)
+            {
+                this.ThemeData = data;
+                this.CardItems = new List<MyCardStorage.CardItem>();
+            }
+
+            public void AddCardItem(MyCardStorage.CardItem card)
+            {
+                this.CardItems.Add(card);
+            }
+
+            public int AchieveCardCount
+            {
+                get
+                {
+                    int count = 0;
+                    for(int i =0; i < CardItems.Count; i++)
+                    {
+                        if(CardItems[i].grade > CardGradeType.None)
+                        {
+                            count += 1;
+                        }
+                    }
+
+                    return count;
+                }
+            }
+
+            public bool IsAchieve
+            {
+                get
+                {
+                    bool isAchieve = true;
+                    for (int i = 0; i < CardItems.Count; i++)
+                    {
+                        if (CardItems[i].grade <= CardGradeType.None)
+                        {
+                            isAchieve = false;
+                            break;
+                        }
+                    }
+
+                    return isAchieve;
+                }
+            }
+        }
+
+        public void SetSortThemeList(List<ThemeInfoData> themeList)
+        {
+            this.ThemeSortList = themeList;
+        }
+
+        public void UpdateThemeInfoDataList()
+        {
+            List<ThemeInfoData> datas = new List<ThemeInfoData>();
+
+            var enumerator = ThemeInfoMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+                    datas.Add(data);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            /*datas.Sort((l, r) =>
+            {
+                return (l.OrderIndex - r.OrderIndex);
+            });*/
+
+            ThemeInfoDisplayList = new List<ThemeInfoData>();
+
+            for (int i = 0; i < datas.Count; i++)
+            {
+                try
+                {
+                    var data = datas[i];
+
+                    ThemeInfoDisplayList.Add(data);
+
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+        }
+
+
+        public void ThemeListFilterling(ref List<ThemeStorage.ThemeInfoData> themeList, FilterType type, List<int> filterList)
+        {
+            if (filterList.Count == 0)
+                return;
+            
+            switch (type)
+            {
+                case FilterType.Theme:
+                    themeList = themeList.FindAll(x => filterList.Contains((int)x.ThemeData.Code - 1));
+                    break;
+            }
+        }
+
+        public void ThemeListSorting(ref List<ThemeStorage.ThemeInfoData> themeList, SortType sortType, OrderType orderType)
+        {
+            switch (sortType)
+            {
+                case SortType.Complete:
+                    this.OnSortComplete(ref themeList, orderType);
+                    break;
+
+                case SortType.Update:
+                    OnSortUpdate(ref themeList, orderType);
+                    break;
+            }
+        }
+
+        // 완성도 순.
+        public void OnSortComplete(ref List<ThemeStorage.ThemeInfoData> themeList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (l.AchieveCardCount > r.AchieveCardCount) ? 1 : (l.AchieveCardCount < r.AchieveCardCount) ? -1 : l.ThemeData.Code.CompareTo(r.ThemeData.Code);
+                });
+            }
+            else
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (l.AchieveCardCount < r.AchieveCardCount) ? 1 : (l.AchieveCardCount > r.AchieveCardCount) ? -1 : l.ThemeData.Code.CompareTo(r.ThemeData.Code);
+                });
+            }
+        }
+
+        // 업데이트 순.
+        public void OnSortUpdate(ref List<ThemeStorage.ThemeInfoData> themeList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (l.ThemeData.Code - r.ThemeData.Code);
+                });
+            }
+            else
+            {
+                themeList.Sort((l, r) =>
+                {
+                    return (r.ThemeData.Code - l.ThemeData.Code);
+                });
+            }
+        }
+
+
+        public int ThemeCount
+        {
+            get
+            {
+                return this.ThemeInfoDisplayList.Count;
+            }
+        }
+
+
+        public int ThemeAchieveCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < this.ThemeInfoDisplayList.Count; i++)
+                {
+                    if (this.ThemeInfoDisplayList[i].IsAchieve)
+                    {
+                        count += 1;
+                    }
+                }
+                return count;
+            }
+        }
+    }
+
+    public class SeasonBuffStorage : Storage
+    {
+        public List<CardInfoSon> displayList;
+        
+        public SeasonBuffStorage()
+        {
+            this.displayList = new List<CardInfoSon>();
+            
+            if(SBDataSheet.Instance.CardInfoSon == null) return;
+            if(SBDataSheet.Instance.ArtistInfoSon == null) return;
+            
+            List<CardInfoSon> assetCardInfoList = SBDataSheet.Instance.CardInfoSon.Values.ToList();
+            List<ArtistInfoSon> availableArtistInfoSons = SBDataSheet.Instance.ArtistInfoSon.Values
+                .ToList()
+                .FindAll(x => x.UseBool == true);
+
+            var query =
+                from assetCard in assetCardInfoList
+                where availableArtistInfoSons.Exists(x => x.Code == assetCard.Code)
+                select assetCard;
+            
+            this.displayList = query.ToList();
+        }
+
+        public List<CardInfoSon> GetCurrentSeasonBuffList(int scoreModeInfoCode)
+        {
+            if (this.displayList == null) return null;
+            if (SBDataSheet.Instance.ScoreModeInfoSon == null) return null;
+            if (SBDataSheet.Instance.ScoreBuffCardSon == null) return null;
+            
+            var scoreModeInfo = GameStorage.ScoreModeStorage.GetScoreModeInfo(scoreModeInfoCode);
+            if (scoreModeInfo == null) return null;
+
+            int scoreBuffCardSonCode = scoreModeInfo.BuffCard;
+            var scoreBuffCardSon = SBDataSheet.Instance.ScoreBuffCardSon.Values
+                .ToList()
+                .Find(x => x.Bundle == scoreBuffCardSonCode);
+            if (scoreBuffCardSon == null) return null;
+            
+            int themeInfoSonCode = scoreBuffCardSon.BuffTheme;
+            
+            var result = this.displayList.FindAll(x => x.ThemeCode == themeInfoSonCode);
+            return result;
         }
     }
 }

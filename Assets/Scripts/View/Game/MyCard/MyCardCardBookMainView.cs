@@ -75,11 +75,17 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text sortText;
 
+
+        [SerializeField] private TMP_Text allCount;
+
         public void Start()
         {
             this.scroller.Delegate = this;
         }
-
+        public void RefreshAllCount(string countText)
+        {
+            this.allCount.text = countText;
+        }
 
         public void SetData(int maxCount, OrderType type, MyCardCellView.OnEventListener eventListener)
         {

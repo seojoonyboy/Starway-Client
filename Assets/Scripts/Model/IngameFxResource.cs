@@ -282,11 +282,34 @@ public class IngameFxResource : MonoBehaviour
                 targetPrefab = this.fxBlockPang_Stand;
                 break;
             
+            case BlockType.Bomb:
+                targetPrefab = this.fxBombSingleActPrefab;
+                break;
+            
+            case BlockType.ShootingStar:
+                targetPrefab = this.fxStarRayActPrefab;
+                break;
+            
             default:
                 targetPrefab = this.fxBlockPang_LuckyBall;
                 break;
         }
 
         return targetPrefab;
+    }
+
+    public void InstantiateExplodeObj(BlockType blockType, Vector3 pos)
+    {
+        GameObject targetPrefab = this.GetPrefab(blockType);
+        GameObject prefabObj = Instantiate(targetPrefab);
+        prefabObj.transform.position = pos;
+
+        StartCoroutine(DestroyAfter( prefabObj,1.0f));
+        
+        IEnumerator DestroyAfter(GameObject obj, float duration)
+        {
+            yield return new WaitForSeconds(duration);
+            if(obj != null) Destroy(obj);
+        }
     }
 }

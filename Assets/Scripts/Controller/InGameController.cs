@@ -2,37 +2,36 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
+
 using UnityEngine;
 using UnityEngine.UI;
+
 using Newtonsoft.Json.Linq;
+using TMPro;
 
 using Artistar.Puzzle.Core;
+
 using com.snowballs.Controller;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.client.view.ingame;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
+
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
-using Snowballs.Sheets.Data;
 using Snowballs.Util;
-using TMPro;
-using CardSkill = Snowballs.Sheets.Data.CardSkill;
 
 public class InGameController : BaseController
 {
-    public GameObject UPPER;
-    public GameObject LOWER;
     public GameObject SkillBar;
     public TextMeshProUGUI skillText;
 
     public GameObject[] turns = new GameObject[2];
     public Sprite[] numbers = new Sprite[10];
-    public Image[] missionIcons = new Image[3];
     public TextMeshProUGUI[] clears = new TextMeshProUGUI[3];
 
     public IngameCardSmallView[] CardViews;
@@ -44,9 +43,6 @@ public class InGameController : BaseController
     public static Int32? selectedStageNo;
     public static JObject selectedDummyJsonData;
     public static bool isScoreModeSelected = false;
-
-    private float upperStart = 0f;
-    private float lowerStart = 0f;
 
     // 세팅 메뉴 관련
     [Header("Setting Menu")]
@@ -61,13 +57,21 @@ public class InGameController : BaseController
     [Header("Portrait 관련")]
     [SerializeField] private RoundPortraitView portraitView;
 
+    [Header("상단 UI 관련")]
+    [SerializeField] private IngameNormalAndTimeModeUIView normalAndTimeModeUIView;
+    [SerializeField] private IngameNormalModeUIView normalModeUIView;
+    [SerializeField] private IngameTimeAttackModeUIView timeAttackModeUIView;
+    
     [Header("Skill 발동 관련")]
     [SerializeField] private IngameRotationCardSkillController rotationCardSkillController;
     [SerializeField] private IngameCardSkillController normalCardSkillController;
+    
     [SerializeField] private Animator skillActiveAnim;
     [SerializeField] private AnimationEventController skillAnimEventController;
+    
     [SerializeField] private CardSkillController cardSkillController;
     [SerializeField] private CardLargeView animCardView;
+    
     [SerializeField] private Sprite textImage_kr;
     [SerializeField] private Sprite textImage_en;
     [SerializeField] private Image skillTextImage;
@@ -87,6 +91,12 @@ public class InGameController : BaseController
     public int ADMoveCount = 0;
     public static bool IsInGameCameraOn = false;
 
+    private IngameUpperUIView selectedUpperUIView;
+    public IngameUpperUIView SelectedUpperUIView => this.selectedUpperUIView;
+
+    [SerializeField] private IngameAnimController ingameAnimController;
+    public IngameAnimController IngameAnimController => this.ingameAnimController;
+    
     // 게임 STATE
     public enum STATE
     {
@@ -124,17 +134,8 @@ public class InGameController : BaseController
         // 스테이지를 로딩 한다.
         if (!InGameController.isScoreModeSelected) this.LoadStage();
         else this.LoadDummyStage();
-
-        // 상판 위로 올리고
-        this.upperStart = UPPER.transform.localPosition.y;
-        UPPER.transform.localPosition = new Vector3(0, this.upperStart + 500, 0);
-
-        // 하판 밑으로 내리고
-        this.lowerStart = LOWER.transform.localPosition.y;
-        LOWER.transform.localPosition = new Vector3(0, this.lowerStart - 500, 0);
         
-        // 상하판 원래 위치로 이동
-        StartCoroutine(this.ShowDashboard());
+        this.UpdateMoveCountUI();
 
         // Swap 이후 모든 블록 처리가 끝난 시점에 대한 Delegate
         stageController.delegateCheckResultModalNeed = this.CheckResultModalNeedCondition;
@@ -152,7 +153,8 @@ public class InGameController : BaseController
             portraitView.Refresh(roundPortraitParams);
         });
 
-        this.InitSkillCards();
+        CoroutineTaskManager.AddTask(this.InitSkillCards());
+        
         this.SetBoosterItems();
 
         this.RefreshBGMButton();
@@ -172,9 +174,46 @@ public class InGameController : BaseController
         InGameController.IsInGameCameraOn = false;
         CoroutineTaskManager.AddTask(this.CheckInGameCameraOn());
 
+        if (this.stage.mode == Mode.NormalAndTime)
+        {
+            var signal = new CancellableSignal(() => { return this == null; });
+            CoroutineTaskManager.AddTask(this.UpdatePlayTimeUITask(signal));
+        }
+        else if (this.stage.mode == Mode.TimeAttack)
+        {
+            this.ingameAnimController.AppearStartAnim();
+            
+            var signal = new CancellableSignal(() => { return this == null; });
+            CoroutineTaskManager.AddTask(UpdateRemainTimeUITask(signal));
+        }
+        
+        
+
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
         //end test code
+    }
+
+    //Mode에 따른 상단 UI 세팅
+    private void InitUpperUI()
+    {
+        if (!InGameController.isScoreModeSelected)
+        {
+            this.selectedUpperUIView = this.normalModeUIView;
+        }
+        else
+        {
+            if (this.stage.mode == Mode.TimeAttack)
+            {
+                this.selectedUpperUIView = this.timeAttackModeUIView;
+            }
+            else if (this.stage.mode == Mode.NormalAndTime)
+            {
+                this.selectedUpperUIView = this.normalAndTimeModeUIView;
+            }
+        }
+        
+        this.selectedUpperUIView.gameObject.SetActive(true);
     }
 
     IEnumerator CheckInGameCameraOn()
@@ -262,6 +301,13 @@ public class InGameController : BaseController
         }
     }
 
+    public void UpdateMoveCountUI()
+    {
+        int remainTurn = this.stage.remainTurn;
+        if (this.selectedUpperUIView != null)
+            this.selectedUpperUIView.UpdateRemainMoveCount(remainTurn);
+    }
+
 
     private bool canShowGaugeEffect = true;
     IEnumerator UpdateCardSkillState()
@@ -333,9 +379,11 @@ public class InGameController : BaseController
             }
         }
     }
-
-    private void InitSkillCards()
+    
+    private IEnumerator InitSkillCards()
     {
+        yield return new WaitForSeconds(3.0f);
+        
         this.normalCardSkillController.gameObject.SetActive(false);
         this.rotationCardSkillController.gameObject.SetActive(false);
         
@@ -423,30 +471,30 @@ public class InGameController : BaseController
             this.OpenStageClearPopup();
             return;
         }
-        
-        //턴 수가 남았는가?
-        if (this.stage.remainTurn <= 0)
-        {
-            this.isPopupAppeared = true;
-            stageController.lockInput = true;
-            this.OpenGameOverPopup();
-            return;
-        }
-    }
 
-    private IEnumerator ShowDashboard()
-    {
-        // yield return new WaitForSeconds(0.5f);
-        const float duration = 0.5f;
-        float tick = 0f;
-        while (tick <= duration) {
-            UPPER.transform.localPosition = new Vector3(0, EasingFunction.EaseOutCubic(this.upperStart + 500, this.upperStart, tick/duration), 0);
-            LOWER.transform.localPosition = new Vector3(0, EasingFunction.EaseOutCubic(this.lowerStart - 500, this.lowerStart, tick/duration), 0);
-            tick += Time.deltaTime;
-            yield return null;
+        if (!InGameController.isScoreModeSelected)
+        {
+            CheckRemainTurn();
         }
-        UPPER.transform.localPosition = new Vector3(0, this.upperStart, 0);
-        LOWER.transform.localPosition = new Vector3(0, this.lowerStart, 0);
+        else
+        {
+            if (this.stage.mode == Mode.NormalAndTime)
+            {
+                CheckRemainTurn();
+            }
+        }
+
+        void CheckRemainTurn()
+        {
+            //턴 수가 남았는가?
+            if (this.stage.remainTurn <= 0)
+            {
+                this.isPopupAppeared = true;
+                stageController.lockInput = true;
+                this.OpenGameOverPopup();
+                return;
+            }
+        }
     }
 
     private void LoadDummyStage()
@@ -462,10 +510,23 @@ public class InGameController : BaseController
         
         BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
         BaseController.stageController.delegateTimeout = this.OnTimeOut;
+        BaseController.stageController.delegateCalcScore = this.CalcScore;
+    }
+
+    private void CalcScore(StageController self, double score)
+    {
+        this.stage.score += score;
+        this.SelectedUpperUIView.UpdateScoreValue(this.stage.score);
+        // SBDebug.Log("SJW #01 CurrentScore : " + this.stage.score);
     }
 
     private void OnTimeOut(StageController controller)
     {
+        this.ingameAnimController.AppearTimeOutAnim(() =>
+        {
+            this.OpenStageClearPopup();
+        });
+        
         SBDebug.Log("OnTimeOut");
     }
 
@@ -504,6 +565,20 @@ public class InGameController : BaseController
                 .CollectionAddress;
             stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
         }
+        //else if (stageMode == StageMode.HARD)
+        //{
+        //    string stageFileLocaleAddress = SBDataSheet.Instance
+        //        .StageInfo[stageLevel]
+        //        .CollectionAddress;
+        //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
+        //}
+        //else if (stageMode == StageMode.STARWAY)
+        //{
+        //    string stageFileLocaleAddress = SBDataSheet.Instance
+        //        .StageInfo[stageLevel]
+        //        .CollectionAddress;
+        //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
+        //}
 
         try {
             string json = String.Empty;
@@ -613,7 +688,7 @@ public class InGameController : BaseController
         });
     }
     
-    public void RequestGoldConsumeProtocol(int stagePurchaseInfoCode, int priceValue, ArrayList textures)
+    public void RequestPaymentItemConsumeProtocol(int stagePurchaseInfoCode, int priceValue, ArrayList textures)
     {
         LoadingIndicator.Show();
         
@@ -623,12 +698,15 @@ public class InGameController : BaseController
         int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
             .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
         Debug.Log("GameStage.BuyChance buyNo : " + buyNo);
+
+        int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
+        int beforeCurrency = GameStorage.PlayerStorage.GetCurrencyItemValue((PaymentItem)itemProductionCode);
         
         StageChanceDto stageChanceDto =
             new StageChanceDto(
                 stagePurchaseInfoCode, 
                 buyNo, 
-                (Int32)playerStorage.Gold
+                beforeCurrency
             );
 
         ushort stageChangeRequestCount = 0;
@@ -671,7 +749,7 @@ public class InGameController : BaseController
                                 this.stage.retryCount++;
                                 GameScene.Instance.sceneCam.enabled = false;
                                 
-                                playerStorage.ConsumeGoods(PaymentItem.Gold, priceValue);
+                                playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
                                 isPopupAppeared = false;
                             }
                             else
@@ -708,7 +786,7 @@ public class InGameController : BaseController
                     this.stage.retryCount++;
                     GameScene.Instance.sceneCam.enabled = false;
                 
-                    playerStorage.ConsumeGoods(PaymentItem.Gold, priceValue);
+                    playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
                     Debug.Log("After Consume Gold : " + playerStorage.Gold);
                     
                     isPopupAppeared = false;
@@ -841,10 +919,11 @@ public class InGameController : BaseController
                 else if (this.stage.retryCount == 1) stagePurchaseInfoCode = 2;
                 else if (this.stage.retryCount == 2) stagePurchaseInfoCode = 3;
                 else stagePurchaseInfoCode = 1;
-
+                
+                csParams.currencyItemCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
                 
                 int targetPrice = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceValue;
-                this.RequestGoldConsumeProtocol(stagePurchaseInfoCode, targetPrice, textures);
+                this.RequestPaymentItemConsumeProtocol(stagePurchaseInfoCode, targetPrice, textures);
                 
                 this.isPopupAppeared = true;
 
@@ -1175,48 +1254,8 @@ public class InGameController : BaseController
 
     private void InitDashboard()
     {
-        // 클리어 조건의 아이콘과 위치를 잡아준다.
-        if (1 == this.stage.clears.Count) {
-            this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
-            this.missionIcons[1].gameObject.SetActive(false);
-            this.clears[1].enabled = false;
-            this.missionIcons[2].gameObject.SetActive(false);
-            this.clears[2].enabled = false;
-        } else if (2 == this.stage.clears.Count) {
-            this.missionIcons[0].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), typeof(Sprite)) as Sprite;
-            this.missionIcons[1].sprite = Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[1].type), typeof(Sprite)) as Sprite;
-            this.missionIcons[2].gameObject.SetActive(false);
-            this.clears[2].enabled = false;
-        } else
-        {
-            string iconPath = this.GetClearIconName(this.stage.clears[0].type);
-            string iconPath2 = this.GetClearIconName(this.stage.clears[1].type);
-            string iconPath3 = this.GetClearIconName(this.stage.clears[2].type);
-
-            if (!string.IsNullOrEmpty(iconPath))
-            {
-                this.missionIcons[0].sprite = Resources.Load(
-                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[0].type), 
-                    typeof(Sprite)) as Sprite;
-            }
-            else this.missionIcons[0].gameObject.SetActive(false);
-
-            if (!string.IsNullOrEmpty(iconPath2))
-            {
-                this.missionIcons[1].sprite = Resources.Load(
-                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[1].type), 
-                    typeof(Sprite)) as Sprite;
-            }
-            else this.missionIcons[1].gameObject.SetActive(false);
-
-            if (!string.IsNullOrEmpty(iconPath3))
-            {
-                this.missionIcons[2].sprite = Resources.Load(
-                    "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[2].type),
-                    typeof(Sprite)) as Sprite;
-            }
-            else this.missionIcons[2].gameObject.SetActive(false);
-        }
+        this.InitUpperUI();
+        this.selectedUpperUIView.InitMissionIcons(this.stage);
     }
 
     private string GetClearIconName(ClearType type)
@@ -1246,17 +1285,17 @@ public class InGameController : BaseController
     {
         // 남은 턴을 화면에 넣어주고
         int remainTurn = this.stage.remainTurn;
-        int turn10 = remainTurn / 10;
-        int turn1 = remainTurn % 10;
-        Image sr10 = this.turns[0].GetComponent<Image>();
-        sr10.sprite = this.numbers[turn10];
-        Image sr1 = this.turns[1].GetComponent<Image>();
-        sr1.sprite = this.numbers[turn1];
         for (int i = 0; i < this.stage.clears.Count; i++)
         {
             //목표는 최대 3개
-            if(i < MAX_MISSION_COUNT) this.clears[i].text = this.stage.clears[i].remain.ToString();
+            if (i < MAX_MISSION_COUNT)
+            {
+                if(this.selectedUpperUIView != null)
+                    this.selectedUpperUIView.UpdateMissionCount(this.stage);
+            }
         }
+
+        this.UpdateMoveCountUI();
     }
 
     private void OpenStageClearPopup()
@@ -1268,6 +1307,9 @@ public class InGameController : BaseController
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
+            p.ingameController = this;
+            p.stage = this.stage;
+            p.stageMode = this.stage.mode;
             p.isLockBackButton = true;
             p.Code = 26;
 
@@ -1282,44 +1324,53 @@ public class InGameController : BaseController
                 canClick = false;
                 
                 GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                
-                this.SubmitResult((isSuccess) =>
+
+                if (!InGameController.isScoreModeSelected)
                 {
-                    if (isSuccess)
+                    this.SubmitResult((isSuccess) =>
                     {
-                        SBDebug.Log("<color=green>클리어 관련 서버 요청 처리 성공</color>");
-                    }
-                    else
-                    {
-                        SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
-                    }
-
-                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-
-                    int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
-
-                    var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-
-                    pathList.Add(imagePath);
-
-                    TextureController.PreloadTexture(pathList, (result) =>
-                    {
-                        //로비로 이동
-                        IngameDesPopup.Params p = new IngameDesPopup.Params();
-                        p.interval = 2f;
-                        p.stageLevel = selectedStageDto.level;
-                        p.imagePath = imagePath;
-                        p.isLockBackButton = true;
-
-                        Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                        if (isSuccess)
                         {
-                            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                            SBDebug.Log("<color=green>클리어 관련 서버 요청 처리 성공</color>");
+                        }
+                        else
+                        {
+                            SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
+                        }
+                
+                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                
+                        int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+                
+                        var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                
+                        pathList.Add(imagePath);
+                
+                        TextureController.PreloadTexture(pathList, (result) =>
+                        {
+                            //로비로 이동
+                            IngameDesPopup.Params p = new IngameDesPopup.Params();
+                            p.interval = 2f;
+                            p.stageLevel = selectedStageDto.level;
+                            p.imagePath = imagePath;
+                            p.isLockBackButton = true;
+                
+                            Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                            {
+                                SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
                             
-                            GameScene.Instance.UnLockBackButton();
-                            Input.multiTouchEnabled = true;
+                                GameScene.Instance.UnLockBackButton();
+                                Input.multiTouchEnabled = true;
+                            });
                         });
-                    });
-                }, StageState.COMPLETE);
+                    }, StageState.COMPLETE);
+                }
+                else
+                {
+                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    GameScene.Instance.UnLockBackButton();
+                    Input.multiTouchEnabled = true;
+                }
             });
         }));
 
@@ -1589,6 +1640,44 @@ public class InGameController : BaseController
                 }
             });
         }
+    }
+
+    IEnumerator UpdatePlayTimeUITask(CancellableSignal signal)
+    {
+        IngameNormalAndTimeModeUIView uiView = this.selectedUpperUIView as IngameNormalAndTimeModeUIView;
+        
+        var wfef = new WaitForSeconds(1.0f);
+        
+        do
+        {
+            yield return wfef;
+            if (DateTime.MinValue != this.stage.startDate && !this.stage.IsCleared)
+            {
+                if(uiView != null) uiView.UpdatePlayTime(this.stage.lastSeconds);
+            }
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (true);
+    }
+
+    IEnumerator UpdateRemainTimeUITask(CancellableSignal signal)
+    {
+        IngameTimeAttackModeUIView uiView = this.selectedUpperUIView as IngameTimeAttackModeUIView;
+        
+        var wfef = new WaitForEndOfFrame();
+        
+        do
+        {
+            yield return wfef;
+            if (DateTime.MinValue != this.stage.startDate && !this.stage.IsCleared)
+            {
+                TimeSpan diff = DateTime.Now - this.stage.startDate;
+                float passedSeconds = (float)diff.TotalSeconds;
+                if(uiView != null) uiView.UpdateRemainTime(this.stage.totalClearTime - passedSeconds, this.stage.totalClearTime);
+            }
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (true);
     }
 
     private void SetSkillBar(float ratio)

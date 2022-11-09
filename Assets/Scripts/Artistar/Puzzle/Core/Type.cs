@@ -356,4 +356,4 @@ namespace Artistar.Puzzle.Core
         TimeAttack = 1,     //시간제한
         NormalAndTime = 2,  //시간제한 + 목표 타일
     };
-}
+};

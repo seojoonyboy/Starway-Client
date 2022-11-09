@@ -648,6 +648,12 @@ public class BeforeStartPopup : Popup
                             case StageMode.INFINITE:
                                 CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite", stageStartDto.level.ToString(), 1);
                                 break;
+                            case StageMode.HARD:
+                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Hard", stageStartDto.level.ToString(), 1);
+                                break;
+                            case StageMode.STARWAY:
+                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Starway", stageStartDto.level.ToString(), 1);
+                                break;
                         }
                     }
 

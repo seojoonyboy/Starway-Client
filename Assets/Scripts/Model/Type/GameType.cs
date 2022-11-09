@@ -20,8 +20,8 @@ namespace com.snowballs.SWHJ.type
 		BottomLeft = 3,     //좌하단
 		BottomRight = 4,   //우하단
 		Decoration = 5,     //장식
-		BackgroundSub = 6,          //서브배경
-		Background = 7,	//배경
+		Background = 6,     //배경
+		BackgroundSub = 7,	//서브배경
 		Effect = 8,             //이펙트
 	}
 	

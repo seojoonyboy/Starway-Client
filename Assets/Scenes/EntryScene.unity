@@ -270,7 +270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bd3458256bb67a43b9611e0501db15a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadingText: {fileID: 2120459428}
+  loadingText: {fileID: 203993815}
   selectServerModal: {fileID: 927360943}
 --- !u!1 &635931623
 GameObject:

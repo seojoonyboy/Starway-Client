@@ -3,20 +3,22 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
+using TMPro;
 using DG.Tweening;
-using EnhancedUI.EnhancedScroller;
+using Newtonsoft.Json.Linq;
 
+using UnityEngine;
+using UnityEngine.UI.Extensions;
+
+using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UI.Extensions;
+using com.snowballs.SWHJ.client.view;
 
 public class BeforeStartScoreModePopup : Popup
 {
-    [SerializeField] private HorizontalScrollSnap horizontalScrollSnap;
+    [SerializeField] private HorizontalScrollSnap seasonInfoScroller;
     [SerializeField] private BeforeStartScroeModeStageScroller stageViewScroller;
     
     [SerializeField] private GameObject seasonInfoView;
@@ -24,9 +26,16 @@ public class BeforeStartScoreModePopup : Popup
 
     [SerializeField] private TextMeshProUGUI rightTopHeaderText;
     
+    [SerializeField] private TextMeshProUGUI footerMissionText;
+    [SerializeField] private TextMeshProUGUI footerMissionButtonText;
+    
+    [SerializeField] private BeforeStartScoreModeUserInfoView userInfoView;
+    private LobbyView lobbyView;
+    
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
+        public LobbyView lobbyView;
     }
 
     public override void OnOpen()
@@ -34,19 +43,50 @@ public class BeforeStartScoreModePopup : Popup
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;
+        this.lobbyView = pB.lobbyView;
+        
         this.SetSeasonData(pB);
+        this.RefreshUserInfoView();
+        this.InitLocales(pB);
+        
         StartCoroutine(this.SetStageData(pB));
+    }
 
+    private void InitLocales(Params p)
+    {
         this.rightTopHeaderText.text = LocaleController.GetSystemLocale(400);
 
-        // this.SetDummyData();
-        // StartCoroutine(this.SetDummyStageData());
+        int eventLocaleCode = GameStorage.ScoreModeStorage.GetScoreModeInfo(p.scoreModeInfoCode).AllClearLocale;
+        this.footerMissionText.text = LocaleController.GetEventLocale(eventLocaleCode);
+        this.footerMissionButtonText.text = LocaleController.GetSystemLocale(416);
+    }
+
+    public void RefreshSeasonInfoView()
+    {
+        Params pB = this.paramBuffer as Params;
+        this.SetSeasonData(pB);
+    }
+
+    public void RefreshUserInfoView()
+    {
+        BeforeStartScoreModeUserInfoView.Param infoViewParam = new BeforeStartScoreModeUserInfoView.Param();
+        infoViewParam.userNickname = "닉네임을열두글자입니다.";
+        infoViewParam.scoreValue = 99999999;
+        infoViewParam.rankValue = 10;
+        infoViewParam.rankPercentage = 20;
+        this.userInfoView.Refresh(infoViewParam);
     }
 
     private void SetSeasonData(Params pB)
     {
+        GameObject[] items = null;
+        this.seasonInfoScroller.RemoveAllChildren(out items);
+        foreach (GameObject item in items) { Destroy(item); }
+        
         ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+        int pageNumber = 0;
         {
+            //이전 시즌
             if (scoreModeStorage.LastExpiredSeason != null)
             {
                 GameObject infoViewObj = Instantiate(seasonInfoView, content);
@@ -56,9 +96,12 @@ public class BeforeStartScoreModePopup : Popup
                 viewParam.isDummyData = false;
                 viewParam.data = scoreModeStorage.LastExpiredSeason;
                 viewParam.state = SeasonInfoView.State.END;
+                viewParam.parentPopup = this;
                 infoView.Refresh(viewParam);
-            }
 
+                pageNumber++;
+            }
+            //현재 시즌
             if (scoreModeStorage.NotExpiredSeasons != null)
             {
                 ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
@@ -68,19 +111,23 @@ public class BeforeStartScoreModePopup : Popup
                     GameObject infoViewObj = Instantiate(seasonInfoView, content);
                     SeasonInfoView infoView = infoViewObj.GetComponent<SeasonInfoView>();
                     SeasonInfoView.Param viewParam = new SeasonInfoView.Param();
-                    viewParam.itemIndex = 0;
+                    viewParam.itemIndex = 1; 
                     viewParam.isDummyData = false;
+                    viewParam.parentPopup = this;
                     viewParam.data = scoreModeInfoSon;
                     
                     bool isAdjustTime = scoreModeStorage.IsAdjustTime(scoreModeInfoSon.Code);
                     viewParam.state = isAdjustTime ? SeasonInfoView.State.CALCULATE : SeasonInfoView.State.ACTIVE;
                     
                     infoView.Refresh(viewParam);
+                    
+                    pageNumber++;
                 }
             }
         }
-        
-        this.horizontalScrollSnap.StartingScreen = 1;
+        if (pageNumber == 2) this.seasonInfoScroller.StartingScreen = 1;
+        this.seasonInfoScroller.CurrentPage = 1;
+        this.seasonInfoScroller.UpdateLayout();
     }
 
     private void SetDummyData()
@@ -97,7 +144,7 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.state = SeasonInfoView.State.END;
             infoView.Refresh(viewParam);
             
-            this.horizontalScrollSnap.AddChild(infoViewObj);
+            this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
         //item 1
@@ -112,21 +159,17 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.state = SeasonInfoView.State.ACTIVE;
             infoView.Refresh(viewParam);
             
-            this.horizontalScrollSnap.AddChild(infoViewObj);
+            this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
-        this.horizontalScrollSnap.StartingScreen = 1;
+        this.seasonInfoScroller.StartingScreen = 1;
     }
 
     private IEnumerator SetStageData(Params pB)
     {
-        //test code
-        pB.scoreModeInfoCode = 1;
-        //end test code
-        
         var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
             .ToList()
-            .FindAll(x => x.Bundle == pB.scoreModeInfoCode)
+            .FindAll(x => x.Bundle == 1)        //TODO pB.ScoreMode로 변경
             .ToList();
         
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
@@ -283,6 +326,31 @@ public class BeforeStartScoreModePopup : Popup
             data.Add(newData);
         }
         yield return null;
+    }
+
+    public void OnStartButton(ScoreModeStageSon scoreModeStageSon, Texture2D thumbnailTexture, string stageJsonText)
+    {
+        BeforeStartScoreModeDetailPopup.Params popupParam = new BeforeStartScoreModeDetailPopup.Params();
+        popupParam.scoreModeStageSon = scoreModeStageSon;
+        popupParam.thumbnailTexure = thumbnailTexture;
+        popupParam.stageJsonData = stageJsonText;
+        
+        Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>
+        {
+            if (result.isOnOk)
+            {
+                this.OnTriggerX();
+                
+                BeforeStartScoreModeDetailPopup.StartResult args =
+                    (BeforeStartScoreModeDetailPopup.StartResult)result.args;
+                
+                InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
+                InGameController.isScoreModeSelected = true;
+                InGameController.selectedDummyJsonData = JObject.Parse(args.stageJsonText);
+                
+                this.lobbyView.OnScoreModeStartBtn();
+            }
+        });
     }
 
     public override void OnTriggerOk()
