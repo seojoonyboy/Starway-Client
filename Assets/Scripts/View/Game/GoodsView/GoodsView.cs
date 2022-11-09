@@ -459,7 +459,10 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Diamond, go);
         }
-
+        public void OnMail()
+        {
+            LobbyView.instance.OnMailBoxBtn();
+        }
         public void GoldCount(PaymentItem goods,int count)
         {
             switch (goods)
