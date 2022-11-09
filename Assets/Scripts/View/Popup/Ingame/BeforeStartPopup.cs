@@ -32,14 +32,27 @@ public class BeforeStartPopup : Popup
     [SerializeField] private GameObject hardIcon_kr;
     [SerializeField] private GameObject hardIcon_en;
 
-    [SerializeField] private Image background;
-    [SerializeField] private Sprite[] backgrounds;
+    //[SerializeField] private Image background;
+    //[SerializeField] private Sprite[] backgrounds;
+
+    //----------------------------------------------//
+    [SerializeField] private Image headerImage;
+    [SerializeField] private Sprite[] headers;
+
+    [SerializeField] private Image missionBG;
+    [SerializeField] private Sprite[] missions;
+
+    [SerializeField] private Image BoosterBG;
+    [SerializeField] private Sprite[] Boosters;
+
+    [SerializeField] private GameObject hardImage;    
+    //----------------------------------------------//
 
     [SerializeField] private GameObject middle;
 
     [SerializeField] private GameObject blockPanel; //터치 방지용
 
-    public Ease ease;
+    //public Ease ease; //하트 이동 테스트
     public new class Params : Popup.Params
     {
         public MissionData[] missionDatas;
@@ -67,7 +80,7 @@ public class BeforeStartPopup : Popup
     {
         Input.multiTouchEnabled = false;
 
-        this.FooterPanelResizing();
+        //this.FooterPanelResizing();
 
         base.OnOpen();
 
@@ -136,11 +149,19 @@ public class BeforeStartPopup : Popup
         }
         if (pB.stageDifficult == 2)
         {
-            this.background.sprite = this.backgrounds[1];
+            //this.background.sprite = this.backgrounds[1];
+            this.headerImage.sprite = this.headers[1];
+            this.missionBG.sprite = this.missions[1];
+            this.BoosterBG.sprite = this.Boosters[1];
+            this.hardImage.gameObject.SetActive(true);
         }
         else
         {
-            this.background.sprite = this.backgrounds[0];
+            //this.background.sprite = this.backgrounds[0];
+            this.headerImage.sprite = this.headers[0];
+            this.missionBG.sprite = this.missions[0];
+            this.BoosterBG.sprite = this.Boosters[0];
+            this.hardImage.gameObject.SetActive(false);
         }
     }
 
@@ -283,16 +304,18 @@ public class BeforeStartPopup : Popup
     private void FooterPanelResizing()
     {
         Vector2 refResolution = GetComponentInParent<CanvasScaler>().referenceResolution;
-        if (Screen.width < 1080) stretchedFooterPanel.sizeDelta = new Vector2(1080, stretchedFooterPanel.sizeDelta.y);
+        if (Screen.width < 1080) stretchedFooterPanel.sizeDelta = new Vector2(997.56f, stretchedFooterPanel.sizeDelta.y);
         else stretchedFooterPanel.sizeDelta = new Vector2(refResolution.x, stretchedFooterPanel.sizeDelta.y);
+        
+        //stretchedFooterPanel.pivot = new Vector2(0.5f, 1.0f);
+        stretchedFooterPanel.pivot = new Vector2(0.5f, 0.5f);
 
-        stretchedFooterPanel.pivot = new Vector2(0.5f, 1.0f);
-
-        Vector2 bottomPos = PopupRoot.Instance.transform.Find("Bottom").localPosition;
+        Vector2 bottomPos = PopupRoot.Instance.transform.Find("Bottom").localPosition;        
+        
         stretchedFooterPanel.localPosition = new Vector3(
             bottomPos.x,
             bottomPos.y + stretchedFooterPanel.sizeDelta.y
-        );
+        );                
     }
 
     public void OnClickADConfirmButton()
@@ -786,24 +809,25 @@ public class BeforeStartPopup : Popup
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Alpha7))
-        {
+        //게임 시작 시 하트 이동 테스트
+        //if(Input.GetKeyDown(KeyCode.Alpha7))
+        //{
 
-            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+        //    GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
 
-            Transform from = GameScene.Instance.GoodsView.HeartIconPos;
-            Transform to = confirmButton.transform;
+        //    Transform from = GameScene.Instance.GoodsView.HeartIconPos;
+        //    Transform to = confirmButton.transform;
 
-            Transform fromto = middle.transform;
+        //    Transform fromto = middle.transform;
 
-            goodsEffects.StageHeartUseEffect(
-                        1,
-                        PaymentItem.Heart,
-                        100,
-                        ease,
-                        from.position,
-                        to.position,
-                        true);
-        }
+        //    goodsEffects.StageHeartUseEffect(
+        //                1,
+        //                PaymentItem.Heart,
+        //                100,
+        //                ease,
+        //                from.position,
+        //                to.position,
+        //                true);
+        //}
     }
 }
