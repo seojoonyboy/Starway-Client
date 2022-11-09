@@ -303,13 +303,5 @@ public class IngameFxResource : MonoBehaviour
         GameObject targetPrefab = this.GetPrefab(blockType);
         GameObject prefabObj = Instantiate(targetPrefab);
         prefabObj.transform.position = pos;
-
-        StartCoroutine(DestroyAfter( prefabObj,1.0f));
-        
-        IEnumerator DestroyAfter(GameObject obj, float duration)
-        {
-            yield return new WaitForSeconds(duration);
-            if(obj != null) Destroy(obj);
-        }
     }
 }

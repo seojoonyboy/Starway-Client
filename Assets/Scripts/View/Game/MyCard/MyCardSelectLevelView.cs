@@ -17,6 +17,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             Plus,
             Minus,
+
+            LevelUp,
         }
 
         private List<MyCardLevelItemView> items;
@@ -77,6 +79,12 @@ namespace com.snowballs.SWHJ.client.view
             {
                 this.items[i].Refresh(param.itemParams[i]);        
             }
+        }
+
+        public void OnLevelUp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.LevelUp, go);
         }
     }
 }

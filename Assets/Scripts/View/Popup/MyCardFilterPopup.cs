@@ -129,7 +129,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
             {
                 cellView.dataIndex = dataIndex;
                 cellView.cellIndex = cellIndex;
-            }          
+            }
         }
         else
         {
@@ -144,16 +144,22 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 
         if (cellView != null)
         {
-            cellView.SetData(_data[dataIndex], (type, index, isOn) =>
+            cellView.SetData(_data[dataIndex], (type, index, isOn, group) =>
             {
                 Params param = (Params)this.paramBuffer;
 
                 SBDebug.Log("type = " + type);
                 SBDebug.Log("index = " + index);
                 SBDebug.Log("isOn = " + isOn);
-
+                SBDebug.Log("group = " + group);
                 if (isOn)
-                {   
+                {
+                    if (group > 0)
+                    {
+                        this.RefreshGroupData(type, index, group);
+                        param.selectedList[type].Clear();
+                    }
+
                     if (!param.selectedList[type].Contains(index))
                     {
                         param.selectedList[type].Add(index);
@@ -201,5 +207,60 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 
         this.scroller.RefreshActiveCellViews();
 
+    }
+
+    public void RefreshGroupData(FilterType type, int index, int group)
+    {
+        for (int i = 0; i < _data.Count; i++)
+        {
+            if (_data[i] is Row2Data)
+            {
+                var rowData = _data[i] as Row2Data;
+                if (rowData.type1 == type && rowData.toggleGroup1 == group)
+                {
+                    if (rowData.index1 != index)
+                    {
+                        rowData.isOn1 = false;
+                    }
+                }
+
+                if (rowData.type2 == type && rowData.toggleGroup2 == group)
+                {
+                    if (rowData.index2 != index)
+                    {
+                        rowData.isOn2 = false;
+                    }
+                }
+            }
+            else if (_data[i] is Row3Data)
+            {
+                var rowData = _data[i] as Row3Data;
+                if (rowData.type1 == type && rowData.toggleGroup1 == group)
+                {
+                    if (rowData.index1 != index)
+                    {
+                        rowData.isOn1 = false;
+                    }
+                }
+
+                if (rowData.type2 == type && rowData.toggleGroup2 == group)
+                {
+                    if (rowData.index2 != index)
+                    {
+                        rowData.isOn2 = false;
+                    }
+                }
+
+                if (rowData.type3 == type && rowData.toggleGroup3 == group)
+                {
+                    if (rowData.index3 != index)
+                    {
+                        rowData.isOn3 = false;
+                    }
+                }
+            }
+        }
+
+        this.scroller.RefreshActiveCellViews();
     }
 }
