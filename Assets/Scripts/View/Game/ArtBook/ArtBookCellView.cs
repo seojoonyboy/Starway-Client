@@ -75,10 +75,13 @@ public class ArtBookCellView : EnhancedScrollerCellView
                 if (p.type == MagazineType.Level)
                 {
                     this.topBackground.sprite = this.topBackgroundSprites.GetSprite(0);
+                    this.title.color = Color.white;
+                    this.level.color = new Color(232 / 255f, 155 / 255f, 21 / 255f);
                 }
                 else
                 {
                     this.topSpecialBackground.sprite = this.topSpecialBackgroundSprites.GetSprite(0);
+                    this.title.color = Color.white;
                 }
                     this.redDot.gameObject.SetActive(p.isRedDot);
                 
@@ -88,11 +91,13 @@ public class ArtBookCellView : EnhancedScrollerCellView
                 if (p.type == MagazineType.Level)
                 {
                     this.topBackground.sprite = this.topBackgroundSprites.GetSprite(1);
-                    //this.title.color=Color32(#565656);
+                    this.title.color = new Color(86 / 255f, 86 / 255f, 86 / 255f);
+                    this.level.color = Color.black;
                 }
                 else
                 {
-                    this.topSpecialBackground.sprite = this.topSpecialBackgroundSprites.GetSprite(1);            
+                    this.topSpecialBackground.sprite = this.topSpecialBackgroundSprites.GetSprite(1);
+                    this.title.color = new Color(86 / 255f, 86 / 255f, 86 / 255f);
                 }
 
                 this.redDot.gameObject.SetActive(false);
