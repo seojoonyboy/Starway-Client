@@ -187,7 +187,7 @@ public static class ViewController
 
 
 
-    public static SmallList<Data> AddSmallList(SmallList<Data> data, MyCardFilterPopup.RowType type, string header, FilterType filter, List<string> dataList, List<int> dataListSelect)
+    public static SmallList<Data> AddSmallList(SmallList<Data> data, MyCardFilterPopup.RowType type, string header, FilterType filter, List<string> dataList, List<int> dataListSelect, int toogleGruop = 0)
     {
         int value = 0;
 
@@ -221,21 +221,24 @@ public static class ViewController
                             text1 = dataList[di],
                             isOn1 = dataListSelect.Contains(di),
                             type1 = filter,
+                            toggleGroup1 = toogleGruop,
                             index2 = di + 1,
                             text2 = dataList[di + 1],
                             isOn2 = dataListSelect.Contains(di + 1),
                             type2 = filter,
+                            toggleGroup2 = toogleGruop,
                             index3 = di + 2,
                             text3 = dataList[di + 2],
                             isOn3 = dataListSelect.Contains(di + 2),
-                            type3 = filter
+                            type3 = filter,
+                            toggleGroup3 = toogleGruop
                         });
                     }
                     else
                     {
                         if (dataList.Count % value == 1)
                         {
-                            data.Add(new Row3Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
+                            data.Add(new Row3Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter, toggleGroup1 = toogleGruop, });
                         }
                         else if (dataList.Count % value == 2)
                         {
@@ -245,10 +248,12 @@ public static class ViewController
                                 text1 = dataList[di],
                                 isOn1 = dataListSelect.Contains(di),
                                 type1 = filter,
+                                toggleGroup1 = toogleGruop,
                                 index2 = di + 1,
                                 text2 = dataList[di + 1],
                                 isOn2 = dataListSelect.Contains(di + 1),
-                                type2 = filter
+                                type2 = filter,
+                                toggleGroup2 = toogleGruop
                             });
                         }
                         else
@@ -259,14 +264,17 @@ public static class ViewController
                                 text1 = dataList[di],
                                 isOn1 = dataListSelect.Contains(di),
                                 type1 = filter,
+                                toggleGroup1 = toogleGruop,
                                 index2 = di + 1,
                                 text2 = dataList[di + 1],
                                 isOn2 = dataListSelect.Contains(di + 1),
                                 type2 = filter,
+                                toggleGroup2 = toogleGruop,
                                 index3 = di + 2,
                                 text3 = dataList[di + 2],
                                 isOn3 = dataListSelect.Contains(di + 2),
-                                type3 = filter
+                                type3 = filter,
+                                toggleGroup3 = toogleGruop,
                             });
                         }
                     }
@@ -286,17 +294,19 @@ public static class ViewController
                             text1 = dataList[di],
                             isOn1 = dataListSelect.Contains(di),
                             type1 = filter,
+                            toggleGroup1 = toogleGruop,
                             index2 = di + 1,
                             text2 = dataList[di + 1],
                             isOn2 = dataListSelect.Contains(di + 1),
-                            type2 = filter
+                            type2 = filter,
+                            toggleGroup2 = toogleGruop,
                         });
                     }
                     else
                     {
                         if (dataList.Count % value == 1)
                         {
-                            data.Add(new Row2Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter });
+                            data.Add(new Row2Data() { index1 = di, text1 = dataList[di], isOn1 = dataListSelect.Contains(di), type1 = filter, toggleGroup1 = toogleGruop, });
                         }
                         else
                         {
@@ -306,10 +316,12 @@ public static class ViewController
                                 text1 = dataList[di],
                                 isOn1 = dataListSelect.Contains(di),
                                 type1 = filter,
+                                toggleGroup1 = toogleGruop,
                                 index2 = di + 1,
                                 text2 = dataList[di + 1],
                                 isOn2 = dataListSelect.Contains(di + 1),
-                                type2 = filter
+                                type2 = filter,
+                                toggleGroup2 = toogleGruop,
                             });
                         }
                     }

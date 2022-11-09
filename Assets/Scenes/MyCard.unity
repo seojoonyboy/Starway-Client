@@ -7489,10 +7489,10 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2086196063}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainDecorationView,
+      - m_Target: {fileID: 1552122420}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardSelectLevelView,
           Assembly-CSharp
-        m_MethodName: OnClickCardDecoTry
+        m_MethodName: OnLevelUp
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 164254122}
@@ -8046,6 +8046,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 206339021}
   off: {fileID: 846689827}
   grade: {fileID: 1082103229}
@@ -13327,6 +13328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 1871906809}
   off: {fileID: 4539678}
   grade: {fileID: 1420415658}
@@ -16067,6 +16069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 1017602602}
   off: {fileID: 1146153170}
   grade: {fileID: 1372598084}
@@ -16126,6 +16129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 1375416601}
   off: {fileID: 108344436}
   grade: {fileID: 557126856}
@@ -18460,6 +18464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 683482831}
   off: {fileID: 1930567821}
   grade: {fileID: 1199855031}
@@ -21215,6 +21220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 125043751}
   off: {fileID: 1531364768}
   grade: {fileID: 381209520}
@@ -25517,7 +25523,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 476340790}
-  - component: {fileID: 476340791}
   m_Layer: 0
   m_Name: CurrencyGold
   m_TagString: Untagged
@@ -25549,63 +25554,6 @@ RectTransform:
   m_AnchoredPosition: {x: 279, y: -138}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &476340791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 476340789}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 466149493}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2086196063}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainDecorationView,
-          Assembly-CSharp
-        m_MethodName: OnClickCardDecoTry
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 476340789}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &477975982
 GameObject:
   m_ObjectHideFlags: 0
@@ -29482,6 +29430,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1554351282}
+  - {fileID: 2104659841}
   m_Father: {fileID: 1096279767}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -29526,13 +29475,13 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1343667476}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 2041468756}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardSelectView,
           Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
+        m_MethodName: OnClickGradeUp
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgument: {fileID: 559483546}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -30684,6 +30633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 611244316}
   off: {fileID: 846337877}
   grade: {fileID: 831028332}
@@ -35383,7 +35333,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 779793466}
   m_Father: {fileID: 994884489}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -35439,8 +35390,8 @@ MonoBehaviour:
       - m_Target: {fileID: 2041468756}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardSelectView,
           Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
+        m_MethodName: OnClickLevelHelp
+        m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 668938706}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
@@ -36940,6 +36891,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 885113450}
   off: {fileID: 543583391}
   grade: {fileID: 965515703}
@@ -41753,7 +41705,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -80.1, y: -154}
+  m_AnchoredPosition: {x: -80.1, y: -160}
   m_SizeDelta: {x: 345, y: 28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &779075429
@@ -41852,6 +41804,82 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779075427}
+  m_CullTransparentMesh: 1
+--- !u!1 &779793465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 779793466}
+  - component: {fileID: 779793468}
+  - component: {fileID: 779793467}
+  m_Layer: 5
+  m_Name: Box
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &779793466
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779793465}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 668938707}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 120, y: 120}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &779793467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779793465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &779793468
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779793465}
   m_CullTransparentMesh: 1
 --- !u!1001 &782417390
 PrefabInstance:
@@ -46587,8 +46615,6 @@ GameObject:
   - component: {fileID: 875437457}
   - component: {fileID: 875437461}
   - component: {fileID: 875437460}
-  - component: {fileID: 875437459}
-  - component: {fileID: 875437458}
   m_Layer: 5
   m_Name: Count
   m_TagString: Untagged
@@ -46618,194 +46644,6 @@ RectTransform:
   m_AnchoredPosition: {x: 354, y: -137}
   m_SizeDelta: {x: 251.6, y: 92.2}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &875437458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 875437456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0390bd8b8ffd640b34fe25065ff1df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  updateType: 0
-  isSpeedBased: 0
-  hasOnStart: 0
-  hasOnPlay: 0
-  hasOnUpdate: 0
-  hasOnStepComplete: 0
-  hasOnComplete: 1
-  hasOnTweenCreated: 0
-  hasOnRewind: 0
-  onStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onPlay:
-    m_PersistentCalls:
-      m_Calls: []
-  onUpdate:
-    m_PersistentCalls:
-      m_Calls: []
-  onStepComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  onComplete:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1823187208}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardCardBookMainView,
-          Assembly-CSharp
-        m_MethodName: OnCardBookFilter
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 875437456}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onTweenCreated:
-    m_PersistentCalls:
-      m_Calls: []
-  onRewind:
-    m_PersistentCalls:
-      m_Calls: []
-  targetIsSelf: 1
-  targetGO: {fileID: 0}
-  tweenTargetIsTargetGO: 1
-  delay: 0
-  duration: 0.2
-  easeType: 6
-  easeCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  loopType: 0
-  loops: 1
-  id: 
-  isRelative: 0
-  isFrom: 0
-  isIndependentUpdate: 0
-  autoKill: 0
-  autoGenerate: 1
-  isActive: 1
-  isValid: 1
-  target: {fileID: 875437457}
-  animationType: 11
-  targetType: 11
-  forcedTargetType: 0
-  autoPlay: 0
-  useTargetAsV3: 0
-  endValueFloat: 0
-  endValueV3: {x: 0.2, y: -0.2, z: -0.2}
-  endValueV2: {x: 0, y: 0}
-  endValueColor: {r: 1, g: 1, b: 1, a: 1}
-  endValueString: 
-  endValueRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 0
-    height: 0
-  endValueTransform: {fileID: 0}
-  optionalBool0: 0
-  optionalBool1: 0
-  optionalFloat0: 0.2
-  optionalInt0: 1
-  optionalRotationMode: 0
-  optionalScrambleMode: 0
-  optionalString: 
---- !u!114 &875437459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 875437456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 875437460}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 875437458}
-        m_TargetAssemblyTypeName: DG.Tweening.DOTweenAnimation, Assembly-CSharp-firstpass
-        m_MethodName: DORewind
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 875437458}
-        m_TargetAssemblyTypeName: DG.Tweening.DOTweenAnimation, Assembly-CSharp-firstpass
-        m_MethodName: DOPlay
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &875437460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48654,6 +48492,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 1751088586}
   on: {fileID: 1568379969}
   off: {fileID: 559655263}
   grade: {fileID: 303729930}
@@ -57788,6 +57627,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 1682592748}
   off: {fileID: 1834337173}
   grade: {fileID: 76690493}
@@ -59683,7 +59523,7 @@ RectTransform:
   m_GameObject: {fileID: 1125600472}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.99968016, y: 0.99968016, z: 0.99968016}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1568379970}
@@ -59691,7 +59531,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -55.8, y: -154}
+  m_AnchoredPosition: {x: -55.8, y: -160}
   m_SizeDelta: {x: 62.5, y: 28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1125600474
@@ -76740,6 +76580,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 1473640090}
   off: {fileID: 804999629}
   grade: {fileID: 1814260544}
@@ -77524,6 +77365,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 1790048150}
   off: {fileID: 1956753860}
   grade: {fileID: 1910441643}
@@ -89108,6 +88950,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fa670762208934c82a1e44b49f4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: {fileID: 0}
   on: {fileID: 1619571435}
   off: {fileID: 419273231}
   grade: {fileID: 324345327}
@@ -105839,6 +105682,82 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2100094556}
+  m_CullTransparentMesh: 1
+--- !u!1 &2104659840
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2104659841}
+  - component: {fileID: 2104659843}
+  - component: {fileID: 2104659842}
+  m_Layer: 0
+  m_Name: Box
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2104659841
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104659840}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.00032, y: 1.00032, z: 1.00032}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 559483547}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2104659842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104659840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2104659843
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104659840}
   m_CullTransparentMesh: 1
 --- !u!1 &2105621208
 GameObject:

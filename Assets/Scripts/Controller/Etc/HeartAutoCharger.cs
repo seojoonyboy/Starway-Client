@@ -428,7 +428,7 @@ public class HeartAutoCharger : MonoBehaviour
 
             now = SBTime.Instance.ServerTime;
 
-            if(!this.hasFocus) yield break;
+            // if(!this.hasFocus) yield break;
 
             if (now <= endTime)
             {

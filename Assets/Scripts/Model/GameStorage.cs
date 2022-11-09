@@ -2981,11 +2981,27 @@ namespace com.snowballs.SWHJ.client.model
             public CardItem(CardDto card)
             {
                 this.Raw = card;
+
                 this.CardData = SBDataSheet.Instance.CardInfoSon[(int)card.code];
                 this.ArtistData = SBDataSheet.Instance.ArtistInfoSon[this.CardData.ArtistCode];
                 this.ThemeData = SBDataSheet.Instance.ThemeInfoSon[this.CardData.ThemeCode];
 
                 this.ArtistLevelUpInfoData = SBDataSheet.Instance.ArtistLevelUpInfoSon.Values.ToList().FindAll(x => x.ArtistCode == this.ArtistData.Code);
+
+                if(this.CardData.IsFullPartsCard)
+                {
+                    var frameList = this.CardData.GetCardFrameSetSonByFullPartsCardFrame().GetFrameBundle();
+
+                    List<PartDto> partList = new List<PartDto>();
+
+                    for(int i =0; i < frameList.Count; i++)
+                    {
+                        PartDto part = new PartDto(frameList[i].PartsType, frameList[i].Code);
+                        partList.Add(part);
+                    }
+
+                    this.Raw.parts = partList.ToArray();
+                }
             }
         }
 

@@ -60,11 +60,16 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField]
         private SpriteMulti sceneBackgroundSprites;
 
+        [SerializeField] 
+        private Texture noneBackground;
+
         public class Params
         {
             public string name; 
 
             public CardLargeView.Params cardParam;
+
+            public WWWFile.DownloadPath signPath;
 
             public CardGradeType grade;
 
@@ -405,7 +410,7 @@ namespace com.snowballs.SWHJ.client.view
             else
             {
                 TextureController.GetTexture(param.cardParam.artistPath, true, (isSuccess, texture) =>
-                {
+                {  
                     frontPlaneMats[1].SetTexture("_PortraitTex", texture);
                 });
             }
@@ -427,12 +432,16 @@ namespace com.snowballs.SWHJ.client.view
 
 
             // 싸인 이미지 가져와아햠.
-            //backPlaneMats[1].SetTexture("_SignTex", this.LoadTexture(string.Format("CARDS/V1/BACKBOARDS/{0}", (int)param.grade)));
-
+            TextureController.GetTexture(param.signPath, true, (isSuccess, texture) =>
+            {
+                texture.wrapMode = TextureWrapMode.Clamp;
+                texture.Apply();
+                backPlaneMats[1].SetTexture("_SignTex", texture);
+            });
 
             if (param.cardParam.backgroundPath == null)
             {
-                this.background.gameObject.SetActive(false);
+                this.background.texture = noneBackground;
             }
             else
             {

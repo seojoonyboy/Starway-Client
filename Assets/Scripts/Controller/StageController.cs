@@ -1124,14 +1124,14 @@ public class StageController : BaseController
                 break;
             case BlockType.Bomb:
                 BlockController controllerBomb = this.FindBlockController(me.block);
-                if (null != controllerBomb)
-                    yield return StartCoroutine(controllerBomb.Explode());
-                
                 IngameFxResource.Instance.InstantiateExplodeObj(
                     me.block.type, 
                     controllerBomb.transform.position
                 );
                 
+                if (null != controllerBomb)
+                    yield return StartCoroutine(controllerBomb.Explode());
+
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 // 특수블록 사용 효과음
@@ -1938,7 +1938,7 @@ public class StageController : BaseController
                         }
 
                         // 보안관을 심어준다.
-                        if (1 == this.gravityStackCount) {
+                        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
                             var srcCells = new Dictionary<string, Cell>();
                             for (int r = 0; r < this.stage.rowCount; r++)
                                 for (int c = 0; c < this.stage.colCount; c++) {
