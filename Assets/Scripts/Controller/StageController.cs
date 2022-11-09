@@ -1873,7 +1873,7 @@ public class StageController : BaseController
                         }
 
                         // 보안관을 심어준다.
-                        if (1 == this.gravityStackCount) {
+                        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
                             var srcCells = new Dictionary<string, Cell>();
                             for (int r = 0; r < this.stage.rowCount; r++)
                                 for (int c = 0; c < this.stage.colCount; c++) {
