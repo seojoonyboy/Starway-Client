@@ -298,7 +298,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         param = ViewController.GetMyProfileFilterParam(this.profileList);
       
-        var popup = Popup.Load("Profile/ProfileSetting/ProfileFilterPopup", param, (popup, result) =>
+        var popup = Popup.Load("MyCardFilterPopup", param, (popup, result) =>
         { 
             if (result.isOnOk)
             {

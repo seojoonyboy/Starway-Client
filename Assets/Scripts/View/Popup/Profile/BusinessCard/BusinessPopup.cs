@@ -237,7 +237,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
         param = ViewController.GetBusinessFilterParam(this.BusinessList);
 
-        var popup = Popup.Load("Profile/BusinessCard/BusinessFilterPopup", param, (popup, result) =>
+        var popup = Popup.Load("MyCardFilterPopup", param, (popup, result) =>
         {
             if (result.isOnOk)
             {

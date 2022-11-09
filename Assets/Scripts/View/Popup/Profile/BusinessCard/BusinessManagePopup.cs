@@ -62,20 +62,20 @@ public class BusinessManagePopup : Popup
         // �ؽ�Ʈ �ҷ�����
         string localeDescText = String.Empty;
 
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
-                break;
-            case "en":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
-                break;
-            case "jp":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
-                break;
-        }
+        //switch (LocaleController.GetPlayerLocale())
+        //{
+        //    case "ko":
+        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
+        //        break;
+        //    case "en":
+        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
+        //        break;
+        //    case "jp":
+        //        localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
+        //        break;
+        //}
         this.profileImage.texture = param.texture;
-        context.text = localeDescText;
+        //context.text = localeDescText;
 
         // ���� �ؽ�Ʈ
         string headerDescText = String.Empty;
