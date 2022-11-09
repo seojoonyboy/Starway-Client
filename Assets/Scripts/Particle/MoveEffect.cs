@@ -180,20 +180,15 @@ namespace Assets.Scripts.Particle
                         icon.SetActive(false);
                     }));
         }
-        public static void IconMoveEffect(GameObject icon, IconDirection direction,
+        public static void IconMoveEffect(GameObject icon, float StartPos,float ReturnPos,
             float iconSpeed = 0.5f, float scaleSpeed = 1.0f, float fadeSpeed = 1.0f,
             IconMoveComplete callback = null)
         {
             // Dotween.Kill로 접근할수 있게 id설정
             iconSequence.SetId("icon");
             iconMoveCallback = callback;
-            var loc = 0;
-            if(direction== IconDirection.Low)
-            {
-                loc = 500;
-            }
             iconSequence = DOTween.Sequence()
-                .Append(icon.transform.DOLocalMoveX(loc, iconSpeed).From((float)direction, false))
+                .Append(icon.transform.DOLocalMoveX(ReturnPos, iconSpeed).From(StartPos, false))
                 .Join(icon.transform.DOScale(1, scaleSpeed).From(0).SetEase(Ease.OutBounce))
                 .Join(icon.GetComponent<CanvasGroup>().DOFade(1, fadeSpeed).From(0).OnComplete(()=>
                 {

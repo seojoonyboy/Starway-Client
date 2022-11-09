@@ -110,15 +110,15 @@ namespace com.snowballs.SWHJ.presenter
             // 상단 아이콘 이펙트 추가
             foreach (Transform rightChild in _rightVerticalGroup.transform)
             {
-                MoveEffect.IconMoveEffect(rightChild.gameObject, MoveEffect.IconDirection.Right);
+                MoveEffect.IconMoveEffect(rightChild.gameObject, 300,0);
             }
             foreach (Transform leftChild in _leftVerticalGroup.transform)
             {
-                MoveEffect.IconMoveEffect(leftChild.gameObject, MoveEffect.IconDirection.Left);
+                MoveEffect.IconMoveEffect(leftChild.gameObject, -300,0);
             }
 
             
-            MoveEffect.IconMoveEffect(timeAttack, MoveEffect.IconDirection.Low);
+            MoveEffect.IconMoveEffect(timeAttack, 600,500);
 
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -952,7 +952,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.UpdateStageButton:
                     this.InitStartButton(lobbyView);
-                    MoveEffect.IconMoveEffect(gameStart, MoveEffect.IconDirection.Low);
+                    MoveEffect.IconMoveEffect(gameStart,600,500);
                     break;
 
                 case STATE.AckCheck:
