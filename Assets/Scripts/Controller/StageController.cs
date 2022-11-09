@@ -611,7 +611,15 @@ public class StageController : BaseController
                     if (toCell.block.IsDead) {
                         BlockController controller = this.FindBlockController(toCell.block);
                         if (null != controller)
+                        {
+                            IngameFxResource.Instance.InstantiateExplodeObj(
+                                toCell.block.type, 
+                                controller.transform.position,
+                                Vector3.one
+                            );
                             StartCoroutine(controller.Explode());
+                        }
+                        
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
                             case BlockType.Woodbox: ct = ClearType.Woodbox; break;

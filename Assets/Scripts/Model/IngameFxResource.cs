@@ -312,4 +312,12 @@ public class IngameFxResource : MonoBehaviour
         GameObject prefabObj = Instantiate(targetPrefab);
         prefabObj.transform.position = pos;
     }
+
+    public void InstantiateExplodeObj(BlockType blockType, Vector3 pos, Vector3 scale)
+    {
+        GameObject targetPrefab = this.GetPrefab(blockType);
+        GameObject prefabObj = Instantiate(targetPrefab);
+        prefabObj.transform.position = pos;
+        prefabObj.transform.localScale = scale;
+    }
 }
