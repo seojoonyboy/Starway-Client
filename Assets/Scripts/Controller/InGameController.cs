@@ -124,7 +124,7 @@ public class InGameController : BaseController
     void Start()
     {
         isLocked = false;
-        isPopupAppeared = false;
+        isGameOverPopupAppeared = false;
         isWorkCardSkill = false;
         
         // this.sceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -459,15 +459,12 @@ public class InGameController : BaseController
         });
     }
 
-    private bool isPopupAppeared = false;
+    private bool isGameOverPopupAppeared = false;
     private void CheckResultModalNeedCondition()
     {
-        if(this.isPopupAppeared) return;
-        
         //클리어 했는가?
         if (this.stage.IsCleared)
         {
-            this.isPopupAppeared = true;
             stageController.lockInput = true;
             this.OpenStageClearPopup();
             return;
@@ -490,7 +487,6 @@ public class InGameController : BaseController
             //턴 수가 남았는가?
             if (this.stage.remainTurn <= 0)
             {
-                this.isPopupAppeared = true;
                 stageController.lockInput = true;
                 this.OpenGameOverPopup();
                 return;
@@ -642,10 +638,11 @@ public class InGameController : BaseController
     
     private void OpenGameOverPopup()
     {
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        GameScene.Instance.GoodsView.gameObject.SetActive(true);
-        GameScene.Instance.GoodsView.OnPopupAppearMode();
+        if(this.isGameOverPopupAppeared) return;
+        this.isGameOverPopupAppeared = true;
         
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
         //인게임 블록 터치 lock
         stageController.lockInput = true;
         
@@ -657,11 +654,22 @@ public class InGameController : BaseController
             textures.Add(texture);
         }
         
-        //도전모드 무한모드에서는 이어하기 팝업이 등장하지 않음
-        if (selectedStageDto.mode != StageMode.NORMAL)
+        //일반 스테이지가 아닌 경우
+        if (isScoreModeSelected)
         {
-            //최종 실패 팝업 띄움
-            this.OpenFinalFailedPopup();
+            if (isScoreModeSelected)
+            {
+                //신규모드에 대한 결과화면을 띄움
+                if(this.stage.mode == Mode.NormalAndTime) this.OpenNormalAndTimeAttackModeFinalFailedPopup();
+                else this.OpenTimeAttackFinalPopup();
+            }
+            return;
+        }
+        //일반 스테이지인 경우
+        else if(selectedStageDto.mode != StageMode.NORMAL)
+        {
+            //도전모드 무한모드에서는 이어하기 팝업이 등장하지 않고 바로 최종 실패 팝업을 띄운다.
+            this.OpenNormalModeFinalFailedPopup();
             return;
         }
         
@@ -678,13 +686,13 @@ public class InGameController : BaseController
             //이어하기 가능한 상황
             if (!isFinalFailed)
             {
-                OpenContinueAskPopup(textures);
+                OpenNormalModeContinueAskPopup(textures);
             }
             //이어하기 횟수 초과
             else
             {
                 //최종 실패 팝업 띄움
-                this.OpenFinalFailedPopup();
+                this.OpenNormalModeFinalFailedPopup();
             }
         });
     }
@@ -751,7 +759,7 @@ public class InGameController : BaseController
                                 GameScene.Instance.sceneCam.enabled = false;
                                 
                                 playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
-                                isPopupAppeared = false;
+                                isGameOverPopupAppeared = false;
                             }
                             else
                             {
@@ -790,7 +798,7 @@ public class InGameController : BaseController
                     playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
                     Debug.Log("After Consume Gold : " + playerStorage.Gold);
                     
-                    isPopupAppeared = false;
+                    isGameOverPopupAppeared = false;
                 }
 
                 //Tapjoy Custom Event.
@@ -825,7 +833,7 @@ public class InGameController : BaseController
                     GameScene.Instance.GoodsView.OnPopupAppearMode();
                     ViewController.OpenBuyGoldPopup(() =>
                     {
-                        this.OpenContinueAskPopup(textures);
+                        this.OpenNormalModeContinueAskPopup(textures);
                     });
                 }
                 else
@@ -860,7 +868,7 @@ public class InGameController : BaseController
         });
     }
 
-    private void OpenContinueAskPopup(ArrayList textures)
+    private void OpenNormalModeContinueAskPopup(ArrayList textures)
     {
         ContinueAskPopup.Params csParams = new ContinueAskPopup.Params();
         csParams.isLockBackButton = true;
@@ -926,7 +934,7 @@ public class InGameController : BaseController
                 int targetPrice = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceValue;
                 this.RequestPaymentItemConsumeProtocol(stagePurchaseInfoCode, targetPrice, textures);
                 
-                this.isPopupAppeared = true;
+                this.isGameOverPopupAppeared = true;
 
                 stageController.lockInput = false;
             }
@@ -934,12 +942,29 @@ public class InGameController : BaseController
             else
             {
                 //최종 실패 팝업 띄움
-                this.OpenFinalFailedPopup();
+                this.OpenNormalModeFinalFailedPopup();
             }
         });
     }
 
-    private void OpenFinalFailedPopup()
+    private void OpenTimeAttackFinalPopup()
+    {
+        this.OpenStageClearPopup();
+    }
+
+    private void OpenNormalAndTimeAttackModeFinalFailedPopup()
+    {
+        //최종 실패
+        NormalAndTimeModeResultFailPopup.Params popupParam = new NormalAndTimeModeResultFailPopup.Params();
+        popupParam.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
+
+        Popup.Load("Ingame/NormalAndTimeModeResultFailPopup", popupParam, (popup, result) =>
+        {
+            this.OnClickToLobby();
+        });
+    }
+
+    private void OpenNormalModeFinalFailedPopup()
     {
         GameScene.Instance.GoodsView.gameObject.SetActive(true);
         GameScene.Instance.GoodsView.OnPopupAppearMode();
@@ -1028,7 +1053,7 @@ public class InGameController : BaseController
                     Popup.Load("Loading/IngameLoadingPopup", ingameDescParams, (popup, result) =>
                     {
                         GameScene.Instance.sceneCam.enabled = false;
-                        isPopupAppeared = false;
+                        isGameOverPopupAppeared = false;
                     });
                     
                     SceneController.OpenScene(SceneController.Scene.InGame, () =>
@@ -1211,7 +1236,7 @@ public class InGameController : BaseController
                 //그래도 나가기를 원한다면...
                 if (res.isOnOk)
                 {
-                    this.OpenFinalFailedPopup();
+                    this.OpenNormalModeFinalFailedPopup();
                 }
                 else
                 {
@@ -1301,9 +1326,9 @@ public class InGameController : BaseController
 
     private void OpenStageClearPopup()
     {
-        if(this.isPopupAppeared) return;
+        if(this.isGameOverPopupAppeared) return;
+        this.isGameOverPopupAppeared = true;
         
-        this.isPopupAppeared = true;
         InGameController.isLocked = true;
         
         StartCoroutine(WaitSec(1.0f, () =>

@@ -6990,6 +6990,14 @@ namespace com.snowballs.SWHJ.client.model
             return this.scoreModeImageSetDataDict[scoreModeInfoCode].resultSmallImageFullPath[imageCode];
         }
 
+        public int GetResultSmallTextureCount(int scoreModeInfoCode)
+        {
+            if (this.scoreModeImageSetDataDict == null) return 0;
+            if (!this.scoreModeImageSetDataDict.ContainsKey(scoreModeInfoCode)) return 0;
+
+            return this.scoreModeImageSetDataDict[scoreModeInfoCode].resultSmallImageFullPath.Count;
+        }
+
         public string GetTitleTexturePath(int scoreModeInfoCode)
         {
             if (this.scoreModeImageSetDataDict == null) return null;
