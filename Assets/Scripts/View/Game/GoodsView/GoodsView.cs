@@ -475,6 +475,13 @@ namespace com.snowballs.SWHJ.client.view
 
                     UpdateText(PaymentItem.Gold,goldCount, playerGold);
                     break;
+                case PaymentItem.Heart:
+                    playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    var playerHeart = (int)playerStorage.Heart;
+                    playerHeart = playerHeart + count;
+
+                    //UpdateText(PaymentItem.Gold, goldCount, playerHeart);
+                    break;
                 case PaymentItem.FreeDiamond:
                     playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                     var playerDia = (int)playerStorage.Diamond;
