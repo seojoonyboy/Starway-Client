@@ -17,10 +17,7 @@ public class GoodsItemView : View
 
     public void ToggleButton(bool isOn)
     {
-        if(this.plusIcon != null)
-        {
-            this.plusIcon.SetActive(isOn);
-        }        
+        this.plusIcon.SetActive(isOn);
         this.button.interactable = isOn;
     }
 
