@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -56,6 +57,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 this.scoreCoroutine = 
                     CoroutineTaskManager.AddTask(this.InitScores(p));
             });
+            
+            touchToExitText
+                .DOColor(
+                    new Color32(255, 255, 255, 0), 1.0f)
+                .SetEase(Ease.Linear)
+                .SetLoops(-1, LoopType.Yoyo);
         }
         
         public void InitBackgroundImage(int scoreModeInfoCode, Action cb)
@@ -172,6 +179,11 @@ namespace com.snowballs.SWHJ.client.view.ingame
             base.OnClickToExit();
             
             this.onClickToExitCallback?.Invoke();
+        }
+        
+        private void OnDestroy()
+        {
+            touchToExitText.DOKill();
         }
     }
 }

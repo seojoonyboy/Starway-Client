@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Artistar.Puzzle.Core;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -24,6 +25,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
             this.InitScores(p);
+            
+            touchToExitText
+                .DOColor(
+                    new Color32(255, 255, 255, 0), 1.0f)
+                .SetEase(Ease.Linear)
+                .SetLoops(-1, LoopType.Yoyo);
         }
         
         public void InitLocales()
@@ -31,16 +38,18 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.touchToExitText.text = LocaleController.GetSystemLocale(477);
         }
 
-        public void InitScores(Params p)
-        {
-            
-        }
+        public void InitScores(Params p) { }
         
         public override void OnClickToExit()
         {
             base.OnClickToExit();
             
             this.onClickToExitCallback?.Invoke();
+        }
+        
+        private void OnDestroy()
+        {
+            touchToExitText.DOKill();
         }
     }
 }
