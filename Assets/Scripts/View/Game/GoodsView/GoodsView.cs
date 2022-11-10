@@ -95,7 +95,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case SceneController.Scene.Lobby:
                     this.gameObject.SetActive(true);
-                    this.OnHeartGoldDiaMode(new Vector2(-270, -10));
+                    this.OnHeartGoldDiaMode(new Vector2(-210, -10));
                     break;
 
                 case SceneController.Scene.SelectCard:
@@ -110,7 +110,7 @@ namespace com.snowballs.SWHJ.client.view
 
                 case SceneController.Scene.Shop:
                     this.gameObject.SetActive(true);
-                    
+                    this.mailBox.gameObject.SetActive(false);
                     break;
             }
         }
@@ -174,6 +174,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.normalTicketCount.text = playerStorage.NormalTicket.ConvertCommaString();
                     break;
             }
+            this.mailBox.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -191,7 +192,7 @@ namespace com.snowballs.SWHJ.client.view
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicketItemView.gameObject.SetActive(false);
             this.decoTicketItemView.gameObject.SetActive(false);
-            this.mailBox.gameObject.SetActive(false);
+            this.mailBox.gameObject.SetActive(false);            
         }
 
         /// <summary>
@@ -202,7 +203,7 @@ namespace com.snowballs.SWHJ.client.view
             this.horizontalLayoutGroup
                 .GetComponent<RectTransform>().anchoredPosition = new Vector2(-358, -10);
             this.diamondItemView.gameObject.SetActive(true);
-            this.mileageItemView.gameObject.SetActive(true);
+            this.mileageItemView.gameObject.SetActive(true);            
             
             this.decoTicketItemView.gameObject.SetActive(PaymentItem.DecoTicket == ticketType);
             this.eventTicket.gameObject.SetActive(PaymentItem.EventTicket == ticketType);
@@ -210,7 +211,7 @@ namespace com.snowballs.SWHJ.client.view
             
             this.heartItemView.gameObject.SetActive(false);
             this.goldItemView.gameObject.SetActive(false);
-            this.mailBox.gameObject.SetActive(false);
+            this.mailBoxItemView.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -269,6 +270,7 @@ namespace com.snowballs.SWHJ.client.view
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicket.gameObject.SetActive(false);
             this.mileage.gameObject.SetActive(false);
+            this.mailBox.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -289,6 +291,7 @@ namespace com.snowballs.SWHJ.client.view
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicketItemView.gameObject.SetActive(false);
             this.mileage.gameObject.SetActive(false);
+            this.mailBox.gameObject.SetActive(false);
         }
 
         public void OffPopupAppearMode()
