@@ -8055,6 +8055,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 1305377136}
   skill: {fileID: 966246204}
   card: {fileID: 525032637}
+  level: {fileID: 1360051467}
 --- !u!1 &176484707
 GameObject:
   m_ObjectHideFlags: 0
@@ -13337,6 +13338,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 474906357}
   skill: {fileID: 867647388}
   card: {fileID: 1677404650}
+  level: {fileID: 0}
 --- !u!1 &279120320
 GameObject:
   m_ObjectHideFlags: 0
@@ -16078,6 +16080,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 552595776}
   skill: {fileID: 617637681}
   card: {fileID: 782417392}
+  level: {fileID: 0}
 --- !u!1 &339080853
 GameObject:
   m_ObjectHideFlags: 0
@@ -16138,6 +16141,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 1022191254}
   skill: {fileID: 1169940318}
   card: {fileID: 459105224}
+  level: {fileID: 0}
 --- !u!1 &339628240
 GameObject:
   m_ObjectHideFlags: 0
@@ -18473,6 +18477,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 1066180380}
   skill: {fileID: 1384785552}
   card: {fileID: 1881076765}
+  level: {fileID: 0}
 --- !u!1 &367748269
 GameObject:
   m_ObjectHideFlags: 0
@@ -21229,6 +21234,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 1485873096}
   skill: {fileID: 1779380797}
   card: {fileID: 993044029}
+  level: {fileID: 0}
 --- !u!1 &411818988
 GameObject:
   m_ObjectHideFlags: 0
@@ -30642,6 +30648,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 1703829638}
   skill: {fileID: 1824642170}
   card: {fileID: 844484208}
+  level: {fileID: 142571207}
 --- !u!1 &579716759
 GameObject:
   m_ObjectHideFlags: 0
@@ -33175,7 +33182,7 @@ RectTransform:
   m_GameObject: {fileID: 634372381}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.00032, y: 1.00032, z: 1.00032}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1999881816}
@@ -33184,9 +33191,9 @@ RectTransform:
   m_Father: {fileID: 3388460}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 761.00006}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -199}
   m_SizeDelta: {x: 0, y: 360}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &634372383
@@ -36900,6 +36907,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 1432894312}
   skill: {fileID: 924610320}
   card: {fileID: 831505772}
+  level: {fileID: 0}
 --- !u!1 &701462436
 GameObject:
   m_ObjectHideFlags: 0
@@ -43162,6 +43170,141 @@ RectTransform:
   m_AnchoredPosition: {x: 304, y: -614}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &823275021
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 823275022}
+  - component: {fileID: 823275024}
+  - component: {fileID: 823275023}
+  m_Layer: 5
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &823275022
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823275021}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 971387733}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -71.6}
+  m_SizeDelta: {x: 171, y: 55.2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &823275023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823275021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\uD480\uD30C\uCE20\n\uC7A5\uCC29\uC911"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4290678590
+  m_fontColor: {r: 0.24313726, g: 0.56078434, b: 0.74509805, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 22
+  m_fontSizeBase: 32
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 22
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: -20
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &823275024
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823275021}
+  m_CullTransparentMesh: 1
 --- !u!1 &826361451
 GameObject:
   m_ObjectHideFlags: 0
@@ -48501,6 +48644,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 223228509}
   skill: {fileID: 1920226437}
   card: {fileID: 546525411}
+  level: {fileID: 779075429}
 --- !u!1 &934526602
 GameObject:
   m_ObjectHideFlags: 0
@@ -50500,6 +50644,7 @@ RectTransform:
   - {fileID: 347726109}
   - {fileID: 42705875}
   - {fileID: 2109328006}
+  - {fileID: 971387733}
   m_Father: {fileID: 2041468755}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -51080,6 +51225,141 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 971031463}
   m_CullTransparentMesh: 1
+--- !u!1 &971387732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 971387733}
+  - component: {fileID: 971387735}
+  - component: {fileID: 971387734}
+  - component: {fileID: 971387736}
+  m_Layer: 5
+  m_Name: DecoFullPart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &971387733
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971387732}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.00032, y: 1.00032, z: 1.00032}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 823275022}
+  m_Father: {fileID: 964772723}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 140, y: 0}
+  m_SizeDelta: {x: 98, y: 98}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &971387734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971387732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: ec9c60e71581c274bb3823a17fb6b5a0, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &971387735
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971387732}
+  m_CullTransparentMesh: 1
+--- !u!114 &971387736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971387732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 971387734}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2041468756}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardSelectView,
+          Assembly-CSharp
+        m_MethodName: OnClickDecoArea
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 971387732}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &973389361
 GameObject:
   m_ObjectHideFlags: 0
@@ -57636,6 +57916,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 986845675}
   skill: {fileID: 857225305}
   card: {fileID: 1823826042}
+  level: {fileID: 0}
 --- !u!1 &1102839040
 GameObject:
   m_ObjectHideFlags: 0
@@ -63795,6 +64076,7 @@ RectTransform:
   - {fileID: 1580453522}
   - {fileID: 273701046}
   - {fileID: 1758948338}
+  - {fileID: 1828941714}
   m_Father: {fileID: 2099189390}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -63821,6 +64103,9 @@ MonoBehaviour:
   scroller: {fileID: 1359257337}
   cellViewPrefab: {fileID: 3917757799668142669, guid: a55673844f48b174aa98fd0e94211073, type: 3}
   flickSnap: {fileID: 1359257335}
+  package: {fileID: 273701045}
+  decoButton: {fileID: 1758948337}
+  none: {fileID: 1828941713}
 --- !u!1 &1239467163
 GameObject:
   m_ObjectHideFlags: 0
@@ -70284,6 +70569,7 @@ MonoBehaviour:
   enjoyButton: {fileID: 0}
   messageButton: {fileID: 0}
   decoAreaButton: {fileID: 0}
+  fullPartsDecoAreaButton: {fileID: 0}
   enableMenu: {fileID: 0}
   disableMenu: {fileID: 0}
   disableLineBarObj: {fileID: 0}
@@ -70320,7 +70606,7 @@ MonoBehaviour:
   upColor: {r: 0, g: 0, b: 0, a: 0}
   artistName: {fileID: 0}
   themeText: {fileID: 0}
-  cardText: {fileID: 0}
+  artistText: {fileID: 0}
   starObj: {fileID: 0}
   stars: []
   gradeUpButton: {fileID: 0}
@@ -76589,6 +76875,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 667684250}
   skill: {fileID: 408216652}
   card: {fileID: 813211508}
+  level: {fileID: 0}
 --- !u!1 &1484471916
 GameObject:
   m_ObjectHideFlags: 0
@@ -77374,6 +77661,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 476077523}
   skill: {fileID: 2081103132}
   card: {fileID: 1342974410}
+  level: {fileID: 0}
 --- !u!1 &1504095403
 GameObject:
   m_ObjectHideFlags: 0
@@ -79654,6 +79942,8 @@ MonoBehaviour:
   parent: {fileID: 710151874}
   price: {fileID: 1597706759}
   levelUpButton: {fileID: 164254125}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  notEnoughColor: {r: 0.7882353, g: 0.23529412, b: 0.23529412, a: 1}
 --- !u!1 &1553918044
 GameObject:
   m_ObjectHideFlags: 0
@@ -85586,6 +85876,82 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -346}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1681993851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1681993852}
+  - component: {fileID: 1681993854}
+  - component: {fileID: 1681993853}
+  m_Layer: 0
+  m_Name: Background
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1681993852
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681993851}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1828941714}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 790, y: 198}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1681993853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681993851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 3c2aa33a56f63e345917f3d4aa219a67, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1681993854
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681993851}
+  m_CullTransparentMesh: 1
 --- !u!1 &1682592748
 GameObject:
   m_ObjectHideFlags: 0
@@ -88959,6 +89325,7 @@ MonoBehaviour:
   gradeJewelSprites: {fileID: 1120356702}
   skill: {fileID: 1366509082}
   card: {fileID: 1808394686}
+  level: {fileID: 2051161577}
 --- !u!1 &1767810031
 GameObject:
   m_ObjectHideFlags: 0
@@ -92929,6 +93296,44 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1828040650}
   m_CullTransparentMesh: 1
+--- !u!1 &1828941713
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1828941714}
+  m_Layer: 0
+  m_Name: None
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1828941714
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828941713}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1681993852}
+  - {fileID: 1870095316}
+  m_Father: {fileID: 1238394377}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -10}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1829808812
 GameObject:
   m_ObjectHideFlags: 0
@@ -95432,6 +95837,141 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1868851533}
+  m_CullTransparentMesh: 1
+--- !u!1 &1870095315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1870095316}
+  - component: {fileID: 1870095318}
+  - component: {fileID: 1870095317}
+  m_Layer: 5
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1870095316
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870095315}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.00032, y: 1.00032, z: 1.00032}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1828941714}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -105, y: -51}
+  m_SizeDelta: {x: 360, y: 42.9}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1870095317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870095315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\uD480\uD30C\uCE20 \uCE74\uB4DC\uB294 \uAFB8\uBBF8\uAE30\uAC00 \uBD88\uAC00\uD569\uB2C8\uB2E4."
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4285084728
+  m_fontColor: {r: 0.21960784, g: 0.20392157, b: 0.4117647, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 20
+  m_fontSizeBase: 31
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 10
+  m_fontSizeMax: 20
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1870095318
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870095315}
   m_CullTransparentMesh: 1
 --- !u!1 &1871152559
 GameObject:
@@ -101627,7 +102167,7 @@ GameObject:
   - component: {fileID: 2015886782}
   - component: {fileID: 2015886781}
   m_Layer: 5
-  m_Name: CardTitle
+  m_Name: ArtistTitle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101673,7 +102213,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uCE74\uB4DC\uBA85 \uC774\uB984"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
   m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
@@ -102622,9 +103162,10 @@ MonoBehaviour:
   exp: {fileID: 1303079411}
   value: {fileID: 752144168}
   valueSprites: {fileID: 752144170}
-  enjoyButton: {fileID: 0}
-  messageButton: {fileID: 0}
-  decoAreaButton: {fileID: 0}
+  enjoyButton: {fileID: 347726110}
+  messageButton: {fileID: 42705876}
+  decoAreaButton: {fileID: 2109328007}
+  fullPartsDecoAreaButton: {fileID: 971387736}
   enableMenu: {fileID: 1624546678}
   disableMenu: {fileID: 1789992473}
   disableLineBarObj: {fileID: 1030987105}
@@ -102661,7 +103202,7 @@ MonoBehaviour:
   upColor: {r: 0, g: 0, b: 0, a: 0}
   artistName: {fileID: 1072149100}
   themeText: {fileID: 1669134313}
-  cardText: {fileID: 2015886781}
+  artistText: {fileID: 2015886781}
   starObj: {fileID: 382628282}
   stars:
   - {fileID: 612033793}

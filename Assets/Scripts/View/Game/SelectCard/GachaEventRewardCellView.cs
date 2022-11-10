@@ -12,11 +12,11 @@ using UnityEngine.UI;
 
 public class GachaEventRewardCellView : EnhancedScrollerCellView
 {
-
+    [SerializeField] private TMP_Text index;
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text desc;
 
-    [SerializeField] private Button receiveButton;
+  //  [SerializeField] private Button receiveButton;
 
     public delegate Param OnGetParamDelegate(GachaEventRewardCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
@@ -34,6 +34,8 @@ public class GachaEventRewardCellView : EnhancedScrollerCellView
 
     public class Param
     {
+        public string index;
+
         public string title;
         public string desc;
 
@@ -45,10 +47,12 @@ public class GachaEventRewardCellView : EnhancedScrollerCellView
         {
             var p = this.onGetParamDelegate(this, this.dataIndex);
 
+            this.index.text = p.index;
+
             this.title.text = p.title;
             this.desc.text = p.desc;
 
-            this.receiveButton.interactable = (p.viewType == ViewType.Receive) ? true : false;
+          //  this.receiveButton.interactable = (p.viewType == ViewType.Receive) ? true : false;
         }
     }
 

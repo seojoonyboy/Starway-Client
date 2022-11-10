@@ -82,6 +82,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Button enjoyButton;
         [SerializeField] private Button messageButton;
         [SerializeField] private Button decoAreaButton;
+        [SerializeField] private Button fullPartsDecoAreaButton;
 
 
         [SerializeField] private GameObject enableMenu;
@@ -96,7 +97,7 @@ namespace com.snowballs.SWHJ.client.view
             public WWWFile.DownloadPath artistNamePath;
 
             public string themeText;
-            public string cardText;
+            public string artistText;
 
             public string levelTitle;
             public string levelText;
@@ -121,6 +122,8 @@ namespace com.snowballs.SWHJ.client.view
             public string scoreModeBonusTitle;
             public string decoBonusTitle;
             public string decoBonusScore;
+
+            public bool isFullPartsCard;
 
             public bool isEquip;
 
@@ -205,6 +208,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Button levelUpButton;
         [SerializeField] private Button decoButton;
 
+
         [SerializeField] private GameObject blind;
 
 
@@ -214,7 +218,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private RawImage artistName;
         [SerializeField] private TMP_Text themeText;
-        [SerializeField] private TMP_Text cardText;
+        [SerializeField] private TMP_Text artistText;
 
         [SerializeField] private GameObject starObj;
         [SerializeField] private GameObject[] stars;
@@ -321,16 +325,27 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        public void ChangeCardView(CardState state)
+        public void ChangeCardView(Params param)
         {
-            this.cardState = state;
+            this.cardState = param.cardState;
 
-            switch(state)
+            switch(param.cardState)
             {
                 case CardState.Enable:
                     this.detailButtons.gameObject.SetActive(true);
                     this.levelUpButton.gameObject.SetActive(true);
-                    this.decoButton.gameObject.SetActive(true);
+
+                    if (param.isFullPartsCard)
+                    {
+                        this.decoAreaButton.gameObject.SetActive(false);
+                        this.fullPartsDecoAreaButton.gameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        this.decoAreaButton.gameObject.SetActive(true);
+                        this.fullPartsDecoAreaButton.gameObject.SetActive(false);
+                    }
+
                     this.blind.gameObject.SetActive(false);
 
                     this.enableMenu.gameObject.SetActive(true);
@@ -343,7 +358,9 @@ namespace com.snowballs.SWHJ.client.view
                 case CardState.Disable:
                     this.detailButtons.gameObject.SetActive(false);
                     this.levelUpButton.gameObject.SetActive(false);
+
                     this.decoButton.gameObject.SetActive(false);
+                   // this.fullPartsDecoAreaButton.gameObject.SetActive(false);
                     this.blind.gameObject.SetActive(true);
 
                     this.enableMenu.gameObject.SetActive(false);
@@ -361,7 +378,7 @@ namespace com.snowballs.SWHJ.client.view
             this.artistName.SetTexture(param.artistNamePath, true);
 
             this.themeText.text = param.themeText;
-            this.cardText.text = param.cardText;
+            this.artistText.text = param.artistText;
 
             this.levelTitle.text = param.levelTitle;
             this.levelText.text = param.levelText;
@@ -397,7 +414,9 @@ namespace com.snowballs.SWHJ.client.view
                     this.levelSectionObj.gameObject.SetActive(true);
                     this.levelHelpButton.gameObject.SetActive(true);
                     this.blockScoreGroup.gameObject.SetActive(true);
-                    this.bonusScoreGroup.gameObject.SetActive(true);
+
+                    this.bonusScoreGroup.gameObject.SetActive(!param.isFullPartsCard);
+
                     this.expText.gameObject.SetActive(true);
 
                     this.scoreModeTitle.text = param.scoreModeTitle;
@@ -526,7 +545,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.scrollrect.verticalNormalizedPosition = 1f - value;
             }*/
 
-            this.ChangeCardView(param.cardState);
+            this.ChangeCardView(param);
         }
 
 

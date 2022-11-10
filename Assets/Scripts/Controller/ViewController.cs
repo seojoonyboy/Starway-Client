@@ -26,11 +26,11 @@ public static class ViewController
 
         param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Small);
 
-        if (cardItem.grade == CardGradeType.None)
+        /*if (cardItem.grade == CardGradeType.None)
         {
             return param;
-        }
-
+        }*/
+        
         param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Small);
 
         param.LTPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Small);
@@ -56,10 +56,10 @@ public static class ViewController
 
         param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Large);
 
-        if (cardItem.grade == CardGradeType.None)
+        /*if (cardItem.grade == CardGradeType.None)
         {
             return param;
-        }
+        }*/
 
         param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Large);
 

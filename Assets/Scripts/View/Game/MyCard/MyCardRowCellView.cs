@@ -50,6 +50,10 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject infoNameObj;
         [SerializeField] private TMP_Text infoNameText;
 
+        [SerializeField] private GameObject fullDecoObj;
+        [SerializeField] private GameObject selectedDecoObj;
+        [SerializeField] private TMP_Text notSelectedText;
+
 
         [Header("Tween")]
         [SerializeField] private float startPos;
@@ -67,6 +71,11 @@ namespace com.snowballs.SWHJ.client.view
 
             public bool isEquip;
             public int equipIndex;
+
+            // 꾸미기 선택에서만 사용.
+            public bool isSelectedDeco;
+            public bool isFullDecoCard;
+            public string notSelectedText;
 
             public bool isNew;
             public bool isRed;
@@ -108,6 +117,15 @@ namespace com.snowballs.SWHJ.client.view
                     this.redMark.gameObject.SetActive(false);
                     this.newMark.gameObject.SetActive(false);
                     this.starObj.gameObject.SetActive(false);
+
+                    if (this.fullDecoObj != null)
+                    {
+                        this.fullDecoObj.gameObject.SetActive(false);
+                    }
+                    if (this.selectedDecoObj != null)
+                    {
+                        this.selectedDecoObj.gameObject.SetActive(false);
+                    }
                 }
                 else
                 {
@@ -138,7 +156,28 @@ namespace com.snowballs.SWHJ.client.view
                     else
                     {
                         this.equip.gameObject.SetActive(false);
-                    }          
+                    }
+
+                    if (this.selectedDecoObj != null)
+                    {
+                        this.selectedDecoObj.gameObject.SetActive(param.isSelectedDeco);
+                    }
+
+                    if (param.isFullDecoCard)
+                    {
+                        if (fullDecoObj != null)
+                        {
+                            this.fullDecoObj.gameObject.SetActive(true);
+                            this.notSelectedText.text = param.notSelectedText;
+                        }
+                    }
+                    else
+                    {
+                        if (fullDecoObj != null)
+                        {
+                            this.fullDecoObj.gameObject.SetActive(false);
+                        }
+                    }
                 }
 
 
@@ -172,6 +211,14 @@ namespace com.snowballs.SWHJ.client.view
                 this.redMark.gameObject.SetActive(false);
                 this.infoObj.gameObject.SetActive(false);
                 this.equip.gameObject.SetActive(false);
+                if (this.fullDecoObj != null)
+                {
+                    this.fullDecoObj.gameObject.SetActive(false);
+                }
+                if (this.selectedDecoObj != null)
+                {
+                    this.selectedDecoObj.gameObject.SetActive(false);
+                }
             }
         }
 

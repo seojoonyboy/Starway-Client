@@ -2337,6 +2337,12 @@ namespace com.snowballs.SWHJ.client.model
                 get
                 {
                     int score = 0;
+
+                    if(this.CardData.IsFullPartsCard)
+                    {
+                        return score;
+                    }
+
                     if (Raw.parts != null)
                     {
                         foreach (PartDto part in Raw.parts)

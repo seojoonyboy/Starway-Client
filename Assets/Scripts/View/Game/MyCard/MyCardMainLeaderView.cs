@@ -24,6 +24,7 @@ namespace com.snowballs.SWHJ.client.view
             public CardGradeType grade;
             public CardSmallView.Params cardParam;
             public WWWFile.DownloadPath skillIcon;
+            public string level;
         }
 
         [SerializeField] TMP_Text index;
@@ -40,6 +41,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] RawImage skill;
         [SerializeField] private CardSmallView card;
+
+        [SerializeField] private TMP_Text level;
 
         public void Refresh(Param param)
         {
@@ -62,6 +65,11 @@ namespace com.snowballs.SWHJ.client.view
                 if (this.skill != null)
                 {
                     this.skill.SetTexture(param.skillIcon, true);
+                }
+
+                if (this.level != null)
+                {
+                    this.level.text = param.level;
                 }
 
                 this.card.Refresh(param.cardParam);

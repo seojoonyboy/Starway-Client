@@ -31,11 +31,15 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Button levelUpButton;
 
+        [SerializeField] private Color normalColor;
+        [SerializeField] private Color notEnoughColor;
+
         public class Params
         {
             public List<MyCardLevelItemView.Params> itemParams;
 
             public string price;
+            public bool isNotEnough;
             public bool isLevelUp;
         }
 
@@ -72,6 +76,11 @@ namespace com.snowballs.SWHJ.client.view
 
 
             this.price.text = param.price;
+
+
+            this.price.color = (param.isNotEnough) ? this.notEnoughColor : this.normalColor;
+
+
             this.levelUpButton.interactable = param.isLevelUp;
 
 

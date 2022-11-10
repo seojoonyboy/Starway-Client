@@ -338,15 +338,15 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
                 case PopupType.Decoration:
 
-                    if (decoCard == null)
+                    if (Cards[dataIndex].CardData.IsFullPartsCard)
                     {
-                        param.isEquip = false;
+                        param.isFullDecoCard = true;
+                        param.notSelectedText = "선택불가";
                     }
                     else
                     {
-                        param.isEquip = (decoCard == Cards[dataIndex]);
-
-                        param.equipIndex = 0;
+                        param.isFullDecoCard = false;
+                        param.isSelectedDeco = (decoCard == null) ? false : (decoCard == Cards[dataIndex]);
                     }
 
                     break;
