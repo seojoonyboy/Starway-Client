@@ -71,22 +71,23 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private CanvasGroup getGoldCanvas;
         [SerializeField] private Animation getGoldAnim;
         [SerializeField] private TMP_Text getGoldCount;
+                
 
         public Transform GoldTextPos => this.gold.transform.Find("Count");
         public Transform HeartTextPos => this.heart.transform.Find("Time");
-        public Transform GoldBgPos => this.gold.transform.Find("Background");
-        public Transform GoldIconPos => this.gold.transform.Find("Icon");
-        public Transform GoldPointPos => this.gold.transform.Find("Point");
+        //public Transform GoldBgPos => this.gold.transform.Find("Background");
+        public Transform GoldIconPos => this.gold.transform.GetChild(3).Find("Icon");
+        //public Transform GoldPointPos => this.gold.transform.Find("Point");
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
-        public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
+        public Transform FreeDiamondIconPos => this.diamond.transform.GetChild(1).Find("Icon");
         
         public Image HeartIconImage => this.heartIconImage;
         private void Awake()
-        {
+        {            
             Instance = this;
         }
         public void SceneChangeRefresh(SceneController.Scene scene)
-        {
+        {            
             switch (scene)
             {
                 case SceneController.Scene.Lobby:

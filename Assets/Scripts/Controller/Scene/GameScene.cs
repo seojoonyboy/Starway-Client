@@ -150,6 +150,7 @@ namespace com.snowballs.SWHJ.presenter
         public static int dummyDiaCount = 0;
 
         [SerializeField] private GameObject newMark;
+        public GameObject _newMark => this.newMark;
 
 
         void Start()

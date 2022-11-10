@@ -17,6 +17,7 @@ using Unity.VisualScripting;
 using Sequence = DG.Tweening.Sequence;
 using com.snowballs.SWHJ.client.model;
 using System.Management;
+using UnityEngine.UIElements;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -46,7 +47,9 @@ public class GoodsEffects : MonoBehaviour
     GameObject copyGoldPoint;
     GameObject copyHeartPoint;
     GameObject copyDiaPoint;
-    
+
+    public Vector3 plus;
+
     // 복사할 오브젝트를 한개만 관리할수있도록 해주는 변수
     static bool goldLive = false;
     static bool heartLive = false;
@@ -418,7 +421,8 @@ public class GoodsEffects : MonoBehaviour
                 end = new Vector3(-247.6f, 894f, 0f);
                 break;
             case PaymentItem.Gold:
-                end = new Vector3(2, 894, 0f);
+                //end = new Vector3(2, 894, 0f);
+                end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(300, 910, 0);
                 break;                
         }
 
