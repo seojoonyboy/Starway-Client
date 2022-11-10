@@ -66,11 +66,16 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text mileageCount;
         [SerializeField] private GoodsItemView mileageItemView;
 
+        [SerializeField] private GameObject mailBox;
+        [SerializeField] private GoodsItemView mailBoxItemView;
+
         [SerializeField] private Image heartIconImage;
 
         [SerializeField] private CanvasGroup getGoldCanvas;
         [SerializeField] private Animation getGoldAnim;
         [SerializeField] private TMP_Text getGoldCount;
+
+        public Vector3 plus;
                 
 
         public Transform GoldTextPos => this.gold.transform.Find("Count");
@@ -92,7 +97,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case SceneController.Scene.Lobby:
                     this.gameObject.SetActive(true);
-                    this.OnHeartGoldDiaMode(new Vector2(-270, -10));
+                    this.OnHeartGoldDiaMode(new Vector2(10, 5));                    
                     break;
 
                 case SceneController.Scene.SelectCard:
@@ -107,7 +112,7 @@ namespace com.snowballs.SWHJ.client.view
 
                 case SceneController.Scene.Shop:
                     this.gameObject.SetActive(true);
-                    
+                    this.mailBox.gameObject.SetActive(false);
                     break;
             }
         }
@@ -171,6 +176,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.normalTicketCount.text = playerStorage.NormalTicket.ConvertCommaString();
                     break;
             }
+            this.mailBox.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -188,6 +194,7 @@ namespace com.snowballs.SWHJ.client.view
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicketItemView.gameObject.SetActive(false);
             this.decoTicketItemView.gameObject.SetActive(false);
+            this.mailBox.gameObject.SetActive(false);            
         }
 
         /// <summary>
@@ -198,7 +205,7 @@ namespace com.snowballs.SWHJ.client.view
             this.horizontalLayoutGroup
                 .GetComponent<RectTransform>().anchoredPosition = new Vector2(-358, -10);
             this.diamondItemView.gameObject.SetActive(true);
-            this.mileageItemView.gameObject.SetActive(true);
+            this.mileageItemView.gameObject.SetActive(true);            
             
             this.decoTicketItemView.gameObject.SetActive(PaymentItem.DecoTicket == ticketType);
             this.eventTicket.gameObject.SetActive(PaymentItem.EventTicket == ticketType);
@@ -206,6 +213,7 @@ namespace com.snowballs.SWHJ.client.view
             
             this.heartItemView.gameObject.SetActive(false);
             this.goldItemView.gameObject.SetActive(false);
+            this.mailBoxItemView.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -215,23 +223,28 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.horizontalLayoutGroup
                 .GetComponent<RectTransform>().anchoredPosition = panelPos;
+            this.horizontalLayoutGroup.GetComponent<HorizontalLayoutGroup>().spacing = 5;
             this.ToggleAllCanvasOverridingSort(false);
             
             this.heartItemView.gameObject.SetActive(true);
             this.goldItemView.gameObject.SetActive(true);
             this.diamondItemView.gameObject.SetActive(true);
+            this.mailBox.gameObject.SetActive(true);
             
             this.heartItemView.ToggleGraphicRaycaster(true);
             this.diamondItemView.ToggleGraphicRaycaster(true);
             this.goldItemView.ToggleGraphicRaycaster(true);
+            this.mailBoxItemView.ToggleGraphicRaycaster(true);
             
             this.heartItemView.ToggleCanvasOverridingSort(false);
             this.diamondItemView.ToggleCanvasOverridingSort(false);
             this.goldItemView.ToggleCanvasOverridingSort(false);
+            this.mailBoxItemView.ToggleCanvasOverridingSort(false);
             
             this.heartItemView.ToggleButton(true);
             this.diamondItemView.ToggleButton(true);
             this.goldItemView.ToggleButton(true);
+            this.mailBoxItemView.ToggleButton(true);
             
             //티켓 비활성화
             this.decoTicketItemView.gameObject.SetActive(false);
@@ -259,6 +272,7 @@ namespace com.snowballs.SWHJ.client.view
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicket.gameObject.SetActive(false);
             this.mileage.gameObject.SetActive(false);
+            this.mailBox.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -279,6 +293,7 @@ namespace com.snowballs.SWHJ.client.view
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicketItemView.gameObject.SetActive(false);
             this.mileage.gameObject.SetActive(false);
+            this.mailBox.gameObject.SetActive(false);
         }
 
         public void OffPopupAppearMode()

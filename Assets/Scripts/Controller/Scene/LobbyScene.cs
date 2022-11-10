@@ -119,6 +119,7 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, timeAttack, 600, 500);
+            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, reRank, 0, -500);
 
 
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
