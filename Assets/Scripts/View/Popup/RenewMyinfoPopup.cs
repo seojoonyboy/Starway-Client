@@ -109,7 +109,7 @@ public class RenewMyinfoPopup : Popup
             businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
         }
-        MoveEffect.Show(popup);
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, popup);
     }
 
     public override void Close()
