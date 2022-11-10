@@ -164,6 +164,43 @@ public class ContinueAskPopup : Popup
             {
                 if (isOk)
                 {
+                    if (currencyItem == PaymentItem.FreeDiamond)
+                    {
+                        ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                        {
+                            //다이아몬드 구매팝업 -> 완료
+                            if (_isOnOk)
+                            {
+                                //재화 부족 팝업 닫기
+                                this.OnTriggerX();
+                            }
+                            //다이아몬드 구매팝업 -> 닫기
+                            else
+                            {
+                                this.Show();
+                            }
+                        });
+                    }
+                    else if(currencyItem == PaymentItem.Gold)
+                    {
+                        ViewController.OpenBuyGoldPopup((_isOnOk) =>
+                        {
+                            //골드 구매팝업 -> 완료
+                            if (_isOnOk)
+                            {
+                                //재화 부족 팝업 닫기
+                                this.OnTriggerX();
+                            }
+                            //골드 구매팝업 -> 닫기
+                            else
+                            {
+                                this.Show();
+                            }
+                        });
+                    }
+                }
+                else
+                {
                     this.Show();
                 }
             });

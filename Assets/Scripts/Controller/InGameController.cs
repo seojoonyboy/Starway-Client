@@ -835,10 +835,24 @@ public class InGameController : BaseController
                 {
                     LoadingIndicator.Hide();
                     GameScene.Instance.GoodsView.OnPopupAppearMode();
-                    ViewController.OpenBuyGoldPopup((isOnOk) =>
+                    
+                    int notEnoughPopupCode = 0;
+                    if (itemProductionCode == (int)PaymentItem.Gold)
                     {
-                        this.OpenNormalModeContinueAskPopup(textures);
-                    });
+                        notEnoughPopupCode = 40;
+                        ViewController.OpenBuyGoldPopup((isOnOk) =>
+                        {
+                            this.OpenNormalModeContinueAskPopup(textures);
+                        });
+                    }
+                    else if (itemProductionCode == (int)PaymentItem.FreeDiamond)
+                    {
+                        notEnoughPopupCode = 101;
+                        ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                        {
+                            this.OpenNormalModeContinueAskPopup(textures);
+                        });
+                    }
                 }
                 else
                 {
