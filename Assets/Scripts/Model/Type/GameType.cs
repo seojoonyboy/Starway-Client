@@ -175,4 +175,15 @@ namespace com.snowballs.SWHJ.type
 		Profile,
 		BusinessCard,
 	}
+    public enum MemberType
+    {
+        HONGJOONG,
+        SEONGHWA,
+		YUNHO,
+		YEOSANG,
+		SAN,
+		MINGI,
+		WOOYOUNG,
+		JONGHO
+    }
 }

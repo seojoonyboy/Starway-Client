@@ -109,7 +109,7 @@ public class RenewMyinfoPopup : Popup
             businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
         }
-        MoveEffect.Show(popup);
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, popup);
     }
 
     public override void Close()
@@ -582,12 +582,13 @@ public class RenewMyinfoPopup : Popup
                 //GamePlayer.ChangeProfile(req, dto =>
                 //{
                 //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-
+                
                 GameStorage.PlayerStorage.idCard.Code = BusinessPopup.afterEquip;
-
-                businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
-            TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
-
+                if (GameStorage.PlayerStorage.idCard.Code != -1)
+                {
+                    businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
+                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+                }
 
                 //CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
                 //BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);

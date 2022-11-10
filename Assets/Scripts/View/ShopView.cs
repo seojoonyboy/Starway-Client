@@ -104,18 +104,18 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ToggleType.Mileage:
                     this.mileagePanelView.Refresh();
-                    MoveEffect.CategotyEffect(this.mileageToggleBtn.transform.Find("On").gameObject);
-                    MoveEffect.ShopParticleEffect(this.mileageToggleBtn.transform.Find("Image").gameObject);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.CATRGORY,this.mileageToggleBtn.transform.Find("On").gameObject);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.ShopParticle, this.mileageToggleBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Recommend:
                     this.recommendPanelView.Refresh();
-                    MoveEffect.CategotyEffect(this.recommendPanelBtn.transform.Find("On").gameObject);
-                    MoveEffect.ShopParticleEffect(this.recommendPanelBtn.transform.Find("Image").gameObject);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.CATRGORY, this.recommendPanelBtn.transform.Find("On").gameObject);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.ShopParticle, this.recommendPanelBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Resource:
                     this.resourcePanelView.Refresh();
-                    MoveEffect.CategotyEffect(this.resourcePanelBtn.transform.Find("On").gameObject);
-                    MoveEffect.ShopParticleEffect(this.resourcePanelBtn.transform.Find("Image").gameObject);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.CATRGORY, this.resourcePanelBtn.transform.Find("On").gameObject);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.ShopParticle, this.resourcePanelBtn.transform.Find("Image").gameObject);
                     break;
             }
             

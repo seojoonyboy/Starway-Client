@@ -528,7 +528,7 @@ public static class ViewController
 
 
         param.datas = new SmallList<Data>();
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "획득", FilterType.Grade, gradeDataList, gradeSelectedList,1);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
 
 
@@ -580,7 +580,7 @@ public static class ViewController
 
 
         param.datas = new SmallList<Data>();
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "획득", FilterType.Grade, gradeDataList, gradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "획득", FilterType.Grade, gradeDataList, gradeSelectedList,1);
 
 
         param.selectedList = new Dictionary<FilterType, List<int>>();

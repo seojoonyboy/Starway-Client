@@ -132,6 +132,7 @@ MonoBehaviour:
   group: {fileID: 0}
   background: {fileID: 4356955303463145599}
   remainingTime: {fileID: 163219225678556661}
+  remainingTimeObj: {fileID: 0}
   redDot: {fileID: 0}
 --- !u!1 &4268764556642492644
 GameObject:
@@ -274,8 +275,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "4\uC6D4 14\uC77C\uAE4C\uC9C0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
+  m_sharedMaterial: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
