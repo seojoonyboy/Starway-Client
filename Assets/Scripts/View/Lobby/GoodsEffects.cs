@@ -83,7 +83,7 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareGold(Vector3 start)
     {
-        goldsCount = 0;
+        goldsCount = 1;
         GameObject gold;
         for (int i = 0; i < goldPrefab.Length; i++)
         {            
@@ -96,6 +96,7 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareHeart(Vector3 start)
     {
+        heartCount = 1;
         GameObject heart;
         for (int i = 0; i < heartPrefab.Length; i++)
         {           
@@ -108,7 +109,7 @@ public class GoodsEffects : MonoBehaviour
 
     public void PrepareDiamond(Vector3 start)
     {
-        diaCount = 0;
+        diaCount = 1;
         GameObject diamond;
         for (int i = 0; i < diamondPrefab.Length; i++)
         {                        
@@ -130,6 +131,14 @@ public class GoodsEffects : MonoBehaviour
                 copyGoldPoint.transform.localPosition = new Vector3(copyGoldPoint.transform.localPosition.x - 28.0f, copyGoldPoint.transform.localPosition.y + 25.0f, 0);
                 // 정적변수로 한개만 만들고 활성/비활성
                 goldLive = true;
+                break;
+            case PaymentItem.Heart:
+                copyHeartPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._heart.transform);
+                copyHeartPoint.transform.localPosition = Vector3.zero;
+                // 위치 조절
+                copyHeartPoint.transform.localPosition = new Vector3(copyHeartPoint.transform.localPosition.x - 28.0f, copyHeartPoint.transform.localPosition.y + 25.0f, 0);
+                // 정적변수로 한개만 만들고 활성/비활성
+                diaLive = true;
                 break;
             case PaymentItem.FreeDiamond:
                 copyDiaPoint = Instantiate(GameScene.Instance._point, GoodsView.Instance._dia.transform);
@@ -247,7 +256,7 @@ public class GoodsEffects : MonoBehaviour
                                 heart.SetActive(false);
 
                                 // 임시 상수 지정
-                                if (heartCount == 5)
+                                if (heartCount == amount)
                                 {
                                     if (!heartLive)
                                     {
@@ -260,7 +269,7 @@ public class GoodsEffects : MonoBehaviour
 
                                 }
                                 heartQueue.Enqueue(heart);
-                                heartSequence.Kill(heart);
+                                heartSequence.Kill(true);
                             });
                         }                        
                         else
@@ -273,7 +282,7 @@ public class GoodsEffects : MonoBehaviour
                            {
                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                                heart.SetActive(false);
-                               heartSequence.Kill(heart);
+                               heartSequence.Kill(true);
                            });
                         }                                                                                             
                     }
