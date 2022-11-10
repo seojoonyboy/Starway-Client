@@ -189,24 +189,57 @@ public static class ViewController
     {
         List<ShopGoodsItemView.Param> param = new List<ShopGoodsItemView.Param>();
 
+            for (int i = 0; i < GameStorage.StoreStorage.DiamondStoreDisplayList.Count; i++)
+            {
+                ShopGoodsItemView.Param itemParam = new ShopGoodsItemView.Param();
 
-        for (int i = 0; i < GameStorage.StoreStorage.DiamondStoreDisplayList.Count; i++)
-        {
-            ShopGoodsItemView.Param itemParam = new ShopGoodsItemView.Param();
+                var data = GameStorage.StoreStorage.DiamondStoreDisplayList[i];
+                // 이벤트 가능한지.
+                bool isEvent = false;
+                DiaEvent eventData = null;
 
-            var data = GameStorage.StoreStorage.GoldStoreDisplayList[i];
+                if (SBDataSheet.Instance.DiaEvent.ContainsCode(data.StoreData.DiaEvent))
+                {
+                    eventData = SBDataSheet.Instance.DiaEvent[data.StoreData.DiaEvent];
 
-            itemParam.background = data.ProductImagePath;
-            itemParam.payment = (PaymentItem)data.CurrencyItem;
-            itemParam.price = data.GoodsPrice.ConvertCommaString();
+                    DateTime now = SBTime.Instance.ServerTime;
 
-            itemParam.bouns = (data.StoreData.BonusItemValue > 0) ? string.Format("+{0}", data.StoreData.BonusItemValue.ConvertCommaString()) : string.Empty;
-            itemParam.count = data.StoreData.ProvideItemValue.ConvertCommaString();
+                    if (now >= eventData.DT_SellStartAt && now < eventData.DT_SellEndAt)
+                    {
+                        if ((int)GameStorage.PlayerStorage.GetDiaStoreCounting(data.Code).total < eventData.BuyLimitPerAccount)
+                        {
+                            isEvent = true;
+                        }
+                    }
+                }
 
-            param.Add(itemParam);
-        }
+                itemParam.background = (isEvent) ? TextureController.GetTexturePath(eventData.GetStoreResourceByGoodsImage()) : data.ProductImagePath;
+                itemParam.payment = PaymentItem.None;
 
-        return param;
+                string sku = string.Empty;
+
+#if UNITY_ANDROID
+                sku = data.StoreData.GoogleSku;
+#elif UNITY_IOS
+                sku = data.StoreData.AppleSku;
+#endif
+                itemParam.price = (PurchaseController.GetProductInfo(sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + data.InAppPriceKo.ConvertCommaString(); 
+
+                if (isEvent)
+                {
+                    itemParam.bouns = (eventData.BonusItemValue > 0) ? string.Format("+{0}", eventData.BonusItemValue.ConvertCommaString()) : string.Empty;
+                    itemParam.count = eventData.ProvideDia.ConvertCommaString();
+                }
+                else
+                {
+                    itemParam.bouns = (data.StoreData.BonusItemValue > 0) ? string.Format("+{0}", data.StoreData.BonusItemValue.ConvertCommaString()) : string.Empty;
+                    itemParam.count = data.StoreData.ProvideDia.ConvertCommaString();
+                }
+
+                param.Add(itemParam);
+            }
+
+            return param;
     }
 
 
