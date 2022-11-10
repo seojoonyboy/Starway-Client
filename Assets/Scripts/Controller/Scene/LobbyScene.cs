@@ -124,6 +124,21 @@ namespace com.snowballs.SWHJ.presenter
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
+            this.CheckScoreModeButtonState();
+        }
+
+        public void CheckScoreModeButtonState()
+        {
+            bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
+            
+            //test code
+            isSeasonExist = true;
+            //end test code
+            
+            var lobbyView = this.mainSceneView as LobbyView;
+            
+            if (lobbyView != null) 
+                lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
         }
 
         protected override void OnBack()

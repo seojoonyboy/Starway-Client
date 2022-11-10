@@ -6839,6 +6839,11 @@ namespace com.snowballs.SWHJ.client.model
                 return true;
             else return false;
         }
+        
+        public bool CanActivateScoreModeButton()
+        {
+            return this.NotExpiredSeasons.Count > 0;
+        }
 
         public ScoreModeInfoSon GetScoreModeInfo(int scoreModeInfoCode)
         {
