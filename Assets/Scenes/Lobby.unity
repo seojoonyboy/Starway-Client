@@ -1274,7 +1274,7 @@ GameObject:
   - component: {fileID: 724574978}
   - component: {fileID: 724574981}
   m_Layer: 5
-  m_Name: SkipStageTestButton
+  m_Name: ScoreModeButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5141,6 +5141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   profileButton: {fileID: 0}
   startButton: {fileID: 1557951623}
+  scoreModeButton: {fileID: 724574978}
   stageLevelText: {fileID: 1022699630}
   infiniteModeButtonView: {fileID: 1879311533}
   targetToHideUIs:
