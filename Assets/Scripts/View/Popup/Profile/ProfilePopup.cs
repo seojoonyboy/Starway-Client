@@ -96,7 +96,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         TextSetting();
         SetData();
-        MoveEffect.PopupFadeEffect(bg, 1.0f);
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f, bg);
     }
     public void SetData()
     {

@@ -74,7 +74,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         base.OnOpen();
         TextSetting();
         SetData();
-        MoveEffect.PopupFadeEffect(bg, 1.0f);
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f,bg);
     }
 
 
