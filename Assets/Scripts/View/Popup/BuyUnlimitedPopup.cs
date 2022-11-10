@@ -87,11 +87,11 @@ public class BuyUnlimitedPopup : Popup
             switch (currencyItem)
             {
                 case PaymentItem.Gold:
-                    popupCode = 40;
+                    popupCode = 33;
                     break;
 
                 case PaymentItem.FreeDiamond:
-                    popupCode = 41;
+                    popupCode = 101;
                     break;
                 case PaymentItem.Mileage:
                     popupCode = 42;
