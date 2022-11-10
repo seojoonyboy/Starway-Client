@@ -835,7 +835,7 @@ public class InGameController : BaseController
                 {
                     LoadingIndicator.Hide();
                     GameScene.Instance.GoodsView.OnPopupAppearMode();
-                    ViewController.OpenBuyGoldPopup(() =>
+                    ViewController.OpenBuyGoldPopup((isOnOk) =>
                     {
                         this.OpenNormalModeContinueAskPopup(textures);
                     });

@@ -110,20 +110,40 @@ public class BuyHeartPopup : Popup
             {
                 if (isOnOk)
                 {
-                    ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                    if (currencyItem == PaymentItem.FreeDiamond)
                     {
-                        //다이아몬드 구매팝업 -> 완료
-                        if (_isOnOk)
+                        ViewController.OpenBuyDiamondPopup((_isOnOk) =>
                         {
-                            //재화 부족 팝업 닫기
-                            this.OnTriggerX();
-                        }
-                        //다이아몬드 구매팝업 -> 닫기
-                        else
+                            //다이아몬드 구매팝업 -> 완료
+                            if (_isOnOk)
+                            {
+                                //재화 부족 팝업 닫기
+                                this.OnTriggerX();
+                            }
+                            //다이아몬드 구매팝업 -> 닫기
+                            else
+                            {
+                                this.Show();
+                            }
+                        });
+                    }
+                    else if(currencyItem == PaymentItem.Gold)
+                    {
+                        ViewController.OpenBuyGoldPopup((_isOnOk) =>
                         {
-                            this.Show();
-                        }
-                    });
+                            //골드 구매팝업 -> 완료
+                            if (_isOnOk)
+                            {
+                                //재화 부족 팝업 닫기
+                                this.OnTriggerX();
+                            }
+                            //골드 구매팝업 -> 닫기
+                            else
+                            {
+                                this.Show();
+                            }
+                        });
+                    }
                 }
                 else
                 {

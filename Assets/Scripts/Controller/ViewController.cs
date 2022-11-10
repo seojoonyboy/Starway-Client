@@ -985,7 +985,7 @@ public static class ViewController
     }
 
 
-    public static void OpenBuyGoldPopup(Action callback = null)
+    public static void OpenBuyGoldPopup(Action<bool> callback = null)
     {
         BuyGoldPopup.Params popup = new BuyGoldPopup.Params();
         popup.Code = 34;
@@ -1015,7 +1015,7 @@ public static class ViewController
         Popup.Load("BuyGoldPopup", popup, (pop, result) =>
         {
             if (callback != null)
-                callback();
+                callback(result.isOnOk);
         });
     }
 

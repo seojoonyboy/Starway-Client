@@ -87,22 +87,8 @@ public class BuyUnlimitedPopup : Popup
             switch (currencyItem)
             {
                 case PaymentItem.Gold:
-                    this.Hide();
-                    ViewController.OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType.GoldPopup, (isOk) =>
-                    {
-                        if(isOk)
-                        {
-                            ViewController.OpenBuyGoldPopup(() =>
-                            {
-                                this.Show();
-                            });
-                        }
-                        else
-                        {
-                            this.Close();
-                        }
-                    });
-                    return;
+                    popupCode = 40;
+                    break;
 
                 case PaymentItem.FreeDiamond:
                     popupCode = 41;
@@ -111,11 +97,51 @@ public class BuyUnlimitedPopup : Popup
                     popupCode = 42;
                     break;
             }
-
             this.Hide();
+            
             ViewController.OpenNotEnoughPopup(popupCode, (isOk) =>
             {
-               
+                if (isOk)
+                {
+                    if (currencyItem == PaymentItem.FreeDiamond)
+                    {
+                        ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                        {
+                            //다이아몬드 구매팝업 -> 완료
+                            if (_isOnOk)
+                            {
+                                //재화 부족 팝업 닫기
+                                this.OnTriggerX();
+                            }
+                            //다이아몬드 구매팝업 -> 닫기
+                            else
+                            {
+                                this.Show();
+                            }
+                        });
+                    }
+                    else if(currencyItem == PaymentItem.Gold)
+                    {
+                        ViewController.OpenBuyGoldPopup((_isOnOk) =>
+                        {
+                            //골드 구매팝업 -> 완료
+                            if (_isOnOk)
+                            {
+                                //재화 부족 팝업 닫기
+                                this.OnTriggerX();
+                            }
+                            //골드 구매팝업 -> 닫기
+                            else
+                            {
+                                this.Show();
+                            }
+                        });
+                    }
+                }
+                else
+                {
+                    this.Show();
+                }
             });
             return;
         }
