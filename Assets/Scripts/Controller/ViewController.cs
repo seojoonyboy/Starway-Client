@@ -185,6 +185,29 @@ public static class ViewController
         return param;
     }
 
+    public static List<ShopGoodsItemView.Param> GetShopDiamondParam()
+    {
+        List<ShopGoodsItemView.Param> param = new List<ShopGoodsItemView.Param>();
+
+
+        for (int i = 0; i < GameStorage.StoreStorage.DiamondStoreDisplayList.Count; i++)
+        {
+            ShopGoodsItemView.Param itemParam = new ShopGoodsItemView.Param();
+
+            var data = GameStorage.StoreStorage.GoldStoreDisplayList[i];
+
+            itemParam.background = data.ProductImagePath;
+            itemParam.payment = (PaymentItem)data.CurrencyItem;
+            itemParam.price = data.GoodsPrice.ConvertCommaString();
+
+            itemParam.bouns = (data.StoreData.BonusItemValue > 0) ? string.Format("+{0}", data.StoreData.BonusItemValue.ConvertCommaString()) : string.Empty;
+            itemParam.count = data.StoreData.ProvideItemValue.ConvertCommaString();
+
+            param.Add(itemParam);
+        }
+
+        return param;
+    }
 
 
     public static SmallList<Data> AddSmallList(SmallList<Data> data, MyCardFilterPopup.RowType type, string header, FilterType filter, List<string> dataList, List<int> dataListSelect, int toogleGruop = 0)
@@ -901,7 +924,12 @@ public static class ViewController
 
         popup.data = SBDataSheet.Instance.StagePurchaseInfo[4];
         popup.price = SBDataSheet.Instance.StagePurchaseInfo[4].PriceValue.ConvertCommaString();
-
+        
+        int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[4].PriceItem;
+        int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
+        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode]; 
+        popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
+        
         var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.BuyHeart);
 
         popup.revokeText = LocaleController.GetSystemLocale(26);
@@ -955,6 +983,36 @@ public static class ViewController
         {
             if (callback != null)
                 callback();
+        });
+    }
+
+    public static void OpenBuyDiamondPopup(Action<bool> callback = null)
+    {
+        BuyDiamondListPopup.Params popup = new BuyDiamondListPopup.Params();
+        popup.Code = 34;
+        
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+        
+        popup.diamondStoreDataList = GameStorage.StoreStorage.DiamondStoreDisplayList;
+        popup.diamondViewParams = ViewController.GetShopDiamondParam();
+        
+        // var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.BuyGold);
+        popup.revokeText = LocaleController.GetSystemLocale(26);
+        popup.packageParam = null;
+        // if (recommendData != null)
+        // {
+        //     popup.recommendStoreData = recommendData;
+        //     popup.packageParam = ViewController.GetPackageParam(recommendData);
+        // }
+        // else
+        // {
+        //     popup.packageParam = null;
+        // }
+        
+        Popup.Load("BuyDiamondListPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
         });
     }
 

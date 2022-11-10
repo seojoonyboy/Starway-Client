@@ -22,9 +22,9 @@ public class BuyHeartPopup : Popup
 {
 
     [SerializeField] private RawImage heart;
-
     [SerializeField] private TMP_Text heartCount;
-
+    [SerializeField] private RawImage buttonResourceIconImage;
+    
     [SerializeField] private TMP_Text buyButtonText;
     [SerializeField] private TMP_Text price;
 
@@ -40,6 +40,8 @@ public class BuyHeartPopup : Popup
         public PackageItemView.Params packageParam;
 
         public WWWFile.DownloadPath heartPath;
+        public WWWFile.DownloadPath buttonIconPath;
+        
         public string heartCount;
         public string buyButtonText;
         public string price;
@@ -54,6 +56,8 @@ public class BuyHeartPopup : Popup
         Params param = (Params)this.paramBuffer;
 
         this.heart.SetTexture(param.heartPath);
+        this.buttonResourceIconImage.SetTexture(param.buttonIconPath);
+        
         this.heartCount.text = param.heartCount;
         this.buyButtonText.text = param.buyButtonText;
         this.price.text = param.price;
@@ -89,23 +93,8 @@ public class BuyHeartPopup : Popup
             switch (currencyItem)
             {
                 case PaymentItem.Gold:
-                    this.Hide();
-                    ViewController.OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType.GoldPopup, (isOk) =>
-                    {
-                        if(isOk)
-                        {
-                            ViewController.OpenBuyGoldPopup(() =>
-                            {
-                                this.Show();
-                            });
-                        }
-                        else
-                        {
-                            this.Close();
-                        }
-                    });
-                    return;
-
+                    popupCode = 40;
+                    break;
                 case PaymentItem.FreeDiamond:
                     popupCode = 41;
                     break;
@@ -115,9 +104,31 @@ public class BuyHeartPopup : Popup
             }
 
             this.Hide();
-            ViewController.OpenNotEnoughPopup(popupCode, (isOk) =>
+            
+            //재화 부족 팝업 띄우기
+            ViewController.OpenNotEnoughPopup(popupCode, (isOnOk) =>
             {
-               
+                if (isOnOk)
+                {
+                    ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                    {
+                        //다이아몬드 구매팝업 -> 완료
+                        if (_isOnOk)
+                        {
+                            //재화 부족 팝업 닫기
+                            this.OnTriggerX();
+                        }
+                        //다이아몬드 구매팝업 -> 닫기
+                        else
+                        {
+                            this.Show();
+                        }
+                    });
+                }
+                else
+                {
+                    this.Show();
+                }
             });
             return;
         }
