@@ -284,7 +284,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.MyCardMainView.MyCardMainCardView.ReloadData();
                     this.SetState(STATE.Main);
-            
+                    GameScene.Instance.InActiveGoodsView();
                     // this.StateChange(STATE.Main);
                     break;
 
@@ -930,6 +930,15 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
 
+            if (GameStorage.PlayerStorage.Gold < price)
+            {
+                param.isNotEnough = true;
+            }
+            else
+            {
+                param.isNotEnough = false;
+            }
+
             param.price = price.ConvertCommaString();
 
 
@@ -1172,8 +1181,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Main:
 
-                    selectedCard = GameStorage.MyCardStorage.MyCardMainCardResource[index];
-                    GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
+                    this.SetMyCardSceneSelectedCard(GameStorage.MyCardStorage.MyCardMainCardResource[index]);
 
                     if (selectedCard.grade == CardGradeType.None)
                     {
@@ -1201,8 +1209,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.CardBook:
 
-                    selectedCard = GameStorage.MyCardStorage.CardBookMainCardResource[index];
-                    GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
+                    this.SetMyCardSceneSelectedCard(GameStorage.MyCardStorage.CardBookMainCardResource[index]);
 
                     /*if (selectedCard.grade == CardGradeType.None)
                     {
@@ -1310,7 +1317,11 @@ namespace com.snowballs.SWHJ.presenter
             });*/
         }
 
-
+        void SetMyCardSceneSelectedCard(MyCardStorage.CardItem card)
+        {
+            this.selectedCard = card;
+            GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
+        }
         
 
         void OnThemeCard(MyCardCardBookThemeView.ThemeInfo info)
@@ -1324,13 +1335,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.CardBook:
 
-                    selectedCard = GameStorage.ThemeStorage.ThemeSortList[info.themeIndex].CardItems[info.cardIndex];//  GameStorage.MyCardStorage.CardResources[index];
-                    GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
-
-                   /* if (selectedCard.grade == CardGradeType.None)
-                    {
-                        return;
-                    }*/
+                    this.SetMyCardSceneSelectedCard(GameStorage.ThemeStorage.ThemeSortList[info.themeIndex].CardItems[info.cardIndex]);
+                    /* if (selectedCard.grade == CardGradeType.None)
+                     {
+                         return;
+                     }*/
 
                     this.myCardView.MyCardMainView.gameObject.SetActive(false);
                     this.myCardView.MyCardSelectView.gameObject.SetActive(true);
@@ -1616,8 +1625,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Deck:
 
-                    selectedCard = GameStorage.MyCardStorage.LeaderCards[index - 1];
-                    GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
+                    this.SetMyCardSceneSelectedCard(GameStorage.MyCardStorage.LeaderCards[index - 1]);
 
                     if (selectedCard.grade == CardGradeType.None)
                     {
@@ -1714,8 +1722,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Deck:
 
-                    selectedCard = GameStorage.MyCardStorage.BattleLeaderCards[index - 1];
-                    GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
+                    this.SetMyCardSceneSelectedCard(GameStorage.MyCardStorage.BattleLeaderCards[index - 1]);
 
                     if (selectedCard.grade == CardGradeType.None)
                     {
@@ -2360,6 +2367,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardSelectView.MyCardSelectSkillView.Refresh(this.GetMyCardSelectSkillView());
                     this.myCardView.MyCardSelectView.MyCardSelectRewardView.Refresh(this.GetMyCardSelectRewardView());
 
+                    this.myCardView.MyCardSelectView.MyCardSelectDecorationView.RefreshDecoItemState(!this.selectedCard.CardData.IsFullPartsCard);
 
                     var count = GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
 
@@ -2379,7 +2387,11 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.RefreshTop((STATE)this.State);
                     GameScene.Instance.RefreshMenuUI(false);
-                    GameScene.Instance.InActiveGoodsView();
+
+                    GameScene.Instance.GoodsView.OnGoldDecoMode();
+                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+
+                  //  GameScene.Instance.InActiveGoodsView();
                     break;
 
 
@@ -2414,7 +2426,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.RefreshTop((STATE)this.State);
 
                  //   GameScene.Instance.RefreshMenuUI(false);
-                //    GameScene.Instance.InActiveGoodsView();
+                    GameScene.Instance.InActiveGoodsView();
 
                     break;
 
@@ -2425,6 +2437,8 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
 
                     this.myCardView.RefreshTop((STATE)this.State);
+
+                    GameScene.Instance.InActiveGoodsView();
                     break;
 
 
@@ -2450,6 +2464,7 @@ namespace com.snowballs.SWHJ.presenter
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
                         leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                     }
                     else
                     {
@@ -2493,6 +2508,7 @@ namespace com.snowballs.SWHJ.presenter
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
                         leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                     }
                     else
                     {
@@ -2631,6 +2647,7 @@ namespace com.snowballs.SWHJ.presenter
                 ////////////////////////////
                 param.grade = this.selectedCard.grade;
 
+                param.isFullPartsCard = this.selectedCard.CardData.IsFullPartsCard;
 
                 param.levelSection = this.selectedCard.LevelSection;
                 param.levelUplevelSection = this.selectedCard.LevelUpLevelSection(level);
@@ -2640,7 +2657,7 @@ namespace com.snowballs.SWHJ.presenter
                 param.cardParam = GetLargeCardParam(this.selectedCard);
 
                 param.themeText = LocaleController.GetLocale(this.selectedCard.ThemeData.GetThemeLocaleSonByNameLocle());
-                param.cardText = this.selectedCard.CardName;
+                param.artistText = LocaleController.GetLocale(this.selectedCard.ArtistData.GetArtistLocaleSonByNameLocle());
 
                 param.levelTitle = "LV.";
                 param.levelText = (!param.isUesExp) ? string.Format("<color=#C93C9C>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv) :
@@ -3287,7 +3304,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.levelSection = card.LevelSection;
 
-            param.descText = LocaleController.GetSystemLocale(localeData[8].GetSystemLocaleByDesLocale());
+            param.descText = (card.CardData.IsFullPartsCard) ? "풀파츠 카드는 꾸미기가 불가합니다." :LocaleController.GetSystemLocale(localeData[8].GetSystemLocaleByDesLocale());
 
             param.parts = new List<DecoAreaItemView.Param>();
 
@@ -3297,7 +3314,9 @@ namespace com.snowballs.SWHJ.presenter
             {
                 DecoAreaItemView.Param itemParam = new DecoAreaItemView.Param();
 
-                if (i < card.MaxPartsCount)
+                int partCount = (card.CardData.IsFullPartsCard) ? SBDataSheet.Instance.CardPartsInfoSon.Values.Count : card.MaxPartsCount;
+
+                if (i < partCount)
                 {
                     CardPartsInfoSon info = GameStorage.MyCardStorage.GetCardPartsInfoByIndex(i + 1);
 

@@ -76,6 +76,10 @@ namespace com.snowballs.SWHJ.type
 		CardFrameSet = 7,
 		Profile = 8,
 		SpecialMagazinePicture = 9,
+
+		LevelUpItem = 10,		// 카드 경험치 아이템.
+		EnhanceItem = 11,    // 카드 돌파 아이템.
+		CardSon = 12,			// 신규 카드.
 	}
 
 	// 추천상점 상품 타입.

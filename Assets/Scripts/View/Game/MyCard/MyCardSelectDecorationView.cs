@@ -35,6 +35,10 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private DecoPackageItemFlickSnap flickSnap;
 
+        [SerializeField] private GameObject package;
+        [SerializeField] private GameObject decoButton;
+        [SerializeField] private GameObject none;
+
         PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
         PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
         PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate;
@@ -48,6 +52,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.scroller.Delegate = this;
         }
+
+
 
 
         public void SetData(int maxCount, float width, PackageScrollCellView.OnGetParamDelegate onGetParamDelegate, PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate, PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate, Action<int> CompleteCallback)
@@ -104,6 +110,22 @@ namespace com.snowballs.SWHJ.client.view
 
             cellView.SetData(this.onGetParamDelegate, onClickProbablityDelegate, onClickInfoDelegate);
             return cellView;
+        }
+
+        public void RefreshDecoItemState(bool isOn)
+        {
+            if (isOn)
+            {
+                this.package.gameObject.SetActive(true);
+                this.decoButton.gameObject.SetActive(true);
+                this.none.gameObject.SetActive(false);
+            }
+            else
+            {
+                this.package.gameObject.SetActive(false);
+                this.decoButton.gameObject.SetActive(false);
+                this.none.gameObject.SetActive(true);
+            }
         }
 
 

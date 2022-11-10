@@ -81,7 +81,7 @@ MonoBehaviour:
   m_elapsedEmitterTime: 0.6666667
   m_editorEmitterTime: 0.0031776428
   m_MaxParticles: 15
-  m_numberOfParticles: 4
+  m_numberOfParticles: 6
   m_ParticlesPerEmission: 3
   m_EmitterRate: 8
   m_EmitterSpread: 48
@@ -245,7 +245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &404301957299820731
 RectTransform:
   m_ObjectHideFlags: 0

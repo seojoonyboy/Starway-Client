@@ -116,6 +116,8 @@ namespace com.snowballs.SWHJ.client.view
         }
         public enum EVENT
         {
+            Back, 
+            Help,
             GachaBasic,
             GachaPremium,
             Probability,
@@ -187,6 +189,18 @@ namespace com.snowballs.SWHJ.client.view
 
             this.addOneValue.text = param.addValueOne;
             this.addTenValue.text = param.addValueTen;
+        }
+
+        public void OnClickBack(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Back, go);
+        }
+
+        public void OnClickHelp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Help, go);
         }
 
         public void OnClickGachaBasic(GameObject go)
