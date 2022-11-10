@@ -74,6 +74,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private CanvasGroup getGoldCanvas;
         [SerializeField] private Animation getGoldAnim;
         [SerializeField] private TMP_Text getGoldCount;
+
+        public Vector3 plus;
                 
 
         public Transform GoldTextPos => this.gold.transform.Find("Count");
@@ -95,7 +97,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case SceneController.Scene.Lobby:
                     this.gameObject.SetActive(true);
-                    this.OnHeartGoldDiaMode(new Vector2(-210, -10));
+                    this.OnHeartGoldDiaMode(new Vector2(10, 5));                    
                     break;
 
                 case SceneController.Scene.SelectCard:
