@@ -428,30 +428,10 @@ public class BeforeStartPopup : Popup
             .GetHeartUnlimitedItems();
         if ((heartUnlimitedItem == null) && (playerStorage.Heart <= 0))
         {
-            ConfirmWithIconPopup.Params confirmPopupParams = new ConfirmWithIconPopup.Params();
-            confirmPopupParams.Code = 31;
-            confirmPopupParams.contextLocaleCode = 12026;
-            confirmPopupParams.yesBtnLocaleCode = 12027;
-            confirmPopupParams.isCloseBtnNeed = true;
-            confirmPopupParams.iconImage = GameScene.Instance.HeartIcon();
-
             this.Hide();
-            Popup.Load("System/ConfirmWithIconPopup", confirmPopupParams, (_obj, _res) =>
+            ViewController.OpenBuyHeartPopup(() =>
             {
-                if (_res.isOnOk)
-                {
-
-                    ViewController.OpenBuyHeartPopup(() =>
-                    {
-                        this.Show();
-                    });
-                }
-                else
-                {
-                    this.Show();
-
-                }
-                //블록 처리 해제
+                this.Show();
                 this.blockPanel.SetActive(false);
             });
             return;

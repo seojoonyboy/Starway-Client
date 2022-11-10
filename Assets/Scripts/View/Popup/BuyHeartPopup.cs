@@ -96,7 +96,7 @@ public class BuyHeartPopup : Popup
                     popupCode = 40;
                     break;
                 case PaymentItem.FreeDiamond:
-                    popupCode = 41;
+                    popupCode = 101;
                     break;
                 case PaymentItem.Mileage:
                     popupCode = 42;

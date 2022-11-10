@@ -30,6 +30,22 @@ public class BuyDiamondListPopup : Popup
         base.OnOpen();
 
         Params param = (Params)this.paramBuffer;
-        
+
+        for(int i = 0; i < this.diamondItemViewList.Count; i++)
+        {
+            this.diamondItemViewList[i].Refresh(param.diamondViewParams[i]);
+        }
+
+        this.revokeText.text = param.revokeText;
+
+        if (param.recommendStoreData != null)
+        {
+            this.packageItem.gameObject.SetActive(true);
+            this.packageItem.Refresh(param.packageParam);
+        }
+        else
+        {
+            this.packageItem.gameObject.SetActive(false);
+        }
     }
 }

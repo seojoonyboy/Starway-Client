@@ -947,7 +947,7 @@ public static class ViewController
     public static void OpenBuyHeartPopup(Action callback = null)
     {
         BuyHeartPopup.Params popup = new BuyHeartPopup.Params();
-        popup.Code = 16;
+        popup.Code = 31;
 
         var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
@@ -1022,7 +1022,7 @@ public static class ViewController
     public static void OpenBuyDiamondPopup(Action<bool> callback = null)
     {
         BuyDiamondListPopup.Params popup = new BuyDiamondListPopup.Params();
-        popup.Code = 34;
+        popup.Code = 102;
         
         var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
         
