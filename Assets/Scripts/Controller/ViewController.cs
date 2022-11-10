@@ -944,10 +944,13 @@ public static class ViewController
 
 
 
-    public static void OpenBuyHeartPopup(Action callback = null)
+    public static void OpenBuyHeartPopup(Action callback = null, bool needMoveToShopScene = false)
     {
         BuyHeartPopup.Params popup = new BuyHeartPopup.Params();
-        popup.Code = 31;
+        
+        //GameScene 상단 하트 + 버튼을 통한 접근시 팝업코드가 다르다. 
+        if (!needMoveToShopScene) popup.Code = 31;
+        else popup.Code = 16;
 
         var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
@@ -966,7 +969,8 @@ public static class ViewController
         var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.BuyHeart);
 
         popup.revokeText = LocaleController.GetSystemLocale(26);
-
+        popup.needMoveToShopScene = needMoveToShopScene;
+        
         if (recommendData != null)
         {
             popup.recommendStoreData = recommendData;

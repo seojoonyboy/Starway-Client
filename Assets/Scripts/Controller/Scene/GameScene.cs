@@ -763,11 +763,16 @@ namespace com.snowballs.SWHJ.presenter
                 return;
             }
 
-            ViewController.OpenBuyHeartPopup(() =>
+            bool isGameScene = SceneController.currentSceneSceneId == SceneController.Scene.InGame;
+            if (isGameScene)
             {
-
-            });
-         }
+                ViewController.OpenBuyHeartPopup(() => { });
+            }
+            else
+            {
+                ViewController.OpenBuyHeartPopup(() => { }, true);
+            }
+        }
 
         public void OnGoldBtnClicked(int evt, object go)
         {

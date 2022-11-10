@@ -47,6 +47,8 @@ public class BuyHeartPopup : Popup
         public string price;
 
         public string revokeText;
+
+        public bool needMoveToShopScene;        //재화 부족시 상점으로 이동 여부
     }
     
     public override void OnOpen()
@@ -102,54 +104,65 @@ public class BuyHeartPopup : Popup
                     popupCode = 42;
                     break;
             }
-
             this.Hide();
-            
-            //재화 부족 팝업 띄우기
-            ViewController.OpenNotEnoughPopup(popupCode, (isOnOk) =>
+
+            if (param.needMoveToShopScene)
             {
-                if (isOnOk)
+                this.OnTriggerX();
+                LoadingIndicator.Show();
+                SceneController.OpenScene(SceneController.Scene.Shop, () =>
                 {
-                    if (currencyItem == PaymentItem.FreeDiamond)
-                    {
-                        ViewController.OpenBuyDiamondPopup((_isOnOk) =>
-                        {
-                            //다이아몬드 구매팝업 -> 완료
-                            if (_isOnOk)
-                            {
-                                //재화 부족 팝업 닫기
-                                this.OnTriggerX();
-                            }
-                            //다이아몬드 구매팝업 -> 닫기
-                            else
-                            {
-                                this.Show();
-                            }
-                        });
-                    }
-                    else if(currencyItem == PaymentItem.Gold)
-                    {
-                        ViewController.OpenBuyGoldPopup((_isOnOk) =>
-                        {
-                            //골드 구매팝업 -> 완료
-                            if (_isOnOk)
-                            {
-                                //재화 부족 팝업 닫기
-                                this.OnTriggerX();
-                            }
-                            //골드 구매팝업 -> 닫기
-                            else
-                            {
-                                this.Show();
-                            }
-                        });
-                    }
-                }
-                else
+                    LoadingIndicator.Hide();
+                });
+            }
+            else
+            {
+                //재화 부족 팝업 띄우기
+                ViewController.OpenNotEnoughPopup(popupCode, (isOnOk) =>
                 {
-                    this.Show();
-                }
-            });
+                    if (isOnOk)
+                    {
+                        if (currencyItem == PaymentItem.FreeDiamond)
+                        {
+                            ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                            {
+                                //다이아몬드 구매팝업 -> 완료
+                                if (_isOnOk)
+                                {
+                                    //재화 부족 팝업 닫기
+                                    this.OnTriggerX();
+                                }
+                                //다이아몬드 구매팝업 -> 닫기
+                                else
+                                {
+                                    this.Show();
+                                }
+                            });
+                        }
+                        else if(currencyItem == PaymentItem.Gold)
+                        {
+                            ViewController.OpenBuyGoldPopup((_isOnOk) =>
+                            {
+                                //골드 구매팝업 -> 완료
+                                if (_isOnOk)
+                                {
+                                    //재화 부족 팝업 닫기
+                                    this.OnTriggerX();
+                                }
+                                //골드 구매팝업 -> 닫기
+                                else
+                                {
+                                    this.Show();
+                                }
+                            });
+                        }
+                    }
+                    else
+                    {
+                        this.Show();
+                    }
+                });
+            }
             return;
         }
 
