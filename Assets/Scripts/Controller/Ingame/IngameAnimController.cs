@@ -15,7 +15,7 @@ public class IngameAnimController : MonoBehaviour
     private float endX = -540f;
 
     private Coroutine animCoroutine = null;
-    public void AppearStartAnim()
+    public void AppearStartAnim(Action cb)
     {
         this.animCoroutine = CoroutineTaskManager.AddTask(_task());
 
@@ -54,6 +54,8 @@ public class IngameAnimController : MonoBehaviour
             localPosition = new Vector3(beginX, localPosition.y, 0);
             this.startAnimObj.transform.localPosition = localPosition;
             this.startAnimObj.SetActive(false);
+            
+            cb?.Invoke();
         }
     }
 
@@ -88,30 +90,61 @@ public class IngameAnimController : MonoBehaviour
         }
     }
 
-    public void AppearGameOverAnim()
+    public void AppearGameOverAnim(Action cb)
     {
-        this.gameOverAnimObj.SetActive(true);
-        this.gameOverAnimObj.transform.localPosition = 
-            new Vector3(beginX, this.gameOverAnimObj.transform.localPosition.y, 0);
-        this.gameOverAnimObj.transform.DOMoveX(this.endX, 0.3f).OnComplete(() =>
+        if(this.animCoroutine != null) CoroutineTaskManager.RemoveTask(this.animCoroutine);
+        this.animCoroutine = CoroutineTaskManager.AddTask(_task());
+
+        IEnumerator _task()
         {
-            this.gameOverAnimObj.transform.localPosition = 
-                new Vector3(beginX, this.gameOverAnimObj.transform.localPosition.y, 0);
+            bool isFinished = false;
+            
+            this.gameOverAnimObj.SetActive(true);
+            var localPosition = this.gameOverAnimObj.transform.localPosition;
+            localPosition = new Vector3(beginX, localPosition.y, 0);
+            this.gameOverAnimObj.transform.DOMoveX(this.endX, 0.3f)
+                .OnComplete(() =>
+                {
+                    isFinished = true;
+                });
+            
+            yield return new WaitUntil(() => isFinished);
+            yield return new WaitForSeconds(1.0f);
+            
+            localPosition = new Vector3(beginX, localPosition.y, 0);
+            this.gameOverAnimObj.transform.localPosition = localPosition;
             this.gameOverAnimObj.SetActive(false);
-        });
+            
+            cb?.Invoke();
+        }
     }
 
-    public void AppearGameClearAnim()
+    public void AppearGameClearAnim(Action cb)
     {
-        this.gameClearAnimObj.SetActive(true);
-        this.gameClearAnimObj.transform.localPosition = 
-            new Vector3(beginX, this.gameClearAnimObj.transform.localPosition.y, 0);
-        this.gameClearAnimObj.transform.DOMoveX(this.endX, 0.3f).OnComplete(() =>
+        if(this.animCoroutine != null) CoroutineTaskManager.RemoveTask(this.animCoroutine);
+        this.animCoroutine = CoroutineTaskManager.AddTask(_task());
+
+        IEnumerator _task()
         {
-            this.gameClearAnimObj.transform.localPosition = 
-                new Vector3(beginX, this.gameClearAnimObj.transform.localPosition.y, 0);
+            bool isFinished = false;
+            
+            this.gameClearAnimObj.SetActive(true);
+            var localPosition = this.gameClearAnimObj.transform.localPosition;
+            localPosition = new Vector3(beginX, localPosition.y, 0);
+            this.gameClearAnimObj.transform.DOMoveX(this.endX, 0.3f).OnComplete(() =>
+            {
+                isFinished = true;
+            });
+            
+            yield return new WaitUntil(() => isFinished);
+            yield return new WaitForSeconds(1.0f);
+            
+            localPosition = new Vector3(beginX, localPosition.y, 0);
+            this.gameClearAnimObj.transform.localPosition = localPosition;
             this.gameClearAnimObj.SetActive(false);
-        });
+            
+            cb?.Invoke();
+        }
     }
 
     private void OnDisable()
