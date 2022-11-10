@@ -182,7 +182,7 @@ public class InGameController : BaseController
         }
         else if (this.stage.mode == Mode.TimeAttack)
         {
-            this.ingameAnimController.AppearStartAnim();
+            this.ingameAnimController.AppearStartAnim(() => { });
             
             var signal = new CancellableSignal(() => { return this == null; });
             CoroutineTaskManager.AddTask(UpdateRemainTimeUITask(signal));
@@ -519,12 +519,7 @@ public class InGameController : BaseController
 
     private void OnTimeOut(StageController controller)
     {
-        this.ingameAnimController.AppearTimeOutAnim(() =>
-        {
-            this.OpenStageClearPopup();
-        });
-        
-        SBDebug.Log("OnTimeOut");
+        this.OpenStageClearPopup();
     }
 
     public void UpdateSeconds(StageController controller)
@@ -640,61 +635,70 @@ public class InGameController : BaseController
     {
         if(this.isGameOverPopupAppeared) return;
         this.isGameOverPopupAppeared = true;
-        
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-        //인게임 블록 터치 lock
-        stageController.lockInput = true;
-        
-        ArrayList textures = new ArrayList();
-        for (int i = 0; i < this.stage.clears.Count; i++)
+        if (this.stage.mode == Mode.NormalAndTime)
         {
-            Texture2D texture = 
-                Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type)) as Texture2D;
-            textures.Add(texture);
+            this.IngameAnimController.AppearGameOverAnim(() => { OpenPopup(); });
         }
-        
-        //일반 스테이지가 아닌 경우
-        if (isScoreModeSelected)
+        else { OpenPopup(); }
+
+        void OpenPopup()
         {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+            //인게임 블록 터치 lock
+            stageController.lockInput = true;
+    
+            ArrayList textures = new ArrayList();
+            for (int i = 0; i < this.stage.clears.Count; i++)
+            {
+                Texture2D texture = 
+                    Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type)) as Texture2D;
+                textures.Add(texture);
+            }
+    
+            //일반 스테이지가 아닌 경우
             if (isScoreModeSelected)
             {
-                //신규모드에 대한 결과화면을 띄움
-                if(this.stage.mode == Mode.NormalAndTime) this.OpenNormalAndTimeAttackModeFinalFailedPopup();
-                else this.OpenTimeAttackFinalPopup();
+                if (isScoreModeSelected)
+                {
+                    //신규모드에 대한 결과화면을 띄움
+                    if(this.stage.mode == Mode.NormalAndTime) this.OpenNormalAndTimeAttackModeFinalFailedPopup();
+                    else this.OpenTimeAttackFinalPopup();
+                }
+                return;
             }
-            return;
-        }
-        //일반 스테이지인 경우
-        else if(selectedStageDto.mode != StageMode.NORMAL)
-        {
-            //도전모드 무한모드에서는 이어하기 팝업이 등장하지 않고 바로 최종 실패 팝업을 띄운다.
-            this.OpenNormalModeFinalFailedPopup();
-            return;
-        }
-        
-        //노말모드인 경우
-        bool isFinalFailed = this.stage.retryCount > 2;
-        
-        //턴수 부족 연출을 먼저 보여주고...
-        MoveCountZeroEffectView.Params p = new MoveCountZeroEffectView.Params();
-        if (playerStorage.Locale == "ko") { p.ImageIndex = 0; }
-        else { p.ImageIndex = 1; }
-        
-        this.moveCountZeroEffectView.Play(p, () =>
-        {
-            //이어하기 가능한 상황
-            if (!isFinalFailed)
+            //일반 스테이지인 경우
+            else if(selectedStageDto.mode != StageMode.NORMAL)
             {
-                OpenNormalModeContinueAskPopup(textures);
-            }
-            //이어하기 횟수 초과
-            else
-            {
-                //최종 실패 팝업 띄움
+                //도전모드 무한모드에서는 이어하기 팝업이 등장하지 않고 바로 최종 실패 팝업을 띄운다.
                 this.OpenNormalModeFinalFailedPopup();
+                return;
             }
-        });
+    
+            //노말모드인 경우
+            bool isFinalFailed = this.stage.retryCount > 2;
+    
+            //턴수 부족 연출을 먼저 보여주고...
+            MoveCountZeroEffectView.Params p = new MoveCountZeroEffectView.Params();
+            if (playerStorage.Locale == "ko") { p.ImageIndex = 0; }
+            else { p.ImageIndex = 1; }
+    
+            this.moveCountZeroEffectView.Play(p, () =>
+            {
+                //이어하기 가능한 상황
+                if (!isFinalFailed)
+                {
+                    OpenNormalModeContinueAskPopup(textures);
+                }
+                //이어하기 횟수 초과
+                else
+                {
+                    //최종 실패 팝업 띄움
+                    this.OpenNormalModeFinalFailedPopup();
+                }
+            });
+        }
     }
     
     public void RequestPaymentItemConsumeProtocol(int stagePurchaseInfoCode, int priceValue, ArrayList textures)
@@ -1331,7 +1335,7 @@ public class InGameController : BaseController
         
         InGameController.isLocked = true;
         
-        StartCoroutine(WaitSec(1.0f, () =>
+        StartCoroutine(Task(1.0f, () =>
         {
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
 
@@ -1403,10 +1407,40 @@ public class InGameController : BaseController
             });
         }));
 
-        IEnumerator WaitSec(float interval, Action cb)
+        IEnumerator Task(float interval, Action cb)
         {
             yield return new WaitForSeconds(interval);
+            yield return EndEffectTask();
+            
             cb?.Invoke();
+        }
+
+        IEnumerator EndEffectTask()
+        {
+            bool isFinished = false;
+            //성공
+            if (this.stage.IsCleared)
+            {
+                if (this.stage.mode == Mode.TimeAttack)
+                {
+                    this.IngameAnimController.AppearTimeOutAnim(() =>
+                    {
+                        isFinished = true;
+                    });
+                }
+                else if (this.stage.mode == Mode.NormalAndTime)
+                {
+                    this.IngameAnimController.AppearGameClearAnim(() =>
+                    {
+                        isFinished = true;
+                    });
+                }
+                else { isFinished = true; }
+            }
+            //실패 [GameOverPopup 함수로 처리]
+            else { isFinished = true; }
+
+            yield return new WaitUntil(() => isFinished);
         }
     }
 
