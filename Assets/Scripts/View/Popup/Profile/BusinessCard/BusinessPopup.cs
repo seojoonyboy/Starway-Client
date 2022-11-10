@@ -1,4 +1,5 @@
-﻿using com.snowballs.SWHJ.client.model;
+﻿using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
@@ -39,7 +40,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     // 기본 Cell의 높이 값.
     [SerializeField] private float buscellheight=70.0f;
-
+    [SerializeField] private GameObject bg;
+    
     public float Buscellheight
     {
         get
@@ -72,6 +74,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         base.OnOpen();
         TextSetting();
         SetData();
+        MoveEffect.PopupFadeEffect(bg, 1.0f);
     }
 
 
