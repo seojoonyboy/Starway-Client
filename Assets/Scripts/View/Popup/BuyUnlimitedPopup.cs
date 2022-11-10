@@ -7,26 +7,20 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.presenter;
-using Snowballs.Sheets;
-using Snowballs.Sheets.Data;
-using Snowballs.Util;
-
-using TMPro;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
+
+using Snowballs.Sheets.Data;
 using Snowballs.Network.Dto;
-using com.snowballs.SWHJ.Foundation;
+
+using TMPro;
 
 public class BuyUnlimitedPopup : Popup
 {
 
     [SerializeField] private RawImage item;
 
-    //   [SerializeField] private TMP_Text heartCount;
-
-    [SerializeField] private Image payment;
-    [SerializeField] private SpriteMulti paymentSprites;
+    [SerializeField] private RawImage buttonIconImage;
     [SerializeField] private TMP_Text buyButtonText;
     [SerializeField] private TMP_Text price;
 
@@ -42,7 +36,8 @@ public class BuyUnlimitedPopup : Popup
         public PackageItemView.Params packageParam;
 
         public WWWFile.DownloadPath itemPath;
-    //    public string heartCount;
+        public WWWFile.DownloadPath buttonIconPath;
+        
         public string buyButtonText;
         public string price;
 
@@ -54,11 +49,10 @@ public class BuyUnlimitedPopup : Popup
         base.OnOpen();
 
         Params param = (Params)this.paramBuffer;
-
-        this.payment.sprite = this.paymentSprites.GetSprite((int)param.data.PriceItem);
-
+        
         this.item.SetTexture(param.itemPath);
-     //   this.heartCount.text = param.heartCount;
+        this.buttonIconImage.SetTexture(param.buttonIconPath);
+        
         this.buyButtonText.text = param.buyButtonText;
         this.price.text = param.price;
 

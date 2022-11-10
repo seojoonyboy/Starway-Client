@@ -97,48 +97,6 @@ public class BoosterItemView : MonoBehaviour
                     parmBuffer.refresh();
                 }
             });
-            /*ConfirmWithIconPopup.Params cwP = new ConfirmWithIconPopup.Params();
-            cwP.isCloseBtnNeed = true;
-            //slot1 = 십자가
-            if (this.parmBuffer.code == (int)PaymentItem.SlotItem1)
-            {
-                cwP.Code = 35;
-                cwP.iconImage = Resources.Load<Sprite>("UI/Ingame/Ico_Ingame_Skill_03");
-            }
-            //slot2 = 폭탄
-            else if (this.parmBuffer.code == (int)PaymentItem.SlotItem2)
-            {
-                cwP.Code = 36;
-                cwP.iconImage = Resources.Load<Sprite>("UI/Ingame/Ico_Ingame_Skill_05");
-            }
-            //slot3 = 미러볼
-            else if (this.parmBuffer.code == (int)PaymentItem.SlotItem3)
-            {
-                cwP.Code = 37;
-                cwP.iconImage = Resources.Load<Sprite>("UI/Ingame/Ico_Ingame_Skill_01");
-            }
-            
-            Popup.Load("System/ConfirmWithIconPopup", cwP, (popup, result) =>
-            {
-                //구매 한 경우
-                if (result.isOnOk)
-                {
-                    //구매 처리 요청
-                    this.RequestBoosterItemsTask(this.parmBuffer.code, () =>
-                    {
-                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                        playerStorage.UpdatePlayerInfo(() =>
-                        {
-                            this.ActiveToggle();
-                        });
-                    });
-                }
-                //구매 취소
-                else
-                {
-                    this.DeActiveToggle();
-                }
-            });*/
             return;
         }
         

@@ -1083,6 +1083,12 @@ public static class ViewController
 
         popup.contextLocaleCode = data[0].DesLocale;
         popup.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+        
+        int itemProductionCode = popup.data.PriceItem;
+        int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
+        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode]; 
+        popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
+        
         popup.buyButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
 
         popup.revokeText = LocaleController.GetSystemLocale(26);
