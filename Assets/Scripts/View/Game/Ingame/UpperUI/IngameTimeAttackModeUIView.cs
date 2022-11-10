@@ -20,6 +20,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private TextMeshProUGUI timerValueText;
         [SerializeField] private Image timeValueImage;
 
+        private Color32 greenColor = new Color32(0, 176, 80, 255);
+        private Color32 redColor = new Color32(201, 60, 60, 255);
+
         public class Param
         {
             public int prevScoreValue;
@@ -34,8 +37,20 @@ namespace com.snowballs.SWHJ.client.view.ingame
         public void UpdateRemainTime(float remainTime, float totalClearTimeSec)
         {
             this.timerValueText.text = string.Format("{0:D2}", (int)remainTime);
-
+            
             float ratio = remainTime / totalClearTimeSec;
+
+            if (ratio < 0.25f)
+            {
+                this.timerValueText.color = this.redColor;
+                this.timeValueImage.color = this.redColor;
+            }
+            else
+            {
+                this.timerValueText.color = this.greenColor;
+                this.timeValueImage.color = this.greenColor;
+            }
+            
             this.timeValueImage.fillAmount = ratio;
         }
 
