@@ -1331,7 +1331,6 @@ MonoBehaviour:
   poolButton: {fileID: 788014422693250642}
   buttonParent: {fileID: 5719350194170654261}
   deactiveColor: {r: 0.3529412, g: 0.3529412, b: 0.3529412, a: 1}
-  checkImage: {fileID: 1556887600703446560}
 --- !u!114 &7896729972729418147
 MonoBehaviour:
   m_ObjectHideFlags: 0
