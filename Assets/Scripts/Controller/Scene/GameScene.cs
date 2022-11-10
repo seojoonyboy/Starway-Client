@@ -149,6 +149,8 @@ namespace com.snowballs.SWHJ.presenter
 
         public static int dummyDiaCount = 0;
 
+        [SerializeField] private GameObject newMark;
+
 
         void Start()
         {
@@ -167,7 +169,10 @@ namespace com.snowballs.SWHJ.presenter
 
             this.goodsView.gameObject.SetActive(false);
             this.menuView.gameObject.SetActive(false);
+
+                        
             
+
             resolutionController.Open(() => { });
             
             popupResolutionController.Open((success) => { });

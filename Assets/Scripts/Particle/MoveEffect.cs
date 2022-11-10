@@ -15,6 +15,7 @@ namespace Assets.Scripts.Particle
             Right = 300,
             Left = -300,
             Low = 600,
+            Rank = -600
         }
         public enum MOVETYPE
         {
@@ -83,7 +84,7 @@ namespace Assets.Scripts.Particle
 
         public static void MoveYEffect(MOVETYPE moveType, GameObject icon, float startPos = 0.0f, float returnPos = 0.0f, string index = "", int GoldDiaNum = 0, MoveYComplete callback = null)
         {
-            if(SceneController.currentSceneSceneId == SceneController.Scene.Game) return;
+            if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
 
             moveYCallback = callback;
 
@@ -187,6 +188,7 @@ namespace Assets.Scripts.Particle
             // Dotween.Kill로 접근할수 있게 id설정
             iconSequence.SetId("icon");
             iconMoveCallback = callback;
+
             iconSequence = DOTween.Sequence()
                 .Append(icon.transform.DOLocalMoveX(ReturnPos, iconSpeed).From(StartPos, false))
                 .Join(icon.transform.DOScale(1, scaleSpeed).From(0).SetEase(Ease.OutBounce))

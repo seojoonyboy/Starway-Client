@@ -239,6 +239,10 @@ public class IngameFxResource : MonoBehaviour
                 targetPrefab = this.fxBlockPang_714;
                 break;
             
+            case BlockType.Woodbox:
+                targetPrefab = this.fxBlockPang_WoodBox;
+                break;
+            
             case BlockType.RedWoodbox:
                 targetPrefab = this.fxBlockPang_730;
                 break;
@@ -270,6 +274,10 @@ public class IngameFxResource : MonoBehaviour
                 targetPrefab = this.fxBlockPang_7071;
                 break;
             
+            case BlockType.TopiarySpring:
+                targetPrefab = this.fxBlockPang_Grass;
+                break;
+            
             case BlockType.TopiaryWinter:
                 targetPrefab = this.fxBlockPang_7103;
                 break;
@@ -291,7 +299,7 @@ public class IngameFxResource : MonoBehaviour
                 break;
             
             default:
-                targetPrefab = this.fxBlockPang_LuckyBall;
+                targetPrefab = this.fxBlockPang01Prefab;
                 break;
         }
 
@@ -303,13 +311,13 @@ public class IngameFxResource : MonoBehaviour
         GameObject targetPrefab = this.GetPrefab(blockType);
         GameObject prefabObj = Instantiate(targetPrefab);
         prefabObj.transform.position = pos;
+    }
 
-        StartCoroutine(DestroyAfter( prefabObj,1.0f));
-        
-        IEnumerator DestroyAfter(GameObject obj, float duration)
-        {
-            yield return new WaitForSeconds(duration);
-            if(obj != null) Destroy(obj);
-        }
+    public void InstantiateExplodeObj(BlockType blockType, Vector3 pos, Vector3 scale)
+    {
+        GameObject targetPrefab = this.GetPrefab(blockType);
+        GameObject prefabObj = Instantiate(targetPrefab);
+        prefabObj.transform.position = pos;
+        prefabObj.transform.localScale = scale;
     }
 }

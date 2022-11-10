@@ -12,7 +12,8 @@ public class ResultSuccessPopup : Popup
     
     public new class Params : Popup.Params
     {
-        public InGameController ingameController;
+        public int scoreModeInfoCode;
+        
         public Stage stage;
         public Artistar.Puzzle.Core.Mode stageMode;
     }
@@ -34,6 +35,7 @@ public class ResultSuccessPopup : Popup
         {
             this.selecteResultView = this.normalAndTimeResultView;
             IngameNormalAndTimeModeResultView.Params viewParam = new IngameNormalAndTimeModeResultView.Params();
+            viewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
             viewParam.onClickToExitCallback = this.OnClickExitButton;
             viewParam.normalBlockScore = pB.stage.score;
             this.normalAndTimeResultView.Refresh(viewParam);
@@ -42,6 +44,7 @@ public class ResultSuccessPopup : Popup
         {
             this.selecteResultView = this.timeAttackResultView;
             IngameTimeAttackModeResultView.Params viewParam = new IngameTimeAttackModeResultView.Params();
+            viewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
             viewParam.onClickToExitCallback = this.OnClickExitButton;
             viewParam.normalBlockScore = pB.stage.score;
             this.timeAttackResultView.Refresh(viewParam);

@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace com.snowballs.SWHJ.client.view.ingame
 {
@@ -18,11 +20,15 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
         [SerializeField] private TextMeshProUGUI touchToExitText;
 
+        [SerializeField] private Image backgroundImage;
+
         private Action onClickToExitCallback;
         private Coroutine scoreCoroutine;
         
         public class Params
         {
+            public int scoreModeInfoCode;
+            
             public double normalBlockScore;
             public int decoBonusScore;
             
@@ -37,8 +43,38 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
             
-            this.scoreCoroutine = 
-                CoroutineTaskManager.AddTask(this.InitScores(p));
+            LoadingIndicator.Show();
+            this.InitBackgroundImage(p.scoreModeInfoCode, () =>
+            {
+                LoadingIndicator.Hide();
+                this.scoreCoroutine = 
+                    CoroutineTaskManager.AddTask(this.InitScores(p));
+            });
+        }
+
+        public void InitBackgroundImage(int scoreModeInfoCode, Action cb)
+        {
+            string imagePath = GameStorage.ScoreModeStorage.GetResultBackgroundTexturePath(scoreModeInfoCode);
+
+            if (imagePath != null)
+            {
+                WWWFile.DownloadPath downloadPath = 
+                    new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, imagePath);
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    this.backgroundImage.enabled = true;
+                    this.backgroundImage.sprite = Sprite.Create(
+                        texture, 
+                        new Rect(0, 0, texture.width, texture.height), 
+                        new Vector2(0.5f, 0.5f), 100f);
+                
+                    cb?.Invoke();
+                });
+            }
+            else
+            {
+                cb?.Invoke();
+            }
         }
         
         public void InitLocales()

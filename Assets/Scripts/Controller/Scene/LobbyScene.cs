@@ -53,6 +53,7 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private GameObject gameStart;
         [SerializeField] private GameObject timeAttack;
+        [SerializeField] private GameObject reRank;
 
         DG.Tweening.Sequence lobbyProfile;
         DG.Tweening.Sequence goodsView;
@@ -119,6 +120,7 @@ namespace com.snowballs.SWHJ.presenter
 
             
             MoveEffect.IconMoveEffect(timeAttack, 600,500);
+
 
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -931,6 +933,8 @@ namespace com.snowballs.SWHJ.presenter
                     this.ProfileInit();
                     this.SetSideMenus();
                     
+                    GameStorage.ScoreModeStorage.InitImageSetDataDict();
+                    
                     this.StateChange(STATE.MagazineReceiveEvent);
                     break;
 
@@ -1010,6 +1014,14 @@ namespace com.snowballs.SWHJ.presenter
                     SBDebug.Log("SJW TEST Heart Number : " + heartNumber.ToString());
                     
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
+
+                    if (SceneController.previousSceneId == SceneController.Scene.InGame)
+                    {
+                        if (InGameController.isScoreModeSelected)
+                        {
+                            lobbyView.OnScoreModeBtn();
+                        }
+                    }
                     break;
             }
         }
