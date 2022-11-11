@@ -121,6 +121,7 @@ namespace com.snowballs.SWHJ.presenter
 
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Plus, (evt, arg) => { this.OnSelectCardLevelPlusItem((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Minus, (evt, arg) => { this.OnSelectCardLevelMinusItem((GameObject)arg); });
+            this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.AutoExp, (evt, arg) => { this.OnSelectCardAutoExp((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.LevelUp, (evt, arg) => { this.OnSelectCardTryLevelUp((GameObject)arg); });
 
 
@@ -669,6 +670,72 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
         }
+
+
+
+
+        public void OnSelectCardAutoExp(GameObject go)
+        {
+            SBDebug.Log("OnSelectCardAutoExp");
+
+            var data = this.selectedCard.ArtistLevelUpInfoData;
+
+            data.Sort((l, r) =>
+            {
+                return (l.UpdateIndex - r.UpdateIndex);
+            });
+
+            // max 값이면 리턴.
+            if(this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+            {
+                return;
+            }
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                // max 값이면 리턴.
+                if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                {
+                    break;
+                }
+
+                if (levelItems.Exists(x => x.code == data[i].LevelUpItem))
+                {
+                    var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
+                   
+                    int CountValue = levelItem.count - useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
+
+                    for (int j = 1; j <= CountValue; j++)
+                    {
+                        useLevelItem.Find(x => x.code == data[i].LevelUpItem).count += 1;
+
+                        preExp += SBDataSheet.Instance.CardLvUpItemInfoSon[data[i].GetItemProductionByLevelUpItem().ConnectCode].Exp;
+
+                        if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                        {
+                            isMaxExp = true;
+
+                            if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                            {
+                                isOverExp = true;
+                            }
+
+                            break;
+                        }
+                        else
+                        {
+                            isMaxExp = false;
+                            isOverExp = false;
+                        }
+                    }      
+                }
+            }
+
+            // 이것도 임시임. 따로 게이지만 Refresh 하도록 해야 소비가 적음.
+            this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
+            this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
+        }
+
 
         public void OnSelectCardTryLevelUp(GameObject go)
         {

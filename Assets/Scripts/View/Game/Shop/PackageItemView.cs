@@ -73,6 +73,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Refresh(Params param)
         {
+            if(param == null) return;
+            
             this.detailButton.enabled = param.isDetailPopup;
 
             this.background.SetTexture(param.background, true);

@@ -1298,7 +1298,21 @@ public static class ViewController
 
             CardRewardItemView.Param item = new CardRewardItemView.Param();
 
-            item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
+            // 테스트 임시.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            item.itemType = ItemDataItemType.CardSon;
+            item.openType = GachaPopup.CardGachaOpenType.Normal;
+
+            CardDto dto = new CardDto(i + 1, 0, 0, null, null, "", "", "");
+            var card = new MyCardStorage.CardItem(dto);
+
+            item.cardParam = ViewController.GetLargeCardView(card);
+            item.isNew = false;
+
+            item.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
+            item.itemName = card.CardName;
+
+
+            /*item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
             item.grade = (CardGradeType)cards[i].grade;
             item.title = "이름표시추가예정";// LocaleController.GetLocale(rewardCardData.CardData.GetCardProfileLocaleByNameLocale());
             item.isNew = rewardCardData.grade == CardGradeType.None;
@@ -1355,7 +1369,7 @@ public static class ViewController
                         }
                     }
                 }
-            }
+            }*/
 
             param.rewardParams.Add(item);
         }
@@ -1461,6 +1475,33 @@ public static class ViewController
         popup.yesBtnLocaleCode = data[1].DesLocale;
         popup.isCloseBtnNeed = true;
 
+        popup.iconPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+
+        Popup.Load("System/NotEnoughPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
+    public static void OpenNotEnoughPopup(
+        int popupCode, 
+        RecommendInPopupType recommendInPopupType,
+        Action<bool> callback = null)
+    {
+        NotEnoughPopup.Params popup = new NotEnoughPopup.Params();
+        popup.Code = popupCode;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.yesBtnLocaleCode = data[1].DesLocale;
+        popup.isCloseBtnNeed = true;
+        
+        popup.recommendStoreData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
+        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
+        popup.packageParam = ViewController.GetPackageParam(recommendData);
+        
         popup.iconPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
 
         Popup.Load("System/NotEnoughPopup", popup, (pop, result) =>

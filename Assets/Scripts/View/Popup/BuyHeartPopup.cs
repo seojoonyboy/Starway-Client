@@ -118,7 +118,7 @@ public class BuyHeartPopup : Popup
             else
             {
                 //재화 부족 팝업 띄우기
-                ViewController.OpenNotEnoughPopup(popupCode, (isOnOk) =>
+                ViewController.OpenNotEnoughPopup(popupCode, RecommendInPopupType.BuyHeart, (isOnOk) =>
                 {
                     if (isOnOk)
                     {
