@@ -61,7 +61,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         }
         myItem.starWayScore = player.challenge;
         myItem.profileCode = player.profile;
-        myItem.myRankNum = true;
+        myItem.myRankNum = false;
         
         this.myRankView.SetData(myItem);
         

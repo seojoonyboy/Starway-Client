@@ -278,6 +278,7 @@ public class RenewMyinfoPopup : Popup
         //Debug.Log("전체 수 : " + myCardStorage.AllCardCount);
 
         this.totalHeader.text = "카드";
+        this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
     }
 
     private void ReOpen()
