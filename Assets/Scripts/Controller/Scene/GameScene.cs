@@ -438,7 +438,13 @@ namespace com.snowballs.SWHJ.presenter
 
             if (Input.GetKeyDown(KeyCode.F4))
             {
-                Debug.Log(PopupRoot.Instance.GetHeight());
+                
+                    Popup.Params p = new Popup.Params();
+                    Popup.Load("BirthDateInputPopup", p, (popup, result) =>
+                    {
+
+                    });
+                
             }
 
             if (Input.GetKeyDown(KeyCode.F12))

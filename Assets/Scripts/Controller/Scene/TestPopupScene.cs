@@ -29,6 +29,14 @@ public class TestPopupScene : MonoBehaviour
             
         });
     }
+    public void OpenBirthDateInputPopup()
+    {
+        Popup.Params p = new Popup.Params();
+        Popup.Load("BirthDateInputPopup", p, (popup, result) =>
+        {
+
+        });
+    }
 
     public void OpenMailBox()
     {

@@ -1,4 +1,5 @@
 
+using System;
 using Assets.Scripts.Particle;
 using BestHTTP.Extensions;
 using com.snowballs.SWHJ.client.view;
@@ -25,6 +26,9 @@ namespace com.snowballs.SWHJ.view
         [SerializeField] private TMP_Text bonus;
 
         [SerializeField] private TMP_Text price;
+
+        private Param param;
+        
         public class Param
         {
             public WWWFile.DownloadPath background;
@@ -33,11 +37,15 @@ namespace com.snowballs.SWHJ.view
 
             public string count;
             public string bouns;
+
+            public Action<Param, GameObject> onClickToPurchase;
         }
 
 
         public void Refresh(Param param)
         {
+            this.param = param;
+            
             //StartCoroutine(WaitEffect(param));
             if (this.background != null)
             {
@@ -74,6 +82,12 @@ namespace com.snowballs.SWHJ.view
                     this.bonus.gameObject.SetActive(true);
             }
         }
+
+        public void OnClickToBuy()
+        {
+            this.param.onClickToPurchase?.Invoke(param, gameObject);
+        }
+        
         IEnumerator WaitEffect(Param p)
         {
             yield return null;
