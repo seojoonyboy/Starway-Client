@@ -1470,6 +1470,33 @@ public static class ViewController
         });
     }
 
+    public static void OpenNotEnoughPopup(
+        int popupCode, 
+        RecommendInPopupType recommendInPopupType,
+        Action<bool> callback = null)
+    {
+        NotEnoughPopup.Params popup = new NotEnoughPopup.Params();
+        popup.Code = popupCode;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.yesBtnLocaleCode = data[1].DesLocale;
+        popup.isCloseBtnNeed = true;
+        
+        popup.recommendStoreData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
+        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
+        popup.packageParam = ViewController.GetPackageParam(recommendData);
+        
+        popup.iconPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+
+        Popup.Load("System/NotEnoughPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
 
     public static Popup OpenYesNoPopup(int popupCode, Action<bool> callback = null)
     {

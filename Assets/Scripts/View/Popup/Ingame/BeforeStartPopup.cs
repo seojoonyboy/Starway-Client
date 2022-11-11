@@ -304,7 +304,7 @@ public class BeforeStartPopup : Popup
     private void FooterPanelResizing()
     {
         Vector2 refResolution = GetComponentInParent<CanvasScaler>().referenceResolution;
-        if (Screen.width < 1080) stretchedFooterPanel.sizeDelta = new Vector2(997.56f, stretchedFooterPanel.sizeDelta.y);
+        if (Screen.width < 1080) stretchedFooterPanel.sizeDelta = new Vector2(953f, stretchedFooterPanel.sizeDelta.y);
         else stretchedFooterPanel.sizeDelta = new Vector2(refResolution.x, stretchedFooterPanel.sizeDelta.y);
         
         //stretchedFooterPanel.pivot = new Vector2(0.5f, 1.0f);
