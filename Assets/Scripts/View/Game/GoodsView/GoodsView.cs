@@ -112,7 +112,8 @@ namespace com.snowballs.SWHJ.client.view
 
                 case SceneController.Scene.Shop:
                     this.gameObject.SetActive(true);
-                    this.mailBox.gameObject.SetActive(false);
+                    //this.mailBox.gameObject.SetActive(false);
+                    ShopView();
                     break;
             }
         }
@@ -161,7 +162,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnDiaTicketMileageMode(int type)
         {
             this.horizontalLayoutGroup
-                .GetComponent<RectTransform>().anchoredPosition = new Vector2(-270, -10);
+                //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-270, -10);
+                .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             switch ((GachaType)type)
             {
@@ -185,7 +187,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnHeartGoldMileageMode()
         {
             this.horizontalLayoutGroup
-                .GetComponent<RectTransform>().anchoredPosition = new Vector2(-386, -10);
+                //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-386, -10);
+                .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
             this.heartItemView.gameObject.SetActive(true);
             this.goldItemView.gameObject.SetActive(true);
             this.mileageItemView.gameObject.SetActive(true);
@@ -203,7 +206,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnDiaTicketMileageMode(PaymentItem ticketType)
         {
             this.horizontalLayoutGroup
-                .GetComponent<RectTransform>().anchoredPosition = new Vector2(-358, -10);
+                //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-358, -10);
+                .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
             this.diamondItemView.gameObject.SetActive(true);
             this.mileageItemView.gameObject.SetActive(true);            
             
@@ -281,7 +285,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnGoldDecoMode()
         {
             this.horizontalLayoutGroup
-    .GetComponent<RectTransform>().anchoredPosition = new Vector2(-330, -10);
+    //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-330, -10);
+    .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
 
             this.gameObject.SetActive(true);
             
@@ -294,6 +299,59 @@ namespace com.snowballs.SWHJ.client.view
             this.eventTicketItemView.gameObject.SetActive(false);
             this.mileage.gameObject.SetActive(false);
             this.mailBox.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 추천 상품 [하트, 다이아, 골드]
+        /// </summary>
+        public void Suggestion()
+        {
+            
+            this.horizontalLayoutGroup.GetComponent<RectTransform>().anchoredPosition = new Vector3(10f, 5, 0);
+            
+            this.gameObject.SetActive(true);
+
+            this.heartItemView.gameObject.SetActive(true);
+            this.diamondItemView.gameObject.SetActive(true);
+            this.goldItemView.gameObject.SetActive(true);
+
+            this.decoTicketItemView.gameObject.SetActive(false);
+            this.normalTicketItemView.gameObject.SetActive(false);
+            this.eventTicketItemView.gameObject.SetActive(false);
+            this.mileageItemView.gameObject.SetActive(false);
+            this.mailBoxItemView.gameObject.SetActive(false);
+        }
+
+        public void Resource()
+        {
+            this.horizontalLayoutGroup.GetComponent<RectTransform>().anchoredPosition = new Vector3(10f, 5, 0);
+
+            this.heartItemView.gameObject.SetActive(true);
+            this.diamondItemView.gameObject.SetActive(true);
+            this.goldItemView.gameObject.SetActive(true);
+
+            this.decoTicketItemView.gameObject.SetActive(false);
+            this.normalTicketItemView.gameObject.SetActive(false);
+            this.eventTicketItemView.gameObject.SetActive(false);
+            this.mileageItemView.gameObject.SetActive(false);
+            this.mailBoxItemView.gameObject.SetActive(false);
+
+        }
+
+        public void ShopView()
+        {
+            Debug.Log("ddddddd");
+            this.horizontalLayoutGroup.GetComponent<RectTransform>().anchoredPosition = new Vector3(10f, 5, 0);
+
+            this.heartItemView.gameObject.SetActive(true);
+            this.diamondItemView.gameObject.SetActive(true);
+            this.goldItemView.gameObject.SetActive(true);
+
+            this.decoTicketItemView.gameObject.SetActive(false);
+            this.normalTicketItemView.gameObject.SetActive(false);
+            this.eventTicketItemView.gameObject.SetActive(false);
+            this.mileageItemView.gameObject.SetActive(false);
+            this.mailBoxItemView.gameObject.SetActive(false);
         }
 
         public void OffPopupAppearMode()

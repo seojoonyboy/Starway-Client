@@ -411,7 +411,7 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnRecommendView(GameObject go)
         {
-            GameScene.Instance.GoodsView.OnHeartGoldDiaMode(new Vector2(-386, -10));
+            GameScene.Instance.GoodsView.OnHeartGoldDiaMode(new Vector2(10, 5));
             // this.shopView.RecommendPanelView.Refresh(GetPackagePanelViewParam());
             GameStorage.StoreStorage.UpdateRecommendStoreDataList();
 
@@ -440,7 +440,7 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnResourceView(GameObject go)
         {
-            GameScene.Instance.GoodsView.OnHeartGoldDiaMode(new Vector2(-386, -10));
+            GameScene.Instance.GoodsView.OnHeartGoldDiaMode(new Vector2(10, 5));
             this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
         }
 

@@ -119,11 +119,7 @@ namespace com.snowballs.SWHJ.client.view
 
                     if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
                     {                        
-                        buttonView.ActiveNewMarkWithNoNumber();
-                        if (GameScene.Instance != null)
-                        {
-                            GameScene.Instance._newMark.gameObject.SetActive(true);
-                        }
+                        buttonView.ActiveNewMarkWithNoNumber();                        
                     }
                     else
                     {
@@ -133,28 +129,17 @@ namespace com.snowballs.SWHJ.client.view
 
                             if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
                             {                                
-                                buttonView.ActiveNewMarkWithNoNumber();
-                                if (GameScene.Instance != null)
-                                {
-                                    GameScene.Instance._newMark.gameObject.SetActive(true);
-                                }
+                                buttonView.ActiveNewMarkWithNoNumber();                               
                             }
                             else
                             {
                                 buttonView.DeActiveNewMark();
-                                if (GameScene.Instance != null)
-                                {
-                                    GameScene.Instance._newMark.gameObject.SetActive(false);
-                                }
+                                
                             }
                         }
                         else
                         {
-                            buttonView.DeActiveNewMark();
-                            if (GameScene.Instance != null)
-                            {
-                                GameScene.Instance._newMark.gameObject.SetActive(false);
-                            }
+                            buttonView.DeActiveNewMark();                            
                         }
                     }
                 }

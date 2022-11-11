@@ -13,6 +13,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
+using com.snowballs.SWHJ.presenter;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -113,6 +114,11 @@ namespace com.snowballs.SWHJ.client.view
             if(this == null) return;
             this.newMark.SetActive(true);
             this.innerNewMark.SetActive(true);
+
+            if (GameScene.Instance != null)
+            {
+                GameScene.Instance._newMark.gameObject.SetActive(true);
+            }
         }
 
         public void ActiveNewMark(int amount)
@@ -131,6 +137,11 @@ namespace com.snowballs.SWHJ.client.view
             this.newMarkNumberText.text = String.Empty;
             this.newMark.SetActive(false);
             this.innerNewMark.SetActive(false);
+
+            if (GameScene.Instance != null)
+            {
+                GameScene.Instance._newMark.gameObject.SetActive(false);
+            }
         }
 
         private void SetBackground()

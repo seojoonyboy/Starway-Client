@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.view;
 using TMPro;
 using Unity.VisualScripting;
@@ -63,6 +64,7 @@ namespace com.snowballs.SWHJ.client.view
             this._Toggle(ToggleType.Recommend);
             particle.Play();
             this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
+            GameScene.Instance.GoodsView.Suggestion();
         }
         
         public void OnClickResourcePanelBtn()
@@ -71,6 +73,7 @@ namespace com.snowballs.SWHJ.client.view
             this._Toggle(ToggleType.Resource);
             particle2.Play();
             this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
+            GameScene.Instance.GoodsView.Resource();
         }
 
         public void OnClickMileagePanelBtn()
