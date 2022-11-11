@@ -188,7 +188,7 @@ public class GoodsEffects : MonoBehaviour
                                 goldsCount++;
                                 if(effect)
                                 {
-                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position);
+                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position + new Vector3(-0.1f, 0, 0));
                                 } 
 
                                 gold.SetActive(false);
@@ -431,7 +431,7 @@ public class GoodsEffects : MonoBehaviour
                 break;
             case PaymentItem.Gold:
                 //end = new Vector3(2, 894, 0f);
-                end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(300, 910, 0);
+                end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(340, 910, 0);
                 break;                
         }
 

@@ -622,7 +622,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
-                this.lobbyTexture = Resources.Load<Texture2D>("Wallpaper/Lobby");
+                this.lobbyTexture = Resources.Load<Texture2D>("New_UI/10.lobby/default_bg");
                 if (callback != null)
                     callback();
             }
