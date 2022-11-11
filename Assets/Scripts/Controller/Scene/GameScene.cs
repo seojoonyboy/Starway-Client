@@ -21,6 +21,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using Kino;
+using System.EnterpriseServices.Internal;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -153,6 +154,8 @@ namespace com.snowballs.SWHJ.presenter
         public GameObject _newMark => this.newMark;
 
 
+        public List<GameObject> testPopupList;
+        public int popupCount = 0;
         void Start()
         {
             Instance = this;
@@ -435,16 +438,23 @@ namespace com.snowballs.SWHJ.presenter
 
                 });
             }
-
+            if (Input.GetKeyDown(KeyCode.F3))
+            {
+                popupCount--;
+            }
             if (Input.GetKeyDown(KeyCode.F4))
             {
                 
-                    Popup.Params p = new Popup.Params();
-                    Popup.Load("BirthDateInputPopup", p, (popup, result) =>
-                    {
+                Popup.Params p = new Popup.Params();
+                Popup.Load(testPopupList[popupCount].name, p, (popup, result) =>
+                {
 
-                    });
+                });
                 
+            }
+            if (Input.GetKeyDown(KeyCode.F5))
+            {
+                popupCount++;
             }
 
             if (Input.GetKeyDown(KeyCode.F12))
