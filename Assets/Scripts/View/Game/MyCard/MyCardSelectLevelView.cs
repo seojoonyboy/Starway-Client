@@ -18,6 +18,7 @@ namespace com.snowballs.SWHJ.client.view
             Plus,
             Minus,
 
+            AutoExp,
             LevelUp,
         }
 
@@ -88,6 +89,12 @@ namespace com.snowballs.SWHJ.client.view
             {
                 this.items[i].Refresh(param.itemParams[i]);        
             }
+        }
+
+        public void OnAutoExp(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.AutoExp, go);
         }
 
         public void OnLevelUp(GameObject go)
