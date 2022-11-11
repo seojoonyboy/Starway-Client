@@ -72,7 +72,7 @@ public class CardReceivePopup : Popup
             if (i < param.rewardParams.Count)
             {
                 this.items[i].gameObject.SetActive(true);
-                this.items[i].RefreshItem(param.rewardParams[i]);
+                this.items[i].Refresh(param.rewardParams[i]);
             }
             else
             {
