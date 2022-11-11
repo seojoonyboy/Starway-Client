@@ -69,9 +69,13 @@ public class BuyDiamondListPopup : Popup
     private void BuyDiamond(int code)
     {
         var data = GameStorage.StoreStorage.DiamondStoreDisplayList[code];
-
+        
+        this.Hide();
+        
         ViewController.OpenBuyConfirmPopup((isOk) =>
         {
+            this.Show();
+            
             if (isOk)
             {
 #if UNITY_EDITOR
