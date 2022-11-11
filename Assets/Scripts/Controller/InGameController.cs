@@ -24,6 +24,7 @@ using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
+using Random = UnityEngine.Random;
 
 public class InGameController : BaseController
 {
@@ -1012,16 +1013,22 @@ public class InGameController : BaseController
         p.yesBtnLocaleCode = 12013;
         p.inGameController = this;
 
-        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.InGame_Fail);
+        var recommendStoreDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(p.Code);
 
-        if (recommendData != null)
+        if (recommendStoreDataPool.Count > 0)
         {
-            p.recommendStoreData = recommendData;
-            p.packageParam = ViewController.GetPackageParam(recommendData);
-        }
-        else
-        {
-            p.packageParam = null;
+            int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
+            var recommendData = recommendStoreDataPool[rndIndex];
+            
+            if (recommendData != null)
+            {
+                p.recommendStoreData = recommendData;
+                p.packageParam = ViewController.GetPackageParam(recommendData);
+            }
+            else
+            {
+                p.packageParam = null;
+            }
         }
 
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageFail);

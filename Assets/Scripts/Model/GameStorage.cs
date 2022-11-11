@@ -4868,6 +4868,9 @@ namespace com.snowballs.SWHJ.client.model
             public int CurrencyItem { get { return this.StoreData.CurrencyItem; } }
 
             public int GoodsPrice { get { return this.StoreData.GoodsPrice; } }
+            
+            public int AppearPopup { get { return this.StoreData.AppearPopUp; } }
+            
             // 더 추가하면 된다.....
 
             public DateTime SellStartAt { get { return this.StoreData.DT_SellStartAt; } }
@@ -5530,6 +5533,22 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             return isRedDot;
+        }
+
+        public List<RecommendStoreData> GetRecommendStorePackagesByPopupCode(int popupCode)
+        {
+            List<RecommendStoreData> result = new List<RecommendStoreData>();
+
+            if (SBDataSheet.Instance.PackagePopUp == null) return result;
+            
+            PackagePopUp targetPackagePopup = SBDataSheet.Instance.PackagePopUp.Values
+                .ToList()
+                .FirstOrDefault(x => x.PopUpType == popupCode);
+            if (targetPackagePopup == null) return result;
+            int bundleID = targetPackagePopup.Bundle;
+
+            result = RecommendStoreDisplayList.FindAll(x => x.AppearPopup == bundleID);
+            return result;
         }
 
 

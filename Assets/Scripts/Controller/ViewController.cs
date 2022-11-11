@@ -16,6 +16,7 @@ using Unity.VisualScripting;
 using Snowballs.Sheets.Data;
 using EnhancedUI;
 using BestHTTP.SecureProtocol.Org.BouncyCastle.Asn1.Pkcs;
+using Random = UnityEngine.Random;
 
 public static class ViewController
 {
@@ -965,21 +966,28 @@ public static class ViewController
         int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
         ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode]; 
         popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
-        
-        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.BuyHeart);
 
+        var recommendStoreDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(popup.Code);
+
+        if (recommendStoreDataPool.Count > 0)
+        {
+            int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
+            var recommendData = recommendStoreDataPool[rndIndex];
+            
+            if (recommendData != null)
+            {
+                popup.recommendStoreData = recommendData;
+                popup.packageParam = ViewController.GetPackageParam(recommendData);
+            }
+            else
+            {
+                popup.packageParam = null;
+            }
+        }
+        
         popup.revokeText = LocaleController.GetSystemLocale(26);
         popup.needMoveToShopScene = needMoveToShopScene;
         
-        if (recommendData != null)
-        {
-            popup.recommendStoreData = recommendData;
-            popup.packageParam = ViewController.GetPackageParam(recommendData);
-        }
-        else
-        {
-            popup.packageParam = null;
-        }
 
         Popup.Load("BuyHeartPopup", popup, (pop, result) =>
         {
@@ -1033,18 +1041,8 @@ public static class ViewController
         popup.diamondStoreDataList = GameStorage.StoreStorage.DiamondStoreDisplayList;
         popup.diamondViewParams = ViewController.GetShopDiamondParam();
         
-        // var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.BuyGold);
         popup.revokeText = LocaleController.GetSystemLocale(26);
         popup.packageParam = null;
-        // if (recommendData != null)
-        // {
-        //     popup.recommendStoreData = recommendData;
-        //     popup.packageParam = ViewController.GetPackageParam(recommendData);
-        // }
-        // else
-        // {
-        //     popup.packageParam = null;
-        // }
         
         Popup.Load("BuyDiamondListPopup", popup, (pop, result) =>
         {
@@ -1098,17 +1096,20 @@ public static class ViewController
         popup.revokeText = LocaleController.GetSystemLocale(26);
 
         // 수정해야함.
-        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
+        var recommendDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(popup.Code);
 
-        if (recommendData != null)
+        if (recommendDataPool.Count > 0)
         {
-            popup.recommendStoreData = recommendData;
-            popup.packageParam = ViewController.GetPackageParam(recommendData);
+            int rndIndex = Random.Range(0, recommendDataPool.Count);
+            StoreStorage.RecommendStoreData recommendData = recommendDataPool[rndIndex];
+            if (recommendData != null)
+            {
+                popup.recommendStoreData = recommendData;
+                popup.packageParam = ViewController.GetPackageParam(recommendData);
+            }
+            else { popup.packageParam = null; }
         }
-        else
-        {
-            popup.packageParam = null;
-        }
+        else { popup.packageParam = null; }
 
         Popup.Load("BuyUnlimitedPopup", popup, (pop, result) =>
         {
@@ -1298,7 +1299,21 @@ public static class ViewController
 
             CardRewardItemView.Param item = new CardRewardItemView.Param();
 
-            item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
+            // 테스트 임시.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            item.itemType = ItemDataItemType.CardSon;
+            item.openType = GachaPopup.CardGachaOpenType.Normal;
+
+            CardDto dto = new CardDto(i + 1, 0, 0, null, null, "", "", "");
+            var card = new MyCardStorage.CardItem(dto);
+
+            item.cardParam = ViewController.GetLargeCardView(card);
+            item.isNew = false;
+
+            item.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
+            item.itemName = card.CardName;
+
+
+            /*item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
             item.grade = (CardGradeType)cards[i].grade;
             item.title = "이름표시추가예정";// LocaleController.GetLocale(rewardCardData.CardData.GetCardProfileLocaleByNameLocale());
             item.isNew = rewardCardData.grade == CardGradeType.None;
@@ -1355,7 +1370,7 @@ public static class ViewController
                         }
                     }
                 }
-            }
+            }*/
 
             param.rewardParams.Add(item);
         }

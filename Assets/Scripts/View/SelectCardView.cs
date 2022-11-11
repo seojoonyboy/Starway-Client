@@ -114,6 +114,11 @@ namespace com.snowballs.SWHJ.client.view
                 return this.videoPlayerBg;
             }
         }
+
+        [SerializeField] private VideoClip whiteVideo;
+        [SerializeField] private VideoClip yellowVideo;
+        [SerializeField] private VideoClip prismVideo;
+
         public enum EVENT
         {
             Back, 
@@ -237,6 +242,32 @@ namespace com.snowballs.SWHJ.client.view
         public void SetRect(Vector2 rect)
         {
             scrollerView.gameObject.GetComponent<RectTransform>().sizeDelta = rect;
+        }
+
+        public enum VideoType
+        {
+            White,
+            Yellow,
+            Prism,
+        }
+
+        public void SetVideoClip(VideoType type)
+        {
+            switch(type)
+            {
+                case VideoType.White:
+                    this.videoPlayer.clip = this.whiteVideo;
+                    break;
+
+                case VideoType.Yellow:
+                    this.videoPlayer.clip = this.yellowVideo;
+                    break;
+
+                case VideoType.Prism:
+                    this.videoPlayer.clip = this.prismVideo;
+                    break;
+            }
+  
         }
     }
 }

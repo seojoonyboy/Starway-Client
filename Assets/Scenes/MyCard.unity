@@ -107066,13 +107066,13 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1343667476}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardMainCardView,
+      - m_Target: {fileID: 1552122420}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.MyCardSelectLevelView,
           Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
+        m_MethodName: OnAutoExp
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgument: {fileID: 2117300006}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0

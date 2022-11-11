@@ -70,12 +70,12 @@ namespace com.snowballs.SWHJ.presenter
 
             this.selectCardView.VideoPlayer.prepareCompleted += VideoPlayer_prepareCompleted;
 
+            Application.targetFrameRate = 60;
+
             this.GetRenew(() =>
             {
                 this.StateChange(STATE.ResizingCanvas);
             });
-          
-            Application.targetFrameRate = 60;
         }
 
         private void VideoPlayer_prepareCompleted(VideoPlayer source)
@@ -444,6 +444,10 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             this.action = action;
+
+            this.selectCardView.SetVideoClip((SelectCardView.VideoType)i);
+            i++;
+
             // 테스트 임시용.
             if (this.selectCardView.VideoPlayer.isPrepared)
             {
@@ -1426,6 +1430,8 @@ namespace com.snowballs.SWHJ.presenter
 
             callback();
         }
+
+        int i = 0;
 
         GachaPopup.Params GetGachaPopupParam()
         {

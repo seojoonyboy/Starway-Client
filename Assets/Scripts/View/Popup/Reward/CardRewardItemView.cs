@@ -10,6 +10,8 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class CardRewardItemView : View
     {
+        #region OLD
+        /*
         [SerializeField] private RawImage artist;
 
         [SerializeField] private FlowTitle title;
@@ -131,6 +133,104 @@ namespace com.snowballs.SWHJ.client.view
             }
 
 
+        }*/
+        #endregion
+
+        [Header("Common")]
+        [SerializeField] private RawImage artistNameImage;
+        [SerializeField] private TMP_Text itemName;
+
+        [Header("LevelItem")]
+        [SerializeField] private GameObject openLevelUpItemCanvas;
+        [SerializeField] private GameObject levelItemNew;
+        [SerializeField] private RawImage levelItemImage;
+        [SerializeField] private TMP_Text levelItemCount;
+
+
+        [Header("Card")]
+        [SerializeField] private GameObject openCardItemCanvas;
+        [SerializeField] private CardLargeView cardLage;
+
+        [SerializeField] private GameObject cardDuplication;
+        [SerializeField] private RawImage duplicationItemImage;
+        [SerializeField] private TMP_Text duplicationItemCount;
+
+        [SerializeField] private GameObject cardMileage;
+        [SerializeField] private TMP_Text cardMileageCount;
+
+        public class Param
+        {
+            public CardLargeView.Params cardParam;
+
+            public WWWFile.DownloadPath itemPath;
+            public WWWFile.DownloadPath artistNamePath;
+
+            public string itemName;
+
+            public bool isNew;
+
+            public ItemDataItemType itemType;
+            public GachaPopup.CardGachaOpenType openType;
+
+            public string count;
+        }
+
+
+        public void Refresh(Param param)
+        {
+            this.artistNameImage.SetTexture(param.artistNamePath, true);
+            this.itemName.text = param.itemName;
+
+            switch (param.itemType)
+            {
+                case ItemDataItemType.CardSon:
+
+                    this.openCardItemCanvas.gameObject.SetActive(true);
+                    this.openLevelUpItemCanvas.gameObject.SetActive(false);
+
+                    this.cardLage.Refresh(param.cardParam);
+
+                    switch (param.openType)
+                    {
+                        case GachaPopup.CardGachaOpenType.Normal:
+                            this.cardDuplication.gameObject.SetActive(false);
+                            this.cardMileage.gameObject.SetActive(false);
+                            break;
+
+                        case GachaPopup.CardGachaOpenType.Duplication:
+                            this.cardDuplication.gameObject.SetActive(true);
+                            this.cardMileage.gameObject.SetActive(false);
+
+                            this.duplicationItemImage.SetTexture(param.itemPath);
+                            this.duplicationItemCount.text = param.count;
+                            break;
+
+                        case GachaPopup.CardGachaOpenType.Max:
+                            this.cardDuplication.gameObject.SetActive(false);
+                            this.cardMileage.gameObject.SetActive(true);
+
+                            this.cardMileageCount.text = param.count;
+                            break;
+                    }
+
+                    break;
+
+                case ItemDataItemType.LevelUpItem:
+
+                    this.openCardItemCanvas.gameObject.SetActive(false);
+                    this.openLevelUpItemCanvas.gameObject.SetActive(true);
+
+
+                    this.cardDuplication.gameObject.SetActive(false);
+                    this.cardMileage.gameObject.SetActive(false);
+
+                    this.levelItemImage.SetTexture(param.itemPath, true);
+                    this.levelItemCount.text = param.count;
+
+                    this.levelItemNew.gameObject.SetActive(param.isNew);
+
+                    break;
+            }
         }
     }
 }

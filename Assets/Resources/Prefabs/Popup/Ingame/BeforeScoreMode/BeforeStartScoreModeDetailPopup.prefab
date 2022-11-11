@@ -5268,6 +5268,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BoosterItemView2
       objectReference: {fileID: 0}
+    - target: {fileID: 6826438070459954527, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: f217c5ca21a6440d4869905cee5e6461, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
 --- !u!114 &1622594251669092611 stripped
@@ -5922,6 +5926,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BoosterItemView3
       objectReference: {fileID: 0}
+    - target: {fileID: 6826438070459954527, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 545f46de818c444508fa75819cda54b8, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
 --- !u!224 &8250242350995497078 stripped

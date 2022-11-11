@@ -180,7 +180,6 @@ public class BoosterItemView : MonoBehaviour
     private void DeActiveToggle()
     {
         this.isSelected = false;
-        this.btnMainImage.sprite = offImage;
         this.selectedObj.SetActive(false);
         
         if (hasItem) NormalMode();
@@ -203,7 +202,6 @@ public class BoosterItemView : MonoBehaviour
     {
         this.isSelected = true;
         this.selectedObj.SetActive(true);
-        this.btnMainImage.sprite = onImage;
         this.numberObj.SetActive(false);
     }
 
