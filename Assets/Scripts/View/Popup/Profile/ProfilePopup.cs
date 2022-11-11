@@ -38,9 +38,10 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
 
     [SerializeField] private GameObject filterCheck;
+    [SerializeField] private GameObject filterPlus;
 
     // 기본 Cell의 높이 값.
-    [SerializeField] private float cellHeight = 70.0f;
+    [SerializeField] private float cellHeight = 172.0f;
 
     private int maxCount;
     public int _maxCount => this.maxCount;
@@ -153,6 +154,28 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             FilterCheck(otherPlayerItem);
         }
 
+
+        for (int i = 0; i < profilePools.Count; i++)
+        {
+            Params otherPlayerItem = new Params();
+            otherPlayerItem.profileCode = profilePools[i].Code;
+            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
+            otherPlayerItem.desLocale = profilePools[i].DesLocale;
+            otherPlayerItem.artistCode = profilePools[i].ArtistCode;
+
+            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+
+            FilterCheck(otherPlayerItem);
+        }
         this.maxCount = profilePools.Count;
 
         this.scroller.ReloadData();
@@ -166,6 +189,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 if (!p.isLocked)
                 {
                     // 필터창 활성화
+                    filterPlus.SetActive(false);
                     filterCheck.SetActive(true);
                     // 프로필 고른것과 연동
                     if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.profile)
@@ -196,6 +220,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             case (int)ProfileSortType.ProfileNotGet:
                 if (p.isLocked)
                 {
+                    filterPlus.SetActive(false);
                     filterCheck.SetActive(true);
                     if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.profile)
                     {
@@ -220,6 +245,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
                 break;
             default:
+                filterPlus.SetActive(false);
                 filterCheck.SetActive(true);
                 if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.profile)
                 {
@@ -240,6 +266,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 if (!dataCheck)
                 {
                     data.Add(p);
+                    filterPlus.SetActive(true);
                     filterCheck.SetActive(false);
                 }
                 break;
@@ -315,6 +342,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     // 아무것도 선택 안됬을때
                     if (des.Count == 0)
                     {
+                        filterPlus.SetActive(true);
                         filterCheck.SetActive(false);
                         profileSortCount = -1;
                         ProfileSortSetting(param);
