@@ -1486,7 +1486,7 @@ namespace com.snowballs.SWHJ.presenter
                 cardItem2.cardSmallParam = ViewController.GetSmallCardView(card);
 
                 cardItem2.itemName = card.CardName;
-                cardItem2.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[50001].GetItemResourceByIconImage());
+                cardItem2.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[60001].GetItemResourceByIconImage());
                 cardItem2.count = string.Format("x {0}", 1);
 
                 cardItem2.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());

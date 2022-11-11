@@ -14,6 +14,9 @@ public class MyCardSortPopup : Popup
         public TMP_Text text;
     }
 
+    [SerializeField] private Color normalColor;
+    [SerializeField] private Color selectColor;
+
     [SerializeField] private List<ToggleItem> toggleItems;
 
 
@@ -52,10 +55,15 @@ public class MyCardSortPopup : Popup
                 this.toggleItems[i].text.text = param.itemParams[i].title;
                 //this.toggleItems[i].toggle.SetIsOnWithoutNotify(param.itemParams[i].isOn);
 
-                if(param.itemParams[i].isOn)
+                if (param.itemParams[i].isOn)
                 {
                     this.toggleItems[i].toggle.SetIsOnWithoutNotify(param.itemParams[i].isOn);
                     this.SelectedSortType = param.itemParams[i].type;
+
+                    if (param.itemParams[i].isOn)
+                    {
+                        this.toggleItems[i].text.color = this.selectColor;
+                    }
                 }
             }
             else
@@ -71,6 +79,19 @@ public class MyCardSortPopup : Popup
 
         Params param = (Params)this.paramBuffer;
         this.SelectedSortType = param.itemParams[index].type;
+
+        for(int i = 0; i < param.itemParams.Count; i++)
+        {
+            if (index == i)
+            {
+                this.toggleItems[i].text.color = this.selectColor;
+            }
+            else
+            {
+                this.toggleItems[i].text.color = this.normalColor;
+            }
+
+        }
     }
 
 }
