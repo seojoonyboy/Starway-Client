@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,6 +28,7 @@ public class BeforeStartScoreModeUserInfoView : View
     public void Refresh(Param p)
     {
         this.InitLocales(p);
+        this.InitPortrait();
     }
 
     private void InitLocales(Param p)
@@ -45,5 +48,31 @@ public class BeforeStartScoreModeUserInfoView : View
         this.rankValueText.text = sb.ToString();
 
         this.userNicknameText.text = p.userNickname;
+    }
+
+    private void InitPortrait()
+    {
+        int equipProfile = GameStorage.PlayerStorage.EquipedProfile;
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+        
+        if (equipProfile != 0)
+        {
+            var profileImagePath = profileStorage.GetProfileImagePath(equipProfile);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+            {
+                if (boolRes)
+                {
+                    this.profileImage.sprite = Sprite.Create(
+                        texture, 
+                        new Rect(0, 0, texture.width, texture.height), 
+                        new Vector2(0.5f, 0.5f), 
+                        100f
+                    );
+                }
+            });
+        }
     }
 }

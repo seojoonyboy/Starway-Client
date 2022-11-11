@@ -39,7 +39,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private MyInfoSubPanelView[] subPanelViews;
     [SerializeField] private TextMeshProUGUI userLevel;
 
-    [Header("·ÎÄÃ¶óÀÌÁî ´ë»ó ÅØ½ºÆ®µé")]    
+    [Header("ë¡œì»¬ë¼ì´ì¦ˆ ëŒ€ìƒ í…ìŠ¤íŠ¸ë“¤")]    
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;    
     [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;
     [SerializeField] private TextMeshProUGUI profileText, businesscardText;
@@ -196,7 +196,7 @@ public class RenewMyinfoPopup : Popup
 
         int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;        
 
-        //totalCards.text = "Ä«µå " + count.ToString() + " / 999";
+        //totalCards.text = "ì¹´ë“œ " + count.ToString() + " / 999";
 
     }
 
@@ -274,10 +274,10 @@ public class RenewMyinfoPopup : Popup
         //        .Replace("{1}", myCardStorage.AllCardCount.ToString());
         //}
         //this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
-        //Debug.Log("º¸À¯ ¼ö : " + myCardStorage.MyCardCount);
-        //Debug.Log("ÀüÃ¼ ¼ö : " + myCardStorage.AllCardCount);
+        //Debug.Log("ë³´ìœ  ìˆ˜ : " + myCardStorage.MyCardCount);
+        //Debug.Log("ì „ì²´ ìˆ˜ : " + myCardStorage.AllCardCount);
 
-        this.totalHeader.text = "Ä«µå";
+        this.totalHeader.text = "ì¹´ë“œ";
     }
 
     private void ReOpen()
@@ -314,7 +314,7 @@ public class RenewMyinfoPopup : Popup
 
         p.currentVersionTitle = LocaleController.GetSystemLocale(10513);
         p.currentVersionValue = Application.version;
-        p.neeedUpdateText = LocaleController.GetSystemLocale(10522);// "¾÷±×·¹ÀÌµå ÇÊ¿ä";
+        p.neeedUpdateText = LocaleController.GetSystemLocale(10522);// "ì—…ê·¸ë ˆì´ë“œ í•„ìš”";
         p.isNeedUpdate = false;
 
 
@@ -372,10 +372,10 @@ public class RenewMyinfoPopup : Popup
                 {
                     if (result1.isOnOk)
                     {
-                        //·Îµù show
+                        //ë¡œë”© show
                         LoadingIndicator.Show();
 
-                        // ´Ğ³×ÀÓ ¼³Á¤
+                        // ë‹‰ë„¤ì„ ì„¤ì •
                         TextInpupPopup textInpupPopup = (TextInpupPopup)popup;
                         var inputStr = textInpupPopup.InputString();
 
@@ -383,7 +383,7 @@ public class RenewMyinfoPopup : Popup
                         RequestDto<String> changeReq = new RequestDto<String>(0, nickname, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
                         GamePlayer.ChangeNickname(changeReq, (_res) =>
                         {
-                            //·Îµù Hide
+                            //ë¡œë”© Hide
                             LoadingIndicator.Hide();
 
                             if ((ResponseCode)_res.code == ResponseCode.OK)
@@ -531,8 +531,8 @@ public class RenewMyinfoPopup : Popup
 
         TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
-        // ÆË¾÷ Á¢±Ù 
-        // Å×½ºÆ®¿ë 
+        // íŒì—… ì ‘ê·¼ 
+        // í…ŒìŠ¤íŠ¸ìš© 
         Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => {
             if (result.isOnOk)
             {
@@ -650,10 +650,10 @@ public class RenewMyinfoPopup : Popup
                     }
                 }
 
-                // ¼­¹ö Åë½Å Ãß°¡ ÇÊ¿ä.                                   
+                // ì„œë²„ í†µì‹  ì¶”ê°€ í•„ìš”.                                   
                 GameStorage.MyCardStorage.SetBestLeaderCard(leader);
 
-                // ÀÓ½ÃÀÓ.
+                // ì„ì‹œì„.
                 string list = string.Empty;
 
                 for (int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
@@ -682,7 +682,7 @@ public class RenewMyinfoPopup : Popup
                     }
                 }
                 GameStorage.MyCardStorage.BestCardLeader = list;
-                //// ÀÓ½Ã ¿©±â±îÁö.
+                //// ì„ì‹œ ì—¬ê¸°ê¹Œì§€.
 
                 //Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
 

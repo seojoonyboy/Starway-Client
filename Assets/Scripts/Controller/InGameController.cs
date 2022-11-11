@@ -892,9 +892,6 @@ public class InGameController : BaseController
         ContinueAskPopup.Params csParams = new ContinueAskPopup.Params();
         csParams.isLockBackButton = true;
         csParams.missionIcons = textures.ToArray(typeof(Texture2D)) as Texture2D[];
-
-        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.InGame_Continue_1);
-
         csParams.revokeText = LocaleController.GetSystemLocale(26);
 
         //첫 이어하기
@@ -910,8 +907,6 @@ public class InGameController : BaseController
             csParams.Code = 28;
             csParams.buttonLocaleCode = 12020;
             csParams.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[csParams.Code].GetSystemResourceByDesImage());
-
-            recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.InGame_Continue_2);
         }
         //세번째 이어하기
         else if (this.stage.retryCount == 2)
@@ -919,18 +914,23 @@ public class InGameController : BaseController
             csParams.Code = 29;
             csParams.buttonLocaleCode = 12020;
             csParams.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[csParams.Code].GetSystemResourceByDesImage());
-
-            recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.InGame_Continue_3);
         }
 
-        if (recommendData != null)
+        var recommendStoreDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(csParams.Code);
+        if (recommendStoreDataPool.Count > 0)
         {
-            csParams.recommendStoreData = recommendData;
-            csParams.packageParam = ViewController.GetPackageParam(recommendData);
-        }
-        else
-        {
-            csParams.packageParam = null;
+            int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
+            var recommendData = recommendStoreDataPool[rndIndex];
+            
+            if (recommendData != null)
+            {
+                csParams.recommendStoreData = recommendData;
+                csParams.packageParam = ViewController.GetPackageParam(recommendData);
+            }
+            else
+            {
+                csParams.packageParam = null;
+            }
         }
 
         csParams.currentRetryCount = this.stage.retryCount;
