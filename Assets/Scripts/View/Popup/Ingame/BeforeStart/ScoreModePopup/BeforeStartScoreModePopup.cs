@@ -15,6 +15,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using UnityEngine.UI;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -28,6 +29,8 @@ public class BeforeStartScoreModePopup : Popup
     
     [SerializeField] private TextMeshProUGUI footerMissionText;
     [SerializeField] private TextMeshProUGUI footerMissionButtonText;
+
+    [SerializeField] private Image profileImage;
     
     [SerializeField] private BeforeStartScoreModeUserInfoView userInfoView;
     private LobbyView lobbyView;
