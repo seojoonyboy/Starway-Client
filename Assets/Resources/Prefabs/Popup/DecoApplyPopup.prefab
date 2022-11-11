@@ -38,7 +38,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 220, y: -534}
-  m_SizeDelta: {x: 420, y: 200}
+  m_SizeDelta: {x: 420, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2259755469036350532
 CanvasRenderer:
@@ -247,8 +247,8 @@ RectTransform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -730,10 +730,10 @@ RectTransform:
   m_Father: {fileID: 1963069844586147014}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 996, y: 1330}
+  m_SizeDelta: {x: 0, y: 1330}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6842759888513161228
 CanvasRenderer:
@@ -1120,7 +1120,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -220, y: -534}
-  m_SizeDelta: {x: 420, y: 200}
+  m_SizeDelta: {x: 420, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4648276203405598334
 CanvasRenderer:
@@ -1992,11 +1992,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_numberOfParticles
-      value: 13
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 30.302866
+      value: 3.126208
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360483514877, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Name
@@ -2185,11 +2185,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_numberOfParticles
-      value: 14
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 30.302866
+      value: 3.126208
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360483514877, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Name

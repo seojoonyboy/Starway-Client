@@ -41,7 +41,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     // 기본 Cell의 높이 값.
     [SerializeField] private float buscellheight=70.0f;
     [SerializeField] private GameObject bg;
-    
+    [SerializeField] private GameObject filterPlus;
+
     public float Buscellheight
     {
         get
@@ -127,6 +128,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             switch (sortCount)
             {
                 case (int)SortType.Get:
+                    filterPlus.SetActive(false);
                     filterCheck.SetActive(true);
                     if (_data[i].isLocked == false)
                     {
@@ -142,6 +144,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     {
                         notGetData.Add(_data[i]);
                     }
+                    filterPlus.SetActive(false);
                     filterCheck.SetActive(true);
                     break;
                 default:
@@ -149,6 +152,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     {
                         otherPlayerItem.isEquipped = true;
                     }
+                    filterPlus.SetActive(true);
                     filterCheck.SetActive(false);
                     break;
             }
@@ -165,6 +169,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         switch (sortCount)
         {
             case (int)SortType.Get:
+                filterPlus.SetActive(false);
                 filterCheck.SetActive(true);
                 if (!p.isLocked)
                 {
@@ -176,6 +181,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 }
                 break;
             case (int)SortType.NotGet:
+                filterPlus.SetActive(false);
                 filterCheck.SetActive(true);
                 if (p.isLocked)
                 {
@@ -183,6 +189,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 }
                 break;
             default:
+                filterPlus.SetActive(true);
                 filterCheck.SetActive(false);
                 data.Add(p);
                 break;
