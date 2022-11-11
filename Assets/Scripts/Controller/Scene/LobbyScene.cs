@@ -55,10 +55,14 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private GameObject timeAttack;
         [SerializeField] private GameObject reRank;
 
+        [SerializeField] private GameObject lower;
+
         DG.Tweening.Sequence lobbyProfile;
         DG.Tweening.Sequence goodsView;
 
         public static LobbyScene instance = null;
+
+        public Vector3 plus;
 
         public enum STATE
         {
@@ -118,8 +122,10 @@ namespace com.snowballs.SWHJ.presenter
                 MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, leftChild.gameObject, -300, 0);
             }
 
-            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, timeAttack, 600, 500);
-            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, reRank, 0, -500);
+            
+
+            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, timeAttack, 100, 80);
+            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, reRank, -100, -80);
 
 
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
@@ -971,7 +977,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.UpdateStageButton:
                     this.InitStartButton(lobbyView);
-                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, gameStart,600, 500);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, gameStart, 100, 80);
 
                     break;
 
