@@ -12,7 +12,10 @@ using UnityEngine.UI.Extensions;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.type;
 using Newtonsoft.Json.Linq;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
 using UnityEngine.UI;
 
 public class BeforeStartScoreModeDetailPopup : Popup
@@ -65,6 +68,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.InitThumbnailImage(pB);
         this.InitLocales(pB);
         this.InitDashBoard(pB);
+        
+        this.GetSlotItems();
     }
     
     private void InitDashBoard(Params p)
@@ -151,9 +156,74 @@ public class BeforeStartScoreModeDetailPopup : Popup
             new Vector2(0.5f, 0.5f)
         );
     }
-
+    
+    List<PaymentItem> paymentItems = new List<PaymentItem>();
+    List<StageItemDto> usedItems = new List<StageItemDto>();
+    
+    //소비 할 재화 리스트
+    List<PaymentItem> consumePayment = new List<PaymentItem>();
+    
     public void OnClickStartBtn()
     {
+        for (int i = 0; i < boosterItemViews.Length; i++)
+        {
+            bool isSelected = boosterItemViews[i].IsSelected;
+            if (!isSelected) continue;
+
+            if (i == 0)
+            {
+                paymentItems.Add(PaymentItem.SlotItem1);
+
+                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                {
+                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem1).Code, true);
+                    usedItems.Add(dtd);
+                }
+                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                {
+                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem1, false);
+                    usedItems.Add(dtd);
+
+                    consumePayment.Add(PaymentItem.SlotItem1);
+                }
+
+            }
+            else if (i == 1)
+            {
+                paymentItems.Add(PaymentItem.SlotItem2);
+
+                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                {
+                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem2).Code, true);
+                    usedItems.Add(dtd);
+                }
+                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                {
+                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem2, false);
+                    usedItems.Add(dtd);
+
+                    consumePayment.Add(PaymentItem.SlotItem2);
+                }
+            }
+            else if (i == 2)
+            {
+                paymentItems.Add(PaymentItem.SlotItem3);
+
+                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                {
+                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem3).Code, true);
+                    usedItems.Add(dtd);
+                }
+                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                {
+                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem3, false);
+                    usedItems.Add(dtd);
+
+                    consumePayment.Add(PaymentItem.SlotItem3);
+                }
+            }
+        }
+        
         result.args = new StartResult(this.stageCode, this.stageJsonData);
         this.OnTriggerOk();
     }
@@ -168,6 +238,68 @@ public class BeforeStartScoreModeDetailPopup : Popup
             this.stageCode = stageCode;
             this.stageJsonText = stageJsonText;
         }
+    }
+
+    private void GetSlotItems()
+    {
+        int[] codes = new int[]
+        {
+            (int)PaymentItem.SlotItem1,
+            (int)PaymentItem.SlotItem2,
+            (int)PaymentItem.SlotItem3,
+        };
+
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+        int[] amounts = new int[]
+        {
+            playerStorage.SlotItem1,
+            playerStorage.SlotItem2,
+            playerStorage.SlotItem3
+        };
+
+        for (int i = 0; i < this.boosterItemViews.Length; i++)
+        {
+            BoosterItemView.Params p = new BoosterItemView.Params();
+            p.code = codes[i];
+            p.amount = amounts[i];
+
+            p.pop = this;
+
+            p.refresh = () =>
+            {
+                this.OnRefreshUnlimited();
+            };
+            if(GameStorage.PlayerStorage.IsUnlimitedState((PaymentItem)p.code))
+            {
+                p.state = BoosterItemView.State.Unlimited;
+                p.timeFunc = () =>
+                {
+                    return SBTime.Instance.ServerTime;
+                };
+
+                p.endTime = GameStorage.PlayerStorage.GetUnlimitedDateTime((PaymentItem)p.code);
+            }
+            else
+            {
+                if(p.amount > 0)
+                {
+                    p.state = BoosterItemView.State.Have;
+                }
+                else
+                {
+                    p.state = BoosterItemView.State.NotHave;
+                }
+            }
+            // p.amount = 0;
+
+            this.boosterItemViews[i].OnRefresh(p);
+        }
+    }
+    
+    public void OnRefreshUnlimited()
+    {
+        this.GetSlotItems();
     }
 
     public void OnClickCloseBtn()
