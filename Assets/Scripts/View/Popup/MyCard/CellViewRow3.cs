@@ -11,6 +11,9 @@ namespace com.snowballs.SWHJ.client.view
     {
         private Row3Data row3Data;
 
+        [SerializeField] private Color normalColor;
+        [SerializeField] private Color selectColor;
+
         [SerializeField] private Toggle toggle1;
         [SerializeField] private TMP_Text text1;
 
@@ -56,6 +59,8 @@ namespace com.snowballs.SWHJ.client.view
                 text1.text = this.row3Data.text1;
                 toggle1.gameObject.SetActive(true);
                 toggle1.SetIsOnWithoutNotify(this.row3Data.isOn1);
+
+                this.text1.color = (this.row3Data.isOn1) ? this.selectColor : this.normalColor;
             }
             else
             {
@@ -67,6 +72,8 @@ namespace com.snowballs.SWHJ.client.view
                 text2.text = this.row3Data.text2;
                 toggle2.gameObject.SetActive(true);
                 toggle2.SetIsOnWithoutNotify(this.row3Data.isOn2);
+
+                this.text2.color = (this.row3Data.isOn2) ? this.selectColor : this.normalColor;
             }
             else
             {
@@ -78,6 +85,8 @@ namespace com.snowballs.SWHJ.client.view
                 text3.text = this.row3Data.text3;
                 toggle3.gameObject.SetActive(true);
                 toggle3.SetIsOnWithoutNotify(this.row3Data.isOn3);
+
+                this.text3.color = (this.row3Data.isOn3) ? this.selectColor : this.normalColor;
             }
             else
             {
@@ -90,6 +99,9 @@ namespace com.snowballs.SWHJ.client.view
             SBDebug.Log("toggle1");
             SBDebug.Log("toggle1 on =" + toggle1.isOn);
             this.row3Data.isOn1 = toggle1.isOn;
+
+            this.text1.color = (this.row3Data.isOn1) ? this.selectColor : this.normalColor;
+
             this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1, this.row3Data.toggleGroup1);
         }
         // «¡∑Œ«  »πµÊ/πÃ»πµÊ ¿Œ«— ºˆ¡§ 
@@ -125,6 +137,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             SBDebug.Log("toggle2");
             this.row3Data.isOn2 = toggle2.isOn;
+
+            this.text2.color = (this.row3Data.isOn2) ? this.selectColor : this.normalColor;
+
             this.callback(this.row3Data.type2, this.row3Data.index2, this.row3Data.isOn2, this.row3Data.toggleGroup2);
         }
 
@@ -132,6 +147,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             SBDebug.Log("toggle3");
             this.row3Data.isOn3 = toggle3.isOn;
+
+            this.text3.color = (this.row3Data.isOn3) ? this.selectColor : this.normalColor;
+
             this.callback(this.row3Data.type3, this.row3Data.index3, this.row3Data.isOn3, this.row3Data.toggleGroup3);
 
         }

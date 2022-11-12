@@ -18,8 +18,10 @@ public class RankingItemView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI nickNameText;
     
     [SerializeField] private RoundPortraitView portraitView;
-    [SerializeField] private RawImage normalRankIcon, top1Icon, top2Icon, top3Icon;
-    
+    [SerializeField] private RawImage top1Icon, top2Icon, top3Icon;
+    [SerializeField] private Image normalRankIcon;
+
+
     [SerializeField] private TextMeshProUGUI normalRankNumText;
     [SerializeField] private TextMeshProUGUI starWayRankText, starwayHeader;
     [SerializeField] private TextMeshProUGUI levelText, levelHeader;

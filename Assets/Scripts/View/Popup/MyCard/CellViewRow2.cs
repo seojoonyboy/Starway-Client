@@ -10,6 +10,8 @@ namespace com.snowballs.SWHJ.client.view
     {
         private Row2Data row2Data;
 
+        [SerializeField] private Color normalColor;
+        [SerializeField] private Color selectColor;
 
         [SerializeField] private Toggle toggle1;
         [SerializeField] private TMP_Text text1;
@@ -54,6 +56,8 @@ namespace com.snowballs.SWHJ.client.view
                 toggle1.gameObject.SetActive(true);
 
                 toggle1.SetIsOnWithoutNotify(this.row2Data.isOn1);
+
+                this.text1.color = (this.row2Data.isOn1) ? this.selectColor : this.normalColor;
             }
             else
             {
@@ -66,6 +70,8 @@ namespace com.snowballs.SWHJ.client.view
                 toggle2.gameObject.SetActive(true);
 
                 toggle2.SetIsOnWithoutNotify(this.row2Data.isOn2);
+
+                this.text2.color = (this.row2Data.isOn2) ? this.selectColor : this.normalColor;
             }
             else
             {
@@ -77,12 +83,18 @@ namespace com.snowballs.SWHJ.client.view
             SBDebug.Log("toggle1");
             SBDebug.Log("toggle1 on =" + toggle1.isOn);
             this.row2Data.isOn1 = toggle1.isOn;
+
+            this.text1.color = (this.row2Data.isOn1) ? this.selectColor : this.normalColor;
+
             this.callback(this.row2Data.type1, this.row2Data.index1, this.row2Data.isOn1, this.row2Data.toggleGroup1);
         }
         public void OnChangeToggle2()
         {
             SBDebug.Log("toggle2");
-            this.row2Data.isOn2 = toggle2.isOn; 
+            this.row2Data.isOn2 = toggle2.isOn;
+
+            this.text2.color = (this.row2Data.isOn2) ? this.selectColor : this.normalColor;
+
             this.callback(this.row2Data.type2, this.row2Data.index2, this.row2Data.isOn2, this.row2Data.toggleGroup2);
         }
 
