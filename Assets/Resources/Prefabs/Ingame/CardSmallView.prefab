@@ -800,7 +800,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 75b5d75f59c9f1443841f56aa83f1438, type: 3}
+  m_Texture: {fileID: 2800000, guid: cfc0ea0546e783142a00263d93977d8e, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -878,6 +878,7 @@ MonoBehaviour:
   RT: {fileID: 6374807360711806802}
   LB: {fileID: 6374807359168748137}
   RB: {fileID: 6374807359322785547}
+  noneBackground: {fileID: 0}
   skillIcon: {fileID: 2753079537040697360}
   buttonComp: {fileID: 6096472748018231156}
   isUsed: 0

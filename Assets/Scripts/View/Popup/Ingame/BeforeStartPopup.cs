@@ -244,6 +244,14 @@ public class BeforeStartPopup : Popup
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         var leaderCards = myCardStorage.LeaderCards;
 
+        //test code
+        if (leaderCards.Count == 0)
+        {
+            leaderCards.Add(new MyCardStorage.CardItem(null));
+            leaderCards.Add(new MyCardStorage.CardItem(null));
+            leaderCards.Add(new MyCardStorage.CardItem(null));
+        }
+        //end test code
         if(leaderCards == null) return;
 
         for (int i = 0; i < leaderCards.Count; i++)
