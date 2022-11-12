@@ -14134,6 +14134,14 @@ PrefabInstance:
       propertyPath: m_PresetInfoIsWorld
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4184158891418798389, guid: 163ec49db8c485946b2bbabe4279356a, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1152
+      objectReference: {fileID: 0}
+    - target: {fileID: 4184158891418798389, guid: 163ec49db8c485946b2bbabe4279356a, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 2048
+      objectReference: {fileID: 0}
     - target: {fileID: 4184158891418798390, guid: 163ec49db8c485946b2bbabe4279356a, type: 3}
       propertyPath: m_Name
       value: PopupRootCanvas
