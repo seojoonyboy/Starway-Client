@@ -336,7 +336,6 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             var targetIconObj = lobbyView.GetDailyEventObj(dailyBonusID);
                             if(targetIconObj == null) return;
-                            if(!targetIconObj.activeInHierarchy) return;
                             
                             var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
                             if (buttonView != null)
@@ -354,7 +353,6 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             var targetIconObj = lobbyView.GetPassIconObj(passID);
                             if(targetIconObj == null) return;
-                            if(!targetIconObj.activeInHierarchy) return;
                             
                             var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
                             if (buttonView != null)
