@@ -18,6 +18,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private RankingItemView myRankView;
     [SerializeField] private GameObject ranking;
+    [SerializeField] private GameObject blur;
 
     public static RankPlayerDto _player = null;
     public new class Params : Popup.Params
@@ -71,6 +72,10 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         var players = pB.rankDto.players;
         if (players != null)
         {
+            if(players.Length > 10)
+            {
+                blur.gameObject.SetActive(true);
+            }
             for (int i = 0; i < players.Length; i++)
             {
                 Item otherPlayerItem = new Item();
