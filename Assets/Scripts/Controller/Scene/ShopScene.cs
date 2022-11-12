@@ -346,11 +346,10 @@ namespace com.snowballs.SWHJ.presenter
                     PassBuyPopup.Params passPopup = new PassBuyPopup.Params();
                     passPopup.Code = 76;
 
-                    var passLocaleData = SBDataSheet.Instance.PopupInfo[passPopup.Code].GetPopUpLocale();
-
                     passPopup.isCloseBtnNeed = true;
 
-                    passPopup.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[passPopup.Code].GetSystemResourceByDesImage());
+                    int passCode = GameStorage.PlayerStorage.PlayerDto.pass.code;
+                    passPopup.imagePath = TextureController.GetPassMainTexturePathByPassCode(passCode);
 
                     passPopup.timeFunc = () =>
                     {

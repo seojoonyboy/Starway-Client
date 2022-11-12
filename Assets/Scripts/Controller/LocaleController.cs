@@ -480,4 +480,24 @@ public class LocaleController : MonoBehaviour
         
         return result;
     }
+
+    public static string GetStoreResourceLocalePath(StoreResource storeResource)
+    {
+        string result = String.Empty;
+        if (SBDataSheet.Instance == null) return result;
+        if (SBDataSheet.Instance.StoreResource == null) return result;
+        
+        if (GameStorage.PlayerStorage.Locale == "ko")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.StoreResource[storeResource.Code].KoKRAddress;
+        }
+        else if(GameStorage.PlayerStorage.Locale == "en")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.StoreResource[storeResource.Code].EnUSAddress;
+        }
+
+        return result;
+    }
 }
