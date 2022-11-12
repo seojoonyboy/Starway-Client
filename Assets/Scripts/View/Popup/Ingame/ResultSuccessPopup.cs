@@ -7,7 +7,7 @@ public class ResultSuccessPopup : Popup
     [SerializeField] private IngameNormalModeResultView normalResultView;
     [SerializeField] private IngameNormalAndTimeModeResultView normalAndTimeResultView;
     [SerializeField] private IngameTimeAttackModeResultView timeAttackResultView;
-
+    
     private IngameResultView selecteResultView;
     
     public new class Params : Popup.Params
@@ -52,6 +52,7 @@ public class ResultSuccessPopup : Popup
         else this.selecteResultView = this.normalResultView;
         
         this.selecteResultView.gameObject.SetActive(true);
+        this.selecteResultView.PlayAnim();
     }
 
     public void OnClickExitButton()

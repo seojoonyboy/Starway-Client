@@ -59,5 +59,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             effectSequence.Kill();
         }
+        
+        public virtual void PlayAnim() { }
     }
 }
