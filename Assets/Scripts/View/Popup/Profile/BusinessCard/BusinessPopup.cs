@@ -125,6 +125,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             }
             _data.Add(otherPlayerItem);
 
+
             switch (sortCount)
             {
                 case (int)SortType.Get:
@@ -157,6 +158,25 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     break;
             }
 
+        }
+
+        for (int i = 0; i < idCardPools.Count; i++)
+        {
+            Params otherPlayerItem = new Params();
+            otherPlayerItem.profileCode = idCardPools[i].Code;
+            otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
+
+            otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+            _data.Add(otherPlayerItem);
         }
 
         this.maxCount = idCardPools.Count;
