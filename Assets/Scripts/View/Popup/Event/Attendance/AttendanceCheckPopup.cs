@@ -194,9 +194,9 @@ public class AttendanceCheckPopup : Popup
             }
         }
         
-        RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
-        float posY = closeBtnRect.localPosition.y;
-        closeBtnRect.localPosition = new Vector3(470f, 760f);
+        // RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
+        // float posY = closeBtnRect.localPosition.y;
+        // closeBtnRect.localPosition = new Vector3(470f, 760f);
 
         // this.OpenDummyAccumReceivedPopup();
         // this.OnDayChanged();
