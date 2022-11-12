@@ -141,10 +141,10 @@ RectTransform:
   m_Father: {fileID: 1742097244485043410}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_SizeDelta: {x: 1080, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6765893682416529432
 CanvasRenderer:
@@ -232,7 +232,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 510, y: 840}
+  m_AnchoredPosition: {x: 510, y: 1056}
   m_SizeDelta: {x: 20, y: 80}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3752615000725003783
@@ -447,8 +447,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -230}
-  m_SizeDelta: {x: 900, y: 1230.927}
+  m_AnchoredPosition: {x: 0, y: -233.08}
+  m_SizeDelta: {x: 900, y: 1233.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1819732464810251142
 MonoBehaviour:
@@ -463,7 +463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scrollDirection: 0
-  spacing: 10
+  spacing: -20
   padding:
     m_Left: 10
     m_Right: 10
@@ -996,6 +996,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 840916213924104787, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 878197997088985337, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -1191,7 +1195,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 7056948882980444732}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
