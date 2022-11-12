@@ -144,6 +144,8 @@ namespace com.snowballs.SWHJ.presenter
 
 
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Item, (evt, arg) => { this.OnThemeCard((MyCardCardBookThemeView.ThemeInfo)arg); });
+            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Reward, (evt, arg) => { this.OnThemeReward((int)arg); });
+            this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Receive, (evt, arg) => { this.OnThemeReceive((int)arg); });
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Filter, (evt, arg) => { this.OnThemeFilter((GameObject)arg); });
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Sort, (evt, arg) => { this.OnThemeSort((GameObject)arg); });
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.BindEvent(MyCardCardBookThemeView.EVENT.Order, (evt, arg) => { this.OnThemeOrder((SwitchToggle)arg); });
@@ -1420,6 +1422,35 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
         }
+
+        void OnThemeReward(int dataIndex)
+        {
+           // int index = int.Parse(go.name);
+
+            SBDebug.Log("Index = " + dataIndex);
+
+            ThemeRewardPopup.Params param = new ThemeRewardPopup.Params();
+
+            param.Code = 60;
+
+            var data = GameStorage.ThemeStorage.ThemeInfoDisplayList[dataIndex];
+
+            param.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[data.ThemeData.GetItemProductionByItem().ConnectCode].GetIDCardResourceSonByImage());
+            param.itemName = LocaleController.GetLocale(data.ThemeData.GetItemProductionByItem().GetItemLocaleByNameLocale());
+
+            var popup = Popup.Load("ThemeRewardPopup", param, (popup, result) =>
+            {
+             
+            });
+        }
+
+        void OnThemeReceive(int dataIndex)
+        {
+           // int index = int.Parse(go.name);
+
+            SBDebug.Log("Index = " + dataIndex);
+        }
+
 
 
         void OnThemeFilter(GameObject go)
