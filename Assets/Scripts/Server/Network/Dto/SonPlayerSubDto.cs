@@ -1,0 +1,60 @@
+using System;
+using Snowballs.Util;
+using UnityEngine;
+
+namespace Snowballs.Network.Dto
+{
+	/// <summary>
+	/// <para>Son플레이어 추가 정보</para>
+	/// </summary>
+	[Serializable]
+	public class SonPlayerSubDto
+	{
+		/// <summary>총 페이지 수</summary>
+		public Int32 totalPage;
+		/// <summary>현재 페이지</summary>
+		public Int32 currentPage;
+		/// <summary>아이템 리스트</summary>
+		public ItemDto[] items;
+		/// <summary>카드 리스트</summary>
+		public CardDto[] cards;
+		/// <summary>Son카드 리스트</summary>
+		public SonCardDto[] sonCards;
+		/// <summary>리소스 카운팅 내역</summary>
+		public CountingDto[] countings;
+		/// <summary>일일 보상 이벤트 리스트</summary>
+		public DailyDto[] dailyEvents;
+		/// <summary>수집 이벤트 리스트</summary>
+		public CollectingDto[] collectingEvents;
+		/// <summary>패스 진행 상황</summary>
+		public PassDto pass;
+		/// <summary>구독 정보</summary>
+		public SubscriptionDto subscription;
+		/// <summary>활성화된 버프 리스트</summary>
+		public BuffDto[] buffs;
+		/// <summary>
+		/// <para>Son플레이어 추가 정보</para>
+		/// </summary>
+		/// <param name="totalPage">총 페이지 수</param>
+		/// <param name="currentPage">현재 페이지</param>
+		/// <param name="items">아이템 리스트</param>
+		/// <param name="cards">카드 리스트</param>
+		/// <param name="sonCards">Son카드 리스트</param>
+		/// <param name="countings">리소스 카운팅 내역</param>
+		/// <param name="dailyEvents">일일 보상 이벤트 리스트</param>
+		/// <param name="subscription">구독 정보</param>
+		/// <param name="buffs">활성화된 버프 리스트</param>
+		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, CardDto[] cards, SonCardDto[] sonCards, CountingDto[] countings, DailyDto[] dailyEvents, SubscriptionDto subscription, BuffDto[] buffs)
+		{
+			this.totalPage = totalPage;
+			this.currentPage = currentPage;
+			this.items = items;
+			this.cards = cards;
+			this.sonCards = sonCards;
+			this.countings = countings;
+			this.dailyEvents = dailyEvents;
+			this.subscription = subscription;
+			this.buffs = buffs;
+		}
+	}
+}

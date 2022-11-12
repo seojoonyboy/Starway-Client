@@ -11,12 +11,12 @@ namespace Snowballs.Network.API
 	public static class GamePlayer
 	{
 
-		/// 플레이어 정보 요청
+		/// 플레이어 정보 요청 (<v1.1.100)
 		/// <summary>
 		/// <para>게임 진입 시 필요한 플레이어 정보를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetPlayerInfo(Action<ResponseDto<PlayerDto>> cb)
+		public static void GetPlayerInfo_deprecated(Action<ResponseDto<PlayerDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player]</color> ");
@@ -39,6 +39,38 @@ namespace Snowballs.Network.API
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player]</color> " + JsonUtility.ToJson(data));
 #endif
 			SBHttp.RequestAPI<CodeDto, PlayerShortDto>(BestHTTP.HTTPMethods.Post, "/api/player", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// Son플레이어 정보 요청
+		/// <summary>
+		/// <para>게임 진입 시 필요한 Son플레이어 정보를 요청한다.</para>
+		/// </summary>
+		/// <param name="cb">응답 결과</param>
+		public static void GetSonPlayerInfo(Action<ResponseDto<SonPlayerDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player/son]</color> ");
+#endif
+			SBHttp.RequestAPI<SonPlayerDto>(BestHTTP.HTTPMethods.Get, "/api/player/son", (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// Son플레이어 추가 정보 요청
+		/// <summary>
+		/// <para>Son플레이어 추가 정보를 요청한다.</para>
+		/// </summary>
+		/// <param name="cb">응답 결과</param>
+		public static void GetSonPlayerSubInfo(Action<ResponseDto<SonPlayerSubDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player/son/sub]</color> ");
+#endif
+			SBHttp.RequestAPI<SonPlayerSubDto>(BestHTTP.HTTPMethods.Get, "/api/player/son/sub", (response) =>
 			{
 				cb(response);
 			});
