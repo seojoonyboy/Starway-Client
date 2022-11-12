@@ -15,6 +15,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             Item,
 
+            Reward,
+            Receive,
+
             Filter,
             Sort,
             Order,
@@ -118,7 +121,15 @@ namespace com.snowballs.SWHJ.client.view
             cellView.cellIndex = cellIndex;
 
             // pass in a reference to our data set with the offset for this cell
-            cellView.SetData(this.onEventListener, di, 8, (rowCellView) =>
+            cellView.SetData(this.onEventListener, di, 8, (dataIndex) =>
+            {
+                CommonProcessController.PlayButtonSound();
+                this.DoEvent(EVENT.Reward, dataIndex);
+            }, (dataIndex) =>
+            {
+                CommonProcessController.PlayButtonSound();
+                this.DoEvent(EVENT.Receive, dataIndex);
+            }, (rowCellView) =>
             {
                 rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
                 {

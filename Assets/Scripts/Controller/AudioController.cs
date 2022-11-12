@@ -16,6 +16,8 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioSource audioVoice;
     [SerializeField] private AudioClip[] audioVoiceClips;
 
+    List<VoiceResource> voiceList;
+
     public static bool IsSoundBGM
     {
         get { return (PlayerPrefs.GetInt("SoundBGM", 1) == 1); }
@@ -200,6 +202,12 @@ public class AudioController : MonoBehaviour
             count++;
         }
 
+        voiceList = new List<VoiceResource>();
+        foreach (VoiceResource data in SBDataSheet.Instance.VoiceResource.Values)
+        {
+            voiceList.Add(data);
+        }
+
         //audioVoiceClips = new AudioClip[count];
 
         audioVoiceClips = new AudioClip[SBDataSheet.Instance.VoiceResource.Values.Count];
@@ -223,7 +231,9 @@ public class AudioController : MonoBehaviour
         path = string.Format("file://{0}", path);
 #endif
 
-        CoroutineTaskManager.AddTask(GetAudioClip(path, data.Code - 1));
+        int voiceIndex = voiceList.FindIndex(x => x.Code == data.Code);
+
+        CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
     }
 
     Coroutine AutofadeInCoroutine;
