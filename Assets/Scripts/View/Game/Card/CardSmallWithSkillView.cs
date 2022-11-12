@@ -9,9 +9,8 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class CardSmallWithSkillView : CardView
     {
-        [SerializeField] 
-        private RawImage skillIcon;
-
+        [SerializeField] private RawImage skillIcon;
+        
         [SerializeField] private Button buttonComp;
         public Button ButtonComp => this.buttonComp;
         
