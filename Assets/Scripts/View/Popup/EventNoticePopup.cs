@@ -36,9 +36,10 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
     //url 이동을 수행하면서 닫히는가?
     private bool isUrlMoved;
 
+    private LobbyView lobbyView;
     public new class Params : Popup.Params
     {
-      
+        public LobbyView lobbyView;
     }
 
     public override void OnOpen()
@@ -65,7 +66,9 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
     public void SetData()
     {
         Params param = (Params)this.paramBuffer;
-
+        
+        this.lobbyView = param.lobbyView;
+        
         this.onGetParamDelegate = (view, dataIndex) =>
         {
             return GetRewardParam(dataIndex);
@@ -80,6 +83,12 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
             if (!string.IsNullOrEmpty(data.LobbyBanner.URI))
             {
                 this.isUrlMoved = true;
+                
+                if (data.LobbyBanner.URI.Contains("Pass")) 
+                    this.ClickEventIcon(data.LobbyBanner.URI, 4);
+                else if (data.LobbyBanner.URI.Contains("DailyBonus")) 
+                    this.ClickEventIcon(data.LobbyBanner.URI, 3);
+                
                 this.Close();
             }
         };
@@ -124,6 +133,49 @@ public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
         return param;
     }
 
-    
+    void ClickEventIcon(string uri, int lobbyIconType)
+    {
+        if(this.lobbyView == null) return;
+        
+        string[] subs = uri.Split(":");
+
+        if ((subs != null) && (subs.Length > 1))
+        {
+            if (lobbyIconType == 3)
+            {
+                int dailyBonusID = -1;
+                int.TryParse(subs[1], out dailyBonusID);
+
+                if (dailyBonusID != -1)
+                {
+                    var targetIconObj = lobbyView.GetDailyEventObj(dailyBonusID);
+                    if(targetIconObj == null) return;
+                            
+                    var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                    if (buttonView != null)
+                    {
+                        buttonView.OnClick();
+                    }
+                }
+            }
+            else if (lobbyIconType == 4)
+            {
+                int passID = -1;
+                int.TryParse(subs[1], out passID);
+
+                if (passID != -1)
+                {
+                    var targetIconObj = lobbyView.GetPassIconObj(passID);
+                    if(targetIconObj == null) return;
+                            
+                    var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                    if (buttonView != null)
+                    {
+                        buttonView.OnClick();
+                    }
+                }
+            }
+        }
+    }
 
 }

@@ -259,12 +259,9 @@ namespace com.snowballs.SWHJ.client.view
                 
                 if(SBDataSheet.Instance.RecommendStore[packageID] == null) return;
                 var endAt = SBDataSheet.Instance.RecommendStore[packageID].DT_SellEndAt;
+                var beginAt = SBDataSheet.Instance.RecommendStore[packageID].DT_SellStartAt;
                 
-                //test code
-                //endAt = DateTime.Now.AddSeconds(30);
-                //end test code
-                
-                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
+                CoroutineTaskManager.AddTask(this.PackageRemainTimeTask(signal, beginAt, endAt));
             }
             //출석인 경우
             else if (this.lobbyIconData.LobbyIconType == 3)
@@ -303,6 +300,41 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClick()
         {
             callback?.Invoke(this.lobbyIconData.LobbyIconType);
+        }
+
+        private IEnumerator PackageRemainTimeTask(CancellableSignal signal, DateTime beginAt, DateTime endAt)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
+
+            bool isPassEndTaskCalled = false;
+            do
+            {
+                now = this.timerFunc();
+
+                if (now < beginAt)
+                {
+                    this.OnEndTime();
+                    yield break;
+                }
+                
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
+                }
+                else
+                {
+                    this.OnEndTime();
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
         }
         
         private IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endAt)
@@ -460,7 +492,6 @@ namespace com.snowballs.SWHJ.client.view
         private void OnEndTime()
         {
             SBDebug.Log(string.Format("<color=orange>OnEndTime code : {0}</color>", this.lobbyIconData.Code));
-            //기간이 끝나고 하루동안은 노출시킨다.
             this.gameObject.SetActive(false);
         }
 

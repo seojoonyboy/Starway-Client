@@ -336,7 +336,6 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             var targetIconObj = lobbyView.GetDailyEventObj(dailyBonusID);
                             if(targetIconObj == null) return;
-                            if(!targetIconObj.activeInHierarchy) return;
                             
                             var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
                             if (buttonView != null)
@@ -354,7 +353,6 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             var targetIconObj = lobbyView.GetPassIconObj(passID);
                             if(targetIconObj == null) return;
-                            if(!targetIconObj.activeInHierarchy) return;
                             
                             var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
                             if (buttonView != null)
@@ -1083,6 +1081,7 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         EventNoticePopup.Params param = new EventNoticePopup.Params();
                         param.Code = 97;
+                        param.lobbyView = this.mainSceneView as LobbyView;
 
                         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
 
