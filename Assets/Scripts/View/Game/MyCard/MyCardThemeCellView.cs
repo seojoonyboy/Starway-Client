@@ -49,6 +49,9 @@ namespace com.snowballs.SWHJ.client.view
         public delegate MyCardThemeCellView.Params OnEventListener(MyCardThemeCellView cellView, int cellIndex, int dataIndex);
         OnEventListener onEventListener;
 
+        Action<int> onClickReward;
+        Action<int> onClickReceive;
+
         public class Params
         {
             public string themeTitle;
@@ -78,6 +81,7 @@ namespace com.snowballs.SWHJ.client.view
 
                         this.receiveButton.gameObject.SetActive(true);
                         this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(0);
+                        this.receiveButton.interactable = false;
 
                         this.alreadyButton.gameObject.SetActive(false);
                         break;
@@ -87,6 +91,7 @@ namespace com.snowballs.SWHJ.client.view
 
                         this.receiveButton.gameObject.SetActive(true);
                         this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(1);
+                        this.receiveButton.interactable = true;
 
                         this.alreadyButton.gameObject.SetActive(false);
                         break;
@@ -107,7 +112,7 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        public void SetData(OnEventListener handler, int di, int artistCount, Action<MyCardRowCellView> callback = null)
+        public void SetData(OnEventListener handler, int di, int artistCount, Action<int> onClickReward, Action<int> onClickReceive, Action<MyCardRowCellView> callback = null)
         {
             this.di = di;
             this.onEventListener = handler;
@@ -127,6 +132,9 @@ namespace com.snowballs.SWHJ.client.view
 
                     rowCellViews.Add(go.GetComponent<MyCardRowCellView>());
                 }
+
+                this.onClickReward = onClickReward;
+                this.onClickReceive = onClickReceive;
             }
 
             this.RefreshCellView();
@@ -140,6 +148,24 @@ namespace com.snowballs.SWHJ.client.view
                 }
 
                 this.isBindEvent = true;
+            }
+        }
+
+        public void OnClickReward()
+        {
+            if (this.onClickReward != null)
+            {
+                CommonProcessController.PlayButtonSound();
+                this.onClickReward(this.dataIndex);
+            }
+        }
+
+        public void OnClickReceive()
+        {
+            if (this.onClickReceive != null)
+            {
+                CommonProcessController.PlayButtonSound();
+                this.onClickReceive(this.dataIndex);
             }
         }
     }
