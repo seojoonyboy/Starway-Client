@@ -124,7 +124,7 @@ namespace com.snowballs.SWHJ.presenter
 
             
 
-            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, timeAttack, 100, 80);
+            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, timeAttack, 90, 0);
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, reRank, -100, -80);
 
 
@@ -975,7 +975,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.UpdateStageButton:
                     this.InitStartButton(lobbyView);
-                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, gameStart, 100, 80);
+                    MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, gameStart, 100, 40);
 
                     break;
 
