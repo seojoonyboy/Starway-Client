@@ -1081,6 +1081,7 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         EventNoticePopup.Params param = new EventNoticePopup.Params();
                         param.Code = 97;
+                        param.lobbyView = this.mainSceneView as LobbyView;
 
                         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
 
