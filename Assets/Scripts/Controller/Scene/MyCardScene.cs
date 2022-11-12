@@ -3358,7 +3358,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 //배경 카드 프레임.
                 var cardFrame = cardFrames.Find(x => x.PartsType == i + 1);
-                itemParam.itemName = "텍스트 추가 예정";// LocaleController.GetLocale(cardFrame.GetCardFramePartsByPartsCode().GetCardFrameLocaleByNameLocale());
+                itemParam.itemName = LocaleController.GetLocale(cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameLocaleByNameLocale());
 
                 param.itemParams.Add(itemParam);
             }

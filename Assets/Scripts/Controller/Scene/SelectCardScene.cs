@@ -209,6 +209,8 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.SetState(STATE.Main);
 
+                    GameStorage.StoreStorage.UpdateCardGachaDataList();
+
                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntrySelectCard);
 
                     StartCoroutine(SetMain());
