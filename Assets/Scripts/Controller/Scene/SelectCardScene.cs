@@ -308,15 +308,15 @@ namespace com.snowballs.SWHJ.presenter
                     param.valueOne = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
                 }
 
-                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
+                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
                 {
                     param.isTicketTen = true;
-                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value.ConvertCommaString();
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value.ConvertCommaString();
                 }
                 else
                 {
                     param.isTicketTen = false;
-                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
                 }
 
                 param.isSubscriptionGacha = (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.SubscriptionGachaTicket > 0); // 날짜 계산해야함.
@@ -336,23 +336,23 @@ namespace com.snowballs.SWHJ.presenter
                     param.valueOne = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
                 }
 
-                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
+                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
                 {
                     param.isTicketTen = true;
-                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value.ConvertCommaString();
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value.ConvertCommaString();
                 }
                 else
                 {
                     param.isTicketTen = false;
-                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
+                    param.valueTen = SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value.ConvertCommaString();
                 }
             }
 
             param.oneAddItem = (PaymentItem)data.StoreData.N1BonusItem;
             param.addValueOne = string.Format("x{0}", data.StoreData.N1BonusValue);
 
-            param.tenAddItem = (PaymentItem)data.StoreData.N11BonusItem;
-            param.addValueTen = string.Format("x{0}", data.StoreData.N11BonusValue);
+            param.tenAddItem = (PaymentItem)data.StoreData.N10BonusItem;
+            param.addValueTen = string.Format("x{0}", data.StoreData.N10BonusValue);
 
             param.subscriptionText = LocaleController.GetSystemLocale(108);
             param.valueOneTitle = LocaleController.GetSystemLocale(100);
@@ -1126,7 +1126,7 @@ namespace com.snowballs.SWHJ.presenter
             // 현재 선택된 카드 가차 코드.
             int storeDataCode = storeData.Code;
             // 기본이라 11.
-            int gachaCount = 11;
+            int gachaCount = 10;
             // 플레어의 카드 가차 토탈 카운트.
             int playerGachaTotalCount = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetCardGachaCounting(storeDataCode).total;
             // 사용할 재화 
@@ -1140,32 +1140,32 @@ namespace com.snowballs.SWHJ.presenter
 
             if (type == GachaType.Basic)
             {
-                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
+                if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
                 {
                     currencyItem = PaymentItem.NormalTicket;
                     beforeCurrency = (int)GameStorage.PlayerStorage.NormalTicket;
-                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value;
                 }
                 else
                 {
                     currencyItem = PaymentItem.FreeDiamond;
                     beforeCurrency = (int)GameStorage.PlayerStorage.Diamond;
-                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
                 }
             }
             else
             {
-                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
+                if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
                 {
                     currencyItem = PaymentItem.EventTicket;
                     beforeCurrency = (int)GameStorage.PlayerStorage.EventTicket;
-                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value;
                 }
                 else
                 {
                     currencyItem = PaymentItem.FreeDiamond;
                     beforeCurrency = (int)GameStorage.PlayerStorage.Diamond;
-                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N11Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
+                    price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N10Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
                 }
             }
 
