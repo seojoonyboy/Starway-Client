@@ -84,7 +84,7 @@ namespace com.snowballs.SWHJ.client.view
         public Transform GoldIconPos => this.gold.transform.Find("Icon");
         //public Transform GoldPointPos => this.gold.transform.Find("Point");
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
-        public Transform FreeDiamondIconPos => this.diamond.transform.GetChild(1).Find("Icon");
+        public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         
         public Image HeartIconImage => this.heartIconImage;
         private void Awake()
