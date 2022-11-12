@@ -68,39 +68,30 @@ public class RankingItemView : EnhancedScrollerCellView
         this.top1Icon.gameObject.SetActive(rankNum == 1);
         this.top2Icon.gameObject.SetActive(rankNum == 2);
         this.top3Icon.gameObject.SetActive(rankNum == 3);               
-        //this.normalRankIcon.gameObject.SetActive(rankNum >= 4);
-        
-        if (rankNum < 4)
+        this.normalRankIcon.gameObject.SetActive(this.Data.myRankNum);
+        this.normalRankNumText.gameObject.SetActive(rankNum >= 4);
+
+        MyRank();
+
+        if(this.normalRankNumText.gameObject.active)
         {
-            this.normalRankNumText.gameObject.SetActive(false);
-            MyRank();
-        }
-        else
-        {
-            MyRank();
-            this.normalRankNumText.gameObject.SetActive(true);
             this.normalRankNumText.text = rankNum.ToString();
-            if(this.Data.myRankNum)
+            if (this.Data.myRankNum)
             {
                 this.normalRankNumText.color = Color.white;
-                this.normalRankIcon.gameObject.SetActive(true);
             }
             else
             {
                 this.normalRankNumText.color = Color.black;
-                this.normalRankIcon.gameObject.SetActive(false);                
-            }            
-        }
-
-      
+            }
+        }             
     }
 
     public void MyRank()
     {
         if (this.Data.myRankNum)
         {
-            this.BG.gameObject.SetActive(true);
-            this.BG2.gameObject.SetActive(false);
+           
            
             ColorUtility.TryParseHtmlString("#E89B15", out color);
             starwayHeader.color = color;
@@ -108,12 +99,22 @@ public class RankingItemView : EnhancedScrollerCellView
         }
         else
         {
-            this.BG.gameObject.SetActive(false);
-            this.BG2.gameObject.SetActive(true);
+            
             ColorUtility.TryParseHtmlString("#EAC955", out color);
             starwayHeader.color = color;
             levelHeader.color = color;
 
+        }
+
+        if(this.Data.myRankBG)
+        {
+            this.BG.gameObject.SetActive(true);
+            this.BG2.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.BG.gameObject.SetActive(false);
+            this.BG2.gameObject.SetActive(true);
         }
     }
 
