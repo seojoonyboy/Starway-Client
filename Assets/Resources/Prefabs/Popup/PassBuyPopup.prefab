@@ -670,7 +670,7 @@ MonoBehaviour:
   closeBtn: {fileID: 8618879584816553087}
   contextObj: {fileID: 0}
   sideContextObj: {fileID: 0}
-  headerText: {fileID: 0}
+  headerText: {fileID: 5877549268920795967}
   context: {fileID: 0}
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 0}
@@ -1358,7 +1358,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC2A4\uD0C0\uC6E8\uC774 \uBA64\uBC84\uC27D"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_sharedMaterial: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}

@@ -425,7 +425,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 33, y: 33}
-  m_Spacing: {x: 0, y: 0}
+  m_Spacing: {x: 20, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
 --- !u!1 &242689567
@@ -2040,6 +2040,8 @@ MonoBehaviour:
   gameStart: {fileID: 1563708546}
   timeAttack: {fileID: 1486480274}
   reRank: {fileID: 289044065}
+  lower: {fileID: 0}
+  plus: {x: 0, y: 0, z: 0}
 --- !u!222 &973389365
 CanvasRenderer:
   m_ObjectHideFlags: 0
