@@ -33,9 +33,9 @@ namespace Snowballs.Sheets.Data
 		public Int32 N1Price;
 		public Int32 N1BonusItem;
 		public Int32 N1BonusValue;
-		public Int32 N11Price;
-		public Int32 N11BonusItem;
-		public Int32 N11BonusValue;
+		public Int32 N10Price;
+		public Int32 N10BonusItem;
+		public Int32 N10BonusValue;
 
 		public ProductLocale GetProductLocaleByNameLocale()
 		{
@@ -77,15 +77,15 @@ namespace Snowballs.Sheets.Data
 			if (N1BonusItem == default) return null;
 			return SBDataSheet.Instance.ItemProduction[N1BonusItem];
 		}
-		public List<CardGachaPrice> GetN11Price()
+		public List<CardGachaPrice> GetN10Price()
 		{
-			if (N11Price == default) return null;
-			return SBDataSheet.Instance.GetCardGachaPriceListByBundle(N11Price);
+			if (N10Price == default) return null;
+			return SBDataSheet.Instance.GetCardGachaPriceListByBundle(N10Price);
 		}
-		public ItemProduction GetItemProductionByN11BonusItem()
+		public ItemProduction GetItemProductionByN10BonusItem()
 		{
-			if (N11BonusItem == default) return null;
-			return SBDataSheet.Instance.ItemProduction[N11BonusItem];
+			if (N10BonusItem == default) return null;
+			return SBDataSheet.Instance.ItemProduction[N10BonusItem];
 		}
 	}
 }
