@@ -192,7 +192,8 @@ namespace com.snowballs.SWHJ.client.view
             this.heartItemView.gameObject.SetActive(true);
             this.goldItemView.gameObject.SetActive(true);
             this.mileageItemView.gameObject.SetActive(true);
-            
+            this.mileage.GetComponent<RectTransform>().anchoredPosition = new Vector2(380.0f, 41.5f);
+
             this.diamond.gameObject.SetActive(false);
             this.normalTicketItemView.gameObject.SetActive(false);
             this.eventTicketItemView.gameObject.SetActive(false);
@@ -209,7 +210,8 @@ namespace com.snowballs.SWHJ.client.view
                 //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-358, -10);
                 .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
             this.diamondItemView.gameObject.SetActive(true);
-            this.mileageItemView.gameObject.SetActive(true);            
+            this.mileageItemView.gameObject.SetActive(true);
+            this.mileage.GetComponent<RectTransform>().anchoredPosition = new Vector2(650.0f, 41.5f);
             
             this.decoTicketItemView.gameObject.SetActive(PaymentItem.DecoTicket == ticketType);
             this.eventTicket.gameObject.SetActive(PaymentItem.EventTicket == ticketType);
