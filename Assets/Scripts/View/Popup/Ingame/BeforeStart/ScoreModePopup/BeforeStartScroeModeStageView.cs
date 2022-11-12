@@ -34,7 +34,10 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI timeAttackHeaderValueText, missionHeaderValueText;
     
     [SerializeField] private Transform missionIconParent;
-    
+
+    [SerializeField] private GameObject typeIconParentObj, myScoreParentObj;
+    [SerializeField] private GameObject dropDownImage1, dropDownImage2;
+
     private BeforeStartScroeModeStageScroller.Data data;
     
     public Action<int, int> initializeTween;
@@ -86,6 +89,21 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         this.ToggleSubHeader(data.stageJsonText, data.stageData.StageType);
         
         this.bodyArea.SetActive(data.isExpanded);
+
+        if (data.isExpanded)
+        {
+            this.typeIconParentObj.SetActive(false);
+            this.myScoreParentObj.SetActive(false);
+            this.dropDownImage1.SetActive(false);
+            this.dropDownImage2.SetActive(true);
+        }
+        else
+        {
+            this.typeIconParentObj.SetActive(true);
+            this.myScoreParentObj.SetActive(true);
+            this.dropDownImage1.SetActive(true);
+            this.dropDownImage2.SetActive(false);
+        }
     }
 
     private void ToggleSubHeader(string stageJsonText, int stageType)

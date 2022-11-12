@@ -84,7 +84,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
         if (isTimeAttack)
         {
             this.timeAttackDashBoard.SetActive(true);
-            this.scoreModeDashBoard.SetActive(true);
+            this.scoreModeDashBoard.SetActive(false);
             
             int totalSec = (int)clears[3]["total"];
             if (3 < clears.Count)
