@@ -261,6 +261,19 @@ public static class TextureController
     }
 
 
+    public static WWWFile.DownloadPath GetPassMainTexturePathByPassCode(int passCode)
+    {
+        if (SBDataSheet.Instance.RecommendStore == null) return null;
+
+        RecommendStore recommendStore = SBDataSheet.Instance.RecommendStore.Values.ToList().Find(x => x.PassCode == passCode);
+        int storeResourceCode = recommendStore.DesImage;
+
+        StoreResource storeResource = SBDataSheet.Instance.StoreResource[storeResourceCode];
+        string path = LocaleController.GetStoreResourceLocalePath(storeResource);
+        
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+    }
+    
 
     public static WWWFile.DownloadPath GetTexturePath(SystemResource resource)
     {
