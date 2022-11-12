@@ -636,7 +636,7 @@ namespace com.snowballs.SWHJ.client.model
             public PassStateChangeEventInfo(PassDto newPassDto)
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                this.prevPassDto = playerStorage.PlayerDto.pass;
+                this.prevPassDto = playerStorage.PlayerSubDto.pass;
                 this.nextPassDto = newPassDto;
                 
                 if (this.prevPassDto.bonus == 0)
@@ -659,8 +659,16 @@ namespace com.snowballs.SWHJ.client.model
     
     public class PlayerStorage : Storage
     {
-        private PlayerDto playerDto;
-        public PlayerDto PlayerDto => this.playerDto;
+        private SonPlayerDto playerDto;
+        public SonPlayerDto PlayerDto => this.playerDto;
+
+        private SonPlayerSubDto playerSubDto;
+        public SonPlayerSubDto PlayerSubDto => this.playerSubDto;
+
+
+        // 플레이어가 가지고 있는 아이템 정보.
+        public Dictionary<int, ItemDto> PlayerItem;
+
 
         // 추후에 PlayerDto에서 받아오도록 변경
         private IDCardInfoSon _idCard;
@@ -672,24 +680,24 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        private UsableItemDto gold;
-        private UsableItemDto diamond;
-        private UsableItemDto heart;
-        private UsableItemDto mileage;
+        private ItemDto gold;
+        private ItemDto diamond;
+        private ItemDto heart;
+        private ItemDto mileage;
         
-        private UsableItemDto eventTicket;            //이벤트 뽑기 티켓
-        private UsableItemDto normalTicket;           //일반 뽑기 티켓
-        private UsableItemDto decoTicket;             //꾸미기 티켓
+        private ItemDto eventTicket;            //이벤트 뽑기 티켓
+        private ItemDto normalTicket;           //일반 뽑기 티켓
+        private ItemDto decoTicket;             //꾸미기 티켓
 
-        private UsableItemDto slotItem1;
-        private UsableItemDto slotItem2;
-        private UsableItemDto slotItem3;
+        private ItemDto slotItem1;
+        private ItemDto slotItem2;
+        private ItemDto slotItem3;
 
-        private UsableItemDto moveTicket;             // 이동 횟수 티켓
+        private ItemDto moveTicket;             // 이동 횟수 티켓
 
-        private UsableItemDto infiniteModeTicket;
+        private ItemDto infiniteModeTicket;
         
-        private UsableItemDto subscriptionGachaTicket;             //꾸미기 티켓
+        private ItemDto subscriptionGachaTicket;             //꾸미기 티켓
 
         private Dictionary<int, CountingDto> cardGacha;
         private Dictionary<int, CountingDto> diaStore;
@@ -735,7 +743,11 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return this.gold.value;
+                if (this.gold != null)
+                {
+                    return this.gold.value;
+                }
+                return 0;
             }
             set
             {
@@ -747,7 +759,11 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return this.diamond.value;
+                if (this.diamond != null)
+                {
+                    return this.diamond.value;
+                }
+                return 0;
             }
             set
             {
@@ -759,7 +775,11 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return this.heart.value;
+                if (this.heart != null)
+                {
+                    return this.heart.value;
+                }
+                return 0;
             }
             set
             {
@@ -768,14 +788,14 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        public UsableItemDto HeartDto => this.heart;
-        
-        public long Mileage => this.mileage.value;
+        public ItemDto HeartDto => this.heart;
+
+        public long Mileage => (this.mileage != null) ? this.mileage.value : 0;
 
         public StageDto[] StageInfo => this.playerDto.stages;
         
         public Int32 EquipedProfile => this.playerDto.profile;
-        public Int32[] Profiles => this.playerDto.profiles;
+        public Int32[] Profiles => this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.Profile).Select(x => x.code).ToArray();
         
         public string Locale => this.PlayerDto.locale;
 
@@ -783,10 +803,10 @@ namespace com.snowballs.SWHJ.client.model
         public UInt32 DelegatePhoto => this.playerDto.delegatePhoto;
         public UInt32 CollectCard => this.playerDto.collectCount;
 
-        public ActiveItemDto[] ActiveItems => this.playerDto.activeItems;
+        public ItemDto[] ActiveItems => this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray();//this.playerDto.activeItems;
 
         // 구독 정보.
-        public SubscriptionDto Subscription => this.playerDto.subscription;
+        public SubscriptionDto Subscription => this.playerSubDto.subscription;
 
 
         public int StageClearGoldCount = 0;
@@ -905,7 +925,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             if (!this.cardGacha.ContainsKey(code))
             {
-                CountingDto dto = new CountingDto("CardGacha", code, 0, 0, 0);
+                CountingDto dto = new CountingDto("CardGachaSon", code, 0, 0, 0);
 
                 this.cardGacha.Add(code, dto);
             }
@@ -1034,16 +1054,28 @@ namespace com.snowballs.SWHJ.client.model
             this.subscriptSetTime = SBTime.Instance.ServerTime;
         }
 
-        public PlayerStorage(PlayerDto playerDto)
+        public PlayerStorage(SonPlayerDto playerDto, SonPlayerSubDto playerSubDto)
         {
             this.playerDto = playerDto;
+            this.playerSubDto = playerSubDto;
+
+            if (this.playerSubDto.items == null)
+                this.playerSubDto.items = new ItemDto[0];
+
+            this.PlayerItem = new Dictionary<int, ItemDto>();
+
+            foreach(var data in this.playerSubDto.items)
+            {
+                this.PlayerItem.Add(data.code, data);
+            }
+
             this._idCard = new IDCardInfoSon();
-            this.UpdatePlayerResource(this.playerDto.usableItems);
-            this.UpdateActiveItemInfo(this.playerDto.activeItems);
-            this.LoadCountings(this.playerDto.countings);
+            this.UpdatePlayerResource(this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.UsableItem).ToArray());//(this.playerDto.usableItems);
+            this.UpdateActiveItemInfo(this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray());//(this.playerDto.activeItems);
+            this.LoadCountings(this.playerSubDto.countings);
         }
 
-        public void UpdatePlayerInfo(Action callback = null)
+        /*public void UpdatePlayerInfo(Action callback = null)
         {
             GamePlayer.GetPlayerInfo((response) =>
             {
@@ -1058,7 +1090,7 @@ namespace com.snowballs.SWHJ.client.model
                     callback?.Invoke();
                 }
             });
-        }
+        }*/
 
         public void UpdatePlayerStageInfo(StageDto stageDto)
         {
@@ -1079,9 +1111,9 @@ namespace com.snowballs.SWHJ.client.model
             }
             
             Debug.Log("Update Mission Info");
-            this.playerDto.collectCount = playerDto.collectCount;
+         /*   this.playerDto.collectCount = playerDto.collectCount;
             this.playerDto.delegateCards = playerDto.delegateCards;
-            this.playerDto.usableItems = playerDto.usableItems;
+            this.playerDto.usableItems = playerDto.usableItems;*/ //위험.
         }
 
         public StageDto GetStageDto(StageMode stageMode)
@@ -1091,33 +1123,36 @@ namespace com.snowballs.SWHJ.client.model
         
         public void UpdatePlayerPassInfo(PassDto passDto)
         {
-            this.PlayerDto.pass = passDto;
+            this.PlayerSubDto.pass = passDto;
             
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             //eventStorage.UpdatePassEventData(passDto);
         }
 
-        public void UpdateUsableItems(UsableItemDto[] items)
+        public void UpdateUsableItems(ItemDto[] items)
         {
             this.UpdatePlayerResource(items);
         }
-        public void UpdateActiveItems(ActiveItemDto[] items)
+        public void UpdateActiveItems(ItemDto[] items)
         {
             this.UpdateActiveItemInfo(items);
         }
 
         public void AddProfile(int profileCode)
         {
-           var profileList = this.playerDto.profiles.ToList();
-            profileList.Add(profileCode);
+            var profileList = this.playerSubDto.items.ToList();// this.playerDto.profiles.ToList();
 
-            this.playerDto.profiles = profileList.ToArray();
+            ItemDto newItem = new ItemDto(profileCode, (int)ItemDataItemType.Profile, SBDataSheet.Instance.ItemProduction[profileCode].ConnectCode, 1);
+
+            profileList.Add(newItem);
+
+         //   this.playerDto.profiles = profileList.ToArray();
         }
 
         private const int UnlimitedHeart = 1;
         
         //하트 무제한 아이템 목록 가져오기
-        public ActiveItemDto GetHeartUnlimitedItems()
+        public ItemDto GetHeartUnlimitedItems()
         {
             if (this.playerDto == null) return null;
             
@@ -1375,11 +1410,41 @@ namespace com.snowballs.SWHJ.client.model
                     break;
             }
         }
+        private void UpdatePlayerItem(ItemDto[] itemDtos)
+        {
+            foreach (var itemDto in itemDtos)
+            {
+                if(this.PlayerItem.ContainsKey(itemDto.code))
+                {
+                    this.PlayerItem[itemDto.code] = itemDto;
+                }
+                else
+                {
+                    this.PlayerItem.Add(itemDto.code, itemDto);
+                }
+            }
+        }
 
-        private void UpdatePlayerResource(UsableItemDto[] itemDtos)
+        private void UpdatePlayerItem(ItemDto itemDto)
+        {
+            if (this.PlayerItem.ContainsKey(itemDto.code))
+            {
+                this.PlayerItem[itemDto.code] = itemDto;
+            }
+            else
+            {
+                this.PlayerItem.Add(itemDto.code, itemDto);
+            }
+        }
+
+
+        private void UpdatePlayerResource(ItemDto[] itemDtos)
         {
             if(itemDtos == null) return;
             
+            
+
+
             foreach (var itemDto in itemDtos)
             {
                 switch (itemDto.code)
@@ -1431,34 +1496,56 @@ namespace com.snowballs.SWHJ.client.model
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.player.ConsumeItem", 0);
         }
 
-        private void UpdateActiveItemInfo(ActiveItemDto[] itemDtos)
+        private void UpdateActiveItemInfo(ItemDto[] itemDtos)
         {
             if(itemDtos == null) return;
             
-            foreach (ActiveItemDto activeItemDto in itemDtos)
+            foreach (ItemDto activeItemDto in itemDtos)
             {
-                var targetList = this.playerDto.activeItems.ToList();
+                if (this.playerSubDto.items.ToList().Exists(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code))
+                {
+                    var data = this.playerSubDto.items.ToList().Find(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code);
+                    data = activeItemDto;
+                }
+                else
+                {
+                    this.playerSubDto.items.ToList().Add(activeItemDto);
+                }
+                /*var targetList = this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray(); //this.playerSubDto.activeItems.ToList();
+
                 int index = targetList.FindIndex(x => x.code == activeItemDto.code);
 
                 if (index != -1)
                 {
-                    this.playerDto.activeItems[index].endedAt = activeItemDto.endedAt;
+                    targetList[index].endedAt = activeItemDto.endedAt;
                 }
                 else
                 {
-                    if (targetList.Count == 0)
+                    if (targetList.Length == 0)
                     {
-                        this.playerDto.activeItems = new[] { activeItemDto };
+                        targetList = new[] { activeItemDto };
                     }
                     else
                     {
-                        this.playerDto.activeItems = this.playerDto.activeItems
-                            .Append(activeItemDto)
-                            .ToArray();
+                        targetList = targetList.Append(activeItemDto).ToArray();
                     }
-                }
+                }*/
             }
         }
+
+
+        public int GetPlayerItemCount(int code)
+        {
+            if(this.PlayerItem.ContainsKey(code))
+            {
+               return (int)this.PlayerItem[code].value;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
 
         private void LoadCountings(CountingDto[] countingDto)
         {
@@ -1475,7 +1562,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 switch (itemDto.resource)
                 {
-                    case "CardGacha":
+                    case "CardGachaSon":
                         this.cardGacha.Add(itemDto.code, itemDto);
                         break;
 
@@ -1995,7 +2082,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void SetSubscriptionData(SubscriptionDto dto)
         {
-            this.playerDto.subscription = dto;
+            this.playerSubDto.subscription = dto;
         }
 
 
@@ -2117,7 +2204,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public class CardItem
         {
-            public CardDto Raw { get; private set; }
+            public SonCardDto Raw { get; private set; }
 
             public CardInfoSon CardData { get; private set; }
 
@@ -2356,7 +2443,7 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
-            public void SetCard(CardDto card)
+            public void SetCard(SonCardDto card)
             {
                 //Raw = card;
                 if (Raw == null)
@@ -2984,7 +3071,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
 
-            public CardItem(CardDto card)
+            public CardItem(SonCardDto card)
             {
                 this.Raw = card;
 
@@ -3013,7 +3100,7 @@ namespace com.snowballs.SWHJ.client.model
 
 
         // 카드 획득해서 추가할때 호출.
-        public void AddCard(CardDto cardDto)
+        public void AddCard(SonCardDto cardDto)
         {
             // 해당 딕셔너리에 해당카드의 코드가 없으면 추가.
             if (!this.MyCardDictionary.ContainsKey(cardDto.code))
@@ -3027,7 +3114,7 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        public void AddCard(CardDto[] cardDto)
+        public void AddCard(SonCardDto[] cardDto)
         {
             if (cardDto != null)
             {
@@ -3274,7 +3361,7 @@ namespace com.snowballs.SWHJ.client.model
             this.ThemeSelectedList.Clear();
         }*/
 
-        public MyCardStorage(CardDto[] cardDto)
+        public MyCardStorage(SonCardDto[] cardDto)
         {
             // 마음대로 소팅하고 가지고노는 DisplayList
             this.cardResource = new List<CardItem>();
@@ -3351,7 +3438,7 @@ namespace com.snowballs.SWHJ.client.model
 
 
 
-            Dictionary<int, CardDto> dic = new Dictionary<int, CardDto>();
+            Dictionary<int, SonCardDto> dic = new Dictionary<int, SonCardDto>();
 
             if (cardDto != null)
             {
@@ -3378,7 +3465,7 @@ namespace com.snowballs.SWHJ.client.model
 
                     };
 
-                    CardDto newCard = new CardDto((int)item.Code, 0, (int)CardGradeType.None, reward, parts, string.Empty, string.Empty, string.Empty);
+                    SonCardDto newCard = new SonCardDto((int)item.Code, 0, (int)CardGradeType.None, 0, 0, reward, parts, string.Empty, string.Empty, string.Empty);
                     cardItem = new CardItem(newCard);
                 }
 
@@ -5885,7 +5972,7 @@ namespace com.snowballs.SWHJ.client.model
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             this.DailyEventDisplayList = new List<DailyEventData>();
 
-            foreach (DailyDto dailyDto in playerStorage.PlayerDto.dailyEvents)
+            foreach (DailyDto dailyDto in playerStorage.PlayerSubDto.dailyEvents)
             {
                 DailyEventData dailyEventData = new DailyEventData();
                 dailyEventData.dailyDto = dailyDto;
@@ -5905,8 +5992,8 @@ namespace com.snowballs.SWHJ.client.model
 
             this.PassEventDisplayList = new List<PassEventData>();
 
-            int passID = playerStorage.PlayerDto.pass.code;
-            var passDto = playerStorage.PlayerDto.pass;
+            int passID = playerStorage.PlayerSubDto.pass.code;
+            var passDto = playerStorage.PlayerSubDto.pass;
             var now = SBTime.Instance.ServerTime;
             var tableList = SBDataSheet.Instance.PassInfo.Values.ToList().FindAll(x => now >= x.DT_StartAt);
 
@@ -6112,7 +6199,7 @@ namespace com.snowballs.SWHJ.client.model
                         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
                         PassDto passDto = responseDto.data;
-                        playerStorage.PlayerDto.pass = passDto;
+                        playerStorage.PlayerSubDto.pass = passDto;
 
                         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
 
@@ -6160,7 +6247,7 @@ namespace com.snowballs.SWHJ.client.model
             canReceiveTotalRewards = passInfo.GetLevReward().FindAll(x => x.PassLevel <= currentUserPassLevel);
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
+            bool isPremiumUser = playerStorage.PlayerSubDto.pass.isPremium;
 
             int count = isPremiumUser ? 
                 canReceiveTotalRewards.Count * 2 - alreadyReceivedNormalRewards.Count - alreadyReceivedPremiumRewards.Count : 
@@ -6387,7 +6474,7 @@ namespace com.snowballs.SWHJ.client.model
             public bool IsDisplayed(PassEventData eventData, DateTime now)
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                var playerPassInfo = playerStorage.PlayerDto.pass;
+                var playerPassInfo = playerStorage.PlayerSubDto.pass;
                 if (playerPassInfo == null) return false;
 
                 if (playerPassInfo.code != eventData.Code) return false;
@@ -6412,7 +6499,7 @@ namespace com.snowballs.SWHJ.client.model
                     switch ((ItemDataItemType)data.ItemType)
                     {
                         case ItemDataItemType.UsableItem:
-                            AddUsableItem(acquiredDto.usableItems);
+                            AddUsableItem(acquiredDto.items);
                             if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
                             {
                                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
@@ -6420,11 +6507,11 @@ namespace com.snowballs.SWHJ.client.model
                             break;
 
                         case ItemDataItemType.ActiveItem:
-                            AddActiveItem(acquiredDto.activeItems);
+                            AddActiveItem(acquiredDto.items);
                             break;
 
                         case ItemDataItemType.Card:
-                            AddCardItem(acquiredDto.cards);
+                            AddCardItem(acquiredDto.sonCards);
                             break;
 
                         case ItemDataItemType.Profile:
@@ -6440,10 +6527,10 @@ namespace com.snowballs.SWHJ.client.model
 
             // 안전장치.
             if(acquiredDto.usableItems != null)
-                AddUsableItem(acquiredDto.usableItems);
+                AddUsableItem(acquiredDto.items);
         }
 
-        private void AddUsableItem(UsableItemDto[] items)
+        private void AddUsableItem(ItemDto[] items)
         {
             if(items == null) return;
             
@@ -6456,7 +6543,7 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        private void AddActiveItem(ActiveItemDto[] items)
+        private void AddActiveItem(ItemDto[] items)
         {
             if(items == null) return;
             
@@ -6470,7 +6557,7 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        private void AddCardItem(CardDto[] items)
+        private void AddCardItem(SonCardDto[] items)
     {
         GameStorage.MyCardStorage.AddCard(items);
     }

@@ -451,7 +451,7 @@ namespace com.snowballs.SWHJ.presenter
             i++;
 
             // 테스트 임시용.
-            if (this.selectCardView.VideoPlayer.isPrepared)
+            /*if (this.selectCardView.VideoPlayer.isPrepared)
             {
                 action(() =>
                 {
@@ -462,8 +462,8 @@ namespace com.snowballs.SWHJ.presenter
             {
                 LoadingIndicator.Show();
                 this.selectCardView.VideoPlayer.Prepare();
-            }
-            return;
+            }*/
+           // return;
             /* StartCoroutine(PrepareVideo(() =>
              {
                  LoadingIndicator.Hide();
@@ -530,7 +530,7 @@ namespace com.snowballs.SWHJ.presenter
 
 
                         //GameHistory Ack 체크
-                        HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
+                        HistoryDto dto = new HistoryDto("CardGachaSon", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
                         var networkManager = GameScene.Instance.NetworkManager;
                         networkManager.Ack(requestDto, ackResponse =>
@@ -760,7 +760,7 @@ namespace com.snowballs.SWHJ.presenter
                         CommonProcessController.TrackEvent("Gacha", "normal_gatcha1", 1);
 
                         //GameHistory Ack 체크
-                        HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
+                        HistoryDto dto = new HistoryDto("CardGachaSon", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
                         var networkManager = GameScene.Instance.NetworkManager;
 
@@ -956,17 +956,6 @@ namespace com.snowballs.SWHJ.presenter
                 });
             };
 
-            // 테스트 임시용.
-            StartCoroutine(PrepareVideo(() =>
-            {
-                LoadingIndicator.Hide();
-                action(() =>
-                {
-
-                });
-            }));
-            return;
-
 
             CommonProcessController.ShowRewardVideo(ADType.Gacha, (isRewarded) =>
             {
@@ -1093,7 +1082,6 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnGachaPremium(GameObject go)
         {
-
 
             Action<Action> action = (reward) =>
             {
@@ -1225,7 +1213,7 @@ namespace com.snowballs.SWHJ.presenter
                         }
 
                         //GameHistory Ack 체크
-                        HistoryDto dto = new HistoryDto("CardGacha", playerGachaTotalCount + 1);
+                        HistoryDto dto = new HistoryDto("CardGachaSon", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
                         var networkManager = GameScene.Instance.NetworkManager;
 
@@ -1236,7 +1224,7 @@ namespace com.snowballs.SWHJ.presenter
                                 // playerGachaTotalCount 증가.
                                 GameStorage.PlayerStorage.UpdateGachaCount(storeDataCode);
 
-                                var acquiredItems = gachaResponse.data.acquiredItems;
+                                /*var acquiredItems = gachaResponse.data.acquiredItems;
 
                                 gachaResult = new List<GachaResultInfo>();
 
@@ -1302,7 +1290,7 @@ namespace com.snowballs.SWHJ.presenter
                                     {
                                         chargeExp.Add(info.cardCode, (int)acquiredItems[i].count);
                                     }
-                                }
+                                }*/
                                 Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
@@ -1423,12 +1411,12 @@ namespace com.snowballs.SWHJ.presenter
                 yield return null;
             }
 
-            this.selectCardView.VideoPlayerBg.Prepare();
+            /*this.selectCardView.VideoPlayerBg.Prepare();
 
             while (!this.selectCardView.VideoPlayerBg.isPrepared)
             {
                 yield return null;
-            }
+            }*/
 
             callback();
         }
@@ -1464,7 +1452,7 @@ namespace com.snowballs.SWHJ.presenter
                 cardItem.itemType = ItemDataItemType.CardSon;
                 cardItem.openType = GachaPopup.CardGachaOpenType.Normal;
 
-                CardDto dto = new CardDto(i  + 8, 0, 0, null, null, "", "", "");
+                SonCardDto dto = new SonCardDto(i  + 8, 0, 0, 0 , 0, null, null, "", "", "");
                 var card = new MyCardStorage.CardItem(dto);
 
                 cardItem.cardLargeParam = ViewController.GetLargeCardView(card);
@@ -1481,7 +1469,7 @@ namespace com.snowballs.SWHJ.presenter
                 cardItem2.itemType = ItemDataItemType.CardSon;
                 cardItem2.openType = GachaPopup.CardGachaOpenType.Duplication;
 
-                CardDto dto = new CardDto(i * 2 + 2, 0, 0, null, null, "", "", "");
+                SonCardDto dto = new SonCardDto(i * 2 + 2, 0, 0, 0 , 0, null, null, "", "", "");
                 var card = new MyCardStorage.CardItem(dto);
 
                 cardItem2.cardLargeParam = ViewController.GetLargeCardView(card);
@@ -1501,7 +1489,7 @@ namespace com.snowballs.SWHJ.presenter
             cardItem3.itemType = ItemDataItemType.CardSon;
             cardItem3.openType = GachaPopup.CardGachaOpenType.Max;
 
-            CardDto dto2 = new CardDto(14, 0, 0, null, null, "", "", "");
+            SonCardDto dto2 = new SonCardDto(14, 0, 0, 0, 0 , null, null, "", "", "");
             var card2 = new MyCardStorage.CardItem(dto2);
 
             cardItem3.cardLargeParam = ViewController.GetLargeCardView(card2);
@@ -1521,6 +1509,81 @@ namespace com.snowballs.SWHJ.presenter
         GachaPopup.Params GetGachaPopupParamTen()
         {
             GachaPopup.Params param = new GachaPopup.Params();
+
+            param.videoPlayer = this.selectCardView.VideoPlayer;
+            param.videoPlayerBg = this.selectCardView.VideoPlayerBg;
+
+
+            param.itemParams = new List<GachaPopup.GachaItemParam>();
+
+            // 테스트용.
+            for (int i = 0; i < 3; i++)
+            {
+                GachaPopup.GachaItemParam item = new GachaPopup.GachaItemParam();
+                item.itemType = ItemDataItemType.LevelUpItem;
+                item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[50001].GetItemResourceByIconImage());
+                item.artistNamePath = TextureController.GetTexturePath(SBDataSheet.Instance.CardLvUpItemInfoSon[SBDataSheet.Instance.ItemProduction[50001].ConnectCode].GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
+                item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[50001].GetItemLocaleByNameLocale());
+                item.count = string.Format("x {0}", i + 2);
+
+                param.itemParams.Add(item);
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                GachaPopup.GachaItemParam cardItem = new GachaPopup.GachaItemParam();
+                cardItem.itemType = ItemDataItemType.CardSon;
+                cardItem.openType = GachaPopup.CardGachaOpenType.Normal;
+
+                SonCardDto dto = new SonCardDto(i + 8, 0, 0, 0 , 0 ,null, null, "", "", "");
+                var card = new MyCardStorage.CardItem(dto);
+
+                cardItem.cardLargeParam = ViewController.GetLargeCardView(card);
+                cardItem.cardSmallParam = ViewController.GetSmallCardView(card);
+
+                cardItem.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
+                cardItem.itemName = card.CardName;
+                param.itemParams.Add(cardItem);
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                var cardItem2 = new GachaPopup.GachaItemParam();
+                cardItem2.itemType = ItemDataItemType.CardSon;
+                cardItem2.openType = GachaPopup.CardGachaOpenType.Duplication;
+
+                SonCardDto dto = new SonCardDto(i * 2 + 2, 0, 0, 0 , 0 ,null, null, "", "", "");
+                var card = new MyCardStorage.CardItem(dto);
+
+                cardItem2.cardLargeParam = ViewController.GetLargeCardView(card);
+                cardItem2.cardSmallParam = ViewController.GetSmallCardView(card);
+
+                cardItem2.itemName = card.CardName;
+                cardItem2.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[60001].GetItemResourceByIconImage());
+                cardItem2.count = string.Format("x {0}", 1);
+
+                cardItem2.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
+
+                param.itemParams.Add(cardItem2);
+            }
+
+            var cardItem3 = new GachaPopup.GachaItemParam();
+            cardItem3 = new GachaPopup.GachaItemParam();
+            cardItem3.itemType = ItemDataItemType.CardSon;
+            cardItem3.openType = GachaPopup.CardGachaOpenType.Max;
+
+            SonCardDto dto2 = new SonCardDto(14, 0, 0, 0 , 0, null, null, "", "", "");
+            var card2 = new MyCardStorage.CardItem(dto2);
+
+            cardItem3.cardLargeParam = ViewController.GetLargeCardView(card2);
+            cardItem3.cardSmallParam = ViewController.GetSmallCardView(card2);
+
+            cardItem3.itemName = card2.CardName;
+            cardItem3.count = string.Format("x {0}", 100);
+
+            cardItem3.artistNamePath = TextureController.GetTexturePath(card2.ArtistData.GetArtistResourceSonByNameImage());
+
+            param.itemParams.Add(cardItem3);
 
             return param;
         }
@@ -1601,7 +1664,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     itemParam.cardParam = new CardSmallView.Params();
 
-                    CardDto dto = new CardDto(cardList[i].CardCode, 0, 0, null, null, "", "", "");
+                    SonCardDto dto = new SonCardDto(cardList[i].CardCode, 0, 0, 0, 0 , null, null, "", "", "");
                     MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(dto);
 
                     itemParam.cardParam = ViewController.GetSmallCardView(cardItem);

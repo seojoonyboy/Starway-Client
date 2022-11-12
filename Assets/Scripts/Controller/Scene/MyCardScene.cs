@@ -579,7 +579,7 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
-        List<LevelItem> levelItems = new List<LevelItem>()
+        /*List<LevelItem> levelItems = new List<LevelItem>()
         {
               new LevelItem(50001, 10),
               new LevelItem(50002, 10),
@@ -595,7 +595,7 @@ namespace com.snowballs.SWHJ.presenter
               new LevelItem(50012, 10),
               new LevelItem(50013, 10),
               new LevelItem(50014, 10),
-        };
+        };*/
 
         int preExp = 0;
 
@@ -693,6 +693,8 @@ namespace com.snowballs.SWHJ.presenter
                 return;
             }
 
+            var myItem = GameStorage.PlayerStorage.PlayerItem;
+
             for (int i = 0; i < data.Count; i++)
             {
                 // max 값이면 리턴.
@@ -701,11 +703,11 @@ namespace com.snowballs.SWHJ.presenter
                     break;
                 }
 
-                if (levelItems.Exists(x => x.code == data[i].LevelUpItem))
+                if (myItem.ContainsKey(data[i].LevelUpItem))
                 {
-                    var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
+                   // var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
                    
-                    int CountValue = levelItem.count - useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
+                    int CountValue = (int)myItem[data[i].LevelUpItem].value - useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
 
                     for (int j = 1; j <= CountValue; j++)
                     {
@@ -916,30 +918,29 @@ namespace com.snowballs.SWHJ.presenter
                 return (l.UpdateIndex - r.UpdateIndex);
             });
 
+            var myItem = GameStorage.PlayerStorage.PlayerItem;
+
             for (int i = 0; i < data.Count; i++)
             {
                 MyCardLevelItemView.Params itemParam = new MyCardLevelItemView.Params();
 
                 itemParam.itemPath = TextureController.GetTexturePath(data[i].GetItemProductionByLevelUpItem().GetItemResourceByIconImage());
 
-
+                
                     LevelItem levelItem;
                     LevelItem useItem;
 
-                    if (levelItems.Exists(x => x.code == data[i].LevelUpItem))
+                    if (myItem.ContainsKey(data[i].LevelUpItem))
                     {
-                        levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
-                        itemParam.count = levelItems.Find(x => x.code == data[i].LevelUpItem).count.ConvertCommaString();
-
-                        //    itemParam.use = useLevelItem.Find(x => x.code == data[i].LevelUpItem).count.ConvertCommaString();
+                        levelItem = new LevelItem(data[i].LevelUpItem, (int)myItem[data[i].LevelUpItem].value); 
+                        itemParam.count = myItem[data[i].LevelUpItem].value.ConvertCommaString();
                     }
                     else
                     {
                         levelItem = new LevelItem(data[i].LevelUpItem, 0);
                         itemParam.count = levelItem.count.ConvertCommaString();
-
-                        //    itemParam.use = "0";
                     }
+
 
                     if (useLevelItem.Exists(x => x.code == data[i].LevelUpItem))
                     {

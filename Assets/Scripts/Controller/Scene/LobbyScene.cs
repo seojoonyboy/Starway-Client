@@ -1731,7 +1731,7 @@ namespace com.snowballs.SWHJ.presenter
                 LobbyView lobbyView = this.mainSceneView as LobbyView;
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 LobbySubMenuButtonView buttonView = lobbyView.passIconObj.GetComponent<LobbySubMenuButtonView>();
-                buttonView.UpdateGauge(playerStorage.PlayerDto.pass.exp);
+                buttonView.UpdateGauge(playerStorage.PlayerSubDto.pass.exp);
             }
             catch(Exception ex){ }
         }
@@ -1754,7 +1754,7 @@ namespace com.snowballs.SWHJ.presenter
         private void DoDummyKeyIconEffect(int amount)
         {
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            var peekEvent = new IngameEventStackStorage.PassStateChangeEventInfo(playerStorage.PlayerDto.pass);
+            var peekEvent = new IngameEventStackStorage.PassStateChangeEventInfo(playerStorage.PlayerSubDto.pass);
             peekEvent.prevPassDto = new PassDto(
                 peekEvent.prevPassDto.code, 
                 peekEvent.prevPassDto.isPremium, 

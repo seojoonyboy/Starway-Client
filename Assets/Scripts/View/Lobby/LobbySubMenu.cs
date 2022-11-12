@@ -53,7 +53,7 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     this.lobbyView.SetPassResource(lobbyIconData.PassID, buttonObj);
                     
-                    var playerPassInfo = playerStorage.PlayerDto.pass;
+                    var playerPassInfo = playerStorage.PlayerSubDto.pass;
                     
                     //해당 아이콘에 대한 패스 정보가 Storage에 있는지 확인
                     EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();

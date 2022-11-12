@@ -245,7 +245,7 @@ public class PassItemView : EnhancedScrollerCellView
             }
 
             //프리미엄 보상 Lock/Unlock 유무
-            bool isPremium = playerStorage.PlayerDto.pass.isPremium;
+            bool isPremium = playerStorage.PlayerSubDto.pass.isPremium;
             Debug.Log("SJW PlayerDto IsPremium : " + isPremium);
             //test code
             // isPremium = true;
@@ -561,7 +561,7 @@ public class PassItemView : EnhancedScrollerCellView
             if (this.passReward.PremiumReward < 5000)
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
+                bool isPremiumUser = playerStorage.PlayerSubDto.pass.isPremium;
                 if(!isPremiumUser) this.passPopup.ToastMessage(22);     //프리미엄 구독상태가 아닌 경우
                 else this.passPopup.ToastMessage(21);                   //프리미엄 구독상태인 경우
 
@@ -625,7 +625,7 @@ public class PassItemView : EnhancedScrollerCellView
     public void InitBonusGold(PassDto passDto, int maxGoldValue, PassInfo passInfo)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        bool isPremium = playerStorage.PlayerDto.pass.isPremium;
+        bool isPremium = playerStorage.PlayerSubDto.pass.isPremium;
 
         //프리미엄 미구독인 경우 Lock 처리
         if (!isPremium)
