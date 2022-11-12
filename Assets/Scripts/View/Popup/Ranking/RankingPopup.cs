@@ -62,8 +62,9 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         myItem.starWayScore = player.challenge;
         myItem.profileCode = player.profile;
         myItem.myRankNum = false;
+        myItem.myRankBG = true;
         
-        this.myRankView.SetData(myItem);
+        this.myRankView.SetData(myItem);        
         
         //1 ~ 100 랭킹 정보
         _data = new List<Item>();
@@ -82,10 +83,12 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
                 if (otherPlayerItem.nickName == myItem.nickName)
                 {
                     otherPlayerItem.myRankNum = true;
+                    otherPlayerItem.myRankBG = true;
                 }
                 else
                 {
                     otherPlayerItem.myRankNum = false;
+                    otherPlayerItem.myRankBG = false;
                 }
                 _data.Add(otherPlayerItem);                
             }
@@ -132,5 +135,6 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         public Int32 level;
         public Int32 profileCode;
         public bool myRankNum;
+        public bool myRankBG;
     }
 }

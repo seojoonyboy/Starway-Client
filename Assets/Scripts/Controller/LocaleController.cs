@@ -22,10 +22,10 @@ public class LocaleController : MonoBehaviour
                 return "ENGLISH";
 
             case Language.jp:
-                return "JAPANESE";
+                return "日本語";
 
             case Language.th:
-                return "TURKISH";
+                return "ไทย";
 
             default:
                 return string.Empty;
