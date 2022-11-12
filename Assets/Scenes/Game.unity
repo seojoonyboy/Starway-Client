@@ -8939,7 +8939,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   horizontalLayoutGroup: {fileID: 187923647}
   remainTime: {fileID: 479274385}
-  heart: {fileID: 479274383}
+  heart: {fileID: 879650531}
   heartCount: {fileID: 55351348}
   heartItemView: {fileID: 879650537}
   gold: {fileID: 1449839276}
