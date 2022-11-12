@@ -5559,8 +5559,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 if (storeData.InAppBool)     
                 {
-                    if (storeData.Sku != null && storeData.Sku.Equals(sku))
-                    return storeData;
+                    if (storeData.Sku != null && storeData.Sku.Equals(sku)) return storeData;
                 }
             }
             return data;

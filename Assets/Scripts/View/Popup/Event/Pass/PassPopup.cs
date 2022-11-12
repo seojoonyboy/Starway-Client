@@ -1018,11 +1018,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         PassBuyPopup.Params passBuyPopup = new PassBuyPopup.Params();
         passBuyPopup.Code = 76;
         
-        var passLocaleData = SBDataSheet.Instance.PopupInfo[passBuyPopup.Code].GetPopUpLocale();
-
         passBuyPopup.isCloseBtnNeed = true;
-
-        passBuyPopup.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[passBuyPopup.Code].GetSystemResourceByDesImage());
+        
+        int passCode = GameStorage.PlayerStorage.PlayerDto.pass.code;
+        passBuyPopup.imagePath = TextureController.GetPassMainTexturePathByPassCode(passCode);
 
         passBuyPopup.timeFunc = () =>
         {
