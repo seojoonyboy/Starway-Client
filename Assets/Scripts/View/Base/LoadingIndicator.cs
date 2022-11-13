@@ -90,16 +90,6 @@ namespace com.snowballs.SWHJ.client.view
             if(LoadingIndicator.instance != null)
             {
                 sw.Reset();
-
-                var targetTexture = LoadingIndicator.instance.GetRandomPortraitTexture();
-                if (targetTexture != null)
-                {
-                    LoadingIndicator.instance.portraitImage.sprite = Sprite.Create(
-                        targetTexture,
-                        new Rect(0.0f, 0.0f, targetTexture.width, targetTexture.height),
-                        new Vector2(0.5f, 0.5f)
-                    );
-                }
                 LoadingIndicator.instance.Active();
                 
                 sw.Start();
