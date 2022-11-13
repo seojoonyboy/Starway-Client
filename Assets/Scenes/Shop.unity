@@ -1357,6 +1357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1376091685}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1623026351}
   paymentSprites: {fileID: 1623026350}
   count: {fileID: 1795872716}
@@ -1599,6 +1600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 953162025}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1863621366}
   paymentSprites: {fileID: 1863621365}
   count: {fileID: 712978732}
@@ -4001,8 +4003,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -32.99994}
-  m_SizeDelta: {x: 0, y: -66}
+  m_AnchoredPosition: {x: 0, y: 0.000061035156}
+  m_SizeDelta: {x: 0, y: -0.000061035156}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &259136194
 MonoBehaviour:
@@ -5094,8 +5096,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 92.5}
-  m_SizeDelta: {x: -30, y: -195}
+  m_AnchoredPosition: {x: 0, y: 31.76001}
+  m_SizeDelta: {x: -30, y: -73.51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &292904960
 MonoBehaviour:
@@ -5848,6 +5850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 19628663}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1603351276}
   paymentSprites: {fileID: 1603351275}
   count: {fileID: 1209399927}
@@ -6262,7 +6265,7 @@ MonoBehaviour:
     \uC0AC\uC6A9\uC774 \uC2DC\uC791\uB429\uB2C8\uB2E4. \uD310\uB9E4 \uAC00\uACA9\uC740
     \uBD80\uAC00\uC138 10%\uAC00 \uD3EC\uD568\uB41C \uAC00\uACA9\uC785\uB2C8\uB2E4.\r\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_sharedMaterial: {fileID: 2031636345385425025, guid: e9b74dea5e8bcac47ada73ae4c8e346f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -6270,7 +6273,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6846,6 +6849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1777221317}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1444589320}
   paymentSprites: {fileID: 1444589319}
   count: {fileID: 241923353}
@@ -7438,6 +7442,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 184775975}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1408040272}
   paymentSprites: {fileID: 1408040271}
   count: {fileID: 277994568}
@@ -9765,7 +9770,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -9829,7 +9834,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &586222868
@@ -10417,6 +10422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1087797888}
+  bannerImage: {fileID: 0}
   payment: {fileID: 293564890}
   paymentSprites: {fileID: 293564889}
   count: {fileID: 823785552}
@@ -11574,8 +11580,8 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 10
-    m_Bottom: 210
+    m_Top: 0
+    m_Bottom: 50
   m_ChildAlignment: 1
   m_Spacing: 36
   m_ChildForceExpandWidth: 0
@@ -11698,6 +11704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1252048000}
+  bannerImage: {fileID: 0}
   payment: {fileID: 621436933}
   paymentSprites: {fileID: 621436932}
   count: {fileID: 1708117124}
@@ -12374,6 +12381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1015823526}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1059551014}
   paymentSprites: {fileID: 1059551013}
   count: {fileID: 1497078664}
@@ -12518,8 +12526,8 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 40
-    m_Bottom: 220
+    m_Top: 0
+    m_Bottom: 50
   m_ChildAlignment: 1
   m_Spacing: 30
   m_ChildForceExpandWidth: 0
@@ -13516,6 +13524,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1558274112}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1015344238}
   paymentSprites: {fileID: 1015344237}
   count: {fileID: 1964147613}
@@ -14129,6 +14138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 293043822}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1891909955}
   paymentSprites: {fileID: 1891909954}
   count: {fileID: 134903660}
@@ -15731,6 +15741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1721541135}
+  bannerImage: {fileID: 0}
   payment: {fileID: 256019448}
   paymentSprites: {fileID: 256019447}
   count: {fileID: 1083229145}
@@ -16675,6 +16686,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1550232412}
+  bannerImage: {fileID: 0}
   payment: {fileID: 692442145}
   paymentSprites: {fileID: 692442144}
   count: {fileID: 453593278}
@@ -17139,6 +17151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 808074524}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1251676065}
   paymentSprites: {fileID: 1251676064}
   count: {fileID: 1735106785}
@@ -17277,6 +17290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 973991319}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1812864758}
   paymentSprites: {fileID: 1812864757}
   count: {fileID: 2073662800}
@@ -17492,6 +17506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1575191396}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1072605677}
   paymentSprites: {fileID: 1072605676}
   count: {fileID: 1498155372}
@@ -20726,6 +20741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1541133021}
+  bannerImage: {fileID: 0}
   payment: {fileID: 608785940}
   paymentSprites: {fileID: 608785939}
   count: {fileID: 30937713}
@@ -21185,6 +21201,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1525874572}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1550224144}
   paymentSprites: {fileID: 1550224143}
   count: {fileID: 909633091}
@@ -25631,6 +25648,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1286285895}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1525006468}
   paymentSprites: {fileID: 1525006467}
   count: {fileID: 1032484834}
@@ -28335,6 +28353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 986915981}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1176877790}
   paymentSprites: {fileID: 1176877789}
   count: {fileID: 448287722}
@@ -28473,6 +28492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 666054962}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1232311997}
   paymentSprites: {fileID: 1232311996}
   count: {fileID: 197827187}
@@ -28911,6 +28931,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 565746946}
+  bannerImage: {fileID: 0}
   payment: {fileID: 169476887}
   paymentSprites: {fileID: 169476886}
   count: {fileID: 1096848300}
@@ -31636,6 +31657,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 528673906}
+  bannerImage: {fileID: 0}
   payment: {fileID: 220749604}
   paymentSprites: {fileID: 220749603}
   count: {fileID: 2000171140}
@@ -31798,6 +31820,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1408512485}
+  bannerImage: {fileID: 0}
   payment: {fileID: 215058238}
   paymentSprites: {fileID: 215058237}
   count: {fileID: 1378141378}
@@ -34444,6 +34467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 176640890}
+  bannerImage: {fileID: 0}
   payment: {fileID: 85778587}
   paymentSprites: {fileID: 85778586}
   count: {fileID: 1549169653}
@@ -34555,6 +34579,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 2046579136}
+  bannerImage: {fileID: 0}
   payment: {fileID: 354905410}
   paymentSprites: {fileID: 354905409}
   count: {fileID: 1397063956}
@@ -36911,6 +36936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1374159608}
+  bannerImage: {fileID: 0}
   payment: {fileID: 760101886}
   paymentSprites: {fileID: 760101885}
   count: {fileID: 845966253}
@@ -37168,6 +37194,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 2125711068}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1170873183}
   paymentSprites: {fileID: 1170873182}
   count: {fileID: 210328220}
@@ -37789,6 +37816,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1084003486}
+  bannerImage: {fileID: 0}
   payment: {fileID: 388759267}
   paymentSprites: {fileID: 388759266}
   count: {fileID: 1714849010}
@@ -38014,6 +38042,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 1149233071}
+  bannerImage: {fileID: 0}
   payment: {fileID: 192150006}
   paymentSprites: {fileID: 192150005}
   count: {fileID: 568167302}
@@ -38496,6 +38525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 574018471}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1749954475}
   paymentSprites: {fileID: 1749954474}
   count: {fileID: 1749120807}
@@ -39394,6 +39424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 859745039}
+  bannerImage: {fileID: 0}
   payment: {fileID: 388164879}
   paymentSprites: {fileID: 388164878}
   count: {fileID: 1258272166}
@@ -40861,6 +40892,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 2092348639}
+  bannerImage: {fileID: 0}
   payment: {fileID: 1155725564}
   paymentSprites: {fileID: 1155725563}
   count: {fileID: 49530049}
