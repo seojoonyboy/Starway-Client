@@ -17,6 +17,7 @@ namespace com.snowballs.SWHJ.view
     public class ShopGoodsItemView : View
     {
         [SerializeField] private RawImage background;
+        [SerializeField] private RawImage bannerImage;
 
         [SerializeField] private Image payment;
 
@@ -32,6 +33,8 @@ namespace com.snowballs.SWHJ.view
         public class Param
         {
             public WWWFile.DownloadPath background;
+            public WWWFile.DownloadPath bannerImage;
+            
             public PaymentItem payment;
             public string price;
 
@@ -50,6 +53,11 @@ namespace com.snowballs.SWHJ.view
             if (this.background != null)
             {
                 this.background.SetTexture(param.background, true);
+            }
+
+            if (this.bannerImage != null)
+            {
+                this.bannerImage.SetTexture(param.bannerImage, true);
             }
 
             if (param.payment == PaymentItem.None)

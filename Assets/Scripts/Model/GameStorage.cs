@@ -4995,6 +4995,8 @@ namespace com.snowballs.SWHJ.client.model
             public int InAppPriceEn { get { return this.StoreData.InAppPriceEn; } }
 
             public bool InAppBool { get { return this.StoreData.InAppBool; } }
+            
+            public int GoodsBannerImage { get { return this.StoreData.GoodsBannerImage; } }
 
             public string Sku
             {
@@ -5023,6 +5025,13 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
+            public WWWFile.DownloadPath GoodsBannerImagePath
+            {
+                get
+                {
+                    return TextureController.GetTexturePath(this.StoreData.GetStoreResourceByGoodsBannerImage());
+                }
+            }
         }
 
 

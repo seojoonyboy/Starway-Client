@@ -215,6 +215,8 @@ public static class ViewController
                 }
 
                 itemParam.background = (isEvent) ? TextureController.GetTexturePath(eventData.GetStoreResourceByGoodsImage()) : data.ProductImagePath;
+                itemParam.bannerImage = data.GoodsBannerImagePath;
+                
                 itemParam.payment = PaymentItem.None;
 
                 string sku = string.Empty;
