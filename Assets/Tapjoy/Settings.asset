@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Settings
   m_EditorClassIdentifier: 
   androidSettings:
-    sdkKey: y3deQiKUS4e_QcLly5AkFQECANd1EVtYsVJcsJmJdj0OxXvyoZw_eVLSIc7q
+    sdkKey: Mkw12zpYQeGwny8yMuD7TgECAtpyea1MCiXqyS1Xn3NPaoA_dFHiUvyYwN5n
     pushKey: 
     disableAdvertisingId: 0
   iosSettings:
-    sdkKey: YEdXMvZaTnascbaFHBer7gEB9O2IqXEfUs1f39j2RimqI-8HIoiZ6CDmflXl
+    sdkKey: 7oU-dbU8SJi2nnd0gbb7XwEBuN5gkkfMfl1GfSPIpCyjvtap_aWM94kKDkOP
     pushKey: 
     disableAdvertisingId: 0
   autoConnectEnabled: 1
