@@ -39,7 +39,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private GameObject filterCheck;
 
     // 기본 Cell의 높이 값.
-    [SerializeField] private float buscellheight=70.0f;
+    [SerializeField] private float buscellheight=162.9f;
     [SerializeField] private GameObject bg;
     [SerializeField] private GameObject filterPlus;
 
@@ -160,6 +160,42 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
         }
 
+        for (int i = 0; i < idCardPools.Count; i++)
+        {
+            Params otherPlayerItem = new Params();
+            otherPlayerItem.profileCode = idCardPools[i].Code;
+            otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
+
+            otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+            _data.Add(otherPlayerItem);
+        }
+        for (int i = 0; i < idCardPools.Count; i++)
+        {
+            Params otherPlayerItem = new Params();
+            otherPlayerItem.profileCode = idCardPools[i].Code;
+            otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
+
+            otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+            _data.Add(otherPlayerItem);
+        }
         for (int i = 0; i < idCardPools.Count; i++)
         {
             Params otherPlayerItem = new Params();
