@@ -20,7 +20,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         public override void UpdateRemainMoveCount(int remainMoveCount)
         {
             base.UpdateRemainMoveCount(remainMoveCount);
-            this.moveCountValueText.text = string.Format("{0:D3}", remainMoveCount);
+            this.moveCountValueText.text = string.Format("{0:D2}", remainMoveCount);
         }
     }
 }
