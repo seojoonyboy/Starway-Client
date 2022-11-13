@@ -16,6 +16,7 @@ namespace com.snowballs.SWHJ.client.view
         public ParticleSystem particle;
         public ParticleSystem particle2;
         public ParticleSystem particle3;
+        [SerializeField] GameObject mileageHelp;
         public ShopMileagePanelView MileagePanelView
         {
             get
@@ -61,8 +62,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickRecommendPanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Recommend);
-            particle.Play();
             this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
             GameScene.Instance.GoodsView.Suggestion();
         }
@@ -70,8 +71,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickResourcePanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Resource);
-            particle2.Play();
             this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
             GameScene.Instance.GoodsView.Resource();
         }
@@ -79,8 +80,8 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickMileagePanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            mileageHelp.SetActive(true);
             this._Toggle(ToggleType.Mileage);
-            particle3.Play();
             this.DoEvent(ToggleType.Mileage, this.mileageToggleBtn.gameObject);
         }
 

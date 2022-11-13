@@ -32,9 +32,9 @@ namespace com.snowballs.SWHJ.client.view
         public GameObject backboardPlaneObj;
         public GameObject backgroundImageObj;
 
-        public Text message;
-        public Text createdAt;
-        public Text editionNumber;
+        public TMP_Text message;
+        public TMP_Text createdAt;
+        public TMP_Text editionNumber;
 
         private bool isTouched = false;
         private bool isFront = true;
