@@ -79,6 +79,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public List<Params> getData => this.profileGetData;
 
     [SerializeField] private GameObject bg;
+    [SerializeField] private GameObject shadowImage;
 
     bool dataCheck = false;
     bool getDataCheck = false;
@@ -178,6 +179,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         }
         this.maxCount = profilePools.Count;
 
+
         this.scroller.ReloadData();
     }
 
@@ -216,6 +218,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                         profileGetData.Add(p);
                     }
                 }
+                if (profileGetData.Count > 40)
+                {
+                    shadowImage.SetActive(true);
+                }
+                else
+                {
+                    shadowImage.SetActive(false);
+                }
                 break;
             case (int)ProfileSortType.ProfileNotGet:
                 if (p.isLocked)
@@ -242,7 +252,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                         profileNotGetData.Add(p);
                     }
                 }
-
+                if (profileNotGetData.Count > 40)
+                {
+                    shadowImage.SetActive(true);
+                }
+                else
+                {
+                    shadowImage.SetActive(false);
+                }
                 break;
             default:
                 filterPlus.SetActive(false);
@@ -268,6 +285,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     data.Add(p);
                     filterPlus.SetActive(true);
                     filterCheck.SetActive(false);
+                }
+                if (data.Count > 40)
+                {
+                    shadowImage.SetActive(true);
+                }
+                else
+                {
+                    shadowImage.SetActive(false);
                 }
                 break;
         }
