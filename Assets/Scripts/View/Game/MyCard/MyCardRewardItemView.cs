@@ -38,6 +38,8 @@ namespace com.snowballs.SWHJ.client.view
             public string rewardValue;
 
             public string rewardText;
+
+            public bool isSelected;
         }
 
         [SerializeField] private RawImage rewardIcon;
@@ -54,6 +56,12 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject receiveCheck;
 
+
+        [SerializeField] private Image background;
+
+        [SerializeField] private Color normalColor;
+        [SerializeField] private Color selectedColor;
+
         public void Refresh(Params param)
         {
             this.rewardText.text = param.rewardText;
@@ -64,6 +72,7 @@ namespace com.snowballs.SWHJ.client.view
             this.rewardTitle.text = param.rewardTitle;
           //  this.rewardType.text = param.rewardType;
             this.rewardValue.text = param.rewardValue;
+            this.background.color = (param.isSelected) ? this.selectedColor : this.normalColor;
 
             switch (param.rewardState)
             {

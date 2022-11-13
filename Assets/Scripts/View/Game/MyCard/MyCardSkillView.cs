@@ -10,6 +10,7 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class MyCardSkillView : View
     {
+
         public enum SkillState
         {
             None,
@@ -41,6 +42,8 @@ namespace com.snowballs.SWHJ.client.view
             public string skillTitle;
             public string skillDesc;
 
+            public bool isSelected;
+
         /*    public WWWFile.DownloadPath rewardPath;
             public string rewardTitle;
             public string rewardType;
@@ -49,27 +52,34 @@ namespace com.snowballs.SWHJ.client.view
             public string rewardText;*/
         }
 
+        [SerializeField] private Image background;
+
         [SerializeField] private RawImage skillIcon;
         [SerializeField] private TMP_Text skillTitle;
         [SerializeField] private TMP_Text skillDesc;
 
-      /*  [SerializeField] private RawImage rewardIcon;
+        /*  [SerializeField] private RawImage rewardIcon;
 
-        [SerializeField] private TMP_Text rewardTitle;
-        [SerializeField] private TMP_Text rewardType;
-        [SerializeField] private TMP_Text rewardValue;
+          [SerializeField] private TMP_Text rewardTitle;
+          [SerializeField] private TMP_Text rewardType;
+          [SerializeField] private TMP_Text rewardValue;
 
-        [SerializeField] private TMP_Text rewardText;
+          [SerializeField] private TMP_Text rewardText;
 
-        [SerializeField] private GameObject receiveButton;
+          [SerializeField] private GameObject receiveButton;
 
-        [SerializeField] private GameObject receiveCheck;
+          [SerializeField] private GameObject receiveCheck;
 
-        [SerializeField] private Material materialGray;
+          [SerializeField] private Material materialGray;
 
-        [SerializeField] private Color colorGray;
-        [SerializeField] private Color colorWhite;
-        [SerializeField] private Color colorYellow;*/
+          [SerializeField] private Color colorGray;
+          [SerializeField] private Color colorWhite;
+          [SerializeField] private Color colorYellow;*/
+
+        [SerializeField] private Color normalColor;
+        [SerializeField] private Color selectedColor;
+
+
         public void Refresh(Param param)
         {
             if(param.skillPath != null)
@@ -78,6 +88,7 @@ namespace com.snowballs.SWHJ.client.view
             this.skillTitle.text = param.skillTitle;
             this.skillDesc.text = param.skillDesc;
 
+            this.background.color = (param.isSelected) ? this.selectedColor : this.normalColor;
             //this.rewardText.text = param.rewardText;
 
             /*

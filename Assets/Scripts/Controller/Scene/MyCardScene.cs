@@ -1028,7 +1028,7 @@ namespace com.snowballs.SWHJ.presenter
                 skillParam.skillPath = this.selectedCard.GetSkillIconPath((CardGradeType)(i + 1));
                 skillParam.skillTitle = string.Format("{0}★", i + 1);
                 skillParam.skillDesc = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
-
+                skillParam.isSelected = false;
                 if (i < (int)this.selectedCard.grade - 1)
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Previous;
@@ -1037,6 +1037,7 @@ namespace com.snowballs.SWHJ.presenter
                 else if (i == (int)this.selectedCard.grade - 1)
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Current;
+                    skillParam.isSelected = true;
                 //    skillParam.skillTitle = LocaleController.GetSystemLocale(50);
                 }
                 else
@@ -1065,6 +1066,16 @@ namespace com.snowballs.SWHJ.presenter
                 rewardParam.rewardText = this.selectedCard.GetSkillRewardLocale((CardGradeType)(i + 1));
                 rewardParam.rewardPath = this.selectedCard.GetSkillRewardPath((CardGradeType)(i + 1));
                 rewardParam.rewardValue = this.selectedCard.GetSkillRewardValue((CardGradeType)(i + 1)).ConvertCommaString();
+                rewardParam.isSelected = false;
+
+                if(i == (int)this.selectedCard.grade - 1)
+                {
+                    rewardParam.isSelected = true;
+                }
+                else
+                {
+                    rewardParam.isSelected = false;
+                }
 
                 if (i > (int)this.selectedCard.grade - 1)
                 {
