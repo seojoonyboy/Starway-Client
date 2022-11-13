@@ -35,7 +35,15 @@ public class MaskController : MonoBehaviour
     private IEnumerator _fadeIn(float duration, bool isAutoDeactive, Action callback)
     {
         this.maskImage.gameObject.SetActive(true);
-        this.portrait.GetComponent<Image>().sprite = LoadingIndicator.instance.PortraitImage.sprite;
+
+        Texture2D rndTexture = LoadingIndicator.instance.GetRandomPortraitTexture();
+
+        if (rndTexture != null)
+        {
+            Sprite sprite = Sprite.Create(rndTexture, new Rect( 0, 0, rndTexture.width, rndTexture.height), new Vector2(0.5f, 0.5f), 100f);
+            this.portrait.GetComponent<Image>().sprite = sprite;
+        }
+
         this.portrait.SetActive(true);
         
         bool isFinishedTextureScaling1 = false;
