@@ -903,7 +903,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -501}
-  m_SizeDelta: {x: 0, y: 170}
+  m_SizeDelta: {x: 0, y: 190}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1361863303401233691
 MonoBehaviour:
@@ -918,6 +918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 0}
+  bannerImage: {fileID: 4739981608564650287}
   payment: {fileID: 4882860340313486956}
   paymentSprites: {fileID: 2704533713930551351}
   count: {fileID: 9200104299404312534}
@@ -962,7 +963,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 299}
-  m_SizeDelta: {x: 0, y: 170}
+  m_SizeDelta: {x: 0, y: 190}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1547217733750999459
 MonoBehaviour:
@@ -977,6 +978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 0}
+  bannerImage: {fileID: 8610187817878052325}
   payment: {fileID: 4096062006652107465}
   paymentSprites: {fileID: 6175928037102103512}
   count: {fileID: 1732876185743698967}
@@ -1594,7 +1596,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 100}
-  m_SizeDelta: {x: 0, y: 170}
+  m_SizeDelta: {x: 0, y: 190}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1587702066096626428
 MonoBehaviour:
@@ -1609,6 +1611,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 0}
+  bannerImage: {fileID: 3487861705326864103}
   payment: {fileID: 2659413655887147516}
   paymentSprites: {fileID: 4390423335088109648}
   count: {fileID: 5618135525146206361}
@@ -1729,7 +1732,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -99}
-  m_SizeDelta: {x: 0, y: 170}
+  m_SizeDelta: {x: 0, y: 190}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8048505466204895087
 MonoBehaviour:
@@ -1744,6 +1747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 0}
+  bannerImage: {fileID: 8356747396290597734}
   payment: {fileID: 7239260547275357647}
   paymentSprites: {fileID: 4562802809790500298}
   count: {fileID: 7932866053611573270}
@@ -2400,7 +2404,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 501.3}
-  m_SizeDelta: {x: 0, y: 170}
+  m_SizeDelta: {x: 0, y: 190}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1654424960869901381
 MonoBehaviour:
@@ -2415,6 +2419,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 0}
+  bannerImage: {fileID: 7215768101411137112}
   payment: {fileID: 6053864854476765136}
   paymentSprites: {fileID: 8415681362289755561}
   count: {fileID: 3760743915165719925}
@@ -3744,7 +3749,7 @@ GameObject:
   - component: {fileID: 2284227600158835272}
   - component: {fileID: 4739981608564650287}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: GoodsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3765,10 +3770,10 @@ RectTransform:
   m_Father: {fileID: 7202250083874407402}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -317.7058, y: -21.729004}
-  m_SizeDelta: {x: 186.1684, y: 126.54}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 502.215, y: 0}
+  m_SizeDelta: {x: 674, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2284227600158835272
 CanvasRenderer:
@@ -3792,13 +3797,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -4017,7 +4022,7 @@ GameObject:
   - component: {fileID: 1352798376784635537}
   - component: {fileID: 8790135911414740837}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: GoodsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4038,10 +4043,10 @@ RectTransform:
   m_Father: {fileID: 8140029475316073376}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -317.7058, y: -21.729004}
-  m_SizeDelta: {x: 186.1684, y: 126.54}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 502.215, y: 0}
+  m_SizeDelta: {x: 674, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1352798376784635537
 CanvasRenderer:
@@ -4065,13 +4070,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -4802,7 +4807,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -301}
-  m_SizeDelta: {x: 0, y: 170}
+  m_SizeDelta: {x: 0, y: 190}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4079397861882883884
 MonoBehaviour:
@@ -4817,6 +4822,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   background: {fileID: 0}
+  bannerImage: {fileID: 8790135911414740837}
   payment: {fileID: 1281492723012034000}
   paymentSprites: {fileID: 6217771163975983983}
   count: {fileID: 4015833527963083445}
@@ -5141,7 +5147,7 @@ GameObject:
   - component: {fileID: 3804526574033830075}
   - component: {fileID: 8610187817878052325}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: GoodsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5162,10 +5168,10 @@ RectTransform:
   m_Father: {fileID: 2731340385327878267}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -317.7058, y: -21.729004}
-  m_SizeDelta: {x: 186.1684, y: 126.54}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 502.215, y: 0}
+  m_SizeDelta: {x: 674, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3804526574033830075
 CanvasRenderer:
@@ -5189,13 +5195,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -6899,7 +6905,7 @@ GameObject:
   - component: {fileID: 4705412511970626258}
   - component: {fileID: 8356747396290597734}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: GoodsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6920,10 +6926,10 @@ RectTransform:
   m_Father: {fileID: 3543087370405933465}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -317.7058, y: -21.729004}
-  m_SizeDelta: {x: 186.1684, y: 126.54}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 502.215, y: 0}
+  m_SizeDelta: {x: 674, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4705412511970626258
 CanvasRenderer:
@@ -6947,13 +6953,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -6972,7 +6978,7 @@ GameObject:
   - component: {fileID: 528097100574179121}
   - component: {fileID: 7215768101411137112}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: GoodsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6993,10 +6999,10 @@ RectTransform:
   m_Father: {fileID: 1423475626004220954}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -317.7058, y: -21.729004}
-  m_SizeDelta: {x: 186.1684, y: 126.54}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 502.215, y: 0}
+  m_SizeDelta: {x: 674, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &528097100574179121
 CanvasRenderer:
@@ -7020,13 +7026,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -7045,7 +7051,7 @@ GameObject:
   - component: {fileID: 1107317061856366184}
   - component: {fileID: 3487861705326864103}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: GoodsIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7066,10 +7072,10 @@ RectTransform:
   m_Father: {fileID: 8973516999837897998}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -317.7058, y: -21.729004}
-  m_SizeDelta: {x: 186.1684, y: 126.54}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 502.215, y: 0}
+  m_SizeDelta: {x: 674, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1107317061856366184
 CanvasRenderer:
@@ -7093,13 +7099,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0

@@ -12,7 +12,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
     {
         [SerializeField] private TextMeshProUGUI touchToExitText;
         
+        [SerializeField] private GameObject normalClearAnimObj;
+        [SerializeField] private Animator normalClearAnimator;
+        
         private Action onClickToExitCallback;
+
+        private Coroutine animCoroutine;
         
         public class Params
         {
@@ -32,6 +37,17 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
         }
+
+        public override void PlayAnim()
+        {
+            this.animCoroutine = StartCoroutine(ActiveAnimation());
+        }
+
+        IEnumerator ActiveAnimation()
+        {
+            yield return new WaitForSeconds(2.0f);
+            normalClearAnimObj.SetActive(true);
+        }
         
         public void InitLocales()
         {
@@ -50,6 +66,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private void OnDestroy()
         {
             touchToExitText.DOKill();
+            
+            if(this.animCoroutine != null) StopCoroutine(animCoroutine);
         }
     }
 }
