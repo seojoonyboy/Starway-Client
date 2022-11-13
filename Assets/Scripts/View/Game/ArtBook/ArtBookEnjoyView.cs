@@ -107,8 +107,12 @@ namespace com.snowballs.SWHJ.client.view
         public void RefreshSelectPicture(Params param)
         {
             this.newIcon.SetActive(param.isNew);
+            this.offLobby.SetActive(param.isLobby);
+            this.onLobby.SetActive(!param.isLobby);
+
 
             this.allButtonNew.SetActive(param.isAllButtonNew);
+            
 
             //this.onLobby.gameObject.SetActive(!param.isLobby);
             //this.offLobby.gameObject.SetActive(param.isLobby);
