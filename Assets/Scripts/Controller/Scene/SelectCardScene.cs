@@ -289,30 +289,19 @@ namespace com.snowballs.SWHJ.presenter
 
         SelectCardView.Param GetSelectCardViewParam(int dataIndex)
         {
-            if (dataIndex == 0)
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
-            }
-            else
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Mileage);
-                GoodsView.Instance.Show(showParam);
-            }
-            
             SelectCardView.Param param = new SelectCardView.Param();
 
             param.type = (GachaType)(GameStorage.StoreStorage.CardGachaDisplayList[dataIndex].StoreData.Type);
-
             var data = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex];
 
             if (param.type == GachaType.Basic)
             {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.NormalTicket);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                showParam.AddShowList(PaymentItem.Mileage);
+                GoodsView.Instance.Show(showParam);
+                
                 if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
                 {
                     param.isTicketOne = true;
@@ -341,6 +330,12 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.EventTicket);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                showParam.AddShowList(PaymentItem.Mileage);
+                GoodsView.Instance.Show(showParam);
+                
                 if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
                 {
                     param.isTicketOne = true;

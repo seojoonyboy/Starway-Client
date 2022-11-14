@@ -93,6 +93,9 @@ namespace com.snowballs.SWHJ.client.view
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
 
+        [SerializeField] private RectTransform panelBgRect;
+        public RectTransform PanelBgRect => panelBgRect;
+        
         [SerializeField] private Transform[] iconPosArray;
         
         public Image HeartIconImage => this.heartIconImage;
@@ -100,8 +103,9 @@ namespace com.snowballs.SWHJ.client.view
         {            
             Instance = this;
         }
+        
         public void SceneChangeRefresh(SceneController.Scene scene)
-        {            
+        {
             switch (scene)
             {
                 case SceneController.Scene.Lobby:

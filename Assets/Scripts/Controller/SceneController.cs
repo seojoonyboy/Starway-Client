@@ -96,6 +96,17 @@ public class SceneController : MonoBehaviour
             GameScene.Instance.RefreshAudio(scene);
             
             GoodsView.Instance.MailBox.SetActive(scene == Scene.Lobby);
+            
+            
+            
+            if (scene == Scene.Lobby)
+            {
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+            }
+            else
+            {
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            }
         }
 
         SBDebug.Log("Scene Changed");
