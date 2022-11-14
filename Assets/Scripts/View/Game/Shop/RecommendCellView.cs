@@ -1,4 +1,5 @@
 using Assets.Scripts.Particle;
+using BestHTTP.Extensions;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
@@ -67,8 +68,14 @@ namespace com.snowballs.SWHJ.client.view
             {
                 var param = this.onGetParamDelegate(this, this.dataIndex);
 
-                if(ShopView.effectCheck < 4)
+                Int32 name = this.gameObject.name.ToInt32();
+                if(name<5 && !ShopView.effectCheck)
                     StartCoroutine(WaitEffect());
+                else
+                {
+                    DOTween.Init();
+                    ShopView.effectCheck = true;
+                }
 
                 switch (param.productType)
                 {
@@ -111,7 +118,6 @@ namespace com.snowballs.SWHJ.client.view
 
         IEnumerator WaitEffect()
         {
-            ShopView.effectCheck++;
             yield return null;
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.SHOP, this.gameObject, 0, 0, this.gameObject.name);
 

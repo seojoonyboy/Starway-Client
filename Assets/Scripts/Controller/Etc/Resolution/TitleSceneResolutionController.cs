@@ -7,6 +7,9 @@ public class TitleSceneResolutionController : ResolutionControllerBase
     protected override void OnOpen()
     {
         base.OnOpen();
-        
+
+    }
+    protected override void ResizePaddingCanvas()
+    {
     }
 }

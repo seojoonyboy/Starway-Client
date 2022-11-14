@@ -18,7 +18,7 @@ namespace com.snowballs.SWHJ.client.view
         public ParticleSystem particle3;
         [SerializeField] GameObject mileageHelp;
 
-        public static int effectCheck = -1;
+        public static bool effectCheck = false;
 
         // 오직 상점에서만 효과를 나타내기 위한 변수
         public static bool shopCheck = false;
@@ -68,7 +68,7 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickRecommendPanelBtn()
         {
             CommonProcessController.PlayButtonSound();
-            effectCheck = -1;
+            effectCheck = false;
             mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Recommend);
             this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
