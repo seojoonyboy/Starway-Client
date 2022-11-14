@@ -38,4 +38,9 @@ public class IngameResolutionController : ResolutionControllerBase
             this._rootCanvasScaler.matchWidthOrHeight = 1.0f;
         }
     }
+
+    protected override void ResizePaddingCanvas()
+    {
+        
+    }
 }

@@ -185,7 +185,7 @@ Transform:
   m_GameObject: {fileID: 10091529}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -90}
-  m_LocalScale: {x: 100, y: 100, z: 1}
+  m_LocalScale: {x: 300, y: 300, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5091417165280266622}
@@ -867,12 +867,12 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 120423311}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 90}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5091417165280266622}
-  m_RootOrder: 3
+  m_Father: {fileID: 3897595164425760829}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -4241,8 +4241,8 @@ RectTransform:
   - {fileID: 590308076}
   - {fileID: 475530205}
   - {fileID: 7540294204783390218}
-  m_Father: {fileID: 5091417165280266622}
-  m_RootOrder: 4
+  m_Father: {fileID: 3897595164425760829}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -5785,8 +5785,8 @@ RectTransform:
   - {fileID: 1317258383}
   - {fileID: 428355061}
   - {fileID: 1991747344}
-  m_Father: {fileID: 5091417165280266622}
-  m_RootOrder: 5
+  m_Father: {fileID: 3897595164425760829}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -11853,7 +11853,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_AdditionalShaderChannelsFlag: 25
+  m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 1735210939
   m_SortingOrder: 10
   m_TargetDisplay: 0
@@ -12126,7 +12126,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   standardRatio: 1.78
   littleLongSizeLimitRatio: 2
-  longSizeResizeLimitRatio: 2.22
+  longSizeResizeLimitRatio: 2.4
   wideSizeResizeLimitRatio: 1.33
   _rootCanvas: {fileID: 515181355765784820}
   _fullStretchCanvas: {fileID: 4145464477528794320}
@@ -12235,7 +12235,10 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 120423314}
+  - {fileID: 744389790}
+  - {fileID: 1001288583}
   m_Father: {fileID: 6029305237906099381}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -12302,7 +12305,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 1735210939
   m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &4228462200424988632
@@ -12495,9 +12498,6 @@ RectTransform:
   - {fileID: 1560479281}
   - {fileID: 10091530}
   - {fileID: 1800783868}
-  - {fileID: 120423314}
-  - {fileID: 744389790}
-  - {fileID: 1001288583}
   m_Father: {fileID: 6029305237906099381}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -12625,7 +12625,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1080, y: 1920}
+  m_ReferenceResolution: {x: 1152, y: 2048}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -12922,6 +12922,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3897595164425760829}
   - component: {fileID: 4145464477528794320}
+  - component: {fileID: 7523824578031596584}
   m_Layer: 5
   m_Name: FullStretchedCanvas
   m_TagString: Untagged
@@ -12929,6 +12930,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7523824578031596584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7523824578031596583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!224 &7540294204783390218
 RectTransform:
   m_ObjectHideFlags: 0
