@@ -8,10 +8,8 @@ using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
 using com.snowballs.SWHJ.client.model;
-using System.Web.UI.HtmlControls;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
-using System.Runtime.Remoting.Contexts;
 using static ProfilePopup;
 
 public class BusinessManagePopup : Popup
