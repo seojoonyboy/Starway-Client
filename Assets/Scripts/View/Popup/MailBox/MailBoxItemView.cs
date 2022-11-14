@@ -36,6 +36,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
     private bool isPostItem;
     private PostDto postDto;
     private MailBoxPopup _popup;
+    public float value;
     
     public void SetData(MailBoxPopup.Item item)
     {
@@ -305,7 +306,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
     {
         if(this.receiveBtnObj.activeInHierarchy || this.moveBtnObj.activeInHierarchy || this.viewBtnObj.activeInHierarchy)
         {
-            this.remainTime.gameObject.transform.localPosition = new Vector3(0, 54f, 0);
+            this.remainTime.gameObject.transform.localPosition = new Vector3(-52, 80, 0);
         }
         else
         {
