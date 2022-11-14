@@ -16,6 +16,8 @@ namespace Snowballs.Network.Dto
 		public Int32 currentPage;
 		/// <summary>아이템 리스트</summary>
 		public ItemDto[] items;
+		/// <summary>스테이지 클리어 보상 매거진 메시지 리스트</summary>
+		public MagazineDto[] magazineMessages;
 		/// <summary>카드 리스트</summary>
 		public CardDto[] cards;
 		/// <summary>Son카드 리스트</summary>
@@ -38,17 +40,19 @@ namespace Snowballs.Network.Dto
 		/// <param name="totalPage">총 페이지 수</param>
 		/// <param name="currentPage">현재 페이지</param>
 		/// <param name="items">아이템 리스트</param>
+		/// <param name="magazineMessages">스테이지 클리어 보상 매거진 메시지 리스트</param>
 		/// <param name="cards">카드 리스트</param>
 		/// <param name="sonCards">Son카드 리스트</param>
 		/// <param name="countings">리소스 카운팅 내역</param>
 		/// <param name="dailyEvents">일일 보상 이벤트 리스트</param>
 		/// <param name="subscription">구독 정보</param>
 		/// <param name="buffs">활성화된 버프 리스트</param>
-		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, CardDto[] cards, SonCardDto[] sonCards, CountingDto[] countings, DailyDto[] dailyEvents, SubscriptionDto subscription, BuffDto[] buffs)
+		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, CountingDto[] countings, DailyDto[] dailyEvents, SubscriptionDto subscription, BuffDto[] buffs)
 		{
 			this.totalPage = totalPage;
 			this.currentPage = currentPage;
 			this.items = items;
+			this.magazineMessages = magazineMessages;
 			this.cards = cards;
 			this.sonCards = sonCards;
 			this.countings = countings;
