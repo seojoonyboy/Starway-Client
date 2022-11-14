@@ -48,8 +48,8 @@ namespace com.snowballs.SWHJ.view
         public void Refresh(Param param)
         {
             this.param = param;
-            
-            //StartCoroutine(WaitEffect(param));
+            if(ShopView.shopCheck)
+                StartCoroutine(WaitEffect(param));
             if (this.background != null)
             {
                 this.background.SetTexture(param.background, true);

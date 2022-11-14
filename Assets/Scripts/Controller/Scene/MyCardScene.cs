@@ -478,6 +478,15 @@ namespace com.snowballs.SWHJ.presenter
                         LoadingIndicator.Hide();
                         // 예외 처리 필요. 
                         // 팝업을 띄우던가
+
+                        if ((ResponseCode)response.code == ResponseCode.GamePlayerNicknameNotAvailableWord)
+                        {
+                            pop.Hide();
+                            ViewController.OpenConfirmPopup(68, (isOk) =>
+                            {
+                                pop.Show();
+                            });
+                        }
                     }
                 });
             };
@@ -2425,7 +2434,7 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.Main:
-
+  
                     // GameStorage.MyCardStorage.UpdateMyCardDataList();
                     // GameStorage.MyCardStorage.SetMySortCardDataList();
 
@@ -2466,6 +2475,15 @@ namespace com.snowballs.SWHJ.presenter
 
                     GameScene.Instance.RefreshMenuUI(false);
                     GameScene.Instance.InActiveGoodsView();
+
+                    if(GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
+                    {
+                        this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration, true);
+
+                        GameScene.Instance.GoodsView.OnGoldDecoMode();
+                        MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+                    }
+
                     break;
 
                 case STATE.SelectCard:

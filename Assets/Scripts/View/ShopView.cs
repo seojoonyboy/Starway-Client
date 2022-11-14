@@ -17,6 +17,12 @@ namespace com.snowballs.SWHJ.client.view
         public ParticleSystem particle2;
         public ParticleSystem particle3;
         [SerializeField] GameObject mileageHelp;
+
+        public static int effectCheck = -1;
+
+        // 오직 상점에서만 효과를 나타내기 위한 변수
+        public static bool shopCheck = false;
+
         public ShopMileagePanelView MileagePanelView
         {
             get
@@ -62,15 +68,19 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickRecommendPanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            effectCheck = -1;
             mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Recommend);
             this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
             GameScene.Instance.GoodsView.Suggestion();
+            
         }
         
+
         public void OnClickResourcePanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            shopCheck = true;
             mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Resource);
             this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
@@ -80,6 +90,7 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickMileagePanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            shopCheck = true;
             mileageHelp.SetActive(true);
             this._Toggle(ToggleType.Mileage);
             this.DoEvent(ToggleType.Mileage, this.mileageToggleBtn.gameObject);
@@ -108,18 +119,12 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ToggleType.Mileage:
                     this.mileagePanelView.Refresh();
-                    //MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.CATRGORY,this.mileageToggleBtn.transform.Find("On").gameObject);
-                    //MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.ShopParticle, this.mileageToggleBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Recommend:
                     this.recommendPanelView.Refresh();
-                    //MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.CATRGORY, this.recommendPanelBtn.transform.Find("On").gameObject);
-                    //MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.ShopParticle, this.recommendPanelBtn.transform.Find("Image").gameObject);
                     break;
                 case ToggleType.Resource:
                     this.resourcePanelView.Refresh();
-                    //MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.CATRGORY, this.resourcePanelBtn.transform.Find("On").gameObject);
-                    //MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.ShopParticle, this.resourcePanelBtn.transform.Find("Image").gameObject);
                     break;
             }
             

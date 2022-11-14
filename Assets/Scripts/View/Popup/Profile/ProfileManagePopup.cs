@@ -99,13 +99,13 @@ public class ProfileManagePopup : Popup
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                equipText = SBDataSheet.Instance.SystemLocale[56].KoKR;
+                equipText = SBDataSheet.Instance.SystemLocale[10306].KoKR;
                 break;
             case "en":
-                equipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
+                equipText = SBDataSheet.Instance.SystemLocale[10306].EnUS;
                 break;
             case "jp":
-                equipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
+                equipText = SBDataSheet.Instance.SystemLocale[10306].JaJP;
                 break;
         }
         yesBtnText.text = equipText;
@@ -115,13 +115,13 @@ public class ProfileManagePopup : Popup
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                notEquipText = SBDataSheet.Instance.SystemLocale[56].KoKR;
+                notEquipText = SBDataSheet.Instance.SystemLocale[10306].KoKR;
                 break;
             case "en":
-                notEquipText = SBDataSheet.Instance.SystemLocale[56].EnUS;
+                notEquipText = SBDataSheet.Instance.SystemLocale[10306].EnUS;
                 break;
             case "jp":
-                notEquipText = SBDataSheet.Instance.SystemLocale[56].JaJP;
+                notEquipText = SBDataSheet.Instance.SystemLocale[10306].JaJP;
                 break;
         }
         nonEquipText.text = notEquipText;
@@ -131,13 +131,13 @@ public class ProfileManagePopup : Popup
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                cancleText = SBDataSheet.Instance.SystemLocale[10406].KoKR;
+                cancleText = SBDataSheet.Instance.SystemLocale[10307].KoKR;
                 break;
             case "en":
-                cancleText = SBDataSheet.Instance.SystemLocale[10406].EnUS;
+                cancleText = SBDataSheet.Instance.SystemLocale[10307].EnUS;
                 break;
             case "jp":
-                cancleText = SBDataSheet.Instance.SystemLocale[10406].JaJP;
+                cancleText = SBDataSheet.Instance.SystemLocale[10307].JaJP;
                 break;
         }
         noBtnText.text = cancleText;
