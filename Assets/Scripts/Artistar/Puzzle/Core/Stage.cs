@@ -507,7 +507,7 @@ namespace Artistar.Puzzle.Core
             this.totalTurn = (int)header["totalTurn"];
 
             //test code
-            // this.totalTurn = 1;
+            //this.totalTurn = 1;
             //end test code
             
             this.turn = null != header["turn"] ? (int)header["turn"] : 0;
