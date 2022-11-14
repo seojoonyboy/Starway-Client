@@ -106,6 +106,7 @@ public class ContinueAskPopup : Popup
 
 
         this.SetMainUI(pB.currentRetryCount);
+        GoodsView.Instance.Show();
     }
 
     public override void OnTriggerOk()
