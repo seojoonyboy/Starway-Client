@@ -156,27 +156,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         }
 
 
-        for (int i = 0; i < profilePools.Count; i++)
-        {
-            Params otherPlayerItem = new Params();
-            otherPlayerItem.profileCode = profilePools[i].Code;
-            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
-            otherPlayerItem.desLocale = profilePools[i].DesLocale;
-            otherPlayerItem.artistCode = profilePools[i].ArtistCode;
-
-            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
-
-            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-            otherPlayerItem.path = downloadPath;
-
-            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-            {
-                otherPlayerItem.tex = texture;
-            });
-
-            FilterCheck(otherPlayerItem);
-        }
         this.maxCount = profilePools.Count;
 
 
@@ -459,19 +438,35 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     }
     public void TextSetting()
     {
+        string header= String.Empty;
+
+        switch (LocaleController.GetPlayerLocale())
+        {
+            case "ko":
+                header = SBDataSheet.Instance.SystemLocale[10300].KoKR;
+                break;
+            case "en":
+                header = SBDataSheet.Instance.SystemLocale[10300].EnUS;
+                break;
+            case "jp":
+                header = SBDataSheet.Instance.SystemLocale[10300].JaJP;
+                break;
+        }
+        headerText.text = header;
+
         // 확인 버튼
         string confirmText = String.Empty;
 
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].KoKR;
+                confirmText = SBDataSheet.Instance.SystemLocale[10304].KoKR;
                 break;
             case "en":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
+                confirmText = SBDataSheet.Instance.SystemLocale[10304].EnUS;
                 break;
             case "jp":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
+                confirmText = SBDataSheet.Instance.SystemLocale[10304].JaJP;
                 break;
         }
         yesBtnText.text = confirmText;
@@ -482,13 +477,13 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].KoKR;
+                filterText = SBDataSheet.Instance.SystemLocale[10308].KoKR;
                 break;
             case "en":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
+                filterText = SBDataSheet.Instance.SystemLocale[10308].EnUS;
                 break;
             case "jp":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
+                filterText = SBDataSheet.Instance.SystemLocale[10308].JaJP;
                 break;
         }
         sideContext.text = filterText;
