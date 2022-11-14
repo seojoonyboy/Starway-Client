@@ -478,6 +478,15 @@ namespace com.snowballs.SWHJ.presenter
                         LoadingIndicator.Hide();
                         // 예외 처리 필요. 
                         // 팝업을 띄우던가
+
+                        if ((ResponseCode)response.code == ResponseCode.GamePlayerNicknameNotAvailableWord)
+                        {
+                            pop.Hide();
+                            ViewController.OpenConfirmPopup(68, (isOk) =>
+                            {
+                                pop.Show();
+                            });
+                        }
                     }
                 });
             };
