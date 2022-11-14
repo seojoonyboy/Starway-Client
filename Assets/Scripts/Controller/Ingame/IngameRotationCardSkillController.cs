@@ -250,7 +250,7 @@ namespace com.snowballs.Controller
                     {
                         cardView.isUsed = true;
                         
-                        targetCardObj.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
+                        targetCardObj.transform.localScale = new Vector3(0.9f, 0.9f, 0.9f);
                         targetCardObj.transform.SetParent(
                             this.deckArea
                                 .Find((i - 1).ToString()
