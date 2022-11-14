@@ -2492,8 +2492,6 @@ namespace com.snowballs.SWHJ.presenter
                     if(GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
                     {
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration, true);
-
-                        GameScene.Instance.GoodsView.OnGoldDecoMode();
                         MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     }
 
