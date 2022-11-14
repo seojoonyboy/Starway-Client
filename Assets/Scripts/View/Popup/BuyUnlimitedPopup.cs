@@ -14,6 +14,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Network.Dto;
 
 using TMPro;
+using Random = UnityEngine.Random;
 
 public class BuyUnlimitedPopup : Popup
 {
@@ -67,6 +68,8 @@ public class BuyUnlimitedPopup : Popup
         {
             this.packageItem.gameObject.SetActive(false);
         }
+        
+        GoodsView.Instance.Show();
     }
 
 
@@ -79,6 +82,21 @@ public class BuyUnlimitedPopup : Popup
         var data = param.data;
 
         var currencyItem = (PaymentItem)data.PriceItem;
+        
+        var recommendDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(param.Code);
+
+        if (recommendDataPool.Count > 0)
+        {
+            int rndIndex = Random.Range(0, recommendDataPool.Count);
+            StoreStorage.RecommendStoreData recommendData = recommendDataPool[rndIndex];
+            if (recommendData != null)
+            {
+                param.recommendStoreData = recommendData;
+                param.packageParam = ViewController.GetPackageParam(recommendData);
+            }
+            else { param.packageParam = null; }
+        }
+        else { param.packageParam = null; }
 
         // 재화 부족.
         if (GameStorage.PlayerStorage.GetCurrencyItemValue(currencyItem) < data.PriceValue)

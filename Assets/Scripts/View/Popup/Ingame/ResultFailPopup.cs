@@ -81,7 +81,10 @@ public class ResultFailPopup : Popup
         {
             this.packageItem.gameObject.SetActive(false);
         }
+        
+        GoodsView.Instance.Show();
     }
+    
     public void OnRefreshUnlimited()
     {
         this.GetSlotItems();
