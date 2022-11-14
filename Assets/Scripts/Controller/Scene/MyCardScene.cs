@@ -350,9 +350,9 @@ namespace com.snowballs.SWHJ.presenter
             param.Code = 60;
 
             param.cardParam = ViewController.GetLargeCardView(this.selectedCard);
-            param.resultGrade = 3;
-            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", 1.5f, 2.2f);
-            param.rewardDesc = "돌파 보상 > 카드 스킬, 보상 해금";
+            param.resultGrade = (int)this.selectedCard.grade;
+            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", this.selectedCard.GetGradeRatio(this.selectedCard.grade - 1), this.selectedCard.GradeRatio);
+            param.rewardDesc = string.Format("{0}★ 카드 스킬, 보상 해금", (int)this.selectedCard.grade);
 
             var popup = Popup.Load("CardGradeUpResultPopup", param, (popup, result) =>
             {
@@ -372,17 +372,20 @@ namespace com.snowballs.SWHJ.presenter
 
             param.itemPath = TextureController.GetTexturePath(this.selectedCard.CardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
 
-            param.isAvaliable = true;
+
+            int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem);
+
+            param.isAvaliable = itemCount > 0;
 
             param.leftGrade = (int)this.selectedCard.grade;
             param.rightGrade = param.leftGrade + 1;
 
-            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", 1.5f, 2.2f);
+            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", this.selectedCard.GradeRatio, this.selectedCard.NextGradeRatio);
             param.rewardDesc = "돌파 보상 > 카드 스킬, 보상 해금";
 
             param.countTitle = "보유카드";
-            param.countMaxValue = "/4";
-            param.countValue = "0";
+            param.countMaxValue = "/1";
+            param.countValue = itemCount.ToString();
 
             return param;
         }
@@ -483,6 +486,15 @@ namespace com.snowballs.SWHJ.presenter
                         LoadingIndicator.Hide();
                         // 예외 처리 필요. 
                         // 팝업을 띄우던가
+
+                        if ((ResponseCode)response.code == ResponseCode.GamePlayerNicknameNotAvailableWord)
+                        {
+                            pop.Hide();
+                            ViewController.OpenConfirmPopup(68, (isOk) =>
+                            {
+                                pop.Show();
+                            });
+                        }
                     }
                 });
             };
@@ -584,7 +596,7 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
-        List<LevelItem> levelItems = new List<LevelItem>()
+        /*List<LevelItem> levelItems = new List<LevelItem>()
         {
               new LevelItem(50001, 10),
               new LevelItem(50002, 10),
@@ -600,7 +612,7 @@ namespace com.snowballs.SWHJ.presenter
               new LevelItem(50012, 10),
               new LevelItem(50013, 10),
               new LevelItem(50014, 10),
-        };
+        };*/
 
         int preExp = 0;
 
@@ -698,6 +710,8 @@ namespace com.snowballs.SWHJ.presenter
                 return;
             }
 
+            var myItem = GameStorage.PlayerStorage.PlayerItem;
+
             for (int i = 0; i < data.Count; i++)
             {
                 // max 값이면 리턴.
@@ -706,11 +720,11 @@ namespace com.snowballs.SWHJ.presenter
                     break;
                 }
 
-                if (levelItems.Exists(x => x.code == data[i].LevelUpItem))
+                if (myItem.ContainsKey(data[i].LevelUpItem))
                 {
-                    var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
+                   // var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
                    
-                    int CountValue = levelItem.count - useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
+                    int CountValue = (int)myItem[data[i].LevelUpItem].value - useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
 
                     for (int j = 1; j <= CountValue; j++)
                     {
@@ -925,30 +939,29 @@ namespace com.snowballs.SWHJ.presenter
                 return (l.UpdateIndex - r.UpdateIndex);
             });
 
+            var myItem = GameStorage.PlayerStorage.PlayerItem;
+
             for (int i = 0; i < data.Count; i++)
             {
                 MyCardLevelItemView.Params itemParam = new MyCardLevelItemView.Params();
 
                 itemParam.itemPath = TextureController.GetTexturePath(data[i].GetItemProductionByLevelUpItem().GetItemResourceByIconImage());
 
-
+                
                     LevelItem levelItem;
                     LevelItem useItem;
 
-                    if (levelItems.Exists(x => x.code == data[i].LevelUpItem))
+                    if (myItem.ContainsKey(data[i].LevelUpItem))
                     {
-                        levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
-                        itemParam.count = levelItems.Find(x => x.code == data[i].LevelUpItem).count.ConvertCommaString();
-
-                        //    itemParam.use = useLevelItem.Find(x => x.code == data[i].LevelUpItem).count.ConvertCommaString();
+                        levelItem = new LevelItem(data[i].LevelUpItem, (int)myItem[data[i].LevelUpItem].value); 
+                        itemParam.count = myItem[data[i].LevelUpItem].value.ConvertCommaString();
                     }
                     else
                     {
                         levelItem = new LevelItem(data[i].LevelUpItem, 0);
                         itemParam.count = levelItem.count.ConvertCommaString();
-
-                        //    itemParam.use = "0";
                     }
+
 
                     if (useLevelItem.Exists(x => x.code == data[i].LevelUpItem))
                     {
@@ -1453,7 +1466,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.Code = 60;
 
-            var data = GameStorage.ThemeStorage.ThemeInfoDisplayList[dataIndex];
+            var data = GameStorage.ThemeStorage.ThemeSortList[dataIndex];
 
             param.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[data.ThemeData.GetItemProductionByItem().ConnectCode].GetIDCardResourceSonByImage());
             param.itemName = LocaleController.GetLocale(data.ThemeData.GetItemProductionByItem().GetItemLocaleByNameLocale());
@@ -2434,7 +2447,7 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.Main:
-
+  
                     // GameStorage.MyCardStorage.UpdateMyCardDataList();
                     // GameStorage.MyCardStorage.SetMySortCardDataList();
 
@@ -2475,6 +2488,15 @@ namespace com.snowballs.SWHJ.presenter
 
                     GameScene.Instance.RefreshMenuUI(false);
                     GameScene.Instance.InActiveGoodsView();
+
+                    if(GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
+                    {
+                        this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration, true);
+
+                        GameScene.Instance.GoodsView.OnGoldDecoMode();
+                        MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+                    }
+
                     break;
 
                 case STATE.SelectCard:
@@ -2774,6 +2796,8 @@ namespace com.snowballs.SWHJ.presenter
                 param.levelSection = this.selectedCard.LevelSection;
                 param.levelUplevelSection = this.selectedCard.LevelUpLevelSection(level);
 
+                param.isAvaliableGradeUp = (GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem) == 0) ? false : true;
+
                 param.artistNamePath = TextureController.GetTexturePath(this.selectedCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
 
                 param.cardParam = GetLargeCardParam(this.selectedCard);
@@ -2900,7 +2924,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 }
 
-                param.isRedDot = GameStorage.StoreStorage.IsFrameGachaRedDot();
+             //   param.isRedDot = GameStorage.StoreStorage.IsFrameGachaRedDot();
 
                 param.isEquip = isEquip;
 

@@ -1136,6 +1136,15 @@ namespace com.snowballs.SWHJ.presenter
                         else
                         {
                             LoadingIndicator.Hide();
+
+                            if ((ResponseCode)response.code == ResponseCode.GamePlayerNicknameNotAvailableWord)
+                            {
+                                pop.Hide();
+                                ViewController.OpenConfirmPopup(54, (isOk) =>
+                                {
+                                    pop.Show();
+                                });
+                            }
                             // 예외 처리 필요. 
                             // 팝업을 띄우던가
                         }
@@ -1159,6 +1168,15 @@ namespace com.snowballs.SWHJ.presenter
                         else
                         {
                             LoadingIndicator.Hide();
+
+                            if ((ResponseCode)response.code == ResponseCode.GamePlayerNicknameNotAvailableWord)
+                            {
+                                pop.Hide();
+                                ViewController.OpenConfirmPopup(54, (isOk) =>
+                                {
+                                    pop.Show();
+                                });
+                            }
                             // 예외 처리 필요. 
                             // 팝업을 띄우던가
                         }

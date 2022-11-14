@@ -732,7 +732,10 @@ public static class ViewController
             {
                 var themeItem = enumerator.Current.Value;
 
-                themeItems.Add(themeItem);
+                if (themeItem.CardItems != null && themeItem.CardItems.Count > 0)
+                {
+                    themeItems.Add(themeItem);
+                }
                 
             }
             catch (Exception e)
@@ -757,7 +760,7 @@ public static class ViewController
     }
 
 
-    public static void SetEnjoyCard(CardDto card)
+    public static void SetEnjoyCard(SonCardDto card)
     {
         MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(card);
         GameStorage.MyCardStorage.SetEnjoyCard(cardItem);
@@ -1161,6 +1164,7 @@ public static class ViewController
         ViewController.OpenRewardPopup(rewards, callback, isSkipCard, headerText);
     }
 
+    // 추후에 서버에서 어떠한 방식으로 오는지에 따라 수정 필요.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     public static void OpenRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false, string headerText = null)
     {
         // 카드가 있을경우 카드 먼저 보여준다.
@@ -1171,7 +1175,7 @@ public static class ViewController
                 List<VariationItemDto> items = rewards.acquiredItems.ToList();
 
                 // 카드는 보여줄필요 없으니까 빼준다.
-                var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.Card);
+                var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon);
 
                 if (showItems == null || showItems.Count == 0)
                 {
@@ -1186,7 +1190,7 @@ public static class ViewController
                         {
                             if (callback != null) callback();
                         });
-                    });
+                    }, headerText);
                 }
             });
         }
@@ -1195,8 +1199,8 @@ public static class ViewController
             List<VariationItemDto> items = rewards.acquiredItems.ToList();
 
             // 카드는 보여줄필요 없으니까 빼준다.
-            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.Card);
-
+            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon && 
+                                                                  (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.LevelUpItem);
             ViewController.OpenRewardPopup(showItems, () =>
             {
                 ViewController.CheckSpecialMagazinePicture(showItems);
@@ -1305,7 +1309,7 @@ public static class ViewController
             item.itemType = ItemDataItemType.CardSon;
             item.openType = GachaPopup.CardGachaOpenType.Normal;
 
-            CardDto dto = new CardDto(i + 1, 0, 0, null, null, "", "", "");
+            SonCardDto dto = new SonCardDto(i + 1, 0, 1,1, 0, null, null, "", "", "");
             var card = new MyCardStorage.CardItem(dto);
 
             item.cardParam = ViewController.GetLargeCardView(card);

@@ -111,6 +111,16 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case SceneController.Scene.MyCard:
+                    /*if(GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
+                    {
+                        this.gameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        this.gameObject.SetActive(false);
+                    }*/
+                    this.CheckMyCardView();
+                    break;
                 case SceneController.Scene.ArtBook:
                     this.Hide();
                     break;
@@ -263,6 +273,19 @@ namespace com.snowballs.SWHJ.client.view
                     UpdateText(PaymentItem.FreeDiamond,diamondCount, playerDia);
                     break;
 
+            }
+        }
+
+        private void CheckMyCardView()
+        {
+            if (GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
+            {
+                this.gameObject.SetActive(true);
+                GameStorage.MyCardForcedView = MyCardMainView.ViewState.MyCard;
+            }
+            else
+            {
+                this.gameObject.SetActive(false);
             }
         }
         private void Update()

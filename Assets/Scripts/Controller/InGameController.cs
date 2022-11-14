@@ -188,9 +188,11 @@ public class InGameController : BaseController
             var signal = new CancellableSignal(() => { return this == null; });
             CoroutineTaskManager.AddTask(UpdateRemainTimeUITask(signal));
         }
-        
-        
 
+        //test code
+        //GameStorage.PlayerStorage.Gold = 0;
+        //GameStorage.PlayerStorage.Heart = 0;
+        //GameStorage.PlayerStorage.Diamond = 0;
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
         //end test code

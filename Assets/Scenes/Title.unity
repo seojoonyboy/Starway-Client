@@ -401,6 +401,7 @@ GameObject:
   - component: {fileID: 817822638}
   - component: {fileID: 817822637}
   - component: {fileID: 817822639}
+  - component: {fileID: 817822640}
   m_Layer: 5
   m_Name: BI_MainLogo
   m_TagString: Untagged
@@ -420,13 +421,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8069322641069032266}
-  m_RootOrder: 3
+  m_Father: {fileID: 2253115899992357385}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.0024719, y: -959.9999}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1771.7332, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &817822637
 MonoBehaviour:
@@ -448,7 +449,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: abad48a848c4cdf42960f02ee7da2f43, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 438a3c182264a234fb28603f96a6800d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -479,7 +480,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: abad48a848c4cdf42960f02ee7da2f43, type: 3}
+  - {fileID: 21300000, guid: 34393dba36fa7f648b58d1f0ba3670d0, type: 3}
+--- !u!114 &817822640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817822635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AspectMode: 2
+  m_AspectRatio: 0.8651041
 --- !u!1 &824060790
 GameObject:
   m_ObjectHideFlags: 0
@@ -511,7 +526,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8069322641069032266}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
@@ -646,7 +661,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8069322641069032266}
-  m_RootOrder: 8
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -782,7 +797,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2253115899992357385}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -870,7 +885,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8069322641069032266}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
@@ -1066,7 +1081,7 @@ RectTransform:
   - {fileID: 1492109945536522817}
   - {fileID: 8918780047961303558}
   m_Father: {fileID: 8069322641069032266}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
@@ -1282,6 +1297,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 817822636}
   - {fileID: 1571975202}
   m_Father: {fileID: 8863018047632246401}
   m_RootOrder: 0
@@ -1348,7 +1364,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   standardRatio: 1.78
   littleLongSizeLimitRatio: 2
-  longSizeResizeLimitRatio: 2.22
+  longSizeResizeLimitRatio: 2.4
   wideSizeResizeLimitRatio: 1.33
   _rootCanvas: {fileID: 3347841834883115712}
   _fullStretchCanvas: {fileID: 1212597658748595940}
@@ -1841,7 +1857,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8069322641069032266}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
@@ -2165,7 +2181,6 @@ RectTransform:
   - {fileID: 7000156107924648101}
   - {fileID: 2145248111}
   - {fileID: 802670091}
-  - {fileID: 817822636}
   - {fileID: 7000156107694548688}
   - {fileID: 238286479896738666}
   - {fileID: 824060791}
@@ -2303,7 +2318,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1080, y: 1920}
+  m_ReferenceResolution: {x: 1152, y: 1920}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3

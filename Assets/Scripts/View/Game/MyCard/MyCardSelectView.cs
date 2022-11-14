@@ -139,7 +139,7 @@ namespace com.snowballs.SWHJ.client.view
 
             public Func<bool> isAllEquip;
 
-            public bool isRedDot;
+            public bool isAvaliableGradeUp;
 
             public string upgradeText;
             public string upgradeRewardText;
@@ -506,44 +506,44 @@ namespace com.snowballs.SWHJ.client.view
                     this.skills[i].gameObject.SetActive(false);
                 }
             }
+            this.redDot.gameObject.SetActive(param.isAvaliableGradeUp);
+            /* if (param.isEquip)
+             {
+                 this.releaseButton.gameObject.SetActive(true);
+                 this.equipButton.gameObject.SetActive(false);
+             }
+             else
+             {
+                 this.releaseButton.gameObject.SetActive(false);
+                 this.equipButton.gameObject.SetActive(true);
 
-           /* if (param.isEquip)
-            {
-                this.releaseButton.gameObject.SetActive(true);
-                this.equipButton.gameObject.SetActive(false);
-            }
-            else
-            {
-                this.releaseButton.gameObject.SetActive(false);
-                this.equipButton.gameObject.SetActive(true);
+                 if (param.isAllEquip())
+                 {
+                     this.equipButton.interactable = false;
+                 }
+                 else
+                 {
+                     this.equipButton.interactable = true;
+                 }
+             }*/
 
-                if (param.isAllEquip())
-                {
-                    this.equipButton.interactable = false;
-                }
-                else
-                {
-                    this.equipButton.interactable = true;
-                }
-            }*/
+            //  this.redDot.gameObject.SetActive(param.isRedDot);
 
-          //  this.redDot.gameObject.SetActive(param.isRedDot);
+            /* if (isScroll)
+             {
+                 float value = ((float)((int)param.grade - 1)) / ((float)(param.skillParams.Count - 3));
 
-           /* if (isScroll)
-            {
-                float value = ((float)((int)param.grade - 1)) / ((float)(param.skillParams.Count - 3));
+                 //Debug.Log("value = " + value);
 
-                //Debug.Log("value = " + value);
+                 if (((float)((int)param.grade - 1) / (float)(param.skillParams.Count - 3)) > 1.0f)
+                 {
+                     value = 1.0f;
+                 }
 
-                if (((float)((int)param.grade - 1) / (float)(param.skillParams.Count - 3)) > 1.0f)
-                {
-                    value = 1.0f;
-                }
+                 //Debug.Log("value 2 = " + value);
 
-                //Debug.Log("value 2 = " + value);
-
-                this.scrollrect.verticalNormalizedPosition = 1f - value;
-            }*/
+                 this.scrollrect.verticalNormalizedPosition = 1f - value;
+             }*/
 
             this.ChangeCardView(param);
         }

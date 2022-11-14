@@ -570,6 +570,13 @@ public static class CommonProcessController
     {
         LoadingIndicator.Show();
 
+        switch (subUri)
+        {
+            case "Deco":
+                GameStorage.MyCardForcedView = MyCardMainView.ViewState.Decoration;
+                break;
+        }
+
         SceneController.OpenScene(SceneController.Scene.MyCard, () =>
         {
             LoadingIndicator.Hide();

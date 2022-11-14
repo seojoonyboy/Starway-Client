@@ -77,7 +77,7 @@ public class PassBuyPopup : Popup
             CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, param));
         }
 
-        int passCode = GameStorage.PlayerStorage.PlayerDto.pass.code;
+        int passCode = GameStorage.PlayerStorage.PlayerSubDto.pass.code;
         int nameLocaleCode = SBDataSheet.Instance.PassInfo[passCode].NameLocale;
         this.headerText.text = LocaleController.GetEventLocale(nameLocaleCode);
     }
