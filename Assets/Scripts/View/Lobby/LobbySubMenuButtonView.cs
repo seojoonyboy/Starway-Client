@@ -431,7 +431,7 @@ namespace com.snowballs.SWHJ.client.view
                 }
                 
                 localeStr = localeStr.Replace("{0}", time.Days.ToString());
-                localeStr = localeStr.Replace("{1}", "\n" + time.Hours.ToString());
+                localeStr = localeStr.Replace("{1}", time.Hours.ToString());
                 this.remainTimeText.text = localeStr;
             }
             else if (time.Hours >= 1)
@@ -448,7 +448,7 @@ namespace com.snowballs.SWHJ.client.view
                 }
                 
                 localeStr = localeStr.Replace("{0}", time.Hours.ToString());
-                localeStr = localeStr.Replace("{1}", "\n" + time.Minutes.ToString());
+                localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
                 this.remainTimeText.text = localeStr;
             }
             else
@@ -467,7 +467,7 @@ namespace com.snowballs.SWHJ.client.view
                     }
                     
                     localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
-                    localeStr = localeStr.Replace("{1}", "\n" + time.Seconds.ToString());
+                    localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
                     this.remainTimeText.text = localeStr;
                 }
                 else
