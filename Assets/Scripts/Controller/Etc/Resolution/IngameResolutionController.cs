@@ -8,23 +8,23 @@ public class IngameResolutionController : ResolutionControllerBase
     protected override void OnOpen()
     {
         //base.OnOpen();
-        // this.AdditionalResize();
+        this.AdditionalResize();
     }
 
     private void AdditionalResize()
     {
         if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
         {
-            this.uiRect.anchorMin = new Vector2(0.5f, 0.5f);
-            this.uiRect.anchorMax = new Vector2(0.5f, 0.5f);
-            this.uiRect.sizeDelta = new Vector2(0, 0);
-            
-            Vector2 referenceResolution = _rootCanvasScaler.referenceResolution;
-            int targetHeight = (int)Math.Round(referenceResolution.x * this.longSizeResizeLimitRatio);
-            this.uiRect.sizeDelta = new Vector2(referenceResolution.x, targetHeight);
-
-            float height = PaddingCanvas.rootCanvas.GetComponent<RectTransform>().rect.height;
-            float paddingHeight = (height - targetHeight) / 2.0f;
+            // this.uiRect.anchorMin = new Vector2(0.5f, 0.5f);
+            // this.uiRect.anchorMax = new Vector2(0.5f, 0.5f);
+            // this.uiRect.sizeDelta = new Vector2(0, 0);
+            //
+            // Vector2 referenceResolution = _rootCanvasScaler.referenceResolution;
+            // int targetHeight = (int)Math.Round(referenceResolution.x * this.longSizeResizeLimitRatio);
+            // this.uiRect.sizeDelta = new Vector2(referenceResolution.x, targetHeight);
+            //
+            // float height = PaddingCanvas.rootCanvas.GetComponent<RectTransform>().rect.height;
+            // float paddingHeight = (height - targetHeight) / 2.0f;
         }
         else
         {
