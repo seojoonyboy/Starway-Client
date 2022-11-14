@@ -1761,6 +1761,10 @@ public class InGameController : BaseController
                 float passedSeconds = (float)diff.TotalSeconds;
                 if(uiView != null) uiView.UpdateRemainTime(this.stage.totalClearTime - passedSeconds, this.stage.totalClearTime);
             }
+            else
+            {
+                if(uiView != null) uiView.UpdateRemainTime(this.stage.totalClearTime, this.stage.totalClearTime);
+            }
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
         }
         while (true);
