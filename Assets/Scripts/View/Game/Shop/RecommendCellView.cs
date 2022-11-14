@@ -40,6 +40,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField]
         private TMP_Text revoke;
 
+        
         public class Params
         {
             public RecommendProductType productType;
@@ -66,8 +67,9 @@ namespace com.snowballs.SWHJ.client.view
             {
                 var param = this.onGetParamDelegate(this, this.dataIndex);
 
-                StartCoroutine(WaitEffect());
-                
+                if(ShopView.effectCheck < 4)
+                    StartCoroutine(WaitEffect());
+
                 switch (param.productType)
                 {
                     case RecommendProductType.None:
@@ -109,8 +111,10 @@ namespace com.snowballs.SWHJ.client.view
 
         IEnumerator WaitEffect()
         {
+            ShopView.effectCheck++;
             yield return null;
-            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.SHOP,this.gameObject,0,0,this.gameObject.name);
+            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.SHOP, this.gameObject, 0, 0, this.gameObject.name);
+
         }
 
         public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickDelegate onClickDelegate, OnDetailDelegate onDetailDelegate)

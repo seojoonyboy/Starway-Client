@@ -79,6 +79,8 @@ namespace com.snowballs.SWHJ.presenter
 
         protected override void OnBack()
         {
+            ShopView.shopCheck = false;
+            ShopView.effectCheck = -1;
             switch ((STATE)this.State)
             {
                 case STATE.Main:
