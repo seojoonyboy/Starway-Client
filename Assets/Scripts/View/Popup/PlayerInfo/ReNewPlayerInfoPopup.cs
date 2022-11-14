@@ -184,6 +184,6 @@ public class ReNewPlayerInfoPopup : Popup
 
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
 
-        this.haveCardNumberText.text = "Ä«µå " + myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
+        this.haveCardNumberText.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
     }
 }
