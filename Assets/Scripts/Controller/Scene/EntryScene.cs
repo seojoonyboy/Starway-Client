@@ -6,10 +6,12 @@ using UnityEngine;
 using com.snowballs.SWHJ.client.view;
 using SA.CrossPlatform.App;
 using UnityEngine.SceneManagement;
+
 #if UNITY_ANDROID
 using UnityEngine.Android;
 #elif UNITY_IOS
- using UnityEngine.iOS;
+using UnityEngine.iOS;
+using Unity.Advertisement.IosSupport;
 #endif
 
 //1. SelectServerScene (서버선택)

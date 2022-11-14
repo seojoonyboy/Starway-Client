@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using EnhancedScrollerDemos.MultipleCellTypesDemo;
-using static System.ComponentModel.Design.ObjectSelectorEditor;
 
 namespace com.snowballs.SWHJ.client.view
 {

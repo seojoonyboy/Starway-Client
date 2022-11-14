@@ -8,11 +8,9 @@ using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
 using com.snowballs.SWHJ.client.model;
-using System.Web.UI.HtmlControls;
 using EnhancedUI.EnhancedScroller;
 using static MyCardSelectPopup;
 using Snowballs.Sheets;
-using System.Runtime.Remoting.Contexts;
 using com.snowballs.SWHJ.Ext.Event;
 using static ProfilePopup;
 
@@ -24,9 +22,9 @@ public class ProfileManagePopup : Popup
     [SerializeField] private RawImage profileImage;
     [SerializeField] private GameObject lockObj;
 
-    [SerializeField] private GameObject escButton;  // 취소
-    [SerializeField] private GameObject equipButton;// 장착된버튼
-    [SerializeField] private GameObject equipLockButton;// 장착된버튼
+    [SerializeField] private GameObject escButton;  // ????
+    [SerializeField] private GameObject equipButton;// ??????????
+    [SerializeField] private GameObject equipLockButton;// ??????????
 
     Params param;
 
@@ -51,7 +49,7 @@ public class ProfileManagePopup : Popup
         ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
         //ButtonImageSetting(param);
 
-        // 취소 버튼 텍스트적용 하기위해 주석처리
+        // ???? ???? ?????????? ???????? ????????
         //if (pB.buttonTextcode.HasValue)
         //{
         //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
@@ -60,7 +58,7 @@ public class ProfileManagePopup : Popup
     }
     public void TextSetting()
     {
-        // 텍스트 불러오기
+        // ?????? ????????
         string localeDescText = String.Empty;
        
         switch (LocaleController.GetPlayerLocale())
@@ -78,7 +76,7 @@ public class ProfileManagePopup : Popup
         this.profileImage.texture = param.texture;
         context.text = localeDescText;
 
-        // 헤더 텍스트
+        // ???? ??????
         string headerDescText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -94,7 +92,7 @@ public class ProfileManagePopup : Popup
         }
         headerText.text = headerDescText;
 
-        // 장착텍스트
+        // ??????????
         string equipText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -110,7 +108,7 @@ public class ProfileManagePopup : Popup
         }
         yesBtnText.text = equipText;
 
-        // 비장착텍스트
+        // ????????????
         string notEquipText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -126,7 +124,7 @@ public class ProfileManagePopup : Popup
         }
         nonEquipText.text = notEquipText;
 
-        // 취소텍스트
+        // ??????????
         string cancleText = String.Empty;
         switch (LocaleController.GetPlayerLocale())
         {
@@ -143,11 +141,11 @@ public class ProfileManagePopup : Popup
         noBtnText.text = cancleText;
 
     }
-    // 프로필의 장착/잠금 여부에 따라 버튼이미지 활성화
+    // ???????? ????/???? ?????? ???? ?????????? ??????
    
     public void OnEquip()
     {
-        // 장착된거를 프로필 코드를 기준으로 확인
+        // ?????????? ?????? ?????? ???????? ????
         switch (ProfilePopup.profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet:
@@ -174,7 +172,7 @@ public class ProfileManagePopup : Popup
                 break;
         }
             
-        // 스크롤 리로딩
+        // ?????? ??????
         ProfilePopup.instance._scroller.ReloadData();
     }
 }

@@ -16,7 +16,6 @@ using static EffectsTest;
 using Unity.VisualScripting;
 using Sequence = DG.Tweening.Sequence;
 using com.snowballs.SWHJ.client.model;
-using System.Management;
 using UnityEngine.UIElements;
 
 public class GoodsEffects : MonoBehaviour
