@@ -103231,7 +103231,7 @@ MonoBehaviour:
   scrollrect: {fileID: 1401757768}
   releaseButton: {fileID: 1915391276}
   equipButton: {fileID: 242232954}
-  redDot: {fileID: 1426664132}
+  redDot: {fileID: 1554351281}
   decoButtonText: {fileID: 1896396165}
   equipButtonText: {fileID: 1124617816}
   releaseButtonText: {fileID: 2133506363}
