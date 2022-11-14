@@ -3111,7 +3111,7 @@ namespace com.snowballs.SWHJ.client.model
                 this.ArtistData = SBDataSheet.Instance.ArtistInfoSon[this.CardData.ArtistCode];
                 this.ThemeData = SBDataSheet.Instance.ThemeInfoSon[this.CardData.ThemeCode];
 
-                this.ArtistLevelUpInfoData = SBDataSheet.Instance.ArtistLevelUpInfoSon.Values.ToList().FindAll(x => x.ArtistCode == this.ArtistData.Code);
+                this.ArtistLevelUpInfoData = this.ArtistData.GetLevelUpInfo();//Values.ToList().FindAll(x => x.ArtistCode == this.ArtistData.Code);
 
                 if(this.CardData.IsFullPartsCard)
                 {
