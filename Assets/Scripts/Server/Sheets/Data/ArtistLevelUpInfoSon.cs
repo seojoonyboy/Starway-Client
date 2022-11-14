@@ -9,17 +9,12 @@ namespace Snowballs.Sheets.Data
 	public class ArtistLevelUpInfoSon
 	{
 		public Int32 Code;
-		public Int32 ArtistCode;
+		public Int32 Bundle;
 		public Int32 UpdateIndex;
 		public Int32 LevelUpItem;
 		public Int32 UseItem;
 		public Int32 UseItemValue;
 
-		public ArtistInfoSon GetArtistInfoSonByArtistCode()
-		{
-			if (ArtistCode == default) return null;
-			return SBDataSheet.Instance.ArtistInfoSon[ArtistCode];
-		}
 		public ItemProduction GetItemProductionByLevelUpItem()
 		{
 			if (LevelUpItem == default) return null;

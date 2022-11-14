@@ -9,11 +9,17 @@ namespace Snowballs.Sheets.Data
 	public class ArtistInfoSon
 	{
 		public Int32 Code;
+		public Int32 LevelUpInfo;
 		public Int32 NameLocle;
 		public Int32 NameImage;
 		public Int32 SignImage;
 		public Boolean UseBool;
 
+		public List<ArtistLevelUpInfoSon> GetLevelUpInfo()
+		{
+			if (LevelUpInfo == default) return null;
+			return SBDataSheet.Instance.GetArtistLevelUpInfoSonListByBundle(LevelUpInfo);
+		}
 		public ArtistLocaleSon GetArtistLocaleSonByNameLocle()
 		{
 			if (NameLocle == default) return null;

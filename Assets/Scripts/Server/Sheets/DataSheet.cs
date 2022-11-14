@@ -65,6 +65,19 @@ namespace Snowballs.Sheets
 
 		private SheetData<ArtistLevelUpInfoSon> _ArtistLevelUpInfoSon;
 		public SheetData<ArtistLevelUpInfoSon> ArtistLevelUpInfoSon { get { return _ArtistLevelUpInfoSon; } }
+		public List<ArtistLevelUpInfoSon> GetArtistLevelUpInfoSonListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ArtistLevelUpInfoSon>();
+			foreach (ArtistLevelUpInfoSon data in ArtistLevelUpInfoSon.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ArtistLevelUpInfoSon.ContainsCode(data.Code))
+						list.Add(data.Code, ArtistLevelUpInfoSon[data.Code]);
+				}
+			}
+			return new List<ArtistLevelUpInfoSon>(list.Values);
+		}
 
 		private SheetData<ArtistLocaleSon> _ArtistLocaleSon;
 		public SheetData<ArtistLocaleSon> ArtistLocaleSon { get { return _ArtistLocaleSon; } }
