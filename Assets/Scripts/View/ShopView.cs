@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.view;
+using EnhancedUI.EnhancedScroller;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -18,6 +19,9 @@ namespace com.snowballs.SWHJ.client.view
         public ParticleSystem particle3;
         [SerializeField] GameObject mileageHelp;
 
+        [SerializeField] private ScrollRect resourceScroll;
+        [SerializeField] private ScrollRect mileageScroll;
+        
         public static bool effectCheck = false;
 
         // 오직 상점에서만 효과를 나타내기 위한 변수
@@ -79,6 +83,7 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickResourcePanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            resourceScroll.verticalNormalizedPosition = 1;
             shopCheck = true;
             mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Resource);
@@ -89,6 +94,7 @@ namespace com.snowballs.SWHJ.client.view
         public void OnClickMileagePanelBtn()
         {
             CommonProcessController.PlayButtonSound();
+            mileageScroll.verticalNormalizedPosition = 1;
             shopCheck = true;
             mileageHelp.SetActive(true);
             this._Toggle(ToggleType.Mileage);
