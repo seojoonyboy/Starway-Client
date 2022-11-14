@@ -74,6 +74,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GoodsItemView mileageItemView;
 
         [SerializeField] private GameObject mailBox;
+        public GameObject MailBox => this.mailBox;
+        
         [SerializeField] private GoodsItemView mailBoxItemView;
 
         [SerializeField] private Image heartIconImage;

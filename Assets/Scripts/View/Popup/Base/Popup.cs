@@ -201,6 +201,8 @@ public class Popup : View
 
     public virtual void OnOpen()
     {
+        GoodsView.Instance.MailBox.SetActive(false);
+        
         var param = this.paramBuffer;
 
 
@@ -334,6 +336,11 @@ public class Popup : View
         if (!PopupRoot.Instance.IsPopupExist())
         {
             PopupRoot.Instance.enabled = false;
+            GoodsView.Instance.MailBox.SetActive(true);
+        }
+        else
+        {
+            GoodsView.Instance.MailBox.SetActive(false);
         }
     }
 

@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 using Assets.Scripts.Particle;
 using DG.Tweening;
 using com.snowballs.SWHJ.client.view;
+using Unity.VisualScripting;
 
 public class SceneController : MonoBehaviour
 {
@@ -93,6 +94,8 @@ public class SceneController : MonoBehaviour
         {
             GameScene.Instance.RefreshGameUI(scene);
             GameScene.Instance.RefreshAudio(scene);
+            
+            GoodsView.Instance.MailBox.SetActive(scene == Scene.Lobby);
         }
 
         SBDebug.Log("Scene Changed");
