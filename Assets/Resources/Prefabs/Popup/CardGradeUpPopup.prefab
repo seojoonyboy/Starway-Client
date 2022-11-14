@@ -2993,7 +2993,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9866a687efa5d99458e377ad2a885e49, type: 3}
+  m_Sprite: {fileID: 21300000, guid: cae65ddd7cd012f419735a382b9a1385, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3035,7 +3035,7 @@ MonoBehaviour:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 21300000, guid: 5c5ad456d090fc94cbbd48db6c37d6f2, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 2e80291c005dd634a81edf5b423a02bf, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -3260,7 +3260,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c0636febf9e3ce34cb1452eb3eaf7a1b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7c69cf5d7ce20b6488bc273de316b366, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
