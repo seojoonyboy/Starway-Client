@@ -357,6 +357,7 @@ MonoBehaviour:
   adContext: {fileID: 6031668805229879273}
   adViewText: {fileID: 34256763709427675}
   mailBox: {fileID: 3082343492944434705}
+  value: -800
 --- !u!1 &2043014277287585866
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,7 +394,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 48, y: -200.40002}
+  m_AnchoredPosition: {x: 48, y: -410}
   m_SizeDelta: {x: -96, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4077382157595918168
@@ -576,10 +577,10 @@ RectTransform:
   m_Father: {fileID: 8475522170487299267}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -12.884766}
-  m_SizeDelta: {x: 1173, y: -375.03043}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0.66052246, y: -119.00012}
+  m_SizeDelta: {x: -176.6793, y: -582.0001}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5219355853230067940
 GameObject:
