@@ -50,6 +50,21 @@ public class ResolutionControllerBase : MonoBehaviour
         this.OnOpen();
     }
 
+    public float GetPaddingHeight
+    {
+        get
+        {
+            if (_paddingCanvas.gameObject.activeInHierarchy)
+            {
+                return this.paddingBottom.sizeDelta.y;
+            }
+            else
+            {
+                return 0f;
+            }
+        }
+    }
+
     private void CheckScreenType()
     {
         float screenRatio = (float)Screen.height / Screen.width;
