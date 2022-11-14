@@ -693,16 +693,19 @@ public static class ViewController
                 var cardItem = enumerator.Current.Value;
 
                 // 가지고 있는것들만 리스트 만들때.
-                if (isHave)
+                if (SBTime.Instance.ServerTime >= cardItem.CardData.DT_CardOpen)
                 {
-                    if (cardItem.grade > CardGradeType.None)
+                    if (isHave)
+                    {
+                        if (cardItem.grade > CardGradeType.None)
+                        {
+                            cardItems.Add(cardItem);
+                        }
+                    }
+                    else
                     {
                         cardItems.Add(cardItem);
                     }
-                }
-                else
-                {
-                    cardItems.Add(cardItem);
                 }
             }
             catch (Exception e)
@@ -1291,7 +1294,9 @@ public static class ViewController
         List<VariationItemDto> items = rewards.acquiredItems.ToList();
 
         // 카드만 보여줘야하니깐 카드 아이템만 뽑아냄.
-        var cardItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType == ItemDataItemType.Card);
+        var cardItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType == ItemDataItemType.CardSon);
+
+        Dictionary<int, int> cardGetList = new Dictionary<int, int>();
 
         for (int i = 0; i < cards.Count; i++)
         {
@@ -1303,20 +1308,52 @@ public static class ViewController
 
             var rewardCardData = GameStorage.MyCardStorage.MyCardDictionary[cards[i].code];
 
-            CardRewardItemView.Param item = new CardRewardItemView.Param();
+            CardRewardItemView.Param cardItem = new CardRewardItemView.Param();
 
-            // 테스트 임시.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            item.itemType = ItemDataItemType.CardSon;
-            item.openType = GachaPopup.CardGachaOpenType.Normal;
+           // GachaPopup.GachaItemParam cardItem = new GachaPopup.GachaItemParam();
+            cardItem.itemType = ItemDataItemType.CardSon;
 
-            SonCardDto dto = new SonCardDto(i + 1, 0, 1,1, 0, null, null, "", "", "");
+        //    var cardData = rewardCardData.carSBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
+            SonCardDto dto = new SonCardDto(rewardCardData.CardData.Code, 0, 0, 0, 0, null, null, "", "", "");
             var card = new MyCardStorage.CardItem(dto);
 
-            item.cardParam = ViewController.GetLargeCardView(card);
-            item.isNew = false;
+            cardItem.cardParam = ViewController.GetLargeCardView(card);
 
-            item.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
-            item.itemName = card.CardName;
+            cardItem.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
+            cardItem.itemName = card.CardName;
+
+            int plusValue = (cardGetList.ContainsKey(rewardCardData.CardData.Code)) ? cardGetList[rewardCardData.CardData.Code] : 0;
+            int gradeUpItemValue = GameStorage.PlayerStorage.GetPlayerItemCount(rewardCardData.CardData.StarUpItem);
+            if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Gold)
+            {
+                cardItem.openType = GachaPopup.CardGachaOpenType.Max;
+                cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
+                // 추가 필요.
+            }
+            else if ((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].grade + plusValue + gradeUpItemValue) > CardGradeType.None)
+            {
+                cardItem.openType = GachaPopup.CardGachaOpenType.Duplication;
+                cardItem.itemPath = TextureController.GetTexturePath(rewardCardData.CardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
+                cardItem.count = string.Format("x{0}", cardItems[i].count);
+                cardItem.isNew = false;
+            }
+            else
+            {
+                cardItem.openType = GachaPopup.CardGachaOpenType.Normal;
+                cardItem.isNew = true;
+            }
+
+            //param.itemParams.Add(cardItem);
+            param.rewardParams.Add(cardItem);
+
+            if (cardGetList.ContainsKey(rewardCardData.CardData.Code))
+            {
+                cardGetList[rewardCardData.CardData.Code] += 1;
+            }
+            else
+            {
+                cardGetList.Add(rewardCardData.CardData.Code, 1);
+            }
 
 
             /*item.artistPath = rewardCardData.GetArtistPath(MyCardStorage.SizeType.Large);
@@ -1378,7 +1415,7 @@ public static class ViewController
                 }
             }*/
 
-            param.rewardParams.Add(item);
+            //param.rewardParams.Add(item);
         }
 
         var rewardPopup = Popup.Load("CardReceivePopup", param, (popup, result) =>

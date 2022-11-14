@@ -241,6 +241,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 5192025081475393198}
   openCardItemCanvas: {fileID: 7298275897219637432}
   cardSmall: {fileID: 7773084217578453246}
+  cardItemNew: {fileID: 3882967591275279319}
   cardDuplication: {fileID: 2329209450431586477}
   duplicationItemImage: {fileID: 8931241885988238937}
   duplicationItemCount: {fileID: 4649677751212037749}
@@ -986,11 +987,11 @@ RectTransform:
   m_Father: {fileID: 2998087414070264822}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 415, y: -71}
-  m_SizeDelta: {x: 446.2, y: 174.80005}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -125, y: 16.400024}
+  m_SizeDelta: {x: 359.01, y: 174.80005}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1341902444354629669
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1473,7 +1474,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 259.6, y: 143}
+  m_SizeDelta: {x: 500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1879787019296614001
 CanvasRenderer:
@@ -1549,7 +1550,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 259.6, y: 143}
+  m_SizeDelta: {x: 500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8560634632769221882
 CanvasRenderer:
@@ -1857,6 +1858,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 4282195178391791559}
   openCardItemCanvas: {fileID: 1164696087550363368}
   cardSmall: {fileID: 4555759199252431831}
+  cardItemNew: {fileID: 7069758757759620047}
   cardDuplication: {fileID: 1538858751113978752}
   duplicationItemImage: {fileID: 835864432128491959}
   duplicationItemCount: {fileID: 2953628422417339040}
@@ -2807,6 +2809,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 8842622362642734056}
   openCardItemCanvas: {fileID: 3931129389715773605}
   cardSmall: {fileID: 4360524457622139854}
+  cardItemNew: {fileID: 2441275662732725678}
   cardDuplication: {fileID: 2500659449356768733}
   duplicationItemImage: {fileID: 6822061243551365465}
   duplicationItemCount: {fileID: 4794972870001090970}
@@ -8971,6 +8974,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 2150974609200890940}
   openCardItemCanvas: {fileID: 7396548737855224463}
   cardSmall: {fileID: 4491634952520253164}
+  cardItemNew: {fileID: 4075089172591335583}
   cardDuplication: {fileID: 6353533727959173624}
   duplicationItemImage: {fileID: 1623673452061037345}
   duplicationItemCount: {fileID: 8372779758881205303}
@@ -9910,6 +9914,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 6112104106134342129}
   openCardItemCanvas: {fileID: 5900086324631729253}
   cardSmall: {fileID: 1796116788960772367}
+  cardItemNew: {fileID: 6110143673283425004}
   cardDuplication: {fileID: 7158431248112741092}
   duplicationItemImage: {fileID: 4584799684033439665}
   duplicationItemCount: {fileID: 2296491933239632522}
@@ -10155,6 +10160,7 @@ RectTransform:
   - {fileID: 6954706265862356326}
   - {fileID: 6540125563049184890}
   - {fileID: 4299958877933447779}
+  - {fileID: 2998087414070264822}
   - {fileID: 7667845885947744966}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -10216,6 +10222,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 4972817702151436645}
   openCardItemCanvas: {fileID: 605751654395023963}
   cardLarge: {fileID: 8357667714409700115}
+  cardItemNew: {fileID: 8815425126341673634}
   cardDuplication: {fileID: 5784573826501520546}
   duplicationItemImage: {fileID: 4874982893336496783}
   duplicationItemCount: {fileID: 4993309298268272602}
@@ -10741,6 +10748,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 8351076178836190359}
   openCardItemCanvas: {fileID: 5092466445458048338}
   cardSmall: {fileID: 5515078199093510148}
+  cardItemNew: {fileID: 7590088153035540978}
   cardDuplication: {fileID: 8595006488485369520}
   duplicationItemImage: {fileID: 7441613949916501821}
   duplicationItemCount: {fileID: 8305467427684265088}
@@ -11986,7 +11994,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4780560123679466034}
-  - {fileID: 2998087414070264822}
   - {fileID: 5065981486820124140}
   m_Father: {fileID: 3461993177860632761}
   m_RootOrder: 2
@@ -12473,6 +12480,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 1566978288572494592}
   openCardItemCanvas: {fileID: 5887956735708235165}
   cardSmall: {fileID: 8620030962232405738}
+  cardItemNew: {fileID: 8888023923832297137}
   cardDuplication: {fileID: 3723306485870819057}
   duplicationItemImage: {fileID: 2829801344281846569}
   duplicationItemCount: {fileID: 7172927744134843983}
@@ -13145,7 +13153,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5459637264668109264}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -13153,8 +13161,8 @@ RectTransform:
   - {fileID: 8241108303770644122}
   - {fileID: 3130785341677510963}
   - {fileID: 8188862620103280766}
-  m_Father: {fileID: 4299958877933447779}
-  m_RootOrder: 1
+  m_Father: {fileID: 3461993177860632761}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -14121,6 +14129,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 3012842598732746000}
   openCardItemCanvas: {fileID: 1853396721989254550}
   cardSmall: {fileID: 9007690798296257859}
+  cardItemNew: {fileID: 5141322148921611889}
   cardDuplication: {fileID: 1097200879649573973}
   duplicationItemImage: {fileID: 8486239054968828070}
   duplicationItemCount: {fileID: 4009545025092488762}
@@ -15532,6 +15541,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 1299882596131074322}
   openCardItemCanvas: {fileID: 2288704396675960135}
   cardSmall: {fileID: 1151981742639184254}
+  cardItemNew: {fileID: 6195092073303267431}
   cardDuplication: {fileID: 7901434967231219810}
   duplicationItemImage: {fileID: 8318225805536538195}
   duplicationItemCount: {fileID: 1145032782137618788}
@@ -15719,7 +15729,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 259.6, y: 143}
+  m_SizeDelta: {x: 500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &18502396214190569
 CanvasRenderer:
@@ -21619,7 +21629,7 @@ RectTransform:
   m_Children:
   - {fileID: 7667845886148973938}
   m_Father: {fileID: 3461993177860632761}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -67531,7 +67541,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5065981486820124140
 RectTransform:
   m_ObjectHideFlags: 0
@@ -67547,7 +67557,7 @@ RectTransform:
   - {fileID: 2044513424218677837}
   - {fileID: 7073822953328932902}
   m_Father: {fileID: 4299958877933447779}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -67611,6 +67621,7 @@ MonoBehaviour:
   levelItemCount: {fileID: 4526906755223454954}
   openCardItemCanvas: {fileID: 589008114467277080}
   cardSmall: {fileID: 7853931799602864612}
+  cardItemNew: {fileID: 8106178826256766063}
   cardDuplication: {fileID: 6511922030798032982}
   duplicationItemImage: {fileID: 1033257070913616863}
   duplicationItemCount: {fileID: 8128391001990080228}

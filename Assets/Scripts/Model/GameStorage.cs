@@ -3949,7 +3949,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.BlockRemoveScore < r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore > r.BlockRemoveScore) ? -1 : l.cardID.CompareTo(r.cardID);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4330,14 +4330,14 @@ namespace com.snowballs.SWHJ.client.model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.exp > r.Raw.exp) ? 1 : (l.Raw.exp < r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.Raw.level > r.Raw.level) ? 1 : (l.Raw.level < r.Raw.level) ? -1 :(l.Raw.exp > r.Raw.exp) ? 1 : (l.Raw.exp < r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.exp < r.Raw.exp) ? 1 : (l.Raw.exp > r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.Raw.level < r.Raw.level) ? 1 : (l.Raw.level > r.Raw.level) ? -1 : (l.Raw.exp < r.Raw.exp) ? 1 : (l.Raw.exp > r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
         }
@@ -4350,14 +4350,14 @@ namespace com.snowballs.SWHJ.client.model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.exp > r.Raw.exp) ? 1 : (l.Raw.exp < r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.BlockRemoveScore > r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore < r.BlockRemoveScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.exp < r.Raw.exp) ? 1 : (l.Raw.exp > r.Raw.exp) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.BlockRemoveScore < r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore > r.BlockRemoveScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
         }
@@ -6531,6 +6531,9 @@ namespace com.snowballs.SWHJ.client.model
     {
         public void GetReward(AcquiredItemDto acquiredDto)
         {
+            bool isConsumeItem = false;
+            bool isAddActiveItem = false;
+
             if (acquiredDto.acquiredItems != null)
             {
                 for (int i = 0; i < acquiredDto.acquiredItems.Length; i++)
@@ -6541,6 +6544,7 @@ namespace com.snowballs.SWHJ.client.model
                     {
                         case ItemDataItemType.UsableItem:
                             AddUsableItem(acquiredDto.items);
+                            isConsumeItem = true;
                             if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
                             {
                                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
@@ -6549,6 +6553,7 @@ namespace com.snowballs.SWHJ.client.model
 
                         case ItemDataItemType.ActiveItem:
                             AddActiveItem(acquiredDto.items);
+                            isAddActiveItem = true;
                             break;
 
                         case ItemDataItemType.Card:
@@ -6566,14 +6571,28 @@ namespace com.snowballs.SWHJ.client.model
 
                         case ItemDataItemType.LevelUpItem:
                             AddActiveItem(acquiredDto.items);
+                            isAddActiveItem = true;
                             break;
                     }
                 }
             }
 
             // 안전장치.
-            if(acquiredDto.usableItems != null)
+            if (acquiredDto.usableItems != null)
+            {
                 AddUsableItem(acquiredDto.items);
+                isConsumeItem = true;
+            }
+
+            if (isConsumeItem)
+            {
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ConsumeItem", 0);
+            }
+
+            if (isAddActiveItem)
+            {
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddActiveItem", 0);
+            }
         }
 
         private void AddUsableItem(ItemDto[] items)
@@ -6582,11 +6601,13 @@ namespace com.snowballs.SWHJ.client.model
             
             GameStorage.PlayerStorage.UpdateUsableItems(items);
 
-            for (int i = 0; i < items.Length; i++)
+            // 아이템 수량이 많았을때 몇십~몇백 회의 호출이 일어나서 맨 마지막으로 호출 순서 옮김,
+            /*for (int i = 0; i < items.Length; i++)
             {
                 BroadcastTunnel<string, int>
                     .Notify("com.snowballs.SWHJ.ConsumeItem", items[i].code);
-            }
+            }*/
+            //BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ConsumeItem", 0);
         }
 
         private void AddActiveItem(ItemDto[] items)
@@ -6596,11 +6617,13 @@ namespace com.snowballs.SWHJ.client.model
             SBDebug.Log("<color=red>AddActiveItem 이벤트 발생</color>");
             GameStorage.PlayerStorage.UpdateActiveItems(items);
 
-            for (int i = 0; i < items.Length; i++)
+            // 아이템 수량이 많았을때 몇십~몇백 회의 호출이 일어나서 맨 마지막으로 호출 순서 옮김,
+            /*for (int i = 0; i < items.Length; i++)
             {
                 BroadcastTunnel<string, int>
                     .Notify("com.snowballs.SWHJ.AddActiveItem", items[i].code);
-            }
+            }*/
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddActiveItem", 0);
         }
 
         private void AddCardItem(SonCardDto[] items)

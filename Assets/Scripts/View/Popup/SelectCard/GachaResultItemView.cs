@@ -20,6 +20,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject openCardItemCanvas;
         [SerializeField] private CardSmallView cardSmall;
 
+        [SerializeField] private GameObject cardItemNew;
+
         [SerializeField] private GameObject cardDuplication;
         [SerializeField] private RawImage duplicationItemImage;
         [SerializeField] private TMP_Text duplicationItemCount;
@@ -54,6 +56,8 @@ namespace com.snowballs.SWHJ.client.view
                     this.openLevelUpItemCanvas.gameObject.SetActive(false);
 
                     this.cardSmall.Refresh(param.cardSmallParam);
+
+                    this.cardItemNew.gameObject.SetActive(param.isNew);
 
                     switch (param.openType)
                     {

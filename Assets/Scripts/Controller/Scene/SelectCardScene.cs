@@ -39,7 +39,7 @@ namespace com.snowballs.SWHJ.presenter
         // 다회 뽑기를 위해 카드 경험치값을 저장해놓는 딕셔너리
         Dictionary<int, CardExP> resultExp;
 
-        //    Action<Action> action;
+        Action<Action> action;
         public class GachaResultInfo
         {
             public int cardCode;
@@ -68,7 +68,7 @@ namespace com.snowballs.SWHJ.presenter
 
             SceneController.SetSceneInstance(this);
 
-            // this.selectCardView.VideoPlayer.prepareCompleted += VideoPlayer_prepareCompleted;
+            //this.selectCardView.VideoPlayer.prepareCompleted += VideoPlayer_prepareCompleted;
 
             Application.targetFrameRate = 60;
 
@@ -78,7 +78,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        /*  private void VideoPlayer_prepareCompleted(VideoPlayer source)
+         /* private void VideoPlayer_prepareCompleted(VideoPlayer source)
           {
               if(action != null)
               {
@@ -461,6 +461,8 @@ namespace com.snowballs.SWHJ.presenter
                 });
             };
 
+         //   this.action = action;
+
             var networkManager = GameScene.Instance.NetworkManager;
             var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
 
@@ -686,10 +688,10 @@ namespace com.snowballs.SWHJ.presenter
                                 }
                                 else
                                 {
-                                    StartCoroutine(PrepareVideo(() =>
-                                    {
-                                        LoadingIndicator.Hide();
-                                        action(() =>
+                                     StartCoroutine(PrepareVideo(() =>
+                                     {
+                                         LoadingIndicator.Hide();
+                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
@@ -709,7 +711,11 @@ namespace com.snowballs.SWHJ.presenter
                                                 }
                                             }, true, "보상 획득");
                                         });
-                                    }));
+
+                                   // this.action = action;
+                                   // this.selectCardView.VideoPlayer.Prepare();
+                                 //   LoadingIndicator.Hide();
+                                       }));
                                 }
                             }
                             else
@@ -1406,7 +1412,7 @@ namespace com.snowballs.SWHJ.presenter
                                 {
                                     StartCoroutine(PrepareVideo(() =>
                                     {
-                                        LoadingIndicator.Hide();
+                                       LoadingIndicator.Hide();
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
@@ -1428,7 +1434,11 @@ namespace com.snowballs.SWHJ.presenter
                                                 }
                                             }, true, "보상 획득");
                                         });
-                                    }));
+                                 //   LoadingIndicator.Hide();
+                                  //  this.action = action;
+                                //    this.selectCardView.VideoPlayer.Prepare();
+
+                                       }));
                                 }
                             }
                             else
@@ -1489,15 +1499,14 @@ namespace com.snowballs.SWHJ.presenter
         protected IEnumerator PrepareVideo(Action callback)
         {
             this.selectCardView.VideoPlayer.Prepare();
+            this.selectCardView.VideoPlayerBg.Prepare();
 
-            while (!this.selectCardView.VideoPlayer.isPrepared)
+            while (!this.selectCardView.VideoPlayer.isPrepared || !this.selectCardView.VideoPlayerBg.isPrepared)
             {
                 yield return null;
-            }
+            }   
 
-            /*this.selectCardView.VideoPlayerBg.Prepare();
-
-            while (!this.selectCardView.VideoPlayerBg.isPrepared)
+            /*while (!this.selectCardView.VideoPlayerBg.isPrepared)
             {
                 yield return null;
             }*/

@@ -47,6 +47,8 @@ public class GachaPopup : Popup
     [SerializeField] private CanvasGroup openCardItemCanvas;
     [SerializeField] private CardLargeView cardLarge;
 
+    [SerializeField] private GameObject cardItemNew;
+
     [SerializeField] private GameObject cardDuplication;
     [SerializeField] private RawImage duplicationItemImage;
     [SerializeField] private TMP_Text duplicationItemCount;
@@ -147,9 +149,9 @@ public class GachaPopup : Popup
 
         param.videoPlayer.Play();
 
-        param.videoPlayerBg.Prepare();
+      //  param.videoPlayerBg.Prepare();
 
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1);
 
         this.videoSkipButton.gameObject.SetActive(true);
     }
@@ -284,6 +286,8 @@ public class GachaPopup : Popup
                         break;
                 }
 
+                this.cardItemNew.gameObject.SetActive(itemParam.isNew);
+
                 break;
 
             case ItemDataItemType.LevelUpItem:
@@ -395,6 +399,6 @@ public class GachaPopup : Popup
 
     private void OnDestroy()
     {
-
+        mScreen.texture = null;
     }
 }
