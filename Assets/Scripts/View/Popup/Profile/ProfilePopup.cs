@@ -155,7 +155,69 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             FilterCheck(otherPlayerItem);
         }
 
+        for (int i = 0; i < profilePools.Count; i++)
+        {
+            Params otherPlayerItem = new Params();
+            otherPlayerItem.profileCode = profilePools[i].Code;
+            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
+            otherPlayerItem.desLocale = profilePools[i].DesLocale;
+            otherPlayerItem.artistCode = profilePools[i].ArtistCode;
 
+            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+
+            FilterCheck(otherPlayerItem);
+        }
+        for (int i = 0; i < profilePools.Count; i++)
+        {
+            Params otherPlayerItem = new Params();
+            otherPlayerItem.profileCode = profilePools[i].Code;
+            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
+            otherPlayerItem.desLocale = profilePools[i].DesLocale;
+            otherPlayerItem.artistCode = profilePools[i].ArtistCode;
+
+            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+
+            FilterCheck(otherPlayerItem);
+        }
+        for (int i = 0; i < profilePools.Count; i++)
+        {
+            Params otherPlayerItem = new Params();
+            otherPlayerItem.profileCode = profilePools[i].Code;
+            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
+            otherPlayerItem.desLocale = profilePools[i].DesLocale;
+            otherPlayerItem.artistCode = profilePools[i].ArtistCode;
+
+            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
+
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
+            otherPlayerItem.path = downloadPath;
+
+            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            {
+                otherPlayerItem.tex = texture;
+            });
+
+            FilterCheck(otherPlayerItem);
+        }
         this.maxCount = profilePools.Count;
 
 
