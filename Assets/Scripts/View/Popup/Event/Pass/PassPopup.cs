@@ -367,7 +367,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     private void TogglePremiumButton(PassDto passDto)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        bool isPremium = playerStorage.PlayerDto.pass.isPremium;    //프리미엄 구독중인가?
+        bool isPremium = playerStorage.PlayerSubDto.pass.isPremium;    //프리미엄 구독중인가?
         
         //이벤트 기간이 끝난 경우
         DateTime now = this.timeFunc();
@@ -998,11 +998,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     {
         //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        playerStorage.PlayerDto.pass.isPremium = true;
+        playerStorage.PlayerSubDto.pass.isPremium = true;
                 
         //EventStorage 갱신 [프리미엄 구독 상태로 변경]
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-        var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerDto.pass.code);
+        var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
         targetEventData.passDto.isPremium = true;
 
         //팝업 ReOpen
@@ -1020,7 +1020,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         passBuyPopup.isCloseBtnNeed = true;
         
-        int passCode = GameStorage.PlayerStorage.PlayerDto.pass.code;
+        int passCode = GameStorage.PlayerStorage.PlayerSubDto.pass.code;
         passBuyPopup.imagePath = TextureController.GetPassMainTexturePathByPassCode(passCode);
 
         passBuyPopup.timeFunc = () =>
@@ -1051,11 +1051,11 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                playerStorage.PlayerDto.pass.isPremium = true;
+                playerStorage.PlayerSubDto.pass.isPremium = true;
                 
                 //EventStorage 갱신 [프리미엄 구독 상태로 변경]
                 EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerDto.pass.code);
+                var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
                 targetEventData.passDto.isPremium = true;
 
                 //팝업 ReOpen

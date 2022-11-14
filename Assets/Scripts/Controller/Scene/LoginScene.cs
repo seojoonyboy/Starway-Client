@@ -102,9 +102,8 @@ public class LoginScene : Scene
         LoginView loginView = (LoginView)this.mainSceneView;   
         
         var networkManager = GameScene.Instance.NetworkManager;
-        networkManager.LoginProcess((response) =>
+        networkManager.LoginProcess((response, response2) =>
         {
-
             if ((ResponseCode)response.code == ResponseCode.OK)
             {
                 if (response.data.uid != 0)
@@ -116,16 +115,26 @@ public class LoginScene : Scene
                     IronSource.Agent.setUserId(GameStorage.UID.ToString());
                 }
 
-                GameStorage.Instance.OpenSubStorage(new PlayerStorage(response.data));
-                GameStorage.Instance.OpenSubStorage(new ItemStorage());
-                GameStorage.Instance.OpenSubStorage(new StoreStorage());
-                GameStorage.Instance.OpenSubStorage(new EventStorage());
-                GameScene.Instance.SetVoiceAudio();
+                //GameStorage.Instance.OpenSubStorage(new PlayerStorage(response.data));
 
-                GameStorage.PlayerStorage.InitDataSetTime(response.time);
+                if((ResponseCode)response2.code == ResponseCode.OK)
+                {
+                    GameStorage.Instance.OpenSubStorage(new PlayerStorage(response.data, response2.data));
 
-                this.GetCardList();
-                LoadingIndicator.instance.InitPortraitDict();
+                    GameStorage.Instance.OpenSubStorage(new ItemStorage());
+                    GameStorage.Instance.OpenSubStorage(new StoreStorage());
+                    GameStorage.Instance.OpenSubStorage(new EventStorage());
+                    GameScene.Instance.SetVoiceAudio();
+
+                    GameStorage.PlayerStorage.InitDataSetTime(response.time);
+
+                    GameStorage.Instance.OpenSubStorage(new MyCardStorage(response2.data.sonCards));
+
+                  //  this.GetCardList();
+                    LoadingIndicator.instance.InitPortraitDict();
+
+                    this.GetMagazineList();
+                }
             }
         }, () =>
         {
@@ -150,18 +159,18 @@ public class LoginScene : Scene
                 new PartDto(7, 6),
                 };
 
-                CardDto[] cardDto = new CardDto[]
+                SonCardDto[] cardDto = new SonCardDto[]
                 {
-                    new CardDto(1, 0, 1, null, null, "", "", "2022-11-03T12:42:11.565Z"),
-                    new CardDto(4, 0, 3, null, part, "", "", "2022-11-02T12:42:11.565Z"),
+                    new SonCardDto(1, 0, 1, 1, 1, null, null, "", "", "2022-11-03T12:42:11.565Z"),
+                    new SonCardDto(4, 0, 3,  1, 1,null, part, "", "", "2022-11-02T12:42:11.565Z"),
                    // new CardDto(11, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
-                    new CardDto(10, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
+                    new SonCardDto(10, 0, 1,  1, 1,null, null, "", "", "2022-11-02T12:42:11.565Z"),
                    // new CardDto(12, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
                 };
                 
-                GameStorage.Instance.OpenSubStorage(new MyCardStorage(cardDto));
+                //GameStorage.Instance.OpenSubStorage(new MyCardStorage(cardDto));
 
-                //GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
+               // GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
                 GetMagazineList();
             }
             else
