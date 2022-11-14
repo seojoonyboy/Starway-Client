@@ -502,7 +502,7 @@ namespace Snowballs.Network
 			callback(auth != null);		//토큰이 만료되거나, 존재하지 않으면 null임
 		}
 
-		public async void LoginProcess(Action<ResponseDto<PlayerDto>> cb, Action hideCallback)
+		public async void LoginProcess(Action<ResponseDto<SonPlayerDto>, ResponseDto<SonPlayerSubDto>> cb, Action hideCallback)
 		{
 			bool isNewAccount = false;
 			AuthDto auth = SBConfigs.Instance.GetAuthDtoByPlayerPrefs();
@@ -620,7 +620,10 @@ namespace Snowballs.Network
 					}
 					else
 					{
-						cb(response);
+						GetPlayerSubInfo((response2) =>
+						{
+							cb(response, response2);
+						});
 					}
 				});
 			}
@@ -661,7 +664,10 @@ namespace Snowballs.Network
 							Debug.Log("SJW #3 GamePlayer.Init response code : " + response.code);
 							GetPlayerInfo((response) => {
 
-								cb(response);
+								GetPlayerSubInfo((response2) =>
+								{
+									cb(response, response2);
+								});
 
 								//로딩 hide
 								LoadingIndicator.Hide();
@@ -691,9 +697,26 @@ namespace Snowballs.Network
 			}
 
 			// 플레이어 정보 가져오기
-			void GetPlayerInfo(Action<ResponseDto<PlayerDto>> callback)
+			/*void GetPlayerInfo(Action<ResponseDto<PlayerDto>> callback)
 			{ 
 				GamePlayer.GetPlayerInfo((response) =>
+				{
+					callback(response);
+				});
+			}*/
+
+			// 플레이어 정보 가져오기
+			void GetPlayerInfo(Action<ResponseDto<SonPlayerDto>> callback)
+			{ 
+				GamePlayer.GetSonPlayerInfo((response) =>
+				{
+					callback(response);
+				});
+			}
+
+			void GetPlayerSubInfo(Action<ResponseDto<SonPlayerSubDto>> callback)
+			{
+				GamePlayer.GetSonPlayerSubInfo((response) =>
 				{
 					callback(response);
 				});
@@ -813,7 +836,7 @@ namespace Snowballs.Network
 
 		public void CardGacha(RequestDto<GachaCardBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
         {
-            GameGacha.CardGacha(requestDto, (response) =>
+            GameGacha.SonCardGacha(requestDto, (response) =>
             {
 				callback(response);
 			});
@@ -821,7 +844,7 @@ namespace Snowballs.Network
 
 		public void PartsGacha(RequestDto<GachaPartsBuyDto> requestDto, Action<ResponseDto<GachaPartsResponseDto>> callback)
 		{
-			GameGacha.PartsGacha(requestDto, (response) =>
+			GameGacha.SonPartsGacha(requestDto, (response) =>
 			{
 				callback(response);
 			});

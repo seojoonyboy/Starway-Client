@@ -130,7 +130,7 @@ public class PlayerInfoPopup : Popup
         }
     }
 
-    private void SetLocales(Int32 playerLevel, UInt32 magazineCode, CardDto[] delegateCards, UInt32 collectCount)
+    private void SetLocales(Int32 playerLevel, UInt32 magazineCode, SonCardDto[] delegateCards, UInt32 collectCount)
     {
         Params pB = (Params)paramBuffer;
 

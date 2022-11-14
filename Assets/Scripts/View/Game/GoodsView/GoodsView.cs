@@ -176,7 +176,7 @@ namespace com.snowballs.SWHJ.client.view
                 //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-270, -10);
                 .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
 
             switch ((GachaType)type)
             {
@@ -202,7 +202,7 @@ namespace com.snowballs.SWHJ.client.view
             this.horizontalLayoutGroup
                 //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-386, -10);
                 .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
             this.heartItemView.gameObject.SetActive(true);
             this.goldItemView.gameObject.SetActive(true);
             this.mileageItemView.gameObject.SetActive(true);
@@ -223,7 +223,7 @@ namespace com.snowballs.SWHJ.client.view
             this.horizontalLayoutGroup
                 //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-358, -10);
                 .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
             this.diamondItemView.gameObject.SetActive(true);
             this.mileageItemView.gameObject.SetActive(true);
             this.mileage.GetComponent<RectTransform>().anchoredPosition = new Vector2(610.0f, 41.5f);//610
@@ -245,7 +245,7 @@ namespace com.snowballs.SWHJ.client.view
             this.horizontalLayoutGroup
                 .GetComponent<RectTransform>().anchoredPosition = panelPos;
             this.horizontalLayoutGroup.GetComponent<HorizontalLayoutGroup>().spacing = 5;
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(750.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(750.0f, 92.0f);
             this.ToggleAllCanvasOverridingSort(false);
             
             this.heartItemView.gameObject.SetActive(true);
@@ -289,7 +289,7 @@ namespace com.snowballs.SWHJ.client.view
             this.ToggleButton(PaymentItem.Gold, false);
             this.ToggleButton(PaymentItem.Heart, false);
             this.ToggleButton(PaymentItem.FreeDiamond, false);
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
 
             this.decoTicketItemView.gameObject.SetActive(false);
             this.normalTicketItemView.gameObject.SetActive(false);
@@ -306,7 +306,7 @@ namespace com.snowballs.SWHJ.client.view
             this.horizontalLayoutGroup
     //.GetComponent<RectTransform>().anchoredPosition = new Vector2(-330, -10);
     .GetComponent<RectTransform>().anchoredPosition = new Vector2(10, 5);
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
 
             this.gameObject.SetActive(true);
             
@@ -328,7 +328,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             
             this.horizontalLayoutGroup.GetComponent<RectTransform>().anchoredPosition = new Vector3(10f, 5, 0);
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
             this.gameObject.SetActive(true);
 
             this.heartItemView.gameObject.SetActive(true);
@@ -345,7 +345,7 @@ namespace com.snowballs.SWHJ.client.view
         public void Resource()
         {
             this.horizontalLayoutGroup.GetComponent<RectTransform>().anchoredPosition = new Vector3(10f, 5, 0);
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
             this.heartItemView.gameObject.SetActive(true);
             this.diamondItemView.gameObject.SetActive(true);
             this.goldItemView.gameObject.SetActive(true);
@@ -362,7 +362,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             Debug.Log("ddddddd");
             this.horizontalLayoutGroup.GetComponent<RectTransform>().anchoredPosition = new Vector3(10f, 5, 0);
-            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 100.0f);
+            goodsBg.GetComponent<RectTransform>().sizeDelta = new Vector2(670.0f, 92.0f);
             this.heartItemView.gameObject.SetActive(true);
             this.diamondItemView.gameObject.SetActive(true);
             this.goldItemView.gameObject.SetActive(true);

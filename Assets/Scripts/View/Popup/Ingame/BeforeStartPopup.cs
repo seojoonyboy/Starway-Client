@@ -328,7 +328,7 @@ public class BeforeStartPopup : Popup
 
     public void OnClickADConfirmButton()
     {
-        ActiveItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
+        ItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
          .GetHeartUnlimitedItems();
 
         if (heartUnlimitedItem == null && GameStorage.PlayerStorage.Heart < 1)
@@ -432,7 +432,7 @@ public class BeforeStartPopup : Popup
         var targetStageInfo = playerStorage.PlayerDto.stages.ToList().Find(x => x.mode == StageMode.NORMAL);
 
         //무제한 하트도 없고 하트도 부족한 상황
-        ActiveItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
+        ItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
             .GetHeartUnlimitedItems();
         if ((heartUnlimitedItem == null) && (playerStorage.Heart <= 0))
         {

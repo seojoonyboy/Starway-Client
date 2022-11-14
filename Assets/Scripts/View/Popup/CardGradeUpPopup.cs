@@ -30,6 +30,9 @@ public class CardGradeUpPopup : Popup
     [SerializeField] private TMP_Text countMaxValue;
     [SerializeField] private TMP_Text countValue;
 
+    [SerializeField] private Color redColor;
+    [SerializeField] private Color blueColor;
+
     public enum ViewType
     {
 
@@ -91,6 +94,8 @@ public class CardGradeUpPopup : Popup
         }
 
         this.gradeUpButton.interactable = param.isAvaliable;
+
+        this.countValue.color = (param.isAvaliable) ? this.blueColor : this.redColor;
 
         this.ratioDesc.text = param.ratioDesc;
         this.rewardDesc.text = param.rewardDesc;
