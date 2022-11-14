@@ -26,6 +26,13 @@ public class PopupRootResolutionController : MonoBehaviour
         Coroutine configRoutine = StartCoroutine(this.InitConfig());
     }
 
+    public void SetNotch(float value)
+    {
+        SBDebug.Log("value = " + value);
+        this.canvasRect.offsetMin = new Vector2(this.canvasRect.offsetMin.x, value);
+        this.canvasRect.offsetMax = new Vector2(this.canvasRect.offsetMax.x, -value);
+    }
+
     private IEnumerator InitConfig()
     {
         screen.width = UnityEngine.Screen.width;

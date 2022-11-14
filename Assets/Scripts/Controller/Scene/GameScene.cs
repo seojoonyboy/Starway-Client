@@ -21,6 +21,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using Kino;
+using UnityEngine.SceneManagement;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -179,6 +180,7 @@ namespace com.snowballs.SWHJ.presenter
             resolutionController.Open(() => { });
             
             popupResolutionController.Open((success) => { });
+            popupResolutionController.SetNotch(resolutionController.GetPaddingHeight);
 
             BroadcastTunnel<string, int>.Add(
                 "com.snowballs.SWHJ.SelectCard.pageChanged",
@@ -675,11 +677,9 @@ namespace com.snowballs.SWHJ.presenter
             SBConfigs.Instance.ResetToken();
 
             GameScene.Instance = null;
-            
-            SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
-            {
-                Destroy(this.gameObject);
-            });
+
+            Destroy(this.gameObject);
+            SceneManager.LoadScene("EntryScene", LoadSceneMode.Single);
         }
 
         public void SetMenuViewText()
