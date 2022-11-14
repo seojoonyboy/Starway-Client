@@ -85,6 +85,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Main:
                     LoadingIndicator.Show();
+                    GoodsView.Instance.Show();
                     SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
                     break;
             }
@@ -412,10 +413,8 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnRecommendView(GameObject go)
         {
-            GameScene.Instance.GoodsView.OnHeartGoldDiaMode(new Vector2(10, 5));
-            // this.shopView.RecommendPanelView.Refresh(GetPackagePanelViewParam());
+            GameScene.Instance.GoodsView.Show();
             GameStorage.StoreStorage.UpdateRecommendStoreDataList();
-
 
             var data = GameStorage.StoreStorage.RecommendStoreDisplayList;
 
@@ -441,13 +440,18 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnResourceView(GameObject go)
         {
-            GameScene.Instance.GoodsView.OnHeartGoldDiaMode(new Vector2(10, 5));
+            GameScene.Instance.GoodsView.Show();
             this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
         }
 
         void OnMileageView(GameObject go)
         {
-            GameScene.Instance.GoodsView.OnHeartGoldMileageMode();
+            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+            showParam.AddShowList(PaymentItem.Heart);
+            showParam.AddShowList(PaymentItem.Gold);
+            showParam.AddShowList(PaymentItem.Mileage);
+            GoodsView.Instance.Show(showParam);
+            
             this.shopView.MileagePanelView.Refresh(GetMileagePanelViewParam());
         }
 

@@ -163,6 +163,8 @@ public class BeforeStartPopup : Popup
             this.BoosterBG.sprite = this.Boosters[0];
             this.hardImage.gameObject.SetActive(false);
         }
+        
+        GoodsView.Instance.Show();
     }
 
     public override void OnTriggerOk()

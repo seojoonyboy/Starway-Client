@@ -20,7 +20,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public static int effectCheck = -1;
 
-        // ¿ÀÁ÷ »óÁ¡¿¡¼­¸¸ È¿°ú¸¦ ³ªÅ¸³»±â À§ÇÑ º¯¼ö
+        // ì˜¤ì§ ìƒì ì—ì„œë§Œ íš¨ê³¼ë¥¼ ë‚˜íƒ€ë‚´ê¸° ìœ„í•œ ë³€ìˆ˜
         public static bool shopCheck = false;
 
         public ShopMileagePanelView MileagePanelView
@@ -72,7 +72,6 @@ namespace com.snowballs.SWHJ.client.view
             mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Recommend);
             this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
-            GameScene.Instance.GoodsView.Suggestion();
             
         }
         
@@ -84,7 +83,7 @@ namespace com.snowballs.SWHJ.client.view
             mileageHelp.SetActive(false);
             this._Toggle(ToggleType.Resource);
             this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
-            GameScene.Instance.GoodsView.Resource();
+            
         }
 
         public void OnClickMileagePanelBtn()

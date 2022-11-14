@@ -65,7 +65,7 @@ public class ResultFailPopup : Popup
         missionHeaderText.text = LocaleController.GetSystemLocale(320);
 
         GameScene.Instance.GoodsView.gameObject.SetActive(true);
-        GameScene.Instance.GoodsView.OnPopupAppearMode();
+        GameScene.Instance.GoodsView.Show();
         
         this.InitMissionIcons();
         // this.LoadStoreData(25);

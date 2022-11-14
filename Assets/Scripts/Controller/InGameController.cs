@@ -835,7 +835,7 @@ public class InGameController : BaseController
                 if ((ResponseCode)responseDto.code == ResponseCode.GameCurrencyNotEnough)
                 {
                     LoadingIndicator.Hide();
-                    GameScene.Instance.GoodsView.OnPopupAppearMode();
+                    GameScene.Instance.GoodsView.Show();
                     
                     int notEnoughPopupCode = 0;
                     if (itemProductionCode == (int)PaymentItem.Gold)
@@ -940,7 +940,7 @@ public class InGameController : BaseController
             //이어하기 진행
             if (result.isOnOk)
             {
-                GameScene.Instance.GoodsView.OffPopupAppearMode();
+                GameScene.Instance.GoodsView.Hide();
                 
                 int stagePurchaseInfoCode = 1;
                 if (this.stage.retryCount == 0) stagePurchaseInfoCode = 1;
@@ -986,7 +986,7 @@ public class InGameController : BaseController
     private void OpenNormalModeFinalFailedPopup()
     {
         GameScene.Instance.GoodsView.gameObject.SetActive(true);
-        GameScene.Instance.GoodsView.OnPopupAppearMode();
+        GameScene.Instance.GoodsView.Show();
         
         //최종 실패
         ResultFailPopup.Params p = new ResultFailPopup.Params();
@@ -1061,7 +1061,7 @@ public class InGameController : BaseController
                 Debug.Log("<color=green>Reload Ingame!!!</color>");
                 this.stage.Clear();
                 
-                GameScene.Instance.GoodsView.OffPopupAppearMode();
+                GameScene.Instance.GoodsView.Hide();
 
                 List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
                 int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
@@ -1092,7 +1092,7 @@ public class InGameController : BaseController
             {
                 isLocked = true;
                 
-                GameScene.Instance.GoodsView.OffPopupAppearMode();
+                GameScene.Instance.GoodsView.Hide();
 
                 List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
@@ -1176,7 +1176,7 @@ public class InGameController : BaseController
         {
             isLocked = true;
             
-            GameScene.Instance.GoodsView.OffPopupAppearMode();
+            GameScene.Instance.GoodsView.Hide();
 
             List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
@@ -1214,7 +1214,7 @@ public class InGameController : BaseController
             .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
         
         GameScene.Instance.GoodsView.gameObject.SetActive(true);
-        GameScene.Instance.GoodsView.OnPopupAppearMode();
+        GameScene.Instance.GoodsView.Show();
         
         CommonProcessController.PlayButtonSound();
 
@@ -1256,7 +1256,7 @@ public class InGameController : BaseController
             //자원을 잃게 된다는 팝업
             Popup.Load("System/ConfirmWithIconPopup", p, (obj, res) =>
             {
-                GameScene.Instance.GoodsView.OffPopupAppearMode();
+                GameScene.Instance.GoodsView.Hide();
             
                 //그래도 나가기를 원한다면...
                 if (res.isOnOk)

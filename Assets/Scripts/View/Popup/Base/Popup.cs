@@ -9,6 +9,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Video;
 using Assets.Scripts.Particle;
+using StansAssets.Foundation.Editor.Shading;
 
 public class Popup : View
 {
@@ -111,12 +112,15 @@ public class Popup : View
     /// <param name="parms">팝업 관련 파라미터</param>
     /// <param name="callback">팝업 완료 콜백</param>
     /// <returns></returns>
-    public static Popup Load(string popupName, Params parms, OnResultCallback callback = null, OnLoadedCallback loadedCallback = null)
+    public static Popup Load(string popupName, Params parms, OnResultCallback callback = null, OnLoadedCallback loadedCallback = null, bool isGoodsViewHide = true)
     {
         if (PopupRoot.Instance == null)
         {
             return null;
         }
+
+        if (isGoodsViewHide) { GoodsView.Instance.Hide(); }
+        else { GoodsView.Instance.Show(); }
 
         string path = basePath + popupName;
         Popup prefab = Resources.Load<Popup>(path);
@@ -292,8 +296,9 @@ public class Popup : View
         this.result.isOnX = true;
 
         // CommonProcessController.PlayButtonSound();
-
         this.Close();
+        
+        GoodsView.Instance.Show();
     }
 
     public virtual void OnBack()

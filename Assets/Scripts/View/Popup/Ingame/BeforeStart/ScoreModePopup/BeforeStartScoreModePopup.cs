@@ -53,6 +53,8 @@ public class BeforeStartScoreModePopup : Popup
         this.InitLocales(pB);
         
         StartCoroutine(this.SetStageData(pB));
+        
+        GoodsView.Instance.Show();
     }
 
     private void InitLocales(Params p)

@@ -253,7 +253,12 @@ namespace com.snowballs.SWHJ.presenter
         public void OnDecoration(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
-            GameScene.Instance.GoodsView.OnGoldDecoMode();
+
+            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+            showParam.AddShowList(PaymentItem.Gold);
+            showParam.AddShowList(PaymentItem.DecoTicket);
+            GoodsView.Instance.Show(showParam);
+            
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
 
@@ -890,7 +895,11 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardMainView.MyCardMainDecorationView.JumpToDataIndexImmediate(selectedDecoPackageIndex);
 
 
-            GameScene.Instance.GoodsView.OnGoldDecoMode();
+            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+            showParam.AddShowList(PaymentItem.Gold);
+            showParam.AddShowList(PaymentItem.DecoTicket);
+            GoodsView.Instance.Show(showParam);
+            
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
             this.SetState(STATE.Main);
@@ -2497,7 +2506,11 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.RefreshTop((STATE)this.State);
                     GameScene.Instance.RefreshMenuUI(false);
 
-                    GameScene.Instance.GoodsView.OnGoldDecoMode();
+                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                    showParam.AddShowList(PaymentItem.Gold);
+                    showParam.AddShowList(PaymentItem.DecoTicket);
+                    GoodsView.Instance.Show(showParam);
+                    
                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
                   //  GameScene.Instance.InActiveGoodsView();

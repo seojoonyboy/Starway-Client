@@ -289,6 +289,22 @@ namespace com.snowballs.SWHJ.presenter
 
         SelectCardView.Param GetSelectCardViewParam(int dataIndex)
         {
+            if (dataIndex == 0)
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.DecoTicket);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                GoodsView.Instance.Show(showParam);
+            }
+            else
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.DecoTicket);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                showParam.AddShowList(PaymentItem.Mileage);
+                GoodsView.Instance.Show(showParam);
+            }
+            
             SelectCardView.Param param = new SelectCardView.Param();
 
             param.type = (GachaType)(GameStorage.StoreStorage.CardGachaDisplayList[dataIndex].StoreData.Type);
@@ -1093,8 +1109,6 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnGachaPremium(GameObject go)
         {
-
-
             Action<Action> action = (reward) =>
             {
                 GachaPopup.Params p = GetGachaPopupParamTen();

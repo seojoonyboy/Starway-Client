@@ -393,7 +393,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnScoreModeStartBtnClicked(int arg, object selfObj)
         {
-            GameScene.Instance.GoodsView.OffPopupAppearMode();
+            GameScene.Instance.GoodsView.Hide();
 
             //인게임 진입시작...
             GameScene.Instance.MaskController.OnFadeIn(false, () =>
@@ -633,7 +633,7 @@ namespace com.snowballs.SWHJ.presenter
             InGameController.isScoreModeSelected = false;
             
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
-            GameScene.Instance.GoodsView.OnPopupAppearMode();
+            GameScene.Instance.GoodsView.Show();
             
             // 1. 인게임에서 사용할 아이템 선택 팝업
             // 2. FadeIn 연출
@@ -741,7 +741,7 @@ namespace com.snowballs.SWHJ.presenter
             GameScene.Instance.LockBackButton();
             Popup.Load("Ingame/BeforeStartPopup", p, (popup, result) =>
             {
-                GameScene.Instance.GoodsView.OffPopupAppearMode();
+                GameScene.Instance.GoodsView.Hide();
                 //인게임 진입시작...
                 if (result.isOnOk)
                 {

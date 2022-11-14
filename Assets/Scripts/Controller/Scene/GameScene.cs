@@ -821,10 +821,7 @@ namespace com.snowballs.SWHJ.presenter
         }
 
 
-        private void OnSelectCardPageChanged(int pageIndex)
-        {
-            this.goodsView.OnDiaTicketMileageMode(pageIndex);
-        }
+        private void OnSelectCardPageChanged(int pageIndex) { }
     }
     
 #if UNITY_EDITOR
@@ -1232,7 +1229,4 @@ namespace com.snowballs.SWHJ.presenter
         }
 
     }
-
-
-
 }
