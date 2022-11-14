@@ -126,18 +126,21 @@ public class HeartAutoCharger : MonoBehaviour
             // restartConfigValue = 120;
             //end test code
 
-            int configCode = 13;
-            if (SBDataSheet.Instance.GameConfig[configCode] != null)
-                restartConfigValue = SBDataSheet.Instance.GameConfig[configCode].integerValue;
+            int restartSecConfigCode = 16;
+            if (SBDataSheet.Instance.GameConfig[restartSecConfigCode] != null)
+                restartConfigValue = SBDataSheet.Instance.GameConfig[restartSecConfigCode].integerValue;
 
             var now = SBTime.Instance.ServerTime;
             if (this.focusOutTime.HasValue)
             {
                 TimeSpan returnTimeSpan = now - this.focusOutTime.Value;
-                if (returnTimeSpan.TotalMinutes * 60 >= restartConfigValue)
+                if (restartConfigValue > 0)
                 {
-                    //GameScene.Instance.OnRestart();
-                    return;
+                    if (returnTimeSpan.TotalSeconds >= restartConfigValue)
+                    {
+                        GameScene.Instance.OnRestart();
+                        return;
+                    }
                 }
 
                 if (this.focusOutNextHeartChargeTime.HasValue && this.focusOutChargeRefTime.HasValue)
