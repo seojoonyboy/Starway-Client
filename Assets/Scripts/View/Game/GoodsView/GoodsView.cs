@@ -36,6 +36,13 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TextMeshProUGUI heartCount;
         [SerializeField] private GoodsItemView heartItemView;
 
+        [SerializeField] private GameObject clover;
+        public GameObject Clover => this.clover;
+        [SerializeField] private TextMeshProUGUI cloverCount;
+        public TextMeshProUGUI CloverCount => this.cloverCount;
+        [SerializeField] private TextMeshProUGUI cloverRemainTime;
+        public TextMeshProUGUI CloverRemainTimeText => this.cloverRemainTime;
+
         public static GoodsView Instance = null;
 
         public TextMeshProUGUI RemainHeartCountText => this.heartCount;
@@ -370,6 +377,7 @@ namespace com.snowballs.SWHJ.client.view
             this.decoTicket.transform.localScale = Vector3.zero;
             this.eventTicket.transform.localScale = Vector3.zero;
             this.normalTicket.transform.localScale = Vector3.zero;
+            this.clover.transform.localScale = Vector3.zero;
             
             //130, 380, 495
             float[] goodsPos = new float[] { -245, 5, 120 };
