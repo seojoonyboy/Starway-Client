@@ -76,8 +76,8 @@ namespace Assets.Scripts.Particle
                     moveYSequence[0].SetId("Shop");
                     int i = index.ToInt32();
                     moveYSequence[0] = DOTween.Sequence()
-                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0))
-                    .Join(icon.transform.DOLocalMoveY(-500 * i, 1).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 0.5f).From(0))
+                    .Join(icon.transform.DOLocalMoveY(-500 * i, 0.5f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
                     {
                         //DOTween.Kill("Shop");
                     });
