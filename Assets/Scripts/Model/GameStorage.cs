@@ -258,6 +258,8 @@ namespace com.snowballs.SWHJ.client.model
 
         public static EnjoyCardType EnjoyCardType = EnjoyCardType.Mine;
 
+        public static MyCardMainView.ViewState MyCardForcedView = MyCardMainView.ViewState.MyCard;
+
         private void Start()
         {
             this.Open();
