@@ -1235,7 +1235,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 326, y: 5}
+  m_AnchoredPosition: {x: 333, y: 5}
   m_SizeDelta: {x: 322, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &4195746217484940094
@@ -1300,7 +1300,7 @@ MonoBehaviour:
   m_fontSizeMin: 8
   m_fontSizeMax: 40
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: -14
