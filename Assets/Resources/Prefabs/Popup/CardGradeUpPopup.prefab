@@ -763,6 +763,8 @@ MonoBehaviour:
   countTitle: {fileID: 2876341066912880596}
   countMaxValue: {fileID: 6967152059288594418}
   countValue: {fileID: 1317548083929261463}
+  redColor: {r: 0.78823537, g: 0.23529413, b: 0.23529413, a: 1}
+  blueColor: {r: 0.24313727, g: 0.56078434, b: 0.74509805, a: 1}
 --- !u!1 &2100331861377470649
 GameObject:
   m_ObjectHideFlags: 0

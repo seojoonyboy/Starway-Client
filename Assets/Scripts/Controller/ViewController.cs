@@ -730,7 +730,10 @@ public static class ViewController
             {
                 var themeItem = enumerator.Current.Value;
 
-                themeItems.Add(themeItem);
+                if (themeItem.CardItems != null && themeItem.CardItems.Count > 0)
+                {
+                    themeItems.Add(themeItem);
+                }
                 
             }
             catch (Exception e)
@@ -1170,7 +1173,7 @@ public static class ViewController
                 List<VariationItemDto> items = rewards.acquiredItems.ToList();
 
                 // 카드는 보여줄필요 없으니까 빼준다.
-                var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.Card);
+                var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon);
 
                 if (showItems == null || showItems.Count == 0)
                 {
@@ -1185,7 +1188,7 @@ public static class ViewController
                         {
                             if (callback != null) callback();
                         });
-                    });
+                    }, headerText);
                 }
             });
         }
@@ -1194,7 +1197,7 @@ public static class ViewController
             List<VariationItemDto> items = rewards.acquiredItems.ToList();
 
             // 카드는 보여줄필요 없으니까 빼준다.
-            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.Card && 
+            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon && 
                                                                   (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.LevelUpItem);
             ViewController.OpenRewardPopup(showItems, () =>
             {

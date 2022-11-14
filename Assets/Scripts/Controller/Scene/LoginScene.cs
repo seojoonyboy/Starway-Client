@@ -128,10 +128,12 @@ public class LoginScene : Scene
 
                     GameStorage.PlayerStorage.InitDataSetTime(response.time);
 
-                   // GameStorage.Instance.OpenSubStorage(new MyCardStorage(response2.data.cards));
+                    GameStorage.Instance.OpenSubStorage(new MyCardStorage(response2.data.sonCards));
 
-                    this.GetCardList();
+                  //  this.GetCardList();
                     LoadingIndicator.instance.InitPortraitDict();
+
+                    this.GetMagazineList();
                 }
             }
         }, () =>
@@ -166,9 +168,9 @@ public class LoginScene : Scene
                    // new CardDto(12, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
                 };
                 
-                GameStorage.Instance.OpenSubStorage(new MyCardStorage(cardDto));
+                //GameStorage.Instance.OpenSubStorage(new MyCardStorage(cardDto));
 
-                //GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
+               // GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
                 GetMagazineList();
             }
             else

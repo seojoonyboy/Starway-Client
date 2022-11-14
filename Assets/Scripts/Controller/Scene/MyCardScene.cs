@@ -345,9 +345,9 @@ namespace com.snowballs.SWHJ.presenter
             param.Code = 60;
 
             param.cardParam = ViewController.GetLargeCardView(this.selectedCard);
-            param.resultGrade = 3;
-            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", 1.5f, 2.2f);
-            param.rewardDesc = "돌파 보상 > 카드 스킬, 보상 해금";
+            param.resultGrade = (int)this.selectedCard.grade;
+            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", this.selectedCard.GetGradeRatio(this.selectedCard.grade - 1), this.selectedCard.GradeRatio);
+            param.rewardDesc = string.Format("{0}★ 카드 스킬, 보상 해금", (int)this.selectedCard.grade);
 
             var popup = Popup.Load("CardGradeUpResultPopup", param, (popup, result) =>
             {
@@ -367,17 +367,20 @@ namespace com.snowballs.SWHJ.presenter
 
             param.itemPath = TextureController.GetTexturePath(this.selectedCard.CardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
 
-            param.isAvaliable = true;
+
+            int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem);
+
+            param.isAvaliable = itemCount > 0;
 
             param.leftGrade = (int)this.selectedCard.grade;
             param.rightGrade = param.leftGrade + 1;
 
-            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", 1.5f, 2.2f);
+            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", this.selectedCard.GradeRatio, this.selectedCard.NextGradeRatio);
             param.rewardDesc = "돌파 보상 > 카드 스킬, 보상 해금";
 
             param.countTitle = "보유카드";
-            param.countMaxValue = "/4";
-            param.countValue = "0";
+            param.countMaxValue = "/1";
+            param.countValue = itemCount.ToString();
 
             return param;
         }
@@ -1434,7 +1437,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.Code = 60;
 
-            var data = GameStorage.ThemeStorage.ThemeInfoDisplayList[dataIndex];
+            var data = GameStorage.ThemeStorage.ThemeSortList[dataIndex];
 
             param.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[data.ThemeData.GetItemProductionByItem().ConnectCode].GetIDCardResourceSonByImage());
             param.itemName = LocaleController.GetLocale(data.ThemeData.GetItemProductionByItem().GetItemLocaleByNameLocale());
@@ -2751,6 +2754,8 @@ namespace com.snowballs.SWHJ.presenter
                 param.levelSection = this.selectedCard.LevelSection;
                 param.levelUplevelSection = this.selectedCard.LevelUpLevelSection(level);
 
+                param.isAvaliableGradeUp = (GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem) == 0) ? false : true;
+
                 param.artistNamePath = TextureController.GetTexturePath(this.selectedCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
 
                 param.cardParam = GetLargeCardParam(this.selectedCard);
@@ -2877,7 +2882,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 }
 
-                param.isRedDot = GameStorage.StoreStorage.IsFrameGachaRedDot();
+             //   param.isRedDot = GameStorage.StoreStorage.IsFrameGachaRedDot();
 
                 param.isEquip = isEquip;
 

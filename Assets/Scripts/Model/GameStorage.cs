@@ -1442,9 +1442,6 @@ namespace com.snowballs.SWHJ.client.model
         {
             if(itemDtos == null) return;
             
-            
-
-
             foreach (var itemDto in itemDtos)
             {
                 switch (itemDto.code)
@@ -1492,7 +1489,9 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                 }
             }
-            
+
+            this.UpdatePlayerItem(itemDtos);
+
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.player.ConsumeItem", 0);
         }
 
@@ -1531,6 +1530,8 @@ namespace com.snowballs.SWHJ.client.model
                     }
                 }*/
             }
+
+            this.UpdatePlayerItem(itemDtos);
         }
 
 
@@ -2356,6 +2357,19 @@ namespace com.snowballs.SWHJ.client.model
                 return this.CardData.DefaultCardPower + (this.CardData.LvUpPower * (level - 1));
             }
 
+            public double GetGradeRatio(CardGradeType grade)
+            {
+                // 추후 공식 적용 예정. (돌파, 레벨에 따른)
+
+                if (this.grade == CardGradeType.None)
+                {
+                    return 0d;
+                }
+
+                return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).GradeRatio;
+
+            }
+
             public double GradeRatio
             {
                 get
@@ -2367,9 +2381,25 @@ namespace com.snowballs.SWHJ.client.model
                         return 0d;
                     }
 
-                    return this.CardData.GetGradeRatio()[(int)this.grade - 1].GradeRatio;
+                    return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)this.grade).GradeRatio;
                 }
             }
+
+            public double NextGradeRatio
+            {
+                get
+                {
+                    // 추후 공식 적용 예정. (돌파, 레벨에 따른)
+
+                    if (this.grade == CardGradeType.Gold)
+                    {
+                        return this.GradeRatio;
+                    }
+
+                    return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)this.grade + 1).GradeRatio;
+                }
+            }
+
 
             public int Level
             {
@@ -3478,7 +3508,7 @@ namespace com.snowballs.SWHJ.client.model
                 try
                 {
                     var cardItem = enumerator.Current.Value;
-                    
+
                     if (SBTime.Instance.ServerTime >= cardItem.CardData.DT_CardOpen)
                     {
                         this.cardResource.Add(cardItem);
@@ -3488,8 +3518,7 @@ namespace com.snowballs.SWHJ.client.model
                     else
                     {
                         this.futureCardResource.Add(cardItem);
-                    }
-                    
+                    }          
                 }
                 catch (Exception e)
                 {
@@ -3498,6 +3527,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             this.UpdateMyCardDataList();
+            GameStorage.ThemeStorage.UpdateThemeInfoDataList();
 
             this.SetLeaderCard();
             this.SetBattleLeaderCard();
@@ -6511,6 +6541,7 @@ namespace com.snowballs.SWHJ.client.model
                             break;
 
                         case ItemDataItemType.Card:
+                        case ItemDataItemType.CardSon:
                             AddCardItem(acquiredDto.sonCards);
                             break;
 
@@ -6520,6 +6551,10 @@ namespace com.snowballs.SWHJ.client.model
 
                         case ItemDataItemType.SpecialMagazinePicture:
                             AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
+                            break;
+
+                        case ItemDataItemType.LevelUpItem:
+                            AddActiveItem(acquiredDto.items);
                             break;
                     }
                 }
@@ -7317,7 +7352,10 @@ namespace com.snowballs.SWHJ.client.model
                 try
                 {
                     var data = enumerator.Current.Value;
-                    datas.Add(data);
+                    if (data.CardItems.Count > 0)
+                    {
+                        datas.Add(data);
+                    }
                 }
                 catch (Exception e)
                 {

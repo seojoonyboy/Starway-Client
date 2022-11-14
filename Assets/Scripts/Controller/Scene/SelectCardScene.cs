@@ -39,7 +39,7 @@ namespace com.snowballs.SWHJ.presenter
         // 다회 뽑기를 위해 카드 경험치값을 저장해놓는 딕셔너리
         Dictionary<int, CardExP> resultExp;
 
-        Action<Action> action;
+    //    Action<Action> action;
         public class GachaResultInfo
         {
             public int cardCode;
@@ -68,7 +68,7 @@ namespace com.snowballs.SWHJ.presenter
 
             SceneController.SetSceneInstance(this);
 
-            this.selectCardView.VideoPlayer.prepareCompleted += VideoPlayer_prepareCompleted;
+           // this.selectCardView.VideoPlayer.prepareCompleted += VideoPlayer_prepareCompleted;
 
             Application.targetFrameRate = 60;
 
@@ -78,7 +78,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        private void VideoPlayer_prepareCompleted(VideoPlayer source)
+      /*  private void VideoPlayer_prepareCompleted(VideoPlayer source)
         {
             if(action != null)
             {
@@ -88,7 +88,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 });
             }
-        }
+        }*/
 
         private void GetRenew(Action callback)
         {
@@ -363,13 +363,67 @@ namespace com.snowballs.SWHJ.presenter
             return param;
         }
 
+        private void SetVideo(AcquiredItemDto resultData)
+        {
+            var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
+            var cardList = storeData.GetPackageCode();
+
+            List<int> eventCardCode = new List<int>();
+
+            for (int i = 0; i < cardList.Count; i++)
+            {
+                if (cardList[i].EventBoolean)
+                {
+                    eventCardCode.Add(cardList[i].CardCode);
+                }
+            }
+
+            bool isEventCard = false;
+            int cardCount = 0;
+
+            for (int i = 0; i < resultData.acquiredItems.Length; i++)
+            {
+                var acquiredItem = SBDataSheet.Instance.ItemProduction[resultData.acquiredItems[i].code];
+
+                switch ((ItemDataItemType)acquiredItem.ItemType)
+                {
+                    case ItemDataItemType.CardSon:
+
+                        var cardData = SBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
+
+                        if (eventCardCode.Contains(cardData.Code))
+                        {
+                            isEventCard = true;
+                        }
+
+                        cardCount++;
+
+                        break;
+                }
+            }
+
+            if (isEventCard)
+            {
+                this.selectCardView.SetVideoClip(SelectCardView.VideoType.Prism);
+            }
+            else if (cardCount >= 2)
+            {
+                this.selectCardView.SetVideoClip(SelectCardView.VideoType.Yellow);
+            }
+            else
+            {
+                this.selectCardView.SetVideoClip(SelectCardView.VideoType.White);
+            }
+        }
 
 
         public void OnGachaBasic(GameObject go)
         {
+            AcquiredItemDto resultData = null;
+
             Action<Action> action = (reward) =>
             {
-                GachaPopup.Params p = GetGachaPopupParam();
+                GachaPopup.Params p = GetGachaPopupParam(resultData);
 
                 /*p.videoPlayer = this.selectCardView.VideoPlayer;
                 p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
@@ -445,10 +499,10 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
 
-            this.action = action;
+          //  this.action = action;
 
-            this.selectCardView.SetVideoClip((SelectCardView.VideoType)i);
-            i++;
+
+           // i++;
 
             // 테스트 임시용.
             /*if (this.selectCardView.VideoPlayer.isPrepared)
@@ -541,8 +595,8 @@ namespace com.snowballs.SWHJ.presenter
                                 GameStorage.PlayerStorage.UpdateGachaCount(storeDataCode);
 
                                 var acquiredItems = gachaResponse.data.acquiredItems;
-
-                                gachaResult = new List<GachaResultInfo>();
+                                resultData = gachaResponse.data;
+                                /*gachaResult = new List<GachaResultInfo>();
 
                                 Dictionary<int, int> chargeExp = new Dictionary<int, int>();
 
@@ -586,7 +640,10 @@ namespace com.snowballs.SWHJ.presenter
                                     info.currentExp = info.preExp + (int)acquiredItems[i].count;
 
                                     gachaResult.Add(info);
-                                }
+                                }*/
+
+                                this.SetVideo(resultData);
+
 
                                 Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
 
@@ -613,7 +670,7 @@ namespace com.snowballs.SWHJ.presenter
                                                     }
                                                 }
                                             }
-                                        }, true);
+                                        }, true, "보상 획득");
                                     });
                                 }
                                 else
@@ -639,7 +696,7 @@ namespace com.snowballs.SWHJ.presenter
                                                         }
                                                     }
                                                 }
-                                            }, true);
+                                            }, true, "보상 획득");
                                         });
                                     }));
                                 }
@@ -700,9 +757,11 @@ namespace com.snowballs.SWHJ.presenter
         {
             SBDebug.Log("OnSubscriptionGacha");
 
+            AcquiredItemDto resultData = null;
+
             Action<Action> action = (reward) =>
             {
-                GachaPopup.Params p = GetGachaPopupParam();
+                GachaPopup.Params p = GetGachaPopupParam(resultData);
 
                 /*p.videoPlayer = this.selectCardView.VideoPlayer;
                 p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
@@ -772,10 +831,12 @@ namespace com.snowballs.SWHJ.presenter
                                 GameStorage.PlayerStorage.UpdateGachaCount(storeDataCode);
 
                                 var acquiredItems = gachaResponse.data.acquiredItems;
+                                resultData = gachaResponse.data;
+
 
                                 gachaResult = new List<GachaResultInfo>();
 
-                                Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+                                /*Dictionary<int, int> chargeExp = new Dictionary<int, int>();
 
                                 int cardCount = 0;
                                 for (int i = 0; i < acquiredItems.Length; i++)
@@ -817,7 +878,10 @@ namespace com.snowballs.SWHJ.presenter
                                     info.currentExp = info.preExp + (int)acquiredItems[i].count;
 
                                     gachaResult.Add(info);
-                                }
+                                }*/
+
+                                this.SetVideo(resultData);
+
                                 Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
@@ -842,7 +906,7 @@ namespace com.snowballs.SWHJ.presenter
                                                     }
                                                 }
                                             }
-                                        }, true);
+                                        }, true, "보상 획득");
                                     });
                                 }
                                 else
@@ -869,7 +933,7 @@ namespace com.snowballs.SWHJ.presenter
                                                         }
                                                     }
                                                 }
-                                            }, true);
+                                            }, true, "보상 획득");
                                         });
                                     }));
                                 }
@@ -932,9 +996,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             SBDebug.Log("OnADGacha!!!!!");
 
+            AcquiredItemDto resultData = null;
+
             Action<Action> action = (reward) =>
             {
-                GachaPopup.Params p = GetGachaPopupParam();
+        
+                GachaPopup.Params p = GetGachaPopupParam(resultData);
 
                 /*p.videoPlayer = this.selectCardView.VideoPlayer;
                 p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
@@ -989,52 +1056,55 @@ namespace com.snowballs.SWHJ.presenter
                                     SBDebug.Log("광고 보상 완료!!!!!!");
 
                                     var acquiredItems = response.data.acquiredItems;
+                                    resultData = response.data;
 
-                                    gachaResult = new List<GachaResultInfo>();
+                                    /* gachaResult = new List<GachaResultInfo>();
 
-                                    Dictionary<int, int> chargeExp = new Dictionary<int, int>();
+                                     Dictionary<int, int> chargeExp = new Dictionary<int, int>();
 
-                                    int cardCount = 0;
-                                    for (int i = 0; i < acquiredItems.Length; i++)
-                                    {
-                                        if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
-                                        {
-                                            cardCount += 1;
-                                        }
-                                    }
+                                     int cardCount = 0;
+                                     for (int i = 0; i < acquiredItems.Length; i++)
+                                     {
+                                         if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
+                                         {
+                                             cardCount += 1;
+                                         }
+                                     }
 
-                                    for (int i = 0; i < cardCount; i++)
-                                    {
-                                        if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType != (int)ItemDataItemType.Card)
-                                        {
-                                            continue;
-                                        }
+                                     for (int i = 0; i < cardCount; i++)
+                                     {
+                                         if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType != (int)ItemDataItemType.Card)
+                                         {
+                                             continue;
+                                         }
 
-                                        GachaResultInfo info = new GachaResultInfo();
+                                         GachaResultInfo info = new GachaResultInfo();
 
-                                        info.cardCode = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ConnectCode;
+                                         info.cardCode = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ConnectCode;
 
-                                        int current = (GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade].CumExp;
+                                         int current = (GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade].CumExp;
 
-                                        int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
+                                         int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
 
 
-                                        if (chargeExp.ContainsKey(info.cardCode))
-                                        {
-                                            info.preExp = (chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode)) > max ? max : chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                         if (chargeExp.ContainsKey(info.cardCode))
+                                         {
+                                             info.preExp = (chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode)) > max ? max : chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
 
-                                        }
-                                        else
-                                        {
-                                            info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
-                                        }
+                                         }
+                                         else
+                                         {
+                                             info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
+                                         }
 
-                                        info.isNew = GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None;
+                                         info.isNew = GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None;
 
-                                        info.currentExp = info.preExp + (int)acquiredItems[i].count;
+                                         info.currentExp = info.preExp + (int)acquiredItems[i].count;
 
-                                        gachaResult.Add(info);
-                                    }
+                                         gachaResult.Add(info);
+                                     }*/
+
+                                    this.SetVideo(resultData);
 
                                     if (this.selectCardView.VideoPlayer.isPrepared)
                                     {
@@ -1082,10 +1152,11 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnGachaPremium(GameObject go)
         {
+            AcquiredItemDto resultData = null;
 
             Action<Action> action = (reward) =>
             {
-                GachaPopup.Params p = GetGachaPopupParamTen();
+                GachaPopup.Params p = GetGachaPopupParam(resultData);
 
                 /*p.videoPlayer = this.selectCardView.VideoPlayer;
                 p.videoPlayerBg = this.selectCardView.VideoPlayerBg;
@@ -1223,7 +1294,7 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 // playerGachaTotalCount 증가.
                                 GameStorage.PlayerStorage.UpdateGachaCount(storeDataCode);
-
+                                resultData = gachaResponse.data;
                                 /*var acquiredItems = gachaResponse.data.acquiredItems;
 
                                 gachaResult = new List<GachaResultInfo>();
@@ -1291,6 +1362,9 @@ namespace com.snowballs.SWHJ.presenter
                                         chargeExp.Add(info.cardCode, (int)acquiredItems[i].count);
                                     }
                                 }*/
+
+                                this.SetVideo(resultData);
+
                                 Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
                                 if (this.selectCardView.VideoPlayer.isPrepared)
                                 {
@@ -1315,7 +1389,7 @@ namespace com.snowballs.SWHJ.presenter
                                                     }
                                                 }
                                             }
-                                        }, true);
+                                        }, true, "보상 획득");
                                     });
                                 }
                                 else
@@ -1342,7 +1416,7 @@ namespace com.snowballs.SWHJ.presenter
                                                         }
                                                     }
                                                 }
-                                            }, true);
+                                            }, true, "보상 획득");
                                         });
                                     }));
                                 }
@@ -1421,20 +1495,129 @@ namespace com.snowballs.SWHJ.presenter
             callback();
         }
 
-        int i = 0;
+        public enum VideoType
+        {
+            White,
+            Yellow,
+            Prism,
+        }
 
-        GachaPopup.Params GetGachaPopupParam()
+        GachaPopup.Params GetGachaPopupParam(AcquiredItemDto resultData)
         {
             GachaPopup.Params param = new GachaPopup.Params();
 
             param.videoPlayer = this.selectCardView.VideoPlayer;
             param.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
-
             param.itemParams = new List<GachaPopup.GachaItemParam>();
 
+            Dictionary<int, int> cardGetList = new Dictionary<int, int>();
+
+            for(int i = 0; i < resultData.acquiredItems.Length; i++)
+            {
+                var acquiredItem = SBDataSheet.Instance.ItemProduction[resultData.acquiredItems[i].code];
+
+                switch((ItemDataItemType)acquiredItem.ItemType)
+                {
+                    case ItemDataItemType.CardSon:
+
+                        GachaPopup.GachaItemParam cardItem = new GachaPopup.GachaItemParam();
+                        cardItem.itemType = ItemDataItemType.CardSon;
+
+                        var cardData = SBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
+                        SonCardDto dto = new SonCardDto(cardData.Code, 0, 0, 0, 0, null, null, "", "", "");
+                        var card = new MyCardStorage.CardItem(dto);
+
+                        cardItem.cardLargeParam = ViewController.GetLargeCardView(card);
+                        cardItem.cardSmallParam = ViewController.GetSmallCardView(card);
+
+                        cardItem.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
+                        cardItem.itemName = card.CardName;
+
+                        int plusValue = (cardGetList.ContainsKey(cardData.Code)) ? cardGetList[cardData.Code] : 0;
+                        int gradeUpItemValue = GameStorage.PlayerStorage.GetPlayerItemCount(cardData.StarUpItem);
+                        if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Gold)
+                        {
+                            cardItem.openType = GachaPopup.CardGachaOpenType.Max;
+                            cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
+                            // 추가 필요.
+                        }
+                        else if ((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade + plusValue + gradeUpItemValue) > CardGradeType.None)
+                        {
+                            cardItem.openType = GachaPopup.CardGachaOpenType.Duplication;
+                            cardItem.itemPath = TextureController.GetTexturePath(cardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
+                            cardItem.count = string.Format("x{0}", resultData.acquiredItems[i].count);
+                            cardItem.isNew = false;
+                        }
+                        else
+                        { 
+                            cardItem.openType = GachaPopup.CardGachaOpenType.Normal;
+                            cardItem.isNew = true;
+                        }         
+         
+                        param.itemParams.Add(cardItem);
+
+
+                        if(cardGetList.ContainsKey(cardData.Code))
+                        {
+                            cardGetList[cardData.Code] += 1;
+                        }
+                        else
+                        {
+                            cardGetList.Add(cardData.Code, 1);
+                        }
+
+                        break;
+
+                    case ItemDataItemType.LevelUpItem:
+
+                        GachaPopup.GachaItemParam item = new GachaPopup.GachaItemParam();
+                        item.itemType = ItemDataItemType.LevelUpItem;
+                        item.itemPath = TextureController.GetTexturePath(acquiredItem.GetItemResourceByIconImage());
+                        item.artistNamePath = TextureController.GetTexturePath(SBDataSheet.Instance.CardLvUpItemInfoSon[acquiredItem.ConnectCode].GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
+                        item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[acquiredItem.Code].GetItemLocaleByNameLocale());
+                        item.count = string.Format("x{0}", resultData.acquiredItems[i].count);
+
+                        item.isNew = (GameStorage.PlayerStorage.GetPlayerItemCount(resultData.acquiredItems[i].code) == 0) ? true : false;
+
+                        param.itemParams.Add(item);
+                        break;
+
+                    case ItemDataItemType.EnhanceItem:
+
+                        GachaPopup.GachaItemParam enhanceItem = new GachaPopup.GachaItemParam();
+                        enhanceItem.itemType = ItemDataItemType.CardSon;
+
+                        var enhanceCardData = SBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
+                        SonCardDto enhanceCardDto = new SonCardDto(enhanceCardData.Code, 0, 0, 0, 0, null, null, "", "", "");
+                        var enhanceCardItem = new MyCardStorage.CardItem(enhanceCardDto);
+
+                        enhanceItem.cardLargeParam = ViewController.GetLargeCardView(enhanceCardItem);
+                        enhanceItem.cardSmallParam = ViewController.GetSmallCardView(enhanceCardItem);
+
+                        enhanceItem.artistNamePath = TextureController.GetTexturePath(enhanceCardItem.ArtistData.GetArtistResourceSonByNameImage());
+                        enhanceItem.itemName = enhanceCardItem.CardName;
+
+                        enhanceItem.itemPath = TextureController.GetTexturePath(acquiredItem.GetItemResourceByIconImage());
+                        enhanceItem.count = string.Format("x{0}", resultData.acquiredItems[i].count);
+                        enhanceItem.openType = GachaPopup.CardGachaOpenType.Duplication;
+
+                        enhanceItem.isNew = false;
+
+                        param.itemParams.Add(enhanceItem);
+
+                        break;
+
+                        // 마일리지 일 경우.
+                    case ItemDataItemType.UsableItem:
+
+                        break;
+                }
+            }
+
+         
             // 테스트용.
-            for (int i = 0; i < 3; i++)
+            /*for (int i = 0; i < 3; i++)
             {
                 GachaPopup.GachaItemParam item = new GachaPopup.GachaItemParam();
                 item.itemType = ItemDataItemType.LevelUpItem;
@@ -1501,7 +1684,7 @@ namespace com.snowballs.SWHJ.presenter
             cardItem3.artistNamePath = TextureController.GetTexturePath(card2.ArtistData.GetArtistResourceSonByNameImage());
 
             param.itemParams.Add(cardItem3);
-
+            */
             return param;
         }
 
