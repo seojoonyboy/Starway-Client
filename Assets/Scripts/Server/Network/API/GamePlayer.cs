@@ -16,7 +16,7 @@ namespace Snowballs.Network.API
 		/// <para>게임 진입 시 필요한 플레이어 정보를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetPlayerInfo_deprecated(Action<ResponseDto<PlayerDto>> cb)
+		public static void GetPlayerInfo(Action<ResponseDto<PlayerDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player]</color> ");

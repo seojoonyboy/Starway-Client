@@ -11,7 +11,7 @@ namespace Snowballs.Network.API
 	public static class GameCard
 	{
 
-		/// 카드 리스트
+		/// 카드 리스트 (<v1.1.100)
 		/// <summary>
 		/// <para>플레이어가 소지한 카드 리스트를 요청한다.</para>
 		/// </summary>
@@ -90,6 +90,91 @@ namespace Snowballs.Network.API
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/upgrage/reward]</color> " + JsonUtility.ToJson(data));
 #endif
 			SBHttp.RequestAPI<CardUpgradeDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/upgrage/reward", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 대표 Son카드 설정
+		/// <summary>
+		/// <para>플레이어가 소지한 Son카드 중 특정 카드를 대표카드로 설정한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SetSonDelegate(RequestDto<CardDelegateListDto> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/delegate]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CardDelegateListDto, String>(BestHTTP.HTTPMethods.Post, "/api/card/son/delegate", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// Son카드 뒷면 메시지 등록
+		/// <summary>
+		/// <para>플레이어가 소지한 Son카드 중 특정 Son카드의 뒷면에 메시지를 등록한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SetSonMessage(RequestDto<CardMessageDto> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/message]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CardMessageDto, String>(BestHTTP.HTTPMethods.Post, "/api/card/son/message", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// Son카드 레벨 업
+		/// <summary>
+		/// <para>플레이어가 소지한 Son카드 중 특정 Son카드의 레벨을 상승시킨다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SonLevelUp(RequestDto<CardLevelUpDto> data, Action<ResponseDto<SonCardDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/levelup]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CardLevelUpDto, SonCardDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/levelup", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// Son카드 랭크 업
+		/// <summary>
+		/// <para>플레이어가 소지한 Son카드 중 특정 Son카드의 랭크을 상승시킨다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SonRankUp(RequestDto<CodeValueDto> data, Action<ResponseDto<SonCardDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/rankup]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeValueDto, SonCardDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/rankup", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// Son카드 등급 업 보상 요청
+		/// <summary>
+		/// <para>플레이어가 소지한 Son카드의 등급 업 보상을 요청한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SonRankUpReward(RequestDto<CodeValueDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/rankup/reward]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeValueDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/rankup/reward", data, (response) =>
 			{
 				cb(response);
 			});

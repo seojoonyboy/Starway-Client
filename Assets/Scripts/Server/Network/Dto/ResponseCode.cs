@@ -482,6 +482,54 @@ namespace Snowballs.Network.Dto
 		GameAlreadyReceivedCardUpgradeReward = 1303,
 
 		/// <summary>
+		/// <para>GameNotCorrectCardLevel</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardLevel = 1304,
+
+		/// <summary>
+		/// <para>GameNotCorrectCardExp</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardExp = 1305,
+
+		/// <summary>
+		/// <para>GameCanNotCardLevelUp</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotCardLevelUp = 1306,
+
+		/// <summary>
+		/// <para>GameCardExpTooMany</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCardExpTooMany = 1307,
+
+		/// <summary>
+		/// <para>GameNotCorrectCardRank</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardRank = 1308,
+
+		/// <summary>
+		/// <para>GameCanNotFoundRankUpItem</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundRankUpItem = 1309,
+
+		/// <summary>
 		/// <para>GameNoCollectingEvent</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
