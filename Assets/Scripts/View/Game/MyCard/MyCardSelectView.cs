@@ -283,44 +283,46 @@ namespace com.snowballs.SWHJ.client.view
             Decorate,
         }
 
-        public void ChangeView(ViewState state)
+        public void ChangeView(ViewState state, bool isImmediate = false)
         {
             this.viewState = state;
+
+            float time = (isImmediate) ? 0 : 0.5f;
 
             switch (state)
             {
                 case ViewState.LevelUp:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-380, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, -133f, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-380, 0, 0), time).SetEase(Ease.OutCubic);
                     break;
 
                 case ViewState.Skill:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -133f, 0), time).SetEase(Ease.OutCubic);
                     if (this.cardState == CardState.Enable)
                     {
-                        this.lineBarObj.transform.DOLocalMove(new Vector3(-164, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(-164, 0, 0), time).SetEase(Ease.OutCubic);
                     }
                     else
                     {
-                        this.disableLineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                        this.disableLineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
                     }
                     break;
 
                 case ViewState.Reward:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-6000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-6000, -133f, 0), time).SetEase(Ease.OutCubic);
                     if (this.cardState == CardState.Enable)
                     {
-                        this.lineBarObj.transform.DOLocalMove(new Vector3(118, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(118, 0, 0), time).SetEase(Ease.OutCubic);
                     }
                     else
                     {
-                        this.disableLineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                        this.disableLineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
                     }
                     break;
 
                 case ViewState.Decorate:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-9000, -133f, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(380, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-9000, -133f, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(380, 0, 0), time).SetEase(Ease.OutCubic);
                     break;
             }
         }

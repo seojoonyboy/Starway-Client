@@ -290,7 +290,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
                     this.myCardView.MyCardDeckView.gameObject.SetActive(false);
 
-                    this.myCardView.MyCardMainView.MyCardMainCardView.ReloadData();
+                    this.myCardView.MyCardMainView.MyCardMainCardView.RefreshScroll();
                     this.SetState(STATE.Main);
                     GameScene.Instance.InActiveGoodsView();
                     // this.StateChange(STATE.Main);
@@ -302,7 +302,9 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardCardBookView.gameObject.SetActive(true);
                     this.myCardView.MyCardDeckView.gameObject.SetActive(false);
 
-                    this.StateChange(STATE.CardBook);
+                    this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshScroll();
+                    this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshScroll();
+                    this.SetState(STATE.CardBook);
                     break;
 
                 case STATE.Deck:
@@ -319,6 +321,7 @@ namespace com.snowballs.SWHJ.presenter
 
             this.LevelItemInit();
 
+            this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.LevelUp, true);
 
         }
 
@@ -1176,6 +1179,8 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
             this.myCardView.MyCardDeckView.gameObject.SetActive(false);
 
+
+
             this.StateChange(STATE.Main);
 
         }
@@ -1779,7 +1784,10 @@ namespace com.snowballs.SWHJ.presenter
         void OnNormalDeckAutoEquip(GameObject go)
         {
             if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+            {
+                Toast.Active("장착 가능한 카드가 없습니다.", 0.5f);
                 return;
+            }
 
             GameStorage.MyCardStorage.PreAutoEuqip();
 
@@ -1878,7 +1886,10 @@ namespace com.snowballs.SWHJ.presenter
         void OnBattleDeckAutoEquip(GameObject go)
         {
             if (GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+            {
+                Toast.Active("장착 가능한 카드가 없습니다.", 0.5f);
                 return;
+            }
 
             GameStorage.MyCardStorage.PreAutoBattleEuqip();
 
@@ -3090,6 +3101,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.isNew = Cards[dataIndex].IsRedDot;
 
+                param.isRed = GameStorage.PlayerStorage.GetPlayerItemCount(Cards[dataIndex].CardData.StarUpItem) > 0;
                 /*param.expParam = new ExpGaugeView.Params();
 
                 int currentExp = Cards[dataIndex].Exp;

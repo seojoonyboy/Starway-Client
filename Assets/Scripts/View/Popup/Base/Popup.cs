@@ -8,8 +8,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Video;
-using Assets.Scripts.Particle;
-using StansAssets.Foundation.Editor.Shading;
 
 public class Popup : View
 {
