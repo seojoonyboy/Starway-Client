@@ -60,9 +60,13 @@ namespace com.snowballs.SWHJ.client.view
 
 
         [SerializeField] private Image background;
+        [SerializeField] private Image bar;
 
         [SerializeField] private Color normalColor;
         [SerializeField] private Color selectedColor;
+
+        [SerializeField] private Color normalBarColor;
+        [SerializeField] private Color selectedBarColor;
 
         public void Refresh(Params param)
         {
@@ -77,6 +81,7 @@ namespace com.snowballs.SWHJ.client.view
           //  this.rewardType.text = param.rewardType;
             this.rewardValue.text = param.rewardValue;
             this.background.color = (param.isSelected) ? this.selectedColor : this.normalColor;
+            this.bar.color = (param.isSelected) ? this.selectedBarColor : this.normalBarColor;
 
             switch (param.rewardState)
             {
