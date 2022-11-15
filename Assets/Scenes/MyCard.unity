@@ -1392,8 +1392,11 @@ MonoBehaviour:
   skillTitle: {fileID: 2125398502}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 451668309}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &29231759
 GameObject:
   m_ObjectHideFlags: 0
@@ -2391,7 +2394,7 @@ MonoBehaviour:
   m_text: "\uACE8\uB4DC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2454,7 +2457,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &55151733
@@ -27066,8 +27069,11 @@ MonoBehaviour:
   skillTitle: {fileID: 2093198976}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 693294485}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &504075869
 GameObject:
   m_ObjectHideFlags: 0
@@ -27552,8 +27558,11 @@ MonoBehaviour:
   skillTitle: {fileID: 1064289959}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 237273746}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &517812408
 GameObject:
   m_ObjectHideFlags: 0
@@ -31529,8 +31538,11 @@ MonoBehaviour:
   skillTitle: {fileID: 1451444092}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 571521182}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &597732945
 GameObject:
   m_ObjectHideFlags: 0
@@ -31984,10 +31996,10 @@ RectTransform:
   m_Father: {fileID: 1629868991}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 292.5, y: 789.4001}
-  m_SizeDelta: {x: 200, y: 40.2}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 292.5, y: -0.59991455}
+  m_SizeDelta: {x: 200, y: 40.200012}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &605595349
 MonoBehaviour:
@@ -44702,8 +44714,11 @@ MonoBehaviour:
   skillTitle: {fileID: 722755028}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1057468470}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &834525461
 GameObject:
   m_ObjectHideFlags: 0
@@ -49032,8 +49047,11 @@ MonoBehaviour:
   skillTitle: {fileID: 2030754908}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1513462255}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &930084914
 GameObject:
   m_ObjectHideFlags: 0
@@ -49881,8 +49899,11 @@ MonoBehaviour:
   receiveSprites: {fileID: 538871562}
   receiveCheck: {fileID: 232361499}
   background: {fileID: 393556118}
+  bar: {fileID: 691578807}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 0.90196085, g: 0.7960785, b: 0.36078432, a: 1}
+  normalBarColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
+  selectedBarColor: {r: 0.21698111, g: 0.20981665, b: 0.20981665, a: 1}
 --- !u!1 &940923183
 GameObject:
   m_ObjectHideFlags: 0
@@ -54884,8 +54905,11 @@ MonoBehaviour:
   skillTitle: {fileID: 898420682}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1671525967}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1028123946
 GameObject:
   m_ObjectHideFlags: 0
@@ -55376,7 +55400,7 @@ MonoBehaviour:
   m_text: "\uBAA8\uC591\uC73C\uB85C \uB79C\uB364\uD558\uAC8C 5\uCE78 \uC81C\uAC70"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -55439,7 +55463,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1034075023
@@ -59074,7 +59098,7 @@ MonoBehaviour:
   m_text: 999,999
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -59137,7 +59161,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1117879150
@@ -62288,7 +62312,7 @@ MonoBehaviour:
   m_text: "\uBC1B\uAE30"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -62312,7 +62336,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.7
+  m_fontSize: 30
   m_fontSizeBase: 31.7
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -62351,7 +62375,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1180532961
@@ -63279,8 +63303,11 @@ MonoBehaviour:
   skillTitle: {fileID: 1450071009}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 513932444}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1204634378
 GameObject:
   m_ObjectHideFlags: 0
@@ -67295,7 +67322,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4282203281
-  m_fontColor: {r: 0.5686275, g: 0.23529413, b: 0.2392157, a: 1}
+  m_fontColor: {r: 0.7882353, g: 0.23529413, b: 0.23529412, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -70640,8 +70667,11 @@ MonoBehaviour:
   skillTitle: {fileID: 1516021497}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1727345153}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1372326593
 GameObject:
   m_ObjectHideFlags: 0
@@ -74823,8 +74853,11 @@ MonoBehaviour:
   skillTitle: {fileID: 2111330168}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1792406244}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1444370326
 GameObject:
   m_ObjectHideFlags: 0
@@ -78540,8 +78573,11 @@ MonoBehaviour:
   skillTitle: {fileID: 2035272918}
   skillDescTitle: {fileID: 1880427757}
   skillDesc: {fileID: 1034075022}
+  bar: {fileID: 158061045}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 0.90196085, g: 0.7960785, b: 0.36078432, a: 1}
+  normalBarColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
+  selectedBarColor: {r: 0.21698111, g: 0.20981665, b: 0.20981665, a: 1}
 --- !u!1 &1508283390
 GameObject:
   m_ObjectHideFlags: 0
@@ -94159,8 +94195,11 @@ MonoBehaviour:
   skillTitle: {fileID: 974503910}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 769555659}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1830237530
 GameObject:
   m_ObjectHideFlags: 0
@@ -97038,8 +97077,11 @@ MonoBehaviour:
   skillTitle: {fileID: 1852908022}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 940923185}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1880427755
 GameObject:
   m_ObjectHideFlags: 0
@@ -97101,7 +97143,7 @@ MonoBehaviour:
   m_text: "1\uBCC4 \uCE74\uB4DC \uC2A4\uD0AC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -97164,7 +97206,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1880427758
@@ -98616,8 +98658,11 @@ MonoBehaviour:
   skillTitle: {fileID: 1366673718}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 477975984}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1907174785
 GameObject:
   m_ObjectHideFlags: 0
@@ -103938,7 +103983,7 @@ MonoBehaviour:
   m_text: "1 \u2605"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -104001,7 +104046,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &2035272919
@@ -104920,8 +104965,11 @@ MonoBehaviour:
   skillTitle: {fileID: 386718342}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 2048446300}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &2057405588
 GameObject:
   m_ObjectHideFlags: 0
@@ -106721,8 +106769,11 @@ MonoBehaviour:
   skillTitle: {fileID: 1443710765}
   skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 687842178}
+  bar: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
+  normalBarColor: {r: 0, g: 0, b: 0, a: 0}
+  selectedBarColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &2098694801
 GameObject:
   m_ObjectHideFlags: 0
@@ -107721,7 +107772,7 @@ MonoBehaviour:
   m_text: "1 \u2605"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -107784,7 +107835,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &2110407520

@@ -2828,7 +2828,14 @@ namespace com.snowballs.SWHJ.presenter
 
                 float maxValue = data.NeedExp;
 
-                param.exp = string.Format("{0}/{1}", (this.selectedCard.Exp + preExp - data.CumExp).ConvertCommaString(), maxValue.ConvertCommaString());
+                if (preExp > 0)
+                {
+                    param.exp = string.Format("<color=#E89B15>{0}/{1}</color>", (this.selectedCard.Exp + preExp - data.CumExp).ConvertCommaString(), maxValue.ConvertCommaString());
+                }
+                else
+                {
+                    param.exp = string.Format("<color=#C93C3C>{0}/{1}</color>", (this.selectedCard.Exp + preExp - data.CumExp).ConvertCommaString(), maxValue.ConvertCommaString());
+                }
                 param.gaugeValue = (float)((float)(this.selectedCard.Exp + preExp - data.CumExp) / maxValue);
 
                 if (isMaxExp)
@@ -2901,23 +2908,23 @@ namespace com.snowballs.SWHJ.presenter
                 param.artistText = LocaleController.GetLocale(this.selectedCard.ArtistData.GetArtistLocaleSonByNameLocle());
 
                 param.levelTitle = "LV.";
-                param.levelText = (!param.isUesExp) ? string.Format("<color=#C93C9C>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv) :
-                                                                        string.Format("<color=#EAC955>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                param.levelText = (!param.isUesExp) ? string.Format("<color=#C93C3C>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv) :
+                                                                        string.Format("<color=#E89B15>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
 
-                param.levelSectionText = (this.selectedCard.LevelUpLevelSection(level) <= this.selectedCard.LevelSection) ? string.Format("{0}단계", this.selectedCard.LevelSection) : string.Format("<color=#EAC955>{0}단계</color>", this.selectedCard.LevelUpLevelSection(level));
+                param.levelSectionText = (this.selectedCard.LevelUpLevelSection(level) <= this.selectedCard.LevelSection) ? string.Format("{0}단계", this.selectedCard.LevelSection) : string.Format("<color=#E89B15>{0}단계</color>", this.selectedCard.LevelUpLevelSection(level));
 
                 param.isGradeUpPlus = (int)this.selectedCard.grade < GameStorage.MyCardStorage.MaxRankCount;
 
                 param.scoreModeTitle = LocaleController.GetSystemLocale(350);
                 param.levelScoreTitle = LocaleController.GetSystemLocale(351);
                 param.levelScore = (!param.isUesExp) ? string.Format("+{0}", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString()) :
-                                                                          string.Format("<color=#EAC955>+{0}</color>", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString());
+                                                                          string.Format("<color=#E89B15>+{0}</color>", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString());
                 param.gradeValueTitle = string.Format(LocaleController.GetSystemLocale(352), (int)this.selectedCard.grade);
                 param.gradeValue = string.Format("X{0}", this.selectedCard.GradeRatio.ConvertCommaString(1));
 
                 param.totalTitle = LocaleController.GetSystemLocale(350);
                 param.totalScore = (!param.isUesExp) ? string.Format("+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1)) :
-                                                                          string.Format("<color=#EAC955>+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1));
+                                                                          string.Format("<color=#E89B15>+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1));
 
                 param.scoreModeBonusTitle = LocaleController.GetSystemLocale(355);
                 param.decoBonusTitle = LocaleController.GetSystemLocale(356);
@@ -3057,7 +3064,7 @@ namespace com.snowballs.SWHJ.presenter
                 param.namePath = TextureController.GetTexturePath(this.selectedDecoCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
 
                 param.themeText = LocaleController.GetLocale(this.selectedDecoCard.ThemeData.GetThemeLocaleSonByNameLocle());
-                param.cardText = this.selectedDecoCard.CardName;
+                param.cardText = LocaleController.GetLocale(this.selectedDecoCard.ArtistData.GetArtistLocaleSonByNameLocle());
 
                 param.levelTitle = "LV.";
                 param.levelText = string.Format("{0}/{1}", this.selectedDecoCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
