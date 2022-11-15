@@ -106,6 +106,8 @@ namespace com.snowballs.SWHJ.client.view
         
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
+            this.ShowPlusIcon();
+            
             switch (scene)
             {
                 case SceneController.Scene.Lobby:
@@ -120,7 +122,25 @@ namespace com.snowballs.SWHJ.client.view
                 case SceneController.Scene.ArtBook:
                     this.Hide();
                     break;
+                
+                case SceneController.Scene.InGame:
+                    this.HidePlusIcon();
+                    break;
             }
+        }
+
+        public void HidePlusIcon()
+        {
+            this.heart.transform.Find("Plus").gameObject.SetActive(false);
+            this.gold.transform.Find("Plus").gameObject.SetActive(false);
+            this.diamond.transform.Find("Plus").gameObject.SetActive(false);
+        }
+
+        public void ShowPlusIcon()
+        {
+            this.heart.transform.Find("Plus").gameObject.SetActive(true);
+            this.gold.transform.Find("Plus").gameObject.SetActive(true);
+            this.diamond.transform.Find("Plus").gameObject.SetActive(true);
         }
 
         public void ShowGetGold(string count)
