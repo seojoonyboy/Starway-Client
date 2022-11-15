@@ -119,8 +119,6 @@ public class LoginScene : Scene
 
                 if((ResponseCode)response2.code == ResponseCode.OK)
                 {
-                    GameStorage.Instance.OpenSubStorage(new ProfileSonStorage());
-
                     GameStorage.Instance.OpenSubStorage(new PlayerStorage(response.data, response2.data));
 
                     GameStorage.Instance.OpenSubStorage(new ItemStorage());

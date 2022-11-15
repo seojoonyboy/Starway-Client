@@ -681,6 +681,30 @@ namespace com.snowballs.SWHJ.client.model
         public Dictionary<int, ItemDto> PlayerItem;
 
 
+        // 내가 들고있는 프로필 정보.
+        public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
+
+
+        // 내 프로필 정보에 획득한 프로필을 추가한다.
+        public void AddMyProfile(int code)
+        {
+            if (!this.MyProfileData.ContainsKey(code))
+            {
+                this.MyProfileData.Add(code, SBDataSheet.Instance.ProfileSon[code]);
+            }
+        }
+
+        // 내 프로필 정보에 해당 프로필이 있는지 확인한다.
+        public bool CheckMyProfile(int code)
+        {
+            if (this.MyProfileData.ContainsKey(code))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
         // 추후에 PlayerDto에서 받아오도록 변경
         private IDCardInfoSon _idCard;
         public IDCardInfoSon idCard
@@ -1082,7 +1106,7 @@ namespace com.snowballs.SWHJ.client.model
                 switch((ItemDataItemType)data.type)
                 {
                     case ItemDataItemType.ProfileSon:
-                        GameStorage.ProfileSonStorage.AddMyProfile(data.connectCode);
+                        this.AddMyProfile(data.connectCode);
                         break;
                 }
 
@@ -1165,7 +1189,7 @@ namespace com.snowballs.SWHJ.client.model
 
             profileList.Add(newItem);
 
-            GameStorage.ProfileSonStorage.AddMyProfile(profileCode);
+            this.AddMyProfile(profileCode);
 
          //   this.playerDto.profiles = profileList.ToArray();
         }
@@ -4697,31 +4721,6 @@ namespace com.snowballs.SWHJ.client.model
     public class ProfileSonStorage : Storage
     {
         public ProfileSonStorage() { }
-
-        // 내가 들고있는 프로필 정보.
-        public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
-
-
-        // 내 프로필 정보에 획득한 프로필을 추가한다.
-        public void AddMyProfile(int code)
-        {
-            if(!this.MyProfileData.ContainsKey(code))
-            {
-                this.MyProfileData.Add(code, SBDataSheet.Instance.ProfileSon[code]);
-            }
-        }
-
-        // 내 프로필 정보에 해당 프로필이 있는지 확인한다.
-        public bool CheckMyProfile(int code)
-        {
-            if (this.MyProfileData.ContainsKey(code))
-            {
-                return true;
-            }
-
-            return false;
-        }
-
 
         public ProfileSon GetProfileData(Int32 playerDtoProfileCode)
         {
