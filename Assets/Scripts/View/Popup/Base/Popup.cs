@@ -297,8 +297,6 @@ public class Popup : View
 
         // CommonProcessController.PlayButtonSound();
         this.Close();
-        
-        GoodsView.Instance.Show();
     }
 
     public virtual void OnBack()
@@ -336,15 +334,16 @@ public class Popup : View
             PopupRoot.Instance.enabled = false;
         }
         
-        this.CheckMailBoxEnabledCondition();
+        this.CheckGoodsViewCondition();
     }
 
-    private void CheckMailBoxEnabledCondition()
+    private void CheckGoodsViewCondition()
     {
         if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
         {
             if (!PopupRoot.Instance.IsPopupExist())
             {
+                GoodsView.Instance.Show();
                 GoodsView.Instance.MailBox.SetActive(true);
             }
         }

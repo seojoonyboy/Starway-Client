@@ -194,7 +194,6 @@ public class GameConfigPopup : Popup
         this.RefreshVibeButton();
 
         this.RefreshAccount(pB.isSnowballAccount);
-
     }
 
     void RefreshAccount(bool isSnowballAccount)

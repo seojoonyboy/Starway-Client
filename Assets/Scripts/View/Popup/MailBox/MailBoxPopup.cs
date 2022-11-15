@@ -34,6 +34,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI adContext;
     [SerializeField] private TextMeshProUGUI adViewText;
     [SerializeField] private GameObject mailBox;
+    [SerializeField] private GameObject blur;
 
     public float value;
 
@@ -97,6 +98,15 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
         noMessageText.text = LocaleController.GetSystemLocale(10007);
         footerText.text = LocaleController.GetSystemLocale((pB.footerDescLocaleCode.HasValue) ? pB.footerDescLocaleCode.Value : 10006);
+
+        if(pB.posts.Length > 6)
+        {
+            blur.SetActive(true);
+        }
+        else
+        {
+            blur.SetActive(false);
+        }
 
         if ((pB.posts != null && pB.posts.Length != 0) || pB.isADAvailable)
         {
