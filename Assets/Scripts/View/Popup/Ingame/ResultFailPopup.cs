@@ -331,7 +331,8 @@ public class ResultFailPopup : Popup
                         GameStage.Start(requestDto, respDto =>
                         {
                             //프로토콜 response 값으로 하트를 갱신한다.
-                            if (respDto.data.item.usableItems != null)
+                            GameStorage.PlayerStorage.UpdateItem(respDto.data.item.items);
+                            /*if (respDto.data.item.usableItems != null)
                             {
                                 var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
                                 if (respDtoUsableItem != null)
@@ -346,8 +347,8 @@ public class ResultFailPopup : Popup
                                     playerStorage.Heart -= 1;
                                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                                 }
-                            }
-                            
+                            }*/
+
                             LoadingIndicator.Hide();
                             if (respDto.code == (int)ResponseCode.OK)
                             {

@@ -670,8 +670,10 @@ public class BeforeStartPopup : Popup
 
                     CommonProcessController.TrackEvent("Economy", "use_heart", "StartPopup", value: 1);
 
+
+                    GameStorage.PlayerStorage.UpdateItem(respDto.data.item.items);
                     //프로토콜 response 값으로 하트를 갱신한다.
-                    if (respDto.data.item.usableItems != null)
+                    /*if (respDto.data.item.usableItems != null)
                     {
                         var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
                         if (respDtoUsableItem != null)
@@ -686,7 +688,7 @@ public class BeforeStartPopup : Popup
                     else
                     {
                         SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
-                    }
+                    }*/
 
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
 

@@ -561,5 +561,18 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Release, go);
         }
+
+        public void RemoveAllBindEvent()
+        {
+            if (this.Events != null)
+            {
+                foreach(var e in this.Events)
+                {
+                    this.Events.Remove(e.Key.GetHashCode());
+                }
+
+                this.Events = null;
+            }
+        }
     }
 }

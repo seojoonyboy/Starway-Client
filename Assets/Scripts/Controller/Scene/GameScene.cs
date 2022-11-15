@@ -312,7 +312,7 @@ namespace com.snowballs.SWHJ.presenter
             if (unreceivedCardGachaReward == null)
                 unreceivedCardGachaReward = new List<InvokeDto>();
 
-            if (invokeDto.resource == "CardGacha")
+            if (invokeDto.resource == "CardGachaSon")
             {
                 bool isAlreadyExist = unreceivedCardGachaReward
                     .ToList()
