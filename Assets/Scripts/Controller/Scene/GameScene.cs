@@ -1066,11 +1066,6 @@ namespace com.snowballs.SWHJ.presenter
             this.RefreshGoodsView();
         }
 
-        public void InActiveGoodsView()
-        {
-            this.goodsView.gameObject.SetActive(false);
-        }
-
         public void RefreshGameUI(SceneController.Scene scene)
         {
             this.goodsView.SceneChangeRefresh(scene);

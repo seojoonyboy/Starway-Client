@@ -560,6 +560,8 @@ public class RenewMyinfoPopup : Popup
             {
                 ProfilePopup.profileSortCount = -1;
             }
+            
+            GoodsView.Instance.Hide();
         });
     }
 
@@ -599,7 +601,8 @@ public class RenewMyinfoPopup : Popup
             {
                 BusinessPopup.sortCount = -1;
             }
-
+            
+            GoodsView.Instance.Hide();
         });
     }
 
@@ -705,6 +708,8 @@ public class RenewMyinfoPopup : Popup
                 this.Show();
             }
         });
+        
+        GoodsView.Instance.Hide();
     }
 
     List<MyCardMainLeaderView.Param> GetLeaderCardParam()

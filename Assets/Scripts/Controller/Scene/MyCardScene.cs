@@ -247,7 +247,6 @@ namespace com.snowballs.SWHJ.presenter
         public void OnMainMyCard(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
-            GameScene.Instance.InActiveGoodsView();
         }
 
         DG.Tweening.Sequence goodsView;
@@ -295,7 +294,6 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.MyCardMainView.MyCardMainCardView.RefreshScroll();
                     this.SetState(STATE.Main);
-                    GameScene.Instance.InActiveGoodsView();
                     // this.StateChange(STATE.Main);
                     break;
 
@@ -2558,7 +2556,6 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.RefreshTop((STATE)this.State);
 
                     GameScene.Instance.RefreshMenuUI(false);
-                    GameScene.Instance.InActiveGoodsView();
 
                     if(GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
                     {
@@ -2640,7 +2637,6 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.RefreshTop((STATE)this.State);
 
                  //   GameScene.Instance.RefreshMenuUI(false);
-                    GameScene.Instance.InActiveGoodsView();
 
                     break;
 
@@ -2651,8 +2647,6 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
 
                     this.myCardView.RefreshTop((STATE)this.State);
-
-                    GameScene.Instance.InActiveGoodsView();
                     break;
 
 

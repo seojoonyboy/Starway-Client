@@ -131,6 +131,12 @@ namespace com.snowballs.SWHJ.presenter
         private void Start()
         {
             this.BindMainViewEvents();
+            
+            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+            showParam.AddShowList(PaymentItem.NormalTicket);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
+            showParam.AddShowList(PaymentItem.Mileage);
+            GoodsView.Instance.Show(showParam);
         }
 
         private void BindMainViewEvents()
