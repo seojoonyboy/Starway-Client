@@ -12082,10 +12082,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1405843054436344437, guid: 293b4da5bc6d1bf4283feb00dd398a5f, type: 3}
-      propertyPath: fxTouchPurple
-      value: 
-      objectReference: {fileID: 378765621675733043, guid: d6cf759be3321ff4f9c16dde1d413060, type: 3}
     - target: {fileID: 6477099316221851980, guid: 293b4da5bc6d1bf4283feb00dd398a5f, type: 3}
       propertyPath: m_Name
       value: IngameFxResource
