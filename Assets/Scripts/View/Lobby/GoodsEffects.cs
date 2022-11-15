@@ -430,7 +430,7 @@ public class GoodsEffects : MonoBehaviour
                 break;
             case PaymentItem.Gold:
                 //end = new Vector3(2, 894, 0f);
-                end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(340, 910, 0);
+                end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(95, 930, 0);
                 break;                
         }
 
