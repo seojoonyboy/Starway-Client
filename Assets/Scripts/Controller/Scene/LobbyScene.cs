@@ -744,13 +744,14 @@ namespace com.snowballs.SWHJ.presenter
             }
             
             GameScene.Instance.LockBackButton();
+            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            
             Popup.Load("Ingame/BeforeStartPopup", p, (popup, result) =>
             {
-                GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                
                 //인게임 진입시작...
                 if (result.isOnOk)
                 {
+                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
                     GameScene.Instance.MaskController.OnFadeIn(false, () =>
                     {
                         List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
@@ -777,6 +778,12 @@ namespace com.snowballs.SWHJ.presenter
                             });
                         });
                     });
+                }
+                else
+                {
+                    GameScene.Instance.GoodsView.gameObject.SetActive(true);
+                    GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                    GoodsView.Instance.Show();
                 }
             });
 

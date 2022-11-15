@@ -101,8 +101,6 @@ public class BoosterItemView : MonoBehaviour
                 {
                     parmBuffer.refresh();
                 }
-                
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
             });
             return;
         }
