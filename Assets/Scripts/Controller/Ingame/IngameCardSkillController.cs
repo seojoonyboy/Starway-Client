@@ -108,7 +108,7 @@ namespace com.snowballs.Controller
                             }
 
                             int skillBlockFlinkResourceCode = SBDataSheet.Instance
-                                .CardGrade[targetSkillSet.GradeType]
+                                .CardGradeSon[targetSkillSet.GradeType]
                                 .SkillRange;
                             localeAddress = SBDataSheet.Instance.CardExtraResource[skillBlockFlinkResourceCode].Address;
                             fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
