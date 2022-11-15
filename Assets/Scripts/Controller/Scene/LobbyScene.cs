@@ -428,11 +428,16 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnScoreModeBtnClicked(int arg, object selfObj)
         {
+            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            
             BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
             p.scoreModeInfoCode = 2;
             p.lobbyView = this.mainSceneView as LobbyView;
             
-            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) => { });
+            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+            {
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+            });
         }
 
         private void OnPassIconInitialized(int key, object data)
