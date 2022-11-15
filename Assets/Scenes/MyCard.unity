@@ -103771,7 +103771,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 0.526
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -105800,6 +105800,7 @@ MonoBehaviour:
   - {fileID: 1074947691}
   levelTitle: {fileID: 967028910}
   levelText: {fileID: 468098372}
+  levelGauge: {fileID: 2045832340}
   decoTitle: {fileID: 1320191736}
   decoCount: {fileID: 801985569}
   bonusTitle: {fileID: 632607941}

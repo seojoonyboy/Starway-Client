@@ -139,6 +139,7 @@ namespace com.snowballs.SWHJ.client.view
 
             public Func<bool> isAllEquip;
 
+            public bool isGradeUpPlus;
             public bool isAvaliableGradeUp;
 
             public string upgradeText;
@@ -427,6 +428,8 @@ namespace com.snowballs.SWHJ.client.view
 
                     this.gradeValueTitle.text = param.gradeValueTitle;
                     this.gradeValue.text = param.gradeValue;
+
+                    this.gradeUpButton.gameObject.SetActive(param.isGradeUpPlus);
 
                     this.totalTitle.text = param.totalTitle;
                     this.totalScore.text = param.totalScore;

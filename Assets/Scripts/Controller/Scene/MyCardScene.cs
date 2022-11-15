@@ -352,11 +352,11 @@ namespace com.snowballs.SWHJ.presenter
                         LoadingIndicator.Hide();
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
-                        }
-                    });
-
-
+                            GameStorage.PlayerStorage.UpdatePlayerItem(response.data.items);
+                            GameStorage.MyCardStorage.AddCard(response.data.sonCards);
                             this.OpenCardGradeUpResultPopup();
+                        }
+                    });             
                 }
             });
         }
@@ -374,10 +374,9 @@ namespace com.snowballs.SWHJ.presenter
 
             var popup = Popup.Load("CardGradeUpResultPopup", param, (popup, result) =>
             {
-                if (result.isOnOk)
-                {
-                    
-                }
+                this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.LevelUp, true);
+                this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
+                this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
             });
         }
 
@@ -656,11 +655,11 @@ namespace com.snowballs.SWHJ.presenter
 
             preExp += SBDataSheet.Instance.CardLvUpItemInfoSon[data[index].GetItemProductionByLevelUpItem().ConnectCode].Exp;
 
-            if(preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp) 
             {
                 isMaxExp = true;
 
-                if(preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                if(this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     isOverExp = true;
                 }
@@ -688,11 +687,11 @@ namespace com.snowballs.SWHJ.presenter
 
             preExp -= SBDataSheet.Instance.CardLvUpItemInfoSon[data[index].GetItemProductionByLevelUpItem().ConnectCode].Exp;
 
-            if (preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 isMaxExp = true;
 
-                if (preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     isOverExp = true;
                 }
@@ -839,7 +838,10 @@ namespace com.snowballs.SWHJ.presenter
                         int score = cardItem.BlockRemoveScore;
                         int maxPartsCount = cardItem.MaxPartsCount;
 
+                        GameStorage.PlayerStorage.UpdatePlayerItem(response.data.items);
                         GameStorage.MyCardStorage.AddCard(response.data.sonCards);
+
+                        this.LevelItemInit();
 
                         if (levelSection > preLevelSection)
                         {
@@ -2774,7 +2776,7 @@ namespace com.snowballs.SWHJ.presenter
 
             var dataList = SBDataSheet.Instance.CardExpSon.Values.ToList();
             CardExpSon data = new CardExpSon();
-            int level = 0;
+            int level = this.selectedCard.Level;
             if (this.selectedCard != null)
             {
                 //  var dic = SBDataSheet.Instance.CardExpSon.Values;
@@ -2791,7 +2793,15 @@ namespace com.snowballs.SWHJ.presenter
                         level = dataList[i - 1].CardLv;
                         break;
                     }
+                }
 
+                if(this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                {
+                    isMaxExp = true;
+                }
+                else
+                {
+                    isMaxExp = false;
                 }
 
                 float maxValue = data.NeedExp;
@@ -2874,11 +2884,13 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.levelSectionText = (this.selectedCard.LevelUpLevelSection(level) <= this.selectedCard.LevelSection) ? string.Format("{0}단계", this.selectedCard.LevelSection) : string.Format("<color=#EAC955>{0}단계</color>", this.selectedCard.LevelUpLevelSection(level));
 
+                param.isGradeUpPlus = (int)this.selectedCard.grade < GameStorage.MyCardStorage.MaxRankCount;
+
                 param.scoreModeTitle = "스코어 모드 블럭 제거 점수";
                 param.levelScoreTitle = "레벨업 점수";
                 param.levelScore = (!param.isUesExp) ? string.Format("+{0}", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString()) :
                                                                           string.Format("<color=#EAC955>+{0}</color>", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString());
-                param.gradeValueTitle = string.Format("{0}단계 돌파 배율", this.selectedCard.LevelSection);
+                param.gradeValueTitle = string.Format("{0}단계 돌파 배율", (int)this.selectedCard.grade);
                 param.gradeValue = string.Format("X{0}", this.selectedCard.GradeRatio.ConvertCommaString(1));
 
                 param.totalTitle = "총 : ";
@@ -3028,6 +3040,13 @@ namespace com.snowballs.SWHJ.presenter
                 param.levelTitle = "LV.";
                 param.levelText = string.Format("{0}/{1}", this.selectedDecoCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                 param.levelSection = this.selectedDecoCard.LevelSection;
+
+               // CardExpSon data = new CardExpSon();
+                int level = this.selectedDecoCard.Level;
+
+                // 현재 preExp 에 맞는 레벨 데이터 찾기.
+                var expData = SBDataSheet.Instance.CardExpSon[this.selectedDecoCard.Level];
+                param.gaugeValue = (float)((float)(this.selectedDecoCard.Exp + preExp - expData.CumExp) / (float)expData.NeedExp);
 
 
                 param.decoTitle = string.Format("{0}단계 꾸미기 영역", this.selectedDecoCard.LevelSection);
