@@ -344,10 +344,13 @@ public class GameConfigPopup : Popup
         popup.sideContextLocaleCode = data[1].DesLocale;
         popup.yesBtnLocaleCode = data[2].DesLocale;
 
+        this.Hide();
         Popup.Load("NotificationNoticePopup", popup, (pop, result) =>
         {
             if (callback != null)
                 callback();
+            
+            this.Show();
         });
     }
 
