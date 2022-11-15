@@ -22,6 +22,8 @@ namespace Snowballs.Network.Dto
 		public Int32 profile;
 		/// <summary>대표카드</summary>
 		public CardDto[] delegateCards;
+		/// <summary>대표 Son카드</summary>
+		public SonCardDto[] delegateSonCards;
 		/// <summary>대표 화보 사진</summary>
 		public UInt32 delegatePhoto;
 		/// <summary>대표 화보 사진의 매거진 종류      (스테이지, 스페셜)</summary>
@@ -37,10 +39,11 @@ namespace Snowballs.Network.Dto
 		/// <param name="challengeLevel">플레이어 챌린지 레벨</param>
 		/// <param name="profile">장착된 프로필 이미지 코드</param>
 		/// <param name="delegateCards">대표카드</param>
+		/// <param name="delegateSonCards">대표 Son카드</param>
 		/// <param name="delegatePhoto">대표 화보 사진</param>
 		/// <param name="delegatePhotoKind">대표 화보 사진의 매거진 종류      (스테이지, 스페셜)</param>
 		/// <param name="collectCount">보유한 카드 종류 수</param>
-		public PlayerShortDto(UInt32 uid, String name, Int32 stageLevel, Int32 challengeLevel, Int32 profile, CardDto[] delegateCards, UInt32 delegatePhoto, MagazineKind delegatePhotoKind, UInt32 collectCount)
+		public PlayerShortDto(UInt32 uid, String name, Int32 stageLevel, Int32 challengeLevel, Int32 profile, CardDto[] delegateCards, SonCardDto[] delegateSonCards, UInt32 delegatePhoto, MagazineKind delegatePhotoKind, UInt32 collectCount)
 		{
 			this.uid = uid;
 			this.name = name;
@@ -48,6 +51,7 @@ namespace Snowballs.Network.Dto
 			this.challengeLevel = challengeLevel;
 			this.profile = profile;
 			this.delegateCards = delegateCards;
+			this.delegateSonCards = delegateSonCards;
 			this.delegatePhoto = delegatePhoto;
 			this.delegatePhotoKind = delegatePhotoKind;
 			this.collectCount = collectCount;

@@ -135,12 +135,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void SonLevelUp(RequestDto<CardLevelUpDto> data, Action<ResponseDto<SonCardDto>> cb)
+		public static void SonLevelUp(RequestDto<CardLevelUpDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/levelup]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CardLevelUpDto, SonCardDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/levelup", data, (response) =>
+			SBHttp.RequestAPI<CardLevelUpDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/levelup", data, (response) =>
 			{
 				cb(response);
 			});
@@ -148,16 +148,16 @@ namespace Snowballs.Network.API
 
 		/// Son카드 랭크 업
 		/// <summary>
-		/// <para>플레이어가 소지한 Son카드 중 특정 Son카드의 랭크을 상승시킨다.</para>
+		/// <para>플레이어가 소지한 Son카드 중 특정 Son카드의 랭크를 상승시킨다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void SonRankUp(RequestDto<CodeValueDto> data, Action<ResponseDto<SonCardDto>> cb)
+		public static void SonRankUp(RequestDto<CodeValueDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/rankup]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CodeValueDto, SonCardDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/rankup", data, (response) =>
+			SBHttp.RequestAPI<CodeValueDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/rankup", data, (response) =>
 			{
 				cb(response);
 			});
@@ -175,6 +175,23 @@ namespace Snowballs.Network.API
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/rankup/reward]</color> " + JsonUtility.ToJson(data));
 #endif
 			SBHttp.RequestAPI<CodeValueDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/rankup/reward", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 테마 완성 보상 요청
+		/// <summary>
+		/// <para>플레이어가 소지한 테마 완성 보상을 요청한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ThemeReward(RequestDto<CodeValueDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/theme/reward]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeValueDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/theme/reward", data, (response) =>
 			{
 				cb(response);
 			});

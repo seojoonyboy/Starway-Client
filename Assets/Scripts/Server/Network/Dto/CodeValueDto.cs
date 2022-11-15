@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Snowballs.Network.Dto
 {
 	/// <summary>
-	/// <para>Son카드 등급 상승 보상을 받기 위한 정보</para>
+	/// <para>코드 값 정보</para>
 	/// </summary>
 	[Serializable]
 	public class CodeValueDto
@@ -15,7 +15,7 @@ namespace Snowballs.Network.Dto
 		/// <summary>값</summary>
 		public Int32 value;
 		/// <summary>
-		/// <para>Son카드 등급 상승 보상을 받기 위한 정보</para>
+		/// <para>코드 값 정보</para>
 		/// </summary>
 		/// <param name="code">코드</param>
 		/// <param name="value">값</param>
