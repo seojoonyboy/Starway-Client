@@ -1550,7 +1550,20 @@ namespace com.snowballs.SWHJ.client.model
             
             foreach (ItemDto activeItemDto in itemDtos)
             {
-                if (this.playerSubDto.items.ToList().Exists(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code))
+                if (this.playerSubDto.items.ToList().Exists(x => x.code == activeItemDto.code))
+                {
+                    var data = this.playerSubDto.items.ToList().Find(x => x.code == activeItemDto.code);
+                    data = activeItemDto;
+                }
+                else
+                {
+                    var item = this.playerSubDto.items.ToList();
+                    item.Add(activeItemDto);
+
+                    this.playerSubDto.items = item.ToArray();
+                }
+
+                /*if (this.playerSubDto.items.ToList().Exists(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code))
                 {
                     var data = this.playerSubDto.items.ToList().Find(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code);
                     data = activeItemDto;
@@ -1558,7 +1571,7 @@ namespace com.snowballs.SWHJ.client.model
                 else
                 {
                     this.playerSubDto.items.ToList().Add(activeItemDto);
-                }
+                }*/
                 /*var targetList = this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray(); //this.playerSubDto.activeItems.ToList();
 
                 int index = targetList.FindIndex(x => x.code == activeItemDto.code);
