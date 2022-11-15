@@ -834,7 +834,7 @@ namespace com.snowballs.SWHJ.client.model
         
         public string Locale => this.PlayerDto.locale;
 
-        public CardDto[] DelegateCards => this.playerDto.delegateCards;
+     //   public SonCardDto[] DelegateCards => this.playerSubDto.delegateSonCards;
         public UInt32 DelegatePhoto => this.playerDto.delegatePhoto;
         public UInt32 CollectCard => this.playerDto.collectCount;
 
@@ -3460,6 +3460,8 @@ namespace com.snowballs.SWHJ.client.model
 
         
             this.cardBookMainCardResource = new List<CardItem>();
+
+            this.LeaderCards = new List<CardItem>(new CardItem[3]);
 
             #region 카드 테스트로 넣어놓은 코드 
 

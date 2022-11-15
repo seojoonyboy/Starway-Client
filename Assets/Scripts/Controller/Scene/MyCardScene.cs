@@ -340,8 +340,23 @@ namespace com.snowballs.SWHJ.presenter
                 if (result.isOnOk)
                 {
                     // 서버 통신 후 
+                    var networkManager = GameScene.Instance.NetworkManager;
 
-                    this.OpenCardGradeUpResultPopup();
+                    CodeValueDto dto = new CodeValueDto(selectedCard.cardID, (int)selectedCard.grade + 1);
+
+                    RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+                    networkManager.RankUp(requestDto, (response) =>
+                    {
+                        LoadingIndicator.Hide();
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                        }
+                    });
+
+
+                            this.OpenCardGradeUpResultPopup();
                 }
             });
         }
@@ -799,7 +814,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 var networkManager = GameScene.Instance.NetworkManager;
 
-                CardLevelUpDto dto = new CardLevelUpDto(selectedCard.cardID, useLevelItem.ToArray());
+                List<VariationItemDto> dtoItems = new List<VariationItemDto>();
+
+                dtoItems = useLevelItem.FindAll(x => x.count > 0);
+
+                CardLevelUpDto dto = new CardLevelUpDto(selectedCard.cardID, dtoItems.ToArray());
 
                 RequestDto<CardLevelUpDto> requestDto = new RequestDto<CardLevelUpDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -814,13 +833,13 @@ namespace com.snowballs.SWHJ.presenter
                         int preScore = this.selectedCard.BlockRemoveScore;
                         int preMaxPartsCount = this.selectedCard.MaxPartsCount;
 
-                        var cardItem = new MyCardStorage.CardItem(response.data);
+                        var cardItem = new MyCardStorage.CardItem(response.data.sonCards[0]);
                         int level = cardItem.Level;
                         int levelSection = cardItem.LevelSection;
                         int score = cardItem.BlockRemoveScore;
                         int maxPartsCount = cardItem.MaxPartsCount;
 
-                        GameStorage.MyCardStorage.AddCard(response.data);
+                        GameStorage.MyCardStorage.AddCard(response.data.sonCards);
 
                         if (levelSection > preLevelSection)
                         {

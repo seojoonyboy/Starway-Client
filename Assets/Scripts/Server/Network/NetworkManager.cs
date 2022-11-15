@@ -832,7 +832,7 @@ namespace Snowballs.Network
 			});
 		}
 
-		public void RankUp(RequestDto<CodeValueDto> requestDto, Action<ResponseDto<SonCardDto>> callback)
+		public void RankUp(RequestDto<CodeValueDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
 		{
 			GameCard.SonRankUp(requestDto, (response) =>
 			{
@@ -847,7 +847,7 @@ namespace Snowballs.Network
 			});
 		}
 
-		public void LevelUp(RequestDto<CardLevelUpDto> requestDto, Action<ResponseDto<SonCardDto>> callback)
+		public void LevelUp(RequestDto<CardLevelUpDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
 		{
 			GameCard.SonLevelUp(requestDto, (response) =>
 			{

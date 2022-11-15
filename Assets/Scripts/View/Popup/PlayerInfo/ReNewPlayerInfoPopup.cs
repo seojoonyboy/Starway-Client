@@ -75,7 +75,7 @@ public class ReNewPlayerInfoPopup : Popup
         this.SetLocales(
             pB.playerDto.stageLevel,
             pB.playerDto.delegatePhoto,
-            pB.playerDto.delegateCards,
+            pB.playerDto.delegateSonCards,
             pB.playerDto.collectCount
         );
 
@@ -84,7 +84,7 @@ public class ReNewPlayerInfoPopup : Popup
         this.starWayValueText.text = starWayLevel.ToString();
         this.UIDValueText.text = pB.playerDto.uid.ToString();
 
-        var delegateCards = pB.playerDto.delegateCards;
+        var delegateCards = pB.playerDto.delegateSonCards;
 
         //장착한 카드가 없을 때...
         if ((delegateCards == null) || (delegateCards.Length == 0))
