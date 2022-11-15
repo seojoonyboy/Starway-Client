@@ -2236,6 +2236,8 @@ namespace com.snowballs.SWHJ.client.model
 
         public CardItem selectedCard { get; private set; }
 
+        public CardItem selectedDecoCard { get; private set; }
+
         // 남의 카드 감상모드 보기위해 셋팅하는 카드.
         public CardItem enjoyCard { get; private set; }
 
@@ -4309,6 +4311,11 @@ namespace com.snowballs.SWHJ.client.model
         public void SetSelectedCard(CardItem card)
         {
             this.selectedCard = card;
+        }
+
+        public void SetDecoCard(CardItem card)
+        {
+            this.selectedDecoCard = card;
         }
 
         public void SetEnjoyCard(CardItem card)
