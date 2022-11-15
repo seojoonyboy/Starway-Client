@@ -36,6 +36,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text levelUpScoreTitle;
         [SerializeField] private TMP_Text levelUpScore;
 
+        [SerializeField] private TMP_Text autoText;
+        [SerializeField] private TMP_Text releaseText;
+
         ViewState state = ViewState.BonusScore;
 
         public enum ViewState
@@ -74,6 +77,11 @@ namespace com.snowballs.SWHJ.client.view
 
             public string levelUpScoreTitle;
             public string levelUpScore;
+        }
+        public void Start()
+        {
+            this.autoText.text = LocaleController.GetSystemLocale(152);
+            this.releaseText.text = LocaleController.GetSystemLocale(153);
         }
 
         public void Refresh(Param param)

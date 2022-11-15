@@ -40,6 +40,7 @@ namespace com.snowballs.SWHJ.client.view
 
             public WWWFile.DownloadPath skillPath;
             public string skillTitle;
+            public string skillDescTitle;
             public string skillDesc;
 
             public bool isSelected;
@@ -56,6 +57,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private RawImage skillIcon;
         [SerializeField] private TMP_Text skillTitle;
+
+        [SerializeField] private TMP_Text skillDescTitle;
         [SerializeField] private TMP_Text skillDesc;
 
         /*  [SerializeField] private RawImage rewardIcon;
@@ -86,6 +89,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.skillIcon.SetTexture(param.skillPath);
 
             this.skillTitle.text = param.skillTitle;
+            this.skillDescTitle.text = param.skillDescTitle;
             this.skillDesc.text = param.skillDesc;
 
             this.background.color = (param.isSelected) ? this.selectedColor : this.normalColor;

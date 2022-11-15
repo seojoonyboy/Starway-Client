@@ -191,6 +191,8 @@ MonoBehaviour:
   remainingTime: {fileID: 163219225678556661}
   remainingTimeObj: {fileID: 7893029415103997047}
   redDot: {fileID: 3664461241753638336}
+  probabilityText: {fileID: 695112069466502897}
+  detailText: {fileID: 5508571207832204010}
 --- !u!1 &3664461241753638336
 GameObject:
   m_ObjectHideFlags: 0

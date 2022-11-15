@@ -21,6 +21,9 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject redDot;
 
+        [SerializeField] private TMP_Text probabilityText;
+        [SerializeField] private TMP_Text detailText;
+
         public delegate Params OnGetParamDelegate(PackageScrollCellView view, int dataIndex);
         OnGetParamDelegate onGetParamDelegate;
 
@@ -40,6 +43,9 @@ namespace com.snowballs.SWHJ.client.view
             public DateTime endTime;
             //  public RectTransform trans;
             public bool isRedDot;
+
+            public string probabilityText;
+            public string detailText;
         }
 
         public enum EVENT
@@ -57,7 +63,10 @@ namespace com.snowballs.SWHJ.client.view
 
                 this.redDot.gameObject.SetActive(p.isRedDot);
 
-               // this.group.transform.localScale = Vector3.one;
+                this.probabilityText.text = p.probabilityText;
+                this.detailText.text = p.detailText;
+
+                // this.group.transform.localScale = Vector3.one;
 
                 /*if (!this.group.tween.IsPlaying())
                 {

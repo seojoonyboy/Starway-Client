@@ -69,6 +69,7 @@ MonoBehaviour:
   row2CellViewPrefab: {fileID: 3779903926951493228, guid: f005a506871470943b82676003845374, type: 3}
   row3CellViewPrefab: {fileID: 2212251251735274051, guid: 95a724e18b1423c4e8d9623160674a0f, type: 3}
   footerCellViewPrefab: {fileID: 8960191720302021681, guid: 5de5e1ab3c224584897d295be5e84063, type: 3}
+  resetText: {fileID: 2167240135523999889}
 --- !u!1 &134686287117808086
 GameObject:
   m_ObjectHideFlags: 0

@@ -37,8 +37,8 @@ namespace com.snowballs.SWHJ.client.view
                 return this.myCardSelectLevelView;
             }
         }
-        
-        
+
+
         [SerializeField] private MyCardSelectSkillView myCardSelectSkillView;
 
         public MyCardSelectSkillView MyCardSelectSkillView
@@ -156,7 +156,7 @@ namespace com.snowballs.SWHJ.client.view
             public string exp;
             public float gaugeValue;
 
-           // public int gaugeColor;
+            // public int gaugeColor;
 
             public bool isUesExp;
         }
@@ -255,6 +255,20 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject bonusScoreGroup;
 
+
+        [SerializeField] private TMP_Text enjoyText;
+        [SerializeField] private TMP_Text messageText;
+        [SerializeField] private TMP_Text decoText;
+
+        [SerializeField] private TMP_Text bottomLevelUpText;
+        [SerializeField] private TMP_Text bottomCardSkillText;
+        [SerializeField] private TMP_Text bottomRewardText;
+        [SerializeField] private TMP_Text bottomDecoText;
+        [SerializeField] private TMP_Text bottomFullPartsText;
+
+        [SerializeField] private TMP_Text autoText;
+        [SerializeField] private TMP_Text levelUpTryText;
+
         bool isSetScrollPosition;
         public enum EVENT
         {
@@ -269,7 +283,7 @@ namespace com.snowballs.SWHJ.client.view
 
             Back,
             Help,
-            Lobby, 
+            Lobby,
 
             GradeUp,
             LevelHelp,
@@ -282,6 +296,22 @@ namespace com.snowballs.SWHJ.client.view
             Skill,
             Reward,
             Decorate,
+        }
+
+        public void Start()
+        {
+            this.enjoyText.text = LocaleController.GetSystemLocale(398);
+            this.messageText.text = LocaleController.GetSystemLocale(358);
+            this.decoText.text = LocaleController.GetSystemLocale(359);
+
+            this.bottomLevelUpText.text = LocaleController.GetSystemLocale(360);
+            this.bottomCardSkillText.text = LocaleController.GetSystemLocale(363);
+            this.bottomRewardText.text = LocaleController.GetSystemLocale(364);
+            this.bottomDecoText.text = LocaleController.GetSystemLocale(366);
+            this.bottomFullPartsText.text = "풀파츠\n장착중 <-----";
+
+            this.autoText.text = LocaleController.GetSystemLocale(361);
+            this.levelUpTryText.text = LocaleController.GetSystemLocale(362);
         }
 
         public void ChangeView(ViewState state, bool isImmediate = false)
@@ -332,7 +362,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.cardState = param.cardState;
 
-            switch(param.cardState)
+            switch (param.cardState)
             {
                 case CardState.Enable:
                     this.detailButtons.gameObject.SetActive(true);
@@ -363,7 +393,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.levelUpButton.gameObject.SetActive(false);
 
                     this.decoButton.gameObject.SetActive(false);
-                   // this.fullPartsDecoAreaButton.gameObject.SetActive(false);
+                    // this.fullPartsDecoAreaButton.gameObject.SetActive(false);
                     this.blind.gameObject.SetActive(true);
 
                     this.enableMenu.gameObject.SetActive(false);
@@ -400,7 +430,7 @@ namespace com.snowballs.SWHJ.client.view
                 }
             }
 
-            switch(param.cardState)
+            switch (param.cardState)
             {
                 case CardState.Disable:
                     this.gradeUpButton.gameObject.SetActive(false);
@@ -476,29 +506,29 @@ namespace com.snowballs.SWHJ.client.view
 
             this.card.Refresh(param.cardParam);
 
-         /*   if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Max)
-            {
-                this.gauge.gameObject.SetActive(false);
-                this.upgrade.gameObject.SetActive(false);
-                this.max.gameObject.SetActive(true);
-            }
-            else
-            {
-                this.max.gameObject.SetActive(false);
+            /*   if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Max)
+               {
+                   this.gauge.gameObject.SetActive(false);
+                   this.upgrade.gameObject.SetActive(false);
+                   this.max.gameObject.SetActive(true);
+               }
+               else
+               {
+                   this.max.gameObject.SetActive(false);
 
-                if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Over)
-                {
-                    this.upgrade.gameObject.SetActive(true);
-                    this.gauge.gameObject.SetActive(false);
-                }
-                else
-                {
-                    this.upgrade.gameObject.SetActive(false);
-                    this.gauge.gameObject.SetActive(true);
-                    this.gauge.Refresh(param.gaugeParam);
-                }
-            }
-         */
+                   if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Over)
+                   {
+                       this.upgrade.gameObject.SetActive(true);
+                       this.gauge.gameObject.SetActive(false);
+                   }
+                   else
+                   {
+                       this.upgrade.gameObject.SetActive(false);
+                       this.gauge.gameObject.SetActive(true);
+                       this.gauge.Refresh(param.gaugeParam);
+                   }
+               }
+            */
             for (int i = 0; i < this.skills.Count; i++)
             {
                 if (param.skillParams.Count > i && param.skillParams[i] != null)

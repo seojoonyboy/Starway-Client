@@ -247,6 +247,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnMainMyCard(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+            //GameScene.Instance.InActiveGoodsView();
         }
 
         DG.Tweening.Sequence goodsView;
@@ -260,8 +261,8 @@ namespace com.snowballs.SWHJ.presenter
             showParam.AddShowList(PaymentItem.FreeDiamond);
             showParam.AddShowList(PaymentItem.Gold);
             GoodsView.Instance.Show(showParam);
-            
-            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+
+            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
 
         public void OnCardBook(GameObject go)
@@ -294,6 +295,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.MyCardMainView.MyCardMainCardView.RefreshScroll();
                     this.SetState(STATE.Main);
+                    //GameScene.Instance.InActiveGoodsView();
                     // this.StateChange(STATE.Main);
                     break;
 
@@ -357,7 +359,7 @@ namespace com.snowballs.SWHJ.presenter
                             GameStorage.MyCardStorage.AddCard(response.data.sonCards);
                             this.OpenCardGradeUpResultPopup();
                         }
-                    });             
+                    });
                 }
             });
         }
@@ -366,12 +368,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             CardGradeUpResultPopup.Params param = new CardGradeUpResultPopup.Params();
 
-            param.Code = 60;
+            param.Code = 106;
 
             param.cardParam = ViewController.GetLargeCardView(this.selectedCard);
             param.resultGrade = (int)this.selectedCard.grade;
-            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", this.selectedCard.GetGradeRatio(this.selectedCard.grade - 1), this.selectedCard.GradeRatio);
-            param.rewardDesc = string.Format("{0}★ 카드 스킬, 보상 해금", (int)this.selectedCard.grade);
+            param.ratioDesc = string.Format(LocaleController.GetSystemLocale(381), this.selectedCard.GetGradeRatio(this.selectedCard.grade - 1), this.selectedCard.GradeRatio);
+            param.rewardDesc = LocaleController.GetSystemLocale(377); //string.Format("{0}★ 카드 스킬, 보상 해금", (int)this.selectedCard.grade);
 
             var popup = Popup.Load("CardGradeUpResultPopup", param, (popup, result) =>
             {
@@ -386,10 +388,13 @@ namespace com.snowballs.SWHJ.presenter
         {
             CardGradeUpPopup.Params param = new CardGradeUpPopup.Params();
 
-            param.Code = 60;
+            param.Code = 105;
 
             param.itemPath = TextureController.GetTexturePath(this.selectedCard.CardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
 
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[3].DesLocale;
+            param.noBtnLocaleCode = data[2].DesLocale;
 
             int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem);
 
@@ -398,10 +403,10 @@ namespace com.snowballs.SWHJ.presenter
             param.leftGrade = (int)this.selectedCard.grade;
             param.rightGrade = param.leftGrade + 1;
 
-            param.ratioDesc = string.Format("= 카드 돌파 배율 x{0} > {1}", this.selectedCard.GradeRatio, this.selectedCard.NextGradeRatio);
-            param.rewardDesc = "돌파 보상 > 카드 스킬, 보상 해금";
+            param.ratioDesc = string.Format(LocaleController.GetSystemLocale(381), this.selectedCard.GradeRatio, this.selectedCard.NextGradeRatio);
+            param.rewardDesc = LocaleController.GetSystemLocale(377);
 
-            param.countTitle = "보유카드";
+            param.countTitle = "MH님.이거로케일없어요.";
             param.countMaxValue = "/1";
             param.countValue = itemCount.ToString();
 
@@ -583,21 +588,21 @@ namespace com.snowballs.SWHJ.presenter
         {
             this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Decorate);
 
-          /*  var decoCount = GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
+            /*  var decoCount = GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
 
-            this.myCardView.MyCardSelectView.MyCardSelectDecorationView.SetData(decoCount, 1030, (cell, dataIndex) =>
-            {
-                return this.GetDecorateSetParam(dataIndex);
-            }, (cell, dataIndex) =>
-            {
-                OnDecoItemProbability();
-            }, (cell, dataIndex) =>
-            {
-                OnDecoItemDetail();
-            }, (dataIndex) =>
-            {
-                selectedDecoPackageIndex = dataIndex;
-            });*/
+              this.myCardView.MyCardSelectView.MyCardSelectDecorationView.SetData(decoCount, 1030, (cell, dataIndex) =>
+              {
+                  return this.GetDecorateSetParam(dataIndex);
+              }, (cell, dataIndex) =>
+              {
+                  OnDecoItemProbability();
+              }, (cell, dataIndex) =>
+              {
+                  OnDecoItemDetail();
+              }, (dataIndex) =>
+              {
+                  selectedDecoPackageIndex = dataIndex;
+              });*/
         }
 
         ////////////////////////////////////////////////////////////////////////////////////  임시.
@@ -650,17 +655,17 @@ namespace com.snowballs.SWHJ.presenter
 
             int index = int.Parse(go.name);
 
-         //   data[index].
+            //   data[index].
             useLevelItem.Find(x => x.code == data[index].LevelUpItem).count += 1;
             //  levelItems[index].use += 1;
 
             preExp += SBDataSheet.Instance.CardLvUpItemInfoSon[data[index].GetItemProductionByLevelUpItem().ConnectCode].Exp;
 
-            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp) 
+            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 isMaxExp = true;
 
-                if(this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     isOverExp = true;
                 }
@@ -723,7 +728,7 @@ namespace com.snowballs.SWHJ.presenter
             });
 
             // max 값이면 리턴.
-            if(this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 return;
             }
@@ -740,8 +745,8 @@ namespace com.snowballs.SWHJ.presenter
 
                 if (myItem.ContainsKey(data[i].LevelUpItem))
                 {
-                   // var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
-                   
+                    // var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
+
                     int CountValue = (int)myItem[data[i].LevelUpItem].value - (int)useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
 
                     for (int j = 1; j <= CountValue; j++)
@@ -766,7 +771,7 @@ namespace com.snowballs.SWHJ.presenter
                             isMaxExp = false;
                             isOverExp = false;
                         }
-                    }      
+                    }
                 }
             }
 
@@ -789,15 +794,15 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
 
-            if(GameStorage.PlayerStorage.Gold < price)
+            if (GameStorage.PlayerStorage.Gold < price)
             {
-                Toast.Active("골드가 부족합니다", 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(12201), 0.5f);
                 return;
             }
 
             if (isOverExp)
             {
-                ViewController.OpenConfirmPopup("경험치 초과", "레벨업에 필요한 경험치가\n초과되었습니다.\n\n그대로 진행하시겠습니까?", (isOk) =>
+                ViewController.OpenYesNoPopup(112, (isOk) =>
                 {
                     if (isOk)
                     {
@@ -852,16 +857,16 @@ namespace com.snowballs.SWHJ.presenter
 
                             param.previousLevel = string.Format("LV. {0}", preLevel);
                             param.previousSectionLevel = preLevelSection;
-                            param.previousSectionLevelText = string.Format("{0}단계", param.previousSectionLevel);
+                            param.previousSectionLevelText = string.Format("{0}이거로케일없어요.", param.previousSectionLevel);
 
                             param.currentLevel = string.Format("LV. {0}", level);
                             param.currentSectionLevel = levelSection;
-                            param.currentSectionLevelText = string.Format("{0}단계", param.currentSectionLevel);
+                            param.currentSectionLevelText = string.Format("{0}이거로케일없어요.", param.currentSectionLevel);
 
-                            param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", (score - preScore).ConvertCommaString());
-                            param.decoAreaCountDesc = string.Format("꾸미기 영역 증가 <color=#C93C3C>+{0}</color> 증가", maxPartsCount - preMaxPartsCount);
+                            param.levelScoreDesc = string.Format(LocaleController.GetSystemLocale(371), (score - preScore).ConvertCommaString());
+                            param.decoAreaCountDesc = string.Format(LocaleController.GetSystemLocale(372), maxPartsCount - preMaxPartsCount);
 
-                            param.Code = 66;
+                            param.Code = 111;
 
                             var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
                             {
@@ -877,9 +882,9 @@ namespace com.snowballs.SWHJ.presenter
 
                             param.previousLevel = string.Format("LV. {0}", preLevel);
                             param.currentLevel = string.Format("LV. {0}", level);
-                            param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", (score - preScore).ConvertCommaString()) ;
+                            param.levelScoreDesc = string.Format(LocaleController.GetSystemLocale(371), (score - preScore).ConvertCommaString());
 
-                            param.Code = 66;
+                            param.Code = 111;
 
                             var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
                             {
@@ -888,7 +893,7 @@ namespace com.snowballs.SWHJ.presenter
                             });
                         }
 
-                      
+
                     }
                 });
             }
@@ -923,7 +928,7 @@ namespace com.snowballs.SWHJ.presenter
                             LoadingIndicator.Hide();
 
                             this.selectedCard.ReceiveSkillReward((CardGradeType)(index + 1));
-                          //  this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam(), false);
+                            //  this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam(), false);
                             //  this.myCardView.MyCardMainView.Refresh(this.GetLeaderCardParam());
                             // this.myCardView.MyCardMainView.RefreshScroll();
                             this.myCardView.MyCardSelectView.MyCardSelectRewardView.Refresh(this.GetMyCardSelectRewardView());
@@ -974,7 +979,7 @@ namespace com.snowballs.SWHJ.presenter
             showParam.AddShowList(PaymentItem.FreeDiamond);
             showParam.AddShowList(PaymentItem.Gold);
             GoodsView.Instance.Show(showParam);
-            
+
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
             this.SetState(STATE.Main);
@@ -1008,64 +1013,64 @@ namespace com.snowballs.SWHJ.presenter
 
                 itemParam.itemPath = TextureController.GetTexturePath(data[i].GetItemProductionByLevelUpItem().GetItemResourceByIconImage());
 
-                
-                    LevelItem levelItem;
+
+                LevelItem levelItem;
                 VariationItemDto useItem;
 
-                    if (myItem.ContainsKey(data[i].LevelUpItem))
-                    {
-                        levelItem = new LevelItem(data[i].LevelUpItem, (int)myItem[data[i].LevelUpItem].value); 
-                        itemParam.count = myItem[data[i].LevelUpItem].value.ConvertCommaString();
-                    }
-                    else
-                    {
-                        levelItem = new LevelItem(data[i].LevelUpItem, 0);
-                        itemParam.count = levelItem.count.ConvertCommaString();
-                    }
+                if (myItem.ContainsKey(data[i].LevelUpItem))
+                {
+                    levelItem = new LevelItem(data[i].LevelUpItem, (int)myItem[data[i].LevelUpItem].value);
+                    itemParam.count = myItem[data[i].LevelUpItem].value.ConvertCommaString();
+                }
+                else
+                {
+                    levelItem = new LevelItem(data[i].LevelUpItem, 0);
+                    itemParam.count = levelItem.count.ConvertCommaString();
+                }
 
 
-                    if (useLevelItem.Exists(x => x.code == data[i].LevelUpItem))
-                    {
-                        useItem = useLevelItem.Find(x => x.code == data[i].LevelUpItem);
-                        itemParam.use = useItem.count.ConvertCommaString();
-                    }
-                    else
-                    {
-                        useItem = new VariationItemDto(data[i].LevelUpItem, 0);
-                        itemParam.count = levelItem.count.ConvertCommaString();
+                if (useLevelItem.Exists(x => x.code == data[i].LevelUpItem))
+                {
+                    useItem = useLevelItem.Find(x => x.code == data[i].LevelUpItem);
+                    itemParam.use = useItem.count.ConvertCommaString();
+                }
+                else
+                {
+                    useItem = new VariationItemDto(data[i].LevelUpItem, 0);
+                    itemParam.count = levelItem.count.ConvertCommaString();
 
-                        useLevelItem.Add(useItem);
-                    }
+                    useLevelItem.Add(useItem);
+                }
 
-                    itemParam.count = (levelItem.count - useItem.count).ConvertCommaString();
+                itemParam.count = (levelItem.count - useItem.count).ConvertCommaString();
 
-                    if (levelItem.count - useItem.count < 1)
-                    {
-                        itemParam.plusState = MyCardLevelItemView.State.NotAvaliable;
-                    }
-                    else
-                    {
-                        itemParam.plusState = MyCardLevelItemView.State.Avaliable;
-                    }
+                if (levelItem.count - useItem.count < 1)
+                {
+                    itemParam.plusState = MyCardLevelItemView.State.NotAvaliable;
+                }
+                else
+                {
+                    itemParam.plusState = MyCardLevelItemView.State.Avaliable;
+                }
 
-                    if (useItem.count == 0)
-                    {
-                        itemParam.minusState = MyCardLevelItemMinusView.State.NotAvaliable;
-                    }
-                    else
-                    {
-                        itemParam.minusState = MyCardLevelItemMinusView.State.Avaliable;
-                    }
+                if (useItem.count == 0)
+                {
+                    itemParam.minusState = MyCardLevelItemMinusView.State.NotAvaliable;
+                }
+                else
+                {
+                    itemParam.minusState = MyCardLevelItemMinusView.State.Avaliable;
+                }
 
 
-                    if (isMaxExp)
-                    {
-                        itemParam.plusState = MyCardLevelItemView.State.Max;
-                      //  itemParam.minusState = MyCardLevelItemMinusView.State.Avaliable;
-                    }
+                if (isMaxExp)
+                {
+                    itemParam.plusState = MyCardLevelItemView.State.Max;
+                    //  itemParam.minusState = MyCardLevelItemMinusView.State.Avaliable;
+                }
 
                 param.itemParams.Add(itemParam);
-           
+
             }
 
             int price = 0;
@@ -1110,23 +1115,24 @@ namespace com.snowballs.SWHJ.presenter
 
                 skillParam.skillPath = this.selectedCard.GetSkillIconPath((CardGradeType)(i + 1));
                 skillParam.skillTitle = string.Format("{0}★", i + 1);
+                skillParam.skillDescTitle = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
                 skillParam.skillDesc = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
                 skillParam.isSelected = false;
                 if (i < (int)this.selectedCard.grade - 1)
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Previous;
-                  //  skillParam.skillTitle = LocaleController.GetSystemLocale(75);
+                    //  skillParam.skillTitle = LocaleController.GetSystemLocale(75);
                 }
                 else if (i == (int)this.selectedCard.grade - 1)
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Current;
                     skillParam.isSelected = true;
-                //    skillParam.skillTitle = LocaleController.GetSystemLocale(50);
+                    //    skillParam.skillTitle = LocaleController.GetSystemLocale(50);
                 }
                 else
                 {
                     skillParam.skillState = MyCardSkillView.SkillState.Next;
-                //    skillParam.skillTitle = LocaleController.GetSystemLocale(52);
+                    //    skillParam.skillTitle = LocaleController.GetSystemLocale(52);
                 }
 
                 param.itemParams.Add(skillParam);
@@ -1144,6 +1150,7 @@ namespace com.snowballs.SWHJ.presenter
             for (int i = 0; i < GameStorage.MyCardStorage.GradeMaxValue; i++)
             {
                 MyCardRewardItemView.Params rewardParam = new MyCardRewardItemView.Params();
+                rewardParam.receiveText = LocaleController.GetSystemLocale(183);
                 rewardParam.rewardTitle = string.Format("{0}★", i + 1);
 
                 rewardParam.rewardText = this.selectedCard.GetSkillRewardLocale((CardGradeType)(i + 1));
@@ -1151,7 +1158,7 @@ namespace com.snowballs.SWHJ.presenter
                 rewardParam.rewardValue = this.selectedCard.GetSkillRewardValue((CardGradeType)(i + 1)).ConvertCommaString();
                 rewardParam.isSelected = false;
 
-                if(i == (int)this.selectedCard.grade - 1)
+                if (i == (int)this.selectedCard.grade - 1)
                 {
                     rewardParam.isSelected = true;
                 }
@@ -1279,8 +1286,11 @@ namespace com.snowballs.SWHJ.presenter
         {
             MyCardSortPopup.Params param = new MyCardSortPopup.Params();
 
-            param.Code = 60;
+            param.Code = 107;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[5].DesLocale;
 
             param.itemParams = this.GetMyCardSortItemParam();
 
@@ -1306,31 +1316,31 @@ namespace com.snowballs.SWHJ.presenter
             List<MyCardSortPopup.ItemParam> param = new List<MyCardSortPopup.ItemParam>();
 
             MyCardSortPopup.ItemParam item1 = new MyCardSortPopup.ItemParam();
-            item1.title = "획득";
+            item1.title = LocaleController.GetSystemLocale(172);
             item1.type = SortType.Acquired;
             item1.isOn = GameStorage.MyCardSortType == (int)item1.type;
             param.Add(item1);
 
             MyCardSortPopup.ItemParam item2 = new MyCardSortPopup.ItemParam();
-            item2.title = "업데이트";
+            item2.title = LocaleController.GetSystemLocale(173);
             item2.type = SortType.Update;
             item2.isOn = GameStorage.MyCardSortType == (int)item2.type; ;
             param.Add(item2);
 
             MyCardSortPopup.ItemParam item3 = new MyCardSortPopup.ItemParam();
-            item3.title = "등급";
+            item3.title = LocaleController.GetSystemLocale(174);
             item3.type = SortType.Grade;
             item3.isOn = GameStorage.MyCardSortType == (int)item3.type; ;
             param.Add(item3);
 
             MyCardSortPopup.ItemParam item4 = new MyCardSortPopup.ItemParam();
-            item4.title = "레벨";
+            item4.title = LocaleController.GetSystemLocale(175);
             item4.type = SortType.Level;
             item4.isOn = GameStorage.MyCardSortType == (int)item4.type; ;
             param.Add(item4);
 
             MyCardSortPopup.ItemParam item5 = new MyCardSortPopup.ItemParam();
-            item5.title = "스코어모드 점수";
+            item5.title = LocaleController.GetSystemLocale(176);
             item5.type = SortType.BattleModeScore;
             item5.isOn = GameStorage.MyCardSortType == (int)item5.type; ;
             param.Add(item5);
@@ -1410,7 +1420,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     GameStorage.MyCardStorage.SetCardBookMainCardResource(ViewController.GetFilterOrderCardItem(false, param.selectedList));
                     //      GameStorage.MyCardStorage.SetMySortCardDataList();
-                    
+
                     cardBookSelectedList = param.selectedList;
                     //   GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
 
@@ -1432,9 +1442,10 @@ namespace com.snowballs.SWHJ.presenter
         {
             MyCardSortPopup.Params param = new MyCardSortPopup.Params();
 
-            param.Code = 60;
+            param.Code = 107;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
-
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[5].DesLocale;
             param.itemParams = this.GetMyCardSortItemParam();
 
             var popup = Popup.Load("MyCardSortPopup", param, (popup, result) =>
@@ -1462,7 +1473,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-      
+
 
         public void OnCardBookOrder(SwitchToggle go)
         {
@@ -1487,11 +1498,11 @@ namespace com.snowballs.SWHJ.presenter
             this.selectedCard = card;
             GameStorage.MyCardStorage.SetSelectedCard(selectedCard);
         }
-        
+
 
         void OnThemeCard(MyCardCardBookThemeView.ThemeInfo info)
         {
-        //    int index = int.Parse(go.name);
+            //    int index = int.Parse(go.name);
 
             SBDebug.Log("themeIndex = " + info.themeIndex);
             SBDebug.Log("cardIndex = " + info.cardIndex);
@@ -1521,7 +1532,7 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnThemeReward(int dataIndex)
         {
-           // int index = int.Parse(go.name);
+            // int index = int.Parse(go.name);
 
             SBDebug.Log("Index = " + dataIndex);
 
@@ -1536,13 +1547,13 @@ namespace com.snowballs.SWHJ.presenter
 
             var popup = Popup.Load("ThemeRewardPopup", param, (popup, result) =>
             {
-             
+
             });
         }
 
         void OnThemeReceive(int dataIndex)
         {
-           // int index = int.Parse(go.name);
+            // int index = int.Parse(go.name);
 
             SBDebug.Log("Index = " + dataIndex);
         }
@@ -1553,8 +1564,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
-            param.Code = 60;
+            param.Code = 108;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[4].DesLocale;
 
             param.datas = new EnhancedUI.SmallList<Data>();
 
@@ -1570,7 +1585,7 @@ namespace com.snowballs.SWHJ.presenter
             List<int> themeSelectedList = new List<int>();
 
 
-            if(this.themeSelectedList.ContainsKey(FilterType.Theme))
+            if (this.themeSelectedList.ContainsKey(FilterType.Theme))
             {
                 themeSelectedList = this.themeSelectedList[FilterType.Theme];
             }
@@ -1603,9 +1618,10 @@ namespace com.snowballs.SWHJ.presenter
         {
             MyCardSortPopup.Params param = new MyCardSortPopup.Params();
 
-            param.Code = 60;
+            param.Code = 107;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
-
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[5].DesLocale;
             param.itemParams = new List<MyCardSortPopup.ItemParam>();
 
             MyCardSortPopup.ItemParam item1 = new MyCardSortPopup.ItemParam();
@@ -1615,7 +1631,7 @@ namespace com.snowballs.SWHJ.presenter
             param.itemParams.Add(item1);
 
             MyCardSortPopup.ItemParam item2 = new MyCardSortPopup.ItemParam();
-            item2.title = "업데이트";
+            item2.title = LocaleController.GetSystemLocale(173);
             item2.type = SortType.Update;
             item2.isOn = GameStorage.MyCardThemeSortType == (int)item2.type; ;
             param.itemParams.Add(item2);
@@ -1627,7 +1643,7 @@ namespace com.snowballs.SWHJ.presenter
                     var sortPopup = (MyCardSortPopup)popup;
 
                     GameStorage.MyCardThemeSortType = (int)sortPopup.SelectedSortType;
-                 
+
                     this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText(sortPopup.SelectedSortType));
 
                     GameStorage.ThemeStorage.SetSortThemeList(ViewController.GetFilterOrderThemeItem(this.themeSelectedList));
@@ -1648,18 +1664,19 @@ namespace com.snowballs.SWHJ.presenter
         {
             MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
-            param.Code = 60;
+            param.Code = 110;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
             param.type = MyCardSelectPopup.PopupType.NoramlMode;
 
-            param.noneText = "보유한 카드가 없습니다.";
-
+            param.noneText = LocaleController.GetSystemLocale(511);
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[1].DesLocale;
             var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
             {
                 if (result.isOnOk)
                 {
-                     var selectPopup = (MyCardSelectPopup)popup;
+                    var selectPopup = (MyCardSelectPopup)popup;
 
                     List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
 
@@ -1689,7 +1706,7 @@ namespace com.snowballs.SWHJ.presenter
                         }
                     }
 
-                    if(GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
+                    if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
                     {
                         return;
                     }
@@ -1730,14 +1747,15 @@ namespace com.snowballs.SWHJ.presenter
         {
             MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
-            param.Code = 60;
+            param.Code = 110;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
             param.type = MyCardSelectPopup.PopupType.BattleMode;
             param.artistCount = 8; // 임시임.
 
-            param.noneText = "보유한 카드가 없습니다.";
-
+            param.noneText = LocaleController.GetSystemLocale(511);
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[1].DesLocale;
             var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
             {
                 if (result.isOnOk)
@@ -1843,7 +1861,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
             {
-                Toast.Active("장착 가능한 카드가 없습니다.", 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
                 return;
             }
 
@@ -1945,7 +1963,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             if (GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
             {
-                Toast.Active("장착 가능한 카드가 없습니다.", 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
                 return;
             }
 
@@ -2048,7 +2066,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             foreach (var list in this.myCardSelectedList)
             {
-                if(list.Value.Count > 0)
+                if (list.Value.Count > 0)
                 {
                     return true;
                 }
@@ -2087,26 +2105,26 @@ namespace com.snowballs.SWHJ.presenter
         {
             string sortText = string.Empty;
 
-            switch(type)
+            switch (type)
             {
                 case SortType.Acquired:
-                    sortText = "획득순";
+                    sortText = LocaleController.GetSystemLocale(172);
                     break;
 
                 case SortType.Update:
-                    sortText = "업데이트순";
+                    sortText = LocaleController.GetSystemLocale(173);
                     break;
 
                 case SortType.Grade:
-                    sortText = "등급순";
+                    sortText = LocaleController.GetSystemLocale(174);
                     break;
 
                 case SortType.Level:
-                    sortText = "레벨순";
+                    sortText = LocaleController.GetSystemLocale(175);
                     break;
 
                 case SortType.BattleModeScore:
-                    sortText = "스코어순";
+                    sortText = LocaleController.GetSystemLocale(176);
                     break;
 
                 case SortType.Complete:
@@ -2134,7 +2152,7 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.SetData(themeList.Count, (OrderType)GameStorage.MyCardThemeOrderType, (cell, cellIndex, dataIndex) =>
             {
                 // 해당 리스트, 배열의 아이템 인덱스 값.
-              //  int index = cell.Di + dataIndex;
+                //  int index = cell.Di + dataIndex;
                 return this.GetMyCardThemeCellViewParam(dataIndex);
             });
         }
@@ -2169,14 +2187,15 @@ namespace com.snowballs.SWHJ.presenter
 
             MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
-            param.Code = 60;
+            param.Code = 113;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
             param.type = MyCardSelectPopup.PopupType.Decoration;
             param.decoCard = this.selectedDecoCard;
 
-            param.noneText = "보유한 카드가 없습니다.";
-
+            param.noneText = LocaleController.GetSystemLocale(511);
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[1].DesLocale;
             var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
             {
                 if (result.isOnOk)
@@ -2516,7 +2535,7 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.Main:
-  
+
                     // GameStorage.MyCardStorage.UpdateMyCardDataList();
                     // GameStorage.MyCardStorage.SetMySortCardDataList();
 
@@ -2545,8 +2564,8 @@ namespace com.snowballs.SWHJ.presenter
                     }, (dataIndex) =>
                     {
                         selectedDecoPackageIndex = dataIndex;
-                      //  this.ScrollViewChanged();
-                      //  this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
+                        //  this.ScrollViewChanged();
+                        //  this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
                     });
 
                     this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefresh(this.GetDecorateParam());
@@ -2556,8 +2575,9 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.RefreshTop((STATE)this.State);
 
                     GameScene.Instance.RefreshMenuUI(false);
+                    //GameScene.Instance.InActiveGoodsView();
 
-                    if(GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
+                    if (GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
                     {
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration, true);
                         MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -2599,10 +2619,10 @@ namespace com.snowballs.SWHJ.presenter
                     showParam.AddShowList(PaymentItem.FreeDiamond);
                     showParam.AddShowList(PaymentItem.Gold);
                     GoodsView.Instance.Show(showParam);
-                    
+
                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
-                  //  GameScene.Instance.InActiveGoodsView();
+                    //  GameScene.Instance.InActiveGoodsView();
                     break;
 
 
@@ -2636,7 +2656,8 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.RefreshTop((STATE)this.State);
 
-                 //   GameScene.Instance.RefreshMenuUI(false);
+                    //   GameScene.Instance.RefreshMenuUI(false);
+                   // GameScene.Instance.InActiveGoodsView();
 
                     break;
 
@@ -2647,6 +2668,8 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
 
                     this.myCardView.RefreshTop((STATE)this.State);
+
+                    //GameScene.Instance.InActiveGoodsView();
                     break;
 
 
@@ -2734,40 +2757,40 @@ namespace com.snowballs.SWHJ.presenter
             param.items = cardParams;
 
 
-            param.scoreModeTitle = "대결모드 보너스 점수";
-            param.blockScoreTitle = "블럭 제거 점수";
+            param.scoreModeTitle = LocaleController.GetSystemLocale(154);
+            param.blockScoreTitle = LocaleController.GetSystemLocale(155);
 
             var totalDecoScore = GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore;
 
-            param.cardDecoTitle = "카드꾸미기 점수";
+            param.cardDecoTitle = LocaleController.GetSystemLocale(157);
             param.cardDecoScore = totalDecoScore.ConvertCommaString();
 
-            param.themeTitle = "테마 점수";
+            param.themeTitle = LocaleController.GetSystemLocale(156);
 
             var totalThemeScore = GameStorage.MyCardStorage.BattleLeaderCardTotalThemeScore;
 
             param.themeScore = totalThemeScore.ConvertCommaString();
 
-            param.totalTitle = "총";
+            param.totalTitle = LocaleController.GetSystemLocale(158);
             param.totalScore = (totalDecoScore + totalThemeScore).ConvertCommaString();
 
             var totalLevelScore = GameStorage.MyCardStorage.BattleLeaderCardTotalLevelScore;
 
-            param.levelUpScoreTitle = "레벨업 점수";
+            param.levelUpScoreTitle = LocaleController.GetSystemLocale(351);
             param.levelUpScore = totalLevelScore.ConvertCommaString(1);
 
             return param;
         }
 
 
-      /*  List<int> goals = new List<int>()
-        {
-            100,
-            300,
-            600,
-            1000,
+        /*  List<int> goals = new List<int>()
+          {
+              100,
+              300,
+              600,
+              1000,
 
-        };*/
+          };*/
 
         MyCardSelectView.Params GetSelectCardParam()
         {
@@ -2794,7 +2817,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 }
 
-                if(this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
+                if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     isMaxExp = true;
                 }
@@ -2885,19 +2908,19 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.isGradeUpPlus = (int)this.selectedCard.grade < GameStorage.MyCardStorage.MaxRankCount;
 
-                param.scoreModeTitle = "스코어 모드 블럭 제거 점수";
-                param.levelScoreTitle = "레벨업 점수";
+                param.scoreModeTitle = LocaleController.GetSystemLocale(350);
+                param.levelScoreTitle = LocaleController.GetSystemLocale(351);
                 param.levelScore = (!param.isUesExp) ? string.Format("+{0}", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString()) :
                                                                           string.Format("<color=#EAC955>+{0}</color>", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString());
-                param.gradeValueTitle = string.Format("{0}단계 돌파 배율", (int)this.selectedCard.grade);
+                param.gradeValueTitle = string.Format(LocaleController.GetSystemLocale(352), (int)this.selectedCard.grade);
                 param.gradeValue = string.Format("X{0}", this.selectedCard.GradeRatio.ConvertCommaString(1));
 
-                param.totalTitle = "총 : ";
+                param.totalTitle = LocaleController.GetSystemLocale(350);
                 param.totalScore = (!param.isUesExp) ? string.Format("+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1)) :
                                                                           string.Format("<color=#EAC955>+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1));
 
-                param.scoreModeBonusTitle = "스코어 모드 보너스 점수";
-                param.decoBonusTitle = "카드 꾸미기 보너스";
+                param.scoreModeBonusTitle = LocaleController.GetSystemLocale(355);
+                param.decoBonusTitle = LocaleController.GetSystemLocale(356);
                 param.decoBonusScore = this.selectedCard.DecoScore.ConvertCommaString();
 
                 param.gaugeParam = new ExpGaugeView.Params();
@@ -2911,7 +2934,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 if (this.selectedCard.grade != CardGradeType.None)
                 {
-                   // param.gradeText = this.selectedCard.GradeText;
+                    // param.gradeText = this.selectedCard.GradeText;
 
                     /*int currentExp = this.selectedCard.Exp;
                     int maxExp = 0;// SBDataSheet.Instance.CardGradeSon[(int)this.selectedCard.grade].;
@@ -2939,55 +2962,55 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.skillParams = new List<MyCardSkillView.Param>();
 
-               /* for (int i = 0; i < SBDataSheet.Instance.CardGradeSon.Values.Count; i++)
-                {
-                    MyCardSkillView.Param skillParam = new MyCardSkillView.Param();
+                /* for (int i = 0; i < SBDataSheet.Instance.CardGradeSon.Values.Count; i++)
+                 {
+                     MyCardSkillView.Param skillParam = new MyCardSkillView.Param();
 
-                    skillParam.skillPath = this.selectedCard.GetSkillIconPath((CardGradeType)(i + 1));
-                    skillParam.skillDesc = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
+                     skillParam.skillPath = this.selectedCard.GetSkillIconPath((CardGradeType)(i + 1));
+                     skillParam.skillDesc = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
 
-                    if (i < (int)this.selectedCard.grade - 1)
-                    {
-                        skillParam.skillState = MyCardSkillView.SkillState.Previous;
-                        skillParam.skillTitle = LocaleController.GetSystemLocale(75); // "이전 등급 스킬";
-                   //     skillParam.rewardTitle = LocaleController.GetSystemLocale(76); //  "이전 등급 보상";
-                    }
-                    else if (i == (int)this.selectedCard.grade - 1)
-                    {
-                        skillParam.skillState = MyCardSkillView.SkillState.Current;
-                        skillParam.skillTitle = LocaleController.GetSystemLocale(50);
-                 //       skillParam.rewardTitle = LocaleController.GetSystemLocale(51);
-                    }
-                    else
-                    {
-                        skillParam.skillState = MyCardSkillView.SkillState.Next;
-                        skillParam.skillTitle = LocaleController.GetSystemLocale(52);
-                    //    skillParam.rewardTitle = LocaleController.GetSystemLocale(53);
-                    }
+                     if (i < (int)this.selectedCard.grade - 1)
+                     {
+                         skillParam.skillState = MyCardSkillView.SkillState.Previous;
+                         skillParam.skillTitle = LocaleController.GetSystemLocale(75); // "이전 등급 스킬";
+                    //     skillParam.rewardTitle = LocaleController.GetSystemLocale(76); //  "이전 등급 보상";
+                     }
+                     else if (i == (int)this.selectedCard.grade - 1)
+                     {
+                         skillParam.skillState = MyCardSkillView.SkillState.Current;
+                         skillParam.skillTitle = LocaleController.GetSystemLocale(50);
+                  //       skillParam.rewardTitle = LocaleController.GetSystemLocale(51);
+                     }
+                     else
+                     {
+                         skillParam.skillState = MyCardSkillView.SkillState.Next;
+                         skillParam.skillTitle = LocaleController.GetSystemLocale(52);
+                     //    skillParam.rewardTitle = LocaleController.GetSystemLocale(53);
+                     }
 
-                   skillParam.rewardPath = this.selectedCard.GetSkillRewardPath((CardGradeType)(i + 1));
-                    skillParam.rewardType = this.selectedCard.GetSkillRewardLocale((CardGradeType)(i + 1));
-                    skillParam.rewardValue = this.selectedCard.GetSkillRewardValue((CardGradeType)(i + 1)).ConvertCommaString();
+                    skillParam.rewardPath = this.selectedCard.GetSkillRewardPath((CardGradeType)(i + 1));
+                     skillParam.rewardType = this.selectedCard.GetSkillRewardLocale((CardGradeType)(i + 1));
+                     skillParam.rewardValue = this.selectedCard.GetSkillRewardValue((CardGradeType)(i + 1)).ConvertCommaString();
 
-                    if (i > (int)this.selectedCard.grade - 1)
-                    {
-                        skillParam.rewardState = MyCardSkillView.RewardState.Next;
-                    }
-                    else
-                    {
-                        if (this.selectedCard.CheckSkillRewardState((CardGradeType)(i + 1)))
-                        {
-                            skillParam.rewardState = MyCardSkillView.RewardState.Received;
-                        }
-                        else
-                        {
-                            skillParam.rewardState = MyCardSkillView.RewardState.Receiveable;
-                        }
-                    }
+                     if (i > (int)this.selectedCard.grade - 1)
+                     {
+                         skillParam.rewardState = MyCardSkillView.RewardState.Next;
+                     }
+                     else
+                     {
+                         if (this.selectedCard.CheckSkillRewardState((CardGradeType)(i + 1)))
+                         {
+                             skillParam.rewardState = MyCardSkillView.RewardState.Received;
+                         }
+                         else
+                         {
+                             skillParam.rewardState = MyCardSkillView.RewardState.Receiveable;
+                         }
+                     }
 
-                    ///skillParam.rewardText = LocaleController.GetSystemLocale(54);
-                   // param.skillParams.Add(skillParam);
-                }*/
+                     ///skillParam.rewardText = LocaleController.GetSystemLocale(54);
+                    // param.skillParams.Add(skillParam);
+                 }*/
 
                 bool isEquip = false;
                 for (int i = 0; i < GameStorage.MyCardStorage.LeaderCards.Count; i++)
@@ -2998,7 +3021,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 }
 
-             //   param.isRedDot = GameStorage.StoreStorage.IsFrameGachaRedDot();
+                //   param.isRedDot = GameStorage.StoreStorage.IsFrameGachaRedDot();
 
                 param.isEquip = isEquip;
 
@@ -3040,7 +3063,7 @@ namespace com.snowballs.SWHJ.presenter
                 param.levelText = string.Format("{0}/{1}", this.selectedDecoCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                 param.levelSection = this.selectedDecoCard.LevelSection;
 
-               // CardExpSon data = new CardExpSon();
+                // CardExpSon data = new CardExpSon();
                 int level = this.selectedDecoCard.Level;
 
                 // 현재 preExp 에 맞는 레벨 데이터 찾기.
@@ -3048,10 +3071,10 @@ namespace com.snowballs.SWHJ.presenter
                 param.gaugeValue = (float)((float)(this.selectedDecoCard.Exp + preExp - expData.CumExp) / (float)expData.NeedExp);
 
 
-                param.decoTitle = string.Format("{0}단계 꾸미기 영역", this.selectedDecoCard.LevelSection);
+                param.decoTitle = string.Format("{0}단계 꾸미기 영역<-----", this.selectedDecoCard.LevelSection);
                 param.decoText = this.selectedDecoCard.PartOpenCount.ToString();
 
-                param.bonusTitle = "카드 꾸미기 보너스";
+                param.bonusTitle = LocaleController.GetSystemLocale(356);
                 param.bonusScore = this.selectedDecoCard.DecoScore.ConvertCommaString();
 
                 param.grade = this.selectedDecoCard.grade;
@@ -3062,7 +3085,7 @@ namespace com.snowballs.SWHJ.presenter
             param.partParams = new List<MyCardPartStatusView.Param>();
 
             List<CardPartsInfoSon> dataList = new List<CardPartsInfoSon>();
-            foreach(CardPartsInfoSon info in SBDataSheet.Instance.CardPartsInfoSon.Values)
+            foreach (CardPartsInfoSon info in SBDataSheet.Instance.CardPartsInfoSon.Values)
             {
                 dataList.Add(info);
             }
@@ -3088,38 +3111,38 @@ namespace com.snowballs.SWHJ.presenter
                     case 1:
                         item.partsType = CardPartsType.UpperLeft;
                         item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-             
+
                         break;
 
                     // 우상단.
                     case 2:
                         item.partsType = CardPartsType.UpperRight;
                         item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                                        break;
+                        break;
 
                     // 좌하단.
                     case 3:
                         item.partsType = CardPartsType.BottomLeft;
                         item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                                         break;
+                        break;
 
                     // 우하단
                     case 4:
                         item.partsType = CardPartsType.BottomRight;
                         item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                                break;
+                        break;
 
                     // 장식.
                     case 5:
                         item.partsType = CardPartsType.Decoration;
                         item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                              break;
+                        break;
 
                     // 배경1.
                     case 6:
                         item.partsType = CardPartsType.Background;
                         item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                           break;
+                        break;
 
                     // 배경2.
                     case 7:
@@ -3131,11 +3154,11 @@ namespace com.snowballs.SWHJ.presenter
                     case 8:
                         item.partsType = CardPartsType.Effect;
                         item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                       break;
+                        break;
                 }
 
                 item.partName = LocaleController.GetLocale(data.GetCardProfileLocaleByName());// LocaleController.GetSystemLocale(61);
-                item.openGradeText = string.Format("Lv.{0}", data.OpenLevel);
+                item.openGradeText = string.Format("LV.{0}", data.OpenLevel);
 
                 partStatus.Add(item.status);
 
@@ -3238,7 +3261,7 @@ namespace com.snowballs.SWHJ.presenter
                 }
                 else
                 {
-            
+
                     /* param.expParam = new ExpGaugeView.Params();
 
                      int currentExp = Cards[dataIndex].Exp;
@@ -3301,7 +3324,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.items = new List<MyCardRowCellView.Params>();
 
-            for(int i =0; i < GameStorage.ThemeStorage.ThemeSortList[dataIndex].CardItems.Count; i++)
+            for (int i = 0; i < GameStorage.ThemeStorage.ThemeSortList[dataIndex].CardItems.Count; i++)
             {
                 MyCardRowCellView.Params itemParam = GetCardBookThemeCardParam(dataIndex, i);
                 param.items.Add(itemParam);
@@ -3317,7 +3340,7 @@ namespace com.snowballs.SWHJ.presenter
             var cards = GameStorage.ThemeStorage.ThemeSortList[themeIndex].CardItems;
             var card = GameStorage.ThemeStorage.ThemeSortList[themeIndex].CardItems[cardIndex];
 
-            if(cardIndex >= cards.Count)
+            if (cardIndex >= cards.Count)
             {
                 param.cardParam = null;
             }
@@ -3329,7 +3352,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.cardParam = cardParam;
 
-               // param.nameText = cards[cardIndex].CardName; // "에이티즈 종호";
+                // param.nameText = cards[cardIndex].CardName; // "에이티즈 종호";
                 param.infoType = MyCardRowCellView.InfoType.None;
             }
 
@@ -3382,6 +3405,8 @@ namespace com.snowballs.SWHJ.presenter
             param.endTime = data.SellEndAt;
             param.timeFunc = () => { return SBTime.Instance.ServerTime; };
 
+            param.probabilityText = LocaleController.GetSystemLocale(13207);
+            param.detailText = "상세보기 <----";
             return param;
         }
         CardSmallView.Params GetSmallCardParam(MyCardStorage.CardItem card)
@@ -3565,7 +3590,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.levelSection = card.LevelSection;
 
-            param.descText = (card.CardData.IsFullPartsCard) ? "풀파츠 카드는 꾸미기가 불가합니다." :LocaleController.GetSystemLocale(localeData[8].GetSystemLocaleByDesLocale());
+            param.descText = (card.CardData.IsFullPartsCard) ? LocaleController.GetSystemLocale(368) : LocaleController.GetSystemLocale(localeData[8].GetSystemLocaleByDesLocale());
 
             param.parts = new List<DecoAreaItemView.Param>();
 

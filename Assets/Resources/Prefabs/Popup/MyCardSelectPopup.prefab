@@ -2815,6 +2815,7 @@ MonoBehaviour:
   topMenus: {fileID: 5932964521629233485}
   cardView: {fileID: 8044452644509559147}
   noneText: {fileID: 7041743510430569154}
+  filterText: {fileID: 6386873461465116308}
 --- !u!114 &2047976880689641358
 MonoBehaviour:
   m_ObjectHideFlags: 0

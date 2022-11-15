@@ -39,6 +39,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject decoButton;
         [SerializeField] private GameObject none;
 
+        [SerializeField] private TMP_Text decoText;
+
         PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
         PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
         PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate;
@@ -51,6 +53,7 @@ namespace com.snowballs.SWHJ.client.view
         public void Start()
         {
             this.scroller.Delegate = this;
+            this.decoText.text = LocaleController.GetSystemLocale(366);
         }
 
 
