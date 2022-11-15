@@ -47,6 +47,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
     [SerializeField] private Transform missionIconParent;
 
     [SerializeField] private BoosterItemView[] boosterItemViews;
+
+    [SerializeField] private CardSmallWithSkillView[] cardSmallViews;
     
     private int stageCode;
     private string stageJsonData;
@@ -69,8 +71,10 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.InitThumbnailImage(pB);
         this.InitLocales(pB);
         this.InitDashBoard(pB);
+        this.InitBattleLeaderCards();
         
         this.GetSlotItems();
+        
         
         GoodsView.Instance.Show();
     }
@@ -134,7 +138,65 @@ public class BeforeStartScoreModeDetailPopup : Popup
             }
         }
     }
-
+    
+    private void InitBattleLeaderCards()
+    {
+        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
+        var battleLeaderCards = myCardStorage.BattleLeaderCards;
+        if (battleLeaderCards == null) battleLeaderCards = new List<MyCardStorage.CardItem>();
+        
+        for (int i = 0; i < cardSmallViews.Length; i++)
+        {
+            //카드 장착안됨
+            if (battleLeaderCards[i] == null)
+            {
+                cardSmallViews[i].SetEmptySlot();
+            }
+            else
+            {
+                var i1 = i;
+                
+                CardSmallView.Params cardViewParam = ViewController.GetSmallCardView(battleLeaderCards[i]);
+                CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
+                this.cardSmallViews[i1].Refresh(cardViewParam);
+                
+                int cardID = battleLeaderCards[i].CardData.Code;
+                
+                //해당 CardID의 SkillSet을 찾는다.
+                List<CardSkillSetSon> cardSkillSet = SBDataSheet.Instance
+                    .CardInfoSon[cardID].GetCardSkillSet();
+                
+                //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
+                CardSkillSetSon targetSkillSet = cardSkillSet.Find(
+                    x => x.GradeType == (int)battleLeaderCards[i].grade
+                );
+                
+                var cardSkill = targetSkillSet.GetCardSkillBySkillType();
+                cardParam.skillCode = cardSkill.Code;
+                string localeAddress = SBDataSheet.Instance
+                    .CardExtraResource[cardSkill.IconImage]
+                    .Address;
+                string fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                
+                TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                {
+                    if (boolRes)
+                    {
+                        cardParam.skillIconTexture = texture;
+                    }
+                    else
+                    {
+                        Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
+                    }
+                    
+                    this.cardSmallViews[i1].Refresh(cardParam);
+                });
+            }
+        }
+    }
+    
     private void InitLocales(Params p)
     {
         this.battleModeHeaderText.text = LocaleController.GetSystemLocale(400);
