@@ -1207,7 +1207,7 @@ namespace com.snowballs.SWHJ.client.model
             
             var query =
                 from itemDto in this.ActiveItems
-                where (SBDataSheet.Instance.ActiveItemInfo[itemDto.code].InfiniteTargetType == (int)PaymentItem.Heart) 
+                where (SBDataSheet.Instance.ActiveItemInfo[itemDto.connectCode].InfiniteTargetType == (int)PaymentItem.Heart) 
                       && SBTime.Instance.dtoTimeToServerTime(itemDto.endedAt) >= SBTime.Instance.ServerTime
                 select itemDto;
             
@@ -2391,7 +2391,7 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
-            // 임시. 블럭 제거 점수.
+            // 레벨 블럭 제거 점수.
             public int BlockRemoveScore
             {
                 get
@@ -4008,7 +4008,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.BlockRemoveScore < r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore > r.BlockRemoveScore) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? -1 : l.cardID.CompareTo(r.cardID);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4417,14 +4417,14 @@ namespace com.snowballs.SWHJ.client.model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.BlockRemoveScore > r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore < r.BlockRemoveScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.BlockRemoveScore * l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.BlockRemoveScore < r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore > r.BlockRemoveScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
         }
