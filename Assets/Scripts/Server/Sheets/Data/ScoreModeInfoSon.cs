@@ -10,6 +10,7 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 NameLocale;
+		public Int32 ButtonImage;
 		public UInt64 StartAt;
 		public DateTime DT_StartAt
 		{
@@ -41,6 +42,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (NameLocale == default) return null;
 			return SBDataSheet.Instance.EventLocale[NameLocale];
+		}
+		public EventResource GetEventResourceByButtonImage()
+		{
+			if (ButtonImage == default) return null;
+			return SBDataSheet.Instance.EventResource[ButtonImage];
 		}
 		public List<ScoreBuffCardSon> GetBuffCard()
 		{

@@ -334,7 +334,19 @@ public class Popup : View
         if (!PopupRoot.Instance.IsPopupExist())
         {
             PopupRoot.Instance.enabled = false;
-            GoodsView.Instance.MailBox.SetActive(true);
+        }
+        
+        this.CheckMailBoxEnabledCondition();
+    }
+
+    private void CheckMailBoxEnabledCondition()
+    {
+        if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
+        {
+            if (!PopupRoot.Instance.IsPopupExist())
+            {
+                GoodsView.Instance.MailBox.SetActive(true);
+            }
         }
         else
         {
