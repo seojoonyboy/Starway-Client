@@ -113,6 +113,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+        GoodsView.Instance.Hide();
+        
         this.scroller.Delegate = this;
 
         base.OnOpen();
@@ -157,6 +159,21 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
         this.SetData(param);
     }
+
+    public override void OnTriggerOk()
+    {
+        base.OnTriggerOk();
+        
+        GoodsView.Instance.ShowWithScale();
+    }
+
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
+        
+        GoodsView.Instance.ShowWithScale();
+    }
+
     public void RefreshFilterIcon(bool isFilterSelected)
     {
         if (isFilterSelected)

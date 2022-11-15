@@ -35,6 +35,8 @@ public class DecoAreaPopup : Popup
 
     public override void OnOpen()
     {
+        GoodsView.Instance.Hide();
+        
         Params param = this.paramBuffer as DecoAreaPopup.Params;
 
         base.OnOpen();
@@ -62,5 +64,19 @@ public class DecoAreaPopup : Popup
         {
             items[i].Refresh(param.parts[i]);
         }
+    }
+
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
+        
+        GoodsView.Instance.ShowWithScale();
+    }
+
+    public override void OnTriggerOk()
+    {
+        base.OnTriggerOk();
+        
+        GoodsView.Instance.ShowWithScale();
     }
 }

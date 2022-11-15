@@ -459,6 +459,15 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     this.selectCardView.transform.localPosition = new Vector3(0, 100000f, 0);
                 });
+
+                //GoodsView 처리
+                {
+                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                    showParam.AddShowList(PaymentItem.NormalTicket);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
+                    showParam.AddShowList(PaymentItem.Mileage);
+                    GoodsView.Instance.Show(showParam);
+                }
             };
 
          //   this.action = action;
@@ -1190,6 +1199,15 @@ namespace com.snowballs.SWHJ.presenter
                         GameScene.Instance.UnLockBackButton();
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
+                    }
+                    
+                    //GoodsView 처리
+                    {
+                        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                        showParam.AddShowList(PaymentItem.EventTicket);
+                        showParam.AddShowList(PaymentItem.FreeDiamond);
+                        showParam.AddShowList(PaymentItem.Mileage);
+                        GoodsView.Instance.Show(showParam);
                     }
                 });
             };

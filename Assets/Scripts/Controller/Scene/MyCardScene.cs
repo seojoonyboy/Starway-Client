@@ -257,8 +257,9 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
 
             GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.Gold);
             showParam.AddShowList(PaymentItem.DecoTicket);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
+            showParam.AddShowList(PaymentItem.Gold);
             GoodsView.Instance.Show(showParam);
             
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -971,8 +972,9 @@ namespace com.snowballs.SWHJ.presenter
 
 
             GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.Gold);
             showParam.AddShowList(PaymentItem.DecoTicket);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
+            showParam.AddShowList(PaymentItem.Gold);
             GoodsView.Instance.Show(showParam);
             
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -2596,8 +2598,9 @@ namespace com.snowballs.SWHJ.presenter
                     GameScene.Instance.RefreshMenuUI(false);
 
                     GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                    showParam.AddShowList(PaymentItem.Gold);
                     showParam.AddShowList(PaymentItem.DecoTicket);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
+                    showParam.AddShowList(PaymentItem.Gold);
                     GoodsView.Instance.Show(showParam);
                     
                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);

@@ -95,4 +95,18 @@ public class DecoPackageProbabilityPopup : Popup
             this.line.gameObject.SetActive(false);
         }
     }
+
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
+        
+        GoodsView.Instance.ShowWithScale();
+    }
+
+    public override void OnTriggerOk()
+    {
+        base.OnTriggerOk();
+        
+        GoodsView.Instance.ShowWithScale();
+    }
 }

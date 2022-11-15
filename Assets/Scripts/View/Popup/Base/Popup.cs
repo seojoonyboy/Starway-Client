@@ -117,8 +117,11 @@ public class Popup : View
             return null;
         }
 
-        if (isGoodsViewHide) { GoodsView.Instance.Hide(); }
-        else { GoodsView.Instance.Show(); }
+        if ((SceneController.currentSceneSceneId != SceneController.Scene.Shop) ||
+            (SceneController.currentSceneSceneId != SceneController.Scene.MyCard))
+        {
+            GoodsView.Instance.Hide();
+        }
 
         string path = basePath + popupName;
         Popup prefab = Resources.Load<Popup>(path);
@@ -349,7 +352,11 @@ public class Popup : View
         }
         else
         {
-            GoodsView.Instance.MailBox.SetActive(false);
+            if ((SceneController.currentSceneSceneId != SceneController.Scene.MyCard) || 
+                (SceneController.currentSceneSceneId == SceneController.Scene.Shop))
+            {
+                GoodsView.Instance.ShowWithScale();
+            }
         }
     }
 
