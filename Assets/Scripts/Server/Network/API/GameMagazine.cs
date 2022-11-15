@@ -11,7 +11,7 @@ namespace Snowballs.Network.API
 	public static class GameMagazine
 	{
 
-		/// 매거진 사진 및 뒷면 메시지 리스트
+		/// 매거진 사진 및 뒷면 메시지 리스트 (<v1.1.100)
 		/// <summary>
 		/// <para>스페셜 매거진과 스테이지 매거진 사진 뒷면에 기록된 메시지 리스트를 요청한다.</para>
 		/// </summary>
@@ -66,7 +66,7 @@ namespace Snowballs.Network.API
 		/// <para>스테이지 매거진 사진 뒷면에 기록된 메시지 리스트를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetList_deprecated(Action<ResponseDto<MagazineMessageListDto>> cb)
+		public static void GetListOld(Action<ResponseDto<MagazineMessageListDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/magazine/messages]</color> ");
@@ -83,7 +83,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void SetMessage_deprecated(RequestDto<MagazineMessageDto> data, Action<ResponseDto<String>> cb)
+		public static void SetMessageOld(RequestDto<MagazineMessageDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/magazine/message]</color> " + JsonUtility.ToJson(data));

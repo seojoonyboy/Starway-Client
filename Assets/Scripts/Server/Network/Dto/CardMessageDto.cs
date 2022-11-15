@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Snowballs.Network.Dto
 {
 	/// <summary>
-	/// <para>카드 뒷면 메시지 등록을 위한 정보</para>
+	/// <para>Son카드 뒷면 메시지 등록을 위한 정보</para>
 	/// </summary>
 	[Serializable]
 	public class CardMessageDto
@@ -15,7 +15,7 @@ namespace Snowballs.Network.Dto
 		/// <summary>뒷면 배경에 지정할 메시지</summary>
 		public String message;
 		/// <summary>
-		/// <para>카드 뒷면 메시지 등록을 위한 정보</para>
+		/// <para>Son카드 뒷면 메시지 등록을 위한 정보</para>
 		/// </summary>
 		/// <param name="code">카드 코드</param>
 		/// <param name="message">뒷면 배경에 지정할 메시지</param>

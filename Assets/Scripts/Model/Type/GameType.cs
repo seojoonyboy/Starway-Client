@@ -4,11 +4,10 @@ namespace com.snowballs.SWHJ.type
 	public enum CardGradeType
 	{
 		None = 0,
-		Emerald = 1,
-		Sapphire = 2,
-		Ruby = 3,
-		Gold = 4,
-		Opal = 5,
+		Rank1 = 1,
+		Rank2 = 2,
+		Rank3 = 3,
+		Rank4 = 4,
 	}
 
 	// 카드 파츠 타입.
@@ -80,6 +79,7 @@ namespace com.snowballs.SWHJ.type
 		LevelUpItem = 10,		// 카드 경험치 아이템.
 		EnhanceItem = 11,    // 카드 돌파 아이템.
 		CardSon = 12,			// 신규 카드.
+		ProfileSon = 13,         // 신규 프로필.
 	}
 
 	// 추천상점 상품 타입.

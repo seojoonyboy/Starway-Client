@@ -142,6 +142,15 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+
+        public static ProfileSonStorage ProfileSonStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<ProfileSonStorage>();
+            }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
@@ -672,6 +681,30 @@ namespace com.snowballs.SWHJ.client.model
         public Dictionary<int, ItemDto> PlayerItem;
 
 
+        // 내가 들고있는 프로필 정보.
+        public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
+
+
+        // 내 프로필 정보에 획득한 프로필을 추가한다.
+        public void AddMyProfile(int code)
+        {
+            if (!this.MyProfileData.ContainsKey(code))
+            {
+                this.MyProfileData.Add(code, SBDataSheet.Instance.ProfileSon[code]);
+            }
+        }
+
+        // 내 프로필 정보에 해당 프로필이 있는지 확인한다.
+        public bool CheckMyProfile(int code)
+        {
+            if (this.MyProfileData.ContainsKey(code))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
         // 추후에 PlayerDto에서 받아오도록 변경
         private IDCardInfoSon _idCard;
         public IDCardInfoSon idCard
@@ -1069,6 +1102,14 @@ namespace com.snowballs.SWHJ.client.model
             foreach(var data in this.playerSubDto.items)
             {
                 this.PlayerItem.Add(data.code, data);
+
+                switch((ItemDataItemType)data.type)
+                {
+                    case ItemDataItemType.ProfileSon:
+                        this.AddMyProfile(data.connectCode);
+                        break;
+                }
+
             }
 
             this._idCard = new IDCardInfoSon();
@@ -1144,9 +1185,11 @@ namespace com.snowballs.SWHJ.client.model
         {
             var profileList = this.playerSubDto.items.ToList();// this.playerDto.profiles.ToList();
 
-            ItemDto newItem = new ItemDto(profileCode, (int)ItemDataItemType.Profile, SBDataSheet.Instance.ItemProduction[profileCode].ConnectCode, 1);
+            ItemDto newItem = new ItemDto(profileCode, (int)ItemDataItemType.ProfileSon, SBDataSheet.Instance.ItemProduction[profileCode].ConnectCode, 1);
 
             profileList.Add(newItem);
+
+            this.AddMyProfile(profileCode);
 
          //   this.playerDto.profiles = profileList.ToArray();
         }
@@ -2221,11 +2264,11 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    return (CardGradeType)this.Raw.grade;
+                    return (CardGradeType)this.Raw.rank;
                 }
                 set
                 {
-                    this.Raw.grade = (int)value;
+                    this.Raw.rank = (int)value;
                 }
             }
 
@@ -2393,7 +2436,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     // 추후 공식 적용 예정. (돌파, 레벨에 따른)
 
-                    if (this.grade == CardGradeType.Gold)
+                    if (this.grade == CardGradeType.Rank4)
                     {
                         return this.GradeRatio;
                     }
@@ -2407,7 +2450,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    return (this.grade > CardGradeType.None) ? 1 : 0 ;
+                    return this.Raw.level;
                 }
             }
             // 임시. 레벨 급간.
@@ -2485,7 +2528,8 @@ namespace com.snowballs.SWHJ.client.model
                 else
                 {
                     Raw.exp = card.exp;
-                    Raw.grade = card.grade;
+                    Raw.rank = card.rank;
+                    Raw.level = card.level;
                     //Raw.parts = card.parts;
                     if (Raw.parts != null)
                     {
@@ -2520,7 +2564,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 //eowls.
                 DotController.AddCard(this.cardID);
-                Raw.grade = (int)grade;
+                Raw.rank = (int)grade;
             }
             public void SetPartsCard(PartDto[] parts)
             {
@@ -2529,7 +2573,7 @@ namespace com.snowballs.SWHJ.client.model
             public int UpgradeExp()
             {
                 int exp = 0;
-                if (this.grade > CardGradeType.Emerald)
+                if (this.grade > CardGradeType.Rank1)
                 {
                     exp = SBDataSheet.Instance.CardGrade[(int)this.grade].CumExp;
                 }
@@ -3185,7 +3229,7 @@ namespace com.snowballs.SWHJ.client.model
         }
 
 
-        public void SetLeaderCard()
+        public void SetLeaderCard(CardItem card, int pos)
         {
             #region 카드 테스트로 넣어놓은 코드 
 
@@ -3196,9 +3240,13 @@ namespace com.snowballs.SWHJ.client.model
 
             #endregion
 
-            this.LeaderCards = new List<CardItem>(new CardItem[3]);
+            if (this.LeaderCards == null)
+            {
+                this.LeaderCards = new List<CardItem>(new CardItem[3]);
+            }
 
-            if (GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards != null)
+            this.LeaderCards[pos - 1] = card;
+            /*if (GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards != null)
             {
                 for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards.Length; i++)
                 {
@@ -3210,9 +3258,9 @@ namespace com.snowballs.SWHJ.client.model
                     else
                     {
                         this.LeaderCards[i] = (myCardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code));
-                    }*/
+                    }
                 }
-            }
+            }*/
         }
 
         public double BattleLeaderCardTotalLevelScore
@@ -3485,6 +3533,11 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     cardItem = new CardItem(dic[item.Code]);
                     myCardResource.Add(cardItem);
+
+                    if(cardItem.Raw.delegatePos > 0)
+                    {
+                        this.SetLeaderCard(cardItem, cardItem.Raw.delegatePos);
+                    }
                 }
                 else
                 {
@@ -3497,7 +3550,7 @@ namespace com.snowballs.SWHJ.client.model
 
                     };
 
-                    SonCardDto newCard = new SonCardDto((int)item.Code, 0, (int)CardGradeType.None, 0, 0, reward, parts, string.Empty, string.Empty, string.Empty);
+                    SonCardDto newCard = new SonCardDto((int)item.Code, 0, 0, (int)CardGradeType.None, reward, parts, string.Empty, string.Empty, string.Empty);
                     cardItem = new CardItem(newCard);
                 }
 
@@ -3531,7 +3584,7 @@ namespace com.snowballs.SWHJ.client.model
             this.UpdateMyCardDataList();
             GameStorage.ThemeStorage.UpdateThemeInfoDataList();
 
-            this.SetLeaderCard();
+           // this.SetLeaderCard();
             this.SetBattleLeaderCard();
             this.SetBestLeaderCard();
         }
@@ -4310,14 +4363,14 @@ namespace com.snowballs.SWHJ.client.model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.grade > r.Raw.grade) ? 1 : (l.Raw.grade < r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.Raw.rank > r.Raw.rank) ? 1 : (l.Raw.rank < r.Raw.rank) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.grade < r.Raw.grade) ? 1 : (l.Raw.grade > r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.Raw.rank < r.Raw.rank) ? 1 : (l.Raw.rank > r.Raw.rank) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
         }
@@ -4383,7 +4436,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             this.cardResource.Sort((l, r) =>
             {
-                return (l.Raw.grade > r.Raw.grade) ? 1 : (l.Raw.grade < r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                return (l.Raw.rank > r.Raw.rank) ? 1 : (l.Raw.rank < r.Raw.rank) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
         }
 
@@ -4391,7 +4444,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             this.cardResource.Sort((l, r) =>
             {
-                return (l.Raw.grade < r.Raw.grade) ? 1 : (l.Raw.grade > r.Raw.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                return (l.Raw.rank < r.Raw.rank) ? 1 : (l.Raw.rank > r.Raw.rank) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
         }
 
@@ -6562,6 +6615,7 @@ namespace com.snowballs.SWHJ.client.model
                             break;
 
                         case ItemDataItemType.Profile:
+                        case ItemDataItemType.ProfileSon:
                             AddProfileItem(acquiredDto.acquiredItems[i].code);
                             break;
 
