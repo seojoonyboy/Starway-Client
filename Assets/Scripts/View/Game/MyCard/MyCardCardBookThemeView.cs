@@ -71,7 +71,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.filterText.text = LocaleController.GetSystemLocale(144);
 
-            this.themeTitleText.text = "테마 <--";
+            this.themeTitleText.text = LocaleController.GetSystemLocale(609);
         }
 
         public void RefreshAllCount(string countText)

@@ -669,7 +669,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 break;
 
             case SortType.Complete:
-                sortText = "완성도순<<----";
+                sortText = LocaleController.GetSystemLocale(601);
                 break;
         }
 
