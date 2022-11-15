@@ -82,6 +82,8 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardMainView.MyCardMainCardView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardThemeSortType));
+            
+            GoodsView.Instance.Hide();
         }
 
         private void BindMainViewEvents()
@@ -247,7 +249,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnMainMyCard(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
-            //GameScene.Instance.InActiveGoodsView();
+            GoodsView.Instance.Hide();
         }
 
         DG.Tweening.Sequence goodsView;
