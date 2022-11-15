@@ -161,10 +161,10 @@ public class LoginScene : Scene
 
                 SonCardDto[] cardDto = new SonCardDto[]
                 {
-                    new SonCardDto(1, 0, 1, 1, 1, null, null, "", "", "2022-11-03T12:42:11.565Z"),
-                    new SonCardDto(4, 0, 3,  1, 1,null, part, "", "", "2022-11-02T12:42:11.565Z"),
+                    new SonCardDto(1, 0, 1, 1, null, null, "", "", "2022-11-03T12:42:11.565Z"),
+                    new SonCardDto(4, 0, 3,  1,null, part, "", "", "2022-11-02T12:42:11.565Z"),
                    // new CardDto(11, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
-                    new SonCardDto(10, 0, 1,  1, 1,null, null, "", "", "2022-11-02T12:42:11.565Z"),
+                    new SonCardDto(10, 0, 1,  1,null, null, "", "", "2022-11-02T12:42:11.565Z"),
                    // new CardDto(12, 0, 1, null, null, "", "", "2022-11-02T12:42:11.565Z"),
                 };
                 

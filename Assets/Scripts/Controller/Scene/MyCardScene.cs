@@ -340,8 +340,23 @@ namespace com.snowballs.SWHJ.presenter
                 if (result.isOnOk)
                 {
                     // 서버 통신 후 
+                    var networkManager = GameScene.Instance.NetworkManager;
 
-                    this.OpenCardGradeUpResultPopup();
+                    CodeValueDto dto = new CodeValueDto(selectedCard.cardID, (int)selectedCard.grade + 1);
+
+                    RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+                    networkManager.RankUp(requestDto, (response) =>
+                    {
+                        LoadingIndicator.Hide();
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                        }
+                    });
+
+
+                            this.OpenCardGradeUpResultPopup();
                 }
             });
         }
@@ -727,7 +742,7 @@ namespace com.snowballs.SWHJ.presenter
                 {
                    // var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
                    
-                    int CountValue = (int)myItem[data[i].LevelUpItem].value - useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
+                    int CountValue = (int)myItem[data[i].LevelUpItem].value - (int)useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
 
                     for (int j = 1; j <= CountValue; j++)
                     {
@@ -770,7 +785,7 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     var levelUpInfodata = SBDataSheet.Instance.ArtistLevelUpInfoSon.Values.ToList().Find(x => x.LevelUpItem == useLevelItem[i].code);
 
-                    price += levelUpInfodata.UseItemValue * useLevelItem[i].count;
+                    price += levelUpInfodata.UseItemValue * (int)useLevelItem[i].count;
                 }
             }
 
@@ -780,58 +795,97 @@ namespace com.snowballs.SWHJ.presenter
                 return;
             }
 
-
             if (isOverExp)
             {
                 ViewController.OpenConfirmPopup("경험치 초과", "레벨업에 필요한 경험치가\n초과되었습니다.\n\n그대로 진행하시겠습니까?", (isOk) =>
                 {
                     if (isOk)
                     {
-                        CardLevelUpResultPopup.Params param = new CardLevelUpResultPopup.Params();
-
-                        param.viewType = CardLevelUpResultPopup.ViewType.StepUp;
-
-                        param.previousLevel = string.Format("LV. {0}" , this.selectedCard.Level);
-                        param.previousSectionLevel = this.selectedCard.LevelSection;
-                        param.previousSectionLevelText = string.Format("{0}단계", param.previousSectionLevel);
-
-                        param.currentLevel = string.Format("LV. {0}", this.selectedCard.Level + 3);
-                        param.currentSectionLevel = this.selectedCard.LevelSection + 2;
-                        param.currentSectionLevelText = string.Format("{0}단계", param.currentSectionLevel);
-
-                        param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", 1000);
-                        param.decoAreaCountDesc = string.Format("꾸미기 영역 증가 <color=#C93C3C>+{0}</color> 증가", 2);
-
-                        param.Code = 66;
-
-                        var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
-                        {
-                            if (result.isOnOk)
-                            {
-
-                            }
-                        });
+                        TryLevelUpApi();
                     }
                 });
             }
             else
             {
-                CardLevelUpResultPopup.Params param = new CardLevelUpResultPopup.Params();
+                TryLevelUpApi();
+            }
 
-                param.viewType = CardLevelUpResultPopup.ViewType.NoneStep;
+            void TryLevelUpApi()
+            {
+                var networkManager = GameScene.Instance.NetworkManager;
 
-                param.previousLevel = string.Format("LV. {0}", this.selectedCard.Level);
-                param.currentLevel = string.Format("LV. {0}", this.selectedCard.Level + 3);
-                param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", 1000);
+                List<VariationItemDto> dtoItems = new List<VariationItemDto>();
 
+                dtoItems = useLevelItem.FindAll(x => x.count > 0);
 
-                param.Code = 66;
+                CardLevelUpDto dto = new CardLevelUpDto(selectedCard.cardID, dtoItems.ToArray());
 
-                var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
+                RequestDto<CardLevelUpDto> requestDto = new RequestDto<CardLevelUpDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                LoadingIndicator.Show();
+                networkManager.LevelUp(requestDto, (response) =>
                 {
-                    if (result.isOnOk)
+                    LoadingIndicator.Hide();
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
+                        int preLevel = this.selectedCard.Level;
+                        int preLevelSection = this.selectedCard.LevelSection;
+                        int preScore = this.selectedCard.BlockRemoveScore;
+                        int preMaxPartsCount = this.selectedCard.MaxPartsCount;
 
+                        var cardItem = new MyCardStorage.CardItem(response.data.sonCards[0]);
+                        int level = cardItem.Level;
+                        int levelSection = cardItem.LevelSection;
+                        int score = cardItem.BlockRemoveScore;
+                        int maxPartsCount = cardItem.MaxPartsCount;
+
+                        GameStorage.MyCardStorage.AddCard(response.data.sonCards);
+
+                        if (levelSection > preLevelSection)
+                        {
+                            CardLevelUpResultPopup.Params param = new CardLevelUpResultPopup.Params();
+
+                            param.viewType = CardLevelUpResultPopup.ViewType.StepUp;
+
+                            param.previousLevel = string.Format("LV. {0}", preLevel);
+                            param.previousSectionLevel = preLevelSection;
+                            param.previousSectionLevelText = string.Format("{0}단계", param.previousSectionLevel);
+
+                            param.currentLevel = string.Format("LV. {0}", level);
+                            param.currentSectionLevel = levelSection;
+                            param.currentSectionLevelText = string.Format("{0}단계", param.currentSectionLevel);
+
+                            param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", (score - preScore).ConvertCommaString());
+                            param.decoAreaCountDesc = string.Format("꾸미기 영역 증가 <color=#C93C3C>+{0}</color> 증가", maxPartsCount - preMaxPartsCount);
+
+                            param.Code = 66;
+
+                            var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
+                            {
+                                this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
+                                this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
+                            });
+                        }
+                        else
+                        {
+                            CardLevelUpResultPopup.Params param = new CardLevelUpResultPopup.Params();
+
+                            param.viewType = CardLevelUpResultPopup.ViewType.NoneStep;
+
+                            param.previousLevel = string.Format("LV. {0}", preLevel);
+                            param.currentLevel = string.Format("LV. {0}", level);
+                            param.levelScoreDesc = string.Format("레벨업 점수 <color=#C93C3C>+{0}</color> 증가", (score - preScore).ConvertCommaString()) ;
+
+                            param.Code = 66;
+
+                            var popup = Popup.Load("CardLevelUpResultPopup", param, (popup, result) =>
+                            {
+                                this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
+                                this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
+                            });
+                        }
+
+                      
                     }
                 });
             }
@@ -846,12 +900,12 @@ namespace com.snowballs.SWHJ.presenter
 
             var networkManager = GameScene.Instance.NetworkManager;
 
-            CardUpgradeDto dto = new CardUpgradeDto(selectedCard.cardID, index + 1);
+            CodeValueDto dto = new CodeValueDto(selectedCard.cardID, index + 1);
 
-            RequestDto<CardUpgradeDto> requestDto = new RequestDto<CardUpgradeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
             LoadingIndicator.Show();
-            networkManager.UpgradeReward(requestDto, (response) =>
+            networkManager.RankUpReward(requestDto, (response) =>
             {
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
@@ -926,7 +980,7 @@ namespace com.snowballs.SWHJ.presenter
 
 
 
-        List<LevelItem> useLevelItem = new List<LevelItem>();
+        List<VariationItemDto> useLevelItem = new List<VariationItemDto>();
 
 
         MyCardSelectLevelView.Params GetMyCardSelectLevelView()
@@ -952,7 +1006,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 
                     LevelItem levelItem;
-                    LevelItem useItem;
+                VariationItemDto useItem;
 
                     if (myItem.ContainsKey(data[i].LevelUpItem))
                     {
@@ -973,7 +1027,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
                     else
                     {
-                        useItem = new LevelItem(data[i].LevelUpItem, 0);
+                        useItem = new VariationItemDto(data[i].LevelUpItem, 0);
                         itemParam.count = levelItem.count.ConvertCommaString();
 
                         useLevelItem.Add(useItem);
@@ -1018,7 +1072,7 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     var levelUpInfodata = SBDataSheet.Instance.ArtistLevelUpInfoSon.Values.ToList().Find(x => x.LevelUpItem == useLevelItem[i].code);
 
-                    price += levelUpInfodata.UseItemValue * useLevelItem[i].count;
+                    price += levelUpInfodata.UseItemValue * (int)useLevelItem[i].count;
 
                     param.isLevelUp = true;
                 }

@@ -1544,7 +1544,7 @@ namespace com.snowballs.SWHJ.presenter
                         cardItem.itemType = ItemDataItemType.CardSon;
 
                         var cardData = SBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
-                        SonCardDto dto = new SonCardDto(cardData.Code, 0, 0, 0, 0, null, null, "", "", "");
+                        SonCardDto dto = new SonCardDto(cardData.Code, 0, 0, 0, null, null, "", "", "");
                         var card = new MyCardStorage.CardItem(dto);
 
                         cardItem.cardLargeParam = ViewController.GetLargeCardView(card);
@@ -1555,7 +1555,7 @@ namespace com.snowballs.SWHJ.presenter
 
                         int plusValue = (cardGetList.ContainsKey(cardData.Code)) ? cardGetList[cardData.Code] : 0;
                         int gradeUpItemValue = GameStorage.PlayerStorage.GetPlayerItemCount(cardData.StarUpItem);
-                        if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Gold)
+                        if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Rank4)
                         {
                             cardItem.openType = GachaPopup.CardGachaOpenType.Max;
                             cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
@@ -1608,7 +1608,7 @@ namespace com.snowballs.SWHJ.presenter
                         enhanceItem.itemType = ItemDataItemType.CardSon;
 
                         var enhanceCardData = SBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
-                        SonCardDto enhanceCardDto = new SonCardDto(enhanceCardData.Code, 0, 0, 0, 0, null, null, "", "", "");
+                        SonCardDto enhanceCardDto = new SonCardDto(enhanceCardData.Code, 0, 0, 0, null, null, "", "", "");
                         var enhanceCardItem = new MyCardStorage.CardItem(enhanceCardDto);
 
                         enhanceItem.cardLargeParam = ViewController.GetLargeCardView(enhanceCardItem);
@@ -1737,7 +1737,7 @@ namespace com.snowballs.SWHJ.presenter
                 cardItem.itemType = ItemDataItemType.CardSon;
                 cardItem.openType = GachaPopup.CardGachaOpenType.Normal;
 
-                SonCardDto dto = new SonCardDto(i + 8, 0, 0, 0, 0, null, null, "", "", "");
+                SonCardDto dto = new SonCardDto(i + 8, 0, 0, 0, null, null, "", "", "");
                 var card = new MyCardStorage.CardItem(dto);
 
                 cardItem.cardLargeParam = ViewController.GetLargeCardView(card);
@@ -1754,7 +1754,7 @@ namespace com.snowballs.SWHJ.presenter
                 cardItem2.itemType = ItemDataItemType.CardSon;
                 cardItem2.openType = GachaPopup.CardGachaOpenType.Duplication;
 
-                SonCardDto dto = new SonCardDto(i * 2 + 2, 0, 0, 0, 0, null, null, "", "", "");
+                SonCardDto dto = new SonCardDto(i * 2 + 2, 0, 0, 0, null, null, "", "", "");
                 var card = new MyCardStorage.CardItem(dto);
 
                 cardItem2.cardLargeParam = ViewController.GetLargeCardView(card);
@@ -1774,7 +1774,7 @@ namespace com.snowballs.SWHJ.presenter
             cardItem3.itemType = ItemDataItemType.CardSon;
             cardItem3.openType = GachaPopup.CardGachaOpenType.Max;
 
-            SonCardDto dto2 = new SonCardDto(14, 0, 0, 0, 0, null, null, "", "", "");
+            SonCardDto dto2 = new SonCardDto(14, 0, 0, 0, null, null, "", "", "");
             var card2 = new MyCardStorage.CardItem(dto2);
 
             cardItem3.cardLargeParam = ViewController.GetLargeCardView(card2);
@@ -1866,7 +1866,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     itemParam.cardParam = new CardSmallView.Params();
 
-                    SonCardDto dto = new SonCardDto(cardList[i].CardCode, 0, 0, 0, 0, null, null, "", "", "");
+                    SonCardDto dto = new SonCardDto(cardList[i].CardCode, 0, 0, 0, null, null, "", "", "");
                     MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(dto);
 
                     itemParam.cardParam = ViewController.GetSmallCardView(cardItem);
