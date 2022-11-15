@@ -63,6 +63,7 @@ namespace com.snowballs.SWHJ.client.view
             Apply,
             Area,
             Enjoy,
+            SelectCard,
 
 
             Empty,
@@ -540,6 +541,13 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Enjoy, go);
         }
+
+        public void OnClickSelectCard(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.SelectCard, go);
+        }
+
 
 
         public void OnClickCardEmpty(GameObject go)

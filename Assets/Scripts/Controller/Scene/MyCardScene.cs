@@ -174,6 +174,8 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Release, (evt, arg) => { this.OnRelease((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Decoration, (evt, arg) => { this.OnDecoTry((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Area, (evt, arg) => { this.OnDecoArea((GameObject)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Enjoy, (evt, arg) => { this.OnDecoEnjoy((GameObject)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.SelectCard, (evt, arg) => { this.OnDecoSelectCard((GameObject)arg); });
 
             for (int i = 0; i < this.myCardView.MyCardMainView.MyCardMainDecorationView.Parts.Count; i++)
             {
@@ -3515,6 +3517,39 @@ namespace com.snowballs.SWHJ.presenter
                 }
             });
         }
+
+        void OnDecoEnjoy(GameObject go)
+        {
+            LoadingIndicator.Show();
+
+            GameStorage.MyCardStorage.SetDecoCard(this.selectedDecoCard);
+            GameStorage.EnjoyCardType = EnjoyCardType.MineDeco;
+
+            UnityEngine.SceneManagement.SceneManager.sceneUnloaded += OnSceneUnloaded;
+            StartCoroutine(LoadScene());
+        }
+
+        void OnDecoSelectCard(GameObject go)
+        {
+            this.SetMyCardSceneSelectedCard(this.selectedDecoCard);
+
+            if (selectedCard.grade == CardGradeType.None)
+            {
+                return;
+            }
+
+            this.myCardView.MyCardMainView.gameObject.SetActive(false);
+            this.myCardView.MyCardSelectView.gameObject.SetActive(true);
+            this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
+            this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+
+            this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard, true);
+
+            DotController.RemoveCard(this.selectedCard.cardID);
+            previousState = STATE.Main;
+            this.StateChange(STATE.SelectCard);
+        }
+
 
         DecoAreaPopup.Params GetDecoAreaParam(bool isSelectCard)
         {

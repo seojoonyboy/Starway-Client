@@ -72,7 +72,23 @@ namespace com.snowballs.SWHJ.presenter
         {
             EnjoyCardView.Params param = new EnjoyCardView.Params();
 
-            var cardItem = (GameStorage.EnjoyCardType == type.EnjoyCardType.Mine) ? GameStorage.MyCardStorage.selectedCard : GameStorage.MyCardStorage.enjoyCard;
+            MyCardStorage.CardItem cardItem = null;
+
+            switch (GameStorage.EnjoyCardType)
+            {
+                case type.EnjoyCardType.Mine:
+                    cardItem = GameStorage.MyCardStorage.selectedCard;
+                    break;
+
+                case type.EnjoyCardType.MineDeco:
+                    cardItem = GameStorage.MyCardStorage.selectedDecoCard;
+                    break;
+
+                case type.EnjoyCardType.Yours:
+                    cardItem = GameStorage.MyCardStorage.enjoyCard;
+                    break;
+            }
+            //var cardItem = (GameStorage.EnjoyCardType == type.EnjoyCardType.Mine) ? GameStorage.MyCardStorage.selectedCard : GameStorage.MyCardStorage.enjoyCard;
 
             param.cardParam = ViewController.GetLargeCardView(cardItem);
 

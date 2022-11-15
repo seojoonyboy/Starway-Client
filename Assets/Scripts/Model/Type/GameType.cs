@@ -138,7 +138,8 @@ namespace com.snowballs.SWHJ.type
 	public enum EnjoyCardType
     {
 		Mine = 1,
-		Yours = 2,
+		MineDeco = 2,
+		Yours = 3,
     }
 
 	public enum SortType
