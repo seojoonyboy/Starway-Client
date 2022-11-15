@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Snowballs.Network.Dto
 {
 	/// <summary>
-	/// <para>랭크 업 결과 Son카드 정보</para>
+	/// SonCardDto
 	/// </summary>
 	[Serializable]
 	public class SonCardDto
@@ -31,7 +31,7 @@ namespace Snowballs.Network.Dto
 		/// <summary>획득한 시간(IOS 8601)</summary>
 		public String acquiredAt;
 		/// <summary>
-		/// <para>랭크 업 결과 Son카드 정보</para>
+		/// SonCardDto
 		/// </summary>
 		/// <param name="code">카드 코드</param>
 		/// <param name="exp">카드 경험치</param>
