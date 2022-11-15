@@ -140,9 +140,8 @@ namespace com.snowballs.SWHJ.client.view
             {
                 rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
                 {
-                    SBDebug.Log("@@@@@@@@@@@@@@");
                     ThemeInfo info = new ThemeInfo();
-                    info.themeIndex = dataIndex;
+                    info.themeIndex = int.Parse(cellView.name);
                     info.cardIndex = int.Parse(rowCellView.name);
                     CommonProcessController.PlayButtonSound();
                     this.DoEvent(EVENT.Item, info);
