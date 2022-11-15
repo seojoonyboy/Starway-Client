@@ -10,4 +10,7 @@ public class EntrySceneResolutionController : ResolutionControllerBase
         
         
     }
+    protected override void ResizePaddingCanvas()
+    {
+    }
 }
