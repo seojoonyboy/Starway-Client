@@ -13,6 +13,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using Newtonsoft.Json.Linq;
 using Snowballs.Network.Dto;
@@ -147,6 +148,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
         
         for (int i = 0; i < cardSmallViews.Length; i++)
         {
+            cardSmallViews[i].Reset();
+            
             //카드 장착안됨
             if (battleLeaderCards[i] == null)
             {
@@ -370,5 +373,51 @@ public class BeforeStartScoreModeDetailPopup : Popup
     public void OnClickCloseBtn()
     {
         this.OnTriggerX();
+    }
+
+    public void OnAutoEquipButton()
+    {
+        if (GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+        {
+            Toast.Active("장착 가능한 카드가 없습니다.", 0.5f);
+            return;
+        }
+
+        GameStorage.MyCardStorage.PreAutoBattleEuqip();
+        GameStorage.MyCardStorage.AutoBattleEquip();
+
+        // 임시임.
+        string list = string.Empty;
+
+        for (int i = 0; i < GameStorage.MyCardStorage.BattleLeaderCards.Count; i++)
+        {
+            if (GameStorage.MyCardStorage.BattleLeaderCards[i] != null)
+            {
+                if (string.IsNullOrEmpty(list))
+                {
+                    list += string.Format("{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
+                }
+                else
+                {
+                    list += string.Format("&{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
+                }
+            }
+            else
+            {
+                if (string.IsNullOrEmpty(list))
+                {
+                    list += string.Format("{0}", "0");
+                }
+                else
+                {
+                    list += string.Format("&{0}", "0");
+                }
+            }
+        }
+        GameStorage.MyCardStorage.BattleCardLeader = list;
+        // 임시 여기까지.
+
+        Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+        this.InitBattleLeaderCards();
     }
 }
