@@ -1108,6 +1108,10 @@ namespace com.snowballs.SWHJ.client.model
                     case ItemDataItemType.ProfileSon:
                         this.AddMyProfile(data.connectCode);
                         break;
+
+                    case ItemDataItemType.SpecialMagazinePicture:
+                        GameStorage.MagazineStorage.SetSpecialMagazinePictureMessage(data.connectCode, data.message);
+                        break;
                 }
 
             }
@@ -1455,7 +1459,7 @@ namespace com.snowballs.SWHJ.client.model
                     break;
             }
         }
-        private void UpdatePlayerItem(ItemDto[] itemDtos)
+        public void UpdatePlayerItem(ItemDto[] itemDtos)
         {
             foreach (var itemDto in itemDtos)
             {
@@ -1470,7 +1474,7 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        private void UpdatePlayerItem(ItemDto itemDto)
+        public void UpdatePlayerItem(ItemDto itemDto)
         {
             if (this.PlayerItem.ContainsKey(itemDto.code))
             {
@@ -2354,18 +2358,18 @@ namespace com.snowballs.SWHJ.client.model
 
                     if(Raw.parts != null)
                     {
-                        if (Raw.parts.Length >= SBDataSheet.Instance.CardPartsInfo.Values.Count)
+                        if (Raw.parts.Length >= SBDataSheet.Instance.CardPartsInfoSon.Values.Count)
                         {
                             int bundle = 0;
                             foreach(PartDto part in Raw.parts)
                             {
                                 if (bundle == 0)
                                 {
-                                    bundle = SBDataSheet.Instance.CardFrameBundle[part.code].Bundle;
+                                    bundle = SBDataSheet.Instance.CardFrameBundleSon[part.code].Bundle;
                                 }
                                 else
                                 {
-                                    if(bundle != SBDataSheet.Instance.CardFrameBundle[part.code].Bundle)
+                                    if(bundle != SBDataSheet.Instance.CardFrameBundleSon[part.code].Bundle)
                                     {
                                         isFullSet = false;
                                         break;
@@ -2593,8 +2597,8 @@ namespace com.snowballs.SWHJ.client.model
             public bool IsSkillRewardCheck()
             {
                 bool isReward = false;
-
-                for (int i = 0; i < SBDataSheet.Instance.CardGrade.Values.Count; i++)
+                
+                for (int i = 0; i < GameStorage.MyCardStorage.MaxRankCount; i++)
                 {
                     if (this.Raw.rewards != null)
                     {
@@ -4281,6 +4285,14 @@ namespace com.snowballs.SWHJ.client.model
             return listDto;
         }
 
+        public int MaxRankCount
+        {
+            get
+            {
+                return SBDataSheet.Instance.GameConfig[14].integerValue;
+            }
+        }
+
         public void SetSelectedCard(CardItem card)
         {
             this.selectedCard = card;
@@ -5842,10 +5854,25 @@ namespace com.snowballs.SWHJ.client.model
             //100, 101 ,102,  103, 104
         };*/
          
+        public void SetMagazineMessageList(MagazineDto[] magazines)
+        {
+            if (magazines != null)
+            {
+                if (magazines.Length > 0)
+                {
+                    for (int i = 0; i < magazines.Length; i++)
+                    {
+                        MagazineMessageDictionary.Add(magazines[i].code, magazines[i].message);
+                    }
+                }
+            }
+        }
 
-        public MagazineStorage(MagazineListDto magazines)
+        public MagazineStorage()
         {
             MagazineMessageDictionary = new Dictionary<int, string>();
+            SpecialMagazineMessageDictionary = new Dictionary<int, string>();
+            /*MagazineMessageDictionary = new Dictionary<int, string>();
 
             if (magazines != null)
             {
@@ -5870,7 +5897,7 @@ namespace com.snowballs.SWHJ.client.model
                         SpecialMagazineMessageDictionary.Add(magazines.specials[i].code, magazines.specials[i].message);
                     }
                 }
-            }
+            }*/
         }
 
         public string GetMagazinePictureMessage(int code)

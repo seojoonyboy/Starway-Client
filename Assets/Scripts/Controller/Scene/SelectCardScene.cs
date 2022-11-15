@@ -2003,7 +2003,9 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     ProbabilityPopup.EventCardParam item = new ProbabilityPopup.EventCardParam();
                     item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].CardName;
-                    item.cardParam = ViewController.GetSmallCardView(GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code]);
+
+                    SonCardDto newCard = new SonCardDto((int)cardList[i].GetCardInfoSonByCardCode().Code, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
+                    item.cardParam = ViewController.GetSmallCardView(new MyCardStorage.CardItem(newCard));
                     eventCardParam.Add(item);
                 }
             }

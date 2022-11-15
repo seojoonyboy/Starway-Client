@@ -23,6 +23,8 @@ namespace com.snowballs.SWHJ.client.view
             public string levelTitle;
             public string levelText;
 
+            public float gaugeValue;
+
             public string decoTitle;
             public string decoText;
 
@@ -124,6 +126,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text levelTitle;
         [SerializeField] private TMP_Text levelText;
 
+        [SerializeField] private Image levelGauge;
+
+
         [SerializeField] private TMP_Text decoTitle;
         [SerializeField] private TMP_Text decoCount;
 
@@ -216,6 +221,8 @@ namespace com.snowballs.SWHJ.client.view
 
                 this.levelTitle.text = param.levelTitle;
                 this.levelText.text = param.levelText;
+
+                this.levelGauge.fillAmount = param.gaugeValue;
 
                 this.decoTitle.text = param.decoTitle;
                 this.decoCount.text = param.decoText;

@@ -119,6 +119,8 @@ public class LoginScene : Scene
 
                 if((ResponseCode)response2.code == ResponseCode.OK)
                 {
+                    GameStorage.Instance.OpenSubStorage(new MagazineStorage());
+
                     GameStorage.Instance.OpenSubStorage(new PlayerStorage(response.data, response2.data));
 
                     GameStorage.Instance.OpenSubStorage(new ItemStorage());
@@ -130,10 +132,14 @@ public class LoginScene : Scene
 
                     GameStorage.Instance.OpenSubStorage(new MyCardStorage(response2.data.sonCards));
 
-                  //  this.GetCardList();
+            
+                    GameStorage.MagazineStorage.SetMagazineMessageList(response2.data.magazineMessages);
+
+                    //  this.GetCardList();
                     LoadingIndicator.instance.InitPortraitDict();
 
-                    this.GetMagazineList();
+                    this.InitializePurchasing();
+                    //   this.GetMagazineList();
                 }
             }
         }, () =>
@@ -144,7 +150,7 @@ public class LoginScene : Scene
     }
 
 
-    public void GetCardList()
+    /*public void GetCardList()
     {
         var networkManager = GameScene.Instance.NetworkManager;
         networkManager.GetCardList((response) =>
@@ -171,7 +177,7 @@ public class LoginScene : Scene
                 //GameStorage.Instance.OpenSubStorage(new MyCardStorage(cardDto));
 
                // GameStorage.Instance.OpenSubStorage(new MyCardStorage(response.data.cards));
-                GetMagazineList();
+               // GetMagazineList();
             }
             else
             {
@@ -179,9 +185,9 @@ public class LoginScene : Scene
                 LoadingIndicator.Hide();
             }
         });
-    }
+    }*/
 
-    public void GetMagazineList()
+    /*public void GetMagazineList()
     {
         var networkManager = GameScene.Instance.NetworkManager;
         networkManager.GetMagazineList((response) =>
@@ -198,7 +204,7 @@ public class LoginScene : Scene
                 LoadingIndicator.Hide();
             }
         });
-    }
+    }*/
 
     public void InitializePurchasing()
     {       
