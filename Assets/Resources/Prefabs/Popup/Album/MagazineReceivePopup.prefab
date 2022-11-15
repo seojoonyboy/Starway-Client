@@ -332,9 +332,9 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 7004904148590084891}
         m_TargetAssemblyTypeName: Popup, Assembly-CSharp
-        m_MethodName: OnTriggerOk
+        m_MethodName: OnTriggerX
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
