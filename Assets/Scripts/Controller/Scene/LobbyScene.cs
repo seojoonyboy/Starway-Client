@@ -744,8 +744,10 @@ namespace com.snowballs.SWHJ.presenter
             }
             
             GameScene.Instance.LockBackButton();
+            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
             Popup.Load("Ingame/BeforeStartPopup", p, (popup, result) =>
             {
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
                 GameScene.Instance.GoodsView.Hide();
                 //인게임 진입시작...
                 if (result.isOnOk)
