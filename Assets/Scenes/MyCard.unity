@@ -256,6 +256,8 @@ MonoBehaviour:
   myCardCardBookThemeView: {fileID: 1629868992}
   viewObj: {fileID: 703216280}
   lineBarObj: {fileID: 362821591}
+  cardbookText: {fileID: 643810699}
+  themeText: {fileID: 1163063197}
 --- !u!1 &4103757
 GameObject:
   m_ObjectHideFlags: 0
@@ -1184,7 +1186,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &17986081
@@ -1388,6 +1390,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 1123944410}
   skillTitle: {fileID: 2125398502}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 451668309}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -7985,7 +7988,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &173090351
@@ -8801,7 +8804,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &191417035
@@ -9147,7 +9150,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &203038966
@@ -11009,7 +11012,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &233550122
@@ -17828,7 +17831,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &357933641
@@ -23599,7 +23602,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &444241235
@@ -26651,7 +26654,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &487308616
@@ -27061,6 +27064,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 1083519438}
   skillTitle: {fileID: 2093198976}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 693294485}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -27546,6 +27550,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 1379609768}
   skillTitle: {fileID: 1064289959}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 237273746}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -31522,6 +31527,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 1770730413}
   skillTitle: {fileID: 1451444092}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 571521182}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -33291,7 +33297,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &626201694
@@ -34114,7 +34120,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &643810700
@@ -35562,7 +35568,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &667613349
@@ -39137,6 +39143,8 @@ MonoBehaviour:
   topButtons:
   - {fileID: 1119773618}
   - {fileID: 956649383}
+  mycardText: {fileID: 1786507826}
+  decoText: {fileID: 315683614}
 --- !u!1 &733179875
 GameObject:
   m_ObjectHideFlags: 0
@@ -41487,7 +41495,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &768661714
@@ -44692,6 +44700,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 979499335}
   skillTitle: {fileID: 722755028}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1057468470}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -49021,6 +49030,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 1854735732}
   skillTitle: {fileID: 2030754908}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1513462255}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -49867,6 +49877,7 @@ MonoBehaviour:
   rewardText: {fileID: 55151732}
   receiveButton: {fileID: 538871564}
   receiveImage: {fileID: 538871565}
+  receiveText: {fileID: 1180532960}
   receiveSprites: {fileID: 538871562}
   receiveCheck: {fileID: 232361499}
   background: {fileID: 393556118}
@@ -53131,7 +53142,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &996144889
@@ -54871,6 +54882,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 337750139}
   skillTitle: {fileID: 898420682}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1671525967}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -61726,7 +61738,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1160546270
@@ -61772,8 +61784,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 345, y: 98.36004}
+  m_AnchoredPosition: {x: -26.6, y: 2}
+  m_SizeDelta: {x: 400, y: 98.36004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1163063197
 MonoBehaviour:
@@ -61861,7 +61873,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1163063198
@@ -62250,8 +62262,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 165, y: 98.36004}
+  m_AnchoredPosition: {x: -4, y: 6}
+  m_SizeDelta: {x: 198.6, y: 81.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1180532960
 MonoBehaviour:
@@ -62303,9 +62315,9 @@ MonoBehaviour:
   m_fontSize: 31.7
   m_fontSizeBase: 31.7
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 30
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -63265,6 +63277,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 1915130792}
   skillTitle: {fileID: 1450071009}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 513932444}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -64558,6 +64571,7 @@ MonoBehaviour:
   package: {fileID: 273701045}
   decoButton: {fileID: 1758948337}
   none: {fileID: 1828941713}
+  decoText: {fileID: 269534930}
 --- !u!1 &1239467163
 GameObject:
   m_ObjectHideFlags: 0
@@ -65983,7 +65997,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1272269230
@@ -68407,7 +68421,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1328971501
@@ -68795,7 +68809,10 @@ MonoBehaviour:
   switchToggle: {fileID: 385725934}
   filterImage: {fileID: 1792894998}
   filterSprites: {fileID: 1792894995}
+  filterText: {fileID: 1039201012}
   sortText: {fileID: 1052291040}
+  cardbookText: {fileID: 1536205628}
+  decoText: {fileID: 1433046756}
   noneCard: {fileID: 1150829158}
 --- !u!1 &1344280833
 GameObject:
@@ -70552,7 +70569,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1366892127
@@ -70621,6 +70638,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 559873639}
   skillTitle: {fileID: 1516021497}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1727345153}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -71221,6 +71239,16 @@ MonoBehaviour:
   decoBonusTitle: {fileID: 0}
   decoBonusScore: {fileID: 0}
   bonusScoreGroup: {fileID: 0}
+  enjoyText: {fileID: 0}
+  messageText: {fileID: 0}
+  decoText: {fileID: 0}
+  bottomLevelUpText: {fileID: 0}
+  bottomCardSkillText: {fileID: 0}
+  bottomRewardText: {fileID: 0}
+  bottomDecoText: {fileID: 0}
+  bottomFullPartsText: {fileID: 0}
+  autoText: {fileID: 0}
+  levelUpTryText: {fileID: 0}
 --- !u!1 &1378994119
 GameObject:
   m_ObjectHideFlags: 0
@@ -74793,6 +74821,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 751551794}
   skillTitle: {fileID: 2111330168}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 1792406244}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -75190,7 +75219,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1447464002
@@ -78509,7 +78538,8 @@ MonoBehaviour:
   background: {fileID: 1360623276}
   skillIcon: {fileID: 154356280}
   skillTitle: {fileID: 2035272918}
-  skillDesc: {fileID: 1880427757}
+  skillDescTitle: {fileID: 1880427757}
+  skillDesc: {fileID: 1034075022}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 0.90196085, g: 0.7960785, b: 0.36078432, a: 1}
 --- !u!1 &1508283390
@@ -78847,7 +78877,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1512465419
@@ -80951,7 +80981,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1557356710
@@ -83918,7 +83948,9 @@ MonoBehaviour:
   switchToggle: {fileID: 605595349}
   filterImage: {fileID: 1743367707}
   filterSprites: {fileID: 1743367706}
+  filterText: {fileID: 131341741}
   sortText: {fileID: 40654377}
+  themeTitleText: {fileID: 1795211918}
   allCount: {fileID: 768661713}
 --- !u!1 &1635371156
 GameObject:
@@ -86975,7 +87007,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1686885399
@@ -92259,7 +92291,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1795211919
@@ -93587,7 +93619,9 @@ MonoBehaviour:
   switchToggle: {fileID: 1962791431}
   filterImage: {fileID: 1654382770}
   filterSprites: {fileID: 1654382769}
+  filterText: {fileID: 600936674}
   sortText: {fileID: 1828040652}
+  cardTitleText: {fileID: 1328971500}
   allCount: {fileID: 1686885398}
 --- !u!1001 &1823826040
 PrefabInstance:
@@ -94123,6 +94157,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 604752120}
   skillTitle: {fileID: 974503910}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 769555659}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -96337,6 +96372,9 @@ MonoBehaviour:
   myCardDeckBattleView: {fileID: 2016502784}
   viewObj: {fileID: 1963622978}
   lineBarObj: {fileID: 249118324}
+  normalText: {fileID: 203038965}
+  scoreText: {fileID: 17986080}
+  deckText: {fileID: 1254474248}
 --- !u!224 &1863278078
 RectTransform:
   m_ObjectHideFlags: 0
@@ -96831,7 +96869,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1871152562
@@ -96998,6 +97036,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 442990679}
   skillTitle: {fileID: 1852908022}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 940923185}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -97733,7 +97772,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1884355523
@@ -98575,6 +98614,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 2014143578}
   skillTitle: {fileID: 1366673718}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 477975984}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -101372,6 +101412,8 @@ MonoBehaviour:
   - {fileID: 577450534}
   - {fileID: 175370262}
   - {fileID: 1760854387}
+  autoText: {fileID: 1160546269}
+  releaseText: {fileID: 1871152561}
 --- !u!1 &1962791429
 GameObject:
   m_ObjectHideFlags: 0
@@ -103235,6 +103277,8 @@ MonoBehaviour:
   totalScore: {fileID: 1272269229}
   levelUpScoreTitle: {fileID: 667613348}
   levelUpScore: {fileID: 191417034}
+  autoText: {fileID: 1884355522}
+  releaseText: {fileID: 444241234}
 --- !u!1 &2018610630
 GameObject:
   m_ObjectHideFlags: 0
@@ -104111,6 +104155,16 @@ MonoBehaviour:
   decoBonusTitle: {fileID: 789274995}
   decoBonusScore: {fileID: 1123033170}
   bonusScoreGroup: {fileID: 869259089}
+  enjoyText: {fileID: 669510281}
+  messageText: {fileID: 1181788489}
+  decoText: {fileID: 1816731654}
+  bottomLevelUpText: {fileID: 441546256}
+  bottomCardSkillText: {fileID: 436824510}
+  bottomRewardText: {fileID: 743715713}
+  bottomDecoText: {fileID: 723118543}
+  bottomFullPartsText: {fileID: 823275023}
+  autoText: {fileID: 1245754624}
+  levelUpTryText: {fileID: 2059856508}
 --- !u!1 &2043037577
 GameObject:
   m_ObjectHideFlags: 0
@@ -104864,6 +104918,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 1729900643}
   skillTitle: {fileID: 386718342}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 2048446300}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}
@@ -106355,6 +106410,9 @@ MonoBehaviour:
   decoTicketPayValue: {fileID: 1210509310}
   releaseButton: {fileID: 1984004593}
   decoButton: {fileID: 351301922}
+  decoSelectText: {fileID: 1640239630}
+  releaseButtonText: {fileID: 938219856}
+  decoButtonText: {fileID: 1244378935}
 --- !u!1 &2090860864
 GameObject:
   m_ObjectHideFlags: 0
@@ -106661,6 +106719,7 @@ MonoBehaviour:
   background: {fileID: 0}
   skillIcon: {fileID: 888326061}
   skillTitle: {fileID: 1443710765}
+  skillDescTitle: {fileID: 0}
   skillDesc: {fileID: 687842178}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   selectedColor: {r: 0, g: 0, b: 0, a: 0}

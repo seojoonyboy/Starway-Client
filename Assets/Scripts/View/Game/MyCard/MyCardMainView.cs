@@ -25,6 +25,9 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject[] topButtons;
 
+        [SerializeField] private TMP_Text mycardText;
+        [SerializeField] private TMP_Text decoText;
+
         public ViewState State
         {
             get
@@ -53,7 +56,11 @@ namespace com.snowballs.SWHJ.client.view
             Decoration,
         }
 
-
+        public void Start()
+        {
+            this.mycardText.text = LocaleController.GetSystemLocale(142);
+            this.decoText.text = LocaleController.GetSystemLocale(143);
+        }
         public void ChangeView(ViewState state, bool isImmediate = false)
         {
             this.state = state;

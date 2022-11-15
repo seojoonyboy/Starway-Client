@@ -2667,6 +2667,7 @@ MonoBehaviour:
   rewardObj: {fileID: 6926652406195530446}
   receiveButton: {fileID: 5677360839251624414}
   receiveButtonImgae: {fileID: 3461122452565065360}
+  receiveText: {fileID: 3482624472615967801}
   receiveButtonSprites: {fileID: 9046096495065984707}
   alreadyButton: {fileID: 276837380307963819}
 --- !u!1 &8286479082381411875

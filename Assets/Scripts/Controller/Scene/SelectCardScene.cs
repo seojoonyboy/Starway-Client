@@ -78,17 +78,17 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-         /* private void VideoPlayer_prepareCompleted(VideoPlayer source)
-          {
-              if(action != null)
-              {
-                  LoadingIndicator.Hide();
-                  action(() =>
-                  {
+        /* private void VideoPlayer_prepareCompleted(VideoPlayer source)
+         {
+             if(action != null)
+             {
+                 LoadingIndicator.Hide();
+                 action(() =>
+                 {
 
-                  });
-              }
-          }*/
+                 });
+             }
+         }*/
 
         private void GetRenew(Action callback)
         {
@@ -131,12 +131,6 @@ namespace com.snowballs.SWHJ.presenter
         private void Start()
         {
             this.BindMainViewEvents();
-            
-            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.NormalTicket);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
-            showParam.AddShowList(PaymentItem.Mileage);
-            GoodsView.Instance.Show(showParam);
         }
 
         private void BindMainViewEvents()
@@ -307,7 +301,7 @@ namespace com.snowballs.SWHJ.presenter
                 showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Mileage);
                 GoodsView.Instance.Show(showParam);
-                
+
                 if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
                 {
                     param.isTicketOne = true;
@@ -341,7 +335,7 @@ namespace com.snowballs.SWHJ.presenter
                 showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Mileage);
                 GoodsView.Instance.Show(showParam);
-                
+
                 if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
                 {
                     param.isTicketOne = true;
@@ -465,18 +459,9 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     this.selectCardView.transform.localPosition = new Vector3(0, 100000f, 0);
                 });
-
-                //GoodsView 처리
-                {
-                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                    showParam.AddShowList(PaymentItem.NormalTicket);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
-                    showParam.AddShowList(PaymentItem.Mileage);
-                    GoodsView.Instance.Show(showParam);
-                }
             };
 
-         //   this.action = action;
+            //   this.action = action;
 
             var networkManager = GameScene.Instance.NetworkManager;
             var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
@@ -703,10 +688,10 @@ namespace com.snowballs.SWHJ.presenter
                                 }
                                 else
                                 {
-                                     StartCoroutine(PrepareVideo(() =>
-                                     {
-                                         LoadingIndicator.Hide();
-                                         action(() =>
+                                    StartCoroutine(PrepareVideo(() =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                        action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
@@ -727,10 +712,10 @@ namespace com.snowballs.SWHJ.presenter
                                             }, true, "보상 획득");
                                         });
 
-                                   // this.action = action;
-                                   // this.selectCardView.VideoPlayer.Prepare();
-                                 //   LoadingIndicator.Hide();
-                                       }));
+                                        // this.action = action;
+                                        // this.selectCardView.VideoPlayer.Prepare();
+                                        //   LoadingIndicator.Hide();
+                                    }));
                                 }
                             }
                             else
@@ -1206,15 +1191,11 @@ namespace com.snowballs.SWHJ.presenter
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
                     }
-                    
-                    //GoodsView 처리
-                    {
-                        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                        showParam.AddShowList(PaymentItem.EventTicket);
-                        showParam.AddShowList(PaymentItem.FreeDiamond);
-                        showParam.AddShowList(PaymentItem.Mileage);
-                        GoodsView.Instance.Show(showParam);
-                    }
+                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                    showParam.AddShowList(PaymentItem.EventTicket);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
+                    showParam.AddShowList(PaymentItem.Mileage);
+                    GoodsView.Instance.Show(showParam);
                 });
             };
 
@@ -1436,7 +1417,7 @@ namespace com.snowballs.SWHJ.presenter
                                 {
                                     StartCoroutine(PrepareVideo(() =>
                                     {
-                                       LoadingIndicator.Hide();
+                                        LoadingIndicator.Hide();
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
@@ -1458,11 +1439,11 @@ namespace com.snowballs.SWHJ.presenter
                                                 }
                                             }, true, "보상 획득");
                                         });
-                                 //   LoadingIndicator.Hide();
-                                  //  this.action = action;
-                                //    this.selectCardView.VideoPlayer.Prepare();
+                                        //   LoadingIndicator.Hide();
+                                        //  this.action = action;
+                                        //    this.selectCardView.VideoPlayer.Prepare();
 
-                                       }));
+                                    }));
                                 }
                             }
                             else
@@ -1528,7 +1509,7 @@ namespace com.snowballs.SWHJ.presenter
             while (!this.selectCardView.VideoPlayer.isPrepared || !this.selectCardView.VideoPlayerBg.isPrepared)
             {
                 yield return null;
-            }   
+            }
 
             /*while (!this.selectCardView.VideoPlayerBg.isPrepared)
             {

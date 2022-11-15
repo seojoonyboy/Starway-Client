@@ -9,6 +9,9 @@ namespace com.snowballs.SWHJ.client.view
     {
         [SerializeField] private List<MyCardMainLeaderView> leaders;
 
+        [SerializeField] private TMP_Text autoText;
+        [SerializeField] private TMP_Text releaseText;
+
         bool isBindEvent = false;
 
         public enum EVENT
@@ -23,6 +26,12 @@ namespace com.snowballs.SWHJ.client.view
         public class Param
         {
             public List<MyCardMainLeaderView.Param> items;
+        }
+
+        public void Start()
+        {
+            this.autoText.text = LocaleController.GetSystemLocale(152);
+            this.releaseText.text = LocaleController.GetSystemLocale(153);
         }
 
         public void Refresh(Param param)

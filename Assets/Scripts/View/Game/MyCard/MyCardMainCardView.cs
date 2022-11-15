@@ -67,13 +67,21 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image filterImage;
         [SerializeField] private SpriteMulti filterSprites;
 
+
+        [SerializeField] private TMP_Text filterText;
         [SerializeField] private TMP_Text sortText;
+        [SerializeField] private TMP_Text cardbookText;
+        [SerializeField] private TMP_Text decoText;
 
         [SerializeField] private GameObject noneCard;
 
         public void Start()
         {
             this.scroller.Delegate = this;
+            this.filterText.text = LocaleController.GetSystemLocale(144);
+
+            this.cardbookText.text = LocaleController.GetSystemLocale(140);
+            this.decoText.text = LocaleController.GetSystemLocale(141);
         }
 
 
@@ -81,7 +89,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             if (!this.isToggleInit)
             {
-                this.switchToggle.SetText("오름차", "내림차");
+                this.switchToggle.SetText(LocaleController.GetSystemLocale(146), LocaleController.GetSystemLocale(145));
 
                 if (type == OrderType.Desc)
                 {

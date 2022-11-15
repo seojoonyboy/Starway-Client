@@ -22,6 +22,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Button receiveButton;
         [SerializeField] private Image receiveButtonImgae;
+        [SerializeField] private TMP_Text receiveText;
         [SerializeField] private SpriteMulti receiveButtonSprites;
 
         [SerializeField] private GameObject alreadyButton;
@@ -63,7 +64,10 @@ namespace com.snowballs.SWHJ.client.view
 
             }
         }
-
+        public void Start()
+        {
+            this.receiveText.text = LocaleController.GetSystemLocale(25);
+        }
         public override void RefreshCellView()
         {
             if (this.onEventListener != null)

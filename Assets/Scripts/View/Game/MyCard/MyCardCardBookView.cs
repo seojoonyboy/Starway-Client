@@ -27,6 +27,9 @@ namespace com.snowballs.SWHJ.client.view
 
         ViewState state = ViewState.CardBook;
 
+        [SerializeField] private TMP_Text cardbookText;
+        [SerializeField] private TMP_Text themeText;
+
         public enum EVENT
         {
             Back,
@@ -44,7 +47,11 @@ namespace com.snowballs.SWHJ.client.view
             Theme,
         }
 
-
+        public void Start()
+        {
+            this.cardbookText.text = LocaleController.GetSystemLocale(180);
+            this.themeText.text = LocaleController.GetSystemLocale(181);
+        }
         public void ChangeView(ViewState state)
         {
             this.state = state;

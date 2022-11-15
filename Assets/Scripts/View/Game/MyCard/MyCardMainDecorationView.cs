@@ -165,6 +165,9 @@ namespace com.snowballs.SWHJ.client.view
         PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
         PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate;
 
+        [SerializeField] private TMP_Text decoSelectText;
+        [SerializeField] private TMP_Text releaseButtonText;
+        [SerializeField] private TMP_Text decoButtonText;
 
         Action<int> CompleteCallback;
 
@@ -176,6 +179,10 @@ namespace com.snowballs.SWHJ.client.view
         public void Start()
         {
             this.scroller.Delegate = this;
+
+            this.decoSelectText.text = LocaleController.GetSystemLocale(190);
+            this.releaseButtonText.text = LocaleController.GetSystemLocale(191);
+            this.decoButtonText.text = LocaleController.GetSystemLocale(192);
         }
 
         public Params GetParam()
