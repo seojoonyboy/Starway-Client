@@ -355,7 +355,7 @@ namespace com.snowballs.SWHJ.presenter
                         LoadingIndicator.Hide();
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
-                            GameStorage.PlayerStorage.UpdatePlayerItem(response.data.items);
+                            GameStorage.PlayerStorage.UpdateItem(response.data.items);
                             GameStorage.MyCardStorage.AddCard(response.data.sonCards);
                             this.OpenCardGradeUpResultPopup();
                         }
@@ -841,7 +841,7 @@ namespace com.snowballs.SWHJ.presenter
                         int score = cardItem.BlockRemoveScore;
                         int maxPartsCount = cardItem.MaxPartsCount;
 
-                        GameStorage.PlayerStorage.UpdatePlayerItem(response.data.items);
+                        GameStorage.PlayerStorage.UpdateItem(response.data.items);
                         GameStorage.MyCardStorage.AddCard(response.data.sonCards);
 
                         this.LevelItemInit();

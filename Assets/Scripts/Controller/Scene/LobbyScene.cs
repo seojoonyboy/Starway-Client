@@ -1411,7 +1411,7 @@ namespace com.snowballs.SWHJ.presenter
                     bool isFinished = false;
                     SBDebug.Log("[INVOKE] Dequeue unreceivedCardGachaReward : " + invokeDto.value);
 
-                    HistoryDto dto = new HistoryDto("CardGacha", invokeDto.value);
+                    HistoryDto dto = new HistoryDto("CardGachaSon", invokeDto.value);
                     RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
                         Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 

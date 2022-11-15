@@ -1459,7 +1459,14 @@ namespace com.snowballs.SWHJ.client.model
                     break;
             }
         }
-        public void UpdatePlayerItem(ItemDto[] itemDtos)
+
+        public void UpdateItem(ItemDto[] itemDtos)
+        {
+            this.UpdatePlayerResource(itemDtos);
+            this.UpdateActiveItemInfo(itemDtos);
+        }
+
+        private void UpdatePlayerItem(ItemDto[] itemDtos)
         {
             foreach (var itemDto in itemDtos)
             {
@@ -1471,10 +1478,10 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     this.PlayerItem.Add(itemDto.code, itemDto);
                 }
-            }
+            }     
         }
 
-        public void UpdatePlayerItem(ItemDto itemDto)
+        private void UpdatePlayerItem(ItemDto itemDto)
         {
             if (this.PlayerItem.ContainsKey(itemDto.code))
             {
