@@ -469,6 +469,8 @@ public class BeforeStartPopup : Popup
 
         void Enter()
         {
+            GoodsView.Instance.Hide();
+            
             //인게임 진입 시도...
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
 
