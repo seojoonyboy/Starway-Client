@@ -1119,7 +1119,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 skillParam.skillPath = this.selectedCard.GetSkillIconPath((CardGradeType)(i + 1));
                 skillParam.skillTitle = string.Format("{0}★", i + 1);
-                skillParam.skillDescTitle = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
+                skillParam.skillDescTitle = string.Format(LocaleController.GetSystemLocale(606), (i + 1));
                 skillParam.skillDesc = this.selectedCard.GetSkillLocale((CardGradeType)(i + 1));
                 skillParam.isSelected = false;
                 if (i < (int)this.selectedCard.grade - 1)
@@ -1595,7 +1595,7 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             param.datas = new SmallList<Data>();
-            param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "테마", FilterType.Theme, themeDataList, themeSelectedList);
+            param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, LocaleController.GetSystemLocale(609), FilterType.Theme, themeDataList, themeSelectedList);
 
             param.selectedList = new Dictionary<FilterType, List<int>>();
             param.selectedList.Add(FilterType.Theme, new List<int>(themeSelectedList.ToArray()));
@@ -1629,7 +1629,7 @@ namespace com.snowballs.SWHJ.presenter
             param.itemParams = new List<MyCardSortPopup.ItemParam>();
 
             MyCardSortPopup.ItemParam item1 = new MyCardSortPopup.ItemParam();
-            item1.title = "완성도";
+            item1.title = LocaleController.GetSystemLocale(601);
             item1.type = SortType.Complete;
             item1.isOn = GameStorage.MyCardThemeSortType == (int)item1.type;
             param.itemParams.Add(item1);
@@ -2132,7 +2132,7 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case SortType.Complete:
-                    sortText = "완성도순";
+                    sortText = LocaleController.GetSystemLocale(601);
                     break;
             }
 
@@ -2331,7 +2331,7 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 int bundleId = SBDataSheet.Instance.CardFrameBundleSon[this.selectedDecoCard.GetPartPackageId(CardPartsType.Background)].Bundle;
                                 string setName = LocaleController.GetLocale(SBDataSheet.Instance.CardFrameLocale[bundleId]);
-                                this.myCardView.MyCardMainView.MyCardMainDecorationView.ShowFullSetEffect(setName, "풀세트 완성!");
+                                this.myCardView.MyCardMainView.MyCardMainDecorationView.ShowFullSetEffect(setName, LocaleController.GetSystemLocale(602));
                             }
                         });
                     }
@@ -2420,7 +2420,7 @@ namespace com.snowballs.SWHJ.presenter
 
             int setPercentage = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.SetProbability;
 
-            param.setProbabilityTitle = "세트 테두리 등장 확률"; //string.Format(LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale()), setPercentage);
+            param.setProbabilityTitle = LocaleController.GetSystemLocale(603); //string.Format(LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale()), setPercentage);
             param.setProbabilityValue = string.Format("{0}%", setPercentage);//string.Format(LocaleController.GetSystemLocale(localeData[0].GetSystemLocaleByDesLocale()), setPercentage);
             param.setNameText = LocaleController.GetSystemLocale(13202); //LocaleController.GetLocale(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetProductLocaleByNameLocale());
             param.setProbabilityText = LocaleController.GetSystemLocale(localeData[2].GetSystemLocaleByDesLocale());
@@ -2460,7 +2460,7 @@ namespace com.snowballs.SWHJ.presenter
 
 
             int randomPercentage = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.RandomProbability;
-            param.partsProbabilityTitle = "랜덤 테두리 등장 확률";// string.Format(LocaleController.GetSystemLocale(localeData[3].GetSystemLocaleByDesLocale()), randomPercentage);
+            param.partsProbabilityTitle = LocaleController.GetSystemLocale(604);// string.Format(LocaleController.GetSystemLocale(localeData[3].GetSystemLocaleByDesLocale()), randomPercentage);
             param.partsProbabilityValue = string.Format("{0}%", randomPercentage);// string.Format(LocaleController.GetSystemLocale(localeData[3].GetSystemLocaleByDesLocale()), randomPercentage);
             param.partsTypeText = LocaleController.GetSystemLocale(localeData[4].GetSystemLocaleByDesLocale());
             param.partsNameText = LocaleController.GetSystemLocale(localeData[5].GetSystemLocaleByDesLocale());
@@ -2915,7 +2915,7 @@ namespace com.snowballs.SWHJ.presenter
                 param.levelText = (!param.isUesExp) ? string.Format("<color=#C93C3C>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv) :
                                                                         string.Format("<color=#E89B15>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
 
-                param.levelSectionText = (this.selectedCard.LevelUpLevelSection(level) <= this.selectedCard.LevelSection) ? string.Format("{0}단계", this.selectedCard.LevelSection) : string.Format("<color=#E89B15>{0}단계</color>", this.selectedCard.LevelUpLevelSection(level));
+                param.levelSectionText = (this.selectedCard.LevelUpLevelSection(level) <= this.selectedCard.LevelSection) ? string.Format(LocaleController.GetSystemLocale(600), this.selectedCard.LevelSection) : string.Format("<color=#E89B15>"+ LocaleController.GetSystemLocale(600) + "</color>", this.selectedCard.LevelUpLevelSection(level));
 
                 param.isGradeUpPlus = (int)this.selectedCard.grade < GameStorage.MyCardStorage.MaxRankCount;
 
@@ -3082,7 +3082,7 @@ namespace com.snowballs.SWHJ.presenter
                 param.gaugeValue = (float)((float)(this.selectedDecoCard.Exp + preExp - expData.CumExp) / (float)expData.NeedExp);
 
 
-                param.decoTitle = string.Format("{0}단계 꾸미기 영역<-----", this.selectedDecoCard.LevelSection);
+                param.decoTitle = string.Format(LocaleController.GetSystemLocale(605), this.selectedDecoCard.LevelSection);
                 param.decoText = this.selectedDecoCard.PartOpenCount.ToString();
 
                 param.bonusTitle = LocaleController.GetSystemLocale(356);

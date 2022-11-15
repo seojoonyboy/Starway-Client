@@ -308,7 +308,7 @@ namespace com.snowballs.SWHJ.client.view
             this.bottomCardSkillText.text = LocaleController.GetSystemLocale(363);
             this.bottomRewardText.text = LocaleController.GetSystemLocale(364);
             this.bottomDecoText.text = LocaleController.GetSystemLocale(366);
-            this.bottomFullPartsText.text = "풀파츠\n장착중 <-----";
+            this.bottomFullPartsText.text = LocaleController.GetSystemLocale(607);
 
             this.autoText.text = LocaleController.GetSystemLocale(361);
             this.levelUpTryText.text = LocaleController.GetSystemLocale(362);

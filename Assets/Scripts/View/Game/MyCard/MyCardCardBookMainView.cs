@@ -84,7 +84,7 @@ namespace com.snowballs.SWHJ.client.view
             this.scroller.Delegate = this;
             this.filterText.text = LocaleController.GetSystemLocale(144);
 
-            this.cardTitleText.text = "카드 <--";
+            this.cardTitleText.text = LocaleController.GetSystemLocale(608);
         }
         public void RefreshAllCount(string countText)
         {
