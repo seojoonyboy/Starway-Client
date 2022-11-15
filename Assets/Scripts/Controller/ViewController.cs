@@ -1314,7 +1314,7 @@ public static class ViewController
             cardItem.itemType = ItemDataItemType.CardSon;
 
         //    var cardData = rewardCardData.carSBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
-            SonCardDto dto = new SonCardDto(rewardCardData.CardData.Code, 0, 0, 0, 0, null, null, "", "", "");
+            SonCardDto dto = new SonCardDto(rewardCardData.CardData.Code, 0, 0, 0, null, null, "", "", "");
             var card = new MyCardStorage.CardItem(dto);
 
             cardItem.cardParam = ViewController.GetLargeCardView(card);
@@ -1324,7 +1324,7 @@ public static class ViewController
 
             int plusValue = (cardGetList.ContainsKey(rewardCardData.CardData.Code)) ? cardGetList[rewardCardData.CardData.Code] : 0;
             int gradeUpItemValue = GameStorage.PlayerStorage.GetPlayerItemCount(rewardCardData.CardData.StarUpItem);
-            if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Gold)
+            if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Rank4)
             {
                 cardItem.openType = GachaPopup.CardGachaOpenType.Max;
                 cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);

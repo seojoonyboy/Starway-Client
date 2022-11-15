@@ -796,9 +796,9 @@ namespace Snowballs.Network
 		}
 
 
-		public void SetDelegate(RequestDto<CardDelegateListDto> requestDto, Action<ResponseDto<CardListDto>> callback)
+		public void SetDelegate(RequestDto<CardDelegateListDto> requestDto, Action<ResponseDto<String>> callback)
 		{
-			GameCard.SetDelegate(requestDto, (response) =>
+			GameCard.SetSonDelegate(requestDto, (response) =>
 			{
 				callback(response);
 			});
@@ -806,9 +806,9 @@ namespace Snowballs.Network
 
 
 
-		public void SetMessage(RequestDto<CardMessageDto> requestDto, Action<ResponseDto<CardListDto>> callback)
+		public void SetMessage(RequestDto<CardMessageDto> requestDto, Action<ResponseDto<String>> callback)
 		{
-			GameCard.SetMessage(requestDto, (response) =>
+			GameCard.SetSonMessage(requestDto, (response) =>
 			{
 				callback(response);
 			});
@@ -832,6 +832,28 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void RankUp(RequestDto<CodeValueDto> requestDto, Action<ResponseDto<SonCardDto>> callback)
+		{
+			GameCard.SonRankUp(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+		public void RankUpReward(RequestDto<CodeValueDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameCard.SonRankUpReward(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+		public void LevelUp(RequestDto<CardLevelUpDto> requestDto, Action<ResponseDto<SonCardDto>> callback)
+		{
+			GameCard.SonLevelUp(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
 
 
 		public void CardGacha(RequestDto<GachaCardBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
@@ -842,7 +864,7 @@ namespace Snowballs.Network
 			});
         }
 
-		public void PartsGacha(RequestDto<GachaPartsBuyDto> requestDto, Action<ResponseDto<GachaPartsResponseDto>> callback)
+		public void PartsGacha(RequestDto<GachaPartsBuyDto> requestDto, Action<ResponseDto<SonGachaPartsResponseDto>> callback)
 		{
 			GameGacha.SonPartsGacha(requestDto, (response) =>
 			{
