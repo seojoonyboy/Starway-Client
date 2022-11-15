@@ -424,13 +424,15 @@ namespace com.snowballs.SWHJ.presenter
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
-
+            
             var popup = Popup.Load("HelpPopup", param, (popup, result) =>
             {
                 if (result.isOnOk)
                 {
 
                 }
+                
+                GoodsView.Instance.Hide();
             });
         }
 
