@@ -12,6 +12,7 @@ using UnityEngine.UI.Extensions;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using Newtonsoft.Json.Linq;
 using Snowballs.Network.Dto;
@@ -70,6 +71,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.InitDashBoard(pB);
         
         this.GetSlotItems();
+        
+        GoodsView.Instance.Show();
     }
     
     private void InitDashBoard(Params p)
