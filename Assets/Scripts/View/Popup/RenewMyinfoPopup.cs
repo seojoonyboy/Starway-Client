@@ -587,7 +587,7 @@ public class RenewMyinfoPopup : Popup
                 GameStorage.PlayerStorage.idCard.Code = BusinessPopup.afterEquip;
                 if (GameStorage.PlayerStorage.idCard.Code != -1)
                 {
-                    businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
+                   businessCardImage.GetComponent<RawImage>().SetTexture(
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
                 }
 
