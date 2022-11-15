@@ -245,70 +245,76 @@ public class BeforeStartPopup : Popup
     {
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         var leaderCards = myCardStorage.LeaderCards;
+        if (leaderCards == null) leaderCards = new List<MyCardStorage.CardItem>();
+        
+        //end test code
 
-        //test code
         if (leaderCards.Count == 0)
         {
-            leaderCards.Add(new MyCardStorage.CardItem(null));
-            leaderCards.Add(new MyCardStorage.CardItem(null));
-            leaderCards.Add(new MyCardStorage.CardItem(null));
-        }
-        //end test code
-        if(leaderCards == null) return;
-
-        for (int i = 0; i < leaderCards.Count; i++)
-        {
-            this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
-            CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
-            if (leaderCards[i] == null)
+            for (int i = 0; i < 3; i++)
             {
+                this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
+                CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
                 cardView.SetEmptySlot();
             }
-            else
+        }
+        else
+        {
+            for (int i = 0; i < leaderCards.Count; i++)
             {
-                cardView.Reset();
-
-                MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
-                var cardViewParam = ViewController.GetSmallCardView(cardItem);
-
-                cardView.Refresh(cardViewParam);
-
-                CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
-
-                int cardID = leaderCards[i].CardData.Code;
-
-                //해당 CardID의 SkillSet을 찾는다.
-                List<CardSkillSet> cardSkillSet = SBDataSheet.Instance
-                    .CardInfo[cardID].GetCardSkillSet();
-
-                //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
-                CardSkillSet targetSkillSet = cardSkillSet.Find(
-                    x => x.GradeType == (int)leaderCards[i].grade
-                );
-
-                CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
-
-                cardParam.skillCode = cardSkill.Code;
-                string localeAddress = SBDataSheet.Instance
-                    .CardExtraResource[cardSkill.IconImage]
-                    .Address;
-                string fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                    WWWFile.TYPE.Bytes, String.Empty, fileAddress);
-                TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
+                CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
+                if (leaderCards[i] == null)
                 {
-                    if (boolRes)
+                    cardView.SetEmptySlot();
+                }
+                else
+                {
+                    cardView.Reset();
+
+                    MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
+                    var cardViewParam = ViewController.GetSmallCardView(cardItem);
+
+                    cardView.Refresh(cardViewParam);
+
+                    CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
+
+                    int cardID = leaderCards[i].CardData.Code;
+
+                    //해당 CardID의 SkillSet을 찾는다.
+                    List<CardSkillSetSon> cardSkillSet = SBDataSheet.Instance
+                        .CardInfoSon[cardID].GetCardSkillSet();
+
+                    //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
+                    CardSkillSetSon targetSkillSet = cardSkillSet.Find(
+                        x => x.GradeType == (int)leaderCards[i].grade
+                    );
+
+                    CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
+
+                    cardParam.skillCode = cardSkill.Code;
+                    string localeAddress = SBDataSheet.Instance
+                        .CardExtraResource[cardSkill.IconImage]
+                        .Address;
+                    string fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                        WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+                    TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
                     {
-                        cardParam.skillIconTexture = texture;
-                    }
-                    else
-                    {
-                        Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
-                    }
-                    cardView.Refresh(cardParam);
-                });
+                        if (boolRes)
+                        {
+                            cardParam.skillIconTexture = texture;
+                        }
+                        else
+                        {
+                            Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
+                        }
+                        cardView.Refresh(cardParam);
+                    });
+                }
             }
         }
+        
     }
 
     private void FooterPanelResizing()
