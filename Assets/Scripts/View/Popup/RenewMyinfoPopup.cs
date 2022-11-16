@@ -506,14 +506,15 @@ public class RenewMyinfoPopup : Popup
             {
                 ProfilePopup.profileSortCount = -1;
 
-                CodeDto codeDto = new CodeDto(GameStorage.PlayerStorage.PlayerDto.profile);
-                RequestDto<CodeDto> req = new RequestDto<CodeDto>(
-                    1,
-                    codeDto,
-                    Guid.NewGuid().ToString(),
-                    SBTime.Instance.ISOServerTime
-                );
-                GamePlayer.ChangeProfile(req, dto =>
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                CodeIndexDto[] codeValueDtos = new CodeIndexDto[1]
+                {
+                    new CodeIndexDto(GameStorage.PlayerStorage.PlayerDto.profile, 0)
+                };
+                SonPlayerEquipDto codeDto = new SonPlayerEquipDto(false, EquipType.PROFILE, EquipKind.SON_PROFILE, codeValueDtos);
+                RequestDto<SonPlayerEquipDto> req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                networkManager.Equip(req, dto =>
                 {
                     TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 

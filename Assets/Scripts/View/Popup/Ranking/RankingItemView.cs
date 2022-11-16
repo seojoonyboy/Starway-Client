@@ -131,7 +131,7 @@ public class RankingItemView : EnhancedScrollerCellView
                 SBTime.Instance.ISOServerTime
             );
         
-        GamePlayer.FindPlayerInfo(requestDto, (playerDto) =>
+        GamePlayer.FindSonPlayerInfo(requestDto, (playerDto) =>
         {
             LoadingIndicator.Hide();
             
@@ -156,10 +156,10 @@ public class RankingItemView : EnhancedScrollerCellView
                 p.isCloseBtnNeed = true;
                 p.playerDto = playerDto.data;
                 
-                int magazineDelegateCode = (int)p.playerDto.delegatePhoto;
+                int magazineDelegateCode = (int)p.playerDto.lobby;
                 if (magazineDelegateCode != 0)
                 {
-                    if (playerDto.data.delegatePhotoKind == MagazineKind.STAGE)
+                    if (playerDto.data.lobbyKind == EquipKind.LOBBY_STAGE)
                     {
                         var magazineResource = SBDataSheet.Instance
                             .StageMagazinePicture[magazineDelegateCode]

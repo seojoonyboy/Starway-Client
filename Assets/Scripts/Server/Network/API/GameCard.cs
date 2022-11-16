@@ -95,23 +95,6 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 대표 Son카드 설정
-		/// <summary>
-		/// <para>플레이어가 소지한 Son카드 중 특정 카드를 대표카드로 설정한다.</para>
-		/// </summary>
-		/// <param name="data">요청 데이터</param>
-		/// <param name="cb">응답 결과</param>
-		public static void SetSonDelegate(RequestDto<CardDelegateListDto> data, Action<ResponseDto<String>> cb)
-		{
-#if UNITY_EDITOR
-			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/delegate]</color> " + JsonUtility.ToJson(data));
-#endif
-			SBHttp.RequestAPI<CardDelegateListDto, String>(BestHTTP.HTTPMethods.Post, "/api/card/son/delegate", data, (response) =>
-			{
-				cb(response);
-			});
-		}
-
 		/// Son카드 뒷면 메시지 등록
 		/// <summary>
 		/// <para>플레이어가 소지한 Son카드 중 특정 Son카드의 뒷면에 메시지를 등록한다.</para>
