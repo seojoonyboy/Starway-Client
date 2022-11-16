@@ -106446,6 +106446,7 @@ MonoBehaviour:
   levelGauge: {fileID: 2045832340}
   decoTitle: {fileID: 1320191736}
   decoCount: {fileID: 801985569}
+  scoreModeTitle: {fileID: 1444370328}
   bonusTitle: {fileID: 632607941}
   bonusScore: {fileID: 1571724540}
   bonusMaxTitle: {fileID: 45755701}
