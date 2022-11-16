@@ -23,6 +23,8 @@ using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using DG.Tweening;
 using Assets.Scripts.Particle;
+using static UnityEngine.UI.CanvasScaler;
+using static UnityEditor.ShaderData;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -54,6 +56,7 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private GameObject gameStart;
         [SerializeField] private GameObject timeAttack;
         [SerializeField] private GameObject reRank;
+        [SerializeField] private RawImage buttonimage;
 
         [SerializeField] private GameObject lower;
 
@@ -90,6 +93,32 @@ namespace com.snowballs.SWHJ.presenter
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
+
+            ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+
+            Debug.Log("NotExpiredSeasons count : " + scoreModeStorage.NotExpiredSeasons.Count);
+
+            //var scoreModeInfo = scoreModeStorage.NotExpiredSeasons[0].Value;
+            //var passInfo = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList().Find(x => x.Code == 1);
+            
+            
+            //EventResource iconRes = passInfo.GetEventResourceByButtonImage();
+
+
+            //WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(iconRes);
+
+            //TextureController.GetTexture(downloadPath, false, (isSuccess, newTexture) =>
+            //{
+            //    this.buttonimage.texture = newTexture;
+            //});
+
+
+
+            //timeAttack.GetComponent<Image>().sprite = GameScene.Instance
+            //EventResource eventResource = GameStorage.Instance.
+            //timeAttack.GetComponent<Image>().sprite = SBDataSheet.Instance.ScoreModeInfoSon[10000];
+
+
         }
 
         private void Start()

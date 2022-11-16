@@ -54,7 +54,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private RawImage magazineImage;
 
     [SerializeField] private GameObject profileImage;
-    [SerializeField] private GameObject businessCardImage;
+    [SerializeField] private GameObject businessCardIDefalut, businessCardImage;
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
     [SerializeField] private GameObject popup;
 
@@ -106,8 +106,10 @@ public class RenewMyinfoPopup : Popup
 
         if (BusinessManagePopup.equipOn)
         {
-            businessCardImage.transform.Find("Businesscard_image").GetComponent<RawImage>().SetTexture(
+            businessCardImage.transform.GetComponent<RawImage>().SetTexture(
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+            businessCardIDefalut.gameObject.SetActive(false);
+
         }
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, popup);
     }
@@ -589,6 +591,7 @@ public class RenewMyinfoPopup : Popup
                 {
                    businessCardImage.GetComponent<RawImage>().SetTexture(
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+                    businessCardIDefalut.gameObject.SetActive(false);
                 }
 
                 //CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
