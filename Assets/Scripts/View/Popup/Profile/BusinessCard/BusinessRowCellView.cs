@@ -67,12 +67,16 @@ namespace com.snowballs.SWHJ.client.view
                 param.Code = 126;
                 param.contextLocaleCode = 652;
                 //p.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)p.desLocale) };
+                param.yesBtnLocaleCode = 654;
+                param.noBtnLocaleCode = 653;
             }
             else if (!param.isEquipped && !param.isLocked)
             {
                 param.Code = 126;
                 param.contextLocaleCode = 651;
                 //p.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)p.desLocale) };
+                param.yesBtnLocaleCode = 654;
+                param.noBtnLocaleCode = 653;
 
             }
 

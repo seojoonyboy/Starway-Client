@@ -74,7 +74,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         this.scroller.Delegate = this;
 
         base.OnOpen();
-        TextSetting();
         SetData();
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f,bg);
     }
@@ -219,7 +218,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 cellView.SetData(getData, di);
                 break;
             case (int)SortType.NotGet:
-                // pass in a reference to our data set with the offset for this cell
                 cellView.SetData(notGetData, di);
                 break;
             default:
@@ -273,59 +271,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             }
         });
 
-    }
-    public void TextSetting()
-    {
-        // 헤더 버튼 39->수정
-        string headText = String.Empty;
-
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                headText = SBDataSheet.Instance.SystemLocale[620].KoKR;
-                break;
-            case "en":
-                headText = SBDataSheet.Instance.SystemLocale[620].EnUS;
-                break;
-            case "jp":
-                headText = SBDataSheet.Instance.SystemLocale[620].JaJP;
-                break;
-        }
-        headerText.text = headText;
-
-        // 확인 버튼 //추후 나오면 수정
-        string confirmText = String.Empty;
-
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                confirmText = SBDataSheet.Instance.SystemLocale[622].KoKR;
-                break;
-            case "en":
-                confirmText = SBDataSheet.Instance.SystemLocale[622].EnUS;
-                break;
-            case "jp":
-                confirmText = SBDataSheet.Instance.SystemLocale[622].JaJP;
-                break;
-        }
-        yesBtnText.text = confirmText;
-
-        // 필터 버튼 // 10302->수정 
-        string filterText = String.Empty;
-
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                filterText = SBDataSheet.Instance.SystemLocale[621].KoKR;
-                break;
-            case "en":
-                filterText = SBDataSheet.Instance.SystemLocale[621].EnUS;
-                break;
-            case "jp":
-                filterText = SBDataSheet.Instance.SystemLocale[621].JaJP;
-                break;
-        }
-        sideContext.text = filterText;
     }
     public void InitList()
     {
