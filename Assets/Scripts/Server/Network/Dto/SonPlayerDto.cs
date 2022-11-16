@@ -16,16 +16,30 @@ namespace Snowballs.Network.Dto
 		public String name;
 		/// <summary>언어</summary>
 		public String locale;
+		/// <summary>장착된 명함 코드</summary>
+		public Int32 idCard;
+		/// <summary>대표 화보 사진의 매거진 종류      (일반 프로필, Son 프로필)</summary>
+		public EquipKind profileKind;
 		/// <summary>장착된 프로필 이미지 코드</summary>
 		public Int32 profile;
-		/// <summary>대표 화보 사진</summary>
-		public UInt32 delegatePhoto;
-		/// <summary>대표 화보 사진의 매거진 종류      (스테이지, 스페셜)</summary>
-		public MagazineKind delegatePhotoKind;
+		/// <summary>베스트 Son카드</summary>
+		public SonCardDto[] bestSonCards;
+		/// <summary>일반 모드 카드 덱에 장착된 카드 종류      (일반 카드, Son 카드)</summary>
+		public EquipKind normalModeCardKind;
+		/// <summary>일반 모드 카드</summary>
+		public CodeIndexDto[] normalModeCard;
+		/// <summary>스코어 모드 카드 덱에 장착된 카드 종류      (일반 카드, Son 카드)</summary>
+		public EquipKind scoreModeCardKind;
+		/// <summary>스코어 모드 카드</summary>
+		public CodeIndexDto[] scoreModeCard;
 		/// <summary>보유한 카드 종류 수</summary>
 		public UInt32 collectCount;
 		/// <summary>보유한 Son카드 종류 수</summary>
 		public UInt32 collectSonCount;
+		/// <summary>로비 이미지 종류      (스테이지, 스페셜)</summary>
+		public EquipKind lobbyKind;
+		/// <summary>장착된 로비 이미지 코드</summary>
+		public Int32 lobby;
 		/// <summary>스테이지 연속 클리어 수</summary>
 		public UInt32 stageContinuousClear;
 		/// <summary>스테이지 진행 상황</summary>
@@ -36,23 +50,37 @@ namespace Snowballs.Network.Dto
 		/// <param name="uid">플레이어 UID</param>
 		/// <param name="name">플레이어 이름(닉네임)</param>
 		/// <param name="locale">언어</param>
+		/// <param name="idCard">장착된 명함 코드</param>
+		/// <param name="profileKind">대표 화보 사진의 매거진 종류      (일반 프로필, Son 프로필)</param>
 		/// <param name="profile">장착된 프로필 이미지 코드</param>
-		/// <param name="delegatePhoto">대표 화보 사진</param>
-		/// <param name="delegatePhotoKind">대표 화보 사진의 매거진 종류      (스테이지, 스페셜)</param>
+		/// <param name="bestSonCards">베스트 Son카드</param>
+		/// <param name="normalModeCardKind">일반 모드 카드 덱에 장착된 카드 종류      (일반 카드, Son 카드)</param>
+		/// <param name="normalModeCard">일반 모드 카드</param>
+		/// <param name="scoreModeCardKind">스코어 모드 카드 덱에 장착된 카드 종류      (일반 카드, Son 카드)</param>
+		/// <param name="scoreModeCard">스코어 모드 카드</param>
 		/// <param name="collectCount">보유한 카드 종류 수</param>
 		/// <param name="collectSonCount">보유한 Son카드 종류 수</param>
+		/// <param name="lobbyKind">로비 이미지 종류      (스테이지, 스페셜)</param>
+		/// <param name="lobby">장착된 로비 이미지 코드</param>
 		/// <param name="stageContinuousClear">스테이지 연속 클리어 수</param>
 		/// <param name="stages">스테이지 진행 상황</param>
-		public SonPlayerDto(UInt32 uid, String name, String locale, Int32 profile, UInt32 delegatePhoto, MagazineKind delegatePhotoKind, UInt32 collectCount, UInt32 collectSonCount, UInt32 stageContinuousClear, StageDto[] stages)
+		public SonPlayerDto(UInt32 uid, String name, String locale, Int32 idCard, EquipKind profileKind, Int32 profile, SonCardDto[] bestSonCards, EquipKind normalModeCardKind, CodeIndexDto[] normalModeCard, EquipKind scoreModeCardKind, CodeIndexDto[] scoreModeCard, UInt32 collectCount, UInt32 collectSonCount, EquipKind lobbyKind, Int32 lobby, UInt32 stageContinuousClear, StageDto[] stages)
 		{
 			this.uid = uid;
 			this.name = name;
 			this.locale = locale;
+			this.idCard = idCard;
+			this.profileKind = profileKind;
 			this.profile = profile;
-			this.delegatePhoto = delegatePhoto;
-			this.delegatePhotoKind = delegatePhotoKind;
+			this.bestSonCards = bestSonCards;
+			this.normalModeCardKind = normalModeCardKind;
+			this.normalModeCard = normalModeCard;
+			this.scoreModeCardKind = scoreModeCardKind;
+			this.scoreModeCard = scoreModeCard;
 			this.collectCount = collectCount;
 			this.collectSonCount = collectSonCount;
+			this.lobbyKind = lobbyKind;
+			this.lobby = lobby;
 			this.stageContinuousClear = stageContinuousClear;
 			this.stages = stages;
 		}

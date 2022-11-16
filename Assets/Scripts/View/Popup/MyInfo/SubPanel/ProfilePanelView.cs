@@ -5,6 +5,7 @@ using System.Linq;
 
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
+using com.snowballs.SWHJ.presenter;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -140,14 +141,15 @@ namespace com.snowballs.SWHJ.view
                         {
                             if (data.profileCode.HasValue)
                             {
-                                CodeDto codeDto = new CodeDto(data.profileCode.Value);
-                                RequestDto<CodeDto> req = new RequestDto<CodeDto>(
-                                    1,
-                                    codeDto,
-                                    Guid.NewGuid().ToString(),
-                                    SBTime.Instance.ISOServerTime
-                                );
-                                GamePlayer.ChangeProfile(req, dto =>
+                                var networkManager = GameScene.Instance.NetworkManager;
+
+                                CodeIndexDto[] codeValueDtos = new CodeIndexDto[1]
+                                {
+                                     new CodeIndexDto(data.profileCode.Value, 0)
+                                };
+                                SonPlayerEquipDto codeDto = new SonPlayerEquipDto(false, EquipType.PROFILE, EquipKind.SON_PROFILE, codeValueDtos);
+                                RequestDto<SonPlayerEquipDto> req = new RequestDto<SonPlayerEquipDto>(0, codeDto,Guid.NewGuid().ToString(),SBTime.Instance.ISOServerTime);
+                                networkManager.Equip(req, dto =>
                                 {
                                     TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 

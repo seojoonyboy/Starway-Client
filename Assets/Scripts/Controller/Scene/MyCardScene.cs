@@ -1819,10 +1819,18 @@ namespace com.snowballs.SWHJ.presenter
 
                     CardDelegateListDto dtoList = listDto;
 
-                    RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dtoList, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                    List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+                    for (int i = 0; i < dtoList.list.Length; i++)
+                    {
+                        CodeIndexDto valueDto = new CodeIndexDto(dtoList.list[i].code, dtoList.list[i].index);
+                        valueDtoList.Add(valueDto);
+                    }
+                    SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.NORMAL_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+                    RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
                     LoadingIndicator.Show();
-                    networkManager.SetDelegate(requestDto, (response) =>
+                    networkManager.Equip(requestDto, (response) =>
                     {
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
@@ -1864,13 +1872,78 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     var selectPopup = (MyCardSelectPopup)popup;
 
+                    List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
                     List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>();
                     for (int i = 0; i < param.artistCount; i++)
                     {
                         leader.Add(null);
                     }
 
+                    bool isAllNull = true;
                     for (int i = 0; i < selectPopup.battleLeaderList.Count; i++)
+                    {
+                        if (selectPopup.battleLeaderList[i] != null)
+                        {
+                            MyCardStorage.CardItem card = selectPopup.battleLeaderList[i];
+
+                            CardDelegateDto dtd = new CardDelegateDto(card.cardID, i + 1);
+
+                            delegateDto.Add(dtd);
+
+                            leader[i] = card;
+
+                            isAllNull = false;
+                        }
+                        else
+                        {
+                            leader[i] = null;
+                        }
+                    }
+
+                    if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
+                    {
+                        return;
+                    }
+
+
+                    CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    CardDelegateListDto dtoList = listDto;
+
+                    List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+                    for (int i = 0; i < dtoList.list.Length; i++)
+                    {
+                        CodeIndexDto valueDto = new CodeIndexDto(dtoList.list[i].code, dtoList.list[i].index);
+                        valueDtoList.Add(valueDto);
+                    }
+                    SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.SCORE_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+                    RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+                    networkManager.Equip(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            LoadingIndicator.Hide();
+
+                            GameStorage.MyCardStorage.SetBattleLeaderCard(leader);
+
+                            Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            // 예외 처리 필요. 
+                            // 팝업을 띄우던가
+                        }
+                    });
+                    /*for (int i = 0; i < selectPopup.battleLeaderList.Count; i++)
                     {
                         if (selectPopup.battleLeaderList[i] != null)
                         {
@@ -1882,49 +1955,7 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             leader[i] = null;
                         }
-                    }
-
-                    // 서버 통신 추가 필요.                   
-                    GameStorage.MyCardStorage.SetBattleLeaderCard(leader);
-
-                    // 임시임.
-                    string list = string.Empty;
-
-                    for (int i = 0; i < GameStorage.MyCardStorage.BattleLeaderCards.Count; i++)
-                    {
-                        if (GameStorage.MyCardStorage.BattleLeaderCards[i] != null)
-                        {
-                            if (string.IsNullOrEmpty(list))
-                            {
-                                list += string.Format("{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
-                            }
-                            else
-                            {
-                                list += string.Format("&{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
-                            }
-                        }
-                        else
-                        {
-                            if (string.IsNullOrEmpty(list))
-                            {
-                                list += string.Format("{0}", "0");
-                            }
-                            else
-                            {
-                                list += string.Format("&{0}", "0");
-                            }
-                        }
-                    }
-                    GameStorage.MyCardStorage.BattleCardLeader = list;
-                    // 임시 여기까지.
-
-
-
-
-
-                    Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-
-                    this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                    }*/
                 }
             });
         }
@@ -1971,12 +2002,20 @@ namespace com.snowballs.SWHJ.presenter
 
             var networkManager = GameScene.Instance.NetworkManager;
 
-            CardDelegateListDto dto = GameStorage.MyCardStorage.GetCurrnetDelegateListDto();
+            var delegateList = GameStorage.MyCardStorage.GetCurrnetDelegateListDto();
+            List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+            for (int i = 0; i < delegateList.list.Length; i++)
+            {
+                CodeIndexDto valueDto = new CodeIndexDto(delegateList.list[i].code, delegateList.list[i].index);
+                valueDtoList.Add(valueDto);
+            }
+            SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.NORMAL_CARD_DECK, EquipKind.NORMAL_CARD, valueDtoList.ToArray());
 
-            RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
             LoadingIndicator.Show();
-            networkManager.SetDelegate(requestDto, (response) =>
+
+            networkManager.Equip(requestDto, (response) =>
             {
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
@@ -2006,12 +2045,21 @@ namespace com.snowballs.SWHJ.presenter
 
             var networkManager = GameScene.Instance.NetworkManager;
 
-            CardDelegateListDto dto = GameStorage.MyCardStorage.AllReleaseDelegateListDto();
+            CardDelegateListDto listDto = GameStorage.MyCardStorage.AllReleaseDelegateListDto();
 
-            RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+            for (int i = 0; i < listDto.list.Length; i++)
+            {
+                CodeIndexDto valueDto = new CodeIndexDto(listDto.list[i].code, listDto.list[i].index);
+                valueDtoList.Add(valueDto);
+            }
+            SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.NORMAL_CARD_DECK, EquipKind.NORMAL_CARD, valueDtoList.ToArray());
+
+            RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
             LoadingIndicator.Show();
-            networkManager.SetDelegate(requestDto, (response) =>
+
+            networkManager.Equip(requestDto, (response) =>
             {
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
@@ -2102,7 +2150,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 }
             }
-            GameStorage.MyCardStorage.BattleCardLeader = list;
+
             // 임시 여기까지.
 
             Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);

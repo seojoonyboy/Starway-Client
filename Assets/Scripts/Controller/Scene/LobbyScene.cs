@@ -859,7 +859,7 @@ namespace com.snowballs.SWHJ.presenter
             p.inventoryStatusTextLocaleCode = 10109;
             p.gameConfigButtonLocaleCode = 10110;
             //p.totalCardCode = 10208;
-            p.profileChange = 10111;
+            p.profileChange = 10112;
             p.businessCardChange = 10111;
 
             p.cardParams = this.GetLeaderCardParam();

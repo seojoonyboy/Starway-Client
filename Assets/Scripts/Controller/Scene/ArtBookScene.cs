@@ -1215,12 +1215,21 @@ namespace com.snowballs.SWHJ.presenter
 
             var networkManager = GameScene.Instance.NetworkManager;
 
-            MagazineCodeDto dto = new MagazineCodeDto(kind, code);
+            //MagazineCodeDto dto = new MagazineCodeDto(kind, code);
 
-            RequestDto<MagazineCodeDto> requestDto = new RequestDto<MagazineCodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            //RequestDto<MagazineCodeDto> requestDto = new RequestDto<MagazineCodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+
+
+            CodeIndexDto[] codeValueDtos = new CodeIndexDto[1]
+            {
+                new CodeIndexDto(code, 0)
+            };
+            SonPlayerEquipDto codeDto = new SonPlayerEquipDto(false, EquipType.LOBBY_IMAGE, (kind == MagazineKind.STAGE) ? EquipKind.LOBBY_STAGE : EquipKind.LOBBY_SPECIAL, codeValueDtos);
+            RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
             LoadingIndicator.Show();
-            networkManager.ChangeDelegatePhoto(requestDto, (response) =>
+            networkManager.Equip(requestDto, (response) =>
             {
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {

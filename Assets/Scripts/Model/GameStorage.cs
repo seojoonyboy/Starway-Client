@@ -855,7 +855,7 @@ namespace com.snowballs.SWHJ.client.model
         public string Locale => this.PlayerDto.locale;
 
      //   public SonCardDto[] DelegateCards => this.playerSubDto.delegateSonCards;
-        public UInt32 DelegatePhoto => this.playerDto.delegatePhoto;
+       // public UInt32 DelegatePhoto => this.playerDto.delegatePhoto;
         public UInt32 CollectCard => this.playerDto.collectCount;
 
         public ItemDto[] ActiveItems => this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray();//this.playerDto.activeItems;
@@ -2048,7 +2048,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return (int)this.playerDto.delegatePhoto;
+                return (int)this.playerDto.lobby;
             }
         }
 
@@ -2056,18 +2056,18 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return this.playerDto.delegatePhotoKind;
+                return (this.playerDto.lobbyKind == EquipKind.LOBBY_STAGE) ? MagazineKind.STAGE : MagazineKind.SPECIAL;
             }
         }
 
         public void SetDelegatePicture(int pictureCode)
         {
-            this.playerDto.delegatePhoto = (uint)pictureCode;
+            this.playerDto.lobby = pictureCode;
         }
 
         public void SetDelegatePictureKind(MagazineKind kind)
         {
-            this.playerDto.delegatePhotoKind = kind;
+            this.playerDto.lobbyKind = (kind == MagazineKind.STAGE) ? EquipKind.LOBBY_STAGE : EquipKind.LOBBY_SPECIAL;
         }
 
         public void SetPlayerLocale(string locale)
@@ -2614,7 +2614,7 @@ namespace com.snowballs.SWHJ.client.model
                     Raw.message = card.message;
                     Raw.acquiredAt = card.acquiredAt;
                     Raw.uniqueNo = card.uniqueNo;
-                    Raw.delegatePos = card.delegatePos;
+                    //Raw.delegatePos = card.delegatePos;
                     if (Raw.rewards != null)
                     {
                         if(card.rewards.Length >= Raw.rewards.Length)
@@ -3298,7 +3298,7 @@ namespace com.snowballs.SWHJ.client.model
         }
 
 
-        public void SetLeaderCard(CardItem card, int pos)
+        public void SetLeaderCard()
         {
             #region 카드 테스트로 넣어놓은 코드 
 
@@ -3314,22 +3314,17 @@ namespace com.snowballs.SWHJ.client.model
                 this.LeaderCards = new List<CardItem>(new CardItem[3]);
             }
 
-            this.LeaderCards[pos - 1] = card;
-            /*if (GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards != null)
+            if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard != null)
             {
-                for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards.Length; i++)
+                for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard.Length; i++)
                 {
-                    this.LeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].delegatePos - 1] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code));
-                    /*if (GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code == -1)
+                    if(GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].index == - 1)
                     {
-                        this.LeaderCards[i] = null;
-                    }
-                    else
-                    {
-                        this.LeaderCards[i] = (myCardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().DelegateCards[i].code));
-                    }
+                        continue;
+                    } 
+                    this.LeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].index -1] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].code));
                 }
-            }*/
+            }
         }
 
         public double BattleLeaderCardTotalLevelScore
@@ -3429,33 +3424,28 @@ namespace com.snowballs.SWHJ.client.model
         }
 
         // 서버아직이라 임시로 사용하는 데이터.
-        public string BattleCardLeader
+        /*public string BattleCardLeader
         {
             get { return PlayerPrefs.GetString("BattleCardLeader", "0&0&0&0&0&0&0&0"); }
             set { PlayerPrefs.SetString("BattleCardLeader", value); }
-        }
+        }*/
 
         public void SetBattleLeaderCard()
         {
-            this.BattleLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
-
-            List<string> temp = new List<string>();
-
-            string[] split = BattleCardLeader.Split("&");
-
-            temp = split.ToList();
-
-
-            // 임시임. 수정필요.
-            for(int i = 0; i < 8; i++)
+            if (this.BattleLeaderCards == null)
             {
-                if (temp[i] != "0")
+                this.BattleLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+            }
+
+            if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.scoreModeCard != null)
+            {
+                for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.scoreModeCard.Length; i++)
                 {
-                    this.BattleLeaderCards[i] = myCardResource.Find(x => x.cardID == int.Parse(temp[i]));
-                }
-                else
-                {
-                    this.BattleLeaderCards[i] = null;
+                    if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.scoreModeCard[i].index == -1)
+                    {
+                        continue;
+                    }
+                    this.BattleLeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.scoreModeCard[i].index - 1] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.scoreModeCard[i].code));
                 }
             }
         }
@@ -3464,23 +3454,16 @@ namespace com.snowballs.SWHJ.client.model
         {
             this.BestLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
 
-            List<string> temp = new List<string>();
-
-            string[] split = BestCardLeader.Split("&");
-
-            temp = split.ToList();
-
-
-            // 임시임. 수정필요.
-            for (int i = 0; i < 8; i++)
+            if (this.BestLeaderCards == null)
             {
-                if (temp[i] != "0")
+                this.BestLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+            }
+
+            if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards != null)
+            {
+                for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards.Length; i++)
                 {
-                    this.BestLeaderCards[i] = myCardResource.Find(x => x.cardID == int.Parse(temp[i]));
-                }
-                else
-                {
-                    this.BestLeaderCards[i] = null;
+                    this.BestLeaderCards[i] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards[i].code));
                 }
             }
         }
@@ -3605,10 +3588,10 @@ namespace com.snowballs.SWHJ.client.model
                     cardItem = new CardItem(dic[item.Code]);
                     myCardResource.Add(cardItem);
 
-                    if(cardItem.Raw.delegatePos > 0)
+                    /*if(cardItem.Raw.delegatePos > 0)
                     {
                         this.SetLeaderCard(cardItem, cardItem.Raw.delegatePos);
-                    }
+                    }*/
                 }
                 else
                 {
@@ -3655,7 +3638,7 @@ namespace com.snowballs.SWHJ.client.model
             this.UpdateMyCardDataList();
             GameStorage.ThemeStorage.UpdateThemeInfoDataList();
 
-           // this.SetLeaderCard();
+            this.SetLeaderCard();
             this.SetBattleLeaderCard();
             this.SetBestLeaderCard();
         }

@@ -751,13 +751,13 @@ namespace Snowballs.Network
 
 
 
-		public void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> requestDto, Action<ResponseDto<String>> callback)
+		/*public void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> requestDto, Action<ResponseDto<String>> callback)
 		{
 			GamePlayer.ChangeDelegatePhoto(requestDto, (response) =>
 			{
 				callback(response);
 			});
-		}
+		}*/
 
 
 		public void GetCardList(Action<ResponseDto<CardListDto>> callback)
@@ -796,9 +796,19 @@ namespace Snowballs.Network
 		}
 
 
-		public void SetDelegate(RequestDto<CardDelegateListDto> requestDto, Action<ResponseDto<String>> callback)
+		/*public void SetDelegate(RequestDto<CardDelegateListDto> requestDto, Action<ResponseDto<String>> callback)
 		{
 			GameCard.SetSonDelegate(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}*/
+
+
+
+		public void Equip(RequestDto<SonPlayerEquipDto> requestDto, Action<ResponseDto<String>> callback)
+		{
+			GamePlayer.Equip(requestDto, (response) =>
 			{
 				callback(response);
 			});
