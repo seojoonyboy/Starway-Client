@@ -38417,6 +38417,7 @@ MonoBehaviour:
   - {fileID: 659659589}
   adImage: {fileID: 1860567966}
   revokeText: {fileID: 320064956}
+  adText: {fileID: 2012608162}
 --- !u!1 &1880268290
 GameObject:
   m_ObjectHideFlags: 0
@@ -40896,7 +40897,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uBC1B\uAE30"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_sharedMaterial: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
