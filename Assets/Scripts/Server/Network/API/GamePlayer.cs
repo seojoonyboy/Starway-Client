@@ -16,7 +16,7 @@ namespace Snowballs.Network.API
 		/// <para>게임 진입 시 필요한 플레이어 정보를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetPlayerInfo(Action<ResponseDto<PlayerDto>> cb)
+		public static void GetPlayerInfo_deprecated(Action<ResponseDto<PlayerDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player]</color> ");
@@ -33,7 +33,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void FindPlayerInfo(RequestDto<CodeDto> data, Action<ResponseDto<PlayerShortDto>> cb)
+		public static void FindPlayerInfo_deprecated(RequestDto<CodeDto> data, Action<ResponseDto<PlayerShortDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player]</color> " + JsonUtility.ToJson(data));
@@ -150,7 +150,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
+		public static void ChangeDelegatePhoto_deprecated(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/delegate/photo]</color> " + JsonUtility.ToJson(data));
@@ -167,7 +167,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeProfile(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
+		public static void ChangeProfile_deprecated(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/profile]</color> " + JsonUtility.ToJson(data));
