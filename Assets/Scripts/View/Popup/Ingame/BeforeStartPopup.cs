@@ -345,6 +345,7 @@ public class BeforeStartPopup : Popup
             ViewController.OpenBuyHeartPopup(() =>
             {
                 this.Show();
+                GoodsView.Instance.Show();
             });
         }
         else
@@ -449,6 +450,8 @@ public class BeforeStartPopup : Popup
             {
                 this.Show();
                 this.blockPanel.SetActive(false);
+                
+                GoodsView.Instance.Show();
             });
             return;
         }
@@ -757,6 +760,8 @@ public class BeforeStartPopup : Popup
                         {
                             OnTriggerX();
                         }
+                        
+                        GoodsView.Instance.Show();
                     });
                 }
                 else
