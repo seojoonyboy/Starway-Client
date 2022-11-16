@@ -24,6 +24,12 @@ namespace Snowballs.Sheets.Data
 			if (ArtistCode == default) return null;
 			return SBDataSheet.Instance.ArtistInfoSon[ArtistCode];
 		}
+		public bool GetArtistInfoSonArtistInfoUse()
+        {
+			if (ArtistCode == default) return false;
+			return SBDataSheet.Instance.ArtistInfoSon[ArtistCode].UseBool;
+
+        }
 		public ProfileResource GetProfileResourceByImage()
 		{
 			if (Image == default) return null;
