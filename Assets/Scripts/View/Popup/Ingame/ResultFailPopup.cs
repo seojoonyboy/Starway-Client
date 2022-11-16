@@ -332,34 +332,12 @@ public class ResultFailPopup : Popup
                         {
                             //프로토콜 response 값으로 하트를 갱신한다.
                             GameStorage.PlayerStorage.UpdateItem(respDto.data.item.items);
-                            /*if (respDto.data.item.usableItems != null)
-                            {
-                                var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
-                                if (respDtoUsableItem != null)
-                                {
-                                    playerStorage.Heart = respDtoUsableItem.value;
-                                    playerStorage.HeartDto.value = respDtoUsableItem.value;
-                                    playerStorage.HeartDto.chargeReferenceTime = respDtoUsableItem.chargeReferenceTime;
-                                }
-                                else
-                                {
-                                    SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
-                                    playerStorage.Heart -= 1;
-                                    GameScene.Instance.HeartAutoCharger.CheckCondition();
-                                }
-                            }*/
-
                             LoadingIndicator.Hide();
+                            
                             if (respDto.code == (int)ResponseCode.OK)
                             {
                                 InGameController.selectedStageNo = respDto.data.stageStartNo;
                                 InGameController.selectedStageDto = respDto.data.stage;
-
-                                for(int i =0; i < consumePayment.Count; i++)
-                                {
-                                    // 재화 소비.
-                                    GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
-                                }
 
                                 GameStorage.PlayerStorage.StageClearGoldCount = 0;
 
