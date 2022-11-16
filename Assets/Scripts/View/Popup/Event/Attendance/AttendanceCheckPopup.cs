@@ -958,6 +958,16 @@ public class AttendanceCheckPopup : Popup
             cb?.Invoke();
         });
     }
+
+    public void BlockCloseButton()
+    {
+        this.closeBtn.enabled = false;
+    }
+
+    public void UnBlockCloseButton()
+    {
+        this.closeBtn.enabled = true;
+    }
     
     private void SetState(STATE newState)
     {
