@@ -142,18 +142,27 @@ public class InGameController : BaseController
         // Swap 이후 모든 블록 처리가 끝난 시점에 대한 Delegate
         stageController.delegateCheckResultModalNeed = this.CheckResultModalNeedCondition;
 
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        RoundPortraitView.Params roundPortraitParams = new RoundPortraitView.Params();
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        PlayerStorage playerStorage = GameStorage.PlayerStorage;
+        RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
         int profileCode = playerStorage.PlayerDto.profile;
-        var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
-        WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-            WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-        TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+
+        if (profileCode != 0)
         {
-            roundPortraitParams.mainImage = texture;
-            portraitView.Refresh(roundPortraitParams);
-        });
+            var profileImagePath = GameStorage.ProfileSonStorage.GetProfileImagePath(profileCode);
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+            {
+                portraitViewParams.mainImage = texture;
+                portraitView.Refresh(portraitViewParams);
+            });
+        }
+        else
+        {
+            portraitViewParams.mainImage = null;
+            portraitView.Refresh(portraitViewParams);
+        }
+        
 
         CoroutineTaskManager.AddTask(this.InitSkillCards());
         
