@@ -801,6 +801,7 @@ namespace com.snowballs.SWHJ.presenter
             SceneController.OpenScene(SceneController.Scene.Shop, () =>
             {
                 LoadingIndicator.Hide();
+                PopupRoot.Instance.CloseForcedAllPopup();
             });
         }
 
@@ -816,6 +817,7 @@ namespace com.snowballs.SWHJ.presenter
             SceneController.OpenScene(SceneController.Scene.Shop, () =>
             {
                 LoadingIndicator.Hide();
+                PopupRoot.Instance.CloseForcedAllPopup();
             });
         }
 
