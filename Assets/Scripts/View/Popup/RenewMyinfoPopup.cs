@@ -493,52 +493,14 @@ public class RenewMyinfoPopup : Popup
 
     public void Profile()
     {
-        RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
-        p.Code = 2;
-        p.nickNameHeaderLocaleCode = 10101;
-        p.uidHeaderLocaleCode = 10102;
-        p.subPanelHeader1LocaleCode = 10103;
-        p.subPanelHeader2LocaleCode = 10104;
-        p.leaderCardHeaderLocaleCode = 10105;
-        p.magazineHeaderLocaleCode = 10106;
-        p.cardInvenHeaderLocaleCode = 10107;
-        p.haveCardNumberTextLocaleCode = 10108;
-        p.inventoryStatusTextLocaleCode = 10109;
-        p.gameConfigButtonLocaleCode = 10110;
-
-        p.cardParams = null;
-
-        int magazineDelegateCode = GameStorage.PlayerStorage.GetDelegatePicture;
-        MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
-
-        if (magazineDelegateCode != 0)
-        {
-            if (kind == MagazineKind.STAGE)
-            {
-                var magazineResource = SBDataSheet.Instance
-                    .StageMagazinePicture[magazineDelegateCode]
-                    .GetMagazineResourceBySmallImage();
-
-                p.magazinePath = TextureController.GetTexturePath(magazineResource);
-            }
-            else
-            {
-                var magazineResource = SBDataSheet.Instance
-                 .SpecialMagazinePicture[magazineDelegateCode]
-                 .GetMagazineResourceBySmallImage();
-
-                p.magazinePath = TextureController.GetTexturePath(magazineResource);
-            }
-        }
-        else
-        {
-            p.magazinePath = null;
-        }
-
+        ProfilePopup.Params p = new ProfilePopup.Params();
+        p.Code = 4;
+        p.yesBtnLocaleCode = 10304;
+        p.sideContextLocaleCode = 10308;
+        
         TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
         // 팝업 접근 
-        // 테스트용 
         Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => {
             if (result.isOnOk)
             {

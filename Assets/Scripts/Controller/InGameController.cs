@@ -913,6 +913,7 @@ public class InGameController : BaseController
         if (this.stage.retryCount == 0)
         {
             csParams.Code = 27;
+            csParams.contextLocaleCode = 12042;
             csParams.buttonLocaleCode = 12020;
             csParams.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[csParams.Code].GetSystemResourceByDesImage());
         }
@@ -920,6 +921,7 @@ public class InGameController : BaseController
         else if (this.stage.retryCount == 1)
         {
             csParams.Code = 28;
+            csParams.contextLocaleCode = 12042;
             csParams.buttonLocaleCode = 12020;
             csParams.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[csParams.Code].GetSystemResourceByDesImage());
         }
@@ -927,6 +929,7 @@ public class InGameController : BaseController
         else if (this.stage.retryCount == 2)
         {
             csParams.Code = 29;
+            csParams.contextLocaleCode = 12042;
             csParams.buttonLocaleCode = 12020;
             csParams.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[csParams.Code].GetSystemResourceByDesImage());
         }

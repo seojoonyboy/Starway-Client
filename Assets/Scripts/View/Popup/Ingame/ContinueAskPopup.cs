@@ -47,7 +47,10 @@ public class ContinueAskPopup : Popup
         public StoreStorage.RecommendStoreData recommendStoreData;
         public PackageItemView.Params packageParam;
 
+        public Int32? headerLocaleCode;
         public Int32? buttonLocaleCode;
+        public Int32? contextLocaleCode;
+        
         public int currentRetryCount = 0;
 
         public WWWFile.DownloadPath imagePath;
@@ -117,18 +120,17 @@ public class ContinueAskPopup : Popup
 
     private void SetMainUI(int retryCount)
     {
-        /*if (retryCount == 0)
-            this.mainImage.sprite = this.mainDescImagePools[0];
-        else if (retryCount == 1)
-            this.mainImage.sprite = this.mainDescImagePools[1];
-        else
-            this.mainImage.sprite = this.mainDescImagePools[2];*/
-
         //버튼 로케일 적용
         var pB = this.paramBuffer as Params;
         if (pB.buttonLocaleCode.HasValue)
         {
             this.resumeButtonHeaderText.text = this.GetSystemLocale(pB.buttonLocaleCode.Value);
+        }
+
+        //cotext 로케일 적용
+        if (pB.contextLocaleCode.HasValue)
+        {
+            this.context.text = this.GetSystemLocale(pB.contextLocaleCode.Value);
         }
     }
 

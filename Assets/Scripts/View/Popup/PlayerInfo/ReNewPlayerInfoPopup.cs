@@ -7,6 +7,7 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.view;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

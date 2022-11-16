@@ -44,105 +44,10 @@ public class ProfileManagePopup : Popup
         base.OnOpen();
 
         param = (Params)this.paramBuffer;
-
-        TextSetting();
-        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
-        //ButtonImageSetting(param);
-
-        // ???? ???? ?????????? ???????? ????????
-        //if (pB.buttonTextcode.HasValue)
-        //{
-        //    this.buttonText.text = this.GetSystemLocale(pB.buttonTextcode.Value);
-        //}
-
-    }
-    public void TextSetting()
-    {
-        // ?????? ????????
-        string localeDescText = String.Empty;
-       
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].KoKR;
-                break;
-            case "en":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].EnUS;
-                break;
-            case "jp":
-                localeDescText = SBDataSheet.Instance.CardProfileLocale[(int)param.desLocale].JaJP;
-                break;
-        }
         this.profileImage.texture = param.texture;
-        context.text = localeDescText;
-
-        // ???? ??????
-        string headerDescText = String.Empty;
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].KoKR;
-                break;
-            case "en":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].EnUS;
-                break;
-            case "jp":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JaJP;
-                break;
-        }
-        headerText.text = headerDescText;
-
-        // ??????????
-        string equipText = String.Empty;
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                equipText = SBDataSheet.Instance.SystemLocale[10306].KoKR;
-                break;
-            case "en":
-                equipText = SBDataSheet.Instance.SystemLocale[10306].EnUS;
-                break;
-            case "jp":
-                equipText = SBDataSheet.Instance.SystemLocale[10306].JaJP;
-                break;
-        }
-        yesBtnText.text = equipText;
-
-        // ????????????
-        string notEquipText = String.Empty;
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                notEquipText = SBDataSheet.Instance.SystemLocale[10306].KoKR;
-                break;
-            case "en":
-                notEquipText = SBDataSheet.Instance.SystemLocale[10306].EnUS;
-                break;
-            case "jp":
-                notEquipText = SBDataSheet.Instance.SystemLocale[10306].JaJP;
-                break;
-        }
-        nonEquipText.text = notEquipText;
-
-        // ??????????
-        string cancleText = String.Empty;
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                cancleText = SBDataSheet.Instance.SystemLocale[10307].KoKR;
-                break;
-            case "en":
-                cancleText = SBDataSheet.Instance.SystemLocale[10307].EnUS;
-                break;
-            case "jp":
-                cancleText = SBDataSheet.Instance.SystemLocale[10307].JaJP;
-                break;
-        }
-        noBtnText.text = cancleText;
-
+        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
     }
-    // ???????? ????/???? ?????? ???? ?????????? ??????
-   
+    
     public void OnEquip()
     {
         // ?????????? ?????? ?????? ???????? ????
