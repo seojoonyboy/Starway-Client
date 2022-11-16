@@ -16,6 +16,8 @@ public class RewardReceivePopup : Popup
     [SerializeField] private HorizontalLayoutGroup row1;
     [SerializeField] private HorizontalLayoutGroup row2;
     [SerializeField] private GameObject popup;
+    [SerializeField] private ParticleSystem particle;
+    public float value;
 
     public new class Params : Popup.Params
     {
@@ -24,7 +26,7 @@ public class RewardReceivePopup : Popup
 
     private void Start()
     {
-        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1, popup);        
+        
     }
 
     public override void OnOpen()
@@ -33,8 +35,10 @@ public class RewardReceivePopup : Popup
         Params param = (Params)this.paramBuffer;
 
         base.OnOpen();
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1, popup);
+        StartCoroutine(DelayAction(value));
 
-        switch(param.rewardParams.Count)
+        switch (param.rewardParams.Count)
         {
             case 1:
             case 2:
@@ -84,11 +88,19 @@ public class RewardReceivePopup : Popup
             }
         }
 
+        
+
     }
 
     public void UpdateContext(string contextMsg)
     {
         this.context.text = contextMsg;
+    }
+
+    IEnumerator DelayAction(float delayTime)
+    {
+        yield return new WaitForSeconds(delayTime);
+        this.particle.Play();
     }
 
 }
