@@ -246,7 +246,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 98, y: -98}
+  m_AnchoredPosition: {x: 87.8, y: -88.1}
   m_SizeDelta: {x: 50.8381, y: 50.8376}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6947577438643414746
@@ -580,8 +580,8 @@ MonoBehaviour:
   buyObj: {fileID: 9070122607893674548}
   numberObj: {fileID: 121812010013689112}
   numberValue: {fileID: 6611954628926059199}
-  onImage: {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
-  offImage: {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
+  onImage: {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
+  offImage: {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
   unlimited: {fileID: 8232519593092052534}
   remainingTime: {fileID: 7974453057213925981}
   button: {fileID: 1198994969956592659}
@@ -599,8 +599,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 301f6a3326abfa343aee7c5cbce0da5d, type: 3}
-  - {fileID: 21300000, guid: 98793a1171d25ad4e829903503e701db, type: 3}
+  - {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
+  - {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
 --- !u!1 &6100850667759910856
 GameObject:
   m_ObjectHideFlags: 0
@@ -636,8 +636,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 89}
+  m_AnchoredPosition: {x: 0, y: -16.5}
+  m_SizeDelta: {x: 242.0207, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &292490178197537042
 CanvasRenderer:
@@ -668,7 +668,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 901de81fb675e81408f7ed961b537e99, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -977,7 +977,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 28, y: 0}
+  m_AnchoredPosition: {x: 28, y: -16.5}
   m_SizeDelta: {x: 123.7, y: 42}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1115008160713510492
