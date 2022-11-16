@@ -51,7 +51,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void CardGacha(RequestDto<GachaCardBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		public static void CardGacha_deprecated(RequestDto<GachaCardBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/gacha/card]</color> " + JsonUtility.ToJson(data));
@@ -68,7 +68,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void PartsGacha(RequestDto<GachaPartsBuyDto> data, Action<ResponseDto<GachaPartsResponseDto>> cb)
+		public static void PartsGacha_deprecated(RequestDto<GachaPartsBuyDto> data, Action<ResponseDto<GachaPartsResponseDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/gacha/parts]</color> " + JsonUtility.ToJson(data));

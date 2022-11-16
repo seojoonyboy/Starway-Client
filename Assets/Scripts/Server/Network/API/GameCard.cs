@@ -16,7 +16,7 @@ namespace Snowballs.Network.API
 		/// <para>플레이어가 소지한 카드 리스트를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetCardList(Action<ResponseDto<CardListDto>> cb)
+		public static void GetCardList_deprecated(Action<ResponseDto<CardListDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/card]</color> ");
