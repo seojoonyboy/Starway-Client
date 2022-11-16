@@ -99,18 +99,18 @@ namespace com.snowballs.SWHJ.presenter
             Debug.Log("NotExpiredSeasons count : " + scoreModeStorage.NotExpiredSeasons.Count);
 
             //var scoreModeInfo = scoreModeStorage.NotExpiredSeasons[0].Value;
-            //var passInfo = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList().Find(x => x.Code == 1);
-            
-            
-            //EventResource iconRes = passInfo.GetEventResourceByButtonImage();
+            var passInfo = SBDataSheet.Instance.ScoreModeInfoSon.Values.ToList().Find(x => x.Code == 1);
 
 
-            //WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(iconRes);
+            EventResource iconRes = passInfo.GetEventResourceByButtonImage();
 
-            //TextureController.GetTexture(downloadPath, false, (isSuccess, newTexture) =>
-            //{
-            //    this.buttonimage.texture = newTexture;
-            //});
+
+            WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(iconRes);
+
+            TextureController.GetTexture(downloadPath, false, (isSuccess, newTexture) =>
+            {
+                this.buttonimage.texture = newTexture;
+            });
 
 
 
@@ -854,7 +854,7 @@ namespace com.snowballs.SWHJ.presenter
             p.haveCardNumberTextLocaleCode = 10108;
             p.inventoryStatusTextLocaleCode = 10109;
             p.gameConfigButtonLocaleCode = 10110;
-            p.totalCardCode = 10208;
+            //p.totalCardCode = 10208;
             p.profileChange = 10111;
             p.businessCardChange = 10111;
 

@@ -10,6 +10,6 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public String KoKRAddress;
-		public String EnUSAddress;
-	}
+		public String EnUSAddress;		
+    }
 }

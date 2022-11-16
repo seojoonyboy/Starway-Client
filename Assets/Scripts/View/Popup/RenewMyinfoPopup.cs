@@ -256,16 +256,18 @@ public class RenewMyinfoPopup : Popup
 
         if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
         {
-            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
+            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
+            Debug.Log(localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString()));
+            this.totalValue.text = localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
 
         
-        string _localeText = this.GetSystemLocale(pB.totalCardCode.Value);
+        //string _localeText = this.GetSystemLocale(pB.totalCardCode.Value);
         
 
-        this.totalValue.text = _localeText
-               .Replace("{0}", myCardStorage.MyCardCount.ToString())
-              .Replace("{1}", myCardStorage.AllCardCount.ToString());
+        //this.totalValue.text = _localeText
+        //       .Replace("{0}", myCardStorage.MyCardCount.ToString())
+        //      .Replace("{1}", myCardStorage.AllCardCount.ToString());
 
         
 
@@ -281,7 +283,7 @@ public class RenewMyinfoPopup : Popup
         //Debug.Log("전체 수 : " + myCardStorage.AllCardCount);
 
         this.totalHeader.text = "카드";
-        this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
+        //this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
     }
 
     private void ReOpen()

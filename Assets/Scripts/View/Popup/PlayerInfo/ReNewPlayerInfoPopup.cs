@@ -98,7 +98,7 @@ public class ReNewPlayerInfoPopup : Popup
         //하나라도 있을 때...
         else
         {
-            Debug.Log(delegateCards.Length);
+            Debug.Log("delegateCards Length : " + delegateCards.Length);
             for (int i = 0; i < this.smallCardViews.Length; i++)
             {
                 if (i < delegateCards.Length)
