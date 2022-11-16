@@ -55,6 +55,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private SelectCardScrollView scrollerView;
 
+        [SerializeField] private TMP_Text tenDesc;
+
 
         public SelectCardScrollView ScrollerView
         {
@@ -81,6 +83,8 @@ namespace com.snowballs.SWHJ.client.view
 
             public string valueOneTitle;
             public string valueTenTitle;
+
+            public string tenDesc;
 
             public string valueTenSubTitle;
 
@@ -180,6 +184,8 @@ namespace com.snowballs.SWHJ.client.view
 
             this.adTitle.text = this.subscriptionTitle.text = param.valueOneTitle;
             this.adText.text = this.subscriptionText.text = param.subscriptionText;
+
+            this.tenDesc.text = param.tenDesc;
 
             this.valueOneTitle.text = param.valueOneTitle;
             this.valueTenTitle.text = param.valueTenTitle;

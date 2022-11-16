@@ -19,7 +19,10 @@ public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
     // 기본 Cell의 높이 값.
     [SerializeField] private float cellHeight;
 
+    [SerializeField] private TMP_Text periodTitle;
+
     [SerializeField] private TMP_Text period;
+    [SerializeField] private TMP_Text desc;
 
     GachaEventRewardCellView.OnGetParamDelegate onGetParamDelegate;
     GachaEventRewardCellView.OnClickReceiveDelegate onClickReceiveDelegate;
@@ -39,6 +42,8 @@ public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
     public new class Params : Popup.Params
     {
         public List<GachaEventRewardCellView.Param> items;
+        public string periodTitle;
+        public string desc;
         public string period;
         public GachaEventRewardCellView.OnClickReceiveDelegate onClickReceiveDelegate;
     }
@@ -67,6 +72,8 @@ public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
         var items = param.items;
         this.maxCount = items.Count;
         this.period.text = param.period;
+        this.periodTitle.text = param.periodTitle;
+        this.desc.text = param.desc;
 
         this.onClickReceiveDelegate = (view, dataIndex) =>
         {

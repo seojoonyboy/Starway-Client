@@ -872,6 +872,8 @@ MonoBehaviour:
   eventDescText: {fileID: 1939750223738113299}
   maxValueText: {fileID: 1138967350726687737}
   valueText: {fileID: 1606893910597977452}
+  eventCountTitle: {fileID: 1267831437388204813}
+  eventRewardTitle: {fileID: 4277138330636262855}
 --- !u!114 &8016114428186633463
 MonoBehaviour:
   m_ObjectHideFlags: 0
