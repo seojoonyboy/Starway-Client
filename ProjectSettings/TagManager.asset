@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - FxTemporaire
   layers:
   - Default
   - TransparentFX
@@ -46,4 +47,7 @@ TagManager:
     locked: 0
   - name: IngameModal
     uniqueID: 1735210939
+    locked: 0
+  - name: GoodsEffect
+    uniqueID: 2621692367
     locked: 0
