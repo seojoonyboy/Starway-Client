@@ -533,7 +533,10 @@ public class RenewMyinfoPopup : Popup
 
     public void businessCard()
     {
-        RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
+        BusinessPopup.Params p = new BusinessPopup.Params();
+        p.Code = 122;
+        p.yesBtnLocaleCode = 622;
+        p.sideContextLocaleCode = 621;
 
         Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => {
 
@@ -551,15 +554,26 @@ public class RenewMyinfoPopup : Popup
                 //GamePlayer.ChangeProfile(req, dto =>
                 //{
                 //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-                
-                GameStorage.PlayerStorage.idCard.Code = BusinessPopup.afterEquip;
-                if (GameStorage.PlayerStorage.idCard.Code != -1)
-                {
-                   businessCardImage.GetComponent<RawImage>().SetTexture(
-                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
-                    businessCardIDefalut.gameObject.SetActive(false);
-                }
 
+                var networkManager = GameScene.Instance.NetworkManager;
+                GameStorage.PlayerStorage.idCard.Code = BusinessPopup.afterEquip;
+                CodeIndexDto[] codeValueDtos = new CodeIndexDto[1]
+                {
+                                     new CodeIndexDto( GameStorage.PlayerStorage.idCard.Code, 0)
+                };
+                SonPlayerEquipDto codeDto = new SonPlayerEquipDto(false, EquipType.ID_CARD, EquipKind.NORMAL, codeValueDtos);
+                RequestDto<SonPlayerEquipDto> req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                networkManager.Equip(req, dto =>
+                {
+                    if (GameStorage.PlayerStorage.idCard.Code != -1)
+                    {
+                        businessCardImage.GetComponent<RawImage>().SetTexture(
+                     TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+                        businessCardIDefalut.gameObject.SetActive(false);
+                    }
+                });
+
+        
                 //CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
                 //BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);
                 //    //});

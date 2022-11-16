@@ -1535,7 +1535,7 @@ namespace com.snowballs.SWHJ.client.model
             
             foreach (var itemDto in itemDtos)
             {
-                switch (itemDto.code)
+                switch (itemDto.connectCode)
                 {
                     case (int)PaymentItem.Gold:
                         this.gold = itemDto;
