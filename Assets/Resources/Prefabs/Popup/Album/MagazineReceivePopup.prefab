@@ -334,7 +334,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7004904148590084891}
         m_TargetAssemblyTypeName: Popup, Assembly-CSharp
-        m_MethodName: OnTriggerX
+        m_MethodName: OnTriggerOk
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -593,7 +593,7 @@ MonoBehaviour:
   closeBtn: {fileID: 0}
   contextObj: {fileID: 6342343317027463179}
   sideContextObj: {fileID: 0}
-  headerText: {fileID: 4132729370969838153}
+  headerText: {fileID: 7139209062159474803}
   context: {fileID: 7833740278999667503}
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 2131254075051256336}

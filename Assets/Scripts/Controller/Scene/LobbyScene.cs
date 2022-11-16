@@ -255,6 +255,8 @@ namespace com.snowballs.SWHJ.presenter
             var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
             var pictureData = SBDataSheet.Instance.StageMagazinePicture[GameStorage.MagazineStorage.PictureRewards[0]];
 
+            param.dummyHeaderText = String.Format(LocaleController.GetSystemLocale(411), pictureData.OpenLevel);
+
             param.contextLocaleCode = data[0].DesLocale;
             param.contextArgs = new string[] { pictureData.OpenLevel.ToString() };
             param.yesBtnLocaleCode = data[1].DesLocale;
@@ -1581,6 +1583,8 @@ namespace com.snowballs.SWHJ.presenter
 
                 var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
                 var magazineData = SBDataSheet.Instance.StageMagazineInfo[GameStorage.MagazineStorage.MagazineRewards[0]];
+
+                param.dummyHeaderText = String.Format(LocaleController.GetSystemLocale(34), magazineData.DesMinLevel, magazineData.DesMaxLevel);
 
                 param.contextLocaleCode = data[0].DesLocale;
                 param.contextArgs = new string[] { magazineData.DesMinLevel.ToString(), magazineData.DesMaxLevel.ToString(), LocaleController.GetLocale(magazineData.GetMagazineLocaleByNameLocale()) };
