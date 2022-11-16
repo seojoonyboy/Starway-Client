@@ -1077,7 +1077,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2687733013666825604}
   - {fileID: 1492109945536522817}
   - {fileID: 8918780047961303558}
   m_Father: {fileID: 8069322641069032266}
@@ -1276,9 +1275,10 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2687733013666825604}
   m_Father: {fileID: 238286479896738666}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -1324,8 +1324,8 @@ MonoBehaviour:
   loadingMsg: {fileID: 8918780047961303559}
   headerText: {fileID: 3496443836418104056}
   padding: 0
-  innerGaugeWidth: 884
-  innerGaugeHeight: 56.38
+  innerGaugeWidth: 915
+  innerGaugeHeight: 85
 --- !u!222 &2551394568769755704
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1403,18 +1403,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6233955750174984791}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 238286479896738666}
+  m_Father: {fileID: 1492109945536522817}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 20, y: 0}
-  m_SizeDelta: {x: 0, y: 56.38}
+  m_AnchoredPosition: {x: -2.5, y: -42.5}
+  m_SizeDelta: {x: 930, y: 85}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!223 &3180069182487636037
 Canvas:
@@ -1657,7 +1657,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 0c9a45f6f22e9a24ba19ba7cd39ba562, type: 3}
-  m_Type: 0
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
@@ -2339,7 +2339,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 238286479896738666}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}

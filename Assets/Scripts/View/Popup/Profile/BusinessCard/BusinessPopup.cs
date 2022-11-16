@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.Particle;
+using BestHTTP.SecureProtocol.Org.BouncyCastle.Asn1.Esf;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
@@ -81,135 +82,20 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public void SetData()
     {
-        //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
         IDCardInfoStorage idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
 
         var idCardPools = idCardStorage.GetIDCardist();
 
-        //int[] profilePlayerDtoCodes = playerStorage.Profiles;
-        //List<ProfileResource> myProfileResources = new List<ProfileResource>();
-        //foreach (int playerDtoCode in profilePlayerDtoCodes)
-        //{
-        //    var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
-        //    if (profileResourceData != null) myProfileResources.Add(profileResourceData);
-        //}
         InitList();
-        //for (int i = 0; i < idCardPools.Count; i++)
-        //{
-        //    Params otherPlayerItem = new Params();
-        //    otherPlayerItem.profileCode = idCardPools[i].Code;
-        //    otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
-
-        //    otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
-
-        //    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-        //        WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-        //    otherPlayerItem.path = downloadPath;
-
-        //    TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-        //    {
-        //        otherPlayerItem.tex = texture;
-        //    });
-        //    _data.Add(otherPlayerItem);
-        //}
-        //for (int i = 0; i < idCardPools.Count; i++)
-        //{
-        //    Params otherPlayerItem = new Params();
-        //    otherPlayerItem.profileCode = idCardPools[i].Code;
-        //    otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
-
-        //    otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
-
-        //    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-        //        WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-        //    otherPlayerItem.path = downloadPath;
-
-        //    TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-        //    {
-        //        otherPlayerItem.tex = texture;
-        //    });
-        //    _data.Add(otherPlayerItem);
-        //}
-        //for (int i = 0; i < idCardPools.Count; i++)
-        //{
-        //    Params otherPlayerItem = new Params();
-        //    otherPlayerItem.profileCode = idCardPools[i].Code;
-        //    otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
-
-        //    otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
-
-        //    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-        //        WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-        //    otherPlayerItem.path = downloadPath;
-
-        //    TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-        //    {
-        //        otherPlayerItem.tex = texture;
-        //    });
-        //    _data.Add(otherPlayerItem);
-        //}
-        //for (int i = 0; i < idCardPools.Count; i++)
-        //{
-        //    Params otherPlayerItem = new Params();
-        //    otherPlayerItem.profileCode = idCardPools[i].Code;
-        //    otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
-
-        //    otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
-
-        //    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-        //        WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-        //    otherPlayerItem.path = downloadPath;
-
-        //    TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-        //    {
-        //        otherPlayerItem.tex = texture;
-        //    });
-        //    _data.Add(otherPlayerItem);
-        //}
-        //for (int i = 0; i < idCardPools.Count; i++)
-        //{
-        //    Params otherPlayerItem = new Params();
-        //    otherPlayerItem.profileCode = idCardPools[i].Code;
-        //    otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
-
-        //    otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
-
-        //    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-        //        WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-        //    otherPlayerItem.path = downloadPath;
-
-        //    TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-        //    {
-        //        otherPlayerItem.tex = texture;
-        //    });
-        //    _data.Add(otherPlayerItem);
-        //}
-        //for (int i = 0; i < idCardPools.Count; i++)
-        //{
-        //    Params otherPlayerItem = new Params();
-        //    otherPlayerItem.profileCode = idCardPools[i].Code;
-        //    otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
-
-        //    otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
-
-        //    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-        //        WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-        //    otherPlayerItem.path = downloadPath;
-
-        //    TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-        //    {
-        //        otherPlayerItem.tex = texture;
-        //    });
-        //    _data.Add(otherPlayerItem);
-        //}
-        for (int i = 0; i < idCardPools.Count; i++)
+        
+        foreach(var idCardList in idCardPools)
         {
             Params otherPlayerItem = new Params();
-            otherPlayerItem.profileCode = idCardPools[i].Code;
-            otherPlayerItem.profileIndex = idCardPools[i].OderIndex;
-
-            otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardPools[i].Code);
+            otherPlayerItem.profileCode = idCardList.Code;
+            otherPlayerItem.profileIndex = idCardList.OderIndex;
+            otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code);
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
@@ -219,81 +105,25 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.tex = texture;
             });
-
-            // 임시 테스트
-            if (otherPlayerItem.profileIndex == 1)
+            if (!playerStorage.CheckMyIdCard(otherPlayerItem.profileCode))
             {
-                otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
             }
             else
             {
                 otherPlayerItem.isLocked = false;
-                otherPlayerItem.isEquipped = false;
             }
-            _data.Add(otherPlayerItem);
-
-
-
-            switch (sortCount)
+            // 테스트 
+            if (otherPlayerItem.profileIndex == 1)
             {
-                case (int)SortType.Get:
-                    filterPlus.SetActive(false);
-                    filterCheck.SetActive(true);
-                    if (_data[i].isLocked == false)
-                    {
-                        if (otherPlayerItem.profileCode == GameStorage.PlayerStorage.idCard.Code)
-                        {
-                            otherPlayerItem.isEquipped = true;
-                        }
-                        getData.Add(_data[i]);
-                    }
-                    if(getData.Count>24)
-                    {
-                        shadowImage.SetActive(true);
-                    }
-                    else
-                    {
-                        shadowImage.SetActive(false);
-                    }
-                    break;
-                case (int)SortType.NotGet:
-                    if (_data[i].isLocked == true)
-                    {
-                        notGetData.Add(_data[i]);
-                    }
-                    filterPlus.SetActive(false);
-                    filterCheck.SetActive(true);
-                    if (notGetData.Count > 24)
-                    {
-                        shadowImage.SetActive(true);
-                    }
-                    else
-                    {
-                        shadowImage.SetActive(false);
-                    }
-                    break;
-                default:
-                    if (otherPlayerItem.profileCode == GameStorage.PlayerStorage.idCard.Code)
-                    {
-                        otherPlayerItem.isEquipped = true;
-                    }
-                    filterPlus.SetActive(true);
-                    filterCheck.SetActive(false);
-                    if (_data.Count > 24)
-                    {
-                        shadowImage.SetActive(true);
-                    }
-                    else
-                    {
-                        shadowImage.SetActive(false);
-                    }
-                    break;
+                otherPlayerItem.isLocked = false;
             }
 
+            FilterCheck(otherPlayerItem);
+            
+            
         }
-        
-       
+
         this.maxCount = idCardPools.Count;
 
         this.scroller.ReloadData();
@@ -314,6 +144,14 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     }
                     getData.Add(p);
                 }
+                if (getData.Count > 24)
+                {
+                    shadowImage.SetActive(true);
+                }
+                else
+                {
+                    shadowImage.SetActive(false);
+                }
                 break;
             case (int)SortType.NotGet:
                 filterPlus.SetActive(false);
@@ -322,11 +160,27 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 {
                     notGetData.Add(p);
                 }
+                if (notGetData.Count > 24)
+                {
+                    shadowImage.SetActive(true);
+                }
+                else
+                {
+                    shadowImage.SetActive(false);
+                }
                 break;
             default:
                 filterPlus.SetActive(true);
                 filterCheck.SetActive(false);
                 data.Add(p);
+                if (_data.Count > 24)
+                {
+                    shadowImage.SetActive(true);
+                }
+                else
+                {
+                    shadowImage.SetActive(false);
+                }
                 break;
         }
     }

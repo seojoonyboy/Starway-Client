@@ -155,7 +155,7 @@ public class ProfileManagePopup : Popup
                     if (ProfilePopup.instance.getData[i].profileCode == param.profileCode)
                     {
                         ProfilePopup.instance.getData[i].isEquipped = true;
-                        ProfilePopup.profileAfterEquip = ProfilePopup.instance.getData[i].profileCode;
+                        GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.getData[i].profileCode;
                     }
                 }
                 break;
@@ -166,7 +166,7 @@ public class ProfileManagePopup : Popup
                     if (ProfilePopup.instance.data[i].profileCode == param.profileCode)
                     {
                         ProfilePopup.instance.data[i].isEquipped = true;
-                        ProfilePopup.profileAfterEquip = ProfilePopup.instance.data[i].profileCode;
+                        GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.data[i].profileCode;
                     }
                 }
                 break;
