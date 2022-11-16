@@ -750,7 +750,7 @@ MonoBehaviour:
   contextObj: {fileID: 0}
   sideContextObj: {fileID: 0}
   headerText: {fileID: 5897848222041415637}
-  context: {fileID: 5897848222041415637}
+  context: {fileID: 0}
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 7437781787204045974}
   noBtnText: {fileID: 0}
@@ -1917,7 +1917,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 300, y: 96.7441}
+  m_SizeDelta: {x: 500, y: 96.7441}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &297980892274700973
 CanvasRenderer:

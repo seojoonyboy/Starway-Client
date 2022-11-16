@@ -113,7 +113,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isLocked = false;
             }
             // 테스트 
-            if (otherPlayerItem.profileIndex == 1)
+            if (otherPlayerItem.profileCode == 1 || otherPlayerItem.profileCode == 4)
             {
                 otherPlayerItem.isLocked = false;
             }
@@ -137,7 +137,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 filterCheck.SetActive(true);
                 if (!p.isLocked)
                 {
-                    if (p.profileCode == GameStorage.PlayerStorage.idCard.Code)
+                    if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.idCard)
                     {
                         p.isEquipped = true;
                     }
@@ -171,6 +171,10 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             default:
                 filterPlus.SetActive(true);
                 filterCheck.SetActive(false);
+                if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.idCard)
+                {
+                    p.isEquipped = true;
+                }
                 data.Add(p);
                 if (_data.Count > 24)
                 {

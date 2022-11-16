@@ -65,7 +65,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         myItem.myRankNum = false;
         myItem.myRankBG = true;
         
-        this.myRankView.SetData(myItem);        
+        this.myRankView.SetData(myItem, this);        
         
         //1 ~ 100 랭킹 정보
         _data = new List<Item>();
@@ -125,7 +125,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         cellView.name = "Cell " + dataIndex.ToString();
 
         // in this example, we just pass the data to our cell's view which will update its UI
-        cellView.SetData(_data[dataIndex]);
+        cellView.SetData(_data[dataIndex], this);
 
         // return the cell to the scroller
         return cellView;

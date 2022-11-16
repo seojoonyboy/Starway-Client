@@ -23,6 +23,8 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;
     [SerializeField] private TextMeshProUGUI haveCardNumberText;
 
+    [SerializeField] private GameObject businessCardIDefalut, businessCardImage;
+
     [SerializeField] private RoundPortraitView portraitView;
     [SerializeField] private MyCardMainLeaderView[] smallCardViews;
 
@@ -49,6 +51,17 @@ public class ReNewPlayerInfoPopup : Popup
         public List<MyCardMainLeaderView.Param> cardParams;
         public WWWFile.DownloadPath magazinePath;
 
+    }
+
+    private void Start()
+    {
+        if (BusinessManagePopup.equipOn)
+        {
+            businessCardImage.transform.GetComponent<RawImage>().SetTexture(
+                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+            businessCardIDefalut.gameObject.SetActive(false);
+
+        }
     }
 
     public override void OnOpen()

@@ -62,7 +62,7 @@ public class BusinessManagePopup : Popup
                     if (BusinessPopup.instance._getData[i].profileCode == param.profileCode)
                     {
                         BusinessPopup.instance._getData[i].isEquipped = true;
-                        BusinessPopup.afterEquip = BusinessPopup.instance._getData[i].profileCode;
+                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance._getData[i].profileCode;
                     }
                 }
                 break;
@@ -73,7 +73,7 @@ public class BusinessManagePopup : Popup
                     if (BusinessPopup.instance.data[i].profileCode == param.profileCode)
                     {
                         BusinessPopup.instance.data[i].isEquipped = true;
-                        BusinessPopup.afterEquip = BusinessPopup.instance.data[i].profileCode;
+                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance.data[i].profileCode;
                     }
                 }
                 break;
