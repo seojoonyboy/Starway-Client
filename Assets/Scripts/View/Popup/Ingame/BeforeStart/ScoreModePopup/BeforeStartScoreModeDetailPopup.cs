@@ -414,7 +414,6 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 }
             }
         }
-        GameStorage.MyCardStorage.BattleCardLeader = list;
         // 임시 여기까지.
 
         Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);

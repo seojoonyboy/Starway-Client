@@ -27,7 +27,7 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 계정 조회
+		/// 플레이어 계정 조회 (<v1.1.100)
 		/// <summary>
 		/// <para>지정한 플레이어의 정보를 조회한다</para>
 		/// </summary>
@@ -55,6 +55,23 @@ namespace Snowballs.Network.API
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player/son]</color> ");
 #endif
 			SBHttp.RequestAPI<SonPlayerDto>(BestHTTP.HTTPMethods.Get, "/api/player/son", (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// Son플레이어 계정 조회
+		/// <summary>
+		/// <para>지정한 플레이어의 정보를 조회한다</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void FindSonPlayerInfo(RequestDto<CodeDto> data, Action<ResponseDto<SonPlayerShortDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/son]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, SonPlayerShortDto>(BestHTTP.HTTPMethods.Post, "/api/player/son", data, (response) =>
 			{
 				cb(response);
 			});
@@ -110,13 +127,30 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 대표 화보 사진 변경
+		/// 플레이어 아이템 장착
+		/// <summary>
+		/// <para>지정한 아이템을 플레이어에 장착</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void Equip(RequestDto<SonPlayerEquipDto> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/equip]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<SonPlayerEquipDto, String>(BestHTTP.HTTPMethods.Post, "/api/player/equip", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 플레이어 대표 화보 사진 변경 (<v1.1.100)
 		/// <summary>
 		/// <para>지정한 대표 화보 사진으로 변경</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
+		/*public static void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/delegate/photo]</color> " + JsonUtility.ToJson(data));
@@ -125,15 +159,15 @@ namespace Snowballs.Network.API
 			{
 				cb(response);
 			});
-		}
+		}*/
 
-		/// 플레이어 프로필 변경
+		/// 플레이어 프로필 변경 (<v1.1.100)
 		/// <summary>
 		/// <para>지정한 프로필로 변경</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeProfile(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
+		/*public static void ChangeProfile(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/profile]</color> " + JsonUtility.ToJson(data));
@@ -142,7 +176,7 @@ namespace Snowballs.Network.API
 			{
 				cb(response);
 			});
-		}
+		}*/
 
 		/// 플레이어 설정 변경
 		/// <summary>
