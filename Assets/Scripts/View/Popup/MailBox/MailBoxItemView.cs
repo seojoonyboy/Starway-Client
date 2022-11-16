@@ -322,7 +322,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
         {
             _popup.Show();
         });
-
+        _popup.Close();
         if (CommonProcessController.isUriAfterClose(postDto.uri))
         {
             _popup.Close();
