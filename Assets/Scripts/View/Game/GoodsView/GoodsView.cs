@@ -129,6 +129,16 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public void HideHeartPlusIcon()
+        {
+            this.heart.transform.Find("Plus").gameObject.SetActive(false);
+        }
+
+        public void ShowHeartPlusIcon()
+        {
+            this.heart.transform.Find("Plus").gameObject.SetActive(true);
+        }
+
         public void HidePlusIcon()
         {
             this.heart.transform.Find("Plus").gameObject.SetActive(false);

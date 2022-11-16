@@ -50,6 +50,17 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public GameObject FindPopup(string popupName)
+        {
+            foreach (Popup popup in popupList)
+            {
+                if (popup.name.Contains(popupName))
+                    return popup.gameObject;
+            }
+
+            return null;
+        }
+
         public void CloseAllPopup()
         {
             foreach (Popup popup in popupList)

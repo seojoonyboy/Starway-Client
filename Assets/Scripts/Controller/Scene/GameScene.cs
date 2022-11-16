@@ -801,7 +801,7 @@ namespace com.snowballs.SWHJ.presenter
             SceneController.OpenScene(SceneController.Scene.Shop, () =>
             {
                 LoadingIndicator.Hide();
-                PopupRoot.Instance.CloseForcedAllPopup();
+                PopupRoot.Instance.CloseForcedAllPopup();       //상점으로 이동시 모든 팝업을 제거한다.
             });
         }
 
@@ -817,7 +817,7 @@ namespace com.snowballs.SWHJ.presenter
             SceneController.OpenScene(SceneController.Scene.Shop, () =>
             {
                 LoadingIndicator.Hide();
-                PopupRoot.Instance.CloseForcedAllPopup();
+                PopupRoot.Instance.CloseForcedAllPopup();       //상점으로 이동시 모든 팝업을 제거한다.
             });
         }
 

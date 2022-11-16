@@ -81,7 +81,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             if (this.loadingIndicatorPortraitDict == null) return null;
             
-            int rndIndex = Random.Range(1, this.loadingIndicatorPortraitDict.Count);
+            int rndIndex = Random.Range(0, this.loadingIndicatorPortraitDict.Count);
             return this.loadingIndicatorPortraitDict[rndIndex];
         }
 

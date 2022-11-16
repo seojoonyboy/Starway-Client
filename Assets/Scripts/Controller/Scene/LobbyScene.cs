@@ -776,6 +776,7 @@ namespace com.snowballs.SWHJ.presenter
             
             GameScene.Instance.LockBackButton();
             GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            GoodsView.Instance.HideHeartPlusIcon();
             
             Popup.Load("Ingame/BeforeStartPopup", p, (popup, result) =>
             {
@@ -815,6 +816,7 @@ namespace com.snowballs.SWHJ.presenter
                     GameScene.Instance.GoodsView.gameObject.SetActive(true);
                     GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
                     GoodsView.Instance.Show();
+                    GoodsView.Instance.ShowHeartPlusIcon();
                 }
             });
 
