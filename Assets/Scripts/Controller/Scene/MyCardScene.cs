@@ -2668,7 +2668,20 @@ namespace com.snowballs.SWHJ.presenter
 
                     ((MyCardView)this.mainSceneView).Refresh();
 
-                    this.StateChange(STATE.Main);
+                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(54))
+                    {
+                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(54, () =>
+                        {
+                            Debug.Log("53 Video Finished");
+                            CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
+                            this.SetState(STATE.Main);
+                        });
+                    }
+                    else
+                    {
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
+                        this.SetState(STATE.Main);
+                    }
 
                     break;
 
@@ -3245,7 +3258,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 MyCardPartStatusView.Param item = new MyCardPartStatusView.Param();
 
-                item.needText = LocaleController.GetSystemLocale(80);
+                item.needText = LocaleController.GetSystemLocale(610);
                 item.partLockText = LocaleController.GetSystemLocale(69);// "파츠 고정";
 
                 var data = dataList[i];
@@ -3551,7 +3564,7 @@ namespace com.snowballs.SWHJ.presenter
             param.timeFunc = () => { return SBTime.Instance.ServerTime; };
 
             param.probabilityText = LocaleController.GetSystemLocale(13207);
-            param.detailText = "상세보기 <----";
+            param.detailText = LocaleController.GetSystemLocale(611);
             return param;
         }
         CardSmallView.Params GetSmallCardParam(MyCardStorage.CardItem card)
