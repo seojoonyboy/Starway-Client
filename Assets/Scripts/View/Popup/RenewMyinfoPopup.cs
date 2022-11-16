@@ -494,7 +494,7 @@ public class RenewMyinfoPopup : Popup
     public void Profile()
     {
         ProfilePopup.Params p = new ProfilePopup.Params();
-        p.Code = 4;
+        p.Code = 123;
         p.yesBtnLocaleCode = 10304;
         p.sideContextLocaleCode = 10308;
         
@@ -585,7 +585,7 @@ public class RenewMyinfoPopup : Popup
     {
         MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
-        param.Code = 60;
+        param.Code = 110;
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
         param.type = MyCardSelectPopup.PopupType.BestCard;
