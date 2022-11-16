@@ -27,6 +27,9 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
     [SerializeField] private TMP_Text maxValueText;
     [SerializeField] private TMP_Text valueText;
 
+    [SerializeField] private TMP_Text eventCountTitle;
+    [SerializeField] private TMP_Text eventRewardTitle;
+
     public delegate Param OnGetParamDelegate(SelectCardScrollCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
 
@@ -46,6 +49,9 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
         public string eventDescText;
         public string maxValueText;
         public string valueText;
+
+        public string eventCountTitle;
+        public string eventRewardTitle;
 
         public Func<DateTime> timeFunc;
         public DateTime endTime;
@@ -74,6 +80,8 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
                 this.eventDescText.text = p.eventDescText;
                 this.maxValueText.text = p.maxValueText;
                 this.valueText.text = p.valueText;
+                this.eventCountTitle.text = p.eventCountTitle;
+                this.eventRewardTitle.text = p.eventRewardTitle;
             }
 
             var now = p.timeFunc();

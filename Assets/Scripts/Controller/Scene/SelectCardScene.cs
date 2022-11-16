@@ -276,6 +276,8 @@ namespace com.snowballs.SWHJ.presenter
                 param.eventDescText = string.Format(LocaleController.GetLocale(eventData.First().GetProductLocaleByGachaEventLocale()), eventData.First().Value);
                 param.maxValueText = string.Format("/{0}", eventData.Last().Value);
                 param.valueText = "0";
+                param.eventCountTitle = LocaleController.GetSystemLocale(482);
+                param.eventRewardTitle = LocaleController.GetSystemLocale(481);
             }
 
             param.title = LocaleController.GetLocale(data.StoreData.GetProductLocaleByNameLocale());
@@ -370,6 +372,8 @@ namespace com.snowballs.SWHJ.presenter
             param.valueTenTitle = LocaleController.GetSystemLocale(101);
             param.valueTenSubTitle = "";
             param.detailText = LocaleController.GetSystemLocale(102);
+
+            param.tenDesc = LocaleController.GetSystemLocale(483);
 
             return param;
         }
@@ -1802,6 +1806,7 @@ namespace com.snowballs.SWHJ.presenter
 
             Popup popup = null;
 
+            param.Code = 115;
             param.isCloseBtnNeed = true;
 
             var data = GameStorage.StoreStorage.CardGachaDisplayList[dataIndex];
@@ -1813,13 +1818,17 @@ namespace com.snowballs.SWHJ.presenter
             });
 
             param.items = new List<GachaEventRewardCellView.Param>();
+
+            param.periodTitle = LocaleController.GetSystemLocale(485);
             param.period = string.Format("{0} ~ {1}", data.SellStartAt.ToString("yyyy-MM-dd HH:mm"), data.SellEndAt.ToString("yyyy-MM-dd HH:mm"));
+
+            param.desc = LocaleController.GetSystemLocale(492);
 
             for (int i = 0; i < eventData.Count; i++)
             {
                 GachaEventRewardCellView.Param itemParam = new GachaEventRewardCellView.Param();
                 itemParam.index = eventData[i].OrderIndex.ToString();
-                itemParam.title = string.Format("●카드뽑기 {0}회", eventData[i].Value);
+                itemParam.title = string.Format(LocaleController.GetSystemLocale(486), eventData[i].Value);
                 itemParam.desc = string.Format(LocaleController.GetLocale(eventData[i].GetProductLocaleByGachaEventLocale()), eventData[i].Value);
 
                 itemParam.viewType = GachaEventRewardCellView.ViewType.Receive;
@@ -1859,6 +1868,8 @@ namespace com.snowballs.SWHJ.presenter
         void OpenSelectEventCardPopup(Popup pop, StoreStorage.CardGachaData data)
         {
             SelectEventCardPopup.Params param = new SelectEventCardPopup.Params();
+
+            param.Code = 114;
 
             List<SelectEventCardRowCellView.Params> cardParams = new List<SelectEventCardRowCellView.Params>();
             var cardList = data.StoreData.GetPackageCode();
@@ -1902,7 +1913,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        List<SelectEventCardRowCellView.Params> GetCardParam(int dataIndex)
+        /*List<SelectEventCardRowCellView.Params> GetCardParam(int dataIndex)
         {
             List<SelectEventCardRowCellView.Params> param = new List<SelectEventCardRowCellView.Params>();
 
@@ -1918,7 +1929,7 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             return param;
-        }
+        }*/
 
 
         void OnReceiveGachaEventReward(GachaEventRewardPopup popup)
@@ -1948,16 +1959,16 @@ namespace com.snowballs.SWHJ.presenter
 
             var gachaData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex];
 
-            param.eventCardTitle = "이벤트 카드";
+            param.eventCardTitle = LocaleController.GetSystemLocale(494);
 
-            param.probabilityTitle = "상세 확률";
-            param.probabilityDetailText = string.Format("▷ 카드 등장 확률 {0}%, 토큰 등장 확률 {1}%", gachaData.StoreData.CardProbability, gachaData.StoreData.LvUpProbability);
-            param.cardArtistText = "아티스트";
-            param.cardThemeText = "테마";
-            param.cardProbabilityText = "확률";
+            param.probabilityTitle = LocaleController.GetSystemLocale(495);
+            param.probabilityDetailText = string.Format(LocaleController.GetSystemLocale(496) , gachaData.StoreData.CardProbability, gachaData.StoreData.LvUpProbability);
+            param.cardArtistText = LocaleController.GetSystemLocale(497);
+            param.cardThemeText = LocaleController.GetSystemLocale(498);
+            param.cardProbabilityText = LocaleController.GetSystemLocale(499);
 
-            param.itemText = "아이템";
-            param.itemProbabilityText = "확률";
+            param.itemText = LocaleController.GetSystemLocale(500);
+            param.itemProbabilityText = LocaleController.GetSystemLocale(501);
 
 
             param.isCloseBtnNeed = true;

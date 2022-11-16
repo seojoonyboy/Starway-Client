@@ -6722,6 +6722,7 @@ MonoBehaviour:
   addTenValue: {fileID: 1440577344}
   detailText: {fileID: 554998197}
   scrollerView: {fileID: 322547784}
+  tenDesc: {fileID: 1521554845}
   videoPlayer: {fileID: 2079978812}
   videoPlayerBg: {fileID: 2061695147}
   whiteVideo: {fileID: 32900000, guid: ebfd774c70de9684d847d9f75364423d, type: 3}
