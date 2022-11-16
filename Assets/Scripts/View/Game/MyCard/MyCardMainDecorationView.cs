@@ -28,6 +28,8 @@ namespace com.snowballs.SWHJ.client.view
             public string decoTitle;
             public string decoText;
 
+            public string scoreModeTitle;
+
             public string bonusTitle;
             public string bonusScore;
 
@@ -133,6 +135,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text decoTitle;
         [SerializeField] private TMP_Text decoCount;
 
+        [SerializeField] private TMP_Text scoreModeTitle;
+
         [SerializeField] private TMP_Text bonusTitle;
         [SerializeField] private TMP_Text bonusScore;
 
@@ -234,6 +238,8 @@ namespace com.snowballs.SWHJ.client.view
 
                 this.decoTitle.text = param.decoTitle;
                 this.decoCount.text = param.decoText;
+
+                this.scoreModeTitle.text = param.scoreModeTitle;
 
                 this.bonusTitle.text = param.bonusTitle;
                 this.bonusScore.text = param.bonusScore;
