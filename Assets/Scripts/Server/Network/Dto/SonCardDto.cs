@@ -18,8 +18,6 @@ namespace Snowballs.Network.Dto
 		public Int32 level;
 		/// <summary>카드 등급</summary>
 		public Int32 rank;
-		/// <summary>대표 카드 위치 (1, 2, 3)</summary>
-		public Int32 delegatePos;
 		/// <summary>받은 보상 등급</summary>
 		public Int32[] rewards;
 		/// <summary>파츠 코드</summary>
