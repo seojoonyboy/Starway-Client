@@ -12,6 +12,7 @@ using DG.Tweening;
 using System.Collections;
 using com.snowballs.SWHJ.presenter;
 using Unity.VisualScripting;
+using System.Web.SessionState;
 //using Newtonsoft.Json.Linq;
 //using static System.Net.Mime.MediaTypeNames;
 
@@ -99,9 +100,18 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Transform[] iconPosArray;
         
         public Image HeartIconImage => this.heartIconImage;
+
+        [SerializeField] private long totalGoodsChangeCount=0;
+
+        public void SetTotalGoodsChangeCount(long count)
+        {
+            totalGoodsChangeCount += count;
+        }
+
         private void Awake()
         {            
             Instance = this;
+
         }
         
         public void SceneChangeRefresh(SceneController.Scene scene)
@@ -320,6 +330,7 @@ namespace com.snowballs.SWHJ.client.view
         public void UpdateText(PaymentItem goods,TMP_Text goodsText,int newValue)
         {
             StartCoroutine(CountText(goods,goodsText, newValue));
+            totalGoodsChangeCount = 0;
         }
 
 
