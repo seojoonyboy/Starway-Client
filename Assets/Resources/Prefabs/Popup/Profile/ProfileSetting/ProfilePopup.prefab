@@ -834,6 +834,7 @@ MonoBehaviour:
   filterCheck: {fileID: 7417987072672361899}
   filterPlus: {fileID: 3804923408829576319}
   cellHeight: 100
+  memberSize: 8
   bg: {fileID: 5748989693349816257}
   shadowImage: {fileID: 2424196683377794467}
 --- !u!1 &2631424614949487058
