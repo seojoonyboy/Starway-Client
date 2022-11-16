@@ -711,9 +711,9 @@ public class RenewMyinfoPopup : Popup
             {
                 this.Show();
             }
+            
+            GoodsView.Instance.Hide();
         });
-        
-        GoodsView.Instance.Hide();
     }
 
     List<MyCardMainLeaderView.Param> GetLeaderCardParam()

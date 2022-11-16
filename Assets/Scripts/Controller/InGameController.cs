@@ -239,12 +239,24 @@ public class InGameController : BaseController
 
     void RefreshBGMButton()
     {
-        this.bgmImage.material = (AudioController.IsSoundBGM) ? null : grayMaterial;
+        this.bgmImage.color = (AudioController.IsSoundBGM) ? 
+            new Color32(255, 255, 255, 255) : 
+            new Color32(90, 90, 90, 255);
+        
+        this.bgmImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundBGM) ? 
+            new Color32(0, 0, 0, 255) : 
+            new Color32(255, 255, 255, 255);
     }
 
     void RefreshSoundEffectButton()
     {
-        this.soundEffectImage.material = (AudioController.IsSoundEffect) ? null : grayMaterial;
+        this.soundEffectImage.color = (AudioController.IsSoundEffect) ? 
+            new Color32(255, 255, 255, 255) : 
+            new Color32(90, 90, 90, 255);
+        
+        this.soundEffectImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundEffect) ? 
+            new Color32(0, 0, 0, 255) : 
+            new Color32(255, 255, 255, 255);
     }
 
 
