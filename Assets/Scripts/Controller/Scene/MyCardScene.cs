@@ -225,7 +225,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 60;
+            param.Code = (this.myCardView.MyCardMainView.State == MyCardMainView.ViewState.MyCard) ? 60 : 65;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -426,7 +426,7 @@ namespace com.snowballs.SWHJ.presenter
             param.ratioDesc = string.Format(LocaleController.GetSystemLocale(381), this.selectedCard.GradeRatio, this.selectedCard.NextGradeRatio);
             param.rewardDesc = LocaleController.GetSystemLocale(377);
 
-            param.countTitle = "MH님.이거로케일없어요.";
+            param.countTitle = LocaleController.GetSystemLocale(612);
             param.countMaxValue = "/1";
             param.countValue = itemCount.ToString();
 
@@ -438,7 +438,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 60;
+            param.Code = 61;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -569,7 +569,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 60;
+            param.Code = 118;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -901,11 +901,11 @@ namespace com.snowballs.SWHJ.presenter
 
                             param.previousLevel = string.Format("LV. {0}", preLevel);
                             param.previousSectionLevel = preLevelSection;
-                            param.previousSectionLevelText = string.Format("{0}이거로케일없어요.", param.previousSectionLevel);
+                            param.previousSectionLevelText = string.Format(LocaleController.GetSystemLocale(600), param.previousSectionLevel);
 
                             param.currentLevel = string.Format("LV. {0}", level);
                             param.currentSectionLevel = levelSection;
-                            param.currentSectionLevelText = string.Format("{0}이거로케일없어요.", param.currentSectionLevel);
+                            param.currentSectionLevelText = string.Format(LocaleController.GetSystemLocale(600), param.currentSectionLevel);
 
                             param.levelScoreDesc = string.Format(LocaleController.GetSystemLocale(371), (score - preScore).ConvertCommaString());
                             param.decoAreaCountDesc = string.Format(LocaleController.GetSystemLocale(372), maxPartsCount - preMaxPartsCount);
@@ -1269,7 +1269,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 60;
+            param.Code = 117;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -1320,7 +1320,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 60;
+            param.Code = 116;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -1624,7 +1624,7 @@ namespace com.snowballs.SWHJ.presenter
 
             ThemeRewardPopup.Params param = new ThemeRewardPopup.Params();
 
-            param.Code = 60;
+            param.Code = 109;
 
             var data = GameStorage.ThemeStorage.ThemeSortList[dataIndex];
 

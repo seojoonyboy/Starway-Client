@@ -162,7 +162,7 @@ namespace com.snowballs.SWHJ.presenter
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 60;
+            param.Code = 119;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -687,7 +687,7 @@ namespace com.snowballs.SWHJ.presenter
                                                     }
                                                 }
                                             }
-                                        }, true, "보상 획득");
+                                        }, true, LocaleController.GetSystemLocale(613));
                                     });
                                 }
                                 else
@@ -713,7 +713,7 @@ namespace com.snowballs.SWHJ.presenter
                                                         }
                                                     }
                                                 }
-                                            }, true, "보상 획득");
+                                            }, true, LocaleController.GetSystemLocale(613));
                                         });
 
                                         // this.action = action;
@@ -927,7 +927,7 @@ namespace com.snowballs.SWHJ.presenter
                                                     }
                                                 }
                                             }
-                                        }, true, "보상 획득");
+                                        }, true, LocaleController.GetSystemLocale(613));
                                     });
                                 }
                                 else
@@ -954,7 +954,7 @@ namespace com.snowballs.SWHJ.presenter
                                                         }
                                                     }
                                                 }
-                                            }, true, "보상 획득");
+                                            }, true, LocaleController.GetSystemLocale(613));
                                         });
                                     }));
                                 }
@@ -1414,7 +1414,7 @@ namespace com.snowballs.SWHJ.presenter
                                                     }
                                                 }
                                             }
-                                        }, true, "보상 획득");
+                                        }, true, LocaleController.GetSystemLocale(613));
                                     });
                                 }
                                 else
