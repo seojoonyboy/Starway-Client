@@ -10210,6 +10210,9 @@ MonoBehaviour:
   confirmButton: {fileID: 331203609049754774}
   videoSkipButton: {fileID: 7052804931948286977}
   gachaSkipButton: {fileID: 177127131278760167}
+  confirmButtonText: {fileID: 2751516926491343752}
+  videoSkipButtonText: {fileID: 1900220912355317331}
+  gachaSkipButtonText: {fileID: 1142182965127210871}
   openView: {fileID: 3640305880307560713}
   backgroundCanvas: {fileID: 2661642760452968901}
   resultView: {fileID: 8720883749243579692}
