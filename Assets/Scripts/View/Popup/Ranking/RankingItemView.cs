@@ -31,11 +31,13 @@ public class RankingItemView : EnhancedScrollerCellView
     private RankingPopup.Item _data;
     public RankingPopup.Item Data => this._data;
 
+    RankingPopup ranking;
+
     Color color;
-    public void SetData(RankingPopup.Item data)
+    public void SetData(RankingPopup.Item data, RankingPopup rankingPopup)
     {
         this._data = data;
-        
+        this.ranking = rankingPopup;
         this.nickNameText.text = this.Data.nickName;
         this.starWayRankText.text = this.Data.starWayScore.HasValue ? this.Data.starWayScore.Value.ToString() : "-";
         this.levelText.text = this.Data.level.ToString();
@@ -137,6 +139,7 @@ public class RankingItemView : EnhancedScrollerCellView
             
             if ((playerDto != null) && (playerDto.code == (int)ResponseCode.OK))
             {
+                
                 //PlayerInfoPopup.Params p = new PlayerInfoPopup.Params();
                 ReNewPlayerInfoPopup.Params p = new ReNewPlayerInfoPopup.Params();
                 p.Code = 3;
@@ -180,9 +183,13 @@ public class RankingItemView : EnhancedScrollerCellView
                 {
                     p.magazinePath = null;
                 }
-                
+
+                this.ranking.Hide();
                 //Popup.Load("PlayerInfo/PlayerInfoPopup", p, (popup, result) => { });
-                Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) => { });
+                Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) => 
+                {
+                    this.ranking.Show();
+                });
             }
         });
     }
