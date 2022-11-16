@@ -1248,6 +1248,7 @@ public static class ViewController
         {
             RewardReceivePopup.Params param = new RewardReceivePopup.Params();
             param.Code = 38;
+            param.dummyYesBtnContext = LocaleController.GetSystemLocale(12041);
 
             var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
             param.contextLocaleCode = data[0].DesLocale;
