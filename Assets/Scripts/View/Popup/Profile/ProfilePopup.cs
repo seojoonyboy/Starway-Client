@@ -100,34 +100,20 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     }
     public void SetData()
     {
-        //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        //int[] profilePlayerDtoCodes = playerStorage.Profiles;
-        //List<ProfileResource> myProfileResources = new List<ProfileResource>();
+        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
-
-        //foreach (int playerDtoCode in profilePlayerDtoCodes)
-        //{
-        //    var profileResourceData = profileStorage.GetProfileResourceData(playerDtoCode);
-        //    if (profileResourceData != null) myProfileResources.Add(profileResourceData);
-        //}
-
 
         var profilePools = profileStorage.GetProfileList();
 
         InitList();
-
-        for (int i = 0; i < profilePools.Count; i++)
+        foreach(var allList in profilePools)
         {
             Params otherPlayerItem = new Params();
-            otherPlayerItem.profileCode = profilePools[i].Code;
-            otherPlayerItem.profileIndex = profilePools[i].OderIndex;
-            otherPlayerItem.desLocale = profilePools[i].DesLocale;
-            otherPlayerItem.artistCode = profilePools[i].ArtistCode;
-
-            //var targetProfile = myProfileResources.Find(x => x.Code == profilePools[i].Code);
-            //otherPlayerItem.profileCode = targetProfile != null ? targetProfile.Code : 0;
-
-            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(profilePools[i].Code);
+            otherPlayerItem.profileCode = allList.Code;
+            otherPlayerItem.profileIndex = allList.OderIndex;
+            otherPlayerItem.desLocale = allList.DesLocale;
+            otherPlayerItem.artistCode = allList.ArtistCode;
+            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(allList.Code);
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
@@ -137,21 +123,19 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.tex = texture;
             });
-            
-            // 임시 테스트
-            if (otherPlayerItem.profileIndex == 2 || otherPlayerItem.profileIndex == 3)
+
+            if (!playerStorage.CheckMyProfile(otherPlayerItem.profileCode))
             {
-                otherPlayerItem.isEquipped = false;
                 otherPlayerItem.isLocked = true;
             }
             else
             {
                 otherPlayerItem.isLocked = false;
-                otherPlayerItem.isEquipped = false;
             }
 
             FilterCheck(otherPlayerItem);
         }
+
 
         this.maxCount = profilePools.Count;
 
