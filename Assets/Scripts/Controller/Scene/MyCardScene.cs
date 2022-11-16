@@ -2431,11 +2431,13 @@ namespace com.snowballs.SWHJ.presenter
 
                         this.RefreshFrameGachaValue();
 
-                        GameScene.Instance.ShowBlack();
+                        //GameScene.Instance.ShowBlack();
+                        this.myCardView.MainTop.gameObject.SetActive(false);
                         this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefreshDecoCard(this.GetDecorateParam(), () =>
                         {
                             GameScene.Instance.UnLockBackButton();
-                            GameScene.Instance.HideBlack();
+                            this.myCardView.MainTop.gameObject.SetActive(true);
+                            //GameScene.Instance.HideBlack();
 
                             if (this.selectedDecoCard.IsFullSet)
                             {
