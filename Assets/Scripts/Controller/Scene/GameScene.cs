@@ -447,7 +447,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 
                 Popup.Params p = new Popup.Params();
-                Popup.Load(testPopupList[popupCount].name, p, (popup, result) =>
+                Popup.Load("Event/StageOpen/"+testPopupList[popupCount].name, p, (popup, result) =>
                 {
 
                 });
