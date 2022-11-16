@@ -152,8 +152,7 @@ namespace com.snowballs.SWHJ.presenter
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
             //튜토리얼 매니저 설정
-            // yield return this.TutorialManagerOpen();
-
+            yield return this.TutorialManagerOpen();
             yield return new WaitForSeconds(0.5f);
 
             // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
