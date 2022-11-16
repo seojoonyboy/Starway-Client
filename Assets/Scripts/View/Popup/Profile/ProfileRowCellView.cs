@@ -15,6 +15,8 @@ using System.ComponentModel;
 using EnhancedScrollerDemos.MultipleCellTypesDemo;
 using static WWWFile;
 using Mono.Cecil.Cil;
+using System.ComponentModel.Composition;
+using Snowballs.Sheets;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -48,6 +50,31 @@ namespace com.snowballs.SWHJ.client.view
             param.profileCode = _data.profileCode;
             param.desLocale = _data.desLocale;
             param.texture = _data.tex;
+            // 장착되고 잠금 안됬을때
+            if (param.isEquipped)
+            {
+                param.Code = 6;
+                param.contextLocaleCode = 10305;
+                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+
+            }
+            // 잠금일때
+            else if (param.isLocked)
+            {
+                param.Code = 4;
+                param.contextLocaleCode = 10301;
+                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                param.yesBtnLocaleCode = 10306;
+                param.noBtnLocaleCode = 10307;
+            }
+            else if (!param.isEquipped && !param.isLocked)
+            {
+                param.Code = 5;
+                param.contextLocaleCode = 10303;
+                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                param.yesBtnLocaleCode = 10306;
+                param.noBtnLocaleCode = 10307;
+            }
 
             return param;
         }
@@ -86,9 +113,7 @@ namespace com.snowballs.SWHJ.client.view
         }
         public void OnClick()
         {
-            ProfileManagePopup.Params param = new ProfileManagePopup.Params();
-           
-            param = GetParams();
+            var param = GetParams();
 
             Popup.Load("Profile/ProfileSetting/ProfileManagePopup", param, (popup, result) => { });
 

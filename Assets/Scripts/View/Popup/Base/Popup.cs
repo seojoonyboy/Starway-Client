@@ -234,6 +234,8 @@ public class Popup : View
         {
             if (this.yesBtnText)
                 this.yesBtnText.text = this.GetSystemLocale(param.yesBtnLocaleCode.Value);
+            if (String.IsNullOrEmpty(this.yesBtnText.text))
+                this.yesBtnText.text = LocaleController.GetSystemLocale(param.yesBtnLocaleCode.Value);
         }
 
 
@@ -246,6 +248,8 @@ public class Popup : View
         {
             if (this.noBtnText)
                 this.noBtnText.text = this.GetSystemLocale(param.noBtnLocaleCode.Value);
+            if (String.IsNullOrEmpty(this.noBtnText.text))
+                this.noBtnText.text = LocaleController.GetSystemLocale(param.noBtnLocaleCode.Value);
         }
 
 
@@ -256,6 +260,9 @@ public class Popup : View
 
             if (this.sideContext)
                 this.sideContext.text = (param.sideContextArgs != null && param.sideContextArgs.Length > 0) ? string.Format(this.GetSystemLocale(param.sideContextLocaleCode.Value), param.sideContextArgs) : this.GetSystemLocale(param.sideContextLocaleCode.Value);
+            if (String.IsNullOrEmpty(this.sideContext.text))
+                this.sideContext.text = LocaleController.GetSystemLocale(param.sideContextLocaleCode.Value);
+
         }
         else
         {

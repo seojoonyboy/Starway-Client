@@ -85,6 +85,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+        var param = paramBuffer;
         instance = this;
         
         this.scroller.Delegate = this;
@@ -93,8 +94,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             profileMemberCount[i] = false;
         }
         base.OnOpen();
-
-        TextSetting();
+        
         SetData();
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f, bg);
     }
@@ -113,6 +113,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileIndex = allList.OderIndex;
             otherPlayerItem.desLocale = allList.DesLocale;
             otherPlayerItem.artistCode = allList.ArtistCode;
+            //otherPlayerItem.Code=allList.
             otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(allList.Code);
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
@@ -417,58 +418,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         profileGetData = new List<Params>();
         profileNotGetData = new List<Params>();
     }
-    public void TextSetting()
-    {
-        string header= String.Empty;
-
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                header = SBDataSheet.Instance.SystemLocale[10300].KoKR;
-                break;
-            case "en":
-                header = SBDataSheet.Instance.SystemLocale[10300].EnUS;
-                break;
-            case "jp":
-                header = SBDataSheet.Instance.SystemLocale[10300].JaJP;
-                break;
-        }
-        headerText.text = header;
-
-        // 확인 버튼
-        string confirmText = String.Empty;
-
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                confirmText = SBDataSheet.Instance.SystemLocale[10304].KoKR;
-                break;
-            case "en":
-                confirmText = SBDataSheet.Instance.SystemLocale[10304].EnUS;
-                break;
-            case "jp":
-                confirmText = SBDataSheet.Instance.SystemLocale[10304].JaJP;
-                break;
-        }
-        yesBtnText.text = confirmText;
-
-        // 필터 버튼 // 10302->수정 
-        string filterText = String.Empty;
-
-        switch (LocaleController.GetPlayerLocale())
-        {
-            case "ko":
-                filterText = SBDataSheet.Instance.SystemLocale[10308].KoKR;
-                break;
-            case "en":
-                filterText = SBDataSheet.Instance.SystemLocale[10308].EnUS;
-                break;
-            case "jp":
-                filterText = SBDataSheet.Instance.SystemLocale[10308].JaJP;
-                break;
-        }
-        sideContext.text = filterText;
-    }
+    
     public new class Params : Popup.Params
     {
         public Int32 profileCode;

@@ -112,6 +112,38 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetCardProfileLocale(int code)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.CardProfileLocale.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.CardProfileLocale[code].KoKR;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.CardProfileLocale[code].EnUS;
+                            break;
+                        case "jp":
+                            result = SBDataSheet.Instance.CardProfileLocale[code].JaJP;
+                            break;
+                        case "th":
+                            result = SBDataSheet.Instance.CardProfileLocale[code].ThTH;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
     public static string GetMagazineLocale(int code)
     {
         string result = string.Empty;
@@ -512,4 +544,6 @@ public class LocaleController : MonoBehaviour
 
         return result;
     }
+
+    
 }
