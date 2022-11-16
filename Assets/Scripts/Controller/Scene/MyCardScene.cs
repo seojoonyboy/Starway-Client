@@ -2674,13 +2674,13 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             Debug.Log("53 Video Finished");
                             CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
-                            this.SetState(STATE.Main);
+                            this.StateChange(STATE.Main);
                         });
                     }
                     else
                     {
                         CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
-                        this.SetState(STATE.Main);
+                        this.StateChange(STATE.Main);
                     }
 
                     break;
