@@ -15,12 +15,15 @@ public class BoosterItemView : MonoBehaviour
 {
 
 
+    
     [SerializeField] private Image btnMainImage;
     [SerializeField] private RawImage icon;
 
-    [SerializeField] private GameObject selectedObj;   //사용 선택 아이콘
-    [SerializeField] private GameObject buyObj;        //구매 필요 알림 아이콘
-    [SerializeField] private GameObject numberObj;     //보유 갯수 아이콘
+    [SerializeField] private GameObject selectedObj;            //사용 선택 아이콘
+    [SerializeField] private Image rightBottomImage;            //우측 하단 버튼 이미지
+    [SerializeField] private GameObject shadowObj;              //우측 하단 버튼 그림자
+    [SerializeField] private GameObject buyObj;                 //구매 필요 알림 아이콘
+    [SerializeField] private GameObject numberObj;              //보유 갯수 아이콘
 
     [SerializeField] private TextMeshProUGUI numberValue;
 
@@ -109,10 +112,12 @@ public class BoosterItemView : MonoBehaviour
         if (prevSelected)
         {
             this.DeActiveToggle();
+            this.numberValue.text = parmBuffer.amount.ToString();
         }
         else
         {
             this.ActiveToggle();
+            this.numberValue.text = (parmBuffer.amount - 1).ToString();
         }
     }
     
@@ -187,6 +192,9 @@ public class BoosterItemView : MonoBehaviour
         this.isSelected = false;
         this.selectedObj.SetActive(false);
         
+        var pB = this.parmBuffer as Params;
+        this.numberValue.text = (pB.amount - 1).ToString(); 
+        
         if (hasItem) NormalMode();
         else BuyMode();
 
@@ -207,7 +215,7 @@ public class BoosterItemView : MonoBehaviour
     {
         this.isSelected = true;
         this.selectedObj.SetActive(true);
-        this.numberObj.SetActive(false);
+        // this.numberObj.SetActive(false);
     }
 
     public void OnRefresh(Params p)
@@ -244,12 +252,20 @@ public class BoosterItemView : MonoBehaviour
             {
                 this.buyObj.SetActive(false);
                 this.numberObj.SetActive(true);
+                
+                this.shadowObj.SetActive(false);
+                this.rightBottomImage.enabled = false;
+                
                 this.numberValue.text = p.amount.ToString();
             }
             else
             {
                 this.buyObj.SetActive(true);
                 this.numberValue.text = "0";
+                
+                this.shadowObj.SetActive(true);
+                this.rightBottomImage.enabled = true;
+                
                 this.numberObj.SetActive(false);
             }
         }

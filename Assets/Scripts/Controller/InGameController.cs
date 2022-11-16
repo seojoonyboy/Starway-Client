@@ -386,7 +386,8 @@ public class InGameController : BaseController
     
     private IEnumerator InitSkillCards()
     {
-        yield return new WaitForSeconds(3.0f);
+        if(isScoreModeSelected)
+            yield return new WaitForSeconds(3.0f);
         
         this.normalCardSkillController.gameObject.SetActive(false);
         this.rotationCardSkillController.gameObject.SetActive(false);
