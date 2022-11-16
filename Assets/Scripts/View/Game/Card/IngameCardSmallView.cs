@@ -78,16 +78,14 @@ public class IngameCardSmallView : CardView
     {
         this.artist.enabled = false;
         this.backgroundSub.enabled = false;
-        this.background.enabled = true;
         this.decoration.enabled = false;
         this.LT.enabled = false;
         this.RT.enabled = false;
         this.LB.enabled = false;
         this.RB.enabled = false;
         this.skillIcon.enabled = false;
-        
+            
         this.background.gameObject.SetActive(true);
-        this.background.gameObject.transform.localScale = new Vector3(0.33f, 0.33f, 0.33f);
         this.background.texture = this.defaultBg;
     }
     

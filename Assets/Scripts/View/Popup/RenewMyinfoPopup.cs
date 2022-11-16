@@ -103,6 +103,7 @@ public class RenewMyinfoPopup : Popup
         this.doTweenAnim = GetComponent<DOTweenAnimation>();
 
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        
 
         if (BusinessManagePopup.equipOn)
         {
@@ -543,22 +544,20 @@ public class RenewMyinfoPopup : Popup
             {
                 ProfilePopup.profileSortCount = -1;
 
-                CodeDto codeDto = new CodeDto(ProfilePopup.profileAfterEquip);
+                CodeDto codeDto = new CodeDto(GameStorage.PlayerStorage.PlayerDto.profile);
                 RequestDto<CodeDto> req = new RequestDto<CodeDto>(
                     1,
                     codeDto,
                     Guid.NewGuid().ToString(),
                     SBTime.Instance.ISOServerTime
                 );
-                //GamePlayer.ChangeProfile(req, dto =>
-                //{
-                //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
+                GamePlayer.ChangeProfile(req, dto =>
+                {
+                    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
-                GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.profileAfterEquip;
-
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", ProfilePopup.profileAfterEquip);
-                //});
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
+                });
             }
             else if (result.isOnX)
             {

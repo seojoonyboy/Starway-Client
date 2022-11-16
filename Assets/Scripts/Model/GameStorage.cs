@@ -683,6 +683,7 @@ namespace com.snowballs.SWHJ.client.model
 
         // 내가 들고있는 프로필 정보.
         public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
+        public Dictionary<int, IDCardInfoSon> MyIdCardData = new Dictionary<int, IDCardInfoSon>();
 
 
         // 내 프로필 정보에 획득한 프로필을 추가한다.
@@ -698,6 +699,25 @@ namespace com.snowballs.SWHJ.client.model
         public bool CheckMyProfile(int code)
         {
             if (this.MyProfileData.ContainsKey(code))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public void AddMyIdCard(int code)
+        {
+            if (!this.MyIdCardData.ContainsKey(code))
+            {
+                this.MyIdCardData.Add(code, SBDataSheet.Instance.IDCardInfoSon[code]);
+            }
+        }
+
+        // 내 프로필 정보에 해당 프로필이 있는지 확인한다.
+        public bool CheckMyIdCard(int code)
+        {
+            if (this.MyIdCardData.ContainsKey(code))
             {
                 return true;
             }
@@ -1108,6 +1128,9 @@ namespace com.snowballs.SWHJ.client.model
                     case ItemDataItemType.ProfileSon:
                         this.AddMyProfile(data.connectCode);
                         break;
+                    case ItemDataItemType.IdCard:
+                        this.AddMyIdCard(data.connectCode);
+                        break;
 
                     case ItemDataItemType.SpecialMagazinePicture:
                         GameStorage.MagazineStorage.SetSpecialMagazinePictureMessage(data.connectCode, data.message);
@@ -1196,6 +1219,18 @@ namespace com.snowballs.SWHJ.client.model
             this.AddMyProfile(profileCode);
 
          //   this.playerDto.profiles = profileList.ToArray();
+        }
+        public void AddIdCard(int idCardCode)
+        {
+            var profileList = this.playerSubDto.items.ToList();// this.playerDto.profiles.ToList();
+
+            ItemDto newItem = new ItemDto(idCardCode, (int)ItemDataItemType.IdCard, SBDataSheet.Instance.ItemProduction[idCardCode].ConnectCode, 1);
+
+            profileList.Add(newItem);
+
+            this.AddMyProfile(idCardCode);
+
+            //   this.playerDto.profiles = profileList.ToArray();
         }
 
         private const int UnlimitedHeart = 1;
@@ -6682,7 +6717,9 @@ namespace com.snowballs.SWHJ.client.model
                         case ItemDataItemType.ProfileSon:
                             AddProfileItem(acquiredDto.acquiredItems[i].code);
                             break;
-
+                        case ItemDataItemType.IdCard:
+                            AddIdCardItem(acquiredDto.acquiredItems[i].code);
+                            break;
                         case ItemDataItemType.SpecialMagazinePicture:
                             AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
                             break;
@@ -6756,6 +6793,12 @@ namespace com.snowballs.SWHJ.client.model
         GameStorage.PlayerStorage.AddProfile(profileCode);
     }
 
+    private void AddIdCardItem(int itemCode)
+    {
+        int idCardCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+
+        GameStorage.PlayerStorage.AddMyIdCard(idCardCode);
+    }
     private void AddSpecialMagazinePicture(int itemCode)
     {
         int specialPictureCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
