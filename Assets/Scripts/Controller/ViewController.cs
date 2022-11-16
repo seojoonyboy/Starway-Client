@@ -17,6 +17,7 @@ using Snowballs.Sheets.Data;
 using EnhancedUI;
 using BestHTTP.SecureProtocol.Org.BouncyCastle.Asn1.Pkcs;
 using Random = UnityEngine.Random;
+using BestHTTP.SecureProtocol.Org.BouncyCastle.Utilities;
 
 public static class ViewController
 {
@@ -544,8 +545,9 @@ public static class ViewController
         param.yesBtnLocaleCode = data[1].DesLocale;
 
         int gradeCount = 2;
-        int memeberCount = 8;
+        int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
 
+      
         List<string> gradeDataList = new List<string>();
         for (int i = 0; i < gradeCount; i++)
         {
@@ -566,7 +568,7 @@ public static class ViewController
         List<string> memberDataList = new List<string>();
         for (int i = 0; i < memeberCount; i++)
         {
-            string str = string.Format("멤버 {0}", i + 1);
+            string str = LocaleController.GetLocale(GameStorage.ArtistStorage.ArtistInfoDisplayList[i].ArtisData.GetArtistLocaleSonByNameLocle());
             memberDataList.Add(str);
         }
 
@@ -594,8 +596,7 @@ public static class ViewController
 
         param.datas = new SmallList<Data>();
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "획득", FilterType.Grade, gradeDataList, gradeSelectedList,1);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
-
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(392), FilterType.Member, memberDataList, memberSelectedList);
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
         param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));

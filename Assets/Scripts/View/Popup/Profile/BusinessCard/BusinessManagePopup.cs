@@ -58,7 +58,7 @@ public class BusinessManagePopup : Popup
     private void TextSetting()
     {
         // �ؽ�Ʈ �ҷ�����
-        string localeDescText = String.Empty;
+        //string localeDescText = String.Empty;
 
         //switch (LocaleController.GetPlayerLocale())
         //{
@@ -80,13 +80,13 @@ public class BusinessManagePopup : Popup
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].KoKR;
+                headerDescText = SBDataSheet.Instance.SystemLocale[620].KoKR;
                 break;
             case "en":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].EnUS;
+                headerDescText = SBDataSheet.Instance.SystemLocale[620].EnUS;
                 break;
             case "jp":
-                headerDescText = SBDataSheet.Instance.SystemLocale[10104].JaJP;
+                headerDescText = SBDataSheet.Instance.SystemLocale[620].JaJP;
                 break;
         }
         headerText.text = headerDescText;

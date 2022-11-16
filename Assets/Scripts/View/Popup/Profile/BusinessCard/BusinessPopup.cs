@@ -282,13 +282,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                headText = SBDataSheet.Instance.SystemLocale[39].KoKR;
+                headText = SBDataSheet.Instance.SystemLocale[620].KoKR;
                 break;
             case "en":
-                headText = SBDataSheet.Instance.SystemLocale[39].EnUS;
+                headText = SBDataSheet.Instance.SystemLocale[620].EnUS;
                 break;
             case "jp":
-                headText = SBDataSheet.Instance.SystemLocale[39].JaJP;
+                headText = SBDataSheet.Instance.SystemLocale[620].JaJP;
                 break;
         }
         headerText.text = headText;
@@ -299,13 +299,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].KoKR;
+                confirmText = SBDataSheet.Instance.SystemLocale[622].KoKR;
                 break;
             case "en":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
+                confirmText = SBDataSheet.Instance.SystemLocale[622].EnUS;
                 break;
             case "jp":
-                confirmText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
+                confirmText = SBDataSheet.Instance.SystemLocale[622].JaJP;
                 break;
         }
         yesBtnText.text = confirmText;
@@ -316,13 +316,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         switch (LocaleController.GetPlayerLocale())
         {
             case "ko":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].KoKR;
+                filterText = SBDataSheet.Instance.SystemLocale[621].KoKR;
                 break;
             case "en":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].EnUS;
+                filterText = SBDataSheet.Instance.SystemLocale[621].EnUS;
                 break;
             case "jp":
-                filterText = SBDataSheet.Instance.SystemLocale[10302].JaJP;
+                filterText = SBDataSheet.Instance.SystemLocale[621].JaJP;
                 break;
         }
         sideContext.text = filterText;
