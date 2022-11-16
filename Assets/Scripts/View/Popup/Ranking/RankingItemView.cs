@@ -149,8 +149,8 @@ public class RankingItemView : EnhancedScrollerCellView
                 p.magazineHeaderLocaleCode = 10205;
                 p.cardInvenHeaderLocaleCode = 10206;
                 
-                p.haveCardNumberTextLocaleCode = 10207;
-                p.inventoryStatusTextLocaleCode = 10208;
+                p.haveCardNumberTextLocaleCode = 10208;
+                p.inventoryStatusTextLocaleCode = 10207;
                 p.uidHeaderLocaleCode = 10209;
                 
                 p.isCloseBtnNeed = true;

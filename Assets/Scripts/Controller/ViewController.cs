@@ -1249,9 +1249,11 @@ public static class ViewController
         {
             RewardReceivePopup.Params param = new RewardReceivePopup.Params();
             param.Code = 38;
+            param.dummyYesBtnContext = LocaleController.GetSystemLocale(12041);
 
             var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
-            param.contextLocaleCode = data[0].DesLocale;
+            //param.contextLocaleCode = data[0].DesLocale;
+            param.dummyHeaderText = LocaleController.GetSystemLocale(12040);
             param.sideContextLocaleCode = data[1].DesLocale;
 
             param.rewardParams = new List<RewardItemView.Param>();
@@ -1280,7 +1282,7 @@ public static class ViewController
 
             if (!string.IsNullOrEmpty(headerText))
             {
-                rewardPopup.UpdateContext(headerText);
+                rewardPopup.UpdateContext(param.dummyHeaderText);
             }
         }
         else

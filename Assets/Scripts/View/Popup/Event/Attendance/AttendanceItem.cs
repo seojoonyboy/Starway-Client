@@ -156,6 +156,8 @@ public class AttendanceItem : MonoBehaviour
         this.isOpened = true;
         this.canOpen = false;
         
+        popup.BlockCloseButton();
+        
         CoroutineTaskManager.AddTask(Tasks(cb));
 
         IEnumerator Tasks(Action<int, AcquiredItemDto> cb)
@@ -182,6 +184,7 @@ public class AttendanceItem : MonoBehaviour
             yield return new WaitForSeconds(1.5f);
             yield return new WaitUntil(() => protocolFinished && isEffectFinished);
             
+            popup.UnBlockCloseButton();
             cb?.Invoke(this.itemIndex, acquiredItemDto);
         }
     }

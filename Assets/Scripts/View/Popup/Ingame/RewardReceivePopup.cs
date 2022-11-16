@@ -36,7 +36,7 @@ public class RewardReceivePopup : Popup
 
         base.OnOpen();
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1, popup);
-        StartCoroutine(DelayAction(value));
+        //StartCoroutine(DelayAction(value));
 
         switch (param.rewardParams.Count)
         {

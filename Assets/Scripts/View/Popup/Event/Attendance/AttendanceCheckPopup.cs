@@ -693,7 +693,7 @@ public class AttendanceCheckPopup : Popup
             }
             rewardItemViewParams.number = dailyReward.DailyCumCount;
             rewardItemViewParams.playerLocale = playerLocale;
-            rewardItemViewParams.isReceived = i < this.dailyDto.receivedCumRewards.Length;
+            rewardItemViewParams.isReceived = this.dailyCumRewards[i].DailyCumCount <= this.dailyDto.count;
             rewardItemViewParams.dailyCumReward = dailyReward;
             rewardItemViewParams.descriptionModal = this.descriptionModal;
             
@@ -957,6 +957,16 @@ public class AttendanceCheckPopup : Popup
         {
             cb?.Invoke();
         });
+    }
+
+    public void BlockCloseButton()
+    {
+        this.closeBtn.enabled = false;
+    }
+
+    public void UnBlockCloseButton()
+    {
+        this.closeBtn.enabled = true;
     }
     
     private void SetState(STATE newState)
