@@ -27,6 +27,10 @@ public class GachaPopup : Popup
     [SerializeField] private Button videoSkipButton;
     [SerializeField] private Button gachaSkipButton;
 
+    [SerializeField] private TMP_Text confirmButtonText;
+    [SerializeField] private TMP_Text videoSkipButtonText;
+    [SerializeField] private TMP_Text gachaSkipButtonText;
+
     [Header("Common")]
     [SerializeField] private GameObject openView;
     [SerializeField] private CanvasGroup backgroundCanvas;
@@ -99,6 +103,13 @@ public class GachaPopup : Popup
         public CardGachaOpenType openType;
 
         public string count;
+    }
+
+    public void Start()
+    {
+        this.confirmButtonText.text = LocaleController.GetSystemLocale(105);
+        this.videoSkipButtonText.text = LocaleController.GetSystemLocale(103);
+        this.gachaSkipButtonText.text = LocaleController.GetSystemLocale(104);
     }
 
     public override void OnOpen()

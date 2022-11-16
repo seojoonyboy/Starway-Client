@@ -89,8 +89,7 @@ namespace com.snowballs.SWHJ.client.view
             }
             else
             {
-                this.logo.sprite = this.logoSprites.GetSprite(1);
-
+                this.logo.sprite = this.logoSprites.GetSprite(0);
             }
             this.bi_logo.SetActive(true);
             this.copyright.gameObject.SetActive(true);
