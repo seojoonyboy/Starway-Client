@@ -10088,6 +10088,7 @@ MonoBehaviour:
   - {fileID: 1470992445}
   - {fileID: 1755693223}
   - {fileID: 147429187}
+  totalGoodsChangeCount: 0
   countFPS: 30
   duration: 1
 --- !u!223 &1401161131
@@ -16289,7 +16290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_EffectMode: 1
-  m_EffectFactor: 0.019
+  m_EffectFactor: 0
   m_TransitionTexture: {fileID: 2800000, guid: a74d3d4a498866d44b094d3d3717604d, type: 3}
   m_EffectArea: 1
   m_KeepAspectRatio: 0
@@ -16324,7 +16325,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: dfd2c5f55fdc25143a7f74bc15b42d0c, type: 3}
+  m_Texture: {fileID: 0}
   m_UVRect:
     serializedVersion: 2
     x: 0
