@@ -599,7 +599,10 @@ public class RenewMyinfoPopup : Popup
         {
             if (result.isOnOk)
             {
+
                 var selectPopup = (MyCardSelectPopup)popup;
+
+                List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
 
                 List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>();
                 for (int i = 0; i < param.artistCount; i++)
@@ -607,13 +610,20 @@ public class RenewMyinfoPopup : Popup
                     leader.Add(null);
                 }
 
+                bool isAllNull = true;
                 for (int i = 0; i < selectPopup.bestLeaderList.Count; i++)
                 {
                     if (selectPopup.bestLeaderList[i] != null)
                     {
                         MyCardStorage.CardItem card = selectPopup.bestLeaderList[i];
 
+                        CardDelegateDto dtd = new CardDelegateDto(card.cardID, i + 1);
+
+                        delegateDto.Add(dtd);
+
                         leader[i] = card;
+
+                        isAllNull = false;
                     }
                     else
                     {
@@ -621,52 +631,123 @@ public class RenewMyinfoPopup : Popup
                     }
                 }
 
-                // 서버 통신 추가 필요.                                   
-                GameStorage.MyCardStorage.SetBestLeaderCard(leader);
-
-                // 임시임.
-                string list = string.Empty;
-
-                for (int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
+                if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
                 {
-                    if (GameStorage.MyCardStorage.BestLeaderCards[i] != null)
+                    return;
+                }
+
+
+                CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                CardDelegateListDto dtoList = listDto;
+
+                List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+                for (int i = 0; i < dtoList.list.Length; i++)
+                {
+                    CodeIndexDto valueDto = new CodeIndexDto(dtoList.list[i].code, dtoList.list[i].index);
+                    valueDtoList.Add(valueDto);
+                }
+                SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.BEST_CARD, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+                RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                LoadingIndicator.Show();
+                networkManager.Equip(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
-                        if (string.IsNullOrEmpty(list))
+                        LoadingIndicator.Hide();
+
+                        GameStorage.MyCardStorage.SetBestLeaderCard(leader);
+
+                        Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                        RenewMyinfoPopup.Params P = new RenewMyinfoPopup.Params();
+
+                        P.cardParams = this.GetLeaderCardParam();
+
+                        for (int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
                         {
-                            list += string.Format("{0}", GameStorage.MyCardStorage.BestLeaderCards[i].cardID);
+                            this.cards[i].Refresh(P.cardParams[i]);
                         }
-                        else
-                        {
-                            list += string.Format("&{0}", GameStorage.MyCardStorage.BestLeaderCards[i].cardID);
-                        }
+
+                        //this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                        //this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetLeaderCardParam());
                     }
                     else
                     {
-                        if (string.IsNullOrEmpty(list))
-                        {
-                            list += string.Format("{0}", "0");
-                        }
-                        else
-                        {
-                            list += string.Format("&{0}", "0");
-                        }
+                        LoadingIndicator.Hide();
+                        // 예외 처리 필요. 
+                        // 팝업을 띄우던가
                     }
-                }
-                GameStorage.MyCardStorage.BestCardLeader = list;
+                });
+
+
+                //var selectPopup = (MyCardSelectPopup)popup;
+
+                //List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>();
+                //for (int i = 0; i < param.artistCount; i++)
+                //{
+                //    leader.Add(null);
+                //}
+
+                //for (int i = 0; i < selectPopup.bestLeaderList.Count; i++)
+                //{
+                //    if (selectPopup.bestLeaderList[i] != null)
+                //    {
+                //        MyCardStorage.CardItem card = selectPopup.bestLeaderList[i];
+
+                //        leader[i] = card;
+                //    }
+                //    else
+                //    {
+                //        leader[i] = null;
+                //    }
+                //}
+
+                //// 서버 통신 추가 필요.                                   
+                //GameStorage.MyCardStorage.SetBestLeaderCard(leader);   
+
+
+
+                // 임시임.
+                //string list = string.Empty;
+
+                //for (int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
+                //{
+                //    if (GameStorage.MyCardStorage.BestLeaderCards[i] != null)
+                //    {
+                //        if (string.IsNullOrEmpty(list))
+                //        {
+                //            list += string.Format("{0}", GameStorage.MyCardStorage.BestLeaderCards[i].cardID);
+                //        }
+                //        else
+                //        {
+                //            list += string.Format("&{0}", GameStorage.MyCardStorage.BestLeaderCards[i].cardID);
+                //        }
+                //    }
+                //    else
+                //    {
+                //        if (string.IsNullOrEmpty(list))
+                //        {
+                //            list += string.Format("{0}", "0");
+                //        }
+                //        else
+                //        {
+                //            list += string.Format("&{0}", "0");
+                //        }
+                //    }
+                //}
+                //GameStorage.MyCardStorage.BestCardLeader = list;
                 //// 임시 여기까지.
 
                 //Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
 
                 //this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBestCardParam());
 
-                RenewMyinfoPopup.Params P = new RenewMyinfoPopup.Params();
-
-                P.cardParams = this.GetLeaderCardParam();
-
-                for(int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
-                {
-                    this.cards[i].Refresh(P.cardParams[i]);
-                }
+                
                                
                 this.Show();
             }  
