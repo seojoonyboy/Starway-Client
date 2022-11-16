@@ -103,15 +103,14 @@ public class RenewMyinfoPopup : Popup
         this.doTweenAnim = GetComponent<DOTweenAnimation>();
 
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
-        
 
-        if (BusinessManagePopup.equipOn)
+        if (GameStorage.PlayerStorage.PlayerDto.idCard != 0)
         {
             businessCardImage.transform.GetComponent<RawImage>().SetTexture(
-                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));
             businessCardIDefalut.gameObject.SetActive(false);
-
         }
+        
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, popup);
     }
 
@@ -544,39 +543,24 @@ public class RenewMyinfoPopup : Popup
             {
                 BusinessPopup.sortCount = -1;
 
-                //CodeDto codeDto = new CodeDto(BusinessPopup.afterEquip);
-                //RequestDto<CodeDto> req = new RequestDto<CodeDto>(
-                //    1,
-                //    codeDto,
-                //    Guid.NewGuid().ToString(),
-                //    SBTime.Instance.ISOServerTime
-                //);
-                //GamePlayer.ChangeProfile(req, dto =>
-                //{
-                //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-
                 var networkManager = GameScene.Instance.NetworkManager;
-                GameStorage.PlayerStorage.idCard.Code = BusinessPopup.afterEquip;
+
                 CodeIndexDto[] codeValueDtos = new CodeIndexDto[1]
                 {
-                                     new CodeIndexDto( GameStorage.PlayerStorage.idCard.Code, 0)
+                    new CodeIndexDto( GameStorage.PlayerStorage.PlayerDto.idCard, 0)
                 };
                 SonPlayerEquipDto codeDto = new SonPlayerEquipDto(false, EquipType.ID_CARD, EquipKind.NORMAL, codeValueDtos);
                 RequestDto<SonPlayerEquipDto> req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
                 networkManager.Equip(req, dto =>
                 {
-                    if (GameStorage.PlayerStorage.idCard.Code != -1)
+                    if (GameStorage.PlayerStorage.PlayerDto.idCard != 0)
                     {
                         businessCardImage.GetComponent<RawImage>().SetTexture(
-                     TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+                        TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));
                         businessCardIDefalut.gameObject.SetActive(false);
                     }
                 });
-
-        
-                //CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-                //BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", BusinessPopup.afterEquip);
-                //    //});
             }
             else if (result.isOnX)
             {

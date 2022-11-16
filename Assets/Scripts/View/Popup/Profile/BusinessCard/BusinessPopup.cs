@@ -113,7 +113,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.isLocked = false;
             }
             // 테스트 
-            if (otherPlayerItem.profileIndex == 1)
+            if (otherPlayerItem.profileCode == 1 || otherPlayerItem.profileCode == 4)
             {
                 otherPlayerItem.isLocked = false;
             }
