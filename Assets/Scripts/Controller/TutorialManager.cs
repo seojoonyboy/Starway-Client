@@ -50,12 +50,12 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator PrepareVideo(Action cb)
     {
-        // this.tutorialVideoPlayer.Prepare();
-        //
-        // while (!this.tutorialVideoPlayer.isPrepared)
-        // {
-        //     yield return new WaitForSeconds(0.5f);
-        // }
+        this.tutorialVideoPlayer.Prepare();
+        
+        while (!this.tutorialVideoPlayer.isPrepared)
+        {
+            yield return new WaitForSeconds(0.5f);
+        }
 
         yield return null;
         cb?.Invoke();
@@ -67,8 +67,6 @@ public class TutorialManager : MonoBehaviour
         //파일이 없는 상태인 경우 파일을 새로 만든다.
         try
         {
-            if (!this.isOpened) return false;
-            
             string tutorialFilePath = AssetPathController.PATH_TUTORIAL_RECORD_FILE_PATH.ToString();
 
             string jsonStr = String.Empty;
