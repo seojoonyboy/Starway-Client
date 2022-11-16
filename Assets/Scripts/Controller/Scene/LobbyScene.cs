@@ -1146,7 +1146,7 @@ namespace com.snowballs.SWHJ.presenter
                 //보여줄 패스가 없으면 생략
                 EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
                 var displayList = eventStorage.GetOpenedPassDisplayList();
-                // if(displayList == null) yield break;
+                if(displayList == null) yield break;
 
                 bool isFinished = false;
                 
@@ -1179,7 +1179,6 @@ namespace com.snowballs.SWHJ.presenter
         {
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             PassOpenNoticePopup.Params popupParam = new PassOpenNoticePopup.Params();
-            int eventCode = displayList.Code;
             int openPopupResCode = displayList.passInfo.OpenPopUpRes;
 
             if (openPopupResCode == 0) return;
