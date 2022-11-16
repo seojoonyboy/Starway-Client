@@ -150,7 +150,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
+		/*public static void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/delegate/photo]</color> " + JsonUtility.ToJson(data));
@@ -159,7 +159,7 @@ namespace Snowballs.Network.API
 			{
 				cb(response);
 			});
-		}
+		}*/
 
 		/// 플레이어 프로필 변경 (<v1.1.100)
 		/// <summary>
@@ -167,7 +167,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeProfile(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
+		/*public static void ChangeProfile(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/profile]</color> " + JsonUtility.ToJson(data));
@@ -176,7 +176,7 @@ namespace Snowballs.Network.API
 			{
 				cb(response);
 			});
-		}
+		}*/
 
 		/// 플레이어 설정 변경
 		/// <summary>

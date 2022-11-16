@@ -41,7 +41,7 @@ public class PlayerInfoPopup : Popup
         public Int32? haveCardNumberTextLocaleCode;
         public Int32? inventoryStatusTextLocaleCode;
 
-        public PlayerShortDto playerDto;
+        public SonPlayerShortDto playerDto;
 
         public List<MyCardMainLeaderView.Param> cardParams;
         public WWWFile.DownloadPath magazinePath;
@@ -72,8 +72,8 @@ public class PlayerInfoPopup : Popup
 
         this.SetLocales(
             pB.playerDto.stageLevel, 
-            pB.playerDto.delegatePhoto, 
-            pB.playerDto.delegateSonCards, 
+            pB.playerDto.lobby, 
+            pB.playerDto.bestSonCards, 
             pB.playerDto.collectCount
         );
 
@@ -82,7 +82,7 @@ public class PlayerInfoPopup : Popup
         this.starWayValueText.text = starWayLevel.ToString();
         this.UIDValueText.text = pB.playerDto.uid.ToString();
         
-        var delegateCards = pB.playerDto.delegateSonCards;
+        var delegateCards = pB.playerDto.bestSonCards;
         
         //장착한 카드가 없을 때...
         if ((delegateCards == null) || (delegateCards.Length == 0))
@@ -130,7 +130,7 @@ public class PlayerInfoPopup : Popup
         }
     }
 
-    private void SetLocales(Int32 playerLevel, UInt32 magazineCode, SonCardDto[] delegateCards, UInt32 collectCount)
+    private void SetLocales(Int32 playerLevel, Int32 magazineCode, SonCardDto[] delegateCards, UInt32 collectCount)
     {
         Params pB = (Params)paramBuffer;
 

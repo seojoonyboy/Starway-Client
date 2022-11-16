@@ -777,12 +777,20 @@ public class BeforeStartPopup : Popup
 
         var networkManager = GameScene.Instance.NetworkManager;
 
-        CardDelegateListDto dto = GameStorage.MyCardStorage.GetCurrnetDelegateListDto();
-        RequestDto<CardDelegateListDto> requestDto = new RequestDto<CardDelegateListDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        var delegateList = GameStorage.MyCardStorage.GetCurrnetDelegateListDto();
+        List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+        for(int i = 0; i < delegateList.list.Length; i++)
+        {
+            CodeIndexDto valueDto = new CodeIndexDto(delegateList.list[i].code, delegateList.list[i].index);
+            valueDtoList.Add(valueDto);
+        }
+        SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.NORMAL_CARD_DECK, EquipKind.NORMAL_CARD, valueDtoList.ToArray());
+
+        RequestDto <SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
         LoadingIndicator.Show();
 
-        networkManager.SetDelegate(requestDto, (response) =>
+        networkManager.Equip(requestDto, (response) =>
         {
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
