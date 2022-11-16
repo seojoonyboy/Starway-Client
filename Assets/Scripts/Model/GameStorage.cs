@@ -1281,9 +1281,9 @@ namespace com.snowballs.SWHJ.client.model
 
             if (data != null && this.ActiveItems != null)
             {
-                if (Array.Exists(this.ActiveItems, x => x.code == data.Code))
+                if (Array.Exists(this.ActiveItems, x => x.connectCode == data.Code))
                 {
-                    return SBTime.Instance.dtoTimeToServerTime(Array.Find(this.ActiveItems, x => x.code == data.Code).endedAt) > SBTime.Instance.ServerTime;
+                    return SBTime.Instance.dtoTimeToServerTime(Array.Find(this.ActiveItems, x => x.connectCode == data.Code).endedAt) > SBTime.Instance.ServerTime;
                 }
             }
 
@@ -1303,9 +1303,9 @@ namespace com.snowballs.SWHJ.client.model
 
             if (data != null && this.ActiveItems != null)
             {
-                if (Array.Exists(this.ActiveItems, x => x.code == data.Code))
+                if (Array.Exists(this.ActiveItems, x => x.connectCode == data.Code))
                 {
-                    return SBTime.Instance.dtoTimeToServerTime(Array.Find(this.ActiveItems, x => x.code == data.Code).endedAt);
+                    return SBTime.Instance.dtoTimeToServerTime(Array.Find(this.ActiveItems, x => x.connectCode == data.Code).endedAt);
                 }
             }
 

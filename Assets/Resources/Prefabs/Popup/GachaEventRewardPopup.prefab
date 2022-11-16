@@ -1317,7 +1317,9 @@ MonoBehaviour:
   scroller: {fileID: 3381975570255360652}
   cellViewPrefab: {fileID: 6260379388293651189, guid: 1ee2f45b6df2f0d42ac1cd88e58c322b, type: 3}
   cellHeight: 120
+  periodTitle: {fileID: 6650992913596363925}
   period: {fileID: 3092427870386666019}
+  desc: {fileID: 7605320033113769853}
 --- !u!114 &2047976880689641358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2533,7 +2535,7 @@ GameObject:
   - component: {fileID: 5820474473108758182}
   - component: {fileID: 7605320033113769853}
   m_Layer: 5
-  m_Name: Period
+  m_Name: Desc
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
