@@ -16,8 +16,8 @@ public class GaugeBar : MonoBehaviour
     private float curProgress = 0;
 
     public float padding = 24.0f;
-    public float innerGaugeWidth = 884;
-    public float innerGaugeHeight = 56.38f;
+    public float innerGaugeWidth = 915;
+    public float innerGaugeHeight = 85.0f;
     
     public void StartLoadingGauge(string msg = null)
     {
@@ -44,8 +44,9 @@ public class GaugeBar : MonoBehaviour
     public void UpdateLoadingRatioGauge(float ratio)
     {
         this.loadingMsg.text = ratio.ToString("0.#%");
-        this.gaugeBarRect.sizeDelta = new Vector2(ratio * innerGaugeWidth, innerGaugeHeight);
-        //this.gaugeBarImage.fillAmount = ratio;
+        //this.gaugeBarRect.GetComponent<Image>().fillAmount = ratio;
+        //this.gaugeBarRect.sizeDelta = new Vector2(ratio * innerGaugeWidth, innerGaugeHeight);
+        this.gaugeBarImage.fillAmount = ratio;
     }
 
     private void OnDisable()

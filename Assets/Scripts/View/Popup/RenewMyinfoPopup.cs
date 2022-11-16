@@ -103,6 +103,7 @@ public class RenewMyinfoPopup : Popup
         this.doTweenAnim = GetComponent<DOTweenAnimation>();
 
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        
 
         if (BusinessManagePopup.equipOn)
         {
@@ -255,16 +256,18 @@ public class RenewMyinfoPopup : Popup
 
         if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
         {
-            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
+            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
+            Debug.Log(localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString()));
+            this.totalValue.text = localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
 
         
-        string _localeText = this.GetSystemLocale(pB.totalCardCode.Value);
+        //string _localeText = this.GetSystemLocale(pB.totalCardCode.Value);
         
 
-        this.totalValue.text = _localeText
-               .Replace("{0}", myCardStorage.MyCardCount.ToString())
-              .Replace("{1}", myCardStorage.AllCardCount.ToString());
+        //this.totalValue.text = _localeText
+        //       .Replace("{0}", myCardStorage.MyCardCount.ToString())
+        //      .Replace("{1}", myCardStorage.AllCardCount.ToString());
 
         
 
@@ -280,7 +283,7 @@ public class RenewMyinfoPopup : Popup
         //Debug.Log("전체 수 : " + myCardStorage.AllCardCount);
 
         this.totalHeader.text = "카드";
-        this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
+        //this.totalValue.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
     }
 
     private void ReOpen()
@@ -541,22 +544,20 @@ public class RenewMyinfoPopup : Popup
             {
                 ProfilePopup.profileSortCount = -1;
 
-                CodeDto codeDto = new CodeDto(ProfilePopup.profileAfterEquip);
+                CodeDto codeDto = new CodeDto(GameStorage.PlayerStorage.PlayerDto.profile);
                 RequestDto<CodeDto> req = new RequestDto<CodeDto>(
                     1,
                     codeDto,
                     Guid.NewGuid().ToString(),
                     SBTime.Instance.ISOServerTime
                 );
-                //GamePlayer.ChangeProfile(req, dto =>
-                //{
-                //    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
+                GamePlayer.ChangeProfile(req, dto =>
+                {
+                    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
-                GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.profileAfterEquip;
-
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", ProfilePopup.profileAfterEquip);
-                //});
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
+                });
             }
             else if (result.isOnX)
             {

@@ -47,7 +47,23 @@ public class LanguageSettingsPopup : Popup
             {
                 GameStorage.PlayerStorage.SetPlayerLocale(lang);
 
-                GameStorage.UserAccountLanguage = (lang == "ko") ? Language.ko : Language.en;
+                switch(lang)
+                {
+                    case "ko":
+                        GameStorage.UserAccountLanguage = Language.ko;
+                        break;
+                    case "en":
+                        GameStorage.UserAccountLanguage = Language.en;
+                        break;
+                    case "jp":
+                        GameStorage.UserAccountLanguage = Language.jp;
+                        break;
+                    case "th":
+                        GameStorage.UserAccountLanguage = Language.th;
+                        break;
+                }
+
+                //GameStorage.UserAccountLanguage = (lang == "ko") ? Language.ko : Language.en;
 
                 //toast message
                 Toast.Active(string.Format(LocaleController.GetSystemLocale(13), lang), 0.8f);

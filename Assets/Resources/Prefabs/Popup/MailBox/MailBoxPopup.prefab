@@ -228,7 +228,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5567384621431750627
 RectTransform:
   m_ObjectHideFlags: 0
@@ -433,7 +433,7 @@ MonoBehaviour:
   adContext: {fileID: 6031668805229879273}
   adViewText: {fileID: 34256763709427675}
   mailBox: {fileID: 3082343492944434705}
-  blur: {fileID: 0}
+  blur: {fileID: 734649186444690623}
   value: -800
 --- !u!1 &2043014277287585866
 GameObject:
