@@ -1,9 +1,11 @@
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Assets.Scripts.Particle.MoveEffect;
 
 public class RewardReceivePopup : Popup
 {
@@ -13,14 +15,21 @@ public class RewardReceivePopup : Popup
 
     [SerializeField] private HorizontalLayoutGroup row1;
     [SerializeField] private HorizontalLayoutGroup row2;
+    [SerializeField] private GameObject popup;
 
     public new class Params : Popup.Params
     {
         public List<RewardItemView.Param> rewardParams;
     }
 
+    private void Start()
+    {
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1, popup);        
+    }
+
     public override void OnOpen()
     {
+        
         Params param = (Params)this.paramBuffer;
 
         base.OnOpen();
