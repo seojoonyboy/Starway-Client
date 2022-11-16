@@ -99,7 +99,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         noMessageText.text = LocaleController.GetSystemLocale(10007);
         footerText.text = LocaleController.GetSystemLocale((pB.footerDescLocaleCode.HasValue) ? pB.footerDescLocaleCode.Value : 10006);
 
-        if(pB.posts.Length > 6)
+        if (pB.posts.Length > 6)
         {
             blur.SetActive(true);
         }

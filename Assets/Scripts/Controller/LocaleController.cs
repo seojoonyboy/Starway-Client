@@ -314,6 +314,9 @@ public class LocaleController : MonoBehaviour
                     case "jp":
                         result = locale.JaJP;
                         break;
+                    case "th":
+                        result = locale.ThTH;
+                        break;
                 }
             }
         }
@@ -337,6 +340,12 @@ public class LocaleController : MonoBehaviour
                     case "en":
                         result = locale.EnUS;
                         break;
+                    case "jp":
+                        result = locale.JaJP;
+                        break;
+                    case "th":
+                        result = locale.ThTH;
+                        break;
                 }
             }
         }
@@ -359,6 +368,9 @@ public class LocaleController : MonoBehaviour
                         break;
                     case "en":
                         result = locale.EnUS;
+                        break;
+                    case "jp":
+                        result = locale.JaJP;
                         break;
                     case "th":
                         result = locale.ThTH;
@@ -452,7 +464,7 @@ public class LocaleController : MonoBehaviour
             if (GameStorage.PlayerStorage.Locale == "ko")
                 result = itemResource.KoKRAddress;
             else if (GameStorage.PlayerStorage.Locale == "en")
-                result = itemResource.EnUSAddress;
+                result = itemResource.EnUSAddress;           
         }
 
         return result;

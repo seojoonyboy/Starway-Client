@@ -215,7 +215,7 @@ namespace com.snowballs.SWHJ.client.model
         // 웹뷰등 한/영 으로만 구분되어있는것을 가져올때 사용.
         public static Language UserAccountLanguage
         {
-            get { return (Language)PlayerPrefs.GetInt("UserAccountLanguage", (Application.systemLanguage == SystemLanguage.Korean) ? 1: 2); }
+            get { return (Language)PlayerPrefs.GetInt("UserAccountLanguage", (Application.systemLanguage == SystemLanguage.Korean) ? 1: 4); }
             set { PlayerPrefs.SetInt("UserAccountLanguage", (int)value); }
         }
 
@@ -2051,6 +2051,14 @@ namespace com.snowballs.SWHJ.client.model
                 else if (this.playerDto.locale.Equals("en"))
                 {
                     return Language.en;
+                }
+                else if (this.playerDto.locale.Equals("jp"))
+                {
+                    return Language.jp;
+                }
+                else if (this.playerDto.locale.Equals("th"))
+                {
+                    return Language.th;
                 }
 
                 return Language.en;
