@@ -1131,7 +1131,7 @@ MonoBehaviour:
   closeBtn: {fileID: 0}
   contextObj: {fileID: 0}
   sideContextObj: {fileID: 0}
-  headerText: {fileID: 5877549268920795967}
+  headerText: {fileID: 4027142707961941681}
   context: {fileID: 0}
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 0}
@@ -6121,7 +6121,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 12.847312
+      value: 1.669063
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Enabled

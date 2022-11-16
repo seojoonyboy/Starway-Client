@@ -40,6 +40,7 @@ namespace com.snowballs.SWHJ.client.view
 
             public WWWFile.DownloadPath skillPath;
             public string skillTitle;
+            public string skillDescTitle;
             public string skillDesc;
 
             public bool isSelected;
@@ -56,6 +57,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private RawImage skillIcon;
         [SerializeField] private TMP_Text skillTitle;
+
+        [SerializeField] private TMP_Text skillDescTitle;
         [SerializeField] private TMP_Text skillDesc;
 
         /*  [SerializeField] private RawImage rewardIcon;
@@ -76,9 +79,13 @@ namespace com.snowballs.SWHJ.client.view
           [SerializeField] private Color colorWhite;
           [SerializeField] private Color colorYellow;*/
 
+        [SerializeField] private Image bar;
+
         [SerializeField] private Color normalColor;
         [SerializeField] private Color selectedColor;
 
+        [SerializeField] private Color normalBarColor;
+        [SerializeField] private Color selectedBarColor;
 
         public void Refresh(Param param)
         {
@@ -86,9 +93,11 @@ namespace com.snowballs.SWHJ.client.view
                 this.skillIcon.SetTexture(param.skillPath);
 
             this.skillTitle.text = param.skillTitle;
+            this.skillDescTitle.text = param.skillDescTitle;
             this.skillDesc.text = param.skillDesc;
 
             this.background.color = (param.isSelected) ? this.selectedColor : this.normalColor;
+            this.bar.color = (param.isSelected) ? this.selectedBarColor : this.normalBarColor;
             //this.rewardText.text = param.rewardText;
 
             /*
@@ -113,30 +122,30 @@ namespace com.snowballs.SWHJ.client.view
                     break;
             }*/
 
-          //  if (param.rewardPath != null)
-           //     this.rewardIcon.SetTexture(param.rewardPath);
+            //  if (param.rewardPath != null)
+            //     this.rewardIcon.SetTexture(param.rewardPath);
 
-        //    this.rewardTitle.text = param.rewardTitle;
-         //   this.rewardType.text = param.rewardType;
-         //   this.rewardValue.text = param.rewardValue;
+            //    this.rewardTitle.text = param.rewardTitle;
+            //   this.rewardType.text = param.rewardType;
+            //   this.rewardValue.text = param.rewardValue;
 
-      /*      switch(param.rewardState)
-            {
-                case RewardState.Received:
-                    this.receiveCheck.gameObject.SetActive(true);
-                    this.receiveButton.gameObject.SetActive(false);
-                    break;
+            /*      switch(param.rewardState)
+                  {
+                      case RewardState.Received:
+                          this.receiveCheck.gameObject.SetActive(true);
+                          this.receiveButton.gameObject.SetActive(false);
+                          break;
 
-                case RewardState.Receiveable:
-                    this.receiveCheck.gameObject.SetActive(false);
-                    this.receiveButton.gameObject.SetActive(true);
-                    break;
+                      case RewardState.Receiveable:
+                          this.receiveCheck.gameObject.SetActive(false);
+                          this.receiveButton.gameObject.SetActive(true);
+                          break;
 
-                case RewardState.Next:
-                    this.receiveCheck.gameObject.SetActive(false);
-                    this.receiveButton.gameObject.SetActive(false);
-                    break;
-            }*/
+                      case RewardState.Next:
+                          this.receiveCheck.gameObject.SetActive(false);
+                          this.receiveButton.gameObject.SetActive(false);
+                          break;
+                  }*/
         }
 
         // 보상 받기 버튼 클릭.

@@ -78,17 +78,17 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-         /* private void VideoPlayer_prepareCompleted(VideoPlayer source)
-          {
-              if(action != null)
-              {
-                  LoadingIndicator.Hide();
-                  action(() =>
-                  {
+        /* private void VideoPlayer_prepareCompleted(VideoPlayer source)
+         {
+             if(action != null)
+             {
+                 LoadingIndicator.Hide();
+                 action(() =>
+                 {
 
-                  });
-              }
-          }*/
+                 });
+             }
+         }*/
 
         private void GetRenew(Action callback)
         {
@@ -301,7 +301,7 @@ namespace com.snowballs.SWHJ.presenter
                 showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Mileage);
                 GoodsView.Instance.Show(showParam);
-                
+
                 if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
                 {
                     param.isTicketOne = true;
@@ -335,7 +335,7 @@ namespace com.snowballs.SWHJ.presenter
                 showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Mileage);
                 GoodsView.Instance.Show(showParam);
-                
+
                 if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
                 {
                     param.isTicketOne = true;
@@ -461,7 +461,7 @@ namespace com.snowballs.SWHJ.presenter
                 });
             };
 
-         //   this.action = action;
+            //   this.action = action;
 
             var networkManager = GameScene.Instance.NetworkManager;
             var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
@@ -688,10 +688,10 @@ namespace com.snowballs.SWHJ.presenter
                                 }
                                 else
                                 {
-                                     StartCoroutine(PrepareVideo(() =>
-                                     {
-                                         LoadingIndicator.Hide();
-                                         action(() =>
+                                    StartCoroutine(PrepareVideo(() =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                        action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
@@ -712,10 +712,10 @@ namespace com.snowballs.SWHJ.presenter
                                             }, true, "보상 획득");
                                         });
 
-                                   // this.action = action;
-                                   // this.selectCardView.VideoPlayer.Prepare();
-                                 //   LoadingIndicator.Hide();
-                                       }));
+                                        // this.action = action;
+                                        // this.selectCardView.VideoPlayer.Prepare();
+                                        //   LoadingIndicator.Hide();
+                                    }));
                                 }
                             }
                             else
@@ -1191,6 +1191,11 @@ namespace com.snowballs.SWHJ.presenter
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
                     }
+                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                    showParam.AddShowList(PaymentItem.EventTicket);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
+                    showParam.AddShowList(PaymentItem.Mileage);
+                    GoodsView.Instance.Show(showParam);
                 });
             };
 
@@ -1412,7 +1417,7 @@ namespace com.snowballs.SWHJ.presenter
                                 {
                                     StartCoroutine(PrepareVideo(() =>
                                     {
-                                       LoadingIndicator.Hide();
+                                        LoadingIndicator.Hide();
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
@@ -1434,11 +1439,11 @@ namespace com.snowballs.SWHJ.presenter
                                                 }
                                             }, true, "보상 획득");
                                         });
-                                 //   LoadingIndicator.Hide();
-                                  //  this.action = action;
-                                //    this.selectCardView.VideoPlayer.Prepare();
+                                        //   LoadingIndicator.Hide();
+                                        //  this.action = action;
+                                        //    this.selectCardView.VideoPlayer.Prepare();
 
-                                       }));
+                                    }));
                                 }
                             }
                             else
@@ -1504,7 +1509,7 @@ namespace com.snowballs.SWHJ.presenter
             while (!this.selectCardView.VideoPlayer.isPrepared || !this.selectCardView.VideoPlayerBg.isPrepared)
             {
                 yield return null;
-            }   
+            }
 
             /*while (!this.selectCardView.VideoPlayerBg.isPrepared)
             {
@@ -2003,7 +2008,9 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     ProbabilityPopup.EventCardParam item = new ProbabilityPopup.EventCardParam();
                     item.title = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code].CardName;
-                    item.cardParam = ViewController.GetSmallCardView(GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code]);
+
+                    SonCardDto newCard = new SonCardDto((int)cardList[i].GetCardInfoSonByCardCode().Code, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
+                    item.cardParam = ViewController.GetSmallCardView(new MyCardStorage.CardItem(newCard));
                     eventCardParam.Add(item);
                 }
             }

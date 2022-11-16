@@ -4,6 +4,7 @@ using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
 using EnhancedUI;
+using TMPro;
 
 public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -16,6 +17,8 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 
     [HideInInspector]
     public SmallList<Data> _data;
+
+    [SerializeField] private TMP_Text resetText;
 
     public new class Params : Popup.Params
     {
@@ -34,6 +37,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
     void Start()
     {
         scroller.Delegate = this;
+        resetText.text = LocaleController.GetSystemLocale(395);
     }
 
     public override void OnOpen()

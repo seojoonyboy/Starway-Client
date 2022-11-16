@@ -33,7 +33,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     // 내 정보 베스트 카드 리스트.
     [HideInInspector]
     public List<MyCardStorage.CardItem> bestLeaderList = new List<MyCardStorage.CardItem>();
-  
+
 
     public enum PopupType
     {
@@ -93,6 +93,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private TMP_Text noneText;
 
+    [SerializeField] private TMP_Text filterText;
+
     MyCardCellView.OnEventListener onEventListener;
 
     PopupType popupType = PopupType.NoramlMode;
@@ -113,6 +115,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+        GoodsView.Instance.Hide();
+
         this.scroller.Delegate = this;
 
         base.OnOpen();
@@ -136,13 +140,13 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             this.cardView.gameObject.SetActive(true);
         }
 
-
+        this.filterText.text = LocaleController.GetSystemLocale(144);
 
         this.popupType = param.type;
 
         this.InitLeader(param);
 
-        this.switchToggle.SetText("오름차", "내림차");
+        this.switchToggle.SetText(LocaleController.GetSystemLocale(146), LocaleController.GetSystemLocale(145));
 
         if (orderType == OrderType.Desc)
         {
@@ -157,6 +161,21 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
         this.SetData(param);
     }
+
+    public override void OnTriggerOk()
+    {
+        base.OnTriggerOk();
+
+        GoodsView.Instance.ShowWithScale();
+    }
+
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
+
+        GoodsView.Instance.ShowWithScale();
+    }
+
     public void RefreshFilterIcon(bool isFilterSelected)
     {
         if (isFilterSelected)
@@ -341,7 +360,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     if (Cards[dataIndex].CardData.IsFullPartsCard)
                     {
                         param.isFullDecoCard = true;
-                        param.notSelectedText = "선택불가";
+                        param.notSelectedText = LocaleController.GetSystemLocale(526);
                     }
                     else
                     {
@@ -373,7 +392,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     break;
             }
 
-   
+
         }
 
         return param;
@@ -385,11 +404,11 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         this.maxCount = Cards.Count;
 
         this.onEventListener = (cell, view, cellIndex, dataIndex) =>
-        {        
+        {
             int index = cell.Di + dataIndex;
             return GetCardParam(index, param.type);
         };
-   
+
         this.scroller.ReloadData();
     }
 
@@ -495,13 +514,13 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             case PopupType.Decoration:
 
-                if(this.decoCard == null)
+                if (this.decoCard == null)
                 {
                     this.decoCard = Cards[dataIndex];
                 }
                 else
                 {
-                    if(this.decoCard == Cards[dataIndex])
+                    if (this.decoCard == Cards[dataIndex])
                     {
                         this.decoCard = null;
                     }
@@ -573,8 +592,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 this.RefreshFilterIcon(this.CheckMyCardFilter());
                 //GameStorage.MyCardStorage.SetMySortCardDataList();
 
-               // ViewController.SetMyCardFilterData(param.selectedList);
-              //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
+                // ViewController.SetMyCardFilterData(param.selectedList);
+                //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
 
                 this.SetData((Params)this.paramBuffer);
             }
@@ -599,9 +618,10 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     {
         MyCardSortPopup.Params param = new MyCardSortPopup.Params();
 
-        param.Code = 60;
+        param.Code = 107;
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
-
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.yesBtnLocaleCode = data[5].DesLocale;
         param.itemParams = this.GetMyCardSortItemParam();
         this.Hide();
         var popup = Popup.Load("MyCardSortPopup", param, (popup, result) =>
@@ -629,27 +649,27 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         switch (type)
         {
             case SortType.Acquired:
-                sortText = "획득순";
+                sortText = LocaleController.GetSystemLocale(172);
                 break;
 
             case SortType.Update:
-                sortText = "업데이트순";
+                sortText = LocaleController.GetSystemLocale(173);
                 break;
 
             case SortType.Grade:
-                sortText = "등급순";
+                sortText = LocaleController.GetSystemLocale(174);
                 break;
 
             case SortType.Level:
-                sortText = "레벨순";
+                sortText = LocaleController.GetSystemLocale(175);
                 break;
 
             case SortType.BattleModeScore:
-                sortText = "스코어순";
+                sortText = LocaleController.GetSystemLocale(176);
                 break;
 
             case SortType.Complete:
-                sortText = "완성도순";
+                sortText = LocaleController.GetSystemLocale(601);
                 break;
         }
 
@@ -662,31 +682,31 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         List<MyCardSortPopup.ItemParam> param = new List<MyCardSortPopup.ItemParam>();
 
         MyCardSortPopup.ItemParam item1 = new MyCardSortPopup.ItemParam();
-        item1.title = "획득";
+        item1.title = LocaleController.GetSystemLocale(172);
         item1.type = SortType.Acquired;
         item1.isOn = GameStorage.MyCardSortType == (int)item1.type;
         param.Add(item1);
 
         MyCardSortPopup.ItemParam item2 = new MyCardSortPopup.ItemParam();
-        item2.title = "업데이트";
+        item2.title = LocaleController.GetSystemLocale(173);
         item2.type = SortType.Update;
         item2.isOn = GameStorage.MyCardSortType == (int)item2.type; ;
         param.Add(item2);
 
         MyCardSortPopup.ItemParam item3 = new MyCardSortPopup.ItemParam();
-        item3.title = "등급";
+        item3.title = LocaleController.GetSystemLocale(174);
         item3.type = SortType.Grade;
         item3.isOn = GameStorage.MyCardSortType == (int)item3.type; ;
         param.Add(item3);
 
         MyCardSortPopup.ItemParam item4 = new MyCardSortPopup.ItemParam();
-        item4.title = "레벨";
+        item4.title = LocaleController.GetSystemLocale(175);
         item4.type = SortType.Level;
         item4.isOn = GameStorage.MyCardSortType == (int)item4.type; ;
         param.Add(item4);
 
         MyCardSortPopup.ItemParam item5 = new MyCardSortPopup.ItemParam();
-        item5.title = "스코어모드 점수";
+        item5.title = LocaleController.GetSystemLocale(176);
         item5.type = SortType.BattleModeScore;
         item5.isOn = GameStorage.MyCardSortType == (int)item5.type; ;
         param.Add(item5);

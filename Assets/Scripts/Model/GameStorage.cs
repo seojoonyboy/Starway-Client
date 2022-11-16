@@ -1108,6 +1108,10 @@ namespace com.snowballs.SWHJ.client.model
                     case ItemDataItemType.ProfileSon:
                         this.AddMyProfile(data.connectCode);
                         break;
+
+                    case ItemDataItemType.SpecialMagazinePicture:
+                        GameStorage.MagazineStorage.SetSpecialMagazinePictureMessage(data.connectCode, data.message);
+                        break;
                 }
 
             }
@@ -1203,7 +1207,7 @@ namespace com.snowballs.SWHJ.client.model
             
             var query =
                 from itemDto in this.ActiveItems
-                where (SBDataSheet.Instance.ActiveItemInfo[itemDto.code].InfiniteTargetType == (int)PaymentItem.Heart) 
+                where (SBDataSheet.Instance.ActiveItemInfo[itemDto.connectCode].InfiniteTargetType == (int)PaymentItem.Heart) 
                       && SBTime.Instance.dtoTimeToServerTime(itemDto.endedAt) >= SBTime.Instance.ServerTime
                 select itemDto;
             
@@ -1455,6 +1459,13 @@ namespace com.snowballs.SWHJ.client.model
                     break;
             }
         }
+
+        public void UpdateItem(ItemDto[] itemDtos)
+        {
+            this.UpdatePlayerResource(itemDtos);
+            this.UpdateActiveItemInfo(itemDtos);
+        }
+
         private void UpdatePlayerItem(ItemDto[] itemDtos)
         {
             foreach (var itemDto in itemDtos)
@@ -1467,7 +1478,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     this.PlayerItem.Add(itemDto.code, itemDto);
                 }
-            }
+            }     
         }
 
         private void UpdatePlayerItem(ItemDto itemDto)
@@ -1546,7 +1557,20 @@ namespace com.snowballs.SWHJ.client.model
             
             foreach (ItemDto activeItemDto in itemDtos)
             {
-                if (this.playerSubDto.items.ToList().Exists(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code))
+                if (this.playerSubDto.items.ToList().Exists(x => x.code == activeItemDto.code))
+                {
+                    var data = this.playerSubDto.items.ToList().Find(x => x.code == activeItemDto.code);
+                    data = activeItemDto;
+                }
+                else
+                {
+                    var item = this.playerSubDto.items.ToList();
+                    item.Add(activeItemDto);
+
+                    this.playerSubDto.items = item.ToArray();
+                }
+
+                /*if (this.playerSubDto.items.ToList().Exists(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code))
                 {
                     var data = this.playerSubDto.items.ToList().Find(x => x.type == (int)ItemDataItemType.ActiveItem && x.code == activeItemDto.code);
                     data = activeItemDto;
@@ -1554,7 +1578,7 @@ namespace com.snowballs.SWHJ.client.model
                 else
                 {
                     this.playerSubDto.items.ToList().Add(activeItemDto);
-                }
+                }*/
                 /*var targetList = this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray(); //this.playerSubDto.activeItems.ToList();
 
                 int index = targetList.FindIndex(x => x.code == activeItemDto.code);
@@ -2219,6 +2243,8 @@ namespace com.snowballs.SWHJ.client.model
 
         public CardItem selectedCard { get; private set; }
 
+        public CardItem selectedDecoCard { get; private set; }
+
         // 남의 카드 감상모드 보기위해 셋팅하는 카드.
         public CardItem enjoyCard { get; private set; }
 
@@ -2354,18 +2380,18 @@ namespace com.snowballs.SWHJ.client.model
 
                     if(Raw.parts != null)
                     {
-                        if (Raw.parts.Length >= SBDataSheet.Instance.CardPartsInfo.Values.Count)
+                        if (Raw.parts.Length >= SBDataSheet.Instance.CardPartsInfoSon.Values.Count)
                         {
                             int bundle = 0;
                             foreach(PartDto part in Raw.parts)
                             {
                                 if (bundle == 0)
                                 {
-                                    bundle = SBDataSheet.Instance.CardFrameBundle[part.code].Bundle;
+                                    bundle = SBDataSheet.Instance.CardFrameBundleSon[part.code].Bundle;
                                 }
                                 else
                                 {
-                                    if(bundle != SBDataSheet.Instance.CardFrameBundle[part.code].Bundle)
+                                    if(bundle != SBDataSheet.Instance.CardFrameBundleSon[part.code].Bundle)
                                     {
                                         isFullSet = false;
                                         break;
@@ -2387,7 +2413,7 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
-            // 임시. 블럭 제거 점수.
+            // 레벨 블럭 제거 점수.
             public int BlockRemoveScore
             {
                 get
@@ -2593,8 +2619,8 @@ namespace com.snowballs.SWHJ.client.model
             public bool IsSkillRewardCheck()
             {
                 bool isReward = false;
-
-                for (int i = 0; i < SBDataSheet.Instance.CardGrade.Values.Count; i++)
+                
+                for (int i = 0; i < GameStorage.MyCardStorage.MaxRankCount; i++)
                 {
                     if (this.Raw.rewards != null)
                     {
@@ -4004,7 +4030,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.BlockRemoveScore < r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore > r.BlockRemoveScore) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? -1 : l.cardID.CompareTo(r.cardID);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4281,9 +4307,22 @@ namespace com.snowballs.SWHJ.client.model
             return listDto;
         }
 
+        public int MaxRankCount
+        {
+            get
+            {
+                return SBDataSheet.Instance.GameConfig[14].integerValue;
+            }
+        }
+
         public void SetSelectedCard(CardItem card)
         {
             this.selectedCard = card;
+        }
+
+        public void SetDecoCard(CardItem card)
+        {
+            this.selectedDecoCard = card;
         }
 
         public void SetEnjoyCard(CardItem card)
@@ -4405,14 +4444,14 @@ namespace com.snowballs.SWHJ.client.model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.BlockRemoveScore > r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore < r.BlockRemoveScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.BlockRemoveScore * l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.BlockRemoveScore < r.BlockRemoveScore) ? 1 : (l.BlockRemoveScore > r.BlockRemoveScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                    return (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
                 });
             }
         }
@@ -5842,10 +5881,25 @@ namespace com.snowballs.SWHJ.client.model
             //100, 101 ,102,  103, 104
         };*/
          
+        public void SetMagazineMessageList(MagazineDto[] magazines)
+        {
+            if (magazines != null)
+            {
+                if (magazines.Length > 0)
+                {
+                    for (int i = 0; i < magazines.Length; i++)
+                    {
+                        MagazineMessageDictionary.Add(magazines[i].code, magazines[i].message);
+                    }
+                }
+            }
+        }
 
-        public MagazineStorage(MagazineListDto magazines)
+        public MagazineStorage()
         {
             MagazineMessageDictionary = new Dictionary<int, string>();
+            SpecialMagazineMessageDictionary = new Dictionary<int, string>();
+            /*MagazineMessageDictionary = new Dictionary<int, string>();
 
             if (magazines != null)
             {
@@ -5870,7 +5924,7 @@ namespace com.snowballs.SWHJ.client.model
                         SpecialMagazineMessageDictionary.Add(magazines.specials[i].code, magazines.specials[i].message);
                     }
                 }
-            }
+            }*/
         }
 
         public string GetMagazinePictureMessage(int code)

@@ -340,15 +340,22 @@ public class GachaPopup : Popup
         }
         else
         {
-            OnTriggerOk();
-            /* if (param.itemParams.Count > 1)
+             if (param.itemParams.Count > 1)
              {
-                 OnGachaSkip();
+                if (this.isGachaResult)
+                {
+                    OnTriggerOk();
+                }
+                else
+                {
+                    OnGachaSkip();
+                }
+             
              }
              else
              {
                  OnTriggerOk();
-             }*/
+             }
         }
     }
 

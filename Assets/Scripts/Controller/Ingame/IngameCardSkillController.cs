@@ -34,13 +34,13 @@ namespace com.snowballs.Controller
                     int cardID = leaderCards[i].CardData.Code;
                 
                     //해당 CardID의 SkillSet을 찾는다.
-                    CardInfo cardInfo = SBDataSheet.Instance.CardInfo[cardID];
-                    List<CardSkillSet> cardSkillSet = cardInfo.GetCardSkillSet();
+                    CardInfoSon cardInfo = SBDataSheet.Instance.CardInfoSon[cardID];
+                    List<CardSkillSetSon> cardSkillSet = cardInfo.GetCardSkillSet();
                     
                     if(cardSkillSet == null) continue;
                     
                     //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
-                    CardSkillSet targetSkillSet = cardSkillSet.Find(
+                    CardSkillSetSon targetSkillSet = cardSkillSet.Find(
                         x => x.GradeType == (int)leaderCards[i].grade
                     );
 
@@ -64,7 +64,7 @@ namespace com.snowballs.Controller
                     cardSkillViewParam.cardViewBaseParam = cardViewParam;
                     
                     //skill 관련 프리팹 찾아 전달하기
-                    string effectFileLocaleName = targetSkillSet.SkillEffect;
+                    string effectFileLocaleName = "CardSkillEffect_04";
                     //todo. asset string 값 연동
                     effectFileLocaleName = "Fx_SkillBlock";
                     
@@ -108,7 +108,7 @@ namespace com.snowballs.Controller
                             }
 
                             int skillBlockFlinkResourceCode = SBDataSheet.Instance
-                                .CardGrade[targetSkillSet.GradeType]
+                                .CardGradeSon[targetSkillSet.GradeType]
                                 .SkillRange;
                             localeAddress = SBDataSheet.Instance.CardExtraResource[skillBlockFlinkResourceCode].Address;
                             fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;

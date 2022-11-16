@@ -21,7 +21,7 @@ public class BaseIngameCardSkillController : BaseController
         public Action<IngameCardSmallView.Params> onClickCard;
         
         public int cardSkillCode;
-        public CardSkillSet cardSkillSet;
+        public CardSkillSetSon cardSkillSet;
 
         public bool isScoreModeSelected;
         
@@ -36,7 +36,7 @@ public class BaseIngameCardSkillController : BaseController
 
     public void OnClickCard(
         int cardSkillCode, 
-        CardSkillSet cardSkillSet, 
+        CardSkillSetSon cardSkillSet, 
         Transform cardPos, 
         GameObject tailPrefab, 
         GameObject glowPrefab,

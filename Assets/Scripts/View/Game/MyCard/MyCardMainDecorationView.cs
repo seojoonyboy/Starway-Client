@@ -23,6 +23,8 @@ namespace com.snowballs.SWHJ.client.view
             public string levelTitle;
             public string levelText;
 
+            public float gaugeValue;
+
             public string decoTitle;
             public string decoText;
 
@@ -61,6 +63,7 @@ namespace com.snowballs.SWHJ.client.view
             Apply,
             Area,
             Enjoy,
+            SelectCard,
 
 
             Empty,
@@ -124,6 +127,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text levelTitle;
         [SerializeField] private TMP_Text levelText;
 
+        [SerializeField] private Image levelGauge;
+
+
         [SerializeField] private TMP_Text decoTitle;
         [SerializeField] private TMP_Text decoCount;
 
@@ -159,6 +165,9 @@ namespace com.snowballs.SWHJ.client.view
         PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
         PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate;
 
+        [SerializeField] private TMP_Text decoSelectText;
+        [SerializeField] private TMP_Text releaseButtonText;
+        [SerializeField] private TMP_Text decoButtonText;
 
         Action<int> CompleteCallback;
 
@@ -170,6 +179,10 @@ namespace com.snowballs.SWHJ.client.view
         public void Start()
         {
             this.scroller.Delegate = this;
+
+            this.decoSelectText.text = LocaleController.GetSystemLocale(190);
+            this.releaseButtonText.text = LocaleController.GetSystemLocale(191);
+            this.decoButtonText.text = LocaleController.GetSystemLocale(192);
         }
 
         public Params GetParam()
@@ -216,6 +229,8 @@ namespace com.snowballs.SWHJ.client.view
 
                 this.levelTitle.text = param.levelTitle;
                 this.levelText.text = param.levelText;
+
+                this.levelGauge.fillAmount = param.gaugeValue;
 
                 this.decoTitle.text = param.decoTitle;
                 this.decoCount.text = param.decoText;
@@ -534,6 +549,13 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.Enjoy, go);
         }
 
+        public void OnClickSelectCard(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.SelectCard, go);
+        }
+
+
 
         public void OnClickCardEmpty(GameObject go)
         {
@@ -545,6 +567,19 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Release, go);
+        }
+
+        public void RemoveAllBindEvent()
+        {
+            if (this.Events != null)
+            {
+                foreach(var e in this.Events)
+                {
+                    this.Events.Remove(e.Key.GetHashCode());
+                }
+
+                this.Events = null;
+            }
         }
     }
 }

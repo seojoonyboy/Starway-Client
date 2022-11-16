@@ -37,6 +37,7 @@ namespace com.snowballs.SWHJ.client.view
             public string rewardType;
             public string rewardValue;
 
+            public string receiveText;
             public string rewardText;
 
             public bool isSelected;
@@ -52,15 +53,20 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Button receiveButton;
         [SerializeField] private Image receiveImage;
+        [SerializeField] private TMP_Text receiveText;
         [SerializeField] private SpriteMulti receiveSprites;
 
         [SerializeField] private GameObject receiveCheck;
 
 
         [SerializeField] private Image background;
+        [SerializeField] private Image bar;
 
         [SerializeField] private Color normalColor;
         [SerializeField] private Color selectedColor;
+
+        [SerializeField] private Color normalBarColor;
+        [SerializeField] private Color selectedBarColor;
 
         public void Refresh(Params param)
         {
@@ -69,10 +75,13 @@ namespace com.snowballs.SWHJ.client.view
             if (param.rewardPath != null)
                 this.rewardIcon.SetTexture(param.rewardPath);
 
+            this.receiveText.text = param.receiveText;
+
             this.rewardTitle.text = param.rewardTitle;
           //  this.rewardType.text = param.rewardType;
             this.rewardValue.text = param.rewardValue;
             this.background.color = (param.isSelected) ? this.selectedColor : this.normalColor;
+            this.bar.color = (param.isSelected) ? this.selectedBarColor : this.normalBarColor;
 
             switch (param.rewardState)
             {

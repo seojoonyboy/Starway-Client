@@ -106,6 +106,8 @@ namespace com.snowballs.SWHJ.client.view
         
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
+            this.ShowPlusIcon();
+            
             switch (scene)
             {
                 case SceneController.Scene.Lobby:
@@ -115,20 +117,30 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case SceneController.Scene.MyCard:
-                    /*if(GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
-                    {
-                        this.gameObject.SetActive(true);
-                    }
-                    else
-                    {
-                        this.gameObject.SetActive(false);
-                    }*/
                     this.CheckMyCardView();
                     break;
                 case SceneController.Scene.ArtBook:
                     this.Hide();
                     break;
+                
+                case SceneController.Scene.InGame:
+                    this.HidePlusIcon();
+                    break;
             }
+        }
+
+        public void HidePlusIcon()
+        {
+            this.heart.transform.Find("Plus").gameObject.SetActive(false);
+            this.gold.transform.Find("Plus").gameObject.SetActive(false);
+            this.diamond.transform.Find("Plus").gameObject.SetActive(false);
+        }
+
+        public void ShowPlusIcon()
+        {
+            this.heart.transform.Find("Plus").gameObject.SetActive(true);
+            this.gold.transform.Find("Plus").gameObject.SetActive(true);
+            this.diamond.transform.Find("Plus").gameObject.SetActive(true);
         }
 
         public void ShowGetGold(string count)
@@ -280,18 +292,8 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        private void CheckMyCardView()
-        {
-            if (GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
-            {
-                this.gameObject.SetActive(true);
-                GameStorage.MyCardForcedView = MyCardMainView.ViewState.MyCard;
-            }
-            else
-            {
-                this.gameObject.SetActive(false);
-            }
-        }
+        private void CheckMyCardView() { }
+        
         private void Update()
         {            
             if(Input.GetKeyDown(KeyCode.J))
@@ -457,6 +459,20 @@ namespace com.snowballs.SWHJ.client.view
         public void Hide()
         {
             this.transform.localScale = Vector3.zero;
+        }
+
+        public void ShowWithScale()
+        {
+            this.transform.localScale = Vector3.one;
+        }
+
+        public void ActiveDecoDiaGoldView()
+        {
+            ShowParam showParam = new ShowParam();
+            showParam.AddShowList(PaymentItem.DecoTicket);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
+            showParam.AddShowList(PaymentItem.Gold);
+            this.Show(showParam);
         }
     }
 }

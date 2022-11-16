@@ -498,5 +498,19 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         public int artistCode;
     }
+
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
+        
+        GoodsView.Instance.Hide();
+    }
+
+    public override void OnTriggerOk()
+    {
+        base.OnTriggerOk();
+        
+        GoodsView.Instance.Hide();
+    }
 }
 

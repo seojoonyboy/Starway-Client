@@ -457,11 +457,16 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnScoreModeBtnClicked(int arg, object selfObj)
         {
+            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            
             BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
             p.scoreModeInfoCode = 2;
             p.lobbyView = this.mainSceneView as LobbyView;
             
-            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) => { });
+            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+            {
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+            });
         }
 
         private void OnPassIconInitialized(int key, object data)
@@ -768,12 +773,14 @@ namespace com.snowballs.SWHJ.presenter
             }
             
             GameScene.Instance.LockBackButton();
+            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            
             Popup.Load("Ingame/BeforeStartPopup", p, (popup, result) =>
             {
-                GameScene.Instance.GoodsView.Hide();
                 //인게임 진입시작...
                 if (result.isOnOk)
                 {
+                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
                     GameScene.Instance.MaskController.OnFadeIn(false, () =>
                     {
                         List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
@@ -800,6 +807,12 @@ namespace com.snowballs.SWHJ.presenter
                             });
                         });
                     });
+                }
+                else
+                {
+                    GameScene.Instance.GoodsView.gameObject.SetActive(true);
+                    GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                    GoodsView.Instance.Show();
                 }
             });
 
@@ -1440,7 +1453,7 @@ namespace com.snowballs.SWHJ.presenter
                     bool isFinished = false;
                     SBDebug.Log("[INVOKE] Dequeue unreceivedCardGachaReward : " + invokeDto.value);
 
-                    HistoryDto dto = new HistoryDto("CardGacha", invokeDto.value);
+                    HistoryDto dto = new HistoryDto("CardGachaSon", invokeDto.value);
                     RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(0, dto,
                         Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 

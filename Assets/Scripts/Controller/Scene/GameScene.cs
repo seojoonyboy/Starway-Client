@@ -312,7 +312,7 @@ namespace com.snowballs.SWHJ.presenter
             if (unreceivedCardGachaReward == null)
                 unreceivedCardGachaReward = new List<InvokeDto>();
 
-            if (invokeDto.resource == "CardGacha")
+            if (invokeDto.resource == "CardGachaSon")
             {
                 bool isAlreadyExist = unreceivedCardGachaReward
                     .ToList()
@@ -1064,11 +1064,6 @@ namespace com.snowballs.SWHJ.presenter
         public void RefreshGoodsView(int itemType)
         {
             this.RefreshGoodsView();
-        }
-
-        public void InActiveGoodsView()
-        {
-            this.goodsView.gameObject.SetActive(false);
         }
 
         public void RefreshGameUI(SceneController.Scene scene)

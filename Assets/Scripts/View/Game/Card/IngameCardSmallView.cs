@@ -25,7 +25,7 @@ public class IngameCardSmallView : CardView
     {
         public int index;
         public int? cardSkillCode;                              //CardSkill Table의 Code 값
-        public CardSkillSet cardSkillSet;                       //CardSkillSet Table의 해당 Raw
+        public CardSkillSetSon cardSkillSet;                       //CardSkillSet Table의 해당 Raw
         
         public Texture2D skillBlockTexture;                     //스킬 블록의 텍스쳐
         public Texture2D skillIconTexture;                      //카드 좌측 하단의 스킬 아이콘 텍스쳐

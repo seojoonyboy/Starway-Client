@@ -1390,7 +1390,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 54787fa83a17b6246acd494aaa85a376, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5e53a212479030b4eaf7187d4419407b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2667,6 +2667,7 @@ MonoBehaviour:
   rewardObj: {fileID: 6926652406195530446}
   receiveButton: {fileID: 5677360839251624414}
   receiveButtonImgae: {fileID: 3461122452565065360}
+  receiveText: {fileID: 3482624472615967801}
   receiveButtonSprites: {fileID: 9046096495065984707}
   alreadyButton: {fileID: 276837380307963819}
 --- !u!1 &8286479082381411875

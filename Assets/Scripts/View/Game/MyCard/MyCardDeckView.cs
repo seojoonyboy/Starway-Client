@@ -21,6 +21,9 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject lineBarObj;
 
+        [SerializeField] private TMP_Text normalText;
+        [SerializeField] private TMP_Text scoreText;
+        [SerializeField] private TMP_Text deckText;
 
         ViewState state = ViewState.Normal;
 
@@ -41,7 +44,12 @@ namespace com.snowballs.SWHJ.client.view
             Battle,
         }
 
-
+        public void Start()
+        {
+            this.normalText.text = LocaleController.GetSystemLocale(150);
+            this.scoreText.text = LocaleController.GetSystemLocale(151);
+            this.deckText.text = LocaleController.GetSystemLocale(141);
+        }
         public void ChangeView(ViewState state)
         {
             this.state = state;

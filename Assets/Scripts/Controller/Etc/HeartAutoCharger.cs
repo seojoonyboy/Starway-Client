@@ -302,7 +302,7 @@ public class HeartAutoCharger : MonoBehaviour
         this.chargeStandard = ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value + SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeMaxValue : SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeMaxValue);
 
         if (playerStorage.ActiveItems == null) return;
-        var unlimitedHeartItems = playerStorage.ActiveItems.ToList().FindAll(x => (x.code == 1) && (SBTime.Instance.dtoTimeToServerTime(x.endedAt) >= SBTime.Instance.ServerTime));
+        var unlimitedHeartItems = playerStorage.ActiveItems.ToList().FindAll(x => (x.connectCode == 1) && (SBTime.Instance.dtoTimeToServerTime(x.endedAt) >= SBTime.Instance.ServerTime));
         //무제한 하트가 존재하는 경우
         if (unlimitedHeartItems.Count > 0)
         {

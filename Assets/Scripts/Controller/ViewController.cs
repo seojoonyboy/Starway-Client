@@ -397,8 +397,11 @@ public static class ViewController
     public static MyCardFilterPopup.Params GetMyCardFilterParam(Dictionary<FilterType, List<int>> selectedList = null)
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
-        param.Code = 60;
+        param.Code = 108;
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.yesBtnLocaleCode = data[4].DesLocale;
 
         param.datas = new EnhancedUI.SmallList<Data>();
 
@@ -514,10 +517,10 @@ public static class ViewController
 
 
         param.datas = new SmallList<Data>();
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "돌파", FilterType.Grade, gradeDataList, gradeSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "레벨", FilterType.Level, levelSectionDataList, levelSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, "멤버", FilterType.Member, memberDataList, memberSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, "테마", FilterType.Theme, themeDataList, themeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(390), FilterType.Grade, gradeDataList, gradeSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(391), FilterType.Level, levelSectionDataList, levelSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(392), FilterType.Member, memberDataList, memberSelectedList);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, LocaleController.GetSystemLocale(393), FilterType.Theme, themeDataList, themeSelectedList);
 
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
@@ -532,10 +535,13 @@ public static class ViewController
     public static MyCardFilterPopup.Params GetMyProfileFilterParam(Dictionary<FilterType, List<int>> selectedList = null)
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
-        param.Code = 60;
+        param.Code = 108;
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
         param.datas = new EnhancedUI.SmallList<Data>();
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.yesBtnLocaleCode = data[1].DesLocale;
 
         int gradeCount = 2;
         int memeberCount = 8;
@@ -601,10 +607,13 @@ public static class ViewController
     public static MyCardFilterPopup.Params GetBusinessFilterParam(Dictionary<FilterType, List<int>> selectedList = null)
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
-        param.Code = 60;
+        param.Code = 108;
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
         param.datas = new EnhancedUI.SmallList<Data>();
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.yesBtnLocaleCode = data[1].DesLocale;
 
         int gradeCount = 2;
 
