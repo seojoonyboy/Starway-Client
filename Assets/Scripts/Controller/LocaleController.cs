@@ -516,7 +516,7 @@ public class LocaleController : MonoBehaviour
             result = AssetPathController.PATH_FOLDER_ASSETS +
                      SBDataSheet.Instance.TutorialResource[tutorialResourceCode].KoKRAddress;
         }
-        else if (GameStorage.PlayerStorage.Locale == "en")
+        else
         {
             result = AssetPathController.PATH_FOLDER_ASSETS +
                      SBDataSheet.Instance.TutorialResource[tutorialResourceCode].EnUSAddress;

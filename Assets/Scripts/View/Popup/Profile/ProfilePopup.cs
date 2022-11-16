@@ -98,6 +98,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.desLocale = allList.DesLocale;
             otherPlayerItem.artistCode = allList.ArtistCode;
             otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(allList.Code);
+            otherPlayerItem.isExist = allList.GetArtistInfoSonArtistInfoUse();
+
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
@@ -116,8 +118,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.isLocked = false;
             }
-
-            FilterCheck(otherPlayerItem);
+            if(otherPlayerItem.isExist)
+                FilterCheck(otherPlayerItem);
         }
 
 
@@ -353,10 +355,12 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         public Texture2D tex;
         public bool isLocked;
         public bool isEquipped;
+        public bool isExist;
         public string imagePath;
         public WWWFile.DownloadPath path;
 
         public int artistCode;
+       
     }
 
     public override void OnTriggerX()
