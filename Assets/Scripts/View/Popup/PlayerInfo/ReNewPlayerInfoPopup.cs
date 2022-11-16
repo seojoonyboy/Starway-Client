@@ -156,13 +156,15 @@ public class ReNewPlayerInfoPopup : Popup
         if (pB.magazineHeaderLocaleCode.HasValue)
         {
             this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
-        }        
+        }
+
+
+        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
 
         if (pB.haveCardNumberTextLocaleCode.HasValue)
         {
             string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
-            this.haveCardNumberText.text = localeText
-                .Replace("{0}", "Ä«µå " + collectCount.ToString());
+            this.haveCardNumberText.text = localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
 
         if (pB.uidHeaderLocaleCode.HasValue)
@@ -183,8 +185,6 @@ public class ReNewPlayerInfoPopup : Popup
             this.starWayHeaderText.text = GetSystemLocale(pB.starWayHeaderLocaleCode.Value);
         }
 
-        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
-
-        this.haveCardNumberText.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
+        //this.haveCardNumberText.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
     }
 }
