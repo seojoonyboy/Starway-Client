@@ -1280,10 +1280,10 @@ public static class ViewController
                 if (callback != null) callback();
             }) as RewardReceivePopup;
 
-            if (!string.IsNullOrEmpty(headerText))
-            {
-                rewardPopup.UpdateContext(param.dummyHeaderText);
-            }
+            //if (!string.IsNullOrEmpty(headerText))
+            //{
+            //    rewardPopup.UpdateContext(param.dummyHeaderText);
+            //}
         }
         else
         {
