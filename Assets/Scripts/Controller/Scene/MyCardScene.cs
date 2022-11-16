@@ -3077,6 +3077,8 @@ namespace com.snowballs.SWHJ.presenter
                 param.totalScore = (!param.isUesExp) ? string.Format("+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1)) :
                                                                           string.Format("<color=#E89B15>+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1));
 
+
+
                 param.scoreModeBonusTitle = LocaleController.GetSystemLocale(355);
                 param.decoBonusTitle = LocaleController.GetSystemLocale(356);
                 param.decoBonusScore = this.selectedCard.DecoScore.ConvertCommaString();
@@ -3231,6 +3233,8 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.decoTitle = string.Format(LocaleController.GetSystemLocale(605), this.selectedDecoCard.LevelSection);
                 param.decoText = this.selectedDecoCard.PartOpenCount.ToString();
+
+                param.scoreModeTitle = LocaleController.GetSystemLocale(154);
 
                 param.bonusTitle = LocaleController.GetSystemLocale(356);
                 param.bonusScore = this.selectedDecoCard.DecoScore.ConvertCommaString();
