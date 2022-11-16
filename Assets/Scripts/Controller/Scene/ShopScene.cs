@@ -16,6 +16,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Network.API;
 using System.Linq;
 using Assets.Scripts.Particle;
+using System.ComponentModel.Composition;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -1076,6 +1077,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.isAdAvailable = GameStorage.ADStorage.IsEnable(ADType.Shop);
             param.revoke = LocaleController.GetSystemLocale(205);
+            param.ad = LocaleController.GetSystemLocale(213);
             param.goldItemParams = this.GetShopGoldParam();
             param.diamondItemParams = this.GetShopDiamondParam();
 

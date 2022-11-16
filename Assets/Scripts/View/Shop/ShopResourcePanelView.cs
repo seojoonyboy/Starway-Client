@@ -19,9 +19,12 @@ namespace com.snowballs.SWHJ.view
         [SerializeField] private RawImage adImage;
 
         [SerializeField] private TMP_Text revokeText;
+
+        [SerializeField] private TMP_Text adText;
         public class Param
         {
             public string revoke;
+            public string ad;
             public bool isAdAvailable;
             public WWWFile.DownloadPath adImagePath;
             public List<ShopGoodsItemView.Param> goldItemParams;
@@ -46,6 +49,7 @@ namespace com.snowballs.SWHJ.view
         public void Refresh(Param param)
         {
             this.revokeText.text = param.revoke;
+            this.adText.text = param.ad;
 
             for (int i = 0; i < goldItems.Count; i++)
             {
