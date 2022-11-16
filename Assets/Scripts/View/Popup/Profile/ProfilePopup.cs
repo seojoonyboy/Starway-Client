@@ -12,6 +12,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Razor.Parser.SyntaxTree;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 
@@ -50,21 +51,9 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         ProfileNotGet,
         ProfileNone,
     }
-    public enum ProfileMemberType
-    {
-        HJ=0,
-        JH,
-        MG,
-        SAN,
-        SH,
-        WY,
-        YH,
-        YS,
-        SIZE,
-    }
+    public int memberSize = 8;
     // 정렬 여부 저장
     public static int profileSortCount = -1;
-    public static bool[] profileMemberCount = new bool[8];
 
     // 장착 여부 저장
     public static int profileAfterEquip = -1;
@@ -76,12 +65,10 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public List<Params> data => this._data;
     public List<Params> getData => this.profileGetData;
 
+    private List<int> selectMember= new List<int>();
+
     [SerializeField] private GameObject bg;
     [SerializeField] private GameObject shadowImage;
-
-    bool dataCheck = false;
-    bool getDataCheck = false;
-    bool notGetDataCheck = false;
 
     public override void OnOpen()
     {
@@ -89,10 +76,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         instance = this;
         
         this.scroller.Delegate = this;
-        for (int i = 0; i < 8; i++)
-        {
-            profileMemberCount[i] = false;
-        }
+
         base.OnOpen();
         
         SetData();
@@ -113,7 +97,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileIndex = allList.OderIndex;
             otherPlayerItem.desLocale = allList.DesLocale;
             otherPlayerItem.artistCode = allList.ArtistCode;
-            //otherPlayerItem.Code=allList.
             otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(allList.Code);
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
@@ -159,24 +142,17 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     {
                         p.isEquipped = true;
                     }
-                    // 멤버 필터 체크
-                    for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
-                    {
-                        switch (profileMemberCount[j])
-                        {
-                            case true:
-                                getDataCheck = true;
-                                if (p.artistCode == j)
-                                {
-                                    profileGetData.Add(p);
-                                }
-                                break;
-                        }
-                    }
-                    // 체크된 멤버가 없으면
-                    if (!getDataCheck)
+                    if (selectMember.Count == 0)
                     {
                         profileGetData.Add(p);
+                    }
+                    else
+                    {
+                        for (int j = 0; j < selectMember.Count; j++)
+                        {
+                            if (p.artistCode == selectMember[j] + 1)
+                                profileGetData.Add(p);
+                        }
                     }
                 }
                 if (profileGetData.Count > 40)
@@ -197,20 +173,17 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     {
                         p.isEquipped = true;
                     }
-                    for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
-                    {
-                        switch (profileMemberCount[j])
-                        {
-                            case true:
-                                notGetDataCheck = true;
-                                if (p.artistCode == j)
-                                    profileNotGetData.Add(p);
-                                break;
-                        }
-                    }
-                    if (!notGetDataCheck)
+                    if (selectMember.Count == 0)
                     {
                         profileNotGetData.Add(p);
+                    }
+                    else
+                    {
+                        for (int j = 0; j < selectMember.Count; j++)
+                        {
+                            if (p.artistCode == selectMember[j] + 1)
+                                profileNotGetData.Add(p);
+                        }
                     }
                 }
                 if (profileNotGetData.Count > 40)
@@ -229,23 +202,19 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 {
                     p.isEquipped = true;
                 }
-
-                for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
-                {
-                    switch (profileMemberCount[j])
-                    {
-                        case true:
-                            dataCheck = true;
-                            if (p.artistCode == j)
-                                data.Add(p);
-                            break;
-                    }
-                }
-                if (!dataCheck)
+                if (selectMember.Count == 0)
                 {
                     data.Add(p);
                     filterPlus.SetActive(true);
                     filterCheck.SetActive(false);
+                }
+                else
+                {
+                    for (int j = 0; j < selectMember.Count; j++)
+                    {
+                        if (p.artistCode == selectMember[j]+1)
+                            data.Add(p);
+                    }
                 }
                 if (data.Count > 40)
                 {
@@ -305,7 +274,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     // 첫번째 FilterPopup 호출
     public void OpenProfileFilter() 
     {
-        RefreshCheckData();
 
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
@@ -315,10 +283,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         { 
             if (result.isOnOk)
             {
-                for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
-                {
-                    profileMemberCount[j] = false;
-                }
+                selectMember.Clear();
+                
                 var filterPopup = (MyCardFilterPopup)popup;
 
                 var param = filterPopup.GetParam();
@@ -360,56 +326,16 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         {
             if (selMember.Count == 0)
             {
-                for (int i = 0; i < (int)ProfileMemberType.SIZE; i++)
-                {
-                    profileMemberCount[i] = false;
-                }
                 SetData();
             }
             else
             {
                 for (int i = 0; i < selMember.Count; i++)
                 {
-                    switch (selMember[i])
-                    {
-                        case (int)ProfileMemberType.HJ:
-                            profileMemberCount[0] = true;
-                            break;
-                        case (int)ProfileMemberType.JH:
-                            profileMemberCount[1] = true;
-                            break;
-                        case (int)ProfileMemberType.MG:
-                            profileMemberCount[2] = true;
-                            break;
-                        case (int)ProfileMemberType.SAN:
-                            profileMemberCount[3] = true;
-                            break;
-                        case (int)ProfileMemberType.SH:
-                            profileMemberCount[4] = true;
-                            break;
-                        case (int)ProfileMemberType.WY:
-                            profileMemberCount[5] = true;
-                            break;
-                        case (int)ProfileMemberType.YH:
-                            profileMemberCount[6] = true;
-                            break;
-                        case (int)ProfileMemberType.YS:
-                            profileMemberCount[7] = true;
-                            break;
-                    }
+                    selectMember.Add(selMember[i]);
                 }
                 SetData();
             }
-        }
-    }
-    public void RefreshCheckData()
-    {
-        for (int j = 0; j < (int)ProfileMemberType.SIZE; j++)
-        {
-            dataCheck = false;
-            notGetDataCheck = false;
-            getDataCheck = false;
-            profileMemberCount[j] = false;
         }
     }
     public void InitList()
