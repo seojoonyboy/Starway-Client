@@ -74,7 +74,7 @@ public class ReNewPlayerInfoPopup : Popup
         Int32 profileCode = pB.playerDto.profile;
         Int32 starWayLevel = pB.playerDto.challengeLevel;
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
         if (File.Exists(profileImagePath))
         {
