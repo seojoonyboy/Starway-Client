@@ -58,7 +58,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 param.Code = 126;
                 param.contextLocaleCode = 651;
-                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                param.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)param.desLocale) };
 
             }
             // 잠금일때
@@ -66,7 +66,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 param.Code = 126;
                 param.contextLocaleCode = 652;
-                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                param.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)param.desLocale) };
                 param.yesBtnLocaleCode = 654;
                 param.noBtnLocaleCode = 653;
             }
@@ -74,7 +74,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 param.Code = 126;
                 param.contextLocaleCode = 651;
-                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                param.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)param.desLocale) };
                 param.yesBtnLocaleCode = 654;
                 param.noBtnLocaleCode = 653;
 

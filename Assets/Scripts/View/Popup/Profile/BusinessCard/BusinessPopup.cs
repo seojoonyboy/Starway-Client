@@ -95,7 +95,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileCode = idCardList.Code;
             otherPlayerItem.profileIndex = idCardList.OderIndex;
             otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code);
-            //otherPlayerItem.desLocale = idCardList.DesLocale;
+            otherPlayerItem.desLocale = idCardList.DesLocale;
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
