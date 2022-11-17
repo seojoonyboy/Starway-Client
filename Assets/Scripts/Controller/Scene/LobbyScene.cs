@@ -23,8 +23,6 @@ using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using DG.Tweening;
 using Assets.Scripts.Particle;
-using static UnityEngine.UI.CanvasScaler;
-using static UnityEditor.ShaderData;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -160,7 +158,7 @@ namespace com.snowballs.SWHJ.presenter
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
-            this.CheckScoreModeButtonState();
+            // this.CheckScoreModeButtonState();
         }
 
         public void CheckScoreModeButtonState()
