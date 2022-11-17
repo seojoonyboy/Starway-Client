@@ -590,6 +590,7 @@ public class RenewMyinfoPopup : Popup
         param.type = MyCardSelectPopup.PopupType.BestCard;
         param.decoCard = this.selectedDecoCard;
         param.artistCount = 8;
+        param.noneText = LocaleController.GetSystemLocale(511);
 
         this.Hide();
 
@@ -603,6 +604,7 @@ public class RenewMyinfoPopup : Popup
                 List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
 
                 List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>();
+
                 for (int i = 0; i < param.artistCount; i++)
                 {
                     leader.Add(null);
@@ -631,6 +633,7 @@ public class RenewMyinfoPopup : Popup
 
                 if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
                 {
+                    this.Show();
                     return;
                 }
 
@@ -678,7 +681,7 @@ public class RenewMyinfoPopup : Popup
                     {
                         LoadingIndicator.Hide();
                         // 예외 처리 필요. 
-                        // 팝업을 띄우던가
+                        // 팝업을 띄우던가                       
                     }
                 });
 
