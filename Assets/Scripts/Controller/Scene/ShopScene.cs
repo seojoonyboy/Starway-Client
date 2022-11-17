@@ -43,6 +43,8 @@ namespace com.snowballs.SWHJ.presenter
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
+            
+            StartCoroutine(DoAfter(0.25f));
         }
 
         private void Start()
@@ -139,6 +141,14 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
         }
+        
+        IEnumerator DoAfter(float sec)
+        {
+            yield return new WaitForEndOfFrame();
+            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+        }
+        
+        
         void OnRecommendDetailPopup(int dataIndex)
         {
             var item = GameStorage.StoreStorage.RecommendStoreDisplayList[dataIndex];
