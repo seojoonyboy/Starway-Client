@@ -95,6 +95,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.profileCode = idCardList.Code;
             otherPlayerItem.profileIndex = idCardList.OderIndex;
             otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code);
+            otherPlayerItem.desLocale = idCardList.DesLocale;
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
@@ -286,6 +287,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public new class Params : Popup.Params
     {
         public Int32 profileCode;
+        public Int32 desLocale;
         public int profileIndex;
         public Texture2D tex;
         public string imagePath;
