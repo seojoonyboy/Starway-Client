@@ -58,7 +58,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 param.Code = 126;
                 param.contextLocaleCode = 651;
-                //p.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)p.desLocale) };
+                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
 
             }
             // 잠금일때
@@ -66,7 +66,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 param.Code = 126;
                 param.contextLocaleCode = 652;
-                //p.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)p.desLocale) };
+                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
                 param.yesBtnLocaleCode = 654;
                 param.noBtnLocaleCode = 653;
             }
@@ -74,7 +74,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 param.Code = 126;
                 param.contextLocaleCode = 651;
-                //p.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)p.desLocale) };
+                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
                 param.yesBtnLocaleCode = 654;
                 param.noBtnLocaleCode = 653;
 
@@ -93,6 +93,7 @@ namespace com.snowballs.SWHJ.client.view
                 BusinessRowCellView.Params p = new Params();
                 
                 p.profileCode = data.profileCode;
+                p.desLocale = data.desLocale;
                 p.isEquipped = data.isEquipped;
                 p.isLocked = data.isLocked;
                 p.index = data.profileIndex;
