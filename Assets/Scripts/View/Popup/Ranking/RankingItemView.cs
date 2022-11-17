@@ -158,7 +158,7 @@ public class RankingItemView : EnhancedScrollerCellView
                 
                 p.isCloseBtnNeed = true;
                 p.playerDto = playerDto.data;
-                
+                                
                 int magazineDelegateCode = (int)p.playerDto.lobby;
                 if (magazineDelegateCode != 0)
                 {
@@ -182,6 +182,17 @@ public class RankingItemView : EnhancedScrollerCellView
                 else
                 {
                     p.magazinePath = null;
+                }
+
+                int idCardDelegateCode = p.playerDto.idCard;
+                if(idCardDelegateCode != 0)
+                {
+                    var idCardResource = SBDataSheet.Instance.IDCardInfoSon[idCardDelegateCode].GetIDCardResourceSonByImage();
+                    p.idCard = TextureController.GetTexturePath(idCardResource);
+                }
+                else
+                {
+                    p.idCard = null;
                 }
 
                 this.ranking.Hide();
