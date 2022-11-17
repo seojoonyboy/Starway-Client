@@ -69,9 +69,17 @@ public class AccumulateRewardItemView : MonoBehaviour
                 {
                     this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].KoKR;
                 }
-                else
+                else if (p.playerLocale == "en")
                 {
                     this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].EnUS;
+                }
+                else if (p.playerLocale == "jp")
+                {
+                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].JaJP;
+                }
+                else
+                {
+                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].ThTH;
                 }
             }
         }
