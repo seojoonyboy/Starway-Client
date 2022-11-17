@@ -1597,8 +1597,8 @@ namespace com.snowballs.SWHJ.client.model
             {
                 if (this.playerSubDto.items.ToList().Exists(x => x.code == activeItemDto.code))
                 {
-                    var data = this.playerSubDto.items.ToList().Find(x => x.code == activeItemDto.code);
-                    data = activeItemDto;
+                    int index = this.playerSubDto.items.ToList().FindIndex(x => x.code == activeItemDto.code);
+                    this.playerSubDto.items[index] = activeItemDto;
                 }
                 else
                 {
