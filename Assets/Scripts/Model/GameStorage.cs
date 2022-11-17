@@ -1532,6 +1532,8 @@ namespace com.snowballs.SWHJ.client.model
         private void UpdatePlayerResource(ItemDto[] itemDtos)
         {
             if(itemDtos == null) return;
+
+            const int InfiniteModeTicketCode = 36;
             
             foreach (var itemDto in itemDtos)
             { 
@@ -1573,7 +1575,7 @@ namespace com.snowballs.SWHJ.client.model
                     case (int)PaymentItem.MoveTicket:
                         this.moveTicket = itemDto;
                         break;
-                    case (int)PaymentItem.InfiniteModeTicket:
+                    case InfiniteModeTicketCode:
                         this.infiniteModeTicket = itemDto;
                         break;
                     case (int)PaymentItem.SubscriptionGachaTicket:
