@@ -1533,12 +1533,16 @@ namespace com.snowballs.SWHJ.client.model
         {
             if(itemDtos == null) return;
 
-            const int InfiniteModeTicketCode = 36;
+            this.UpdatePlayerItem(itemDtos);
+
+            itemDtos = itemDtos.ToList().FindAll(x => x.type == (int)ItemDataItemType.UsableItem).ToArray();
+            
+           // const int InfiniteModeTicketCode = 36;
             
             foreach (var itemDto in itemDtos)
             { 
                 // 바꾸면 안됨. 위험.
-                switch (itemDto.code)
+                switch (itemDto.connectCode)
                 {
                     case (int)PaymentItem.Gold:
                         this.gold = itemDto;
@@ -1575,16 +1579,14 @@ namespace com.snowballs.SWHJ.client.model
                     case (int)PaymentItem.MoveTicket:
                         this.moveTicket = itemDto;
                         break;
-                    case InfiniteModeTicketCode:
+                    case (int)PaymentItem.InfiniteModeTicket:
                         this.infiniteModeTicket = itemDto;
                         break;
                     case (int)PaymentItem.SubscriptionGachaTicket:
                         this.subscriptionGachaTicket = itemDto;
                         break;
                 }
-            }
-
-            this.UpdatePlayerItem(itemDtos);
+            }   
 
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.player.ConsumeItem", 0);
         }
