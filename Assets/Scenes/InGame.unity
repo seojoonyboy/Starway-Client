@@ -12744,7 +12744,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 4e799c11004e1bd4b932275a54d36007, type: 3}
+  m_Texture: {fileID: 2800000, guid: ff53bd10b316c3e42b0b0d76738e6815, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -12909,8 +12909,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 8, y: 0}
-  m_SizeDelta: {x: 414, y: 414}
+  m_AnchoredPosition: {x: 0, y: 0.41973}
+  m_SizeDelta: {x: 392.2223, y: 180.3803}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6411035504554730586
 MonoBehaviour:
