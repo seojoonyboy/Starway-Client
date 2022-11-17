@@ -3851,6 +3851,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6614433925975289943, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6614433925975289943, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6614433925975289943, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 364.362
+      objectReference: {fileID: 0}
+    - target: {fileID: 6614433925975289943, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 266.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 6614433925975289943, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -870
+      objectReference: {fileID: 0}
+    - target: {fileID: 6614433925975289943, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6653009334479021370, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -3930,6 +3954,62 @@ PrefabInstance:
     - target: {fileID: 8065741454734248039, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Color.r
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 198
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 145
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -870
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146477308039347341, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8146560961900677566, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_fontAsset
