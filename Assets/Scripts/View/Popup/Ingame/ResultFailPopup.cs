@@ -261,8 +261,19 @@ public class ResultFailPopup : Popup
 
                             if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
                             {
-                                StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem1).Code, true);
-                                usedItems.Add(dtd);
+                                var data = GameStorage.PlayerStorage.PlayerSubDto.items.ToList().Find(x => x.type == (int)ItemDataItemType.ActiveItem && x.connectCode == (int)ActiveItemType.SlotItem1);
+
+                                if (data != null)
+                                {
+                                    StageItemDto dtd = new StageItemDto(data.code, true);
+                                    usedItems.Add(dtd);
+                                }
+                                else
+                                {
+                                    var sheetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.ItemType == (int)ItemDataItemType.ActiveItem && x.ConnectCode == (int)ActiveItemType.SlotItem1);
+                                    StageItemDto dtd = new StageItemDto(sheetItem.Code, true);
+                                    usedItems.Add(dtd);
+                                }
                             }
                             else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
                             {
@@ -279,8 +290,19 @@ public class ResultFailPopup : Popup
 
                             if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
                             {
-                                StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem2).Code, true);
-                                usedItems.Add(dtd);
+                                var data = GameStorage.PlayerStorage.PlayerSubDto.items.ToList().Find(x => x.type == (int)ItemDataItemType.ActiveItem && x.connectCode == (int)ActiveItemType.SlotItem2);
+
+                                if (data != null)
+                                {
+                                    StageItemDto dtd = new StageItemDto(data.code, true);
+                                    usedItems.Add(dtd);
+                                }
+                                else
+                                {
+                                    var sheetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.ItemType == (int)ItemDataItemType.ActiveItem && x.ConnectCode == (int)ActiveItemType.SlotItem2);
+                                    StageItemDto dtd = new StageItemDto(sheetItem.Code, true);
+                                    usedItems.Add(dtd);
+                                }
                             }
                             else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
                             {
@@ -296,8 +318,19 @@ public class ResultFailPopup : Popup
 
                             if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
                             {
-                                StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem3).Code, true);
-                                usedItems.Add(dtd);
+                                var data = GameStorage.PlayerStorage.PlayerSubDto.items.ToList().Find(x => x.type == (int)ItemDataItemType.ActiveItem && x.connectCode == (int)ActiveItemType.SlotItem3);
+
+                                if (data != null)
+                                {
+                                    StageItemDto dtd = new StageItemDto(data.code, true);
+                                    usedItems.Add(dtd);
+                                }
+                                else
+                                {
+                                    var sheetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.ItemType == (int)ItemDataItemType.ActiveItem && x.ConnectCode == (int)ActiveItemType.SlotItem3);
+                                    StageItemDto dtd = new StageItemDto(sheetItem.Code, true);
+                                    usedItems.Add(dtd);
+                                }
                             }
                             else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
                             {
