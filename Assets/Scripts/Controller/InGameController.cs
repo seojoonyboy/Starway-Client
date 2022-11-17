@@ -1706,9 +1706,14 @@ public class InGameController : BaseController
 
                                             for(int i = 0; i < responseDto.data.item.acquiredItems.Length; i++ )
                                             {
+                                                //골드
                                                 if(responseDto.data.item.acquiredItems[i].code == 1)
                                                 {
-                                                    GameStorage.PlayerStorage.StageClearGoldCount += (int)responseDto.data.item.acquiredItems[i].count;
+                                                    int goldAmount = (int)responseDto.data.item.acquiredItems[i].count;
+                                                    
+                                                    //TODO 통합관리
+                                                    GameStorage.PlayerStorage.StageClearGoldCount += goldAmount;
+                                                    GoodsView.Instance.AddGoldChangeAmount(goldAmount);
                                                 }
                                             }
 

@@ -208,8 +208,6 @@ public class GoodsEffects : MonoBehaviour
                                         GameStorage.PlayerStorage.StageClearGoldCount = 0;
                                     });
                                     
-                                    GoodsView.Instance.GoldCount(PaymentItem.Gold,GameStorage.PlayerStorage.StageClearGoldCount); 
-
                                     goldsQueue.Enqueue(gold);
                                     goldSequence.Kill(true);
                                 }
@@ -264,8 +262,6 @@ public class GoodsEffects : MonoBehaviour
                                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyHeartPoint,0);
 
                                     GoodsView.Instance.SetGoldPoint(copyHeartPoint,"+" + string.Format("{0:#,0}", heartCount * 100));
-                                    GoodsView.Instance.GoldCount(PaymentItem.Gold,heartCount * 100);
-
                                 }
                                 heartQueue.Enqueue(heart);
                                 heartSequence.Kill(true);
@@ -332,8 +328,6 @@ public class GoodsEffects : MonoBehaviour
                                     {
                                         GameScene.dummyDiaCount = 0;
                                     });
-
-                                    GoodsView.Instance.GoldCount(PaymentItem.FreeDiamond,GameScene.dummyDiaCount);
 
                                     DiamondQueue.Enqueue(diamond);
                                     diamondSequence.Kill(true);

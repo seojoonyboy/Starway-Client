@@ -101,11 +101,11 @@ namespace com.snowballs.SWHJ.client.view
         
         public Image HeartIconImage => this.heartIconImage;
 
-        [SerializeField] private long totalGoodsChangeCount=0;
+        [SerializeField] private long totalGoldChangeAmount = 0;
 
-        public void SetTotalGoodsChangeCount(long count)
+        public void AddGoldChangeAmount(long count)
         {
-            totalGoodsChangeCount += count;
+            totalGoldChangeAmount += count;
         }
 
         private void Awake()
@@ -283,34 +283,6 @@ namespace com.snowballs.SWHJ.client.view
         {
             LobbyView.instance.OnMailBoxBtn();
         }
-        public void GoldCount(PaymentItem goods,int count)
-        {
-            switch (goods)
-            {
-                case PaymentItem.Gold:
-                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    var playerGold = (int)playerStorage.Gold;
-                    playerGold = playerGold + count;
-
-                    UpdateText(PaymentItem.Gold,goldCount, playerGold);
-                    break;
-                case PaymentItem.Heart:
-                    playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    var playerHeart = (int)playerStorage.Heart;
-                    playerHeart = playerHeart + count;
-
-                    //UpdateText(PaymentItem.Gold, goldCount, playerHeart);
-                    break;
-                case PaymentItem.FreeDiamond:
-                    playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    var playerDia = (int)playerStorage.Diamond;
-                    playerDia = playerDia + count;
-
-                    UpdateText(PaymentItem.FreeDiamond,diamondCount, playerDia);
-                    break;
-
-            }
-        }
 
         private void CheckMyCardView() { }
         
@@ -327,10 +299,15 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public void UpdateGoldText()
+        {
+            StartCoroutine(CountText(PaymentItem.Gold, this.goldCount, (int)totalGoldChangeAmount));
+        }
+
         public void UpdateText(PaymentItem goods,TMP_Text goodsText,int newValue)
         {
             StartCoroutine(CountText(goods,goodsText, newValue));
-            totalGoodsChangeCount = 0;
+            totalGoldChangeAmount = 0;
         }
 
 
