@@ -23,8 +23,6 @@ using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using DG.Tweening;
 using Assets.Scripts.Particle;
-using static UnityEngine.UI.CanvasScaler;
-using static UnityEditor.ShaderData;
 
 namespace com.snowballs.SWHJ.presenter
 {
