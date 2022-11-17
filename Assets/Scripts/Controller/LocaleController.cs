@@ -143,7 +143,37 @@ public class LocaleController : MonoBehaviour
 
         return result;
     }
+    public static string GetIdCardLocale(int code)
+    {
+        string result = string.Empty;
 
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.ItemLocale.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.ItemLocale[code].KoKR;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.ItemLocale[code].EnUS;
+                            break;
+                        case "jp":
+                            result = SBDataSheet.Instance.ItemLocale[code].JaJP;
+                            break;
+                        case "th":
+                            result = SBDataSheet.Instance.ItemLocale[code].ThTH;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
     public static string GetMagazineLocale(int code)
     {
         string result = string.Empty;

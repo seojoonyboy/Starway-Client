@@ -18,5 +18,6 @@ public class InfiniteModeOpenPopup : Popup
         
         Params param = this.paramBuffer as Params;
         mainImage.texture = param.texture;
+
     }
 }

@@ -571,16 +571,33 @@ public class AttendanceCheckPopup : Popup
                     }
                 }
             }
-            else
+            else if(playerStorage.Locale=="jp")
             {
                 if(this.todayReceivedReward == 0)
-                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].KoKR;
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].JaJP;
                 else
                 {
                     if (pB.alreadyReceiveRewardCommentLocale.HasValue)
                     {
                         this.headerText.text = SBDataSheet.Instance
-                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].EnUS;
+                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].JaJP;
+                    }
+                    else
+                    {
+                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                    }
+                }
+            }
+            else
+            {
+                if (this.todayReceivedReward == 0)
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].ThTH;
+                else
+                {
+                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
+                    {
+                        this.headerText.text = SBDataSheet.Instance
+                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].ThTH;
                     }
                     else
                     {
@@ -600,9 +617,13 @@ public class AttendanceCheckPopup : Popup
             {
                 this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].EnUS;
             }
+            else if(playerStorage.Locale=="jp")
+            {
+                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].JaJP;
+            }
             else
             {
-                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].KoKR;
+                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].ThTH;
             }
         }
 
@@ -618,9 +639,17 @@ public class AttendanceCheckPopup : Popup
             {
                 this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.KoKR;
             }
-            else
+            else if(playerStorage.Locale == "en")
             {
                 this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.EnUS;
+            }
+            else if(playerStorage.Locale == "jp")
+            {
+                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.JaJP;
+            }
+            else
+            {
+                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.ThTH;
             }
         }
         else

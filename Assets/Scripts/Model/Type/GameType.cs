@@ -57,6 +57,15 @@ namespace com.snowballs.SWHJ.type
 		SubscriptionGachaTicket = 13, //구독자 무료 뽑기 티켓
 	}
 
+	public enum ActiveItemType
+    {
+		None = 0,
+		Heart = 1,
+		SlotItem1 = 2,
+		SlotItem2 = 3,
+		SlotItem3 = 4,
+	}
+
 	public enum GachaType
 	{
 		None = 0,

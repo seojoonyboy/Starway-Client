@@ -2914,6 +2914,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6958365953166530338}
     m_Modifications:
+    - target: {fileID: 741894533370308912, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2749863092259431493, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3030,7 +3034,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 741894533370308912, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
 --- !u!224 &11231820339658539 stripped
 RectTransform:
