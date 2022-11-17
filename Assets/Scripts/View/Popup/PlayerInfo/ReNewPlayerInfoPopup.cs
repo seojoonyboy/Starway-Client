@@ -50,18 +50,19 @@ public class ReNewPlayerInfoPopup : Popup
 
         public List<MyCardMainLeaderView.Param> cardParams;
         public WWWFile.DownloadPath magazinePath;
+        public WWWFile.DownloadPath idCard;
 
     }
 
     private void Start()
     {
-        if (BusinessManagePopup.equipOn)
-        {
-            businessCardImage.transform.GetComponent<RawImage>().SetTexture(
-                TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
-            businessCardIDefalut.gameObject.SetActive(false);
+        //if (BusinessManagePopup.equipOn)
+        //{
+        //    businessCardImage.transform.GetComponent<RawImage>().SetTexture(
+        //        TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
+        //    businessCardIDefalut.gameObject.SetActive(false);
 
-        }
+        //}
     }
 
     public override void OnOpen()
@@ -97,6 +98,17 @@ public class ReNewPlayerInfoPopup : Popup
         this.levelValueText.text = playerLevel.ToString();
         this.starWayValueText.text = starWayLevel.ToString();
         this.UIDValueText.text = pB.playerDto.uid.ToString();
+
+        if(pB.idCard != null)
+        {
+            this.businessCardImage.GetComponent<RawImage>().SetTexture(pB.idCard);
+            this.businessCardIDefalut.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.businessCardImage.gameObject.SetActive(false);
+            this.businessCardIDefalut.gameObject.SetActive(true);
+        }
 
         var delegateCards = pB.playerDto.bestSonCards;
 
