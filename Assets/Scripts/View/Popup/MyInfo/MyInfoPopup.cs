@@ -138,8 +138,8 @@ public class MyInfoPopup : Popup
     private void OnProfileChanged(int profileCode)
     {
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
-        
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
 
         WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
@@ -165,8 +165,8 @@ public class MyInfoPopup : Popup
         this.OnClickMyInfoBtn();
 
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
-        
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         int equipedProfile = playerStorage.EquipedProfile;
 
         if (equipedProfile != 0)

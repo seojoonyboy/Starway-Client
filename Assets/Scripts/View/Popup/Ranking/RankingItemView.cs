@@ -48,8 +48,8 @@ public class RankingItemView : EnhancedScrollerCellView
     private void OnProfileChanged(int profileCode)
     {
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
-        
-        ProfileStorage profileStorage = GameStorage.Instance.GetStorage<ProfileStorage>();
+
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
         if (File.Exists(profileImagePath))
         {

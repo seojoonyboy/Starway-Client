@@ -20,7 +20,7 @@ namespace Snowballs.Network.Dto
 		public Int32 challengeLevel;
 		/// <summary>장착된 명함 코드</summary>
 		public Int32 idCard;
-		/// <summary>대표 화보 사진의 매거진 종류      (일반 프로필, Son 프로필)</summary>
+		/// <summary>프로필 종류      (일반 프로필, Son 프로필)</summary>
 		public EquipKind profileKind;
 		/// <summary>장착된 프로필 이미지 코드</summary>
 		public Int32 profile;
@@ -42,7 +42,7 @@ namespace Snowballs.Network.Dto
 		/// <param name="stageLevel">플레이어 스테이지 레벨</param>
 		/// <param name="challengeLevel">플레이어 챌린지 레벨</param>
 		/// <param name="idCard">장착된 명함 코드</param>
-		/// <param name="profileKind">대표 화보 사진의 매거진 종류      (일반 프로필, Son 프로필)</param>
+		/// <param name="profileKind">프로필 종류      (일반 프로필, Son 프로필)</param>
 		/// <param name="profile">장착된 프로필 이미지 코드</param>
 		/// <param name="bestSonCards">베스트 Son카드</param>
 		/// <param name="collectCount">보유한 카드 종류 수</param>

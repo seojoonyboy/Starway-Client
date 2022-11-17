@@ -724,13 +724,13 @@ namespace Snowballs.Network
 		}
 
 
-		public void GetMagazineList(Action<ResponseDto<MagazineListDto>> callback)
+		/*public void GetMagazineList(Action<ResponseDto<MagazineListDto>> callback)
 		{
 			GameMagazine.GetList((response) =>
 			{
 				callback(response);
 			});
-		}
+		}*/
 
 
 		public void SetStageMagazineMessage(RequestDto<MagazineDto> requestDto, Action<ResponseDto<String>> callback)
@@ -760,13 +760,13 @@ namespace Snowballs.Network
 		}*/
 
 
-		public void GetCardList(Action<ResponseDto<CardListDto>> callback)
+		/*public void GetCardList(Action<ResponseDto<CardListDto>> callback)
 		{	
 			GameCard.GetCardList((response) =>
 			{
 				callback(response);
 			});
-		}
+		}*/
 
 
 		public void GetConnectUrl(Action<ResponseDto<String>> callback)

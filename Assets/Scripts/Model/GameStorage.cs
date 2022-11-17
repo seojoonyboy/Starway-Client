@@ -1534,8 +1534,9 @@ namespace com.snowballs.SWHJ.client.model
             if(itemDtos == null) return;
             
             foreach (var itemDto in itemDtos)
-            {
-                switch (itemDto.connectCode)
+            { 
+                // 바꾸면 안됨. 위험.
+                switch (itemDto.code)
                 {
                     case (int)PaymentItem.Gold:
                         this.gold = itemDto;
