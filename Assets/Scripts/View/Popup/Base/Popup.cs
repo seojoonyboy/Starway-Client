@@ -365,6 +365,14 @@ public class Popup : View
                 GoodsView.Instance.Show();
                 GoodsView.Instance.MailBox.SetActive(true);
             }
+            else
+            {
+                //시작 직전 팝업이 떠 있는 상태에서는 GoodsView를 강제로 유지시켜 준다.
+                if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
+                {
+                    GoodsView.Instance.Show();
+                }
+            }
         }
         else
         {
