@@ -27,6 +27,10 @@ namespace com.snowballs.SWHJ.client.view
         // 오직 상점에서만 효과를 나타내기 위한 변수
         public static bool shopCheck = false;
 
+        public static bool recommendCheck = true;
+        public static bool mileageCheck = true;
+        public static bool goldDiaCheck = true;
+
         public ShopMileagePanelView MileagePanelView
         {
             get
@@ -62,6 +66,11 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text resourceTextOn, resourceTextOff;
         [SerializeField] private TMP_Text mileageTextOn, mileageTextOff;
 
+        private void Update()
+        {
+            
+        }
+
         public void SetText(string recommendText, string resourceText, string mileageText)
         {
             this.recommendTextOff.text = this.recommendTextOn.text = recommendText;
@@ -71,34 +80,50 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnClickRecommendPanelBtn()
         {
-            CommonProcessController.PlayButtonSound();
-            effectCheck = false;
-            mileageHelp.SetActive(false);
-            this._Toggle(ToggleType.Recommend);
-            this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
-            
+            mileageCheck = true;
+            goldDiaCheck = true;
+            if (recommendCheck)
+            {
+                CommonProcessController.PlayButtonSound();
+                effectCheck = false;
+                mileageHelp.SetActive(false);
+                this._Toggle(ToggleType.Recommend);
+                this.DoEvent(ToggleType.Recommend, this.recommendPanelBtn.gameObject);
+            }
+            recommendCheck = false;
         }
         
 
         public void OnClickResourcePanelBtn()
         {
-            CommonProcessController.PlayButtonSound();
-            resourceScroll.verticalNormalizedPosition = 1;
-            shopCheck = true;
-            mileageHelp.SetActive(false);
-            this._Toggle(ToggleType.Resource);
-            this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
-            
+            mileageCheck = true;
+            recommendCheck = true;
+            if (goldDiaCheck)
+            {
+                CommonProcessController.PlayButtonSound();
+                resourceScroll.verticalNormalizedPosition = 1;
+                shopCheck = true;
+                mileageHelp.SetActive(false);
+                this._Toggle(ToggleType.Resource);
+                this.DoEvent(ToggleType.Resource, this.resourcePanelBtn.gameObject);
+            }
+            goldDiaCheck = false;
         }
 
         public void OnClickMileagePanelBtn()
         {
-            CommonProcessController.PlayButtonSound();
-            mileageScroll.verticalNormalizedPosition = 1;
-            shopCheck = true;
-            mileageHelp.SetActive(true);
-            this._Toggle(ToggleType.Mileage);
-            this.DoEvent(ToggleType.Mileage, this.mileageToggleBtn.gameObject);
+            goldDiaCheck = true;
+            recommendCheck = true;
+            if (mileageCheck)
+            {
+                CommonProcessController.PlayButtonSound();
+                mileageScroll.verticalNormalizedPosition = 1;
+                shopCheck = true;
+                mileageHelp.SetActive(true);
+                this._Toggle(ToggleType.Mileage);
+                this.DoEvent(ToggleType.Mileage, this.mileageToggleBtn.gameObject);
+            }
+            mileageCheck = false;
         }
 
         public void _Toggle(ToggleType type)

@@ -50,33 +50,38 @@ public class ProfileManagePopup : Popup
     
     public void OnEquip()
     {
-        // ?????????? ?????? ?????? ???????? ????
-        switch (ProfilePopup.profileSortCount)
+        for(int i=0; i<ProfilePopup.instance.getData.Count; i++)
         {
-            case (int)ProfileSortType.ProfileGet:
-                for (int i = 0; i < ProfilePopup.instance.getData.Count; i++)
-                {
-                    ProfilePopup.instance.getData[i].isEquipped = false;
-                    if (ProfilePopup.instance.getData[i].profileCode == param.profileCode)
-                    {
-                        ProfilePopup.instance.getData[i].isEquipped = true;
-                        GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.getData[i].profileCode;
-                    }
-                }
-                break;
-            default:
-                for (int i = 0; i < ProfilePopup.instance._maxCount; i++)
-                {
-                    ProfilePopup.instance.data[i].isEquipped = false;
-                    if (ProfilePopup.instance.data[i].profileCode == param.profileCode)
-                    {
-                        ProfilePopup.instance.data[i].isEquipped = true;
-                        GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.data[i].profileCode;
-                    }
-                }
-                break;
+            ProfilePopup.instance.getData[i].isEquipped = false;
         }
-            
+        for (int i = 0; i < ProfilePopup.instance.data.Count; i++)
+        {
+            ProfilePopup.instance.data[i].isEquipped = false;
+        }
+
+        // ?????????? ?????? ?????? ???????? ????
+        for (int i = 0; i < ProfilePopup.instance.profilePools.Count; i++)
+        {
+            if (ProfilePopup.instance.profilePools[i].Code == param.profileCode)
+            {
+                param.isEquipped = true;
+                GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.profilePools[i].Code;
+                switch (ProfilePopup.profileSortCount)
+                {
+                    case (int)ProfileSortType.ProfileGet:
+                        var getIndex = ProfilePopup.instance.getData.FindIndex(a => a.profileCode == param.profileCode);
+                        ProfilePopup.instance.getData[getIndex].isEquipped = true;
+                        break;
+                    default:
+                        var dataIndex = ProfilePopup.instance.data.FindIndex(a => a.profileCode == param.profileCode);
+                        ProfilePopup.instance.data[dataIndex].isEquipped = true;
+                        break;
+
+                }
+                
+            }
+        }
+        
         // ?????? ??????
         ProfilePopup.instance._scroller.ReloadData();
     }

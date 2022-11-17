@@ -65,6 +65,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public List<Params> data => this._data;
     public List<Params> getData => this.profileGetData;
 
+    public List<ProfileSon> profilePools = new List<ProfileSon>();
+
     private List<int> selectMember= new List<int>();
 
     [SerializeField] private GameObject bg;
@@ -87,7 +89,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 
-        var profilePools = profileStorage.GetProfileList();
+        profilePools = profileStorage.GetProfileList();
 
         InitList();
         foreach(var allList in profilePools)
