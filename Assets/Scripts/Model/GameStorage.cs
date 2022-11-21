@@ -1139,6 +1139,11 @@ namespace com.snowballs.SWHJ.client.model
 
             }
 
+            if (this.playerSubDto.sonThemeRewards != null)
+            {
+                GameStorage.ThemeStorage.SetThemeRewardList(this.playerSubDto.sonThemeRewards);
+            }
+
             this._idCard = new IDCardInfoSon();
             this.UpdatePlayerResource(this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.UsableItem).ToArray());//(this.playerDto.usableItems);
             this.UpdateActiveItemInfo(this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray());//(this.playerDto.activeItems);
@@ -6744,6 +6749,11 @@ namespace com.snowballs.SWHJ.client.model
                         case ItemDataItemType.Card:
                         case ItemDataItemType.CardSon:
                             AddCardItem(acquiredDto.sonCards);
+                            if (acquiredDto.items != null)
+                            {
+                                AddActiveItem(acquiredDto.items);
+                                AddUsableItem(acquiredDto.items);
+                            }
                             break;
 
                         case ItemDataItemType.Profile:
@@ -7493,6 +7503,9 @@ namespace com.snowballs.SWHJ.client.model
 
         public List<ThemeInfoData> ThemeInfoDisplayList;
 
+        // 보상 받은 테마 보상 리스트.
+        //public List<int> ThemeRewards;
+
         public ThemeStorage()
         {
             var themeInfoSheetData = SBDataSheet.Instance.ThemeInfoSon;
@@ -7517,7 +7530,7 @@ namespace com.snowballs.SWHJ.client.model
 
             public List<MyCardStorage.CardItem> CardItems;
 
-
+            public bool isRewardReceived;
 
             public ThemeInfoData(ThemeInfoSon data)
             {
@@ -7705,6 +7718,22 @@ namespace com.snowballs.SWHJ.client.model
                 }
                 return count;
             }
+        }
+
+        public void SetThemeRewardList(int[] rewards)
+        {
+           if(rewards != null && rewards.Length > 0)
+            {
+                for(int i = 0; i < rewards.Length; i++)
+                {
+                    ThemeInfoMap[rewards[i]].isRewardReceived = true;
+                }        
+            }
+        }
+
+        public void AddThemeRewardList(int code)
+        {
+            ThemeInfoMap[code].isRewardReceived = true;
         }
     }
 

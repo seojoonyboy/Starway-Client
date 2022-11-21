@@ -44,8 +44,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     private int maxCount;
     public int _maxCount => this.maxCount;
-    [SerializeField] private int screenMaxCount = 40;
-
+    [SerializeField] private int screenMaxCount = 0;
     public enum ProfileSortType
     {
         ProfileGet = 0,
@@ -84,9 +83,12 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         
         SetData();
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f, bg);
+        screenMaxCount = scroller.EndDataIndex*4;
+        SBDebug.Log(screenMaxCount);
     }
     public void SetData()
     {
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 

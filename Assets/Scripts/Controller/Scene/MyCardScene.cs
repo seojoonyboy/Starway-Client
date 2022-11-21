@@ -974,7 +974,7 @@ namespace com.snowballs.SWHJ.presenter
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
                     //GameHistory Ack 체크
-                    HistoryDto dto = new HistoryDto("CardGradeReward", selectedCard.cardID * 100 + index + 1);
+                    HistoryDto dto = new HistoryDto("CardGradeRewardSon", selectedCard.cardID * 100 + index + 1);
                     RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
                     var networkManager = GameScene.Instance.NetworkManager;
                     networkManager.Ack(requestDto, ackResponse =>
@@ -1646,6 +1646,37 @@ namespace com.snowballs.SWHJ.presenter
             // int index = int.Parse(go.name);
 
             SBDebug.Log("Index = " + dataIndex);
+
+            var networkManager = GameScene.Instance.NetworkManager;
+      
+            CodeDto dto = new CodeDto(GameStorage.ThemeStorage.ThemeSortList[dataIndex].ThemeData.Code);
+
+            RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+            networkManager.ThemeReward(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    LoadingIndicator.Hide();
+
+                    ViewController.OpenRewardPopup(response.data, () =>
+                    {
+                        GameStorage.ItemStorage.GetReward(response.data);
+                    });
+
+                    GameStorage.ThemeStorage.AddThemeRewardList(GameStorage.ThemeStorage.ThemeSortList[dataIndex].ThemeData.Code);
+
+                    this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshScroll();
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
+
         }
 
 
@@ -3586,7 +3617,14 @@ namespace com.snowballs.SWHJ.presenter
                 // 보상 여부에 따른 추가 코드 필요.
                 if (GameStorage.ThemeStorage.ThemeSortList[dataIndex].IsAchieve)
                 {
-                    param.state = MyCardThemeCellView.RewardState.Avaliable;
+                    if (GameStorage.ThemeStorage.ThemeSortList[dataIndex].isRewardReceived)
+                    {
+                        param.state = MyCardThemeCellView.RewardState.Received;
+                    }
+                    else
+                    {
+                        param.state = MyCardThemeCellView.RewardState.Avaliable;
+                    }
                 }
                 else
                 {
