@@ -118,6 +118,7 @@ namespace com.snowballs.SWHJ.client.view
 
         IEnumerator WaitEffect()
         {
+            DOTween.Rewind("Shop");
             yield return null;
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.SHOP, this.gameObject, 0, 0, this.gameObject.name);
 
