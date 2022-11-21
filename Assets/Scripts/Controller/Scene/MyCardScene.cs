@@ -235,12 +235,15 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
+
+                if (param.Code == 65)
+                {
+                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                    showParam.AddShowList(PaymentItem.DecoTicket);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
+                    showParam.AddShowList(PaymentItem.Gold);
+                    GoodsView.Instance.Show(showParam);
+                }
             });
         }
 
@@ -449,12 +452,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -1280,12 +1277,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -1444,6 +1435,13 @@ namespace com.snowballs.SWHJ.presenter
 
                     DotController.RemoveCard(this.selectedCard.cardID);
                     previousState = STATE.Main;
+                    
+                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                    showParam.AddShowList(PaymentItem.DecoTicket);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
+                    showParam.AddShowList(PaymentItem.Gold);
+                    GoodsView.Instance.Show(showParam);
+                    
                     this.StateChange(STATE.SelectCard);
 
                     break;
@@ -1473,7 +1471,6 @@ namespace com.snowballs.SWHJ.presenter
                     DotController.RemoveCard(this.selectedCard.cardID);
                     previousState = STATE.CardBook;
                     this.StateChange(STATE.SelectCard);
-
                     break;
             }
         }
@@ -1509,12 +1506,6 @@ namespace com.snowballs.SWHJ.presenter
                         return this.GetMyCardParam(index);
                     });*/
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -1550,12 +1541,6 @@ namespace com.snowballs.SWHJ.presenter
                     });*/
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -1732,12 +1717,6 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.CardBookThemeScrollerSetData();
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
