@@ -2118,6 +2118,44 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             GameStorage.MyCardStorage.PreAutoBattleEuqip();
+        
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            var delegateList = GameStorage.MyCardStorage.GetCurrnetBattleDelegateListDto();
+            List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+            for (int i = 0; i < delegateList.list.Length; i++)
+            {
+                CodeIndexDto valueDto = new CodeIndexDto(delegateList.list[i].code, delegateList.list[i].index);
+                valueDtoList.Add(valueDto);
+            }
+            SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.SCORE_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+            RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+
+            networkManager.Equip(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    LoadingIndicator.Hide();
+
+                    GameStorage.MyCardStorage.AutoBattleEquip();
+
+                    Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                    this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
+
+
+            /*GameStorage.MyCardStorage.PreAutoBattleEuqip();
 
             GameStorage.MyCardStorage.AutoBattleEquip();
 
@@ -2155,7 +2193,7 @@ namespace com.snowballs.SWHJ.presenter
 
             Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
 
-            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());*/
 
         }
 
@@ -2166,12 +2204,40 @@ namespace com.snowballs.SWHJ.presenter
                 return;
             }
 
-            GameStorage.MyCardStorage.ReleaseAllBattleLeader();
+            var networkManager = GameScene.Instance.NetworkManager;
 
-            Toast.Active(LocaleController.GetSystemLocale(17), 0.8f);
+            CardDelegateListDto listDto = GameStorage.MyCardStorage.AllReleaseBattleDelegateListDto();
 
-            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+            List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+            for (int i = 0; i < listDto.list.Length; i++)
+            {
+                CodeIndexDto valueDto = new CodeIndexDto(listDto.list[i].code, listDto.list[i].index);
+                valueDtoList.Add(valueDto);
+            }
+            SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.SCORE_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
 
+            RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+
+            networkManager.Equip(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    GameStorage.MyCardStorage.ReleaseAllBattleLeader();
+                    LoadingIndicator.Hide();
+
+                    Toast.Active(LocaleController.GetSystemLocale(17), 0.8f);
+
+                    this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
         }
 
         void OnBattleDeckBonusScore(GameObject go)

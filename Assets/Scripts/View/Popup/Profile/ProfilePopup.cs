@@ -44,6 +44,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     private int maxCount;
     public int _maxCount => this.maxCount;
+    [SerializeField] private int screenMaxCount = 40;
 
     public enum ProfileSortType
     {
@@ -112,14 +113,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.tex = texture;
             });
 
-            if (!playerStorage.CheckMyProfile(otherPlayerItem.profileCode))
-            {
-                otherPlayerItem.isLocked = true;
-            }
-            else
-            {
-                otherPlayerItem.isLocked = false;
-            }
+            otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
+
             if(otherPlayerItem.isExist)
                 FilterCheck(otherPlayerItem);
         }
@@ -130,7 +125,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         this.scroller.ReloadData();
     }
-
+    
     public void FilterCheck(Params p)
     {
         switch (profileSortCount)
@@ -142,11 +137,9 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     filterPlus.SetActive(false);
                     filterCheck.SetActive(true);
                     // 프로필 고른것과 연동
-                    if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.profile)
-                    {
-                        p.isEquipped = true;
-                    }
-                    if (selectMember.Count == 0)
+                    p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
+
+                    if (selectMember.Count.Equals(0))
                     {
                         profileGetData.Add(p);
                     }
@@ -154,30 +147,22 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     {
                         for (int j = 0; j < selectMember.Count; j++)
                         {
-                            if (p.artistCode == selectMember[j] + 1)
+                            if (p.artistCode.Equals(selectMember[j] + 1))
                                 profileGetData.Add(p);
                         }
                     }
                 }
-                if (profileGetData.Count > 40)
-                {
-                    shadowImage.SetActive(true);
-                }
-                else
-                {
-                    shadowImage.SetActive(false);
-                }
+                shadowImage.SetActive(profileGetData.Count > screenMaxCount ? true : false);
                 break;
             case (int)ProfileSortType.ProfileNotGet:
                 if (p.isLocked)
                 {
                     filterPlus.SetActive(false);
                     filterCheck.SetActive(true);
-                    if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.profile)
-                    {
-                        p.isEquipped = true;
-                    }
-                    if (selectMember.Count == 0)
+                    
+                    p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
+                    
+                    if (selectMember.Count.Equals(0))
                     {
                         profileNotGetData.Add(p);
                     }
@@ -185,49 +170,37 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     {
                         for (int j = 0; j < selectMember.Count; j++)
                         {
-                            if (p.artistCode == selectMember[j] + 1)
+                            if (p.artistCode.Equals(selectMember[j] + 1))
                                 profileNotGetData.Add(p);
                         }
                     }
                 }
-                if (profileNotGetData.Count > 40)
-                {
-                    shadowImage.SetActive(true);
-                }
-                else
-                {
-                    shadowImage.SetActive(false);
-                }
+                shadowImage.SetActive(profileNotGetData.Count > screenMaxCount ? true : false);
                 break;
             default:
                 filterPlus.SetActive(false);
                 filterCheck.SetActive(true);
-                if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.profile)
+                
+                p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
+
+                filterPlus.SetActive(selectMember.Count.Equals(0));
+                filterCheck.SetActive(!selectMember.Count.Equals(0));
+
+                if(selectMember.Count.Equals(0))
                 {
-                    p.isEquipped = true;
-                }
-                if (selectMember.Count == 0)
-                {
-                    data.Add(p);
-                    filterPlus.SetActive(true);
-                    filterCheck.SetActive(false);
+                    data.Add(p); 
                 }
                 else
                 {
                     for (int j = 0; j < selectMember.Count; j++)
                     {
-                        if (p.artistCode == selectMember[j]+1)
+                        if (p.artistCode.Equals(selectMember[j] + 1))
+                        {
                             data.Add(p);
+                        }
                     }
                 }
-                if (data.Count > 40)
-                {
-                    shadowImage.SetActive(true);
-                }
-                else
-                {
-                    shadowImage.SetActive(false);
-                }
+                shadowImage.SetActive(data.Count > screenMaxCount ? true : false);
                 break;
         }
     }
@@ -275,7 +248,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     // 첫번째 FilterPopup 호출
     public void OpenProfileFilter() 
     {
-
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
         param = ViewController.GetMyProfileFilterParam(this.profileList);
@@ -291,34 +263,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 var param = filterPopup.GetParam();
 
                 this.profileList = param.selectedList;
-
+  
                 if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
-                    // 아무것도 선택 안됬을때
-                    if (des.Count == 0)
-                    {
-                        filterPlus.SetActive(true);
-                        filterCheck.SetActive(false);
-                        profileSortCount = 2;
-                        ProfileSortSetting(param);
-                    }
-                    else
-                    {
-                        switch (des[0])
-                        {
-                            case (int)ProfileSortType.ProfileGet:
-                                profileSortCount = des[0];
-                                ProfileSortSetting(param);
-                                break;
-
-                            case (int)ProfileSortType.ProfileNotGet:
-                                profileSortCount = des[0];
-                                ProfileSortSetting(param);
-                                break;
-                        }
-                    }
+                    profileSortCount = des.Count.Equals(0) ? 2 : des[0];
+                    filterPlus.SetActive(des.Count.Equals(0));
+                    filterCheck.SetActive(!des.Count.Equals(0));
+                    ProfileSortSetting(param);   
                 }
-                
             }
         });
 
@@ -327,18 +279,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     {
         if (param.selectedList.TryGetValue(FilterType.Member, out List<int> selMember))
         {
-            if (selMember.Count == 0)
+            if (!selMember.Count.Equals(0))
             {
-                SetData();
-            }
-            else
-            {
-                for (int i = 0; i < selMember.Count; i++)
+                foreach (var member in selMember)
                 {
-                    selectMember.Add(selMember[i]);
+                    selectMember.Add(member);
                 }
-                SetData();
             }
+            SetData();
         }
     }
     public void InitList()

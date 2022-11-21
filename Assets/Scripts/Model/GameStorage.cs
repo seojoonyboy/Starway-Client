@@ -1196,7 +1196,7 @@ namespace com.snowballs.SWHJ.client.model
             this.PlayerSubDto.pass = passDto;
             
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            //eventStorage.UpdatePassEventData(passDto);
+            eventStorage.UpdatePassEventData(passDto);
         }
 
         public void UpdateUsableItems(ItemDto[] items)
@@ -4090,6 +4090,25 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
+        public CardDelegateListDto GetCurrnetBattleDelegateListDto()
+        {
+            List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+            for (int i = 0; i < PreBattleLeaderCards.Count; i++)
+            {
+                if (PreBattleLeaderCards[i] != null)
+                {
+                    CardDelegateDto dtd = new CardDelegateDto(PreBattleLeaderCards[i].cardID, i + 1);
+
+                    delegateDto.Add(dtd);
+                }
+            }
+
+            CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+            return listDto;
+        }
+
 
         public void PreAutoBestEuqip()
         {
@@ -4176,7 +4195,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.BlockRemoveScore * l.GradeRatio < r.BlockRemoveScore * r.GradeRatio) ? 1 : (l.BlockRemoveScore * l.GradeRatio > r.BlockRemoveScore * r.GradeRatio) ? -1 : l.cardID.CompareTo(r.cardID);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4342,6 +4361,26 @@ namespace com.snowballs.SWHJ.client.model
 
             return listDto;
         }
+
+        public CardDelegateListDto AllReleaseBattleDelegateListDto()
+        {
+            List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+            for (int i = 0; i < BattleLeaderCards.Count; i++)
+            {
+                if (BattleLeaderCards[i] != null)
+                {
+                    CardDelegateDto dtd = new CardDelegateDto(BattleLeaderCards[i].cardID, -1);
+
+                    delegateDto.Add(dtd);
+                }
+            }
+
+            CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+            return listDto;
+        }
+
 
         public int MaxRankCount
         {
@@ -6453,7 +6492,8 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdatePassEventData(PassDto newPassDto)
         {
             if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return;
-
+            if(newPassDto == null) return;
+            
             var targetIndex = this.PassEventDisplayList.FindIndex(x => x.Code == newPassDto.code);
             
             if(targetIndex != -1)

@@ -430,7 +430,7 @@ namespace com.snowballs.SWHJ.presenter
             GameScene.Instance.MaskController.OnFadeIn(false, () =>
             {
                 List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-                int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+                int loadingImageIndex = UnityEngine.Random.Range(17, 20);
                 var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
                 pathList.Add(imagePath);
 
@@ -792,7 +792,8 @@ namespace com.snowballs.SWHJ.presenter
                     GameScene.Instance.MaskController.OnFadeIn(false, () =>
                     {
                         List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-                        int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+                        
+                        int loadingImageIndex = UnityEngine.Random.Range(1, 16);
                         var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
                         pathList.Add(imagePath);
 
