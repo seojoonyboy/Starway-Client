@@ -14,6 +14,10 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
         [SerializeField] private GameObject normalClearAnimObj;
         [SerializeField] private Animator normalClearAnimator;
+        [SerializeField] private RectTransform bgRect;
+        
+        private const float bgWidth = 1661.0f;
+        private const float bgHeight = 1920.0f;
         
         private Action onClickToExitCallback;
 
@@ -30,12 +34,22 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
             this.InitScores(p);
+            this.InitBg();
             
             touchToExitText
                 .DOColor(
                     new Color32(255, 255, 255, 0), 1.0f)
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
+        }
+
+        private void InitBg()
+        {
+            float screenHeight = PopupRoot.Instance.GetHeight();
+            float textureRatio = bgHeight / bgWidth;
+
+            float targetWidth = screenHeight / textureRatio;
+            this.bgRect.sizeDelta = new Vector2(targetWidth, screenHeight);
         }
 
         public override void PlayAnim()

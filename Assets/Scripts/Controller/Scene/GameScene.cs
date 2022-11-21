@@ -1043,6 +1043,10 @@ namespace com.snowballs.SWHJ.presenter
         public void RefreshGoodsView()
         {
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+            if (playerStorage == null)
+                return;
+
             var playerGold = (int)playerStorage.Gold;
             var playerDia = (int)playerStorage.Diamond;
             var playerHeart = (int)playerStorage.Heart;
