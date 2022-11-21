@@ -1214,6 +1214,10 @@ public static class ViewController
 
             // 카드는 보여줄필요 없으니까 빼준다.
             var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon);
+
+            if(isSkipCard)
+                showItems = showItems.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.LevelUpItem);
+
             ViewController.OpenRewardPopup(showItems, () =>
             {
                 ViewController.CheckSpecialMagazinePicture(showItems);
