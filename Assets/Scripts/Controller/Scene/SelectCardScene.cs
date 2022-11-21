@@ -274,7 +274,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.isReceiveAvaliable = false;
                 param.eventDescText = string.Format(LocaleController.GetLocale(eventData.First().GetProductLocaleByGachaEventLocale()), eventData.First().Value);
-                param.maxValueText = string.Format("/{0}", eventData.Last().Value);
+                param.maxValueText = string.Format("/{0}", eventData.First().Value);
                 param.valueText = "0";
                 param.eventCountTitle = LocaleController.GetSystemLocale(482);
                 param.eventRewardTitle = LocaleController.GetSystemLocale(481);

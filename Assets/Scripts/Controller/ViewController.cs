@@ -1182,7 +1182,7 @@ public static class ViewController
     public static void OpenRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false, string headerText = null)
     {
         // 카드가 있을경우 카드 먼저 보여준다.
-        if (rewards.cards != null && rewards.cards.Length > 0 && !isSkipCard)
+        if (rewards.sonCards != null && rewards.sonCards.Length > 0 && !isSkipCard)
         {
             ViewController.OpenCardRewardPopup(rewards, () =>
             {
@@ -1191,7 +1191,7 @@ public static class ViewController
                 // 카드는 보여줄필요 없으니까 빼준다.
                 var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon);
 
-                if (showItems == null || showItems.Count == 0)
+            if (showItems == null || showItems.Count == 0)
                 {
                     if (callback != null) callback();
                 }
@@ -1213,8 +1213,7 @@ public static class ViewController
             List<VariationItemDto> items = rewards.acquiredItems.ToList();
 
             // 카드는 보여줄필요 없으니까 빼준다.
-            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon && 
-                                                                  (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.LevelUpItem);
+            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon);
             ViewController.OpenRewardPopup(showItems, () =>
             {
                 ViewController.CheckSpecialMagazinePicture(showItems);
@@ -1302,7 +1301,7 @@ public static class ViewController
 
         param.rewardParams = new List<CardRewardItemView.Param>();
 
-        List<CardDto> cards = rewards.cards.ToList();
+        List<SonCardDto> cards = rewards.sonCards.ToList();
 
         List<VariationItemDto> items = rewards.acquiredItems.ToList();
 
