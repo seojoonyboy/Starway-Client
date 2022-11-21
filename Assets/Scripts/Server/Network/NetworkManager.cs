@@ -1019,7 +1019,7 @@ namespace Snowballs.Network
 							}
 							break;
 
-						case "CardGacha":
+						case "CardGachaSon":
 							if (GameScene.unreceivedCardGachaReward != null)
 							{
 								var targetItem = GameScene.unreceivedCardGachaReward.Find(x => x.value == requestDto.data.no);

@@ -4799,6 +4799,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LobbySubIcon
       objectReference: {fileID: 0}
+    - target: {fileID: 8725620016835217031, guid: 7042a523c673b7e428684a8ce43cba3d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7042a523c673b7e428684a8ce43cba3d, type: 3}
 --- !u!224 &1747791841 stripped

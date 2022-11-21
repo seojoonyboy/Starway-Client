@@ -6733,7 +6733,7 @@ namespace com.snowballs.SWHJ.client.model
                     switch ((ItemDataItemType)data.ItemType)
                     {
                         case ItemDataItemType.UsableItem:
-                            AddUsableItem(acquiredDto.items);
+                            //AddUsableItem(acquiredDto.items);
                             isConsumeItem = true;
                             if (acquiredDto.acquiredItems[i].code == (int)PaymentItem.Heart)
                             {
@@ -6742,18 +6742,18 @@ namespace com.snowballs.SWHJ.client.model
                             break;
 
                         case ItemDataItemType.ActiveItem:
-                            AddActiveItem(acquiredDto.items);
+                            //AddActiveItem(acquiredDto.items);
                             isAddActiveItem = true;
                             break;
 
                         case ItemDataItemType.Card:
                         case ItemDataItemType.CardSon:
                             AddCardItem(acquiredDto.sonCards);
-                            if (acquiredDto.items != null)
+                          /*  if (acquiredDto.items != null)
                             {
-                                AddActiveItem(acquiredDto.items);
-                                AddUsableItem(acquiredDto.items);
-                            }
+                                isConsumeItem = true;
+                                isAddActiveItem = true;
+                            }*/
                             break;
 
                         case ItemDataItemType.Profile:
@@ -6769,19 +6769,23 @@ namespace com.snowballs.SWHJ.client.model
 
                         case ItemDataItemType.LevelUpItem:
                         case ItemDataItemType.EnhanceItem:
-                            AddActiveItem(acquiredDto.items);
+                           // AddActiveItem(acquiredDto.items);
                             isAddActiveItem = true;
                             break;
                     }
                 }
             }
-
+            if (acquiredDto.items != null)
+            {
+                AddUsableItem(acquiredDto.items);
+                AddActiveItem(acquiredDto.items);
+            }
             // 안전장치.
-            if (acquiredDto.usableItems != null)
+            /*if (acquiredDto.usableItems != null)
             {
                 AddUsableItem(acquiredDto.items);
                 isConsumeItem = true;
-            }
+            }*/
 
             if (isConsumeItem)
             {
