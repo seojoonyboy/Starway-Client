@@ -21,6 +21,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public static BusinessPopup instance = null;
     [SerializeField] private EnhancedScroller scroller;
     public EnhancedScroller _scroller => this.scroller;
+    
 
     // 스크롤에서 생성되어지는 프리팹
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
@@ -60,17 +61,18 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         None,
     }
     public static int sortCount=-1;
-    public int screenMaxCount=24;
+    public int screenMaxCount = 0;
 
     public override void OnOpen()
     {
         instance = this;
 
         this.scroller.Delegate = this;
-
+        
         base.OnOpen();
         SetData();
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f,bg);
+        screenMaxCount = scroller.EndDataIndex * 3;
     }
 
 
