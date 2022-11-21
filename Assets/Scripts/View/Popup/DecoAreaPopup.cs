@@ -14,6 +14,7 @@ public class DecoAreaPopup : Popup
         public CardGradeType grade;
 
         public int levelSection;
+        public string levelSectionText;
         public string gradeText;
 
         public string descText;
@@ -30,6 +31,8 @@ public class DecoAreaPopup : Popup
     [SerializeField] private SpriteMulti levelIconsSprite;
 
     [SerializeField] private TMP_Text descText;
+
+    [SerializeField] private TMP_Text levelSectionText;
 
     [SerializeField] private List<DecoAreaItemView> items;
 
@@ -56,7 +59,7 @@ public class DecoAreaPopup : Popup
                 this.levelIcons[i].sprite = this.levelIconsSprite.GetSprite(0);
             }
         }
-
+        this.levelSectionText.text = param.levelSectionText;
 
         this.descText.text = param.descText;
 

@@ -1763,6 +1763,7 @@ MonoBehaviour:
   - {fileID: 8331139497976629801}
   levelIconsSprite: {fileID: 1341336903606012106}
   descText: {fileID: 5539011159100103608}
+  levelSectionText: {fileID: 6710897990951492035}
   items:
   - {fileID: 509561274585403656}
   - {fileID: 2330378152632638306}
@@ -5267,7 +5268,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -33.1, y: 0}
-  m_SizeDelta: {x: 364.1, y: 60}
+  m_SizeDelta: {x: 147.44, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5888771772933872616
 CanvasRenderer:
@@ -5324,12 +5325,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 30
   m_fontSizeBase: 42
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 14
-  m_fontSizeMax: 40
+  m_fontSizeMax: 30
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512

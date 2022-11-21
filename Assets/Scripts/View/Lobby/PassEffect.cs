@@ -92,6 +92,8 @@ public class PassEffect : MonoBehaviour
 
             IEnumerator _Taks()
             {
+                if(this.fromObj == null) yield break;
+                
                 float time = Time.deltaTime;
                 float duration = 1.0f;
             
@@ -101,8 +103,6 @@ public class PassEffect : MonoBehaviour
                 copiedFromObj.transform.localScale = Vector3.one;
             
                 RectTransform rectFromObj = copiedFromObj.AddComponent<RectTransform>();
-                if(this.fromObj == null) yield break;
-                
                 rectFromObj.transform.position = this.fromObj.transform.position;
 
                 GameObject copiedToObj = new GameObject();
