@@ -6758,6 +6758,7 @@ namespace com.snowballs.SWHJ.client.model
                             break;
 
                         case ItemDataItemType.LevelUpItem:
+                        case ItemDataItemType.EnhanceItem:
                             AddActiveItem(acquiredDto.items);
                             isAddActiveItem = true;
                             break;

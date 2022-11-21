@@ -69,11 +69,6 @@ public class PackageBuyPopup : Popup
         if(param.data.InAppBool)
         {
             this.infomation.text = param.infomationText;
-            this.buyButton.transform.localPosition = new Vector3(0f, -638f, 0f);
-        }
-        else
-        {
-            this.buyButton.transform.localPosition = new Vector3(0f, -566f, 0f);
         }
 
         if (param.endTime == DateTime.MaxValue)
