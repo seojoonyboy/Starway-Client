@@ -73,7 +73,7 @@ public class TextInpupPopup : Popup
         {
             this.costIconGroupObj.SetActive(true);
             //Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_DIAMOND.ToString());
-            Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_COIN.ToString());
+            Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_DIAMOND.ToString());
             confirmBtnIcon.sprite = spr;
         }
         else { this.costIconGroupObj.SetActive(false); }
