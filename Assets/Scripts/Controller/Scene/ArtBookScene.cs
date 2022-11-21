@@ -1191,8 +1191,10 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (result.isOnOk)
                 {
-
+                    
                 }
+                
+                GoodsView.Instance.Hide();
             });
         }
 

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using Snowballs.Network.Dto;
@@ -214,6 +215,9 @@ public class ReNewPlayerInfoPopup : Popup
         GameStorage.EnjoyCardType = EnjoyCardType.Yours;
 
         UnityEngine.SceneManagement.SceneManager.sceneUnloaded += OnSceneUnloaded;
+
+        GameScene.Instance.LockBackButton();
+
         StartCoroutine(LoadScene());
     }
 
@@ -222,6 +226,7 @@ public class ReNewPlayerInfoPopup : Popup
         UnityEngine.SceneManagement.SceneManager.sceneUnloaded -= OnSceneUnloaded;
 
         this.gameObject.SetActive(true);
+        GameScene.Instance.UnLockBackButton();
     }
 
     public IEnumerator LoadScene()
