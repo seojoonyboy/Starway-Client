@@ -496,8 +496,9 @@ namespace com.snowballs.SWHJ.presenter
 
         private IEnumerator LoadLoginScene()
         {
+            LoadingIndicator.Show();
             yield return new WaitForSeconds(1.0f);
-            SceneController.OpenScene(SceneController.Scene.Login);
+            SceneController.OpenScene(SceneController.Scene.Login, () => { });
         }
     }
 }

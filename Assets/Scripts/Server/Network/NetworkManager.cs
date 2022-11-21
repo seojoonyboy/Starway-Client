@@ -607,6 +607,7 @@ namespace Snowballs.Network
 
 			if (isNewAccount)
 			{
+				LoadingIndicator.Hide();
 				OpenNicknamePopup();
 			}
 			else
