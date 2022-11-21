@@ -89,7 +89,7 @@ namespace com.snowballs.SWHJ.type
 		EnhanceItem = 11,    // 카드 돌파 아이템.
 		CardSon = 12,			// 신규 카드.
 		ProfileSon = 13,         // 신규 프로필.
-        IdCard= 14,         // 신규 명함.
+        IdCard= 16,         // 신규 명함.
     }
 
 	// 추천상점 상품 타입.
