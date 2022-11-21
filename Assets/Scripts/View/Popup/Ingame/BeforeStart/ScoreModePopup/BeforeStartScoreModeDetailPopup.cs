@@ -59,6 +59,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
         public ScoreModeStageSon scoreModeStageSon;
         public string stageJsonData;
         public Texture2D thumbnailTexure;
+
+        public Popup parentPopup;
     }
 
     public override void OnOpen()
@@ -326,13 +328,17 @@ public class BeforeStartScoreModeDetailPopup : Popup
             playerStorage.SlotItem3
         };
 
+        var pB = paramBuffer as Params;
+        
         for (int i = 0; i < this.boosterItemViews.Length; i++)
         {
             BoosterItemView.Params p = new BoosterItemView.Params();
             p.code = codes[i];
             p.amount = amounts[i];
 
-            p.pop = this;
+            p.hideListPopup = new List<Popup>();
+            p.hideListPopup.Add(pB.parentPopup);
+            p.hideListPopup.Add(this);
 
             p.refresh = () =>
             {

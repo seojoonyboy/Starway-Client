@@ -62,7 +62,7 @@ public class BoosterItemView : MonoBehaviour
 
         public Action refresh;
 
-        public Popup pop;
+        public List<Popup> hideListPopup;
     }
 
     private void Start()
@@ -90,7 +90,8 @@ public class BoosterItemView : MonoBehaviour
 
         if (!hasItem)
         {
-            parmBuffer.pop.Hide();
+            foreach (var popup in parmBuffer.hideListPopup) { popup.Hide(); }
+            
             if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
             {
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
@@ -98,7 +99,7 @@ public class BoosterItemView : MonoBehaviour
             
             ViewController.OpenBuyUnlimitedPopup((PaymentItem)this.parmBuffer.code, (isOk) =>
             {
-                parmBuffer.pop.Show();
+                foreach (var popup in parmBuffer.hideListPopup) { popup.Show(); }
 
                 if (isOk)
                 {

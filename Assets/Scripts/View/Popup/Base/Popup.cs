@@ -376,11 +376,10 @@ public class Popup : View
         }
         else
         {
-            if ((SceneController.currentSceneSceneId != SceneController.Scene.MyCard) || 
-                (SceneController.currentSceneSceneId == SceneController.Scene.Shop))
-            {
-                GoodsView.Instance.ShowWithScale();
-            }
+            if(SceneController.currentSceneSceneId == SceneController.Scene.MyCard) return;
+            if(SceneController.currentSceneSceneId == SceneController.Scene.ArtBook) return;
+            
+            GoodsView.Instance.ShowWithScale();
         }
     }
 

@@ -208,7 +208,8 @@ public class BeforeStartPopup : Popup
             p.code = codes[i];
             p.amount = amounts[i];
 
-            p.pop = this;
+            p.hideListPopup = new List<Popup>();
+            p.hideListPopup.Add(this);
 
             p.refresh = () =>
             {
