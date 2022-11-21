@@ -27,6 +27,8 @@ public class SeasonDetailMainView : View
     {
         public ScoreModeInfoSon data;
         public int scoreModeInfoCode;
+
+        public WWWFile.DownloadPath seasonBackgroundTextureDownloadPath;
     }
     
     public void InitLocales()
@@ -34,10 +36,11 @@ public class SeasonDetailMainView : View
         this.activatedHeaderText.text = this.deActivatedHeaderText.text = LocaleController.GetSystemLocale(450);
     }
 
-    public void InitSeasonInfo(ScoreModeInfoSon data)
+    public void InitSeasonInfo(ScoreModeInfoSon data, WWWFile.DownloadPath texturePath)
     {
         SeasonDetailSeasonInfoView.Param seasonInfoViewParam = new SeasonDetailSeasonInfoView.Param();
         seasonInfoViewParam.data = data;
+        seasonInfoViewParam.backgroundTexture = texturePath;
         
         this.seasonInfoView.Refresh(seasonInfoViewParam);
     }
@@ -70,7 +73,7 @@ public class SeasonDetailMainView : View
                 return this.GetAllCardParam(index);
             });
         
-        this.InitSeasonInfo(p.data);
+        this.InitSeasonInfo(p.data, p.seasonBackgroundTextureDownloadPath);
     }
     
     private MyCardRowCellView.Params GetAllCardParam(int dataIndex)

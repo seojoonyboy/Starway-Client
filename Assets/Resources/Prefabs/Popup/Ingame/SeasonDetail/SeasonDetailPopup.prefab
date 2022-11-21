@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1873722326140834421}
   - component: {fileID: 754792691832026983}
-  - component: {fileID: 6903437011647879828}
+  - component: {fileID: 7725067501176342601}
   m_Layer: 5
   m_Name: BannerImage
   m_TagString: Untagged
@@ -46,7 +46,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 479254496592292912}
   m_CullTransparentMesh: 1
---- !u!114 &6903437011647879828
+--- !u!114 &7725067501176342601
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -55,7 +55,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 479254496592292912}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -66,16 +66,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1 &493625169184508366
 GameObject:
   m_ObjectHideFlags: 0
@@ -3851,7 +3848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b171201648c54e40a0e48b4a5f5d89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rewardBannerImage: {fileID: 6903437011647879828}
+  rewardBannerImage: {fileID: 7725067501176342601}
   rewardScroller: {fileID: 8349621651140581769}
   panelToggleButton: {fileID: 7326314574092994114}
   activatedHeaderText: {fileID: 7710639779084590869}

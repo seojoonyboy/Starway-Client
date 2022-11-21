@@ -30,6 +30,8 @@ public class SeasonInfoView : MonoBehaviour
     [SerializeField] private TextMeshProUGUI seasonEndButtonText;
     [SerializeField] private TextMeshProUGUI calculateButtonText;
 
+    [SerializeField] private RawImage seasonBannerImage;
+    
     public Func<DateTime> timeFunc;
 
     private BeforeStartScoreModePopup parentPopup;
@@ -111,6 +113,8 @@ public class SeasonInfoView : MonoBehaviour
         this.SetState();
         
         if(isInitTimer) this.InitTimer();
+        
+        this.InitBannerImage(p.data);
     }
 
     private Coroutine timerCoroutine;
@@ -128,6 +132,21 @@ public class SeasonInfoView : MonoBehaviour
         timerParam.timeFunc = () => { return SBTime.Instance.ServerTime; };
         
         this.timerCoroutine = CoroutineTaskManager.AddTask(this.SeasonRemainTimeTask(signal, timerParam));
+    }
+
+    private void InitBannerImage(ScoreModeInfoSon data)
+    {
+        int eventResourceCode = data.TitleImage;
+        string resourceFilePath = AssetPathController.PATH_FOLDER_ASSETS +
+                              LocaleController.GetEventResource(eventResourceCode);
+
+        WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes, 
+            String.Empty, 
+            resourceFilePath
+        );
+        
+        seasonBannerImage.SetTexture(downloadPath);
     }
     
     private IEnumerator SeasonRemainTimeTask(CancellableSignal signal, TimerParam timerParam)
@@ -222,32 +241,35 @@ public class SeasonInfoView : MonoBehaviour
 
     private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
     {
+        
+        int eventResourceCode = data.TitleImage;
+        string resourceFilePath = AssetPathController.PATH_FOLDER_ASSETS +
+                                  LocaleController.GetEventResource(eventResourceCode);
+
+        WWWFile.DownloadPath seasonBackgroundTextureDownloadPath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes, 
+            String.Empty, 
+            resourceFilePath
+        );
+        
+        string bannerTexture = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfo.Code);
+        WWWFile.DownloadPath bannerTextureFilePath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes, 
+            String.Empty, 
+            bannerTexture
+        );
+        
+        
         SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
         p.scoreModeInfoCode = scoreModeInfo.Code;
         p.data = scoreModeInfo;
+        p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
+        p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
         
-        string bannerTextureFilePath = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfo.Code);
-        if (!string.IsNullOrEmpty(bannerTextureFilePath))
+        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
         {
-            WWWFile.DownloadPath downloadPath =
-                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, bannerTextureFilePath);
-            TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
-            {
-                p.rewardBannerTexture = texture;
-                
-                Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
-                {
-                    GoodsView.Instance.Show();
-                });
-            });
-        }
-        else
-        {
-            Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
-            {
-                GoodsView.Instance.Show();
-            });
-        }
+            GoodsView.Instance.Show();
+        });
     }
 
     private void SetState()

@@ -11,7 +11,7 @@ using Snowballs.Sheets.Data;
 
 public class SeasonDetailRewardView : View
 {
-    [SerializeField] private Image rewardBannerImage;
+    [SerializeField] private RawImage rewardBannerImage;
     
     [SerializeField] private SeasonDetailRewardScroller rewardScroller;
 
@@ -24,7 +24,7 @@ public class SeasonDetailRewardView : View
     public class Param
     {
         public int scoreModeInfoCode;
-        public Texture2D rewardBannerTexture;
+        public WWWFile.DownloadPath rewardBannerTexture;
     }
     
     public void InitLocales()
@@ -55,13 +55,7 @@ public class SeasonDetailRewardView : View
         //end test code
         
         this.InitRewards(p.scoreModeInfoCode);
-        
-        this.rewardBannerImage.sprite = Sprite.Create(
-            p.rewardBannerTexture,
-            new Rect(0.0f, 0.0f, p.rewardBannerTexture.width, p.rewardBannerTexture.height), 
-            new Vector2(0.5f, 0.5f), 
-            100.0f
-        );
+        this.rewardBannerImage.SetTexture(p.rewardBannerTexture);
     }
 
     private void InitRewards(int scoreModeInfoCode)

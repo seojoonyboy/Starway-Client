@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class SeasonDetailSeasonInfoView : MonoBehaviour
 {
+    [SerializeField] private RawImage backgroundImage;
+    
     [SerializeField] private GameObject dimmedObj;
     
     [SerializeField] private TextMeshProUGUI headerText;
@@ -20,11 +22,13 @@ public class SeasonDetailSeasonInfoView : MonoBehaviour
     public class Param
     {
         public ScoreModeInfoSon data;
+        public WWWFile.DownloadPath backgroundTexture;
     }
 
     public void Refresh(Param p)
     {
         this.SetLocales(p);
+        this.backgroundImage.SetTexture(p.backgroundTexture);
     }
 
     private void SetLocales(Param p)

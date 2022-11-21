@@ -22,7 +22,8 @@ public class SeasonDetailPopup : Popup
     {
         public int scoreModeInfoCode;
         public ScoreModeInfoSon data;
-        public Texture2D rewardBannerTexture;
+        public WWWFile.DownloadPath rewardBannerTextureDownloadPath;
+        public WWWFile.DownloadPath seasonBackgroundTextureDownloadPath;
     }
     
     public override void OnOpen()
@@ -35,6 +36,7 @@ public class SeasonDetailPopup : Popup
             SeasonDetailMainView.Param mainViewParam = new SeasonDetailMainView.Param();
             mainViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
             mainViewParam.data = pB.data;
+            mainViewParam.seasonBackgroundTextureDownloadPath = pB.seasonBackgroundTextureDownloadPath;
             this.mainView.InitScroller(mainViewParam);
         }
 
@@ -47,7 +49,7 @@ public class SeasonDetailPopup : Popup
         {
             SeasonDetailRewardView.Param rewardViewParam = new SeasonDetailRewardView.Param();
             rewardViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
-            rewardViewParam.rewardBannerTexture = pB.rewardBannerTexture;
+            rewardViewParam.rewardBannerTexture = pB.rewardBannerTextureDownloadPath;
             this.rewardView.InitScroller(rewardViewParam);
         }
         
