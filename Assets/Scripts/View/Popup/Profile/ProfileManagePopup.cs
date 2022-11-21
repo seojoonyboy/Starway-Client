@@ -56,14 +56,18 @@ public class ProfileManagePopup : Popup
         {
             dataInfo.isEquipped = false;
         }
-        foreach (var profileList in ProfilePopup.instance.profilePools)
-        {
-            if (profileList.Code.Equals(param.profileCode))
-            {
-                GameStorage.PlayerStorage.PlayerDto.profile = profileList.Code;
-                param.isEquipped = true;
-            }
-        }
+        //foreach (var profileList in ProfilePopup.instance.profilePools)
+        //{
+        //    if (profileList.Code.Equals(param.profileCode))
+        //    {
+        //        GameStorage.PlayerStorage.PlayerDto.profile = profileList.Code;
+        //        param.isEquipped = true;
+        //    }
+        //}
+        var targetIndex = ProfilePopup.instance.profilePools.FindIndex(a => a.Code.Equals(param.profileCode));
+        GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.profilePools[targetIndex].Code;
+        param.isEquipped = true;
+
         switch (ProfilePopup.profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet:
