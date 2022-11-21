@@ -15,6 +15,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.type;
 using UnityEngine.UI;
 
 public class BeforeStartScoreModePopup : Popup
@@ -59,7 +60,17 @@ public class BeforeStartScoreModePopup : Popup
         
         StartCoroutine(this.SetStageData(pB));
         
-        GoodsView.Instance.Show();
+        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+        showParam.AddShowList(PaymentItem.Clover);
+        showParam.AddShowList(PaymentItem.Gold);
+        showParam.AddShowList(PaymentItem.FreeDiamond);
+        
+        //test code
+        GoodsView.Instance.CloverCount.text = "5";
+        GoodsView.Instance.CloverRemainTimeText.text = "MAX";
+        //end test code
+        
+        GoodsView.Instance.Show(showParam);
     }
 
     private void InitLocales(Params p)

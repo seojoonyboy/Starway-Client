@@ -446,6 +446,10 @@ namespace com.snowballs.SWHJ.client.view
                         this.normalTicket.transform.localPosition = this.iconPosArray[arrIndex].localPosition;
                         this.normalTicket.transform.localScale = Vector3.one;
                         break;
+                    case PaymentItem.Clover:
+                        this.clover.transform.localPosition = this.iconPosArray[arrIndex].localPosition;
+                        this.clover.transform.localScale = Vector3.one;
+                        break;
                 }
 
                 arrIndex++;
