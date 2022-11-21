@@ -39,7 +39,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 267, y: -961.6}
-  m_SizeDelta: {x: 480, y: 860}
+  m_SizeDelta: {x: 502, y: 860}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &3020375858363367417
 CanvasRenderer:
@@ -1536,16 +1536,16 @@ RectTransform:
   m_GameObject: {fileID: 1584735327915591017}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.9, y: 1.8, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6740064018477481768}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 353.9}
-  m_SizeDelta: {x: 228, y: 401}
+  m_AnchoredPosition: {x: 0, y: 389}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8463308857572484570
 CanvasRenderer:
@@ -1609,7 +1609,7 @@ RectTransform:
   m_GameObject: {fileID: 1841861202092358993}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5878009858638018287}
@@ -1618,7 +1618,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &830730181833367526
 CanvasRenderer:
@@ -2033,7 +2033,7 @@ RectTransform:
   m_GameObject: {fileID: 2045530691953638585}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1330668336687234712}
@@ -2042,7 +2042,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7116776997418098156
 CanvasRenderer:
@@ -2109,7 +2109,7 @@ RectTransform:
   m_GameObject: {fileID: 2105473602283832322}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8755028318057868455}
@@ -2118,7 +2118,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4792600750402930619
 CanvasRenderer:
@@ -3981,7 +3981,7 @@ RectTransform:
   m_GameObject: {fileID: 3201790771638993142}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3068937214961509270}
@@ -3990,7 +3990,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &60508130091170318
 CanvasRenderer:
@@ -4289,7 +4289,7 @@ RectTransform:
   m_GameObject: {fileID: 3503733463233122471}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2981010269603499356}
@@ -4298,7 +4298,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6264726956079843432
 CanvasRenderer:
@@ -4765,7 +4765,7 @@ RectTransform:
   m_GameObject: {fileID: 3584709628503078213}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5531211815106020227}
@@ -4774,7 +4774,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8360254685896177551
 CanvasRenderer:
@@ -5147,7 +5147,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3941306493110236907}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -6809,16 +6809,16 @@ RectTransform:
   m_GameObject: {fileID: 5289647214643823507}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.84, y: 1.8, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1256203052709592795}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2, y: 353.5}
-  m_SizeDelta: {x: 228, y: 401}
+  m_AnchoredPosition: {x: 0, y: 389}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4472738671494034965
 CanvasRenderer:
@@ -6848,7 +6848,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 4ca57ac4399da9a4db9e86b7889a0cdf, type: 3}
+  m_Texture: {fileID: 2800000, guid: 1c34995bec99e2148b17f8cacfcf5cdd, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -9166,7 +9166,7 @@ RectTransform:
   m_GameObject: {fileID: 7353391995288595122}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6000105637989617378}
@@ -9175,7 +9175,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3169494267626341577
 CanvasRenderer:
@@ -10577,7 +10577,7 @@ RectTransform:
   m_GameObject: {fileID: 8242030215374321707}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3615537444089748723}
@@ -10586,7 +10586,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 496, y: 792}
+  m_SizeDelta: {x: 660, y: 1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4457125250091006268
 CanvasRenderer:
@@ -11507,23 +11507,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11535,23 +11539,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11563,23 +11571,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11591,23 +11603,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11619,23 +11635,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11647,23 +11667,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11675,27 +11699,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204012, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11811,23 +11839,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11835,23 +11867,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
@@ -11903,23 +11939,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11931,23 +11971,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11959,23 +12003,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -11987,23 +12035,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12015,23 +12067,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12043,23 +12099,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12071,27 +12131,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204012, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12207,23 +12271,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12231,23 +12299,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
@@ -12307,15 +12379,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12335,15 +12411,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12363,15 +12443,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12391,15 +12475,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12419,15 +12507,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12447,15 +12539,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12467,27 +12563,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204012, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12611,15 +12711,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12627,23 +12731,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
@@ -12695,23 +12803,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12723,23 +12835,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12751,23 +12867,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12779,23 +12899,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12807,23 +12931,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12835,23 +12963,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12863,27 +12995,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204012, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -12999,23 +13135,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13023,23 +13163,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
@@ -13267,23 +13411,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13295,23 +13443,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13323,23 +13475,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13351,23 +13507,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13379,23 +13539,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13407,23 +13571,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13435,27 +13603,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204012, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13571,23 +13743,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13595,23 +13771,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
@@ -13663,23 +13843,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13691,23 +13875,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13719,23 +13907,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13747,23 +13939,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13775,23 +13971,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13803,23 +14003,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13831,27 +14035,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204012, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13967,23 +14175,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -13991,23 +14203,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
@@ -14059,23 +14275,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14087,23 +14307,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14115,23 +14339,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14143,23 +14371,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14171,23 +14403,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14199,23 +14435,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14227,27 +14467,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204011, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359823204012, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14363,23 +14607,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14387,23 +14635,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
@@ -14455,23 +14707,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949203, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358743949204, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14483,23 +14739,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574491, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807358788574492, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14511,23 +14771,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748136, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359168748137, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14539,23 +14803,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952201, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359196952202, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14567,23 +14835,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785546, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359322785547, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14595,23 +14867,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768499, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14759,23 +15035,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806801, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360711806802, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_Texture
@@ -14783,23 +15063,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 496
+      value: 660
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 792
+      value: 1024
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.25
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7886288512083527069, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01bbf55eaddcee142a8050f59dc596dd, type: 3}
