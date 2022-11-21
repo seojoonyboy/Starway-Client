@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -111,6 +112,7 @@ public class ReNewPlayerInfoPopup : Popup
         }
 
         var delegateCards = pB.playerDto.bestSonCards;
+        
 
         //장착한 카드가 없을 때...
         if ((delegateCards == null) || (delegateCards.Length == 0))
@@ -128,7 +130,7 @@ public class ReNewPlayerInfoPopup : Popup
             for (int i = 0; i < this.smallCardViews.Length; i++)
             {
                 if (i < delegateCards.Length)
-                {
+                {                    
                     MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(delegateCards[i]);
                     CardSmallView.Params smallCardViewParams = ViewController.GetSmallCardView(cardItem);
                     MyCardMainLeaderView.Param viewParams = new MyCardMainLeaderView.Param();
@@ -211,5 +213,43 @@ public class ReNewPlayerInfoPopup : Popup
         }
 
         //this.haveCardNumberText.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
+    }
+
+
+
+    public void OnSelectCardEnjoy(GameObject go)
+    {
+        LoadingIndicator.Show();
+
+        Params pB = (Params)paramBuffer;
+        var card = pB.playerDto.bestSonCards[int.Parse(go.gameObject.name)];
+        ViewController.SetEnjoyCard(card);
+        GameStorage.EnjoyCardType = EnjoyCardType.Yours;
+
+        UnityEngine.SceneManagement.SceneManager.sceneUnloaded += OnSceneUnloaded;
+        StartCoroutine(LoadScene());
+    }
+
+    public void OnSceneUnloaded(UnityEngine.SceneManagement.Scene current)
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneUnloaded -= OnSceneUnloaded;
+
+        this.gameObject.SetActive(true);
+    }
+
+    public IEnumerator LoadScene()
+    {
+        yield return null;
+
+        AsyncOperation asyncLoad = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(10, UnityEngine.SceneManagement.LoadSceneMode.Additive);
+
+        do
+        {
+            yield return null;
+        }
+        while (!asyncLoad.isDone);
+
+        LoadingIndicator.Hide();
+        this.gameObject.SetActive(false);
     }
 }
