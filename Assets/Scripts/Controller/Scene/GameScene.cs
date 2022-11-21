@@ -173,10 +173,7 @@ namespace com.snowballs.SWHJ.presenter
 
             this.goodsView.gameObject.SetActive(false);
             this.menuView.gameObject.SetActive(false);
-
-                        
             
-
             resolutionController.Open(() => { });
             
             popupResolutionController.Open((success) => { });
@@ -189,7 +186,7 @@ namespace com.snowballs.SWHJ.presenter
             BroadcastTunnel<string, int>.Add(
                 "com.snowballs.SWHJ.ConsumeItem", 
                 this.RefreshGoodsView);
-
+            
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MAILBOX, this.RefreshMailBox);
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.SUBSCRIPTION, this.RefreshSubscript);
 
@@ -1132,6 +1129,36 @@ namespace com.snowballs.SWHJ.presenter
         public void HideBlack()
         {
             this.black.SetActive(false);
+        }
+
+        public void NewMarkMailBox(int age = 0)
+        {
+            if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
+            {
+                newMark.gameObject.SetActive(true);
+            }
+            else
+            {
+                //if (GameStorage.ADStorage.IsEnable(type.ADType.Message))
+                //{
+
+                //}
+                //else
+                //{
+                //    newMark.gameObject.SetActive(false);
+                //}
+
+                var now = SBTime.Instance.ServerTime;
+
+                if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
+                {
+                    newMark.gameObject.SetActive(true);
+                }
+                else
+                {
+                    newMark.gameObject.SetActive(false);
+                }
+            }
         }
 
         private void RefreshMailBox(InvokeDto invokeDto)

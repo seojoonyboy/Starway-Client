@@ -128,6 +128,8 @@ namespace com.snowballs.SWHJ.presenter
             GameScene.Instance.ResolutionController.DeactiveBackground();
             GameScene.Instance.ResolutionController.DeativePadding();
 
+            GameScene.Instance.NewMarkMailBox();
+
             if (SceneController.previousSceneId == SceneController.Scene.Login)
             {
                 GameScene.Instance.SetMenuViewText();
@@ -647,7 +649,10 @@ namespace com.snowballs.SWHJ.presenter
                     p.moveBtnLocaleCode = 10005;
                     p.footerDescLocaleCode = 10006;
                     p.posts = response.data.posts;
-                    Popup.Load("MailBox/MailBoxPopup", p, (popup, result) => { });
+                    Popup.Load("MailBox/MailBoxPopup", p, (popup, result) => 
+                    {
+                        GameScene.Instance.NewMarkMailBox();
+                    });
                 }
                 else
                 {
