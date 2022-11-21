@@ -693,21 +693,24 @@ public class InGameController : BaseController
                 }
                 return;
             }
-            //일반 스테이지인 경우
-            else if(selectedStageDto.mode != StageMode.NORMAL)
+            
+            MoveCountZeroEffectView.Params p = new MoveCountZeroEffectView.Params();
+            if (playerStorage.Locale == "ko") { p.ImageIndex = 0; }
+            else { p.ImageIndex = 1; }
+            
+            if((selectedStageDto.mode == StageMode.INFINITE) || (selectedStageDto.mode == StageMode.CHALLENGE))
             {
+                //턴수 부족 연출을 먼저 보여주고...
                 //도전모드 무한모드에서는 이어하기 팝업이 등장하지 않고 바로 최종 실패 팝업을 띄운다.
-                this.OpenNormalModeFinalFailedPopup();
+                this.moveCountZeroEffectView.Play(p, () =>
+                {
+                    this.OpenNormalModeFinalFailedPopup();
+                });
                 return;
             }
     
             //노말모드인 경우
             bool isFinalFailed = this.stage.retryCount > 2;
-    
-            //턴수 부족 연출을 먼저 보여주고...
-            MoveCountZeroEffectView.Params p = new MoveCountZeroEffectView.Params();
-            if (playerStorage.Locale == "ko") { p.ImageIndex = 0; }
-            else { p.ImageIndex = 1; }
     
             this.moveCountZeroEffectView.Play(p, () =>
             {
