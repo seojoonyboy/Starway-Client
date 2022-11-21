@@ -347,6 +347,8 @@ namespace com.snowballs.SWHJ.presenter
                     ClickEventIcon(data.LobbyBanner.URI, 4);
                 else if (data.LobbyBanner.URI.Contains("DailyBonus")) 
                     ClickEventIcon(data.LobbyBanner.URI, 3);
+                else if(data.LobbyBanner.URI.Contains("ScoreMode"))
+                    ClickScoreMode();
                 else 
                     CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
             });
@@ -393,6 +395,12 @@ namespace com.snowballs.SWHJ.presenter
                         }
                     }
                 }
+            }
+
+            void ClickScoreMode()
+            {
+                LobbyView lobbyView = this.mainSceneView as LobbyView;
+                if(lobbyView != null) lobbyView.OnScoreModeBtn();
             }
         }
 
