@@ -254,12 +254,10 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     {
         ProfileCellView cellView = scroller.GetCellView(cellViewPrefab) as ProfileCellView;
 
-        // data index of the first sub cell
         var di = dataIndex * this.numberOfCellsPerRow;
 
         cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
 
-        // pass in a reference to our data set with the offset for this cell
         switch (profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet: 
@@ -272,7 +270,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     cellView.SetData(_data, di);
                 break;
         }
-        // return the cell to the scroller
         return cellView;
     }
     // 첫번째 FilterPopup 호출
@@ -292,6 +289,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 var filterPopup = (MyCardFilterPopup)popup;
 
                 var param = filterPopup.GetParam();
+
+                this.profileList = param.selectedList;
 
                 if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
