@@ -1039,6 +1039,8 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.Done:
+                    LoadingIndicator.Hide();
+                    
                     if (!this.IsLocalPushAvailable())
                     {
                         GameScene.Instance.HeartAutoCharger.CancelAllNotifications();

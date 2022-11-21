@@ -28,7 +28,7 @@ public class IngameAnimController : MonoBehaviour
             this.startAnimObj.SetActive(true);
             var localPosition = this.startAnimObj.transform.localPosition;
             localPosition = new Vector3(beginX, localPosition.y, 0);
-            this.startAnimObj.transform.DOMoveX(this.endX, 1.0f)
+            this.startAnimObj.transform.DOLocalMoveX(this.endX, 1.0f)
                 .SetEase(Ease.InQuart)
                 .OnComplete(() =>
                 {
@@ -40,7 +40,7 @@ public class IngameAnimController : MonoBehaviour
             yield return new WaitForSeconds(1.0f);
 
             isFinished = false;
-            this.startAnimObj.transform.DOMoveX(this.endX + 2000f, 1.0f)
+            this.startAnimObj.transform.DOLocalMoveX(this.endX + 2000f, 1.0f)
                 .SetEase(Ease.OutQuint)
                 .OnComplete(() =>
                     {
@@ -71,7 +71,7 @@ public class IngameAnimController : MonoBehaviour
             this.timeOutAnimObj.SetActive(true);
             var localPosition = this.timeOutAnimObj.transform.localPosition;
             localPosition = new Vector3(beginX, localPosition.y, 0);
-            this.timeOutAnimObj.transform.DOMoveX(this.endX, 1.0f)
+            this.timeOutAnimObj.transform.DOLocalMoveX(this.endX, 1.0f)
                 .SetEase(Ease.OutQuint)
                 .OnComplete(() =>
                     {
@@ -102,7 +102,7 @@ public class IngameAnimController : MonoBehaviour
             this.gameOverAnimObj.SetActive(true);
             var localPosition = this.gameOverAnimObj.transform.localPosition;
             localPosition = new Vector3(beginX, localPosition.y, 0);
-            this.gameOverAnimObj.transform.DOMoveX(this.endX, 0.3f)
+            this.gameOverAnimObj.transform.DOLocalMoveX(this.endX, 0.3f)
                 .OnComplete(() =>
                 {
                     isFinished = true;
@@ -131,7 +131,7 @@ public class IngameAnimController : MonoBehaviour
             this.gameClearAnimObj.SetActive(true);
             var localPosition = this.gameClearAnimObj.transform.localPosition;
             localPosition = new Vector3(beginX, localPosition.y, 0);
-            this.gameClearAnimObj.transform.DOMoveX(this.endX, 0.3f).OnComplete(() =>
+            this.gameClearAnimObj.transform.DOLocalMoveX(this.endX, 0.3f).OnComplete(() =>
             {
                 isFinished = true;
             });

@@ -6744,6 +6744,10 @@ namespace com.snowballs.SWHJ.client.model
                         case ItemDataItemType.Card:
                         case ItemDataItemType.CardSon:
                             AddCardItem(acquiredDto.sonCards);
+                            if (acquiredDto.items != null)
+                            {
+                                AddActiveItem(acquiredDto.items);
+                            }
                             break;
 
                         case ItemDataItemType.Profile:
@@ -6758,6 +6762,7 @@ namespace com.snowballs.SWHJ.client.model
                             break;
 
                         case ItemDataItemType.LevelUpItem:
+                        case ItemDataItemType.EnhanceItem:
                             AddActiveItem(acquiredDto.items);
                             isAddActiveItem = true;
                             break;
