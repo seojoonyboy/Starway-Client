@@ -2481,7 +2481,7 @@ namespace com.snowballs.SWHJ.presenter
 
                         //GameScene.Instance.ShowBlack();
                         this.myCardView.MainTop.gameObject.SetActive(false);
-                        this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefreshDecoCard(this.GetDecorateParam(), () =>
+                        this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefreshDecoCard(this.GetDecorateParam(false), () =>
                         {
                             GameScene.Instance.UnLockBackButton();
                             this.myCardView.MainTop.gameObject.SetActive(true);
@@ -3244,7 +3244,7 @@ namespace com.snowballs.SWHJ.presenter
         }
 
 
-        MyCardMainDecorationView.Params GetDecorateParam()
+        MyCardMainDecorationView.Params GetDecorateParam(bool isPartsRefresh = true)
         {
             MyCardMainDecorationView.Params param = new MyCardMainDecorationView.Params();
 
@@ -3282,87 +3282,95 @@ namespace com.snowballs.SWHJ.presenter
                 // param.bonusMaxScore = "10,000";
             }
 
-            param.partParams = new List<MyCardPartStatusView.Param>();
-
-            List<CardPartsInfoSon> dataList = new List<CardPartsInfoSon>();
-            foreach (CardPartsInfoSon info in SBDataSheet.Instance.CardPartsInfoSon.Values)
+            if (isPartsRefresh)
             {
-                dataList.Add(info);
-            }
-            dataList.Sort((l, r) =>
-            {
-                return (l.OrderIndex - r.OrderIndex);
-            });
+                param.partParams = new List<MyCardPartStatusView.Param>();
 
-            partStatus = new List<MyCardPartStatusView.PartStatus>();
-
-            for (int i = 0; i < 8; i++)
-            {
-                MyCardPartStatusView.Param item = new MyCardPartStatusView.Param();
-
-                item.needText = LocaleController.GetSystemLocale(610);
-                item.partLockText = LocaleController.GetSystemLocale(69);// "파츠 고정";
-
-                var data = dataList[i];
-
-                switch (data.Code)
+                List<CardPartsInfoSon> dataList = new List<CardPartsInfoSon>();
+                foreach (CardPartsInfoSon info in SBDataSheet.Instance.CardPartsInfoSon.Values)
                 {
-                    // 좌상단.
-                    case 1:
-                        item.partsType = CardPartsType.UpperLeft;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-
-                        break;
-
-                    // 우상단.
-                    case 2:
-                        item.partsType = CardPartsType.UpperRight;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        break;
-
-                    // 좌하단.
-                    case 3:
-                        item.partsType = CardPartsType.BottomLeft;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        break;
-
-                    // 우하단
-                    case 4:
-                        item.partsType = CardPartsType.BottomRight;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        break;
-
-                    // 장식.
-                    case 5:
-                        item.partsType = CardPartsType.Decoration;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        break;
-
-                    // 배경1.
-                    case 6:
-                        item.partsType = CardPartsType.Background;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        break;
-
-                    // 배경2.
-                    case 7:
-                        item.partsType = CardPartsType.BackgroundSub;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        break;
-
-                    // 내부 효과.
-                    case 8:
-                        item.partsType = CardPartsType.Effect;
-                        item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
-                        break;
+                    dataList.Add(info);
                 }
+                dataList.Sort((l, r) =>
+                {
+                    return (l.OrderIndex - r.OrderIndex);
+                });
 
-                item.partName = LocaleController.GetLocale(data.GetCardProfileLocaleByName());// LocaleController.GetSystemLocale(61);
-                item.openGradeText = string.Format("LV.{0}", data.OpenLevel);
+       
+                partStatus = new List<MyCardPartStatusView.PartStatus>();
 
-                partStatus.Add(item.status);
+                for (int i = 0; i < 8; i++)
+                {
+                    MyCardPartStatusView.Param item = new MyCardPartStatusView.Param();
 
-                param.partParams.Add(item);
+                    item.needText = LocaleController.GetSystemLocale(610);
+                    item.partLockText = LocaleController.GetSystemLocale(69);// "파츠 고정";
+
+                    var data = dataList[i];
+
+                    switch (data.Code)
+                    {
+                        // 좌상단.
+                        case 1:
+                            item.partsType = CardPartsType.UpperLeft;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+
+                            break;
+
+                        // 우상단.
+                        case 2:
+                            item.partsType = CardPartsType.UpperRight;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                            break;
+
+                        // 좌하단.
+                        case 3:
+                            item.partsType = CardPartsType.BottomLeft;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                            break;
+
+                        // 우하단
+                        case 4:
+                            item.partsType = CardPartsType.BottomRight;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                            break;
+
+                        // 장식.
+                        case 5:
+                            item.partsType = CardPartsType.Decoration;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                            break;
+
+                        // 배경1.
+                        case 6:
+                            item.partsType = CardPartsType.Background;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                            break;
+
+                        // 배경2.
+                        case 7:
+                            item.partsType = CardPartsType.BackgroundSub;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                            break;
+
+                        // 내부 효과.
+                        case 8:
+                            item.partsType = CardPartsType.Effect;
+                            item.status = (this.selectedDecoCard != null && GameStorage.MyCardStorage.IsPartOpen(this.selectedDecoCard.Level, item.partsType)) ? MyCardPartStatusView.PartStatus.On : MyCardPartStatusView.PartStatus.Off;
+                            break;
+                    }
+
+                    item.partName = LocaleController.GetLocale(data.GetCardProfileLocaleByName());// LocaleController.GetSystemLocale(61);
+                    item.openGradeText = string.Format("LV.{0}", data.OpenLevel);
+
+                    partStatus.Add(item.status);
+
+                    param.partParams.Add(item);
+                }
+            }
+            else
+            {
+                param.partParams = this.myCardView.MyCardDecorateView.GetParam().partParams;
             }
 
             param.decoPayValue = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.Gold && x.LockCount == CheckLockCount()).Value.ConvertCommaString();

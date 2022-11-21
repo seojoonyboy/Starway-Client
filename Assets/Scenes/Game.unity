@@ -3941,7 +3941,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Skip
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_sharedMaterial: {fileID: -6651493334574619609, guid: 9f08d25bd124b5c40bb35c8070151b72, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -10088,7 +10088,7 @@ MonoBehaviour:
   - {fileID: 1470992445}
   - {fileID: 1755693223}
   - {fileID: 147429187}
-  totalGoodsChangeCount: 0
+  totalGoldChangeAmount: 0
   countFPS: 30
   duration: 1
 --- !u!223 &1401161131
