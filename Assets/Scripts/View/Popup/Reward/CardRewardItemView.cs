@@ -158,6 +158,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject cardMileage;
         [SerializeField] private TMP_Text cardMileageCount;
 
+        [SerializeField] private GameObject cardNew;
+
         public class Param
         {
             public CardLargeView.Params cardParam;
@@ -195,6 +197,8 @@ namespace com.snowballs.SWHJ.client.view
                         case GachaPopup.CardGachaOpenType.Normal:
                             this.cardDuplication.gameObject.SetActive(false);
                             this.cardMileage.gameObject.SetActive(false);
+
+                            this.cardNew.SetActive(true);
                             break;
 
                         case GachaPopup.CardGachaOpenType.Duplication:
@@ -203,6 +207,7 @@ namespace com.snowballs.SWHJ.client.view
 
                             this.duplicationItemImage.SetTexture(param.itemPath);
                             this.duplicationItemCount.text = param.count;
+                            this.cardNew.SetActive(false);
                             break;
 
                         case GachaPopup.CardGachaOpenType.Max:
@@ -210,6 +215,7 @@ namespace com.snowballs.SWHJ.client.view
                             this.cardMileage.gameObject.SetActive(true);
 
                             this.cardMileageCount.text = param.count;
+                            this.cardNew.SetActive(false);
                             break;
                     }
 
