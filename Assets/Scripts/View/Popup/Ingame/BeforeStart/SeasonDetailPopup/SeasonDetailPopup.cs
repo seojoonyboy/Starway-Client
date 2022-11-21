@@ -1,4 +1,5 @@
 using System;
+using com.snowballs.SWHJ.client.view;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,10 @@ public class SeasonDetailPopup : Popup
     [SerializeField] private SeasonDetailMainView mainView;
     [SerializeField] private SeasonDetailRankingView rankingView;
     [SerializeField] private SeasonDetailRewardView rewardView;
+
+    [SerializeField] private RectTransform bgRect;
+    private const float bgTextureWidth = 1661.0f;
+    private const float bgTextureHeight = 1920.0f;
     
     public new class Params : Popup.Params
     {
@@ -48,6 +53,7 @@ public class SeasonDetailPopup : Popup
         
         this.InitLocales();
         this.ToggleMenu(0);
+        this.InitBg();
     }
 
     private void InitLocales()
@@ -80,5 +86,14 @@ public class SeasonDetailPopup : Popup
     private void OnDestroy()
     {
         this.subMenuLineObj.DOKill();
+    }
+
+    private void InitBg()
+    {
+        float screenHeight = PopupRoot.Instance.GetHeight();
+        float textureRatio = bgTextureHeight / bgTextureWidth;
+
+        float targetWidth = screenHeight / textureRatio;
+        this.bgRect.sizeDelta = new Vector2(targetWidth, screenHeight);
     }
 }

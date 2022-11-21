@@ -3065,11 +3065,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 374860912913797364, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -149
+      value: -164.79999
       objectReference: {fileID: 0}
     - target: {fileID: 374860912913797364, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -24
+      value: -28.5
       objectReference: {fileID: 0}
     - target: {fileID: 374860912913797364, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

@@ -166,7 +166,7 @@ namespace com.snowballs.SWHJ.presenter
             bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
             
             //test code
-            isSeasonExist = true;
+            // isSeasonExist = true;
             //end test code
             
             var lobbyView = this.mainSceneView as LobbyView;
@@ -460,7 +460,9 @@ namespace com.snowballs.SWHJ.presenter
             GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
             
             BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
-            p.scoreModeInfoCode = 2;
+            if(GameStorage.ScoreModeStorage.NotExpiredSeasons == null || GameStorage.ScoreModeStorage.NotExpiredSeasons.Count == 0) return;
+            
+            p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
             p.lobbyView = this.mainSceneView as LobbyView;
             
             Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>

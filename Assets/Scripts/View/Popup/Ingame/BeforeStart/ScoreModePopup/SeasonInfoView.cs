@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
@@ -234,12 +235,18 @@ public class SeasonInfoView : MonoBehaviour
             {
                 p.rewardBannerTexture = texture;
                 
-                Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) => { });
+                Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+                {
+                    GoodsView.Instance.Show();
+                });
             });
         }
         else
         {
-            Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) => { });
+            Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+            {
+                GoodsView.Instance.Show();
+            });
         }
     }
 

@@ -3262,6 +3262,8 @@ namespace com.snowballs.SWHJ.client.model
             {
                 this.MyCardDictionary[cardDto.code].SetCard(cardDto);
             }
+
+            this.UpdateMyCardDataList();
         }
 
         public void AddCard(SonCardDto[] cardDto)
@@ -3287,6 +3289,8 @@ namespace com.snowballs.SWHJ.client.model
                         this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i]);
                     }
                 }
+
+                this.UpdateMyCardDataList();
             }
         }
 

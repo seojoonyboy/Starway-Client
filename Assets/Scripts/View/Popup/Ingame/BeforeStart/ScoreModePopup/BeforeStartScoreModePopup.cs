@@ -35,6 +35,10 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private BeforeStartScoreModeUserInfoView userInfoView;
     private LobbyView lobbyView;
     
+    [SerializeField] private RectTransform bgRect;
+    private const float bgTextureWidth = 1661.0f;
+    private const float bgTextureHeight = 1920.0f;
+    
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
@@ -51,6 +55,7 @@ public class BeforeStartScoreModePopup : Popup
         this.SetSeasonData(pB);
         this.RefreshUserInfoView();
         this.InitLocales(pB);
+        this.InitBg();
         
         StartCoroutine(this.SetStageData(pB));
         
@@ -365,5 +370,14 @@ public class BeforeStartScoreModePopup : Popup
     public override void OnTriggerOk()
     {
         base.OnTriggerOk();
+    }
+    
+    private void InitBg()
+    {
+        float screenHeight = PopupRoot.Instance.GetHeight();
+        float textureRatio = bgTextureHeight / bgTextureWidth;
+
+        float targetWidth = screenHeight / textureRatio;
+        this.bgRect.sizeDelta = new Vector2(targetWidth, screenHeight);
     }
 }
