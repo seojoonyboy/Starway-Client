@@ -6747,6 +6747,7 @@ namespace com.snowballs.SWHJ.client.model
                             if (acquiredDto.items != null)
                             {
                                 AddActiveItem(acquiredDto.items);
+                                AddUsableItem(acquiredDto.items);
                             }
                             break;
 
