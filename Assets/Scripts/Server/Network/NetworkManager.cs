@@ -867,6 +867,14 @@ namespace Snowballs.Network
 		}
 
 
+		public void ThemeReward(RequestDto<CodeDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameCard.ThemeReward(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 		public void CardGacha(RequestDto<GachaCardBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
         {
             GameGacha.SonCardGacha(requestDto, (response) =>
