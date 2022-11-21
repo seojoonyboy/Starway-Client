@@ -3482,7 +3482,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.isNew = Cards[dataIndex].IsRedDot;
 
-                param.isRed = GameStorage.PlayerStorage.GetPlayerItemCount(Cards[dataIndex].CardData.StarUpItem) > 0;
+                param.isRed = (int)Cards[dataIndex].grade < GameStorage.MyCardStorage.GradeMaxValue && GameStorage.PlayerStorage.GetPlayerItemCount(Cards[dataIndex].CardData.StarUpItem) > 0;
                 /*param.expParam = new ExpGaugeView.Params();
 
                 int currentExp = Cards[dataIndex].Exp;
