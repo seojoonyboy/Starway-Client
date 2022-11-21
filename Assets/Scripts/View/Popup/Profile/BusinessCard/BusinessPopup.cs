@@ -61,7 +61,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         None,
     }
     public static int sortCount=-1;
-    public int screenMaxCount = 0;
+    [SerializeField] private int screenMaxCount = 0;
 
     public override void OnOpen()
     {
@@ -72,7 +72,16 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         base.OnOpen();
         SetData();
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f,bg);
-        screenMaxCount = scroller.EndDataIndex * 3;
+
+        if (screenMaxCount < 25)
+        {
+            screenMaxCount = 24;
+        }
+        else
+        {
+            screenMaxCount = scroller.EndDataIndex * 3;
+        }
+       
     }
 
 
