@@ -314,8 +314,14 @@ public class BeforeStartPopup : Popup
                     });
                 }
             }
+
+            for (int i = leaderCards.Count; i < 3; i++)
+            {
+                this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
+                CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
+                cardView.SetEmptySlot();
+            }
         }
-        
     }
 
     private void FooterPanelResizing()
