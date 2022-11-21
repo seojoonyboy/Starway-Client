@@ -195,8 +195,7 @@ public class RankingItemView : EnhancedScrollerCellView
                     p.idCard = null;
                 }
 
-                this.ranking.Hide();
-                //Popup.Load("PlayerInfo/PlayerInfoPopup", p, (popup, result) => { });
+                this.ranking.Hide();                
                 Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) => 
                 {
                     this.ranking.Show();

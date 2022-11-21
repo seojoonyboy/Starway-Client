@@ -37,27 +37,42 @@ namespace com.snowballs.SWHJ.presenter
         {
             MoveEffect.SceneMoveEffect(SceneController.Scene.Shop, LoadingIndicator.instance.survivalTime);
 
-            ToggleInit();
-
             this.shopView = (ShopView)this.mainSceneView;
-
+            
             SceneController.SetSceneInstance(this);
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
             
             StartCoroutine(DoAfter(0.25f));
+            
         }
 
         private void Start()
         {
             this.BindMainViewEvents();
+            ToggleInit();
         }
         private void ToggleInit()
         {
-            ShopView.recommendCheck = false;
-            ShopView.mileageCheck = true;
-            ShopView.goldDiaCheck = true;
+            if(shopView.RecommendPanelView.gameObject.activeSelf)
+            {
+                ShopView.recommendCheck = false;
+                ShopView.mileageCheck = true;
+                ShopView.goldDiaCheck = true;
+            }
+            else if (shopView.ResourcePanelView.gameObject.activeSelf)
+            {
+                ShopView.recommendCheck = true;
+                ShopView.mileageCheck = true;
+                ShopView.goldDiaCheck = false;
+            }
+            else if (shopView.MileagePanelView.gameObject.activeSelf)
+            {
+                ShopView.recommendCheck = true;
+                ShopView.mileageCheck = false;
+                ShopView.goldDiaCheck = true;
+            }
         }
 
         private void BindMainViewEvents()
