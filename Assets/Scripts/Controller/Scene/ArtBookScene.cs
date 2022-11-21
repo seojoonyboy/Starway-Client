@@ -345,6 +345,8 @@ namespace com.snowballs.SWHJ.presenter
                     
                     LoadingIndicator.Show();
 
+                    this.artBookView.SetBackgdround(type);
+
                     if (type == MagazineType.Level)
                     {
                         var magazineData = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
