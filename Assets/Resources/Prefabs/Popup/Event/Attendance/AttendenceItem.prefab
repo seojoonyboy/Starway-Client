@@ -48914,7 +48914,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: +1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: dd8503bda513d344e8badfc0597f6d06, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
