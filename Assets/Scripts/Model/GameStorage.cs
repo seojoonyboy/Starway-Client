@@ -1589,6 +1589,7 @@ namespace com.snowballs.SWHJ.client.model
             }   
 
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.player.ConsumeItem", 0);
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ConsumeItem", 0);
         }
 
         private void UpdateActiveItemInfo(ItemDto[] itemDtos)
