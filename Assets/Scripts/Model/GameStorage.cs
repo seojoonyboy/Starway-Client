@@ -6744,6 +6744,10 @@ namespace com.snowballs.SWHJ.client.model
                         case ItemDataItemType.Card:
                         case ItemDataItemType.CardSon:
                             AddCardItem(acquiredDto.sonCards);
+                            if (acquiredDto.items != null)
+                            {
+                                AddActiveItem(acquiredDto.items);
+                            }
                             break;
 
                         case ItemDataItemType.Profile:
