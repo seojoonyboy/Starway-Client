@@ -126,6 +126,12 @@ namespace com.snowballs.Controller
                     });
                 }
             }
+            
+            for (int i = this.leaderCards.Count; i < 3; i++)
+            {
+                this.cardSmallViews[i].gameObject.SetActive(true);
+                this.cardSmallViews[i].SetEmptySlot();
+            }
         }
 
         private void OnClickCard(IngameCardSmallView.Params obj)
