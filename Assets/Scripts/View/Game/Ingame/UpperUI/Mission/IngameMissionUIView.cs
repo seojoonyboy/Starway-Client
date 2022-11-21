@@ -24,12 +24,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             this.gameObject.SetActive(true);
             this.iconImage.sprite = p.iconSpriteImage;
-            this.amountValueText.text = "x" + p.amount;
+            this.amountValueText.text = p.amount.ToString();
         }
 
         public void UpdateAmount(int amount)
         {
-            this.amountValueText.text = "x" + amount;
+            this.amountValueText.text = amount.ToString();
         }
     }
 }
