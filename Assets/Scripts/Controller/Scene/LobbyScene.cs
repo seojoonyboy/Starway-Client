@@ -158,7 +158,7 @@ namespace com.snowballs.SWHJ.presenter
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
-            // this.CheckScoreModeButtonState();
+            this.CheckScoreModeButtonState();
         }
 
         public void CheckScoreModeButtonState()

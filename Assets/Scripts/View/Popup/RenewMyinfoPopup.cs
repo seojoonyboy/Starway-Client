@@ -631,11 +631,7 @@ public class RenewMyinfoPopup : Popup
                     }
                 }
 
-                if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
-                {
-                    this.Show();
-                    return;
-                }
+                
 
 
                 CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
@@ -685,6 +681,11 @@ public class RenewMyinfoPopup : Popup
                     }
                 });
 
+                if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
+                {
+                    this.Show();
+                    return;
+                }
 
                 //var selectPopup = (MyCardSelectPopup)popup;
 
@@ -748,8 +749,8 @@ public class RenewMyinfoPopup : Popup
 
                 //this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBestCardParam());
 
-                
-                               
+
+
                 this.Show();
             }  
             else
