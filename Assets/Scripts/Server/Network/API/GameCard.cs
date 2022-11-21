@@ -169,12 +169,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ThemeReward(RequestDto<CodeValueDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		public static void ThemeReward(RequestDto<CodeDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/theme/reward]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CodeValueDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/theme/reward", data, (response) =>
+			SBHttp.RequestAPI<CodeDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/theme/reward", data, (response) =>
 			{
 				cb(response);
 			});
