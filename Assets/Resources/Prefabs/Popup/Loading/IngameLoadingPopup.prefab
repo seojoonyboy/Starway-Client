@@ -275,3 +275,4 @@ MonoBehaviour:
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
   bgImage: {fileID: 8723597233008388632}
+  bgRect: {fileID: 3284890367666675224}
