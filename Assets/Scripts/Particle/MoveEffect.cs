@@ -73,37 +73,39 @@ namespace Assets.Scripts.Particle
             switch (moveType)
             {
                 case MOVETYPE.SHOP:
-                    moveYSequence[0].SetId("Shop");
                     int i = index.ToInt32();
                     moveYSequence[0] = DOTween.Sequence()
+                    .SetAutoKill(false)
                     .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 0.5f).From(0))
-                    .Join(icon.transform.DOLocalMoveY(-500 * i, 0.5f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    .Join(icon.transform.DOLocalMoveY(-500 * i,1.0f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
                     {
-                        //DOTween.Kill("Shop");
+                        DOTween.Kill("Shop");
                     });
+                    moveYSequence[0].SetId("Shop");
                     break;
                 case MOVETYPE.GOLDDIA:
-                    moveYSequence[1].SetId("GoldDia");
                     i = index.ToInt32();
                     moveYSequence[1] = DOTween.Sequence()
-                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0))
-                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    .SetAutoKill(false)
+                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1.0f).From(0))
+                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1.0f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
                     {
-                        //DOTween.Kill("GoldDia");
+                        DOTween.Kill("GoldDia");
                     });
+                    moveYSequence[1].SetId("GoldDia");
                     break;
                 case MOVETYPE.MILEAGE:
-                    moveYSequence[2].SetId("Mileage");
                     i = index.ToInt32();
                     moveYSequence[2] = DOTween.Sequence()
-                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0))
-                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    .SetAutoKill(false)
+                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1.0f).From(0))
+                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1.0f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
                     {
-                        //DOTween.Kill("Mileage");
+                        DOTween.Kill("Mileage");
                     });
+                    moveYSequence[2].SetId("Mileage");
                     break;
                 case MOVETYPE.GOODS:
-                    moveYSequence[3].SetId("Goods");
                     icon.SetActive(true);
                     moveYSequence[3] = DOTween.Sequence()
                     .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
@@ -111,9 +113,9 @@ namespace Assets.Scripts.Particle
                     {
                         DOTween.Kill("Goods");
                     }));
+                    moveYSequence[3].SetId("Goods");
                     break;
                 case MOVETYPE.Points:
-                    moveYSequence[4].SetId("Points");
                     icon.SetActive(true);
                     moveYSequence[4] = DOTween.Sequence()
                     .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
@@ -122,15 +124,16 @@ namespace Assets.Scripts.Particle
                         DOTween.Kill("Points");
                         GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     }));
+                    moveYSequence[4].SetId("Points");
                     break;
                 default:
-                    moveYSequence[5].SetId("default");
                     moveYSequence[5] = DOTween.Sequence()
                     .Append(icon.transform.DOLocalMoveY(returnPos, 0.5f).From(startPos, false))
                     .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
                     {
                         DOTween.Kill("default");
                     }));
+                    moveYSequence[5].SetId("default");
                     break;
             }
         }
@@ -142,19 +145,16 @@ namespace Assets.Scripts.Particle
             switch (movexType)
             {
                 case MOVEXTYPE.CATRGORY:
-                    changeEffectSequence.SetId("Category");
-
                     changeEffectSequence = DOTween.Sequence()
                             .Append(icon.transform.DOScaleX(1, 0.5f).From(0).SetEase(Ease.OutBounce).OnComplete(() =>
                             //.Join(icon.transform.DOShakeScale(0.5).OnComplete(()=>
                             {
                                 DOTween.Kill("Category");
                             }));
+                    changeEffectSequence.SetId("Category");
                     break;
                 case MOVEXTYPE.ShopParticle:
                     icon.SetActive(true);
-                    shopParticleEffectSequence.SetId("ShopParticle");
-
                     shopParticleEffectSequence = DOTween.Sequence()
                             .Append(icon.transform.DOShakeScale(1f).SetEase(Ease.OutBounce))
                             .Join(icon.GetComponent<CanvasGroup>().DOFade(0, 1).From(1).OnComplete(() =>
@@ -163,10 +163,9 @@ namespace Assets.Scripts.Particle
                                 DOTween.Kill("ShopParticle");
                                 icon.SetActive(false);
                             }));
+                    shopParticleEffectSequence.SetId("ShopParticle");
                     break;
                 case MOVEXTYPE.icon:
-                    iconSequence.SetId("icon");
-
                     iconSequence = DOTween.Sequence()
                         .Append(icon.transform.DOLocalMoveX(returnPos, iconSpeed).From(startPos, false))
                         .Join(icon.transform.DOScale(1, scaleSpeed).From(0).SetEase(Ease.OutBounce))
@@ -174,6 +173,7 @@ namespace Assets.Scripts.Particle
                         {
                             DOTween.Kill("icon");
                         }));
+                    iconSequence.SetId("icon");
                     break;
             }
         }
@@ -184,7 +184,7 @@ namespace Assets.Scripts.Particle
             switch (sceneType)
             {
                 case SCENETYPE.SCENE:
-                    sceneChangeSequence.SetId("sceneChange");
+                    
                     GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = 1.0f;
 
                     sceneChangeSequence.Rewind();
@@ -195,9 +195,10 @@ namespace Assets.Scripts.Particle
                     endValue, duration + surviveTime).OnComplete(() =>
                     { sceneChangeSequence.Kill(); }
                     ));
+                    sceneChangeSequence.SetId("sceneChange");
                     break;
                 case SCENETYPE.POPUPFADE:
-                    popupFadeSequence.SetId("popupFade");
+                    
                     image.GetComponent<UITransitionEffect>().effectFactor = 1.0f;
 
                     popupFadeSequence.Rewind();
@@ -208,10 +209,9 @@ namespace Assets.Scripts.Particle
                     endValue, duration).OnComplete(() =>
                     { DOTween.Kill("popupFade"); }
                     ));
+                    popupFadeSequence.SetId("popupFade");
                     break;
                 case SCENETYPE.POPUPAPPEAR:
-                    popupSequence.SetId("popupAppear");
-
                     popupSequence = DOTween.Sequence().OnStart(() =>
                     {
                         image.GetComponent<CanvasGroup>().alpha = 0;
@@ -221,7 +221,8 @@ namespace Assets.Scripts.Particle
                     .Join(image.transform.DOMoveZ(1, .1f)).SetEase(Ease.InBack)
                     .Join(image.GetComponent<CanvasGroup>().DOFade(1, .5f))
                     .Join(image.transform.DOScaleY(1, .3f).SetEase(Ease.InOutQuad))
-                    .SetDelay(.1f).OnComplete(() => { DOTween.Kill("popupAppear"); });                    
+                    .SetDelay(.1f).OnComplete(() => { DOTween.Kill("popupAppear"); });
+                    popupSequence.SetId("popupAppear");
                     break;
             }
         }

@@ -35,7 +35,7 @@ namespace com.snowballs.SWHJ.client.view
         
         public new class Params : Popup.Params
         {
-            public Int32 profileCode;
+            public Int32 idCode;
             public Int32 desLocale;
             public int index;
             public Texture2D tex;
@@ -50,7 +50,7 @@ namespace com.snowballs.SWHJ.client.view
             param.isLocked = _bData.isLocked;
             param.isEquipped = _bData.isEquipped;
             param.index = _bData.index;
-            param.profileCode = _bData.profileCode;
+            param.idCode = _bData.idCode;
             param.desLocale = _bData.desLocale;
             param.texture = _bData.tex;
 
@@ -92,11 +92,11 @@ namespace com.snowballs.SWHJ.client.view
             {
                 BusinessRowCellView.Params p = new Params();
                 
-                p.profileCode = data.profileCode;
+                p.idCode = data.idCode;
                 p.desLocale = data.desLocale;
                 p.isEquipped = data.isEquipped;
                 p.isLocked = data.isLocked;
-                p.index = data.profileIndex;
+                p.index = data.idIndex;
                 p.tex = data.tex;
 
                 

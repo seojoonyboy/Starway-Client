@@ -35,6 +35,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public List<Params> _getData => this.getData;
 
     Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
+    public List<IDCardInfoSon> idCardPools = new List<IDCardInfoSon>();
 
     [SerializeField] private GameObject filterCheck;
 
@@ -52,11 +53,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         }
     }
 
-    private int maxCount;
-    public int _maxCount => this.maxCount;
-
-    BusinessCellView.OnEventListener onEventListener;
-
     public enum SortType
     {
         Get=0,
@@ -64,8 +60,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         None,
     }
     public static int sortCount=-1;
-
-    public static Int32 afterEquip = -1;
+    public int screenMaxCount=24;
 
     public override void OnOpen()
     {
@@ -85,15 +80,15 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         
         IDCardInfoStorage idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
 
-        var idCardPools = idCardStorage.GetIDCardist();
+        idCardPools = idCardStorage.GetIDCardist();
 
         InitList();
-        
+        // 데이터 셋팅
         foreach(var idCardList in idCardPools)
         {
             Params otherPlayerItem = new Params();
-            otherPlayerItem.profileCode = idCardList.Code;
-            otherPlayerItem.profileIndex = idCardList.OderIndex;
+            otherPlayerItem.idCode = idCardList.Code;
+            otherPlayerItem.idIndex = idCardList.OderIndex;
             otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code);
             otherPlayerItem.desLocale = idCardList.DesLocale;
 
@@ -105,7 +100,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.tex = texture;
             });
-            if (!playerStorage.CheckMyIdCard(otherPlayerItem.profileCode))
+            if (!playerStorage.CheckMyIdCard(otherPlayerItem.idCode))
             {
                 otherPlayerItem.isLocked = true;
             }
@@ -113,18 +108,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.isLocked = false;
             }
-            // 테스트 
-            if (otherPlayerItem.profileCode == 1 || otherPlayerItem.profileCode == 4)
-            {
-                otherPlayerItem.isLocked = false;
-            }
 
             FilterCheck(otherPlayerItem);
-            
-            
         }
-
-        this.maxCount = idCardPools.Count;
 
         this.scroller.ReloadData();
 
@@ -138,13 +124,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 filterCheck.SetActive(true);
                 if (!p.isLocked)
                 {
-                    if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.idCard)
+                    if (p.idCode == GameStorage.PlayerStorage.PlayerDto.idCard)
                     {
                         p.isEquipped = true;
                     }
                     getData.Add(p);
                 }
-                if (getData.Count > 24)
+                if (getData.Count > screenMaxCount)
                 {
                     shadowImage.SetActive(true);
                 }
@@ -160,7 +146,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 {
                     notGetData.Add(p);
                 }
-                if (notGetData.Count > 24)
+                if (notGetData.Count > screenMaxCount)
                 {
                     shadowImage.SetActive(true);
                 }
@@ -172,12 +158,12 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             default:
                 filterPlus.SetActive(true);
                 filterCheck.SetActive(false);
-                if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.idCard)
+                if (p.idCode == GameStorage.PlayerStorage.PlayerDto.idCard)
                 {
                     p.isEquipped = true;
                 }
                 data.Add(p);
-                if (_data.Count > 24)
+                if (_data.Count > screenMaxCount)
                 {
                     shadowImage.SetActive(true);
                 }
@@ -286,9 +272,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public new class Params : Popup.Params
     {
-        public Int32 profileCode;
+        public Int32 idCode;
         public Int32 desLocale;
-        public int profileIndex;
+        public int idIndex;
         public Texture2D tex;
         public string imagePath;
         public bool isLocked;

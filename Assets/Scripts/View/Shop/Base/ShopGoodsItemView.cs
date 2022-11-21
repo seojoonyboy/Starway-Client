@@ -98,11 +98,14 @@ namespace com.snowballs.SWHJ.view
         
         IEnumerator WaitEffect(Param p)
         {
+            DOTween.Init();
+            DOTween.Rewind("GoldDia");
+            DOTween.Rewind("Mileage");
             yield return null;
             if(p.payment==PaymentItem.None)
             {
                 int i = this.gameObject.name.ToInt32();
-                i = i + 5;
+                i = i + 6;
                 MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOLDDIA, this.gameObject, 0, 0, i.ToString());
             }
             else if(p.payment==PaymentItem.Mileage)

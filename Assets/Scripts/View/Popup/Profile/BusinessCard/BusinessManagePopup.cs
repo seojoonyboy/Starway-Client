@@ -14,11 +14,7 @@ using static ProfilePopup;
 
 public class BusinessManagePopup : Popup
 {
-    [SerializeField] private TextMeshProUGUI desText;
-    [SerializeField] private TextMeshProUGUI nonEquipText;
-
     [SerializeField] private RawImage profileImage;
-    [SerializeField] private GameObject lockObj;
 
     [SerializeField] private GameObject escButton;  // ����
     [SerializeField] private GameObject equipButton;// �����ȹ�ư
@@ -30,7 +26,7 @@ public class BusinessManagePopup : Popup
 
     public new class Params : Popup.Params
     {
-        public Int32 profileCode;
+        public Int32 idCode;
         public Int32 desLocale;
         public int index;
         public Texture2D texture;
@@ -47,36 +43,42 @@ public class BusinessManagePopup : Popup
 
         // �ؽ�Ʈ �ҷ�����
         this.profileImage.texture = param.texture;
+        // 버튼 활성화
         ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.BusinessCard, param, escButton, equipButton, equipLockButton);
     }
 
     public void OnEquip()
     {
         equipOn = true;
-        switch (BusinessPopup.sortCount)
+        // 초기화
+        foreach(var getData in BusinessPopup.instance._getData)
         {
-            case (int)BusinessPopup.SortType.Get:
-                for (int i = 0; i < BusinessPopup.instance._getData.Count; i++)
+            getData.isEquipped = false;
+        }
+        foreach (var data in BusinessPopup.instance.data)
+        {
+            data.isEquipped = false;
+        }
+        // 장착 여부 및 장착이미지 변경
+        foreach(var idCard in BusinessPopup.instance.idCardPools)
+        {
+            if(idCard.Code==param.idCode)
+            {
+                param.isEquipped = true;
+                GameStorage.PlayerStorage.PlayerDto.idCard = idCard.Code;
+                switch (BusinessPopup.sortCount)
                 {
-                    BusinessPopup.instance._getData[i].isEquipped = false;
-                    if (BusinessPopup.instance._getData[i].profileCode == param.profileCode)
-                    {
-                        BusinessPopup.instance._getData[i].isEquipped = true;
-                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance._getData[i].profileCode;
-                    }
+                    case (int)BusinessPopup.SortType.Get:
+                        var getIndex = BusinessPopup.instance._getData.FindIndex(a => a.idCode == param.idCode);
+                        BusinessPopup.instance._getData[getIndex].isEquipped = true;
+                        break;
+                    default:
+                        var dataIndex = BusinessPopup.instance.data.FindIndex(a => a.idCode == param.idCode);
+                        BusinessPopup.instance.data[dataIndex].isEquipped = true;
+                        break;
+
                 }
-                break;
-            default:
-                for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
-                {
-                    BusinessPopup.instance.data[i].isEquipped = false;
-                    if (BusinessPopup.instance.data[i].profileCode == param.profileCode)
-                    {
-                        BusinessPopup.instance.data[i].isEquipped = true;
-                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance.data[i].profileCode;
-                    }
-                }
-                break;
+            }
         }
 
         BusinessPopup.instance._scroller.ReloadData();
