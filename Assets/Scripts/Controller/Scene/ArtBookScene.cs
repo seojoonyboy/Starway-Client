@@ -1006,7 +1006,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.isCloseBtnNeed = data.CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(data.GetSystemResourceByDesImage());
-
+            
             var popup = Popup.Load("HelpPopup", param, (popup, result) =>
             {
                 if (result.isOnOk)

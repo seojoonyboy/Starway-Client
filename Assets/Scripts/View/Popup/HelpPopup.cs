@@ -24,18 +24,4 @@ public class HelpPopup : Popup
         
         GoodsView.Instance.Hide();
     }
-
-    public override void OnTriggerOk()
-    {
-        base.OnTriggerOk();
-        
-        GoodsView.Instance.ShowWithScale();
-    }
-
-    public override void OnTriggerX()
-    {
-        base.OnTriggerX();
-
-        GoodsView.Instance.ShowWithScale();
-    }
 }
