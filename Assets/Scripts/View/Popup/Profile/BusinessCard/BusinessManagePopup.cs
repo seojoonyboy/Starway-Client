@@ -30,7 +30,7 @@ public class BusinessManagePopup : Popup
 
     public new class Params : Popup.Params
     {
-        public Int32 profileCode;
+        public Int32 idCode;
         public Int32 desLocale;
         public int index;
         public Texture2D texture;
@@ -59,10 +59,10 @@ public class BusinessManagePopup : Popup
                 for (int i = 0; i < BusinessPopup.instance._getData.Count; i++)
                 {
                     BusinessPopup.instance._getData[i].isEquipped = false;
-                    if (BusinessPopup.instance._getData[i].profileCode == param.profileCode)
+                    if (BusinessPopup.instance._getData[i].idCode == param.idCode)
                     {
                         BusinessPopup.instance._getData[i].isEquipped = true;
-                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance._getData[i].profileCode;
+                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance._getData[i].idCode;
                     }
                 }
                 break;
@@ -70,10 +70,10 @@ public class BusinessManagePopup : Popup
                 for (int i = 0; i < BusinessPopup.instance._maxCount; i++)
                 {
                     BusinessPopup.instance.data[i].isEquipped = false;
-                    if (BusinessPopup.instance.data[i].profileCode == param.profileCode)
+                    if (BusinessPopup.instance.data[i].idCode == param.idCode)
                     {
                         BusinessPopup.instance.data[i].isEquipped = true;
-                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance.data[i].profileCode;
+                        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance.data[i].idCode;
                     }
                 }
                 break;

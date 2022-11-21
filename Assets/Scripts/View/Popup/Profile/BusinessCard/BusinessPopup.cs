@@ -92,8 +92,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         foreach(var idCardList in idCardPools)
         {
             Params otherPlayerItem = new Params();
-            otherPlayerItem.profileCode = idCardList.Code;
-            otherPlayerItem.profileIndex = idCardList.OderIndex;
+            otherPlayerItem.idCode = idCardList.Code;
+            otherPlayerItem.idIndex = idCardList.OderIndex;
             otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code);
             otherPlayerItem.desLocale = idCardList.DesLocale;
 
@@ -105,7 +105,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.tex = texture;
             });
-            if (!playerStorage.CheckMyIdCard(otherPlayerItem.profileCode))
+            if (!playerStorage.CheckMyIdCard(otherPlayerItem.idCode))
             {
                 otherPlayerItem.isLocked = true;
             }
@@ -113,15 +113,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.isLocked = false;
             }
-            // 테스트 
-            if (otherPlayerItem.profileCode == 1 || otherPlayerItem.profileCode == 4)
-            {
-                otherPlayerItem.isLocked = false;
-            }
 
             FilterCheck(otherPlayerItem);
-            
-            
         }
 
         this.maxCount = idCardPools.Count;
@@ -138,7 +131,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 filterCheck.SetActive(true);
                 if (!p.isLocked)
                 {
-                    if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.idCard)
+                    if (p.idCode == GameStorage.PlayerStorage.PlayerDto.idCard)
                     {
                         p.isEquipped = true;
                     }
@@ -172,7 +165,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             default:
                 filterPlus.SetActive(true);
                 filterCheck.SetActive(false);
-                if (p.profileCode == GameStorage.PlayerStorage.PlayerDto.idCard)
+                if (p.idCode == GameStorage.PlayerStorage.PlayerDto.idCard)
                 {
                     p.isEquipped = true;
                 }
@@ -286,9 +279,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public new class Params : Popup.Params
     {
-        public Int32 profileCode;
+        public Int32 idCode;
         public Int32 desLocale;
-        public int profileIndex;
+        public int idIndex;
         public Texture2D tex;
         public string imagePath;
         public bool isLocked;

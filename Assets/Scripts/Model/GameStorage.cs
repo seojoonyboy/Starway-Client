@@ -714,7 +714,7 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
-        // 내 프로필 정보에 해당 프로필이 있는지 확인한다.
+        // 내 명함 정보에 해당 명함이 있는지 확인한다.
         public bool CheckMyIdCard(int code)
         {
             if (this.MyIdCardData.ContainsKey(code))
