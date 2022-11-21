@@ -43,20 +43,6 @@ public class CardMessageInputPopup : Popup
         GoodsView.Instance.Hide();
     }
 
-    public override void OnTriggerOk()
-    {
-        base.OnTriggerOk();
-        
-        GoodsView.Instance.ShowWithScale();
-    }
-
-    public override void OnTriggerX()
-    {
-        base.OnTriggerX();
-        
-        GoodsView.Instance.ShowWithScale();
-    }
-
     public void OnCliCkConfirm()
     {
         Params param = this.paramBuffer as CardMessageInputPopup.Params;
