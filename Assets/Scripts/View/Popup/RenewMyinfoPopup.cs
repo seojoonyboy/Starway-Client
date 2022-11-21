@@ -163,7 +163,7 @@ public class RenewMyinfoPopup : Popup
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) => 
             {
                 if (boolRes)
                     portraitViewParams.mainImage = texture;
@@ -658,9 +658,7 @@ public class RenewMyinfoPopup : Popup
                         LoadingIndicator.Hide();
 
                         GameStorage.MyCardStorage.SetBestLeaderCard(leader);
-
-                        Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-
+                        
                         RenewMyinfoPopup.Params P = new RenewMyinfoPopup.Params();
 
                         P.cardParams = this.GetLeaderCardParam();
@@ -685,6 +683,10 @@ public class RenewMyinfoPopup : Popup
                 {
                     this.Show();
                     return;
+                }
+                else
+                {
+                    Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
                 }
 
                 //var selectPopup = (MyCardSelectPopup)popup;
