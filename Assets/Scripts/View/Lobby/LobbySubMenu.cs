@@ -119,7 +119,7 @@ namespace com.snowballs.SWHJ.client.view
 
                     if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
                     {                        
-                        buttonView.ActiveNewMarkWithNoNumber();                        
+                        buttonView.ActiveNewMarkWithNoNumber();                                        
                     }
                     else
                     {
@@ -129,12 +129,11 @@ namespace com.snowballs.SWHJ.client.view
 
                             if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
                             {                                
-                                buttonView.ActiveNewMarkWithNoNumber();                               
+                                buttonView.ActiveNewMarkWithNoNumber();                                
                             }
                             else
                             {
-                                buttonView.DeActiveNewMark();
-                                
+                                buttonView.DeActiveNewMark();                                                                
                             }
                         }
                         else

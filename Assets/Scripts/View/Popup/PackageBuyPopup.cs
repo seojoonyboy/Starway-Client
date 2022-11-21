@@ -27,7 +27,6 @@ public class PackageBuyPopup : Popup
     [SerializeField] private Button buyButton;
 
     [SerializeField] private GameObject remainingBackground;
-    [SerializeField] private GameObject remainingIcon;
 
     public new class Params : Popup.Params
     {
@@ -80,12 +79,10 @@ public class PackageBuyPopup : Popup
         if (param.endTime == DateTime.MaxValue)
         {
             this.remainingBackground.gameObject.SetActive(false);
-            this.remainingIcon.gameObject.SetActive(false);
         }
         else
         {
             this.remainingBackground.gameObject.SetActive(true);
-            this.remainingIcon.gameObject.SetActive(true);
 
             var now = param.timeFunc();
             var remainingTime = param.endTime - now;
