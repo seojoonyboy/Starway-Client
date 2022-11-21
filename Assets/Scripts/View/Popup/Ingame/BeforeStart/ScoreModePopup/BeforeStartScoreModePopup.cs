@@ -339,6 +339,7 @@ public class BeforeStartScoreModePopup : Popup
         popupParam.scoreModeStageSon = scoreModeStageSon;
         popupParam.thumbnailTexure = thumbnailTexture;
         popupParam.stageJsonData = stageJsonText;
+        popupParam.parentPopup = this;
         
         Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>
         {
