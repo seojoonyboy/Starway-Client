@@ -53,7 +53,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     }
     public int memberSize = 8;
     // 정렬 여부 저장
-    public static int profileSortCount = -1;
+    public static int profileSortCount = 2;
 
     // 장착 여부 저장
     public static int profileAfterEquip = -1;
@@ -300,7 +300,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     {
                         filterPlus.SetActive(true);
                         filterCheck.SetActive(false);
-                        profileSortCount = -1;
+                        profileSortCount = 2;
                         ProfileSortSetting(param);
                     }
                     else
