@@ -101,6 +101,8 @@ public class PassEffect : MonoBehaviour
                 copiedFromObj.transform.localScale = Vector3.one;
             
                 RectTransform rectFromObj = copiedFromObj.AddComponent<RectTransform>();
+                if(this.fromObj == null) yield break;
+                
                 rectFromObj.transform.position = this.fromObj.transform.position;
 
                 GameObject copiedToObj = new GameObject();
