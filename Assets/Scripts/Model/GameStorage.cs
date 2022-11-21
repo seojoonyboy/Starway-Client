@@ -1196,7 +1196,7 @@ namespace com.snowballs.SWHJ.client.model
             this.PlayerSubDto.pass = passDto;
             
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            //eventStorage.UpdatePassEventData(passDto);
+            eventStorage.UpdatePassEventData(passDto);
         }
 
         public void UpdateUsableItems(ItemDto[] items)
@@ -6453,7 +6453,8 @@ namespace com.snowballs.SWHJ.client.model
         public void UpdatePassEventData(PassDto newPassDto)
         {
             if (this.PassEventDisplayList == null || this.PassEventDisplayList.Count == 0) return;
-
+            if(newPassDto == null) return;
+            
             var targetIndex = this.PassEventDisplayList.FindIndex(x => x.Code == newPassDto.code);
             
             if(targetIndex != -1)
