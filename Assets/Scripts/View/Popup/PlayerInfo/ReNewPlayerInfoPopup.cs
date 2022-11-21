@@ -54,18 +54,7 @@ public class ReNewPlayerInfoPopup : Popup
         public WWWFile.DownloadPath idCard;
 
     }
-
-    private void Start()
-    {
-        //if (BusinessManagePopup.equipOn)
-        //{
-        //    businessCardImage.transform.GetComponent<RawImage>().SetTexture(
-        //        TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.idCard.Code].GetIDCardResourceSonByImage()));
-        //    businessCardIDefalut.gameObject.SetActive(false);
-
-        //}
-    }
-
+    
     public override void OnOpen()
     {
         base.OnOpen();
@@ -125,8 +114,7 @@ public class ReNewPlayerInfoPopup : Popup
         }
         //하나라도 있을 때...
         else
-        {
-            Debug.Log("delegateCards Length : " + delegateCards.Length);
+        {            
             for (int i = 0; i < this.smallCardViews.Length; i++)
             {
                 if (i < delegateCards.Length)
@@ -211,8 +199,7 @@ public class ReNewPlayerInfoPopup : Popup
         {
             this.starWayHeaderText.text = GetSystemLocale(pB.starWayHeaderLocaleCode.Value);
         }
-
-        //this.haveCardNumberText.text = myCardStorage.MyCardCount + " / " + myCardStorage.AllCardCount;
+        
     }
 
 
