@@ -474,10 +474,12 @@ namespace com.snowballs.SWHJ.presenter
             
             p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
             p.lobbyView = this.mainSceneView as LobbyView;
-            
+
             Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
             {
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                
+                GoodsView.Instance.Show();
             });
         }
 

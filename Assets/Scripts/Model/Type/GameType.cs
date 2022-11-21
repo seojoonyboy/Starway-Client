@@ -55,6 +55,8 @@ namespace com.snowballs.SWHJ.type
 		InfiniteModeTicket = 12,
 		
 		SubscriptionGachaTicket = 13, //구독자 무료 뽑기 티켓
+		
+		Clover = 14,
 	}
 
 	public enum ActiveItemType
