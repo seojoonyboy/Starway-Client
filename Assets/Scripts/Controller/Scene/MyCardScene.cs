@@ -2494,6 +2494,8 @@ namespace com.snowballs.SWHJ.presenter
                                 this.myCardView.MyCardMainView.MyCardMainDecorationView.ShowFullSetEffect(setName, LocaleController.GetSystemLocale(602));
                             }
                         });
+
+                        this.myCardView.MyCardMainView.MyCardMainCardView.RefreshScroll();
                     }
                 });
             };
@@ -3810,7 +3812,7 @@ namespace com.snowballs.SWHJ.presenter
             //  param.gradeText = this.selectedDecoCard.GradeText;
 
             param.levelSection = card.LevelSection;
-
+            param.levelSectionText = string.Format(LocaleController.GetSystemLocale(600), card.LevelSection);
             param.descText = (card.CardData.IsFullPartsCard) ? LocaleController.GetSystemLocale(368) : LocaleController.GetSystemLocale(localeData[8].GetSystemLocaleByDesLocale());
 
             param.parts = new List<DecoAreaItemView.Param>();
