@@ -35,6 +35,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public List<Params> _getData => this.getData;
 
     Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
+    public List<IDCardInfoSon> idCardPools = new List<IDCardInfoSon>();
 
     [SerializeField] private GameObject filterCheck;
 
@@ -52,11 +53,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         }
     }
 
-    private int maxCount;
-    public int _maxCount => this.maxCount;
-
-    BusinessCellView.OnEventListener onEventListener;
-
     public enum SortType
     {
         Get=0,
@@ -64,8 +60,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         None,
     }
     public static int sortCount=-1;
-
-    public static Int32 afterEquip = -1;
+    public int screenMaxCount=24;
 
     public override void OnOpen()
     {
@@ -85,10 +80,10 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         
         IDCardInfoStorage idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
 
-        var idCardPools = idCardStorage.GetIDCardist();
+        idCardPools = idCardStorage.GetIDCardist();
 
         InitList();
-        
+        // 데이터 셋팅
         foreach(var idCardList in idCardPools)
         {
             Params otherPlayerItem = new Params();
@@ -117,8 +112,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             FilterCheck(otherPlayerItem);
         }
 
-        this.maxCount = idCardPools.Count;
-
         this.scroller.ReloadData();
 
     }
@@ -137,7 +130,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     }
                     getData.Add(p);
                 }
-                if (getData.Count > 24)
+                if (getData.Count > screenMaxCount)
                 {
                     shadowImage.SetActive(true);
                 }
@@ -153,7 +146,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 {
                     notGetData.Add(p);
                 }
-                if (notGetData.Count > 24)
+                if (notGetData.Count > screenMaxCount)
                 {
                     shadowImage.SetActive(true);
                 }
@@ -170,7 +163,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                     p.isEquipped = true;
                 }
                 data.Add(p);
-                if (_data.Count > 24)
+                if (_data.Count > screenMaxCount)
                 {
                     shadowImage.SetActive(true);
                 }
