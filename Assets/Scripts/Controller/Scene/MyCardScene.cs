@@ -3111,7 +3111,7 @@ namespace com.snowballs.SWHJ.presenter
                 param.gradeValueTitle = string.Format(LocaleController.GetSystemLocale(352), (int)this.selectedCard.grade);
                 param.gradeValue = string.Format("X{0}", this.selectedCard.GradeRatio.ConvertCommaString(1));
 
-                param.totalTitle = LocaleController.GetSystemLocale(350);
+                param.totalTitle = LocaleController.GetSystemLocale(353);
                 param.totalScore = (!param.isUesExp) ? string.Format("+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1)) :
                                                                           string.Format("<color=#E89B15>+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1));
 
