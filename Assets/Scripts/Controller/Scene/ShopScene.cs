@@ -37,6 +37,8 @@ namespace com.snowballs.SWHJ.presenter
         {
             MoveEffect.SceneMoveEffect(SceneController.Scene.Shop, LoadingIndicator.instance.survivalTime);
 
+            ToggleInit();
+
             this.shopView = (ShopView)this.mainSceneView;
 
             SceneController.SetSceneInstance(this);
@@ -50,6 +52,12 @@ namespace com.snowballs.SWHJ.presenter
         private void Start()
         {
             this.BindMainViewEvents();
+        }
+        private void ToggleInit()
+        {
+            ShopView.recommendCheck = false;
+            ShopView.mileageCheck = true;
+            ShopView.goldDiaCheck = true;
         }
 
         private void BindMainViewEvents()
