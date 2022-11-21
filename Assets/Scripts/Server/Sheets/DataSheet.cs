@@ -349,6 +349,19 @@ namespace Snowballs.Sheets
 
 		private SheetData<CardInfoSon> _CardInfoSon;
 		public SheetData<CardInfoSon> CardInfoSon { get { return _CardInfoSon; } }
+		public List<CardInfoSon> GetCardInfoSonListByThemeCode(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardInfoSon>();
+			foreach (CardInfoSon data in CardInfoSon.Values)
+			{
+				if (data.ThemeCode == key)
+				{
+					if (CardInfoSon.ContainsCode(data.Code))
+						list.Add(data.Code, CardInfoSon[data.Code]);
+				}
+			}
+			return new List<CardInfoSon>(list.Values);
+		}
 
 		private SheetData<CardLvGradeSon> _CardLvGradeSon;
 		public SheetData<CardLvGradeSon> CardLvGradeSon { get { return _CardLvGradeSon; } }
