@@ -133,6 +133,8 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         this.scroller.LastPadder.minHeight = _lastPadderSize;
     }
 
+    private int prevClickedDataIndex = -1;
+
     private void TweenUpdated(int dataIndex, int cellViewIndex, float newValue, float delta)
     {
         this.scroller.LastPadder.minHeight -= delta;
@@ -190,5 +192,16 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
 
         // start the cell's tweening process
         cellViewTween.BeginTween();
+
+        if (prevClickedDataIndex != -1)
+        {
+            if (prevClickedDataIndex != dataIndex)
+            {
+                var prevCellView = scroller.GetCellViewAtDataIndex(prevClickedDataIndex) as BeforeStartScroeModeStageView;
+                prevCellView.ForceToFold();
+            }
+        }
+        
+        prevClickedDataIndex = dataIndex;
     }
 }

@@ -298,4 +298,17 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         if (this.expandCoroutine != null) StopCoroutine(this.expandCoroutine);
         if (this.foldCoroutine != null) StopCoroutine(this.foldCoroutine);
     }
+
+    public void ForceToFold()
+    {
+        this.data.isExpanded = false;
+        this.layoutElement.minHeight = this.data.collapsedSize;
+        
+        this.bodyArea.SetActive(false);
+        
+        this.typeIconParentObj.SetActive(true);
+        this.myScoreParentObj.SetActive(true);
+        this.dropDownImage1.SetActive(true);
+        this.dropDownImage2.SetActive(false);
+    }
 }
