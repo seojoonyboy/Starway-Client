@@ -203,6 +203,13 @@ namespace com.snowballs.SWHJ.client.view
         ViewState viewState = ViewState.LevelUp;
 
         CardState cardState = CardState.Enable;
+        public CardState CardViewState
+        {
+            get
+            {
+                return this.cardState;
+            }
+        }
 
         [SerializeField] private GameObject detailButtons;
 
@@ -264,10 +271,21 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text bottomCardSkillText;
         [SerializeField] private TMP_Text bottomRewardText;
         [SerializeField] private TMP_Text bottomDecoText;
+
+        [SerializeField] private TMP_Text bottomLevelUpSubText;
+        [SerializeField] private TMP_Text bottomCardSkillSubText;
+        [SerializeField] private TMP_Text bottomRewardSubText;
+        [SerializeField] private TMP_Text bottomDecoSubText;
+
         [SerializeField] private TMP_Text bottomFullPartsText;
 
         [SerializeField] private TMP_Text autoText;
         [SerializeField] private TMP_Text levelUpTryText;
+
+        [SerializeField] private TMP_Text bottom2CardSkillText;
+        [SerializeField] private TMP_Text bottom2CardSkillSubText;
+        [SerializeField] private TMP_Text bottom2RewardText;
+        [SerializeField] private TMP_Text bottom2RewardSubText;
 
         bool isSetScrollPosition;
         public enum EVENT
@@ -304,10 +322,10 @@ namespace com.snowballs.SWHJ.client.view
             this.messageText.text = LocaleController.GetSystemLocale(358);
             this.decoText.text = LocaleController.GetSystemLocale(359);
 
-            this.bottomLevelUpText.text = LocaleController.GetSystemLocale(360);
-            this.bottomCardSkillText.text = LocaleController.GetSystemLocale(363);
-            this.bottomRewardText.text = LocaleController.GetSystemLocale(364);
-            this.bottomDecoText.text = LocaleController.GetSystemLocale(366);
+            this.bottomLevelUpText.text = this.bottomLevelUpSubText.text = LocaleController.GetSystemLocale(360);
+            this.bottomCardSkillText.text = this.bottomCardSkillSubText.text = this.bottom2CardSkillText.text = this.bottom2CardSkillSubText.text = LocaleController.GetSystemLocale(363);
+            this.bottomRewardText.text = this.bottomRewardSubText.text = this.bottom2RewardText.text = this.bottom2RewardSubText.text = LocaleController.GetSystemLocale(364);
+            this.bottomDecoText.text = this.bottomDecoSubText.text = LocaleController.GetSystemLocale(366);
             this.bottomFullPartsText.text = LocaleController.GetSystemLocale(607);
 
             this.autoText.text = LocaleController.GetSystemLocale(361);
@@ -325,6 +343,19 @@ namespace com.snowballs.SWHJ.client.view
                 case ViewState.LevelUp:
                     this.viewObj.transform.DOLocalMove(new Vector3(0, -133f, 0), time).SetEase(Ease.OutCubic);
                     this.lineBarObj.transform.DOLocalMove(new Vector3(-380, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    this.bottomLevelUpText.gameObject.SetActive(true);
+                    this.bottomLevelUpSubText.gameObject.SetActive(false);
+
+                    this.bottomCardSkillText.gameObject.SetActive(false);
+                    this.bottomCardSkillSubText.gameObject.SetActive(true);
+
+                    this.bottomRewardText.gameObject.SetActive(false);
+                    this.bottomRewardSubText.gameObject.SetActive(true);
+
+                    this.bottomDecoText.gameObject.SetActive(false);
+                    this.bottomDecoSubText.gameObject.SetActive(true);
+
                     break;
 
                 case ViewState.Skill:
@@ -332,10 +363,29 @@ namespace com.snowballs.SWHJ.client.view
                     if (this.cardState == CardState.Enable)
                     {
                         this.lineBarObj.transform.DOLocalMove(new Vector3(-164, 0, 0), time).SetEase(Ease.OutCubic);
+
+
+                        this.bottomLevelUpText.gameObject.SetActive(false);
+                        this.bottomLevelUpSubText.gameObject.SetActive(true);
+
+                        this.bottomCardSkillText.gameObject.SetActive(true);
+                        this.bottomCardSkillSubText.gameObject.SetActive(false);
+
+                        this.bottomRewardText.gameObject.SetActive(false);
+                        this.bottomRewardSubText.gameObject.SetActive(true);
+
+                        this.bottomDecoText.gameObject.SetActive(false);
+                        this.bottomDecoSubText.gameObject.SetActive(true);
                     }
                     else
                     {
                         this.disableLineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                        this.bottom2CardSkillText.gameObject.SetActive(true);
+                        this.bottom2CardSkillSubText.gameObject.SetActive(false);
+
+                        this.bottom2RewardText.gameObject.SetActive(false);
+                        this.bottom2RewardSubText.gameObject.SetActive(true);
                     }
                     break;
 
@@ -344,16 +394,47 @@ namespace com.snowballs.SWHJ.client.view
                     if (this.cardState == CardState.Enable)
                     {
                         this.lineBarObj.transform.DOLocalMove(new Vector3(118, 0, 0), time).SetEase(Ease.OutCubic);
+
+                        this.bottomLevelUpText.gameObject.SetActive(false);
+                        this.bottomLevelUpSubText.gameObject.SetActive(true);
+
+                        this.bottomCardSkillText.gameObject.SetActive(false);
+                        this.bottomCardSkillSubText.gameObject.SetActive(true);
+
+                        this.bottomRewardText.gameObject.SetActive(true);
+                        this.bottomRewardSubText.gameObject.SetActive(false);
+
+                        this.bottomDecoText.gameObject.SetActive(false);
+                        this.bottomDecoSubText.gameObject.SetActive(true);
                     }
                     else
                     {
                         this.disableLineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                        this.bottom2CardSkillText.gameObject.SetActive(false);
+                        this.bottom2CardSkillSubText.gameObject.SetActive(true);
+
+                        this.bottom2RewardText.gameObject.SetActive(true);
+                        this.bottom2RewardSubText.gameObject.SetActive(false);
                     }
                     break;
 
                 case ViewState.Decorate:
                     this.viewObj.transform.DOLocalMove(new Vector3(-9000, -133f, 0), time).SetEase(Ease.OutCubic);
                     this.lineBarObj.transform.DOLocalMove(new Vector3(380, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    this.bottomLevelUpText.gameObject.SetActive(false);
+                    this.bottomLevelUpSubText.gameObject.SetActive(true);
+
+                    this.bottomCardSkillText.gameObject.SetActive(false);
+                    this.bottomCardSkillSubText.gameObject.SetActive(true);
+
+                    this.bottomRewardText.gameObject.SetActive(false);
+                    this.bottomRewardSubText.gameObject.SetActive(true);
+
+                    this.bottomDecoText.gameObject.SetActive(true);
+                    this.bottomDecoSubText.gameObject.SetActive(false);
+
                     break;
             }
         }

@@ -2849,6 +2849,10 @@ namespace com.snowballs.SWHJ.presenter
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration, true);
                         MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     }
+                    else
+                    {
+                        this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard, true);
+                    }
 
                     break;
 
@@ -2887,6 +2891,15 @@ namespace com.snowballs.SWHJ.presenter
                     showParam.AddShowList(PaymentItem.Gold);
                     GoodsView.Instance.Show(showParam);
 
+                    if (this.myCardView.MyCardSelectView.CardViewState == MyCardSelectView.CardState.Enable)
+                    {
+                        this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.LevelUp, true);
+                    }
+                    else
+                    {
+                        this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Skill, true);
+                    }
+
                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
                     //  GameScene.Instance.InActiveGoodsView();
@@ -2923,8 +2936,10 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.RefreshTop((STATE)this.State);
 
+                    this.myCardView.MyCardCardBookView.ChangeView(MyCardCardBookView.ViewState.CardBook, true);
+
                     //   GameScene.Instance.RefreshMenuUI(false);
-                   // GameScene.Instance.InActiveGoodsView();
+                    // GameScene.Instance.InActiveGoodsView();
 
                     break;
 
@@ -2933,6 +2948,9 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(GetNormalLeaderCardParam());
                     this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
+
+                    this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
+                    this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
 
                     this.myCardView.RefreshTop((STATE)this.State);
 
@@ -3316,6 +3334,7 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     param.cardState = MyCardSelectView.CardState.Enable;
                 }
+
             }
 
             return param;
