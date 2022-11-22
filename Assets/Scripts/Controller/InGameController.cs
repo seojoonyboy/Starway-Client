@@ -171,7 +171,7 @@ public class InGameController : BaseController
         this.RefreshBGMButton();
         this.RefreshSoundEffectButton();
 
-        // CoroutineTaskManager.AddTask(this.UpdateCardSkillState());
+        CoroutineTaskManager.AddTask(this.UpdateCardSkillState());
 
         if (playerStorage.Locale == "ko")
         {
