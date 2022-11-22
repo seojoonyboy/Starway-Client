@@ -157,7 +157,7 @@ public class CardSkillController : BaseController
                 //     normalCells.RemoveAt(tmpIndex);
                 // }
                 if (0 < normalCells.Count) {
-                    types[0] = BlockType.Rocket;
+                    types[0] = BlockType.PaperPlane;
                     tmpIndex = Random.Next(0, normalCells.Count);
                     cells[0] = normalCells[tmpIndex];
                     normalCells.RemoveAt(tmpIndex);
