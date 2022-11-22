@@ -171,7 +171,10 @@ public class InGameController : BaseController
         this.RefreshBGMButton();
         this.RefreshSoundEffectButton();
 
-        CoroutineTaskManager.AddTask(this.UpdateCardSkillState());
+        if (!isScoreModeSelected)
+            CoroutineTaskManager.AddTask(this.UpdateCardSkillState());
+        else
+            CoroutineTaskManager.AddTask(this.UpdateCardSkillStateInTimeMode());
 
         if (playerStorage.Locale == "ko")
         {
@@ -379,6 +382,37 @@ public class InGameController : BaseController
         }
     }
 
+    IEnumerator UpdateCardSkillStateInTimeMode()
+    {
+        while (true)
+        {
+            if(this == null) yield break;
+            
+            if (this.CanSkillActive)
+            {
+                if (canShowGaugeEffect)
+                {
+                    if(!this.skillGaugeMaxEffect.activeSelf)
+                        this.skillGaugeMaxEffect.SetActive(true);
+                }
+                else
+                {
+                    this.skillGaugeMaxEffect.SetActive(false);
+                }
+                
+                this.rotationCardSkillController.ActiveCardSkill();
+                this._canSkillActive = false;
+                this.stage.skillFever = 0;
+            }
+            else
+            {
+                if(this.skillGaugeMaxEffect.activeSelf)
+                    this.skillGaugeMaxEffect.SetActive(false);
+            }
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+
     private void SetBoosterItems()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -420,17 +454,63 @@ public class InGameController : BaseController
         {
             this.normalCardSkillController.gameObject.SetActive(true);
             skillController = this.normalCardSkillController;
+            
+            cardSkillControllerParam.onClickCard = this.OnClickCard;
         }
         else
         {
             this.rotationCardSkillController.gameObject.SetActive(true);
             skillController = this.rotationCardSkillController;
+
+            cardSkillControllerParam.onCardAutoClicked = this.OnAutoCardClicked;
         }
-        cardSkillControllerParam.onClickCard = this.OnClickCard;
         
         skillController.Init(cardSkillControllerParam);
     }
 
+    //신규모드 카드 자동 사용
+    private void OnAutoCardClicked(IngameCardSmallView.Params cardParam)
+    {
+        if(cardParam == null) return;
+        
+        //Note. 인게임 카드 스킬 발동 연출용 CardView 따로 만들 예정
+        cardParam.cardViewBaseParam.backgroundPath = null;
+        cardParam.cardViewBaseParam.backgroundSubPath = null;
+        cardParam.cardViewBaseParam.decorationPath = null;
+        cardParam.cardViewBaseParam.LBPath = null;
+        cardParam.cardViewBaseParam.LTPath = null;
+        cardParam.cardViewBaseParam.RBPath = null;
+        cardParam.cardViewBaseParam.RTPath = null;
+        
+        CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
+
+        BaseIngameCardSkillController skillController = InGameController.isScoreModeSelected
+            ? this.rotationCardSkillController
+            : this.normalCardSkillController;
+        
+        this.animCardView.Refresh(cardParam.cardViewBaseParam);
+        this.SkillActiveAnim(() =>
+        {
+            if (cardParam.cardSkillCode.HasValue)
+            {
+                skillController.OnClickCard(                
+                    cardParam.cardSkillCode.Value, 
+                    cardParam.cardSkillSet,
+                    cardParam.cardTransform,
+                    cardParam.skillTailPrefab,
+                    cardParam.blockGlowPrefab,
+                    cardParam.skillBlockTexture,
+                    cardParam.skillBlockBeforeRemoveEffectTexture,
+                    InGameController.isScoreModeSelected
+                );
+                stageController.lockInput = false;
+                this.isWorkCardSkill = false;
+                this.canShowGaugeEffect = true;
+            }
+        });
+    }
+
+    //일반모드 카드 수동 사용
     private bool isWorkCardSkill = false;       //이미 카드 스킬 발동중인가?
     private void OnClickCard(IngameCardSmallView.Params cardParam)
     {
