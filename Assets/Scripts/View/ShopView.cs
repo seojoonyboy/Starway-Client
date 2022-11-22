@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.view;
+using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using TMPro;
 using Unity.VisualScripting;
@@ -65,6 +66,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text recommendTextOn, recommendTextOff;
         [SerializeField] private TMP_Text resourceTextOn, resourceTextOff;
         [SerializeField] private TMP_Text mileageTextOn, mileageTextOff;
+        [SerializeField] private GameObject toggleBar;
 
         private void Update()
         {
@@ -135,16 +137,28 @@ namespace com.snowballs.SWHJ.client.view
             this.recommendPanelView.gameObject.SetActive(type == ToggleType.Recommend);
 
            
+            switch(type)
+            {
+                case ToggleType.Mileage:
+                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(365, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+                case ToggleType.Resource:
+                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
+                case ToggleType.Recommend:
+                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(-365, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    break;
 
+            }
             this.mileageToggleBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Mileage);
-            this.mileageToggleBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Mileage);
-
             this.resourcePanelBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Resource);
-            this.resourcePanelBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Resource);
-            
             this.recommendPanelBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Recommend);
-            this.recommendPanelBtn.transform.Find("On").gameObject.SetActive(type == ToggleType.Recommend);
-            
+
+            this.mileageToggleBtn.transform.Find("OnText").gameObject.SetActive(type == ToggleType.Mileage);
+            this.resourcePanelBtn.transform.Find("OnText").gameObject.SetActive(type == ToggleType.Resource);
+            this.recommendPanelBtn.transform.Find("OnText").gameObject.SetActive(type == ToggleType.Recommend);
+
+
             switch (type)
             {
                 case ToggleType.Mileage:
