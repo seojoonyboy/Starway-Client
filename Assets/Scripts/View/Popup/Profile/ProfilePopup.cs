@@ -240,21 +240,12 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             SetData();
         }
     }
-    public int GetNumberOfCells(EnhancedScroller scroller)
+    public int GetNumberOfCells(EnhancedScroller scroller) => profileSortCount switch
     {
-        switch (profileSortCount)
-        {
-            case (int)ProfileSortType.ProfileGet:
-                    return Mathf.CeilToInt((float)profileGetData.Count / (float)NumberOfCellsPerRow);
-                break;
-            case (int)ProfileSortType.ProfileNotGet:
-                    return Mathf.CeilToInt((float)profileNotGetData.Count / (float)NumberOfCellsPerRow);
-                break;
-            default:
-                    return Mathf.CeilToInt((float)_data.Count / (float)NumberOfCellsPerRow);
-                break;
-        }
-    }
+        (int)ProfileSortType.ProfileGet     => Mathf.CeilToInt((float)profileGetData.Count / (float)NumberOfCellsPerRow),
+        (int)ProfileSortType.ProfileNotGet  => Mathf.CeilToInt((float)profileNotGetData.Count / (float)NumberOfCellsPerRow),
+        _                                   => Mathf.CeilToInt((float)_data.Count / (float)NumberOfCellsPerRow),
+    };
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
         return cellHeight;
