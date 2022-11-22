@@ -73,15 +73,15 @@ public class SeasonDetailPopup : Popup
         
         if (menuIndex == 0)
         {
-            this.subMenuLineObj.DOLocalMoveX(-360, 0.2f, false);
+            this.subMenuLineObj.DOLocalMoveX(-360, 0.5f, false).SetEase(Ease.OutCubic);
         }
         else if (menuIndex == 1)
         {
-            this.subMenuLineObj.DOLocalMoveX(0, 0.2f, false);
+            this.subMenuLineObj.DOLocalMoveX(0, 0.5f, false).SetEase(Ease.OutCubic);
         }
         else if (menuIndex == 2)
         {
-            this.subMenuLineObj.DOLocalMoveX(360, 0.2f, false);
+            this.subMenuLineObj.DOLocalMoveX(360, 0.5f, false).SetEase(Ease.OutCubic);
         }
     }
 
