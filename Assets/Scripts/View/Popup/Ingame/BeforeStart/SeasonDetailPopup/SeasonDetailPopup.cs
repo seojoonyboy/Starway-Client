@@ -5,6 +5,12 @@ using UnityEngine.UI;
 
 using DG.Tweening;
 using Snowballs.Sheets.Data;
+using Snowballs.Sheets;
+using com.snowballs.SWHJ.client.model;
+using Snowballs.Network.Dto;
+using System.Collections.Generic;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Util;
 
 public class SeasonDetailPopup : Popup
 {
@@ -22,6 +28,7 @@ public class SeasonDetailPopup : Popup
     {
         public int scoreModeInfoCode;
         public ScoreModeInfoSon data;
+        public Popup parentPopup;
         public WWWFile.DownloadPath rewardBannerTextureDownloadPath;
         public WWWFile.DownloadPath seasonBackgroundTextureDownloadPath;
     }
@@ -97,5 +104,106 @@ public class SeasonDetailPopup : Popup
 
         float targetWidth = screenHeight / textureRatio;
         this.bgRect.sizeDelta = new Vector2(targetWidth, screenHeight);
+    }
+
+    public void OnClickDeck()
+    {
+        MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
+
+        Params pB = this.paramBuffer as Params;
+
+        param.Code = 110;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+        param.type = MyCardSelectPopup.PopupType.BattleMode;
+        param.artistCount = 8; // 임시임.
+
+        param.noneText = LocaleController.GetSystemLocale(511);
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        param.yesBtnLocaleCode = data[1].DesLocale;
+
+        this.Hide();
+        pB.parentPopup.Hide();
+        var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
+        {
+            this.Show();
+            pB.parentPopup.Show();
+            if (result.isOnOk)
+            {
+                var selectPopup = (MyCardSelectPopup)popup;
+
+                List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+                List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>();
+                for (int i = 0; i < param.artistCount; i++)
+                {
+                    leader.Add(null);
+                }
+
+                bool isAllNull = true;
+                for (int i = 0; i < selectPopup.battleLeaderList.Count; i++)
+                {
+                    if (selectPopup.battleLeaderList[i] != null)
+                    {
+                        MyCardStorage.CardItem card = selectPopup.battleLeaderList[i];
+
+                        CardDelegateDto dtd = new CardDelegateDto(card.cardID, i + 1);
+
+                        delegateDto.Add(dtd);
+
+                        leader[i] = card;
+
+                        isAllNull = false;
+                    }
+                    else
+                    {
+                        leader[i] = null;
+                    }
+                }
+
+                if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
+                {
+                    return;
+                }
+
+
+                CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                CardDelegateListDto dtoList = listDto;
+
+                List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+                for (int i = 0; i < dtoList.list.Length; i++)
+                {
+                    CodeIndexDto valueDto = new CodeIndexDto(dtoList.list[i].code, dtoList.list[i].index);
+                    valueDtoList.Add(valueDto);
+                }
+                SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.SCORE_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+                RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                LoadingIndicator.Show();
+                networkManager.Equip(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        LoadingIndicator.Hide();
+
+                        GameStorage.MyCardStorage.SetBattleLeaderCard(leader);
+
+                        Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+
+                        this.mainView.RefreshMyCardItem(pB.data);
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        // 예외 처리 필요. 
+                        // 팝업을 띄우던가
+                    }
+                });
+            }
+        });
     }
 }
