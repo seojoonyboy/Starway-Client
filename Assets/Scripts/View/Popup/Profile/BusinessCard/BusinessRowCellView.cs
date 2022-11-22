@@ -54,33 +54,8 @@ namespace com.snowballs.SWHJ.client.view
             param.desLocale = _bData.desLocale;
             param.texture = _bData.tex;
 
-            if (param.isEquipped)
-            {
-                param.Code = 126;
-                param.contextLocaleCode = 651;
-                param.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)param.desLocale) };
-
-            }
-            // 잠금일때
-            else if (param.isLocked)
-            {
-                param.Code = 126;
-                param.contextLocaleCode = 652;
-                param.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)param.desLocale) };
-                param.yesBtnLocaleCode = 654;
-                param.noBtnLocaleCode = 653;
-                param.sideContextLocaleCode = 654;
-            }
-            else if (!param.isEquipped && !param.isLocked)
-            {
-                param.Code = 126;
-                param.contextLocaleCode = 651;
-                param.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)param.desLocale) };
-                param.yesBtnLocaleCode = 654;
-                param.noBtnLocaleCode = 653;
-
-            }
-
+            param = (BusinessManagePopup.Params)ViewController.LoadParam(myinfoType.BusinessCard, param);
+            
             return param;
         }
 
@@ -100,20 +75,11 @@ namespace com.snowballs.SWHJ.client.view
                 p.index = data.idIndex;
                 p.tex = data.tex;
 
-                
-
                 ViewController.iconStateCheck(myinfoType.BusinessCard, lockObj, equipObj, data);
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
                     p.tex = texture;
-                    if (boolRes)
-                    {
-                        this.mainIcon.GetComponent<RawImage>().texture = texture;
-                    }
-                    else
-                    {
-                        this.mainIcon.GetComponent<RawImage>().texture = null;
-                    }
+                    this.mainIcon.GetComponent<RawImage>().texture = boolRes ? texture : null;
                 });
                 _bData = p;
             }

@@ -34,34 +34,21 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             return this.numberOfCellsPerRow;
         }
     }
+    // 기본 Cell의 높이 값.
+    [SerializeField] private float cellHeight = 172.0f;
+    [SerializeField] private int screenMaxCount = 0;
+    // 정렬 여부 저장
+    public static int profileSortCount = 2;
+
     Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
 
     [SerializeField] private GameObject filterCheck;
     [SerializeField] private GameObject filterPlus;
 
-    // 기본 Cell의 높이 값.
-    [SerializeField] private float cellHeight = 172.0f;
-
-    private int maxCount;
-    public int _maxCount => this.maxCount;
-    [SerializeField] private int screenMaxCount = 0;
-    public enum ProfileSortType
-    {
-        ProfileGet = 0,
-        ProfileNotGet,
-        ProfileNone,
-    }
-    public int memberSize = 8;
-    // 정렬 여부 저장
-    public static int profileSortCount = 2;
-
-    // 장착 여부 저장
-    public static int profileAfterEquip = -1;
-
     // 정렬된 데이터들을 저장하는 리스트
-    private List<Params> _data;
-    private List<Params> profileGetData;
-    private List<Params> profileNotGetData;
+    private List<Params> _data = new List<Params>();
+    private List<Params> profileGetData = new List<Params>();
+    private List<Params> profileNotGetData = new List<Params>();
     public List<Params> data => this._data;
     public List<Params> getData => this.profileGetData;
 
@@ -72,6 +59,25 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private GameObject bg;
     [SerializeField] private GameObject shadowImage;
 
+    public enum ProfileSortType
+    {
+        ProfileGet = 0,
+        ProfileNotGet,
+        ProfileNone,
+    }
+    public new class Params : Popup.Params
+    {
+        public Int32 profileCode;
+        public Int32 desLocale;
+        public int profileIndex;
+        public Texture2D tex;
+        public bool isLocked;
+        public bool isEquipped;
+        public bool isExist;
+        public string imagePath;
+        public WWWFile.DownloadPath path;
+        public int artistCode;
+    }
     public override void OnOpen()
     {
         var param = paramBuffer;
@@ -84,17 +90,14 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         SetData();
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f, bg);
         screenMaxCount = scroller.EndDataIndex*4;
-        SBDebug.Log(screenMaxCount);
     }
     public void SetData()
     {
-        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 
         profilePools = profileStorage.GetProfileList();
 
-        InitList();
         foreach(var allList in profilePools)
         {
             Params otherPlayerItem = new Params();
@@ -120,11 +123,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             if(otherPlayerItem.isExist)
                 FilterCheck(otherPlayerItem);
         }
-
-
-        this.maxCount = profilePools.Count;
-
-
         this.scroller.ReloadData();
     }
     
@@ -206,47 +204,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 break;
         }
     }
-    public int GetNumberOfCells(EnhancedScroller scroller)
-    {
-        switch (profileSortCount)
-        {
-            case (int)ProfileSortType.ProfileGet:
-                    return Mathf.CeilToInt((float)profileGetData.Count / (float)NumberOfCellsPerRow);
-                break;
-            case (int)ProfileSortType.ProfileNotGet:
-                    return Mathf.CeilToInt((float)profileNotGetData.Count / (float)NumberOfCellsPerRow);
-                break;
-            default:
-                    return Mathf.CeilToInt((float)_data.Count / (float)NumberOfCellsPerRow);
-                break;
-        }
-    }
-    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
-    {
-        return cellHeight;
-    }
-    public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
-    {
-        ProfileCellView cellView = scroller.GetCellView(cellViewPrefab) as ProfileCellView;
-
-        var di = dataIndex * this.numberOfCellsPerRow;
-
-        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
-
-        switch (profileSortCount)
-        {
-            case (int)ProfileSortType.ProfileGet: 
-                    cellView.SetData(profileGetData, di);
-                break;
-            case (int)ProfileSortType.ProfileNotGet:
-                    cellView.SetData(profileNotGetData, di);
-                break;
-            default:
-                    cellView.SetData(_data, di);
-                break;
-        }
-        return cellView;
-    }
     // 첫번째 FilterPopup 호출
     public void OpenProfileFilter() 
     {
@@ -291,27 +248,46 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             SetData();
         }
     }
-    public void InitList()
+    public int GetNumberOfCells(EnhancedScroller scroller)
     {
-        _data = new List<Params>();
-        profileGetData = new List<Params>();
-        profileNotGetData = new List<Params>();
+        switch (profileSortCount)
+        {
+            case (int)ProfileSortType.ProfileGet:
+                    return Mathf.CeilToInt((float)profileGetData.Count / (float)NumberOfCellsPerRow);
+                break;
+            case (int)ProfileSortType.ProfileNotGet:
+                    return Mathf.CeilToInt((float)profileNotGetData.Count / (float)NumberOfCellsPerRow);
+                break;
+            default:
+                    return Mathf.CeilToInt((float)_data.Count / (float)NumberOfCellsPerRow);
+                break;
+        }
     }
-    
-    public new class Params : Popup.Params
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
-        public Int32 profileCode;
-        public Int32 desLocale;
-        public int profileIndex;
-        public Texture2D tex;
-        public bool isLocked;
-        public bool isEquipped;
-        public bool isExist;
-        public string imagePath;
-        public WWWFile.DownloadPath path;
+        return cellHeight;
+    }
+    public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
+    {
+        ProfileCellView cellView = scroller.GetCellView(cellViewPrefab) as ProfileCellView;
 
-        public int artistCode;
-       
+        var di = dataIndex * this.numberOfCellsPerRow;
+
+        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
+
+        switch (profileSortCount)
+        {
+            case (int)ProfileSortType.ProfileGet: 
+                    cellView.SetData(profileGetData, di);
+                break;
+            case (int)ProfileSortType.ProfileNotGet:
+                    cellView.SetData(profileNotGetData, di);
+                break;
+            default:
+                    cellView.SetData(_data, di);
+                break;
+        }
+        return cellView;
     }
 
     public override void OnTriggerX()

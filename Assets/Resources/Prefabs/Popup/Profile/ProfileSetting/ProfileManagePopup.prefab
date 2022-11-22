@@ -669,11 +669,9 @@ MonoBehaviour:
   sideContextObj: {fileID: 0}
   headerText: {fileID: 8438953201859431304}
   context: {fileID: 6666777302558198760}
-  sideContext: {fileID: 0}
+  sideContext: {fileID: 1878198619133246527}
   yesBtnText: {fileID: 7806235133776725328}
   noBtnText: {fileID: 1918641886708822426}
-  desText: {fileID: 6666777302558198760}
-  nonEquipText: {fileID: 1878198619133246527}
   profileImage: {fileID: 2162923622473064552}
   lockObj: {fileID: 1553320828864346865}
   escButton: {fileID: 8485131257866460758}
