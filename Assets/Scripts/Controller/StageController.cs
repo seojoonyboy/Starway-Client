@@ -1983,8 +1983,8 @@ public class StageController : BaseController
     private IEnumerator ShowHintOrRefresh()
     {
         // 인풋락이 있다면 리턴
-        if (true == this.lockInput)
-            yield break;
+        // if (true == this.lockInput)
+        //     yield break;
 
         // 문맥용 카운트
         uint myDirtyCount = this.dirtyCount;
