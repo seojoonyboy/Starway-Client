@@ -521,9 +521,10 @@ public class RenewMyinfoPopup : Popup
                 {
                     if (GameStorage.PlayerStorage.PlayerDto.idCard != 0)
                     {
-                        businessCardImage.GetComponent<RawImage>().SetTexture(
-                        TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));
+                        businessCardImage.gameObject.SetActive(true);
                         businessCardIDefalut.gameObject.SetActive(false);
+                        businessCardImage.GetComponent<RawImage>().SetTexture(
+                        TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));                        
                     }
                 });
             }
