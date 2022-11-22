@@ -6314,6 +6314,7 @@ MonoBehaviour:
   profileButton: {fileID: 0}
   startButton: {fileID: 1557951623}
   scoreModeButton: {fileID: 1486480277}
+  scoreModeButtonImage: {fileID: 1486480280}
   stageLevelText: {fileID: 1022699630}
   infiniteModeButtonView: {fileID: 1879311533}
   targetToHideUIs:
