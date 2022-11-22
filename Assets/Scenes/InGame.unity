@@ -1046,8 +1046,8 @@ MonoBehaviour:
   skillAnimEventController: {fileID: 441749467}
   cardSkillController: {fileID: 120423323}
   animCardView: {fileID: 1697532410}
-  textImage_kr: {fileID: 21300000, guid: dc61fdbe3c0c11342adc9de532133592, type: 3}
-  textImage_en: {fileID: 21300000, guid: 532bdcf3050e0e945901ea0d0d7a9140, type: 3}
+  textImage_kr: {fileID: 21300000, guid: bd386f2ce3f08c24cb68b33ec88d2576, type: 3}
+  textImage_en: {fileID: 21300000, guid: 0a03fcaa79a23e3438954615a6a306e5, type: 3}
   skillTextImage: {fileID: 928969213}
   materialGrey: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
   skillGaugeMaxEffect: {fileID: 1994320849}
@@ -2354,7 +2354,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1661.2499, y: 1919.9999}
+  m_SizeDelta: {x: 2115.646, y: 2445.171}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &441749467
 MonoBehaviour:
@@ -2395,7 +2395,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 441749465}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -2408,7 +2408,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b739466bb458cbc46a0b7d3c8b29e6c8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d79243277186af64d9c3b0582340625a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5693,7 +5693,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -1800, y: -500}
-  m_SizeDelta: {x: 904, y: 166}
+  m_SizeDelta: {x: 854, y: 254}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &928969213
 MonoBehaviour:
@@ -5715,9 +5715,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: dc61fdbe3c0c11342adc9de532133592, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bd386f2ce3f08c24cb68b33ec88d2576, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -9202,6 +9202,10 @@ PrefabInstance:
     - target: {fileID: 6374807359823204011, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204012, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360483514877, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Name
