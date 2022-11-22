@@ -543,6 +543,8 @@ public class InGameController : BaseController
             : this.normalCardSkillController;
         
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
+        this.animCardView.GetBackground().enabled = false;
+        
         this.SkillActiveAnim(() =>
         {
             if (cardParam.cardSkillCode.HasValue)

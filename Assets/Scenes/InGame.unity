@@ -9069,11 +9069,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 420
+      value: 489.1142
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 656
+      value: 763.9529
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -9081,7 +9081,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768499, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -60
+      value: -101.02
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Texture
