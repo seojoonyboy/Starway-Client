@@ -1136,7 +1136,10 @@ namespace com.snowballs.SWHJ.presenter
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
-                        StartCoroutine(ShowCoinEffect());
+                        if(!PopupRoot.Instance.IsPopupExist())
+                        {
+                            StartCoroutine(ShowCoinEffect());
+                        }                        
                     }
                     
                     StartCoroutine(this.ShowPassInfoChangeEffect());
