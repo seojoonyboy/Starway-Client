@@ -40,9 +40,13 @@ public class HeartAutoCharger : MonoBehaviour
 
     public void OnOpen()
     {
-        this.isOpened = true;
+        if (this.isOpened)
+            return;
+
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.AddActiveItem", this.OnConsumeItemEvent);
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.AddUsableItem", this.OnConsumeItemEvent);
+
+        this.isOpened = true;
     }
 
     private void OnConsumeItemEvent(int paymentItem)
