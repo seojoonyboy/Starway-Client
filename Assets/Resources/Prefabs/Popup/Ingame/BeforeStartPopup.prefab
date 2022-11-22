@@ -2175,15 +2175,15 @@ RectTransform:
   m_GameObject: {fileID: 3772331482375263164}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6314343480144681969}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 170, y: 0}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 20, y: -3}
   m_SizeDelta: {x: 136, y: 63}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7097153471966434682
@@ -4625,6 +4625,7 @@ GameObject:
   - component: {fileID: 6314343480144681969}
   - component: {fileID: 2126256938438618095}
   - component: {fileID: 3176258673199790554}
+  - component: {fileID: 7215999705387887537}
   m_Layer: 5
   m_Name: LevelText
   m_TagString: Untagged
@@ -4651,7 +4652,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 29.5, y: 4.9}
-  m_SizeDelta: {x: 270, y: 70.6555}
+  m_SizeDelta: {x: 0, y: 70.6555}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &2126256938438618095
 CanvasRenderer:
@@ -4681,7 +4682,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uB808\uBCA8\n"
+  m_text: "\uB808\uBCA8 1\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_sharedMaterial: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
@@ -4750,6 +4751,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7215999705387887537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8094430357925770493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 2
+  m_VerticalFit: 0
 --- !u!1 &8286458814777910353
 GameObject:
   m_ObjectHideFlags: 0

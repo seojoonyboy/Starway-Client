@@ -156,6 +156,7 @@ public class BeforeStartPopup : Popup
             case StageMode.INFINITE:
                 var infiniteLocaleCode = 11999;
                 this.levelHeaderText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
+                this.headerText.text= LocaleController.GetSystemLocale(12000).Replace("{0}", "").Trim();
                 this.headerIcon.gameObject.SetActive(true);
                 this.infiniteImage.gameObject.SetActive(true);
                 this.headerIcon.sprite = headerIcons[0];

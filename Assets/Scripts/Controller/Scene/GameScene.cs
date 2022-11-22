@@ -488,15 +488,17 @@ namespace com.snowballs.SWHJ.presenter
             {
                 GameStorage.PlayerStorage.StageClearGoldCount += 500;
                 
-                this.GoodsEffects.ModelGoods(
-                    10, 
-                    PaymentItem.Gold, 
-                    250f, Ease.OutFlash, 
-                    new Vector3(0, -580f, 0.0f), 
+                if(!PopupRoot.Instance.IsPopupExist())
+                {
+                    this.GoodsEffects.ModelGoods(
+                    10,
+                    PaymentItem.Gold,
+                    250f, Ease.OutFlash,
+                    new Vector3(0, -580f, 0.0f),
                     //new Vector3(76f, 222f, 0.0f),
                     true
                 );
-                
+                }                                
             }
 
             if (Input.GetKeyDown(KeyCode.F8))
