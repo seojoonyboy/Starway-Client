@@ -16,6 +16,8 @@ public class SeasonDetailMyCardListScroller : View
     [SerializeField] private MyCardRowCellView temp;
 
     [SerializeField] private GameObject background;
+
+    [SerializeField] private TextMeshProUGUI deckText;
     //  private MyCardCellView.OnEventListener onEventListener;
 
     // 한줄에 아이템 개수.
@@ -47,6 +49,7 @@ public class SeasonDetailMyCardListScroller : View
     private void InitLocales()
     {
         this.headerText.text = LocaleController.GetSystemLocale(454);
+        this.deckText.text = LocaleController.GetSystemLocale(141);
     }
 
     public void SetMyCardItem(Params param)

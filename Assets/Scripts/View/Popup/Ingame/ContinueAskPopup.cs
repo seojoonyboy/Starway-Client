@@ -131,6 +131,8 @@ public class ContinueAskPopup : Popup
         if (pB.contextLocaleCode.HasValue)
         {
             this.context.text = this.GetSystemLocale(pB.contextLocaleCode.Value);
+            if (String.IsNullOrEmpty(this.context.text))
+                this.context.text = LocaleController.GetSystemLocale(12042);
         }
     }
 

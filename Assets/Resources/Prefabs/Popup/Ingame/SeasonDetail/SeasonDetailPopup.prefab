@@ -412,8 +412,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 26.7, y: 6}
-  m_SizeDelta: {x: 165, y: 98.36004}
+  m_AnchoredPosition: {x: 33, y: 6}
+  m_SizeDelta: {x: 165.45, y: 98.36004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6266012459223202837
 CanvasRenderer:
@@ -470,12 +470,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.7
+  m_fontSize: 30
   m_fontSizeBase: 31.7
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 30
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -2122,6 +2122,7 @@ MonoBehaviour:
   headerText: {fileID: 4789556236865109119}
   temp: {fileID: 1840665020952863197}
   background: {fileID: 6700698818008731330}
+  deckText: {fileID: 8368501558648247883}
 --- !u!1 &2736480820837620039
 GameObject:
   m_ObjectHideFlags: 0
