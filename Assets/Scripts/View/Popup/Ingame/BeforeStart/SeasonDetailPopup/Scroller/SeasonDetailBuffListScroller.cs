@@ -13,7 +13,7 @@ public class SeasonDetailBuffListScroller : View, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     
-    private MyCardCellView.OnEventListener onEventListener;
+    private ScoreModeThemeCellView.OnEventListener onEventListener;
     
     // 한줄에 아이템 개수.
     [SerializeField] private int numberOfCellsPerRow = 5;
@@ -40,10 +40,10 @@ public class SeasonDetailBuffListScroller : View, IEnhancedScrollerDelegate
     
     private void InitLocales()
     {
-        this.headerText.text = LocaleController.GetSystemLocale(452);
+        this.headerText.text = LocaleController.GetSystemLocale(453);
     }
     
-    public void SetData(int maxCount, MyCardCellView.OnEventListener eventListener)
+    public void SetData(int maxCount, ScoreModeThemeCellView.OnEventListener eventListener)
     {
         this.maxCount = maxCount;
         this.onEventListener = eventListener;
@@ -52,7 +52,7 @@ public class SeasonDetailBuffListScroller : View, IEnhancedScrollerDelegate
 
     public int GetNumberOfCells(EnhancedScroller scroller)
     {
-        return Mathf.CeilToInt(((float)this.maxCount / (float)numberOfCellsPerRow));
+        return this.maxCount;
     }
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
@@ -62,15 +62,15 @@ public class SeasonDetailBuffListScroller : View, IEnhancedScrollerDelegate
 
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
-        MyCardCellView cellView = scroller.GetCellView(cellViewPrefab) as MyCardCellView;
-        
-        var di = dataIndex * this.numberOfCellsPerRow;
-        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
+        ScoreModeThemeCellView cellView = scroller.GetCellView(cellViewPrefab) as ScoreModeThemeCellView;
+
+        var di = dataIndex;// * this.numberOfCellsPerRow;
+        cellView.name = dataIndex.ToString();
         cellView.dataIndex = dataIndex;
         cellView.cellIndex = cellIndex;
         
         // pass in a reference to our data set with the offset for this cell
-        cellView.SetData(this.onEventListener, di, (rowCellView) =>
+        cellView.SetData(this.onEventListener, di, 8, (rowCellView) =>
         {
             rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
             {
