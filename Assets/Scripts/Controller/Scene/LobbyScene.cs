@@ -155,7 +155,7 @@ namespace com.snowballs.SWHJ.presenter
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, gameStart, 90, 0);
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, timeAttack, 90, 0);
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, reRank, -100, -80);
-            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, box, -70, 40);
+            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, box, -70, 5);
 
 
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);

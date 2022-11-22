@@ -203,10 +203,12 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.SelectCard:
                     this.OnSelectCardBack(null);
+                    GoodsView.Instance.Hide();
                     break;
 
                 case STATE.CardBook:
                     this.OnCardBookBack(null);
+                    GoodsView.Instance.Hide();
                     break;
 
                 case STATE.Deck:
@@ -273,7 +275,7 @@ namespace com.snowballs.SWHJ.presenter
             showParam.AddShowList(PaymentItem.Gold);
             GoodsView.Instance.Show(showParam);
 
-            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+            //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
 
         public void OnCardBook(GameObject go)
@@ -1033,7 +1035,7 @@ namespace com.snowballs.SWHJ.presenter
             showParam.AddShowList(PaymentItem.Gold);
             GoodsView.Instance.Show(showParam);
 
-            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+            //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
             this.SetState(STATE.Main);
             this.myCardView.RefreshTop((STATE)this.State);
@@ -2847,7 +2849,7 @@ namespace com.snowballs.SWHJ.presenter
                     if (GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
                     {
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration, true);
-                        MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+                       // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     }
                     else
                     {
@@ -2900,7 +2902,7 @@ namespace com.snowballs.SWHJ.presenter
                         this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Skill, true);
                     }
 
-                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+                   // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
                     //  GameScene.Instance.InActiveGoodsView();
                     break;
