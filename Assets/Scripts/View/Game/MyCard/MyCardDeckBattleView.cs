@@ -22,7 +22,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject lineBarObj;
 
         [SerializeField] private TMP_Text scoreModeTitle;
+        [SerializeField] private TMP_Text scoreModeSubTitle;
         [SerializeField] private TMP_Text blockScoreTitle;
+        [SerializeField] private TMP_Text blockScoreSubTitle;
 
         [SerializeField] private TMP_Text cardDecoTitle;
         [SerializeField] private TMP_Text cardDecoScore;
@@ -133,8 +135,8 @@ namespace com.snowballs.SWHJ.client.view
                 }
             }
 
-            this.scoreModeTitle.text = param.scoreModeTitle;
-            this.blockScoreTitle.text = param.blockScoreTitle;
+            this.scoreModeTitle.text = this.scoreModeSubTitle.text = param.scoreModeTitle;
+            this.blockScoreTitle.text = this.blockScoreSubTitle.text = param.blockScoreTitle;
 
             this.cardDecoTitle.text = param.cardDecoTitle;
             this.cardDecoScore.text = param.cardDecoScore;
@@ -149,20 +151,36 @@ namespace com.snowballs.SWHJ.client.view
             this.levelUpScore.text = param.levelUpScore;
         }
 
-        public void ChangeView(ViewState state)
+        public void ChangeView(ViewState state, bool isImmediate = false)
         {
             this.state = state;
+
+            float time = (isImmediate) ? 0 : 0.5f;
 
             switch (state)
             {
                 case ViewState.BonusScore:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, -545f, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, -545f, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    this.scoreModeTitle.gameObject.SetActive(true);
+                    this.scoreModeSubTitle.gameObject.SetActive(false);
+
+                    this.blockScoreTitle.gameObject.SetActive(false);
+                    this.blockScoreSubTitle.gameObject.SetActive(true);
+
                     break;
 
                 case ViewState.BlockScore:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -545f, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -545f, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    this.scoreModeTitle.gameObject.SetActive(false);
+                    this.scoreModeSubTitle.gameObject.SetActive(true);
+
+                    this.blockScoreTitle.gameObject.SetActive(true);
+                    this.blockScoreSubTitle.gameObject.SetActive(false);
+
                     break;
             }
         }
@@ -170,6 +188,12 @@ namespace com.snowballs.SWHJ.client.view
         public void initView()
         {
             this.state = ViewState.BonusScore;
+
+            this.scoreModeTitle.gameObject.SetActive(true);
+            this.scoreModeSubTitle.gameObject.SetActive(false);
+
+            this.blockScoreTitle.gameObject.SetActive(false);
+            this.blockScoreSubTitle.gameObject.SetActive(true);
 
             this.viewObj.transform.localPosition = new Vector3(0, -545f, 0);
             this.lineBarObj.transform.localPosition = new Vector3(-245, 0, 0);

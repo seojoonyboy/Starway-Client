@@ -28,6 +28,10 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text mycardText;
         [SerializeField] private TMP_Text decoText;
 
+
+        [SerializeField] private TMP_Text mycardSubText;
+        [SerializeField] private TMP_Text decoSubText;
+
         public ViewState State
         {
             get
@@ -58,8 +62,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Start()
         {
-            this.mycardText.text = LocaleController.GetSystemLocale(142);
-            this.decoText.text = LocaleController.GetSystemLocale(143);
+            this.mycardText.text = this.mycardSubText.text = LocaleController.GetSystemLocale(142);
+            this.decoText.text = this.decoSubText.text = LocaleController.GetSystemLocale(143);
         }
         public void ChangeView(ViewState state, bool isImmediate = false)
         {
@@ -78,6 +82,11 @@ namespace com.snowballs.SWHJ.client.view
                         this.topButtons[i].gameObject.SetActive(true);
                     }
 
+                    this.mycardText.gameObject.SetActive(true);
+                    this.mycardSubText.gameObject.SetActive(false);
+
+                    this.decoText.gameObject.SetActive(false);
+                    this.decoSubText.gameObject.SetActive(true);
                     break;
 
                 case ViewState.Decoration:
@@ -88,6 +97,12 @@ namespace com.snowballs.SWHJ.client.view
                     {
                         this.topButtons[i].gameObject.SetActive(false);
                     }
+
+                    this.mycardText.gameObject.SetActive(false);
+                    this.mycardSubText.gameObject.SetActive(true);
+
+                    this.decoText.gameObject.SetActive(true);
+                    this.decoSubText.gameObject.SetActive(false);
                     break;
             }
         }

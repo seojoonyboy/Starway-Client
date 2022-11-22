@@ -4314,6 +4314,34 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7906342671473864896}
     m_Modifications:
+    - target: {fileID: 1885355272463714062, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 206.6892
+      objectReference: {fileID: 0}
+    - target: {fileID: 1885355272463714062, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 341.99048
+      objectReference: {fileID: 0}
+    - target: {fileID: 1885355272463714062, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 113.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4316510831416068347, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 202.8027
+      objectReference: {fileID: 0}
+    - target: {fileID: 4316510831416068347, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 43.1688
+      objectReference: {fileID: 0}
+    - target: {fileID: 4316510831416068347, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 183.7944
+      objectReference: {fileID: 0}
+    - target: {fileID: 4316510831416068347, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 5.4641
+      objectReference: {fileID: 0}
     - target: {fileID: 5202526193747447644, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -4340,7 +4368,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 112.33
+      value: 102.6
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -4453,6 +4481,22 @@ PrefabInstance:
     - target: {fileID: 6633425834797473588, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: NotEnoughPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7042586903691175797, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 295.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 7042586903691175797, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 54.097
+      objectReference: {fileID: 0}
+    - target: {fileID: 7042586903691175797, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 161.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 7042586903691175797, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 108.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
