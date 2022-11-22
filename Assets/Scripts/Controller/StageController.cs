@@ -60,6 +60,7 @@ public class StageController : BaseController
     [SerializeField]
     private ResolutionControllerBase resolutionController;
 
+    private bool lockHint = false;
     public bool lockInput = false;
 
     // 각 턴에서 잔디를 삭제했던 카운트, 잔디를 키울지 그대로 둘지 판단하는데 사용됨
@@ -185,7 +186,7 @@ public class StageController : BaseController
             bool ok = this.GetMaxtrixByInput(out row, out col);
             Cell cell = this.stage.GetCellSafely(row, col);
             // 셀과 블록이 있고 블록이 움직일 수 있는 것이라면
-            if (!this.lockInput &&
+            if (!this.lockHint && !this.lockInput &&
                 ok &&
                 null != cell &&
                 CellType.Alive == cell.type &&
@@ -261,6 +262,7 @@ public class StageController : BaseController
         this.fromCell = null;
         this.coMatchAndGravity = null;
         this.lockInput = false;
+        this.lockHint = false;
         this.lastWeedsCount = 0;
         this.dirtyCount = 0;
         this.gravityStackCount = 0;
@@ -613,13 +615,13 @@ public class StageController : BaseController
                         if (null != controller)
                         {
                             IngameFxResource.Instance.InstantiateExplodeObj(
-                                toCell.block.type, 
+                                toCell.block.type,
                                 controller.transform.position,
                                 Vector3.one
                             );
                             StartCoroutine(controller.Explode());
                         }
-                        
+
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
                             case BlockType.Woodbox: ct = ClearType.Woodbox; break;
@@ -2053,7 +2055,7 @@ public class StageController : BaseController
     private IEnumerator ShowHintOrRefresh()
     {
         // 인풋락이 있다면 리턴
-        if (true == this.lockInput)
+        if (true == this.lockHint)
             yield break;
 
         // 문맥용 카운트
@@ -2062,24 +2064,17 @@ public class StageController : BaseController
         Hint hint = new Hint(this.stage);
 
         // 매칭이 있는지 분석하고
-        bool oldLockInput = this.lockInput;
-        this.lockInput = true;
+        bool oldLockHint = this.lockHint;
+        this.lockHint = true;
         try {
             // 힌트안의 stage는 다른 문맥이므로 참조 비교해서는 안된다.
             hint.CalcInThread();
             // 계산 끝 날 때까지 항복하고
             while (hint.isCalcing)
                 yield return null;
-        } finally {
-            this.lockInput = oldLockInput;
-        }
 
-        // 맞출 것이 하나도 없는 경우,
-        if (0 == hint.hints.Count) {
-            // 화면에 노말블럭을 재설정 해준다.
-            oldLockInput = this.lockInput;
-            this.lockInput = true;
-            try {
+            // 맞출 것이 하나도 없는 경우,
+            if (0 == hint.hints.Count) {
                 // 쓰레드모드로 계산하고
                 hint.RefreshInThread();
                 // 계산 끝 날 때까지 항복하고
@@ -2113,9 +2108,10 @@ public class StageController : BaseController
                         cell.block = swap.afterBlock;
                         this.FindBlockController(beforeBlock)?.SwapNewBlock(swap.afterBlock);
                     }
-            } finally {
-                this.lockInput = oldLockInput;
             }
+
+        } finally {
+            this.lockHint = oldLockHint;
         }
 
         // 3초 뒤에 힌트를 발동 한다.

@@ -29,6 +29,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text cardbookText;
         [SerializeField] private TMP_Text themeText;
+        [SerializeField] private TMP_Text cardbookSubText;
+        [SerializeField] private TMP_Text themeSubText;
 
         public enum EVENT
         {
@@ -49,23 +51,39 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Start()
         {
-            this.cardbookText.text = LocaleController.GetSystemLocale(180);
-            this.themeText.text = LocaleController.GetSystemLocale(181);
+            this.cardbookText.text = this.cardbookSubText.text = LocaleController.GetSystemLocale(180);
+            this.themeText.text = this.themeSubText.text = LocaleController.GetSystemLocale(181);
         }
-        public void ChangeView(ViewState state)
+        public void ChangeView(ViewState state, bool isImmediate = false)
         {
             this.state = state;
-            
-            switch(state)
+
+            float time = (isImmediate) ? 0 : 0.5f;
+
+            switch (state)
             {
                 case ViewState.CardBook:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    this.cardbookText.gameObject.SetActive(true);
+                    this.cardbookSubText.gameObject.SetActive(false);
+
+                    this.themeText.gameObject.SetActive(false);
+                    this.themeSubText.gameObject.SetActive(true);
+
                     break;
 
                 case ViewState.Theme:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    this.cardbookText.gameObject.SetActive(false);
+                    this.cardbookSubText.gameObject.SetActive(true);
+
+                    this.themeText.gameObject.SetActive(true);
+                    this.themeSubText.gameObject.SetActive(false);
+
                     break;
             }
         }
