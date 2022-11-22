@@ -2090,12 +2090,7 @@ public class StageController : BaseController
                         effectParam.ImageIndex = 0;
                     else
                         effectParam.ImageIndex = 1;
-                    hint.isRefreshing = true;
-                    inGameController.NoBlockToSwapEffectView.Play(effectParam, () => {
-                        hint.isRefreshing = false;
-                    });
-                    while (hint.isRefreshing)
-                        yield return null;
+                    inGameController.NoBlockToSwapEffectView.Play(effectParam, () => { });
                 }
 
                 // 새로운 블록으로 넣어준다.
