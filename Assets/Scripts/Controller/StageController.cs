@@ -2090,7 +2090,12 @@ public class StageController : BaseController
                         effectParam.ImageIndex = 0;
                     else
                         effectParam.ImageIndex = 1;
-                    inGameController.NoBlockToSwapEffectView.Play(effectParam, () => { });
+
+                    this.lockInput = true;
+                    inGameController.NoBlockToSwapEffectView.Play(effectParam, () =>
+                    {
+                        this.lockInput = false;
+                    });
                 }
 
                 // 새로운 블록으로 넣어준다.
