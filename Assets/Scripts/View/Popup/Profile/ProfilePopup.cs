@@ -143,7 +143,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     }
                     else
                     {
-                        for (int j = 0; j < selectMember.Count; j++)
+                        for (var j = 0; j < selectMember.Count; j++)
                         {
                             if (p.artistCode.Equals(selectMember[j] + 1))
                                 profileGetData.Add(p);
@@ -163,7 +163,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     }
                     else
                     {
-                        for (int j = 0; j < selectMember.Count; j++)
+                        for (var j = 0; j < selectMember.Count; j++)
                         {
                             if (p.artistCode.Equals(selectMember[j] + 1))
                                 profileNotGetData.Add(p);
@@ -184,7 +184,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 }
                 else
                 {
-                    for (int j = 0; j < selectMember.Count; j++)
+                    for (var j = 0; j < selectMember.Count; j++)
                     {
                         if (p.artistCode.Equals(selectMember[j] + 1))
                         {
