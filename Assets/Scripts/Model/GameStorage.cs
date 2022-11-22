@@ -3354,10 +3354,52 @@ namespace com.snowballs.SWHJ.client.model
                     {
                         totalLevelScore +=(double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio;
                     }
-                }               
+                }
 
                 return totalLevelScore;
             }
+        }
+
+        // 인게임에서 사용하는 최종적인 점수
+        public double BattleLeaderCardTotalLevelScoreWithEventScore(int scoreModeInfoCode)
+        {
+            double totalLevelScore = 0;
+
+            var data = SBDataSheet.Instance.ScoreModeInfoSon[scoreModeInfoCode];
+            double buffValue = data.SeasonBuff;
+
+            List<int> buffCardCodeList = new List<int>();
+
+            for (int i = 0; i < data.GetBuffCard().Count; i++)
+            {
+                var themeData = GameStorage.ThemeStorage.ThemeInfoMap[data.GetBuffCard()[i].BuffTheme];
+
+                for (int j = 0; j < themeData.CardItems.Count; j++)
+                {
+                    int cardCode = themeData.CardItems[j].CardData.Code;
+                    if (!buffCardCodeList.Contains(cardCode))
+                    {
+                        buffCardCodeList.Add(cardCode);
+                    }
+                }
+            }
+
+            for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+            {
+                if (this.BattleLeaderCards[i] != null)
+                {
+                    if (buffCardCodeList.Contains(this.BattleLeaderCards[i].CardData.Code))
+                    {
+                        totalLevelScore += (double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio * buffValue;
+                    }
+                    else
+                    {
+                        totalLevelScore += (double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio;
+                    }
+                }
+            }
+
+            return totalLevelScore;
         }
 
         public int BattleLeaderCardTotalDecoScore

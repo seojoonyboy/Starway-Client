@@ -147,7 +147,7 @@ public class BeforeStartPopup : Popup
                 this.missionBG.sprite = missions[2];
                 this.BoosterBG.sprite = Boosters[2];
                 break;
-            case StageMode.STARWAY:
+            case StageMode.CHALLENGE:
                 var starwayLocaleCode = 11998;
                 this.headerText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
                 this.headerIcon.gameObject.SetActive(true);

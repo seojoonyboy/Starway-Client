@@ -117,6 +117,11 @@ public class SeasonDetailMainView : View
         this.InitSeasonInfo(p.data, p.seasonBackgroundTextureDownloadPath);
     }
 
+    public void RefreshMyCardItem(ScoreModeInfoSon data)
+    {
+        this.myCardListScroller.SetMyCardItem(this.GetMyCardViewParam(data));
+    }
+
     ScoreModeThemeCellView.Params GetMyCardThemeCellViewParam(int dataIndex, List<ScoreBuffCardSon> buffThemeList)
     {
         ScoreModeThemeCellView.Params param = new ScoreModeThemeCellView.Params();

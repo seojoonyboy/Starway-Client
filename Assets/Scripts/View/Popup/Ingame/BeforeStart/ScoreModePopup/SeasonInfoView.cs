@@ -263,6 +263,7 @@ public class SeasonInfoView : MonoBehaviour
         SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
         p.scoreModeInfoCode = scoreModeInfo.Code;
         p.data = scoreModeInfo;
+        p.parentPopup = this.parentPopup;
         p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
         p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
         
