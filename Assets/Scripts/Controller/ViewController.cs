@@ -1894,4 +1894,67 @@ public static class ViewController
 
         }
     }
+
+    public static object LoadParam(myinfoType Type, object Data)
+    {
+        switch (Type)
+        {
+            case myinfoType.Profile:
+                var param = (Data as ProfileManagePopup.Params);
+                switch (param.isEquipped, param.isLocked)
+                {
+                    case (true, true):
+                        break;
+                    case (true, false):
+                        param.Code = 6;
+                        param.contextLocaleCode = 10305;
+                        param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                        break;
+                    case (false, true):
+                        param.Code = 4;
+                        param.contextLocaleCode = 10301;
+                        param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                        param.yesBtnLocaleCode = 10306;
+                        param.noBtnLocaleCode = 10307;
+                        param.sideContextLocaleCode = 10306;
+                        break;
+                    case (false, false):
+                        param.Code = 5;
+                        param.contextLocaleCode = 10303;
+                        param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
+                        param.yesBtnLocaleCode = 10306;
+                        param.noBtnLocaleCode = 10307;
+                        break;
+                }
+                return param;
+            default:
+                var idCardData = (Data as BusinessManagePopup.Params);
+                switch (idCardData.isEquipped, idCardData.isLocked)
+                {
+                    case (true, true):
+                        break;
+                    case (true, false):
+                        idCardData.Code = 126;
+                        idCardData.contextLocaleCode = 651;
+                        idCardData.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)idCardData.desLocale) };
+                        break;
+                    case (false, true):
+                        idCardData.Code = 126;
+                        idCardData.contextLocaleCode = 652;
+                        idCardData.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)idCardData.desLocale) };
+                        idCardData.yesBtnLocaleCode = 654;
+                        idCardData.noBtnLocaleCode = 653;
+                        idCardData.sideContextLocaleCode = 654;
+                        break;
+                    case (false, false):
+                        idCardData.Code = 126;
+                        idCardData.contextLocaleCode = 651;
+                        idCardData.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)idCardData.desLocale) };
+                        idCardData.yesBtnLocaleCode = 654;
+                        idCardData.noBtnLocaleCode = 653;
+                        break;
+                }
+                return idCardData;
+        }
+    }
 }

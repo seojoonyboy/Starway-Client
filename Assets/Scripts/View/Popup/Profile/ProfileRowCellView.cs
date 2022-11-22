@@ -50,32 +50,9 @@ namespace com.snowballs.SWHJ.client.view
             param.profileCode = _data.profileCode;
             param.desLocale = _data.desLocale;
             param.texture = _data.tex;
-            // 장착되고 잠금 안됬을때
-            if (param.isEquipped)
-            {
-                param.Code = 6;
-                param.contextLocaleCode = 10305;
-                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
 
-            }
-            // 잠금일때
-            else if (param.isLocked)
-            {
-                param.Code = 4;
-                param.contextLocaleCode = 10301;
-                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
-                param.yesBtnLocaleCode = 10306;
-                param.noBtnLocaleCode = 10307;
-            }
-            else if (!param.isEquipped && !param.isLocked)
-            {
-                param.Code = 5;
-                param.contextLocaleCode = 10303;
-                param.contextArgs = new string[] { LocaleController.GetCardProfileLocale((int)param.desLocale) };
-                param.yesBtnLocaleCode = 10306;
-                param.noBtnLocaleCode = 10307;
-            }
-
+            param = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, param);
+            
             return param;
         }
 
@@ -98,15 +75,7 @@ namespace com.snowballs.SWHJ.client.view
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
                     p.tex = texture;
-                    if (boolRes)
-                    {
-                        this.mainIcon.GetComponent<RawImage>().texture = texture;
-
-                    }
-                    else
-                    {
-                        this.mainIcon.GetComponent<RawImage>().texture = null;
-                    }
+                    this.mainIcon.GetComponent<RawImage>().texture = boolRes ? texture : null;
                 });
                 _data = p;
             }
