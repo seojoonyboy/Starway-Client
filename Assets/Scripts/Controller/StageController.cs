@@ -59,7 +59,13 @@ public class StageController : BaseController
     [SerializeField]
     private ResolutionControllerBase resolutionController;
     
-    public bool lockInput = false;
+    private bool lockInputOuter = false;
+    private bool lockInputInner = false;
+    [HideInInspector]
+    public bool lockInput {
+        get { return this.lockInputOuter; }
+        set { this.lockInputOuter = value; }
+    }
 
     // 각 턴에서 잔디를 삭제했던 카운트, 잔디를 키울지 그대로 둘지 판단하는데 사용됨
     private int lastWeedsCount = 0;
@@ -139,14 +145,14 @@ public class StageController : BaseController
         switch (this.stage.mode) {
             case Mode.TimeAttack:
                 // 게임 모드에 따라 시간을 화면에 넣어준다.
-                if (this.tickPerSecond <= this.spanTime && false == this.lockInput) {
+                if (this.tickPerSecond <= this.spanTime && false == this.lockInputInner) {
                     // 시간 측정을 시작하였다.
                     if (DateTime.MinValue != this.stage.startDate) {
                         DateTime now = DateTime.Now;
                         TimeSpan diff = now - this.stage.startDate;
                         int totalSeconds = (int)diff.TotalSeconds;
                         if (this.stage.totalClearTime < totalSeconds)
-                            this.lockInput = true;
+                            this.lockInputInner = true;
                         if ((int)this.stage.lastSeconds != totalSeconds) {
                             this.stage.lastSeconds = totalSeconds;
                             if (null != this.delegateUpdateSeconds)
@@ -184,7 +190,7 @@ public class StageController : BaseController
             bool ok = this.GetMaxtrixByInput(out row, out col);
             Cell cell = this.stage.GetCellSafely(row, col);
             // 셀과 블록이 있고 블록이 움직일 수 있는 것이라면
-            if (!this.lockInput &&
+            if (!this.lockInputInner && !this.lockInputOuter &&
                 ok &&
                 null != cell && 
                 CellType.Alive == cell.type && 
@@ -259,7 +265,8 @@ public class StageController : BaseController
             Destroy(transform.GetChild(i).gameObject);
         this.fromCell = null;
         this.coMatchAndGravity = null;
-        this.lockInput = false;
+        this.lockInputOuter = false;
+        this.lockInputInner = false;
         this.lastWeedsCount = 0;
         this.dirtyCount = 0;
         this.gravityStackCount = 0;
@@ -1983,8 +1990,8 @@ public class StageController : BaseController
     private IEnumerator ShowHintOrRefresh()
     {
         // 인풋락이 있다면 리턴
-        // if (true == this.lockInput)
-        //     yield break;
+        if (true == this.lockInputInner)
+            yield break;
 
         // 문맥용 카운트
         uint myDirtyCount = this.dirtyCount;
@@ -1992,8 +1999,8 @@ public class StageController : BaseController
         Hint hint = new Hint(this.stage);
 
         // 매칭이 있는지 분석하고
-        bool oldLockInput = this.lockInput;
-        this.lockInput = true;
+        bool oldLockInput = this.lockInputInner;
+        this.lockInputInner = true;
         try {
             // 힌트안의 stage는 다른 문맥이므로 참조 비교해서는 안된다.
             hint.CalcInThread();
@@ -2001,14 +2008,14 @@ public class StageController : BaseController
             while (hint.isCalcing)
                 yield return null;
         } finally {
-            this.lockInput = oldLockInput;
+            this.lockInputInner = oldLockInput;
         }
 
         // 맞출 것이 하나도 없는 경우,
         if (0 == hint.hints.Count) {
             // 화면에 노말블럭을 재설정 해준다.
-            oldLockInput = this.lockInput;
-            this.lockInput = true;
+            oldLockInput = this.lockInputInner;
+            this.lockInputInner = true;
             try {
                 // 쓰레드모드로 계산하고
                 hint.RefreshInThread();
@@ -2044,7 +2051,7 @@ public class StageController : BaseController
                         this.FindBlockController(beforeBlock)?.SwapNewBlock(swap.afterBlock);
                     }
             } finally {
-                this.lockInput = oldLockInput;
+                this.lockInputInner = oldLockInput;
             }
         }
 
@@ -2104,7 +2111,7 @@ public class StageController : BaseController
 
             // 마지막턴이고 특수블럭이면 인풋락을 걸어준다.
             if (1 == this.stage.remainTurn && null != cells[0].block && cells[0].block.IsSpecial)
-                this.lockInput = true;
+                this.lockInputInner = true;
 
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
 
@@ -2133,7 +2140,7 @@ public class StageController : BaseController
                 this.isIdling = false;
                 // 마지막턴이면 인풋락을 걸어준다.
                 if (1 == this.stage.remainTurn)
-                    this.lockInput = true;
+                    this.lockInputInner = true;
 
                 // 시작 시간 스타트
                 _CheckStartDate();
@@ -2232,7 +2239,7 @@ public class StageController : BaseController
 
             // 마지막턴이면 인풋락을 걸어준다.
             if (1 == this.stage.remainTurn)
-                this.lockInput = true;
+                this.lockInputInner = true;
 
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
@@ -2311,7 +2318,7 @@ public class StageController : BaseController
 
             // 마지막턴이면 인풋락을 걸어준다.
             if (1 == this.stage.remainTurn)
-                this.lockInput = true;
+                this.lockInputInner = true;
 
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
@@ -2371,7 +2378,7 @@ public class StageController : BaseController
 
                 // 마지막턴이면 인풋락을 걸어준다.
                 if (1 == this.stage.remainTurn)
-                    this.lockInput = true;
+                    this.lockInputInner = true;
 
                 // 턴 감소
                 this.stage.TurnCountDown();
