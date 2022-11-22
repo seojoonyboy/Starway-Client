@@ -82,7 +82,6 @@ public class ContinueAskPopup : Popup
         }
         else if (pB.currentRetryCount == 1)
         {
-            pB.contextLocaleCode = 12042;
             this.resumeButtonPriceText.text = SBDataSheet.Instance
                 .StagePurchaseInfo[2]
                 .PriceValue.ToString();
@@ -90,7 +89,6 @@ public class ContinueAskPopup : Popup
         }
         else
         {
-            pB.contextLocaleCode = 12042;
             this.resumeButtonPriceText.text = SBDataSheet.Instance
                 .StagePurchaseInfo[3]
                 .PriceValue.ToString();
@@ -133,6 +131,8 @@ public class ContinueAskPopup : Popup
         if (pB.contextLocaleCode.HasValue)
         {
             this.context.text = this.GetSystemLocale(pB.contextLocaleCode.Value);
+            if (String.IsNullOrEmpty(this.context.text))
+                this.context.text = LocaleController.GetSystemLocale(12042);
         }
     }
 
