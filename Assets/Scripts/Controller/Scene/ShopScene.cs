@@ -53,15 +53,6 @@ namespace com.snowballs.SWHJ.presenter
             this.BindMainViewEvents();
             ToggleInit();
 
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            if (playerStorage.Locale.Equals("en"))
-            {
-                shopView.RecommendPanelBtn.transform.Find("OnText").transform.localPosition += new Vector3(30, 0, 0);
-            }
-            else
-            {
-                shopView.RecommendPanelBtn.transform.Find("OnText").transform.localPosition = new Vector3(0, 8, 0);
-            }
         }
         private void ToggleInit()
         {
