@@ -68,6 +68,11 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.effect.ClearAtlasTexture();
         }
+
+        public RawImage GetBackground()
+        {
+            return this.background;
+        }
     }
 }
 

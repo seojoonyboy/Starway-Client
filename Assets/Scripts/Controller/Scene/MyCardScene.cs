@@ -293,6 +293,10 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardSelectView.gameObject.SetActive(false);
             this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
             this.myCardView.MyCardDeckView.gameObject.SetActive(true);
+
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
+            this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
+
             this.StateChange(STATE.Deck);
         }
 
@@ -2951,8 +2955,8 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(GetNormalLeaderCardParam());
                     this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
 
-                    this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
-                    this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
+                 //   this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
+                    
 
                     this.myCardView.RefreshTop((STATE)this.State);
 
