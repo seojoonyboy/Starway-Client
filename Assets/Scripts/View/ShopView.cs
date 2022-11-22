@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.view;
 using DG.Tweening;
@@ -60,7 +61,14 @@ namespace com.snowballs.SWHJ.client.view
         }
 
         [SerializeField] private Button mileageToggleBtn, resourcePanelBtn, recommendPanelBtn;
-        
+        public Button RecommendPanelBtn
+        {
+            get
+            {
+                return this.recommendPanelBtn;
+            }
+        }
+
         private ToggleType currentToggleType;
 
         [SerializeField] private TMP_Text recommendTextOn, recommendTextOff;
@@ -148,8 +156,8 @@ namespace com.snowballs.SWHJ.client.view
                 case ToggleType.Recommend:
                     this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(-365, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
-
             }
+            
             this.mileageToggleBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Mileage);
             this.resourcePanelBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Resource);
             this.recommendPanelBtn.transform.Find("Off").gameObject.SetActive(type != ToggleType.Recommend);

@@ -25,6 +25,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text scoreText;
         [SerializeField] private TMP_Text deckText;
 
+        [SerializeField] private TMP_Text normalSubText;
+        [SerializeField] private TMP_Text scoreSubText;
+
         ViewState state = ViewState.Normal;
 
         public enum EVENT
@@ -46,13 +49,15 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Start()
         {
-            this.normalText.text = LocaleController.GetSystemLocale(150);
-            this.scoreText.text = LocaleController.GetSystemLocale(151);
+            this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
+            this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);
             this.deckText.text = LocaleController.GetSystemLocale(141);
         }
-        public void ChangeView(ViewState state)
+        public void ChangeView(ViewState state, bool isImmediate = false)
         {
             this.state = state;
+
+            float time = (isImmediate) ? 0 : 0.5f;
 
             var sequence = DOTween.Sequence();
 
@@ -60,23 +65,37 @@ namespace com.snowballs.SWHJ.client.view
             {
 
                 case ViewState.Normal:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     sequence.AppendInterval(0.1f).AppendCallback(() =>
                        {
                            myCardDeckBattleView.initView();
                        });
+
+                    this.normalText.gameObject.SetActive(true);
+                    this.normalSubText.gameObject.SetActive(false);
+
+                    this.scoreText.gameObject.SetActive(false);
+                    this.scoreSubText.gameObject.SetActive(true);
+
                     break;
 
                 case ViewState.Battle:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), 0.5f).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), time).SetEase(Ease.OutCubic);
+                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     sequence.AppendInterval(0.1f).AppendCallback(() =>
                       {
                           myCardDeckBattleView.initView();
                       });
+
+                    this.normalText.gameObject.SetActive(false);
+                    this.normalSubText.gameObject.SetActive(true);
+
+                    this.scoreText.gameObject.SetActive(true);
+                    this.scoreSubText.gameObject.SetActive(false);
+
                     break;
             }
         }
