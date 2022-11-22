@@ -2585,18 +2585,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9907de25b0ff97c47ac37ecbabfce47a, type: 3}
   - {fileID: 21300000, guid: caaa93dfe0d80f1449f43fc81f04adfa, type: 3}
   hardImage: {fileID: 1932517251205770054}
+  infiniteImage: {fileID: 3344685831779944}
   middle: {fileID: 5467025661048600599}
   blockPanel: {fileID: 7541140174208799540}
-  targetStageInfo:
-    mode: 0
-    level: 0
-    highRecordedAt: 
-    dailyAdCount: 0
-    totalAdCount: 0
-    adUpdatedAt: 
-    tryCount: 0
-    totalCount: 0
-    updatedAt: 
 --- !u!114 &3755547175994003737
 MonoBehaviour:
   m_ObjectHideFlags: 0
