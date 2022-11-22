@@ -57,6 +57,8 @@ public class BeforeStartPopup : Popup
 
     [SerializeField] private GameObject blockPanel; //터치 방지용
 
+    [SerializeField] private StageDto targetStageInfo;
+
     //public Ease ease; //하트 이동 테스트
     public new class Params : Popup.Params
     {
@@ -104,15 +106,14 @@ public class BeforeStartPopup : Popup
         this.InitLeaderCards();
 
         var pB = this.paramBuffer as Params;
-        var levelLocaleCode = 12000;
-        this.levelHeaderText.text = LocaleController.GetSystemLocale(levelLocaleCode).Replace("{0}", "").Trim();
+
         switch (pB.stageMode)
         {
             case StageMode.NORMAL:
                 if (pB.stageDifficult.Equals(2))
                 {
                     var normalHardLocaleCode = 11997;
-                    this.headerText.text = LocaleController.GetSystemLocale(normalHardLocaleCode);
+                    this.levelHeaderText.text = LocaleController.GetSystemLocale(normalHardLocaleCode);
                     this.headerIcon.gameObject.SetActive(true);
                     this.headerIcon.sprite = headerIcons[1];
                     this.headerImage.sprite = headers[2];
@@ -122,7 +123,7 @@ public class BeforeStartPopup : Popup
                 else
                 {
                     var normalLocaleCode = 11996;
-                    this.headerText.text = LocaleController.GetSystemLocale(normalLocaleCode);
+                    this.levelHeaderText.text = LocaleController.GetSystemLocale(normalLocaleCode);
                     this.headerIcon.gameObject.SetActive(false);
                     this.headerImage.sprite = headers[0];
                     this.missionBG.sprite = missions[0];
@@ -131,7 +132,7 @@ public class BeforeStartPopup : Popup
                 break;
             case StageMode.INFINITE:
                 var infiniteLocaleCode = 11999;
-                this.headerText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
+                this.levelHeaderText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
                 this.headerIcon.gameObject.SetActive(true);
                 this.headerIcon.sprite = headerIcons[0];
                 this.headerImage.sprite = headers[1];
@@ -140,7 +141,7 @@ public class BeforeStartPopup : Popup
                 break;
             case StageMode.HARD:
                 var hardLocaleCode = 11997;
-                this.headerText.text = LocaleController.GetSystemLocale(hardLocaleCode);
+                this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
                 this.headerIcon.gameObject.SetActive(true);
                 this.headerIcon.sprite = headerIcons[1];
                 this.headerImage.sprite = headers[2];
@@ -149,7 +150,7 @@ public class BeforeStartPopup : Popup
                 break;
             case StageMode.CHALLENGE:
                 var starwayLocaleCode = 11998;
-                this.headerText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
+                this.levelHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
                 this.headerIcon.gameObject.SetActive(true);
                 this.headerIcon.sprite = headerIcons[2];
                 this.headerImage.sprite = headers[3];
