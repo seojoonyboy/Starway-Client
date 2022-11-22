@@ -15,6 +15,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject normalStageButtonObj;
         [SerializeField] private GameObject challengeStageButtonObj;
         [SerializeField] private GameObject infiniteStageButtonObj;
+        [SerializeField] private GameObject infiniteStageBoxObj;
         [SerializeField] private GameObject HardStageButtonObj;
         [SerializeField] private GameObject StarwayStageButtonObj;
 
@@ -49,6 +50,7 @@ namespace com.snowballs.SWHJ.client.view
             this.normalStageButtonObj.SetActive(false);
             this.challengeStageButtonObj.SetActive(false);
             this.infiniteStageButtonObj.SetActive(false);
+            this.infiniteStageBoxObj.SetActive(false);
             
             switch (stageMode)
             {
@@ -68,6 +70,7 @@ namespace com.snowballs.SWHJ.client.view
                     break;
                 case StageMode.INFINITE:
                     this.infiniteStageButtonObj.SetActive(true);
+                    this.infiniteStageBoxObj.SetActive(true);
                     break;
                 case StageMode.CHALLENGE:
                     if (playerLocale == "en")
