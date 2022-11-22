@@ -30,7 +30,9 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Image normalStageButtonImage;
         [SerializeField] private SpriteMulti normalSprties;
-        
+
+        //public StageMode stage;
+
 
         public class Params
         {
@@ -54,7 +56,8 @@ namespace com.snowballs.SWHJ.client.view
             this.infiniteStageButtonObj.SetActive(false);
             this.infiniteStageBoxObj.SetActive(false);
 
-            switch (stageMode)            
+            switch (stageMode)
+            //switch (stage)            
             {
                 case StageMode.NORMAL:
                     if (playerLocale == "en")

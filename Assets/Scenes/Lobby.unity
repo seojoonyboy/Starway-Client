@@ -2194,7 +2194,7 @@ MonoBehaviour:
   timeAttack: {fileID: 1486480274}
   reRank: {fileID: 289044065}
   buttonimage: {fileID: 1486480280}
-  lower: {fileID: 0}
+  box: {fileID: 1610341116}
   plus: {x: 0, y: 0, z: 0}
 --- !u!222 &973389365
 CanvasRenderer:
@@ -2392,7 +2392,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 10/10
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
@@ -2419,7 +2419,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 19.3
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3185,9 +3185,21 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 401720987, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: gaugeText
+      value: 
+      objectReference: {fileID: 1326541282}
+    - target: {fileID: 401720987, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: numberText
+      value: 
+      objectReference: {fileID: 1603653164}
+    - target: {fileID: 401720987, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: tweenAnimation
       value: 
       objectReference: {fileID: 1610341119}
+    - target: {fileID: 401720987, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: gaugeValueImage
+      value: 
+      objectReference: {fileID: 603113902}
     - target: {fileID: 1022699628, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -3319,6 +3331,10 @@ PrefabInstance:
     - target: {fileID: 1563708547, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: onComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563708551, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: stage
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1563708551, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: stageMode1
@@ -4957,6 +4973,7 @@ GameObject:
   - component: {fileID: 1610341120}
   - component: {fileID: 1610341119}
   - component: {fileID: 1610341118}
+  - component: {fileID: 1610341122}
   m_Layer: 5
   m_Name: Box
   m_TagString: Untagged
@@ -5167,6 +5184,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1610341116}
   m_CullTransparentMesh: 1
+--- !u!225 &1610341122
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610341116}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1628109280
 PrefabInstance:
   m_ObjectHideFlags: 0
