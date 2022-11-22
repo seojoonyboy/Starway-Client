@@ -54,7 +54,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject selectedDecoObj;
         [SerializeField] private TMP_Text notSelectedText;
 
-
+        [SerializeField] private GameObject empty;
         [Header("Tween")]
         [SerializeField] private float startPos;
         [SerializeField] private float cardNum;
@@ -109,6 +109,11 @@ namespace com.snowballs.SWHJ.client.view
             {
                 this.card.gameObject.SetActive(true);
                 this.card.Refresh(param.cardParam);
+
+                if(this.empty != null)
+                {
+                    this.empty.gameObject.SetActive(false);
+                }
 
                 if (param.grade == CardGradeType.None)
                 {
@@ -204,6 +209,11 @@ namespace com.snowballs.SWHJ.client.view
             }
             else
             {
+                if (this.empty != null)
+                {
+                    this.empty.gameObject.SetActive(true);
+                }
+
                 this.card.gameObject.SetActive(false);
                 this.starObj.gameObject.SetActive(false);
                 this.not.gameObject.SetActive(false);

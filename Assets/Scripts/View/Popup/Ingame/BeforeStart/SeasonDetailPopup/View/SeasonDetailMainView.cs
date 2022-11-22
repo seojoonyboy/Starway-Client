@@ -8,6 +8,10 @@ using TMPro;
 
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets.Data;
+using Snowballs.Sheets;
+using Snowballs.Network.Dto;
+using com.snowballs.SWHJ.type;
+using System;
 
 public class SeasonDetailMainView : View
 {
@@ -64,18 +68,140 @@ public class SeasonDetailMainView : View
     public void InitScroller(Param p)
     {
         var buffCardList = GameStorage.SeasonBuffStorage.GetCurrentSeasonBuffList(p.scoreModeInfoCode);
-        
-        this.buffListScroller.SetData(
+
+        /*this.buffListScroller.SetData(
             buffCardList.Count, 
             (cell, view, cellIndex, dataIndex) =>
             {
                 int index = cell.Di + dataIndex;
                 return this.GetAllCardParam(index);
-            });
-        
+            });*/
+
+        var buffThemeList = p.data.GetBuffCard();
+
+
+       /* for(int i = 0; i < buffThemeList.Count; i++)
+        {
+            GameStorage.ThemeStorage.ThemeInfoMap[buffThemeList[i].GetThemeInfoSonByBuffTheme().Code]
+        }*/
+       
+        /*var enumerator = GameStorage.ThemeStorage.ThemeInfoMap.GetEnumerator();
+        while (enumerator.MoveNext())
+        {
+            try
+            {
+                var data = enumerator.Current.Value;
+                if (data.ThemeData.Code  0)
+                {
+                    datas.Add(data);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning(e);
+            }
+        }*/
+
+
+        this.buffListScroller.SetData(buffThemeList.Count,  (view, cellIndex, dataIndex) =>
+        {
+            // 해당 리스트, 배열의 아이템 인덱스 값.
+            //  int index = cell.Di + dataIndex;
+            return this.GetMyCardThemeCellViewParam(dataIndex, buffThemeList);
+        });
+
+
+        this.myCardListScroller.SetMyCardItem(this.GetMyCardViewParam(p.data));
+
+
         this.InitSeasonInfo(p.data, p.seasonBackgroundTextureDownloadPath);
     }
-    
+
+    ScoreModeThemeCellView.Params GetMyCardThemeCellViewParam(int dataIndex, List<ScoreBuffCardSon> buffThemeList)
+    {
+        ScoreModeThemeCellView.Params param = new ScoreModeThemeCellView.Params();
+
+        var themeData = GameStorage.ThemeStorage.ThemeInfoMap[buffThemeList[dataIndex].BuffTheme];
+
+        param.themeTitle = LocaleController.GetLocale(themeData.ThemeData.GetThemeLocaleSonByNameLocle());
+        param.items = new List<MyCardRowCellView.Params>();
+
+        for (int i = 0; i < themeData.CardItems.Count; i++)
+        {
+            MyCardRowCellView.Params itemParam = GetCardBookThemeCardParam(i, themeData);
+            param.items.Add(itemParam);
+        }
+
+        return param;
+    }
+
+    MyCardRowCellView.Params GetCardBookThemeCardParam(int cardIndex, ThemeStorage.ThemeInfoData theme)
+    {
+        MyCardRowCellView.Params param = new MyCardRowCellView.Params();
+
+        var cards = theme.CardItems;
+
+        if (cardIndex >= cards.Count)
+        {
+            param.cardParam = null;
+        }
+        else
+        {
+            SonCardDto dto = new SonCardDto(cards[cardIndex].CardData.Code, 0, 0, 0, null, null, "", "", "");
+            var newCard = new MyCardStorage.CardItem(dto);
+
+            CardSmallView.Params cardParam = ViewController.GetSmallCardView(newCard);
+
+            param.cardParam = cardParam;
+           // param.grade = newCard.grade;
+            param.infoType = MyCardRowCellView.InfoType.None;
+        }
+
+        return param;
+    }
+
+    SeasonDetailMyCardListScroller.Params GetMyCardViewParam(ScoreModeInfoSon scoreModeData)
+    {
+        SeasonDetailMyCardListScroller.Params param = new SeasonDetailMyCardListScroller.Params();
+
+        List<MyCardRowCellView.Params> cardParams = new List<MyCardRowCellView.Params>();
+
+        var buffThemeList = scoreModeData.GetBuffCard();
+        List<int> buffThemeCodeList = new List<int>();
+        for (int i = 0; i < buffThemeList.Count; i++)
+        {
+            buffThemeCodeList.Add(buffThemeList[i].BuffTheme);
+        }
+
+        var cards = GameStorage.MyCardStorage.BattleLeaderCards;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            MyCardRowCellView.Params cardParam = new MyCardRowCellView.Params();
+
+             var cardItem = GameStorage.MyCardStorage.BattleLeaderCards[i];
+
+            if (cardItem != null)
+            {
+                cardParam.cardParam = ViewController.GetSmallCardView(cardItem);
+                cardParam.grade = cardItem.grade;
+                cardParam.infoType = MyCardRowCellView.InfoType.Name;     
+                cardParam.nameText = (buffThemeCodeList.Contains(cardItem.ThemeData.Code)) ? string.Format("보너스 배율\nx{0}", scoreModeData.SeasonBuff) : string.Empty;
+            }
+            cardParams.Add(cardParam);
+        }
+
+        param.items = cardParams;
+        return param;
+    }
+
+    public double Truncate(double value)
+    {
+        double aw;
+        aw = Math.Truncate(value * 100) / 100;
+
+        return aw;
+    }
+
     private MyCardRowCellView.Params GetAllCardParam(int dataIndex)
     {
         MyCardRowCellView.Params param = new MyCardRowCellView.Params();
