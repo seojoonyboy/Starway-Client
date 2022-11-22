@@ -494,7 +494,8 @@ namespace com.snowballs.SWHJ.presenter
                     10,
                     PaymentItem.Gold,
                     250f, Ease.OutFlash,
-                    new Vector3(0, -580f, 0.0f),
+                    GoodsView.GoldStartPos.position,
+                    //new Vector3(0, -580f, 0.0f),
                     //new Vector3(76f, 222f, 0.0f),
                     true
                 );

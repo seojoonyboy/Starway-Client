@@ -85,6 +85,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Animation getGoldAnim;
         [SerializeField] private TMP_Text getGoldCount;
         [SerializeField] private GameObject goodsBg;
+        [SerializeField] private GameObject goldStartPos;
 
         public Vector3 plus;
         
@@ -93,6 +94,8 @@ namespace com.snowballs.SWHJ.client.view
         public Transform GoldIconPos => this.gold.transform.Find("Icon");
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
+
+        public Transform GoldStartPos => this.goldStartPos.transform;
 
         [SerializeField] private RectTransform panelBgRect;
         public RectTransform PanelBgRect => panelBgRect;
