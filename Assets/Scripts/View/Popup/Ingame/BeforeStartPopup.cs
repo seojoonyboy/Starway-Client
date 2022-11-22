@@ -15,15 +15,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using com.snowballs.SWHJ.Foundation;
 
 public class BeforeStartPopup : Popup
 {
     [SerializeField] private RectTransform stretchedFooterPanel;
     [SerializeField] private TextMeshProUGUI subHeaderText;
+    [SerializeField] private TextMeshProUGUI levelHeaderText;
     [SerializeField] private TextMeshProUGUI missionHeaderText;
     [SerializeField] private RawImage[] missionIcons;
     [SerializeField] private BoosterItemView[] boosterItemViews;
-
+    
     [Header("하단 버튼 관련")]
     [SerializeField] private Button confirmButton, adConfirmButton;
     [SerializeField] private TextMeshProUGUI normalButtonText, plusButtonText, plusButtonSubText, autoEquipText;
@@ -36,6 +38,9 @@ public class BeforeStartPopup : Popup
     //[SerializeField] private Sprite[] backgrounds;
 
     //----------------------------------------------//
+    [SerializeField] private Image headerIcon;
+    [SerializeField] private Sprite[] headerIcons;
+
     [SerializeField] private Image headerImage;
     [SerializeField] private Sprite[] headers;
 
@@ -99,20 +104,60 @@ public class BeforeStartPopup : Popup
         this.InitLeaderCards();
 
         var pB = this.paramBuffer as Params;
-        if (pB.stageMode == StageMode.INFINITE)
+        var levelLocaleCode = 12000;
+        this.levelHeaderText.text = LocaleController.GetSystemLocale(levelLocaleCode).Replace("{0}", "").Trim();
+        switch (pB.stageMode)
         {
-            int headerLocaleCode = 12002;
-            if (pB.playerLocale == "ko")
-            {
-                this.headerText.text = SBDataSheet.Instance.SystemLocale[headerLocaleCode].KoKR;
-                this.headerText.text = this.headerText.text.Replace("{0}", "").Trim();
-            }
-            else
-            {
-                this.headerText.text = SBDataSheet.Instance.SystemLocale[headerLocaleCode].EnUS;
-                this.headerText.text = this.headerText.text.Replace("{0}", "").Trim();
-            }
+            case StageMode.NORMAL:
+                if (pB.stageDifficult.Equals(2))
+                {
+                    var normalHardLocaleCode = 11997;
+                    this.headerText.text = LocaleController.GetSystemLocale(normalHardLocaleCode);
+                    this.headerIcon.gameObject.SetActive(true);
+                    this.headerIcon.sprite = headerIcons[1];
+                    this.headerImage.sprite = headers[2];
+                    this.missionBG.sprite = missions[2];
+                    this.BoosterBG.sprite = Boosters[2];
+                }
+                else
+                {
+                    var normalLocaleCode = 11996;
+                    this.headerText.text = LocaleController.GetSystemLocale(normalLocaleCode);
+                    this.headerIcon.gameObject.SetActive(false);
+                    this.headerImage.sprite = headers[0];
+                    this.missionBG.sprite = missions[0];
+                    this.BoosterBG.sprite = Boosters[0];
+                }
+                break;
+            case StageMode.INFINITE:
+                var infiniteLocaleCode = 11999;
+                this.headerText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
+                this.headerIcon.gameObject.SetActive(true);
+                this.headerIcon.sprite = headerIcons[0];
+                this.headerImage.sprite = headers[1];
+                this.missionBG.sprite = missions[1];
+                this.BoosterBG.sprite = Boosters[1];
+                break;
+            case StageMode.HARD:
+                var hardLocaleCode = 11997;
+                this.headerText.text = LocaleController.GetSystemLocale(hardLocaleCode);
+                this.headerIcon.gameObject.SetActive(true);
+                this.headerIcon.sprite = headerIcons[1];
+                this.headerImage.sprite = headers[2];
+                this.missionBG.sprite = missions[2];
+                this.BoosterBG.sprite = Boosters[2];
+                break;
+            case StageMode.STARWAY:
+                var starwayLocaleCode = 11998;
+                this.headerText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
+                this.headerIcon.gameObject.SetActive(true);
+                this.headerIcon.sprite = headerIcons[2];
+                this.headerImage.sprite = headers[3];
+                this.missionBG.sprite = missions[3];
+                this.BoosterBG.sprite = Boosters[3];
+                break;
         }
+        
 
         this.adConfirmButton.gameObject.SetActive(pB.isADAvailable);
         if(!this.adConfirmButton.gameObject.activeInHierarchy)
