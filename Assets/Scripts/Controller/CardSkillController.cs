@@ -172,6 +172,7 @@ public class CardSkillController : BaseController
         // 추가 턴을 넣어주고
         this.stage.totalTurn += appendTurnCount;
         stageController.UpdateDashboard();
+        stageController.lockInput = false;
 
         for (int i = 0; i < 3; i++)
             if (BlockType.None != types[i])
