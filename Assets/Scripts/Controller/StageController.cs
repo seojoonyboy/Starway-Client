@@ -1999,24 +1999,24 @@ public class StageController : BaseController
         Hint hint = new Hint(this.stage);
 
         // 매칭이 있는지 분석하고
-        bool oldLockInput = this.lockInputInner;
-        this.lockInputInner = true;
-        try {
+        // bool oldLockInput = this.lockInputInner;
+        // this.lockInputInner = true;
+        // try {
             // 힌트안의 stage는 다른 문맥이므로 참조 비교해서는 안된다.
             hint.CalcInThread();
             // 계산 끝 날 때까지 항복하고
             while (hint.isCalcing)
                 yield return null;
-        } finally {
-            this.lockInputInner = oldLockInput;
-        }
+        // } finally {
+        //     this.lockInputInner = oldLockInput;
+        // }
 
         // 맞출 것이 하나도 없는 경우,
         if (0 == hint.hints.Count) {
             // 화면에 노말블럭을 재설정 해준다.
-            oldLockInput = this.lockInputInner;
-            this.lockInputInner = true;
-            try {
+            // oldLockInput = this.lockInputInner;
+            // this.lockInputInner = true;
+            // try {
                 // 쓰레드모드로 계산하고
                 hint.RefreshInThread();
                 // 계산 끝 날 때까지 항복하고
@@ -2050,9 +2050,9 @@ public class StageController : BaseController
                         cell.block = swap.afterBlock;
                         this.FindBlockController(beforeBlock)?.SwapNewBlock(swap.afterBlock);
                     }
-            } finally {
-                this.lockInputInner = oldLockInput;
-            }
+            // } finally {
+            //     this.lockInputInner = oldLockInput;
+            // }
         }
 
         // 3초 뒤에 힌트를 발동 한다.
