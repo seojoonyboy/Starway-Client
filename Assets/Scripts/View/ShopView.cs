@@ -148,13 +148,13 @@ namespace com.snowballs.SWHJ.client.view
             switch(type)
             {
                 case ToggleType.Mileage:
-                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(365, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(390, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
                 case ToggleType.Resource:
                     this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
                 case ToggleType.Recommend:
-                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(-365, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(-390, 0, 0), 0.5f).SetEase(Ease.OutCubic);
                     break;
             }
             

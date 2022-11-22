@@ -104,6 +104,11 @@ public class RenewMyinfoPopup : Popup
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));
             businessCardIDefalut.gameObject.SetActive(false);
         }
+        else
+        {
+            businessCardIDefalut.gameObject.SetActive(true);
+            businessCardImage.gameObject.SetActive(false);
+        }
         
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, popup);
     }
