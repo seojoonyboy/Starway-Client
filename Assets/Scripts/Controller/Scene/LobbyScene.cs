@@ -92,7 +92,7 @@ namespace com.snowballs.SWHJ.presenter
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
 
-            ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+            /*ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
 
             Debug.Log("NotExpiredSeasons count : " + scoreModeStorage.NotExpiredSeasons.Count);
 
@@ -108,7 +108,7 @@ namespace com.snowballs.SWHJ.presenter
             TextureController.GetTexture(downloadPath, false, (isSuccess, newTexture) =>
             {
                 this.buttonimage.texture = newTexture;
-            });
+            });*/
 
 
 
@@ -166,12 +166,28 @@ namespace com.snowballs.SWHJ.presenter
         public void CheckScoreModeButtonState()
         {
             bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
-            
+
+            var lobbyView = this.mainSceneView as LobbyView;
+
+            if (isSeasonExist)
+            {
+                var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+
+                /*if (SBTime.Instance.ServerTime >= data.DT_StartAt && SBTime.Instance.ServerTime <= data.DT_AdjustEndAt)
+                {
+                   
+                }
+                else
+                {
+
+                }*/   
+            }
             //test code
             // isSeasonExist = true;
             //end test code
-            
-            var lobbyView = this.mainSceneView as LobbyView;
+           
             
             if (lobbyView != null) 
                 lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
@@ -432,6 +448,34 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnScoreModeStartBtnClicked(int arg, object selfObj)
         {
+            if (GameStorage.ScoreModeStorage.NotExpiredSeasons == null || GameStorage.ScoreModeStorage.NotExpiredSeasons.Count < 1)
+            {
+                ViewController.OpenConfirmPopup("알림", "시즌 플레이 가능 시간이 지났습니다.", (isOk) =>
+                {
+                    //진행중인 스코어모드 다시 계산하고 View Refresh.
+                    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    this.CheckScoreModeButtonState();
+                });
+            }
+
+            var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+            if (SBTime.Instance.ServerTime >= data.DT_StartAt && SBTime.Instance.ServerTime <= data.DT_EndAt)
+            {
+
+            }
+            else
+            {
+                ViewController.OpenConfirmPopup("알림", "시즌 플레이 가능 시간이 지났습니다.", (isOk) =>
+                {
+                        //진행중인 스코어모드 다시 계산하고 View Refresh.
+                        GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    this.CheckScoreModeButtonState();
+                });
+
+                return;
+            }
+
             GameScene.Instance.GoodsView.Hide();
 
             //인게임 진입시작...
@@ -470,17 +514,43 @@ namespace com.snowballs.SWHJ.presenter
             GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
             
             BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
-            if(GameStorage.ScoreModeStorage.NotExpiredSeasons == null || GameStorage.ScoreModeStorage.NotExpiredSeasons.Count == 0) return;
-            
-            p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-            p.lobbyView = this.mainSceneView as LobbyView;
-
-            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+            if (GameStorage.ScoreModeStorage.NotExpiredSeasons == null || GameStorage.ScoreModeStorage.NotExpiredSeasons.Count == 0)
             {
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
-                
-                GoodsView.Instance.Show();
-            });
+                ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                {
+                    //진행중인 스코어모드 다시 계산하고 View Refresh.
+                    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    this.CheckScoreModeButtonState();
+                });
+
+                return;
+            }
+
+            var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+            if (SBTime.Instance.ServerTime >= data.DT_StartAt && SBTime.Instance.ServerTime <= data.DT_AdjustEndAt)
+            {
+                p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+                p.lobbyView = this.mainSceneView as LobbyView;
+
+                Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+                {
+                    GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+
+                    GoodsView.Instance.Show();
+                });
+            }
+            else
+            {
+                ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                {
+                    //진행중인 스코어모드 다시 계산하고 View Refresh.
+                    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    this.CheckScoreModeButtonState();
+                });
+
+                return;
+            }  
         }
 
         private void OnPassIconInitialized(int key, object data)

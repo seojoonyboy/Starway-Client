@@ -17,7 +17,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Button scoreModeButton;
         public GameObject ScoreModeButtonObj => this.scoreModeButton.gameObject;
         public Button ScoreModeButton => this.scoreModeButton;
-        
+
+        [SerializeField] private RawImage scoreModeButtonImage;
+
         [SerializeField] private TMPro.TextMeshProUGUI stageLevelText;
         public InfiniteModeButtonView infiniteModeButtonView;
 
@@ -79,6 +81,11 @@ namespace com.snowballs.SWHJ.client.view
                 dailyIcons.Find(x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.DaillyBonusID == dailyID);
 
             return targetDailyIcon;
+        }
+
+        public void SetScoreModeButton(WWWFile.DownloadPath path)
+        {
+            this.scoreModeButtonImage.SetTexture(path);
         }
 
         public override void Refresh() { }
