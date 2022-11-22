@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using com.snowballs.SWHJ.type;
+using com.snowballs.SWHJ.client.view;
 
 public class MyCardSortPopup : Popup
 {
@@ -92,6 +93,19 @@ public class MyCardSortPopup : Popup
             }
 
         }
+    }
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
+
+        GoodsView.Instance.Hide();
+    }
+
+    public override void OnTriggerOk()
+    {
+        base.OnTriggerOk();
+
+        GoodsView.Instance.Hide();
     }
 
 }
