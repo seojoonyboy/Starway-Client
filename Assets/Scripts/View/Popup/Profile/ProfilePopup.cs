@@ -46,9 +46,9 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private GameObject filterPlus;
 
     // 정렬된 데이터들을 저장하는 리스트
-    private List<Params> _data = new List<Params>();
-    private List<Params> profileGetData = new List<Params>();
-    private List<Params> profileNotGetData = new List<Params>();
+    private List<Params> _data;
+    private List<Params> profileGetData;
+    private List<Params> profileNotGetData;
     public List<Params> data => this._data;
     public List<Params> getData => this.profileGetData;
 
@@ -97,8 +97,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 
         profilePools = profileStorage.GetProfileList();
-
-        foreach(var allList in profilePools)
+        InitList();
+        foreach (var allList in profilePools)
         {
             Params otherPlayerItem = new Params();
             otherPlayerItem.profileCode = allList.Code;
@@ -128,17 +128,15 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     
     public void FilterCheck(Params p)
     {
+        filterPlus.SetActive(false);
+        filterCheck.SetActive(true);
         switch (profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet:
                 if (!p.isLocked)
                 {
-                    // 필터창 활성화
-                    filterPlus.SetActive(false);
-                    filterCheck.SetActive(true);
                     // 프로필 고른것과 연동
                     p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
-
                     if (selectMember.Count.Equals(0))
                     {
                         profileGetData.Add(p);
@@ -157,9 +155,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             case (int)ProfileSortType.ProfileNotGet:
                 if (p.isLocked)
                 {
-                    filterPlus.SetActive(false);
-                    filterCheck.SetActive(true);
-                    
                     p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
                     
                     if (selectMember.Count.Equals(0))
@@ -178,9 +173,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 shadowImage.SetActive(profileNotGetData.Count > screenMaxCount ? true : false);
                 break;
             default:
-                filterPlus.SetActive(false);
-                filterCheck.SetActive(true);
-                
                 p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
 
                 filterPlus.SetActive(selectMember.Count.Equals(0));
@@ -266,6 +258,12 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
         return cellHeight;
+    }
+    public void InitList()
+    {
+        _data = new List<Params>();
+        profileGetData = new List<Params>();
+        profileNotGetData = new List<Params>();
     }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
