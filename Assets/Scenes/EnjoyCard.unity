@@ -21753,7 +21753,7 @@ MonoBehaviour:
   sceneBackground: {fileID: 314835544}
   sceneBackground2: {fileID: 625633189}
   sceneBackgroundSprites: {fileID: 314835545}
-  noneBackground: {fileID: 2800000, guid: 4e1a16abd902fa34aa1b48d878376b3b, type: 3}
+  noneBackground: {fileID: 2800000, guid: 87f48046bdc4dc74aa3112fe1eae016d, type: 3}
 --- !u!223 &8210501655642565840
 Canvas:
   m_ObjectHideFlags: 0
