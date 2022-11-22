@@ -69,6 +69,7 @@ namespace com.snowballs.SWHJ.client.view
                 param.contextArgs = new string[] { LocaleController.GetIdCardLocale((int)param.desLocale) };
                 param.yesBtnLocaleCode = 654;
                 param.noBtnLocaleCode = 653;
+                param.sideContextLocaleCode = 654;
             }
             else if (!param.isEquipped && !param.isLocked)
             {
