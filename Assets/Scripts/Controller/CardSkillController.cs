@@ -144,8 +144,8 @@ public class CardSkillController : BaseController
                 //     normalCells.RemoveAt(tmpIndex);
                 // }
                 if (0 < normalCells.Count) {
-                    types[1] = BlockType.Rocket;
-                    cells[1] = normalCells[Random.Next(0, normalCells.Count)];
+                    types[0] = BlockType.Rocket;
+                    cells[0] = normalCells[Random.Next(0, normalCells.Count)];
                 }
                 break;
             case 3:
@@ -157,13 +157,17 @@ public class CardSkillController : BaseController
                 //     normalCells.RemoveAt(tmpIndex);
                 // }
                 if (0 < normalCells.Count) {
-                    types[1] = BlockType.Rocket;
+                    types[0] = BlockType.Rocket;
                     tmpIndex = Random.Next(0, normalCells.Count);
-                    cells[1] = normalCells[tmpIndex];
+                    cells[0] = normalCells[tmpIndex];
                     normalCells.RemoveAt(tmpIndex);
                 }
                 if (0 < normalCells.Count) {
-                    types[2] = BlockType.Bomb;
+                    types[1] = BlockType.Bomb;
+                    cells[1] = normalCells[Random.Next(0, normalCells.Count)];
+                }
+                if (0 < normalCells.Count) {
+                    types[2] = BlockType.Mirrorball;
                     cells[2] = normalCells[Random.Next(0, normalCells.Count)];
                 }
                 break;

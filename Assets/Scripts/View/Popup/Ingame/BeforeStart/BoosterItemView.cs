@@ -257,7 +257,10 @@ public class BoosterItemView : MonoBehaviour
                 this.shadowObj.SetActive(false);
                 this.rightBottomImage.enabled = false;
                 
-                this.numberValue.text = p.amount.ToString();
+                if (!this.IsSelected)
+                {
+                    this.numberValue.text = p.amount.ToString();
+                }
             }
             else
             {
