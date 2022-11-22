@@ -13,6 +13,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Razor.Parser.SyntaxTree;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 
@@ -132,9 +133,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         filterCheck.SetActive(true);
         switch (profileSortCount)
         {
-            case (int)ProfileSortType.ProfileGet:
-                if (!p.isLocked)
-                {
+            case (int)ProfileSortType.ProfileGet when !p.isLocked:
                     // 프로필 고른것과 연동
                     p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
                     if (selectMember.Count.Equals(0))
@@ -149,12 +148,9 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                 profileGetData.Add(p);
                         }
                     }
-                }
-                shadowImage.SetActive(profileGetData.Count > screenMaxCount ? true : false);
+                shadowImage.SetActive(profileGetData.Count > screenMaxCount);
                 break;
-            case (int)ProfileSortType.ProfileNotGet:
-                if (p.isLocked)
-                {
+            case (int)ProfileSortType.ProfileNotGet when p.isLocked:
                     p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
                     
                     if (selectMember.Count.Equals(0))
@@ -169,8 +165,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                                 profileNotGetData.Add(p);
                         }
                     }
-                }
-                shadowImage.SetActive(profileNotGetData.Count > screenMaxCount ? true : false);
+                shadowImage.SetActive(profileNotGetData.Count > screenMaxCount);
                 break;
             default:
                 p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
@@ -196,7 +191,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 break;
         }
     }
-    // 첫번째 FilterPopup 호출
+
     public void OpenProfileFilter() 
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
@@ -228,15 +223,12 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     }
     public void ProfileSortSetting(MyCardFilterPopup.Params param)
     {
-        if (param.selectedList.TryGetValue(FilterType.Member, out List<int> selMember))
+        if (param.selectedList.TryGetValue(FilterType.Member, out List<int> selMember) && !selMember.Count.Equals(0))
         {
-            if (!selMember.Count.Equals(0))
+            foreach (var member in selMember)
             {
-                foreach (var member in selMember)
-                {
-                    selectMember.Add(member);
-                }
-            }
+                selectMember.Add(member);
+            } 
             SetData();
         }
     }
@@ -246,10 +238,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         (int)ProfileSortType.ProfileNotGet  => Mathf.CeilToInt((float)profileNotGetData.Count / (float)NumberOfCellsPerRow),
         _                                   => Mathf.CeilToInt((float)_data.Count / (float)NumberOfCellsPerRow),
     };
-    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
-    {
-        return cellHeight;
-    }
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => cellHeight;
     public void InitList()
     {
         _data = new List<Params>();
@@ -266,7 +255,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         switch (profileSortCount)
         {
-            case (int)ProfileSortType.ProfileGet: 
+            case (int)ProfileSortType.ProfileGet:
                     cellView.SetData(profileGetData, di);
                 break;
             case (int)ProfileSortType.ProfileNotGet:

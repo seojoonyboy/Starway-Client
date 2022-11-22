@@ -59,7 +59,7 @@ namespace com.snowballs.SWHJ.client.view
             yield return new WaitForSeconds(0.1f);
             tailObj.transform.position = this.paramBuffer.from;
             tailObj.GetComponent<ParticleSystem>().Play();
-            tailObj.transform.DOMove(moveTo, duration, false).SetEase(Ease.InOutQuad);
+            tailObj.transform.DOLocalMove(moveTo, duration, false).SetEase(Ease.InOutQuad);
             yield return new WaitForSeconds(duration + 0.2f);
             
             Destroy(tailObj);
