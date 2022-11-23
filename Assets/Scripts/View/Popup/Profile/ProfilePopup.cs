@@ -202,8 +202,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         { 
             if (result.isOnOk)
             {
-                selectMember.Clear();
-                
                 var filterPopup = (MyCardFilterPopup)popup;
 
                 var param = filterPopup.GetParam();
@@ -217,6 +215,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     filterCheck.SetActive(!des.Count.Equals(0));
                     ProfileSortSetting(param);   
                 }
+                selectMember.Clear();
             }
         });
 
@@ -229,6 +228,10 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             {
                 selectMember.Add(member);
             } 
+            SetData();
+        }
+        else if(selMember.Count.Equals(0))
+        {
             SetData();
         }
     }

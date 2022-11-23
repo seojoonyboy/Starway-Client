@@ -707,24 +707,9 @@ public class PassItemView : EnhancedScrollerCellView
         int midRes = passDto.bonus;
         if (midRes >= maxGoldValue)
         {
-            int localeCode = 4;
-            if (playerStorage.Locale == "ko")
-            {
-                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
-                if (eventLocale != null)
-                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
-                else
-                    this.passPopup.topGaugeValueText.text = "완료";
-            }
-            else
-            {
-                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
-                if (eventLocale != null)
-                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
-                else
-                    this.passPopup.topGaugeValueText.text = "complete";
-            }
-
+            var localeCode = 4;
+            this.passPopup.topGaugeValueText.text = LocaleController.GetEventLocale(localeCode);
+            
             this.passPopup.topGauge.value = 1;
 
             if (passDto.isPremium && this.passDto.canReceiveBonus)
