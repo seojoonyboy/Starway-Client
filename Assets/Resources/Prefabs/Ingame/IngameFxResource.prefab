@@ -72,8 +72,8 @@ MonoBehaviour:
   fxTouchYellow: {fileID: 5601487247278140948, guid: 8e4697c03a293ad458f294e9faedd445, type: 3}
   fxTouchGreen: {fileID: 5406864494153973690, guid: f6f3c997f633f404e9a930ac59d88742, type: 3}
   fxTouchBlue: {fileID: 4647595890682176568, guid: 8d729eef3f44bd7419b4d7cc9ed8f579, type: 3}
-  fxTouchPurple: {fileID: 5601487247278140948, guid: 76f50a454e8e7a940a025457606ddc28, type: 3}
-  fxTouchPink: {fileID: 378765621675733043, guid: d6cf759be3321ff4f9c16dde1d413060, type: 3}
+  fxTouchPurple: {fileID: 378765621675733043, guid: 76f50a454e8e7a940a025457606ddc28, type: 3}
+  fxTouchPink: {fileID: 5601487247278140948, guid: d6cf759be3321ff4f9c16dde1d413060, type: 3}
   fxTouchBrown: {fileID: 5924508789190285703, guid: 9e122fe2f73b515429d49c957608e63f, type: 3}
   fxBlockPang_LuckyBall: {fileID: 2269173055594825847, guid: 747068ae2e513024383624ca68a895c5, type: 3}
   fxBlockPang_WoodBox: {fileID: 2269173055594825847, guid: 4f5f8365a9d51114ebe74f821c3d86f0, type: 3}
