@@ -145,6 +145,15 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         // toggle the cell's expansion
         _data[dataIndex].isExpanded = !_data[dataIndex].isExpanded;
 
+        for (var i = 0; i < _data.Count; i++)
+        {
+            // if not this cell
+            if (i != dataIndex)
+            {
+                _data[i].isExpanded = false;
+            }
+        }
+
         // get the cell's position (using the cell view index in case of looping)
         var cellPosition = scroller.GetScrollPositionForCellViewIndex(cellViewIndex, EnhancedScroller.CellViewPositionEnum.Before);
 
@@ -193,7 +202,7 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         // start the cell's tweening process
         cellViewTween.BeginTween();
 
-        if (prevClickedDataIndex != -1)
+        /*if (prevClickedDataIndex != -1)
         {
             if (prevClickedDataIndex != dataIndex)
             {
@@ -202,6 +211,6 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
             }
         }
         
-        prevClickedDataIndex = dataIndex;
+        prevClickedDataIndex = dataIndex;*/
     }
 }

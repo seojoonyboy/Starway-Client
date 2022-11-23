@@ -36,7 +36,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject normalReceivedStateObj, normalUnreceivedStateObj;
     [SerializeField] private GameObject normalLockStateObj;
 
-    [SerializeField] private Button normalReceiveButton, premiumReceiveButton;
+    [SerializeField] private Button normalReceiveButton, premiumReceiveButton,normalRequestButton,premiumRequestButton;
     [SerializeField] private TextMeshProUGUI normalReceiveButtonText, premiumReceiveButtonText;
 
     [SerializeField] private Image gauge;
@@ -397,12 +397,15 @@ public class PassItemView : EnhancedScrollerCellView
                     .AddListener(() => this.passPopup.ToastMessage(23));
                 this.premiumReceivedStateObj.SetActive(true);
                 break;
-            case STATE.UnReceived:
-                this.premiumLockStateObj.SetActive(false);
-                this.premiumReceiveButton.onClick
-                    .AddListener(() => this.OnClickRequestRewardButton(true));
-                this.premiumUnreceivedStateObj.SetActive(true);
-                break;
+           
+        }
+        this.premiumReceiveButton.onClick.RemoveAllListeners();
+        if (state.Equals(STATE.UnReceived))
+        { 
+            this.premiumLockStateObj.SetActive(false);
+            this.premiumRequestButton.onClick
+                .AddListener(() => this.OnClickRequestRewardButton(true));
+            this.premiumUnreceivedStateObj.SetActive(true);
         }
     }
 
@@ -430,13 +433,22 @@ public class PassItemView : EnhancedScrollerCellView
                     .AddListener(() => this.passPopup.ToastMessage(23));
                 this.normalLockStateObj.SetActive(false);
                 break;
-            //받을 수는 있지만 아직 받지 않은 상태
-            case STATE.UnReceived:
-                this.normalUnreceivedStateObj.SetActive(true);
-                this.normalReceiveButton.onClick
-                    .AddListener(() => this.OnClickRequestRewardButton(false));
-                this.normalLockStateObj.SetActive(false);
-                break;
+            ////받을 수는 있지만 아직 받지 않은 상태
+            //case STATE.UnReceived:
+            //    this.normalUnreceivedStateObj.SetActive(true);
+            //    this.normalReceiveButton.onClick
+            //        .AddListener(() => this.OnClickRequestRewardButton(false));
+            //    this.normalLockStateObj.SetActive(false);
+            //    break;
+        }
+
+        this.normalRequestButton.onClick.RemoveAllListeners();
+        if(state.Equals(STATE.UnReceived))
+        {
+            this.normalUnreceivedStateObj.SetActive(true);
+            this.normalRequestButton.onClick
+                .AddListener(() => this.OnClickRequestRewardButton(false));
+            this.normalLockStateObj.SetActive(false);
         }
     }
 
