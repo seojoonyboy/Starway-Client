@@ -11,7 +11,7 @@ using com.snowballs.SWHJ.client.view;
 
 public class BeforeStartScoreModeUserInfoView : View
 {
-    [SerializeField] private Image profileImage;
+    [SerializeField] private RawImage profileImage;
 
     [SerializeField] private TextMeshProUGUI userNicknameText;
     [SerializeField] private TextMeshProUGUI totalScoreHeaderText, totalScoreValueText;
@@ -61,7 +61,9 @@ public class BeforeStartScoreModeUserInfoView : View
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+
+            this.profileImage.SetTexture(downloadPath, true);
+            /*TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
             {
                 if (boolRes)
                 {
@@ -72,7 +74,7 @@ public class BeforeStartScoreModeUserInfoView : View
                         100f
                     );
                 }
-            });
+            });*/
         }
     }
 }

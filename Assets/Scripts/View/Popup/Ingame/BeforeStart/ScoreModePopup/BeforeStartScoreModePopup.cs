@@ -314,8 +314,8 @@ public class BeforeStartScoreModePopup : Popup
             newData.startButtonText = LocaleController.GetSystemLocale(415);
 
             newData.tweenType = Ease.OutQuint;
-            newData.collapsedSize = 120;
-            newData.expandedSize = 480;
+            newData.collapsedSize = 140;
+            newData.expandedSize = 500;
 
             newData.isExpanded = false;
 
