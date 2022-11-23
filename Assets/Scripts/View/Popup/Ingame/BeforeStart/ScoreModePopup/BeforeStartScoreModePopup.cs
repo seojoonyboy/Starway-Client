@@ -22,24 +22,26 @@ public class BeforeStartScoreModePopup : Popup
 {
     [SerializeField] private HorizontalScrollSnap seasonInfoScroller;
     [SerializeField] private BeforeStartScroeModeStageScroller stageViewScroller;
-    
+
+    [SerializeField] private SeasonInfoScrollView seasonInfoScrollView;
+
     [SerializeField] private GameObject seasonInfoView;
     [SerializeField] private Transform content;
 
     [SerializeField] private TextMeshProUGUI rightTopHeaderText;
-    
+
     [SerializeField] private TextMeshProUGUI footerMissionText;
     [SerializeField] private TextMeshProUGUI footerMissionButtonText;
 
     [SerializeField] private Image profileImage;
-    
+
     [SerializeField] private BeforeStartScoreModeUserInfoView userInfoView;
     private LobbyView lobbyView;
-    
+
     [SerializeField] private RectTransform bgRect;
     private const float bgTextureWidth = 1661.0f;
     private const float bgTextureHeight = 1920.0f;
-    
+
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
@@ -49,28 +51,21 @@ public class BeforeStartScoreModePopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-        
+
         Params pB = this.paramBuffer as Params;
         this.lobbyView = pB.lobbyView;
-        
+
         this.SetSeasonData(pB);
         this.RefreshUserInfoView();
         this.InitLocales(pB);
         this.InitBg();
-        
+
         StartCoroutine(this.SetStageData(pB));
-        
-        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-        showParam.AddShowList(PaymentItem.Clover);
-        showParam.AddShowList(PaymentItem.Gold);
-        showParam.AddShowList(PaymentItem.FreeDiamond);
-        
+
         //test code
         GoodsView.Instance.CloverCount.text = "5";
         GoodsView.Instance.CloverRemainTimeText.text = "MAX";
         //end test code
-        
-        GoodsView.Instance.Show(showParam);
     }
 
     private void InitLocales(Params p)
@@ -100,7 +95,28 @@ public class BeforeStartScoreModePopup : Popup
 
     private void SetSeasonData(Params pB)
     {
-        GameObject[] items = null;
+        var decoCount = 2;// GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
+
+        this.seasonInfoScrollView.SetData(decoCount, 1024, (cell, dataIndex) =>
+        {
+            return this.GetSeasonInfoParam(dataIndex);
+        }, (cell, dataIndex) =>
+        {
+
+        }, (cell, dataIndex) =>
+        {
+            ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+
+            ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
+                      .Find(x => x.Code == 1);
+            OnClickSeasonDetailButton(scoreModeInfoSon);
+        }, (dataIndex) =>
+        {
+
+        });
+
+        #region old
+        /*GameObject[] items = null;
         this.seasonInfoScroller.RemoveAllChildren(out items);
         foreach (GameObject item in items) { Destroy(item); }
         
@@ -148,7 +164,75 @@ public class BeforeStartScoreModePopup : Popup
         }
         if (pageNumber == 2) this.seasonInfoScroller.StartingScreen = 1;
         this.seasonInfoScroller.CurrentPage = 1;
-        this.seasonInfoScroller.UpdateLayout();
+        this.seasonInfoScroller.UpdateLayout();*/
+        #endregion
+    }
+    private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
+    {
+        int eventResourceCode = scoreModeInfo.TitleImage;
+        string resourceFilePath = AssetPathController.PATH_FOLDER_ASSETS +
+                                  LocaleController.GetEventResource(eventResourceCode);
+
+        WWWFile.DownloadPath seasonBackgroundTextureDownloadPath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes,
+            String.Empty,
+            resourceFilePath
+        );
+
+        string bannerTexture = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfo.Code);
+        WWWFile.DownloadPath bannerTextureFilePath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes,
+            String.Empty,
+            bannerTexture
+        );
+
+
+        SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
+        p.scoreModeInfoCode = scoreModeInfo.Code;
+        p.data = scoreModeInfo;
+        p.parentPopup = this;
+        p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
+        p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
+
+        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+        {
+            GoodsView.Instance.Show();
+        });
+    }
+
+    SeasonInfoCellView.Params GetSeasonInfoParam(int dataIndex)
+    {
+        Params pB = this.paramBuffer as Params;
+
+        SeasonInfoCellView.Params param = new SeasonInfoCellView.Params();
+
+        int code = 2;// pB.scoreModeInfoCode;
+
+        if (dataIndex == 0)
+        {
+            param.viewState = SeasonInfoCellView.ViewState.Finish;
+            code = code - 1;
+        }
+        else
+        {
+            param.viewState = SeasonInfoCellView.ViewState.Playing;
+        }
+
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        param.background = TextureController.GetTexturePath(data.GetEventResourceByTitleImage());
+
+        param.seasonTitle = LocaleController.GetLocale(data.GetEventLocaleByNameLocale());
+
+        param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt + " - " + data.DT_EndAt;
+        param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt + " - " + data.DT_AdjustEndAt;
+
+        param.adjustText = "정산중";
+        param.receiveText = "보상받기";
+        param.finishText = "시즌종료";
+        param.infoText = "시즌정보";
+
+        return param;
     }
 
     private void SetDummyData()
@@ -164,7 +248,7 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.seasonCalcTerm = "정산 기간 : 2022.10.09 ~ 2022.10.16";
             viewParam.state = SeasonInfoView.State.END;
             infoView.Refresh(viewParam);
-            
+
             this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
@@ -179,7 +263,7 @@ public class BeforeStartScoreModePopup : Popup
             viewParam.seasonCalcTerm = "정산 기간 : 2022.10.24 ~ 2022.10.30";
             viewParam.state = SeasonInfoView.State.ACTIVE;
             infoView.Refresh(viewParam);
-            
+
             this.seasonInfoScroller.AddChild(infoViewObj);
         }
 
@@ -192,35 +276,35 @@ public class BeforeStartScoreModePopup : Popup
             .ToList()
             .FindAll(x => x.Bundle == 1)        //TODO pB.ScoreMode로 변경
             .ToList();
-        
+
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
         Coroutine[] coroutines = new Coroutine[stageDataList.Count];
-        
+
         for (int i = 0; i < stageDataList.Count; i++)
         {
             string fileFullPath = AssetPathController.PATH_FOLDER_ASSETS + stageDataList[i].CollectionAddress;
             coroutines[i] = StartCoroutine(_SubTask(stageDataList[i], fileFullPath, i));
         }
-        
+
         foreach (Coroutine routine in coroutines)
         {
             yield return routine;
         }
-        
+
         this.stageViewScroller.scoreModePopup = this;
         this.stageViewScroller.Refresh(data);
 
         IEnumerator _SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
         {
             bool isFinished = false;
-            
+
             System.IO.FileInfo fi = null;
-            
+
             BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
             newData.headerAreaStageNameHeaderText = LocaleController
                 .GetSystemLocale(411)
                 .Replace("{0}", dataIndex.ToString());
-            
+
             newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
             newData.rank1ScoreText = "999,999,999";
 
@@ -228,28 +312,28 @@ public class BeforeStartScoreModePopup : Popup
             newData.myScoreText = "1,500";
 
             newData.startButtonText = LocaleController.GetSystemLocale(415);
-            
+
             newData.tweenType = Ease.OutQuint;
-            newData.collapsedSize = 120;
-            newData.expandedSize = 480;
+            newData.collapsedSize = 140;
+            newData.expandedSize = 500;
 
             newData.isExpanded = false;
-            
+
             newData.stageData = stageData;
-            
+
             try
             {
                 newData.stageJsonText = System.IO.File.ReadAllText(stageFullPath);
-                
+
                 fi = new System.IO.FileInfo(stageFullPath);
                 var fileName = System.IO.Path.GetFileName(fi.FullName);
-                
+
                 string imageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + System.IO.Path.GetFileNameWithoutExtension(fileName) + ".jpg";
                 if (System.IO.File.Exists(imageFullPath))
                 {
                     WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, 
-                        String.Empty,  
+                        WWWFile.TYPE.Bytes,
+                        String.Empty,
                         imageFullPath
                     );
 
@@ -269,7 +353,7 @@ public class BeforeStartScoreModePopup : Popup
                 isFinished = true;
                 SBDebug.LogWarning(e.Message);
             }
-            
+
             yield return new WaitUntil(() => isFinished);
 
             data.Add(newData);
@@ -280,16 +364,16 @@ public class BeforeStartScoreModePopup : Popup
     private IEnumerator SetDummyStageData()
     {
         string[] stageFiles = System.IO.Directory.GetFiles(AssetPathController.PATH_FOLDER_SCOREMODE_STAGEFILES.ToString(), "*.json");
-        
+
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
         Coroutine[] coroutines = new Coroutine[stageFiles.Length];
-        
+
         for (int i = 0; i < stageFiles.Length; i++)
         {
             string fileFullPath = stageFiles[i];
             coroutines[i] = StartCoroutine(_SubTask(fileFullPath, i));
         }
-        
+
         foreach (Coroutine routine in coroutines)
         {
             yield return routine;
@@ -301,31 +385,31 @@ public class BeforeStartScoreModePopup : Popup
         IEnumerator _SubTask(string stageFullPath, int dataIndex)
         {
             bool isFinished = false;
-            
+
             System.IO.FileInfo fi = null;
-            
+
             BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
             newData.headerAreaStageNameHeaderText = "레벨 " + dataIndex;
             newData.rank1ScoreText = "Score : 999,999,999";
             newData.myScoreText = "Score : 1,500";
-            
+
             newData.tweenType = Ease.OutQuint;
             newData.collapsedSize = 120;
             newData.expandedSize = 480;
 
             newData.isExpanded = false;
-            
+
             try
             {
                 fi = new System.IO.FileInfo(stageFullPath);
                 var fileName = System.IO.Path.GetFileName(fi.FullName);
-                
+
                 string imageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + System.IO.Path.GetFileNameWithoutExtension(fileName) + ".png";
                 if (System.IO.File.Exists(imageFullPath))
                 {
                     WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, 
-                        String.Empty,  
+                        WWWFile.TYPE.Bytes,
+                        String.Empty,
                         imageFullPath
                     );
 
@@ -341,7 +425,7 @@ public class BeforeStartScoreModePopup : Popup
                 isFinished = true;
                 SBDebug.LogWarning(e.Message);
             }
-            
+
             yield return new WaitUntil(() => isFinished);
 
             data.Add(newData);
@@ -356,7 +440,7 @@ public class BeforeStartScoreModePopup : Popup
         popupParam.thumbnailTexure = thumbnailTexture;
         popupParam.stageJsonData = stageJsonText;
         popupParam.parentPopup = this;
-        
+
         Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>
         {
             if (result.isOnOk)
@@ -364,15 +448,15 @@ public class BeforeStartScoreModePopup : Popup
                 this.OnTriggerX();
 
                 Params pB = this.paramBuffer as Params;
-                
+
                 BeforeStartScoreModeDetailPopup.StartResult args =
                     (BeforeStartScoreModeDetailPopup.StartResult)result.args;
-                
+
                 InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
                 InGameController.isScoreModeSelected = true;
                 InGameController.selectedScoreModeInfoCode = pB.scoreModeInfoCode;
                 InGameController.selectedDummyJsonData = JObject.Parse(args.stageJsonText);
-                
+
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });
@@ -382,7 +466,7 @@ public class BeforeStartScoreModePopup : Popup
     {
         base.OnTriggerOk();
     }
-    
+
     private void InitBg()
     {
         float screenHeight = PopupRoot.Instance.GetHeight();

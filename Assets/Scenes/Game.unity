@@ -1754,7 +1754,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_RootOrder
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1831,6 +1831,10 @@ PrefabInstance:
     - target: {fileID: 5957343539989544246, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_Name
       value: GoodsEffects
+      objectReference: {fileID: 0}
+    - target: {fileID: 8034866452458196457, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
@@ -4028,7 +4032,7 @@ GameObject:
   - component: {fileID: 488487199}
   - component: {fileID: 488487198}
   - component: {fileID: 488487197}
-  - component: {fileID: 488487196}
+  - component: {fileID: 488487200}
   m_Layer: 7
   m_Name: Clover
   m_TagString: Untagged
@@ -4060,23 +4064,6 @@ RectTransform:
   m_AnchoredPosition: {x: 130, y: -8.5}
   m_SizeDelta: {x: 100, y: 70}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &488487196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 488487194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5085f48d8276cc4b96595301b00bf32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  heartAmountText: {fileID: 688819887}
-  heartTimerText: {fileID: 1758548021}
-  heartIcon: {fileID: 1707275889}
-  unlimitedHeartImage: {fileID: 21300000, guid: 8d92ccba1a4a57f4580f1c0e1d32c1d6, type: 3}
-  normalHeartImage: {fileID: 21300000, guid: 65082c3cb38e1dd45b18159c751f5e5a, type: 3}
 --- !u!114 &488487197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4268,6 +4255,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &488487200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488487194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f47f2dc540a77804b8680539539d584d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cloverAmountText: {fileID: 688819887}
+  cloverTimerText: {fileID: 1758548021}
 --- !u!1 &520752761
 GameObject:
   m_ObjectHideFlags: 0
@@ -5352,6 +5353,7 @@ MonoBehaviour:
   menuView: {fileID: 926901964}
   audioController: {fileID: 403333033}
   _heartAutoCharger: {fileID: 879650538}
+  _cloverAutoCharger: {fileID: 488487200}
   sceneCam: {fileID: 686846290}
   goldIcon: {fileID: 21300000, guid: 8850f34c93446734f8b2f4a843e31e3c, type: 3}
   heartIcon: {fileID: 21300000, guid: 65082c3cb38e1dd45b18159c751f5e5a, type: 3}

@@ -192,13 +192,13 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             }
             else
             {
-                RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
-                float posY = closeBtnRect.localPosition.y;
-                closeBtnRect.localPosition = new Vector3(470f, 760f);
+                //RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
+                //float posY = closeBtnRect.localPosition.y;
+                //closeBtnRect.localPosition = new Vector3(470f, 760f);
 
-                RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
-                posY = infoBtnRect.localPosition.y;
-                infoBtnRect.localPosition = new Vector3(-150f, 485f);
+                //RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
+                //posY = infoBtnRect.localPosition.y;
+                //infoBtnRect.localPosition = new Vector3(-150f, 485f);
             }
             
             cb?.Invoke();

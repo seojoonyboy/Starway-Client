@@ -39,8 +39,10 @@ public class BeforeStartScoreModeDetailPopup : Popup
     [SerializeField] private TextMeshProUGUI boosterItemHeaderText;
 
     [SerializeField] private TextMeshProUGUI timeAttackDashBoardHeaderValueText;
-    
+
+    [SerializeField] private Button startButton;
     [SerializeField] private TextMeshProUGUI startButtonText;
+    
     [SerializeField] private TextMeshProUGUI autoEquipButtonText;
 
     [SerializeField] private GameObject timeAttackDashBoard;
@@ -77,9 +79,6 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.InitBattleLeaderCards();
         
         this.GetSlotItems();
-        
-        
-        GoodsView.Instance.Show();
     }
     
     private void InitDashBoard(Params p)
@@ -151,6 +150,11 @@ public class BeforeStartScoreModeDetailPopup : Popup
         for (int i = 0; i < cardSmallViews.Length; i++)
         {
             cardSmallViews[i].Reset();
+            if (i > battleLeaderCards.Count - 1)
+            {
+                cardSmallViews[i].SetEmptySlot();
+                continue;
+            }
             
             //카드 장착안됨
             if (battleLeaderCards[i] == null)
@@ -235,6 +239,19 @@ public class BeforeStartScoreModeDetailPopup : Popup
     
     public void OnClickStartBtn()
     {
+        GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+        goodsEffects.StageCloverUseEffect(
+            1,
+            GoodsView.Instance.CloverIconPos,
+            this.startButton.transform,
+            Ease.OutFlash,
+            () =>
+            {
+                result.args = new StartResult(this.stageCode, this.stageJsonData);
+                this.OnTriggerOk();
+            }
+        );
+        
         for (int i = 0; i < boosterItemViews.Length; i++)
         {
             bool isSelected = boosterItemViews[i].IsSelected;
@@ -293,9 +310,13 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 }
             }
         }
-        
-        result.args = new StartResult(this.stageCode, this.stageJsonData);
-        this.OnTriggerOk();
+
+        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+        showParam.AddShowList(PaymentItem.Clover);
+        showParam.AddShowList(PaymentItem.Gold);
+        showParam.AddShowList(PaymentItem.FreeDiamond);
+        GoodsView.Instance.MailBox.SetActive(false);
+        GoodsView.Instance.Show(showParam);
     }
 
     public class StartResult

@@ -738,8 +738,9 @@ namespace com.snowballs.SWHJ.client.model
         private ItemDto gold;
         private ItemDto diamond;
         private ItemDto heart;
+        private ItemDto clover;
         private ItemDto mileage;
-        
+
         private ItemDto eventTicket;            //이벤트 뽑기 티켓
         private ItemDto normalTicket;           //일반 뽑기 티켓
         private ItemDto decoTicket;             //꾸미기 티켓
@@ -843,7 +844,26 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public long Clover
+        {
+            get
+            {
+                if (this.clover != null)
+                {
+                    return this.clover.value;
+                }
+                SBDebug.LogWarning("CloverDto 값을 찾을 수 없음!");
+                return 0;
+            }
+            set
+            {
+                this.clover.value = value;
+                SBDebug.Log(string.Format("<color=green>클로버 변경 {0}개</color>", value));
+            }
+        }
+
         public ItemDto HeartDto => this.heart;
+        public ItemDto CloverDto => this.clover;
 
         public long Mileage => (this.mileage != null) ? this.mileage.value : 0;
 
@@ -1557,6 +1577,10 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                     case (int)PaymentItem.Heart:
                         this.heart = itemDto;
+                        break;
+                    
+                    case (int)PaymentItem.Clover:
+                        this.clover = itemDto;
                         break;
                     
                     case (int)PaymentItem.SlotItem1:

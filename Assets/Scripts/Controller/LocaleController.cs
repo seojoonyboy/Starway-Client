@@ -444,6 +444,35 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetLocale(EventLocale locale)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                switch (GameStorage.PlayerStorage.Locale)
+                {
+                    case "ko":
+                        result = locale.KoKR;
+                        break;
+                    case "en":
+                        result = locale.EnUS;
+                        break;
+                    case "jp":
+                        result = locale.JaJP;
+                        break;
+                    case "th":
+                        result = locale.ThTH;
+                        break;
+                }
+            }
+        }
+
+        return result;
+    }
+
     public static string GetEventLocale(int eventLocaleCode)
     {
         string result = string.Empty;

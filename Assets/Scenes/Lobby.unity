@@ -4508,6 +4508,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: a3fc7de3b132c124e9930ccd483b4421, type: 3}
+    - target: {fileID: 1934210595819345185, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_Player.duration
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2710675244403289601, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
       value: 

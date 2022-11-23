@@ -77,7 +77,8 @@ namespace Artistar.Puzzle.Core
         public readonly static int SKILLFEVER_USE_SEPCIAL = 5;
         public readonly static int SKILLFEVER_USE_COMBINED_SPECIAL = 10;
 
-        public readonly static int SCORE_NORMAL = 10;
+        public static int SCORE_NORMAL = 10;
+        
         // 재시도 횟수
         public int retryCount = 0;
         

@@ -199,6 +199,7 @@ public class TutorialManager : MonoBehaviour
         RenderTexture.active = rt;
     }
 
+    
     private Action onVideoFinished;
     //로비용 튜토리얼 영상 재생
     public void OpenFullScreenTutorialVideo(int code, Action onFinished)
