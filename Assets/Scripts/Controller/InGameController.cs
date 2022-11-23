@@ -1512,7 +1512,7 @@ public class InGameController : BaseController
 
                 if (!InGameController.isScoreModeSelected)
                 {
-                    this.SubmitResult((isSuccess) =>
+                    this.SubmitNotScoreModeResult((isSuccess) =>
                     {
                         if (isSuccess)
                         {
@@ -1551,6 +1551,18 @@ public class InGameController : BaseController
                 }
                 else
                 {
+                    this.SubMitScoreModeResult((isSuccess) =>
+                    {
+                        if (isSuccess)
+                        {
+                            SBDebug.Log("<color=green>클리어 관련 서버 요청 처리 성공</color>");
+                        }
+                        else
+                        {
+                            SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
+                        }
+                    }, StageScoreState.COMPLETE);
+                    
                     SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
                     GameScene.Instance.UnLockBackButton();
                     Input.multiTouchEnabled = true;
@@ -1595,8 +1607,34 @@ public class InGameController : BaseController
         }
     }
 
+    public void SubMitScoreModeResult(Action<bool> callback, StageScoreState resultKind)
+    {
+        StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
+            stageStartNo: selectedStageNo.Value,
+            resultKind: resultKind,
+            score: (int)this.stage.score,
+            move: 0,
+            stageMove: 0,
+            stageChanceMove: this.stage.retryCount,
+            removeBlocks: new StageBlockDto[0],
+            playTime : (long)this.stage.lastSeconds
+        );
+        
+        RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
+            0, 
+            stageScoreResultDto, 
+            Guid.NewGuid().ToString(), 
+            SBTime.Instance.ISOServerTime
+        );
+        
+        GameStage.ScoreSubmit(requestDto, responseDto =>
+        {
+            
+        });
+    }
+
     //서버에 게임 결과를 전송한다.
-    public void SubmitResult(Action<bool> callback, StageState resultKind)
+    public void SubmitNotScoreModeResult(Action<bool> callback, StageState resultKind)
     {
         if (selectedStageNo.HasValue)
         {
