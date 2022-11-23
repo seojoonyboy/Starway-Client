@@ -44,6 +44,8 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         public Texture2D typeTexture;
         public Texture2D thumbnailTexture;
 
+        public bool isLock;
+
         public ScoreModeStageSon stageData;
         public string stageJsonText;
         
