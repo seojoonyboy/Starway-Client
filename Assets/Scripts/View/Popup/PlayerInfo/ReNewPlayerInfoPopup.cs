@@ -175,12 +175,12 @@ public class ReNewPlayerInfoPopup : Popup
         }
 
 
-        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
-
+        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>(); 
+        
         if (pB.haveCardNumberTextLocaleCode.HasValue)
         {
             string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
-            this.haveCardNumberText.text = localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
+            this.haveCardNumberText.text = localeText.Replace("{0}", pB.playerDto.collectSonCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
         }
 
         if (pB.uidHeaderLocaleCode.HasValue)
