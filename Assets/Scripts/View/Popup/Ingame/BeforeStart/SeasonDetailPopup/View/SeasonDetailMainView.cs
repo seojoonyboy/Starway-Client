@@ -12,11 +12,14 @@ using Snowballs.Sheets;
 using Snowballs.Network.Dto;
 using com.snowballs.SWHJ.type;
 using System;
+using Snowballs.Util;
 
 public class SeasonDetailMainView : View
 {
-    [SerializeField] private SeasonDetailSeasonInfoView seasonInfoView;
-    
+    // [SerializeField] private SeasonDetailSeasonInfoView seasonInfoView;
+
+    [SerializeField] private SeasonInfoCellView seasonInfoView;
+
     [SerializeField] private SeasonDetailBuffListScroller buffListScroller;
     [SerializeField] private SeasonDetailMyCardListScroller myCardListScroller;
 
@@ -42,11 +45,41 @@ public class SeasonDetailMainView : View
 
     public void InitSeasonInfo(ScoreModeInfoSon data, WWWFile.DownloadPath texturePath)
     {
-        SeasonDetailSeasonInfoView.Param seasonInfoViewParam = new SeasonDetailSeasonInfoView.Param();
-        seasonInfoViewParam.data = data;
-        seasonInfoViewParam.backgroundTexture = texturePath;
-        
-        this.seasonInfoView.Refresh(seasonInfoViewParam);
+        this.seasonInfoView.Refresh(GetSeasonInfoParam());
+    }
+
+    SeasonInfoCellView.Params GetSeasonInfoParam()
+    {
+        SeasonInfoCellView.Params param = new SeasonInfoCellView.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+        {
+            param.viewState = SeasonInfoCellView.ViewState.Playing;
+
+            // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
+        }
+        else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+        {
+            param.viewState = SeasonInfoCellView.ViewState.Adjust;
+        }
+
+
+        param.background = TextureController.GetTexturePath(data.GetEventResourceByTitleImage());
+
+        param.seasonTitle = LocaleController.GetLocale(data.GetEventLocaleByNameLocale());
+
+        param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm");
+        param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_AdjustEndAt.ToString("yyyy.MM.dd HH:mm");
+
+        param.adjustText = "정산중";
+        param.receiveText = "보상받기";
+        param.finishText = "시즌종료";
+        param.infoText = "시즌정보";
+
+        return param;
     }
 
     public void ToggleUI(bool isOn)

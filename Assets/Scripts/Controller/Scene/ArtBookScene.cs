@@ -1085,7 +1085,7 @@ namespace com.snowballs.SWHJ.presenter
                 message = GameStorage.MagazineStorage.GetSpecialMagazinePictureMessage(code);
             }
 
-            param.LimitCount = 64;
+            param.LimitCount = 58;
             param.placeholderText = LocaleController.GetSystemLocale(data[1].GetSystemLocaleByDesLocale());
             param.backMessage = (String.IsNullOrEmpty(message)) ? string.Empty : message;
             param.sideContextLocaleCode = data[2].DesLocale;

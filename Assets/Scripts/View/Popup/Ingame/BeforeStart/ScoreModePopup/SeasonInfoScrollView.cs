@@ -16,16 +16,34 @@ namespace com.snowballs.SWHJ.client.view
         // 스크롤
         [SerializeField] private EnhancedScroller scroller;
 
+        public EnhancedScroller Scroller
+        {
+            get
+            {
+                return this.scroller;
+            }
+        }
+
         // 스크롤에서 생성되어지는 프리팹
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
         [SerializeField] private DecoPackageItemFlickSnap flickSnap;
+
+        public DecoPackageItemFlickSnap FlickSnap
+        {
+            get
+            {
+                return this.flickSnap;
+            }
+        }
 
         // 기본 Cell의 너비 값.
         [SerializeField] private float cellWidth;
 
         // 총 아이템 개수.
         private int maxCount;
+
+        private int pageIndex = 0;
 
         public void Start()
         {
@@ -50,9 +68,9 @@ namespace com.snowballs.SWHJ.client.view
 
             this.flickSnap.PageJumpComplete = (index) =>
             {
-              /*  this.pageIndex = index;
-                CheckArrowButton();
-                CompleteCallback(this.pageIndex);*/
+                this.pageIndex = index;
+                //CheckArrowButton();
+                CompleteCallback(this.pageIndex);
             };
 
 
@@ -66,6 +84,8 @@ namespace com.snowballs.SWHJ.client.view
 
             this.scroller.ReloadData();
         }
+
+  
 
         public void ReSize()
         {

@@ -16,6 +16,7 @@ using Snowballs.Util;
 using EnhancedUI.EnhancedScroller;
 using UnityEditor;
 using com.snowballs.SWHJ.presenter;
+using BestHTTP.SecureProtocol.Org.BouncyCastle.Tls.Crypto;
 
 public class PassItemView : EnhancedScrollerCellView
 {
@@ -123,6 +124,7 @@ public class PassItemView : EnhancedScrollerCellView
         {
             this.infiniteGoldArea.gameObject.SetActive(true);
             this.rewardArea.gameObject.SetActive(false);
+            
 
             if (!isGoldTextureInit)
             {
@@ -673,6 +675,7 @@ public class PassItemView : EnhancedScrollerCellView
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerSubDto.pass.isPremium;
+        this.passPopup.levelObj.gameObject.SetActive(false);
 
         //프리미엄 미구독인 경우 Lock 처리
         if (!isPremium)
@@ -707,24 +710,9 @@ public class PassItemView : EnhancedScrollerCellView
         int midRes = passDto.bonus;
         if (midRes >= maxGoldValue)
         {
-            int localeCode = 4;
-            if (playerStorage.Locale == "ko")
-            {
-                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
-                if (eventLocale != null)
-                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
-                else
-                    this.passPopup.topGaugeValueText.text = "완료";
-            }
-            else
-            {
-                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
-                if (eventLocale != null)
-                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
-                else
-                    this.passPopup.topGaugeValueText.text = "complete";
-            }
-
+            var localeCode = 4;
+            this.passPopup.topGaugeValueText.text = LocaleController.GetEventLocale(localeCode);
+            
             this.passPopup.topGauge.value = 1;
 
             if (passDto.isPremium && this.passDto.canReceiveBonus)
@@ -736,14 +724,8 @@ public class PassItemView : EnhancedScrollerCellView
         this.goldGauge.value = midRes;
         this.gaugeLabel.text = midRes + " / " + this.goldGauge.maxValue;
 
-        if (playerStorage.Locale == "ko")
-        {
-            this.goldDescriptionText.text = SBDataSheet.Instance.EventLocale[2].KoKR;
-        }
-        else
-        {
-            this.goldDescriptionText.text = SBDataSheet.Instance.EventLocale[2].EnUS;
-        }
+        var goldDescriptLocale = 2;
+        this.goldDescriptionText.text = LocaleController.GetEventLocale(goldDescriptLocale);
     }
 
     public void OnClickGoldReceiveButton()

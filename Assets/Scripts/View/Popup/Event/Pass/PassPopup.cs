@@ -56,7 +56,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     public GameObject HelpPopupDimmed => this.helpPopupDimmedObj;
     
     [SerializeField] private GameObject infoBtnObj;
-    
+
     public Texture2D goldInfiniteTexture;
     public Texture2D infiniteRewardIconTexture;
     
@@ -86,6 +86,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     private string playerLocale = String.Empty;
 
     public GameObject passIconObj;
+    public GameObject levelObj;
     public override void OnOpen()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();

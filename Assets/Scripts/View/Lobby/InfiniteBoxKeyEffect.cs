@@ -26,6 +26,8 @@ public class InfiniteBoxKeyEffect : MonoBehaviour
 
     public static InfiniteBoxKeyEffect Instance = null;
 
+    private GameObject toObj;
+
     [Space]
     [Header("Animation settings")]
     [SerializeField][Range(0.1f, 5f)] float MinAnimDuration;
@@ -84,8 +86,7 @@ public class InfiniteBoxKeyEffect : MonoBehaviour
     }
 
     public void ModelGoods(int amount, float speed, Ease EaseType, Vector3 start, bool effect, Action onFinished = null)
-    {
-        Debug.Log("sssss");
+    {        
         Vector3 end = Vector3.zero;
         Vector3 middle = Vector3.zero;
         
@@ -187,7 +188,7 @@ public class InfiniteBoxKeyEffect : MonoBehaviour
         hitObj.SetActive(false);
 
         selectedObj.transform.SetParent(prevParentTf);
-        selectedObj.SetActive(false);      
+        selectedObj.SetActive(false);       
     }
 
     private Vector2 Bezier(float t, Vector2 a, Vector2 b, Vector2 c)

@@ -17,6 +17,9 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using UnityEngine.UI;
+using EnhancedUI.EnhancedScroller;
+using Snowballs.Util;
+using com.snowballs.SWHJ.Foundation;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -41,6 +44,14 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private RectTransform bgRect;
     private const float bgTextureWidth = 1661.0f;
     private const float bgTextureHeight = 1920.0f;
+
+    [SerializeField] private GameObject arrowObj;
+
+    [SerializeField] private GameObject leftButton;
+    [SerializeField] private GameObject rightButton;
+
+    private int currentInfoDataIndex = 0;
+    bool isTween = false;
 
     public new class Params : Popup.Params
     {
@@ -81,7 +92,7 @@ public class BeforeStartScoreModePopup : Popup
     public void RefreshUserInfoView()
     {
         BeforeStartScoreModeUserInfoView.Param infoViewParam = new BeforeStartScoreModeUserInfoView.Param();
-        infoViewParam.userNickname = "닉네임을열두글자입니다.";
+        infoViewParam.userNickname = GameStorage.PlayerStorage.PlayerName;
         infoViewParam.scoreValue = 99999999;
         infoViewParam.rankValue = 10;
         infoViewParam.rankPercentage = 20;
@@ -90,9 +101,19 @@ public class BeforeStartScoreModePopup : Popup
 
     private void SetSeasonData(Params pB)
     {
-        var decoCount = 2;// GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
+        int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
 
-        this.seasonInfoScrollView.SetData(decoCount, 1024, (cell, dataIndex) =>
+        if(seasonCount == 1)
+        {
+            this.arrowObj.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.arrowObj.gameObject.SetActive(true);
+            this.CheckArrowButton(currentInfoDataIndex);
+        }
+
+        this.seasonInfoScrollView.SetData(seasonCount, 1024, (cell, dataIndex) =>
         {
             return this.GetSeasonInfoParam(dataIndex);
         }, (cell, dataIndex) =>
@@ -107,8 +128,12 @@ public class BeforeStartScoreModePopup : Popup
             OnClickSeasonDetailButton(scoreModeInfoSon);
         }, (dataIndex) =>
         {
-
+            currentInfoDataIndex = dataIndex;
+            this.CheckArrowButton(currentInfoDataIndex);
         });
+
+        this.CheckArrowButton(currentInfoDataIndex);
+        this.seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false);
 
         #region old
         /*GameObject[] items = null;
@@ -162,6 +187,21 @@ public class BeforeStartScoreModePopup : Popup
         this.seasonInfoScroller.UpdateLayout();*/
         #endregion
     }
+
+    private void CheckArrowButton(int index)
+    {
+        if (index == 0)
+        {
+            this.leftButton.gameObject.SetActive(false);
+            this.rightButton.gameObject.SetActive(true);
+        }
+        else
+        {
+            this.leftButton.gameObject.SetActive(true);
+            this.rightButton.gameObject.SetActive(false);
+        }
+    }
+
     private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
     {
         int eventResourceCode = scoreModeInfo.TitleImage;
@@ -201,26 +241,56 @@ public class BeforeStartScoreModePopup : Popup
 
         SeasonInfoCellView.Params param = new SeasonInfoCellView.Params();
 
-        int code = 2;// pB.scoreModeInfoCode;
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
 
-        if (dataIndex == 0)
+        if (GameStorage.ScoreModeStorage.LastExpiredSeason != null)
         {
-            param.viewState = SeasonInfoCellView.ViewState.Finish;
-            code = code - 1;
+            if (dataIndex == 0)
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Finish;
+                code = GameStorage.ScoreModeStorage.LastExpiredSeason.Code;
+                data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+            }
+            else
+            {
+                if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+                {
+                    param.viewState = SeasonInfoCellView.ViewState.Playing;
+
+                    // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
+                }
+                else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+                {
+                    param.viewState = SeasonInfoCellView.ViewState.Adjust;
+                }
+            }
         }
         else
         {
-            param.viewState = SeasonInfoCellView.ViewState.Playing;
+            if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Playing;
+
+                // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
+            }
+            else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Adjust;
+            }
+            else
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Finish;
+            }
         }
 
-        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
 
         param.background = TextureController.GetTexturePath(data.GetEventResourceByTitleImage());
 
         param.seasonTitle = LocaleController.GetLocale(data.GetEventLocaleByNameLocale());
 
-        param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt + " - " + data.DT_EndAt;
-        param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt + " - " + data.DT_AdjustEndAt;
+        param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm");
+        param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_AdjustEndAt.ToString("yyyy.MM.dd HH:mm");
 
         param.adjustText = "정산중";
         param.receiveText = "보상받기";
@@ -298,7 +368,7 @@ public class BeforeStartScoreModePopup : Popup
             BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
             newData.headerAreaStageNameHeaderText = LocaleController
                 .GetSystemLocale(411)
-                .Replace("{0}", dataIndex.ToString());
+                .Replace("{0}", (dataIndex + 1).ToString());
 
             newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
             newData.rank1ScoreText = "999,999,999";
@@ -315,6 +385,8 @@ public class BeforeStartScoreModePopup : Popup
             newData.isExpanded = false;
 
             newData.stageData = stageData;
+
+            //newData.isLock = (dataIndex > 0);
 
             try
             {
@@ -444,6 +516,83 @@ public class BeforeStartScoreModePopup : Popup
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });
+    }
+
+    public void SeasonInfoLeft()
+    {
+        if (this.isTween)
+            return;
+
+        if (seasonInfoScrollView.Scroller.IsTweening)
+            return;
+
+        if (currentInfoDataIndex == 0)
+        {
+            return;
+        }
+
+        currentInfoDataIndex = 0;
+        this.isTween = true;
+        seasonInfoScrollView.Scroller.JumpToDataIndex(0, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.2f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Up, jumpComplete: () =>
+        {
+            StartCoroutine(ScorllEnd());
+        });
+
+        this.CheckArrowButton(currentInfoDataIndex);
+        CommonProcessController.PlayButtonSound();
+       // CompleteCallback(this.pageIndex);
+    }
+
+    IEnumerator ScorllEnd()
+    {
+        yield return new WaitForSeconds(0.1f);
+        this.isTween = false;
+    }
+
+    public void SeasonInfoRight()
+    {
+        if (this.isTween)
+            return;
+
+        if (seasonInfoScrollView.Scroller.IsTweening)
+            return;
+
+        if (currentInfoDataIndex == 1)
+        {
+            return;
+        }
+
+        currentInfoDataIndex = 1;
+        this.isTween = true;
+        seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.2f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Down, jumpComplete: () =>
+        {
+            StartCoroutine(ScorllEnd());
+        });
+
+        this.CheckArrowButton(currentInfoDataIndex);
+        CommonProcessController.PlayButtonSound();
+    }
+
+    public void OnClickShowReward()
+    {
+        RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        popup.iconPath = TextureController.GetTexturePath(data.GetItemProductionByAllClearReward().GetItemResourceByIconImage());
+        popup.count = data.Value.ConvertCommaString();
+
+        //GoodsView.Instance.Hide();
+        Popup.Load("RewardShowPopup", popup, (pop, result) =>
+        {
+           // GoodsView.Instance.Show();
+        });
+    }
+
+    public void OnClickReceiveReward()
+    {
+
     }
 
     public override void OnTriggerOk()

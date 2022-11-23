@@ -774,6 +774,9 @@ namespace Snowballs.Sheets
 			return new List<ScoreModeStageSon>(list.Values);
 		}
 
+		private SheetData<ScorePtimeInfoSon> _ScorePtimeInfoSon;
+		public SheetData<ScorePtimeInfoSon> ScorePtimeInfoSon { get { return _ScorePtimeInfoSon; } }
+
 		private SheetData<ScoreRewardSon> _ScoreRewardSon;
 		public SheetData<ScoreRewardSon> ScoreRewardSon { get { return _ScoreRewardSon; } }
 		public List<ScoreRewardSon> GetScoreRewardSonListByBundle(Int32 key)
@@ -1398,6 +1401,11 @@ namespace Snowballs.Sheets
 				case "ScoreModeStageSon": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ScoreModeStageSon>>(json);
 					_ScoreModeStageSon = new SheetData<ScoreModeStageSon>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ScorePtimeInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ScorePtimeInfoSon>>(json);
+					_ScorePtimeInfoSon = new SheetData<ScorePtimeInfoSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "ScoreRewardSon": {
