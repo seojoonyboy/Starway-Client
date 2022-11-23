@@ -504,17 +504,27 @@ namespace com.snowballs.SWHJ.presenter
 
             if (Input.GetKeyDown(KeyCode.F8))
             {
-                dummyDiaCount = 500;
+                //dummyDiaCount = 500;
 
-                RefreshGoodsView();
-                this.GoodsEffects.ModelGoods(
-                    5, 
-                    PaymentItem.FreeDiamond, 
-                    250f, Ease.OutFlash, 
-                    new Vector3(0, -580f, 0.0f), 
-                    //new Vector3(76f, 222f, 0.0f),
-                    false
-                );
+                //RefreshGoodsView();
+                //this.GoodsEffects.ModelGoods(
+                //    5, 
+                //    PaymentItem.FreeDiamond, 
+                //    250f, Ease.OutFlash, 
+                //    new Vector3(0, -580f, 0.0f), 
+                //    //new Vector3(76f, 222f, 0.0f),
+                //    false
+                //);
+
+                //InfiniteBoxKeyEffect.Instance.ModelGoods(
+                //    3,
+                //    .05f,
+                //    Ease.OutFlash,
+                //    LobbyScene.instance.keyStart.transform.position,
+                //    false);
+                InfiniteBoxKeyEffect.Instance.ShowEffect(
+                    LobbyScene.instance.keyStart.transform.position,
+                    LobbyScene.instance.keyEnd.transform.position);
             }
 
             if (Input.GetKeyDown(KeyCode.F9))
