@@ -397,7 +397,11 @@ public class PassItemView : EnhancedScrollerCellView
                     .AddListener(() => this.passPopup.ToastMessage(23));
                 this.premiumReceivedStateObj.SetActive(true);
                 break;
-           
+            case STATE.UnReceived:
+                this.premiumReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                break;
+
         }
         this.premiumReceiveButton.onClick.RemoveAllListeners();
         if (state.Equals(STATE.UnReceived))
@@ -433,13 +437,17 @@ public class PassItemView : EnhancedScrollerCellView
                     .AddListener(() => this.passPopup.ToastMessage(23));
                 this.normalLockStateObj.SetActive(false);
                 break;
-            ////받을 수는 있지만 아직 받지 않은 상태
-            //case STATE.UnReceived:
-            //    this.normalUnreceivedStateObj.SetActive(true);
-            //    this.normalReceiveButton.onClick
-            //        .AddListener(() => this.OnClickRequestRewardButton(false));
-            //    this.normalLockStateObj.SetActive(false);
-            //    break;
+            case STATE.UnReceived:
+                this.normalReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                break;
+                ////받을 수는 있지만 아직 받지 않은 상태
+                //case STATE.UnReceived:
+                //    this.normalUnreceivedStateObj.SetActive(true);
+                //    this.normalReceiveButton.onClick
+                //        .AddListener(() => this.OnClickRequestRewardButton(false));
+                //    this.normalLockStateObj.SetActive(false);
+                //    break;
         }
 
         this.normalRequestButton.onClick.RemoveAllListeners();
