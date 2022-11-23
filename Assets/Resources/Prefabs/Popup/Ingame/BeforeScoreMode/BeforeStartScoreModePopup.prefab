@@ -1850,6 +1850,8 @@ MonoBehaviour:
   leftButton: {fileID: 3098727601075427595}
   rightButton: {fileID: 1152599841677023415}
   group: {fileID: 6143525108653383946}
+  allClearRewardButton: {fileID: 3100840258655902703}
+  allClearReceivedButton: {fileID: 5578853375505975491}
 --- !u!114 &3755547175994003737
 MonoBehaviour:
   m_ObjectHideFlags: 0

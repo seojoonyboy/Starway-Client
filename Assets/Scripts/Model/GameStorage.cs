@@ -7286,6 +7286,16 @@ namespace com.snowballs.SWHJ.client.model
                     (x.DT_StartAt < SBTime.Instance.ServerTime) &&
                     (x.DT_AdjustEndAt > SBTime.Instance.ServerTime)
                 );
+
+            if(this.NotExpiredSeasons != null && this.NotExpiredSeasons.Count > 0)
+            {
+                int seasonCode = this.NotExpiredSeasons[0].Code;
+
+                if(seasonCode > 1)
+                {
+                    this.LastExpiredSeason = SBDataSheet.Instance.ScoreModeInfoSon[seasonCode - 1];
+                }
+            }
         }
 
         public bool IsAdjustTime(int stageModeInfoCode)
@@ -7321,6 +7331,39 @@ namespace com.snowballs.SWHJ.client.model
             {
                 return null;
             }
+        }
+
+
+        public void AddAllClearReward(int seasonCode)
+        {
+            if(!GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards.Contains(seasonCode))
+            {
+                var list = GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards.ToList();
+                list.Add(seasonCode);
+
+                GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards = list.ToArray();
+            }
+        }
+        public bool CheckAllClearReward(int seasonCode)
+        {
+            return GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards.Contains(seasonCode);
+        }
+
+
+        public void AddSeasonReward(int seasonCode)
+        {
+            if (!GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards.Contains(seasonCode))
+            {
+                var list = GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards.ToList();
+                list.Add(seasonCode);
+
+                GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards = list.ToArray();
+            }
+        }
+
+        public bool CheckSeasonReward(int seasonCode)
+        {
+            return GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards.Contains(seasonCode);
         }
 
 

@@ -21,6 +21,7 @@ using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
 using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.presenter;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -53,6 +54,9 @@ public class BeforeStartScoreModePopup : Popup
 
     [SerializeField] private GameObject group;
 
+    [SerializeField] private Button allClearRewardButton;
+    [SerializeField] private GameObject allClearReceivedButton;
+
     private int currentInfoDataIndex = 0;
     bool isTween = false;
 
@@ -76,6 +80,7 @@ public class BeforeStartScoreModePopup : Popup
 
         this.SetSeasonData(pB);
         this.RefreshUserInfoView(pB);
+        this.SetRewardButton(pB);
         this.InitLocales(pB);
         this.InitBg();
 
@@ -108,6 +113,55 @@ public class BeforeStartScoreModePopup : Popup
         infoViewParam.rankValue = (data.rank == -1) ? "-" : data.rank.ConvertCommaString();
         infoViewParam.rankPercentage =(data.rate.Equals("-Infinity")) ? "-" : data.rate;
         this.userInfoView.Refresh(infoViewParam);
+    }
+
+    public void SetRewardButton(Params p)
+    {
+        var stageDataList = SBDataSheet.Instance.ScoreModeInfoSon[p.scoreModeInfoCode].GetSeasonStage();
+
+        var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p.scoreModeInfoCode);
+
+        bool isAllClearReward = true;
+
+        if (stageScoreData != null && stageScoreData.stages != null)
+        {
+            for (int i = 0; i < stageDataList.Count; i++)
+            {
+                var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == i + 1);
+                if (stage == null)
+                {
+                    isAllClearReward = false;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            isAllClearReward = false;
+        }
+        
+        if(isAllClearReward)
+        {
+            if(GameStorage.ScoreModeStorage.CheckAllClearReward(p.scoreModeInfoCode))
+            {
+                this.allClearRewardButton.gameObject.SetActive(false);
+                this.allClearReceivedButton.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.allClearRewardButton.gameObject.SetActive(true);
+                this.allClearRewardButton.interactable = true;
+
+                this.allClearReceivedButton.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            this.allClearRewardButton.gameObject.SetActive(true);
+            this.allClearRewardButton.interactable = false;
+
+            this.allClearReceivedButton.gameObject.SetActive(false);
+        }
     }
 
     private void SetSeasonData(Params pB)
@@ -269,6 +323,11 @@ public class BeforeStartScoreModePopup : Popup
                     param.viewState = SeasonInfoCellView.ViewState.Playing;
 
                     // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
+                    // 3시즌부터 시작한사람은 어떻게 처리 되지?
+                    if (!GameStorage.ScoreModeStorage.CheckSeasonReward(GameStorage.ScoreModeStorage.LastExpiredSeason.Code))
+                    {
+                        param.viewState = SeasonInfoCellView.ViewState.Reward;
+                    }
                 }
                 else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
                 {
@@ -281,8 +340,6 @@ public class BeforeStartScoreModePopup : Popup
             if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
             {
                 param.viewState = SeasonInfoCellView.ViewState.Playing;
-
-                // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
             }
             else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
             {
@@ -645,10 +702,69 @@ public class BeforeStartScoreModePopup : Popup
            // GoodsView.Instance.Show();
         });
     }
-
-    public void OnClickReceiveReward()
+    public void OnClickSeasonReward()
     {
+        Params param = this.paramBuffer as Params;
 
+        var data = GameStorage.ScoreModeStorage.LastExpiredSeason;
+
+        LoadingIndicator.Show();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+        
+        CodeDto dto = new CodeDto(data.Code);
+
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.SeasonReward(requestDto, (response) =>
+        {
+            LoadingIndicator.Hide();
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                ViewController.OpenRewardPopup(response.data, () =>
+                {
+                    GameStorage.ItemStorage.GetReward(response.data);
+                });
+
+                GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+
+                this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
+            }
+            else
+            {
+
+            }
+        });
+    }
+
+    public void OnClickAllClearReward()
+    {
+        Params param = this.paramBuffer as Params;
+
+        LoadingIndicator.Show();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        CodeDto dto = new CodeDto(param.scoreModeInfoCode);
+
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.AllClearReward(requestDto, (response) =>
+        {
+            LoadingIndicator.Hide();
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                ViewController.OpenRewardPopup(response.data, () =>
+                {
+                    GameStorage.ItemStorage.GetReward(response.data);
+                });
+
+                GameStorage.ScoreModeStorage.AddAllClearReward(param.scoreModeInfoCode);
+                this.SetRewardButton(param);
+            }
+            else
+            {
+                
+            }
+        });
     }
 
     public override void OnTriggerOk()
