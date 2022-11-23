@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.type;
 using DG.Tweening;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -292,6 +293,8 @@ public class Popup : View
 
         if (this.closeBtn)
             this.closeBtn.gameObject.SetActive(param.isCloseBtnNeed);
+        
+        this.CheckIngameBeforePopupGoodsViewCondition();
     }
 
     #region Inspector connect functions
@@ -367,11 +370,7 @@ public class Popup : View
             }
             else
             {
-                //시작 직전 팝업이 떠 있는 상태에서는 GoodsView를 강제로 유지시켜 준다.
-                if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
-                {
-                    GoodsView.Instance.Show();
-                }
+                this.CheckIngameBeforePopupGoodsViewCondition();
             }
         }
         else
@@ -380,6 +379,33 @@ public class Popup : View
             if(SceneController.currentSceneSceneId == SceneController.Scene.ArtBook) return;
             
             GoodsView.Instance.ShowWithScale();
+        }
+    }
+
+    private void CheckIngameBeforePopupGoodsViewCondition()
+    {
+        //시작 직전 팝업이 떠 있는 상태에서는 GoodsView를 강제로 유지시켜 준다.
+        if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
+        {
+            GoodsView.Instance.Show();
+        }
+        
+        else if (PopupRoot.Instance.FindPopup("BeforeStartScoreModePopup") != null)
+        {
+            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+            showParam.AddShowList(PaymentItem.Clover);
+            showParam.AddShowList(PaymentItem.Gold);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
+            GoodsView.Instance.Show(showParam);
+        }
+                
+        else if (PopupRoot.Instance.FindPopup("BeforeStartScoreModeDetailPopup") != null)
+        {
+            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+            showParam.AddShowList(PaymentItem.Clover);
+            showParam.AddShowList(PaymentItem.Gold);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
+            GoodsView.Instance.Show(showParam);
         }
     }
 

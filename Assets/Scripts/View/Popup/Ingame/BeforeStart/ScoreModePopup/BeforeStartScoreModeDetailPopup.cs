@@ -77,12 +77,6 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.InitBattleLeaderCards();
         
         this.GetSlotItems();
-        
-        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-        showParam.AddShowList(PaymentItem.Clover);
-        showParam.AddShowList(PaymentItem.Gold);
-        showParam.AddShowList(PaymentItem.FreeDiamond);
-        GoodsView.Instance.Show(showParam);
     }
     
     private void InitDashBoard(Params p)

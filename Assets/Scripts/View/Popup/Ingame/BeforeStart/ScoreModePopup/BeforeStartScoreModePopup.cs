@@ -61,17 +61,10 @@ public class BeforeStartScoreModePopup : Popup
         
         StartCoroutine(this.SetStageData(pB));
         
-        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-        showParam.AddShowList(PaymentItem.Clover);
-        showParam.AddShowList(PaymentItem.Gold);
-        showParam.AddShowList(PaymentItem.FreeDiamond);
-        
         //test code
         GoodsView.Instance.CloverCount.text = "5";
         GoodsView.Instance.CloverRemainTimeText.text = "MAX";
         //end test code
-        
-        GoodsView.Instance.Show(showParam);
     }
 
     private void InitLocales(Params p)
