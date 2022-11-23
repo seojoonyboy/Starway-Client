@@ -1759,6 +1759,7 @@ MonoBehaviour:
   profileImage: {fileID: 0}
   userInfoView: {fileID: 1175055584207141728}
   bgRect: {fileID: 2794997061283677822}
+  arrowObj: {fileID: 3525229262595175822}
   leftButton: {fileID: 3098727601075427595}
   rightButton: {fileID: 1152599841677023415}
 --- !u!114 &3755547175994003737

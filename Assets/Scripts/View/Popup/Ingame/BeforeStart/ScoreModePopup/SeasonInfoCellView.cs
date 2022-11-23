@@ -69,61 +69,66 @@ namespace com.snowballs.SWHJ.client.view
             Info,
         }
 
+        public void Refresh(Params p)
+        {
+            this.background.SetTexture(p.background, true);
+
+            this.seasonTitle.text = p.seasonTitle;
+            this.playPeriod.text = p.playPeriod;
+            this.adjustPeriod.text = p.adjustPeriod;
+
+            this.adjustText.text = p.adjustText;
+            this.receiveText.text = p.receiveText;
+            this.finishText.text = p.finishText;
+            this.infoText.text = p.infoText;
+
+            switch (p.viewState)
+            {
+                case ViewState.Playing:
+
+                    this.adjustObj.SetActive(false);
+                    this.rewardObj.SetActive(false);
+                    this.finishObj.SetActive(false);
+                    this.infoObj.SetActive(true);
+
+                    break;
+
+                case ViewState.Adjust:
+
+                    this.adjustObj.SetActive(true);
+                    this.rewardObj.SetActive(false);
+                    this.finishObj.SetActive(false);
+                    this.infoObj.SetActive(true);
+
+                    break;
+
+                case ViewState.Finish:
+
+                    this.adjustObj.SetActive(false);
+                    this.rewardObj.SetActive(false);
+                    this.finishObj.SetActive(true);
+                    this.infoObj.SetActive(false);
+
+                    break;
+
+                case ViewState.Reward:
+
+                    this.adjustObj.SetActive(false);
+                    this.rewardObj.SetActive(true);
+                    this.finishObj.SetActive(false);
+                    this.infoObj.SetActive(false);
+
+                    break;
+            }
+        }
+
         public override void RefreshCellView()
         {
             if (this.onGetParamDelegate != null)
             {
                 var p = this.onGetParamDelegate(this, this.dataIndex);
 
-                this.background.SetTexture(p.background, true);
-
-                this.seasonTitle.text = p.seasonTitle;
-                this.playPeriod.text = p.playPeriod;
-                this.adjustPeriod.text = p.adjustPeriod;
-
-                this.adjustText.text = p.adjustText;
-                this.receiveText.text = p.receiveText;
-                this.finishText.text = p.finishText;
-                this.infoText.text = p.infoText;
-
-                switch(p.viewState)
-                {
-                    case ViewState.Playing:
-
-                        this.adjustObj.SetActive(false);
-                        this.rewardObj.SetActive(false);
-                        this.finishObj.SetActive(false);
-                        this.infoObj.SetActive(true);
-
-                        break;
-
-                    case ViewState.Adjust:
-
-                        this.adjustObj.SetActive(true);
-                        this.rewardObj.SetActive(false);
-                        this.finishObj.SetActive(false);
-                        this.infoObj.SetActive(true);
-
-                        break;
-
-                    case ViewState.Finish:
-
-                        this.adjustObj.SetActive(false);
-                        this.rewardObj.SetActive(false);
-                        this.finishObj.SetActive(true);
-                        this.infoObj.SetActive(false);
-
-                        break;
-
-                    case ViewState.Reward:
-
-                        this.adjustObj.SetActive(false);
-                        this.rewardObj.SetActive(true);
-                        this.finishObj.SetActive(false);
-                        this.infoObj.SetActive(false);
-
-                        break;
-                }
+                this.Refresh(p);
             }
         }
 
