@@ -68,8 +68,6 @@ public class BuyUnlimitedPopup : Popup
         {
             this.packageItem.gameObject.SetActive(false);
         }
-        
-        GoodsView.Instance.Show();
     }
 
 

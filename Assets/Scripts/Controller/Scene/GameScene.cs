@@ -56,6 +56,9 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private HeartAutoCharger _heartAutoCharger;
         public HeartAutoCharger HeartAutoCharger => this._heartAutoCharger;
+
+        [SerializeField] private CloverAutoCharger _cloverAutoCharger;
+        public CloverAutoCharger CloverAutoCharger => this._cloverAutoCharger;
         
         public GameSceneResolutionController ResolutionController => this.resolutionController;
         public Camera sceneCam;

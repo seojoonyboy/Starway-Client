@@ -7,7 +7,6 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using Snowballs.Sheets;
-using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using TMPro;
 #if UNITY_ANDROID

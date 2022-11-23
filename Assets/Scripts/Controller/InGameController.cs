@@ -135,7 +135,7 @@ public class InGameController : BaseController
 
         // 스테이지를 로딩 한다.
         if (!InGameController.isScoreModeSelected) this.LoadStage();
-        else this.LoadDummyStage();
+        else this.LoadScoreModeStage();
         
         this.UpdateMoveCountUI();
 
@@ -601,7 +601,8 @@ public class InGameController : BaseController
         }
     }
 
-    private void LoadDummyStage()
+    //ScoreMode인 경우 호출하는 함수
+    private void LoadScoreModeStage()
     {
         UndoManager.singleton.Clear();
         // 초기화 순서 중요함
@@ -615,11 +616,24 @@ public class InGameController : BaseController
         BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
         BaseController.stageController.delegateTimeout = this.OnTimeOut;
         BaseController.stageController.delegateCalcScore = this.CalcScore;
+
+        //기본 블록 제거 점수 세팅
+        int normalRemoveBasicScoreConfigCode = 17;
+        if (SBDataSheet.Instance.GameConfig[normalRemoveBasicScoreConfigCode] != null)
+        {
+            Stage.SCORE_NORMAL = SBDataSheet.Instance.GameConfig[normalRemoveBasicScoreConfigCode].integerValue;
+            SBDebug.Log("SJW CALC #01 기본 일반블록 제거시 점수 : " + Stage.SCORE_NORMAL);
+        }
     }
 
     private void CalcScore(StageController self, double score)
     {
-        this.stage.score += score;
+        double battleLeaderCardTotalLevelScore = GameStorage.MyCardStorage
+            .BattleLeaderCardTotalLevelScoreWithEventScore(selectedScoreModeInfoCode);
+        
+        SBDebug.Log("SJW CALC #01 배틀 카드 추가 점수 : " + battleLeaderCardTotalLevelScore);
+        
+        this.stage.score += (score + battleLeaderCardTotalLevelScore);      //블록 제거 점수 + 배틀 카드 장착 배율
         this.SelectedUpperUIView.UpdateScoreValue(this.stage.score);
         // SBDebug.Log("SJW #01 CurrentScore : " + this.stage.score);
     }
