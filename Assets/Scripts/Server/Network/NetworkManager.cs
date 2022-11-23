@@ -617,6 +617,7 @@ namespace Snowballs.Network
 				{
 					if ((ResponseCode)response.code == ResponseCode.AuthNeedInit)
 					{
+						LoadingIndicator.Hide();
 						OpenNicknamePopup();
 					}
 					else
