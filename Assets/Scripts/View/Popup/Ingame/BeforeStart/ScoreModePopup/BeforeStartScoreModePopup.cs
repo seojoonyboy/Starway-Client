@@ -19,6 +19,7 @@ using com.snowballs.SWHJ.type;
 using UnityEngine.UI;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
+using com.snowballs.SWHJ.Foundation;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -586,6 +587,28 @@ public class BeforeStartScoreModePopup : Popup
 
         this.CheckArrowButton(currentInfoDataIndex);
         CommonProcessController.PlayButtonSound();
+    }
+
+    public void OnClickShowReward()
+    {
+        RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        popup.iconPath = TextureController.GetTexturePath(data.GetItemProductionByAllClearReward().GetItemResourceByIconImage());
+        popup.count = data.Value.ConvertCommaString();
+
+        //GoodsView.Instance.Hide();
+        Popup.Load("RewardShowPopup", popup, (pop, result) =>
+        {
+           // GoodsView.Instance.Show();
+        });
+    }
+
+    public void OnClickReceiveReward()
+    {
+
     }
 
     public override void OnTriggerOk()
