@@ -29,10 +29,5 @@ namespace Snowballs.Sheets.Data
 			if (IconImage == default) return null;
 			return SBDataSheet.Instance.CardExtraResource[IconImage];
 		}
-		public CardExtraResource GetCardExtraResourceByFrameBonusScore()
-		{
-			if (FrameBonusScore == default) return null;
-			return SBDataSheet.Instance.CardExtraResource[FrameBonusScore];
-		}
 	}
 }
