@@ -11,7 +11,7 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class LoginView : View
     {
-        public Button loginButtontn;
+        public Button loginButton;
 
         [SerializeField] private Image logo;
         [SerializeField] private SpriteMulti logoSprites;

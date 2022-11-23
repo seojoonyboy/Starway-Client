@@ -360,7 +360,7 @@ public class ResultFailPopup : Popup
 
                     //이전꺼 종료 처리하고...
                     Params pB = this.paramBuffer as Params;
-                    pB.inGameController.SubmitResult((isSuccess) =>
+                    pB.inGameController.SubmitNotScoreModeResult((isSuccess) =>
                     {
                         //새롭게 시작 요청을 한다.
                         GameStage.Start(requestDto, respDto =>
@@ -397,7 +397,7 @@ public class ResultFailPopup : Popup
     public override void OnTriggerX()
     {
         Params pB = this.paramBuffer as Params;
-        pB.inGameController.SubmitResult((isSuccess) =>
+        pB.inGameController.SubmitNotScoreModeResult((isSuccess) =>
         {
             base.OnTriggerX();
         }, StageState.CANCEL);
