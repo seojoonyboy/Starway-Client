@@ -16,6 +16,7 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using Newtonsoft.Json.Linq;
+using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
 using UnityEngine.UI;
@@ -239,6 +240,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
     
     public void OnClickStartBtn()
     {
+        LoadingIndicator.Show();
+        
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
         goodsEffects.StageCloverUseEffect(
             1,
@@ -247,69 +250,193 @@ public class BeforeStartScoreModeDetailPopup : Popup
             Ease.OutFlash,
             () =>
             {
-                result.args = new StartResult(this.stageCode, this.stageJsonData);
-                this.OnTriggerOk();
+                for (int i = 0; i < boosterItemViews.Length; i++)
+                {
+                    bool isSelected = boosterItemViews[i].IsSelected;
+                    if (!isSelected) continue;
+
+                    if (i == 0)
+                    {
+                        paymentItems.Add(PaymentItem.SlotItem1);
+
+                        if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                        {
+                            StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem1).Code, true);
+                            usedItems.Add(dtd);
+                        }
+                        else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                        {
+                            StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem1, false);
+                            usedItems.Add(dtd);
+
+                            consumePayment.Add(PaymentItem.SlotItem1);
+                        }
+
+                    }
+                    else if (i == 1)
+                    {
+                        paymentItems.Add(PaymentItem.SlotItem2);
+
+                        if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                        {
+                            StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem2).Code, true);
+                            usedItems.Add(dtd);
+                        }
+                        else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                        {
+                            StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem2, false);
+                            usedItems.Add(dtd);
+
+                            consumePayment.Add(PaymentItem.SlotItem2);
+                        }
+                    }
+                    else if (i == 2)
+                    {
+                        paymentItems.Add(PaymentItem.SlotItem3);
+
+                        if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
+                        {
+                            StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem3).Code, true);
+                            usedItems.Add(dtd);
+                        }
+                        else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
+                        {
+                            StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem3, false);
+                            usedItems.Add(dtd);
+
+                            consumePayment.Add(PaymentItem.SlotItem3);
+                        }
+                    }
+                }
+
+                var pB = paramBuffer as Params;
+                Int32 scoreModeCode = pB.scoreModeStageSon.Code;
+                Int32 stageNumber = pB.scoreModeStageSon.Code;
+                Int32 cloverNumber = (Int32)GameStorage.PlayerStorage.Clover;
+
+                StageScoreStartDto stageScoreStartDto = new StageScoreStartDto(scoreModeCode, stageNumber, cloverNumber);
+                stageScoreStartDto.items = usedItems.ToArray();
+
+                List<Int32> skillCodes = new List<Int32>();
+                List<MyCardStorage.CardItem> battleLeaderCards = GameStorage.MyCardStorage.BattleLeaderCards;
+                foreach (MyCardStorage.CardItem cardItem in battleLeaderCards)
+                {
+                    if (cardItem == null) continue;
+                    skillCodes.Add(cardItem.cardID);
+                }
+                
+                //장착할 스킬 카드 목록을 Request 정보에 포함시킨다.
+                stageScoreStartDto.skillCards = skillCodes.ToArray();
+                
+                RequestDto<StageScoreStartDto> startRequestDto = new RequestDto<StageScoreStartDto>(
+                    0, 
+                    stageScoreStartDto, 
+                    Guid.NewGuid().ToString(), 
+                    SBTime.Instance.ISOServerTime
+                );
+    
+                GameStage.ScoreStart(startRequestDto, responseDto => 
+                {
+                    if (responseDto.code == (int)ResponseCode.OK)
+                    {
+                        LoadingIndicator.Hide();
+                        
+                        InGameController.isScoreModeSelected = true;
+                        InGameController.selectedScoreModeInfoCode = scoreModeCode;
+                        InGameController.selectedDummyJsonData = JObject.Parse(pB.stageJsonData);
+                        InGameController.selectedStageNo = responseDto.data.stageStartNo;
+                        
+                        //부스터 아이템 소비에 대한 Storage 단 갱신
+                        for (int i = 0; i < consumePayment.Count; i++)
+                        {
+                            GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
+
+                            switch (consumePayment[i])
+                            {
+                                case PaymentItem.SlotItem1:
+                                    CommonProcessController.TrackEvent("StageItem", "ready_use_cross", 1);
+                                    break;
+
+                                case PaymentItem.SlotItem2:
+                                    CommonProcessController.TrackEvent("StageItem", "ready_use_bomb", 1);
+                                    break;
+
+                                case PaymentItem.SlotItem3:
+                                    CommonProcessController.TrackEvent("StageItem", "ready_use_mirrorball", 1);
+                                    break;
+                            }
+                        }
+                        
+                        //TODO TrackEvent 구성
+                        /*
+                        if (consumePayment.Count > 0)
+                        {
+                            switch (stageStartDto.mode)
+                            {
+                                case StageMode.NORMAL:
+                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Normal", stageStartDto.level.ToString(), 1);
+                                    break;
+
+                                case StageMode.CHALLENGE:
+                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Challenge", stageStartDto.level.ToString(), 1);
+                                    break;
+
+                                case StageMode.INFINITE:
+                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite", stageStartDto.level.ToString(), 1);
+                                    break;
+                                case StageMode.HARD:
+                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Hard", stageStartDto.level.ToString(), 1);
+                                    break;
+                                case StageMode.STARWAY:
+                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Starway", stageStartDto.level.ToString(), 1);
+                                    break;
+                            }
+                        }
+                        */
+                        
+                        GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
+                        GameScene.Instance.CloverAutoCharger.CheckCondition();
+                        
+                        this.OnTriggerOk();
+                    }
+                    //재화 부족 Response Code를 전달받은 경우
+                    else if (responseDto.code == (int)ResponseCode.GameCurrencyNotEnough)
+                    {
+                        LoadingIndicator.Hide();
+                        
+                        ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
+                        cfP.Code = 31;
+                        cfP.iconImage = GameScene.Instance.HeartIcon();
+                        cfP.isCloseBtnNeed = true;
+
+                        Popup.Load("System/ConfirmWithIconPopup", cfP, (subPopup, subResult) =>
+                        {
+                            if (subResult.isOnOk)
+                            {
+                                SceneController.OpenScene(SceneController.Scene.Shop);
+                                OnTriggerX();
+                            }
+                            else
+                            {
+                                OnTriggerX();
+                            }
+                        });
+                    }
+                    else
+                    {
+                        if (responseDto.code == (int)ResponseCode.GameNotPlayablePeriod)
+                        {
+                            //Note.
+                            //아직 플레이가 불가능한 스테이지 요청시 GameNotPlayablePeriod 1401 에러 반환
+                        }
+                        
+                        LoadingIndicator.Hide();
+                        
+                        this.OnTriggerX();
+                    }
+                });
             }
         );
-        
-        for (int i = 0; i < boosterItemViews.Length; i++)
-        {
-            bool isSelected = boosterItemViews[i].IsSelected;
-            if (!isSelected) continue;
-
-            if (i == 0)
-            {
-                paymentItems.Add(PaymentItem.SlotItem1);
-
-                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem1).Code, true);
-                    usedItems.Add(dtd);
-                }
-                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem1, false);
-                    usedItems.Add(dtd);
-
-                    consumePayment.Add(PaymentItem.SlotItem1);
-                }
-
-            }
-            else if (i == 1)
-            {
-                paymentItems.Add(PaymentItem.SlotItem2);
-
-                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem2).Code, true);
-                    usedItems.Add(dtd);
-                }
-                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem2, false);
-                    usedItems.Add(dtd);
-
-                    consumePayment.Add(PaymentItem.SlotItem2);
-                }
-            }
-            else if (i == 2)
-            {
-                paymentItems.Add(PaymentItem.SlotItem3);
-
-                if (boosterItemViews[i].CountState == BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto(GameStorage.PlayerStorage.GetActiveItemInfo(PaymentItem.SlotItem3).Code, true);
-                    usedItems.Add(dtd);
-                }
-                else if (boosterItemViews[i].CountState != BoosterItemView.State.Unlimited)
-                {
-                    StageItemDto dtd = new StageItemDto((int)PaymentItem.SlotItem3, false);
-                    usedItems.Add(dtd);
-
-                    consumePayment.Add(PaymentItem.SlotItem3);
-                }
-            }
-        }
 
         GoodsView.ShowParam showParam = new GoodsView.ShowParam();
         showParam.AddShowList(PaymentItem.Clover);
@@ -317,18 +444,6 @@ public class BeforeStartScoreModeDetailPopup : Popup
         showParam.AddShowList(PaymentItem.FreeDiamond);
         GoodsView.Instance.MailBox.SetActive(false);
         GoodsView.Instance.Show(showParam);
-    }
-
-    public class StartResult
-    {
-        public int stageCode;
-        public string stageJsonText;
-
-        public StartResult(int stageCode, string stageJsonText)
-        {
-            this.stageCode = stageCode;
-            this.stageJsonText = stageJsonText;
-        }
     }
 
     private void GetSlotItems()

@@ -61,11 +61,6 @@ public class BeforeStartScoreModePopup : Popup
         this.InitBg();
 
         StartCoroutine(this.SetStageData(pB));
-
-        //test code
-        GoodsView.Instance.CloverCount.text = "5";
-        GoodsView.Instance.CloverRemainTimeText.text = "MAX";
-        //end test code
     }
 
     private void InitLocales(Params p)
@@ -446,17 +441,6 @@ public class BeforeStartScoreModePopup : Popup
             if (result.isOnOk)
             {
                 this.OnTriggerX();
-
-                Params pB = this.paramBuffer as Params;
-
-                BeforeStartScoreModeDetailPopup.StartResult args =
-                    (BeforeStartScoreModeDetailPopup.StartResult)result.args;
-
-                InGameController.selectedStageDto = new StageDto(StageMode.NORMAL, 1);
-                InGameController.isScoreModeSelected = true;
-                InGameController.selectedScoreModeInfoCode = pB.scoreModeInfoCode;
-                InGameController.selectedDummyJsonData = JObject.Parse(args.stageJsonText);
-
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });

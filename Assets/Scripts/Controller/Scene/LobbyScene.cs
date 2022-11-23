@@ -1191,11 +1191,6 @@ namespace com.snowballs.SWHJ.presenter
                     // SBDebug.Log("SJW TEST Heart Number : " + heartNumber.ToString());
                     
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
-                    
-                    //test code
-                    GameStorage.PlayerStorage.Clover = 5;
-                    //end test code
-                    
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
 
                     if (SceneController.previousSceneId == SceneController.Scene.InGame)

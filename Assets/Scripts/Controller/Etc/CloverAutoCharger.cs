@@ -52,7 +52,7 @@ public class CloverAutoCharger : MonoBehaviour
         if(SceneController.currentSceneSceneId < SceneController.Scene.Lobby) return;
         
         if(!this.isOpened) return;
-        if(this.gameObject == null || !this.gameObject.activeInHierarchy) return;
+        if(this.gameObject == null) return;
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         if (playerStorage.ActiveItems == null) return;
@@ -152,11 +152,11 @@ public class CloverAutoCharger : MonoBehaviour
             }
             else
             {
-                Debug.Log("CloverAutoChargeRemainingTimeTask 타임아웃!");
+                SBDebug.Log("CloverAutoChargeRemainingTimeTask 타임아웃!");
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 playerStorage.Clover += this.chargeAmount;
 
-                Debug.Log("AddSec : " + this.chargeTime);
+                SBDebug.Log("AddSec : " + this.chargeTime);
                 DateTime nextDateTime = SBTime.Instance.UTCServerTime;
 
                 SBDebug.Log(string.Format("playerStorage.CloverDto.chargeReferenceTime : {0}", nextDateTime));
