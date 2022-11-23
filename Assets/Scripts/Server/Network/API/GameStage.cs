@@ -103,12 +103,29 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ScoreReward(RequestDto<CodeDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		public static void AllClearReward(RequestDto<CodeDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
 		{
 #if UNITY_EDITOR
-			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/stage/score/reward]</color> " + JsonUtility.ToJson(data));
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/stage/score/reward/allclear]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CodeDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/stage/score/reward", data, (response) =>
+			SBHttp.RequestAPI<CodeDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/stage/score/reward/allclear", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 시즌 보상 요청
+		/// <summary>
+		/// <para>시즌 보상을 요청한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SeasonReward(RequestDto<CodeDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/stage/score/reward/season]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/stage/score/reward/season", data, (response) =>
 			{
 				cb(response);
 			});

@@ -24,8 +24,10 @@ namespace Snowballs.Network.Dto
 		public SonCardDto[] sonCards;
 		/// <summary>Son테마 리워드 리스트</summary>
 		public Int32[] sonThemeRewards;
-		/// <summary>스테이지 스코어 모드 리워드 리스트</summary>
-		public Int32[] stageScoreRewards;
+		/// <summary>스코어 모드 스테이지 올 클리어 리워드 리스트</summary>
+		public Int32[] stageScoreAllClearRewards;
+		/// <summary>스코어 모드 시즌 리워드 리스트</summary>
+		public Int32[] stageScoreSeasonRewards;
 		/// <summary>리소스 카운팅 내역</summary>
 		public CountingDto[] countings;
 		/// <summary>소원(천장) 획득 내역</summary>
@@ -50,13 +52,14 @@ namespace Snowballs.Network.Dto
 		/// <param name="cards">카드 리스트</param>
 		/// <param name="sonCards">Son카드 리스트</param>
 		/// <param name="sonThemeRewards">Son테마 리워드 리스트</param>
-		/// <param name="stageScoreRewards">스테이지 스코어 모드 리워드 리스트</param>
+		/// <param name="stageScoreAllClearRewards">스코어 모드 스테이지 올 클리어 리워드 리스트</param>
+		/// <param name="stageScoreSeasonRewards">스코어 모드 시즌 리워드 리스트</param>
 		/// <param name="countings">리소스 카운팅 내역</param>
 		/// <param name="ceilings">소원(천장) 획득 내역</param>
 		/// <param name="dailyEvents">일일 보상 이벤트 리스트</param>
 		/// <param name="subscription">구독 정보</param>
 		/// <param name="buffs">활성화된 버프 리스트</param>
-		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreRewards, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, SubscriptionDto subscription, BuffDto[] buffs)
+		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreAllClearRewards, Int32[] stageScoreSeasonRewards, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, SubscriptionDto subscription, BuffDto[] buffs)
 		{
 			this.totalPage = totalPage;
 			this.currentPage = currentPage;
@@ -65,7 +68,8 @@ namespace Snowballs.Network.Dto
 			this.cards = cards;
 			this.sonCards = sonCards;
 			this.sonThemeRewards = sonThemeRewards;
-			this.stageScoreRewards = stageScoreRewards;
+			this.stageScoreAllClearRewards = stageScoreAllClearRewards;
+			this.stageScoreSeasonRewards = stageScoreSeasonRewards;
 			this.countings = countings;
 			this.ceilings = ceilings;
 			this.dailyEvents = dailyEvents;
