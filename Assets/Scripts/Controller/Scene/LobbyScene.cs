@@ -1156,13 +1156,7 @@ namespace com.snowballs.SWHJ.presenter
                             StartCoroutine(InfiniteKey());
                         }
                     }                    
-                    
-
-                    if (playerStorage  != null)
-                    {
-                        Debug.Log(gameStart.GetComponent<LobbyStageButtonView>().infinteBox.gameObject.active);
-                    }
-
+                                       
                     StartCoroutine(this.ShowPassInfoChangeEffect());
                     
                     GameScene.Instance.UnLockBackButton();
