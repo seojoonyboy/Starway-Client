@@ -2012,6 +2012,7 @@ MonoBehaviour:
   normalStageButtonObj: {fileID: 5661885801747595193}
   challengeStageButtonObj: {fileID: 5790539165024526280}
   infiniteStageButtonObj: {fileID: 6257511711300543040}
+  infiniteStageBoxObj: {fileID: 0}
   HardStageButtonObj: {fileID: 4236818660544981685}
   StarwayStageButtonObj: {fileID: 3795214249601680257}
   normalStageHeaderText: {fileID: 114525236}
@@ -2218,6 +2219,7 @@ GameObject:
   - component: {fileID: 1598996509344325548}
   - component: {fileID: 2178700649743170671}
   - component: {fileID: 850265366343017138}
+  - component: {fileID: 1934210595819345185}
   m_Layer: 5
   m_Name: Bt_Img
   m_TagString: Untagged
@@ -2283,6 +2285,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1934210595819345185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6149225794610118794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectFactor: 0.5
+  m_Width: 0.25
+  m_Rotation: 135
+  m_Softness: 1
+  m_Brightness: 0.2
+  m_Gloss: 1
+  m_EffectArea: 0
+  m_Player:
+    play: 1
+    initialPlayDelay: 0
+    duration: 2
+    loop: 1
+    loopDelay: 0
+    updateMode: 0
 --- !u!1 &6257511711300543040
 GameObject:
   m_ObjectHideFlags: 0
