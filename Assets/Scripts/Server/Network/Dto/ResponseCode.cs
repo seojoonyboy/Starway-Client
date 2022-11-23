@@ -602,6 +602,22 @@ namespace Snowballs.Network.Dto
 		GameAlreadyStageStart = 1400,
 
 		/// <summary>
+		/// <para>GameNotPlayablePeriod</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotPlayablePeriod = 1401,
+
+		/// <summary>
+		/// <para>GameAlreadyReceivedStageScoreReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameAlreadyReceivedStageScoreReward = 1402,
+
+		/// <summary>
 		/// <para>DatabaseError</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
@@ -1216,6 +1232,51 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameInvalidEquipKind = 5054,
+
+		/// <summary>
+		/// <para>GameNotCorrectCardGachaEvent</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardGachaEvent = 5055,
+
+		/// <summary>
+		/// <para>GameUnmatchedCardGachaEventCode</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameUnmatchedCardGachaEventCode = 5056,
+
+		/// <summary>
+		/// <para>GameCanNotFoundScoreModeInfoSonFromSheet</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundScoreModeInfoSonFromSheet = 5057,
+
+		/// <summary>
+		/// <para>GameCanNotFoundScoreModeStageSonFromSheet</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundScoreModeStageSonFromSheet = 5058,
+
+		/// <summary>
+		/// <para>GameNotConditionToReceiveReward</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotConditionToReceiveReward = 5059,
 
 #endif
 	}
