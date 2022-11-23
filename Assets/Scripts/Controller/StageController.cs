@@ -514,7 +514,9 @@ public class StageController : BaseController
                             StartCoroutine(self.Explode());
                         //터지는 효과
                         GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
-                        GameObject pangObj = Instantiate(prefab, self.gameObject.transform);
+                        GameObject pangObj = Instantiate(prefab, self.gameObject.transform.root);
+                        pangObj.transform.position = self.gameObject.transform.position;
+                        pangObj.transform.localScale = Vector3.one;
                         pangObj.AddComponent<SelfDestroy>();
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
@@ -575,6 +577,14 @@ public class StageController : BaseController
                         BlockController controller = this.FindBlockController(toCell.block);
                         if (null != controller)
                             StartCoroutine(controller.Explode());
+                        
+                        //터지는 효과
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(toCell.block.type);
+                        GameObject pangObj = Instantiate(prefab, controller.gameObject.transform.root);
+                        pangObj.transform.position = controller.transform.position;
+                        pangObj.transform.localScale = Vector3.one;
+                        pangObj.AddComponent<SelfDestroy>();
+                        
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
                             case BlockType.Gemstone: ct = ClearType.Gemstone; break;

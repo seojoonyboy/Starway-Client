@@ -175,7 +175,7 @@ public class IngameFxResource : MonoBehaviour
                 targetPrefab = this.fxBlockPang_Barricade;
                 break;
             default:
-                targetPrefab = null;
+                targetPrefab = fxBlockPang_LuckyBall;
                 break;
         }
         return targetPrefab;
