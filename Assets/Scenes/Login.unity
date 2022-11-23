@@ -337,7 +337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c88f248887bbaf4f822595830ae2cf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loginButtontn: {fileID: 1845153277}
+  loginButton: {fileID: 1845153277}
   logo: {fileID: 1264144947}
   logoSprites: {fileID: 1264144946}
   loginText: {fileID: 762715817}

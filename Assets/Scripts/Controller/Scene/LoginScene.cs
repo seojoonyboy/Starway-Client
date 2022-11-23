@@ -51,7 +51,7 @@ public class LoginScene : Scene
 #endif
         LoginCheck();
         
-        loginView.loginButtontn.onClick.RemoveAllListeners();
+        loginView.loginButton.onClick.RemoveAllListeners();
     }
 
     private void ResizingCanvas()
@@ -70,7 +70,7 @@ public class LoginScene : Scene
     private void LoginCheck()
     {
         LoginView loginView = (LoginView)this.mainSceneView;
-        loginView.loginButtontn.gameObject.SetActive(false);
+        loginView.loginButton.gameObject.SetActive(false);
 
         var networkManager = GameScene.Instance.NetworkManager;
         //이전 로그인 정보 체크
@@ -85,12 +85,13 @@ public class LoginScene : Scene
             //인증 정보 존재하지 않는 경우
             else
             {
+                LoadingIndicator.Hide();
 #if UNITY_EDITOR
                 this.OnClickLoginButton();
 #else
                 //로그인 버튼 활성화
                 Debug.Log("SJW #1-1 isAuthExist false");
-                loginView.loginButtontn.gameObject.SetActive(true);
+                loginView.loginButton.gameObject.SetActive(true);
 #endif
             }
         });
@@ -145,7 +146,7 @@ public class LoginScene : Scene
         }, () =>
         {
             loginView.HideGameObject();
-            loginView.loginButtontn.gameObject.SetActive(false);
+            loginView.loginButton.gameObject.SetActive(false);
         });
     }
 
