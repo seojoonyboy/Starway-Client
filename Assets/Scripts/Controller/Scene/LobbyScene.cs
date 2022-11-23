@@ -1138,7 +1138,7 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if(!PopupRoot.Instance.IsPopupExist())
                         {
-                            StartCoroutine(ShowCoinEffect());
+                            StartCoroutine(ShowCoinEffect());                            
                         }                        
                     }
                     
@@ -1814,6 +1814,7 @@ namespace com.snowballs.SWHJ.presenter
                 //new Vector3(76f, 222f, 0.0f),
                 true
             );
+            GameStorage.PlayerStorage.StageClearGoldCount = 0;
         }
 
         IEnumerator ShowPassInfoChangeEffect()
