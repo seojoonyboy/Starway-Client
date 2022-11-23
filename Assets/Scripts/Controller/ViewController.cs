@@ -1460,6 +1460,7 @@ public static class ViewController
         param.dummyContext = string.Format(LocaleController.GetMagazineLocale(9998), LocaleController.GetLocale(pictureData.GetItemProductionByOpenMagazineItem().GetItemLocaleByNameLocale()));
         param.yesBtnLocaleCode = data[1].DesLocale;
         param.noBtnLocaleCode = data[2].DesLocale;
+        param.dummyHeaderText = LocaleController.GetSystemLocale(12040);
 
         param.imagePath = TextureController.GetTexturePath(pictureData.GetMagazineResourceBySmallImage());
 
