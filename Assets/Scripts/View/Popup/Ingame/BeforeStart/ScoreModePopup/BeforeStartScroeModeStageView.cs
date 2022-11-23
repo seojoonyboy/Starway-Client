@@ -200,7 +200,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         if (!data.isExpanded)
         {
             this.bodyArea.SetActive(false);
-            
+
             this.foldCoroutine = StartCoroutine(
                 this.TweenToFold(0.3f, data.tweenType, () => 
                     {
@@ -212,7 +212,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         else
         {
             this.bodyArea.SetActive(true);
-            
+
             this.expandCoroutine = StartCoroutine(
                 this.TweenToExpand(0.3f, data.tweenType, () =>
                     {

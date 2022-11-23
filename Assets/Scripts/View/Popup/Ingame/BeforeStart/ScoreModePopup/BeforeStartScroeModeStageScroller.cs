@@ -77,14 +77,15 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         this._data = data;
         this.scroller.Delegate = this;
 
-        var contentSizeFitter = this.scroller.Container.GetComponent<ContentSizeFitter>();
+        /*var contentSizeFitter = this.scroller.Container.GetComponent<ContentSizeFitter>();
         if (contentSizeFitter == null)
         {
             contentSizeFitter = this.scroller.Container.AddComponent<ContentSizeFitter>();
             contentSizeFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
             contentSizeFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        }
-        
+        }*/
+        scroller.lookAheadBefore = 1000f;
+        scroller.lookAheadAfter = 1000f;
         this.scroller.ReloadData();
     }
     
@@ -212,7 +213,10 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
                 prevCellView.ForceToFold();
             }
         }
-        
+
         prevClickedDataIndex = dataIndex;*/
+
+
+
     }
 }
