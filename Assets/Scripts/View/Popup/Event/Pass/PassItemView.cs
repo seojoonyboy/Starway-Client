@@ -387,9 +387,19 @@ public class PassItemView : EnhancedScrollerCellView
         switch (state)
         {
             case STATE.None:
-                this.premiumLockStateObj.SetActive(true);
-                this.premiumReceiveButton.onClick
-                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                    .GetBoxBundle() == null)
+                {
+                    this.premiumLockStateObj.SetActive(true);
+                    this.premiumReceiveButton.onClick
+                        .AddListener(() => this.passPopup.ToastMessage(22));
+                }
+                else
+                {
+                    this.premiumReceiveButton.onClick
+                        .AddListener(() => this.OnClickToDescriptionModal(true));
+                    this.premiumLockStateObj.SetActive(true);
+                }
                 break;
             case STATE.Received:
                 this.premiumLockStateObj.SetActive(false);
@@ -398,8 +408,12 @@ public class PassItemView : EnhancedScrollerCellView
                 this.premiumReceivedStateObj.SetActive(true);
                 break;
             case STATE.UnReceived:
-                this.premiumReceiveButton.onClick
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                    .GetBoxBundle() != null)
+                {
+                    this.premiumReceiveButton.onClick
                     .AddListener(() => this.OnClickToDescriptionModal(true));
+                }
                 break;
 
         }
@@ -427,9 +441,19 @@ public class PassItemView : EnhancedScrollerCellView
         switch (state)
         {
             case STATE.None:
-                this.normalReceiveButton.onClick
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
+                    .GetBoxBundle() == null)
+                {
+                    this.normalLockStateObj.SetActive(true);
+                    this.normalReceiveButton.onClick
+                    .AddListener(() => this.passPopup.ToastMessage(21));
+                }
+                else
+                {
+                    this.normalReceiveButton.onClick
                     .AddListener(() => this.OnClickToDescriptionModal(false));
-                this.normalLockStateObj.SetActive(true);
+                    this.normalLockStateObj.SetActive(true);
+                }
                 break;
             case STATE.Received:
                 this.normalReceivedStateObj.SetActive(true);
@@ -438,8 +462,12 @@ public class PassItemView : EnhancedScrollerCellView
                 this.normalLockStateObj.SetActive(false);
                 break;
             case STATE.UnReceived:
-                this.normalReceiveButton.onClick
-                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                    .GetBoxBundle() != null)
+                {
+                    this.normalReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(false));
+                }
                 break;
                 ////받을 수는 있지만 아직 받지 않은 상태
                 //case STATE.UnReceived:
@@ -569,7 +597,7 @@ public class PassItemView : EnhancedScrollerCellView
             isAlreadyClicked = false;
         });
     }
-
+    
     //보상을 받을 수 없는 상태인 경우, 보상 내용 보기 모달을 띄운다.
     public void OnClickToDescriptionModal(bool isPremium)
     {
