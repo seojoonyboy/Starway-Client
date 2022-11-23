@@ -1082,10 +1082,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.PackageScrollCellView,
+      - m_Target: {fileID: 6905876469163642455}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.SeasonInfoCellView,
           Assembly-CSharp
-        m_MethodName: OnProbablity
+        m_MethodName: OnInfo
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 4818305513936374921}
@@ -1688,10 +1688,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.PackageScrollCellView,
+      - m_Target: {fileID: 6905876469163642455}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.SeasonInfoCellView,
           Assembly-CSharp
-        m_MethodName: OnProbablity
+        m_MethodName: OnReward
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 6773575373187676257}

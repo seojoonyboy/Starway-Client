@@ -105,7 +105,11 @@ public class BeforeStartScoreModePopup : Popup
 
         }, (cell, dataIndex) =>
         {
+            ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
 
+            ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
+                      .Find(x => x.Code == 1);
+            OnClickSeasonDetailButton(scoreModeInfoSon);
         }, (dataIndex) =>
         {
 
@@ -162,6 +166,38 @@ public class BeforeStartScoreModePopup : Popup
         this.seasonInfoScroller.CurrentPage = 1;
         this.seasonInfoScroller.UpdateLayout();*/
         #endregion
+    }
+    private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
+    {
+        int eventResourceCode = scoreModeInfo.TitleImage;
+        string resourceFilePath = AssetPathController.PATH_FOLDER_ASSETS +
+                                  LocaleController.GetEventResource(eventResourceCode);
+
+        WWWFile.DownloadPath seasonBackgroundTextureDownloadPath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes,
+            String.Empty,
+            resourceFilePath
+        );
+
+        string bannerTexture = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfo.Code);
+        WWWFile.DownloadPath bannerTextureFilePath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes,
+            String.Empty,
+            bannerTexture
+        );
+
+
+        SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
+        p.scoreModeInfoCode = scoreModeInfo.Code;
+        p.data = scoreModeInfo;
+        p.parentPopup = this;
+        p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
+        p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
+
+        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+        {
+            GoodsView.Instance.Show();
+        });
     }
 
     SeasonInfoCellView.Params GetSeasonInfoParam(int dataIndex)
