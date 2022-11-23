@@ -136,6 +136,7 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             GameScene.Instance.HeartAutoCharger.OnOpen();
+            GameScene.Instance.CloverAutoCharger.OnOpen();
 
             //test code
             //OpenChallengeModePopup();
@@ -1164,13 +1165,18 @@ namespace com.snowballs.SWHJ.presenter
                     var heartDto =
                         GameStorage.Instance.GetStorage<PlayerStorage>().HeartDto;
 
-                    string chargeReferenceTime = heartDto.chargeReferenceTime;
-                    int heartNumber = (int)heartDto.value;
-
-                    SBDebug.Log("SJW TEST : ChargeReferenceTime : " + chargeReferenceTime.ToString());
-                    SBDebug.Log("SJW TEST Heart Number : " + heartNumber.ToString());
+                    // string chargeReferenceTime = heartDto.chargeReferenceTime;
+                    // int heartNumber = (int)heartDto.value;
+                    // SBDebug.Log("SJW TEST : ChargeReferenceTime : " + chargeReferenceTime.ToString());
+                    // SBDebug.Log("SJW TEST Heart Number : " + heartNumber.ToString());
                     
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
+                    
+                    //test code
+                    GameStorage.PlayerStorage.Clover = 5;
+                    //end test code
+                    
+                    GameScene.Instance.CloverAutoCharger.CheckCondition();
 
                     if (SceneController.previousSceneId == SceneController.Scene.InGame)
                     {

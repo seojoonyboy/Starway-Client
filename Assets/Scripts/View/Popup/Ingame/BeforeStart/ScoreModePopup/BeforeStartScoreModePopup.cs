@@ -15,6 +15,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.type;
 using UnityEngine.UI;
 
@@ -373,6 +374,12 @@ public class BeforeStartScoreModePopup : Popup
                 InGameController.selectedScoreModeInfoCode = pB.scoreModeInfoCode;
                 InGameController.selectedDummyJsonData = JObject.Parse(args.stageJsonText);
                 
+                //test code
+                GameStorage.PlayerStorage.Clover -= 1;
+                BroadcastTunnel<string, int>
+                    .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Clover);
+                //end test code
+
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });

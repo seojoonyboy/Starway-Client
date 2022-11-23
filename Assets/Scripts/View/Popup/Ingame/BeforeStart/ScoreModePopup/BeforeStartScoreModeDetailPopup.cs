@@ -78,8 +78,11 @@ public class BeforeStartScoreModeDetailPopup : Popup
         
         this.GetSlotItems();
         
-        
-        GoodsView.Instance.Show();
+        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+        showParam.AddShowList(PaymentItem.Clover);
+        showParam.AddShowList(PaymentItem.Gold);
+        showParam.AddShowList(PaymentItem.FreeDiamond);
+        GoodsView.Instance.Show(showParam);
     }
     
     private void InitDashBoard(Params p)
@@ -151,6 +154,11 @@ public class BeforeStartScoreModeDetailPopup : Popup
         for (int i = 0; i < cardSmallViews.Length; i++)
         {
             cardSmallViews[i].Reset();
+            if (i > battleLeaderCards.Count - 1)
+            {
+                cardSmallViews[i].SetEmptySlot();
+                continue;
+            }
             
             //카드 장착안됨
             if (battleLeaderCards[i] == null)
@@ -296,6 +304,13 @@ public class BeforeStartScoreModeDetailPopup : Popup
         
         result.args = new StartResult(this.stageCode, this.stageJsonData);
         this.OnTriggerOk();
+        
+        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+        showParam.AddShowList(PaymentItem.Clover);
+        showParam.AddShowList(PaymentItem.Gold);
+        showParam.AddShowList(PaymentItem.FreeDiamond);
+        GoodsView.Instance.MailBox.SetActive(false);
+        GoodsView.Instance.Show(showParam);
     }
 
     public class StartResult
