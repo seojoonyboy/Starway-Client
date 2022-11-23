@@ -602,12 +602,20 @@ namespace Snowballs.Network.Dto
 		GameAlreadyReceivedADReward = 1323,
 
 		/// <summary>
-		/// <para>GameMessageIsTooShortOrTooLong</para>
+		/// <para>GameMessageIsTooLong</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
-		GameMessageIsTooShortOrTooLong = 1330,
+		GameMessageIsTooLong = 1330,
+
+		/// <summary>
+		/// <para>GameMessageNotAvailableWord</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameMessageNotAvailableWord = 1331,
 
 		/// <summary>
 		/// <para>GameAlreadyStageStart</para>
