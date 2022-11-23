@@ -762,7 +762,7 @@ public class AttendanceCheckPopup : Popup
             eventData.dailyDto.todayReceivedPos = slotIndex;
 
             var targetReward = this.dailyRewards.Find(x => 
-                (x.Bundle == eventData.dailyDto.code) && 
+                // (x.Bundle == eventData.dailyDto.code) && 
                 (x.Item == acquiredItemDto.acquiredItems[0].code) && 
                 ((x.Value == acquiredItemDto.acquiredItems[0].count)));
             
