@@ -7240,6 +7240,9 @@ namespace com.snowballs.SWHJ.client.model
         private List<ScoreModeInfoSon> notExpiredSeasons;
         private ScoreModeInfoSon lastExpiredSeason;
 
+        // 스코어 모드 시즌 정보
+        private Dictionary<int, SeasonScoreRankDto> seasonScoreRankMap;
+
         public List<ScoreModeInfoSon> NotExpiredSeasons
         {
             get
@@ -7266,6 +7269,7 @@ namespace com.snowballs.SWHJ.client.model
         
         public ScoreModeStorage()
         {
+            this.seasonScoreRankMap = new Dictionary<int, SeasonScoreRankDto>();
             this.UpdateDisplayList();
         }
         
@@ -7295,6 +7299,31 @@ namespace com.snowballs.SWHJ.client.model
             else return false;
         }
         
+        public void SetSeasonScoreRankData(int seasonCode, SeasonScoreRankDto dto)
+        {
+            if(this.seasonScoreRankMap.ContainsKey(seasonCode))
+            {
+                this.seasonScoreRankMap[seasonCode] = dto;
+            }
+            else
+            {
+                this.seasonScoreRankMap.Add(seasonCode, dto);
+            }
+        }
+
+        public SeasonScoreRankDto GetSeasonScoreRankData(int seasonCode)
+        {
+            if (this.seasonScoreRankMap.ContainsKey(seasonCode))
+            {
+               return this.seasonScoreRankMap[seasonCode];
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
         public bool CanActivateScoreModeButton()
         {
             return this.NotExpiredSeasons.Count > 0;

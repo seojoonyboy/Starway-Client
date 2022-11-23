@@ -317,6 +317,28 @@ public static class CommonProcessController
     }
 
 
+    public static void SeasonRank(int seasonCode, Action<bool> callback)
+    {
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        CodeDto dto = new CodeDto(seasonCode);
+
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.SeasonRank(requestDto, (response) =>
+        {
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                GameStorage.ScoreModeStorage.SetSeasonScoreRankData(seasonCode, response.data);
+                callback(true);
+            }
+            else
+            {
+                callback(false);
+            }
+        });
+    }
+
+
     public static void PlayButtonSound()
     {
         GameScene.Instance.PlaySoundEffect(AudioController.SoundEffect.Button);

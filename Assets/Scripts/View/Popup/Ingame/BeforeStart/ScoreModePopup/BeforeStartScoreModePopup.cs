@@ -20,6 +20,7 @@ using UnityEngine.UI;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
+using Assets.Scripts.Particle;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -50,6 +51,8 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private GameObject leftButton;
     [SerializeField] private GameObject rightButton;
 
+    [SerializeField] private GameObject group;
+
     private int currentInfoDataIndex = 0;
     bool isTween = false;
 
@@ -57,6 +60,11 @@ public class BeforeStartScoreModePopup : Popup
     {
         public int scoreModeInfoCode;
         public LobbyView lobbyView;
+    }
+
+    private void Start()
+    {
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, group);
     }
 
     public override void OnOpen()
@@ -67,7 +75,7 @@ public class BeforeStartScoreModePopup : Popup
         this.lobbyView = pB.lobbyView;
 
         this.SetSeasonData(pB);
-        this.RefreshUserInfoView();
+        this.RefreshUserInfoView(pB);
         this.InitLocales(pB);
         this.InitBg();
 
@@ -94,13 +102,16 @@ public class BeforeStartScoreModePopup : Popup
         this.SetSeasonData(pB);
     }
 
-    public void RefreshUserInfoView()
+    public void RefreshUserInfoView(Params p)
     {
         BeforeStartScoreModeUserInfoView.Param infoViewParam = new BeforeStartScoreModeUserInfoView.Param();
         infoViewParam.userNickname = GameStorage.PlayerStorage.PlayerName;
-        infoViewParam.scoreValue = 99999999;
-        infoViewParam.rankValue = 10;
-        infoViewParam.rankPercentage = 20;
+
+        var data = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p.scoreModeInfoCode);
+
+        infoViewParam.scoreValue = 0;
+        infoViewParam.rankValue = (data.rank == -1) ? "-" : data.rank.ConvertCommaString();
+        infoViewParam.rankPercentage =(data.rate.Equals("-Infinity")) ? "-" : data.rate;
         this.userInfoView.Refresh(infoViewParam);
     }
 
@@ -128,8 +139,7 @@ public class BeforeStartScoreModePopup : Popup
         {
             ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
 
-            ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
-                      .Find(x => x.Code == 1);
+            ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons.Find(x => x.Code == pB.scoreModeInfoCode);
             OnClickSeasonDetailButton(scoreModeInfoSon);
         }, (dataIndex) =>
         {
@@ -342,9 +352,11 @@ public class BeforeStartScoreModePopup : Popup
 
     private IEnumerator SetStageData(Params pB)
     {
+        int seasonStageBundle = SBDataSheet.Instance.ScoreModeInfoSon[pB.scoreModeInfoCode].SeasonStage;
+
         var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
             .ToList()
-            .FindAll(x => x.Bundle == 1)        //TODO pB.ScoreMode로 변경
+            .FindAll(x => x.Bundle == seasonStageBundle)        //TODO pB.ScoreMode로 변경
             .ToList();
 
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
@@ -375,11 +387,55 @@ public class BeforeStartScoreModePopup : Popup
                 .GetSystemLocale(411)
                 .Replace("{0}", (dataIndex + 1).ToString());
 
+            var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(pB.scoreModeInfoCode);
+
+            int rank1Score = 0;
+            int myScore = 0;
+            long playtime = 0;
+            bool isLock = false;
+
+            if (stageScoreData != null && stageScoreData.stages != null)
+            {
+                var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == dataIndex + 1);
+
+                if (stage != null)
+                {
+                    rank1Score = stage.top1Score;
+                    myScore = stage.score;
+                    playtime = stage.playtime;
+                }
+                else
+                {
+   
+                }
+            }
+
+            if(dataIndex == 0)
+            {
+                isLock = false;
+            }
+            else
+            {
+                if (stageScoreData != null && stageScoreData.stages != null)
+                {
+                    var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == dataIndex);
+
+                    if (stage != null)
+                    {
+                        isLock = false;
+                    }
+                    else
+                    {
+                        isLock = true;
+                    }
+                }
+            }
+
             newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
-            newData.rank1ScoreText = "999,999,999";
+            newData.rank1ScoreText = rank1Score.ConvertCommaString();
 
             newData.myScoreHeaderText = LocaleController.GetSystemLocale(414);
-            newData.myScoreText = "1,500";
+            newData.myScoreText = myScore.ConvertCommaString();
 
             newData.startButtonText = LocaleController.GetSystemLocale(415);
 
@@ -391,7 +447,7 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.stageData = stageData;
 
-            //newData.isLock = (dataIndex > 0);
+            newData.isLock = isLock;
 
             try
             {
