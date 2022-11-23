@@ -38,6 +38,7 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private RawImage lobbyBackground;
         [SerializeField] private LobbyStageButtonView lobbyStageButtonView;
+        [SerializeField] private InfiniteBoxKeyEffect infiniteBoxKey;
 
         [SerializeField] private GoldEffect coinEffect;
         [SerializeField] private PassEffect passEffect;
@@ -57,6 +58,9 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private RawImage buttonimage;
 
         [SerializeField] private GameObject box;
+
+        public GameObject keyStart => this.gameStart;
+        public GameObject keyEnd => this.box;
 
         DG.Tweening.Sequence lobbyProfile;
         DG.Tweening.Sequence goodsView;
@@ -156,7 +160,7 @@ namespace com.snowballs.SWHJ.presenter
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, gameStart, 90, 0);
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, timeAttack, 90, 0);
             MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, reRank, -100, -80);
-            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, box, -70, 5);
+            MoveEffect.MoveXEffect(MoveEffect.MOVEXTYPE.icon, box, -75, 30);
 
 
             MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.PROFILE,_proFile, 400.0f, -117.0f);
@@ -445,7 +449,7 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
             this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
-            this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);            
         }
 
         private void OnScoreModeStartBtnClicked(int arg, object selfObj)
@@ -564,7 +568,7 @@ namespace com.snowballs.SWHJ.presenter
                 lobbyView.passKeyIconTexture
             );
         }
-
+       
         //global event
         private void AddNotify()
         {
@@ -1139,10 +1143,26 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if(!PopupRoot.Instance.IsPopupExist())
                         {
-                            StartCoroutine(ShowCoinEffect());
+                            StartCoroutine(ShowCoinEffect());                            
                         }                        
                     }
+
+                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+                    if(GameStorage.PlayerStorage.StageClearGoldCount > 0)
+                    {
+                        if(box.gameObject.active)
+                        {
+                            StartCoroutine(InfiniteKey());
+                        }
+                    }                    
                     
+
+                    if (playerStorage  != null)
+                    {
+                        Debug.Log(gameStart.GetComponent<LobbyStageButtonView>().infinteBox.gameObject.active);
+                    }
+
                     StartCoroutine(this.ShowPassInfoChangeEffect());
                     
                     GameScene.Instance.UnLockBackButton();
@@ -1820,6 +1840,23 @@ namespace com.snowballs.SWHJ.presenter
                 //new Vector3(76f, 222f, 0.0f),
                 true
             );
+            GameStorage.PlayerStorage.StageClearGoldCount = 0;
+        }
+
+        IEnumerator InfiniteKey()
+        {
+            yield return new WaitForSeconds(1.0f);
+
+            infiniteBoxKey.ShowEffect(
+                gameStart.transform.position,
+                box.transform.position);
+
+            //infiniteBoxKey.ModelGoods(
+            //    1,
+            //    50f,
+            //    Ease.OutFlash,
+            //    gameStart.transform.position,
+            //    false);
         }
 
         IEnumerator ShowPassInfoChangeEffect()

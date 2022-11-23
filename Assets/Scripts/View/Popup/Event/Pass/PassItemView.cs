@@ -403,7 +403,7 @@ public class PassItemView : EnhancedScrollerCellView
                 break;
 
         }
-        this.premiumReceiveButton.onClick.RemoveAllListeners();
+
         if (state.Equals(STATE.UnReceived))
         { 
             this.premiumLockStateObj.SetActive(false);
@@ -450,7 +450,6 @@ public class PassItemView : EnhancedScrollerCellView
                 //    break;
         }
 
-        this.normalRequestButton.onClick.RemoveAllListeners();
         if(state.Equals(STATE.UnReceived))
         {
             this.normalUnreceivedStateObj.SetActive(true);
