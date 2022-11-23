@@ -45,6 +45,23 @@ namespace Snowballs.Network.API
 			});
 		}
 
+		/// 소원 보상 아이템 교환
+		/// <summary>
+		/// <para>가챠로 받은 소원 보상 아이템을 교환한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SonCeiling(RequestDto<CeilingDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/gacha/son/ceiling]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CeilingDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/gacha/son/ceiling", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
 		/// 카드 뽑기 (< v1.1.100)
 		/// <summary>
 		/// <para>무작위로 카드를 뽑는다.</para>

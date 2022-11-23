@@ -44,6 +44,8 @@ namespace Snowballs.Network.Dto
 		public UInt32 stageContinuousClear;
 		/// <summary>스테이지 진행 상황</summary>
 		public StageDto[] stages;
+		/// <summary>스테이지 진행 상황</summary>
+		public StageScoreDto[] stageScores;
 		/// <summary>
 		/// <para>Son플레이어 정보</para>
 		/// </summary>
@@ -64,7 +66,8 @@ namespace Snowballs.Network.Dto
 		/// <param name="lobby">장착된 로비 이미지 코드</param>
 		/// <param name="stageContinuousClear">스테이지 연속 클리어 수</param>
 		/// <param name="stages">스테이지 진행 상황</param>
-		public SonPlayerDto(UInt32 uid, String name, String locale, Int32 idCard, EquipKind profileKind, Int32 profile, SonCardDto[] bestSonCards, EquipKind normalModeCardKind, CodeIndexDto[] normalModeCard, EquipKind scoreModeCardKind, CodeIndexDto[] scoreModeCard, UInt32 collectCount, UInt32 collectSonCount, EquipKind lobbyKind, Int32 lobby, UInt32 stageContinuousClear, StageDto[] stages)
+		/// <param name="stageScores">스테이지 진행 상황</param>
+		public SonPlayerDto(UInt32 uid, String name, String locale, Int32 idCard, EquipKind profileKind, Int32 profile, SonCardDto[] bestSonCards, EquipKind normalModeCardKind, CodeIndexDto[] normalModeCard, EquipKind scoreModeCardKind, CodeIndexDto[] scoreModeCard, UInt32 collectCount, UInt32 collectSonCount, EquipKind lobbyKind, Int32 lobby, UInt32 stageContinuousClear, StageDto[] stages, StageScoreDto[] stageScores)
 		{
 			this.uid = uid;
 			this.name = name;
@@ -83,6 +86,7 @@ namespace Snowballs.Network.Dto
 			this.lobby = lobby;
 			this.stageContinuousClear = stageContinuousClear;
 			this.stages = stages;
+			this.stageScores = stageScores;
 		}
 	}
 }

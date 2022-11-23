@@ -31,6 +31,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image normalStageButtonImage;
         [SerializeField] private SpriteMulti normalSprties;
 
+        public GameObject infinteBox => this.infiniteStageBoxObj;
+
         //public StageMode stage;
 
 
