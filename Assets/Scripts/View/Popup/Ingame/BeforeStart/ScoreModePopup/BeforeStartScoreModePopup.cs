@@ -17,6 +17,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using UnityEngine.UI;
+using EnhancedUI.EnhancedScroller;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -41,6 +42,12 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private RectTransform bgRect;
     private const float bgTextureWidth = 1661.0f;
     private const float bgTextureHeight = 1920.0f;
+
+    [SerializeField] private GameObject leftButton;
+    [SerializeField] private GameObject rightButton;
+
+    private int currentInfoDataIndex = 0;
+    bool isTween = false;
 
     public new class Params : Popup.Params
     {
@@ -86,7 +93,7 @@ public class BeforeStartScoreModePopup : Popup
     public void RefreshUserInfoView()
     {
         BeforeStartScoreModeUserInfoView.Param infoViewParam = new BeforeStartScoreModeUserInfoView.Param();
-        infoViewParam.userNickname = "닉네임을열두글자입니다.";
+        infoViewParam.userNickname = GameStorage.PlayerStorage.PlayerName;
         infoViewParam.scoreValue = 99999999;
         infoViewParam.rankValue = 10;
         infoViewParam.rankPercentage = 20;
@@ -112,8 +119,12 @@ public class BeforeStartScoreModePopup : Popup
             OnClickSeasonDetailButton(scoreModeInfoSon);
         }, (dataIndex) =>
         {
-
+            currentInfoDataIndex = dataIndex;
+            this.CheckArrowButton(currentInfoDataIndex);
         });
+
+        this.CheckArrowButton(currentInfoDataIndex);
+        this.seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false);
 
         #region old
         /*GameObject[] items = null;
@@ -167,6 +178,21 @@ public class BeforeStartScoreModePopup : Popup
         this.seasonInfoScroller.UpdateLayout();*/
         #endregion
     }
+
+    private void CheckArrowButton(int index)
+    {
+        if (index == 0)
+        {
+            this.leftButton.gameObject.SetActive(false);
+            this.rightButton.gameObject.SetActive(true);
+        }
+        else
+        {
+            this.leftButton.gameObject.SetActive(true);
+            this.rightButton.gameObject.SetActive(false);
+        }
+    }
+
     private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
     {
         int eventResourceCode = scoreModeInfo.TitleImage;
@@ -303,7 +329,7 @@ public class BeforeStartScoreModePopup : Popup
             BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
             newData.headerAreaStageNameHeaderText = LocaleController
                 .GetSystemLocale(411)
-                .Replace("{0}", dataIndex.ToString());
+                .Replace("{0}", (dataIndex + 1).ToString());
 
             newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
             newData.rank1ScoreText = "999,999,999";
@@ -320,6 +346,8 @@ public class BeforeStartScoreModePopup : Popup
             newData.isExpanded = false;
 
             newData.stageData = stageData;
+
+            newData.isLock = (dataIndex > 0);
 
             try
             {
@@ -460,6 +488,61 @@ public class BeforeStartScoreModePopup : Popup
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });
+    }
+
+    public void SeasonInfoLeft()
+    {
+        if (this.isTween)
+            return;
+
+        if (seasonInfoScrollView.Scroller.IsTweening)
+            return;
+
+        if (currentInfoDataIndex == 0)
+        {
+            return;
+        }
+
+        currentInfoDataIndex = 0;
+        this.isTween = true;
+        seasonInfoScrollView.Scroller.JumpToDataIndex(0, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.2f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Up, jumpComplete: () =>
+        {
+            StartCoroutine(ScorllEnd());
+        });
+
+        this.CheckArrowButton(currentInfoDataIndex);
+        CommonProcessController.PlayButtonSound();
+       // CompleteCallback(this.pageIndex);
+    }
+
+    IEnumerator ScorllEnd()
+    {
+        yield return new WaitForSeconds(0.1f);
+        this.isTween = false;
+    }
+
+    public void SeasonInfoRight()
+    {
+        if (this.isTween)
+            return;
+
+        if (seasonInfoScrollView.Scroller.IsTweening)
+            return;
+
+        if (currentInfoDataIndex == 1)
+        {
+            return;
+        }
+
+        currentInfoDataIndex = 1;
+        this.isTween = true;
+        seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.2f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Down, jumpComplete: () =>
+        {
+            StartCoroutine(ScorllEnd());
+        });
+
+        this.CheckArrowButton(currentInfoDataIndex);
+        CommonProcessController.PlayButtonSound();
     }
 
     public override void OnTriggerOk()

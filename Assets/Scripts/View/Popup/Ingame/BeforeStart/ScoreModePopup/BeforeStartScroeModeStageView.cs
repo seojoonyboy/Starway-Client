@@ -38,6 +38,9 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private GameObject typeIconParentObj, myScoreParentObj;
     [SerializeField] private GameObject dropDownImage1, dropDownImage2;
 
+    [SerializeField] private Button stageButton;
+    [SerializeField] private GameObject lockObj;
+
     private BeforeStartScroeModeStageScroller.Data data;
     
     public Action<int, int> initializeTween;
@@ -104,6 +107,10 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
             this.dropDownImage1.SetActive(true);
             this.dropDownImage2.SetActive(false);
         }
+
+
+        this.stageButton.interactable = !data.isLock;
+        this.lockObj.gameObject.SetActive(data.isLock);
     }
 
     private void ToggleSubHeader(string stageJsonText, int stageType)
