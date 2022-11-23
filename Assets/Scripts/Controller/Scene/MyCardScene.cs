@@ -1328,12 +1328,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
