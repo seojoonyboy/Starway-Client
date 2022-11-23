@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -23,6 +24,7 @@ public class GoodsEffects : MonoBehaviour
     [SerializeField] GameObject[] goldPrefab;
     [SerializeField] GameObject[] heartPrefab;
     [SerializeField] GameObject[] diamondPrefab;
+    [SerializeField] private GameObject[] cloverEffectPrefab;
 
     [SerializeField] Vector3[] wayPoints;
 
@@ -352,7 +354,6 @@ public class GoodsEffects : MonoBehaviour
         {
             switch (goods)
             {
-                
                 case PaymentItem.Heart:
                     if (heartQueue.Count > 0)
                     {
@@ -407,7 +408,11 @@ public class GoodsEffects : MonoBehaviour
                            });
                         }
                     }
-                    break;                
+                    break;
+                
+                case PaymentItem.Clover:
+                    
+                    break;
             }
         }
     }
@@ -496,6 +501,95 @@ public class GoodsEffects : MonoBehaviour
                 
                 Destroy(startObj);
                 Destroy(endObj);
-            });
+            }
+        );
+    }
+
+    public void StageCloverUseEffect(float speed, Transform from, Transform to, Ease EaseType, Action onFinished = null)
+    {
+        CoroutineTaskManager.AddTask(MainTask(onFinished));
+        
+        IEnumerator MainTask(Action cb)
+        {
+            yield return TailEffect();
+            cb?.Invoke();
+        }
+        
+        IEnumerator TailEffect()
+        {
+            float time = Time.deltaTime;
+            float duration = 1.0f;
+        
+            GameObject copiedFromObj = new GameObject();
+            copiedFromObj.name = "from";
+            copiedFromObj.transform.SetParent(this.transform);
+            copiedFromObj.transform.localScale = Vector3.one;
+        
+            RectTransform rectFromObj = copiedFromObj.AddComponent<RectTransform>();
+            rectFromObj.transform.position = from.transform.position;
+
+            GameObject copiedToObj = new GameObject();
+            copiedToObj.name = "to";
+            copiedToObj.transform.SetParent(this.transform);
+            copiedToObj.transform.localScale = Vector3.one;
+        
+            RectTransform rectToObj = copiedToObj.AddComponent<RectTransform>();
+            rectToObj.transform.position = to.transform.position;
+
+            bool isToIconRightSide = to.transform.position.x > 0;
+
+            GameObject selectedObj = this.cloverEffectPrefab[0];
+            selectedObj.SetActive(true);
+            
+            Transform prevParentTf = selectedObj.transform.parent;
+            selectedObj.transform.SetParent(this.transform);
+            
+            float rndOffsetX = 0;
+            float rndOffsetY = 0;
+            if (isToIconRightSide)
+            {
+                rndOffsetX = Random.Range(-500f, -200f);
+                rndOffsetY = Random.Range(200f, 400f);
+            }
+            else
+            {
+                rndOffsetX = Random.Range(500f, 200f);
+                rndOffsetY = Random.Range(200f, 400f);
+            }
+            
+            Vector2 middleWay = new Vector2(
+                rectToObj.localPosition.x + rndOffsetX, 
+                rectToObj.localPosition.y + rndOffsetY
+            );
+            
+            while (time < duration)
+            {
+                var targetPos = Bezier(time, rectFromObj.localPosition, middleWay, rectToObj.localPosition);
+                selectedObj.transform.localPosition = new Vector3(targetPos.x, targetPos.y, 0);
+            
+                time += Time.deltaTime;
+                yield return null;
+            }
+            
+            // GameObject hitObj = selectedObj.transform.Find("Hit").gameObject;
+            // hitObj.SetActive(true);
+            yield return new WaitForSeconds(0.4f);
+            // hitObj.SetActive(false);
+            
+            selectedObj.transform.SetParent(prevParentTf);
+            selectedObj.SetActive(false);
+            
+            Destroy(copiedFromObj);
+            Destroy(copiedToObj);
+
+            yield return new WaitForSeconds(1.0f);
+        }
+    }
+    
+    private Vector2 Bezier(float t, Vector2 a, Vector2 b, Vector2 c)
+    {
+        var ab = Vector2.Lerp(a,b,t);
+        var bc = Vector2.Lerp(b,c,t);
+        return Vector2.Lerp(ab,bc,t);
     }
 }

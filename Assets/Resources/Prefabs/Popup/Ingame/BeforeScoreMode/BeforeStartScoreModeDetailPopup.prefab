@@ -2279,6 +2279,7 @@ MonoBehaviour:
   myScoreText: {fileID: 2556362477773588805}
   boosterItemHeaderText: {fileID: 1989726930791157824}
   timeAttackDashBoardHeaderValueText: {fileID: 936581427488596487}
+  startButton: {fileID: 1350932768908426428}
   startButtonText: {fileID: 1438248867810973747}
   autoEquipButtonText: {fileID: 3086587316331405480}
   timeAttackDashBoard: {fileID: 6461751142387028639}
