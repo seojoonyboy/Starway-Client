@@ -31,6 +31,9 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private Sprite timeAttackIcon, playIcon;
 
     [SerializeField] private GameObject timeAttackHeaderObj, missionInfoHeaderObj;
+
+    [SerializeField] private TextMeshProUGUI missionHeaderText;
+
     [SerializeField] private TextMeshProUGUI timeAttackHeaderValueText, missionHeaderValueText;
     
     [SerializeField] private Transform missionIconParent;
@@ -70,7 +73,10 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         this.data = data;
         
         this.headerAreaStageNameHeaderText.text = data.headerAreaStageNameHeaderText;
-        
+        this.headerAreaMyScoreValueText.text = data.myScoreText;
+
+        this.missionHeaderValueText.text = data.missionValueText;
+
         this.rank1ScoreHeaderText.text = data.rank1ScoreHeaderText;
         this.rank1ScoreValueText.text = data.rank1ScoreText;
         
@@ -143,7 +149,9 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         else
         {
             this.missionInfoHeaderObj.SetActive(true);
-            
+
+            this.missionHeaderText.text = LocaleController.GetSystemLocale(458);
+
             if (clears != null)
             {
                 int index = 0;

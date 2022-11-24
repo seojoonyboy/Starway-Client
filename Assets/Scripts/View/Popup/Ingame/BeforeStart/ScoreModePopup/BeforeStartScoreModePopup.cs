@@ -47,6 +47,9 @@ public class BeforeStartScoreModePopup : Popup
     private const float bgTextureWidth = 1661.0f;
     private const float bgTextureHeight = 1920.0f;
 
+    [SerializeField] private GameObject stageObj;
+    [SerializeField] private TextMeshProUGUI finishText;
+
     [SerializeField] private GameObject arrowObj;
 
     [SerializeField] private GameObject leftButton;
@@ -59,6 +62,8 @@ public class BeforeStartScoreModePopup : Popup
 
     private int currentInfoDataIndex = 0;
     bool isTween = false;
+
+    bool isFirstSeason = false;
 
     public new class Params : Popup.Params
     {
@@ -94,6 +99,7 @@ public class BeforeStartScoreModePopup : Popup
         int eventLocaleCode = GameStorage.ScoreModeStorage.GetScoreModeInfo(p.scoreModeInfoCode).AllClearLocale;
         this.footerMissionText.text = LocaleController.GetEventLocale(eventLocaleCode);
         this.footerMissionButtonText.text = LocaleController.GetSystemLocale(416);
+        this.finishText.text = "종료된 시즌입니다.";
     }
 
     public void RefreshSeasonInfoView()
@@ -168,7 +174,9 @@ public class BeforeStartScoreModePopup : Popup
     {
         int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
 
-        if(seasonCount == 1)
+        this.isFirstSeason = (seasonCount == 1) ? true : false;
+
+        if (seasonCount == 1)
         {
             this.arrowObj.gameObject.SetActive(false);
         }
@@ -194,6 +202,7 @@ public class BeforeStartScoreModePopup : Popup
         {
             currentInfoDataIndex = dataIndex;
             this.CheckArrowButton(currentInfoDataIndex);
+            this.RefreshSeasonInfo(currentInfoDataIndex);
         });
 
         this.CheckArrowButton(currentInfoDataIndex);
@@ -263,6 +272,25 @@ public class BeforeStartScoreModePopup : Popup
         {
             this.leftButton.gameObject.SetActive(true);
             this.rightButton.gameObject.SetActive(false);
+        }
+
+        if(!isFirstSeason)
+        {
+            if (index == 0)
+            {
+                this.stageObj.gameObject.SetActive(false);
+                this.finishText.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.stageObj.gameObject.SetActive(true);
+                this.finishText.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            this.stageObj.gameObject.SetActive(true);
+            this.finishText.gameObject.SetActive(false);
         }
     }
 
@@ -491,6 +519,8 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.startButtonText = LocaleController.GetSystemLocale(415);
 
+            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), playtime);
+
             newData.tweenType = Ease.OutQuint;
             newData.collapsedSize = 140;
             newData.expandedSize = 500;
@@ -652,7 +682,9 @@ public class BeforeStartScoreModePopup : Popup
         });
 
         this.CheckArrowButton(currentInfoDataIndex);
+        this.RefreshSeasonInfo(currentInfoDataIndex);
         CommonProcessController.PlayButtonSound();
+
        // CompleteCallback(this.pageIndex);
     }
 
@@ -683,7 +715,27 @@ public class BeforeStartScoreModePopup : Popup
         });
 
         this.CheckArrowButton(currentInfoDataIndex);
+        this.RefreshSeasonInfo(currentInfoDataIndex);
         CommonProcessController.PlayButtonSound();
+    }
+
+
+    public void RefreshSeasonInfo(int index)
+    {
+        if(!isFirstSeason)
+        {
+            if(index == 0)
+            {
+                Params param = new Params();
+                param.scoreModeInfoCode = GameStorage.ScoreModeStorage.LastExpiredSeason.Code;
+                this.RefreshUserInfoView(param);
+            }
+            else
+            {
+                Params param = this.paramBuffer as Params;
+                this.RefreshUserInfoView(param);
+            }
+        }
     }
 
     public void OnClickShowReward()

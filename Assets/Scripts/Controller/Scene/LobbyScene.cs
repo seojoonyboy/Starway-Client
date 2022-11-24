@@ -542,21 +542,46 @@ namespace com.snowballs.SWHJ.presenter
 
                 CommonProcessController.SeasonRank(data.Code, (success) =>
                 {
-                    LoadingIndicator.Hide();
                     if (success)
                     {
                         p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
                         p.lobbyView = this.mainSceneView as LobbyView;
 
-                        Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+                        if (GameStorage.ScoreModeStorage.LastExpiredSeason == null)
                         {
-                            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                            LoadingIndicator.Hide();
+                            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+                            {
+                                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
 
-                            GoodsView.Instance.Show();
-                        });
+                                GoodsView.Instance.Show();
+                            });
+                        }
+                        else
+                        {
+                            CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
+                            {
+                                LoadingIndicator.Hide();
+                                if (success)
+                                {
+                                    Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+                                    {
+                                        GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+
+                                        GoodsView.Instance.Show();
+                                    });
+                                }
+                                else
+                                {
+                           
+                                    SBDebug.Log("실패.");
+                                }
+                            });
+                        }
                     }
                     else
                     {
+                        LoadingIndicator.Hide();
                         SBDebug.Log("실패.");
                     }
                 });

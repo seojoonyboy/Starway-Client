@@ -34,7 +34,9 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         
         public string myScoreText;
         public string myScoreHeaderText;
-        
+
+        public string missionValueText;
+
         public float collapsedSize;
         public float expandedSize;
         
