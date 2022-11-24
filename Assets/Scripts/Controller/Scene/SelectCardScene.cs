@@ -1965,7 +1965,10 @@ namespace com.snowballs.SWHJ.presenter
             SelectEventCardPopup.Params param = new SelectEventCardPopup.Params();
 
             param.Code = 114;
-
+            var popupData = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.contextLocaleCode = popupData[0].DesLocale;
+            param.sideContextLocaleCode = popupData[1].DesLocale;
+            param.yesBtnLocaleCode = popupData[3].DesLocale;
             GameScene.Instance.LockBackButton();
 
             List<SelectEventCardRowCellView.Params> cardParams = new List<SelectEventCardRowCellView.Params>();

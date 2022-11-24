@@ -59,6 +59,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
     
     public new class Params : Popup.Params
     {
+        public int scoreModeCode;
         public ScoreModeStageSon scoreModeStageSon;
         public string stageJsonData;
         public Texture2D thumbnailTexure;
@@ -310,7 +311,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 }
 
                 var pB = paramBuffer as Params;
-                Int32 scoreModeCode = pB.scoreModeStageSon.Code;
+                Int32 scoreModeCode = pB.scoreModeCode;
                 Int32 stageNumber = pB.scoreModeStageSon.Code;
                 Int32 cloverNumber = (Int32)GameStorage.PlayerStorage.Clover;
 
@@ -345,6 +346,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         InGameController.selectedScoreModeInfoCode = scoreModeCode;
                         InGameController.selectedDummyJsonData = JObject.Parse(pB.stageJsonData);
                         InGameController.selectedStageNo = responseDto.data.stageStartNo;
+                        InGameController.selectedScoreStageDto = responseDto.data.stage;
                         
                         //부스터 아이템 소비에 대한 Storage 단 갱신
                         for (int i = 0; i < consumePayment.Count; i++)

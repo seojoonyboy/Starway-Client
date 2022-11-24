@@ -40,7 +40,8 @@ public class InGameController : BaseController
     
     // 스테이지 정보
     [HideInInspector]
-    public static StageDto selectedStageDto;
+    public static StageDto selectedStageDto;                    //기존 모드인 경우 [노말, 스타웨이, 무한] 세팅
+    public static StageScoreDto selectedScoreStageDto;          //스코어 모드인 경우 세팅
     public static Int32? selectedStageNo;
     public static JObject selectedDummyJsonData;
     public static int selectedScoreModeInfoCode;
@@ -1323,7 +1324,7 @@ public class InGameController : BaseController
                 IngameDesPopup.Params p = new IngameDesPopup.Params();
                 p.isLockBackButton = true;
                 p.interval = 2f;
-                p.stageLevel = selectedStageDto.level;
+                if(!InGameController.isScoreModeSelected) p.stageLevel = selectedStageDto.level;
                 p.imagePath = imagePath;
 
                 Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
@@ -1632,80 +1633,6 @@ public class InGameController : BaseController
             //실패 [GameOverPopup 함수로 처리]
             else { isFinished = true; }
 
-            yield return new WaitUntil(() => isFinished);
-        }
-    }
-
-    public void SubMitScoreModeResult(Action<bool> callback, StageScoreState resultKind)
-    {
-        StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
-            stageStartNo: selectedStageNo.Value,
-            resultKind: resultKind,
-            score: (int)this.stage.score,
-            move: 0,
-            stageMove: 0,
-            stageChanceMove: this.stage.retryCount,
-            removeBlocks: new StageBlockDto[0],
-            playTime : (long)this.stage.lastSeconds
-        );
-        
-        RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
-            0, 
-            stageScoreResultDto, 
-            Guid.NewGuid().ToString(), 
-            SBTime.Instance.ISOServerTime
-        );
-        
-        GameStage.ScoreSubmit(requestDto, responseDto =>
-        {
-            StartCoroutine(Task(() =>
-            {
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
-                callback?.Invoke(true);
-            }));
-        });
-        
-        IEnumerator Task(Action cb)
-        {
-            yield return ScoreModeSuccessRequest();
-            cb?.Invoke();
-        }
-
-        IEnumerator ScoreModeSuccessRequest()
-        {
-            bool isFinished = false;
-            TimeSpan diff = DateTime.Now - this.stage.startDate;
-            
-            StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
-                stageStartNo: selectedStageNo.Value,
-                resultKind : StageScoreState.COMPLETE,
-                score: (int)this.stage.score,
-                move: 0,
-                stageMove: 0,
-                stageChanceMove: this.stage.retryCount,
-                removeBlocks: new StageBlockDto[0],
-                playTime : (long)diff.TotalMilliseconds
-            );
-        
-            RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
-                0, 
-                stageScoreResultDto, 
-                Guid.NewGuid().ToString(), 
-                SBTime.Instance.ISOServerTime
-            );
-        
-            GameStage.ScoreSubmit(requestDto, responseDto =>
-            {
-                if (responseDto.code == (int)ResponseCode.OK)
-                {
-                    SBDebug.Log("<color=green>ScoreSubmit Success</color>");
-                }
-                else
-                {
-                    SBDebug.Log(string.Format("<color=red>ScoreSubmit Failed {0}</color>", responseDto.code));
-                }
-                isFinished = true;
-            });
             yield return new WaitUntil(() => isFinished);
         }
     }

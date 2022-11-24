@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
 using DG.Tweening;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -137,9 +138,36 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
             GameStage.ScoreSubmit(requestDto, responseDto =>
             {
+                bool isFinished = false;
+                
                 if (responseDto.code == (int)ResponseCode.OK)
                 {
-                    
+                    HistoryDto dto = new HistoryDto("StageRewardInfo", InGameController.selectedScoreStageDto.code);
+                    RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(
+                        0, 
+                        dto, 
+                        Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime
+                    );
+
+                    var networkManager = GameScene.Instance.NetworkManager;
+                    networkManager.Ack(historyRequestDto, (ackResponse) =>
+                    {
+                        if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                        {
+                            isFinished = true;
+                            LoadingIndicator.Hide();
+                        }
+                        //ack 오류
+                        else
+                        {
+                            isFinished = true;
+                            LoadingIndicator.Hide();
+                        }
+                    });
+                }
+                else
+                {
+                    isFinished = true;
                 }
             });
             yield return null;
