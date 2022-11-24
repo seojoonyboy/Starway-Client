@@ -6805,6 +6805,11 @@ namespace com.snowballs.SWHJ.client.model
                             {
                                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Heart);
                             }
+                            
+                            else if (acquiredDto.acquiredItems[i].code == 44)
+                            {
+                                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Clover);
+                            }
                             break;
 
                         case ItemDataItemType.ActiveItem:

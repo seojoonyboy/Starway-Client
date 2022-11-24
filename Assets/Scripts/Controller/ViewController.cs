@@ -1015,6 +1015,53 @@ public static class ViewController
         });
     }
 
+    public static void OpenCloverBuyPopup(Action<bool> callback = null)
+    {
+        BuyCloverPopup.Params popup = new BuyCloverPopup.Params();
+
+        popup.Code = 100;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.cloverPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+        popup.buyButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
+
+        popup.data = SBDataSheet.Instance.StagePurchaseInfo[9];
+        popup.price = SBDataSheet.Instance.StagePurchaseInfo[9].PriceValue.ConvertCommaString();
+        
+        int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[9].PriceItem;
+        int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
+        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode]; 
+        popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
+
+        var recommendStoreDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(popup.Code);
+
+        if (recommendStoreDataPool.Count > 0)
+        {
+            int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
+            var recommendData = recommendStoreDataPool[rndIndex];
+            
+            if (recommendData != null)
+            {
+                popup.recommendStoreData = recommendData;
+                popup.packageParam = ViewController.GetPackageParam(recommendData);
+            }
+            else
+            {
+                popup.packageParam = null;
+            }
+        }
+        
+        popup.revokeText = LocaleController.GetSystemLocale(26);
+
+        Popup.Load("BuyCloverPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
 
     public static void OpenBuyGoldPopup(Action<bool> callback = null)
     {
