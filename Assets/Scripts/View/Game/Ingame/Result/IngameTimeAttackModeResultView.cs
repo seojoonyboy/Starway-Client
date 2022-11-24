@@ -51,11 +51,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
         }
 
         private Params parm;
+        private TimeSpan diff;
         
         IEnumerator Task(Params p)
         {
-            yield return ScoreModeSuccessRequest();
             this.stage = p.stage;
+            yield return ScoreModeSuccessRequest();
             yield return new WaitForSeconds(1.5f);
             this.EnableScreenButton();
         }
@@ -114,7 +115,6 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
         IEnumerator ScoreModeSuccessRequest()
         {
-            bool isFinished = false;
             TimeSpan diff = DateTime.Now - this.stage.startDate;
             
             StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
@@ -141,11 +141,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 {
                     
                 }
-
-                isFinished = true;
             });
-
-            yield return new WaitUntil(() => isFinished);
+            yield return null;
+            SBDebug.Log("ScoreModeSuccessRequest finished");
         }
         
         public void InitLocales()

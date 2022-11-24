@@ -408,6 +408,8 @@ public static class CommonProcessController
         {
             string path;
 
+            if (InGameController.selectedStageDto == null) return string.Empty;
+            
             var level = InGameController.selectedStageDto.level;
             if (InGameController.selectedStageDto.mode == StageMode.NORMAL)
             {
