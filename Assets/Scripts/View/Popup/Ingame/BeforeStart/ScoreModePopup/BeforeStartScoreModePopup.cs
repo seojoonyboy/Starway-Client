@@ -73,7 +73,7 @@ public class BeforeStartScoreModePopup : Popup
 
     private void Start()
     {
-        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, group);
+        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, group);
     }
 
     public override void OnOpen()
