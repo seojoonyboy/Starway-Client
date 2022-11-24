@@ -493,6 +493,18 @@ namespace com.snowballs.SWHJ.client.view
             showParam.AddShowList(PaymentItem.Gold);
             this.Show(showParam);
         }
+
+        public void ForcedActive(bool isShow)
+        {
+            if(isShow)
+            {
+                this.goodsBg.transform.localScale = Vector3.one;
+            }
+            else
+            {
+                this.goodsBg.transform.localScale = Vector3.zero;
+            }
+        }
     }
 }
 

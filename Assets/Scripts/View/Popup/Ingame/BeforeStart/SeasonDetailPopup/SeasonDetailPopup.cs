@@ -50,6 +50,7 @@ public class SeasonDetailPopup : Popup
         {
             SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
             rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+            rankingViewParam.detailPopup = this;
             this.rankingView.InitScroller(rankingViewParam);
         }
 
@@ -124,10 +125,12 @@ public class SeasonDetailPopup : Popup
 
         this.Hide();
         pB.parentPopup.Hide();
+        GameScene.Instance.GoodsView.ForcedActive(false);
         var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
         {
             this.Show();
             pB.parentPopup.Show();
+            GameScene.Instance.GoodsView.ForcedActive(true);
             if (result.isOnOk)
             {
                 var selectPopup = (MyCardSelectPopup)popup;
