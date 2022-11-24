@@ -22,6 +22,9 @@ public class AccumulateRewardItemView : MonoBehaviour
     private AttendanceRewardDescriptionModal descriptionModal;
     
     private bool isReceived = false;
+
+    int count = 0;
+
     public class Params
     {
         public int number;
@@ -107,6 +110,18 @@ public class AccumulateRewardItemView : MonoBehaviour
     private Coroutine downloadCoroutine;
     public void OnClick()
     {
+        if(Input.touchCount > 1) return;
+
+        if(Input.GetMouseButtonUp(0))
+        {
+            count++;
+            if(count > 1)
+            {
+                count = 0;
+                return;
+            }
+        }
+        
         if(this.isReceived) return;
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
