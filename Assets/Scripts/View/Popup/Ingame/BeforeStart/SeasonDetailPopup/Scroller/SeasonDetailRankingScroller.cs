@@ -56,7 +56,7 @@ public class SeasonDetailRankingScroller : View, IEnhancedScrollerDelegate
 
     public int GetNumberOfCells(EnhancedScroller scroller)
     {
-        return 0;
+        return this.maxCount;
     }
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)

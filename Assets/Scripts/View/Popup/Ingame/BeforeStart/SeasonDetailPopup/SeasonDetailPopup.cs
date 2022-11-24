@@ -50,6 +50,7 @@ public class SeasonDetailPopup : Popup
         {
             SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
             rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+            rankingViewParam.detailPopup = this;
             this.rankingView.InitScroller(rankingViewParam);
         }
 

@@ -297,6 +297,28 @@ public static class TextureController
         return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
     }
 
+    public static WWWFile.DownloadPath GetTexturePath(ProfileResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.Address);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.Address);
+    }
+
     public static WWWFile.DownloadPath GetTexturePath(IDCardResourceSon resource)
     {
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.Address);

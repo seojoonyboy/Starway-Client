@@ -56,6 +56,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
     
     private int stageCode;
     private string stageJsonData;
+    private Popup parentPopup;
     
     public new class Params : Popup.Params
     {
@@ -74,6 +75,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
         Params pB = this.paramBuffer as Params;
         this.stageCode = pB.scoreModeStageSon.Code;
         this.stageJsonData = pB.stageJsonData;
+        this.parentPopup = pB.parentPopup;
         
         this.InitThumbnailImage(pB);
         this.InitLocales(pB);
@@ -241,6 +243,30 @@ public class BeforeStartScoreModeDetailPopup : Popup
     
     public void OnClickStartBtn()
     {
+        PlayerStorage playerStorage = GameStorage.PlayerStorage;
+        if (playerStorage.Clover <= 0)
+        {
+            this.parentPopup.Hide();
+            this.Hide();
+            
+            ViewController.OpenCloverBuyPopup((isOnOk) =>
+            {
+                if (isOnOk)
+                {
+                    
+                }
+                else
+                {
+                    
+                }
+                
+                this.parentPopup.Show();
+                this.Show();
+            });
+            
+            return;
+        }
+        
         LoadingIndicator.Show();
         
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
@@ -407,8 +433,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         LoadingIndicator.Hide();
                         
                         ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
-                        cfP.Code = 31;
-                        cfP.iconImage = GameScene.Instance.HeartIcon();
+                        cfP.Code = 99;
+                        cfP.iconImage = GameScene.Instance.CloverIcon();
                         cfP.isCloseBtnNeed = true;
 
                         Popup.Load("System/ConfirmWithIconPopup", cfP, (subPopup, subResult) =>

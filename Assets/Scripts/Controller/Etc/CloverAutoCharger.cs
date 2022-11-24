@@ -35,7 +35,6 @@ public class CloverAutoCharger : MonoBehaviour
     private void OnConsumeItemEvent(int paymentItem)
     {
         if(!this.isOpened) return;
-        if(paymentItem != (int)PaymentItem.Clover) return;
 
         Debug.Log("Clover 관련 ConsumeItem Event 감지됨");
         try

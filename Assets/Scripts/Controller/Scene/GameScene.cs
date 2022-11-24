@@ -67,6 +67,7 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private Sprite goldIcon;
         [SerializeField] private Sprite heartIcon;
         [SerializeField] private Sprite diamondIcon;
+        [SerializeField] private Sprite cloverIcon;
 
         [SerializeField] private GameObject black;
 
@@ -608,6 +609,11 @@ namespace com.snowballs.SWHJ.presenter
         public Sprite HeartIcon()
         {
             return this.heartIcon;
+        }
+
+        public Sprite CloverIcon()
+        {
+            return this.cloverIcon;
         }
 
         public void UpdateBg()

@@ -76,6 +76,7 @@ namespace com.snowballs.Controller
                 
                 //skill 관련 Param 세팅
                 IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
+                cardSkillViewParam.onClick = this.OnClickCard;
                 cardSkillViewParam.index = i;
                 cardSkillViewParam.cardSkillCode = cardSkill.Code;
                 cardSkillViewParam.cardSkillSet = targetSkillSet;
@@ -156,6 +157,11 @@ namespace com.snowballs.Controller
                 IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
                 cardView.SetEmptySlot();
                 
+                cardView.ButtonComp.onClick.AddListener(() =>
+                {
+                    this.OnClickCard(null);
+                });
+                
                 cardView.Refresh();
             }
             
@@ -166,18 +172,17 @@ namespace com.snowballs.Controller
             }
         }
 
-        public void ActiveCardSkill()
+        private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            SBDebug.Log("Active Card Skill in auto");
-            var targetCardObj = this.cardObjs.ToList().Find(x => x.name == this.cardDeck[0].ToString());
-            if(targetCardObj == null) this.onCardAutoClicked?.Invoke(null);
+            if (obj == null)
+            {
+                this.RotateLeft();
+            }
             else
             {
-                var cardView = targetCardObj.GetComponent<IngameCardSmallView>();
-                this.onCardAutoClicked?.Invoke(cardView._params);
+                this.onClickCard?.Invoke(obj);
+                this.RotateLeft();
             }
-            
-            this.RotateLeft();
         }
 
         private IEnumerator DisappearFrontCard(int prevCardID)

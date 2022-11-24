@@ -118,7 +118,7 @@ public class BeforeStartScoreModePopup : Popup
 
         var data = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p.scoreModeInfoCode);
 
-        infoViewParam.scoreValue = 0;
+        infoViewParam.scoreValue = data.score;
         infoViewParam.rankValue = (data.rank == -1) ? "-" : data.rank.ConvertCommaString();
         infoViewParam.rankPercentage =(data.rate.Equals("-Infinity")) ? "-" : data.rate;
         this.userInfoView.Refresh(infoViewParam);
@@ -320,9 +320,12 @@ public class BeforeStartScoreModePopup : Popup
 
         CodeDto dto = new CodeDto(scoreModeInfo.Code);
 
+        LoadingIndicator.Show();
         RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        this.Hide();
         networkManager.GetScoreRank100(requestDto, (response) =>
         {
+            LoadingIndicator.Hide();
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
                 GameStorage.ScoreModeStorage.SeasonRank100 = response.data;
@@ -336,6 +339,7 @@ public class BeforeStartScoreModePopup : Popup
 
                 Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
                 {
+                    this.Show();
                     GoodsView.Instance.Show();
                 });
             }
