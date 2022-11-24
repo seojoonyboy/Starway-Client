@@ -1497,12 +1497,17 @@ public class InGameController : BaseController
             p.stageMode = this.stage.mode;
             p.isLockBackButton = true;
             p.Code = 26;
+            p.resultKind = StageScoreState.COMPLETE;
+            p.ingameController = this;
+            p.stage = this.stage;
 
             var data = SBDataSheet.Instance.PopupInfo[p.Code].GetPopUpLocale();
 
             p.yesBtnLocaleCode = data[0].DesLocale;
 
             bool canClick = true;
+            
+            //결과화면 띄우기
             Popup.Load("Ingame/ResultSuccessPopup", p, (popup, result) =>
             {
                 if(!canClick) return;
@@ -1510,6 +1515,7 @@ public class InGameController : BaseController
                 
                 GameScene.Instance.GoodsView.gameObject.SetActive(false);
 
+                //기존 모드인 경우 팝업 닫으면서 결과 요청 프로토콜을 보낸다.
                 if (!InGameController.isScoreModeSelected)
                 {
                     this.SubmitNotScoreModeResult((isSuccess) =>
@@ -1549,24 +1555,10 @@ public class InGameController : BaseController
                         });
                     }, StageState.COMPLETE);
                 }
-                else
-                {
-                    this.SubMitScoreModeResult((isSuccess) =>
-                    {
-                        if (isSuccess)
-                        {
-                            SBDebug.Log("<color=green>클리어 관련 서버 요청 처리 성공</color>");
-                        }
-                        else
-                        {
-                            SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
-                        }
-                    }, StageScoreState.COMPLETE);
-                    
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
-                    GameScene.Instance.UnLockBackButton();
-                    Input.multiTouchEnabled = true;
-                }
+                
+                SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                GameScene.Instance.UnLockBackButton();
+                Input.multiTouchEnabled = true;
             });
         }));
 
@@ -1665,8 +1657,56 @@ public class InGameController : BaseController
         
         GameStage.ScoreSubmit(requestDto, responseDto =>
         {
-            
+            StartCoroutine(Task(() =>
+            {
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
+                callback?.Invoke(true);
+            }));
         });
+        
+        IEnumerator Task(Action cb)
+        {
+            yield return ScoreModeSuccessRequest();
+            cb?.Invoke();
+        }
+
+        IEnumerator ScoreModeSuccessRequest()
+        {
+            bool isFinished = false;
+            TimeSpan diff = DateTime.Now - this.stage.startDate;
+            
+            StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
+                stageStartNo: selectedStageNo.Value,
+                resultKind : StageScoreState.COMPLETE,
+                score: (int)this.stage.score,
+                move: 0,
+                stageMove: 0,
+                stageChanceMove: this.stage.retryCount,
+                removeBlocks: new StageBlockDto[0],
+                playTime : (long)diff.TotalMilliseconds
+            );
+        
+            RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
+                0, 
+                stageScoreResultDto, 
+                Guid.NewGuid().ToString(), 
+                SBTime.Instance.ISOServerTime
+            );
+        
+            GameStage.ScoreSubmit(requestDto, responseDto =>
+            {
+                if (responseDto.code == (int)ResponseCode.OK)
+                {
+                    SBDebug.Log("<color=green>ScoreSubmit Success</color>");
+                }
+                else
+                {
+                    SBDebug.Log(string.Format("<color=red>ScoreSubmit Failed {0}</color>", responseDto.code));
+                }
+                isFinished = true;
+            });
+            yield return new WaitUntil(() => isFinished);
+        }
     }
 
     //서버에 게임 결과를 전송한다.

@@ -1,9 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
 using DG.Tweening;
+using Snowballs.Network.API;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,6 +33,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
         private Action onClickToExitCallback;
         private Coroutine scoreCoroutine;
+
+        public Stage stage;
         
         public class Params
         {
@@ -42,11 +48,25 @@ namespace com.snowballs.SWHJ.client.view.ingame
             public int finalScore;
             public int goldReward;
 
+            public InGameController ingameController;
+            
             public Action onClickToExitCallback;
+            public StageScoreState resultKind;
+
+            public Stage stage;
+        }
+        
+        private Params parm;
+        
+        private void OnEnable()
+        {
+            StartCoroutine(Task(this.parm));
         }
 
         public void Refresh(Params p)
         {
+            this.parm = p;
+            this.stage = p.stage;
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
             
@@ -63,6 +83,50 @@ namespace com.snowballs.SWHJ.client.view.ingame
                     new Color32(255, 255, 255, 0), 1.0f)
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
+        }
+        
+        IEnumerator Task(Params p)
+        {
+            yield return ScoreModeSuccessRequest();
+            this.stage = p.stage;
+            yield return new WaitForSeconds(1.5f);
+            this.EnableScreenButton();
+        }
+        
+        IEnumerator ScoreModeSuccessRequest()
+        {
+            bool isFinished = false;
+            TimeSpan diff = DateTime.Now - this.stage.startDate;
+            
+            StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
+                stageStartNo: InGameController.selectedStageNo.Value,
+                resultKind : StageScoreState.COMPLETE,
+                score: (int)this.stage.score,
+                move: 0,
+                stageMove: 0,
+                stageChanceMove: this.stage.retryCount,
+                removeBlocks: new StageBlockDto[0],
+                playTime : (long)diff.TotalMilliseconds
+            );
+        
+            RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
+                0, 
+                stageScoreResultDto, 
+                Guid.NewGuid().ToString(), 
+                SBTime.Instance.ISOServerTime
+            );
+        
+            GameStage.ScoreSubmit(requestDto, responseDto =>
+            {
+                if (responseDto.code == (int)ResponseCode.OK)
+                {
+                    
+                }
+
+                isFinished = true;
+            });
+
+            yield return new WaitUntil(() => isFinished);
         }
         
         public void InitBackgroundImage(int scoreModeInfoCode, Action cb)

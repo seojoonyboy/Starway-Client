@@ -2,6 +2,8 @@ using System.Collections;
 using Artistar.Puzzle.Core;
 using UnityEngine;
 using com.snowballs.SWHJ.client.view.ingame;
+using Snowballs.Network.Dto;
+
 public class ResultSuccessPopup : Popup
 {
     [SerializeField] private IngameNormalModeResultView normalResultView;
@@ -12,10 +14,13 @@ public class ResultSuccessPopup : Popup
     
     public new class Params : Popup.Params
     {
+        public InGameController ingameController;
         public int scoreModeInfoCode;
         
         public Stage stage;
+        
         public Artistar.Puzzle.Core.Mode stageMode;
+        public StageScoreState resultKind;
     }
     
     public override void OnOpen()
@@ -29,6 +34,7 @@ public class ResultSuccessPopup : Popup
             IngameNormalModeResultView.Params viewParam = new IngameNormalModeResultView.Params();
             viewParam.onClickToExitCallback = this.OnClickExitButton;
             viewParam.normalBlockScore = pB.stage.score;
+            
             this.normalResultView.Refresh(viewParam);
         }
         else if (pB.stageMode == Mode.NormalAndTime)
@@ -38,6 +44,10 @@ public class ResultSuccessPopup : Popup
             viewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
             viewParam.onClickToExitCallback = this.OnClickExitButton;
             viewParam.normalBlockScore = pB.stage.score;
+            viewParam.resultKind = pB.resultKind;
+            viewParam.ingameController = pB.ingameController;
+            viewParam.stage = pB.stage;
+            
             this.normalAndTimeResultView.Refresh(viewParam);
         }
         else if (pB.stageMode == Mode.TimeAttack)
@@ -47,6 +57,10 @@ public class ResultSuccessPopup : Popup
             viewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
             viewParam.onClickToExitCallback = this.OnClickExitButton;
             viewParam.normalBlockScore = pB.stage.score;
+            viewParam.resultKind = pB.resultKind;
+            viewParam.ingameController = pB.ingameController;
+            viewParam.stage = pB.stage;
+            
             this.timeAttackResultView.Refresh(viewParam);
         }
         else this.selecteResultView = this.normalResultView;
