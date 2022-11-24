@@ -59,6 +59,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
     
     public new class Params : Popup.Params
     {
+        public int scoreModeCode;
         public ScoreModeStageSon scoreModeStageSon;
         public string stageJsonData;
         public Texture2D thumbnailTexure;
@@ -310,7 +311,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 }
 
                 var pB = paramBuffer as Params;
-                Int32 scoreModeCode = pB.scoreModeStageSon.Code;
+                Int32 scoreModeCode = pB.scoreModeCode;
                 Int32 stageNumber = pB.scoreModeStageSon.Code;
                 Int32 cloverNumber = (Int32)GameStorage.PlayerStorage.Clover;
 

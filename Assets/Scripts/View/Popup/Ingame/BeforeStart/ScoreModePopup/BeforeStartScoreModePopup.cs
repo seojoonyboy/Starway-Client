@@ -61,6 +61,8 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private GameObject SceneAppearEffectImage;
 
     private int currentInfoDataIndex = 0;
+    public int scoreModeInfoCode;
+    
     bool isTween = false;
 
     bool isFirstSeason = false;
@@ -82,6 +84,7 @@ public class BeforeStartScoreModePopup : Popup
 
         Params pB = this.paramBuffer as Params;
         this.lobbyView = pB.lobbyView;
+        this.scoreModeInfoCode = pB.scoreModeInfoCode;
 
         this.SetSeasonData(pB);
         this.RefreshUserInfoView(pB);
@@ -646,6 +649,7 @@ public class BeforeStartScoreModePopup : Popup
     public void OnStartButton(ScoreModeStageSon scoreModeStageSon, Texture2D thumbnailTexture, string stageJsonText)
     {
         BeforeStartScoreModeDetailPopup.Params popupParam = new BeforeStartScoreModeDetailPopup.Params();
+        popupParam.scoreModeCode = this.scoreModeInfoCode;
         popupParam.scoreModeStageSon = scoreModeStageSon;
         popupParam.thumbnailTexure = thumbnailTexture;
         popupParam.stageJsonData = stageJsonText;

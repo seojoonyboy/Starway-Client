@@ -48,6 +48,7 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
 
         public bool isLock;
 
+        public ScoreModeInfoSon scoreModeInfoSon;
         public ScoreModeStageSon stageData;
         public string stageJsonText;
         
