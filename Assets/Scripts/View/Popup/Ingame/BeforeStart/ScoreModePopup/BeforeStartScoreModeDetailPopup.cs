@@ -54,6 +54,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
 
     [SerializeField] private CardSmallWithSkillView[] cardSmallViews;
     
+    [SerializeField] private GameObject blockPanel; //터치 방지용
+    
     private int stageCode;
     private string stageJsonData;
     private Popup parentPopup;
@@ -266,8 +268,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
             
             return;
         }
-        
-        LoadingIndicator.Show();
+
+        this.blockPanel.SetActive(true);
         
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
         goodsEffects.StageCloverUseEffect(
@@ -361,13 +363,14 @@ public class BeforeStartScoreModeDetailPopup : Popup
                     Guid.NewGuid().ToString(), 
                     SBTime.Instance.ISOServerTime
                 );
-    
+                
+                LoadingIndicator.Show();
                 GameStage.ScoreStart(startRequestDto, responseDto => 
                 {
+                    LoadingIndicator.Hide();
+                    
                     if (responseDto.code == (int)ResponseCode.OK)
                     {
-                        LoadingIndicator.Hide();
-                        
                         InGameController.isScoreModeSelected = true;
                         InGameController.selectedScoreModeInfoCode = scoreModeCode;
                         InGameController.selectedDummyJsonData = JObject.Parse(pB.stageJsonData);
@@ -424,12 +427,13 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         
                         GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
                         GameScene.Instance.CloverAutoCharger.CheckCondition();
-                        
+                        this.blockPanel.SetActive(false);
                         this.OnTriggerOk();
                     }
                     //재화 부족 Response Code를 전달받은 경우
                     else if (responseDto.code == (int)ResponseCode.GameCurrencyNotEnough)
                     {
+                        this.blockPanel.SetActive(false);
                         LoadingIndicator.Hide();
                         
                         ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
@@ -452,14 +456,12 @@ public class BeforeStartScoreModeDetailPopup : Popup
                     }
                     else
                     {
+                        this.blockPanel.SetActive(false);
                         if (responseDto.code == (int)ResponseCode.GameNotPlayablePeriod)
                         {
                             //Note.
                             //아직 플레이가 불가능한 스테이지 요청시 GameNotPlayablePeriod 1401 에러 반환
                         }
-                        
-                        LoadingIndicator.Hide();
-                        
                         this.OnTriggerX();
                     }
                 });
