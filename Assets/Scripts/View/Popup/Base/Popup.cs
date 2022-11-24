@@ -377,7 +377,12 @@ public class Popup : View
         {
             if(SceneController.currentSceneSceneId == SceneController.Scene.MyCard) return;
             if(SceneController.currentSceneSceneId == SceneController.Scene.ArtBook) return;
-            
+
+            if (PopupRoot.Instance.FindPopup("SelectEventCardPopup") != null)
+                return;
+            if (PopupRoot.Instance.FindPopup("AlarmEventCardPopup") != null)
+                return;
+
             GoodsView.Instance.ShowWithScale();
         }
     }

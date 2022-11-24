@@ -852,7 +852,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         //1. 이벤트가 종료되고, 프리미엄 구독자이면서, 동시에 이전에 보상을 받지 않은 경우라면 골드 보너스 수령 가능 상태로 세팅
         //   -> 팝업에 계속 잔류하는 경우임 [이때는 Gold Gauge Bar 가 Max 도달을 하지 않아도 되는 경우임
-        if ((pB.passDto.isPremium) && (targetEventData.passDto.canReceiveBonus))
+        if ((pB.passDto.isPremium) && (targetEventData.passDto.bonus!=0) )
         {
             targetEventData.passDto.canReceiveBonus = true;
             pB.passDto.canReceiveBonus = true;

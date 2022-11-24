@@ -1317,11 +1317,11 @@ public static class ViewController
 
         for (int i = 0; i < cards.Count; i++)
         {
-            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[cards[i].code].ItemType == ItemDataItemType.ItemBox
+            /*if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[cards[i].code].ItemType == ItemDataItemType.ItemBox
                 || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[cards[i].code].ItemType == ItemDataItemType.ItemRandomBox)
             {
                 continue;
-            }
+            }*/
 
             var rewardCardData = GameStorage.MyCardStorage.MyCardDictionary[cards[i].code];
 

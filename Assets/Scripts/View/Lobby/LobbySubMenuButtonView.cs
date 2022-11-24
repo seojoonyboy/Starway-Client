@@ -30,6 +30,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject innerNewMark;
         [SerializeField] private TextMeshProUGUI newMarkNumberText;
 
+        [SerializeField] private RawImage dummyTexture;
+
         private int code;
         private Action<int> callback = null;
         public LobbyIcon lobbyIconData;
@@ -162,19 +164,24 @@ namespace com.snowballs.SWHJ.client.view
 
         private void SetMainIconImage()
         {
+            if (lobbyIconData.IconImage.Equals(106))
+            {
+                lobbyIconData.IconImage = 113;
+            }
+            
             int iconResCode = this.lobbyIconData.IconImage;
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
+
             string iconResAddress = String.Empty;
             if (playerStorage.Locale == "ko")
                 iconResAddress = SBDataSheet.Instance.LobbyIconResource[iconResCode].KoKRAddress;
             else
                 iconResAddress = SBDataSheet.Instance.LobbyIconResource[iconResCode].EnUSAddress;
-            
+
             string filePath = AssetPathController.PATH_FOLDER_ASSETS + iconResAddress;
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, 
-                String.Empty, 
+                WWWFile.TYPE.Bytes,
+                String.Empty,
                 filePath
             );
             TextureController.GetTexture(downloadPath, false, ((isSuccess, texture) =>
@@ -184,10 +191,11 @@ namespace com.snowballs.SWHJ.client.view
                     this.mainImage.gameObject.SetActive(true);
                     this.GetComponent<RawImage>().enabled = true;
                     this.mainImage.texture = texture;
-                    
+
                     this.mainImage.SetNativeSize();
                 }
             }));
+            
         }
 
         private void SetTimerIconImage()

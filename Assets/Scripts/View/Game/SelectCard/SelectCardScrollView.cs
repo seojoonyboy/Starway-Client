@@ -12,6 +12,14 @@ namespace com.snowballs.SWHJ.view
         // 스크롤
         [SerializeField] private EnhancedScroller scroller;
 
+        public EnhancedScroller Scroller
+        {
+            get
+            {
+                return scroller;
+            }
+        }
+
         // 스크롤에서 생성되어지는 프리팹
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
