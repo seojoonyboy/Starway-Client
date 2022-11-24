@@ -89,7 +89,7 @@ public class BeforeStartScoreModePopup : Popup
         this.InitLocales(pB);
         this.InitBg();
 
-        StartCoroutine(this.SetStageData(pB));
+        this.SetStageData(pB);
     }
 
     private void InitLocales(Params p)
@@ -430,7 +430,7 @@ public class BeforeStartScoreModePopup : Popup
         this.seasonInfoScroller.StartingScreen = 1;
     }
 
-    private IEnumerator SetStageData(Params pB)
+    private void SetStageData(Params pB)
     {
         int seasonStageBundle = SBDataSheet.Instance.ScoreModeInfoSon[pB.scoreModeInfoCode].SeasonStage;
 
@@ -440,26 +440,18 @@ public class BeforeStartScoreModePopup : Popup
             .ToList();
 
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
-        Coroutine[] coroutines = new Coroutine[stageDataList.Count];
 
         for (int i = 0; i < stageDataList.Count; i++)
         {
             string fileFullPath = AssetPathController.PATH_FOLDER_ASSETS + stageDataList[i].CollectionAddress;
-            coroutines[i] = StartCoroutine(_SubTask(stageDataList[i], fileFullPath, i));
-        }
-
-        foreach (Coroutine routine in coroutines)
-        {
-            yield return routine;
+            SubTask(stageDataList[i], fileFullPath, i);
         }
 
         this.stageViewScroller.scoreModePopup = this;
         this.stageViewScroller.Refresh(data);
 
-        IEnumerator _SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
+        void SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
         {
-            bool isFinished = false;
-
             System.IO.FileInfo fi = null;
 
             BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
@@ -550,25 +542,21 @@ public class BeforeStartScoreModePopup : Popup
                     TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
                     {
                         newData.thumbnailTexture = texture;
-                        isFinished = true;
                     });
                 }
                 else
                 {
-                    isFinished = true;
+
                 }
             }
             catch (System.IO.FileNotFoundException e)
             {
-                isFinished = true;
                 SBDebug.LogWarning(e.Message);
             }
 
-            yield return new WaitUntil(() => isFinished);
-
             data.Add(newData);
         }
-        yield return null;
+
     }
 
     private IEnumerator SetDummyStageData()

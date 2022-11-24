@@ -1852,7 +1852,6 @@ MonoBehaviour:
   arrowObj: {fileID: 3525229262595175822}
   leftButton: {fileID: 3098727601075427595}
   rightButton: {fileID: 1152599841677023415}
-  group: {fileID: 6143525108653383946}
   allClearRewardButton: {fileID: 3100840258655902703}
   allClearReceivedButton: {fileID: 5578853375505975491}
   SceneAppearEffectImage: {fileID: 6220191916099665889}
@@ -2952,7 +2951,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -72, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6301897628893426937
 CanvasRenderer:
