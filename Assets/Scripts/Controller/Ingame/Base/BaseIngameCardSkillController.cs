@@ -12,18 +12,13 @@ using Snowballs.Sheets.Data;
 public class BaseIngameCardSkillController : BaseController
 {
     protected List<MyCardStorage.CardItem> leaderCards;
-    protected List<MyCardStorage.CardItem> battleCards;
-
     protected Action<IngameCardSmallView.Params> onClickCard;
-    protected Action<IngameCardSmallView.Params> onCardAutoClicked;
-    
     private System.Random Random = new System.Random();
     
     //초기화에 필요한 인자 전달
     public class Params
     {
         public Action<IngameCardSmallView.Params> onClickCard;
-        public Action<IngameCardSmallView.Params> onCardAutoClicked;
         
         public int cardSkillCode;
         public CardSkillSetSon cardSkillSet;
@@ -180,14 +175,9 @@ public class BaseIngameCardSkillController : BaseController
     public virtual void Init(Params p)
     {
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
-        
         var leaderCards = myCardStorage.LeaderCards;
-        var battleCards = myCardStorage.BattleLeaderCards;
         
         this.leaderCards = leaderCards;
-        this.battleCards = battleCards;
-        
-        this.onCardAutoClicked = p.onCardAutoClicked;
         this.onClickCard = p.onClickCard;
     }
 }

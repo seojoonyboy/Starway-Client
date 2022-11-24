@@ -13,7 +13,7 @@ public class IngameCardSmallView : CardView
     private CardView.Params cardViewBaseParam;
     
     private Action<Params> onClick;
-    public Params _params;
+    private Params _params;
 
     public Button ButtonComp => this.buttonComp;
     

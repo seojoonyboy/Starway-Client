@@ -36,23 +36,23 @@ namespace com.snowballs.Controller
 
         private void InitDeck()
         {
-            if(this.battleCards == null || SBDataSheet.Instance.CardSkill == null) return;
-            this.battleCards.RemoveAll(x => x == null);
+            if(this.leaderCards == null || SBDataSheet.Instance.CardSkill == null) return;
+            this.leaderCards.RemoveAll(x => x == null);
             
             GameObject poolObj = this.poolArea.transform.GetChild(0).gameObject;
             this.cardObjs = new GameObject[this.MAX_SLOT_NUM];
             this.cardDeck = new int[this.MAX_SLOT_NUM];
             
             int emptyIndex = -1;
-            for (int i = 0; i < this.battleCards.Count; i++)
+            for (int i = 0; i < this.leaderCards.Count; i++)
             {
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
                 this.cardObjs[i] = cardObj;
                 
                 IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
 
-                cardObj.name = this.battleCards[i].cardID.ToString();
-                int cardID = battleCards[i].CardData.Code;
+                cardObj.name = this.leaderCards[i].cardID.ToString();
+                int cardID = leaderCards[i].CardData.Code;
             
                 //해당 CardID의 SkillSet을 찾는다.
                 CardInfoSon cardInfo = SBDataSheet.Instance.CardInfoSon[cardID];
@@ -62,7 +62,7 @@ namespace com.snowballs.Controller
                 
                 //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
                 CardSkillSetSon targetSkillSet = cardSkillSet.Find(
-                    x => x.GradeType == (int)battleCards[i].grade
+                    x => x.GradeType == (int)leaderCards[i].grade
                 );
 
                 if(targetSkillSet == null) continue;
@@ -70,12 +70,13 @@ namespace com.snowballs.Controller
                 CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
                 
                 //card image Param 세팅
-                MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(battleCards[i].Raw);
+                MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
                 var cardViewParam = ViewController.GetLargeCardView(cardItem);
                 cardView.Refresh(cardViewParam);
                 
                 //skill 관련 Param 세팅
                 IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
+                cardSkillViewParam.onClick = this.OnClickCard;
                 cardSkillViewParam.index = i;
                 cardSkillViewParam.cardSkillCode = cardSkill.Code;
                 cardSkillViewParam.cardSkillSet = targetSkillSet;
@@ -145,7 +146,7 @@ namespace com.snowballs.Controller
                 });
             }
 
-            for (int i = this.battleCards.Count; i < this.MAX_SLOT_NUM; i++)
+            for (int i = this.leaderCards.Count; i < this.MAX_SLOT_NUM; i++)
             {
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
                 cardObj.name = emptyIndex.ToString();
@@ -156,28 +157,32 @@ namespace com.snowballs.Controller
                 IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
                 cardView.SetEmptySlot();
                 
+                cardView.ButtonComp.onClick.AddListener(() =>
+                {
+                    this.OnClickCard(null);
+                });
+                
                 cardView.Refresh();
             }
             
-            for (int i = 0; i < this.battleCards.Count; i++)
+            for (int i = 0; i < this.leaderCards.Count; i++)
             {
-                if(this.battleCards[i] != null)
-                    this.cardDeck[i] = this.battleCards[i].cardID;
+                if(this.leaderCards[i] != null)
+                    this.cardDeck[i] = this.leaderCards[i].cardID;
             }
         }
 
-        public void ActiveCardSkill()
+        private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            SBDebug.Log("Active Card Skill in auto");
-            var targetCardObj = this.cardObjs.ToList().Find(x => x.name == this.cardDeck[0].ToString());
-            if(targetCardObj == null) this.onCardAutoClicked?.Invoke(null);
+            if (obj == null)
+            {
+                this.RotateLeft();
+            }
             else
             {
-                var cardView = targetCardObj.GetComponent<IngameCardSmallView>();
-                this.onCardAutoClicked?.Invoke(cardView._params);
+                this.onClickCard?.Invoke(obj);
+                this.RotateLeft();
             }
-            
-            this.RotateLeft();
         }
 
         private IEnumerator DisappearFrontCard(int prevCardID)
