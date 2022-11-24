@@ -57,7 +57,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     private List<int> selectMember= new List<int>();
 
-    [SerializeField] private GameObject bg;
     [SerializeField] private GameObject shadowImage;
 
     public enum ProfileSortType
@@ -89,7 +88,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         base.OnOpen();
         
         SetData();
-        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f, bg);
         screenMaxCount = scroller.EndDataIndex*4;
     }
     public void SetData()

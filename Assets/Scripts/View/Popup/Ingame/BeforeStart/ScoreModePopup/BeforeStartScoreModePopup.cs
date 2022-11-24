@@ -55,10 +55,10 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private GameObject leftButton;
     [SerializeField] private GameObject rightButton;
 
-    [SerializeField] private GameObject group;
-
     [SerializeField] private Button allClearRewardButton;
     [SerializeField] private GameObject allClearReceivedButton;
+
+    [SerializeField] private GameObject SceneAppearEffectImage;
 
     private int currentInfoDataIndex = 0;
     bool isTween = false;
@@ -73,7 +73,7 @@ public class BeforeStartScoreModePopup : Popup
 
     private void Start()
     {
-        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, group);
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1f, SceneAppearEffectImage);
     }
 
     public override void OnOpen()

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
@@ -33,6 +34,8 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private GameObject magazineOn;
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
+
+    [SerializeField] private GameObject SceneAppearEffectImage;
 
     public new class Params : Popup.Params
     {
@@ -148,6 +151,7 @@ public class ReNewPlayerInfoPopup : Popup
             this.magazineOn.gameObject.SetActive(false);
             this.magazineOff.gameObject.SetActive(true);
         }
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1f, SceneAppearEffectImage);
     }
 
     private void SetLocales(Int32 playerLevel, Int32 magazineCode, SonCardDto[] delegateCards, UInt32 collectCount)
