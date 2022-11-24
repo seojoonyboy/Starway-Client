@@ -995,6 +995,7 @@ namespace com.snowballs.SWHJ.presenter
                             ViewController.OpenRewardPopup(response.data, () =>
                             {
                                 GameStorage.ItemStorage.GetReward(response.data);
+                                GoodsView.Instance.ShowWithScale();
                             });
                         }
                         else
