@@ -61,6 +61,8 @@ public class BeforeStartScoreModePopup : Popup
     [SerializeField] private GameObject SceneAppearEffectImage;
 
     private int currentInfoDataIndex = 0;
+    public int scoreModeInfoCode;
+    
     bool isTween = false;
 
     bool isFirstSeason = false;
@@ -82,6 +84,7 @@ public class BeforeStartScoreModePopup : Popup
 
         Params pB = this.paramBuffer as Params;
         this.lobbyView = pB.lobbyView;
+        this.scoreModeInfoCode = pB.scoreModeInfoCode;
 
         this.SetSeasonData(pB);
         this.RefreshUserInfoView(pB);
@@ -494,7 +497,14 @@ public class BeforeStartScoreModePopup : Popup
 
                     if (stage != null)
                     {
-                        isLock = false;
+                        if (stage.score <= 0)
+                        {
+                            isLock = true;
+                        }
+                        else
+                        {
+                            isLock = false;
+                        }
                     }
                     else
                     {
@@ -511,7 +521,7 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.startButtonText = LocaleController.GetSystemLocale(415);
 
-            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), playtime);
+            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), (Math.Truncate(playtime / 1000d)));
 
             newData.tweenType = Ease.OutQuint;
             newData.collapsedSize = 140;
@@ -634,6 +644,7 @@ public class BeforeStartScoreModePopup : Popup
     public void OnStartButton(ScoreModeStageSon scoreModeStageSon, Texture2D thumbnailTexture, string stageJsonText)
     {
         BeforeStartScoreModeDetailPopup.Params popupParam = new BeforeStartScoreModeDetailPopup.Params();
+        popupParam.scoreModeCode = this.scoreModeInfoCode;
         popupParam.scoreModeStageSon = scoreModeStageSon;
         popupParam.thumbnailTexure = thumbnailTexture;
         popupParam.stageJsonData = stageJsonText;
