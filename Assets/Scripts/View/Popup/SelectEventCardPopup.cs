@@ -7,6 +7,7 @@ using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
 using UnityEngine.UI;
+using TMPro;
 
 public class SelectEventCardPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -53,6 +54,7 @@ public class SelectEventCardPopup : Popup, IEnhancedScrollerDelegate
 
     private int maxCount;
 
+    [SerializeField] private TMP_Text eventCardDesc;
 
     [SerializeField] private Button confirmButton;
 
@@ -66,6 +68,8 @@ public class SelectEventCardPopup : Popup, IEnhancedScrollerDelegate
     public void Start()
     { 
         this.scroller.Delegate = this;
+
+        this.eventCardDesc.text = LocaleController.GetSystemLocale(492);
     }
 
 

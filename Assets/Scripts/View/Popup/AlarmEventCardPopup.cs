@@ -82,7 +82,7 @@ public class AlarmEventCardPopup : Popup, IEnhancedScrollerDelegate
 
         Params param = (Params)this.paramBuffer;
 
-        GameScene.Instance.GoodsView.Hide();
+        //GameScene.Instance.GoodsView.Hide();
 
         this.SetData(param);
     }
