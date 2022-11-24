@@ -1011,6 +1011,14 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void GetScoreRank100(RequestDto<CodeDto> requestDto, Action<ResponseDto<ScoreRankDto>> callback)
+		{
+			GameRank.GetScoreRank100(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 
 		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)
 		{

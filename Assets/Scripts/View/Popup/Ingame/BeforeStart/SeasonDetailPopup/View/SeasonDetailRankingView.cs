@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 
 using com.snowballs.SWHJ.client.view;
+using System.Collections.Generic;
 
 public class SeasonDetailRankingView : View
 {
@@ -17,6 +18,7 @@ public class SeasonDetailRankingView : View
     public class Param
     {
         public int scoreModeInfoCode;
+       // public List<SeasonRankingCellView.Params>
     }
     
     public void InitLocales()
@@ -39,9 +41,26 @@ public class SeasonDetailRankingView : View
             toggleOffUI.gameObject.SetActive(true);
         }
     }
-    
+
     public void InitScroller(Param p)
     {
-        
+        int rankingCount = 10;
+
+        this.rankingScroller.SetData(rankingCount, 130, (cell, dataIndex) =>
+        {
+            return this.GetSeasonRankingCellViewParam(dataIndex);
+        }, (cell, dataIndex) =>
+        {
+            
+        });
+
+    }
+
+
+    SeasonRankingCellView.Params GetSeasonRankingCellViewParam(int dataIndex)
+    {
+        SeasonRankingCellView.Params param = new SeasonRankingCellView.Params();
+
+        return param;
     }
 }

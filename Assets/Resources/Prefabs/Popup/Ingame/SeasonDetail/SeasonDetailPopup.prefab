@@ -1470,9 +1470,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scroller: {fileID: 8596943408537813767}
-  cellViewPrefab: {fileID: 5355484514584723844, guid: 20515b22f95a39b468c17407e19b4514, type: 3}
-  numberOfCellsPerRow: 1
-  cellHeight: 120
+  cellViewPrefab: {fileID: 2970974936376653123, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
+  cellHeight: 130
 --- !u!1 &2317810193749938664
 GameObject:
   m_ObjectHideFlags: 0
