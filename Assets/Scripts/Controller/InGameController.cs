@@ -354,15 +354,33 @@ public class InGameController : BaseController
                     this.skillGaugeMaxEffect.SetActive(false);
                 }
 
-                foreach (IngameCardSmallView cardView in this.CardViews)
+                if (!isScoreModeSelected)
                 {
-                    if (!cardView.isUsed)
+                    foreach (IngameCardSmallView cardView in this.CardViews)
                     {
-                        cardView.SetAvailableState();
+                        if (!cardView.isUsed)
+                        {
+                            cardView.SetAvailableState();
+                        }
+                        else
+                        {
+                            cardView.SetUnavailableState();
+                        }
                     }
-                    else
+                }
+                else
+                {
+                    var cardViews = this.rotationCardSkillController.GetComponentsInChildren<IngameCardSmallView>();
+                    foreach (IngameCardSmallView cardView in cardViews)
                     {
-                        cardView.SetUnavailableState();
+                        if (!cardView.isUsed)
+                        {
+                            cardView.SetAvailableState();
+                        }
+                        else
+                        {
+                            cardView.SetUnavailableState();
+                        }
                     }
                 }
             }
@@ -370,10 +388,21 @@ public class InGameController : BaseController
             {
                 if(this.skillGaugeMaxEffect.activeSelf)
                     this.skillGaugeMaxEffect.SetActive(false);
-                
-                foreach (IngameCardSmallView cardView in this.CardViews)
+
+                if (!isScoreModeSelected)
                 {
-                    cardView.SetUnavailableState();
+                    foreach (IngameCardSmallView cardView in this.CardViews)
+                    {
+                        cardView.SetUnavailableState();
+                    }
+                }
+                else
+                {
+                    var cardViews = this.rotationCardSkillController.GetComponentsInChildren<IngameCardSmallView>();
+                    foreach (IngameCardSmallView cardView in cardViews)
+                    {
+                        cardView.SetUnavailableState();
+                    }
                 }
             }
             yield return new WaitForEndOfFrame();
@@ -427,7 +456,9 @@ public class InGameController : BaseController
             this.rotationCardSkillController.gameObject.SetActive(true);
             skillController = this.rotationCardSkillController;
         }
+        
         cardSkillControllerParam.onClickCard = this.OnClickCard;
+        cardSkillControllerParam.inGameController = this;
         
         skillController.Init(cardSkillControllerParam);
     }

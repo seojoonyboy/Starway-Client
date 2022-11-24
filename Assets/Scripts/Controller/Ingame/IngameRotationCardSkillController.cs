@@ -30,11 +30,11 @@ namespace com.snowballs.Controller
         public override void Init(Params p)
         {
             base.Init(p);
-            this.InitDeck();
+            this.InitDeck(p);
             this.shiftCoroutine = CoroutineTaskManager.AddTask(this.ShiftTransform(this.cardDeck[0]));
         }
 
-        private void InitDeck()
+        private void InitDeck(Params p )
         {
             if(this.battleCards == null || SBDataSheet.Instance.CardSkill == null) return;
             this.battleCards.RemoveAll(x => x == null);
@@ -82,6 +82,7 @@ namespace com.snowballs.Controller
                 cardSkillViewParam.cardSkillSet = targetSkillSet;
                 // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
                 cardSkillViewParam.cardViewBaseParam = cardViewParam;
+                cardSkillViewParam.ingameController = p.inGameController;
                 
                 //skill 관련 프리팹 찾아 전달하기
                 string effectFileLocaleName = "CardSkillEffect_04";
@@ -174,15 +175,10 @@ namespace com.snowballs.Controller
 
         private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            if (obj == null)
-            {
-                this.RotateLeft();
-            }
-            else
-            {
-                this.onClickCard?.Invoke(obj);
-                this.RotateLeft();
-            }
+            if(!obj.ingameController.CanSkillActive) return;
+            
+            this.onClickCard?.Invoke(obj);
+            this.RotateLeft();
         }
 
         private IEnumerator DisappearFrontCard(int prevCardID)

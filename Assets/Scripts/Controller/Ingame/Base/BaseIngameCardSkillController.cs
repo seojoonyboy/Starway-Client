@@ -15,10 +15,11 @@ public class BaseIngameCardSkillController : BaseController
     protected List<MyCardStorage.CardItem> battleCards;
     protected Action<IngameCardSmallView.Params> onClickCard;
     private System.Random Random = new System.Random();
-    
+
     //초기화에 필요한 인자 전달
     public class Params
     {
+        public InGameController inGameController;
         public Action<IngameCardSmallView.Params> onClickCard;
         
         public int cardSkillCode;
@@ -147,6 +148,8 @@ public class BaseIngameCardSkillController : BaseController
     }
     
     private Stage stage => Stage.singleton;
+    private InGameController ingameController;
+    
     StageController stageController { get { return GameObject.Find("Stage").GetComponent<StageController>(); }}
     
     // 일반블록을 가진 셀을 모두 얻고
@@ -181,7 +184,8 @@ public class BaseIngameCardSkillController : BaseController
         
         this.leaderCards = leaderCards;
         this.battleCards = battleCards;
-        
+
+        this.ingameController = p.inGameController;
         this.onClickCard = p.onClickCard;
     }
 }

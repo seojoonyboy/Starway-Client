@@ -16,6 +16,8 @@ public class IngameCardSmallView : CardView
     private Params _params;
 
     public Button ButtonComp => this.buttonComp;
+
+    private InGameController inGameController;
     
     //게임중 한번만 사용할 수 있음
     public bool isUsed = false;
@@ -23,6 +25,8 @@ public class IngameCardSmallView : CardView
     [SerializeField] private Texture2D defaultBg;
     public new class Params : Popup.Params
     {
+        public InGameController ingameController;
+        
         public int index;
         public int? cardSkillCode;                              //CardSkill Table의 Code 값
         public CardSkillSetSon cardSkillSet;                       //CardSkillSet Table의 해당 Raw
@@ -72,6 +76,7 @@ public class IngameCardSmallView : CardView
         _params.cardTransform = transform;
         _params.skillIcon = this.skillIcon;
         this.isUsed = false;
+        this.inGameController = p.ingameController;
     }
     
     public void SetEmptySlot()

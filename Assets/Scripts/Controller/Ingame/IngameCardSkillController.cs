@@ -60,6 +60,7 @@ namespace com.snowballs.Controller
                     cardSkillViewParam.index = i;
                     cardSkillViewParam.cardSkillCode = cardSkill.Code;
                     cardSkillViewParam.cardSkillSet = targetSkillSet;
+                    cardSkillViewParam.ingameController = p.inGameController;
                     // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
                     cardSkillViewParam.cardViewBaseParam = cardViewParam;
                     
