@@ -819,6 +819,21 @@ public class BeforeStartScoreModePopup : Popup
         });
     }
 
+    public void OnClickHelp()
+    {
+        HelpPopup.Params param = new HelpPopup.Params();
+
+        param.Code = 120;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+        param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
+
+        this.Hide();
+        var popup = Popup.Load("HelpPopup", param, (popup, result) =>
+        {
+            this.Show();
+        });
+    }
+
     public override void OnTriggerOk()
     {
         base.OnTriggerOk();
