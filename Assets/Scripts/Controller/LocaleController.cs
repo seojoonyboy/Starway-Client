@@ -264,7 +264,7 @@ public class LocaleController : MonoBehaviour
 
         return result;
     }
-
+    
     public static string GetLocale(CardProfileLocale locale)
     {
         string result = string.Empty;
