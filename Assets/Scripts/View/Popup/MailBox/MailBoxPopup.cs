@@ -261,7 +261,18 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
             }
         }, this);
     }
+    public override void OnTriggerX()
+    {
+        base.OnTriggerX();
 
+        GoodsView.Instance.Hide();
+    }
+    public override void OnTriggerOk()
+    {
+        base.OnTriggerOk();
+
+        GoodsView.Instance.Hide();
+    }
     public class Item
     {
         public MailBoxPopup parentPopup;
