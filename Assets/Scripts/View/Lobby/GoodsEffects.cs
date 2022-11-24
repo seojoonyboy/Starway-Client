@@ -594,6 +594,8 @@ public class GoodsEffects : MonoBehaviour
         {
             var prevHeart = GameStorage.PlayerStorage.Heart - 1;
             if (prevHeart < 0) prevHeart = 0;
+            
+            SBDebug.Log("QQQ 02 prevHeart : " + prevHeart);
             GameScene.Instance.HeartAutoCharger.heartAmountText.text = prevHeart.ToString();
             
             yield return TailEffect();
@@ -612,44 +614,42 @@ public class GoodsEffects : MonoBehaviour
             
             copiedFromObj.name = "from";
             copiedFromObj.transform.SetParent(this.transform);
+            copiedFromObj.transform.localScale = Vector3.zero;
+            
             rectFromObj.anchorMin = new Vector2(1, 0);
             rectFromObj.anchorMax = new Vector2(1, 0);
-            
-            copiedFromObj.transform.localScale = Vector3.one;
             rectFromObj.transform.position = from.position;
 
             GameObject copiedToObj = new GameObject();
             RectTransform rectToObj = copiedToObj.AddComponent<RectTransform>();
             copiedToObj.name = "to";
             copiedToObj.transform.SetParent(this.transform);
+            copiedToObj.transform.localScale = Vector3.zero;
+            copiedToObj.transform.position = GoodsView.Instance.HeartIconPos2.position;
             
             GameObject selectedObj = this.heartPrefab[0];
             Vector3 prevHeartScale = selectedObj.transform.localScale;
-            
             selectedObj.transform.localScale = new Vector3(0.6f, 0.6f, 0.6f);
-            rectToObj.transform.position = to.transform.position;
 
             bool isToIconRightSide = to.transform.position.x > 0;
 
             selectedObj.SetActive(true);
             Transform prevParentTf = selectedObj.transform.parent;
             selectedObj.transform.SetParent(this.transform);
-            selectedObj.transform.localPosition = new Vector3(
-                copiedFromObj.transform.localPosition.x + 135f, 
-                copiedFromObj.transform.localPosition.y
-            );
+            selectedObj.transform.localPosition = copiedFromObj.transform.localPosition;
+            selectedObj.transform.position = copiedFromObj.transform.position;
             
             float rndOffsetX = 0;
             float rndOffsetY = 0;
             if (isToIconRightSide)
             {
-                rndOffsetX = Random.Range(-500f, -200f);
-                rndOffsetY = Random.Range(200f, 400f);
+                rndOffsetX = Random.Range(-200f, -200f);
+                rndOffsetY = 0;
             }
             else
             {
-                rndOffsetX = Random.Range(500f, 200f);
-                rndOffsetY = Random.Range(200f, 400f);
+                rndOffsetX = Random.Range(200f, 200f);
+                rndOffsetY = 0;
             }
             
             Vector2 middleWay = new Vector2(
