@@ -164,39 +164,38 @@ namespace com.snowballs.SWHJ.client.view
 
         private void SetMainIconImage()
         {
-            if (lobbyIconData.IconImage == 106)
+            if (lobbyIconData.IconImage.Equals(106))
             {
-                this.mainImage.texture = dummyTexture.texture;
+                lobbyIconData.IconImage = 113;
             }
+            
+            int iconResCode = this.lobbyIconData.IconImage;
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+            string iconResAddress = String.Empty;
+            if (playerStorage.Locale == "ko")
+                iconResAddress = SBDataSheet.Instance.LobbyIconResource[iconResCode].KoKRAddress;
             else
+                iconResAddress = SBDataSheet.Instance.LobbyIconResource[iconResCode].EnUSAddress;
+
+            string filePath = AssetPathController.PATH_FOLDER_ASSETS + iconResAddress;
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes,
+                String.Empty,
+                filePath
+            );
+            TextureController.GetTexture(downloadPath, false, ((isSuccess, texture) =>
             {
-                int iconResCode = this.lobbyIconData.IconImage;
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-                string iconResAddress = String.Empty;
-                if (playerStorage.Locale == "ko")
-                    iconResAddress = SBDataSheet.Instance.LobbyIconResource[iconResCode].KoKRAddress;
-                else
-                    iconResAddress = SBDataSheet.Instance.LobbyIconResource[iconResCode].EnUSAddress;
-
-                string filePath = AssetPathController.PATH_FOLDER_ASSETS + iconResAddress;
-                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                    WWWFile.TYPE.Bytes,
-                    String.Empty,
-                    filePath
-                );
-                TextureController.GetTexture(downloadPath, false, ((isSuccess, texture) =>
+                if (isSuccess)
                 {
-                    if (isSuccess)
-                    {
-                        this.mainImage.gameObject.SetActive(true);
-                        this.GetComponent<RawImage>().enabled = true;
-                        this.mainImage.texture = texture;
+                    this.mainImage.gameObject.SetActive(true);
+                    this.GetComponent<RawImage>().enabled = true;
+                    this.mainImage.texture = texture;
 
-                        this.mainImage.SetNativeSize();
-                    }
-                }));
-            }
+                    this.mainImage.SetNativeSize();
+                }
+            }));
+            
         }
 
         private void SetTimerIconImage()
