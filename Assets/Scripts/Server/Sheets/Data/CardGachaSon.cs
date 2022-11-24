@@ -19,6 +19,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 PackageCode;
 		public Boolean EventBool;
 		public Int32 CardGachaEvent;
+		public Int32 Countitem;
 		public Int32 MainImage;
 		public UInt64 SellStartAt;
 		public DateTime DT_SellStartAt
@@ -61,6 +62,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (CardGachaEvent == default) return null;
 			return SBDataSheet.Instance.GetCardGachaEventSonListByBundle(CardGachaEvent);
+		}
+		public ItemProduction GetItemProductionByCountitem()
+		{
+			if (Countitem == default) return null;
+			return SBDataSheet.Instance.ItemProduction[Countitem];
 		}
 		public GachaResource GetGachaResourceByMainImage()
 		{
