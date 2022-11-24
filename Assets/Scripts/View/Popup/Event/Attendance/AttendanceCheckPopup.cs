@@ -822,14 +822,19 @@ public class AttendanceCheckPopup : Popup
                         for (int i = 0; i < this.dailyCumRewards.Count; i++)
                         {
                             DailyCumReward dailyCumReward = this.dailyCumRewards[i];
+                            var boxItems = SBDataSheet.Instance.ItemProduction[dailyCumReward.Item].GetBoxBundle();
                             
                             //누적보상에 도달한 경우
                             if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
                             {
-                                VariationItemDto[] acquiredItems = new VariationItemDto[]
-                                    { new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value) };
+                                VariationItemDto[] acquiredItems = new VariationItemDto[boxItems.Count];
+                                for (int j = 0; j < boxItems.Count; j++)
+                                {
+                                    acquiredItems[j] = new VariationItemDto(boxItems[j].ItemProduction, boxItems[j].ItemQuantity);
+                                }
+                               
                                 VariationItemDto[] notReceivedItems = new VariationItemDto[0];
-                                
+
                                 AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
                                 
                                 //2단계...누적포상 팝업

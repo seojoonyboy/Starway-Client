@@ -168,15 +168,10 @@ public class AccumulateRewardItemView : MonoBehaviour
                     bool isFinished = false;
                     
                     int itemProductionCode = boxItems[i].ItemProduction;
+
                     string iconImageResAddress = String.Empty;
-                    if (playerStorage.Locale == "ko")
-                    {
-                        iconImageResAddress = SBDataSheet.Instance.ItemResource[itemProductionCode].KoKRAddress;
-                    }
-                    else
-                    {
-                        iconImageResAddress = SBDataSheet.Instance.ItemResource[itemProductionCode].EnUSAddress;
-                    }
+                    iconImageResAddress =LocaleController.GetItemAddress(itemProductionCode);
+
 
                     string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
                     WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
@@ -189,8 +184,8 @@ public class AccumulateRewardItemView : MonoBehaviour
                     {
                         modalParam.rewardItems.Add(
                             new AttendanceRewardDescriptionModal.Item(
-                                texture, 
-                                this.dailyCumReward.Value)
+                                texture,
+                                boxItems[i].ItemQuantity)
                         );
 
                         isFinished = true;
