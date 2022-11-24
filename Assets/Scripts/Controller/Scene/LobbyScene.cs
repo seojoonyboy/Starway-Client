@@ -1215,14 +1215,9 @@ namespace com.snowballs.SWHJ.presenter
                     CoroutineTaskManager.AddTask(CheckNewEvents(signal));
 
                     this.WaitUpcomingDailyEvent();
-                    
-                    var heartDto =
-                        GameStorage.Instance.GetStorage<PlayerStorage>().HeartDto;
 
-                    // string chargeReferenceTime = heartDto.chargeReferenceTime;
-                    // int heartNumber = (int)heartDto.value;
-                    // SBDebug.Log("SJW TEST : ChargeReferenceTime : " + chargeReferenceTime.ToString());
-                    // SBDebug.Log("SJW TEST Heart Number : " + heartNumber.ToString());
+                    if(GameStorage.PlayerStorage.StageClearHeartCount > 0)
+                        StartCoroutine(ShowHeartIngameGainEffect());
                     
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
@@ -1872,6 +1867,33 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.PlayerStorage.StageClearGoldCount = 0;
         }
 
+        IEnumerator ShowHeartIngameGainEffect()
+        {
+            yield return new WaitForSeconds(1.0f);
+            while (true)
+            {
+                if (!PopupRoot.Instance.IsPopupExist()) { break; }
+                yield return new WaitForSeconds(0.2f);
+            }
+            
+            int amount = GameStorage.PlayerStorage.StageClearHeartCount;
+            if(amount <= 0) yield break;
+            
+            string countString = string.Format("+{0}", amount);
+            
+            // GameScene.Instance.GoodsView.ShowGetHeart(countString);
+            
+            Transform from = GameScene.Instance.GoodsView.NormalButtonPos;
+            Transform to = GameScene.Instance.GoodsView.HeartIconPos;
+            
+            SBDebug.Log("QQQ 01 PlayerStorage.Heart : " + GameStorage.PlayerStorage.Heart);
+            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+            goodsEffects.StageHeartGetEffect(1.0f, from, to, Ease.OutFlash, () =>
+            {
+                GameStorage.PlayerStorage.StageClearHeartCount = 0;
+            });
+        }
+
         IEnumerator InfiniteKey()
         {
             yield return new WaitForSeconds(1.0f);
@@ -1959,6 +1981,12 @@ namespace com.snowballs.SWHJ.presenter
             // {
             //     this.coinEffect.AddCoins(20);
             // }
+            
+            if (Input.GetKeyDown(KeyCode.F1))
+            {
+                GameStorage.PlayerStorage.StageClearHeartCount = 1;
+                StartCoroutine(ShowHeartIngameGainEffect());
+            }
         }
 
         /// <summary>

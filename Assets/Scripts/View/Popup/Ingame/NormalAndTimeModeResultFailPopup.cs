@@ -32,6 +32,17 @@ public class NormalAndTimeModeResultFailPopup : Popup
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
+        
+        public Int32 selectedStageNo;
+        public StageScoreState resultKind;
+        
+        public Int32 score;
+        public Int32 move;
+        public Int32 stageMove;
+        public Int32 stageChanceMove;
+        
+        public StageBlockDto[] removeBlocks;
+        public Int64 playTime;
     }
     
     public override void OnOpen()
