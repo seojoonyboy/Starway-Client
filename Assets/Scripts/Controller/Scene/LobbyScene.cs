@@ -1147,6 +1147,14 @@ namespace com.snowballs.SWHJ.presenter
                         }                        
                     }
 
+                    if (GameStorage.PlayerStorage.StageClearHeartCount > 0)
+                    {
+                        if(!PopupRoot.Instance.IsPopupExist())
+                        {
+                            StartCoroutine(ShowHeartIngameGainEffect());                            
+                        }
+                    }
+
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
                     if(GameStorage.PlayerStorage.StageClearGoldCount > 0)
@@ -1832,6 +1840,25 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.PlayerStorage.StageClearGoldCount = 0;
         }
 
+        IEnumerator ShowHeartIngameGainEffect()
+        {
+            int amount = GameStorage.PlayerStorage.StageClearHeartCount;
+            if(amount <= 0) yield break;
+            
+            string countString = string.Format("+{0}", amount);
+            
+            GameScene.Instance.GoodsView.ShowGetHeart(countString);
+            
+            Transform from = GameScene.Instance.GoodsView.NormalButtonPos;
+            Transform to = GameScene.Instance.GoodsView.HeartIconPos;
+            
+            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+            goodsEffects.StageHeartGetEffect(1.0f, from, to, Ease.OutFlash, () =>
+            {
+                GameStorage.PlayerStorage.StageClearHeartCount = 0;
+            });
+        }
+
         IEnumerator InfiniteKey()
         {
             yield return new WaitForSeconds(1.0f);
@@ -1919,6 +1946,12 @@ namespace com.snowballs.SWHJ.presenter
             // {
             //     this.coinEffect.AddCoins(20);
             // }
+            
+            if (Input.GetKeyDown(KeyCode.F1))
+            {
+                GameStorage.PlayerStorage.StageClearHeartCount = 1;
+                StartCoroutine(ShowHeartIngameGainEffect());
+            }
         }
 
         /// <summary>

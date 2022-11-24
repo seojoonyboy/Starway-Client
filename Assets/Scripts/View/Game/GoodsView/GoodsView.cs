@@ -87,6 +87,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject goodsBg;
         [SerializeField] private GameObject goldStartPos;
 
+        [SerializeField] private TMP_Text heartGetCount;
+        [SerializeField] private Animation getHeartAnim;
+
         public Vector3 plus;
         
         public Transform GoldTextPos => this.gold.transform.Find("Count");
@@ -95,6 +98,7 @@ namespace com.snowballs.SWHJ.client.view
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         public Transform CloverIconPos => this.clover.transform.Find("Icon");
+        public Transform NormalButtonPos => GoodsEffects.Instance.transform.Find("HeartGetPos");
 
         public Transform GoldStartPos => this.goldStartPos.transform;
 
@@ -172,6 +176,13 @@ namespace com.snowballs.SWHJ.client.view
             this.getGoldCount.text = count;
             this.getGoldAnim.Play();
         }
+
+        public void ShowGetHeart(string count)
+        {
+            this.heartGetCount.text = count;
+            this.getHeartAnim.Play();
+        }
+        
         public delegate void completeCallback();
         public void SetGoldPoint(GameObject copyObj,string count, completeCallback callback=null)
         {

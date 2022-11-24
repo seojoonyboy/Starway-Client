@@ -24,8 +24,8 @@ using UnityEngine.UI;
 /// </summary>
 public class HeartAutoCharger : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI heartAmountText;
-    [SerializeField] private TextMeshProUGUI heartTimerText;
+    [SerializeField] public TextMeshProUGUI heartAmountText;
+    [SerializeField] public TextMeshProUGUI heartTimerText;
 
     [SerializeField] private Image heartIcon;
     [SerializeField] private Sprite unlimitedHeartImage;

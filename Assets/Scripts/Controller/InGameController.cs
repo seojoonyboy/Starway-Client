@@ -1842,22 +1842,26 @@ public class InGameController : BaseController
 
                                     if(responseDto.data.item.acquiredItems != null)
                                     {
+                                        GameStorage.PlayerStorage.UpdateUsableItems(responseDto.data.item.items);
+                                        GameStorage.PlayerStorage.UpdateActiveItems(responseDto.data.item.items);
+                                        
                                         if(Array.Exists(responseDto.data.item.acquiredItems, x => x.code == 1))
                                         {
-
                                             for(int i = 0; i < responseDto.data.item.acquiredItems.Length; i++ )
                                             {
                                                 //골드
                                                 if(responseDto.data.item.acquiredItems[i].code == 1)
                                                 {
                                                     int goldAmount = (int)responseDto.data.item.acquiredItems[i].count;
-                                                    
-                                                    //TODO 통합관리
                                                     GameStorage.PlayerStorage.StageClearGoldCount += goldAmount;
-                                                    GoodsView.Instance.AddGoldChangeAmount(goldAmount);
+                                                }
+                                                
+                                                else if (responseDto.data.item.acquiredItems[i].code == 4)
+                                                {
+                                                    int heartAmount = (int)responseDto.data.item.acquiredItems[i].count;
+                                                    GameStorage.PlayerStorage.StageClearHeartCount += heartAmount;
                                                 }
                                             }
-
                                             CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
