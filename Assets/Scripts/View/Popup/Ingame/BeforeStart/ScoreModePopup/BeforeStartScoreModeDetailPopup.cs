@@ -345,6 +345,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         InGameController.selectedScoreModeInfoCode = scoreModeCode;
                         InGameController.selectedDummyJsonData = JObject.Parse(pB.stageJsonData);
                         InGameController.selectedStageNo = responseDto.data.stageStartNo;
+                        InGameController.selectedScoreStageDto = responseDto.data.stage;
                         
                         //부스터 아이템 소비에 대한 Storage 단 갱신
                         for (int i = 0; i < consumePayment.Count; i++)

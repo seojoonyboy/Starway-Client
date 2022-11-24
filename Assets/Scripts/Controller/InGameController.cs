@@ -40,7 +40,8 @@ public class InGameController : BaseController
     
     // 스테이지 정보
     [HideInInspector]
-    public static StageDto selectedStageDto;
+    public static StageDto selectedStageDto;                    //기존 모드인 경우 [노말, 스타웨이, 무한] 세팅
+    public static StageScoreDto selectedScoreStageDto;          //스코어 모드인 경우 세팅
     public static Int32? selectedStageNo;
     public static JObject selectedDummyJsonData;
     public static int selectedScoreModeInfoCode;
@@ -1323,7 +1324,7 @@ public class InGameController : BaseController
                 IngameDesPopup.Params p = new IngameDesPopup.Params();
                 p.isLockBackButton = true;
                 p.interval = 2f;
-                p.stageLevel = selectedStageDto.level;
+                if(!InGameController.isScoreModeSelected) p.stageLevel = selectedStageDto.level;
                 p.imagePath = imagePath;
 
                 Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>

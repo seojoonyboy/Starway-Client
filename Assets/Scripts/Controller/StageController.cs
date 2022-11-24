@@ -106,10 +106,11 @@ public class StageController : BaseController
 
     private void SetBackground()
     {
-        if(InGameController.selectedStageDto == null) return;
-        
-        var level = InGameController.selectedStageDto.level;
-        if (InGameController.selectedStageDto.mode == StageMode.NORMAL) {
+        if (InGameController.isScoreModeSelected)
+        {
+            if(InGameController.selectedScoreStageDto == null) return;
+
+            int level = InGameController.selectedScoreStageDto.stage;
             Int32 stageInfoBgIndex = SBDataSheet.Instance.StageInfo[level].BGImage;
             string localeAddress = SBDataSheet.Instance.StageResource[stageInfoBgIndex].Address;
             var filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
@@ -121,19 +122,38 @@ public class StageController : BaseController
                     defaultBackgroundSpr.gameObject.SetActive(true);
                 }
             });
-        } else {
-            //스타웨이, 무한모드
-            Int32 stageInfoBgIndex = SBDataSheet.Instance.ChallengeStage[level].BGImage;
-            string localeAddress = SBDataSheet.Instance.StageResource[stageInfoBgIndex].Address;
-            var filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
-            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
-            TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
-                if (boolRes) {
-                    this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
-                } else {
-                    defaultBackgroundSpr.gameObject.SetActive(true);
-                }
-            });
+        }
+        else
+        {
+            if(InGameController.selectedStageDto == null) return;
+        
+            var level = InGameController.selectedStageDto.level;
+            if (InGameController.selectedStageDto.mode == StageMode.NORMAL) {
+                Int32 stageInfoBgIndex = SBDataSheet.Instance.StageInfo[level].BGImage;
+                string localeAddress = SBDataSheet.Instance.StageResource[stageInfoBgIndex].Address;
+                var filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
+                TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
+                    if (boolRes) {
+                        this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+                    } else {
+                        defaultBackgroundSpr.gameObject.SetActive(true);
+                    }
+                });
+            } else {
+                //스타웨이, 무한모드
+                Int32 stageInfoBgIndex = SBDataSheet.Instance.ChallengeStage[level].BGImage;
+                string localeAddress = SBDataSheet.Instance.StageResource[stageInfoBgIndex].Address;
+                var filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
+                TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
+                    if (boolRes) {
+                        this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+                    } else {
+                        defaultBackgroundSpr.gameObject.SetActive(true);
+                    }
+                });
+            }
         }
     }
 
