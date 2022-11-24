@@ -134,64 +134,35 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         switch (profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet when !p.isLocked:
-                    // 프로필 고른것과 연동
-                    p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
-                    if (selectMember.Count.Equals(0))
-                    {
-                        profileGetData.Add(p);
-                    }
-                    else
-                    {
-                        for (var j = 0; j < selectMember.Count; j++)
-                        {
-                            if (p.artistCode.Equals(selectMember[j] + 1))
-                                profileGetData.Add(p);
-                        }
-                    }
-                shadowImage.SetActive(profileGetData.Count > screenMaxCount);
+                DataAdd(profileGetData, p);
                 break;
             case (int)ProfileSortType.ProfileNotGet when p.isLocked:
-                    p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
-                    
-                    if (selectMember.Count.Equals(0))
-                    {
-                        profileNotGetData.Add(p);
-                    }
-                    else
-                    {
-                        for (var j = 0; j < selectMember.Count; j++)
-                        {
-                            if (p.artistCode.Equals(selectMember[j] + 1))
-                                profileNotGetData.Add(p);
-                        }
-                    }
-                shadowImage.SetActive(profileNotGetData.Count > screenMaxCount);
+                DataAdd(profileNotGetData, p);
                 break;
             default:
-                p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
-
                 filterPlus.SetActive(selectMember.Count.Equals(0));
                 filterCheck.SetActive(!selectMember.Count.Equals(0));
-
-                if(selectMember.Count.Equals(0))
-                {
-                    data.Add(p); 
-                }
-                else
-                {
-                    for (var j = 0; j < selectMember.Count; j++)
-                    {
-                        if (p.artistCode.Equals(selectMember[j] + 1))
-                        {
-                            data.Add(p);
-                        }
-                    }
-                }
-                shadowImage.SetActive(data.Count > screenMaxCount ? true : false);
+                DataAdd(data, p);
                 break;
         }
     }
-
+    public void DataAdd(List<Params> Data, Params p)
+    {
+        p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
+        if (selectMember.Count.Equals(0))
+        {
+            Data.Add(p);
+        }
+        else
+        {
+            for (var j = 0; j < selectMember.Count; j++)
+            {
+                if (p.artistCode.Equals(selectMember[j] + 1))
+                    Data.Add(p);
+            }
+        }
+        shadowImage.SetActive(Data.Count > screenMaxCount);
+    }
     public void OpenProfileFilter() 
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
@@ -230,10 +201,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             } 
             SetData();
         }
-        else if(selMember.Count.Equals(0))
-        {
-            SetData();
-        }
+        SetData();
     }
     public int GetNumberOfCells(EnhancedScroller scroller) => profileSortCount switch
     {
@@ -285,4 +253,3 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         GoodsView.Instance.Hide();
     }
 }
-
