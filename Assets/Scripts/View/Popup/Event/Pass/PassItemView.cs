@@ -394,7 +394,7 @@ public class PassItemView : EnhancedScrollerCellView
                 {
                     this.premiumLockStateObj.SetActive(true);
                     this.premiumReceiveButton.onClick
-                        .AddListener(() => this.passPopup.ToastMessage(22));
+                        .AddListener(() => this.passPopup.ToastMessage(21));
                 }
                 else
                 {
