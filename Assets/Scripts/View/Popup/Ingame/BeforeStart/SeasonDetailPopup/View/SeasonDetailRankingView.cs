@@ -11,6 +11,7 @@ using Snowballs.Network.Dto;
 using System;
 using Snowballs.Network.API;
 using Snowballs.Util;
+using com.snowballs.SWHJ.presenter;
 
 public class SeasonDetailRankingView : View
 {
@@ -147,8 +148,10 @@ public class SeasonDetailRankingView : View
                 }
 
                 param.detailPopup.Hide();
+                GameScene.Instance.GoodsView.ForcedActive(false);
                 Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) =>
                 {
+                    GameScene.Instance.GoodsView.ForcedActive(true);
                     param.detailPopup.Show();
                 });
             }
