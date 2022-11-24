@@ -1725,11 +1725,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_numberOfParticles
-      value: 14
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 9.94837
+      value: 2.3333333
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360483514877, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Name
@@ -1876,9 +1876,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &7113575372601331795 stripped
 GameObject:
@@ -1907,9 +1907,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &7113575373105486320 stripped
 GameObject:
@@ -1938,9 +1938,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &7113575373256586763 stripped
 GameObject:
@@ -1969,9 +1969,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &7113575373613548515 stripped
 GameObject:
@@ -2000,9 +2000,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &7113575373667496299 stripped
 GameObject:
@@ -2031,9 +2031,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &7113575373751363697 stripped
 GameObject:
@@ -2062,9 +2062,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &7113575373792396446 stripped
 GameObject:
@@ -2093,9 +2093,9 @@ MonoBehaviour:
   m_Player:
     play: 1
     initialPlayDelay: 0
-    duration: 3
+    duration: 2
     loop: 1
-    loopDelay: 3
+    loopDelay: 0
     updateMode: 0
 --- !u!1 &8570826808149612308 stripped
 GameObject:
