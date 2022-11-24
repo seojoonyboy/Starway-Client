@@ -106,6 +106,8 @@ public class StageController : BaseController
 
     private void SetBackground()
     {
+        if(InGameController.selectedStageDto == null) return;
+        
         var level = InGameController.selectedStageDto.level;
         if (InGameController.selectedStageDto.mode == StageMode.NORMAL) {
             Int32 stageInfoBgIndex = SBDataSheet.Instance.StageInfo[level].BGImage;

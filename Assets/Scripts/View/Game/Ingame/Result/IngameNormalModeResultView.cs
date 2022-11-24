@@ -54,12 +54,13 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         public override void PlayAnim()
         {
-            this.animCoroutine = StartCoroutine(ActiveAnimation());
+            this.animCoroutine = StartCoroutine(Task());
         }
 
-        IEnumerator ActiveAnimation()
+        IEnumerator Task()
         {
             yield return new WaitForSeconds(2.0f);
+            this.EnableScreenButton();
             normalClearAnimObj.SetActive(true);
         }
         

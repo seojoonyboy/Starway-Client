@@ -9,12 +9,11 @@ namespace com.snowballs.SWHJ.client.view.ingame
 {
     public class IngameResultView : View
     {
-        [SerializeField] private Button screenButton;
+        [SerializeField] protected Button screenButton;
 
         private void Start()
         {
             this.screenButton.interactable = false;
-            CoroutineTaskManager.AddTask(WaitSec());
         }
 
         public virtual void Open(){ }
@@ -25,11 +24,15 @@ namespace com.snowballs.SWHJ.client.view.ingame
         protected const int countFPS = 30;
 
         private Coroutine textIncreaseEffectCoroutine;
-
-        private IEnumerator WaitSec()
+        
+        public void EnableScreenButton()
         {
-            yield return new WaitForSeconds(1.5f);
             this.screenButton.interactable = true;
+        }
+
+        public void DisableScreenButton()
+        {
+            this.screenButton.interactable = false;
         }
 
         public static Sequence effectSequence;
