@@ -394,7 +394,7 @@ public class PassItemView : EnhancedScrollerCellView
                 {
                     this.premiumLockStateObj.SetActive(true);
                     this.premiumReceiveButton.onClick
-                        .AddListener(() => this.passPopup.ToastMessage(22));
+                        .AddListener(() => this.passPopup.ToastMessage(21));
                 }
                 else
                 {
@@ -530,6 +530,7 @@ public class PassItemView : EnhancedScrollerCellView
                 var networkManager = GameScene.Instance.NetworkManager;
                 networkManager.Ack(historyReqDto, ackResponse =>
                 {
+                    GameStorage.PlayerStorage.PlayerSubDto.pass.canReceiveBonus = false;
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
                         SBDebug.Log("<color=green>수령 Ack 완료</color>");
@@ -607,7 +608,7 @@ public class PassItemView : EnhancedScrollerCellView
 
         if (isPremium)
         {
-            if (this.passReward.PremiumReward < 5000)
+            if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward].ItemType != 3)
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 bool isPremiumUser = playerStorage.PlayerSubDto.pass.isPremium;
@@ -621,24 +622,28 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                var targetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.Code == this.passReward.PremiumReward);
+                if (targetItem != null)
+                {
+                    var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
                     .GetBoxBundle();
-                if (boxBundle != null)
-                {
-                    passPopup.OnOpenRewardDescriptionModal(boxBundle);
-                }
-                else
-                {
-                    passPopup.OnOpenRewardDescriptionModal(
-                        this.passReward.PremiumReward,
-                        this.passReward.PremiumRewardValue
-                    );
+                    if (boxBundle != null)
+                    {
+                        passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                    }
+                    else
+                    {
+                        passPopup.OnOpenRewardDescriptionModal(
+                            this.passReward.PremiumReward,
+                            this.passReward.PremiumRewardValue
+                        );
+                    }
                 }
             }
         }
         else
         {
-            if (this.passReward.NormalReward < 5000)
+            if (SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward].ItemType != 3)
             {
                 this.passPopup.ToastMessage(21);
                 // passPopup.OnOpenRewardDescriptionModal(

@@ -35,12 +35,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void GetScoreRank100(RequestDto<CodeDto> data, Action<ResponseDto<RankDto>> cb)
+		public static void GetScoreRank100(RequestDto<CodeDto> data, Action<ResponseDto<ScoreRankDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rank/score]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CodeDto, RankDto>(BestHTTP.HTTPMethods.Post, "/api/rank/score", data, (response) =>
+			SBHttp.RequestAPI<CodeDto, ScoreRankDto>(BestHTTP.HTTPMethods.Post, "/api/rank/score", data, (response) =>
 			{
 				cb(response);
 			});

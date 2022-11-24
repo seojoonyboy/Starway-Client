@@ -7248,6 +7248,8 @@ namespace com.snowballs.SWHJ.client.model
         // 스코어 모드 시즌 정보
         private Dictionary<int, SeasonScoreRankDto> seasonScoreRankMap;
 
+        public ScoreRankDto SeasonRank100;
+
         public List<ScoreModeInfoSon> NotExpiredSeasons
         {
             get

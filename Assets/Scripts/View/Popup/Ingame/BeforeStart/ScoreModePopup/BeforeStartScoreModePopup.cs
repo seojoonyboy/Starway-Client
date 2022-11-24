@@ -316,18 +316,36 @@ public class BeforeStartScoreModePopup : Popup
             bannerTexture
         );
 
+        var networkManager = GameScene.Instance.NetworkManager;
 
-        SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
-        p.scoreModeInfoCode = scoreModeInfo.Code;
-        p.data = scoreModeInfo;
-        p.parentPopup = this;
-        p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
-        p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
+        CodeDto dto = new CodeDto(scoreModeInfo.Code);
 
-        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.GetScoreRank100(requestDto, (response) =>
         {
-            GoodsView.Instance.Show();
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                GameStorage.ScoreModeStorage.SeasonRank100 = response.data;
+
+                SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
+                p.scoreModeInfoCode = scoreModeInfo.Code;
+                p.data = scoreModeInfo;
+                p.parentPopup = this;
+                p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
+                p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
+
+                Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+                {
+                    GoodsView.Instance.Show();
+                });
+            }
+            else
+            {
+              
+            }
         });
+
+      
     }
 
     SeasonInfoCellView.Params GetSeasonInfoParam(int dataIndex)
@@ -497,7 +515,14 @@ public class BeforeStartScoreModePopup : Popup
 
                     if (stage != null)
                     {
-                        isLock = false;
+                        if (stage.score <= 0)
+                        {
+                            isLock = true;
+                        }
+                        else
+                        {
+                            isLock = false;
+                        }
                     }
                     else
                     {
@@ -514,7 +539,7 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.startButtonText = LocaleController.GetSystemLocale(415);
 
-            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), playtime);
+            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), (Math.Truncate(playtime / 1000d)));
 
             newData.tweenType = Ease.OutQuint;
             newData.collapsedSize = 140;

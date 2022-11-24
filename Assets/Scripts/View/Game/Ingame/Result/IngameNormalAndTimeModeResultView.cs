@@ -105,9 +105,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 resultKind : StageScoreState.COMPLETE,
                 score: (int)this.stage.score,
                 move: 0,
-                stageMove: 0,
-                stageChanceMove: this.stage.retryCount,
-                removeBlocks: new StageBlockDto[0],
+                //stageMove: 0,
+                //stageChanceMove: this.stage.retryCount,
+                //removeBlocks: new StageBlockDto[0],
                 playTime : (long)diff.TotalMilliseconds
             );
         
