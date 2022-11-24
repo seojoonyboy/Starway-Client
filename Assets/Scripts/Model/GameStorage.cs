@@ -885,7 +885,7 @@ namespace com.snowballs.SWHJ.client.model
 
 
         public int StageClearGoldCount = 0;
-
+        public int StageClearHeartCount = 0;
 
 
         public int EventTicket

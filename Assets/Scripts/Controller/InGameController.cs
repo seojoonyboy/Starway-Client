@@ -1578,6 +1578,42 @@ public class InGameController : BaseController
             cb?.Invoke();
         }
 
+        IEnumerator ScoreModeSuccessRequest()
+        {
+            bool isFinished = false;
+            TimeSpan diff = DateTime.Now - this.stage.startDate;
+            
+            StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
+                stageStartNo: selectedStageNo.Value,
+                resultKind : StageScoreState.COMPLETE,
+                score: (int)this.stage.score,
+                move: 0,
+                stageMove: 0,
+                stageChanceMove: this.stage.retryCount,
+                removeBlocks: new StageBlockDto[0],
+                playTime : (long)diff.TotalMilliseconds
+            );
+        
+            RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
+                0, 
+                stageScoreResultDto, 
+                Guid.NewGuid().ToString(), 
+                SBTime.Instance.ISOServerTime
+            );
+        
+            GameStage.ScoreSubmit(requestDto, responseDto =>
+            {
+                if (responseDto.code == (int)ResponseCode.OK)
+                {
+                    
+                }
+
+                isFinished = true;
+            });
+
+            yield return new WaitUntil(() => isFinished);
+        }
+
         IEnumerator EndEffectTask()
         {
             bool isFinished = false;
@@ -1842,22 +1878,26 @@ public class InGameController : BaseController
 
                                     if(responseDto.data.item.acquiredItems != null)
                                     {
+                                        GameStorage.PlayerStorage.UpdateUsableItems(responseDto.data.item.items);
+                                        GameStorage.PlayerStorage.UpdateActiveItems(responseDto.data.item.items);
+                                        
                                         if(Array.Exists(responseDto.data.item.acquiredItems, x => x.code == 1))
                                         {
-
                                             for(int i = 0; i < responseDto.data.item.acquiredItems.Length; i++ )
                                             {
                                                 //골드
                                                 if(responseDto.data.item.acquiredItems[i].code == 1)
                                                 {
                                                     int goldAmount = (int)responseDto.data.item.acquiredItems[i].count;
-                                                    
-                                                    //TODO 통합관리
                                                     GameStorage.PlayerStorage.StageClearGoldCount += goldAmount;
-                                                    GoodsView.Instance.AddGoldChangeAmount(goldAmount);
+                                                }
+                                                //하트
+                                                else if (responseDto.data.item.acquiredItems[i].code == 4)
+                                                {
+                                                    int heartAmount = (int)responseDto.data.item.acquiredItems[i].count;
+                                                    GameStorage.PlayerStorage.StageClearHeartCount += heartAmount;
                                                 }
                                             }
-
                                             CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
