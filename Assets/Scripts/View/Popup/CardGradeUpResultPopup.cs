@@ -16,6 +16,10 @@ public class CardGradeUpResultPopup : Popup
     [SerializeField] private TMP_Text ratioDesc;
     [SerializeField] private TMP_Text rewardDesc;
 
+    [SerializeField] private ParticleSystem particle;
+
+    
+
 
     public new class Params : Popup.Params
     {
@@ -50,6 +54,13 @@ public class CardGradeUpResultPopup : Popup
 
         this.ratioDesc.text = param.ratioDesc;
         this.rewardDesc.text = param.rewardDesc;
+        StartCoroutine(DelayAction(0.1f));
 
+    }
+
+    IEnumerator DelayAction(float delayTime)
+    {
+        yield return new WaitForSeconds(delayTime);
+        this.particle.Play();
     }
 }

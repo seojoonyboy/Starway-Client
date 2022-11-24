@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 using TMPro;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Foundation;
 
 public class BeforeStartScoreModeUserInfoView : View
 {
@@ -21,8 +22,8 @@ public class BeforeStartScoreModeUserInfoView : View
     {
         public string userNickname;
         public int scoreValue;
-        public int rankValue;
-        public int rankPercentage;
+        public string rankValue;
+        public string rankPercentage;
     }
 
     public void Refresh(Param p)
@@ -46,6 +47,8 @@ public class BeforeStartScoreModeUserInfoView : View
         StringBuilder sb = new StringBuilder();
         sb.Append(rankLocale1).Append(" (").Append(rankLocale2).Append(")");
         this.rankValueText.text = sb.ToString();
+
+        this.totalScoreValueText.text = p.scoreValue.ConvertCommaString();
 
         this.userNicknameText.text = p.userNickname;
     }

@@ -933,6 +933,26 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void AllClearReward(RequestDto<CodeDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameStage.AllClearReward(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+		public void SeasonReward(RequestDto<CodeDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameStage.SeasonReward(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+
+
+
+
 		public void GetSubscription(Action<ResponseDto<SubscriptionDto>> callback)
 		{
 			GameSubscription.GetSubscription((response) =>
@@ -974,6 +994,14 @@ namespace Snowballs.Network
 			});
 		}
 
+
+		public void SeasonRank(RequestDto<CodeDto> requestDto, Action<ResponseDto<SeasonScoreRankDto>> callback)
+		{
+			GameRank.SeasonRank(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
 
 
 		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)

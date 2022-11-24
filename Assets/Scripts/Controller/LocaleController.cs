@@ -239,7 +239,31 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetItemAddress(int code)
+    {
+        string result = string.Empty;
 
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.ItemResource.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.ItemResource[code].KoKRAddress;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.ItemResource[code].EnUSAddress;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
 
     public static string GetLocale(CardProfileLocale locale)
     {

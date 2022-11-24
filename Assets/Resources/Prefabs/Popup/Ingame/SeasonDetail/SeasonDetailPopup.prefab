@@ -3704,9 +3704,9 @@ MonoBehaviour:
   onComplete:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Popup, Assembly-CSharp
-        m_MethodName: OnTriggerX
+      - m_Target: {fileID: 2367751463356427707}
+        m_TargetAssemblyTypeName: SeasonDetailPopup, Assembly-CSharp
+        m_MethodName: OnClickHome
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6694,7 +6694,19 @@ MonoBehaviour:
       m_Calls: []
   onComplete:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2367751463356427707}
+        m_TargetAssemblyTypeName: SeasonDetailPopup, Assembly-CSharp
+        m_MethodName: OnClickHelp
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTweenCreated:
     m_PersistentCalls:
       m_Calls: []
@@ -6953,6 +6965,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: SeasonInfoCellView
       objectReference: {fileID: 0}
+    - target: {fileID: 2957643904922938909, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2957643904922938909, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2957643904922938909, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7880481072860060157, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -7035,6 +7059,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7880481072860060157, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8416130494451842173, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8416130494451842173, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8416130494451842173, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
+      propertyPath: m_LocalScale.z
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

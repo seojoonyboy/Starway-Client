@@ -7240,6 +7240,9 @@ namespace com.snowballs.SWHJ.client.model
         private List<ScoreModeInfoSon> notExpiredSeasons;
         private ScoreModeInfoSon lastExpiredSeason;
 
+        // 스코어 모드 시즌 정보
+        private Dictionary<int, SeasonScoreRankDto> seasonScoreRankMap;
+
         public List<ScoreModeInfoSon> NotExpiredSeasons
         {
             get
@@ -7266,6 +7269,7 @@ namespace com.snowballs.SWHJ.client.model
         
         public ScoreModeStorage()
         {
+            this.seasonScoreRankMap = new Dictionary<int, SeasonScoreRankDto>();
             this.UpdateDisplayList();
         }
         
@@ -7282,6 +7286,16 @@ namespace com.snowballs.SWHJ.client.model
                     (x.DT_StartAt < SBTime.Instance.ServerTime) &&
                     (x.DT_AdjustEndAt > SBTime.Instance.ServerTime)
                 );
+
+            if(this.NotExpiredSeasons != null && this.NotExpiredSeasons.Count > 0)
+            {
+                int seasonCode = this.NotExpiredSeasons[0].Code;
+
+                if(seasonCode > 1)
+                {
+                    this.LastExpiredSeason = SBDataSheet.Instance.ScoreModeInfoSon[seasonCode - 1];
+                }
+            }
         }
 
         public bool IsAdjustTime(int stageModeInfoCode)
@@ -7295,6 +7309,64 @@ namespace com.snowballs.SWHJ.client.model
             else return false;
         }
         
+        public void SetSeasonScoreRankData(int seasonCode, SeasonScoreRankDto dto)
+        {
+            if(this.seasonScoreRankMap.ContainsKey(seasonCode))
+            {
+                this.seasonScoreRankMap[seasonCode] = dto;
+            }
+            else
+            {
+                this.seasonScoreRankMap.Add(seasonCode, dto);
+            }
+        }
+
+        public SeasonScoreRankDto GetSeasonScoreRankData(int seasonCode)
+        {
+            if (this.seasonScoreRankMap.ContainsKey(seasonCode))
+            {
+               return this.seasonScoreRankMap[seasonCode];
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+        public void AddAllClearReward(int seasonCode)
+        {
+            if(!GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards.Contains(seasonCode))
+            {
+                var list = GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards.ToList();
+                list.Add(seasonCode);
+
+                GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards = list.ToArray();
+            }
+        }
+        public bool CheckAllClearReward(int seasonCode)
+        {
+            return GameStorage.PlayerStorage.PlayerSubDto.stageScoreAllClearRewards.Contains(seasonCode);
+        }
+
+
+        public void AddSeasonReward(int seasonCode)
+        {
+            if (!GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards.Contains(seasonCode))
+            {
+                var list = GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards.ToList();
+                list.Add(seasonCode);
+
+                GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards = list.ToArray();
+            }
+        }
+
+        public bool CheckSeasonReward(int seasonCode)
+        {
+            return GameStorage.PlayerStorage.PlayerSubDto.stageScoreSeasonRewards.Contains(seasonCode);
+        }
+
+
         public bool CanActivateScoreModeButton()
         {
             return this.NotExpiredSeasons.Count > 0;

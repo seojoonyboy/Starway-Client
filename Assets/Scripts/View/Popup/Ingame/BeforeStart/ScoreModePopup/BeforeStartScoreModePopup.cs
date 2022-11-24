@@ -20,6 +20,8 @@ using UnityEngine.UI;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
+using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.presenter;
 
 public class BeforeStartScoreModePopup : Popup
 {
@@ -45,18 +47,33 @@ public class BeforeStartScoreModePopup : Popup
     private const float bgTextureWidth = 1661.0f;
     private const float bgTextureHeight = 1920.0f;
 
+    [SerializeField] private GameObject stageObj;
+    [SerializeField] private TextMeshProUGUI finishText;
+
     [SerializeField] private GameObject arrowObj;
 
     [SerializeField] private GameObject leftButton;
     [SerializeField] private GameObject rightButton;
 
+    [SerializeField] private GameObject group;
+
+    [SerializeField] private Button allClearRewardButton;
+    [SerializeField] private GameObject allClearReceivedButton;
+
     private int currentInfoDataIndex = 0;
     bool isTween = false;
+
+    bool isFirstSeason = false;
 
     public new class Params : Popup.Params
     {
         public int scoreModeInfoCode;
         public LobbyView lobbyView;
+    }
+
+    private void Start()
+    {
+        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, group);
     }
 
     public override void OnOpen()
@@ -67,7 +84,8 @@ public class BeforeStartScoreModePopup : Popup
         this.lobbyView = pB.lobbyView;
 
         this.SetSeasonData(pB);
-        this.RefreshUserInfoView();
+        this.RefreshUserInfoView(pB);
+        this.SetRewardButton(pB);
         this.InitLocales(pB);
         this.InitBg();
 
@@ -81,6 +99,7 @@ public class BeforeStartScoreModePopup : Popup
         int eventLocaleCode = GameStorage.ScoreModeStorage.GetScoreModeInfo(p.scoreModeInfoCode).AllClearLocale;
         this.footerMissionText.text = LocaleController.GetEventLocale(eventLocaleCode);
         this.footerMissionButtonText.text = LocaleController.GetSystemLocale(416);
+        this.finishText.text = "종료된 시즌입니다.";
     }
 
     public void RefreshSeasonInfoView()
@@ -89,21 +108,75 @@ public class BeforeStartScoreModePopup : Popup
         this.SetSeasonData(pB);
     }
 
-    public void RefreshUserInfoView()
+    public void RefreshUserInfoView(Params p)
     {
         BeforeStartScoreModeUserInfoView.Param infoViewParam = new BeforeStartScoreModeUserInfoView.Param();
         infoViewParam.userNickname = GameStorage.PlayerStorage.PlayerName;
-        infoViewParam.scoreValue = 99999999;
-        infoViewParam.rankValue = 10;
-        infoViewParam.rankPercentage = 20;
+
+        var data = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p.scoreModeInfoCode);
+
+        infoViewParam.scoreValue = 0;
+        infoViewParam.rankValue = (data.rank == -1) ? "-" : data.rank.ConvertCommaString();
+        infoViewParam.rankPercentage =(data.rate.Equals("-Infinity")) ? "-" : data.rate;
         this.userInfoView.Refresh(infoViewParam);
+    }
+
+    public void SetRewardButton(Params p)
+    {
+        var stageDataList = SBDataSheet.Instance.ScoreModeInfoSon[p.scoreModeInfoCode].GetSeasonStage();
+
+        var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p.scoreModeInfoCode);
+
+        bool isAllClearReward = true;
+
+        if (stageScoreData != null && stageScoreData.stages != null)
+        {
+            for (int i = 0; i < stageDataList.Count; i++)
+            {
+                var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == i + 1);
+                if (stage == null)
+                {
+                    isAllClearReward = false;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            isAllClearReward = false;
+        }
+        
+        if(isAllClearReward)
+        {
+            if(GameStorage.ScoreModeStorage.CheckAllClearReward(p.scoreModeInfoCode))
+            {
+                this.allClearRewardButton.gameObject.SetActive(false);
+                this.allClearReceivedButton.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.allClearRewardButton.gameObject.SetActive(true);
+                this.allClearRewardButton.interactable = true;
+
+                this.allClearReceivedButton.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            this.allClearRewardButton.gameObject.SetActive(true);
+            this.allClearRewardButton.interactable = false;
+
+            this.allClearReceivedButton.gameObject.SetActive(false);
+        }
     }
 
     private void SetSeasonData(Params pB)
     {
         int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
 
-        if(seasonCount == 1)
+        this.isFirstSeason = (seasonCount == 1) ? true : false;
+
+        if (seasonCount == 1)
         {
             this.arrowObj.gameObject.SetActive(false);
         }
@@ -123,13 +196,13 @@ public class BeforeStartScoreModePopup : Popup
         {
             ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
 
-            ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
-                      .Find(x => x.Code == 1);
+            ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons.Find(x => x.Code == pB.scoreModeInfoCode);
             OnClickSeasonDetailButton(scoreModeInfoSon);
         }, (dataIndex) =>
         {
             currentInfoDataIndex = dataIndex;
             this.CheckArrowButton(currentInfoDataIndex);
+            this.RefreshSeasonInfo(currentInfoDataIndex);
         });
 
         this.CheckArrowButton(currentInfoDataIndex);
@@ -200,6 +273,25 @@ public class BeforeStartScoreModePopup : Popup
             this.leftButton.gameObject.SetActive(true);
             this.rightButton.gameObject.SetActive(false);
         }
+
+        if(!isFirstSeason)
+        {
+            if (index == 0)
+            {
+                this.stageObj.gameObject.SetActive(false);
+                this.finishText.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.stageObj.gameObject.SetActive(true);
+                this.finishText.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            this.stageObj.gameObject.SetActive(true);
+            this.finishText.gameObject.SetActive(false);
+        }
     }
 
     private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
@@ -259,6 +351,11 @@ public class BeforeStartScoreModePopup : Popup
                     param.viewState = SeasonInfoCellView.ViewState.Playing;
 
                     // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
+                    // 3시즌부터 시작한사람은 어떻게 처리 되지?
+                    if (!GameStorage.ScoreModeStorage.CheckSeasonReward(GameStorage.ScoreModeStorage.LastExpiredSeason.Code))
+                    {
+                        param.viewState = SeasonInfoCellView.ViewState.Reward;
+                    }
                 }
                 else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
                 {
@@ -271,8 +368,6 @@ public class BeforeStartScoreModePopup : Popup
             if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
             {
                 param.viewState = SeasonInfoCellView.ViewState.Playing;
-
-                // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
             }
             else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
             {
@@ -337,9 +432,11 @@ public class BeforeStartScoreModePopup : Popup
 
     private IEnumerator SetStageData(Params pB)
     {
+        int seasonStageBundle = SBDataSheet.Instance.ScoreModeInfoSon[pB.scoreModeInfoCode].SeasonStage;
+
         var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
             .ToList()
-            .FindAll(x => x.Bundle == 1)        //TODO pB.ScoreMode로 변경
+            .FindAll(x => x.Bundle == seasonStageBundle)        //TODO pB.ScoreMode로 변경
             .ToList();
 
         List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
@@ -370,13 +467,59 @@ public class BeforeStartScoreModePopup : Popup
                 .GetSystemLocale(411)
                 .Replace("{0}", (dataIndex + 1).ToString());
 
+            var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(pB.scoreModeInfoCode);
+
+            int rank1Score = 0;
+            int myScore = 0;
+            long playtime = 0;
+            bool isLock = false;
+
+            if (stageScoreData != null && stageScoreData.stages != null)
+            {
+                var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == dataIndex + 1);
+
+                if (stage != null)
+                {
+                    rank1Score = stage.top1Score;
+                    myScore = stage.score;
+                    playtime = stage.playtime;
+                }
+                else
+                {
+   
+                }
+            }
+
+            if(dataIndex == 0)
+            {
+                isLock = false;
+            }
+            else
+            {
+                if (stageScoreData != null && stageScoreData.stages != null)
+                {
+                    var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == dataIndex);
+
+                    if (stage != null)
+                    {
+                        isLock = false;
+                    }
+                    else
+                    {
+                        isLock = true;
+                    }
+                }
+            }
+
             newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
-            newData.rank1ScoreText = "999,999,999";
+            newData.rank1ScoreText = rank1Score.ConvertCommaString();
 
             newData.myScoreHeaderText = LocaleController.GetSystemLocale(414);
-            newData.myScoreText = "1,500";
+            newData.myScoreText = myScore.ConvertCommaString();
 
             newData.startButtonText = LocaleController.GetSystemLocale(415);
+
+            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), playtime);
 
             newData.tweenType = Ease.OutQuint;
             newData.collapsedSize = 140;
@@ -386,7 +529,7 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.stageData = stageData;
 
-            //newData.isLock = (dataIndex > 0);
+            newData.isLock = isLock;
 
             try
             {
@@ -539,7 +682,9 @@ public class BeforeStartScoreModePopup : Popup
         });
 
         this.CheckArrowButton(currentInfoDataIndex);
+        this.RefreshSeasonInfo(currentInfoDataIndex);
         CommonProcessController.PlayButtonSound();
+
        // CompleteCallback(this.pageIndex);
     }
 
@@ -570,7 +715,27 @@ public class BeforeStartScoreModePopup : Popup
         });
 
         this.CheckArrowButton(currentInfoDataIndex);
+        this.RefreshSeasonInfo(currentInfoDataIndex);
         CommonProcessController.PlayButtonSound();
+    }
+
+
+    public void RefreshSeasonInfo(int index)
+    {
+        if(!isFirstSeason)
+        {
+            if(index == 0)
+            {
+                Params param = new Params();
+                param.scoreModeInfoCode = GameStorage.ScoreModeStorage.LastExpiredSeason.Code;
+                this.RefreshUserInfoView(param);
+            }
+            else
+            {
+                Params param = this.paramBuffer as Params;
+                this.RefreshUserInfoView(param);
+            }
+        }
     }
 
     public void OnClickShowReward()
@@ -589,10 +754,84 @@ public class BeforeStartScoreModePopup : Popup
            // GoodsView.Instance.Show();
         });
     }
-
-    public void OnClickReceiveReward()
+    public void OnClickSeasonReward()
     {
+        Params param = this.paramBuffer as Params;
 
+        var data = GameStorage.ScoreModeStorage.LastExpiredSeason;
+
+        LoadingIndicator.Show();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+        
+        CodeDto dto = new CodeDto(data.Code);
+
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.SeasonReward(requestDto, (response) =>
+        {
+            LoadingIndicator.Hide();
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                ViewController.OpenRewardPopup(response.data, () =>
+                {
+                    GameStorage.ItemStorage.GetReward(response.data);
+                });
+
+                GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+
+                this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
+            }
+            else
+            {
+
+            }
+        });
+    }
+
+    public void OnClickAllClearReward()
+    {
+        Params param = this.paramBuffer as Params;
+
+        LoadingIndicator.Show();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        CodeDto dto = new CodeDto(param.scoreModeInfoCode);
+
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.AllClearReward(requestDto, (response) =>
+        {
+            LoadingIndicator.Hide();
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                ViewController.OpenRewardPopup(response.data, () =>
+                {
+                    GameStorage.ItemStorage.GetReward(response.data);
+                });
+
+                GameStorage.ScoreModeStorage.AddAllClearReward(param.scoreModeInfoCode);
+                this.SetRewardButton(param);
+            }
+            else
+            {
+                
+            }
+        });
+    }
+
+    public void OnClickHelp()
+    {
+        HelpPopup.Params param = new HelpPopup.Params();
+
+        param.Code = 120;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+        param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
+
+        this.Hide();
+        var popup = Popup.Load("HelpPopup", param, (popup, result) =>
+        {
+            this.Show();
+        });
     }
 
     public override void OnTriggerOk()

@@ -536,14 +536,54 @@ namespace com.snowballs.SWHJ.presenter
 
             if (SBTime.Instance.ServerTime >= data.DT_StartAt && SBTime.Instance.ServerTime <= data.DT_AdjustEndAt)
             {
-                p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-                p.lobbyView = this.mainSceneView as LobbyView;
+                var networkManager = GameScene.Instance.NetworkManager;
 
-                Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+                LoadingIndicator.Show();
+
+                CommonProcessController.SeasonRank(data.Code, (success) =>
                 {
-                    GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                    if (success)
+                    {
+                        p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+                        p.lobbyView = this.mainSceneView as LobbyView;
 
-                    GoodsView.Instance.Show();
+                        if (GameStorage.ScoreModeStorage.LastExpiredSeason == null)
+                        {
+                            LoadingIndicator.Hide();
+                            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+                            {
+                                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+
+                                GoodsView.Instance.Show();
+                            });
+                        }
+                        else
+                        {
+                            CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
+                            {
+                                LoadingIndicator.Hide();
+                                if (success)
+                                {
+                                    Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
+                                    {
+                                        GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+
+                                        GoodsView.Instance.Show();
+                                    });
+                                }
+                                else
+                                {
+                           
+                                    SBDebug.Log("실패.");
+                                }
+                            });
+                        }
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        SBDebug.Log("실패.");
+                    }
                 });
             }
             else

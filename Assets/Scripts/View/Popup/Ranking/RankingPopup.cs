@@ -28,7 +28,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
 
     private void Start()
     {
-        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, ranking);
+        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, ranking);
     }
 
     public override void OnOpen()

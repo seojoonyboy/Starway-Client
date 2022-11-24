@@ -1227,6 +1227,7 @@ MonoBehaviour:
   playIcon: {fileID: 21300000, guid: fc677e6e8d2b73046a90adc148b02f3c, type: 3}
   timeAttackHeaderObj: {fileID: 6801067541860786336}
   missionInfoHeaderObj: {fileID: 3632202507180241896}
+  missionHeaderText: {fileID: 118508056658235628}
   timeAttackHeaderValueText: {fileID: 8321405960499514325}
   missionHeaderValueText: {fileID: 3292633295160277029}
   missionIconParent: {fileID: 1720138810760856341}
@@ -2010,7 +2011,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -10, y: 0}
+  m_AnchoredPosition: {x: -16, y: 0}
   m_SizeDelta: {x: 217, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &8691303550783984847

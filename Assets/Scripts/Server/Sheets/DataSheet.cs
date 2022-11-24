@@ -913,6 +913,9 @@ namespace Snowballs.Sheets
 		private SheetData<VoiceResource> _VoiceResource;
 		public SheetData<VoiceResource> VoiceResource { get { return _VoiceResource; } }
 
+		private SheetData<WishPointInfoSon> _WishPointInfoSon;
+		public SheetData<WishPointInfoSon> WishPointInfoSon { get { return _WishPointInfoSon; } }
+
 		public void SetData(String name, byte[] data)
 		{
 			byte[] decrypted = SBCrypto.DecryptData(data);
@@ -1546,6 +1549,11 @@ namespace Snowballs.Sheets
 				case "VoiceResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<VoiceResource>>(json);
 					_VoiceResource = new SheetData<VoiceResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "WishPointInfoSon": {
+					var sheet = JsonUtility.FromJson<SheetInfo<WishPointInfoSon>>(json);
+					_WishPointInfoSon = new SheetData<WishPointInfoSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 			}

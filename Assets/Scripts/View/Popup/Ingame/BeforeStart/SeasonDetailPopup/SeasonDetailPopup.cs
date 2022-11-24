@@ -206,4 +206,28 @@ public class SeasonDetailPopup : Popup
             }
         });
     }
+
+
+    public void OnClickHelp()
+    {
+        HelpPopup.Params param = new HelpPopup.Params();
+
+        param.Code = 121;
+        param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+        param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
+
+        Params pB = this.paramBuffer as Params;
+        pB.parentPopup.Hide();
+        this.Hide();
+        var popup = Popup.Load("HelpPopup", param, (popup, result) =>
+        {
+            pB.parentPopup.Show();
+            this.Show();
+        });
+    }
+
+    public void OnClickHome()
+    {
+        PopupRoot.Instance.CloseForcedAllPopup();        
+    }
 }
