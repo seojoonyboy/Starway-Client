@@ -93,6 +93,8 @@ public class IngameCardSmallView : CardView
     {
         this.buttonComp.interactable = true;
         var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
+        
+        if(clipInfo.Length == 0) return;
         if (clipInfo[0].clip.name != "Glow")
         {
             GetComponent<Animator>().Play("Glow");
@@ -103,6 +105,8 @@ public class IngameCardSmallView : CardView
     {
         this.buttonComp.interactable = false;
         var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
+        
+        if(clipInfo.Length == 0) return;
         if (clipInfo[0].clip.name != "Default")
         {
             GetComponent<Animator>().Play("Default");

@@ -12,6 +12,7 @@ using Snowballs.Sheets.Data;
 public class BaseIngameCardSkillController : BaseController
 {
     protected List<MyCardStorage.CardItem> leaderCards;
+    protected List<MyCardStorage.CardItem> battleCards;
     protected Action<IngameCardSmallView.Params> onClickCard;
     private System.Random Random = new System.Random();
     
@@ -176,8 +177,11 @@ public class BaseIngameCardSkillController : BaseController
     {
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         var leaderCards = myCardStorage.LeaderCards;
+        var battleCards = myCardStorage.BattleLeaderCards;
         
         this.leaderCards = leaderCards;
+        this.battleCards = battleCards;
+        
         this.onClickCard = p.onClickCard;
     }
 }

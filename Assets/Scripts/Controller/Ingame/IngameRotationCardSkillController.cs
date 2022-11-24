@@ -36,23 +36,23 @@ namespace com.snowballs.Controller
 
         private void InitDeck()
         {
-            if(this.leaderCards == null || SBDataSheet.Instance.CardSkill == null) return;
-            this.leaderCards.RemoveAll(x => x == null);
+            if(this.battleCards == null || SBDataSheet.Instance.CardSkill == null) return;
+            this.battleCards.RemoveAll(x => x == null);
             
             GameObject poolObj = this.poolArea.transform.GetChild(0).gameObject;
             this.cardObjs = new GameObject[this.MAX_SLOT_NUM];
             this.cardDeck = new int[this.MAX_SLOT_NUM];
             
             int emptyIndex = -1;
-            for (int i = 0; i < this.leaderCards.Count; i++)
+            for (int i = 0; i < this.battleCards.Count; i++)
             {
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
                 this.cardObjs[i] = cardObj;
                 
                 IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
 
-                cardObj.name = this.leaderCards[i].cardID.ToString();
-                int cardID = leaderCards[i].CardData.Code;
+                cardObj.name = this.battleCards[i].cardID.ToString();
+                int cardID = battleCards[i].CardData.Code;
             
                 //해당 CardID의 SkillSet을 찾는다.
                 CardInfoSon cardInfo = SBDataSheet.Instance.CardInfoSon[cardID];
@@ -62,7 +62,7 @@ namespace com.snowballs.Controller
                 
                 //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
                 CardSkillSetSon targetSkillSet = cardSkillSet.Find(
-                    x => x.GradeType == (int)leaderCards[i].grade
+                    x => x.GradeType == (int)battleCards[i].grade
                 );
 
                 if(targetSkillSet == null) continue;
@@ -70,7 +70,7 @@ namespace com.snowballs.Controller
                 CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
                 
                 //card image Param 세팅
-                MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
+                MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(battleCards[i].Raw);
                 var cardViewParam = ViewController.GetLargeCardView(cardItem);
                 cardView.Refresh(cardViewParam);
                 
@@ -146,7 +146,7 @@ namespace com.snowballs.Controller
                 });
             }
 
-            for (int i = this.leaderCards.Count; i < this.MAX_SLOT_NUM; i++)
+            for (int i = this.battleCards.Count; i < this.MAX_SLOT_NUM; i++)
             {
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
                 cardObj.name = emptyIndex.ToString();
@@ -165,10 +165,10 @@ namespace com.snowballs.Controller
                 cardView.Refresh();
             }
             
-            for (int i = 0; i < this.leaderCards.Count; i++)
+            for (int i = 0; i < this.battleCards.Count; i++)
             {
-                if(this.leaderCards[i] != null)
-                    this.cardDeck[i] = this.leaderCards[i].cardID;
+                if(this.battleCards[i] != null)
+                    this.cardDeck[i] = this.battleCards[i].cardID;
             }
         }
 
