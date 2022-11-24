@@ -92,7 +92,8 @@ namespace com.snowballs.SWHJ.type
 		CardSon = 12,			// 신규 카드.
 		ProfileSon = 13,         // 신규 프로필.
         IdCard= 16,         // 신규 명함.
-    }
+		WishPoint = 17, // 천장 포인트.
+	}
 
 	// 추천상점 상품 타입.
 	public enum RecommendProductType
