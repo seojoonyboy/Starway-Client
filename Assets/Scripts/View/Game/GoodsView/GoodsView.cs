@@ -131,7 +131,7 @@ namespace com.snowballs.SWHJ.client.view
             switch (scene)
             {
                 case SceneController.Scene.Lobby:
-                case SceneController.Scene.SelectCard:
+             //   case SceneController.Scene.SelectCard:
                 case SceneController.Scene.Shop:
                     this.Show();
                     break;

@@ -213,6 +213,8 @@ namespace com.snowballs.SWHJ.presenter
 
                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntrySelectCard);
 
+                    SetGoodsView();
+
                     StartCoroutine(SetMain());
                     break;
             }
@@ -227,6 +229,8 @@ namespace com.snowballs.SWHJ.presenter
             // 이 값때 문에 한프레임 뒤늦게 시작하게 구현.
             float width = this.selectCardView.ScrollerView.transform.parent.GetComponent<RectTransform>().rect.width;//resolutionController.FixedBgRect.rect.width;
 
+            this.CheckEventState();
+
             this.selectCardView.ScrollerView.SetData(displayList.Count, width, (cell, dataIndex) =>
             {
                 return this.GetSelectCardParam(dataIndex);
@@ -237,12 +241,85 @@ namespace com.snowballs.SWHJ.presenter
             }, (dataIndex) =>
             {
                 selectedGachaIndex = dataIndex;
+
+                SetGoodsView();
+
                 this.ScrollViewChanged();
                 this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
+                this.CheckEventState();
             });
 
             this.ScrollViewChanged();
             this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
+    
+        }
+
+        void SetGoodsView()
+        {
+            var type = (GachaType)(GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type);
+
+            if (type == GachaType.Basic)
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.NormalTicket);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                showParam.AddShowList(PaymentItem.Mileage);
+                GoodsView.Instance.Show(showParam);
+            }
+            else
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.EventTicket);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                showParam.AddShowList(PaymentItem.Mileage);
+                GoodsView.Instance.Show(showParam);
+            }
+        }
+
+        int ceilingIndex  = 0;
+
+        private void CheckEventState()
+        {
+            SBDebug.Log("CheckEventState~~~");
+
+            var gachaData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex];
+
+            if(gachaData.StoreData.EventBool)
+            {
+                var ceilingData = GameStorage.PlayerStorage.PlayerSubDto.ceilings.FirstOrDefault(x => x.code == gachaData.StoreData.Code);
+
+                if (ceilingData == null)
+                {
+                    ceilingIndex = 0;
+                }
+                else
+                {
+                    ceilingIndex = ceilingData.value;
+                }
+
+                var ceilingEventData = gachaData.StoreData.GetCardGachaEvent()[ceilingIndex];
+
+                var itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(gachaData.StoreData.Countitem);
+                if (itemCount >= ceilingEventData.Value)
+                {
+                    if(ceilingEventData.RewardType == 1)
+                    {
+                        this.OpenAlarmEventCardPopup(gachaData, ceilingEventData, itemCount);
+                    }
+                    else
+                    {
+                        this.OpenSelectEventCardPopup(gachaData, ceilingEventData, itemCount);
+                    }
+                    /*ViewController.OpenConfirmPopup("", "", (isOk) =>
+                    {
+
+                    });*/
+                }
+                else
+                {
+
+                }
+            }
         }
 
         private void ScrollViewChanged()
@@ -273,9 +350,9 @@ namespace com.snowballs.SWHJ.presenter
                 var eventData = data.StoreData.GetCardGachaEvent();
 
                 param.isReceiveAvaliable = false;
-                param.eventDescText = string.Format(LocaleController.GetLocale(eventData.First().GetProductLocaleByGachaEventLocale()), eventData.First().Value);
-                param.maxValueText = string.Format("/{0}", eventData.First().Value);
-                param.valueText = "0";
+                param.eventDescText = string.Format(LocaleController.GetLocale(eventData[ceilingIndex].GetProductLocaleByGachaEventLocale()), eventData[ceilingIndex].Value);
+                param.maxValueText = string.Format("/{0}", eventData[ceilingIndex].Value);
+                param.valueText = GameStorage.PlayerStorage.GetPlayerItemCount(data.StoreData.Countitem).ConvertCommaString();// "0";
                 param.eventCountTitle = LocaleController.GetSystemLocale(482);
                 param.eventRewardTitle = LocaleController.GetSystemLocale(481);
             }
@@ -298,11 +375,11 @@ namespace com.snowballs.SWHJ.presenter
 
             if (param.type == GachaType.Basic)
             {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.NormalTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Mileage);
-                GoodsView.Instance.Show(showParam);
+                GoodsView.Instance.Show(showParam);*/
 
                 if (GameStorage.PlayerStorage.NormalTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.NormalTicket).Value)
                 {
@@ -332,11 +409,11 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.EventTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Mileage);
-                GoodsView.Instance.Show(showParam);
+                GoodsView.Instance.Show(showParam);*/
 
                 if (GameStorage.PlayerStorage.EventTicket >= SBDataSheet.Instance.GetCardGachaPriceListByBundle(data.StoreData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.EventTicket).Value)
                 {
@@ -675,6 +752,9 @@ namespace com.snowballs.SWHJ.presenter
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
+                                            this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                            this.CheckEventState();
                                             // Tapjoy Custom Event.
                                             if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
                                             {
@@ -702,6 +782,9 @@ namespace com.snowballs.SWHJ.presenter
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
+                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                                this.CheckEventState();
                                                 if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
                                                 {
                                                     for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
@@ -915,6 +998,9 @@ namespace com.snowballs.SWHJ.presenter
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
+                                            this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                            this.CheckEventState();
                                             // Tapjoy Custom Event.
                                             if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
                                             {
@@ -942,6 +1028,9 @@ namespace com.snowballs.SWHJ.presenter
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
+                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                                this.CheckEventState();
                                                 // Tapjoy Custom Event.
                                                 if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
                                                 {
@@ -1402,6 +1491,9 @@ namespace com.snowballs.SWHJ.presenter
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
+                                            this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                            this.CheckEventState();
                                             // Tapjoy Custom Event.
                                             if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
                                             {
@@ -1429,6 +1521,9 @@ namespace com.snowballs.SWHJ.presenter
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
+                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                                this.CheckEventState();
                                                 // Tapjoy Custom Event.
                                                 if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
                                                 {
@@ -1842,7 +1937,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 if (eventData[dataIndex].RewardType == 2)
                 {
-                    this.OpenSelectEventCardPopup(popup, data);
+                    //this.OpenSelectEventCardPopup(popup, data);
                 }
                 else
                 {
@@ -1865,11 +1960,13 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        void OpenSelectEventCardPopup(Popup pop, StoreStorage.CardGachaData data)
+        void OpenSelectEventCardPopup(StoreStorage.CardGachaData data, CardGachaEventSon cardGachaEventData, int itemCount)
         {
             SelectEventCardPopup.Params param = new SelectEventCardPopup.Params();
 
             param.Code = 114;
+
+            GameScene.Instance.LockBackButton();
 
             List<SelectEventCardRowCellView.Params> cardParams = new List<SelectEventCardRowCellView.Params>();
             var cardList = data.StoreData.GetPackageCode();
@@ -1894,9 +1991,9 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             param.items = cardParams;
-            param.isCloseBtnNeed = true;
-            pop.Hide();
 
+            //pop.Hide();
+          //  GameScene.Instance.GoodsView.Hide();
             var popup = Popup.Load("SelectEventCardPopup", param, (popup, result) =>
             {
                 if (result.isOnOk)
@@ -1904,11 +2001,207 @@ namespace com.snowballs.SWHJ.presenter
                     var selectEventCardPopup = (SelectEventCardPopup)popup;
 
                     SBDebug.Log("selectEventCardPopup.SelectedIndex = " + selectEventCardPopup.SelectedIndex);
-                    pop.Close();
+
+                    GameScene.Instance.UnLockBackButton();
+                    if (result.isOnOk)
+                    {
+                        var networkManager = GameScene.Instance.NetworkManager;
+
+                        CeilingDto dto = new CeilingDto(data.StoreData.Code, cardGachaEventData.Code, itemCount);
+
+                        dto.cardCode = cardList[selectEventCardPopup.SelectedIndex].CardCode;
+
+                        RequestDto<CeilingDto> requestDto = new RequestDto<CeilingDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                        LoadingIndicator.Show();
+                        networkManager.Ceiling(requestDto, (ceilingResponse) =>
+                        { 
+                            if (ceilingResponse != null && (ResponseCode)ceilingResponse.code == ResponseCode.OK)
+                            {
+                                var no = data.StoreData.GetCardGachaEvent()[ceilingIndex].OrderIndex;
+                                HistoryDto dto = new HistoryDto("CardGachaEventSon", no);
+                                RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                                networkManager.Ack(requestDto, ackResponse =>
+                                {
+                                    if ((ResponseCode)ackResponse.code == ResponseCode.OK)
+                                    {
+                                        LoadingIndicator.Hide();
+                                        var ceilingData = GameStorage.PlayerStorage.PlayerSubDto.ceilings.FirstOrDefault(x => x.code == data.StoreData.Code);
+
+                                        if (ceilingData == null)
+                                        {
+                                            var ceilingList = GameStorage.PlayerStorage.PlayerSubDto.ceilings.ToList();
+
+                                            CodeValueDto dto = new CodeValueDto(data.StoreData.Code, 1);
+
+                                            ceilingList.Add(dto);
+
+                                            GameStorage.PlayerStorage.PlayerSubDto.ceilings = ceilingList.ToArray();
+                                        }
+                                        else
+                                        {
+                                            int result = ceilingIndex + 1;
+                                            if (result >= data.StoreData.GetCardGachaEvent().Count)
+                                            {
+                                                result = 0;
+                                            }
+                                            ceilingData.value = result;
+                                        }
+
+                                        ViewController.OpenRewardPopup(ceilingResponse.data, () =>
+                                        {                              
+                                            // 얻은 상품을 셋팅한다.
+                                            GameStorage.ItemStorage.GetReward(ceilingResponse.data);
+
+                                            this.CheckEventState();
+
+                                            this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                        //    GameScene.Instance.GoodsView.Show();
+                                        });
+                                    }
+                                    else
+                                    {
+                                        LoadingIndicator.Hide();
+                                       // GameScene.Instance.GoodsView.Show();
+                                        // ack 실패.
+                                    }
+                                });
+                            }
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                             //   GameScene.Instance.GoodsView.Show();
+                                // Ceiling 실패.
+                            }
+                        });
+                    }
+
                 }
                 else
                 {
-                    pop.Show();
+                    //pop.Show();
+                }
+            });
+        }
+
+        void OpenAlarmEventCardPopup(StoreStorage.CardGachaData data, CardGachaEventSon cardGachaEventData, int itemCount)
+        {
+            AlarmEventCardPopup.Params param = new AlarmEventCardPopup.Params();
+
+            param.Code = 127;
+            var popupData = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.contextLocaleCode = popupData[0].DesLocale;
+            param.sideContextLocaleCode = popupData[1].DesLocale;
+            param.yesBtnLocaleCode = popupData[3].DesLocale;
+
+            GameScene.Instance.LockBackButton();
+
+            List<SelectEventCardRowCellView.Params> cardParams = new List<SelectEventCardRowCellView.Params>();
+            var cardList = data.StoreData.GetPackageCode();
+
+            for (int i = 0; i < cardList.Count; i++)
+            {
+                if (cardList[i].EventBoolean)
+                {
+                    SelectEventCardRowCellView.Params itemParam = new SelectEventCardRowCellView.Params();
+
+                    itemParam.cardParam = new CardSmallView.Params();
+
+                    SonCardDto dto = new SonCardDto(cardList[i].CardCode, 0, 0, 0, null, null, "", "", "");
+                    MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(dto);
+
+                    itemParam.cardParam = ViewController.GetSmallCardView(cardItem);
+                    itemParam.nameText = cardItem.CardName;
+                    itemParam.isSelected = false;
+                    itemParam.isCount = false;
+                    cardParams.Add(itemParam);
+                }
+            }
+
+            param.items = cardParams;
+
+            //pop.Hide();
+
+           // GameScene.Instance.GoodsView.Hide();
+            var popup = Popup.Load("AlarmEventCardPopup", param, (popup, result) =>
+            {
+                GameScene.Instance.UnLockBackButton();
+
+                if (result.isOnOk)
+                {
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    CeilingDto dto = new CeilingDto(data.StoreData.Code, cardGachaEventData.Code, itemCount);
+
+                    RequestDto<CeilingDto> requestDto = new RequestDto<CeilingDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+                    networkManager.Ceiling(requestDto, (ceilingResponse) =>
+                    {
+                       
+                        if (ceilingResponse != null && (ResponseCode)ceilingResponse.code == ResponseCode.OK)
+                        {
+                            var no = data.StoreData.GetCardGachaEvent()[ceilingIndex].OrderIndex;
+                            HistoryDto dto = new HistoryDto("CardGachaEventSon", no);
+                            RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                            networkManager.Ack(requestDto, ackResponse =>
+                            {
+                                if ((ResponseCode)ackResponse.code == ResponseCode.OK)
+                                {
+                                    LoadingIndicator.Hide();
+
+                                    var ceilingData = GameStorage.PlayerStorage.PlayerSubDto.ceilings.FirstOrDefault(x => x.code == data.StoreData.Code);
+
+                                    if (ceilingData == null)
+                                    {
+                                        var ceilingList = GameStorage.PlayerStorage.PlayerSubDto.ceilings.ToList();
+
+                                        CodeValueDto dto = new CodeValueDto(data.StoreData.Code, 1);
+
+                                        ceilingList.Add(dto);
+
+                                        GameStorage.PlayerStorage.PlayerSubDto.ceilings = ceilingList.ToArray();
+                                    }
+                                    else
+                                    {
+                                        int result = ceilingIndex + 1;
+                                        if (result >= data.StoreData.GetCardGachaEvent().Count)
+                                        {
+                                            result = 0;
+                                        }
+                                        ceilingData.value = result;
+                                    }
+
+                                    ViewController.OpenRewardPopup(ceilingResponse.data, () =>
+                                    {          
+                                        // 얻은 상품을 셋팅한다.
+                                        GameStorage.ItemStorage.GetReward(ceilingResponse.data);
+
+                                        this.CheckEventState();
+
+                                        this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+
+                                       // GameScene.Instance.GoodsView.Show();
+                                    });
+                                }
+                                else
+                                {
+                                    LoadingIndicator.Hide();
+                                  //  GameScene.Instance.GoodsView.Show();
+                                    // ack 실패.
+                                }
+                            });
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                          //  GameScene.Instance.GoodsView.Show();
+                            // Ceiling 실패.
+                        }
+                    });
                 }
             });
         }

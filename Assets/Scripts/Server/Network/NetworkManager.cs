@@ -892,6 +892,14 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void Ceiling(RequestDto<CeilingDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameGacha.SonCeiling(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 
 		public void BuyDiamond(RequestDto<StoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
 		{
