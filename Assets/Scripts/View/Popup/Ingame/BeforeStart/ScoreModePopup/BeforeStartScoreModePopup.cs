@@ -497,7 +497,14 @@ public class BeforeStartScoreModePopup : Popup
 
                     if (stage != null)
                     {
-                        isLock = false;
+                        if (stage.score <= 0)
+                        {
+                            isLock = true;
+                        }
+                        else
+                        {
+                            isLock = false;
+                        }
                     }
                     else
                     {
@@ -514,7 +521,7 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.startButtonText = LocaleController.GetSystemLocale(415);
 
-            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), playtime);
+            newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), (Math.Truncate(playtime / 1000d)));
 
             newData.tweenType = Ease.OutQuint;
             newData.collapsedSize = 140;
