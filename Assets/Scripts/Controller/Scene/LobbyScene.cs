@@ -1179,10 +1179,7 @@ namespace com.snowballs.SWHJ.presenter
                         CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
                     }
 
-                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0 && !PopupRoot.Instance.IsPopupExist())
-                    {
-                        StartCoroutine(ShowCoinEffect());                                            
-                    }
+                   
 
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
@@ -1212,7 +1209,12 @@ namespace com.snowballs.SWHJ.presenter
 
                     if(GameStorage.PlayerStorage.StageClearHeartCount > 0)
                         StartCoroutine(ShowHeartIngameGainEffect());
-                    
+
+                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0 && !PopupRoot.Instance.IsPopupExist())
+                    {
+                        StartCoroutine(ShowCoinEffect());
+                    }
+
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
 
