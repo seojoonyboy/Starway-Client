@@ -530,6 +530,7 @@ public class PassItemView : EnhancedScrollerCellView
                 var networkManager = GameScene.Instance.NetworkManager;
                 networkManager.Ack(historyReqDto, ackResponse =>
                 {
+                    GameStorage.PlayerStorage.PlayerSubDto.pass.canReceiveBonus = false;
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
                         SBDebug.Log("<color=green>수령 Ack 완료</color>");
