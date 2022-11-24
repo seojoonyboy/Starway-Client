@@ -17,7 +17,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private RankingItemView myRankView;
-    [SerializeField] private GameObject ranking;
+    [SerializeField] private GameObject SceneAppearEffectImage;
     [SerializeField] private GameObject blur;
 
     public static RankPlayerDto _player = null;
@@ -28,7 +28,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
 
     private void Start()
     {
-        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1f, ranking);
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1f, SceneAppearEffectImage);
     }
 
     public override void OnOpen()

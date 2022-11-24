@@ -56,7 +56,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
     private void Start()
     {
-        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR,1f,mailBox);
+        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE,1f,mailBox);
     }
 
     public override void OnOpen()

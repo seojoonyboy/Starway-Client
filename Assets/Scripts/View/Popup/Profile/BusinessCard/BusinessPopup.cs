@@ -42,7 +42,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     // 기본 Cell의 높이 값.
     [SerializeField] private float buscellheight=162.9f;
-    [SerializeField] private GameObject bg;
     [SerializeField] private GameObject filterPlus;
     [SerializeField] private GameObject shadowImage;
 
@@ -68,11 +67,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         instance = this;
 
         this.scroller.Delegate = this;
-        
-        base.OnOpen();
-        SetData();
-        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f,bg);
-
         if (screenMaxCount < 25)
         {
             screenMaxCount = 24;
@@ -81,6 +75,12 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         {
             screenMaxCount = scroller.EndDataIndex * 3;
         }
+
+        base.OnOpen();
+        SetData();
+        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f,bg);
+
+        
        
     }
 
