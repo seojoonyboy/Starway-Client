@@ -294,11 +294,21 @@ public class PassItemView : EnhancedScrollerCellView
                     //프리미엄 구동중이 아닌경우
                     else
                     {
-                        this.premiumReceiveButton.onClick.RemoveAllListeners();
-                        this.premiumReceiveButton.onClick.AddListener(() =>
+                        if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward].ItemType == 3)
                         {
-                            this.passPopup.ToastMessage(22);
-                        });
+                            this.premiumReceiveButton.onClick.RemoveAllListeners();
+                            this.premiumReceiveButton.onClick.AddListener(
+                                () => this.OnClickToDescriptionModal(false)
+                            );
+                        }
+                        else
+                        {
+                            this.premiumReceiveButton.onClick.RemoveAllListeners();
+                            this.premiumReceiveButton.onClick.AddListener(() =>
+                            {
+                                this.passPopup.ToastMessage(22);
+                            });
+                        }
                     }
                 }
                 //수령 불가능한 레벨
