@@ -3274,8 +3274,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 315.83392, y: -95.19998}
-  m_SizeDelta: {x: 133.4991, y: 24.7651}
+  m_AnchoredPosition: {x: 315.83392, y: -89.19998}
+  m_SizeDelta: {x: 133.4991, y: 35.2174}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &545026043
 MonoBehaviour:
@@ -3363,7 +3363,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &545026044
@@ -5075,8 +5075,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 315.83392, y: -88.99998}
-  m_SizeDelta: {x: 133.4991, y: 24.7651}
+  m_AnchoredPosition: {x: 315.83392, y: -76.19995}
+  m_SizeDelta: {x: 133.4991, y: 31.436}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &869560377
 MonoBehaviour:
@@ -9312,8 +9312,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 186.9, y: -89}
-  m_SizeDelta: {x: 97.9291, y: 28.4321}
+  m_AnchoredPosition: {x: 186.9, y: -76.2}
+  m_SizeDelta: {x: 97.9291, y: 36.0907}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1716150292
 MonoBehaviour:
@@ -9362,7 +9362,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 19.6
+  m_fontSize: 24.9
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -9549,8 +9549,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 186.9, y: -95.2}
-  m_SizeDelta: {x: 97.9291, y: 28.4321}
+  m_AnchoredPosition: {x: 186.9, y: -89.2}
+  m_SizeDelta: {x: 97.9291, y: 40.4321}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1762174611
 MonoBehaviour:
@@ -9599,7 +9599,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 19.6
+  m_fontSize: 25.05
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
