@@ -111,7 +111,7 @@ public class StageController : BaseController
             if(InGameController.selectedScoreStageDto == null) return;
 
             int level = InGameController.selectedScoreStageDto.stage;
-            Int32 stageInfoBgIndex = SBDataSheet.Instance.StageInfo[level].BGImage;
+            Int32 stageInfoBgIndex = SBDataSheet.Instance.ScoreModeStageSon[level].BGImage;
             string localeAddress = SBDataSheet.Instance.StageResource[stageInfoBgIndex].Address;
             var filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
