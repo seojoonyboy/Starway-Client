@@ -218,7 +218,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.levelHeaderText.text = LocaleController.GetSystemLocale(411)
             .Replace("{0}", p.scoreModeStageSon.Code.ToString());
 
-        this.boosterItemHeaderText.text = LocaleController.GetSystemLocale(450);
+        this.boosterItemHeaderText.text = LocaleController.GetSystemLocale(459);
         this.startButtonText.text = LocaleController.GetSystemLocale(415);
         this.autoEquipButtonText.text = LocaleController.GetSystemLocale(460);
 
