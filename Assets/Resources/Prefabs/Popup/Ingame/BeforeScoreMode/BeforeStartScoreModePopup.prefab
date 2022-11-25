@@ -1339,7 +1339,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7965687298498574733}
         m_TargetAssemblyTypeName: BeforeStartScoreModePopup, Assembly-CSharp
-        m_MethodName: OnClickReceiveReward
+        m_MethodName: OnClickAllClearReward
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1855,6 +1855,7 @@ MonoBehaviour:
   allClearRewardButton: {fileID: 3100840258655902703}
   allClearReceivedButton: {fileID: 5578853375505975491}
   SceneAppearEffectImage: {fileID: 6220191916099665889}
+  scoreModeInfoCode: 0
 --- !u!114 &3755547175994003737
 MonoBehaviour:
   m_ObjectHideFlags: 0
