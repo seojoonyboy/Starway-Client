@@ -793,8 +793,10 @@ public class BeforeStartScoreModePopup : Popup
             LoadingIndicator.Hide();
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
+                this.Hide();
                 ViewController.OpenRewardPopup(response.data, () =>
                 {
+                    this.Show();
                     GameStorage.ItemStorage.GetReward(response.data);
                 });
 
@@ -825,8 +827,10 @@ public class BeforeStartScoreModePopup : Popup
             LoadingIndicator.Hide();
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
+                this.Hide();
                 ViewController.OpenRewardPopup(response.data, () =>
                 {
+                    this.Show();
                     GameStorage.ItemStorage.GetReward(response.data);
                 });
 

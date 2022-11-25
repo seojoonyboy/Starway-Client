@@ -72,7 +72,14 @@ namespace com.snowballs.SWHJ.client.view
                 this.profile.SetTexture(param.profilePath, true);
             }
 
-            if(param.rank <= 3)
+            if (param.rank == -1)
+            {
+                this.rankTopImage.gameObject.SetActive(false);
+
+                this.rank.gameObject.SetActive(true);
+                this.rank.text = "-";
+            }
+            else if (param.rank <= 3)
             {
                 this.rankTopImage.gameObject.SetActive(true);
                 this.rankTopImage.sprite = this.rankTopSprites.GetSprite(param.rank - 1);

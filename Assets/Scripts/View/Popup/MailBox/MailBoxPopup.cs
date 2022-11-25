@@ -75,6 +75,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
             this.LoadData(pB.posts);
 
         pB.isADAvailable = GameStorage.ADStorage.IsEnable(ADType.Message);
+        
 
         if (pB.isADAvailable)
         {
@@ -85,14 +86,14 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
             this.adContext.text = string.Format(LocaleController.GetSystemLocale(10002), LocaleController.GetLocale(data.GetItemProductionByItem().GetItemLocaleByNameLocale()), data.Quantity.ConvertCommaString());
             this.adViewText.text = LocaleController.GetSystemLocale(10003);
-            //this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1140f);
+            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 0f);
             //this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, value);
             //this.scroller.transform.localPosition = new Vector3(0, 410f, 0);
         }
         else
         {
             this.adItem.gameObject.SetActive(false);
-            //this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 1388f);
+            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 520f);
             //this.scroller.transform.localPosition = new Vector3(0, 660f, 0);
         }
 
@@ -265,13 +266,13 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
     {
         base.OnTriggerX();
 
-        GoodsView.Instance.Hide();
+        //GoodsView.Instance.Hide();
     }
     public override void OnTriggerOk()
     {
         base.OnTriggerOk();
 
-        GoodsView.Instance.Hide();
+        //GoodsView.Instance.Hide();
     }
     public class Item
     {
