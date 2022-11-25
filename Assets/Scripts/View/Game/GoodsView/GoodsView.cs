@@ -121,7 +121,7 @@ namespace com.snowballs.SWHJ.client.view
         private void Awake()
         {            
             Instance = this;
-
+            canChangeView = true;
         }
         
         public void SceneChangeRefresh(SceneController.Scene scene)
@@ -404,8 +404,12 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        public bool canChangeView = true;
+
         public void Show(ShowParam p = null)
         {
+            if(!canChangeView) return;
+            
             if (p == null)
             {
                 p = new ShowParam();
@@ -482,16 +486,9 @@ namespace com.snowballs.SWHJ.client.view
 
         public void ShowWithScale()
         {
+            if(!canChangeView) return;
+            
             this.transform.localScale = Vector3.one;
-        }
-
-        public void ActiveDecoDiaGoldView()
-        {
-            ShowParam showParam = new ShowParam();
-            showParam.AddShowList(PaymentItem.DecoTicket);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
-            showParam.AddShowList(PaymentItem.Gold);
-            this.Show(showParam);
         }
 
         public void ForcedActive(bool isShow)

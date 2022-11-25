@@ -676,7 +676,7 @@ public class BeforeStartScoreModePopup : Popup
         {
             if (result.isOnOk)
             {
-                this.OnTriggerX();
+                this.OnTriggerOk();
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });
@@ -766,8 +766,38 @@ public class BeforeStartScoreModePopup : Popup
         int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
         var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
 
-        popup.iconPath = TextureController.GetTexturePath(data.GetItemProductionByAllClearReward().GetItemResourceByIconImage());
-        popup.count = data.Value.ConvertCommaString();
+        popup.itemParam = new List<RewardItemView.Param>();
+
+        bool isBoxItem =((ItemDataItemType)data.GetItemProductionByAllClearReward().ItemType == ItemDataItemType.ItemBox || (ItemDataItemType)data.GetItemProductionByAllClearReward().ItemType == ItemDataItemType.ItemRandomBox);
+
+        if (isBoxItem)
+        {
+            var boxItems = data.GetItemProductionByAllClearReward().GetBoxBundle();
+
+            for (int i = 0; i < boxItems.Count; i++)
+            {
+                var item = boxItems[i].GetItemProductionByItemProduction();
+
+                RewardItemView.Param itemParam = new RewardItemView.Param();
+                itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
+                itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
+                itemParam.count = string.Format("X{0}", boxItems[i].ItemQuantity);
+
+                popup.itemParam.Add(itemParam);
+            }
+        }
+        else
+        {
+            RewardItemView.Param itemParam = new RewardItemView.Param();
+            itemParam.itemPath = TextureController.GetTexturePath(data.GetItemProductionByAllClearReward().GetItemResourceByIconImage());
+            itemParam.itemName = LocaleController.GetLocale(data.GetItemProductionByAllClearReward().GetItemLocaleByNameLocale());
+            itemParam.count = string.Format("X{0}", data.Value);
+
+            popup.itemParam.Add(itemParam);
+        }
+
+        //popup.iconPath = TextureController.GetTexturePath(data.GetItemProductionByAllClearReward().GetItemResourceByIconImage());
+        //popup.count = data.Value.ConvertCommaString();
 
         //GoodsView.Instance.Hide();
         Popup.Load("RewardShowPopup", popup, (pop, result) =>

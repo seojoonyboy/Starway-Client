@@ -270,6 +270,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
         }
 
         this.blockPanel.SetActive(true);
+        GoodsView.Instance.canChangeView = false;
         
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
         goodsEffects.StageCloverUseEffect(
@@ -467,13 +468,6 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 });
             }
         );
-
-        GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-        showParam.AddShowList(PaymentItem.Clover);
-        showParam.AddShowList(PaymentItem.Gold);
-        showParam.AddShowList(PaymentItem.FreeDiamond);
-        GoodsView.Instance.MailBox.SetActive(false);
-        GoodsView.Instance.Show(showParam);
     }
 
     private void GetSlotItems()

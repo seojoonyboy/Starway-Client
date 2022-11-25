@@ -1233,15 +1233,13 @@ namespace com.snowballs.SWHJ.presenter
             LoadingIndicator.Show();
             isWebViewOpen = true;
 
-            GameScene.Instance.GoodsView.ForcedActive(false);
+            GoodsView.ForcedActive(false);
 
             webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f, () =>
             {
 #if UNITY_ANDROID
                 WebViewTop.gameObject.SetActive(true);
-#endif
-                isWebViewOpen = false;
-                GameScene.Instance.GoodsView.ForcedActive(true);
+#endif 
                 LoadingIndicator.Hide();
             });
 
@@ -1254,12 +1252,13 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (webView != null)
                 {
+                    isWebViewOpen = false;
+                    GoodsView.ForcedActive(true);
 #if UNITY_ANDROID
                     WebViewTop.gameObject.SetActive(false);
 #endif
                     if (closeCallback != null)
                         closeCallback();
-
                     Destroy(webView);
                     webView = null;
                 }
