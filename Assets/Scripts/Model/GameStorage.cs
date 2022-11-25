@@ -560,8 +560,8 @@ namespace com.snowballs.SWHJ.client.model
                                     (GameStorage.PlayerStorage.MoveTicket < 1) && IsADEnable;
                     break;
 
-                case ADType.Gacha:
-                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.Gacha).daily < SBDataSheet.Instance.Advertisement[(int)ADType.Gacha].DayValue) && IsADEnable; ;
+                case ADType.SonGacha:
+                    isEnable = (GameStorage.PlayerStorage.GetADinfoCounting((int)ADType.SonGacha).daily < SBDataSheet.Instance.Advertisement[(int)ADType.SonGacha].DayValue) && IsADEnable;
                     break;
             }
 

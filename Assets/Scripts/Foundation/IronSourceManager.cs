@@ -221,7 +221,7 @@ public class IronSourceManager : MonoBehaviour
                 placementName = prefix + "AD_FreeMove";
                 break;
 
-            case ADType.Gacha:
+            case ADType.SonGacha:
                 placementName = prefix + "AD_FreeGatcha";
                 break;
         }

@@ -405,7 +405,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 param.isSubscriptionGacha = (GameStorage.PlayerStorage.IsSubscription && GameStorage.PlayerStorage.SubscriptionGachaTicket > 0); // 날짜 계산해야함.
 
-                param.isADGacha = GameStorage.ADStorage.IsEnable(ADType.Gacha);
+                param.isADGacha = GameStorage.ADStorage.IsEnable(ADType.SonGacha);
             }
             else
             {
@@ -1134,7 +1134,7 @@ namespace com.snowballs.SWHJ.presenter
             };
 
 
-            CommonProcessController.ShowRewardVideo(ADType.Gacha, (isRewarded) =>
+            CommonProcessController.ShowRewardVideo(ADType.SonGacha, (isRewarded) =>
             {
                 if (isRewarded)
                 {
@@ -1142,7 +1142,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     SBDebug.Log("CurrentUUID = " + IronSourceManager.Instance.CurrentUUID);
 
-                    ADDto dto = new ADDto((int)ADType.Gacha, IronSourceManager.Instance.CurrentUUID);
+                    ADDto dto = new ADDto((int)ADType.SonGacha, IronSourceManager.Instance.CurrentUUID);
                     RequestDto<ADDto> requestDto = new RequestDto<ADDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
                     LoadingIndicator.Show();
@@ -1151,9 +1151,9 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
-                            GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.Gacha);
+                            GameStorage.PlayerStorage.UpdateADInfoCount((int)ADType.SonGacha);
 
-                            HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.Gacha);
+                            HistoryDto dto = new HistoryDto("Advertisement", (int)ADType.SonGacha);
 
                             RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -1167,52 +1167,6 @@ namespace com.snowballs.SWHJ.presenter
 
                                     var acquiredItems = response.data.acquiredItems;
                                     resultData = response.data;
-
-                                    /* gachaResult = new List<GachaResultInfo>();
-
-                                     Dictionary<int, int> chargeExp = new Dictionary<int, int>();
-
-                                     int cardCount = 0;
-                                     for (int i = 0; i < acquiredItems.Length; i++)
-                                     {
-                                         if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == (int)ItemDataItemType.Card)
-                                         {
-                                             cardCount += 1;
-                                         }
-                                     }
-
-                                     for (int i = 0; i < cardCount; i++)
-                                     {
-                                         if (SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType != (int)ItemDataItemType.Card)
-                                         {
-                                             continue;
-                                         }
-
-                                         GachaResultInfo info = new GachaResultInfo();
-
-                                         info.cardCode = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ConnectCode;
-
-                                         int current = (GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None) ? 0 : SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade].CumExp;
-
-                                         int max = SBDataSheet.Instance.CardGrade[(int)GameStorage.MyCardStorage.HighestGrade].CumExp - current;
-
-
-                                         if (chargeExp.ContainsKey(info.cardCode))
-                                         {
-                                             info.preExp = (chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode)) > max ? max : chargeExp[info.cardCode] + GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
-
-                                         }
-                                         else
-                                         {
-                                             info.preExp = GameStorage.MyCardStorage.GetCardPreExp(info.cardCode);
-                                         }
-
-                                         info.isNew = GameStorage.MyCardStorage.MyCardDictionary[info.cardCode].grade == CardGradeType.None;
-
-                                         info.currentExp = info.preExp + (int)acquiredItems[i].count;
-
-                                         gachaResult.Add(info);
-                                     }*/
 
                                     this.SetVideo(resultData);
 
