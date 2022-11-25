@@ -41,6 +41,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private GameObject typeIconParentObj, myScoreParentObj;
     [SerializeField] private GameObject dropDownImage1, dropDownImage2;
 
+    [SerializeField] private Button startButton;
     [SerializeField] private Button stageButton;
     [SerializeField] private GameObject lockObj;
 
@@ -114,7 +115,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
             this.dropDownImage2.SetActive(false);
         }
 
-
+        this.startButton.interactable = !data.isNotStart;
         this.stageButton.interactable = !data.isLock;
         this.lockObj.gameObject.SetActive(data.isLock);
     }

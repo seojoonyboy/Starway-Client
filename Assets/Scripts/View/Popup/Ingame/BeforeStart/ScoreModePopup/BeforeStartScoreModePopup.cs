@@ -319,10 +319,32 @@ public class BeforeStartScoreModePopup : Popup
             {
               
             }
-        });
-
-      
+        });      
     }
+
+    SeasonInfoCellView.ViewState GetSeasonInfoViewState()
+    {
+        SeasonInfoCellView.ViewState state = SeasonInfoCellView.ViewState.Playing;
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+        {
+            state = SeasonInfoCellView.ViewState.Playing;
+        }
+        else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+        {
+            state = SeasonInfoCellView.ViewState.Adjust;
+        }
+        else
+        {
+            state = SeasonInfoCellView.ViewState.Finish;
+        }
+
+        return state;
+    }
+
 
     SeasonInfoCellView.Params GetSeasonInfoParam(int dataIndex)
     {
@@ -525,6 +547,7 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.stageData = stageData;
 
+            newData.isNotStart = (GetSeasonInfoViewState() == SeasonInfoCellView.ViewState.Adjust);
             newData.isLock = isLock;
 
             try
