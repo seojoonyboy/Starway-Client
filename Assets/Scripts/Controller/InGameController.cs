@@ -594,9 +594,7 @@ public class InGameController : BaseController
 
     private void CalcScore(StageController self, double score)
     {
-        double battleLeaderCardTotalLevelScore = GameStorage.MyCardStorage
-            .BattleLeaderCardTotalLevelScoreWithEventScore(selectedScoreModeInfoCode);
-        
+        double battleLeaderCardTotalLevelScore = GameStorage.MyCardStorage.BattleLeaderCardTotalLevelScore;
         SBDebug.Log("SJW CALC #01 배틀 카드 추가 점수 : " + battleLeaderCardTotalLevelScore);
         
         this.stage.score += (score + battleLeaderCardTotalLevelScore);      //블록 제거 점수 + 배틀 카드 장착 배율

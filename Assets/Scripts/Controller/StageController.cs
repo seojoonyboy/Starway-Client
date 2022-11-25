@@ -507,8 +507,8 @@ public class StageController : BaseController
             this.stage.skillFever += Stage.SKILLFEVER_NORMAL;
 
         // 스코어를 반영한다.
-        if (null != this.delegateCalcScore)
-            this.delegateCalcScore(this, match.cells.Length * Stage.SCORE_NORMAL);
+        // if (null != this.delegateCalcScore)
+        //     this.delegateCalcScore(this, match.cells.Length * Stage.SCORE_NORMAL);
 
         // 화면 데쉬보드 업뎃
         this.UpdateDashboard();
