@@ -322,7 +322,9 @@ public class MailBoxItemView : EnhancedScrollerCellView
         {
             _popup.Show();
         });
-        _popup.Close();
+        //_popup.Close();
+        // 여기에 위 코드 추가 말고 아래 isUriAfterClose 여기에 케이스를 추가 해야합니다.
+
         if (CommonProcessController.isUriAfterClose(postDto.uri))
         {
             _popup.Close();
@@ -354,7 +356,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
     }
 
     //TODO WebView용 팝업 띄우기
-    private void ShowWebView(string url, Action<bool> cb)
+    /*private void ShowWebView(string url, Action<bool> cb)
     {
         var webViewGameObject = new GameObject("UniWebView");
         var webView = webViewGameObject.AddComponent<UniWebView>();
@@ -394,7 +396,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
             }
             return true;
         };
-    }
+    }*/
 
     //URI로 이동시키고 삭제
     /*public void MoveToURIAndDestroy(PostDto postDto)
