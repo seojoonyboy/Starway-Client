@@ -1271,15 +1271,12 @@ namespace com.snowballs.SWHJ.presenter
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
-                        Debug.Log("팝업 창 : " + PopupRoot.Instance.IsPopupExist());
-                        if (GameScene.Instance.GoodsView.canChangeView)
-                            StartCoroutine(ShowCoinEffect());
-                        //if(!PopupRoot.Instance.IsPopupExist())                            
+
+                        StartCoroutine(ShowCoinEffect());                                              
                     }
 
-                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
-                    {                        
-                        if(box.activeSelf)
+                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0 &&  box.activeSelf)
+                    {                                               
                         StartCoroutine(InfiniteKey());
                     }
 
@@ -1904,7 +1901,11 @@ namespace com.snowballs.SWHJ.presenter
         IEnumerator ShowCoinEffect()
         {
             yield return new WaitForSeconds(1.0f);
-
+            while(true)
+            {
+                if (!PopupRoot.Instance.IsPopupExist()) { break; }
+                yield return new WaitForSeconds(0.2f);
+            }
             string countString = string.Format("+{0}", GameStorage.PlayerStorage.StageClearGoldCount.ConvertCommaString());
 
             GameScene.Instance.GoodsView.ShowGetGold(countString);
