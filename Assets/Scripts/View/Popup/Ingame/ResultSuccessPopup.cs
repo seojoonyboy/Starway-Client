@@ -118,6 +118,7 @@ public class ResultSuccessPopup : Popup
             viewParam.normalBlockScore = pB.stage.score;
             viewParam.decoBonusScore = GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore;
             viewParam.isBuffCardExist = GameStorage.MyCardStorage.IsBattleLeaderCardBuffCardApply(pB.scoreModeInfoCode);
+            viewParam.finalScore = (int)viewParam.normalBlockScore + viewParam.decoBonusScore;
             viewParam.resultKind = pB.resultKind;
             viewParam.ingameController = pB.ingameController;
             viewParam.stage = pB.stage;
