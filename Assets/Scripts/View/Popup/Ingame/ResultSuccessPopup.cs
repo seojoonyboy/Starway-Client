@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
+using System.Linq;
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 using com.snowballs.SWHJ.client.view.ingame;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets;
 
 public class ResultSuccessPopup : Popup
 {
@@ -52,6 +55,52 @@ public class ResultSuccessPopup : Popup
             viewParam.isBuffCardExist = GameStorage.MyCardStorage.IsBattleLeaderCardBuffCardApply(pB.scoreModeInfoCode);
             viewParam.finalScore = (int)viewParam.normalBlockScore + viewParam.decoBonusScore + viewParam.themeBonusScore;
             
+            ///////////////////////////////////////////////////////////////////
+            //배율을 곱해준다.
+            
+            Int64 playTime = 0;
+            if (DateTime.MinValue == pB.stage.startDate)
+            {
+                playTime = 0;
+            }
+            else
+            {
+                playTime = (long)pB.stage.lastSeconds;
+            }
+
+            double ratio = 1.0f;
+            if (SBDataSheet.Instance.ScorePtimeInfoSon != null)
+            {
+                var pTimeInfoSonList = SBDataSheet.Instance.ScorePtimeInfoSon.Values.ToList();
+                
+                int minimumTime = pTimeInfoSonList.First().Mintime;     //최소 시간
+                int maximumTime = pTimeInfoSonList.Last().Mintime;      //최장 시간
+
+                if (playTime < 0)
+                {
+                    ratio = pTimeInfoSonList[0].BonusRatio;
+                }
+                else if ((playTime > minimumTime) && (playTime < maximumTime))
+                {
+                    ratio = pTimeInfoSonList.Find(x => (playTime > x.Mintime) && (playTime < x.Maxtime)).BonusRatio;
+                }
+                else
+                {
+                    ratio = pTimeInfoSonList.Last().BonusRatio;
+                }
+            }
+            
+            SBDebug.Log("플레이 시간 : " + playTime + "초");
+            SBDebug.Log("배율 : " + ratio);
+            int scoreWithRatio = (int)(viewParam.finalScore * ratio);
+                
+            SBDebug.Log("배율에 의한 보정 전 : " + viewParam.finalScore);
+            viewParam.finalScore = scoreWithRatio;
+            SBDebug.Log("배율에 의한 보정 점수 : " + viewParam.finalScore);
+            
+            //////////////////////////////////////////////////////////////////////
+            
+            
             viewParam.resultKind = pB.resultKind;
             viewParam.ingameController = pB.ingameController;
             viewParam.stage = pB.stage;
@@ -69,7 +118,6 @@ public class ResultSuccessPopup : Popup
             viewParam.normalBlockScore = pB.stage.score;
             viewParam.decoBonusScore = GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore;
             viewParam.isBuffCardExist = GameStorage.MyCardStorage.IsBattleLeaderCardBuffCardApply(pB.scoreModeInfoCode);
-            viewParam.finalScore = (int)viewParam.normalBlockScore + viewParam.decoBonusScore;
             viewParam.resultKind = pB.resultKind;
             viewParam.ingameController = pB.ingameController;
             viewParam.stage = pB.stage;

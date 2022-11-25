@@ -104,14 +104,22 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             bool isFinished = false;
             
-            TimeSpan diff = DateTime.Now - this.stage.startDate;
+            Int64 playTime = 0;
+            if (DateTime.MinValue == this.stage.startDate)
+            {
+                playTime = 0;
+            }
+            else
+            {
+                playTime = (long)this.stage.lastSeconds;
+            }
             
             StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
                 stageStartNo: InGameController.selectedStageNo.Value,
                 resultKind : StageScoreState.COMPLETE,
                 score: this.parm.finalScore,
                 move: 0,
-                playTime : (long)diff.TotalMilliseconds
+                playTime : playTime * 1000      //ms
             );
         
             RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
