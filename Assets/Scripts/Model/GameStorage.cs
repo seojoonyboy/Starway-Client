@@ -3426,6 +3426,40 @@ namespace com.snowballs.SWHJ.client.model
             return totalLevelScore;
         }
 
+        public bool IsBattleLeaderCardBuffCardApply(int scoreModeInfoCode)
+        {
+            var data = SBDataSheet.Instance.ScoreModeInfoSon[scoreModeInfoCode];
+
+            List<int> buffCardCodeList = new List<int>();
+
+            for (int i = 0; i < data.GetBuffCard().Count; i++)
+            {
+                var themeData = GameStorage.ThemeStorage.ThemeInfoMap[data.GetBuffCard()[i].BuffTheme];
+
+                for (int j = 0; j < themeData.CardItems.Count; j++)
+                {
+                    int cardCode = themeData.CardItems[j].CardData.Code;
+                    if (!buffCardCodeList.Contains(cardCode))
+                    {
+                        buffCardCodeList.Add(cardCode);
+                    }
+                }
+            }
+
+            for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+            {
+                if (this.BattleLeaderCards[i] != null)
+                {
+                    if (buffCardCodeList.Contains(this.BattleLeaderCards[i].CardData.Code))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         public int BattleLeaderCardTotalDecoScore
         {
             get
