@@ -408,24 +408,34 @@ public static class CommonProcessController
         {
             string path;
 
-            if (InGameController.selectedStageDto == null) return string.Empty;
-            
-            var level = InGameController.selectedStageDto.level;
-            if (InGameController.selectedStageDto.mode == StageMode.NORMAL)
+            if (InGameController.isScoreModeSelected)
             {
-                int bgmCode = SBDataSheet.Instance.StageInfo[level].BGMusic;
+                var level = InGameController.selectedScoreStageDto.code;
+                int bgmCode = SBDataSheet.Instance.ScoreModeStageSon[level].BGMusic;
                 string bgmPath = SBDataSheet.Instance.StageResource[bgmCode].Address;
-
+                
                 path = AssetPathController.PATH_FOLDER_ASSETS + bgmPath;
             }
-            //스타웨이, 무한모드
             else
             {
-                int bgmCode = SBDataSheet.Instance.ChallengeStage[level].BGMusic;
-                string bgmPath = SBDataSheet.Instance.StageResource[bgmCode].Address;
+                var level = InGameController.selectedStageDto.level;
+                if (InGameController.selectedStageDto.mode == StageMode.NORMAL)
+                {
+                    int bgmCode = SBDataSheet.Instance.StageInfo[level].BGMusic;
+                    string bgmPath = SBDataSheet.Instance.StageResource[bgmCode].Address;
 
-                path = AssetPathController.PATH_FOLDER_ASSETS + bgmPath;
+                    path = AssetPathController.PATH_FOLDER_ASSETS + bgmPath;
+                }
+                //스타웨이, 무한모드
+                else
+                {
+                    int bgmCode = SBDataSheet.Instance.ChallengeStage[level].BGMusic;
+                    string bgmPath = SBDataSheet.Instance.StageResource[bgmCode].Address;
+
+                    path = AssetPathController.PATH_FOLDER_ASSETS + bgmPath;
+                }
             }
+            
 
 #if (UNITY_ANDROID || UNITY_IOS)
             path = string.Format("file://{0}", path);
