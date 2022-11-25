@@ -30,6 +30,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         [SerializeField] private Image backgroundImage;
 
+        [SerializeField] private GameObject leftTopImage;
+        
         private Action onClickToExitCallback;
         private Coroutine scoreCoroutine;
         
@@ -77,6 +79,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.uiParentObj.SetActive(true);
             
             LoadingIndicator.Hide();
+            this.leftTopImage.SetActive(true);
             
             yield return InitScores(p);
             

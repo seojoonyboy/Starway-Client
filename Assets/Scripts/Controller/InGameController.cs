@@ -604,6 +604,7 @@ public class InGameController : BaseController
 
     private void OnTimeOut(StageController controller)
     {
+        SelectedUpperUIView.TimeEnd();
         this.OpenStageClearPopup();
     }
 

@@ -36,8 +36,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.InitLocales();
         }
 
+        private bool isEnd = false;
+        
         public void UpdateRemainTime(float remainTime, float totalClearTimeSec)
         {
+            if(isEnd) return;
+            
             this.timerValueText.text = string.Format("{0:D2}", (int)remainTime);
             
             float ratio = remainTime / totalClearTimeSec;
@@ -76,6 +80,15 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private void InitLocales()
         {
             this.currentScoreHeaderText.text = LocaleController.GetSystemLocale(323);
+        }
+
+        public override void TimeEnd()
+        {
+            this.isEnd = true;
+            base.TimeEnd();
+
+            this.timerValueText.text = "00";
+            this.timerValueText.color = this.redColor;
         }
     }
 }

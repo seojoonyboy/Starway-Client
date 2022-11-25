@@ -44,6 +44,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 }
             }
         }
+        
+        public virtual void TimeEnd(){ }
 
         public IngameMissionUIView[] GetMissionViews()
         {

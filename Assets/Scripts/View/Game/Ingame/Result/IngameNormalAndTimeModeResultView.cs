@@ -35,6 +35,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private Image backgroundImage;
 
         [SerializeField] private GameObject buffCardPanelObj;       //버프카드 점수 적용 영역 GameObject
+
+        [SerializeField] private GameObject leftTopImage;
         
         private Action onClickToExitCallback;
         private Coroutine scoreCoroutine;
@@ -81,6 +83,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             yield return new WaitForSeconds(1.5f);
             
             LoadingIndicator.Hide();
+            this.leftTopImage.SetActive(true);
             
             yield return InitScores(p);
             
