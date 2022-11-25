@@ -142,6 +142,14 @@ public class BeforeStartScoreModePopup : Popup
                     isAllClearReward = false;
                     break;
                 }
+                else
+                {
+                    if(stage.score <= 0)
+                    {
+                        isAllClearReward = false;
+                        break;
+                    }
+                }
             }
         }
         else
