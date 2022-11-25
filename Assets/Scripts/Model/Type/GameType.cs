@@ -139,7 +139,8 @@ namespace com.snowballs.SWHJ.type
 		Shop = 1,
 		Message = 2,
 		Move = 3,
-		Gacha = 4,
+		//Gacha = 4,
+		SonGacha = 5,
 	}
 
 	public enum MagazineType
