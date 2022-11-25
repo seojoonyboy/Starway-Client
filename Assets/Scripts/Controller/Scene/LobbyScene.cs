@@ -509,6 +509,8 @@ namespace com.snowballs.SWHJ.presenter
                             
                             GameScene.Instance.sceneCam.enabled = false;
                             InGameController.IsInGameCameraOn = true;
+                            
+                            GoodsView.Instance.canChangeView = true;
                         });
                     });
                 });

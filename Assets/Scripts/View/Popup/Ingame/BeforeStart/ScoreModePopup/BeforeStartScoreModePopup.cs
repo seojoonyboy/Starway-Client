@@ -676,7 +676,7 @@ public class BeforeStartScoreModePopup : Popup
         {
             if (result.isOnOk)
             {
-                this.OnTriggerX();
+                this.OnTriggerOk();
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });
