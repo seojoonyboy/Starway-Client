@@ -1232,12 +1232,16 @@ namespace com.snowballs.SWHJ.presenter
 
             LoadingIndicator.Show();
             isWebViewOpen = true;
+
+            GameScene.Instance.GoodsView.ForcedActive(false);
+
             webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f, () =>
             {
 #if UNITY_ANDROID
                 WebViewTop.gameObject.SetActive(true);
 #endif
                 isWebViewOpen = false;
+                GameScene.Instance.GoodsView.ForcedActive(true);
                 LoadingIndicator.Hide();
             });
 

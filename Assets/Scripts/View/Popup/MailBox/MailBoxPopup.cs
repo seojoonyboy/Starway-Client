@@ -265,13 +265,13 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
     {
         base.OnTriggerX();
 
-        GoodsView.Instance.Hide();
+        //GoodsView.Instance.Hide();
     }
     public override void OnTriggerOk()
     {
         base.OnTriggerOk();
 
-        GoodsView.Instance.Hide();
+        //GoodsView.Instance.Hide();
     }
     public class Item
     {
