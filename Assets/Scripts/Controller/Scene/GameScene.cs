@@ -172,6 +172,7 @@ namespace com.snowballs.SWHJ.presenter
             this.menuView.BindEvent(MenuView.EVENT.Shop, this.OnShopBtnClicked);
 
             this.goodsView.BindEvent(GoodsView.EVENT.Heart, this.OnHeartBtnClicked);
+            this.goodsView.BindEvent(GoodsView.EVENT.Clover, this.OnCloverBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Gold, this.OnGoldBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Diamond, this.OnDiamondBtnClicked);
 
@@ -807,6 +808,31 @@ namespace com.snowballs.SWHJ.presenter
                 ViewController.OpenBuyHeartPopup(() => { }, true);
             }
         }
+
+        public void OnCloverBtnClicked(int evt, object go)
+        {
+            if (GameStorage.PlayerStorage.Clover >= SBDataSheet.Instance.TimeChargeItemInfo[2].ChargeMaxValue)
+            {
+                Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[19].MsgLocale), 0.8f);
+                return;
+            }
+
+            if(PopupRoot.Instance.FindPopup("BuyCloverPopup"))
+            {
+                return;
+            }
+
+            bool isGameScene = SceneController.currentSceneSceneId == SceneController.Scene.InGame;
+            if (isGameScene)
+            {
+                ViewController.OpenCloverBuyPopup((isOk) => { });
+            }
+            else
+            {
+                ViewController.OpenCloverBuyPopup((isOk) => { });
+            }
+        }
+
 
         public void OnGoldBtnClicked(int evt, object go)
         {

@@ -171,13 +171,14 @@ namespace com.snowballs.SWHJ.presenter
 
         public void CheckScoreModeButtonState()
         {
+
+            var lobbyView = this.mainSceneView as LobbyView;
+
             if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
             {
                 int state = SBDataSheet.Instance.GameConfig[18].integerValue;
                 //신규 모드 활성화 / 비활성화
                 //(1 - 활성화 / 2 - 잠금 / 3 - 제거)
-
-                var lobbyView = this.mainSceneView as LobbyView;
 
                 // 안전하게 적용하려고 따로 코드적용. 나중에 정리필요.
                 switch (state)
@@ -227,9 +228,22 @@ namespace com.snowballs.SWHJ.presenter
                 }
 
             }
-            
+            else
+            {
+                bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
 
-           
+                if (isSeasonExist)
+                {
+                    var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                    lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+                }
+
+                if (lobbyView != null)
+                    lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
+
+            }
+
         }
 
         protected override void OnBack()
