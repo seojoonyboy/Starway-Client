@@ -42,7 +42,7 @@ public class InGameController : BaseController
     [HideInInspector]
     public static StageDto selectedStageDto;                    //기존 모드인 경우 [노말, 스타웨이, 무한] 세팅
     public static StageScoreDto selectedScoreStageDto;          //스코어 모드인 경우 세팅
-    public static Int32? selectedStageNo;
+    public static Int32? selectedStageNo;                       //스테이지 고유 번호
     public static JObject selectedDummyJsonData;
     public static int selectedScoreModeInfoCode;
     public static bool isScoreModeSelected = false;
@@ -1069,7 +1069,7 @@ public class InGameController : BaseController
         TimeSpan diff = DateTime.Now - this.stage.startDate;
 
         StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
-            selectedScoreModeInfoCode,
+            InGameController.selectedStageNo.Value,
             StageScoreState.FAIL,
             0,
             finalScore, 

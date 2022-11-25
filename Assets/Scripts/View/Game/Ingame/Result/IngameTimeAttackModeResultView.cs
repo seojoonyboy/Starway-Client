@@ -177,6 +177,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
                             );
                             
                             this.parm.goldReward = gold != null ? (int)gold.count : 0;
+                            GameStorage.ItemStorage.GetReward(responseDto.data.item);
+                            
                             LoadingIndicator.Hide();
                         }
                         //ack 오류
