@@ -74,10 +74,10 @@ public class SeasonDetailMainView : View
         param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm");
         param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_AdjustEndAt.ToString("yyyy.MM.dd HH:mm");
 
-        param.adjustText = "정산중";
-        param.receiveText = "보상받기";
-        param.finishText = "시즌종료";
-        param.infoText = "시즌정보";
+        param.adjustText = LocaleController.GetSystemLocale(407);
+        param.receiveText = LocaleController.GetSystemLocale(404);
+        param.finishText = LocaleController.GetSystemLocale(406);
+        param.infoText = LocaleController.GetSystemLocale(403);
 
         return param;
     }
@@ -222,8 +222,8 @@ public class SeasonDetailMainView : View
             {
                 cardParam.cardParam = ViewController.GetSmallCardView(cardItem);
                 cardParam.grade = cardItem.grade;
-                cardParam.infoType = MyCardRowCellView.InfoType.Name;     
-                cardParam.nameText = (buffThemeCodeList.Contains(cardItem.ThemeData.Code)) ? string.Format("보너스 배율\nx{0}", scoreModeData.SeasonBuff) : string.Empty;
+                cardParam.infoType = MyCardRowCellView.InfoType.Name;
+                cardParam.nameText = (buffThemeCodeList.Contains(cardItem.ThemeData.Code)) ? string.Format(LocaleController.GetSystemLocale(456), scoreModeData.SeasonBuff) : string.Empty;
             }
             cardParams.Add(cardParam);
         }
