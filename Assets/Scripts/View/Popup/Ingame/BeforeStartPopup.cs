@@ -640,8 +640,12 @@ public class BeforeStartPopup : Popup
                 }
             }
 
+            bool isADMoveUse = false;
+            int adMoveCount = 0;
             if (GameStorage.PlayerStorage.MoveTicket > 0)
             {
+                isADMoveUse = true;
+                adMoveCount = GameStorage.PlayerStorage.MoveTicket;
                 StageItemDto dtd = new StageItemDto((int)PaymentItem.MoveTicket, false);
                 usedItems.Add(dtd);
             }
@@ -764,8 +768,8 @@ public class BeforeStartPopup : Popup
                         PaymentItem.Heart,
                         100,
                         Ease.InOutSine,                        
-                        from.position,                        
-                        to.position,
+                        from.position,
+                        goal,
                         true, () =>
                         {
                             this.blockPanel.SetActive(false);
@@ -790,11 +794,10 @@ public class BeforeStartPopup : Popup
                     BroadcastTunnel<string, int>
                         .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
 
-
-                    if (GameStorage.PlayerStorage.MoveTicket > 0)
+                    if (isADMoveUse)
                     {
-                        GameStorage.StageStorage.ADMoveCount = GameStorage.PlayerStorage.MoveTicket;
-                        GameStorage.PlayerStorage.ConsumeGoods(PaymentItem.MoveTicket, GameStorage.StageStorage.ADMoveCount);
+                        GameStorage.StageStorage.ADMoveCount = adMoveCount;
+                       // GameStorage.PlayerStorage.ConsumeGoods(PaymentItem.MoveTicket, GameStorage.StageStorage.ADMoveCount);
                     }
                     else
                     {
