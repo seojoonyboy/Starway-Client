@@ -1185,10 +1185,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-                    if(GameStorage.PlayerStorage.StageClearGoldCount > 0 && box.gameObject.active)
-                    {
-                        StartCoroutine(InfiniteKey());
-                    }                    
+                                 
                                        
                     StartCoroutine(this.ShowPassInfoChangeEffect());
                     
@@ -1212,10 +1209,18 @@ namespace com.snowballs.SWHJ.presenter
                     if(GameStorage.PlayerStorage.StageClearHeartCount > 0)
                         StartCoroutine(ShowHeartIngameGainEffect());
 
-                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0 && !PopupRoot.Instance.IsPopupExist())
+                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
+                        if(!PopupRoot.Instance.IsPopupExist())
                         StartCoroutine(ShowCoinEffect());
                     }
+
+                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
+                    {                        
+                        if(box.activeSelf)
+                        StartCoroutine(InfiniteKey());
+                    }
+
 
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
