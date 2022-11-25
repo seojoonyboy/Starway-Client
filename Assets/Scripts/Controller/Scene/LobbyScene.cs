@@ -2305,14 +2305,14 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     if (playerStorage.newStageInfo != null)
                     {
-                        if (playerStorage.newStageInfo.mode == StageMode.INFINITE)
-                        {
-                            playerStorage.OpenInfiniteModeOpenPopup();
-                        }
-                        else if (playerStorage.newStageInfo.mode == StageMode.CHALLENGE)
-                        {
-                            playerStorage.OpenChallengeModeOpenPopup();
-                        }
+                        //if (playerStorage.newStageInfo.mode == StageMode.INFINITE)
+                        //{
+                        //    playerStorage.OpenInfiniteModeOpenPopup();
+                        //}
+                        //else if (playerStorage.newStageInfo.mode == StageMode.CHALLENGE)
+                        //{
+                        //    playerStorage.OpenChallengeModeOpenPopup();
+                        //}
                         
                         nextPlayInfo = new PlayerStorage.LoadNextPlayInfoResult(
                             playerStorage.newStageInfo.mode,
@@ -2337,6 +2337,17 @@ namespace com.snowballs.SWHJ.presenter
             LobbyStageButtonView.Params buttonParam = new LobbyStageButtonView.Params();
             buttonParam.stageLevel = this._nextPlayInfo.stageLevel;
             buttonParam.stageMode = this._nextPlayInfo.stageMode;
+
+           
+            if (this._nextPlayInfo.stageMode == StageMode.INFINITE)
+            {
+                playerStorage.OpenInfiniteModeOpenPopup();
+            }
+            else if (this._nextPlayInfo.stageMode == StageMode.CHALLENGE)
+            {
+                playerStorage.OpenChallengeModeOpenPopup();
+            }
+            
 
             if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
             {
