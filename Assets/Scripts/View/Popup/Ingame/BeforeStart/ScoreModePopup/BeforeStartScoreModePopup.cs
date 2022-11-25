@@ -202,7 +202,7 @@ public class BeforeStartScoreModePopup : Popup
             return this.GetSeasonInfoParam(dataIndex);
         }, (cell, dataIndex) =>
         {
-
+            this.OnClickSeasonReward();
         }, (cell, dataIndex) =>
         {
             ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
@@ -319,10 +319,32 @@ public class BeforeStartScoreModePopup : Popup
             {
               
             }
-        });
-
-      
+        });      
     }
+
+    SeasonInfoCellView.ViewState GetSeasonInfoViewState()
+    {
+        SeasonInfoCellView.ViewState state = SeasonInfoCellView.ViewState.Playing;
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+        {
+            state = SeasonInfoCellView.ViewState.Playing;
+        }
+        else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+        {
+            state = SeasonInfoCellView.ViewState.Adjust;
+        }
+        else
+        {
+            state = SeasonInfoCellView.ViewState.Finish;
+        }
+
+        return state;
+    }
+
 
     SeasonInfoCellView.Params GetSeasonInfoParam(int dataIndex)
     {
@@ -349,7 +371,10 @@ public class BeforeStartScoreModePopup : Popup
 
                     // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
                     // 3시즌부터 시작한사람은 어떻게 처리 되지?
-                    if (!GameStorage.ScoreModeStorage.CheckSeasonReward(GameStorage.ScoreModeStorage.LastExpiredSeason.Code))
+
+                    var lastRankingData =  GameStorage.ScoreModeStorage.GetSeasonScoreRankData(GameStorage.ScoreModeStorage.LastExpiredSeason.Code);
+
+                    if (!GameStorage.ScoreModeStorage.CheckSeasonReward(GameStorage.ScoreModeStorage.LastExpiredSeason.Code) && (lastRankingData != null && lastRankingData.rank != -1))
                     {
                         param.viewState = SeasonInfoCellView.ViewState.Reward;
                     }
@@ -525,6 +550,7 @@ public class BeforeStartScoreModePopup : Popup
 
             newData.stageData = stageData;
 
+            newData.isNotStart = (GetSeasonInfoViewState() == SeasonInfoCellView.ViewState.Adjust);
             newData.isLock = isLock;
 
             try

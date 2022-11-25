@@ -532,7 +532,7 @@ public class LocaleController : MonoBehaviour
         {
             if (GameStorage.PlayerStorage.Locale == "ko")
                 result = SBDataSheet.Instance.EventResource[eventResourceCode].KoKRAddress;
-            else if (GameStorage.PlayerStorage.Locale == "en")
+            else
                 result = SBDataSheet.Instance.EventResource[eventResourceCode].EnUSAddress;
         }
 

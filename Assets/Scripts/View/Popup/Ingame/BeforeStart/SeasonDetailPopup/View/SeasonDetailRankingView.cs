@@ -170,7 +170,7 @@ public class SeasonDetailRankingView : View
         param.rank = data.rank;
         param.nickname = data.name;
 
-        param.scoreTitle = "전체 합산 점수";
+        param.scoreTitle = LocaleController.GetSystemLocale(405);
         param.score = data.score.ConvertCommaString();
 
         param.isMe = (data.no == GameStorage.PlayerStorage.PlayerDto.uid) ? true : false;
@@ -189,7 +189,7 @@ public class SeasonDetailRankingView : View
         param.rank = data.rank;
         param.nickname = data.name;
 
-        param.scoreTitle = "전체 합산 점수";
+        param.scoreTitle = LocaleController.GetSystemLocale(405);
         param.score = data.score.ConvertCommaString();
 
         param.isMe = true;
