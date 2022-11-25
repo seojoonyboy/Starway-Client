@@ -551,42 +551,44 @@ public class BeforeStartScoreModeDetailPopup : Popup
     {
         if (GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
         {
-            Toast.Active("장착 가능한 카드가 없습니다.", 0.5f);
+            Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
             return;
         }
 
         GameStorage.MyCardStorage.PreAutoBattleEuqip();
-        GameStorage.MyCardStorage.AutoBattleEquip();
+        
+        var networkManager = GameScene.Instance.NetworkManager;
 
-        // 임시임.
-        string list = string.Empty;
-
-        for (int i = 0; i < GameStorage.MyCardStorage.BattleLeaderCards.Count; i++)
+        var delegateList = GameStorage.MyCardStorage.GetCurrnetBattleDelegateListDto();
+        List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+        for (int i = 0; i < delegateList.list.Length; i++)
         {
-            if (GameStorage.MyCardStorage.BattleLeaderCards[i] != null)
+            CodeIndexDto valueDto = new CodeIndexDto(delegateList.list[i].code, delegateList.list[i].index);
+            valueDtoList.Add(valueDto);
+        }
+        SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.SCORE_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+        RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+        LoadingIndicator.Show();
+
+        networkManager.Equip(requestDto, (response) =>
+        {
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
-                if (string.IsNullOrEmpty(list))
-                {
-                    list += string.Format("{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
-                }
-                else
-                {
-                    list += string.Format("&{0}", GameStorage.MyCardStorage.BattleLeaderCards[i].cardID);
-                }
+                LoadingIndicator.Hide();
+
+                GameStorage.MyCardStorage.AutoBattleEquip();
+                this.InitBattleLeaderCards();
+                Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
             }
             else
             {
-                if (string.IsNullOrEmpty(list))
-                {
-                    list += string.Format("{0}", "0");
-                }
-                else
-                {
-                    list += string.Format("&{0}", "0");
-                }
+                LoadingIndicator.Hide();
+                // 예외 처리 필요. 
+                // 팝업을 띄우던가
             }
-        }
-        // 임시 여기까지.
+        });
 
         Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
         this.InitBattleLeaderCards();

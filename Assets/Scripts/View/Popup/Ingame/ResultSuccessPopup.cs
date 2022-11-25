@@ -1,5 +1,6 @@
 using System.Collections;
 using Artistar.Puzzle.Core;
+using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 using com.snowballs.SWHJ.client.view.ingame;
 using Snowballs.Network.Dto;
@@ -35,6 +36,7 @@ public class ResultSuccessPopup : Popup
             viewParam.onClickToExitCallback = this.OnClickExitButton;
             viewParam.normalBlockScore = pB.stage.score;
             
+            this.selecteResultView.gameObject.SetActive(true);
             this.normalResultView.Refresh(viewParam);
         }
         else if (pB.stageMode == Mode.NormalAndTime)
@@ -43,11 +45,17 @@ public class ResultSuccessPopup : Popup
             IngameNormalAndTimeModeResultView.Params viewParam = new IngameNormalAndTimeModeResultView.Params();
             viewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
             viewParam.onClickToExitCallback = this.OnClickExitButton;
+            
             viewParam.normalBlockScore = pB.stage.score;
+            viewParam.decoBonusScore = GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore;
+            viewParam.themeBonusScore = GameStorage.MyCardStorage.BattleLeaderCardTotalThemeScore;
+            viewParam.finalScore = (int)viewParam.normalBlockScore + viewParam.decoBonusScore + viewParam.themeBonusScore;
+            
             viewParam.resultKind = pB.resultKind;
             viewParam.ingameController = pB.ingameController;
             viewParam.stage = pB.stage;
             
+            this.selecteResultView.gameObject.SetActive(true);
             this.normalAndTimeResultView.Refresh(viewParam);
         }
         else if (pB.stageMode == Mode.TimeAttack)
@@ -56,16 +64,24 @@ public class ResultSuccessPopup : Popup
             IngameTimeAttackModeResultView.Params viewParam = new IngameTimeAttackModeResultView.Params();
             viewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
             viewParam.onClickToExitCallback = this.OnClickExitButton;
+            
             viewParam.normalBlockScore = pB.stage.score;
+            viewParam.decoBonusScore = GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore;
+            viewParam.finalScore = (int)viewParam.normalBlockScore + viewParam.decoBonusScore;
+            
             viewParam.resultKind = pB.resultKind;
             viewParam.ingameController = pB.ingameController;
             viewParam.stage = pB.stage;
             
+            this.selecteResultView.gameObject.SetActive(true);
             this.timeAttackResultView.Refresh(viewParam);
         }
-        else this.selecteResultView = this.normalResultView;
+        else
+        {
+            this.selecteResultView.gameObject.SetActive(true);
+            this.selecteResultView = this.normalResultView;
+        }
         
-        this.selecteResultView.gameObject.SetActive(true);
         this.selecteResultView.PlayAnim();
     }
 
