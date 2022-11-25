@@ -88,6 +88,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.InitBackgroundImage(p.scoreModeInfoCode, () =>
             {
                 LoadingIndicator.Hide();
+                this.uiParentObj.SetActive(true);
             });
             
             touchToExitText

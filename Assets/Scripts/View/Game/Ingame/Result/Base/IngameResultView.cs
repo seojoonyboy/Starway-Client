@@ -10,6 +10,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
     public class IngameResultView : View
     {
         [SerializeField] protected Button screenButton;
+        [SerializeField] protected GameObject uiParentObj;
 
         private void Start()
         {

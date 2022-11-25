@@ -72,6 +72,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.stage = this.parm.stage;
             yield return ScoreModeSuccessRequest();
             yield return new WaitForSeconds(1.5f);
+            
+            this.uiParentObj.SetActive(true);
+            
             yield return InitScores(p);
             
             this.EnableScreenButton();
@@ -84,6 +87,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 LoadingIndicator.Hide();
                 this.scoreCoroutine = 
                     CoroutineTaskManager.AddTask(this.InitScores(p));
+                
+                this.uiParentObj.SetActive(true);
             });
             
             touchToExitText
