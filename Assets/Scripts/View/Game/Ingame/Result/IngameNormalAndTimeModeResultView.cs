@@ -75,9 +75,13 @@ namespace com.snowballs.SWHJ.client.view.ingame
         IEnumerator Task(Params p)
         {
             LoadingIndicator.Show();
+            
             this.stage = this.parm.stage;
             yield return ScoreModeSuccessRequest();
             yield return new WaitForSeconds(1.5f);
+            
+            LoadingIndicator.Hide();
+            
             yield return InitScores(p);
             
             this.EnableScreenButton();
@@ -128,8 +132,6 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 Guid.NewGuid().ToString(), 
                 SBTime.Instance.ISOServerTime
             );
-        
-            LoadingIndicator.Show();
             GameStage.ScoreSubmit(requestDto, responseDto =>
             {
                 if (responseDto.code == (int)ResponseCode.OK)
@@ -155,13 +157,11 @@ namespace com.snowballs.SWHJ.client.view.ingame
                             );
                             
                             this.parm.goldReward = gold != null ? (int)gold.count : 0;
-                            LoadingIndicator.Hide();
                         }
                         //ack 오류
                         else
                         {
                             isFinished = true;
-                            LoadingIndicator.Hide();
                         }
                     });
                 }

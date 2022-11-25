@@ -69,11 +69,14 @@ namespace com.snowballs.SWHJ.client.view.ingame
         IEnumerator Task(Params p)
         {
             LoadingIndicator.Show();
+            
             this.stage = this.parm.stage;
             yield return ScoreModeSuccessRequest();
             yield return new WaitForSeconds(1.5f);
             
             this.uiParentObj.SetActive(true);
+            
+            LoadingIndicator.Hide();
             
             yield return InitScores(p);
             
@@ -84,7 +87,6 @@ namespace com.snowballs.SWHJ.client.view.ingame
             
             this.InitBackgroundImage(p.scoreModeInfoCode, () =>
             {
-                LoadingIndicator.Hide();
                 this.scoreCoroutine = 
                     CoroutineTaskManager.AddTask(this.InitScores(p));
                 
