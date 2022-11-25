@@ -472,9 +472,19 @@ public class InGameController : BaseController
         this.isWorkCardSkill = true;
         stageController.lockInput = true;
         this.stage.skillFever = 0;
+
+        //빈카드 사용에 대한 처리
+        if (cardParam == null)
+        {
+            stageController.lockInput = false;
+            this.isWorkCardSkill = false;
+            this.canShowGaugeEffect = true;
+            
+            return;
+        }
         
         if(!isScoreModeSelected) cardParam.skillIcon.material = this.materialGrey;     //사용한 스킬 아이콘은 회색 처리
-        
+
         //Note. 인게임 카드 스킬 발동 연출용 CardView 따로 만들 예정
         cardParam.cardViewBaseParam.backgroundPath = null;
         cardParam.cardViewBaseParam.backgroundSubPath = null;

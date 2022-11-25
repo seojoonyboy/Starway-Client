@@ -59,6 +59,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
             public StageScoreState resultKind;
 
             public Stage stage;
+
+            public bool isBuffCardExist;
         }
         
         private Params parm;
@@ -94,7 +96,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
             
-            
+            this.buffCardPanelObj.SetActive(p.isBuffCardExist);
         }
         
         IEnumerator ScoreModeSuccessRequest()

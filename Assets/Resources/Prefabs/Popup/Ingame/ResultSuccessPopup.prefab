@@ -981,6 +981,7 @@ MonoBehaviour:
   buffCardApplyHeaderText: {fileID: 1730370232256431294}
   touchToExitText: {fileID: 7383666553058196938}
   backgroundImage: {fileID: 8744379613385675951}
+  buffCardPanelObj: {fileID: 3556426223224523718}
 --- !u!1 &1780155683502480767
 GameObject:
   m_ObjectHideFlags: 0
@@ -7329,6 +7330,7 @@ MonoBehaviour:
   buffApplyHeaderText: {fileID: 7595986059224430801}
   touchToExitText: {fileID: 314927684690168615}
   backgroundImage: {fileID: 5215123665037734439}
+  buffCardPanelObj: {fileID: 1510700531964238217}
 --- !u!1 &9202501060367967346
 GameObject:
   m_ObjectHideFlags: 0
