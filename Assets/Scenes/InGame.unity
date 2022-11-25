@@ -3275,7 +3275,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 315.83392, y: -89.19998}
-  m_SizeDelta: {x: 133.4991, y: 35.2174}
+  m_SizeDelta: {x: 133.4991, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &545026043
 MonoBehaviour:
@@ -5076,7 +5076,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 315.83392, y: -76.19995}
-  m_SizeDelta: {x: 133.4991, y: 31.436}
+  m_SizeDelta: {x: 133.4991, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &869560377
 MonoBehaviour:
