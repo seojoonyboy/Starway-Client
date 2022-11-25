@@ -59,7 +59,7 @@ namespace com.snowballs.SWHJ.client.view
                     if (result.upper.HasValue)
                     {
                         this.textTypeObj.SetActive(true);
-                        this.textTypeText.text = "상위 " + result.upper.Value + "%";
+                        this.textTypeText.text = string.Format(LocaleController.GetSystemLocale(410), result.upper.Value);//  "상위 " + result.upper.Value + "%";
                     }
                 }
             }
@@ -72,9 +72,10 @@ namespace com.snowballs.SWHJ.client.view
             {
                 var itemProduction = reward.type;
                 ItemResource itemResource = itemProduction.GetItemResourceByIconImage();
-                string itemImagePath = AssetPathController.PATH_FOLDER_ASSETS + LocaleController.GetItemResourceLocale(itemResource);
-                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, itemImagePath);
-                
+                //   string itemImagePath = AssetPathController.PATH_FOLDER_ASSETS + LocaleController.GetItemResourceLocale(itemResource);
+                WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(itemResource);//new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, itemImagePath);
+
+
                 var index1 = index;
                 
                 Transform targetSlot = this.rewardIconParent.GetChild(index1);
