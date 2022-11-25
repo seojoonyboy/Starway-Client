@@ -368,6 +368,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 LoadingIndicator.Show();
                 GameStage.ScoreStart(startRequestDto, responseDto => 
                 {
+                    playerStorage.SetIngameSelectedItems(paymentItems);
                     LoadingIndicator.Hide();
                     
                     if (responseDto.code == (int)ResponseCode.OK)
