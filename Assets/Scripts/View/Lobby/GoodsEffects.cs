@@ -203,14 +203,9 @@ public class GoodsEffects : MonoBehaviour
                                 {
                                     if (!goldLive)
                                     {
-                                        CopyGoods(PaymentItem.Gold);
+                                        //CopyGoods(PaymentItem.Gold);
                                     }
                                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyGoldPoint, 0);
-
-                                    GoodsView.Instance.SetGoldPoint(copyGoldPoint, "+" + string.Format("{0:#,0}", GameStorage.PlayerStorage.StageClearGoldCount), () =>
-                                    {
-                                        GameStorage.PlayerStorage.StageClearGoldCount = 0;
-                                    });
                                     
                                     goldsQueue.Enqueue(gold);
                                     goldSequence.Kill(gold);
@@ -262,11 +257,10 @@ public class GoodsEffects : MonoBehaviour
                                 {
                                     if (!heartLive)
                                     {
-                                        CopyGoods(PaymentItem.Heart);
+                                        //CopyGoods(PaymentItem.Heart);
                                     }
                                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyHeartPoint,0);
 
-                                    GoodsView.Instance.SetGoldPoint(copyHeartPoint,"+" + string.Format("{0:#,0}", heartCount * 100));
                                 }
                                 heartQueue.Enqueue(heart);
                                 heartSequence.Kill(true);
@@ -325,14 +319,9 @@ public class GoodsEffects : MonoBehaviour
                                 {
                                     if (!diaLive)
                                     {
-                                        CopyGoods(PaymentItem.FreeDiamond);
+                                        //CopyGoods(PaymentItem.FreeDiamond);
                                     }
                                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyDiaPoint, 0);
-
-                                    GoodsView.Instance.SetDiaPoint(copyDiaPoint, "+" + string.Format("{0:#,0}", GameScene.dummyDiaCount), () =>
-                                    {
-                                        GameScene.dummyDiaCount = 0;
-                                    });
 
                                     DiamondQueue.Enqueue(diamond);
                                     diamondSequence.Kill(true);

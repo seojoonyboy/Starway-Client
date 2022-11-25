@@ -72,6 +72,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.stage = this.parm.stage;
             yield return ScoreModeSuccessRequest();
             yield return new WaitForSeconds(1.5f);
+            
+            this.uiParentObj.SetActive(true);
+            
             yield return InitScores(p);
             
             this.EnableScreenButton();
@@ -84,6 +87,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 LoadingIndicator.Hide();
                 this.scoreCoroutine = 
                     CoroutineTaskManager.AddTask(this.InitScores(p));
+                
+                this.uiParentObj.SetActive(true);
             });
             
             touchToExitText
@@ -123,14 +128,22 @@ namespace com.snowballs.SWHJ.client.view.ingame
         IEnumerator ScoreModeSuccessRequest()
         {
             bool isFinished = false;
-            this.diff = DateTime.Now - this.stage.startDate;
+            Int64 playTime = 0;
+            if (DateTime.MinValue == this.stage.startDate)
+            {
+                playTime = 0;
+            }
+            else
+            {
+                playTime = (long)this.stage.lastSeconds;
+            }
             
             StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
                 stageStartNo: InGameController.selectedStageNo.Value,
                 resultKind : StageScoreState.COMPLETE,
                 score: this.parm.finalScore,
                 move: 0,
-                playTime : (long)this.diff.TotalMilliseconds
+                playTime : playTime
             );
         
             RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(

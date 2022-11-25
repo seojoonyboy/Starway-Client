@@ -26,6 +26,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private void Start()
         {
             this.remainTimeValueText.text = string.Empty;
+            this.InitLocales();
         }
 
         public void UpdatePlayTime(float playTimeSec)
@@ -55,6 +56,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             base.UpdateRemainMoveCount(remainMoveCount);
             this.moveCountValueText.text = string.Format("{0:D2}", remainMoveCount);
+        }
+
+        private void InitLocales()
+        {
+            this.currentScoreHeaderText.text = LocaleController.GetSystemLocale(323);
+            this.moveCountHeaderText.text = LocaleController.GetSystemLocale(324);
         }
     }
 }

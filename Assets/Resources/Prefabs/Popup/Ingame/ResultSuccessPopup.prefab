@@ -960,6 +960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   screenButton: {fileID: 9040133116838598103}
+  uiParentObj: {fileID: 6731614556637460442}
   subPanels:
   - {fileID: 7834717108491684753}
   - {fileID: 1731152294332422303}
@@ -4692,6 +4693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   screenButton: {fileID: 2072943264617647159}
+  uiParentObj: {fileID: 0}
   touchToExitText: {fileID: 3751211943363496481}
   normalClearAnimObj: {fileID: 2312364181776487329}
   normalClearAnimator: {fileID: 2312364181776487334}
@@ -5390,7 +5392,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3968806749123572044
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5431,7 +5433,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8506562576295551994
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7319,6 +7321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   screenButton: {fileID: 5896236632848853438}
+  uiParentObj: {fileID: 6889246377437842616}
   levelHeaderText: {fileID: 8225961337227641656}
   levelValueText: {fileID: 1986844923934853443}
   decoBonusHeaderText: {fileID: 778593146144130639}

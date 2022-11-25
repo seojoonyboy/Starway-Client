@@ -102,7 +102,7 @@ public class BeforeStartScoreModePopup : Popup
         int eventLocaleCode = GameStorage.ScoreModeStorage.GetScoreModeInfo(p.scoreModeInfoCode).AllClearLocale;
         this.footerMissionText.text = LocaleController.GetEventLocale(eventLocaleCode);
         this.footerMissionButtonText.text = LocaleController.GetSystemLocale(416);
-        this.finishText.text = "종료된 시즌입니다.";
+        this.finishText.text = LocaleController.GetSystemLocale(406);
     }
 
     public void RefreshSeasonInfoView()
@@ -420,10 +420,10 @@ public class BeforeStartScoreModePopup : Popup
         param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm");
         param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_AdjustEndAt.ToString("yyyy.MM.dd HH:mm");
 
-        param.adjustText = "정산중";
-        param.receiveText = "보상받기";
-        param.finishText = "시즌종료";
-        param.infoText = "시즌정보";
+        param.adjustText = LocaleController.GetSystemLocale(407);
+        param.receiveText = LocaleController.GetSystemLocale(404);
+        param.finishText = LocaleController.GetSystemLocale(406);
+        param.infoText = LocaleController.GetSystemLocale(403);
 
         return param;
     }
