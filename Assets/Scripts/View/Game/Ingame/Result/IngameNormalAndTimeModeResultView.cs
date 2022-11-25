@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
+using com.snowballs.SWHJ.type;
 using DG.Tweening;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -58,25 +60,30 @@ namespace com.snowballs.SWHJ.client.view.ingame
         }
         
         private Params parm;
-        
-        private void OnEnable()
-        {
-            StartCoroutine(Task(this.parm));
-        }
+        private VariationItemDto[] acquiredItems;
 
         public void Refresh(Params p)
         {
             this.parm = p;
-            this.stage = p.stage;
+            this.scoreCoroutine = CoroutineTaskManager.AddTask(this.Task(p));
+        }
+        
+        IEnumerator Task(Params p)
+        {
+            LoadingIndicator.Show();
+            this.stage = this.parm.stage;
+            yield return ScoreModeSuccessRequest();
+            yield return new WaitForSeconds(1.5f);
+            yield return InitScores(p);
+            
+            this.EnableScreenButton();
+            
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
-            
-            LoadingIndicator.Show();
+
             this.InitBackgroundImage(p.scoreModeInfoCode, () =>
             {
                 LoadingIndicator.Hide();
-                this.scoreCoroutine = 
-                    CoroutineTaskManager.AddTask(this.InitScores(p));
             });
             
             touchToExitText
@@ -84,14 +91,6 @@ namespace com.snowballs.SWHJ.client.view.ingame
                     new Color32(255, 255, 255, 0), 1.0f)
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
-        }
-        
-        IEnumerator Task(Params p)
-        {
-            this.stage = p.stage;
-            yield return ScoreModeSuccessRequest();
-            yield return new WaitForSeconds(1.5f);
-            this.EnableScreenButton();
         }
         
         IEnumerator ScoreModeSuccessRequest()
@@ -103,11 +102,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
             StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
                 stageStartNo: InGameController.selectedStageNo.Value,
                 resultKind : StageScoreState.COMPLETE,
-                score: (int)this.stage.score,
+                score: this.parm.finalScore,
                 move: 0,
-                //stageMove: 0,
-                //stageChanceMove: this.stage.retryCount,
-                //removeBlocks: new StageBlockDto[0],
                 playTime : (long)diff.TotalMilliseconds
             );
         
@@ -136,6 +132,14 @@ namespace com.snowballs.SWHJ.client.view.ingame
                         if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                         {
                             isFinished = true;
+                            this.acquiredItems = responseDto.data.item.acquiredItems;
+                            GameStorage.ItemStorage.GetReward(responseDto.data.item);
+
+                            var gold = this.acquiredItems.ToList().Find(
+                                x => x.code == (int)PaymentItem.Gold
+                            );
+                            
+                            this.parm.goldReward = gold != null ? (int)gold.count : 0;
                             LoadingIndicator.Hide();
                         }
                         //ack 오류
