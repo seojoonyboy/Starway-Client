@@ -175,8 +175,11 @@ namespace com.snowballs.Controller
 
         private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            if(!obj.ingameController.CanSkillActive) return;
-            
+            if (obj != null)
+            {
+                if(!obj.ingameController.CanSkillActive) return;
+            }
+
             this.onClickCard?.Invoke(obj);
             this.RotateLeft();
         }

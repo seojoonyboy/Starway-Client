@@ -171,32 +171,79 @@ namespace com.snowballs.SWHJ.presenter
 
         public void CheckScoreModeButtonState()
         {
-            bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
 
             var lobbyView = this.mainSceneView as LobbyView;
 
-            if (isSeasonExist)
+            if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
             {
-                var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+                int state = SBDataSheet.Instance.GameConfig[18].integerValue;
+                //신규 모드 활성화 / 비활성화
+                //(1 - 활성화 / 2 - 잠금 / 3 - 제거)
 
-                lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
-
-                /*if (SBTime.Instance.ServerTime >= data.DT_StartAt && SBTime.Instance.ServerTime <= data.DT_AdjustEndAt)
+                // 안전하게 적용하려고 따로 코드적용. 나중에 정리필요.
+                switch (state)
                 {
-                   
+                    case 1:
+
+                        bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
+                    
+                        if (isSeasonExist)
+                        {
+                            var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                            lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+                        }
+
+                        if (lobbyView != null)
+                            lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
+
+                        break;
+
+                    case 2:
+
+                        bool isExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
+
+                        if (isExist)
+                        {
+                            var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                            lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+                        }
+
+                        if (lobbyView != null)
+                        {
+                                lobbyView.ScoreModeButtonObj.SetActive(isExist);
+                                lobbyView.ScoreModeButtonObj.GetComponent<Button>().interactable = false;
+                        }      
+
+                        break;
+    
+
+                    case 3:
+
+                        if (lobbyView != null)
+                            lobbyView.ScoreModeButtonObj.SetActive(false);
+
+                        break;
                 }
-                else
-                {
 
-                }*/   
             }
-            //test code
-            // isSeasonExist = true;
-            //end test code
-           
-            
-            if (lobbyView != null) 
-                lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
+            else
+            {
+                bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
+
+                if (isSeasonExist)
+                {
+                    var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                    lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+                }
+
+                if (lobbyView != null)
+                    lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
+
+            }
+
         }
 
         protected override void OnBack()
@@ -519,6 +566,19 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnScoreModeBtnClicked(int arg, object selfObj)
         {
+            //안전장치.
+            if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
+            {
+                int state = SBDataSheet.Instance.GameConfig[18].integerValue;
+                //신규 모드 활성화 / 비활성화
+                //(1 - 활성화 / 2 - 잠금 / 3 - 제거)
+
+                if(state == 2 || state == 3)
+                {
+                    return;
+                }
+            }
+
             GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
             
             BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();

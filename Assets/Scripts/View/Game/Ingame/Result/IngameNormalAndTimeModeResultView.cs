@@ -33,6 +33,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private TextMeshProUGUI touchToExitText;
         
         [SerializeField] private Image backgroundImage;
+
+        [SerializeField] private GameObject buffCardPanelObj;       //버프카드 점수 적용 영역 GameObject
         
         private Action onClickToExitCallback;
         private Coroutine scoreCoroutine;
@@ -57,6 +59,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
             public StageScoreState resultKind;
 
             public Stage stage;
+
+            public bool isBuffCardExist;
         }
         
         private Params parm;
@@ -91,6 +95,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
                     new Color32(255, 255, 255, 0), 1.0f)
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
+            
+            this.buffCardPanelObj.SetActive(p.isBuffCardExist);
         }
         
         IEnumerator ScoreModeSuccessRequest()

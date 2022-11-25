@@ -25,6 +25,7 @@ namespace com.snowballs.SWHJ.client.view
             Heart,
             Gold,
             Diamond,
+            Clover,
         }
 
         [SerializeField] private HorizontalLayoutGroup horizontalLayoutGroup;
@@ -279,6 +280,15 @@ namespace com.snowballs.SWHJ.client.view
             
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Heart, go);
+        }
+
+
+        public void OnClover(GameObject go)
+        {
+            if (SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
+
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Clover, go);
         }
 
         public void OnGold(GameObject go)
