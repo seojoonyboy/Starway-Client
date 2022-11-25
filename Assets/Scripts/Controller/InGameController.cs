@@ -1338,14 +1338,24 @@ public class InGameController : BaseController
             int finalScore = (int)this.stage.score +
                              GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore +
                              GameStorage.MyCardStorage.BattleLeaderCardTotalThemeScore;
-            TimeSpan diff = DateTime.Now - this.stage.startDate;
+
+            Int64 playTime = 0;
+            if (DateTime.MinValue == this.stage.startDate)
+            {
+                playTime = 0;
+            }
+            else
+            {
+                TimeSpan diff = DateTime.Now - this.stage.startDate;
+                playTime = (Int64)diff.TotalMilliseconds;
+            }
 
             StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
-                selectedScoreModeInfoCode,
+                InGameController.selectedStageNo.Value,
                 StageScoreState.CANCEL,
+                finalScore,
                 0,
-                finalScore, 
-                (long)diff.TotalMilliseconds
+                playTime
             );
             
             RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
