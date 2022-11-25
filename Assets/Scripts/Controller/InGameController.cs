@@ -1089,6 +1089,8 @@ public class InGameController : BaseController
         //종료 프로토콜
         GameStage.ScoreSubmit(requestDto, responseDto =>
         {
+            LoadingIndicator.Hide();
+            
             if (responseDto.code == (int)ResponseCode.OK)
             {
                 HistoryDto dto = new HistoryDto("StageRewardInfo", InGameController.selectedScoreStageDto.code);
@@ -1097,50 +1099,6 @@ public class InGameController : BaseController
                     dto, 
                     Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime
                 );
-
-                //ACK 요청
-                var networkManager = GameScene.Instance.NetworkManager;
-                networkManager.Ack(historyRequestDto, (ackResponse) =>
-                {
-                    //로딩게이지 종료
-                    LoadingIndicator.Hide();
-                    
-                    isLocked = true;
-        
-                    GameScene.Instance.GoodsView.Hide();
-
-                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-        
-                    int loadingImageIndex = UnityEngine.Random.Range(17, 20);
-                    var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-
-                    pathList.Add(imagePath);
-
-                    TextureController.PreloadTexture(pathList, (result) =>
-                    { 
-                        //로비로 이동
-                        IngameDesPopup.Params p = new IngameDesPopup.Params();
-                        p.isLockBackButton = true;
-                        p.interval = 2f;
-                        if(!InGameController.isScoreModeSelected) p.stageLevel = selectedStageDto.level;
-                        p.imagePath = imagePath;
-
-                        //최종 실패
-                        NormalAndTimeModeResultFailPopup.Params popupParam = new NormalAndTimeModeResultFailPopup.Params();
-                        popupParam.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
-                        
-                        Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
-                        {
-                            //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
-                            GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
-                            GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                            SceneController.OpenScene(SceneController.Scene.Lobby);
-                    
-                            GameScene.Instance.UnLockBackButton();
-                            Input.multiTouchEnabled = true;
-                        });
-                    });
-                });
             }
         });
     }
