@@ -217,59 +217,23 @@ public class BeforeStartScoreModePopup : Popup
         });
 
         this.CheckArrowButton(currentInfoDataIndex);
-        this.seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false);
 
-        #region old
-        /*GameObject[] items = null;
-        this.seasonInfoScroller.RemoveAllChildren(out items);
-        foreach (GameObject item in items) { Destroy(item); }
-        
-        ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
-        int pageNumber = 0;
+
+        StartCoroutine(JumpIndex());
+    }
+
+    private IEnumerator JumpIndex()
+    {
+        yield return null;
+
+        if (!isFirstSeason)
         {
-            //이전 시즌
-            if (scoreModeStorage.LastExpiredSeason != null)
-            {
-                GameObject infoViewObj = Instantiate(seasonInfoView, content);
-                SeasonInfoView infoView = infoViewObj.GetComponent<SeasonInfoView>();
-                SeasonInfoView.Param viewParam = new SeasonInfoView.Param();
-                viewParam.itemIndex = 0;
-                viewParam.isDummyData = false;
-                viewParam.data = scoreModeStorage.LastExpiredSeason;
-                viewParam.state = SeasonInfoView.State.END;
-                viewParam.parentPopup = this;
-                infoView.Refresh(viewParam);
+            this.seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false);
 
-                pageNumber++;
-            }
-            //현재 시즌
-            if (scoreModeStorage.NotExpiredSeasons != null)
-            {
-                ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons
-                    .Find(x => x.Code == pB.scoreModeInfoCode);
-                if (scoreModeInfoSon != null)
-                {
-                    GameObject infoViewObj = Instantiate(seasonInfoView, content);
-                    SeasonInfoView infoView = infoViewObj.GetComponent<SeasonInfoView>();
-                    SeasonInfoView.Param viewParam = new SeasonInfoView.Param();
-                    viewParam.itemIndex = 1; 
-                    viewParam.isDummyData = false;
-                    viewParam.parentPopup = this;
-                    viewParam.data = scoreModeInfoSon;
-                    
-                    bool isAdjustTime = scoreModeStorage.IsAdjustTime(scoreModeInfoSon.Code);
-                    viewParam.state = isAdjustTime ? SeasonInfoView.State.CALCULATE : SeasonInfoView.State.ACTIVE;
-                    
-                    infoView.Refresh(viewParam);
-                    
-                    pageNumber++;
-                }
-            }
+            currentInfoDataIndex = 1;
+            this.CheckArrowButton(currentInfoDataIndex);
+            this.RefreshSeasonInfo(currentInfoDataIndex);
         }
-        if (pageNumber == 2) this.seasonInfoScroller.StartingScreen = 1;
-        this.seasonInfoScroller.CurrentPage = 1;
-        this.seasonInfoScroller.UpdateLayout();*/
-        #endregion
     }
 
     private void CheckArrowButton(int index)
