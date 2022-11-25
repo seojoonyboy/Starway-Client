@@ -116,7 +116,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.adjustObj.SetActive(false);
                     this.rewardObj.SetActive(true);
                     this.finishObj.SetActive(false);
-                    this.infoObj.SetActive(false);
+                    this.infoObj.SetActive(true);
 
                     break;
             }

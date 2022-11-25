@@ -1093,7 +1093,7 @@ public class InGameController : BaseController
             
             if (responseDto.code == (int)ResponseCode.OK)
             {
-                HistoryDto dto = new HistoryDto("StageRewardInfo", InGameController.selectedScoreStageDto.code);
+                HistoryDto dto = new HistoryDto("StageRewardInfo", InGameController.selectedScoreStageDto.stage);
                 RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(
                     0, 
                     dto, 
@@ -1388,7 +1388,7 @@ public class InGameController : BaseController
                         {
                             if (responseDto.code == (int)ResponseCode.OK)
                             {
-                                HistoryDto dto = new HistoryDto("StageRewardInfo", InGameController.selectedScoreStageDto.code);
+                                HistoryDto dto = new HistoryDto("StageRewardInfo", InGameController.selectedScoreStageDto.stage);
                                 RequestDto<HistoryDto> historyRequestDto = new RequestDto<HistoryDto>(
                                     0, 
                                     dto, 

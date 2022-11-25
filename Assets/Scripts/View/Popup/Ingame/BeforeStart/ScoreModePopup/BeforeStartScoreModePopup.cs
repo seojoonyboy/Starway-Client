@@ -202,7 +202,7 @@ public class BeforeStartScoreModePopup : Popup
             return this.GetSeasonInfoParam(dataIndex);
         }, (cell, dataIndex) =>
         {
-
+            this.OnClickSeasonReward();
         }, (cell, dataIndex) =>
         {
             ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
