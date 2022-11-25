@@ -32,6 +32,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             this.timerValueText.text = string.Empty;
             this.timeValueImage.fillAmount = 1;
+            
+            this.InitLocales();
         }
 
         public void UpdateRemainTime(float remainTime, float totalClearTimeSec)
@@ -69,6 +71,11 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 },
                 () => { });
             prevScore = newScore;
+        }
+
+        private void InitLocales()
+        {
+            this.currentScoreHeaderText.text = LocaleController.GetSystemLocale(323);
         }
     }
 }

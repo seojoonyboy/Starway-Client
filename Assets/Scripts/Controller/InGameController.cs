@@ -494,7 +494,7 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
 
-        if (isScoreModeSelected)
+        if (!isScoreModeSelected)
         {
             this.CardViews[cardParam.index]
                 .transform
