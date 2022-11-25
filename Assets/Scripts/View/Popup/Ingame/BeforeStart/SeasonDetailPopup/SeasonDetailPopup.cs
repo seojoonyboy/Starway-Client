@@ -164,7 +164,7 @@ public class SeasonDetailPopup : Popup
                     }
                 }
 
-                if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
+                if (GameStorage.MyCardStorage.GetBattleLeaderCardCount() == 0 && isAllNull)
                 {
                     return;
                 }
