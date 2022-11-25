@@ -245,6 +245,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
     
     public void OnClickStartBtn()
     {
+        CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
+        
         PlayerStorage playerStorage = GameStorage.PlayerStorage;
         if (playerStorage.Clover <= 0)
         {
