@@ -32,35 +32,35 @@ public class SeasonDetailPopup : Popup
         public WWWFile.DownloadPath rewardBannerTextureDownloadPath;
         public WWWFile.DownloadPath seasonBackgroundTextureDownloadPath;
     }
-    
+
     public override void OnOpen()
     {
         base.OnOpen();
 
         Params pB = this.paramBuffer as Params;
 
-        {
-            SeasonDetailMainView.Param mainViewParam = new SeasonDetailMainView.Param();
-            mainViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
-            mainViewParam.data = pB.data;
-            mainViewParam.seasonBackgroundTextureDownloadPath = pB.seasonBackgroundTextureDownloadPath;
-            this.mainView.InitScroller(mainViewParam);
-        }
 
-        {
-            SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
-            rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
-            rankingViewParam.detailPopup = this;
-            this.rankingView.InitScroller(rankingViewParam);
-        }
+        SeasonDetailMainView.Param mainViewParam = new SeasonDetailMainView.Param();
+        mainViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+        mainViewParam.data = pB.data;
+        mainViewParam.seasonBackgroundTextureDownloadPath = pB.seasonBackgroundTextureDownloadPath;
+        this.mainView.InitScroller(mainViewParam);
 
-        {
-            SeasonDetailRewardView.Param rewardViewParam = new SeasonDetailRewardView.Param();
-            rewardViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
-            rewardViewParam.rewardBannerTexture = pB.rewardBannerTextureDownloadPath;
-            this.rewardView.InitScroller(rewardViewParam);
-        }
-        
+
+
+        SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
+        rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+        rankingViewParam.detailPopup = this;
+        this.rankingView.InitScroller(rankingViewParam);
+
+
+
+        SeasonDetailRewardView.Param rewardViewParam = new SeasonDetailRewardView.Param();
+        rewardViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+        rewardViewParam.rewardBannerTexture = pB.rewardBannerTextureDownloadPath;
+        this.rewardView.InitScroller(rewardViewParam);
+
+
         this.InitLocales();
         this.ToggleMenu(0);
         this.InitBg();

@@ -145,7 +145,7 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
 
             GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
-            GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
+           // GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
             GameStorage.Instance.OpenSubStorage(new SeasonBuffStorage());
             GameStorage.Instance.OpenSubStorage(new ArtistStorage());
             GameStorage.Instance.OpenSubStorage(new ThemeStorage());

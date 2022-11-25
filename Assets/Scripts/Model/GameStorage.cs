@@ -2315,7 +2315,7 @@ namespace com.snowballs.SWHJ.client.model
                 
         public List<CardItem> LeaderCards { get; private set; }
 
-        public List<CardItem> BattleLeaderCards { get; private set; }
+        public List<CardItem> BattleLeaderCards  { get; private set; }
 
         public List<CardItem> BestLeaderCards { get; private set; }
 

@@ -8,6 +8,7 @@ using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets.Data;
+using System.Linq;
 
 public class BaseIngameCardSkillController : BaseController
 {
@@ -180,10 +181,12 @@ public class BaseIngameCardSkillController : BaseController
     {
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         var leaderCards = myCardStorage.LeaderCards;
-        var battleCards = myCardStorage.BattleLeaderCards;
-        
+     
         this.leaderCards = leaderCards;
-        this.battleCards = battleCards;
+
+        var asd = myCardStorage.BattleLeaderCards;
+
+        this.battleCards = asd.ToArray().ToList();
 
         this.ingameController = p.inGameController;
         this.onClickCard = p.onClickCard;
