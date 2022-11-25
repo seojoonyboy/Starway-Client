@@ -1211,8 +1211,10 @@ namespace com.snowballs.SWHJ.presenter
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
-                        if(!PopupRoot.Instance.IsPopupExist())
-                        StartCoroutine(ShowCoinEffect());
+                        Debug.Log("팝업 창 : " + PopupRoot.Instance.IsPopupExist());
+                        if (GameScene.Instance.GoodsView.canChangeView)
+                            StartCoroutine(ShowCoinEffect());
+                        //if(!PopupRoot.Instance.IsPopupExist())                            
                     }
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
