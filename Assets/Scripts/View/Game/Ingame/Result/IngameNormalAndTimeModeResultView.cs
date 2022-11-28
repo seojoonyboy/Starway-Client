@@ -48,9 +48,11 @@ namespace com.snowballs.SWHJ.client.view.ingame
             public int scoreModeInfoCode;
             
             public double normalBlockScore;
+            
             public int decoBonusScore;
-            public DateTime finishTime;
             public int themeBonusScore;
+            
+            public DateTime finishTime;
 
             public int finalScore;
             public int goldReward;
@@ -206,6 +208,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         public void InitLocales()
         {
             this.levelHeaderText.text = LocaleController.GetSystemLocale(470);
+            this.themeBonusHeaderText.text = LocaleController.GetSystemLocale(471);
             this.decoBonusHeaderText.text = LocaleController.GetSystemLocale(472);
             this.finalScoreHeaderText.text = LocaleController.GetSystemLocale(473);
             this.themeBonusHeaderText.text = LocaleController.GetSystemLocale(471);

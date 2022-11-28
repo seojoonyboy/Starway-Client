@@ -21,6 +21,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
     {
         [SerializeField] private TextMeshProUGUI levelHeaderText, levelValueText;
         [SerializeField] private TextMeshProUGUI decoBonusHeaderText, decoBonusValueText;
+        [SerializeField] private TextMeshProUGUI themeBonusHeaderText, themeBonusValueText;
         
         [SerializeField] private TextMeshProUGUI finalScoreHeaderText, finalScoreValueText;
         [SerializeField] private TextMeshProUGUI goldBonusRewardHeaderText, goldBonusRewardValueText;
@@ -45,6 +46,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             
             public double normalBlockScore;
             public int decoBonusScore;
+            public int themeBonusScore;
             
             public int finalScore;
             public int goldReward;
@@ -207,6 +209,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         public void InitLocales()
         {
             this.levelHeaderText.text = LocaleController.GetSystemLocale(470);
+            this.themeBonusHeaderText.text = LocaleController.GetSystemLocale(471);
             this.decoBonusHeaderText.text = LocaleController.GetSystemLocale(472);
             this.finalScoreHeaderText.text = LocaleController.GetSystemLocale(473);
 
@@ -242,6 +245,19 @@ namespace com.snowballs.SWHJ.client.view.ingame
                     this.decoBonusValueText.text = "+" + p.decoBonusScore.ConvertCommaString();
                 });
                 this.decoBonusValueText.text = "+" + p.decoBonusScore;
+            }
+            yield return new WaitForSeconds(0.1f);
+            
+            //테마 보너스 점수
+            {
+                this.TextIncreaseEffect(0, p.themeBonusScore, 2.0f, (amount) =>
+                {
+                    this.themeBonusValueText.text = "+" + amount;
+                }, () =>
+                {
+                    this.themeBonusValueText.text = "+" + p.themeBonusScore.ConvertCommaString();
+                });
+                this.decoBonusValueText.text = "+" + p.themeBonusScore;
             }
             yield return new WaitForSeconds(0.1f);
             
