@@ -91,7 +91,6 @@ namespace com.snowballs.SWHJ.client.view
             param = GetParams();
 
             Popup.Load("Profile/BusinessCard/BusinessManagePopup", param, (popup, result) => { });
-
         }
     }
 }

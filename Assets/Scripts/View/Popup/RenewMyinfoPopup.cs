@@ -502,7 +502,7 @@ public class RenewMyinfoPopup : Popup
 
             if (result.isOnOk)
             {
-                BusinessPopup.sortCount = -1;
+                BusinessPopup.sortCount = 2;
 
                 var networkManager = GameScene.Instance.NetworkManager;
 
@@ -526,7 +526,7 @@ public class RenewMyinfoPopup : Popup
             }
             else if (result.isOnX)
             {
-                BusinessPopup.sortCount = -1;
+                BusinessPopup.sortCount = 2;
             }
             
             GoodsView.Instance.Hide();

@@ -51,36 +51,17 @@ public class BusinessManagePopup : Popup
     {
         equipOn = true;
         // 초기화
-        foreach(var getData in BusinessPopup.instance._getData)
-        {
-            getData.isEquipped = false;
-        }
         foreach (var data in BusinessPopup.instance.data)
         {
             data.isEquipped = false;
         }
         // 장착 여부 및 장착이미지 변경
-        foreach(var idCard in BusinessPopup.instance.idCardPools)
-        {
-            if(idCard.Code==param.idCode)
-            {
-                param.isEquipped = true;
-                GameStorage.PlayerStorage.PlayerDto.idCard = idCard.Code;
-                switch (BusinessPopup.sortCount)
-                {
-                    case (int)BusinessPopup.SortType.Get:
-                        var getIndex = BusinessPopup.instance._getData.FindIndex(a => a.idCode == param.idCode);
-                        BusinessPopup.instance._getData[getIndex].isEquipped = true;
-                        break;
-                    default:
-                        var dataIndex = BusinessPopup.instance.data.FindIndex(a => a.idCode == param.idCode);
-                        BusinessPopup.instance.data[dataIndex].isEquipped = true;
-                        break;
-
-                }
-            }
-        }
-
+        var targetIndex = BusinessPopup.instance.idCardPools.FindIndex(a => a.Code.Equals(param.idCode));
+        GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance.idCardPools[targetIndex].Code;
+        param.isEquipped = true;
+        var dataIndex = BusinessPopup.instance.data.FindIndex(a => a.idCode == param.idCode);
+        BusinessPopup.instance.data[dataIndex].isEquipped = true;
+         
         BusinessPopup.instance._scroller.ReloadData();
     }
 }
