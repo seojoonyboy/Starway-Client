@@ -22,9 +22,7 @@ using Snowballs.Sheets.Data;
 using BestHTTP.Extensions;
 
 public class RenewMyinfoPopup : Popup
-{
-    private DOTweenAnimation doTweenAnim;
-
+{    
     [SerializeField] private DOTweenAnimation closeBtnAnim;
     [SerializeField] private DOTweenAnimation configBtnAnim;
 
@@ -93,9 +91,7 @@ public class RenewMyinfoPopup : Popup
     }
 
     private void Start()
-    {
-        this.doTweenAnim = GetComponent<DOTweenAnimation>();
-
+    {        
         BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
 
         if (GameStorage.PlayerStorage.PlayerDto.idCard != 0)
