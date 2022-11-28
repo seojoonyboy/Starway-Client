@@ -45,19 +45,15 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     [SerializeField] private GameObject filterCheck;
     [SerializeField] private GameObject filterPlus;
+    [SerializeField] private GameObject shadowImage;
 
     // 정렬된 데이터들을 저장하는 리스트
     private List<Params> _data;
-    private List<Params> profileGetData;
-    private List<Params> profileNotGetData;
     public List<Params> data => this._data;
-    public List<Params> getData => this.profileGetData;
 
     public List<ProfileSon> profilePools = new List<ProfileSon>();
 
     private List<int> selectMember= new List<int>();
-
-    [SerializeField] private GameObject shadowImage;
 
     public enum ProfileSortType
     {
@@ -96,7 +92,9 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 
         profilePools = profileStorage.GetProfileList();
-        InitList();
+        _data = new List<Params>();
+        _data.Clear();
+
         foreach (var allList in profilePools)
         {
             Params otherPlayerItem = new Params();
@@ -106,7 +104,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.artistCode = allList.ArtistCode;
             otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(allList.Code);
             otherPlayerItem.isExist = allList.GetArtistInfoSonArtistInfoUse();
-
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
@@ -127,20 +124,21 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     
     public void FilterCheck(Params p)
     {
-        filterPlus.SetActive(false);
-        filterCheck.SetActive(true);
+        filterPlus.SetActive(profileSortCount == 2 && selectMember.Count.Equals(0));
+        filterCheck.SetActive(!(profileSortCount == 2 && selectMember.Count.Equals(0)));
+        
         switch (profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet when !p.isLocked:
-                DataAdd(profileGetData, p);
+                DataAdd(data, p);
                 break;
             case (int)ProfileSortType.ProfileNotGet when p.isLocked:
-                DataAdd(profileNotGetData, p);
+                DataAdd(data, p);
+                break;
+            case (int)ProfileSortType.ProfileNone:
+                DataAdd(data, p);
                 break;
             default:
-                filterPlus.SetActive(selectMember.Count.Equals(0));
-                filterCheck.SetActive(!selectMember.Count.Equals(0));
-                DataAdd(data, p);
                 break;
         }
     }
@@ -201,19 +199,10 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         }
         SetData();
     }
-    public int GetNumberOfCells(EnhancedScroller scroller) => profileSortCount switch
-    {
-        (int)ProfileSortType.ProfileGet     => Mathf.CeilToInt((float)profileGetData.Count / (float)NumberOfCellsPerRow),
-        (int)ProfileSortType.ProfileNotGet  => Mathf.CeilToInt((float)profileNotGetData.Count / (float)NumberOfCellsPerRow),
-        _                                   => Mathf.CeilToInt((float)_data.Count / (float)NumberOfCellsPerRow),
-    };
+    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt((float)_data.Count / (float)NumberOfCellsPerRow);
+    
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => cellHeight;
-    public void InitList()
-    {
-        _data = new List<Params>();
-        profileGetData = new List<Params>();
-        profileNotGetData = new List<Params>();
-    }
+
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
         ProfileCellView cellView = scroller.GetCellView(cellViewPrefab) as ProfileCellView;
@@ -222,18 +211,8 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
 
-        switch (profileSortCount)
-        {
-            case (int)ProfileSortType.ProfileGet:
-                    cellView.SetData(profileGetData, di);
-                break;
-            case (int)ProfileSortType.ProfileNotGet:
-                    cellView.SetData(profileNotGetData, di);
-                break;
-            default:
-                    cellView.SetData(_data, di);
-                break;
-        }
+        cellView.SetData(_data, di);
+
         return cellView;
     }
 

@@ -48,10 +48,6 @@ public class ProfileManagePopup : Popup
     
     public void OnEquip()
     {
-        foreach(var getInfo in ProfilePopup.instance.getData)
-        {
-            getInfo.isEquipped = false;
-        }
         foreach (var dataInfo in ProfilePopup.instance.data)
         {
             dataInfo.isEquipped = false;
@@ -61,17 +57,8 @@ public class ProfileManagePopup : Popup
         GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.profilePools[targetIndex].Code;
         param.isEquipped = true;
 
-        switch (ProfilePopup.profileSortCount)
-        {
-            case (int)ProfileSortType.ProfileGet:
-                var getIndex = ProfilePopup.instance.getData.FindIndex(a => a.profileCode.Equals(param.profileCode));
-                ProfilePopup.instance.getData[getIndex].isEquipped = true;
-                break;
-            default:
-                var dataIndex = ProfilePopup.instance.data.FindIndex(a => a.profileCode.Equals(param.profileCode));
-                ProfilePopup.instance.data[dataIndex].isEquipped = true;
-                break;
-        }
+        var dataIndex = ProfilePopup.instance.data.FindIndex(a => a.profileCode.Equals(param.profileCode));
+        ProfilePopup.instance.data[dataIndex].isEquipped = true;
 
         ProfilePopup.instance._scroller.ReloadData();
     }

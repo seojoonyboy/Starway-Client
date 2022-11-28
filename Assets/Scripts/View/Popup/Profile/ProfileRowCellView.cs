@@ -60,7 +60,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             mainIcon.SetActive(data != null);
             frame.SetActive(data != null);
-
+            this.GetComponent<Button>().interactable = data != null;
+            
             if (data != null)
             {
                 ProfileRowCellView.Params p = new Params();
