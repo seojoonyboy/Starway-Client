@@ -578,8 +578,10 @@ public class LocaleController : MonoBehaviour
         {
             if (GameStorage.PlayerStorage.Locale == "ko")
                 result = itemResource.KoKRAddress;
-            else if (GameStorage.PlayerStorage.Locale == "en")
-                result = itemResource.EnUSAddress;           
+            else
+            {
+                result = itemResource.EnUSAddress;
+            }    
         }
 
         return result;
