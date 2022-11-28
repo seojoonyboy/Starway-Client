@@ -106,7 +106,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
             
-            // this.buffCardPanelObj.SetActive(p.isBuffCardExist);
+            this.buffCardPanelObj.SetActive(p.isBuffCardExist);
         }
         
         IEnumerator ScoreModeSuccessRequest()
