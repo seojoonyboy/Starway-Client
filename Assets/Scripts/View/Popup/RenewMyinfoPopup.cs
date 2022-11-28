@@ -468,7 +468,7 @@ public class RenewMyinfoPopup : Popup
         Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => {
             if (result.isOnOk)
             {
-                ProfilePopup.profileSortCount = -1;
+                ProfilePopup.profileSortCount = 2;
 
                 var networkManager = GameScene.Instance.NetworkManager;
 
@@ -488,7 +488,7 @@ public class RenewMyinfoPopup : Popup
             }
             else if (result.isOnX)
             {
-                ProfilePopup.profileSortCount = -1;
+                ProfilePopup.profileSortCount = 2;
             }
             
             GoodsView.Instance.Hide();
