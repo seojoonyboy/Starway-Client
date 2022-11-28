@@ -18,13 +18,11 @@ namespace com.snowballs.SWHJ.client.view
 
         public void SetData(List <BusinessPopup.Params> data, int startingIndex)
         {
-            // loop through the sub cells to display their data (or disable them if they are outside the bounds of the data)
             for (var i = 0; i < rowCellViews.Length; i++)
             {       
                 if (data !=null)
                 {
                     var dataIndex = startingIndex + i;
-                    // if the sub cell is outside the bounds of the data, we pass null to the sub cell
                     rowCellViews[i].SetData(dataIndex < data.Count ? data[dataIndex] : null);
                 }
             }

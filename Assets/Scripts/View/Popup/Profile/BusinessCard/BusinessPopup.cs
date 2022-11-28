@@ -27,13 +27,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
     // 한줄에 아이템 개수.
-    [SerializeField] private int businessNumberOfCellsPerRow = 3;
+    [SerializeField] private const int businessNumberOfCellsPerRow = 3;
+    [SerializeField] private int maxCount = 24;
 
     private List<Params> _data;
-    private List<Params> getData;
-    private List<Params> notGetData;
+
     public List<Params> data => this._data;
-    public List<Params> _getData => this.getData;
+
 
     Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
     public List<IDCardInfoSon> idCardPools = new List<IDCardInfoSon>();
@@ -44,6 +44,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private float buscellheight=162.9f;
     [SerializeField] private GameObject filterPlus;
     [SerializeField] private GameObject shadowImage;
+    [SerializeField] private int screenCount = 0;
+    public static int sortCount=2;
 
     public float Buscellheight
     {
@@ -59,29 +61,17 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         NotGet,
         None,
     }
-    public static int sortCount=-1;
-    [SerializeField] private int screenMaxCount = 0;
 
     public override void OnOpen()
     {
         instance = this;
 
         this.scroller.Delegate = this;
-        if (screenMaxCount < 25)
-        {
-            screenMaxCount = 24;
-        }
-        else
-        {
-            screenMaxCount = scroller.EndDataIndex * 3;
-        }
 
+        screenCount = screenCount < maxCount + 1 ? maxCount : scroller.EndDataIndex * businessNumberOfCellsPerRow;
+ 
         base.OnOpen();
         SetData();
-        //MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1.0f,bg);
-
-        
-       
     }
 
 
@@ -94,8 +84,9 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         idCardPools = idCardStorage.GetIDCardist();
 
         InitList();
+        _data.Clear();
         // 데이터 셋팅
-        foreach(var idCardList in idCardPools)
+        foreach (var idCardList in idCardPools)
         {
             Params otherPlayerItem = new Params();
             otherPlayerItem.idCode = idCardList.Code;
@@ -111,14 +102,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
             {
                 otherPlayerItem.tex = texture;
             });
-            if (!playerStorage.CheckMyIdCard(otherPlayerItem.idCode))
-            {
-                otherPlayerItem.isLocked = true;
-            }
-            else
-            {
-                otherPlayerItem.isLocked = false;
-            }
+
+            otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
 
             FilterCheck(otherPlayerItem);
         }
@@ -128,106 +113,42 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
     public void FilterCheck(Params p)
     {
+        filterPlus.SetActive(sortCount==2);
+        filterCheck.SetActive(sortCount != 2);
         switch (sortCount)
         {
-            case (int)SortType.Get:
-                filterPlus.SetActive(false);
-                filterCheck.SetActive(true);
-                if (!p.isLocked)
-                {
-                    if (p.idCode == GameStorage.PlayerStorage.PlayerDto.idCard)
-                    {
-                        p.isEquipped = true;
-                    }
-                    getData.Add(p);
-                }
-                if (getData.Count > screenMaxCount)
-                {
-                    shadowImage.SetActive(true);
-                }
-                else
-                {
-                    shadowImage.SetActive(false);
-                }
-                break;
-            case (int)SortType.NotGet:
-                filterPlus.SetActive(false);
-                filterCheck.SetActive(true);
-                if (p.isLocked)
-                {
-                    notGetData.Add(p);
-                }
-                if (notGetData.Count > screenMaxCount)
-                {
-                    shadowImage.SetActive(true);
-                }
-                else
-                {
-                    shadowImage.SetActive(false);
-                }
-                break;
-            default:
-                filterPlus.SetActive(true);
-                filterCheck.SetActive(false);
-                if (p.idCode == GameStorage.PlayerStorage.PlayerDto.idCard)
-                {
-                    p.isEquipped = true;
-                }
+            case (int)SortType.Get when !p.isLocked:
+                p.isEquipped = p.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
                 data.Add(p);
-                if (_data.Count > screenMaxCount)
-                {
-                    shadowImage.SetActive(true);
-                }
-                else
-                {
-                    shadowImage.SetActive(false);
-                }
+                shadowImage.SetActive(data.Count > screenCount);
                 break;
-        }
-    }
-
-    public int GetNumberOfCells(EnhancedScroller scroller)
-    {
-        switch (sortCount)
-        {
-            case (int)SortType.Get:
-                return Mathf.CeilToInt((float)getData.Count / (float)businessNumberOfCellsPerRow);
+            case (int)SortType.NotGet when p.isLocked:
+                data.Add(p);
+                shadowImage.SetActive(data.Count > screenCount);
                 break;
-            case (int)SortType.NotGet:
-                return Mathf.CeilToInt((float)notGetData.Count / (float)businessNumberOfCellsPerRow);
+            case (int)SortType.None:
+                p.isEquipped = p.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
+                data.Add(p);
+                shadowImage.SetActive(_data.Count > screenCount);
                 break;
             default:
-                return Mathf.CeilToInt((float)_data.Count / (float)businessNumberOfCellsPerRow);
                 break;
         }
     }
-
-    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
-    {
-        return buscellheight;
-    }
+   
+    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt((float)_data.Count / (float)businessNumberOfCellsPerRow);
+    
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => buscellheight;
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
         BusinessCellView cellView = scroller.GetCellView(cellViewPrefab) as BusinessCellView;
 
-        // data index of the first sub cell
-        var di = dataIndex * this.businessNumberOfCellsPerRow;
+        var di = dataIndex * businessNumberOfCellsPerRow;
 
-        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + this.businessNumberOfCellsPerRow - 1).ToString();
-        switch (sortCount)
-        {
-            case (int)SortType.Get:
-                cellView.SetData(getData, di);
-                break;
-            case (int)SortType.NotGet:
-                cellView.SetData(notGetData, di);
-                break;
-            default:
-                cellView.SetData(data, di);
-                break;
-        }
+        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + businessNumberOfCellsPerRow - 1).ToString();
 
-        // return the cell to the scroller
+        cellView.SetData(data, di);
+       
         return cellView;
     }
     public void OpenBusinessFilter()
@@ -246,29 +167,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
                 if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
-                    // 아무것도 선택 안됬을때
-                    if (des.Count == 0)
-                    {
-                        sortCount = -1;
-                        SetData();
-                    }
-                    else
-                    {
-                        switch (des[0])
-                        {
-                            case (int)SortType.Get:
-                                sortCount = des[0];
-                                SetData();
-                                break;
-
-                            case (int)SortType.NotGet:
-                                sortCount = des[0];
-                                SetData();
-                                break;
-
-                        }
-                        
-                    }
+                    sortCount = des.Count.Equals(0) ? 2 : des[0];
+                    SetData();
                 }
             }
         });
@@ -277,8 +177,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public void InitList()
     {
         _data = new List<Params>();
-        notGetData = new List<Params>();
-        getData = new List<Params>();
+
     }
 
     public new class Params : Popup.Params
