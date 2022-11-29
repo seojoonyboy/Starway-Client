@@ -29,7 +29,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
         [SerializeField] private TextMeshProUGUI touchToExitText;
 
-        [SerializeField] private Image backgroundImage;
+        [SerializeField] private RawImage backgroundImage;
 
         [SerializeField] private GameObject leftTopImage;
         
@@ -76,27 +76,28 @@ namespace com.snowballs.SWHJ.client.view.ingame
             
             this.stage = this.parm.stage;
             yield return ScoreModeSuccessRequest();
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1.0f);
             
             this.uiParentObj.SetActive(true);
             
             LoadingIndicator.Hide();
             this.leftTopImage.SetActive(true);
-            
-            yield return InitScores(p);
-            
+
             this.EnableScreenButton();
             
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
             
+            bool isFinishedImageLoad = false;
             this.InitBackgroundImage(p.scoreModeInfoCode, () =>
             {
                 this.scoreCoroutine = 
                     CoroutineTaskManager.AddTask(this.InitScores(p));
-                
                 this.uiParentObj.SetActive(true);
+                isFinishedImageLoad = true;
             });
+            yield return new WaitUntil(() => isFinishedImageLoad);
+            yield return InitScores(p);
             
             touchToExitText
                 .DOColor(
@@ -115,16 +116,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
             {
                 WWWFile.DownloadPath downloadPath = 
                     new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, imagePath);
-                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
-                {
-                    this.backgroundImage.enabled = true;
-                    this.backgroundImage.sprite = Sprite.Create(
-                        texture, 
-                        new Rect(0, 0, texture.width, texture.height), 
-                        new Vector2(0.5f, 0.5f), 100f);
                 
-                    cb?.Invoke();
-                });
+                this.backgroundImage.SetTexture(downloadPath);
+                cb?.Invoke();
             }
             else
             {

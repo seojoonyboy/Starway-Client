@@ -259,7 +259,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4642779075308492017}
-  m_RootOrder: 6
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -891,12 +891,12 @@ RectTransform:
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4642779075308492017}
-  m_RootOrder: 4
+  m_Father: {fileID: 2765975820645747904}
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -82, y: 490.3}
+  m_AnchoredPosition: {x: -336.475, y: 115.30231}
   m_SizeDelta: {x: 88, y: 89}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2674357199200922943
@@ -1155,7 +1155,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4642779075308492017}
-  m_RootOrder: 8
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1851,6 +1851,8 @@ RectTransform:
   - {fileID: 8451883922499496188}
   - {fileID: 8914816137867140034}
   - {fileID: 7544816527336754250}
+  - {fileID: 1000652203074230074}
+  - {fileID: 6537976350652643545}
   m_Father: {fileID: 4741171443750396193}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2487,8 +2489,6 @@ RectTransform:
   - {fileID: 8149108142432463463}
   - {fileID: 3373009089039721716}
   - {fileID: 4265820505714058517}
-  - {fileID: 1000652203074230074}
-  - {fileID: 6537976350652643545}
   - {fileID: 2578435652120071349}
   - {fileID: 2464941346602450098}
   - {fileID: 6598603739048650529}
@@ -2973,12 +2973,12 @@ RectTransform:
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4642779075308492017}
-  m_RootOrder: 5
+  m_Father: {fileID: 2765975820645747904}
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -160, y: 490.3}
+  m_AnchoredPosition: {x: -414.475, y: 115.30231}
   m_SizeDelta: {x: 88, y: 89}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4738777127998195298
@@ -4144,7 +4144,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9161916057100273717, guid: 43d763b45426c074b8872bf355e435fa, type: 3}
       propertyPath: m_RootOrder
-      value: 7
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 9161916057100273717, guid: 43d763b45426c074b8872bf355e435fa, type: 3}
       propertyPath: m_AnchorMax.x

@@ -1135,7 +1135,7 @@ MonoBehaviour:
   goldValueText: {fileID: 5015857306100684843}
   buffCardApplyHeaderText: {fileID: 1730370232256431294}
   touchToExitText: {fileID: 7383666553058196938}
-  backgroundImage: {fileID: 8744379613385675951}
+  backgroundImage: {fileID: 994555469070581309}
   buffCardPanelObj: {fileID: 3556426223224523718}
   leftTopImage: {fileID: 1255306167515873299}
 --- !u!1 &1780155683502480767
@@ -2269,7 +2269,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2182435168494087807}
   - component: {fileID: 4020793768713706212}
-  - component: {fileID: 8744379613385675951}
+  - component: {fileID: 994555469070581309}
   m_Layer: 7
   m_Name: BG
   m_TagString: Untagged
@@ -2305,36 +2305,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3419213393920978498}
   m_CullTransparentMesh: 1
---- !u!114 &8744379613385675951
+--- !u!114 &994555469070581309
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3419213393920978498}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1 &3548118531045972223
 GameObject:
   m_ObjectHideFlags: 0
@@ -7722,7 +7719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3687968961804676980}
   - component: {fileID: 8783311513232412098}
-  - component: {fileID: 5215123665037734439}
+  - component: {fileID: 2648867114726391568}
   m_Layer: 7
   m_Name: BG
   m_TagString: Untagged
@@ -7758,36 +7755,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8846370196718549239}
   m_CullTransparentMesh: 1
---- !u!114 &5215123665037734439
+--- !u!114 &2648867114726391568
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8846370196718549239}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 2800000, guid: 4d338c631fa36f345b72a36f1c91ff9a, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1 &8924488297085641394
 GameObject:
   m_ObjectHideFlags: 0
@@ -7992,7 +7986,7 @@ MonoBehaviour:
   goldBonusRewardValueText: {fileID: 3692440814828609102}
   buffApplyHeaderText: {fileID: 7595986059224430801}
   touchToExitText: {fileID: 314927684690168615}
-  backgroundImage: {fileID: 5215123665037734439}
+  backgroundImage: {fileID: 2648867114726391568}
   leftTopImage: {fileID: 7386465886034354288}
   buffCardPanelObj: {fileID: 1510700531964238217}
 --- !u!1 &9202501060367967346
