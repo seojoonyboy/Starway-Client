@@ -84,6 +84,8 @@ public class NormalAndTimeModeResultFailPopup : Popup
                     new Rect(0, 0, texture.width, texture.height), 
                     new Vector2(0.5f, 0.5f), 100f);
 
+                this.backgroundImage.mainTexture.wrapMode = TextureWrapMode.Clamp;
+                
                 //small background Image 처리
                 {
                     int smallTextureCount = GameStorage.ScoreModeStorage.GetResultSmallTextureCount(scoreModeInfoCode);
