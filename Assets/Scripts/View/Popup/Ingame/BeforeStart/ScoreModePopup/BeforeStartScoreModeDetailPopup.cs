@@ -64,6 +64,10 @@ public class BeforeStartScoreModeDetailPopup : Popup
     {
         public int scoreModeCode;
         public ScoreModeStageSon scoreModeStageSon;
+
+        public string myHighestScoreStrValue;
+        public string rank1HighestScoreStrValue;
+        
         public string stageJsonData;
         public Texture2D thumbnailTexure;
 
@@ -145,6 +149,9 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 index++;
             }
         }
+
+        this.myScoreText.text = p.myHighestScoreStrValue;
+        this.rank1ScoreText.text = p.rank1HighestScoreStrValue;
     }
     
     private void InitBattleLeaderCards()
