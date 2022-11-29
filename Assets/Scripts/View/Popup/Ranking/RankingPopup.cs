@@ -20,6 +20,8 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject SceneAppearEffectImage;
     [SerializeField] private GameObject blur;
 
+    public GameObject sceneAppear => SceneAppearEffectImage;
+
     public static RankPlayerDto _player = null;
     public new class Params : Popup.Params
     {
