@@ -82,23 +82,26 @@ namespace com.snowballs.SWHJ.client.view.ingame
             
             this.stage = this.parm.stage;
             yield return ScoreModeSuccessRequest();
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1.0f);
             
             LoadingIndicator.Hide();
             this.leftTopImage.SetActive(true);
-            
-            yield return InitScores(p);
-            
+
             this.EnableScreenButton();
             
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
 
+            bool isFinishedImageLoad = false;
             this.InitBackgroundImage(p.scoreModeInfoCode, () =>
             {
                 LoadingIndicator.Hide();
                 this.uiParentObj.SetActive(true);
+
+                isFinishedImageLoad = true;
             });
+            yield return new WaitUntil(() => isFinishedImageLoad);
+            yield return InitScores(p);
             
             touchToExitText
                 .DOColor(
