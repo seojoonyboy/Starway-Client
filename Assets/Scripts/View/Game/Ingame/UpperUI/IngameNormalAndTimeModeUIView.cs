@@ -62,14 +62,14 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private void InitPrevScore()
         {
             int prevScore = 0;
-            int.TryParse(InGameController.prevRecordedScoreStrValue, out prevScore);
-            if (prevScore > 0)
+            int.TryParse(InGameController.prevRecordedScoreStrValue.Replace(",", ""), out prevScore);
+            if (prevScore == 0)
             {
-                this.prevScoreValueText.text = InGameController.prevRecordedScoreStrValue;
+                this.prevScoreValueText.text = String.Empty;
             }
             else
             {
-                this.prevScoreValueText.text = String.Empty;
+                this.prevScoreValueText.text = InGameController.prevRecordedScoreStrValue;
             }
         }
 
