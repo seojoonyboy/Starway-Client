@@ -12,6 +12,7 @@ using Snowballs.Sheets;
 using Snowballs.Util;
 using TMPro;
 using UnityEngine.UI;
+using Assets.Scripts.Particle;
 
 public class RankingItemView : EnhancedScrollerCellView
 {
@@ -199,6 +200,10 @@ public class RankingItemView : EnhancedScrollerCellView
                 Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) => 
                 {
                     this.ranking.Show();
+                    if(result.isOnX)
+                    {
+                        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 0f, ranking.sceneAppear);
+                    }
                 });
             }
         });
