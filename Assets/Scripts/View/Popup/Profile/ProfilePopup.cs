@@ -1,6 +1,7 @@
 ﻿using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
@@ -12,10 +13,12 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Http.Controllers;
 using System.Web.Razor.Parser.SyntaxTree;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
+using static Assets.Scripts.Particle.MoveEffect;
 
 public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 {
@@ -55,11 +58,21 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     private List<int> selectMember= new List<int>();
 
+    Action setDataCallback { set; get; }
+    Action<List<Params>, Params> dataAddCallback { set; get; }
+
+    Params otherPlayerItem;
+
     public enum ProfileSortType
     {
         ProfileGet = 0,
         ProfileNotGet,
         ProfileNone,
+    }
+    public enum EVENT
+    {
+        SetData=0,
+        DataAdd,
     }
     public new class Params : Popup.Params
     {
@@ -82,10 +95,19 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         this.scroller.Delegate = this;
 
         base.OnOpen();
-        
+
+        //BindMainEvents();
+
         SetData();
+
         screenMaxCount = scroller.EndDataIndex*4;
     }
+    //public void BindMainEvents()
+    //{
+    //    this.BindEvent(EVENT.SetData, (evt, arg) => { this.SetData(); });
+    //    this.BindEvent(EVENT.DataAdd, (evt, arg) => { this.DataAdd(data, otherPlayerItem); });
+    //}
+
     public void SetData()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -97,7 +119,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
         foreach (var allList in profilePools)
         {
-            Params otherPlayerItem = new Params();
+            otherPlayerItem = new Params();
             otherPlayerItem.profileCode = allList.Code;
             otherPlayerItem.profileIndex = allList.OderIndex;
             otherPlayerItem.desLocale = allList.DesLocale;
@@ -117,12 +139,12 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
             otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
 
             if(otherPlayerItem.isExist)
-                FilterCheck(otherPlayerItem);
+                FilterCheck(otherPlayerItem, dataAddCallback);
         }
         this.scroller.ReloadData();
     }
-    
-    public void FilterCheck(Params p)
+
+    public void FilterCheck(Params p, Action<List<Params>, Params> callback = null)
     {
         filterPlus.SetActive(profileSortCount == 2 && selectMember.Count.Equals(0));
         filterCheck.SetActive(!(profileSortCount == 2 && selectMember.Count.Equals(0)));
@@ -180,22 +202,21 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                     profileSortCount = des.Count.Equals(0) ? 2 : des[0];
                     filterPlus.SetActive(des.Count.Equals(0));
                     filterCheck.SetActive(!des.Count.Equals(0));
-                    ProfileSortSetting(param);   
+                    ProfileSortSetting(param, setDataCallback);   
                 }
                 selectMember.Clear();
             }
         });
 
     }
-    public void ProfileSortSetting(MyCardFilterPopup.Params param)
+    public void ProfileSortSetting(MyCardFilterPopup.Params param, Action callback = null)
     {
         if (param.selectedList.TryGetValue(FilterType.Member, out List<int> selMember) && !selMember.Count.Equals(0))
         {
             foreach (var member in selMember)
             {
                 selectMember.Add(member);
-            } 
-            SetData();
+            }
         }
         SetData();
     }
