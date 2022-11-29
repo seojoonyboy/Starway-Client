@@ -100,6 +100,8 @@ public class ResultSuccessPopup : Popup
             
             //////////////////////////////////////////////////////////////////////
             
+            TimeSpan timeSpan = TimeSpan.FromSeconds(playTime);
+            viewParam.finishTime = timeSpan.ToString(@"hh\:mm\:ss");;
             
             viewParam.resultKind = pB.resultKind;
             viewParam.ingameController = pB.ingameController;

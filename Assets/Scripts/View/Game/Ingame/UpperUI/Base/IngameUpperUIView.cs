@@ -15,6 +15,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private const int MAX_MISSION_COUNT = 3;
         
         public virtual void InitLocales() { }
+        public virtual void SetPrevScore() { }
 
         public virtual void InitMissionIcons(Stage stageData)
         {

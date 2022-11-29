@@ -661,13 +661,13 @@ public class BeforeStartScoreModePopup : Popup
         yield return null;
     }
 
-    public void OnStartButton(ScoreModeStageSon scoreModeStageSon, Texture2D thumbnailTexture, string stageJsonText)
+    public void OnStartButton(BeforeStartScroeModeStageScroller.Data data)
     {
         BeforeStartScoreModeDetailPopup.Params popupParam = new BeforeStartScoreModeDetailPopup.Params();
         popupParam.scoreModeCode = this.scoreModeInfoCode;
-        popupParam.scoreModeStageSon = scoreModeStageSon;
-        popupParam.thumbnailTexure = thumbnailTexture;
-        popupParam.stageJsonData = stageJsonText;
+        popupParam.scoreModeStageSon = data.stageData;
+        popupParam.thumbnailTexure = data.thumbnailTexture;
+        popupParam.stageJsonData = data.stageJsonText;
         popupParam.parentPopup = this;
 
         Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>
@@ -675,6 +675,7 @@ public class BeforeStartScoreModePopup : Popup
             if (result.isOnOk)
             {
                 this.OnTriggerOk();
+                InGameController.prevRecordedScoreStrValue = data.myScoreText;
                 this.lobbyView.OnScoreModeStartBtn();
             }
         });

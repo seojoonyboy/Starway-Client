@@ -27,6 +27,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             this.remainTimeValueText.text = string.Empty;
             this.InitLocales();
+            this.InitPrevScore();
         }
 
         public void UpdatePlayTime(float playTimeSec)
@@ -58,10 +59,27 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.moveCountValueText.text = string.Format("{0:D2}", remainMoveCount);
         }
 
+        private void InitPrevScore()
+        {
+            int prevScore = 0;
+            int.TryParse(InGameController.prevRecordedScoreStrValue, out prevScore);
+            if (prevScore > 0)
+            {
+                this.prevScoreValueText.text = InGameController.prevRecordedScoreStrValue;
+            }
+            else
+            {
+                this.prevScoreValueText.text = String.Empty;
+            }
+        }
+
         private void InitLocales()
         {
             this.currentScoreHeaderText.text = LocaleController.GetSystemLocale(323);
             this.moveCountHeaderText.text = LocaleController.GetSystemLocale(324);
+            
+            //TODO 로케일 연동
+            this.prevScoreHeaderText.text = "이전 점수";
         }
     }
 }

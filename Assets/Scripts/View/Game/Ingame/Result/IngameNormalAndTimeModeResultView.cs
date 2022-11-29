@@ -52,7 +52,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             public int decoBonusScore;
             public int themeBonusScore;
             
-            public DateTime finishTime;
+            public string finishTime;
 
             public int finalScore;
             public int goldReward;
@@ -219,6 +219,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.buffCardApplyHeaderText.text = LocaleController.GetSystemLocale(476);
 
             this.touchToExitText.text = LocaleController.GetSystemLocale(477);
+            
+            //TODO 로케일 적용
+            this.finishTimeHeaderText.text = "달성 시간";
         }
 
         IEnumerator InitScores(Params p)
@@ -287,7 +290,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
             }
             yield return new WaitForSeconds(0.1f);
 
-            this.finishTimeValueText.text = p.finishTime.ToString("hh:mm:ss");
+            //달성 시간
+            this.finishTimeValueText.text = p.finishTime;
         }
 
         public override void OnClickToExit()
