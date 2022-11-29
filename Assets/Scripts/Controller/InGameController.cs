@@ -46,6 +46,7 @@ public class InGameController : BaseController
     public static JObject selectedDummyJsonData;
     public static int selectedScoreModeInfoCode;
     public static bool isScoreModeSelected = false;
+    public static string prevRecordedScoreStrValue;                        //기록된 이전 스코어 정보
 
     // 세팅 메뉴 관련
     [Header("Setting Menu")]

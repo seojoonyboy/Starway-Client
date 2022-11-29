@@ -34,6 +34,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.timeValueImage.fillAmount = 1;
             
             this.InitLocales();
+            this.InitPrevScore();
         }
 
         private bool isEnd = false;
@@ -76,10 +77,27 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 () => { });
             prevScore = newScore;
         }
+        
+        private void InitPrevScore()
+        {
+            int prevScore = 0;
+            int.TryParse(InGameController.prevRecordedScoreStrValue.Replace(",", ""), out prevScore);
+            if (prevScore == 0)
+            {
+                this.prevScoreValueText.text = String.Empty;
+            }
+            else
+            {
+                this.prevScoreValueText.text = InGameController.prevRecordedScoreStrValue;
+            }
+        }
 
         private void InitLocales()
         {
             this.currentScoreHeaderText.text = LocaleController.GetSystemLocale(323);
+            
+            //TODO 로케일 연동
+            this.prevScoreHeaderText.text = "이전 점수";
         }
 
         public override void TimeEnd()
