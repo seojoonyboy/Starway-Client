@@ -22,7 +22,7 @@ using TMPro;
 
 public class NormalAndTimeModeResultFailPopup : Popup
 {
-    [SerializeField] private RawImage backgroundImage;
+    [SerializeField] private Image backgroundImage;
     [SerializeField] private Image backgroundSmallImage;
     
     [SerializeField] private TextMeshProUGUI touchToExitText;
@@ -76,11 +76,16 @@ public class NormalAndTimeModeResultFailPopup : Popup
         {
             WWWFile.DownloadPath downloadPath = 
                 new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, imagePath);
-            
-            backgroundImage.SetTexture(downloadPath);
-            
             TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
             {
+                this.backgroundImage.enabled = true;
+                this.backgroundImage.sprite = Sprite.Create(
+                    texture, 
+                    new Rect(0, 0, texture.width, texture.height), 
+                    new Vector2(0.5f, 0.5f), 100f);
+
+                this.backgroundImage.mainTexture.wrapMode = TextureWrapMode.Clamp;
+                
                 //small background Image 처리
                 {
                     int smallTextureCount = GameStorage.ScoreModeStorage.GetResultSmallTextureCount(scoreModeInfoCode);

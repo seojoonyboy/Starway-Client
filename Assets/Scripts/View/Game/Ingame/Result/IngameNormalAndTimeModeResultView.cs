@@ -32,7 +32,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
         [SerializeField] private TextMeshProUGUI touchToExitText;
         
-        [SerializeField] private RawImage backgroundImage;
+        [SerializeField] private Image backgroundImage;
 
         [SerializeField] private GameObject buffCardPanelObj;       //버프카드 점수 적용 영역 GameObject
 
@@ -191,9 +191,18 @@ namespace com.snowballs.SWHJ.client.view.ingame
             {
                 WWWFile.DownloadPath downloadPath = 
                     new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, imagePath);
-                
-                this.backgroundImage.SetTexture(downloadPath);
-                cb?.Invoke();
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    this.backgroundImage.enabled = true;
+                    this.backgroundImage.sprite = Sprite.Create(
+                        texture, 
+                        new Rect(0, 0, texture.width, texture.height), 
+                        new Vector2(0.5f, 0.5f), 100f);
+
+                    this.backgroundImage.mainTexture.wrapMode = TextureWrapMode.Clamp;
+                    
+                    cb?.Invoke();
+                });
             }
             else
             {
