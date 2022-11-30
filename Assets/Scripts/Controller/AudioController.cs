@@ -18,6 +18,24 @@ public class AudioController : MonoBehaviour
 
     List<VoiceResource> voiceList;
 
+    const string SnowBallsPath = "Sounds/Entry/{0}/snowballs";
+    const string PartnerPath = "Sounds/Entry/{0}/partner";
+    const string TitlePath = "Sounds/Entry/{0}/game_title";
+
+    public void Awake()
+    {
+        int randomCode = Random.Range(1, 9);
+
+        var snowballs = Resources.Load<AudioClip>(string.Format(SnowBallsPath, randomCode));
+        this.audioSoundEffectClips[(int)SoundEffect.Snowballs] = snowballs;
+
+        var partner = Resources.Load<AudioClip>(string.Format(PartnerPath, randomCode));
+        this.audioSoundEffectClips[(int)SoundEffect.Partner] = partner;
+
+        var game_title = Resources.Load<AudioClip>(string.Format(TitlePath, randomCode));
+        this.audioSoundEffectClips[(int)SoundEffect.GameTitle] = game_title;
+    }
+
     public static bool IsSoundBGM
     {
         get { return (PlayerPrefs.GetInt("SoundBGM", 1) == 1); }
