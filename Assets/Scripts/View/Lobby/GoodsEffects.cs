@@ -18,6 +18,7 @@ using Unity.VisualScripting;
 using Sequence = DG.Tweening.Sequence;
 using com.snowballs.SWHJ.client.model;
 using UnityEngine.UIElements;
+using BestHTTP.Extensions;
 
 public class GoodsEffects : MonoBehaviour
 {
@@ -182,12 +183,21 @@ public class GoodsEffects : MonoBehaviour
                         Sequence goldSequence = DOTween.Sequence();
                         
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
-                      
+
+                        
+
+                        GoodsView.Instance._goldCount.DOCounter((int)GameStorage.PlayerStorage.changeGoldCount, (int)GameStorage.PlayerStorage.Gold, 5.0f).OnComplete(()=>
+                            
+                        {
+                                GameStorage.PlayerStorage.changeGoldCount = (int)GameStorage.PlayerStorage.Gold;
+                        });
+
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 1440, 0), 0.86f, RotateMode.FastBeyond360).SetEase(EaseType))
                             .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
                             .OnComplete(() =>
                             {
+                                
                                 goldsCount++;
                                 if(effect)
                                 {
@@ -206,6 +216,7 @@ public class GoodsEffects : MonoBehaviour
                                         //CopyGoods(PaymentItem.Gold);
                                     }
                                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyGoldPoint, 0);
+
                                     
                                     goldsQueue.Enqueue(gold);
                                     goldSequence.Kill(gold);
