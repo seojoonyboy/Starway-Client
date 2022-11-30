@@ -66,6 +66,7 @@ namespace com.snowballs.SWHJ.presenter
         DG.Tweening.Sequence goodsView;
 
         public static LobbyScene instance = null;
+        public static bool lobbySceneGoldEffect = false;
 
         public Vector3 plus;
 
@@ -1228,7 +1229,9 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.Done:
                     LoadingIndicator.Hide();
+
                     
+
                     if (!this.IsLocalPushAvailable())
                     {
                         GameScene.Instance.HeartAutoCharger.CancelAllNotifications();
@@ -1253,6 +1256,7 @@ namespace com.snowballs.SWHJ.presenter
                     
                     GameScene.Instance.UnLockBackButton();
 
+                    lobbySceneGoldEffect = false;
                     //GoodsView 갱신
                     this.ResourceChanged();
 
@@ -1293,6 +1297,7 @@ namespace com.snowballs.SWHJ.presenter
                             lobbyView.OnScoreModeBtn();
                         }
                     }
+                    lobbySceneGoldEffect = true;
                     break;
             }
         }
@@ -1909,7 +1914,7 @@ namespace com.snowballs.SWHJ.presenter
                 yield return new WaitForSeconds(0.2f);
             }
             string countString = string.Format("+{0}", GameStorage.PlayerStorage.StageClearGoldCount.ConvertCommaString());
-
+   
             GameScene.Instance.GoodsView.ShowGetGold(countString);
 
             int count = GameStorage.PlayerStorage.StageClearGoldCount / 100;

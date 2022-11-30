@@ -493,8 +493,10 @@ namespace com.snowballs.SWHJ.presenter
             {
                 GameStorage.PlayerStorage.StageClearGoldCount += 500;
                 
+                
                 if(!PopupRoot.Instance.IsPopupExist())
                 {
+
                     this.GoodsEffects.ModelGoods(
                     10,
                     PaymentItem.Gold,
@@ -1104,6 +1106,7 @@ namespace com.snowballs.SWHJ.presenter
             );
             
             this.goodsView.RefreshDiamondCount(playerDia, this.FreeDiaMaxValue);
+
             this.goodsView.RefreshGoldCount(playerGold, this.GoldMaxValue);
 
             this.goodsView.RefreshMileageCount(playerMileage, this.MileageMaxValue);

@@ -13,6 +13,7 @@ using System.Collections;
 using com.snowballs.SWHJ.presenter;
 using Unity.VisualScripting;
 using System.Web.SessionState;
+using BestHTTP.Extensions;
 //using Newtonsoft.Json.Linq;
 //using static System.Net.Mime.MediaTypeNames;
 
@@ -52,6 +53,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject gold;
         public GameObject _gold => this.gold;
         [SerializeField] private TMP_Text goldCount;
+        public TMP_Text _goldCount => this.goldCount;
         [SerializeField] private GoodsItemView goldItemView;
 
         [SerializeField] private GameObject diamond;
@@ -214,8 +216,8 @@ namespace com.snowballs.SWHJ.client.view
                 if (value > maxValue.Value)
                     value = maxValue.Value;
             }
-
-            this.goldCount.text = value.ConvertCommaString();
+            
+            this.goldCount.text = (GameStorage.PlayerStorage.changeGoldCount != 0 && !LobbyScene.lobbySceneGoldEffect) ? GameStorage.PlayerStorage.changeGoldCount.ConvertCommaString() : value.ConvertCommaString();
         }
 
         public void RefreshDiamondCount(int value, int? maxValue)
