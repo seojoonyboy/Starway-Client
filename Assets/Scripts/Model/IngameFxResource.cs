@@ -52,7 +52,8 @@ public class IngameFxResource : MonoBehaviour
 
     [SerializeField] private GameObject missionTailEffectPrefab;
 
-    [Header("Ver2 Block")]
+    [Header("Ver2 Block")] 
+    [SerializeField] private GameObject fxBlockPang_713;
     [SerializeField] private GameObject fxBlockPang_714;
     [SerializeField] private GameObject fxBlockPang_730;
     [SerializeField] private GameObject fxBlockPang_731;
@@ -296,6 +297,10 @@ public class IngameFxResource : MonoBehaviour
             
             case BlockType.ShootingStar:
                 targetPrefab = this.fxStarRayActPrefab;
+                break;
+            
+            case BlockType.Vault:
+                targetPrefab = this.fxBlockPang_713;
                 break;
             
             default:

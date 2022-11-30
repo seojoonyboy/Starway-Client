@@ -82,6 +82,7 @@ MonoBehaviour:
   fxBlockPang_Grass: {fileID: 2269173055594825847, guid: e3b825fd12c48154c92ce2cb372c0103, type: 3}
   fxBlockPang_Barricade: {fileID: 2269173055594825847, guid: d5327d1599905ad4699b10038b12121c, type: 3}
   missionTailEffectPrefab: {fileID: 4486568041972163414, guid: 7f97f1dfde5c04642b97dac4c044cca7, type: 3}
+  fxBlockPang_713: {fileID: 2269173055594825847, guid: 6f902530b10da72448ce5cf3362500b4, type: 3}
   fxBlockPang_714: {fileID: 2269173055594825847, guid: 10685033cc71726428539435a823dd55, type: 3}
   fxBlockPang_730: {fileID: 2269173055594825847, guid: 9e1137a7e67e0bd46a0f5098f00f3f8b, type: 3}
   fxBlockPang_731: {fileID: 2269173055594825847, guid: 1f683b9bdb32ae246ba6cf9dd8415da3, type: 3}

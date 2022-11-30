@@ -900,16 +900,20 @@ public class StageController : BaseController
                     masterCell.block.specialPoint = Math.Max(0, masterCell.block.specialPoint - specialPoint);
                     // 중복방지 넘버
                     masterCell.block.matchNumbers.Add(this.stage.matchCount);
-                    // 이팩트
-                    GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_Stand);
-                    BlockController masterCellBlock = this.FindBlockController(masterCell.block);
-                    GameObject pangObj = Instantiate(prefab, masterCellBlock.gameObject.transform);
-                    SelfDestroy selfDestroy = pangObj.AddComponent<SelfDestroy>();
                     // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (masterCell.block.IsDead) {
                         BlockController controller = this.FindBlockController(masterCell.block);
                         if (null != controller)
+                        {
+                            IngameFxResource.Instance.InstantiateExplodeObj(
+                                masterCell.block.type, 
+                                controller.transform.position, 
+                                Vector3.one
+                            );
+                            
                             StartCoroutine(controller.Explode());
+                        }
+                            
                         this.stage.RemoveBlock(masterCell);
                         // 슬레이브 셀도 삭제해야 한다.
                         int r = masterCell.row;
@@ -922,11 +926,11 @@ public class StageController : BaseController
                     }
                     else
                     {
-                        // this.DoMissionTailEffect(
-                        //     IngameFxResource.PrefabType.BlockPang_Stand,
-                        //     ((int)ClearType.Vault).ToString(),
-                        //     masterCellBlock, () => { this.UpdateDashboard(); }
-                        // );
+                        BlockController controller = this.FindBlockController(masterCell.block);
+
+                        GameObject prefab = IngameFxResource.Instance.GetPrefab(masterCell.block.type);
+                        GameObject pangObj = Instantiate(prefab, controller.gameObject.transform);
+                        pangObj.AddComponent<SelfDestroy>();
                     }
                 }
                 break;
