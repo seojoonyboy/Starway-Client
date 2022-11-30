@@ -175,13 +175,25 @@ public class AudioController : MonoBehaviour
         }
     }
 
-    public Dictionary<int, List<VoiceResource>> VoiceMap { get; private set; }
+    public Dictionary<int, List<VoiceInfo>> VoiceMap { get; private set; }
+
+    public class VoiceInfo
+    {
+        public VoiceResource voiceResource;
+        public ArtistVoice artistVoice;
+
+        public VoiceInfo(VoiceResource voiceResource, ArtistVoice artistVoice)
+        {
+            this.voiceResource = voiceResource;
+            this.artistVoice = artistVoice;
+        }
+    }
 
     public void SetVoiceAudio()
     {
         int count = 0;
 
-        this.VoiceMap = new Dictionary<int, List<VoiceResource>>();
+        this.VoiceMap = new Dictionary<int, List<VoiceInfo>>();
 
         foreach (ArtistVoice data in SBDataSheet.Instance.ArtistVoice.Values)
         {
@@ -189,12 +201,12 @@ public class AudioController : MonoBehaviour
 
             if (VoiceMap.ContainsKey(data.VoiceBundle))
             {
-                VoiceMap[data.VoiceBundle].Add(SBDataSheet.Instance.VoiceResource[data.VoiceRes]);
+                VoiceMap[data.VoiceBundle].Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
             }
             else
             {
-                List<VoiceResource> pathList = new List<VoiceResource>();
-                pathList.Add(SBDataSheet.Instance.VoiceResource[data.VoiceRes]);
+                List<VoiceInfo> pathList = new List<VoiceInfo>();
+                pathList.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
 
                 VoiceMap.Add(data.VoiceBundle, pathList);
             }
@@ -214,24 +226,28 @@ public class AudioController : MonoBehaviour
 
     }
 
-    public void PlayVoice(VoiceBundle bundle)
+    public void PlayVoice(VoiceBundle bundle, int artistCode)
     {
         if (!IsSoundEffect)
         {
             return;
         }
 
-        int index = Random.Range(0, VoiceMap[(int)bundle].Count);
+        var Infolist = VoiceMap[(int)bundle];
 
-        var data = VoiceMap[(int)bundle][index];
+        Infolist = Infolist.FindAll(x => x.artistVoice.ArtistCode == artistCode);
 
-        string path = AssetPathController.PATH_FOLDER_ASSETS + data.Address;
+        int index = Random.Range(0, Infolist.Count);
+
+        var data = Infolist[index];
+
+        string path = AssetPathController.PATH_FOLDER_ASSETS + data.voiceResource.Address;
 
 #if (UNITY_ANDROID || UNITY_IOS)
         path = string.Format("file://{0}", path);
 #endif
 
-        int voiceIndex = voiceList.FindIndex(x => x.Code == data.Code);
+        int voiceIndex = voiceList.FindIndex(x => x.Code == data.voiceResource.Code);
 
         CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
     }

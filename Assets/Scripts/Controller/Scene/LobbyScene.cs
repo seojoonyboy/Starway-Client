@@ -1249,8 +1249,10 @@ namespace com.snowballs.SWHJ.presenter
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
                                  
-                                       
-                    StartCoroutine(this.ShowPassInfoChangeEffect());
+                    if(GameStorage.PlayerStorage.StageClearGoldCount > 0)
+                    {
+                        StartCoroutine(this.ShowPassInfoChangeEffect());
+                    }                    
                     
                     GameScene.Instance.UnLockBackButton();
 
@@ -1929,8 +1931,8 @@ namespace com.snowballs.SWHJ.presenter
             GameScene.Instance.GoodsEffects.ModelGoods(
                 count, 
                 PaymentItem.Gold, 
-                250f, Ease.OutFlash, 
-                GameScene.Instance.GoodsView.GoldStartPos.position,
+                250f, Ease.OutFlash,
+                GameScene.Instance.GoodsView.NormalButtonPos.position,
                 //new Vector3(0, -580f, 0.0f), 
                 //new Vector3(76f, 222f, 0.0f),
                 true
@@ -1984,7 +1986,13 @@ namespace com.snowballs.SWHJ.presenter
         IEnumerator ShowPassInfoChangeEffect()
         {
             yield return new WaitForSeconds(0.8f);
-            
+
+            while (true)
+            {
+                if (!PopupRoot.Instance.IsPopupExist()) { break; }
+                yield return new WaitForSeconds(0.2f);
+            }
+
             //활성화된 패스가 없으면 skip 한다.
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             if(eventStorage.PassEventDisplayList == null || eventStorage.PassEventDisplayList.Count == 0) yield break;

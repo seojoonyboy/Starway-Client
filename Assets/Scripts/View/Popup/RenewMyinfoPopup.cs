@@ -479,6 +479,9 @@ public class RenewMyinfoPopup : Popup
                     TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+
+                    Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
+
                     BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
                 });
             }

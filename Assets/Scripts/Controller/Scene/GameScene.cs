@@ -1158,7 +1158,12 @@ namespace com.snowballs.SWHJ.presenter
 
         public void PlayVoice(AudioController.VoiceBundle voice)
         {
-            this.audioController.PlayVoice(voice);
+            if (GameStorage.PlayerStorage.EquipedProfile == 0)
+                return;
+
+            var artistCode = SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].ArtistCode;
+
+            this.audioController.PlayVoice(voice, artistCode);
         }
 
         public void AllStopCourutine()

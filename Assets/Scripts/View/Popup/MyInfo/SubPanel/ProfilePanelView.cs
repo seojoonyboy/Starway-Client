@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using Snowballs.Network.API;
@@ -154,7 +155,9 @@ namespace com.snowballs.SWHJ.view
                                     TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
 
                                     playerStorage.PlayerDto.profile = data.profileCode.Value;
-                                    
+ 
+                                    Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
+
                                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
                                     BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", data.code);
                                 });
