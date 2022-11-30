@@ -375,7 +375,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         DateTime now = this.timeFunc();
         if (now > this.endTime)
         {
-            this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
+            this.premiumAlreadyActivatedButton.gameObject.SetActive(isPremium);
             this.waitPurchaseButton.gameObject.SetActive(false);
             // this.receiveAllButton.gameObject.SetActive(true);
         }
