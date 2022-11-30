@@ -466,8 +466,8 @@ MonoBehaviour:
   middlePoint: {fileID: 551066446}
   stageButton: {fileID: 39155426}
   wayPoints: []
-  MinAnimDuration: 0
-  MaxAnimDuration: 0
+  MinAnimDuration: 0.6
+  MaxAnimDuration: 1.35
 --- !u!1 &221052143
 GameObject:
   m_ObjectHideFlags: 0
