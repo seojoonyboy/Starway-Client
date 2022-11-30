@@ -1333,6 +1333,9 @@ public class InGameController : BaseController
     
     public void OnClickToLobby()
     {
+        //스테이지 클리어 이후로는 로비로 나가기 버튼 클릭을 차단한다.
+        if(stage.IsCleared) return;
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ConfirmWithIconPopup.Params p = new ConfirmWithIconPopup.Params();
         
