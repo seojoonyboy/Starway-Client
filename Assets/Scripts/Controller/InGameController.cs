@@ -1333,6 +1333,9 @@ public class InGameController : BaseController
     
     public void OnClickToLobby()
     {
+        //스테이지 클리어 이후로는 로비로 나가기 버튼 클릭을 차단한다.
+        if(stage.IsCleared) return;
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ConfirmWithIconPopup.Params p = new ConfirmWithIconPopup.Params();
         
@@ -1560,16 +1563,6 @@ public class InGameController : BaseController
 
     private string GetClearIconName(ClearType type)
     {
-        if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
-        {
-            if (type == ClearType.IronBox) return "427";
-            else if (type == ClearType.Vault) return "426";
-            else return "422";
-        }
-        else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
-        {
-            return "417";
-        }
         if ((int)type == 0)
         {
             return String.Empty;

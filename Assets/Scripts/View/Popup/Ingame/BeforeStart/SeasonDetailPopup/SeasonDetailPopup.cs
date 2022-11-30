@@ -124,12 +124,12 @@ public class SeasonDetailPopup : Popup
         param.yesBtnLocaleCode = data[1].DesLocale;
 
         this.Hide();
-        pB.parentPopup.Hide();
+        //pB.parentPopup.Hide();
         GameScene.Instance.GoodsView.ForcedActive(false);
         var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
         {
             this.Show();
-            pB.parentPopup.Show();
+            //pB.parentPopup.Show();
             GameScene.Instance.GoodsView.ForcedActive(true);
             if (result.isOnOk)
             {
