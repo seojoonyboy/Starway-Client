@@ -1174,7 +1174,7 @@ namespace com.snowballs.SWHJ.presenter
             switch (to)
             {
                 case STATE.ResizingCanvas:
-                    lobbyView.HideUI();
+                    //lobbyView.HideUI();
                     
                     GameScene.Instance.LockBackButton();
                     resolutionController.Open((() =>
@@ -1234,7 +1234,7 @@ namespace com.snowballs.SWHJ.presenter
                         GameScene.Instance.HeartAutoCharger.CancelAllNotifications();
                     }
                     
-                    lobbyView.ShowUI();
+                    //lobbyView.ShowUI();
                     
                     if (SceneController.previousSceneId == SceneController.Scene.Login)
                     {
