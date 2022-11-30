@@ -1248,12 +1248,9 @@ namespace com.snowballs.SWHJ.presenter
 
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-                                 
-                    if(GameStorage.PlayerStorage.StageClearGoldCount > 0)
-                    {
-                        StartCoroutine(this.ShowPassInfoChangeEffect());
-                    }                    
-                    
+
+                    StartCoroutine(this.ShowPassInfoChangeEffect());
+                                        
                     GameScene.Instance.UnLockBackButton();
 
                     lobbySceneGoldEffect = false;
