@@ -19,7 +19,7 @@ public class FullImagePopup : Popup
 
         Params param = (Params)this.paramBuffer;
 
-        this.Image.GetComponent<RectTransform>().sizeDelta = new Vector2(this.Image.GetComponent<RectTransform>().sizeDelta.x, PopupRoot.Instance.GetHeight());
+        //this.Image.GetComponent<RectTransform>().sizeDelta = new Vector2(this.Image.GetComponent<RectTransform>().sizeDelta.x, PopupRoot.Instance.GetHeight());
 
         this.Image.SetTexture(param.imagePath);
     }

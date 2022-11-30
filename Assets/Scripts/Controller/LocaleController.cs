@@ -254,7 +254,8 @@ public class LocaleController : MonoBehaviour
                         case "ko":
                             result = SBDataSheet.Instance.ItemResource[code].KoKRAddress;
                             break;
-                        case "en":
+                        
+                        default:
                             result = SBDataSheet.Instance.ItemResource[code].EnUSAddress;
                             break;
                     }
