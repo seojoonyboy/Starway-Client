@@ -767,6 +767,8 @@ namespace com.snowballs.SWHJ.client.model
 
         private DateTime mileageInfoSetTime;
 
+        public long changeGoldCount;
+
         public DateTime MileageInfoSetTime
         {
             get
@@ -808,7 +810,12 @@ namespace com.snowballs.SWHJ.client.model
             set
             {
                 this.gold.value = value;
+                
             }
+        }
+        public void onGoldChanged(long value)
+        {
+            changeGoldCount = value;
         }
 
         public long Diamond
@@ -1570,6 +1577,8 @@ namespace com.snowballs.SWHJ.client.model
                 switch (itemDto.connectCode)
                 {
                     case (int)PaymentItem.Gold:
+                        if(this.gold!=null && this.gold.value!=itemDto.value)
+                            onGoldChanged(this.gold.value);
                         this.gold = itemDto;
                         break;
                     case (int)PaymentItem.FreeDiamond:
@@ -1620,7 +1629,7 @@ namespace com.snowballs.SWHJ.client.model
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.player.ConsumeItem", 0);
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ConsumeItem", 0);
         }
-
+        
         private void UpdateActiveItemInfo(ItemDto[] itemDtos)
         {
             if(itemDtos == null) return;
@@ -6906,7 +6915,6 @@ namespace com.snowballs.SWHJ.client.model
         private void AddUsableItem(ItemDto[] items)
         {
             if(items == null) return;
-            
             GameStorage.PlayerStorage.UpdateUsableItems(items);
 
             // 아이템 수량이 많았을때 몇십~몇백 회의 호출이 일어나서 맨 마지막으로 호출 순서 옮김,
