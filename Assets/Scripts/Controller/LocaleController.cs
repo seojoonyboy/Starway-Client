@@ -525,6 +525,33 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetTutorialLocale(int tutorialLocaleCode)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            if (playerStorage.Locale == "ko")
+            {
+                result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].KoKR;
+            }
+            else if (playerStorage.Locale == "en")
+            {
+                result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].EnUS;
+            }
+            else if (playerStorage.Locale == "jp")
+            {
+                result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].JaJP;
+            }
+            else if (playerStorage.Locale == "th")
+            {
+                result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].ThTH;
+            }
+        }
+        return result;
+    }
+
     public static string GetEventResource(int eventResourceCode)
     {
         string result = String.Empty;
