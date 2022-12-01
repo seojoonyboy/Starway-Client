@@ -34,9 +34,18 @@ public class IngameTutorialPopup : Popup
         Params pB = (Params)this.paramBuffer;
         this.onVideoFinished = pB.onVideoFinished;
 
-        this.headerText.text = LocaleController.GetTutorialLocale(pB.titleLocaleCode.Value);
-        this.context.text = LocaleController.GetTutorialLocale(pB.contextLocaleCode.Value);
-        this.confirmButtonText.text = LocaleController.GetTutorialLocale(pB.confirmButtonLocaleCode.Value);
+        if (pB.titleLocaleCode.HasValue)
+        {
+            this.headerText.text = LocaleController.GetTutorialLocale(pB.titleLocaleCode.Value);
+        }
+        if (pB.contextLocaleCode.HasValue)
+        {
+            this.context.text = LocaleController.GetTutorialLocale(pB.contextLocaleCode.Value);
+        }
+        if (pB.confirmButtonLocaleCode.HasValue)
+        {
+            this.confirmButtonText.text = LocaleController.GetSystemLocale(pB.confirmButtonLocaleCode.Value);
+        }
 
         if (pB.videoLocaleCode.HasValue)
         {
