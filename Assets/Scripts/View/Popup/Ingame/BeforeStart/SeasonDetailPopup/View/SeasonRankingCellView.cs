@@ -70,6 +70,7 @@ namespace com.snowballs.SWHJ.client.view
             else
             {
                 this.profile.SetTexture(param.profilePath, true);
+                this.profile.mainTexture.wrapMode = TextureWrapMode.Clamp;
             }
 
             if (param.rank == -1)
