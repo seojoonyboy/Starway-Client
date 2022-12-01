@@ -7,7 +7,7 @@ public class IronSource : IronSourceIAgent
 {
 	private IronSourceIAgent _platformAgent;
 	private static IronSource _instance;
-	public static string UNITY_PLUGIN_VERSION = "7.2.3.1-r";
+	public static string UNITY_PLUGIN_VERSION = "7.2.5.1-r";
 	private static bool isUnsupportedPlatform;
 
 	private IronSource()
@@ -126,6 +126,11 @@ public class IronSource : IronSourceIAgent
 	public void setNetworkData(string networkKey, string networkData)
 	{
 		_platformAgent.setNetworkData(networkKey, networkData);
+	}
+
+	public void SetPauseGame(bool pause)
+	{
+        _platformAgent.SetPauseGame(pause);
 	}
 
 	//******************* SDK Init *******************//

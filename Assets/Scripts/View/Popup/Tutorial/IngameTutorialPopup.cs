@@ -33,41 +33,10 @@ public class IngameTutorialPopup : Popup
         
         Params pB = (Params)this.paramBuffer;
         this.onVideoFinished = pB.onVideoFinished;
-        
-        if (pB.playerLocale == "ko")
-        {
-            if (pB.titleLocaleCode.HasValue)
-            {
-                this.headerText.text = SBDataSheet.Instance.TutorialLocale[pB.titleLocaleCode.Value].KoKR;
-            }
 
-            if (pB.contextLocaleCode.HasValue)
-            {
-                this.context.text = SBDataSheet.Instance.TutorialLocale[pB.contextLocaleCode.Value].KoKR;
-            }
-
-            if (pB.confirmButtonLocaleCode.HasValue)
-            {
-                this.confirmButtonText.text = SBDataSheet.Instance.SystemLocale[pB.confirmButtonLocaleCode.Value].KoKR;
-            }
-        }
-        else
-        {
-            if (pB.titleLocaleCode.HasValue)
-            {
-                this.headerText.text = SBDataSheet.Instance.TutorialLocale[pB.titleLocaleCode.Value].EnUS;
-            }
-
-            if (pB.contextLocaleCode.HasValue)
-            {
-                this.context.text = SBDataSheet.Instance.TutorialLocale[pB.contextLocaleCode.Value].EnUS;
-            }
-            
-            if (pB.confirmButtonLocaleCode.HasValue)
-            {
-                this.confirmButtonText.text = SBDataSheet.Instance.SystemLocale[pB.confirmButtonLocaleCode.Value].EnUS;
-            }
-        }
+        this.headerText.text = LocaleController.GetTutorialLocale(pB.titleLocaleCode.Value);
+        this.context.text = LocaleController.GetTutorialLocale(pB.contextLocaleCode.Value);
+        this.confirmButtonText.text = LocaleController.GetTutorialLocale(pB.confirmButtonLocaleCode.Value);
 
         if (pB.videoLocaleCode.HasValue)
         {
