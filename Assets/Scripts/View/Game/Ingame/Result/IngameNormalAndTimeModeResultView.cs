@@ -201,6 +201,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
                     this.backgroundImage.mainTexture.wrapMode = TextureWrapMode.Clamp;
                     
+                    float screenHeight = PopupRoot.Instance.GetHeight();
+                    float textureRatio = 1920.0f / 1661.0f;
+
+                    float targetWidth = screenHeight / textureRatio;
+                    this.backgroundImage.GetComponent<RectTransform>().sizeDelta = new Vector2(targetWidth, screenHeight);
+                    
                     cb?.Invoke();
                 });
             }

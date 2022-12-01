@@ -120,7 +120,14 @@ public class NormalAndTimeModeResultFailPopup : Popup
                                             _texture, 
                                             new Rect(0, 0, _texture.width, _texture.height), 
                                             new Vector2(0.5f, 0.5f), 100f);
-                                
+                                        
+                                        float canvasHeight = PopupRoot.Instance.GetHeight();
+                                        float screenHeight = canvasHeight;
+                                        float textureRatio = 1920.0f / 1661.0f;
+
+                                        float targetWidth = screenHeight / textureRatio;
+                                        this.backgroundImage.GetComponent<RectTransform>().sizeDelta = new Vector2(targetWidth, screenHeight);
+                                        
                                         cb?.Invoke();
                                     });
                                 }
