@@ -10,31 +10,31 @@ using System.Globalization;
 public class iOSAgent : IronSourceIAgent
 {
 	[DllImport("__Internal")]
-	private static extern void CFSetPluginData (string pluginType, string pluginVersion, string pluginFrameworkVersion);
+	private static extern void CFSetPluginData(string pluginType, string pluginVersion, string pluginFrameworkVersion);
 
 	[DllImport("__Internal")]
-	private static extern void CFSetMediationSegment (string segment);
+	private static extern void CFSetMediationSegment(string segment);
 
 	[DllImport("__Internal")]
-	private static extern string CFGetAdvertiserId ();
-	
-	[DllImport("__Internal")]
-	private static extern void CFValidateIntegration ();
-	
-	[DllImport("__Internal")]
-	private static extern void CFShouldTrackNetworkState (bool track);
+	private static extern string CFGetAdvertiserId();
 
 	[DllImport("__Internal")]
-	private static extern bool CFSetDynamicUserId (string dynamicUserId);
+	private static extern void CFValidateIntegration();
 
 	[DllImport("__Internal")]
-	private static extern void CFSetAdaptersDebug (bool enabled);
-
-    [DllImport("__Internal")]
-	private static extern void CFSetMetaData (string key, string value);
+	private static extern void CFShouldTrackNetworkState(bool track);
 
 	[DllImport("__Internal")]
-	private static extern void CFSetMetaDataWithValues (string key, params string[] values);
+	private static extern bool CFSetDynamicUserId(string dynamicUserId);
+
+	[DllImport("__Internal")]
+	private static extern void CFSetAdaptersDebug(bool enabled);
+
+	[DllImport("__Internal")]
+	private static extern void CFSetMetaData(string key, string value);
+
+	[DllImport("__Internal")]
+	private static extern void CFSetMetaDataWithValues(string key, params string[] values);
 
 	[DllImport("__Internal")]
 	private static extern string CFGetConversionValue();
@@ -45,19 +45,25 @@ public class iOSAgent : IronSourceIAgent
 	[DllImport("__Internal")]
 	private static extern string CFSetNetworkData(string networkKey, string networkData);
 
+
+	delegate void ISUnityPauseGame(bool pause);
+	[DllImport("__Internal")]
+	private static extern void RegisterPauseGameFunction(bool pasue);
+
+
 	//******************* SDK Init *******************//
 
 	[DllImport("__Internal")]
-	private static extern void CFSetUserId (string userId);
+	private static extern void CFSetUserId(string userId);
 
 	[DllImport("__Internal")]
-	private static extern void CFInit (string appKey);
+	private static extern void CFInit(string appKey);
 
 	[DllImport("__Internal")]
-	private static extern void CFInitWithAdUnits (string appKey, params string[] adUnits);
+	private static extern void CFInitWithAdUnits(string appKey, params string[] adUnits);
 
 	[DllImport("__Internal")]
-	private static extern void CFInitISDemandOnly (string appKey, params string[] adUnits);
+	private static extern void CFInitISDemandOnly(string appKey, params string[] adUnits);
 
 	//******************* RewardedVideo API *******************//
 
@@ -66,96 +72,96 @@ public class iOSAgent : IronSourceIAgent
 
 
 	[DllImport("__Internal")]
-	private static extern void CFShowRewardedVideo ();
+	private static extern void CFShowRewardedVideo();
 
 	[DllImport("__Internal")]
-	private static extern void CFShowRewardedVideoWithPlacementName (string placementName);
+	private static extern void CFShowRewardedVideoWithPlacementName(string placementName);
 
 	[DllImport("__Internal")]
-	private static extern bool CFIsRewardedVideoAvailable ();
+	private static extern bool CFIsRewardedVideoAvailable();
 
 	[DllImport("__Internal")]
-	private static extern bool CFIsRewardedVideoPlacementCapped (string placementName);
+	private static extern bool CFIsRewardedVideoPlacementCapped(string placementName);
 
 	[DllImport("__Internal")]
-	private static extern string CFGetPlacementInfo (string placementName);
+	private static extern string CFGetPlacementInfo(string placementName);
 
 	[DllImport("__Internal")]
-	private static extern void CFSetRewardedVideoServerParameters (string jsonString);
+	private static extern void CFSetRewardedVideoServerParameters(string jsonString);
 
 	[DllImport("__Internal")]
-	private static extern void CFClearRewardedVideoServerParameters ();
+	private static extern void CFClearRewardedVideoServerParameters();
 
 	//******************* RewardedVideo DemandOnly API *******************//
 
 	[DllImport("__Internal")]
-	private static extern void CFShowISDemandOnlyRewardedVideo (string instanceId);
+	private static extern void CFShowISDemandOnlyRewardedVideo(string instanceId);
 
 	[DllImport("__Internal")]
-	private static extern void CFLoadISDemandOnlyRewardedVideo (string instanceId);
+	private static extern void CFLoadISDemandOnlyRewardedVideo(string instanceId);
 
 	[DllImport("__Internal")]
-	private static extern bool CFIsDemandOnlyRewardedVideoAvailable (string instanceId);
-	
+	private static extern bool CFIsDemandOnlyRewardedVideoAvailable(string instanceId);
+
 	//******************* Interstitial API *******************//
 
 	[DllImport("__Internal")]
-	private static extern void CFLoadInterstitial ();
+	private static extern void CFLoadInterstitial();
 
 	[DllImport("__Internal")]
-	private static extern void CFShowInterstitial ();
+	private static extern void CFShowInterstitial();
 
 	[DllImport("__Internal")]
-	private static extern void CFShowInterstitialWithPlacementName (string placementName);
+	private static extern void CFShowInterstitialWithPlacementName(string placementName);
 
 	[DllImport("__Internal")]
-	private static extern bool CFIsInterstitialReady ();
+	private static extern bool CFIsInterstitialReady();
 
 	[DllImport("__Internal")]
-	private static extern bool CFIsInterstitialPlacementCapped (string placementName);
+	private static extern bool CFIsInterstitialPlacementCapped(string placementName);
 
 	//******************* Interstitial DemandOnly API *******************//
 
 	[DllImport("__Internal")]
-	private static extern void CFLoadISDemandOnlyInterstitial (string instanceId);
+	private static extern void CFLoadISDemandOnlyInterstitial(string instanceId);
 
 	[DllImport("__Internal")]
 	private static extern void CFShowISDemandOnlyInterstitial(string instanceId);
 
 	[DllImport("__Internal")]
-	private static extern bool CFIsDemandOnlyInterstitialReady (string instanceId);
+	private static extern bool CFIsDemandOnlyInterstitialReady(string instanceId);
 
 
 	//******************* Offerwall API *******************//
 
 	[DllImport("__Internal")]
-	private static extern void CFShowOfferwall ();
+	private static extern void CFShowOfferwall();
 
 	[DllImport("__Internal")]
-	private static extern void CFShowOfferwallWithPlacementName (string placementName);
+	private static extern void CFShowOfferwallWithPlacementName(string placementName);
 
 	[DllImport("__Internal")]
-	private static extern void CFGetOfferwallCredits ();
+	private static extern void CFGetOfferwallCredits();
 
 	[DllImport("__Internal")]
-	private static extern bool CFIsOfferwallAvailable ();
+	private static extern bool CFIsOfferwallAvailable();
 
 	//******************* Banner API *******************//
-	
-	[DllImport("__Internal")]
-	private static extern void CFLoadBanner (string description, int width, int height, int position, string placementName, bool isAdaptive);
-	
-	[DllImport("__Internal")]
-	private static extern void CFDestroyBanner ();
 
 	[DllImport("__Internal")]
-	private static extern void CFDisplayBanner ();
+	private static extern void CFLoadBanner(string description, int width, int height, int position, string placementName, bool isAdaptive);
 
 	[DllImport("__Internal")]
-	private static extern void CFHideBanner ();
-	
+	private static extern void CFDestroyBanner();
+
 	[DllImport("__Internal")]
-	private static extern bool CFIsBannerPlacementCapped (string placementName);
+	private static extern void CFDisplayBanner();
+
+	[DllImport("__Internal")]
+	private static extern void CFHideBanner();
+
+	[DllImport("__Internal")]
+	private static extern bool CFIsBannerPlacementCapped(string placementName);
 
 	[DllImport("__Internal")]
 	private static extern void CFSetSegment(string json);
@@ -176,67 +182,67 @@ public class iOSAgent : IronSourceIAgent
 	[DllImport("__Internal")]
 	private static extern void CFSetAdRevenueData(string dataSource, string impressionData);
 
-	public iOSAgent ()
-	{	
+	public iOSAgent()
+	{
 	}
 
-#region IronSourceIAgent implementation
+	#region IronSourceIAgent implementation
 
 	//******************* Base API *******************//
 
-	public void onApplicationPause (bool pause)
+	public void onApplicationPause(bool pause)
 	{
 
 	}
 
-	public void setMediationSegment (string segment)
+	public void setMediationSegment(string segment)
 	{
-		CFSetMediationSegment (segment);
+		CFSetMediationSegment(segment);
 	}
 
-	public string getAdvertiserId ()
+	public string getAdvertiserId()
 	{
-		return CFGetAdvertiserId ();
-	}
-	
-	public void validateIntegration ()
-	{
-		CFValidateIntegration ();
-	}
-	
-	public void shouldTrackNetworkState (bool track)
-	{
-		CFShouldTrackNetworkState (track);
+		return CFGetAdvertiserId();
 	}
 
-	public bool setDynamicUserId (string dynamicUserId)
+	public void validateIntegration()
 	{
-		return CFSetDynamicUserId (dynamicUserId);
+		CFValidateIntegration();
+	}
+
+	public void shouldTrackNetworkState(bool track)
+	{
+		CFShouldTrackNetworkState(track);
+	}
+
+	public bool setDynamicUserId(string dynamicUserId)
+	{
+		return CFSetDynamicUserId(dynamicUserId);
 	}
 
 	public void setAdaptersDebug(bool enabled)
 	{
-	 		CFSetAdaptersDebug (enabled);
+		CFSetAdaptersDebug(enabled);
 	}
 
-    public void setMetaData(string key, params string[] values)
+	public void setMetaData(string key, params string[] values)
 	{
-	        CFSetMetaDataWithValues(key, values);
+		CFSetMetaDataWithValues(key, values);
 	}
 
 	public void setMetaData(string key, string value)
 	{
-	        CFSetMetaData(key, value);
+		CFSetMetaData(key, value);
 	}
 
 	public int? getConversionValue()
 	{
 		CultureInfo invCulture = CultureInfo.InvariantCulture;
 		int parsedInt;
-		if(int.TryParse(string.Format(invCulture, "{0}", CFGetConversionValue()), NumberStyles.Any, invCulture, out parsedInt))
-        {
+		if (int.TryParse(string.Format(invCulture, "{0}", CFGetConversionValue()), NumberStyles.Any, invCulture, out parsedInt))
+		{
 			return parsedInt;
-        }
+		}
 
 		return null;
 	}
@@ -251,32 +257,46 @@ public class iOSAgent : IronSourceIAgent
 		CFSetNetworkData(networkKey, networkData);
 	}
 
+	[AOT.MonoPInvokeCallback(typeof(ISUnityPauseGame))]
+	public void SetPauseGame(bool pause)
+	{
+		RegisterPauseGameFunction(pause);
+		if (pause)
+		{
+			setMetaData("IS_PAUSE_GAME_FLAG", "true");
+		}
+		else
+		{
+			setMetaData("IS_PAUSE_GAME_FLAG", "false");
+		}
+	}
+
 	//******************* SDK Init *******************//
 
-	public void setUserId (string userId)
+	public void setUserId(string userId)
 	{
-		CFSetUserId (userId);
+		CFSetUserId(userId);
 	}
 
-	public void init (string appKey) 
+	public void init(string appKey)
 	{
-		CFSetPluginData ("Unity", IronSource.pluginVersion(), IronSource.unityVersion());
-		Debug.Log ("IntegrationHelper pluginVersion: " + IronSource.pluginVersion ());
-		CFInit (appKey);
+		CFSetPluginData("Unity", IronSource.pluginVersion(), IronSource.unityVersion());
+		Debug.Log("IntegrationHelper pluginVersion: " + IronSource.pluginVersion());
+		CFInit(appKey);
 	}
 
-	public void init (string appKey, params string[] adUnits)
+	public void init(string appKey, params string[] adUnits)
 	{
-		CFSetPluginData ("Unity", IronSource.pluginVersion(), IronSource.unityVersion());
-		Debug.Log ("IntegrationHelper pluginVersion: " + IronSource.pluginVersion ());
-		CFInitWithAdUnits (appKey, adUnits);
+		CFSetPluginData("Unity", IronSource.pluginVersion(), IronSource.unityVersion());
+		Debug.Log("IntegrationHelper pluginVersion: " + IronSource.pluginVersion());
+		CFInitWithAdUnits(appKey, adUnits);
 	}
 
-	public void initISDemandOnly (string appKey, params string[] adUnits)
+	public void initISDemandOnly(string appKey, params string[] adUnits)
 	{
-		CFSetPluginData ("Unity", IronSource.pluginVersion(), IronSource.unityVersion());
-		Debug.Log ("IntegrationHelper pluginVersion: " + IronSource.pluginVersion ());		
-		CFInitISDemandOnly (appKey, adUnits);
+		CFSetPluginData("Unity", IronSource.pluginVersion(), IronSource.unityVersion());
+		Debug.Log("IntegrationHelper pluginVersion: " + IronSource.pluginVersion());
+		CFInitISDemandOnly(appKey, adUnits);
 	}
 
 	//******************* RewardedVideo API *******************//
@@ -286,170 +306,174 @@ public class iOSAgent : IronSourceIAgent
 		CFLoadRewardedVideo();
 	}
 
-	public void showRewardedVideo ()
+	public void showRewardedVideo()
 	{
-		CFShowRewardedVideo ();
+		CFShowRewardedVideo();
 	}
 
-	public void showRewardedVideo (string placementName)
+	public void showRewardedVideo(string placementName)
 	{
-		CFShowRewardedVideoWithPlacementName (placementName);
+		CFShowRewardedVideoWithPlacementName(placementName);
 	}
 
-	public bool isRewardedVideoAvailable ()
+	public bool isRewardedVideoAvailable()
 	{
-		return CFIsRewardedVideoAvailable ();
+		return CFIsRewardedVideoAvailable();
 	}
 
-	public bool isRewardedVideoPlacementCapped (string placementName)
+	public bool isRewardedVideoPlacementCapped(string placementName)
 	{
-		return CFIsRewardedVideoPlacementCapped (placementName);
+		return CFIsRewardedVideoPlacementCapped(placementName);
 	}
 
-	public IronSourcePlacement getPlacementInfo (string placementName)
+	public IronSourcePlacement getPlacementInfo(string placementName)
 	{
 		IronSourcePlacement sp = null;
 
-		string spString = CFGetPlacementInfo (placementName);
-		if (spString != null) {
-			Dictionary<string,object> spDic = IronSourceJSON.Json.Deserialize (spString) as Dictionary<string,object>;
-			string pName = spDic ["placement_name"].ToString ();
-			string rewardName = spDic ["reward_name"].ToString ();
-			int rewardAmount = Convert.ToInt32 (spDic ["reward_amount"].ToString ());
-			sp = new IronSourcePlacement (pName, rewardName, rewardAmount);
+		string spString = CFGetPlacementInfo(placementName);
+		if (spString != null)
+		{
+			Dictionary<string, object> spDic = IronSourceJSON.Json.Deserialize(spString) as Dictionary<string, object>;
+			string pName = spDic["placement_name"].ToString();
+			string rewardName = spDic["reward_name"].ToString();
+			int rewardAmount = Convert.ToInt32(spDic["reward_amount"].ToString());
+			sp = new IronSourcePlacement(pName, rewardName, rewardAmount);
 		}
 
 		return sp;
 	}
 
-    public void setRewardedVideoServerParams(Dictionary<string, string> parameters){
-        string json = IronSourceJSON.Json.Serialize (parameters);
-		CFSetRewardedVideoServerParameters (json);
+	public void setRewardedVideoServerParams(Dictionary<string, string> parameters)
+	{
+		string json = IronSourceJSON.Json.Serialize(parameters);
+		CFSetRewardedVideoServerParameters(json);
 	}
 
-    public void clearRewardedVideoServerParams(){
-		CFClearRewardedVideoServerParameters ();
+	public void clearRewardedVideoServerParams()
+	{
+		CFClearRewardedVideoServerParameters();
 	}
 
 	//******************* RewardedVideo DemandOnly API *******************//
 
-	public void showISDemandOnlyRewardedVideo (string instanceId) 
+	public void showISDemandOnlyRewardedVideo(string instanceId)
 	{
 		CFShowISDemandOnlyRewardedVideo(instanceId);
 	}
 
-	public void loadISDemandOnlyRewardedVideo (string instanceId)
+	public void loadISDemandOnlyRewardedVideo(string instanceId)
 	{
 		CFLoadISDemandOnlyRewardedVideo(instanceId);
 	}
-	
-	public bool isISDemandOnlyRewardedVideoAvailable (string instanceId)
+
+	public bool isISDemandOnlyRewardedVideoAvailable(string instanceId)
 	{
 		return CFIsDemandOnlyRewardedVideoAvailable(instanceId);
 	}
 
 	//******************* Interstitial API *******************//
 
-	public void loadInterstitial ()
+	public void loadInterstitial()
 	{
-		CFLoadInterstitial ();
-	}
-	
-	public void showInterstitial ()
-	{
-		CFShowInterstitial ();
+		CFLoadInterstitial();
 	}
 
-	public void showInterstitial (string placementName)
+	public void showInterstitial()
 	{
-		CFShowInterstitialWithPlacementName (placementName);
+		CFShowInterstitial();
 	}
 
-	public bool isInterstitialReady ()
+	public void showInterstitial(string placementName)
 	{
-		return CFIsInterstitialReady ();
+		CFShowInterstitialWithPlacementName(placementName);
 	}
 
-	public bool isInterstitialPlacementCapped (string placementName)
+	public bool isInterstitialReady()
 	{
-		return CFIsInterstitialPlacementCapped (placementName);
+		return CFIsInterstitialReady();
+	}
+
+	public bool isInterstitialPlacementCapped(string placementName)
+	{
+		return CFIsInterstitialPlacementCapped(placementName);
 	}
 
 	//******************* Interstitial DemandOnly API *******************//
 
-	public void loadISDemandOnlyInterstitial (string instanceId)
+	public void loadISDemandOnlyInterstitial(string instanceId)
 	{
-		CFLoadISDemandOnlyInterstitial (instanceId);
+		CFLoadISDemandOnlyInterstitial(instanceId);
 	}
-	
-	public void showISDemandOnlyInterstitial (string instanceId)
+
+	public void showISDemandOnlyInterstitial(string instanceId)
 	{
 		CFShowISDemandOnlyInterstitial(instanceId);
 	}
 
-	public bool isISDemandOnlyInterstitialReady (string instanceId)
+	public bool isISDemandOnlyInterstitialReady(string instanceId)
 	{
-		return CFIsDemandOnlyInterstitialReady (instanceId);
+		return CFIsDemandOnlyInterstitialReady(instanceId);
 	}
 
 	//******************* Offerwall API *******************//
 
-	public void showOfferwall ()
+	public void showOfferwall()
 	{
-		CFShowOfferwall ();
+		CFShowOfferwall();
 	}
 
-	public void showOfferwall (string placementName)
+	public void showOfferwall(string placementName)
 	{
-		CFShowOfferwallWithPlacementName (placementName);
+		CFShowOfferwallWithPlacementName(placementName);
 	}
 
-	public void getOfferwallCredits ()
+	public void getOfferwallCredits()
 	{
-		CFGetOfferwallCredits ();		
+		CFGetOfferwallCredits();
 	}
 
-	public bool isOfferwallAvailable ()
+	public bool isOfferwallAvailable()
 	{
-		return CFIsOfferwallAvailable ();
+		return CFIsOfferwallAvailable();
 	}
 
 	//******************* Banner API *******************//
 
-	public void loadBanner (IronSourceBannerSize size, IronSourceBannerPosition position)
+	public void loadBanner(IronSourceBannerSize size, IronSourceBannerPosition position)
 	{
 		loadBanner(size, position, "");
 	}
-	
-	public void loadBanner (IronSourceBannerSize size, IronSourceBannerPosition position, string placementName)
+
+	public void loadBanner(IronSourceBannerSize size, IronSourceBannerPosition position, string placementName)
 	{
-		CFLoadBanner (size.Description, (int)size.Width, (int)size.Height, (int)position, placementName,(bool)size.IsAdaptiveEnabled());
-	}
-	
-	public void destroyBanner ()
-	{
-		CFDestroyBanner ();
+		CFLoadBanner(size.Description, (int)size.Width, (int)size.Height, (int)position, placementName, (bool)size.IsAdaptiveEnabled());
 	}
 
-	public void displayBanner ()
+	public void destroyBanner()
 	{
-		CFDisplayBanner ();
+		CFDestroyBanner();
 	}
 
-	public void hideBanner ()
+	public void displayBanner()
 	{
-		CFHideBanner ();
-	}
-	
-	public bool isBannerPlacementCapped (string placementName)
-	{
-		return CFIsBannerPlacementCapped (placementName);
+		CFDisplayBanner();
 	}
 
-	public void setSegment(IronSourceSegment segment){
-		Dictionary <string,string> dict = segment.getSegmentAsDict ();
-		string json = IronSourceJSON.Json.Serialize (dict);
-		CFSetSegment (json);
+	public void hideBanner()
+	{
+		CFHideBanner();
+	}
+
+	public bool isBannerPlacementCapped(string placementName)
+	{
+		return CFIsBannerPlacementCapped(placementName);
+	}
+
+	public void setSegment(IronSourceSegment segment)
+	{
+		Dictionary<string, string> dict = segment.getSegmentAsDict();
+		string json = IronSourceJSON.Json.Serialize(dict);
+		CFSetSegment(json);
 	}
 
 	public void setConsent(bool consent)
@@ -458,7 +482,7 @@ public class iOSAgent : IronSourceIAgent
 	}
 
 	public void loadConsentViewWithType(string consentViewType)
-    {
+	{
 		CFLoadConsentViewWithType(consentViewType);
 	}
 
@@ -471,10 +495,12 @@ public class iOSAgent : IronSourceIAgent
 
 	public void setAdRevenueData(string dataSource, Dictionary<string, string> impressionData)
 	{
-		string json = IronSourceJSON.Json.Serialize (impressionData);
+		string json = IronSourceJSON.Json.Serialize(impressionData);
 		CFSetAdRevenueData(dataSource, json);
 	}
 
-#endregion
+
+
+	#endregion
 }
 #endif

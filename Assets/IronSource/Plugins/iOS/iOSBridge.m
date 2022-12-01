@@ -9,6 +9,7 @@
 #import "iOSBridge.h"
 #import <UIKit/UIKit.h>
 
+
 // Converts NSString to C style string by way of copy (Mono will free it)
 #define MakeStringCopy( _x_ ) ( _x_ != NULL && [_x_ isKindOfClass:[NSString class]] ) ? strdup( [_x_ UTF8String] ) : NULL
 
@@ -21,7 +22,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-    
+    void UnityPause(int pause);
     extern void UnitySendMessage( const char *className, const char *methodName, const char *param );
     
 #ifdef __cplusplus
@@ -46,6 +47,7 @@ static NSString * const EMPTY_STRING = @"";
 
 @implementation iOSBridge
 static ISUnityBackgroundCallback backgroundCallback;
+static bool pauseGame;
 
 
 char *const IRONSOURCE_EVENTS = "IronSourceEvents";
@@ -149,8 +151,8 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
         [IronSource setLevelPlayRewardedVideoManualDelegate:self.rewardedVideoLevelPlayDelegate];
     }
     else {
-        [IronSource setRewardedVideoManualDelegate:nil];
-        [IronSource setLevelPlayRewardedVideoManualDelegate:nil];
+        NSLog(@"Manual load false is the defualt value");
+
     }
 }
 
@@ -283,9 +285,13 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 
 - (void)rewardedVideoDidOpen {
     UnitySendMessage(IRONSOURCE_EVENTS, "onRewardedVideoAdOpened", "");
+    if (pauseGame) {
+        UnityPause(1);
+    }
 }
 
 - (void)rewardedVideoDidClose {
+    UnityPause(0);
     [self centerBanner];
     UnitySendMessage(IRONSOURCE_EVENTS, "onRewardedVideoAdClosed", "");
 }
@@ -317,6 +323,7 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 }
 
 - (void)rewardedVideoLevelPlayDidCloseWithAdInfo:(nonnull ISAdInfo *)adInfo {
+    UnityPause(0);
     UnitySendMessage(IRONSOURCE_REWARDED_VIDEO_EVENTS, "onAdClosed",[self getAdInfoData:adInfo].UTF8String);
 }
 
@@ -335,6 +342,9 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 
 - (void)rewardedVideoLevelPlayDidOpenWithAdInfo:(nonnull ISAdInfo *)adInfo {
     UnitySendMessage(IRONSOURCE_REWARDED_VIDEO_EVENTS, "onAdOpened", [self getAdInfoData:adInfo].UTF8String);
+    if (pauseGame) {
+        UnityPause(1);
+    }
 }
 
 - (void)rewardedVideoLevelPlayDidReceiveRewardForPlacement:(nonnull ISPlacementInfo *)placementInfo withAdInfo:(nonnull ISAdInfo *)adInfo {
@@ -389,10 +399,13 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 
 - (void)rewardedVideoDidOpen:(NSString *)instanceId {
     UnitySendMessage(IRONSOURCE_EVENTS, "onRewardedVideoAdOpenedDemandOnly", MakeStringCopy(instanceId));
-    
+    if (pauseGame) {
+        UnityPause(1);
+    }
 }
 
 - (void)rewardedVideoDidClose:(NSString *)instanceId {
+    UnityPause(0);
     [self centerBanner];
     UnitySendMessage(IRONSOURCE_EVENTS, "onRewardedVideoAdClosedDemandOnly", MakeStringCopy(instanceId));
 }
@@ -453,9 +466,13 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 
 - (void)interstitialDidOpen {
     UnitySendMessage(IRONSOURCE_EVENTS, "onInterstitialAdOpened", "");
+    if (pauseGame) {
+        UnityPause(1);
+    }
 }
 
 - (void)interstitialDidClose {
+    UnityPause(0);
     [self centerBanner];
     UnitySendMessage(IRONSOURCE_EVENTS, "onInterstitialAdClosed", "");
 }
@@ -482,6 +499,7 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 }
 
 - (void)interstitialLevelPlayDidCloseWithAdInfo:(nonnull ISAdInfo *)adInfo {
+    UnityPause(0);
     UnitySendMessage(IRONSOURCE_INTERSTITIAL_EVENTS, "onAdClosed", [self getAdInfoData:adInfo].UTF8String);
 }
 
@@ -500,6 +518,9 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 
 - (void)interstitialLevelPlayDidOpenWithAdInfo:(nonnull ISAdInfo *)adInfo {
     UnitySendMessage(IRONSOURCE_INTERSTITIAL_EVENTS, "onAdOpened", [self getAdInfoData:adInfo].UTF8String);
+    if (pauseGame) {
+        UnityPause(1);
+    }
 }
 
 - (void)interstitialLevelPlayDidShowWithAdInfo:(nonnull ISAdInfo *)adInfo {
@@ -523,9 +544,13 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 
 - (void)interstitialDidOpen:(NSString *)instanceId {
     UnitySendMessage(IRONSOURCE_EVENTS, "onInterstitialAdOpenedDemandOnly", MakeStringCopy(instanceId));
+    if (pauseGame) {
+        UnityPause(1);
+    }
 }
 
 - (void)interstitialDidClose:(NSString *)instanceId {
+    UnityPause(0);
     [self centerBanner];
     UnitySendMessage(IRONSOURCE_EVENTS, "onInterstitialAdClosedDemandOnly", MakeStringCopy(instanceId));
 }
@@ -964,6 +989,9 @@ extern "C" {
     void RegisterCallback(ISUnityBackgroundCallback func){
             backgroundCallback=func;
         }
+    void RegisterPauseGameFunction(bool func){
+        pauseGame=func;
+    }
     
     void CFSetPluginData(const char *pluginType, const char *pluginVersion, const char *pluginFrameworkVersion){
         [[iOSBridge start] setPluginDataWithType:GetStringParam(pluginType) pluginVersion:GetStringParam(pluginVersion) pluginFrameworkVersion:GetStringParam(pluginFrameworkVersion)];
