@@ -1268,9 +1268,8 @@ namespace com.snowballs.SWHJ.presenter
                     CoroutineTaskManager.AddTask(CheckNewEvents(signal));
 
                     this.WaitUpcomingDailyEvent();
-
-                    if(GameStorage.PlayerStorage.StageClearHeartCount > 0)
-                        StartCoroutine(ShowHeartIngameGainEffect());
+                                 
+                    StartCoroutine(ShowHeartIngameGainEffect());
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
