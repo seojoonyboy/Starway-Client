@@ -170,8 +170,6 @@ namespace com.snowballs.SWHJ.client.view
                 lobbyIconData.IconImage = 113;
             }
 
-            this.mainImage.GetComponent<UIShiny>().enabled = lobbyIconData.IconImage.Equals(102) || lobbyIconData.IconImage.Equals(103) ? true : false;
-            
             int iconResCode = this.lobbyIconData.IconImage;
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
@@ -198,13 +196,6 @@ namespace com.snowballs.SWHJ.client.view
                     this.mainImage.SetNativeSize();
                 }
             }));
-            
-            if (lobbyIconData.IconImage.Equals(100) || lobbyIconData.IconImage.Equals(102))
-            {
-                this.mainImage.gameObject.transform.DORotate(new Vector3(0, 0, -30), 3.0f).SetLoops(-1, LoopType.Yoyo);
-            }
-            this.mainImage.gameObject.transform.DOScale(1.0f, 3.0f).SetLoops(-1,LoopType.Yoyo);
-
         }
 
         private void SetTimerIconImage()

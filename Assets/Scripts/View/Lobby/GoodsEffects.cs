@@ -186,7 +186,7 @@ public class GoodsEffects : MonoBehaviour
 
                         
 
-                        GoodsView.Instance._goldCount.DOCounter((int)GameStorage.PlayerStorage.changeGoldCount, (int)GameStorage.PlayerStorage.Gold, 5.0f).OnComplete(()=>                            
+                        GoodsView.Instance._goldCount.DOCounter((int)GameStorage.PlayerStorage.changeGoldCount, (int)GameStorage.PlayerStorage.Gold, 2.0f).OnComplete(()=>                            
                         {
                                 GameStorage.PlayerStorage.changeGoldCount = (int)GameStorage.PlayerStorage.Gold;
                         });
