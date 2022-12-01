@@ -81,6 +81,11 @@ public class UnsupportedPlatformAgent : IronSourceIAgent
 		Debug.Log("Unsupported Platform");
 	}
 
+	public void SetPauseGame(bool pause)
+	{
+		Debug.Log("Unsupported Platform");
+	}
+
 	//******************* SDK Init *******************//
 
 	public void setUserId (string userId)
@@ -298,6 +303,8 @@ public class UnsupportedPlatformAgent : IronSourceIAgent
 	{
 		Debug.Log("Unsupported Platform");
 	}
+
+
 
     #endregion
 }
