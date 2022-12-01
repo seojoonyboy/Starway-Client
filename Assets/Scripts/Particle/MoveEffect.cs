@@ -253,5 +253,20 @@ namespace Assets.Scripts.Particle
                     break;
             }
         }
+
+        public static void iconEffect(GameObject icon,bool shinyEffect=true,bool rotateEffect=true,bool scaleEffect=true)
+        {
+            icon.GetComponent<UIShiny>().enabled = shinyEffect;
+            if (rotateEffect)
+            {
+                // 추후에 알맞게 회전비율 조절
+                icon.transform.DORotate(new Vector3(0, 0, -30), 3.0f).SetLoops(-1, LoopType.Yoyo);
+            }
+            if (scaleEffect)
+            {
+                // 추후에 알맞게 스케일 비율 조절
+                icon.transform.DOScale(1.0f, 3.0f).SetLoops(-1, LoopType.Yoyo);
+            }
+        }
     }
 }
