@@ -16,7 +16,7 @@ namespace com.snowballs.SWHJ.view
 {
     public class ShopGoodsItemView : View
     {
-        [SerializeField] private RawImage background;
+        [SerializeField] protected RawImage background;
         [SerializeField] private RawImage bannerImage;
 
         [SerializeField] private Image payment;
