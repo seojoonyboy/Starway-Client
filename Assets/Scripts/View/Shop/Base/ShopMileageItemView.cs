@@ -3,6 +3,7 @@ using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -54,7 +55,6 @@ namespace com.snowballs.SWHJ.view
             this.title.text = param.title;
 
             this.itemIcon.SetTexture(param.itemIconPath);
-
         }
     }
 }
