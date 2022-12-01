@@ -613,10 +613,18 @@ namespace com.snowballs.SWHJ.presenter
                         if (GameStorage.ScoreModeStorage.LastExpiredSeason == null)
                         {
                             LoadingIndicator.Hide();
+
+                            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                            showParam.AddShowList(PaymentItem.Clover);
+                            showParam.AddShowList(PaymentItem.Gold);
+                            showParam.AddShowList(PaymentItem.FreeDiamond);
+                            GoodsView.Instance.Show(showParam);
+                            
                             Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
                             {
                                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
 
+                                GameScene.Instance.GoodsView.gameObject.SetActive(true);
                                 GoodsView.Instance.Show();
                             });
                         }
@@ -625,12 +633,20 @@ namespace com.snowballs.SWHJ.presenter
                             CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
                             {
                                 LoadingIndicator.Hide();
+                                
+                                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                                showParam.AddShowList(PaymentItem.Clover);
+                                showParam.AddShowList(PaymentItem.Gold);
+                                showParam.AddShowList(PaymentItem.FreeDiamond);
+                                GoodsView.Instance.Show(showParam);
+                                
                                 if (success)
                                 {
                                     Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
                                     {
                                         GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
 
+                                        GameScene.Instance.GoodsView.gameObject.SetActive(true);
                                         GoodsView.Instance.Show();
                                     });
                                 }
@@ -1192,7 +1208,7 @@ namespace com.snowballs.SWHJ.presenter
                     lobbyView.Refresh();
                     this.ProfileInit();
                     this.SetSideMenus();
-                    
+
                     GameStorage.ScoreModeStorage.InitImageSetDataDict();
                     
                     this.StateChange(STATE.MagazineReceiveEvent);
@@ -1229,8 +1245,6 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.Done:
                     LoadingIndicator.Hide();
-
-                    
 
                     if (!this.IsLocalPushAvailable())
                     {
