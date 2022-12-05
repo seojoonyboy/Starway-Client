@@ -1271,10 +1271,13 @@ namespace com.snowballs.SWHJ.presenter
                     //GoodsView 갱신
                     this.ResourceChanged();
 
+                    GameScene.Instance.GoodsView.gameObject.SetActive(true);
+                    
                     //이벤트 오픈 팝업 처리
                     this.OpenEventNoticePopups(() => 
                     {
                         this.CheckSubscriptionPopup();
+                        GoodsView.Instance.Show();
                     });
 
                     //다가올(예정) 이벤트를 대기한다.
