@@ -242,8 +242,8 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                     showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     showParam.AddShowList(PaymentItem.Gold);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     GoodsView.Instance.Show(showParam);
                 }
             });
@@ -271,8 +271,8 @@ namespace com.snowballs.SWHJ.presenter
 
             GoodsView.ShowParam showParam = new GoodsView.ShowParam();
             showParam.AddShowList(PaymentItem.DecoTicket);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
             showParam.AddShowList(PaymentItem.Gold);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
             GoodsView.Instance.Show(showParam);
 
             //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -381,8 +381,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -406,8 +406,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -562,8 +562,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -586,8 +586,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -607,8 +607,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -922,8 +922,8 @@ namespace com.snowballs.SWHJ.presenter
                                 
                                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                                 showParam.AddShowList(PaymentItem.DecoTicket);
-                                showParam.AddShowList(PaymentItem.FreeDiamond);
                                 showParam.AddShowList(PaymentItem.Gold);
+                                showParam.AddShowList(PaymentItem.FreeDiamond);
                                 GoodsView.Instance.Show(showParam);
                             });
                         }
@@ -946,8 +946,8 @@ namespace com.snowballs.SWHJ.presenter
                                 
                                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                                 showParam.AddShowList(PaymentItem.DecoTicket);
-                                showParam.AddShowList(PaymentItem.FreeDiamond);
                                 showParam.AddShowList(PaymentItem.Gold);
+                                showParam.AddShowList(PaymentItem.FreeDiamond);
                                 GoodsView.Instance.Show(showParam);
                             });
                         }
@@ -1036,8 +1036,8 @@ namespace com.snowballs.SWHJ.presenter
 
             GoodsView.ShowParam showParam = new GoodsView.ShowParam();
             showParam.AddShowList(PaymentItem.DecoTicket);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
             showParam.AddShowList(PaymentItem.Gold);
+            showParam.AddShowList(PaymentItem.FreeDiamond);
             GoodsView.Instance.Show(showParam);
 
             //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -1439,8 +1439,8 @@ namespace com.snowballs.SWHJ.presenter
                     
                     GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                     showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     showParam.AddShowList(PaymentItem.Gold);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     GoodsView.Instance.Show(showParam);
                     
                     this.StateChange(STATE.SelectCard);
@@ -1759,8 +1759,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -2455,8 +2455,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -2611,8 +2611,8 @@ namespace com.snowballs.SWHJ.presenter
                     
                     GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                     showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     showParam.AddShowList(PaymentItem.Gold);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     GoodsView.Instance.Show(showParam);
                 });
             }
@@ -2751,8 +2751,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
@@ -2888,8 +2888,8 @@ namespace com.snowballs.SWHJ.presenter
 
                     GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                     showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     showParam.AddShowList(PaymentItem.Gold);
+                    showParam.AddShowList(PaymentItem.FreeDiamond);
                     GoodsView.Instance.Show(showParam);
 
                     if (this.myCardView.MyCardSelectView.CardViewState == MyCardSelectView.CardState.Enable)
@@ -2901,9 +2901,8 @@ namespace com.snowballs.SWHJ.presenter
                         this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Skill, true);
                     }
 
-                   // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
-
-                    //  GameScene.Instance.InActiveGoodsView();
+                    // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+                    // GameScene.Instance.InActiveGoodsView();
                     break;
 
 
@@ -3768,8 +3767,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
                 
             }, (pop) =>
@@ -3860,8 +3859,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
                 GoodsView.Instance.Show(showParam);
             });
         }
