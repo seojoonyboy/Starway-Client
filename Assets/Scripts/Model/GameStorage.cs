@@ -4128,7 +4128,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4167,7 +4167,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4224,7 +4224,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4260,7 +4260,7 @@ namespace com.snowballs.SWHJ.client.model
 
              list.Sort((l, r) =>
              {
-                 return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+                 return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
              });
 
              for (int i = 0; i < list.Count; i++)
@@ -4296,7 +4296,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.BlockRemoveScore * l.GradeRatio < r.BlockRemoveScore * r.GradeRatio) ? 1 : (l.BlockRemoveScore * l.GradeRatio > r.BlockRemoveScore * r.GradeRatio) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.BlockRemoveScore * l.GradeRatio < r.BlockRemoveScore * r.GradeRatio) ? 1 : (l.BlockRemoveScore * l.GradeRatio > r.BlockRemoveScore * r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4332,7 +4332,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
 
             for (int i = 0; i < list.Count; i++)
@@ -4368,7 +4368,7 @@ namespace com.snowballs.SWHJ.client.model
 
             list.Sort((l, r) =>
             {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.cardID.CompareTo(r.cardID);
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
 
             List<int> emptyIndex = new List<int>();

@@ -1134,6 +1134,9 @@ public class InGameController : BaseController
                         Input.multiTouchEnabled = true;
                     });
                 });
+            }, (popup) =>
+            {
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageFail);
             });
         });
     }
@@ -1456,6 +1459,9 @@ public class InGameController : BaseController
                                         Input.multiTouchEnabled = true;
                                     });
                                 });
+                            }, (popup) =>
+                            {
+                                CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageFail);
                             });
                         });
                     }
