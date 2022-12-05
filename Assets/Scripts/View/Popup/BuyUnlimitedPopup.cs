@@ -68,12 +68,76 @@ public class BuyUnlimitedPopup : Popup
         {
             this.packageItem.gameObject.SetActive(false);
         }
+
+        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
+        {
+            if (!InGameController.isScoreModeSelected)
+            {
+                GoodsView.Instance.Show();
+            }
+            else
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.Clover);
+                showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                GoodsView.Instance.Show(showParam);
+            }
+        }
+        else
+        {
+            if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
+            {
+                GoodsView.Instance.Show();
+            }
+            else
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.Clover);
+                showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                GoodsView.Instance.Show(showParam);
+            }
+        }
     }
 
 
     public void OnClickBuyUnlimited()
     {
         SBDebug.Log("OnClickBuyUnlimited!");
+
+        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
+        {
+            if (!InGameController.isScoreModeSelected)
+            {
+                GoodsView.Instance.Show();
+            }
+            else
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.Clover);
+                showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                GoodsView.Instance.Show(showParam);
+            }
+        }
+        else
+        {
+            if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
+            {
+                GoodsView.Instance.Show();
+                GoodsView.Instance.ShowWithScale();
+            }
+            else
+            {
+                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                showParam.AddShowList(PaymentItem.Clover);
+                showParam.AddShowList(PaymentItem.Gold);
+                showParam.AddShowList(PaymentItem.FreeDiamond);
+                GoodsView.Instance.Show(showParam);
+                GoodsView.Instance.ShowWithScale();
+            }
+        }
 
         Params param = (Params)this.paramBuffer;
 
