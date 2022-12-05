@@ -190,7 +190,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public static int MyCardThemeSortType
         {
-            get { return PlayerPrefs.GetInt("MyCardThemeSortType", 1); }
+            get { return PlayerPrefs.GetInt("MyCardThemeSortType", 6); }
             set { PlayerPrefs.SetInt("MyCardThemeSortType", value); }
         }
 

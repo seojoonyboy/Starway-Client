@@ -1619,11 +1619,11 @@ namespace com.snowballs.SWHJ.presenter
 
             var popup = Popup.Load("ThemeRewardPopup", param, (popup, result) =>
             {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
+                /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.DecoTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
                 showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);
+                GoodsView.Instance.Show(showParam);*/
             });
         }
 

@@ -1855,6 +1855,7 @@ MonoBehaviour:
   allClearRewardButton: {fileID: 3100840258655902703}
   allClearReceivedButton: {fileID: 5578853375505975491}
   SceneAppearEffectImage: {fileID: 6220191916099665889}
+  footerObj: {fileID: 4789244651785375885}
   scoreModeInfoCode: 0
 --- !u!114 &3755547175994003737
 MonoBehaviour:
@@ -4648,7 +4649,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

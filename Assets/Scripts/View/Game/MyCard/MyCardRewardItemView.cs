@@ -73,7 +73,14 @@ namespace com.snowballs.SWHJ.client.view
             this.rewardText.text = param.rewardText;
 
             if (param.rewardPath != null)
+            {
                 this.rewardIcon.SetTexture(param.rewardPath);
+                this.rewardIcon.SetNativeSize();
+
+                float widthRatio =  110f / this.rewardIcon.rectTransform.sizeDelta.x;
+
+                this.rewardIcon.rectTransform.sizeDelta = new Vector2(110f, this.rewardIcon.rectTransform.sizeDelta.y * widthRatio);
+            }
 
             this.receiveText.text = param.receiveText;
 

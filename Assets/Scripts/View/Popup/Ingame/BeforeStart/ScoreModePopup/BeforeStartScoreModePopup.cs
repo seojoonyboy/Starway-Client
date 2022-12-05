@@ -60,6 +60,8 @@ public class BeforeStartScoreModePopup : Popup
 
     [SerializeField] private GameObject SceneAppearEffectImage;
 
+    [SerializeField] private GameObject footerObj;
+
     private int currentInfoDataIndex = 0;
     public int scoreModeInfoCode;
     
@@ -254,17 +256,21 @@ public class BeforeStartScoreModePopup : Popup
             if (index == 0)
             {
                 this.stageObj.gameObject.SetActive(false);
+                this.footerObj.gameObject.SetActive(false);
                 this.finishText.gameObject.SetActive(true);
+
             }
             else
             {
                 this.stageObj.gameObject.SetActive(true);
+                this.footerObj.gameObject.SetActive(true);
                 this.finishText.gameObject.SetActive(false);
             }
         }
         else
         {
             this.stageObj.gameObject.SetActive(true);
+            this.footerObj.gameObject.SetActive(true);
             this.finishText.gameObject.SetActive(false);
         }
     }
