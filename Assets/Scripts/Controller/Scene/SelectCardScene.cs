@@ -1942,7 +1942,17 @@ namespace com.snowballs.SWHJ.presenter
                     itemParam.cardParam = ViewController.GetSmallCardView(cardItem);
                     itemParam.nameText = cardItem.CardName;
                     itemParam.isSelected = false;
-                    itemParam.isCount = false;
+
+                    if (GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].grade > CardGradeType.None)
+                    {
+                        itemParam.isCount = true;
+                        int count = GameStorage.PlayerStorage.GetPlayerItemCount(GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].CardData.StarUpItem);
+                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490), (int)GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].grade + count);
+                    }
+                    else
+                    {
+                        itemParam.isCount = false;
+                    }
                     cardParams.Add(itemParam);
                 }
             }
@@ -2072,7 +2082,17 @@ namespace com.snowballs.SWHJ.presenter
                     itemParam.cardParam = ViewController.GetSmallCardView(cardItem);
                     itemParam.nameText = cardItem.CardName;
                     itemParam.isSelected = false;
-                    itemParam.isCount = false;
+                    if (GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].grade > CardGradeType.None)
+                    {
+                        itemParam.isCount = true;
+
+                        int count = GameStorage.PlayerStorage.GetPlayerItemCount(GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].CardData.StarUpItem);
+                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490), (int)GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].grade + count);
+                    }
+                    else
+                    {
+                        itemParam.isCount = false;
+                    }
                     cardParams.Add(itemParam);
                 }
             }
