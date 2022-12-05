@@ -77,9 +77,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             this.currentScoreHeaderText.text = LocaleController.GetSystemLocale(323);
             this.moveCountHeaderText.text = LocaleController.GetSystemLocale(324);
-            
-            //TODO 로케일 연동
-            this.prevScoreHeaderText.text = "이전 점수";
+            this.prevScoreHeaderText.text = LocaleController.GetSystemLocale(325);
         }
     }
 }

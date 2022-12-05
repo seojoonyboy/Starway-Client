@@ -95,9 +95,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private void InitLocales()
         {
             this.currentScoreHeaderText.text = LocaleController.GetSystemLocale(323);
-            
-            //TODO 로케일 연동
-            this.prevScoreHeaderText.text = "이전 점수";
+            this.prevScoreHeaderText.text = LocaleController.GetSystemLocale(325);
         }
 
         public override void TimeEnd()
