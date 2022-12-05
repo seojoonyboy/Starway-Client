@@ -223,7 +223,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
     {
         this.battleModeHeaderText.text = LocaleController.GetSystemLocale(400);
         this.levelHeaderText.text = LocaleController.GetSystemLocale(411)
-            .Replace("{0}", p.scoreModeStageSon.Code.ToString());
+            .Replace("{0}", p.scoreModeStageSon.StageLevel.ToString());
 
         this.boosterItemHeaderText.text = LocaleController.GetSystemLocale(459);
         this.startButtonText.text = LocaleController.GetSystemLocale(415);
@@ -350,7 +350,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
 
                 var pB = paramBuffer as Params;
                 Int32 scoreModeCode = pB.scoreModeCode;
-                Int32 stageNumber = pB.scoreModeStageSon.Code;
+                Int32 stageNumber = pB.scoreModeStageSon.StageLevel;
                 Int32 cloverNumber = (Int32)GameStorage.PlayerStorage.Clover;
 
                 StageScoreStartDto stageScoreStartDto = new StageScoreStartDto(scoreModeCode, stageNumber, cloverNumber);
