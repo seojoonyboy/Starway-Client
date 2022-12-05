@@ -1339,6 +1339,7 @@ public class InGameController : BaseController
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ConfirmWithIconPopup.Params p = new ConfirmWithIconPopup.Params();
         
+        GameScene.Instance.GoodsView.Hide();
         //스코어 모드인 경우
         if (InGameController.isScoreModeSelected)
         {
@@ -1383,80 +1384,86 @@ public class InGameController : BaseController
                 //자원을 잃게 된다는 팝업
                 Popup.Load("System/ConfirmWithIconPopup", p, (obj, res) =>
                 {
-                    GameScene.Instance.GoodsView.Hide();
-                    
-                    int finalScore = (int)this.stage.score +
+                    if (res.isOnOk)
+                    {
+                        int finalScore = (int)this.stage.score +
                          GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore +
                          GameStorage.MyCardStorage.BattleLeaderCardTotalThemeScore;
 
-                    Int64 playTime = 0;
-                    if (DateTime.MinValue == this.stage.startDate)
-                    {
-                        playTime = 0;
-                    }
-                    else
-                    {
-                        TimeSpan diff = DateTime.Now - this.stage.startDate;
-                        playTime = (Int64)diff.TotalMilliseconds;
-                    }
-
-                    StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
-                        InGameController.selectedStageNo.Value,
-                        StageScoreState.CANCEL,
-                        finalScore,
-                        0,
-                        playTime
-                    );
-                    
-                    RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
-                        0, 
-                        stageScoreResultDto, 
-                        Guid.NewGuid().ToString(), 
-                        SBTime.Instance.ISOServerTime
-                    );
-        
-                    //로딩게이지 시작
-                    LoadingIndicator.Show();
-                        
-                    //종료 프로토콜
-                    GameStage.ScoreSubmit(requestDto, responseDto =>
-                    {
-                        LoadingIndicator.Hide();
-                        if (responseDto.code == (int)ResponseCode.OK) { }
-                        else { }
-
-                        NormalAndTimeModeResultFailPopup.Params resultFailParams = new NormalAndTimeModeResultFailPopup.Params();
-                        resultFailParams.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
-                        resultFailParams.resultKind = StageScoreState.FAIL;
-                
-                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-    
-                        Popup.Load("Ingame/NormalAndTimeModeResultFailPopup", resultFailParams, (popup, result) =>
+                        Int64 playTime = 0;
+                        if (DateTime.MinValue == this.stage.startDate)
                         {
-                            int loadingImageIndex = UnityEngine.Random.Range(1, 16);
-                            var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-        
-                            pathList.Add(imagePath);
-        
-                            TextureController.PreloadTexture(pathList, (result) =>
-                            {
-                                //로비로 이동
-                                IngameDesPopup.Params p = new IngameDesPopup.Params();
-                                p.interval = 2f;
-                                p.stageLevel = selectedScoreStageDto.code;
-                                p.imagePath = imagePath;
-                                p.isLockBackButton = true;
-        
-                                Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
-                                {
-                                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                            playTime = 0;
+                        }
+                        else
+                        {
+                            TimeSpan diff = DateTime.Now - this.stage.startDate;
+                            playTime = (Int64)diff.TotalMilliseconds;
+                        }
+
+                        StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
+                            InGameController.selectedStageNo.Value,
+                            StageScoreState.CANCEL,
+                            finalScore,
+                            0,
+                            playTime
+                        );
+                        
+                        RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
+                            0, 
+                            stageScoreResultDto, 
+                            Guid.NewGuid().ToString(), 
+                            SBTime.Instance.ISOServerTime
+                        );
+            
+                        //로딩게이지 시작
+                        LoadingIndicator.Show();
+                            
+                        //종료 프로토콜
+                        GameStage.ScoreSubmit(requestDto, responseDto =>
+                        {
+                            LoadingIndicator.Hide();
+                            if (responseDto.code == (int)ResponseCode.OK) { }
+                            else { }
+
+                            NormalAndTimeModeResultFailPopup.Params resultFailParams = new NormalAndTimeModeResultFailPopup.Params();
+                            resultFailParams.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
+                            resultFailParams.resultKind = StageScoreState.FAIL;
                     
-                                    GameScene.Instance.UnLockBackButton();
-                                    Input.multiTouchEnabled = true;
+                            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+        
+                            Popup.Load("Ingame/NormalAndTimeModeResultFailPopup", resultFailParams, (popup, result) =>
+                            {
+                                int loadingImageIndex = UnityEngine.Random.Range(1, 16);
+                                var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+            
+                                pathList.Add(imagePath);
+            
+                                TextureController.PreloadTexture(pathList, (result) =>
+                                {
+                                    //로비로 이동
+                                    IngameDesPopup.Params p = new IngameDesPopup.Params();
+                                    p.interval = 2f;
+                                    p.stageLevel = selectedScoreStageDto.code;
+                                    p.imagePath = imagePath;
+                                    p.isLockBackButton = true;
+            
+                                    Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                                    {
+                                        SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                        
+                                        GameScene.Instance.UnLockBackButton();
+                                        Input.multiTouchEnabled = true;
+                                    });
                                 });
                             });
                         });
-                    });
+                    }
+                    else
+                    {
+                        GameScene.Instance.sceneCam.enabled = false;
+                        stageController.lockInput = false;
+                    }
                 });
             });
             return;
