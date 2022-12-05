@@ -101,6 +101,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 isFinishedImageLoad = true;
             });
             yield return new WaitUntil(() => isFinishedImageLoad);
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
             yield return InitScores(p);
             
             touchToExitText
@@ -111,7 +112,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             
             this.buffCardPanelObj.SetActive(p.isBuffCardExist);
         }
-        
+
         IEnumerator ScoreModeSuccessRequest()
         {
             bool isFinished = false;

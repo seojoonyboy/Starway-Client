@@ -97,6 +97,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 isFinishedImageLoad = true;
             });
             yield return new WaitUntil(() => isFinishedImageLoad);
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
             yield return InitScores(p);
             
             touchToExitText

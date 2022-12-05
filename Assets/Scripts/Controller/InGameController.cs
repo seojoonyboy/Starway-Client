@@ -1613,7 +1613,10 @@ public class InGameController : BaseController
         
         StartCoroutine(Task(1.0f, () =>
         {
-            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
+            if (this.stage.mode == Mode.Normal)
+            {
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
+            }
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
             p.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
