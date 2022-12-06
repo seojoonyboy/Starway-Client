@@ -23,7 +23,10 @@ using BestHTTP.Extensions;
 public class GoodsEffects : MonoBehaviour
 {
     [SerializeField] GameObject[] goldPrefab;
+    
     [SerializeField] GameObject[] heartPrefab;
+    [SerializeField] private GameObject[] heartGetPrefab;
+    
     [SerializeField] GameObject[] diamondPrefab;
     [SerializeField] private GameObject[] cloverEffectPrefab;
 
@@ -628,9 +631,7 @@ public class GoodsEffects : MonoBehaviour
             //copiedToObj.transform.position = GoodsView.Instance.HeartIconPos2.position;
             copiedToObj.transform.position = to.position + new Vector3(-0.1f, 0, 0);
             
-            GameObject selectedObj = this.heartPrefab[0];
-            Vector3 prevHeartScale = selectedObj.transform.localScale;
-            selectedObj.transform.localScale = new Vector3(0.6f, 0.6f, 0.6f);
+            GameObject selectedObj = this.heartGetPrefab[0];
 
             bool isToIconRightSide = to.transform.position.x > 0;
 
@@ -667,12 +668,12 @@ public class GoodsEffects : MonoBehaviour
                 yield return null;
             }
             
-            yield return new WaitForSeconds(0.4f);
-            
-            selectedObj.transform.SetParent(prevParentTf);
-            selectedObj.transform.localScale = prevHeartScale;
-            selectedObj.transform.localPosition = Vector3.zero;
             selectedObj.SetActive(false);
+
+            yield return new WaitForSeconds(0.4f);
+
+            selectedObj.transform.SetParent(prevParentTf);
+            selectedObj.transform.localPosition = Vector3.zero;
             
             Destroy(copiedFromObj);
             Destroy(copiedToObj);
