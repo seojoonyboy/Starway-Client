@@ -9,7 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1727665288627546761}
-  m_Layer: 0
+  - component: {fileID: 6874191218019938020}
+  m_Layer: 7
   m_Name: Dia_Hit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,6 +42,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!210 &6874191218019938020
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961287918878301213}
+  m_Enabled: 1
+  m_SortingLayerID: -1673274929
+  m_SortingLayer: 3
+  m_SortingOrder: 0
 --- !u!1 &5274335681656212128
 GameObject:
   m_ObjectHideFlags: 0
@@ -50,7 +62,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7481329742974743140}
-  m_Layer: 0
+  - component: {fileID: 8521308056443259712}
+  m_Layer: 7
   m_Name: Coin_Hit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,6 +95,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!210 &8521308056443259712
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5274335681656212128}
+  m_Enabled: 1
+  m_SortingLayerID: -1673274929
+  m_SortingLayer: 3
+  m_SortingOrder: 0
 --- !u!1 &5537160263326222686
 GameObject:
   m_ObjectHideFlags: 0
@@ -91,9 +115,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7173173146213230773}
-  - component: {fileID: 8255265302254050254}
   - component: {fileID: 927150047517101373}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: UIEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,34 +147,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &8255265302254050254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5537160263326222686}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1d2e56e26e5199408b6d8069478bd16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  poolingObjectPrefab: {fileID: 5269402308756234638, guid: ec04c8b422002e847a00240edfbb3e33, type: 3}
-  poolingParent: {fileID: 7086974559807863297}
-  wayPointsParent: {fileID: 0}
-  maxGenNum: 10
-  testImage: {fileID: 0}
-  goldIcon: {fileID: 0}
-  diaIcon: {fileID: 0}
-  heartIcon: {fileID: 0}
-  heartEffectPoolParent: {fileID: 150723373955271518}
-  goldEffectPoolParent: {fileID: 7481329742974743140}
-  diaEffectPoolParent: {fileID: 1727665288627546761}
-  testFrom: {fileID: 0}
-  testTo: {fileID: 0}
-  heartStartPointEffect: {fileID: 6419099273383841194, guid: f898b53c2d6e52d4d82fa2a06060ea8c, type: 3}
-  heartTailEffect: {fileID: 811364492510680727, guid: e9643cea6ee845545b354e4daf3fa8e7, type: 3}
-  heartEndPointEffect: {fileID: 6419099273383841194, guid: f898b53c2d6e52d4d82fa2a06060ea8c, type: 3}
 --- !u!223 &927150047517101373
 Canvas:
   m_ObjectHideFlags: 0
@@ -182,7 +177,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 150723373955271518}
-  m_Layer: 0
+  - component: {fileID: 2237833320028990537}
+  m_Layer: 7
   m_Name: Heart_Hit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,6 +210,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!210 &2237833320028990537
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9053956376285235216}
+  m_Enabled: 1
+  m_SortingLayerID: -1673274929
+  m_SortingLayer: 3
+  m_SortingOrder: 0
 --- !u!1 &9110462806536734240
 GameObject:
   m_ObjectHideFlags: 0
@@ -223,7 +230,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7086974559807863297}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -257,9 +264,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 150723373955271518}
     m_Modifications:
+    - target: {fileID: 4591860580778586528, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581054942239, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581512389793, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581599222663, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860582232772343, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_Name
       value: Fx_Heart_Hit
+      objectReference: {fileID: 0}
+    - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_IsActive
@@ -349,6 +380,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5826733429545728919, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
 --- !u!224 &6577231979742268461 stripped
@@ -363,6 +398,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7481329742974743140}
     m_Modifications:
+    - target: {fileID: 1437774106452033394, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160064, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -452,8 +491,32 @@ PrefabInstance:
       value: Fx_Coin_Hit (4)
       objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600532730268178, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533371264866, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533482086468, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533946861818, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600534761026885, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
@@ -469,6 +532,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7481329742974743140}
     m_Modifications:
+    - target: {fileID: 1437774106452033394, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160064, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -558,8 +625,32 @@ PrefabInstance:
       value: Fx_Coin_Hit (1)
       objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600532730268178, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533371264866, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533482086468, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533946861818, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600534761026885, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
@@ -575,9 +666,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 150723373955271518}
     m_Modifications:
+    - target: {fileID: 4591860580778586528, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581054942239, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581512389793, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581599222663, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860582232772343, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_Name
       value: Fx_Heart_Hit (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_IsActive
@@ -667,6 +782,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5826733429545728919, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
 --- !u!224 &4980529032381548792 stripped
@@ -681,6 +800,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7481329742974743140}
     m_Modifications:
+    - target: {fileID: 1437774106452033394, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160064, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -770,8 +893,32 @@ PrefabInstance:
       value: Fx_Coin_Hit (3)
       objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600532730268178, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533371264866, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533482086468, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533946861818, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600534761026885, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
@@ -787,6 +934,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7481329742974743140}
     m_Modifications:
+    - target: {fileID: 1437774106452033394, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160064, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -876,8 +1027,32 @@ PrefabInstance:
       value: Fx_Coin_Hit (2)
       objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600532730268178, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533371264866, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533482086468, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533946861818, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600534761026885, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
@@ -893,9 +1068,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 150723373955271518}
     m_Modifications:
+    - target: {fileID: 4591860580778586528, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581054942239, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581512389793, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581599222663, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860582232772343, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_Name
       value: Fx_Heart_Hit (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_IsActive
@@ -985,6 +1184,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5826733429545728919, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
 --- !u!224 &1357244217324982113 stripped
@@ -999,6 +1202,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7481329742974743140}
     m_Modifications:
+    - target: {fileID: 1437774106452033394, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160064, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1088,8 +1295,32 @@ PrefabInstance:
       value: Fx_Coin_Hit
       objectReference: {fileID: 0}
     - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1437774106512160065, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600532730268178, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533371264866, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533482086468, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600533946861818, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977600534761026885, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69aad6fc5bea78240acc45197b1231b7, type: 3}
@@ -1105,9 +1336,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1727665288627546761}
     m_Modifications:
+    - target: {fileID: 246048818514569718, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 263289398178438848, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331635357539950466, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887165458815568371, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706298527136282818, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_Name
       value: Fx_Dia_Hit (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_IsActive
@@ -1197,6 +1452,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7504126056737495559, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
 --- !u!224 &8615837238587589712 stripped
@@ -1211,9 +1470,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1727665288627546761}
     m_Modifications:
+    - target: {fileID: 246048818514569718, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 263289398178438848, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331635357539950466, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887165458815568371, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706298527136282818, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_Name
       value: Fx_Dia_Hit
+      objectReference: {fileID: 0}
+    - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_IsActive
@@ -1303,6 +1586,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7504126056737495559, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
 --- !u!224 &8251551179929027476 stripped
@@ -1317,9 +1604,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1727665288627546761}
     m_Modifications:
+    - target: {fileID: 246048818514569718, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 263289398178438848, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331635357539950466, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887165458815568371, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706298527136282818, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_Name
       value: Fx_Dia_Hit (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_IsActive
@@ -1409,6 +1720,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7504126056737495559, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
 --- !u!224 &7887680065553368442 stripped
@@ -1423,9 +1738,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 150723373955271518}
     m_Modifications:
+    - target: {fileID: 4591860580778586528, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581054942239, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581512389793, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581599222663, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860582232772343, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_Name
       value: Fx_Heart_Hit (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_IsActive
@@ -1515,6 +1854,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5826733429545728919, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
 --- !u!224 &416033715863062501 stripped
@@ -1529,9 +1872,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1727665288627546761}
     m_Modifications:
+    - target: {fileID: 246048818514569718, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 263289398178438848, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331635357539950466, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887165458815568371, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706298527136282818, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_Name
       value: Fx_Dia_Hit (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_IsActive
@@ -1621,6 +1988,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7504126056737495559, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
 --- !u!224 &4920268236100697581 stripped
@@ -1635,9 +2006,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1727665288627546761}
     m_Modifications:
+    - target: {fileID: 246048818514569718, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 263289398178438848, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331635357539950466, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887165458815568371, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706298527136282818, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_Name
       value: Fx_Dia_Hit (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3800112101004519156, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
       propertyPath: m_IsActive
@@ -1727,6 +2122,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7504126056737495559, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 175cc444fe4857841b0cd9cc8f59166f, type: 3}
 --- !u!224 &5110400633065462493 stripped
@@ -1741,9 +2140,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 150723373955271518}
     m_Modifications:
+    - target: {fileID: 4591860580778586528, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581054942239, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581512389793, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860581599222663, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591860582232772343, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_Name
       value: Fx_Heart_Hit (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5826733429517840804, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_IsActive
@@ -1832,6 +2255,10 @@ PrefabInstance:
     - target: {fileID: 5826733429517840805, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5826733429545728919, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b93f99c3e2902449acdf111bde3e4ce, type: 3}
