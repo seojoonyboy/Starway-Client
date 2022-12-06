@@ -118,7 +118,7 @@ public class LoginScene : Scene
 
                 //GameStorage.Instance.OpenSubStorage(new PlayerStorage(response.data));
 
-                if((ResponseCode)response2.code == ResponseCode.OK)
+                if ((ResponseCode)response2.code == ResponseCode.OK)
                 {
                     GameStorage.Instance.OpenSubStorage(new MagazineStorage());
 
@@ -134,7 +134,7 @@ public class LoginScene : Scene
 
                     GameStorage.Instance.OpenSubStorage(new MyCardStorage(response2.data.sonCards));
 
-            
+
                     GameStorage.MagazineStorage.SetMagazineMessageList(response2.data.magazineMessages);
 
                     //  this.GetCardList();
@@ -143,6 +143,14 @@ public class LoginScene : Scene
                     this.InitializePurchasing();
                     //   this.GetMagazineList();
                 }
+                else
+                {
+                    LoadingIndicator.Hide();
+                }
+            }
+            else
+            {
+                LoadingIndicator.Hide();
             }
         }, () =>
         {
