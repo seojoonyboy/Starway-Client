@@ -1033,17 +1033,6 @@ namespace com.snowballs.SWHJ.presenter
 
             string GetClearIconName(ClearType type)
             {
-                if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
-                {
-                    if (type == ClearType.IronBox) return "427";
-                    else if (type == ClearType.Vault) return "426";
-                    else return "422";
-                }
-                else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
-                {
-                    return "417";
-                }
-
                 if ((int)type == 0)
                 {
                     return String.Empty;
