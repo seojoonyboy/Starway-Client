@@ -1287,7 +1287,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.WaitUpcomingDailyEvent();
                                  
                     if(GameStorage.PlayerStorage.StageClearHeartCount > 0)
-                    StartCoroutine(ShowHeartIngameGainEffect());
+                        StartCoroutine(ShowHeartIngameGainEffect());
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
@@ -1454,7 +1454,8 @@ namespace com.snowballs.SWHJ.presenter
         private Coroutine _requestUnReceivedRewardsCoroutine;
         public void RequestUnreceivedRewards()
         {
-            _requestUnReceivedRewardsCoroutine = CoroutineTaskManager.AddTask(Task());
+            if(this._requestUnReceivedRewardsCoroutine != null) CoroutineTaskManager.RemoveTask(this._requestUnReceivedRewardsCoroutine);
+            this._requestUnReceivedRewardsCoroutine = CoroutineTaskManager.AddTask(Task());
             
             IEnumerator Task()
             {

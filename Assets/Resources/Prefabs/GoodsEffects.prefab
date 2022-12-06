@@ -341,10 +341,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7675748382715216618}
     m_Modifications:
-    - target: {fileID: 1960412520457632133, guid: e9f8a070b6a446047ad2d93ade8bdfeb, type: 3}
-      propertyPath: m_SortingOrder
-      value: 22222
-      objectReference: {fileID: 0}
     - target: {fileID: 1981067432287343834, guid: e9f8a070b6a446047ad2d93ade8bdfeb, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5
@@ -587,10 +583,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7675748382715216618}
     m_Modifications:
-    - target: {fileID: 1960412520457632133, guid: e9f8a070b6a446047ad2d93ade8bdfeb, type: 3}
-      propertyPath: m_SortingOrder
-      value: 20000
-      objectReference: {fileID: 0}
     - target: {fileID: 1981067432287343834, guid: e9f8a070b6a446047ad2d93ade8bdfeb, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5
@@ -5590,14 +5582,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7675748382715216618}
     m_Modifications:
-    - target: {fileID: 1960412520457632133, guid: e9f8a070b6a446047ad2d93ade8bdfeb, type: 3}
-      propertyPath: m_SortingOrder
-      value: 32767
-      objectReference: {fileID: 0}
-    - target: {fileID: 1960412520457632133, guid: e9f8a070b6a446047ad2d93ade8bdfeb, type: 3}
-      propertyPath: m_OverrideSorting
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1981067432287343834, guid: e9f8a070b6a446047ad2d93ade8bdfeb, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5

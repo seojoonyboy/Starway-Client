@@ -1681,11 +1681,12 @@ public class InGameController : BaseController
                         });
                     }, StageState.COMPLETE);
                 }
-                else { }
-                
-                SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
-                GameScene.Instance.UnLockBackButton();
-                Input.multiTouchEnabled = true;
+                else
+                {
+                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    GameScene.Instance.UnLockBackButton();
+                    Input.multiTouchEnabled = true;
+                }
             });
         }));
 
