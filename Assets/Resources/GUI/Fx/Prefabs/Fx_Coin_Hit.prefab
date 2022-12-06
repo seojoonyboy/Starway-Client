@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1437774106452033397}
   - component: {fileID: 1437774106452033399}
   - component: {fileID: 1437774106452033396}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Wave_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4893,7 +4893,7 @@ GameObject:
   - component: {fileID: 1437774106512160064}
   - component: {fileID: 1437774106512160066}
   - component: {fileID: 1437774106512160067}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Fx_Coin_Hit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9841,7 +9841,7 @@ GameObject:
   - component: {fileID: 8977600532730268182}
   - component: {fileID: 8977600532730268177}
   - component: {fileID: 8977600532730268176}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Hit_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14723,7 +14723,7 @@ GameObject:
   - component: {fileID: 8977600533371264867}
   - component: {fileID: 8977600533371264865}
   - component: {fileID: 8977600533371264864}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Wave_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19663,7 +19663,7 @@ GameObject:
   - component: {fileID: 8977600533482086469}
   - component: {fileID: 8977600533482086475}
   - component: {fileID: 8977600533482086474}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Dust
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24545,7 +24545,7 @@ GameObject:
   - component: {fileID: 8977600533946861819}
   - component: {fileID: 8977600533946861817}
   - component: {fileID: 8977600533946861816}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29485,7 +29485,7 @@ GameObject:
   - component: {fileID: 8977600534761026890}
   - component: {fileID: 8977600534761026888}
   - component: {fileID: 8977600534761026891}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Hit_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

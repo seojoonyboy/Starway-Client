@@ -4260,7 +4260,7 @@ namespace com.snowballs.SWHJ.client.model
 
              list.Sort((l, r) =>
              {
-                 return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+                 return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
              });
 
              for (int i = 0; i < list.Count; i++)
