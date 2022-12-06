@@ -251,9 +251,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
     List<PaymentItem> consumePayment = new List<PaymentItem>();
     
     public void OnClickStartBtn()
-    {
-        CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
-        
+    {   
         PlayerStorage playerStorage = GameStorage.PlayerStorage;
         if (playerStorage.Clover <= 0)
         {
@@ -277,6 +275,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
             
             return;
         }
+
+        CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
 
         this.blockPanel.SetActive(true);
         GoodsView.Instance.canChangeView = false;

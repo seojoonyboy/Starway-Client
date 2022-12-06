@@ -1267,7 +1267,8 @@ namespace com.snowballs.SWHJ.presenter
                                         
                     GameScene.Instance.UnLockBackButton();
 
-                    lobbySceneGoldEffect = false;
+                    
+                    lobbySceneGoldEffect = SceneController.previousSceneId == SceneController.Scene.InGame ? false : true; 
                     //GoodsView 갱신
                     this.ResourceChanged();
 
