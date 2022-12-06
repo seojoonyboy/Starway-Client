@@ -36,7 +36,7 @@ namespace Assets.Scripts.Particle
 
                     heartPosition.z = 0;
                     hitEffect.SetActive(false);
-                    hitEffect.transform.position = heartPosition;
+                    hitEffect.transform.position = heartPosition + new Vector3(-0.11f, 0, 0);
                     hitEffect.SetActive(true);
                     break;
                 case PaymentItem.FreeDiamond:
