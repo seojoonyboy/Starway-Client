@@ -235,7 +235,7 @@ public class GoodsEffects : MonoBehaviour
 
                         heart.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
                         
-                        heart.transform.localScale = Vector3.one;
+                        heart.transform.localScale = Vector3.one * 0.5f;
 
                         heart.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(84, 95.15f);
 
@@ -243,7 +243,7 @@ public class GoodsEffects : MonoBehaviour
 
                         wayPoints = new Vector3[3];
                         wayPoints.SetValue(heart.transform.localPosition, 0);
-                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        wayPoints.SetValue(middle, 1);
                         wayPoints.SetValue(end, 2);
 
                         GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._heartTailEffect, heart, wayPoints[2]);
@@ -436,12 +436,13 @@ public class GoodsEffects : MonoBehaviour
                 end = new Vector3(293f, 894.5f, 0f);
                 break;
             case PaymentItem.Heart:
-                end = new Vector3(-247.6f, 894f, 0f);
+                //end = new Vector3(-247.6f, 894f, 0f);
+                end = GoodsView.Instance.HeartIconPos.position + new Vector3(-0.11f, 0, 0);
                 break;
             case PaymentItem.Gold:
                 //end = new Vector3(2, 894, 0f);
                 //end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(80, 945, 0);
-                end = GoodsView.Instance.GoldIconPos.position + new Vector3(-0.11f, 0, 0);
+                end = GoodsView.Instance.GoldIconPos.position + new Vector3(-0.12f, 0, 0);
                 break;                
         }
 
@@ -624,7 +625,8 @@ public class GoodsEffects : MonoBehaviour
             copiedToObj.name = "to";
             copiedToObj.transform.SetParent(this.transform);
             copiedToObj.transform.localScale = Vector3.zero;
-            copiedToObj.transform.position = GoodsView.Instance.HeartIconPos2.position;
+            //copiedToObj.transform.position = GoodsView.Instance.HeartIconPos2.position;
+            copiedToObj.transform.position = to.position + new Vector3(-0.1f, 0, 0);
             
             GameObject selectedObj = this.heartPrefab[0];
             Vector3 prevHeartScale = selectedObj.transform.localScale;
