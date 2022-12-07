@@ -1974,7 +1974,7 @@ namespace com.snowballs.SWHJ.presenter
             goodsEffects.ModelGoods(
                 1,
                 PaymentItem.Heart,
-                250f,
+                0.6f,
                 Ease.OutFlash,
                 from.position,
                 to.position,

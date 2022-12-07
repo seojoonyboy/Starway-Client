@@ -54,6 +54,7 @@ public class GoodsEffects : MonoBehaviour
     GameObject copyDiaPoint;
 
     public Vector3 plus;
+    public float hspeed;
 
     // 복사할 오브젝트를 한개만 관리할수있도록 해주는 변수
     static bool goldLive = false;
@@ -176,7 +177,7 @@ public class GoodsEffects : MonoBehaviour
                         
                         wayPoints = new Vector3[3];
                         wayPoints.SetValue(gold.transform.localPosition, 0);
-                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0, 0), 1);
+                        wayPoints.SetValue(middle, 1);
                         wayPoints.SetValue(end, 2);
                         if (effect)
                         {
@@ -195,8 +196,8 @@ public class GoodsEffects : MonoBehaviour
                         });
 
                         goldSequence
-                            .Join(gold.transform.DOLocalRotate(new Vector3(0, 1440, 0), 0.86f, RotateMode.FastBeyond360).SetEase(EaseType))
-                            .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
+                            .Join(gold.transform.DOLocalRotate(new Vector3(0, 1440, 0), 0.86f, RotateMode.FastBeyond360).SetEase(Ease.Linear))
+                            .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(Ease.OutQuad))
                             .OnComplete(() =>
                             {
 
@@ -237,7 +238,7 @@ public class GoodsEffects : MonoBehaviour
 
                         heart.transform.localPosition = start;
                         
-                        heart.transform.localScale = Vector3.one * 0.5f;
+                        heart.transform.localScale = Vector3.one * 0.58f;
 
                         heart.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(84, 95.15f);
 
@@ -260,10 +261,10 @@ public class GoodsEffects : MonoBehaviour
                            //.Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                           
                            //.Join(heart.transform.DOLocalMove(middle, 1.2f).SetEase(Ease.OutQuad))
                            //.Join(heart.transform.DOLocalMove(end, 1.2f).SetDelay(1.2f).SetEase(Ease.InQuad))
-                           .Join(heart.transform.DOLocalMoveX(middle.x, 1.2f).SetEase(Ease.OutQuad))
-                           .Join(heart.transform.DOLocalMoveY(middle.y, 1.2f).SetEase(Ease.InQuad))
-                           .Insert(.99f,heart.transform.DOLocalMoveX(end.x, 1.2f).SetEase(Ease.InSine))
-                           .Join(heart.transform.DOLocalMoveY(end.y, 1.2f).SetEase(Ease.OutSine))
+                           .Join(heart.transform.DOLocalMoveX(middle.x, speed).SetEase(Ease.OutQuad))
+                           .Join(heart.transform.DOLocalMoveY(middle.y, speed).SetEase(Ease.InQuad))
+                           .Insert(speed, heart.transform.DOLocalMoveX(end.x, speed).SetEase(Ease.InSine))
+                           .Join(heart.transform.DOLocalMoveY(end.y, speed).SetEase(Ease.OutSine))
                            .OnComplete(() =>
                            {
                                heartCount++;
@@ -439,7 +440,7 @@ public class GoodsEffects : MonoBehaviour
         //        break;                
         //}
 
-        end = end + new Vector3(-0.1f, 0, 0);        
+        end = end + new Vector3(-0.11f, 0, 0);        
 
         GameObject startObj = new GameObject();
         startObj.name = "start";
@@ -494,9 +495,7 @@ public class GoodsEffects : MonoBehaviour
         
         Vector3 middle = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
 
-        middle.x = middle.x + Random.Range(-300, 400);
-        float _speed = 0;
-        _speed = speed;
+        middle.x = middle.x + Random.Range(-speed, speed);     
         
         Prepare(goods, startObj.transform.localPosition);
         StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>
