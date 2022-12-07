@@ -140,7 +140,7 @@ namespace E7.NotchSolution
         /// </summary>
         protected override void Reset()
         {
-            //base.Reset();
+            base.Reset();
         }
 
         /// <summary>
@@ -150,7 +150,7 @@ namespace E7.NotchSolution
         {
             if (gameObject.activeInHierarchy)
             {
-                //DelayedUpdate();
+                DelayedUpdate();
             }
         }
 #endif
