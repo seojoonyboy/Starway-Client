@@ -2937,17 +2937,19 @@ namespace com.snowballs.SWHJ.presenter
                         this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Skill, true);
                     }
 
-
-                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(55))
+                    if (this.selectedCard.grade > CardGradeType.None)
                     {
-                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(55, () =>
+                        if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(55))
                         {
-                            Debug.Log("55 Video Finished");
-                        });
-                    }
-                    else
-                    {
+                            GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(55, () =>
+                            {
+                                Debug.Log("55 Video Finished");
+                            });
+                        }
+                        else
+                        {
 
+                        }
                     }
 
                     // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
