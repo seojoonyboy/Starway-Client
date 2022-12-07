@@ -83,8 +83,6 @@ namespace com.snowballs.SWHJ.client.view.ingame
             LoadingIndicator.Hide();
             this.leftTopImage.SetActive(true);
 
-            this.EnableScreenButton();
-            
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
             
@@ -97,6 +95,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 isFinishedImageLoad = true;
             });
             yield return new WaitUntil(() => isFinishedImageLoad);
+            
+            this.EnableScreenButton();
+            
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
             yield return InitScores(p);
             
