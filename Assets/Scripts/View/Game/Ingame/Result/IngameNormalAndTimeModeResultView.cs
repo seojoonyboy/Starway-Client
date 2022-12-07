@@ -222,18 +222,15 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.levelHeaderText.text = LocaleController.GetSystemLocale(470);
             this.themeBonusHeaderText.text = LocaleController.GetSystemLocale(471);
             this.decoBonusHeaderText.text = LocaleController.GetSystemLocale(472);
-            this.finalScoreHeaderText.text = LocaleController.GetSystemLocale(473);
             this.themeBonusHeaderText.text = LocaleController.GetSystemLocale(471);
 
+            this.finishTimeHeaderText.text = LocaleController.GetSystemLocale(473);
             this.finalScoreHeaderText.text = LocaleController.GetSystemLocale(474);
             this.goldBonusHeaderText.text = LocaleController.GetSystemLocale(475);
 
             this.buffCardApplyHeaderText.text = LocaleController.GetSystemLocale(476);
 
             this.touchToExitText.text = LocaleController.GetSystemLocale(477);
-            
-            //TODO 로케일 적용
-            this.finishTimeHeaderText.text = "달성 시간";
         }
 
         IEnumerator InitScores(Params p)
