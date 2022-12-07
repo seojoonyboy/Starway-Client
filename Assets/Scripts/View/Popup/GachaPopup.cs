@@ -107,7 +107,7 @@ public class GachaPopup : Popup
 
     public void Start()
     {
-        Application.targetFrameRate = 30;
+        //Application.targetFrameRate = 30;
 
         this.confirmButtonText.text = LocaleController.GetSystemLocale(105);
         this.videoSkipButtonText.text = LocaleController.GetSystemLocale(103);
@@ -411,7 +411,7 @@ public class GachaPopup : Popup
       //  param.videoPlayerBg.time = 0;
         param.videoPlayerBg.Stop();
 
-        Application.targetFrameRate = 60;
+       // Application.targetFrameRate = 60;
 
         param.Dispose();
 
