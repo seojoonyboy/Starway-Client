@@ -110,6 +110,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
             
+            if(this.buffCardPanelObj == null) yield break;
             this.buffCardPanelObj.SetActive(p.isBuffCardExist);
         }
 
