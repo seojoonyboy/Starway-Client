@@ -489,6 +489,20 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
 
+            if(Input.GetKeyDown(KeyCode.F6))
+            {
+                this.GoodsEffects.ModelGoods(
+                   5,
+                   PaymentItem.FreeDiamond,
+                   250f, Ease.OutFlash,
+                   GoodsView.GoldStartPos.position,
+                   GoodsView.FreeDiamondIconPos.position,
+                   //new Vector3(0, -580f, 0.0f), 
+                   //new Vector3(76f, 222f, 0.0f),
+                   true
+               );
+            }
+
             if (Input.GetKeyDown(KeyCode.F7))
             {
                 GameStorage.PlayerStorage.StageClearGoldCount += 500;
@@ -502,6 +516,7 @@ namespace com.snowballs.SWHJ.presenter
                     PaymentItem.Gold,
                     250f, Ease.OutFlash,
                     GoodsView.GoldStartPos.position,
+                    GoodsView.GoldIconPos.position,
                     //new Vector3(0, -580f, 0.0f),
                     //new Vector3(76f, 222f, 0.0f),
                     true
@@ -537,10 +552,12 @@ namespace com.snowballs.SWHJ.presenter
             if (Input.GetKeyDown(KeyCode.F9))
             {
                 this.GoodsEffects.ModelGoods(
-                    5, 
+                    1, 
                     PaymentItem.Heart, 
-                    250f, Ease.OutFlash, 
-                    new Vector3(0, -580f, 0.0f), 
+                    250f, Ease.OutFlash,
+                    GoodsView.GoldStartPos.position,
+                    GoodsView.HeartIconPos.position,
+                    //new Vector3(0, -580f, 0.0f), 
                     //new Vector3(76f, 222f, 0.0f),
                     true
                 );
