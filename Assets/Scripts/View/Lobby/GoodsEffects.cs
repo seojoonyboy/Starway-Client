@@ -168,15 +168,15 @@ public class GoodsEffects : MonoBehaviour
                         GameObject gold = goldsQueue.Dequeue();
                         gold.SetActive(true);
 
-                        gold.transform.localPosition = start;
+                        gold.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0, 0);
                         gold.transform.localScale = Vector3.one * 0.45f;
                         gold.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(100, 100);
 
                         float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
-
+                        
                         wayPoints = new Vector3[3];
-                        wayPoints.SetValue(gold.transform.localPosition + new Vector3(Random.Range(-speed * .01f, speed * .01f), 0, 0), 0);
-                        wayPoints.SetValue(middle, 1);
+                        wayPoints.SetValue(gold.transform.localPosition, 0);
+                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0, 0), 1);
                         wayPoints.SetValue(end, 2);
                         if (effect)
                         {
@@ -196,15 +196,15 @@ public class GoodsEffects : MonoBehaviour
 
                         goldSequence
                             .Join(gold.transform.DOLocalRotate(new Vector3(0, 1440, 0), 0.86f, RotateMode.FastBeyond360).SetEase(EaseType))
-                            .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
+                            .Join(gold.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
                             .OnComplete(() =>
                             {
-                                
+
                                 goldsCount++;
-                                if(effect)
+                                if (effect)
                                 {
                                     GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position + new Vector3(-0.1f, 0, 0));
-                                } 
+                                }
 
                                 gold.SetActive(false);
 
@@ -219,14 +219,13 @@ public class GoodsEffects : MonoBehaviour
                                     }
                                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyGoldPoint, 0);
 
-                                    
+
                                     goldsQueue.Enqueue(gold);
                                     goldSequence.Kill(gold);
                                     onFinished?.Invoke();
                                 }
-                                
+
                             });
-                        
                     }
                     break;
 
@@ -236,7 +235,7 @@ public class GoodsEffects : MonoBehaviour
                         GameObject heart = heartQueue.Dequeue();
                         heart.SetActive(true);
 
-                        heart.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
+                        heart.transform.localPosition = start;
                         
                         heart.transform.localScale = Vector3.one * 0.5f;
 
@@ -249,49 +248,45 @@ public class GoodsEffects : MonoBehaviour
                         wayPoints.SetValue(middle, 1);
                         wayPoints.SetValue(end, 2);
 
-                        GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._heartTailEffect, heart, wayPoints[2]);
+                        if(effect)
+                        {
+                            GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._heartTailEffect, heart, wayPoints[2]);
+                        }                        
 
                         Sequence heartSequence = DOTween.Sequence();
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
 
-                        if(effect)
-                        { 
-                            heartSequence
-                            .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                            
-                            .OnComplete(() =>
-                            {
-                                SBDebug.Log(heartCount);
-                                heartCount++;
-                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
-                                heart.SetActive(false);
-
-                                // 임시 상수 지정
-                                if (heartCount == amount)
-                                {
-                                    if (!heartLive)
-                                    {
-                                        //CopyGoods(PaymentItem.Heart);
-                                    }
-                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyHeartPoint,0);
-
-                                }
-                                heartQueue.Enqueue(heart);
-                                heartSequence.Kill(true);
-                            });
-                        }                        
-                        else
-                        {
-                            heartSequence
-                           .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
-                           .Join(heart.transform.DOScale(0.5f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
-                           .Join(heart.transform.DOScale(1.0f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
+                        heartSequence
+                           //.Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))                           
+                           //.Join(heart.transform.DOLocalMove(middle, 1.2f).SetEase(Ease.OutQuad))
+                           //.Join(heart.transform.DOLocalMove(end, 1.2f).SetDelay(1.2f).SetEase(Ease.InQuad))
+                           .Join(heart.transform.DOLocalMoveX(middle.x, 1.2f).SetEase(Ease.OutQuad))
+                           .Join(heart.transform.DOLocalMoveY(middle.y, 1.2f).SetEase(Ease.InQuad))
+                           .Insert(.99f,heart.transform.DOLocalMoveX(end.x, 1.2f).SetEase(Ease.InSine))
+                           .Join(heart.transform.DOLocalMoveY(end.y, 1.2f).SetEase(Ease.OutSine))
                            .OnComplete(() =>
                            {
-                               GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+                               heartCount++;
+                               if (effect)
+                               {
+                                   GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+                               }
                                heart.SetActive(false);
-                               heartSequence.Kill(true);
+
+                               // 임시 상수 지정
+                               if (heartCount == amount)
+                               {
+                                   if (!heartLive)
+                                   {
+                                       //CopyGoods(PaymentItem.Heart);
+                                   }
+                                   MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyHeartPoint, 0);
+
+                               }
+                               heartQueue.Enqueue(heart);
+                               heartSequence.Kill();
+                               onFinished?.Invoke();
                            });
-                        }                                                                                             
                     }
                     break;
 
@@ -303,11 +298,13 @@ public class GoodsEffects : MonoBehaviour
 
                         diamond.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0f, 0f);
 
+                        diamond.transform.localScale = Vector3.one * 0.5f;
+
                         float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
 
                         wayPoints = new Vector3[3];
                         wayPoints.SetValue(diamond.transform.localPosition, 0);
-                        wayPoints.SetValue(middle + new Vector3(Random.Range(-speed, speed), 0f, 0f), 1);
+                        wayPoints.SetValue(middle, 1);
                         wayPoints.SetValue(end, 2);
 
                         Sequence diamondSequence = DOTween.Sequence();
@@ -316,7 +313,9 @@ public class GoodsEffects : MonoBehaviour
                         if(effect)
                         {
                             GoodsMove.ShowTailEffect(PaymentItem.FreeDiamond, GameScene.Instance._goodsTailEffect, diamond, wayPoints[2]);
-                        }                        
+                        }
+
+                        
 
                         diamondSequence
                             .Append(diamond.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
@@ -325,8 +324,9 @@ public class GoodsEffects : MonoBehaviour
                                 diaCount++;
                                 if (effect)
                                 {
-                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect, GoodsView.Instance.FreeDiamondIconPos.position);
+                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect, GoodsView.Instance.FreeDiamondIconPos.position + new Vector3(-0.1f, 0, 0));
                                 }
+                                diamond.SetActive(false);
 
                                 if (diaCount == amount)
                                 {
@@ -337,11 +337,9 @@ public class GoodsEffects : MonoBehaviour
                                     MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyDiaPoint, 0);
 
                                     DiamondQueue.Enqueue(diamond);
-                                    diamondSequence.Kill(true);
-                                }
-
-                                diamond.SetActive(false);                                
-                                diamondSequence.Kill(diamond);
+                                    diamondSequence.Kill(diamond);
+                                    onFinished?.Invoke();
+                                }                                                                
                             });                       
 
                     }
@@ -420,34 +418,36 @@ public class GoodsEffects : MonoBehaviour
     }
 
     
-    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, bool effect, Action onFinished = null)
-    {
-        Vector3 end = Vector3.zero;
-        Vector3 middle = Vector3.zero;
+    public void ModelGoods(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 end, bool effect, Action onFinished = null)
+    {        
+        Vector3 middle = Vector3.zero;        
+
+        //switch (goods)
+        //{
+        //    case PaymentItem.FreeDiamond:
+        //        //end = new Vector3(293f, 894.5f, 0f);
+        //        end = end + new Vector3(-0.1f, 0, 0);
+        //        break;
+        //    case PaymentItem.Heart:
+        //        //end = new Vector3(-247.6f, 894f, 0f);
+        //        end = GoodsView.Instance.HeartIconPos.position + new Vector3(-0.1f, 0, 0);
+        //        break;
+        //    case PaymentItem.Gold:
+        //        //end = new Vector3(2, 894, 0f);
+        //        //end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(80, 945, 0);
+        //        end = GoodsView.Instance.GoldIconPos.position + new Vector3(-0.1f, 0, 0);
+        //        break;                
+        //}
+
+        end = end + new Vector3(-0.1f, 0, 0);        
 
         GameObject startObj = new GameObject();
         startObj.name = "start";
         startObj.transform.SetParent(this.transform);
         startObj.transform.localScale = Vector3.one;
 
-        RectTransform rectStart = startObj.AddComponent<RectTransform>();        
+        RectTransform rectStart = startObj.AddComponent<RectTransform>();
         rectStart.transform.position = start;
-        
-        switch (goods)
-        {
-            case PaymentItem.FreeDiamond:
-                end = new Vector3(293f, 894.5f, 0f);
-                break;
-            case PaymentItem.Heart:
-                //end = new Vector3(-247.6f, 894f, 0f);
-                end = GoodsView.Instance.HeartIconPos.position + new Vector3(-0.11f, 0, 0);
-                break;
-            case PaymentItem.Gold:
-                //end = new Vector3(2, 894, 0f);
-                //end = GoodsView.Instance.GoldIconPos.localPosition + new Vector3(80, 945, 0);
-                end = GoodsView.Instance.GoldIconPos.position + new Vector3(-0.12f, 0, 0);
-                break;                
-        }
 
         GameObject endObj = new GameObject();
         endObj.name = "end";
@@ -460,19 +460,18 @@ public class GoodsEffects : MonoBehaviour
 
         middle = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
 
-        if (goods == PaymentItem.Gold)
-        {
-            middle.x = middle.x + Random.Range(-speed, speed);
-        }
-        
+        middle = middle + new Vector3(Random.Range(-speed, speed), 0, 0);
+                
         Prepare(goods, startObj.transform.localPosition);
         ModelAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>
         {
             onFinished?.Invoke();
 
-            Destroy(startObj);
-            Destroy(endObj);
-        });        
+            
+        });
+
+        Destroy(startObj);
+        Destroy(endObj);
     }
 
     public void StageHeartUseEffect(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 end, bool effect, Action onFinished = null)
@@ -496,6 +495,8 @@ public class GoodsEffects : MonoBehaviour
         Vector3 middle = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
 
         middle.x = middle.x + Random.Range(-300, 400);
+        float _speed = 0;
+        _speed = speed;
         
         Prepare(goods, startObj.transform.localPosition);
         StageAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>

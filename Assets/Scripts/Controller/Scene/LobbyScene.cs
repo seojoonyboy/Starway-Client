@@ -1938,11 +1938,15 @@ namespace com.snowballs.SWHJ.presenter
                 PaymentItem.Gold, 
                 250f, Ease.OutFlash,
                 GameScene.Instance.GoodsView.NormalButtonPos.position,
+                GameScene.Instance.GoodsView.GoldIconPos.position,
                 //new Vector3(0, -580f, 0.0f), 
                 //new Vector3(76f, 222f, 0.0f),
-                true
-            );
-            GameStorage.PlayerStorage.StageClearGoldCount = 0;
+                true,
+                 () =>
+                 {
+                     GameStorage.PlayerStorage.StageClearHeartCount = 0;
+                 }
+            );            
         }
 
         IEnumerator ShowHeartIngameGainEffect()
@@ -1966,10 +1970,24 @@ namespace com.snowballs.SWHJ.presenter
             
             SBDebug.Log("QQQ 01 PlayerStorage.Heart : " + GameStorage.PlayerStorage.Heart);
             GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-            goodsEffects.StageHeartGetEffect(1.0f, from, to, Ease.OutFlash, () =>
-            {
-                GameStorage.PlayerStorage.StageClearHeartCount = 0;
-            });
+
+            goodsEffects.ModelGoods(
+                1,
+                PaymentItem.Heart,
+                250f,
+                Ease.OutFlash,
+                from.position,
+                to.position,
+                true,
+                () =>
+                {
+                    GameStorage.PlayerStorage.StageClearHeartCount = 0;
+                });
+
+            //goodsEffects.StageHeartGetEffect(1.0f, from, to, Ease.OutFlash, () =>
+            //{
+            //    GameStorage.PlayerStorage.StageClearHeartCount = 0;
+            //});
         }
 
         IEnumerator InfiniteKey()
