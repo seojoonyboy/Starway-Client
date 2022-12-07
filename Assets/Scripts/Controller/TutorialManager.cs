@@ -166,6 +166,8 @@ public class TutorialManager : MonoBehaviour
             return;
         }
 
+        Application.targetFrameRate = 30;
+
         var targetStageInfo = SBDataSheet.Instance.StageInfo[stageLevel];
         IngameTutorialPopup.Params popupParam = new IngameTutorialPopup.Params();
         popupParam.titleLocaleCode = targetStageInfo.TutorialPopupTitleLocale;
@@ -181,6 +183,8 @@ public class TutorialManager : MonoBehaviour
         
         Popup.Load("Tutorial/IngameTutorialPopup", popupParam, (popup, result) =>
         {
+            Application.targetFrameRate = 60;
+
             GameScene.Instance.sceneCam.enabled = false;
             onFinished?.Invoke();
         });
@@ -213,6 +217,8 @@ public class TutorialManager : MonoBehaviour
 
         if(!GameStorage.Instance.IsOpened) return;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+        Application.targetFrameRate = 30;
 
         string videoResAddress = string.Empty;
         if (playerStorage.Locale == "ko")
@@ -247,16 +253,17 @@ public class TutorialManager : MonoBehaviour
 
     private void OnVideoFinished(VideoPlayer source)
     {
+        Application.targetFrameRate = 60;
         GameScene.Instance.SetBGMVolume(0.4f);
         this.onVideoFinished?.Invoke();
         this.fullSizeTutorial.SetActive(false);
-
     }
 
     public void OnSkipButton()
     {
         if(!this.isOpened) return;
 
+        Application.targetFrameRate = 60;
         GameScene.Instance.SetBGMVolume(0.4f);
         this.tutorialVideoPlayer.Stop();
         this.tutorialVideoPlayer.frame = 0;

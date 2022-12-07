@@ -275,6 +275,18 @@ namespace com.snowballs.SWHJ.presenter
             showParam.AddShowList(PaymentItem.FreeDiamond);
             GoodsView.Instance.Show(showParam);
 
+
+            if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
+            {
+                GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(56, () =>
+                {
+                    Debug.Log("56 Video Finished");
+                });
+            }
+            else
+            {
+
+            }
             //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
 
@@ -1044,6 +1056,18 @@ namespace com.snowballs.SWHJ.presenter
 
             this.SetState(STATE.Main);
             this.myCardView.RefreshTop((STATE)this.State);
+
+            if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
+            {
+                GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(56, () =>
+                {
+                    Debug.Log("56 Video Finished");
+                });
+            }
+            else
+            {
+
+            }
 
         }
 
@@ -2848,7 +2872,19 @@ namespace com.snowballs.SWHJ.presenter
                     if (GameStorage.MyCardForcedView == MyCardMainView.ViewState.Decoration)
                     {
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration, true);
-                       // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+
+                        if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
+                        {
+                            GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(56, () =>
+                            {
+                                Debug.Log("56 Video Finished");
+                            });
+                        }
+                        else
+                        {
+
+                        }
+                        // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     }
                     else
                     {
@@ -2899,6 +2935,19 @@ namespace com.snowballs.SWHJ.presenter
                     else
                     {
                         this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Skill, true);
+                    }
+
+
+                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(55))
+                    {
+                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(55, () =>
+                        {
+                            Debug.Log("55 Video Finished");
+                        });
+                    }
+                    else
+                    {
+
                     }
 
                     // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
@@ -2953,6 +3002,18 @@ namespace com.snowballs.SWHJ.presenter
                     
 
                     this.myCardView.RefreshTop((STATE)this.State);
+
+                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(57))
+                    {
+                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(57, () =>
+                        {
+                            Debug.Log("57 Video Finished");
+                        });
+                    }
+                    else
+                    {
+
+                    }
 
                     //GameScene.Instance.InActiveGoodsView();
                     break;
