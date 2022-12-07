@@ -308,6 +308,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private void OnDestroy()
         {
             touchToExitText.DOKill();
+            if(this.scoreCoroutine != null)
+                CoroutineTaskManager.RemoveTask(this.scoreCoroutine);
         }
     }
 }
