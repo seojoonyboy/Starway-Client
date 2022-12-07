@@ -76,13 +76,17 @@ public class ResultSuccessPopup : Popup
                 int minimumTime = pTimeInfoSonList.First().Mintime;     //최소 시간
                 int maximumTime = pTimeInfoSonList.Last().Mintime;      //최장 시간
 
+                //test code
+                //playTime = 400;
+                //end test code
+                
                 if (playTime < 0)
                 {
                     ratio = pTimeInfoSonList[0].BonusRatio;
                 }
-                else if ((playTime > minimumTime) && (playTime < maximumTime))
+                else if ((playTime >= minimumTime) && (playTime <= maximumTime))
                 {
-                    ratio = pTimeInfoSonList.Find(x => (playTime > x.Mintime) && (playTime < x.Maxtime)).BonusRatio;
+                    ratio = pTimeInfoSonList.Find(x => (playTime >= x.Mintime) && (playTime <= x.Maxtime)).BonusRatio;
                 }
                 else
                 {
