@@ -86,8 +86,6 @@ namespace com.snowballs.SWHJ.client.view.ingame
             
             LoadingIndicator.Hide();
             this.leftTopImage.SetActive(true);
-
-            this.EnableScreenButton();
             
             this.onClickToExitCallback = p.onClickToExitCallback;
             this.InitLocales();
@@ -101,6 +99,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 isFinishedImageLoad = true;
             });
             yield return new WaitUntil(() => isFinishedImageLoad);
+            
+            this.EnableScreenButton();
+            
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
             yield return InitScores(p);
             
@@ -110,6 +111,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
             
+            if(this.buffCardPanelObj == null) yield break;
             this.buffCardPanelObj.SetActive(p.isBuffCardExist);
         }
 
@@ -313,6 +315,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         private void OnDestroy()
         {
             touchToExitText.DOKill();
+            if(this.scoreCoroutine != null)
+                CoroutineTaskManager.RemoveTask(this.scoreCoroutine);
         }
     }
 }
