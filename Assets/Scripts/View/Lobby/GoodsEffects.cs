@@ -218,12 +218,11 @@ public class GoodsEffects : MonoBehaviour
                                     {
                                         //CopyGoods(PaymentItem.Gold);
                                     }
-                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyGoldPoint, 0);
+                                    //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyGoldPoint, 0);
 
-
-                                    goldsQueue.Enqueue(gold);
-                                    goldSequence.Kill(gold);
                                     onFinished?.Invoke();
+                                    goldsQueue.Enqueue(gold);                                    
+                                    goldSequence.Kill(gold);                                    
                                 }
 
                             });
@@ -466,9 +465,7 @@ public class GoodsEffects : MonoBehaviour
         Prepare(goods, startObj.transform.localPosition);
         ModelAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>
         {
-            onFinished?.Invoke();
-
-            
+            onFinished?.Invoke();            
         });
 
         Destroy(startObj);

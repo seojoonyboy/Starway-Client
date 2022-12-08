@@ -116,7 +116,7 @@ namespace Assets.Scripts.Particle
                     moveYSequence[3].SetId("Goods");
                     break;
                 case MOVETYPE.Points:
-                    icon.SetActive(true);
+                    //icon.SetActive(true);
                     moveYSequence[4] = DOTween.Sequence()
                     .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
                     .Join(icon.GetComponent<CanvasGroup>().DOFade(0, 2).From(1).OnComplete(() =>
