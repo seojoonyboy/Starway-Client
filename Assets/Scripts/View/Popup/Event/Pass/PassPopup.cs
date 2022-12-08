@@ -1053,19 +1053,20 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             if (result.isOnOk)
             {
-                //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                playerStorage.PlayerSubDto.pass.isPremium = true;
-                
-                //EventStorage 갱신 [프리미엄 구독 상태로 변경]
-                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
-                targetEventData.passDto.isPremium = true;
-
                 //팝업 ReOpen
                 this.ReOpenPopup();
             }
-            else { }
+            
+            //감상하기로 빠지는 경우 isOnOk 가 아님
+            //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            playerStorage.PlayerSubDto.pass.isPremium = true;
+                
+            //EventStorage 갱신 [프리미엄 구독 상태로 변경]
+            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+            var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
+            targetEventData.passDto.isPremium = true;
+
         });
         
         //test code
