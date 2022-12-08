@@ -1944,9 +1944,10 @@ namespace com.snowballs.SWHJ.presenter
                 true,
                  () =>
                  {
-                     GameStorage.PlayerStorage.StageClearHeartCount = 0;
+                     GameStorage.PlayerStorage.StageClearGoldCount = 0;
                  }
-            );            
+            );
+            GameStorage.PlayerStorage.StageClearGoldCount = 0;
         }
 
         IEnumerator ShowHeartIngameGainEffect()
