@@ -56,8 +56,17 @@ public class PopupRootResolutionController : MonoBehaviour
             }
             else
             {
-             //   this.canvasRect.sizeDelta = new Vector2(1080, 1920);
-                this.canvasScaler.referenceResolution = new Vector2(screen.width, screen.height);
+                //저해상도 대응 [ex. iPhone SE]
+                if (this.screen.width < 1080)
+                {
+                    this.canvasScaler.referenceResolution = new Vector2(1080f, 2160f);
+                    this.canvasScaler.matchWidthOrHeight = 0;
+                }
+                else
+                {
+                    this.canvasScaler.referenceResolution = new Vector2(screen.width, screen.height);
+                    this.canvasScaler.matchWidthOrHeight = 1;
+                }
             }
             Debug.Log("PopupRootResolutionController UnSuitable Res...");
         }
