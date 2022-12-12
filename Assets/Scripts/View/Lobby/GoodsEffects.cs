@@ -280,7 +280,7 @@ public class GoodsEffects : MonoBehaviour
                                    {
                                        //CopyGoods(PaymentItem.Heart);
                                    }
-                                   MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyHeartPoint, 0);
+                                   //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyHeartPoint, 0);
 
                                }
                                heartQueue.Enqueue(heart);
@@ -334,7 +334,7 @@ public class GoodsEffects : MonoBehaviour
                                     {
                                         //CopyGoods(PaymentItem.FreeDiamond);
                                     }
-                                    MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyDiaPoint, 0);
+                                    //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.Points, copyDiaPoint, 0);
 
                                     DiamondQueue.Enqueue(diamond);
                                     diamondSequence.Kill(diamond);
@@ -465,11 +465,12 @@ public class GoodsEffects : MonoBehaviour
         Prepare(goods, startObj.transform.localPosition);
         ModelAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>
         {
-            onFinished?.Invoke();            
+            onFinished?.Invoke();
+            Destroy(startObj);
+            Destroy(endObj);
         });
 
-        Destroy(startObj);
-        Destroy(endObj);
+        
     }
 
     public void StageHeartUseEffect(int amount, PaymentItem goods, float speed, Ease EaseType, Vector3 start, Vector3 end, bool effect, Action onFinished = null)
