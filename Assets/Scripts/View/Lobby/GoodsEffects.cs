@@ -169,7 +169,7 @@ public class GoodsEffects : MonoBehaviour
                         GameObject gold = goldsQueue.Dequeue();
                         gold.SetActive(true);
 
-                        gold.transform.localPosition = start + new Vector3(Random.Range(-speed, speed), 0, 0);
+                        gold.transform.localPosition = start + new Vector3(Random.Range(-250, 250), 0, 0);
                         gold.transform.localScale = Vector3.one * 0.45f;
                         gold.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(100, 100);
 
@@ -460,7 +460,7 @@ public class GoodsEffects : MonoBehaviour
 
         middle = new Vector3((startObj.transform.localPosition.x + endObj.transform.localPosition.x) / 2, (startObj.transform.localPosition.y + endObj.transform.localPosition.y) / 2, 0);
 
-        middle = middle + new Vector3(Random.Range(-speed, speed), 0, 0);
+        middle = middle + new Vector3(Random.Range(-250, 250), 0, 0);
                 
         Prepare(goods, startObj.transform.localPosition);
         ModelAnimate(amount, goods, speed, EaseType, startObj.transform.localPosition, middle, endObj.transform.localPosition, effect, () =>

@@ -554,7 +554,7 @@ namespace com.snowballs.SWHJ.presenter
                 this.GoodsEffects.ModelGoods(
                     1, 
                     PaymentItem.Heart, 
-                    0.6f, Ease.OutFlash,
+                    0.7f, Ease.OutFlash,
                     GoodsView.GoldStartPos.position,
                     GoodsView.HeartIconPos.position,
                     //new Vector3(0, -580f, 0.0f), 
