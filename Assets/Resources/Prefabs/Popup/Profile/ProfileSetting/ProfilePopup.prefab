@@ -829,14 +829,14 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   scroller: {fileID: 5387351335407168980}
   cellViewPrefab: {fileID: 7412965174767370903, guid: 151de7a2360de2349a70bc8689ad727e, type: 3}
+  profileManagePopup: {fileID: 4113765553337707079, guid: b882689e1e381654a941bd5a0c2c6858, type: 3}
   numberOfCellsPerRow: 4
   cellHeight: 100
   screenMaxCount: 0
   filterCheck: {fileID: 7417987072672361899}
   filterPlus: {fileID: 3804923408829576319}
-  profilePools: []
-  bg: {fileID: 0}
   shadowImage: {fileID: 2424196683377794467}
+  profilePools: []
 --- !u!1 &2631424614949487058
 GameObject:
   m_ObjectHideFlags: 0

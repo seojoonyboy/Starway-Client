@@ -14,17 +14,23 @@ using Snowballs.Sheets;
 using com.snowballs.SWHJ.Ext.Event;
 using static ProfilePopup;
 using Unity.VisualScripting;
+using BestHTTP.SecureProtocol.Org.BouncyCastle.Tls.Crypto;
 
 public class ProfileManagePopup : Popup
 {
+    public enum EVENT
+    {
+        Equip,
+    }
+
     [SerializeField] private RawImage profileImage;
     [SerializeField] private GameObject lockObj;
 
-    [SerializeField] private GameObject escButton;  // ????
-    [SerializeField] private GameObject equipButton;// ??????????
-    [SerializeField] private GameObject equipLockButton;// ??????????
+    [SerializeField] private GameObject escButton;  
+    [SerializeField] private GameObject equipButton;
+    [SerializeField] private GameObject equipLockButton;
 
-    Params param;
+    public Params param;
 
     public new class Params : Popup.Params
     {
@@ -41,27 +47,15 @@ public class ProfileManagePopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-
         param = (Params)this.paramBuffer;
-        TextureController.SetTexture(this.profileImage, param.path, true);
+        this.BindEvent(EVENT.Equip, (evt, arg) => { ProfilePopup.instance.EquipProfile(param); });
 
+        TextureController.SetTexture(this.profileImage, param.path, true);
         ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
     }
     
-    public void OnEquip()
+    public void OnEquip(GameObject go)
     {
-        foreach (var dataInfo in ProfilePopup.instance.data)
-        {
-            dataInfo.isEquipped = false;
-        }
-
-        var targetIndex = ProfilePopup.instance.profilePools.FindIndex(a => a.Code.Equals(param.profileCode));
-        GameStorage.PlayerStorage.PlayerDto.profile = ProfilePopup.instance.profilePools[targetIndex].Code;
-        param.isEquipped = true;
-
-        var dataIndex = ProfilePopup.instance.data.FindIndex(a => a.profileCode.Equals(param.profileCode));
-        ProfilePopup.instance.data[dataIndex].isEquipped = true;
-
-        ProfilePopup.instance._scroller.ReloadData();
+        this.DoEvent(EVENT.Equip, go);
     }
 }

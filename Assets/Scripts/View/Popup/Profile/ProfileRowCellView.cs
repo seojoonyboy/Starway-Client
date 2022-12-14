@@ -21,16 +21,18 @@ using System.Web.Configuration;
 
 namespace com.snowballs.SWHJ.client.view
 {
-    public class ProfileRowCellView : MonoBehaviour
+    public class ProfileRowCellView : View
     {
-        private const string profileManagePath = "Profile/ProfileSetting/ProfileManagePopup";
-
         [SerializeField] private GameObject mainIcon;
         [SerializeField] private GameObject frame;
         [SerializeField] private GameObject lockObj;
         [SerializeField] private GameObject equipObj;
 
-        private Params _data;
+        [SerializeField] private Params _data;
+        public enum EVENT
+        {
+            Click,
+        }
 
         public new class Params : Popup.Params
         {
@@ -43,6 +45,12 @@ namespace com.snowballs.SWHJ.client.view
             public WWWFile.DownloadPath path;
             public int artistCode;
         }
+
+        private void Start()
+        {
+            this.BindEvent(EVENT.Click, (evt, arg) => { ProfilePopup.instance.ClickProfile(_data); });
+        }
+
         public void SetData(ProfilePopup.Params data)
         {
             this.mainIcon.SetActive(data != null);
@@ -51,7 +59,6 @@ namespace com.snowballs.SWHJ.client.view
             
             if (data != null)
             {
-                //ProfileRowCellView.Params p = new Params();
                 _data = new Params();
                 _data.profileCode = data.profileCode;
                 _data.desLocale = data.desLocale;
@@ -66,13 +73,9 @@ namespace com.snowballs.SWHJ.client.view
                 TextureController.SetTexture(this.mainIcon.GetComponent<RawImage>(), data.path, true);
             }
         }
-        public void OnClick()
+        public void OnClick(GameObject go)
         {
-            var param = new ProfileManagePopup.Params();
-            param = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, param, _data);
-
-            Popup.Load(profileManagePath, param, (popup, result) => { });
-
+            this.DoEvent(EVENT.Click,go);
         }
     }
 }

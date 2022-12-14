@@ -522,10 +522,10 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.ProfileRowCellView,
           Assembly-CSharp
         m_MethodName: OnClick
-        m_Mode: 1
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 5383316120092928791}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -545,7 +545,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainIcon: {fileID: 4475135501293500066}
   frame: {fileID: 4587948367734653070}
-  texImage: {fileID: 0}
   lockObj: {fileID: 7379897861435806136}
   equipObj: {fileID: 8211889944904872782}
 --- !u!1 &7379897861435806136

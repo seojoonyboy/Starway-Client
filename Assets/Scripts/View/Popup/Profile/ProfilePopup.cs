@@ -24,6 +24,7 @@ using static Assets.Scripts.Particle.MoveEffect;
 public class ProfilePopup : Popup, IEnhancedScrollerDelegate
 {
     private const string myCardFilterPopupPath = "MyCardFilterPopup";
+    private const string profileManagePath = "Profile/ProfileSetting/ProfileManagePopup";
 
     public static ProfilePopup instance = null;
     [SerializeField] private EnhancedScroller scroller;
@@ -31,7 +32,11 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
 
     // 스크롤에서 생성되어지는 프리팹
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
+    [SerializeField] private ProfileManagePopup profileManagePopup;
+    public ProfileManagePopup _profileManagePopup => this.profileManagePopup;
 
+    [SerializeField] private ProfileRowCellView profileRowCellView;
+    public ProfileRowCellView _profileRowCellView => this.profileRowCellView;
     // 한줄에 아이템 개수.
     [SerializeField] private int numberOfCellsPerRow = 4;
     public int NumberOfCellsPerRow
@@ -65,12 +70,18 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
     Action<List<Params>, Params> dataAddCallback { set; get; }
 
     Params otherPlayerItem;
+    ProfileManagePopup.Params manageParams;
 
     public enum ProfileSortType
     {
         ProfileGet = 0,
         ProfileNotGet,
         ProfileNone,
+    }
+    public enum EVENT
+    {
+        Click,
+        Equip,
     }
     public new class Params : Popup.Params
     {
@@ -91,13 +102,12 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
         this.scroller.Delegate = this;
 
         base.OnOpen();
-
+        
         SetData();
 
         screenMaxCount = scroller.EndDataIndex * 4;
     }
-
-
+    
     public void SetData()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -224,6 +234,34 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
 
         return cellView;
     }
+
+    public void EquipProfile(ProfileManagePopup.Params param)
+    {
+        foreach (var dataInfo in this.data)
+        {
+            dataInfo.isEquipped = false;
+        }
+
+        var targetIndex = this.profilePools.FindIndex(a => a.Code.Equals(param.profileCode));
+        GameStorage.PlayerStorage.PlayerDto.profile = this.profilePools[targetIndex].Code;
+        param.isEquipped = true;
+
+        var dataIndex = this.data.FindIndex(a => a.profileCode.Equals(param.profileCode));
+        this.data[dataIndex].isEquipped = true;
+
+        this._scroller.ReloadData();
+    }
+
+    public void ClickProfile(ProfileRowCellView.Params _data)
+    {
+        manageParams = new ProfileManagePopup.Params();
+        manageParams = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, _data);
+        
+        Popup.Load(profileManagePath, manageParams, (popup, result) => 
+        {
+        });
+    }
+    
 
     public override void OnTriggerX()
     {
