@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlTypes;
 using System.Linq;
+using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,8 +21,10 @@ using UnityEngine;
 using UnityEngine.TextCore.Text;
 using static Assets.Scripts.Particle.MoveEffect;
 
-public class ProfilePopup :Popup,IEnhancedScrollerDelegate
+public class ProfilePopup : Popup, IEnhancedScrollerDelegate
 {
+    private const string myCardFilterPopupPath = "MyCardFilterPopup";
+
     public static ProfilePopup instance = null;
     [SerializeField] private EnhancedScroller scroller;
     public EnhancedScroller _scroller => this.scroller;
@@ -56,7 +59,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
     public List<ProfileSon> profilePools = new List<ProfileSon>();
 
-    private List<int> selectMember= new List<int>();
+    private List<int> selectMember = new List<int>();
 
     Action setDataCallback { set; get; }
     Action<List<Params>, Params> dataAddCallback { set; get; }
@@ -68,11 +71,6 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         ProfileGet = 0,
         ProfileNotGet,
         ProfileNone,
-    }
-    public enum EVENT
-    {
-        SetData=0,
-        DataAdd,
     }
     public new class Params : Popup.Params
     {
@@ -91,22 +89,16 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
     {
         var param = paramBuffer;
         instance = this;
-        
+
         this.scroller.Delegate = this;
 
         base.OnOpen();
 
-        //BindMainEvents();
-
         SetData();
 
-        screenMaxCount = scroller.EndDataIndex*4;
+        screenMaxCount = scroller.EndDataIndex * 4;
     }
-    //public void BindMainEvents()
-    //{
-    //    this.BindEvent(EVENT.SetData, (evt, arg) => { this.SetData(); });
-    //    this.BindEvent(EVENT.DataAdd, (evt, arg) => { this.DataAdd(data, otherPlayerItem); });
-    //}
+
 
     public void SetData()
     {
@@ -138,17 +130,22 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
 
             otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
 
-            if(otherPlayerItem.isExist)
+            if (otherPlayerItem.isExist)
+            {
+                CheckFilterIcon(profileSortCount == 2 && selectMember.Count.Equals(0), !(profileSortCount == 2 && selectMember.Count.Equals(0)));
                 FilterCheck(otherPlayerItem, dataAddCallback);
+            }
         }
         this.scroller.ReloadData();
     }
 
-    public void FilterCheck(Params p, Action<List<Params>, Params> callback = null)
+    public void CheckFilterIcon(bool checkPlus, bool checkIcon)
     {
-        filterPlus.SetActive(profileSortCount == 2 && selectMember.Count.Equals(0));
-        filterCheck.SetActive(!(profileSortCount == 2 && selectMember.Count.Equals(0)));
-        
+         filterPlus.SetActive(checkPlus);
+         filterCheck.SetActive(checkIcon);
+    }
+    public void FilterCheck(Params p, Action<List<Params>, Params> callback = null) 
+    {
         switch (profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet when !p.isLocked:
@@ -181,13 +178,15 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
         }
         shadowImage.SetActive(Data.Count > screenMaxCount);
     }
+    
+    
     public void OpenProfileFilter() 
     {
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
         param = ViewController.GetMyProfileFilterParam(this.profileList);
       
-        var popup = Popup.Load("MyCardFilterPopup", param, (popup, result) =>
+        var popup = Popup.Load(myCardFilterPopupPath, param, (popup, result) =>
         { 
             if (result.isOnOk)
             {
@@ -200,8 +199,7 @@ public class ProfilePopup :Popup,IEnhancedScrollerDelegate
                 if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
                     profileSortCount = des.Count.Equals(0) ? 2 : des[0];
-                    filterPlus.SetActive(des.Count.Equals(0));
-                    filterCheck.SetActive(!des.Count.Equals(0));
+                    CheckFilterIcon(des.Count.Equals(0), !des.Count.Equals(0));
                     ProfileSortSetting(param, setDataCallback);   
                 }
                 selectMember.Clear();
