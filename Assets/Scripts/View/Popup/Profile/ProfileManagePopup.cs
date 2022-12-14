@@ -31,10 +31,11 @@ public class ProfileManagePopup : Popup
         public Int32 profileCode;
         public Int32 desLocale;
         public int profileIndex;
-        public Texture2D texture;
         public bool isLocked;
         public bool isEquipped;
-        public Int32? buttonTextcode;
+        public bool isExist;
+        public WWWFile.DownloadPath path;
+        public int artistCode;
     }
     
     public override void OnOpen()
@@ -42,7 +43,8 @@ public class ProfileManagePopup : Popup
         base.OnOpen();
 
         param = (Params)this.paramBuffer;
-        this.profileImage.texture = param.texture;
+        TextureController.SetTexture(this.profileImage, param.path, true);
+
         ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
     }
     

@@ -1944,12 +1944,23 @@ public static class ViewController
         }
     }
 
-    public static object LoadParam(myinfoType Type, object Data)
+    public static object LoadParam(myinfoType Type, object Data,object beforeData)
     {
         switch (Type)
         {
             case myinfoType.Profile:
                 var param = (Data as ProfileManagePopup.Params);
+                var _data = (beforeData as ProfileRowCellView.Params);
+
+                param.profileCode = _data.profileCode;
+                param.desLocale = _data.desLocale;
+                param.profileIndex = _data.profileIndex;
+                param.isLocked = _data.isLocked;
+                param.isEquipped = _data.isEquipped;
+                param.isExist = _data.isExist;
+                param.path = _data.path;
+                param.artistCode = _data.artistCode;
+
                 switch (param.isEquipped, param.isLocked)
                 {
                     case (true, true):

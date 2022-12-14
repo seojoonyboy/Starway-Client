@@ -27,38 +27,22 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject mainIcon;
         [SerializeField] private GameObject frame;
-        [SerializeField] private RawImage texImage;
         [SerializeField] private GameObject lockObj;
         [SerializeField] private GameObject equipObj;
 
         private Params _data;
-        public Params data => this._data;
 
         public new class Params : Popup.Params
         {
             public Int32 profileCode;
             public Int32 desLocale;
             public int profileIndex;
-            public Texture2D tex;
             public bool isLocked;
             public bool isEquipped;
+            public bool isExist;
+            public WWWFile.DownloadPath path;
+            public int artistCode;
         }
-        ProfileManagePopup.Params GetParams()
-        {
-            ProfileManagePopup.Params param = new ProfileManagePopup.Params();
-
-            param.isLocked = _data.isLocked;
-            param.isEquipped = _data.isEquipped;
-            param.profileIndex = _data.profileIndex;
-            param.profileCode = _data.profileCode;
-            param.desLocale = _data.desLocale;
-            param.texture = _data.tex;
-
-            param = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, param);
-            
-            return param;
-        }
-
         public void SetData(ProfilePopup.Params data)
         {
             this.mainIcon.SetActive(data != null);
@@ -67,26 +51,25 @@ namespace com.snowballs.SWHJ.client.view
             
             if (data != null)
             {
-                ProfileRowCellView.Params p = new Params();
-                p.profileCode = data.profileCode;
-                p.desLocale = data.desLocale;
-                p.isEquipped = data.isEquipped;
-                p.isLocked = data.isLocked;
-                p.profileIndex = data.profileIndex;
-                p.tex = data.tex;
+                //ProfileRowCellView.Params p = new Params();
+                _data = new Params();
+                _data.profileCode = data.profileCode;
+                _data.desLocale = data.desLocale;
+                _data.profileIndex = data.profileIndex;
+                _data.isLocked = data.isLocked;
+                _data.isEquipped = data.isEquipped;
+                _data.isExist = data.isExist;
+                _data.path = data.path;
+                _data.artistCode = data.artistCode;
                 // 각각의 칸 마다 잠금,장착 이미지 판단
                 ViewController.iconStateCheck(myinfoType.Profile, lockObj, equipObj,data);
-                TextureController.GetTexture(data.path, false, (boolRes, texture) =>
-                {
-                    p.tex = texture;
-                    this.mainIcon.GetComponent<RawImage>().texture = boolRes ? texture : null;
-                });
-                _data = p;
+                TextureController.SetTexture(this.mainIcon.GetComponent<RawImage>(), data.path, true);
             }
         }
         public void OnClick()
         {
-            var param = GetParams();
+            var param = new ProfileManagePopup.Params();
+            param = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, param, _data);
 
             Popup.Load(profileManagePath, param, (popup, result) => { });
 

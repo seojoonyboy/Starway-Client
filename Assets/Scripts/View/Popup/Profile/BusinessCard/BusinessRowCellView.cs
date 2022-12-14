@@ -54,7 +54,7 @@ namespace com.snowballs.SWHJ.client.view
             param.desLocale = _bData.desLocale;
             param.texture = _bData.tex;
 
-            param = (BusinessManagePopup.Params)ViewController.LoadParam(myinfoType.BusinessCard, param);
+            param = (BusinessManagePopup.Params)ViewController.LoadParam(myinfoType.BusinessCard, param,_bData);
             
             return param;
         }

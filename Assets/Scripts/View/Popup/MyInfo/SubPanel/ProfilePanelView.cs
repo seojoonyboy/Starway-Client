@@ -116,8 +116,7 @@ namespace com.snowballs.SWHJ.view
                     p.Code = 5;
                     p.contextArgs = new string[] { localeDescText };
                     p.contextLocaleCode = 10303;
-                    p.buttonTextcode = 10304;
-                    p.texture = data.texture;
+                    //p.buttonTextcode = 10304;
                     p.isLocked = data.isLocked;
                     p.isEquipped = data.isEquipped;
                 }
@@ -126,8 +125,7 @@ namespace com.snowballs.SWHJ.view
                     p.Code = 6;
                     p.contextArgs = new string[] { localeDescText };
                     p.contextLocaleCode = 10305;
-                    p.buttonTextcode = 10306;
-                    p.texture = data.texture;
+                    //p.buttonTextcode = 10306;
                     p.isLocked = data.isLocked;
                     p.isEquipped = data.isEquipped;
                 }
@@ -171,8 +169,7 @@ namespace com.snowballs.SWHJ.view
                 p.Code = 4;
                 p.contextArgs = new string[] { localeDescText };
                 p.contextLocaleCode = 10301;
-                p.buttonTextcode = 10302;
-                p.texture = data.texture;
+                //p.buttonTextcode = 10302;
                 p.isLocked = data.isLocked;
                 p.isEquipped = data.isEquipped;
 

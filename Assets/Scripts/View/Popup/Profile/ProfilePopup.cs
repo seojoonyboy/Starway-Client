@@ -77,11 +77,9 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
         public Int32 profileCode;
         public Int32 desLocale;
         public int profileIndex;
-        public Texture2D tex;
         public bool isLocked;
         public bool isEquipped;
         public bool isExist;
-        public string imagePath;
         public WWWFile.DownloadPath path;
         public int artistCode;
     }
@@ -116,17 +114,9 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.profileIndex = allList.OderIndex;
             otherPlayerItem.desLocale = allList.DesLocale;
             otherPlayerItem.artistCode = allList.ArtistCode;
-            otherPlayerItem.imagePath = profileStorage.GetProfileImagePath(allList.Code);
             otherPlayerItem.isExist = allList.GetArtistInfoSonArtistInfoUse();
-
-            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
-            otherPlayerItem.path = downloadPath;
-
-            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
-            {
-                otherPlayerItem.tex = texture;
-            });
+            otherPlayerItem.path = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, profileStorage.GetProfileImagePath(allList.Code));
 
             otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
 
