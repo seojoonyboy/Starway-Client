@@ -108,14 +108,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.timeFunc = () => { return SBTime.Instance.ServerTime; };
         this.endTime = pB.passInfo.DT_EndAt;
         this.passIconObj = pB.passIconObj;
-
-        this.ResizeScrollRect(() =>
-        {
-            this.LoadData(pB);
-        });
-
+        
         this.InitTextures(pB.passInfo, pB.passDto);
         this.InitEventTime(pB.passInfo);
+        
+        this.LoadData(pB);
+        
         this.InitGauge(pB.passDto, pB.passInfo);
         this.TogglePremiumButton(pB.passDto);
 
@@ -176,7 +174,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             yield return new WaitForEndOfFrame();
             
             var scrollerRect = this.scroller.GetComponent<RectTransform>();
-            float height = 1116f;
+            float innerBgHeight = Screen.height < 1920 ? 1920 : Screen.height;
+            float topBgHeight = this.topBg.GetComponent<RectTransform>().sizeDelta.y;
+            float height = innerBgHeight - (topBgHeight + 146.0f + 143.0f);     //배너 영역 + 상단 UI 1 + 상단 UI 2
             if (Screen.width < 1080)
             {
                 scrollerRect.sizeDelta = new Vector2(1080f, height);
@@ -185,24 +185,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 scrollerRect.sizeDelta = new Vector2(Screen.width, height);
             }
-            
             this.closeBtn.gameObject.SetActive(true);
-
-            if (Screen.width < 1080)
-            {
-                
-            }
-            else
-            {
-                //RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
-                //float posY = closeBtnRect.localPosition.y;
-                //closeBtnRect.localPosition = new Vector3(470f, 760f);
-
-                //RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
-                //posY = infoBtnRect.localPosition.y;
-                //infoBtnRect.localPosition = new Vector3(-150f, 485f);
-            }
-            
             cb?.Invoke();
         }
     }
@@ -701,10 +684,20 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                     new Rect(0, 0, texture.width, texture.height), 
                     new Vector2(0.5f, 0.5f), 100.0f
                 );
-                
+
                 RectTransform innerBgRect = this.innerBg.GetComponent<RectTransform>();
-                innerBgRect.sizeDelta = new Vector2(texture.width, 1920);
+                
+                if (Screen.height < 1920)
+                {
+                    innerBgRect.sizeDelta = new Vector2(texture.width, 1920);
+                }
+                else
+                {
+                    innerBgRect.sizeDelta = new Vector2(texture.width, Screen.height);
+                }
                 this.innerBg.type = Image.Type.Tiled;
+                
+                this.ResizeScrollRect(() => { });
                 //this.innerBg.SetNativeSize();
             });
         }
