@@ -17,16 +17,19 @@ using static WWWFile;
 using Mono.Cecil.Cil;
 using System.ComponentModel.Composition;
 using Snowballs.Sheets;
+using System.Web.Configuration;
 
 namespace com.snowballs.SWHJ.client.view
 {
     public class ProfileRowCellView : MonoBehaviour
     {
-        [SerializeField] GameObject mainIcon;
-        [SerializeField] GameObject frame;
-        [SerializeField] RawImage texImage;
-        [SerializeField] GameObject lockObj;
-        [SerializeField] GameObject equipObj;
+        private const string profileManagePath = "Profile/ProfileSetting/ProfileManagePopup";
+
+        [SerializeField] private GameObject mainIcon;
+        [SerializeField] private GameObject frame;
+        [SerializeField] private RawImage texImage;
+        [SerializeField] private GameObject lockObj;
+        [SerializeField] private GameObject equipObj;
 
         private Params _data;
         public Params data => this._data;
@@ -58,8 +61,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public void SetData(ProfilePopup.Params data)
         {
-            mainIcon.SetActive(data != null);
-            frame.SetActive(data != null);
+            this.mainIcon.SetActive(data != null);
+            this.frame.SetActive(data != null);
             this.GetComponent<Button>().interactable = data != null;
             
             if (data != null)
@@ -85,7 +88,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             var param = GetParams();
 
-            Popup.Load("Profile/ProfileSetting/ProfileManagePopup", param, (popup, result) => { });
+            Popup.Load(profileManagePath, param, (popup, result) => { });
 
         }
     }
