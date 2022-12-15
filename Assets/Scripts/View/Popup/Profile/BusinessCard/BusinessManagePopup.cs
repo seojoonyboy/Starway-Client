@@ -11,6 +11,7 @@ using com.snowballs.SWHJ.client.model;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using static ProfilePopup;
+using com.snowballs.SWHJ.type;
 
 public class BusinessManagePopup : Popup
 {
@@ -34,17 +35,29 @@ public class BusinessManagePopup : Popup
         public bool isEquipped;
         public Int32? buttonTextcode;
     }
-    
+    public void settingData(BusinessManagePopup.Params data)
+    {
+        manageBuffer.esc = escButton;
+        manageBuffer.equip = equipButton;
+        manageBuffer.equipLock = equipLockButton;
+
+        manageBuffer.isLocked = data.isLocked;
+        manageBuffer.isEquipped = data.isEquipped;
+    }
+
+
     public override void OnOpen()
     {
         base.OnOpen();
 
         param = (Params)this.paramBuffer;
 
+        settingData(param);
+
         // �ؽ�Ʈ �ҷ�����
         this.profileImage.texture = param.texture;
         // 버튼 활성화
-        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.BusinessCard, param, escButton, equipButton, equipLockButton);
+        ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
     }
 
     public void OnEquip()

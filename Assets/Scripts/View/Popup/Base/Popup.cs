@@ -26,6 +26,7 @@ public class Popup : View
     #region protected var
     protected Result result;
     protected Params paramBuffer = null;
+    public ManageParams manageBuffer;
 
     protected PopupInfo popupInfo;
     protected List<PopupDes> popupDescList;
@@ -52,6 +53,7 @@ public class Popup : View
     protected virtual void Awake()
     {
         this.result = new Result();
+        this.manageBuffer = new ManageParams();
     }
 
     #region Inner Classs
@@ -103,6 +105,15 @@ public class Popup : View
         }
     }
     #endregion
+    public class ManageParams
+    {
+        public GameObject esc;
+        public GameObject equip;
+        public GameObject equipLock;
+
+        public bool isLocked;
+        public bool isEquipped;
+    }
 
     /// <summary>
     /// Entry Point. 팝업을 생성한다.

@@ -2,15 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static Popup;
 
 namespace com.snowballs.SWHJ.client.view
 {
     //Event 처리 관련
     public partial class View : MonoBehaviour
     {
-        
+
         public Dictionary<int, Action<int, object>> Events { set; get; }
-        
+
         public void DoEvent<T>(T key, object go = null)
         {
             if (null != this.Events)
@@ -24,7 +25,7 @@ namespace com.snowballs.SWHJ.client.view
                 }
             }
         }
-        
+
         public void BindEvent<T>(T key, Action<int, object> action)
         {
             if (null == this.Events)
@@ -32,7 +33,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.Events.Add(key.GetHashCode(), action);
         }
-        
+
         public bool RemoveEvent<T>(T key)
         {
             if (null == this.Events)
@@ -46,12 +47,17 @@ namespace com.snowballs.SWHJ.client.view
             return ret;
         }
     }
-    
+
     //etc
     public partial class View : MonoBehaviour
     {
         //새로운 구현 추가...
-        
+        public ManageParams viewBuffer;
+        public void Awake()
+        {
+            this.viewBuffer = new ManageParams();
+        }
+
         public virtual void Refresh() { }
-    }
+    }    
 }

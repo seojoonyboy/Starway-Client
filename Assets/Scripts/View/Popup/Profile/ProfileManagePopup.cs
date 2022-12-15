@@ -15,6 +15,8 @@ using com.snowballs.SWHJ.Ext.Event;
 using static ProfilePopup;
 using Unity.VisualScripting;
 using BestHTTP.SecureProtocol.Org.BouncyCastle.Tls.Crypto;
+using com.snowballs.SWHJ.type;
+using static ProfileManagePopup;
 
 public class ProfileManagePopup : Popup
 {
@@ -43,17 +45,27 @@ public class ProfileManagePopup : Popup
         public WWWFile.DownloadPath path;
         public int artistCode;
     }
-    
     public override void OnOpen()
     {
         base.OnOpen();
         param = (Params)this.paramBuffer;
-        this.BindEvent(EVENT.Equip, (evt, arg) => { ProfilePopup.instance.EquipProfile(param); });
+        ParamsToManageParams(param);
 
+        this.BindEvent(EVENT.Equip, (evt, arg) => { ProfilePopup.instance.EquipProfile(param); });
+  
         TextureController.SetTexture(this.profileImage, param.path, true);
-        ViewController.ButtonImageSetting(com.snowballs.SWHJ.type.myinfoType.Profile, param, escButton, equipButton, equipLockButton);
+        ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
     }
-    
+    public void ParamsToManageParams(ProfileManagePopup.Params data)
+    {
+        manageBuffer.esc = escButton;
+        manageBuffer.equip = equipButton;
+        manageBuffer.equipLock = equipLockButton;
+
+        manageBuffer.isLocked = data.isLocked;
+        manageBuffer.isEquipped = data.isEquipped;
+    }
+
     public void OnEquip(GameObject go)
     {
         this.DoEvent(EVENT.Equip, go);

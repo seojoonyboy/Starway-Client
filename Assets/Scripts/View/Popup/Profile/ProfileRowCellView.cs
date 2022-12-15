@@ -50,6 +50,10 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.BindEvent(EVENT.Click, (evt, arg) => { ProfilePopup.instance.ClickProfile(_data); });
         }
+        public void settingData()
+        {
+
+        }
 
         public void SetData(ProfilePopup.Params data)
         {
@@ -69,9 +73,18 @@ namespace com.snowballs.SWHJ.client.view
                 _data.path = data.path;
                 _data.artistCode = data.artistCode;
                 // 각각의 칸 마다 잠금,장착 이미지 판단
-                ViewController.iconStateCheck(myinfoType.Profile, lockObj, equipObj,data);
+                ParamsToManageParams(data);
+                ViewController.ButtonImageSetting(SettingType.Icon, viewBuffer);
                 TextureController.SetTexture(this.mainIcon.GetComponent<RawImage>(), data.path, true);
             }
+        }
+        public void ParamsToManageParams(ProfilePopup.Params data)
+        {
+            viewBuffer.equip = equipObj;
+            viewBuffer.equipLock = lockObj;
+
+            viewBuffer.isLocked = data.isLocked;
+            viewBuffer.isEquipped = data.isEquipped;
         }
         public void OnClick(GameObject go)
         {

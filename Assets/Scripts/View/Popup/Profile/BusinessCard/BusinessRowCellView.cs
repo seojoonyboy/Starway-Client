@@ -19,7 +19,7 @@ using Mono.Cecil.Cil;
 
 namespace com.snowballs.SWHJ.client.view
 {
-    public class BusinessRowCellView : MonoBehaviour
+    public class BusinessRowCellView : View
     {
         [SerializeField] GameObject slot;
         [SerializeField] GameObject mainIcon;
@@ -41,6 +41,8 @@ namespace com.snowballs.SWHJ.client.view
             public Texture2D tex;
             public bool isLocked;
             public bool isEquipped;
+            public GameObject lockObj;
+            public GameObject equipObj;
         }
 
         BusinessManagePopup.Params GetParams()
@@ -74,8 +76,10 @@ namespace com.snowballs.SWHJ.client.view
                 p.isLocked = data.isLocked;
                 p.index = data.idIndex;
                 p.tex = data.tex;
-
-                ViewController.iconStateCheck(myinfoType.BusinessCard, lockObj, equipObj, data);
+                p.lockObj = lockObj;
+                p.equipObj = equipObj;
+                ParamsToManageParams(data);
+                ViewController.ButtonImageSetting(SettingType.Icon, viewBuffer);
                 TextureController.GetTexture(data.path, false, (boolRes, texture) =>
                 {
                     p.tex = texture;
@@ -83,6 +87,14 @@ namespace com.snowballs.SWHJ.client.view
                 });
                 _bData = p;
             }
+        }
+        public void ParamsToManageParams(BusinessPopup.Params data)
+        {
+            viewBuffer.equip = equipObj;
+            viewBuffer.equipLock = lockObj;
+
+            viewBuffer.isLocked = data.isLocked;
+            viewBuffer.isEquipped = data.isEquipped;
         }
         public void OnClick()
         {

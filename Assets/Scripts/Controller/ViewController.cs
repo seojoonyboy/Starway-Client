@@ -1841,109 +1841,53 @@ public static class ViewController
         });
     }
 
-    public static void iconStateCheck(myinfoType Type, GameObject _lockObj, GameObject _equipObj, object bData = null)
+    public static void ButtonImageSetting(SettingType type, Popup.ManageParams data)
     {
-        switch (Type)
+        if (type.Equals(SettingType.Button))
         {
-            case myinfoType.Profile:
-                var profileData = (bData as ProfilePopup.Params);
-                switch (profileData.isLocked, profileData.isEquipped)
-                {
-                    case (true, true):
-                        _lockObj.SetActive(true);
-                        _equipObj.SetActive(true);
-                        break;
-                    case (false, true):
-                        _lockObj.SetActive(false);
-                        _equipObj.SetActive(true);
-                        break;
-                    case (true, false):
-                        _lockObj.SetActive(true);
-                        _equipObj.SetActive(false);
-                        break;
-                    case (false, false):
-                        _lockObj.SetActive(false);
-                        _equipObj.SetActive(false);
-                        break;
-                }
-                break;
-            case myinfoType.BusinessCard:
-                var businessData = (bData as BusinessPopup.Params);
-                switch (businessData.isLocked, businessData.isEquipped)
-                {
-                    case (true, true):
-                        _lockObj.SetActive(true);
-                        _equipObj.SetActive(true);
-                        break;
-                    case (false, true):
-                        _lockObj.SetActive(false);
-                        _equipObj.SetActive(true);
-                        break;
-                    case (true, false):
-                        _lockObj.SetActive(true);
-                        _equipObj.SetActive(false);
-                        break;
-                    case (false, false):
-                        _lockObj.SetActive(false);
-                        _equipObj.SetActive(false);
-                        break;
-                }
-                break;
+            switch (data.isEquipped, data.isLocked)
+            {
+                case (true, true):
+                    break;
+                case (true, false):
+                    data.esc.SetActive(false);
+                    data.equip.SetActive(false);
+                    data.equipLock.SetActive(false);
+                    break;
+                case (false, true):
+                    data.equip.SetActive(false);
+                    data.equipLock.SetActive(true);
+                    data.equipLock.GetComponent<UnityEngine.UI.Button>().interactable = false;
+                    break;
+                case (false, false):
+                    data.equip.SetActive(true);
+                    break;
+            }
         }
-
-
-
-    }
-    public static void ButtonImageSetting(myinfoType Type, object Data, GameObject esc, GameObject equip, GameObject equipLock)
-    {
-        switch (Type)
+        else if(type.Equals(SettingType.Icon))
         {
-            case myinfoType.Profile:
-                var profileData = (Data as ProfileManagePopup.Params);
-                switch (profileData.isEquipped, profileData.isLocked)
-                {
-                    case (true, true):
-                        break;
-                    case (true, false):
-                        esc.SetActive(false);
-                        equip.SetActive(false);
-                        equipLock.SetActive(false);
-                        break;
-                    case (false, true):
-                        equip.SetActive(false);
-                        equipLock.SetActive(true);
-                        equipLock.GetComponent<UnityEngine.UI.Button>().interactable = false;
-                        break;
-                    case (false, false):
-                        equip.SetActive(true);
-                        break;
-                }
-                break;
-            case myinfoType.BusinessCard:
-                var businessData = (Data as BusinessManagePopup.Params);
-                switch (businessData.isEquipped, businessData.isLocked)
-                {
-                    case (true, true):
-                        break;
-                    case (true, false):
-                        esc.SetActive(false);
-                        equip.SetActive(false);
-                        equipLock.SetActive(false);
-                        break;
-                    case (false, true):
-                        equip.SetActive(false);
-                        equipLock.SetActive(true);
-                        equipLock.GetComponent<UnityEngine.UI.Button>().interactable = false;
-                        break;
-                    case (false, false):
-                        equip.SetActive(true);
-                        break;
-                }
-                break;
-
+            switch (data.isLocked, data.isEquipped)
+            {
+                case (true, true):
+                    data.equipLock.SetActive(true);
+                    data.equip.SetActive(true);
+                    break;
+                case (false, true):
+                    data.equipLock.SetActive(false);
+                    data.equip.SetActive(true);
+                    break;
+                case (true, false):
+                    data.equipLock.SetActive(true);
+                    data.equip.SetActive(false);
+                    break;
+                case (false, false):
+                    data.equipLock.SetActive(false);
+                    data.equip.SetActive(false);
+                    break;
+            }
         }
     }
-
+  
     public static object LoadParam(myinfoType Type, object Data,object beforeData)
     {
         switch (Type)
