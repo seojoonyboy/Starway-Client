@@ -16,6 +16,7 @@ using Snowballs.Util;
 using EnhancedUI.EnhancedScroller;
 using UnityEditor;
 using com.snowballs.SWHJ.presenter;
+using BestHTTP.SecureProtocol.Org.BouncyCastle.Tls.Crypto;
 
 public class PassItemView : EnhancedScrollerCellView
 {
@@ -36,7 +37,7 @@ public class PassItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject normalReceivedStateObj, normalUnreceivedStateObj;
     [SerializeField] private GameObject normalLockStateObj;
 
-    [SerializeField] private Button normalReceiveButton, premiumReceiveButton;
+    [SerializeField] private Button normalReceiveButton, premiumReceiveButton,normalRequestButton,premiumRequestButton;
     [SerializeField] private TextMeshProUGUI normalReceiveButtonText, premiumReceiveButtonText;
 
     [SerializeField] private Image gauge;
@@ -123,6 +124,7 @@ public class PassItemView : EnhancedScrollerCellView
         {
             this.infiniteGoldArea.gameObject.SetActive(true);
             this.rewardArea.gameObject.SetActive(false);
+            
 
             if (!isGoldTextureInit)
             {
@@ -292,11 +294,21 @@ public class PassItemView : EnhancedScrollerCellView
                     //프리미엄 구동중이 아닌경우
                     else
                     {
-                        this.premiumReceiveButton.onClick.RemoveAllListeners();
-                        this.premiumReceiveButton.onClick.AddListener(() =>
+                        if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward].ItemType == 3)
                         {
-                            this.passPopup.ToastMessage(22);
-                        });
+                            this.premiumReceiveButton.onClick.RemoveAllListeners();
+                            this.premiumReceiveButton.onClick.AddListener(
+                                () => this.OnClickToDescriptionModal(false)
+                            );
+                        }
+                        else
+                        {
+                            this.premiumReceiveButton.onClick.RemoveAllListeners();
+                            this.premiumReceiveButton.onClick.AddListener(() =>
+                            {
+                                this.passPopup.ToastMessage(22);
+                            });
+                        }
                     }
                 }
                 //수령 불가능한 레벨
@@ -387,9 +399,19 @@ public class PassItemView : EnhancedScrollerCellView
         switch (state)
         {
             case STATE.None:
-                this.premiumLockStateObj.SetActive(true);
-                this.premiumReceiveButton.onClick
-                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                    .GetBoxBundle() == null)
+                {
+                    this.premiumLockStateObj.SetActive(true);
+                    this.premiumReceiveButton.onClick
+                        .AddListener(() => this.passPopup.ToastMessage(21));
+                }
+                else
+                {
+                    this.premiumReceiveButton.onClick
+                        .AddListener(() => this.OnClickToDescriptionModal(true));
+                    this.premiumLockStateObj.SetActive(true);
+                }
                 break;
             case STATE.Received:
                 this.premiumLockStateObj.SetActive(false);
@@ -398,11 +420,22 @@ public class PassItemView : EnhancedScrollerCellView
                 this.premiumReceivedStateObj.SetActive(true);
                 break;
             case STATE.UnReceived:
-                this.premiumLockStateObj.SetActive(false);
-                this.premiumReceiveButton.onClick
-                    .AddListener(() => this.OnClickRequestRewardButton(true));
-                this.premiumUnreceivedStateObj.SetActive(true);
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                    .GetBoxBundle() != null)
+                {
+                    this.premiumReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(true));
+                }
                 break;
+
+        }
+
+        if (state.Equals(STATE.UnReceived))
+        { 
+            this.premiumLockStateObj.SetActive(false);
+            this.premiumRequestButton.onClick
+                .AddListener(() => this.OnClickRequestRewardButton(true));
+            this.premiumUnreceivedStateObj.SetActive(true);
         }
     }
 
@@ -420,9 +453,19 @@ public class PassItemView : EnhancedScrollerCellView
         switch (state)
         {
             case STATE.None:
-                this.normalReceiveButton.onClick
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward]
+                    .GetBoxBundle() == null)
+                {
+                    this.normalLockStateObj.SetActive(true);
+                    this.normalReceiveButton.onClick
+                    .AddListener(() => this.passPopup.ToastMessage(21));
+                }
+                else
+                {
+                    this.normalReceiveButton.onClick
                     .AddListener(() => this.OnClickToDescriptionModal(false));
-                this.normalLockStateObj.SetActive(true);
+                    this.normalLockStateObj.SetActive(true);
+                }
                 break;
             case STATE.Received:
                 this.normalReceivedStateObj.SetActive(true);
@@ -430,13 +473,29 @@ public class PassItemView : EnhancedScrollerCellView
                     .AddListener(() => this.passPopup.ToastMessage(23));
                 this.normalLockStateObj.SetActive(false);
                 break;
-            //받을 수는 있지만 아직 받지 않은 상태
             case STATE.UnReceived:
-                this.normalUnreceivedStateObj.SetActive(true);
-                this.normalReceiveButton.onClick
-                    .AddListener(() => this.OnClickRequestRewardButton(false));
-                this.normalLockStateObj.SetActive(false);
+                if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                    .GetBoxBundle() != null)
+                {
+                    this.normalReceiveButton.onClick
+                    .AddListener(() => this.OnClickToDescriptionModal(false));
+                }
                 break;
+                ////받을 수는 있지만 아직 받지 않은 상태
+                //case STATE.UnReceived:
+                //    this.normalUnreceivedStateObj.SetActive(true);
+                //    this.normalReceiveButton.onClick
+                //        .AddListener(() => this.OnClickRequestRewardButton(false));
+                //    this.normalLockStateObj.SetActive(false);
+                //    break;
+        }
+
+        if(state.Equals(STATE.UnReceived))
+        {
+            this.normalUnreceivedStateObj.SetActive(true);
+            this.normalRequestButton.onClick
+                .AddListener(() => this.OnClickRequestRewardButton(false));
+            this.normalLockStateObj.SetActive(false);
         }
     }
 
@@ -481,6 +540,7 @@ public class PassItemView : EnhancedScrollerCellView
                 var networkManager = GameScene.Instance.NetworkManager;
                 networkManager.Ack(historyReqDto, ackResponse =>
                 {
+                    GameStorage.PlayerStorage.PlayerDto.pass.canReceiveBonus = false;
                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                     {
                         SBDebug.Log("<color=green>수령 Ack 완료</color>");
@@ -550,7 +610,7 @@ public class PassItemView : EnhancedScrollerCellView
             isAlreadyClicked = false;
         });
     }
-
+    
     //보상을 받을 수 없는 상태인 경우, 보상 내용 보기 모달을 띄운다.
     public void OnClickToDescriptionModal(bool isPremium)
     {
@@ -558,7 +618,7 @@ public class PassItemView : EnhancedScrollerCellView
 
         if (isPremium)
         {
-            if (this.passReward.PremiumReward < 5000)
+            if (SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward].ItemType != 3)
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 bool isPremiumUser = playerStorage.PlayerDto.pass.isPremium;
@@ -572,24 +632,28 @@ public class PassItemView : EnhancedScrollerCellView
             }
             else
             {
-                var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
+                var targetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.Code == this.passReward.PremiumReward);
+                if (targetItem != null)
+                {
+                    var boxBundle = SBDataSheet.Instance.ItemProduction[this.passReward.PremiumReward]
                     .GetBoxBundle();
-                if (boxBundle != null)
-                {
-                    passPopup.OnOpenRewardDescriptionModal(boxBundle);
-                }
-                else
-                {
-                    passPopup.OnOpenRewardDescriptionModal(
-                        this.passReward.PremiumReward,
-                        this.passReward.PremiumRewardValue
-                    );
+                    if (boxBundle != null)
+                    {
+                        passPopup.OnOpenRewardDescriptionModal(boxBundle);
+                    }
+                    else
+                    {
+                        passPopup.OnOpenRewardDescriptionModal(
+                            this.passReward.PremiumReward,
+                            this.passReward.PremiumRewardValue
+                        );
+                    }
                 }
             }
         }
         else
         {
-            if (this.passReward.NormalReward < 5000)
+            if (SBDataSheet.Instance.ItemProduction[this.passReward.NormalReward].ItemType != 3)
             {
                 this.passPopup.ToastMessage(21);
                 // passPopup.OnOpenRewardDescriptionModal(
@@ -626,6 +690,7 @@ public class PassItemView : EnhancedScrollerCellView
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerDto.pass.isPremium;
+        this.passPopup.levelObj.gameObject.SetActive(false);
 
         //프리미엄 미구독인 경우 Lock 처리
         if (!isPremium)
@@ -660,24 +725,9 @@ public class PassItemView : EnhancedScrollerCellView
         int midRes = passDto.bonus;
         if (midRes >= maxGoldValue)
         {
-            int localeCode = 4;
-            if (playerStorage.Locale == "ko")
-            {
-                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
-                if (eventLocale != null)
-                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
-                else
-                    this.passPopup.topGaugeValueText.text = "완료";
-            }
-            else
-            {
-                var eventLocale = SBDataSheet.Instance.EventLocale[localeCode];
-                if (eventLocale != null)
-                    this.passPopup.topGaugeValueText.text = eventLocale.KoKR;
-                else
-                    this.passPopup.topGaugeValueText.text = "complete";
-            }
-
+            var localeCode = 4;
+            this.passPopup.topGaugeValueText.text = LocaleController.GetEventLocale(localeCode);
+            
             this.passPopup.topGauge.value = 1;
 
             if (passDto.isPremium && this.passDto.canReceiveBonus)
@@ -689,14 +739,8 @@ public class PassItemView : EnhancedScrollerCellView
         this.goldGauge.value = midRes;
         this.gaugeLabel.text = midRes + " / " + this.goldGauge.maxValue;
 
-        if (playerStorage.Locale == "ko")
-        {
-            this.goldDescriptionText.text = SBDataSheet.Instance.EventLocale[2].KoKR;
-        }
-        else
-        {
-            this.goldDescriptionText.text = SBDataSheet.Instance.EventLocale[2].EnUS;
-        }
+        var goldDescriptLocale = 2;
+        this.goldDescriptionText.text = LocaleController.GetEventLocale(goldDescriptLocale);
     }
 
     public void OnClickGoldReceiveButton()

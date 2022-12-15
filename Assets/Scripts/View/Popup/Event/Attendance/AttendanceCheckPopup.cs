@@ -194,9 +194,9 @@ public class AttendanceCheckPopup : Popup
             }
         }
         
-        RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
-        float posY = closeBtnRect.localPosition.y;
-        closeBtnRect.localPosition = new Vector3(470f, 760f);
+        // RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
+        // float posY = closeBtnRect.localPosition.y;
+        // closeBtnRect.localPosition = new Vector3(470f, 760f);
 
         // this.OpenDummyAccumReceivedPopup();
         // this.OnDayChanged();
@@ -571,16 +571,33 @@ public class AttendanceCheckPopup : Popup
                     }
                 }
             }
-            else
+            else if(playerStorage.Locale=="jp")
             {
                 if(this.todayReceivedReward == 0)
-                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].KoKR;
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].JaJP;
                 else
                 {
                     if (pB.alreadyReceiveRewardCommentLocale.HasValue)
                     {
                         this.headerText.text = SBDataSheet.Instance
-                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].EnUS;
+                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].JaJP;
+                    }
+                    else
+                    {
+                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
+                    }
+                }
+            }
+            else
+            {
+                if (this.todayReceivedReward == 0)
+                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].ThTH;
+                else
+                {
+                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
+                    {
+                        this.headerText.text = SBDataSheet.Instance
+                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].ThTH;
                     }
                     else
                     {
@@ -600,9 +617,13 @@ public class AttendanceCheckPopup : Popup
             {
                 this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].EnUS;
             }
+            else if(playerStorage.Locale=="jp")
+            {
+                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].JaJP;
+            }
             else
             {
-                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].KoKR;
+                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].ThTH;
             }
         }
 
@@ -618,9 +639,17 @@ public class AttendanceCheckPopup : Popup
             {
                 this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.KoKR;
             }
-            else
+            else if(playerStorage.Locale == "en")
             {
                 this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.EnUS;
+            }
+            else if(playerStorage.Locale == "jp")
+            {
+                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.JaJP;
+            }
+            else
+            {
+                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.ThTH;
             }
         }
         else
@@ -732,7 +761,11 @@ public class AttendanceCheckPopup : Popup
             var eventData = eventStorage.GetDailyEventData(this.eventCode);
             eventData.dailyDto.todayReceivedPos = slotIndex;
 
-            var targetReward = this.dailyRewards.Find(x => x.Item == acquiredItemDto.acquiredItems[0].code);
+            var targetReward = this.dailyRewards.Find(x => 
+                (x.Bundle == eventData.dailyBonusInfo.DailyReward) && 
+                (x.Item == acquiredItemDto.acquiredItems[0].code) && 
+                ((x.Value == acquiredItemDto.acquiredItems[0].count)));
+            
             if (targetReward != null)
             {
                 this.todayReceivedReward = eventData.dailyDto.todayReceivedReward = targetReward.Code;
@@ -789,14 +822,19 @@ public class AttendanceCheckPopup : Popup
                         for (int i = 0; i < this.dailyCumRewards.Count; i++)
                         {
                             DailyCumReward dailyCumReward = this.dailyCumRewards[i];
+                            var boxItems = SBDataSheet.Instance.ItemProduction[dailyCumReward.Item].GetBoxBundle();
                             
                             //누적보상에 도달한 경우
                             if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
                             {
-                                VariationItemDto[] acquiredItems = new VariationItemDto[]
-                                    { new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value) };
+                                VariationItemDto[] acquiredItems = new VariationItemDto[boxItems.Count];
+                                for (int j = 0; j < boxItems.Count; j++)
+                                {
+                                    acquiredItems[j] = new VariationItemDto(boxItems[j].ItemProduction, boxItems[j].ItemQuantity);
+                                }
+                               
                                 VariationItemDto[] notReceivedItems = new VariationItemDto[0];
-                                
+
                                 AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
                                 
                                 //2단계...누적포상 팝업
@@ -954,6 +992,16 @@ public class AttendanceCheckPopup : Popup
         {
             cb?.Invoke();
         });
+    }
+
+    public void BlockCloseButton()
+    {
+        this.closeBtn.enabled = false;
+    }
+
+    public void UnBlockCloseButton()
+    {
+        this.closeBtn.enabled = true;
     }
     
     private void SetState(STATE newState)

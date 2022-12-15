@@ -20,7 +20,6 @@ public class LocaleController : MonoBehaviour
 
             case Language.en:
                 return "ENGLISH";
-
             default:
                 return string.Empty;
         }
@@ -112,7 +111,6 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
-
     public static string GetExtraLocale(int code)
     {
         string result = string.Empty;
@@ -139,7 +137,57 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetItemAddress(int code)
+    {
+        string result = string.Empty;
 
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.ItemResource.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.ItemResource[code].KoKRAddress;
+                            break;
+                        
+                        default:
+                            result = SBDataSheet.Instance.ItemResource[code].EnUSAddress;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+    public static string GetTutorialLocale(int code)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.TutorialLocale.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.TutorialLocale[code].KoKR;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.TutorialLocale[code].EnUS;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
 
     public static string GetLocale(CardProfileLocale locale)
     {
@@ -256,6 +304,33 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetEventLocale(int eventLocaleCode)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            if (playerStorage.Locale == "ko")
+            {
+                result = SBDataSheet.Instance.EventLocale[eventLocaleCode].KoKR;
+            }
+            else if (playerStorage.Locale == "en")
+            {
+                result = SBDataSheet.Instance.EventLocale[eventLocaleCode].EnUS;
+            }
+            else if (playerStorage.Locale == "jp")
+            {
+                result = SBDataSheet.Instance.EventLocale[eventLocaleCode].JaJP;
+            }
+            else if (playerStorage.Locale == "th")
+            {
+                result = SBDataSheet.Instance.EventLocale[eventLocaleCode].ThTH;
+            }
+        }
+        return result;
+    }
+    
     public static string GetPlayerLocale()
     {
         return GameStorage.PlayerStorage.Locale;
@@ -278,4 +353,42 @@ public class LocaleController : MonoBehaviour
             return data.Find(x => x["code"].ToString() == code.ToString())["en"].ToString();
         }
     }
+
+    public static string GetItemResourceLocale(ItemResource itemResource)
+    {
+        string result = String.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage.Locale == "ko")
+                result = itemResource.KoKRAddress;
+            else
+            {
+                result = itemResource.EnUSAddress;
+            }    
+        }
+
+        return result;
+    }
+
+    public static string GetStoreResourceLocalePath(StoreResource storeResource)
+    {
+        string result = String.Empty;
+        if (SBDataSheet.Instance == null) return result;
+        if (SBDataSheet.Instance.StoreResource == null) return result;
+        
+        if (GameStorage.PlayerStorage.Locale == "ko")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.StoreResource[storeResource.Code].KoKRAddress;
+        }
+        else {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.StoreResource[storeResource.Code].EnUSAddress;
+        }
+
+        return result;
+    }
+
+    
 }

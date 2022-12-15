@@ -22,13 +22,14 @@ using Unity.VisualScripting;
 using Kino;
 using Snowballs.Network.API;
 using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.SceneManagement;
 
 namespace com.snowballs.SWHJ.presenter
 {
     public partial class GameScene : Scene
     {
         [SerializeField] private NetworkManager networkManager;
-        
+
         [SerializeField] private GameSceneResolutionController resolutionController;
         [SerializeField] private PopupRootResolutionController popupResolutionController;
         [SerializeField] private TweenEffectController effectController;
@@ -36,20 +37,20 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private FirebaseManager firebaseManager;
         [SerializeField] private TutorialManager _tutorialManager;
         public TutorialManager TutorialManager => this._tutorialManager;
-        
+
         [SerializeField] private VideoPlayer _videoPlayer;
         public VideoPlayer VideoPlayer => this._videoPlayer;
 
         [SerializeField] private IconResource _iconResource;
         public IconResource IconResource => this._iconResource;
-        
+
         public TweenEffectController TweenEffectController => this.effectController;
         public NetworkManager NetworkManager => this.networkManager;
         public MaskController MaskController => this.maskController;
         public GoodsView GoodsView => this.goodsView;
-        
+
         public static GameScene Instance = null;
-        
+
         [SerializeField] private GameObject bgCanvasObj;
 
         [SerializeField] private GoodsView goodsView;
@@ -59,7 +60,7 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private HeartAutoCharger _heartAutoCharger;
         public HeartAutoCharger HeartAutoCharger => this._heartAutoCharger;
-        
+
         public GameSceneResolutionController ResolutionController => this.resolutionController;
         public Camera sceneCam;
 
@@ -85,7 +86,7 @@ namespace com.snowballs.SWHJ.presenter
 
 
         [SerializeField] private GameObject webViewTop;
-        
+
         public GameObject WebViewTop
         {
             get { return this.webViewTop; }
@@ -124,9 +125,9 @@ namespace com.snowballs.SWHJ.presenter
 
             this.goodsView.gameObject.SetActive(false);
             this.menuView.gameObject.SetActive(false);
-            
+
             resolutionController.Open(() => { });
-            
+
             popupResolutionController.Open((success) => { });
 
             BroadcastTunnel<string, int>.Add(
@@ -134,14 +135,14 @@ namespace com.snowballs.SWHJ.presenter
                 this.OnSelectCardPageChanged);
 
             BroadcastTunnel<string, int>.Add(
-                "com.snowballs.SWHJ.ConsumeItem", 
+                "com.snowballs.SWHJ.ConsumeItem",
                 this.RefreshGoodsView);
 
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MAILBOX, this.RefreshMailBox);
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.SUBSCRIPTION, this.RefreshSubscript);
 
             this.firebaseManager.Open();
-            
+
 #if UNITY_EDITOR
             this.systemController.OnOpenDebugErrorPopup();
 #else
@@ -158,7 +159,7 @@ namespace com.snowballs.SWHJ.presenter
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
         }
-        
+
         public static List<InvokeDto> unreceivedStageReward;
         public static List<InvokeDto> unreceivedDailyBonusReward;
         public static List<InvokeDto> unreceivedPassReward;
@@ -174,13 +175,13 @@ namespace com.snowballs.SWHJ.presenter
             #region StageReward
             if (unreceivedStageReward == null)
                 unreceivedStageReward = new List<InvokeDto>();
-            
+
             if (invokeDto.resource == "StageRewardInfo")
             {
                 bool isAlreadyExist = unreceivedStageReward
                     .ToList()
                     .Exists(x => x.value == invokeDto.value);
-                
+
                 if (!isAlreadyExist)
                 {
                     SBDebug.Log("[INVOKE] AccumulateStageUnreceivedReward : " + invokeDto.value);
@@ -216,7 +217,7 @@ namespace com.snowballs.SWHJ.presenter
             #region PassReward
             if (unreceivedPassReward == null)
                 unreceivedPassReward = new List<InvokeDto>();
-            
+
             if (invokeDto.resource == "PassInfo")
             {
                 bool isAlreadyExist = unreceivedPassReward
@@ -308,7 +309,7 @@ namespace com.snowballs.SWHJ.presenter
                 bool isAlreadyExist = unreceivedDailyBonusReward
                     .ToList()
                     .Exists(x => x.value == invokeDto.value);
-                
+
                 if (!isAlreadyExist)
                 {
                     SBDebug.Log("[INVOKE] AccumulateUnreceivedDailyReward : " + invokeDto.value);
@@ -327,7 +328,7 @@ namespace com.snowballs.SWHJ.presenter
                 bool isAlreadyExist = unreceivedPassReward
                     .ToList()
                     .Exists(x => x.value == invokeDto.value);
-                
+
                 if (!isAlreadyExist)
                 {
                     SBDebug.Log("[INVOKE] AccumulateUnreceivedPassReward : " + invokeDto.value);
@@ -423,13 +424,13 @@ namespace com.snowballs.SWHJ.presenter
         {
             List<WWWFile.DownloadPath> needToDownloadList = new List<WWWFile.DownloadPath>();
             this.backgroundPaths = new List<WWWFile.DownloadPath>();
-            
+
             foreach (string imageUrl in SBConfigs.Instance.BgImages)
             {
                 string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(imageUrl);
                 WWWFile.DownloadPath path = new WWWFile.DownloadPath(
-                    WWWFile.TYPE.Bytes, 
-                    imageUrl, 
+                    WWWFile.TYPE.Bytes,
+                    imageUrl,
                     filePath
                 );
 #if !BUILTIN_RESOURCE
@@ -443,15 +444,15 @@ namespace com.snowballs.SWHJ.presenter
             {
                 string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(videoUrl);
                 WWWFile.DownloadPath path = new WWWFile.DownloadPath(
-                    WWWFile.TYPE.Bytes, 
-                    videoUrl, 
+                    WWWFile.TYPE.Bytes,
+                    videoUrl,
                     filePath
                 );
-                
+
                 if (!File.Exists(filePath)) needToDownloadList.Add(path);
                 this.backgroundPaths.Add(path);
             }
-            
+
             CancellableSignal signal = new CancellableSignal();
             yield return AssetController.OnDownloadFiles(
                 signal,
@@ -491,7 +492,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 int rndIndex = Random.Range(0, this.backgroundPaths.Count - 1);
                 var selectPath = backgroundPaths[rndIndex];
-                
+
                 WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                     WWWFile.TYPE.Bytes, String.Empty, selectPath.GetFilePath());
                 TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
@@ -504,7 +505,7 @@ namespace com.snowballs.SWHJ.presenter
         public void LoadLobbyBackground(Action callback = null)
         {
             MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
-            int picture = GameStorage.PlayerStorage.GetDelegatePicture;         
+            int picture = GameStorage.PlayerStorage.GetDelegatePicture;
 
             if (GameStorage.PlayerStorage.GetDelegatePicture != 0)
             {
@@ -530,14 +531,14 @@ namespace com.snowballs.SWHJ.presenter
         protected override void OnClose()
         {
             this.RemoveMainViewEvents();
-            
+
             BroadcastTunnel<string, int>.Remove(
-                "com.snowballs.SWHJ.SelectCard.pageChanged", 
+                "com.snowballs.SWHJ.SelectCard.pageChanged",
                 this.OnSelectCardPageChanged
             );
 
             BroadcastTunnel<string, int>.Remove(
-                "com.snowballs.SWHJ.ConsumeItem", 
+                "com.snowballs.SWHJ.ConsumeItem",
                 this.RefreshGoodsView
             );
 
@@ -565,11 +566,9 @@ namespace com.snowballs.SWHJ.presenter
             SBConfigs.Instance.ResetToken();
 
             GameScene.Instance = null;
-            
-            SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
-            {
-                Destroy(this.gameObject);
-            });
+
+            Destroy(this.gameObject);
+            SceneManager.LoadScene("EntryScene", LoadSceneMode.Single);
         }
 
         public void SetMenuViewText()
@@ -643,7 +642,7 @@ namespace com.snowballs.SWHJ.presenter
                 });
             });
 
-         
+
         }
 
         public void OnShopBtnClicked(int evt, object go)
@@ -708,7 +707,7 @@ namespace com.snowballs.SWHJ.presenter
             this.goodsView.OnDiaTicketMileageMode(pageIndex);
         }
     }
-    
+
 #if UNITY_EDITOR
     [UnityEditor.CustomEditor(typeof(GameScene))]
     public class GameSceneExtend : UnityEditor.Editor
@@ -718,7 +717,7 @@ namespace com.snowballs.SWHJ.presenter
             base.OnInspectorGUI();
             this.DeleteAllPlayerPrefsBtn();
         }
-        
+
         private void DeleteAllPlayerPrefsBtn()
         {
             GUILayout.BeginHorizontal();
@@ -736,7 +735,7 @@ namespace com.snowballs.SWHJ.presenter
             GUILayout.EndHorizontal();
         }
     }
-    
+
     public class BackGroundColorScope : GUI.Scope
     {
         private Color color;
@@ -759,7 +758,7 @@ namespace com.snowballs.SWHJ.presenter
     public partial class GameScene : Scene
     {
         private Coroutine goldAutoCharge;
-        
+
         public int? GoldMaxValue
         {
             get
@@ -775,7 +774,7 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
-        
+
         public int? FreeDiaMaxValue
         {
             get
@@ -791,7 +790,7 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
-        
+
         public int? MileageMaxValue
         {
             get
@@ -807,7 +806,7 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
-        
+
         public int? NormalTicketMaxValue
         {
             get
@@ -823,7 +822,7 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
-        
+
         public int? EventTicketMaxValue
         {
             get
@@ -839,7 +838,7 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
         }
-        
+
         public int? DecoTicketMaxValue
         {
             get
@@ -875,7 +874,7 @@ namespace com.snowballs.SWHJ.presenter
             if(limitlessGlitch7 == null)
            postProcessVolume.profile.TryGetSettings(out limitlessGlitch7);
 
-            limitlessGlitch7.active = true;     
+            limitlessGlitch7.active = true;
            t = 0;
            CoroutineTaskManager.AddTask(ChangeGlitch7Value());
         }
@@ -896,7 +895,7 @@ namespace com.snowballs.SWHJ.presenter
                 if( t > 16f)
                 {
                     limitlessGlitch6.amount.value = 0f;
-                }    
+                }
                 else
                     limitlessGlitch6.amount.value =16f - t;
 
@@ -918,8 +917,8 @@ namespace com.snowballs.SWHJ.presenter
 
         public void HideGlitch()
         {
-       
-          
+
+
         }
 
         private TimeChargeItemInfo timeChargeItemInfo;
@@ -937,7 +936,7 @@ namespace com.snowballs.SWHJ.presenter
             Debug.Log(string.Format(
                 "<color=green>Gold : {0}, Dia : {1}, Heart : {2}</color>", playerGold, playerDia, playerHeart)
             );
-            
+
             this.goodsView.RefreshDiamondCount(playerDia, this.FreeDiaMaxValue);
             this.goodsView.RefreshGoldCount(playerGold, this.GoldMaxValue);
 

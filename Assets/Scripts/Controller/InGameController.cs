@@ -131,7 +131,7 @@ public class InGameController : BaseController
         StartCoroutine(this.ShowDashboard());
 
         // Swap 이후 모든 블록 처리가 끝난 시점에 대한 Delegate
-        stageController.delegateClearStage = this.CheckResultModalNeedCondition;
+        stageController.delegateCheckResultModalNeed = this.CheckResultModalNeedCondition;
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         RoundPortraitView.Params roundPortraitParams = new RoundPortraitView.Params();
@@ -491,7 +491,7 @@ public class InGameController : BaseController
     }
 
     private bool isPopupAppeared = false;
-    private void CheckResultModalNeedCondition(StageController sc)
+    private void CheckResultModalNeedCondition()
     {
         if(this.isPopupAppeared) return;
         
@@ -1240,16 +1240,6 @@ public class InGameController : BaseController
 
     private string GetClearIconName(ClearType type)
     {
-        if (((int)type >= (int)ClearType.RedWoodbox) && ((int)type <= (int)ClearType.ColoredWoodbox))
-        {
-            if (type == ClearType.IronBox) return "427";
-            else if (type == ClearType.Vault) return "426";
-            else return "422";
-        }
-        else if (((int)type >= (int)ClearType.BalloonBox) && ((int)type <= (int)ClearType.PurpleBalloonBox))
-        {
-            return "417";
-        }
         if ((int)type == 0)
         {
             return String.Empty;
@@ -1260,7 +1250,6 @@ public class InGameController : BaseController
         return iconName;
     }
 
-    private const int MAX_MISSION_COUNT = 3;
     private void UpdateDashboard(StageController controller)
     {
         // 남은 턴을 화면에 넣어주고
@@ -1271,11 +1260,8 @@ public class InGameController : BaseController
         sr10.sprite = this.numbers[turn10];
         Image sr1 = this.turns[1].GetComponent<Image>();
         sr1.sprite = this.numbers[turn1];
-        for (int i = 0; i < this.stage.clears.Count; i++)
-        {
-            //목표는 최대 3개
-            if(i < MAX_MISSION_COUNT) this.clears[i].text = this.stage.clears[i].remain.ToString();
-        }
+        for (int i = 0; i<this.stage.clears.Count; i++)
+            this.clears[i].text = this.stage.clears[i].remain.ToString();
     }
 
     private void OpenStageClearPopup()
@@ -1458,10 +1444,7 @@ public class InGameController : BaseController
                                             newStageInfo[tmp.Length] = responseDto.data.newStage;
                                             
                                             playerStorage.PlayerDto.stages = newStageInfo;
-                                            
-                                            if(playerStorage.GetStageDto(StageMode.NORMAL) != null)
-                                                playerStorage.GetStageDto(StageMode.NORMAL).level += 1;
-                                            
+                                            playerStorage.isModeAllCleared = true;
                                             playerStorage.newStageInfo = responseDto.data.newStage;
                                             playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
                                             
@@ -1485,6 +1468,7 @@ public class InGameController : BaseController
                                                 selectedStageDto.mode,
                                                 selectedStageDto.level + 1
                                             );
+                                            
                                             playerStorage.newStageInfo = nextStage;
                                             playerStorage.UpdatePlayerStageInfo(nextStage);
                                         }
@@ -1509,10 +1493,7 @@ public class InGameController : BaseController
                                             newStageInfo[tmp.Length] = responseDto.data.newStage;
                                             
                                             playerStorage.PlayerDto.stages = newStageInfo;
-                                            
-                                            if(playerStorage.GetStageDto(StageMode.CHALLENGE) != null)
-                                                playerStorage.GetStageDto(StageMode.CHALLENGE).level += 1;
-                                            
+                                            playerStorage.isModeAllCleared = true;
                                             playerStorage.newStageInfo = responseDto.data.newStage;
                                             playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
                                             

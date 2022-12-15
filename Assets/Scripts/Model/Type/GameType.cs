@@ -32,6 +32,7 @@ namespace com.snowballs.SWHJ.type
 		None = 0,
 		ko = 1,
 		en = 2,
+		
 	}
 
 	// 재화나 아이템. UsableItemInfo

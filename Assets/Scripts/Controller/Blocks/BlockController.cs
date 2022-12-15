@@ -16,7 +16,7 @@ public class BlockController : BaseController
 
         Idle,
         Gravity,
-        
+
         RightLookup,
         LeftLookup,
         TopLookup,
@@ -29,8 +29,8 @@ public class BlockController : BaseController
 
     [HideInInspector]
     public static int gravityCount = 0;
-    [HideInInspector]
-    public bool isGraviting = false;
+    private bool isGraviting = false;
+    // public bool IsGraviting { get { return this.isGraviting; } }
 
     // 외부의 공격에 포인트변화를 알기 위한 값들
     private int prevNormalPoint = 0;
@@ -43,11 +43,14 @@ public class BlockController : BaseController
     // 도시락 클리어 조건 검색에 사용된다.
     private bool prevIsCleared = false;
 
+    [HideInInspector]
+    public Coroutine coGravity = null;
+
     private static System.Random Random = new System.Random();
 
     public static BlockController Create(Block block, int row, int col, bool isGenesis = false, Action onFinishedCallback = null)
     {
-        GameObject prefab = 
+        GameObject prefab =
             block.type == BlockType.CardSkill ?
             Resources.Load<GameObject>("Prefabs/cardSkillPrefab")
             :
@@ -55,19 +58,19 @@ public class BlockController : BaseController
 
         // 프리팹으로 부터 생성하고
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
-        prefabObject.name = "B" + block.ToString();
+        prefabObject.name = "B-" + block.ToString();
         // 블록콘트롤러 설정
         BlockController self = prefabObject.GetComponent<BlockController>();
         self.blockObject = prefabObject.transform.Find("Block").gameObject;
         self.block = block;
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
-        sr.sprite = Resources.Load("Blocks/110/" + self.GetSpriteName(), typeof(Sprite)) as Sprite;
-        
+        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
+
         if (block.type == BlockType.CardSkill)
         {
             GameObject skillBlock = Resources.Load("Blocks/CardSkill/SkillBlock") as GameObject;
             GameObject skillBlockObj = Instantiate(skillBlock, self.blockObject.transform);
-            
+
             Scene scene = SceneManager.GetActiveScene();
             if (scene.name.Contains("Test"))
             {
@@ -85,28 +88,14 @@ public class BlockController : BaseController
                 skillBlockBackSr.sprite = Sprite.Create(skillBlockTexture, new Rect(0.0f, 0.0f, width, height), new Vector2(0.5f, 0.5f));
                 skillBlockBackSr.transform.localScale = new Vector3(100.0f / width, 100.0f / height, 1.0f);
             }
-            
-        }
-        
-        if ((int)block.type / 100 == 5)
-        {
-            sr.enabled = false;  
+
         }
 
-        // 세탁기는 55픽셀 우하단으로
-        if (BlockType.Stand == block.type ||
-            BlockType.Pizza == block.type ||
-            BlockType.Fridge == block.type ||
-            BlockType.Fishbowl == block.type ||
-            BlockType.RainbowBalloonBox == block.type ||
-            BlockType.RedBalloonBox == block.type ||
-            BlockType.YellowBalloonBox == block.type ||
-            BlockType.GreenBalloonBox == block.type ||
-            BlockType.PurpleBalloonBox == block.type ||
-            BlockType.Vault == block.type)
-            self.transform.localPosition = GetPositionByMatrix(row, col, 55f, 55f);
-        else
-            self.transform.localPosition = GetPositionByMatrix(row, col);
+        if ((int)block.type / 100 == 5) {
+            sr.enabled = false;
+        }
+
+        self.transform.localPosition = self.GetLocalPosition(row, col);
 
         // 제네시스 블럭에서 생성된 경우 처음 시작은 투명하게
         if (isGenesis) {
@@ -220,6 +209,24 @@ public class BlockController : BaseController
         }
     }
 
+    public Vector3 GetLocalPosition(int row, int col)
+    {
+        // 세탁기는 55픽셀 우하단으로
+        if (BlockType.Stand == block.type ||
+            BlockType.Pizza == block.type ||
+            BlockType.Fridge == block.type ||
+            BlockType.Fishbowl == block.type ||
+            BlockType.RainbowBalloonBox == block.type ||
+            BlockType.RedBalloonBox == block.type ||
+            BlockType.YellowBalloonBox == block.type ||
+            BlockType.GreenBalloonBox == block.type ||
+            BlockType.PurpleBalloonBox == block.type ||
+            BlockType.Vault == block.type)
+            return GetPositionByMatrix(row, col, 55f, 55f);
+        else
+            return GetPositionByMatrix(row, col);
+    }
+
     public static void AddCombineEffect(BlockType blockType1, BlockType blockType2, Transform parent)
     {
         GameObject combineEffectPrefab = IngameFxResource.Instance
@@ -228,7 +235,7 @@ public class BlockController : BaseController
         combineObj.transform.localPosition = Vector3.zero;
         SelfDestroy selfDestroy = combineObj.AddComponent<SelfDestroy>();
         selfDestroy.interval = 3.0f;
-        
+
         var targetSprite1 = Resources.Load("Blocks/110/" + (int)blockType1, typeof(Sprite)) as Sprite;
         var targetSprite2 = Resources.Load("Blocks/110/" + (int)blockType2, typeof(Sprite)) as Sprite;
         combineObj.transform.Find("Block_01").GetComponent<Image>().sprite = targetSprite1;
@@ -238,8 +245,8 @@ public class BlockController : BaseController
     private void Start()
     {
         // 아이들 모션 시작
-        if (null != this.block && 
-            (this.block.IsNormal || this.block.IsSpecial) && 
+        if (null != this.block &&
+            (this.block.IsNormal || this.block.IsSpecial) &&
             BlockAttr.Movable == this.block.attr)
         {
             this.state = State.Idle;
@@ -255,7 +262,7 @@ public class BlockController : BaseController
         // UnityEngine.UI.Text txt = this.transform.Find("DEBUG").Find("LOG").gameObject.GetComponent<UnityEngine.UI.Text>();
         // if (null != c.block)
         //     txt.text = ((int)(this.block.type)).ToString() + " " + ((int)(c.block.type)).ToString();
-        // else 
+        // else
         //     txt.text = ((int)(this.block.type)).ToString();
 
         // TODO: 미션블럭 등은 HP의 값에 따라 다른 스프라이트를 가지게 되므로 HP값에 따른 스프라이트를 Update에서 교체처리하도록 한다.
@@ -306,7 +313,7 @@ public class BlockController : BaseController
                 case BlockType.FloorLamp:
                     if (this.prevNormalSidePoint != block.normalSidePoint) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevNormalSidePoint = block.normalSidePoint;
                         Play(
                             IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.NormalExplosion),
@@ -320,7 +327,7 @@ public class BlockController : BaseController
                 case BlockType.PurpleBalloonBox:
                     if (this.prevNormalSidePoint != block.pieces.Count) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevNormalSidePoint = block.pieces.Count;
                         Play(
                             IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.NormalExplosion),
@@ -336,14 +343,14 @@ public class BlockController : BaseController
                 case BlockType.IronBox:
                     if (this.prevSpecialPoint != block.specialPoint) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevSpecialPoint = block.specialPoint;
                     }
                     break;
                 case BlockType.TicketBox:
                     if (null != this.block.clear && this.prevIsCleared != this.block.clear.IsCleared) {
                         SpriteRenderer sr = this.blockObject.GetComponent<SpriteRenderer>();
-                        sr.sprite = Resources.Load("Blocks/110/" + this.GetSpriteName(), typeof(Sprite)) as Sprite;
+                        sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevIsCleared = this.block.clear.IsCleared;
                     }
                     break;
@@ -355,7 +362,7 @@ public class BlockController : BaseController
         }
     }
 
-    private string GetSpriteName()
+    public static string GetSpriteName(Block block)
     {
         switch (block.type) {
             case BlockType.Luckyball:
@@ -388,8 +395,8 @@ public class BlockController : BaseController
                             case BlockType.Purple: p = 1; break;
                         }
                     }
-                    return ((int)block.type).ToString() + "-" + 
-                        r.ToString() + 
+                    return ((int)block.type).ToString() + "-" +
+                        r.ToString() +
                         y.ToString() +
                         g.ToString() +
                         p.ToString();
@@ -408,11 +415,11 @@ public class BlockController : BaseController
             case BlockType.Gemstone:
                 return ((int)block.type).ToString() + "-" + Math.Max(1, block.specialPoint).ToString();
             case BlockType.TicketBox:
-                if (null != this.block.clear && this.block.clear.IsCleared)
+                if (null != block.clear && block.clear.IsCleared)
                     return ((int)block.type).ToString() + "-1";
                 else
                     return ((int)block.type).ToString() + "-2";
-            default: 
+            default:
                 return ((int)block.type).ToString();
         }
     }
@@ -466,8 +473,8 @@ public class BlockController : BaseController
                 :
                 GetPositionByMatrix(tosses[0].fromRow, tosses[0].fromCol).x;
             float endX = GetPositionByMatrix(tosses[tosses.Count-1].toRow, tosses[tosses.Count-1].toCol).x;
-            
-            while (tick <= endTick) {
+
+            while (tick < endTick) {
 
                 // 이징 곡선을 적용하여 현재 위치를 얻는다.
                 float offset = this.EaseOutBack(0, tosses.Count, tick/endTick);
@@ -505,14 +512,14 @@ public class BlockController : BaseController
                             this.transform.rotation = Quaternion.Euler(0f, 0f, this.Linear(0f, -angle, (x-startX)/gap));
                         else if (startX + gap < x && x <= endX - gap)
                             this.transform.rotation = Quaternion.Euler(0f, 0f, -angle);
-                        else 
+                        else
                             this.transform.rotation = Quaternion.Euler(0f, 0f, this.Linear(0f, -angle, (endX-x)/gap));
                     } else {
                         if (startX - gap <= x)
                             this.transform.rotation = Quaternion.Euler(0f, 0f, this.Linear(0f, angle, (startX-x)/gap));
                         else if (endX + gap <= x && x < startX - gap)
                             this.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-                        else 
+                        else
                             this.transform.rotation = Quaternion.Euler(0f, 0f, this.Linear(0f, angle, (x-endX)/gap));
                     }
                 }
@@ -528,6 +535,9 @@ public class BlockController : BaseController
                     yield break;
             }
             // 최종값을 한 번 더 넣어서 스키핑에 의한 부정확을 맞춘다.
+            // 최종위치값으로 넣어준다.
+            toss = tosses[tosses.Count-1];
+            to = GetPositionByMatrix(toss.toRow, toss.toCol);
             this.transform.localPosition = to;
             if (sr) {
                 Color color = sr.color;
@@ -540,6 +550,7 @@ public class BlockController : BaseController
             block.state = BlockState.Fixed;
             BlockController.gravityCount--;
             this.isGraviting = false;
+            this.coGravity = null;
         }
     }
 
@@ -550,6 +561,8 @@ public class BlockController : BaseController
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
         try {
+            // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
+            this.gameObject.name = "Removing_" + this.gameObject.name;
             float tick = 0;
             Vector3 from = new Vector3(this.transform.localPosition.x, this.transform.localPosition.y, this.transform.localPosition.z);
             Vector3 to = GetPositionByMatrix(toRow, toCol);
@@ -582,6 +595,8 @@ public class BlockController : BaseController
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
         try {
+            // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
+            this.gameObject.name = "Removing_" + this.gameObject.name;
             float tick = 0;
             Vector3 from = new Vector3(this.transform.localPosition.x, this.transform.localPosition.y, this.transform.localPosition.z);
             Vector3 to = GetPositionByMatrix(toRow, toCol);
@@ -617,12 +632,12 @@ public class BlockController : BaseController
     // public IEnumerator Explode(BlockType blockType, Vector3 pos, bool isSelfDestroy)
     // {
     //     GameObject root = GameObject.Find("Stage");
-    //     
+    //
     //     GameObject targetPrefab = IngameFxResource.Instance.GetPrefab(blockType);
     //     GameObject prefabObject = Instantiate(targetPrefab, root.transform);
     //     if (isSelfDestroy)
     //         prefabObject.AddComponent<SelfDestroy>();
-    //     
+    //
     //     prefabObject.transform.localPosition = pos;
     //     yield return null;
     // }
@@ -632,6 +647,10 @@ public class BlockController : BaseController
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
         try {
+            if(this.gameObject == null) yield break;
+
+            // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
+            this.gameObject.name = "Removing_" + this.gameObject.name;
             switch (this.block.type) {
                 case BlockType.Red:
                     Play(IngameFxResource.Instance.GetPrefab(
@@ -668,17 +687,6 @@ public class BlockController : BaseController
                         IngameFxResource.PrefabType.Explosion_Normal_Block_Brown),
                         this.transform.localPosition);
                     break;
-                case BlockType.Bomb:
-                    var bombObj = Play(
-                        IngameFxResource.Instance.GetPrefab(
-                            IngameFxResource.PrefabType.BombSmallExplosion), 
-                            this.transform.localPosition,
-                            false);
-                    CoroutineTaskManager.AddTask(WaitForSec(1.0f, () =>
-                    {
-                        Destroy(bombObj);
-                    }));
-                    break;
                 case BlockType.Rocket:
                     var crossObj = Play(IngameFxResource.Instance.GetPrefab(
                         IngameFxResource.PrefabType.RocketExplosion),
@@ -690,17 +698,6 @@ public class BlockController : BaseController
                 case BlockType.PaperPlane:
                     break;
                 case BlockType.Mirrorball:
-                    break;
-                case BlockType.ShootingStar:
-                    var finaleObj = Play(
-                        IngameFxResource.Instance.GetPrefab(
-                            IngameFxResource.PrefabType.StarRayExplosion), 
-                            this.transform.localPosition,
-                            false);
-                    CoroutineTaskManager.AddTask(WaitForSec(duration, () =>
-                    {
-                        Destroy(finaleObj);
-                    }));
                     break;
                 case BlockType.BombBomb:
                     var bombBombObj = Play(
@@ -746,7 +743,7 @@ public class BlockController : BaseController
     // 십자폭탄 효과를 넣어주고
     public static void CrossEffect(Cell cell) {
         var crossObj = BlockController.Play(
-            IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.RocketExplosion), 
+            IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.RocketExplosion),
             GetPositionByMatrix(cell.row, cell.col),
             false);
         float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
@@ -772,7 +769,7 @@ public class BlockController : BaseController
         return prefabObject;
     }
 
-    public IEnumerator Touch() 
+    public IEnumerator Touch()
     {
         if (null != BaseController.stageObject.transform.Find("B" + this.block.ToJObject() + "_touch"))
             yield break;
@@ -911,7 +908,7 @@ public class BlockController : BaseController
         // 블록콘트롤러 설정
         this.block = newBlock;
         this.blockObject.GetComponent<SpriteRenderer>().sprite = Resources.Load("Blocks/110/" + (int)block.type, typeof(Sprite)) as Sprite;
-        this.name = "B" + newBlock.ToString();
+        this.name = "B-" + newBlock.ToString();
     }
 
     public void showGemstoneChangeEffect()

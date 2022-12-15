@@ -4,6 +4,9 @@ using Snowballs.Sheets.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Snowballs.Util;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
@@ -253,6 +256,19 @@ public static class TextureController
     }
 
 
+    public static WWWFile.DownloadPath GetPassMainTexturePathByPassCode(int passCode)
+    {
+        if (SBDataSheet.Instance.RecommendStore == null) return null;
+
+        RecommendStore recommendStore = SBDataSheet.Instance.RecommendStore.Values.ToList().Find(x => x.PassCode == passCode);
+        int storeResourceCode = recommendStore.DesImage;
+
+        StoreResource storeResource = SBDataSheet.Instance.StoreResource[storeResourceCode];
+        string path = LocaleController.GetStoreResourceLocalePath(storeResource);
+        
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
+    }
+    
 
     public static WWWFile.DownloadPath GetTexturePath(SystemResource resource)
     {

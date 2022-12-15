@@ -17,6 +17,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using static com.snowballs.SWHJ.client.model.EventStorage;
 
 public class PassPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -56,7 +57,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     public GameObject HelpPopupDimmed => this.helpPopupDimmedObj;
     
     [SerializeField] private GameObject infoBtnObj;
-    
+
     public Texture2D goldInfiniteTexture;
     public Texture2D infiniteRewardIconTexture;
     
@@ -86,6 +87,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     private string playerLocale = String.Empty;
 
     public GameObject passIconObj;
+    public GameObject levelObj;
     public override void OnOpen()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -106,14 +108,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.timeFunc = () => { return SBTime.Instance.ServerTime; };
         this.endTime = pB.passInfo.DT_EndAt;
         this.passIconObj = pB.passIconObj;
-
-        this.ResizeScrollRect(() =>
-        {
-            this.LoadData(pB);
-        });
-
+        
         this.InitTextures(pB.passInfo, pB.passDto);
         this.InitEventTime(pB.passInfo);
+        
+        this.LoadData(pB);
+        
         this.InitGauge(pB.passDto, pB.passInfo);
         this.TogglePremiumButton(pB.passDto);
 
@@ -174,7 +174,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             yield return new WaitForEndOfFrame();
             
             var scrollerRect = this.scroller.GetComponent<RectTransform>();
-            float height = 1116f;
+            float innerBgHeight = Screen.height < 1920 ? 1920 : Screen.height;
+            float topBgHeight = this.topBg.GetComponent<RectTransform>().sizeDelta.y;
+            float height = innerBgHeight - (topBgHeight + 146.0f + 143.0f);     //배너 영역 + 상단 UI 1 + 상단 UI 2
             if (Screen.width < 1080)
             {
                 scrollerRect.sizeDelta = new Vector2(1080f, height);
@@ -183,24 +185,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 scrollerRect.sizeDelta = new Vector2(Screen.width, height);
             }
-            
             this.closeBtn.gameObject.SetActive(true);
-
-            if (Screen.width < 1080)
-            {
-                
-            }
-            else
-            {
-                RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
-                float posY = closeBtnRect.localPosition.y;
-                closeBtnRect.localPosition = new Vector3(470f, 760f);
-
-                RectTransform infoBtnRect = this.infoBtnObj.GetComponent<RectTransform>();
-                posY = infoBtnRect.localPosition.y;
-                infoBtnRect.localPosition = new Vector3(-150f, 485f);
-            }
-            
             cb?.Invoke();
         }
     }
@@ -373,7 +358,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         DateTime now = this.timeFunc();
         if (now > this.endTime)
         {
-            this.premiumAlreadyActivatedButton.gameObject.SetActive(false);
+            this.premiumAlreadyActivatedButton.gameObject.SetActive(isPremium);
             this.waitPurchaseButton.gameObject.SetActive(false);
             // this.receiveAllButton.gameObject.SetActive(true);
         }
@@ -699,10 +684,20 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                     new Rect(0, 0, texture.width, texture.height), 
                     new Vector2(0.5f, 0.5f), 100.0f
                 );
-                
+
                 RectTransform innerBgRect = this.innerBg.GetComponent<RectTransform>();
-                innerBgRect.sizeDelta = new Vector2(texture.width, 1920);
+                
+                if (Screen.height < 1920)
+                {
+                    innerBgRect.sizeDelta = new Vector2(texture.width, 1920);
+                }
+                else
+                {
+                    innerBgRect.sizeDelta = new Vector2(texture.width, Screen.height);
+                }
                 this.innerBg.type = Image.Type.Tiled;
+                
+                this.ResizeScrollRect(() => { });
                 //this.innerBg.SetNativeSize();
             });
         }
@@ -846,10 +841,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var targetEventData = eventStorage.GetPassEventData(pB.passCode);
         if(targetEventData == null) return;
-        
+
+        this.remainTimeValueText.text = LocaleController.GetSystemLocale(314);
+
         //1. 이벤트가 종료되고, 프리미엄 구독자이면서, 동시에 이전에 보상을 받지 않은 경우라면 골드 보너스 수령 가능 상태로 세팅
         //   -> 팝업에 계속 잔류하는 경우임 [이때는 Gold Gauge Bar 가 Max 도달을 하지 않아도 되는 경우임
-        if ((pB.passDto.isPremium) && (targetEventData.passDto.canReceiveBonus))
+        if ((pB.passDto.isPremium) && (targetEventData.passDto.bonus!=0) && !targetEventData.passDto.isBonusReceived)
         {
             targetEventData.passDto.canReceiveBonus = true;
             pB.passDto.canReceiveBonus = true;
@@ -1018,11 +1015,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         PassBuyPopup.Params passBuyPopup = new PassBuyPopup.Params();
         passBuyPopup.Code = 76;
         
-        var passLocaleData = SBDataSheet.Instance.PopupInfo[passBuyPopup.Code].GetPopUpLocale();
-
         passBuyPopup.isCloseBtnNeed = true;
-
-        passBuyPopup.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[passBuyPopup.Code].GetSystemResourceByDesImage());
+        
+        int passCode = GameStorage.PlayerStorage.PlayerDto.pass.code;
+        passBuyPopup.imagePath = TextureController.GetPassMainTexturePathByPassCode(passCode);
 
         passBuyPopup.timeFunc = () =>
         {
@@ -1043,26 +1039,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         passBuyPopup.price = (PurchaseController.GetProductInfo(item.Sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
 #endif
         passBuyPopup.isBuyAvaliable = (GameStorage.PlayerStorage.GetRecommendStoreCounting(item.Code).total == 0);
-        passBuyPopup.alreadyActiveText = "활성화 완료";
+        passBuyPopup.alreadyActiveText = LocaleController.GetSystemLocale(81);
         passBuyPopup.infomationText = LocaleController.GetSystemLocale(205);// "[청약철회 규정] 구매일로부터 7일이 지났거나 사용 시 청약철회가 불가능합니다. 개봉 / 확률형 아이템은 개봉 즉시 사용한 것으로 간주합니다. 미성년자가 법정 대리인의 동의 없이 결제한 경우, 약관에 의거해 결제를 취소할 수 있습니다. 패키지에 포함된 무제한 아이템은 구매 즉시 사용이 시작됩니다. 판매 가격은 부가세 10 % 가 포함된 가격입니다.";
         
         Popup.Load("PassBuyPopup", passBuyPopup, (pop, result) =>
         {
-            if (result.isOnOk)
-            {
-                //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                playerStorage.PlayerDto.pass.isPremium = true;
-                
-                //EventStorage 갱신 [프리미엄 구독 상태로 변경]
-                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerDto.pass.code);
-                targetEventData.passDto.isPremium = true;
-
-                //팝업 ReOpen
-                this.ReOpenPopup();
-            }
-            else { }
+            this.ReOpenPopup();
         });
         
         //test code

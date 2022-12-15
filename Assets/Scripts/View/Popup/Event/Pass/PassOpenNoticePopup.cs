@@ -180,7 +180,7 @@ public class PassOpenNoticePopup : Popup
     public void OnCloseBtn()
     {
         result.args = false;
-        base.OnTriggerOk();
+        base.OnTriggerX();
     }
 
     public void OnUrlMove()

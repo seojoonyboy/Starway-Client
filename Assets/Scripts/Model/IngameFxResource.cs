@@ -11,7 +11,7 @@ public class IngameFxResource : MonoBehaviour
     public static IngameFxResource Instance => IngameFxResource._instance;
 
     [SerializeField] private GameObject blockCombinePrefab;
-    
+
     [SerializeField] private GameObject createBombPrefab;
     [SerializeField] private GameObject createRocketPrefab;
     [SerializeField] private GameObject createMirrorBallPrefab;
@@ -28,10 +28,10 @@ public class IngameFxResource : MonoBehaviour
     [SerializeField] private GameObject fxBlockExplosionPurple;
     [SerializeField] private GameObject fxBlockExplosionPink;
     [SerializeField] private GameObject fxBlockExplosionBrown;
-    
+
     [SerializeField] private GameObject fxBombSingleActPrefab;
     [SerializeField] private GameObject fxBombMultiActPrefab;
-    
+
     [SerializeField] private GameObject fxBlockPang01Prefab;
     [SerializeField] private GameObject fxStarRayActPrefab;
 
@@ -53,12 +53,13 @@ public class IngameFxResource : MonoBehaviour
     [SerializeField] private GameObject missionTailEffectPrefab;
 
     [Header("Ver2 Block")]
+    [SerializeField] private GameObject fxBlockPang_713;
     [SerializeField] private GameObject fxBlockPang_714;
     [SerializeField] private GameObject fxBlockPang_730;
     [SerializeField] private GameObject fxBlockPang_731;
     [SerializeField] private GameObject fxBlockPang_732;
     [SerializeField] private GameObject fxBlockPang_733;
-    
+
     [SerializeField] private GameObject fxBlockPang_7031;
     [SerializeField] private GameObject fxBlockPang_7033;
     [SerializeField] private GameObject fxBlockPang_7041;
@@ -175,25 +176,25 @@ public class IngameFxResource : MonoBehaviour
                 targetPrefab = this.fxBlockPang_Barricade;
                 break;
             default:
-                targetPrefab = null;
+                targetPrefab = fxBlockPang_LuckyBall;
                 break;
         }
         return targetPrefab;
     }
-    
+
     public enum PrefabType
     {
         BlockCombine,
-        
+
         CreateBomb,
         CreateMissile,
         CreateAirplane,
         CreateMirrorBall,
         CreateStarRays,
-        
+
         RocketExplosion,
         MirrorBallRays,
-        
+
         Explosion_Noraml_Block_Red,
         Explosion_Normal_Block_Green,
         Explosion_Normal_Block_Yellow,
@@ -201,13 +202,13 @@ public class IngameFxResource : MonoBehaviour
         Explosion_Normal_Block_Purple,
         Explosion_Normal_Block_Pink,
         Explosion_Normal_Block_Brown,
-        
+
         BombSmallExplosion,
         BombLargeExplosion,
         StarRayExplosion,
-        
+
         NormalExplosion,
-        
+
         TouchRed,
         TouchYellow,
         TouchGreen,
@@ -215,14 +216,14 @@ public class IngameFxResource : MonoBehaviour
         TouchPurple,
         TouchPink,
         TouchBrown,
-        
+
         BlockPang_LuckyBall,
         BlockPang_WoodBox,
         BlockPang_GemStone,
         BlockPang_Stand,
         BlockPang_Grass,
         BlockPang_Barricade,
-        
+
         MissionTail
     }
 
@@ -234,11 +235,15 @@ public class IngameFxResource : MonoBehaviour
             case BlockType.Luckyball:
                 targetPrefab = this.fxBlockPang_LuckyBall;
                 break;
-            
+
             case BlockType.IronBox:
                 targetPrefab = this.fxBlockPang_714;
                 break;
-            
+
+            case BlockType.Woodbox:
+                targetPrefab = this.fxBlockPang_WoodBox;
+                break;
+
             case BlockType.RedWoodbox:
                 targetPrefab = this.fxBlockPang_730;
                 break;
@@ -251,42 +256,73 @@ public class IngameFxResource : MonoBehaviour
             case BlockType.PurpleWoodbox:
                 targetPrefab = this.fxBlockPang_733;
                 break;
-            
+
             case BlockType.TeaCup:
                 targetPrefab = this.fxBlockPang_7031;
                 break;
             case BlockType.Pumpkin:
                 targetPrefab = this.fxBlockPang_7033;
                 break;
-            
+
             case BlockType.Snow:
                 targetPrefab = this.fxBlockPang_7041;
                 break;
             case BlockType.Grass:
                 targetPrefab = this.fxBlockPang_Grass;
                 break;
-            
+
             case BlockType.Coconut:
                 targetPrefab = this.fxBlockPang_7071;
                 break;
-            
+
+            case BlockType.TopiarySpring:
+                targetPrefab = this.fxBlockPang_Grass;
+                break;
+
             case BlockType.TopiaryWinter:
                 targetPrefab = this.fxBlockPang_7103;
                 break;
-            
+
             case BlockType.Fishbowl:
                 targetPrefab = this.fxBlockPang_7123;
                 break;
-            
+
             case BlockType.Stand:
                 targetPrefab = this.fxBlockPang_Stand;
                 break;
-            
+
+            case BlockType.Bomb:
+                targetPrefab = this.fxBombSingleActPrefab;
+                break;
+
+            case BlockType.ShootingStar:
+                targetPrefab = this.fxStarRayActPrefab;
+                break;
+
+            case BlockType.Vault:
+                targetPrefab = this.fxBlockPang_713;
+                break;
+
             default:
-                targetPrefab = this.fxBlockPang_LuckyBall;
+                targetPrefab = this.fxBlockPang01Prefab;
                 break;
         }
 
         return targetPrefab;
+    }
+
+    public void InstantiateExplodeObj(BlockType blockType, Vector3 pos)
+    {
+        GameObject targetPrefab = this.GetPrefab(blockType);
+        GameObject prefabObj = Instantiate(targetPrefab);
+        prefabObj.transform.position = pos;
+    }
+
+    public void InstantiateExplodeObj(BlockType blockType, Vector3 pos, Vector3 scale)
+    {
+        GameObject targetPrefab = this.GetPrefab(blockType);
+        GameObject prefabObj = Instantiate(targetPrefab);
+        prefabObj.transform.position = pos;
+        prefabObj.transform.localScale = scale;
     }
 }
