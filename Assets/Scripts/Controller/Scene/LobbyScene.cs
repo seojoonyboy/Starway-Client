@@ -1465,6 +1465,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 //이벤트 기간이 종료되지 않은 경우 재생
                 var dailyEventData = eventStorage.GetPassEventData(peekEvent.prevPassDto.code);
+                if (dailyEventData == null)
+                {
+                    yield break;
+                }
+                
                 if (dailyEventData.IsExpired())
                 {
                     RefreshPassGaugeImmediately();
