@@ -582,6 +582,14 @@ namespace Snowballs.Network
 			device.push =GameStorage.IsPushNotification;  // 푸시 알림 수신 여부 (기본 TRUE);
 			device.locale = (Application.systemLanguage == SystemLanguage.Korean) ? "ko" : "en"; // 디바이스 언어 값
 
+			if (device.push)
+			{
+				FirebaseManager.SubscribeTopicMessage(() => { });
+			}
+			else
+			{
+				FirebaseManager.UnSubscribeTopicMessage(() => { });
+			}
 
 			SBHttp.CP = "0";
 
