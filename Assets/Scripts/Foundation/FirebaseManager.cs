@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -51,6 +52,50 @@ public class FirebaseManager : MonoBehaviour
                 
             );
         await task;
+    }
+
+    public static async void SubscribeTopicMessage(Action cb)
+    {
+        var subscribeTask = Firebase.Messaging.FirebaseMessaging
+            .SubscribeAsync("TopicMessage")
+            .ContinueWith(topicTask =>
+                {
+                    SBDebug.Log(string.Format("Firebase subscribe state : {0}", topicTask.Status));
+
+                    if (topicTask.IsCompletedSuccessfully)
+                    {
+                        SBDebug.Log(string.Format("Firebase subscribe success"));
+                    }
+                    else
+                    {
+                        SBDebug.Log(string.Format("Firebase subscribe failed"));
+                    }
+                }
+            );
+        await subscribeTask;
+        cb?.Invoke();
+    }
+
+    public static async void UnSubscribeTopicMessage(Action cb)
+    {
+        var unSubscribeTask = Firebase.Messaging.FirebaseMessaging
+            .UnsubscribeAsync("TopicMessage")
+            .ContinueWith(topicTask =>
+                {
+                    SBDebug.Log(string.Format("Firebase unsubscribe state : {0}", topicTask.Status));
+
+                    if (topicTask.IsCompletedSuccessfully)
+                    {
+                        SBDebug.Log(string.Format("Firebase unsubscribe success"));
+                    }
+                    else
+                    {
+                        SBDebug.Log(string.Format("Firebase unsubscribe failed"));
+                    }
+                }
+            );
+        await unSubscribeTask;
+        cb?.Invoke();
     }
     
     private async Task GetToken()
