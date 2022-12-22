@@ -103,6 +103,11 @@ public class AndroidAgent : IronSourceIAgent
 		getBridge().Call("setNetworkData", networkKey, networkData);
     }
 
+	public void SetPauseGame (bool pause)
+	{
+		
+	}
+
 	//******************* SDK Init *******************//
 
 	public void setUserId(string userId) {
