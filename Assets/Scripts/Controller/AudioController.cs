@@ -303,7 +303,7 @@ public class AudioController : MonoBehaviour
         {
             StopCoroutine(fadeInCoroutine);
         }
-        fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, 0.4f));
+        fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, CommonProcessController.GetBgmValue()));
     }
 
 
@@ -311,27 +311,27 @@ public class AudioController : MonoBehaviour
     {
         float startVolume = audioSource.volume;
 
-        while (audioSource.volume > 0.15f)
+        while (audioSource.volume > CommonProcessController.GetBgmLowValue())
         {
             audioSource.volume -= startVolume * Time.deltaTime / FadeTime;
 
             yield return null;
         }
-        audioSource.volume = 0.15f;
+        audioSource.volume = CommonProcessController.GetBgmLowValue();
     }
 
     public IEnumerator BGMFadeIn(AudioSource audioSource, float FadeTime)
     {
-        float startVolume = 0.15f;
+        float startVolume = CommonProcessController.GetBgmLowValue();
 
-        while (audioSource.volume < 0.4f)
+        while (audioSource.volume < CommonProcessController.GetBgmValue())
         {
             audioSource.volume += startVolume * Time.deltaTime / FadeTime;
 
             yield return null;
         }
 
-        audioSource.volume = 0.4f;
+        audioSource.volume = CommonProcessController.GetBgmValue();
     }
 
     public void AllStopCourutine()

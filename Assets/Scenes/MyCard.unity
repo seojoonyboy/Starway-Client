@@ -476,7 +476,7 @@ MonoBehaviour:
   receiveButton: {fileID: 887017579}
   receiveCheck: {fileID: 515075988}
   materialGray: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
-  colorGray: {r: 0.22352943, g: 0.23137257, b: 0.23529413, a: 1}
+  colorGray: {r: 0.33094516, g: 0.34301946, b: 0.3490566, a: 1}
   colorWhite: {r: 1, g: 1, b: 1, a: 1}
   colorYellow: {r: 0.98823535, g: 1, b: 0.1764706, a: 1}
 --- !u!1 &39801536
@@ -16168,7 +16168,7 @@ MonoBehaviour:
   receiveButton: {fileID: 219731228}
   receiveCheck: {fileID: 733938888}
   materialGray: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
-  colorGray: {r: 0.22352943, g: 0.23137257, b: 0.23529413, a: 1}
+  colorGray: {r: 0.33094516, g: 0.34301946, b: 0.3490566, a: 1}
   colorWhite: {r: 1, g: 1, b: 1, a: 1}
   colorYellow: {r: 0.98823535, g: 1, b: 0.1764706, a: 1}
 --- !u!1 &934526602
@@ -19847,7 +19847,7 @@ MonoBehaviour:
   receiveButton: {fileID: 746234839}
   receiveCheck: {fileID: 1331213697}
   materialGray: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
-  colorGray: {r: 0.22352943, g: 0.23137257, b: 0.23529413, a: 1}
+  colorGray: {r: 0.33094516, g: 0.34301946, b: 0.3490566, a: 1}
   colorWhite: {r: 1, g: 1, b: 1, a: 1}
   colorYellow: {r: 0.98823535, g: 1, b: 0.1764706, a: 1}
 --- !u!1 &1210509307
@@ -22589,7 +22589,7 @@ MonoBehaviour:
   receiveButton: {fileID: 393772320}
   receiveCheck: {fileID: 230434991}
   materialGray: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
-  colorGray: {r: 0.22352943, g: 0.23137257, b: 0.23529413, a: 1}
+  colorGray: {r: 0.33094516, g: 0.34301946, b: 0.3490566, a: 1}
   colorWhite: {r: 1, g: 1, b: 1, a: 1}
   colorYellow: {r: 0.98823535, g: 1, b: 0.1764706, a: 1}
 --- !u!1 &1372598081
@@ -32505,7 +32505,7 @@ MonoBehaviour:
   receiveButton: {fileID: 336809275}
   receiveCheck: {fileID: 1813304735}
   materialGray: {fileID: 2100000, guid: 16268a3b7ed29584c878dc46b505a3ad, type: 2}
-  colorGray: {r: 0.22352943, g: 0.23137257, b: 0.23529413, a: 1}
+  colorGray: {r: 0.33094516, g: 0.34301946, b: 0.3490566, a: 1}
   colorWhite: {r: 1, g: 1, b: 1, a: 1}
   colorYellow: {r: 0.98823535, g: 1, b: 0.1764706, a: 1}
 --- !u!1 &1913633651

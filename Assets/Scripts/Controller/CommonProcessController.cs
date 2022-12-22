@@ -958,4 +958,56 @@ public static class CommonProcessController
     }
     #endregion
 
+
+
+
+
+    #region GetBgmValue
+    /// <summary>
+    ///  기본 BGM 볼륨.
+    /// </summary>
+    /// <returns></returns>
+    public static float GetBgmValue()
+    {
+        float value = 0f;
+        string package = Application.identifier;
+        switch (package)
+        {
+            case KIMHOJOONG:
+                value = 0.8f;
+                break;
+
+            case KANGDANIEL:
+                value = 0.4f;
+                break;
+        }
+
+        return value;
+    }
+    #endregion
+
+    #region GetBgmValue
+    /// <summary>
+    ///  보이스 나올때 줄어드는 BGM 값
+    /// </summary>
+    /// <returns></returns>
+    public static float GetBgmLowValue()
+    {
+        float value = 0f;
+        string package = Application.identifier;
+        switch (package)
+        {
+            case KIMHOJOONG:
+                value = 0.25f;
+                break;
+
+            case KANGDANIEL:
+                value = 0.15f;
+                break;
+        }
+
+        return value;
+    }
+    #endregion
+
 }
