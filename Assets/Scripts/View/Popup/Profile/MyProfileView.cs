@@ -51,7 +51,7 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
     {
         // EnhancedScroller이 만들어 지고 나서 EndDataIndex를 가져오기 위해
         yield return null;
-        screenMaxCount = scroller.EndDataIndex * 4;
+        screenMaxCount = scroller.EndDataIndex * numberOfCellsPerRow;
     }
     public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt((float)MyProfileAssist.Instance.data.Count / (float)numberOfCellsPerRow);
 

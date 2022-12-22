@@ -14,11 +14,13 @@ using Snowballs.Sheets.Data;
 
 public class MyProfileAssist 
 {
-    private const string profileManagePath = "Profile/ProfileSetting/MyProfileSelectPopup";
+    private const string myProfileSelectPopupPath = "Profile/ProfileSetting/MyProfileSelectPopup";
+    private const string myProfilePopupPath = "Profile/ProfileSetting/MyProfilePopup";
     private const string myCardFilterPopupPath = "MyCardFilterPopup";
+    private const int standardData = 2;
 
     public static Assist Instance = null;
-    public static int profileSortCount = 2;
+    public static int profileSortCount = standardData;
 
     public delegate void CompleteCallback(bool isOk);
 
@@ -34,6 +36,7 @@ public class MyProfileAssist
 
     private List<int> selectMember = new List<int>();
 
+    private Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
 
     public enum ProfileSortType
     {
@@ -42,7 +45,6 @@ public class MyProfileAssist
         ProfileNone,
     }
 
-    public Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
     public new class Params : Popup.Params
     {
         public Int32 profileCode;
@@ -88,12 +90,12 @@ public class MyProfileAssist
         SetData();
 
 
-        myProfileView = (MyProfileView)Popup.Load("Profile/ProfileSetting/MyProfilePopup", this.GetMyMyProfileViewParam(), (popup, result) =>
+        myProfileView = (MyProfileView)Popup.Load(myProfilePopupPath, this.GetMyMyProfileViewParam(), (popup, result) =>
         {
             // 뭐가 바뀌거나 처리해야할게 있다면 여기서 Model쪽의 데이터를 처리하거나 하면 될듯.
             if (result.isOnOk)
             {
-                profileSortCount = 2;
+                profileSortCount = standardData;
 
                 var networkManager = GameScene.Instance.NetworkManager;
 
@@ -116,7 +118,7 @@ public class MyProfileAssist
             }
             else if (result.isOnX)
             {
-                profileSortCount = 2;
+                profileSortCount = standardData;
             }
 
             this.Complete(result.isOnOk);
@@ -152,7 +154,7 @@ public class MyProfileAssist
 
             if (otherPlayerItem.isExist)
             {
-                CheckFilterIcon(profileSortCount == 2 && selectMember.Count.Equals(0), !(profileSortCount == 2 && selectMember.Count.Equals(0)));
+                CheckFilterIcon(profileSortCount == standardData && selectMember.Count.Equals(0), !(profileSortCount == standardData && selectMember.Count.Equals(0)));
                 FilterCheck(otherPlayerItem);
             }
         }
@@ -240,7 +242,7 @@ public class MyProfileAssist
         var manageParams = new MyProfileSelectView.Params();
         manageParams = (MyProfileSelectView.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
 
-        Popup.Load(profileManagePath, manageParams, (popup, result) =>
+        Popup.Load(myProfileSelectPopupPath, manageParams, (popup, result) =>
         {
         });
     }
@@ -279,7 +281,7 @@ public class MyProfileAssist
 
                 if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
-                    profileSortCount = des.Count.Equals(0) ? 2 : des[0];
+                    profileSortCount = des.Count.Equals(0) ? standardData : des[0];
                     CheckFilterIcon(des.Count.Equals(0), !des.Count.Equals(0));
                     ProfileSortSetting(param);
                 }
