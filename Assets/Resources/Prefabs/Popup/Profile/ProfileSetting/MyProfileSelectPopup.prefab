@@ -695,7 +695,7 @@ GameObject:
   - component: {fileID: 4113765553337707079}
   - component: {fileID: 1993167501572146233}
   m_Layer: 5
-  m_Name: ProfileManagePopup
+  m_Name: MyProfileSelectPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1,24 +1,11 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 
 using UnityEngine;
 using UnityEngine.UI;
 
-using TMPro;
-using DG.Tweening;
-using com.snowballs.SWHJ.client.model;
-using EnhancedUI.EnhancedScroller;
-using static MyCardSelectPopup;
-using Snowballs.Sheets;
-using com.snowballs.SWHJ.Ext.Event;
-using static ProfilePopup;
-using Unity.VisualScripting;
-using BestHTTP.SecureProtocol.Org.BouncyCastle.Tls.Crypto;
 using com.snowballs.SWHJ.type;
-using static ProfileManagePopup;
 
-public class ProfileManagePopup : Popup
+public class MyProfileSelectView : Popup
 {
     public enum EVENT
     {
@@ -32,7 +19,7 @@ public class ProfileManagePopup : Popup
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject equipLockButton;
 
-    public Params param;
+    private Params param;
 
     public new class Params : Popup.Params
     {
@@ -51,12 +38,12 @@ public class ProfileManagePopup : Popup
         param = (Params)this.paramBuffer;
         ParamsToManageParams(param);
 
-        this.BindEvent(EVENT.Equip, (evt, arg) => { ProfilePopup.instance.EquipProfile(param); });
-  
+        MyProfileAssist.Instance.GetEquiptData(param, this);
+
         TextureController.SetTexture(this.profileImage, param.path, true);
         ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
     }
-    public void ParamsToManageParams(ProfileManagePopup.Params data)
+    public void ParamsToManageParams(MyProfileSelectView.Params data)
     {
         manageBuffer.esc = escButton;
         manageBuffer.equip = equipButton;

@@ -10,7 +10,6 @@ using DG.Tweening;
 using com.snowballs.SWHJ.client.model;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
-using static ProfilePopup;
 using com.snowballs.SWHJ.type;
 
 public class BusinessManagePopup : Popup

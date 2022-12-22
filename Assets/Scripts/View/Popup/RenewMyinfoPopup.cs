@@ -453,45 +453,9 @@ public class RenewMyinfoPopup : Popup
 
     public void Profile()
     {
-        ProfilePopup.Params p = new ProfilePopup.Params();
-        p.Code = 123;
-        p.yesBtnLocaleCode = 10304;
-        p.sideContextLocaleCode = 10308;
-        
         TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
-        // 팝업 접근 
-        Popup.Load("Profile/ProfileSetting/ProfilePopup", p, (popup, result) => {
-            if (result.isOnOk)
-            {
-                ProfilePopup.profileSortCount = 2;
-
-                var networkManager = GameScene.Instance.NetworkManager;
-
-                CodeIndexDto[] codeValueDtos = new CodeIndexDto[1]
-                {
-                    new CodeIndexDto(GameStorage.PlayerStorage.PlayerDto.profile, 0)
-                };
-                SonPlayerEquipDto codeDto = new SonPlayerEquipDto(false, EquipType.PROFILE, EquipKind.SON_PROFILE, codeValueDtos);
-                RequestDto<SonPlayerEquipDto> req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                networkManager.Equip(req, dto =>
-                {
-                    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-
-                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-
-                    Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
-
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
-                });
-            }
-            else if (result.isOnX)
-            {
-                ProfilePopup.profileSortCount = 2;
-            }
-            
-            GoodsView.Instance.Hide();
-        });
+        MyProfileAssist.Open();
     }
 
     public void businessCard()

@@ -1887,14 +1887,14 @@ public static class ViewController
             }
         }
     }
-  
+
     public static object LoadParam(myinfoType Type, object Data,object beforeData)
     {
         switch (Type)
         {
             case myinfoType.Profile:
-                var param = (Data as ProfileManagePopup.Params);
-                var _data = (beforeData as ProfileRowCellView.Params);
+                var param = (Data as MyProfileSelectView.Params);
+                var _data = (beforeData as MyProfileAssist.Params);
 
                 param.profileCode = _data.profileCode;
                 param.desLocale = _data.desLocale;

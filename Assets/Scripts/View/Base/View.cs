@@ -9,7 +9,6 @@ namespace com.snowballs.SWHJ.client.view
     //Event 처리 관련
     public partial class View : MonoBehaviour
     {
-
         public Dictionary<int, Action<int, object>> Events { set; get; }
 
         public void DoEvent<T>(T key, object go = null)
@@ -57,7 +56,6 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.viewBuffer = new ManageParams();
         }
-
         public virtual void Refresh() { }
     }    
 }

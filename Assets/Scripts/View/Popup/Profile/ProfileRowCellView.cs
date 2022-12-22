@@ -1,23 +1,7 @@
-﻿using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.type;
-using EnhancedUI.EnhancedScroller;
-using Snowballs.Sheets.Data;
+﻿using com.snowballs.SWHJ.type;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using com.snowballs.SWHJ.Foundation;
-using TMPro;
-using static System.Net.Mime.MediaTypeNames;
-using System.ComponentModel;
-using EnhancedScrollerDemos.MultipleCellTypesDemo;
-using static WWWFile;
-using Mono.Cecil.Cil;
-using System.ComponentModel.Composition;
-using Snowballs.Sheets;
-using System.Web.Configuration;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -28,7 +12,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject lockObj;
         [SerializeField] private GameObject equipObj;
 
-        [SerializeField] private Params _data;
+        private MyProfileAssist.Params _data;
+
         public enum EVENT
         {
             Click,
@@ -48,37 +33,25 @@ namespace com.snowballs.SWHJ.client.view
 
         private void Start()
         {
-            this.BindEvent(EVENT.Click, (evt, arg) => { ProfilePopup.instance.ClickProfile(_data); });
+            this.BindEvent(ProfileRowCellView.EVENT.Click, (e, arg) => { MyProfileAssist.Instance.OpenProfileSelectPopup(_data); });
         }
-        public void settingData()
+       
+        public void SetData(MyProfileAssist.Params data)
         {
+            _data = data;
 
-        }
-
-        public void SetData(ProfilePopup.Params data)
-        {
             this.mainIcon.SetActive(data != null);
             this.frame.SetActive(data != null);
             this.GetComponent<Button>().interactable = data != null;
-            
+
             if (data != null)
             {
-                _data = new Params();
-                _data.profileCode = data.profileCode;
-                _data.desLocale = data.desLocale;
-                _data.profileIndex = data.profileIndex;
-                _data.isLocked = data.isLocked;
-                _data.isEquipped = data.isEquipped;
-                _data.isExist = data.isExist;
-                _data.path = data.path;
-                _data.artistCode = data.artistCode;
-                // 각각의 칸 마다 잠금,장착 이미지 판단
                 ParamsToManageParams(data);
                 ViewController.ButtonImageSetting(SettingType.Icon, viewBuffer);
                 TextureController.SetTexture(this.mainIcon.GetComponent<RawImage>(), data.path, true);
             }
         }
-        public void ParamsToManageParams(ProfilePopup.Params data)
+        public void ParamsToManageParams(MyProfileAssist.Params data)
         {
             viewBuffer.equip = equipObj;
             viewBuffer.equipLock = lockObj;

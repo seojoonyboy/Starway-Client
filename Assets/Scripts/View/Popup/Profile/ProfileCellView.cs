@@ -1,11 +1,5 @@
 ﻿using EnhancedUI.EnhancedScroller;
-using EnhancedUI;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using EnhancedScrollerDemos.MultipleCellTypesDemo;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -13,10 +7,7 @@ namespace com.snowballs.SWHJ.client.view
     {
         public ProfileRowCellView[] rowCellViews;
 
-        public delegate ProfileRowCellView.Params OnEventListener(ProfileCellView cellView, ProfileRowCellView view, int cellIndex, int dataIndex);
-        OnEventListener onEventListener;
-
-        public void SetData(List <ProfilePopup.Params> data, int startingIndex)
+        public void SetData(List <MyProfileAssist.Params> data, int startingIndex)
         {
             for (var i = 0; i < rowCellViews.Length; i++)
             {       

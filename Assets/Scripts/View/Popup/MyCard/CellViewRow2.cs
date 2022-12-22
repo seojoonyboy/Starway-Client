@@ -31,17 +31,6 @@ namespace com.snowballs.SWHJ.client.view
             // cast the data as headerData and store the reference
             this.row2Data = data as Row2Data;
 
-            if (ProfilePopup.profileSortCount == 0)
-            {
-                toggle1.isOn = true;
-                this.row2Data.isOn1 = toggle1.isOn;
-            }
-            if (ProfilePopup.profileSortCount == 1)
-            {
-                toggle2.isOn = true;
-                this.row2Data.isOn2 = toggle2.isOn;
-            }
-
             this.RefreshCellView();
         }
 
