@@ -71,9 +71,14 @@ namespace Snowballs.Network
 				int fileCount = 1;
 				foreach (FileDto file in files)
 				{
+					// SBDebug.Log("TestAssetLoader 01 : " + file.filename);
+					
 					//내가 갖고있지 않은 파일인 경우
 					if (!playerSheetStorage.IsFileExist(file.filename, file.createdAt))
 					{
+						SBDebug.Log("<color=green>Update file.filename : </color>" + file.filename);
+						SBDebug.Log("<color=green>Update file.name : </color>" + file.name);
+						
 						targetToDownload?.Invoke(file);
 						var reqSrc = new TaskCompletionSource<byte[]>();
 						SBHttp.RequestFile(
@@ -95,7 +100,7 @@ namespace Snowballs.Network
 						}
 						else
 						{
-							Debug.LogWarning(string.Format("{0} file not found!", file.name));
+							SBDebug.LogWarning(string.Format("{0} file not found!", file.name));
 						}
 
 						if (!isDownloadOccured) isDownloadOccured = true;
@@ -103,7 +108,7 @@ namespace Snowballs.Network
 					//내가 갖고 있는 파일인 경우
 					else
 					{
-						byte[] binData = playerSheetStorage.GetFileData(file.filename);
+						byte[] binData = playerSheetStorage.GetFileData(file.name);
 
 						if (binData != null)
 						{
