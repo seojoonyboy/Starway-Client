@@ -204,8 +204,9 @@ public class IronSourceDependenciesManager : EditorWindow
                             ProviderInfo info = new ProviderInfo();
 
                             object providerXML;
+                            var lowerCaseItem = item.Key.ToLower();
 
-                            linksDictionary.TryGetValue(item.Key.ToLower(), out providerXML);
+                            linksDictionary.TryGetValue(lowerCaseItem, out providerXML);
 
                             if (info.SetProviderDataProperties(item.Key, item.Value as Dictionary<string, object>, providerXML as Dictionary<string, object>))
                             {

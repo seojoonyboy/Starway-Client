@@ -28,6 +28,8 @@ public interface IronSourceIAgent
 
 	void setNetworkData(string networkKey, string networkData);
 
+	void SetPauseGame(bool pause);
+
 	//******************* SDK Init *******************//
 
 	void setUserId(string userId);

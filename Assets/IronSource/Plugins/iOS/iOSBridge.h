@@ -12,9 +12,9 @@
 #import "InterstitialLevelPlayCallbacksWrapper.h"
 #import "BannerLevelPlayCallbacksWrapper.h"
 
-static NSString *  UnityGitHash = @"7bb3bad";
+static NSString *  UnityGitHash = @"1ec2fc4";
 typedef void (*ISUnityBackgroundCallback)(const char* args);
-
+typedef void (*ISUnityPauseGame)(const bool gamePause);
 
 @interface iOSBridge : NSObject<ISRewardedVideoDelegate,
 								ISDemandOnlyRewardedVideoDelegate, 
