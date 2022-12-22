@@ -5488,12 +5488,14 @@ namespace com.snowballs.SWHJ.client.model
     {
         if (this.playerSheetDatas == null) return null;
 
-        var targetFile = this.playerSheetDatas.Find(x => x.filename == fileName).filePath;
-        if (File.Exists(targetFile))
-        {
-            byte[] data = File.ReadAllBytes(
-            this.playerSheetDatas.Find(x => x.filename == fileName).filePath);
+        Data targetFile = this.playerSheetDatas.Find(x => x.name == fileName);
+        if (targetFile == null) return null;
 
+        string targetFilePath = targetFile.filePath;
+        
+        if (File.Exists(targetFilePath))
+        {
+            byte[] data = File.ReadAllBytes(targetFilePath);
             return data;
         }
         return null;
@@ -5536,19 +5538,24 @@ namespace com.snowballs.SWHJ.client.model
         if (this.playerSheetDatas == null) 
             this.playerSheetDatas = new List<Data>();
 
-        Data prevData = this.playerSheetDatas.Find(x => x.filename == fileName);
+        // SBDebug.Log("writeFile : " + fileName);
+        Data prevData = this.playerSheetDatas.Find(x => x.name == fileName);
         if(prevData != null)
-        {
+        { 
             //이전 파일 지우고
             //새로운 파일 경로로 수정
             if (File.Exists(prevData.filePath))
             {
+                SBDebug.Log("<color=red>remove old binary file : </color>" + prevData.filePath);
+                
                 File.Delete(prevData.filePath);
                 prevData.filePath = newFilePath;
             }
         }
         else
         {
+            SBDebug.Log("<color=red>old binary file not exist : </color>" + hashName);
+            
             this.playerSheetDatas.Add(
                 new Data(fileName, hashName, createdAt, newFilePath, size)
             );
@@ -5566,6 +5573,11 @@ namespace com.snowballs.SWHJ.client.model
 
     public void WritePlayerSheetInfo(FileDto[] files)
     {
+        if (this.playerSheetDatas != null)
+        {
+            this.playerSheetDatas.Clear();
+        }
+        
         foreach (FileDto file in files)
         {
             string filePath = AssetPathController.PATH_ASSETDATA_FOLDER + file.filename;
@@ -5584,7 +5596,6 @@ namespace com.snowballs.SWHJ.client.model
         }
 
         string jsonStr = "{files:" + JsonConvert.SerializeObject(this.playerSheetDatas) + "}";
-
 
         File.WriteAllText(
             AssetPathController.PATH_ASSETDATA_FOLDER + "playerAssetSheet.json", 
