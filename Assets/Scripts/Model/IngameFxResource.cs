@@ -302,6 +302,10 @@ public class IngameFxResource : MonoBehaviour
             case BlockType.Vault:
                 targetPrefab = this.fxBlockPang_713;
                 break;
+            
+            case BlockType.IceCube:
+                targetPrefab = this.fxBlockPang_7041;
+                break;
 
             default:
                 targetPrefab = this.fxBlockPang01Prefab;
