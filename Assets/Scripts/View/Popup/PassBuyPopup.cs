@@ -198,11 +198,11 @@ public class PassBuyPopup : Popup
                     
                     //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    playerStorage.PlayerDto.pass.isPremium = true;
+                    playerStorage.PlayerSubDto.pass.isPremium = true;
                 
                     //EventStorage 갱신 [프리미엄 구독 상태로 변경]
                     EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                    var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerDto.pass.code);
+                    var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
                     targetEventData.passDto.isPremium = true;
                 }
                 else
