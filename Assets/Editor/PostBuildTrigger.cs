@@ -27,6 +27,7 @@ public static class PostBuildTrigger
         //https://forum.unity.com/threads/2019-3-validation-on-upload-to-store-gives-unityframework-framework-contains-disallowed-file.751112/ 참고
         string unityFrameworkTarget = proj.GetUnityFrameworkTargetGuid();
         proj.SetBuildProperty(unityFrameworkTarget, "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES", "NO");
+        proj.SetBuildProperty(unityFrameworkTarget, "ENABLE_BITCODE", "NO");
 
         string projectTarget = proj.GetUnityMainTargetGuid();
 
@@ -37,6 +38,8 @@ public static class PostBuildTrigger
         proj.AddBuildProperty(projectTarget, "OTHER_LDFLAGS", "-lz");
 #endif
         proj.AddCapability(projectTarget, PBXCapabilityType.PushNotifications);
+
+        proj.SetBuildProperty(projectTarget, "ENABLE_BITCODE", "NO");
 
         File.WriteAllText(projPath, proj.WriteToString());
 
