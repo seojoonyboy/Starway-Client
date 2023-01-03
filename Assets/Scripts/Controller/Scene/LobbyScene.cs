@@ -23,6 +23,7 @@ using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using DG.Tweening;
 using Assets.Scripts.Particle;
+using Unity.VisualScripting;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -39,6 +40,7 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private RawImage lobbyBackground;
         [SerializeField] private LobbyStageButtonView lobbyStageButtonView;
         [SerializeField] private InfiniteBoxKeyEffect infiniteBoxKey;
+        public InfiniteBoxKeyEffect InfiniteBoxKey => this.infiniteBoxKey;
 
         [SerializeField] private GoldEffect coinEffect;
         [SerializeField] private PassEffect passEffect;
@@ -146,7 +148,7 @@ namespace com.snowballs.SWHJ.presenter
             //test code
             //OpenChallengeModePopup();
             //end test code
-            
+
             // 상단 아이콘 이펙트 추가
             foreach (Transform rightChild in _rightVerticalGroup.transform)
             {

@@ -58,8 +58,19 @@ namespace com.snowballs.SWHJ.type
 		
 		Clover = 14,
 	}
+    public enum CurveDirection
+	{
+		Left=0,
+		Right=1,
+	}
+    public enum CurveDegree
+    {
+        Soft = 0,
+        Hard = 1,
+    }
 
-	public enum ActiveItemType
+
+    public enum ActiveItemType
     {
 		None = 0,
 		Heart = 1,

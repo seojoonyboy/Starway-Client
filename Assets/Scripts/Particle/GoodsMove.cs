@@ -9,11 +9,13 @@ using DG.Tweening;
 using System.Collections;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
+using Unity.VisualScripting;
 
 namespace Assets.Scripts.Particle
 {
     public class GoodsMove : MonoBehaviour
     {
+        public static GameObject goldTail;
         // 로비 씬 위에 있는 아이콘 클릭 이펙트 + 흔들림
         public static void ShowHitEffect(PaymentItem itemCode, GoodsView imageLoadedView,GameObject hitEffect,Vector3 hitPosition)
         {
@@ -22,13 +24,9 @@ namespace Assets.Scripts.Particle
                 case PaymentItem.Gold:
                     Vector3 goldPosition = hitPosition;
 
-                    //흔들림 처리
-                    //imageLoadedView.GoldTextPos.DOShakePosition(1);
-                    //imageLoadedView.GoldBgPos.DOShakePosition(1);
-
                     goldPosition.z = 0;
                     hitEffect.SetActive(false);
-                    hitEffect.transform.position = goldPosition;
+                    hitEffect.transform.position = goldPosition + new Vector3(-0.11f, 0, 0); ;
                     hitEffect.SetActive(true);
                     break;
                 case PaymentItem.Heart:
@@ -44,35 +42,38 @@ namespace Assets.Scripts.Particle
 
                     diaPosition.z = 0;
                     hitEffect.SetActive(false);
-                    hitEffect.transform.position = diaPosition;
+                    hitEffect.transform.position = diaPosition + new Vector3(-0.11f, 0, 0); ;
                     hitEffect.SetActive(true);
                     break;
             }
         }
-        // 아이템이 움직일때 파티클 추가 
-        public static void ShowTailEffect(PaymentItem itemCode, GameObject Instance, GameObject coin, Vector3 waypoint)
+        
+    // 아이템이 움직일때 파티클 추가 
+    public static void ShowTailEffect(PaymentItem itemCode, GameObject Instance, GameObject coin, Vector3 waypoint)
         {
             switch (itemCode)
             {
                 case PaymentItem.Gold:
-                    var goldTail = Instantiate(Instance, coin.transform);
-                    goldTail.transform.localPosition = Vector3.zero;
-
                     MoveTail(coin, waypoint);
                     break;
                 case PaymentItem.Heart:
-                    var heartTail = Instantiate(Instance, coin.transform);
-                    heartTail.transform.localPosition = Vector3.zero;
+                    var heart = Instance;
+                    heart.SetActive(true);
+                    heart.transform.localPosition = new Vector3(coin.transform.position.x, coin.transform.position.y, 0);
 
                     MoveTail(coin, waypoint);
                     break;
                 case PaymentItem.FreeDiamond:
-                    var diaTail = Instantiate(Instance, coin.transform);
-                    diaTail.transform.localPosition = Vector3.zero;
+                    //diaTail = Instantiate(Instance, coin.transform);
+                    //diaTail.transform.localPosition = Vector3.zero;
 
                     MoveTail(coin, waypoint);
                     break;
             }
+        }
+        public static void DestroyObj(GameObject Instance)
+        {
+            Instance.SetActive(false);
         }
         // 파티클을 지정된 위치로 이동
         public static IEnumerator MoveTail(GameObject coin, Vector3 waypoint)

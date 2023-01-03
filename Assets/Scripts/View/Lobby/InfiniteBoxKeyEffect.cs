@@ -33,6 +33,9 @@ public class InfiniteBoxKeyEffect : MonoBehaviour
     [SerializeField][Range(0.1f, 5f)] float MinAnimDuration;
     [SerializeField][Range(0.1f, 5f)] float MaxAnimDuration;
 
+    public static GameObject copiedFromObj;
+    public static GameObject copiedToObj;
+
     public void PrepareKey(Vector3 start)
     {
         GameObject key;
@@ -150,7 +153,7 @@ public class InfiniteBoxKeyEffect : MonoBehaviour
         float time = Time.deltaTime;
         float duration = 1.0f;
 
-        GameObject copiedFromObj = new GameObject();
+        copiedFromObj = new GameObject();
         copiedFromObj.name = "from";
         copiedFromObj.transform.SetParent(this.transform);
         copiedFromObj.transform.localScale = Vector3.one;
@@ -158,8 +161,7 @@ public class InfiniteBoxKeyEffect : MonoBehaviour
         RectTransform rectFromObj = copiedFromObj.AddComponent<RectTransform>();
         rectFromObj.transform.position = start;
 
-
-        GameObject copiedToObj = new GameObject();
+        copiedToObj = new GameObject();
         copiedToObj.name = "to";
         copiedToObj.transform.SetParent(this.transform);
         copiedToObj.transform.localScale = Vector3.one;

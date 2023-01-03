@@ -22,6 +22,7 @@ using Snowballs.Util;
 
 using Kino;
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -441,24 +442,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 });
             }
-            if (Input.GetKeyDown(KeyCode.F3))
-            {
-                popupCount--;
-            }
-            if (Input.GetKeyDown(KeyCode.F4))
-            {
-                
-                Popup.Params p = new Popup.Params();
-                Popup.Load("Event/StageOpen/"+testPopupList[popupCount].name, p, (popup, result) =>
-                {
-
-                });
-                
-            }
-            if (Input.GetKeyDown(KeyCode.F5))
-            {
-                popupCount++;
-            }
+            
 
             if (Input.GetKeyDown(KeyCode.F12))
             {
@@ -488,39 +472,38 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 }
             }
-
-            if(Input.GetKeyDown(KeyCode.F6))
+            if (Input.GetKeyDown(KeyCode.F5))
             {
-                this.GoodsEffects.ModelGoods(
-                   5,
+                this.GoodsEffects.moveGoods(
+                    PaymentItem.Heart,
+                    3f,
+                    LobbyScene.instance.keyStart.transform,
+                    LobbyScene.instance.keyEnd.transform,
+                    LobbyScene.instance.InfiniteBoxKey.transform
+                );
+            }
+            if (Input.GetKeyDown(KeyCode.F6))
+            {
+                this.GoodsEffects.moveGoods(
                    PaymentItem.FreeDiamond,
-                   250f, Ease.OutFlash,
-                   GoodsView.GoldStartPos.position,
-                   GoodsView.FreeDiamondIconPos.position,
-                   //new Vector3(0, -580f, 0.0f), 
-                   //new Vector3(76f, 222f, 0.0f),
-                   true
+                    3f,
+                    GoodsView.GoldStartPos,
+                    GoodsView.FreeDiamondIconPos
                );
             }
 
             if (Input.GetKeyDown(KeyCode.F7))
             {
                 GameStorage.PlayerStorage.StageClearGoldCount += 500;
-                
-                
-                if(!PopupRoot.Instance.IsPopupExist())
-                {
 
-                    this.GoodsEffects.ModelGoods(
-                    10,
+                if (!PopupRoot.Instance.IsPopupExist())
+                {
+                    this.GoodsEffects.moveGoods(
                     PaymentItem.Gold,
-                    250f, Ease.OutFlash,
-                    GoodsView.GoldStartPos.position,
-                    GoodsView.GoldIconPos.position,
-                    //new Vector3(0, -580f, 0.0f),
-                    //new Vector3(76f, 222f, 0.0f),
-                    true
-                );
+                    3f,
+                    GoodsView.GoldStartPos,
+                    GoodsView.GoldIconPos
+                    );
                 }                                
             }
 
@@ -547,20 +530,6 @@ namespace com.snowballs.SWHJ.presenter
                 InfiniteBoxKeyEffect.Instance.ShowEffect(
                     LobbyScene.instance.keyStart.transform.position,
                     LobbyScene.instance.keyEnd.transform.position);
-            }
-
-            if (Input.GetKeyDown(KeyCode.F9))
-            {
-                this.GoodsEffects.ModelGoods(
-                    1, 
-                    PaymentItem.Heart, 
-                    0.7f, Ease.OutFlash,
-                    GoodsView.GoldStartPos.position,
-                    GoodsView.HeartIconPos.position,
-                    //new Vector3(0, -580f, 0.0f), 
-                    //new Vector3(76f, 222f, 0.0f),
-                    true
-                );
             }
         }
 
