@@ -13,13 +13,11 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject equipObj;
 
         private MyProfileAssist.Params _data;
-
-        public enum EVENT
+        private enum EVENT
         {
             Click,
         }
-
-        public new class Params : Popup.Params
+        public class Params : Popup.Params
         {
             public Int32 profileCode;
             public Int32 desLocale;
@@ -30,28 +28,24 @@ namespace com.snowballs.SWHJ.client.view
             public WWWFile.DownloadPath path;
             public int artistCode;
         }
-
         private void Start()
         {
-            this.BindEvent(ProfileRowCellView.EVENT.Click, (e, arg) => { MyProfileAssist.Instance.OpenProfileSelectPopup(_data); });
+            BindEvent(EVENT.Click, (_, _) => { MyProfileAssist.instance.OpenProfileSelectPopup(_data); });
         }
-       
         public void SetData(MyProfileAssist.Params data)
         {
             _data = data;
 
-            this.mainIcon.SetActive(data != null);
-            this.frame.SetActive(data != null);
-            this.GetComponent<Button>().interactable = data != null;
+            mainIcon.SetActive(data is not null);
+            frame.SetActive(data is not null);
+            GetComponent<Button>().interactable = data is not null;
 
-            if (data != null)
-            {
-                ParamsToManageParams(data);
-                ViewController.ButtonImageSetting(SettingType.Icon, viewBuffer);
-                TextureController.SetTexture(this.mainIcon.GetComponent<RawImage>(), data.path, true);
-            }
+            if (data is null) return;
+            ParamsToManageParams(data);
+            ViewController.ButtonImageSetting(SettingType.Icon, viewBuffer);
+            mainIcon.GetComponent<RawImage>().SetTexture(data.path, true);
         }
-        public void ParamsToManageParams(MyProfileAssist.Params data)
+        private void ParamsToManageParams(MyProfileAssist.Params data)
         {
             viewBuffer.equip = equipObj;
             viewBuffer.equipLock = lockObj;
@@ -61,7 +55,7 @@ namespace com.snowballs.SWHJ.client.view
         }
         public void OnClick(GameObject go)
         {
-            this.DoEvent(EVENT.Click,go);
+            DoEvent(EVENT.Click,go);
         }
     }
 }

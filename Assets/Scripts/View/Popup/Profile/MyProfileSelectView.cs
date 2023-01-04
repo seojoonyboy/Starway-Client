@@ -1,8 +1,6 @@
 using System;
-
 using UnityEngine;
 using UnityEngine.UI;
-
 using com.snowballs.SWHJ.type;
 
 public class MyProfileSelectView : Popup
@@ -13,14 +11,12 @@ public class MyProfileSelectView : Popup
     }
 
     [SerializeField] private RawImage profileImage;
-    [SerializeField] private GameObject lockObj;
-
+    
     [SerializeField] private GameObject escButton;  
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject equipLockButton;
 
     private Params param;
-
     public new class Params : Popup.Params
     {
         public Int32 profileCode;
@@ -38,12 +34,12 @@ public class MyProfileSelectView : Popup
         param = (Params)this.paramBuffer;
         ParamsToManageParams(param);
 
-        MyProfileAssist.Instance.GetEquiptData(param, this);
+        MyProfileAssist.instance.GetEquipData(param, this);
 
-        TextureController.SetTexture(this.profileImage, param.path, true);
+        this.profileImage.SetTexture(param.path, true);
         ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
     }
-    public void ParamsToManageParams(MyProfileSelectView.Params data)
+    private void ParamsToManageParams(Params data)
     {
         manageBuffer.esc = escButton;
         manageBuffer.equip = equipButton;
@@ -52,7 +48,6 @@ public class MyProfileSelectView : Popup
         manageBuffer.isLocked = data.isLocked;
         manageBuffer.isEquipped = data.isEquipped;
     }
-
     public void OnEquip(GameObject go)
     {
         this.DoEvent(EVENT.Equip, go);
