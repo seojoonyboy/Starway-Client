@@ -407,32 +407,32 @@ public class GoodsEffects : MonoBehaviour
         }
     }
 
-    public void GoodsAnimate(int amount, PaymentItem goods, CurveDirection curveDirection,CurveDegree curveDegree, float speed , Vector3 start , Vector3 end , Action onFinished = null)
+    public void GoodsAnimate(int amount, PaymentItem goods, CurveDirection curveDirection,CurveDegree curveDegree, float speed, Vector3 start , Vector3 end , Action onFinished = null)
     {
         for (int i = 0; i < amount; i++)
         {
-            var Queue = goldsQueue;
+            var queue = goldsQueue;
             switch (goods)
             {
                 case PaymentItem.Gold:
-                    Queue = goldsQueue;
+                    queue = goldsQueue;
                     break;
                 case PaymentItem.Heart:
-                    Queue = heartQueue;
+                    queue = heartQueue;
                     break;
                 case PaymentItem.FreeDiamond:
-                    Queue = DiamondQueue;
+                    queue = DiamondQueue;
                     break;
                 case PaymentItem.Clover:
                     break;
             }
-            if (Queue.Count > 0)
+            if (queue.Count > 0)
             {
                 var middlePointX = curveDirection == CurveDirection.Left ? -383.0f : 383.0f;
                 var middlePointY = start.y<end.y ? end.y / 3 : start.y/3;
                 middlePointX = curveDegree == CurveDegree.Soft ? middlePointX / 2 : middlePointX;
 
-                GameObject heart = Queue.Dequeue();
+                GameObject heart = queue.Dequeue();
                 heart.SetActive(true);
 
                 heart.transform.localPosition = start;
@@ -614,7 +614,7 @@ public class GoodsEffects : MonoBehaviour
 
             Prepare(goods, copiedFromObj.transform.localPosition);
 
-            GoodsAnimate(10, goods, CurveDirection.Right, CurveDegree.Hard,
+            this.GoodsAnimate(10, goods, CurveDirection.Right, CurveDegree.Hard,
                 speed, rectToObj.localPosition, rectFromObj.localPosition, () =>
                 {
                     onFinished?.Invoke();

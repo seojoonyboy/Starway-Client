@@ -81,7 +81,6 @@ namespace Assets.Scripts.Particle
                 coin.transform.localPosition = new Vector3(targetPos.x, targetPos.y, 0);
 
                 time += Time.deltaTime;
-                Debug.Log(time);
                 yield return null;
             }
 
