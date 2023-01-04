@@ -9,7 +9,7 @@ using UnityEngine;
 
 public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 {
-    public static BusinessPopup instance = null;
+    public static BusinessPopup instance;
     [SerializeField] private EnhancedScroller scroller;
     public EnhancedScroller _scroller => this.scroller;
     
@@ -17,15 +17,14 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
     // 한줄에 아이템 개수.
-    [SerializeField] private const int businessNumberOfCellsPerRow = 3;
+    private const int businessNumberOfCellsPerRow = 3;
     [SerializeField] private int maxCount = 24;
 
     private List<Params> _data;
 
     public List<Params> data => this._data;
-
-
-    Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
+    
+    private Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
     public List<IDCardInfoSon> idCardPools = new List<IDCardInfoSon>();
 
     [SerializeField] private GameObject filterCheck;
@@ -34,7 +33,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private float buscellheight=162.9f;
     [SerializeField] private GameObject filterPlus;
     [SerializeField] private GameObject shadowImage;
-    [SerializeField] private int screenCount = 0;
+    [SerializeField] private int screenCount;
     public static int sortCount=2;
     
     public enum SortType
@@ -76,7 +75,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
             otherPlayerItem.path = downloadPath;
 
-            TextureController.GetTexture(otherPlayerItem.path, false, (boolRes, texture) =>
+            TextureController.GetTexture(otherPlayerItem.path, false, (_, texture) =>
             {
                 otherPlayerItem.tex = texture;
             });
@@ -112,7 +111,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         }
     }
    
-    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt((float)_data.Count / (float)businessNumberOfCellsPerRow);
+    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(_data.Count / (float)businessNumberOfCellsPerRow);
     
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => buscellheight;
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
@@ -129,19 +128,17 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
     public void OpenBusinessFilter()
     {
-        var param = new MyCardFilterPopup.Params();
+        var param = ViewController.GetBusinessFilterParam(this.BusinessList);
 
-        param = ViewController.GetBusinessFilterParam(this.BusinessList);
-
-        var popup = Popup.Load("MyCardFilterPopup", param, (popup, result) =>
+        Popup.Load("MyCardFilterPopup", param, (popup, result) =>
         {
             if (result.isOnOk)
             {
                 var filterPopup = (MyCardFilterPopup)popup;
 
-                var param = filterPopup.GetParam();
+                var info = filterPopup.GetParam();
 
-                if (param.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
+                if (info.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
                     sortCount = des.Count.Equals(0) ? 2 : des[0];
                     SetData();

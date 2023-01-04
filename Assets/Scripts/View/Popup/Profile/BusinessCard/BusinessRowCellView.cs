@@ -16,7 +16,7 @@ namespace com.snowballs.SWHJ.client.view
 
         private Params _bData;
         
-        private new class Params : Popup.Params
+        private class Params : Popup.Params
         {
             public Int32 idCode;
             public Int32 desLocale;
@@ -78,11 +78,9 @@ namespace com.snowballs.SWHJ.client.view
         }
         public void OnClick()
         {
-            var info = new BusinessManagePopup.Params();
+            var info = GetParams();
 
-            info = GetParams();
-
-            Popup.Load("Profile/BusinessCard/BusinessManagePopup", info, (popup, result) => { });
+            Popup.Load("Profile/BusinessCard/BusinessManagePopup", info, (_, _) => { });
         }
     }
 }

@@ -24,7 +24,7 @@ public class BusinessManagePopup : Popup
         public bool isEquipped;
         public Int32? buttonTextcode;
     }
-    private void SettingData(BusinessManagePopup.Params data)
+    private void SettingData(Params data)
     {
         manageBuffer.esc = escButton;
         manageBuffer.equip = equipButton;
@@ -37,11 +37,11 @@ public class BusinessManagePopup : Popup
     {
         base.OnOpen();
 
-        param = (Params)this.paramBuffer;
+        param = (Params)paramBuffer;
 
         SettingData(param);
         
-        this.profileImage.texture = param.texture;
+        profileImage.texture = param.texture;
         // 버튼 활성화
         ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
     }
