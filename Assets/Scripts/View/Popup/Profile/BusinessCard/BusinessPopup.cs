@@ -1,20 +1,11 @@
-﻿using Assets.Scripts.Particle;
-using BestHTTP.SecureProtocol.Org.BouncyCastle.Asn1.Esf;
-using com.snowballs.SWHJ.client.model;
+﻿using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
-using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-using UnityEngine.UI;
 
 public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 {
@@ -22,7 +13,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
     public EnhancedScroller _scroller => this.scroller;
     
-
     // 스크롤에서 생성되어지는 프리팹
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
@@ -46,22 +36,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private GameObject shadowImage;
     [SerializeField] private int screenCount = 0;
     public static int sortCount=2;
-
-    public float Buscellheight
-    {
-        get
-        {
-            return this.buscellheight;
-        }
-    }
-
+    
     public enum SortType
     {
         Get=0,
         NotGet,
         None,
     }
-
     public override void OnOpen()
     {
         instance = this;
@@ -73,13 +54,10 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         base.OnOpen();
         SetData();
     }
-
-
-    public void SetData()
+    private void SetData()
     {
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        
-        IDCardInfoStorage idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
+        var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        var idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
 
         idCardPools = idCardStorage.GetIDCardist();
 
@@ -88,7 +66,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         // 데이터 셋팅
         foreach (var idCardList in idCardPools)
         {
-            Params otherPlayerItem = new Params();
+            var otherPlayerItem = new Params();
             otherPlayerItem.idCode = idCardList.Code;
             otherPlayerItem.idIndex = idCardList.OderIndex;
             otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code);
@@ -111,7 +89,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         this.scroller.ReloadData();
 
     }
-    public void FilterCheck(Params p)
+    private void FilterCheck(Params p)
     {
         filterPlus.SetActive(sortCount==2);
         filterCheck.SetActive(sortCount != 2);
@@ -131,8 +109,6 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 data.Add(p);
                 shadowImage.SetActive(_data.Count > screenCount);
                 break;
-            default:
-                break;
         }
     }
    
@@ -141,11 +117,11 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => buscellheight;
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
-        BusinessCellView cellView = scroller.GetCellView(cellViewPrefab) as BusinessCellView;
+        var cellView = scroller.GetCellView(cellViewPrefab) as BusinessCellView;
 
         var di = dataIndex * businessNumberOfCellsPerRow;
 
-        cellView.name = "Cell " + (di).ToString() + " to " + ((di) + businessNumberOfCellsPerRow - 1).ToString();
+        cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + businessNumberOfCellsPerRow - 1).ToString();
 
         cellView.SetData(data, di);
        
@@ -153,7 +129,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
     public void OpenBusinessFilter()
     {
-        MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
+        var param = new MyCardFilterPopup.Params();
 
         param = ViewController.GetBusinessFilterParam(this.BusinessList);
 
@@ -174,12 +150,10 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         });
 
     }
-    public void InitList()
+    private void InitList()
     {
         _data = new List<Params>();
-
     }
-
     public new class Params : Popup.Params
     {
         public Int32 idCode;

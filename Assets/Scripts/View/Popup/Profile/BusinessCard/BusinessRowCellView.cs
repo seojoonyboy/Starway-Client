@@ -1,21 +1,7 @@
-﻿using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.type;
-using EnhancedUI.EnhancedScroller;
-using Snowballs.Sheets.Data;
+﻿using com.snowballs.SWHJ.type;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using com.snowballs.SWHJ.Foundation;
-using TMPro;
-using static System.Net.Mime.MediaTypeNames;
-using System.ComponentModel;
-using EnhancedScrollerDemos.MultipleCellTypesDemo;
-using static WWWFile;
-using Mono.Cecil.Cil;
-
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -23,17 +9,14 @@ namespace com.snowballs.SWHJ.client.view
     {
         [SerializeField] GameObject slot;
         [SerializeField] GameObject mainIcon;
-        [SerializeField] RawImage texImage;
         [SerializeField] GameObject lockObj;
         [SerializeField] GameObject equipObj;
 
         public static BusinessRowCellView instance = null;
 
         private Params _bData;
-        public Params bData => this._bData;
-
         
-        public new class Params : Popup.Params
+        private new class Params : Popup.Params
         {
             public Int32 idCode;
             public Int32 desLocale;
@@ -44,10 +27,9 @@ namespace com.snowballs.SWHJ.client.view
             public GameObject lockObj;
             public GameObject equipObj;
         }
-
-        BusinessManagePopup.Params GetParams()
+        private BusinessManagePopup.Params GetParams()
         {
-            BusinessManagePopup.Params param = new BusinessManagePopup.Params();
+            var param = new BusinessManagePopup.Params();
 
             param.isLocked = _bData.isLocked;
             param.isEquipped = _bData.isEquipped;
@@ -60,7 +42,6 @@ namespace com.snowballs.SWHJ.client.view
             
             return param;
         }
-
         public void SetData(BusinessPopup.Params data)
         {
             slot.GetComponent<Button>().interactable=(data != null);
@@ -68,7 +49,7 @@ namespace com.snowballs.SWHJ.client.view
             
             if (data != null)
             {
-                BusinessRowCellView.Params p = new Params();
+                var p = new Params();
                 
                 p.idCode = data.idCode;
                 p.desLocale = data.desLocale;
@@ -88,21 +69,20 @@ namespace com.snowballs.SWHJ.client.view
                 _bData = p;
             }
         }
-        public void ParamsToManageParams(BusinessPopup.Params data)
+        private void ParamsToManageParams(BusinessPopup.Params data)
         {
             viewBuffer.equip = equipObj;
             viewBuffer.equipLock = lockObj;
-
             viewBuffer.isLocked = data.isLocked;
             viewBuffer.isEquipped = data.isEquipped;
         }
         public void OnClick()
         {
-            BusinessManagePopup.Params param = new BusinessManagePopup.Params();
+            var info = new BusinessManagePopup.Params();
 
-            param = GetParams();
+            info = GetParams();
 
-            Popup.Load("Profile/BusinessCard/BusinessManagePopup", param, (popup, result) => { });
+            Popup.Load("Profile/BusinessCard/BusinessManagePopup", info, (popup, result) => { });
         }
     }
 }
