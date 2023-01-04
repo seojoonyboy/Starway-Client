@@ -1,29 +1,19 @@
 ﻿using EnhancedUI.EnhancedScroller;
-using EnhancedUI;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using EnhancedScrollerDemos.MultipleCellTypesDemo;
 
 namespace com.snowballs.SWHJ.client.view
 {
     public class BusinessCellView : EnhancedScrollerCellView
     {
         public BusinessRowCellView[] rowCellViews;
-
-        public delegate BusinessRowCellView.Params OnEventListener(BusinessCellView cellView, BusinessRowCellView view, int cellIndex, int dataIndex);
-        OnEventListener onEventListener;
-
         public void SetData(List <BusinessPopup.Params> data, int startingIndex)
         {
             for (var i = 0; i < rowCellViews.Length; i++)
             {       
                 if (data !=null)
                 {
-                    var dataIndex = startingIndex + i;
-                    rowCellViews[i].SetData(dataIndex < data.Count ? data[dataIndex] : null);
+                    var dataInfo = startingIndex + i;
+                    rowCellViews[i].SetData(dataInfo < data.Count ? data[dataInfo] : null);
                 }
             }
         }

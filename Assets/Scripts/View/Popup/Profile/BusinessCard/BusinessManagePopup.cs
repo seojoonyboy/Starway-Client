@@ -1,15 +1,7 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-
 using UnityEngine;
 using UnityEngine.UI;
-
-using TMPro;
-using DG.Tweening;
 using com.snowballs.SWHJ.client.model;
-using EnhancedUI.EnhancedScroller;
-using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
 
 public class BusinessManagePopup : Popup
@@ -21,9 +13,7 @@ public class BusinessManagePopup : Popup
     [SerializeField] private GameObject equipLockButton;// �����ȹ�ư
 
     Params param;
-
-    public static bool equipOn=false;
-
+    
     public new class Params : Popup.Params
     {
         public Int32 idCode;
@@ -34,7 +24,7 @@ public class BusinessManagePopup : Popup
         public bool isEquipped;
         public Int32? buttonTextcode;
     }
-    public void settingData(BusinessManagePopup.Params data)
+    private void SettingData(Params data)
     {
         manageBuffer.esc = escButton;
         manageBuffer.equip = equipButton;
@@ -43,25 +33,20 @@ public class BusinessManagePopup : Popup
         manageBuffer.isLocked = data.isLocked;
         manageBuffer.isEquipped = data.isEquipped;
     }
-
-
     public override void OnOpen()
     {
         base.OnOpen();
 
-        param = (Params)this.paramBuffer;
+        param = (Params)paramBuffer;
 
-        settingData(param);
-
-        // �ؽ�Ʈ �ҷ�����
-        this.profileImage.texture = param.texture;
+        SettingData(param);
+        
+        profileImage.texture = param.texture;
         // 버튼 활성화
         ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
     }
-
     public void OnEquip()
     {
-        equipOn = true;
         // 초기화
         foreach (var data in BusinessPopup.instance.data)
         {
