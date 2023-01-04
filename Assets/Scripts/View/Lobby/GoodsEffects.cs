@@ -175,21 +175,6 @@ public class GoodsEffects : MonoBehaviour
                         GameObject gold = goldsQueue.Dequeue();
                         gold.SetActive(true);
 
-                        //gold.transform.localPosition = start + new Vector3(Random.Range(-250, 250), 0, 0);
-                        //gold.transform.localScale = Vector3.one * 0.45f;
-                        //gold.transform.GetComponent<RectTransform>().sizeDelta = new Vector2(100, 100);
-
-                        //float duration = Random.Range(MinAnimDuration, MaxAnimDuration);
-                        
-                        //wayPoints = new Vector3[3];
-                        //wayPoints.SetValue(gold.transform.localPosition, 0);
-                        //wayPoints.SetValue(middle, 1);
-                        //wayPoints.SetValue(end, 2);
-                        //if (effect)
-                        //{
-                        //    GoodsMove.ShowTailEffect(PaymentItem.Gold, GameScene.Instance._goodsTailEffect, gold, wayPoints[2]);
-                        //}
-
                         Sequence goldSequence = DOTween.Sequence();
                         
                         DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
@@ -477,7 +462,6 @@ public class GoodsEffects : MonoBehaviour
                         heartSequence.Kill(heart);
 
                         onFinished?.Invoke();
-                        
                     });
             }
         }
@@ -597,7 +581,7 @@ public class GoodsEffects : MonoBehaviour
 
         
     }
-    public void moveGoods(PaymentItem goods,float speed, Transform from, Transform to,Transform startParent=null,Action onFinished = null)
+    public void MoveGoods(PaymentItem goods,float speed, Transform from, Transform to,Transform startParent=null,Action onFinished = null)
     {
         CoroutineTaskManager.AddTask(MainTask(onFinished));
 

@@ -1,15 +1,9 @@
-﻿using com.snowballs.SWHJ.client.view;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections;
+
 using UnityEngine;
-using DG.Tweening;
-using System.Collections;
-using com.snowballs.SWHJ.presenter;
+
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
-using Unity.VisualScripting;
 
 namespace Assets.Scripts.Particle
 {

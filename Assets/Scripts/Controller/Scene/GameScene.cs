@@ -474,7 +474,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             if (Input.GetKeyDown(KeyCode.F5))
             {
-                this.GoodsEffects.moveGoods(
+                this.GoodsEffects.MoveGoods(
                     PaymentItem.Heart,
                     3f,
                     LobbyScene.instance.keyStart.transform,
@@ -484,7 +484,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             if (Input.GetKeyDown(KeyCode.F6))
             {
-                this.GoodsEffects.moveGoods(
+                this.GoodsEffects.MoveGoods(
                    PaymentItem.FreeDiamond,
                     3f,
                     GoodsView.GoldStartPos,
@@ -498,7 +498,7 @@ namespace com.snowballs.SWHJ.presenter
 
                 if (!PopupRoot.Instance.IsPopupExist())
                 {
-                    this.GoodsEffects.moveGoods(
+                    this.GoodsEffects.MoveGoods(
                     PaymentItem.Gold,
                     3f,
                     GoodsView.GoldStartPos,
