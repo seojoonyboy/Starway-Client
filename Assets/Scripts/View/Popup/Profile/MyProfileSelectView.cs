@@ -34,7 +34,7 @@ public class MyProfileSelectView : Popup
         param = (Params)this.paramBuffer;
         ParamsToManageParams(param);
 
-        MyProfileAssist.instance.GetEquipData(param, this);
+        MyProfileAssist.instance.SetSelectView(this);
 
         this.profileImage.SetTexture(param.path, true);
         ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);

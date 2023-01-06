@@ -33,8 +33,13 @@ public class MyProfileAssist
 
     public List<Params> shareData { get; private set; }
     
-    private Dictionary<FilterType, List<int>> profileList = new Dictionary<FilterType, List<int>>();
-
+    private Dictionary<FilterType, List<int>> profileList = new ();
+    
+    private MyProfileSelectView myprofileSelectView;
+    public void SetSelectView(MyProfileSelectView SelectView)
+    {
+        myprofileSelectView = SelectView;
+    }
     private enum ProfileSortType
     {
         ProfileGet = 0,
@@ -207,19 +212,16 @@ public class MyProfileAssist
 
         return param;
     }
-    public void GetEquipData(MyProfileSelectView.Params info, MyProfileSelectView myProfileSelectView)
-    {
-        myProfileSelectView.BindEvent(MyProfileSelectView.EVENT.Equip, (_, _) => { this.EquipProfile(info); });
-    }
-
+    
     public void OpenProfileSelectPopup(Params icon)
     {
         //popup.Hide();
         var manageParams = new MyProfileSelectView.Params();
         manageParams = (MyProfileSelectView.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
 
-        Popup.Load(myProfileSelectPopupPath, manageParams, (_, _) =>
+        Popup.Load(myProfileSelectPopupPath, manageParams,null, (_) =>
         {
+            myprofileSelectView.BindEvent(MyProfileSelectView.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
         });
     }
     private void EquipProfile(MyProfileSelectView.Params param)

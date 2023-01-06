@@ -13,7 +13,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject equipObj;
 
         private MyProfileAssist.Params _data;
-        private enum EVENT
+        public enum EVENT
         {
             Click,
         }
