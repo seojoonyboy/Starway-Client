@@ -763,32 +763,20 @@ public class BeforeStartPopup : Popup
 
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
 
-                    goodsEffects.StageHeartUseEffect(
+                    goodsEffects.GoodsAnimate(
                         1,
-                        PaymentItem.Heart,
-                        100,
-                        Ease.InOutSine,                        
+                        TailEffectType.Heart,
+                        CurveDirection.Right,
+                        CurveDegree.Hard,
+                        2.0f,
                         from.position,
                         goal,
-                        true, () =>
+                        () =>
                         {
                             this.blockPanel.SetActive(false);
                             base.OnTriggerOk();
-                        });
-
-                    //effectController.ResourceAddEffect(
-                    //    PaymentItem.Heart,
-                    //    new Vector2(100, 100),
-                    //    1,
-                    //    from.position,
-                    //    goal,
-                    //    () =>
-                    //    {
-                    //        this.blockPanel.SetActive(false);
-                    //        base.OnTriggerOk();
-                    //    }
-                    //);
-
+                        }
+                    );
 
                     GameStorage.PlayerStorage.StageClearGoldCount = 0;
                     BroadcastTunnel<string, int>
