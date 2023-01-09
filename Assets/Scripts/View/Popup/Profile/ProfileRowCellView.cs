@@ -30,32 +30,32 @@ namespace com.snowballs.SWHJ.client.view
         }
         private void Start()
         {
-            BindEvent(EVENT.Click, (_, _) => { MyProfileAssist.instance.OpenProfileSelectPopup(_data); });
+            this.BindEvent(EVENT.Click, (_, _) => { MyProfileAssist.instance.OpenProfileSelectPopup(_data); });
         }
         public void SetData(MyProfileAssist.Params data)
         {
-            _data = data;
+            this._data = data;
 
-            mainIcon.SetActive(data is not null);
-            frame.SetActive(data is not null);
+            this.mainIcon.SetActive(data is not null);
+            this.frame.SetActive(data is not null);
             GetComponent<Button>().interactable = data is not null;
 
             if (data is null) return;
-            ParamsToManageParams(data);
-            ViewController.ButtonImageSetting(SettingType.Icon, viewBuffer);
-            mainIcon.GetComponent<RawImage>().SetTexture(data.path, true);
+            this.ParamsToManageParams(data);
+            ViewController.ButtonImageSetting(SettingType.Icon, this.viewBuffer);
+            this.mainIcon.GetComponent<RawImage>().SetTexture(data.path, true);
         }
         private void ParamsToManageParams(MyProfileAssist.Params data)
         {
-            viewBuffer.equip = equipObj;
-            viewBuffer.equipLock = lockObj;
+            this.viewBuffer.equip = this.equipObj;
+            this.viewBuffer.equipLock = this.lockObj;
 
-            viewBuffer.isLocked = data.isLocked;
-            viewBuffer.isEquipped = data.isEquipped;
+            this.viewBuffer.isLocked = data.isLocked;
+            this.viewBuffer.isEquipped = data.isEquipped;
         }
         public void OnClick(GameObject go)
         {
-            DoEvent(EVENT.Click,go);
+            this.DoEvent(EVENT.Click,go);
         }
     }
 }

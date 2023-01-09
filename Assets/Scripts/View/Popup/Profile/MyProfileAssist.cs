@@ -25,9 +25,7 @@ public class MyProfileAssist
     public delegate void CompleteCallback(bool isOk);
 
     private CompleteCallback completeCallback;
-
-    private MyProfileView myProfileView;
-
+    
     private Params otherPlayerItem;
     private List<ProfileSon> profilePools = new ();
 
@@ -35,10 +33,12 @@ public class MyProfileAssist
     
     private Dictionary<FilterType, List<int>> profileList = new ();
     
-    private MyProfileSelectView myprofileSelectView;
-    public void SetSelectView(MyProfileSelectView SelectView)
+    private MyProfileView myProfileView;
+    private MyProfileSelectView myProfileSelectView;
+    
+    public void SetSelectView(MyProfileSelectView selectView)
     {
-        myprofileSelectView = SelectView;
+        this.myProfileSelectView = selectView;
     }
     private enum ProfileSortType
     {
@@ -82,18 +82,18 @@ public class MyProfileAssist
 
         this.completeCallback = callback;
         
-        SetData();
+        this.SetData();
         
-        myProfileView = (MyProfileView)Popup.Load(myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
+        this.myProfileView = (MyProfileView)Popup.Load(Assist.myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
         {
             // 뭐가 바뀌거나 처리해야할게 있다면 여기서 Model쪽의 데이터를 처리하거나 하면 될듯.
             if (result.isOnOk)
             {
-                profileSortCount = standardData;
+                Assist.profileSortCount = Assist.standardData;
 
                 var networkManager = GameScene.Instance.NetworkManager;
 
-                var codeValueDto = new CodeIndexDto[]
+                var codeValueDto = new[]
                 {
                     new CodeIndexDto(GameStorage.PlayerStorage.PlayerDto.profile, 0)
                 };
@@ -107,18 +107,17 @@ public class MyProfileAssist
 
                     Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
 
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
                 });
             }
             else if (result.isOnX)
             {
-                profileSortCount = standardData;
+                Assist.profileSortCount = Assist.standardData;
             }
-
             this.Complete(result.isOnOk);
         }, (_) =>
         {
-            myProfileView.BindEvent(MyProfileView.EVENT.ClickFilter, (_, _) => { this.OpenProfileFilterPopup(); });
+            this.myProfileView.BindEvent(MyProfileView.EVENT.ClickFilter, (_, _) => { this.OpenProfileFilterPopup(); });
         });
     }
     private void SetData()
@@ -126,9 +125,9 @@ public class MyProfileAssist
         var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
 
-        profilePools = profileStorage.GetProfileList();
-        shareData = new List<Params>();
-        shareData.Clear();
+        this.profilePools = profileStorage.GetProfileList();
+        this.shareData = new List<Params>();
+        this.shareData.Clear();
 
         foreach (var allList in profilePools)
         {
@@ -144,8 +143,9 @@ public class MyProfileAssist
             otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
 
             if (!otherPlayerItem.isExist) continue;
-            CheckFilterIcon(profileSortCount == standardData && selectMember.Count.Equals(0), !(profileSortCount == standardData && selectMember.Count.Equals(0)));
-            FilterCheck(otherPlayerItem);
+            var checkIcon = Assist.profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
+            this.CheckFilterIcon(checkIcon);
+            this.FilterCheck(otherPlayerItem);
         }
 
         if (MyProfileView.instance != null)
@@ -153,12 +153,12 @@ public class MyProfileAssist
             MyProfileView.instance._scroller.ReloadData();
         }
     }
-    private void CheckFilterIcon(bool checkPlus, bool checkIcon)
+    private void CheckFilterIcon(bool checkIcon)
     {
         if (MyProfileView.instance != null)
         {
-            MyProfileView.instance.FilterPlus.SetActive(checkPlus);
-            MyProfileView.instance.FilterCheck.SetActive(checkIcon);
+            MyProfileView.instance.FilterPlus.SetActive(checkIcon);
+            MyProfileView.instance.FilterCheck.SetActive(!checkIcon);
         }
     }
     private void FilterCheck(Params p)
@@ -166,26 +166,26 @@ public class MyProfileAssist
         switch (profileSortCount)
         {
             case (int)ProfileSortType.ProfileGet when !p.isLocked:
-                DataAdd(shareData, p);
+                this.DataAdd(this.shareData, p);
                 break;
             case (int)ProfileSortType.ProfileNotGet when p.isLocked:
-                DataAdd(shareData, p);
+                this.DataAdd(this.shareData, p);
                 break;
             case (int)ProfileSortType.ProfileNone:
-                DataAdd(shareData, p);
+                this.DataAdd(this.shareData, p);
                 break;
         }
     }
     private void DataAdd(List<Params> info, Params p)
     {
         p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
-        if (selectMember.Count.Equals(0))
+        if (this.selectMember.Count.Equals(0))
         {
             info.Add(p);
         }
         else
         {
-            info.AddRange(from t in selectMember where p.artistCode.Equals(t + 1) select p);
+            info.AddRange(from t in this.selectMember where p.artistCode.Equals(t + 1) select p);
         }
         if (MyProfileView.instance != null)
             MyProfileView.instance.ShadowImage.SetActive(info.Count > MyProfileView.instance.ScreenMaxCount);
@@ -196,10 +196,10 @@ public class MyProfileAssist
         {
             foreach (var member in selMember)
             {
-                selectMember.Add(member);
+                this.selectMember.Add(member);
             }
         }
-        SetData();
+        this.SetData();
     }
     MyProfileView.Params GetMyMyProfileViewParam()
     {
@@ -209,34 +209,32 @@ public class MyProfileAssist
             yesBtnLocaleCode = 10304,
             sideContextLocaleCode = 10308
         };
-
         return param;
     }
-    
     public void OpenProfileSelectPopup(Params icon)
     {
         //popup.Hide();
         var manageParams = new MyProfileSelectView.Params();
         manageParams = (MyProfileSelectView.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
 
-        Popup.Load(myProfileSelectPopupPath, manageParams,null, (_) =>
+        Popup.Load(Assist.myProfileSelectPopupPath, manageParams,null, (_) =>
         {
-            myprofileSelectView.BindEvent(MyProfileSelectView.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
+            this.myProfileSelectView.BindEvent(MyProfileSelectView.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
         });
     }
     private void EquipProfile(MyProfileSelectView.Params param)
     {
-        foreach (var dataInfo in shareData)
+        foreach (var dataInfo in this.shareData)
         {
             dataInfo.isEquipped = false;
         }
 
-        var targetIndex = profilePools.FindIndex(target => target.Code.Equals(param.profileCode));
-        GameStorage.PlayerStorage.PlayerDto.profile = profilePools[targetIndex].Code;
+        var targetIndex = this.profilePools.FindIndex(target => target.Code.Equals(param.profileCode));
+        GameStorage.PlayerStorage.PlayerDto.profile = this.profilePools[targetIndex].Code;
         param.isEquipped = true;
 
-        var dataIndex = shareData.FindIndex(target => target.profileCode.Equals(param.profileCode));
-        shareData[dataIndex].isEquipped = true;
+        var dataIndex = this.shareData.FindIndex(target => target.profileCode.Equals(param.profileCode));
+        this.shareData[dataIndex].isEquipped = true;
 
         MyProfileView.instance._scroller.ReloadData();
     }
@@ -244,22 +242,23 @@ public class MyProfileAssist
     {
         var filterParam=ViewController.GetMyProfileFilterParam(profileList);
         
-        Popup.Load(myCardFilterPopupPath, filterParam, (popup, result) =>
+        Popup.Load(Assist.myCardFilterPopupPath, filterParam, (popup, result) =>
         {
             if (!result.isOnOk) return;
             var filterPopup = (MyCardFilterPopup)popup;
 
             var resultParam = filterPopup.GetParam();
 
-            profileList = resultParam.selectedList;
+            this.profileList = resultParam.selectedList;
 
             if (resultParam.selectedList.TryGetValue(FilterType.Grade, out var des))
             {
-                profileSortCount = des.Count.Equals(0) ? standardData : des[0];
-                CheckFilterIcon(des.Count.Equals(0), !des.Count.Equals(0));
-                ProfileSortSetting(resultParam);
+                var desCountCheck = des.Count.Equals(0);
+                Assist.profileSortCount = desCountCheck ? Assist.standardData : des[0];
+                this.CheckFilterIcon(desCountCheck);
+                this.ProfileSortSetting(resultParam);
             }
-            selectMember.Clear();
+            this.selectMember.Clear();
         });
     }
 }

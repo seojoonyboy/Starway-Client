@@ -157,7 +157,7 @@ namespace com.snowballs.SWHJ.view
                                     Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
 
                                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-                                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.ProfileChanged", data.code);
+                                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.ProfileChanged", data.code);
                                 });
                             }
                         }

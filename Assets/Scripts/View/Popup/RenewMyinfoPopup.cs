@@ -92,7 +92,7 @@ public class RenewMyinfoPopup : Popup
 
     private void Start()
     {        
-        BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
 
         if (GameStorage.PlayerStorage.PlayerDto.idCard != 0)
         {
@@ -113,7 +113,7 @@ public class RenewMyinfoPopup : Popup
     {
         base.Close();
 
-        BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
     }
 
     private void OnProfileChanged(int profileCode)

@@ -125,14 +125,14 @@ public class MyInfoPopup : Popup
     {
         this.doTweenAnim = GetComponent<DOTweenAnimation>();
         
-        BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
     }
 
     public override void Close()
     {
         base.Close();
         
-        BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
     }
 
     private void OnProfileChanged(int profileCode)

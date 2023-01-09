@@ -39,14 +39,14 @@ public class TestProfile : Popup
         if (subPanelView is ProfilePanelView)
             (subPanelView as ProfilePanelView).SetPopup(this);
 
-        //BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        //BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
     }
 
     public override void Close()
     {
         base.Close();
 
-        //BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+        //BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
     }
     public void OnConfigBtn()
     {

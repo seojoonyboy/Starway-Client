@@ -693,8 +693,8 @@ namespace com.snowballs.SWHJ.presenter
         //global event
         private void AddNotify()
         {
-            BroadcastTunnel<string, bool>.Add("com.snowballs.SWHJ.player.ConsumeItem", this.ResourceChanged);
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
+            BroadcastTunnel<string, bool>.Add("com.snowballs.SWAT.player.ConsumeItem", this.ResourceChanged);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
         }
 
         private void OnProfileChanged(int profileCode)
@@ -715,9 +715,9 @@ namespace com.snowballs.SWHJ.presenter
 
         private void RemoveNotify()
         {
-            BroadcastTunnel<string, bool>.Remove("com.snowballs.SWHJ.player.ConsumeItem", this.ResourceChanged);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.ProfileChanged", this.OnProfileChanged);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.DayChanged", this.CheckNewEvents);
+            BroadcastTunnel<string, bool>.Remove("com.snowballs.SWAT.player.ConsumeItem", this.ResourceChanged);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.DayChanged", this.CheckNewEvents);
         }
 
         private void ResourceChanged(bool isReload = true)

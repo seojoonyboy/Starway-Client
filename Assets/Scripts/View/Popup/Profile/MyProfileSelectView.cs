@@ -31,22 +31,22 @@ public class MyProfileSelectView : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-        param = (Params)this.paramBuffer;
-        ParamsToManageParams(param);
+        this.param = (Params)this.paramBuffer;
+        this.ParamsToManageParams(param);
 
         MyProfileAssist.instance.SetSelectView(this);
 
-        this.profileImage.SetTexture(param.path, true);
-        ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
+        this.profileImage.SetTexture(this.param.path, true);
+        ViewController.ButtonImageSetting(SettingType.Button,this.manageBuffer);
     }
     private void ParamsToManageParams(Params data)
     {
-        manageBuffer.esc = escButton;
-        manageBuffer.equip = equipButton;
-        manageBuffer.equipLock = equipLockButton;
+        this.manageBuffer.esc = this.escButton;
+        this.manageBuffer.equip = this.equipButton;
+        this.manageBuffer.equipLock = this.equipLockButton;
 
-        manageBuffer.isLocked = data.isLocked;
-        manageBuffer.isEquipped = data.isEquipped;
+        this.manageBuffer.isLocked = data.isLocked;
+        this.manageBuffer.isEquipped = data.isEquipped;
     }
     public void OnEquip(GameObject go)
     {

@@ -8,11 +8,11 @@ namespace com.snowballs.SWHJ.client.view
         public ProfileRowCellView[] rowCellViews;
         public void SetData(List <MyProfileAssist.Params> data, int startingIndex)
         {
-            for (var i = 0; i < rowCellViews.Length; i++)
+            for (var i = 0; i < this.rowCellViews.Length; i++)
             {
                 if (data is null) continue;
                 var dataInfo = startingIndex + i;
-                rowCellViews[i].SetData(dataInfo < data.Count ? data[dataInfo] : null);
+                this.rowCellViews[i].SetData(dataInfo < data.Count ? data[dataInfo] : null);
             }
         }
     }
