@@ -3,6 +3,7 @@ using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
 using UnityEngine;
+using Profile = MyProfileView;
 public class MyProfileView : Popup, IEnhancedScrollerDelegate
 {
     public static MyProfileView instance;
@@ -10,9 +11,9 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
     [Header("EnhancedScroll")]
     [SerializeField] private EnhancedScroller scroller;
     public EnhancedScroller _scroller => this.scroller;
+    private const int numberOfCellsPerRow = 4;
 
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-    [SerializeField] private int numberOfCellsPerRow = 4;
     [SerializeField] private float cellHeight = 172.0f;
 
     [SerializeField] private int screenMaxCount;
@@ -47,17 +48,17 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
     {
         // EnhancedScroller이 만들어 지고 나서 EndDataIndex를 가져오기 위해
         yield return null;
-        this.screenMaxCount = this.scroller.EndDataIndex * this.numberOfCellsPerRow;
+        this.screenMaxCount = this.scroller.EndDataIndex * Profile.numberOfCellsPerRow;
     }
-    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(MyProfileAssist.instance.shareData.Count / (float)numberOfCellsPerRow);
+    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(MyProfileAssist.instance.shareData.Count / (float)Profile.numberOfCellsPerRow);
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => cellHeight;
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
         var cellView = scroller.GetCellView(cellViewPrefab) as ProfileCellView;
 
-        var di = dataIndex * this.numberOfCellsPerRow;
+        var di = dataIndex * Profile.numberOfCellsPerRow;
 
-        cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + this.numberOfCellsPerRow - 1).ToString();
+        cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + Profile.numberOfCellsPerRow - 1).ToString();
 
         cellView.SetData(MyProfileAssist.instance.shareData, di);
 

@@ -34,18 +34,7 @@ namespace com.snowballs.SWHJ.client.view
 
             // cast the data as headerData and store the reference
             this.row3Data = data as Row3Data;
-
-            if (BusinessPopup.sortCount == 0)
-            {
-                toggle1.isOn = true;
-                this.row3Data.isOn1 = toggle1.isOn;
-            }
-            if (BusinessPopup.sortCount == 1)
-            {
-                toggle2.isOn = true;
-                this.row3Data.isOn2 = toggle2.isOn;
-            }
-
+            
             this.RefreshCellView();
         }
 
@@ -104,7 +93,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1, this.row3Data.toggleGroup1);
         }
-        // ÇÁ·ÎÇÊ È¹µæ/¹ÌÈ¹µæ ÀÎÇÑ ¼öÁ¤ 
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È¹ï¿½ï¿½/ï¿½ï¿½È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ 
         public void OnProfileChangeToggle1()
         {
             SBDebug.Log("toggle1 on!! =" + toggle1.isOn);

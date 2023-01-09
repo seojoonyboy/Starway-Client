@@ -8,11 +8,11 @@ public class BusinessManagePopup : Popup
 {
     [SerializeField] private RawImage profileImage;
 
-    [SerializeField] private GameObject escButton;  // ����
-    [SerializeField] private GameObject equipButton;// �����ȹ�ư
-    [SerializeField] private GameObject equipLockButton;// �����ȹ�ư
+    [SerializeField] private GameObject escButton;  
+    [SerializeField] private GameObject equipButton;
+    [SerializeField] private GameObject equipLockButton;
 
-    Params param;
+    private Params param;
     
     public new class Params : Popup.Params
     {
@@ -26,24 +26,24 @@ public class BusinessManagePopup : Popup
     }
     private void SettingData(Params data)
     {
-        manageBuffer.esc = escButton;
-        manageBuffer.equip = equipButton;
-        manageBuffer.equipLock = equipLockButton;
+        this.manageBuffer.esc = this.escButton;
+        this.manageBuffer.equip = this.equipButton;
+        this.manageBuffer.equipLock = this.equipLockButton;
 
-        manageBuffer.isLocked = data.isLocked;
-        manageBuffer.isEquipped = data.isEquipped;
+        this.manageBuffer.isLocked = data.isLocked;
+        this.manageBuffer.isEquipped = data.isEquipped;
     }
     public override void OnOpen()
     {
         base.OnOpen();
 
-        param = (Params)paramBuffer;
+        this.param = (Params)paramBuffer;
 
-        SettingData(param);
+        this.SettingData(param);
         
-        profileImage.texture = param.texture;
+        this.profileImage.texture = this.param.texture;
         // 버튼 활성화
-        ViewController.ButtonImageSetting(SettingType.Button,manageBuffer);
+        ViewController.ButtonImageSetting(SettingType.Button,this.manageBuffer);
     }
     public void OnEquip()
     {
@@ -53,10 +53,10 @@ public class BusinessManagePopup : Popup
             data.isEquipped = false;
         }
         // 장착 여부 및 장착이미지 변경
-        var targetIndex = BusinessPopup.instance.idCardPools.FindIndex(a => a.Code.Equals(param.idCode));
+        var targetIndex = BusinessPopup.instance.idCardPools.FindIndex(a => a.Code.Equals(this.param.idCode));
         GameStorage.PlayerStorage.PlayerDto.idCard = BusinessPopup.instance.idCardPools[targetIndex].Code;
-        param.isEquipped = true;
-        var dataIndex = BusinessPopup.instance.data.FindIndex(a => a.idCode == param.idCode);
+        this.param.isEquipped = true;
+        var dataIndex = BusinessPopup.instance.data.FindIndex(a => a.idCode == this.param.idCode);
         BusinessPopup.instance.data[dataIndex].isEquipped = true;
          
         BusinessPopup.instance._scroller.ReloadData();

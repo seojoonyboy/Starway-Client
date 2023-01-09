@@ -36,7 +36,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     [SerializeField] private int screenCount;
     public static int sortCount=2;
     
-    public enum SortType
+    private enum SortType
     {
         Get=0,
         NotGet,
@@ -48,20 +48,20 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
         this.scroller.Delegate = this;
 
-        screenCount = screenCount < maxCount + 1 ? maxCount : scroller.EndDataIndex * businessNumberOfCellsPerRow;
+        this.screenCount = this.screenCount < this.maxCount + 1 ? this.maxCount : scroller.EndDataIndex * businessNumberOfCellsPerRow;
  
         base.OnOpen();
-        SetData();
+        this.SetData();
     }
     private void SetData()
     {
         var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
 
-        idCardPools = idCardStorage.GetIDCardist();
+        this.idCardPools = idCardStorage.GetIDCardist();
 
-        InitList();
-        _data.Clear();
+        this._data = new List<Params>();
+        this._data.Clear();
         // 데이터 셋팅
         foreach (var idCardList in idCardPools)
         {
@@ -82,7 +82,7 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
             otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
 
-            FilterCheck(otherPlayerItem);
+            this.FilterCheck(otherPlayerItem);
         }
 
         this.scroller.ReloadData();
@@ -90,30 +90,31 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
     }
     private void FilterCheck(Params p)
     {
-        filterPlus.SetActive(sortCount==2);
-        filterCheck.SetActive(sortCount != 2);
+        this.filterPlus.SetActive(sortCount==2);
+        this.filterCheck.SetActive(sortCount != 2);
+        var checkShadow = this.data.Count > this.screenCount;
         switch (sortCount)
         {
             case (int)SortType.Get when !p.isLocked:
                 p.isEquipped = p.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
-                data.Add(p);
-                shadowImage.SetActive(data.Count > screenCount);
+                this.data.Add(p);
+                this.shadowImage.SetActive(checkShadow);
                 break;
             case (int)SortType.NotGet when p.isLocked:
-                data.Add(p);
-                shadowImage.SetActive(data.Count > screenCount);
+                this.data.Add(p);
+                this.shadowImage.SetActive(checkShadow);
                 break;
             case (int)SortType.None:
                 p.isEquipped = p.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
-                data.Add(p);
-                shadowImage.SetActive(_data.Count > screenCount);
+                this.data.Add(p);
+                this.shadowImage.SetActive(checkShadow);
                 break;
         }
     }
    
     public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(_data.Count / (float)businessNumberOfCellsPerRow);
     
-    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => buscellheight;
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => this.buscellheight;
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
         var cellView = scroller.GetCellView(cellViewPrefab) as BusinessCellView;
@@ -141,15 +142,11 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 if (info.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                 {
                     sortCount = des.Count.Equals(0) ? 2 : des[0];
-                    SetData();
+                    this.SetData();
                 }
             }
         });
 
-    }
-    private void InitList()
-    {
-        _data = new List<Params>();
     }
     public new class Params : Popup.Params
     {
