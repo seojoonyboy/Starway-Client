@@ -670,7 +670,7 @@ MonoBehaviour:
   closeBtn: {fileID: 8618879584816553087}
   contextObj: {fileID: 0}
   sideContextObj: {fileID: 0}
-  headerText: {fileID: 0}
+  headerText: {fileID: 5877549268920795967}
   context: {fileID: 0}
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 0}
