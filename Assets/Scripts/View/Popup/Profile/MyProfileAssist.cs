@@ -7,6 +7,7 @@ using Snowballs.Sheets;
 using Snowballs.Util;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using com.snowballs.SWHJ.Ext.Event;
 using Assist = MyProfileAssist;
@@ -17,22 +18,23 @@ public class MyProfileAssist
     private const string myProfileSelectPopupPath = "Profile/ProfileSetting/MyProfileSelectPopup";
     private const string myProfilePopupPath = "Profile/ProfileSetting/MyProfilePopup";
     private const string myCardFilterPopupPath = "MyCardFilterPopup";
+    
     private const int standardData = 2;
     private readonly List<int> selectMember = new ();
-
+    
     public static Assist instance;
+
     private static int profileSortCount = standardData;
     public delegate void CompleteCallback(bool isOk);
-
     private CompleteCallback completeCallback;
     
     private Params otherPlayerItem;
+    
     private List<ProfileSon> profilePools = new ();
-
     public List<Params> shareData { get; private set; }
     
     private Dictionary<FilterType, List<int>> profileList = new ();
-    
+
     private MyProfileView myProfileView;
     private MyProfileSelectView myProfileSelectView;
     
@@ -78,41 +80,16 @@ public class MyProfileAssist
     }
     private void Start(CompleteCallback callback)
     {
-        // 팝업 띄우기전에 서버에서 데이터를 가져와야할경우 이때 서버통신 코드를 넣어서 통신후 팝업을 띄우도록 정보를 가져올수도있다. ex) 랭킹 팝업.
-
         this.completeCallback = callback;
         
         this.SetData();
         
         this.myProfileView = (MyProfileView)Popup.Load(Assist.myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
         {
-            // 뭐가 바뀌거나 처리해야할게 있다면 여기서 Model쪽의 데이터를 처리하거나 하면 될듯.
+            Assist.profileSortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
             if (result.isOnOk)
             {
-                Assist.profileSortCount = Assist.standardData;
-
-                var networkManager = GameScene.Instance.NetworkManager;
-
-                var codeValueDto = new[]
-                {
-                    new CodeIndexDto(GameStorage.PlayerStorage.PlayerDto.profile, 0)
-                };
-                var codeDto = new SonPlayerEquipDto(false, EquipType.PROFILE, EquipKind.SON_PROFILE, codeValueDto);
-                var req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                networkManager.Equip(req, _ =>
-                {
-                    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-
-                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
-
-                    Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
-
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
-                });
-            }
-            else if (result.isOnX)
-            {
-                Assist.profileSortCount = Assist.standardData;
+                ProcessTapjoy();
             }
             this.Complete(result.isOnOk);
         }, (_) =>
@@ -128,7 +105,7 @@ public class MyProfileAssist
         this.profilePools = profileStorage.GetProfileList();
         this.shareData = new List<Params>();
         this.shareData.Clear();
-
+        
         foreach (var allList in profilePools)
         {
             otherPlayerItem = new Params();
@@ -144,51 +121,52 @@ public class MyProfileAssist
 
             if (!otherPlayerItem.isExist) continue;
             var checkIcon = Assist.profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
-            this.CheckFilterIcon(checkIcon);
-            this.FilterCheck(otherPlayerItem);
+            
+            this.CheckFilterIcon(checkIcon, (profile)=>
+            {
+                switch (profileSortCount)
+                {
+                    case (int)ProfileSortType.ProfileGet when !profile.isLocked:
+                        this.DataAdd(this.shareData, profile);
+                        break;
+                    case (int)ProfileSortType.ProfileNotGet when profile.isLocked:
+                        this.DataAdd(this.shareData, profile);
+                        break;
+                    case (int)ProfileSortType.ProfileNone:
+                        this.DataAdd(this.shareData, profile);
+                        break;
+                }
+            });
         }
-
         if (MyProfileView.instance != null)
         {
             MyProfileView.instance._scroller.ReloadData();
         }
     }
-    private void CheckFilterIcon(bool checkIcon)
+    
+    private void CheckFilterIcon(bool checkIcon,Action<Params> callback=null)
     {
         if (MyProfileView.instance != null)
         {
             MyProfileView.instance.FilterPlus.SetActive(checkIcon);
             MyProfileView.instance.FilterCheck.SetActive(!checkIcon);
         }
-    }
-    private void FilterCheck(Params p)
-    {
-        switch (profileSortCount)
-        {
-            case (int)ProfileSortType.ProfileGet when !p.isLocked:
-                this.DataAdd(this.shareData, p);
-                break;
-            case (int)ProfileSortType.ProfileNotGet when p.isLocked:
-                this.DataAdd(this.shareData, p);
-                break;
-            case (int)ProfileSortType.ProfileNone:
-                this.DataAdd(this.shareData, p);
-                break;
-        }
+        callback?.Invoke(otherPlayerItem);
     }
     private void DataAdd(List<Params> info, Params p)
     {
+        var addData = new Action(() => {info.Add(p); });
+        var addSelectingData = new Action(() => {info.AddRange(from t in this.selectMember where p.artistCode.Equals(t + 1) select p); });
         p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
-        if (this.selectMember.Count.Equals(0))
-        {
-            info.Add(p);
-        }
-        else
-        {
-            info.AddRange(from t in this.selectMember where p.artistCode.Equals(t + 1) select p);
-        }
+
+        var resultingAction = this.selectMember.Count.Equals(0) ? addData : addSelectingData;
+
+        resultingAction();
+
         if (MyProfileView.instance != null)
+        {
             MyProfileView.instance.ShadowImage.SetActive(info.Count > MyProfileView.instance.ScreenMaxCount);
+        }
     }
     private void ProfileSortSetting(MyCardFilterPopup.Params param)
     {
@@ -201,7 +179,7 @@ public class MyProfileAssist
         }
         this.SetData();
     }
-    MyProfileView.Params GetMyMyProfileViewParam()
+    private MyProfileView.Params GetMyMyProfileViewParam()
     {
         var param = new MyProfileView.Params
         {
@@ -210,17 +188,6 @@ public class MyProfileAssist
             sideContextLocaleCode = 10308
         };
         return param;
-    }
-    public void OpenProfileSelectPopup(Params icon)
-    {
-        //popup.Hide();
-        var manageParams = new MyProfileSelectView.Params();
-        manageParams = (MyProfileSelectView.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
-
-        Popup.Load(Assist.myProfileSelectPopupPath, manageParams,null, (_) =>
-        {
-            this.myProfileSelectView.BindEvent(MyProfileSelectView.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
-        });
     }
     private void EquipProfile(MyProfileSelectView.Params param)
     {
@@ -238,7 +205,18 @@ public class MyProfileAssist
 
         MyProfileView.instance._scroller.ReloadData();
     }
-    void OpenProfileFilterPopup()
+    public void OpenProfileSelectPopup(Params icon)
+    {
+        //popup.Hide();
+        var manageParams = new MyProfileSelectView.Params();
+        manageParams = (MyProfileSelectView.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
+
+        Popup.Load(Assist.myProfileSelectPopupPath, manageParams,null, (_) =>
+        {
+            this.myProfileSelectView.BindEvent(MyProfileSelectView.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
+        });
+    }
+    private void OpenProfileFilterPopup()
     {
         var filterParam=ViewController.GetMyProfileFilterParam(profileList);
         
@@ -259,6 +237,27 @@ public class MyProfileAssist
                 this.ProfileSortSetting(resultParam);
             }
             this.selectMember.Clear();
+        });
+    }
+    private void ProcessTapjoy()
+    {
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        var codeValueDto = new[]
+        {
+            new CodeIndexDto(GameStorage.PlayerStorage.PlayerDto.profile, 0)
+        };
+        var codeDto = new SonPlayerEquipDto(false, EquipType.PROFILE, EquipKind.SON_PROFILE, codeValueDto);
+        var req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.Equip(req, _ =>
+        {
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
+
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
+
+            Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
+
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
         });
     }
 }
