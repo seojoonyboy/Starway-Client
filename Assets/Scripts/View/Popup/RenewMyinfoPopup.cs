@@ -604,8 +604,8 @@ public class RenewMyinfoPopup : Popup
                         // 팝업을 띄우던가                       
                     }
                 });
-
-                if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0 && isAllNull)
+                
+                if (GameStorage.MyCardStorage.GetBestLeaderCardCount() == 0 && isAllNull)
                 {
                     this.Show();                    
                     return;
