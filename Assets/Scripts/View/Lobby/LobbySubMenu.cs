@@ -1,15 +1,11 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -51,7 +47,7 @@ namespace com.snowballs.SWHJ.client.view
                 if (lobbyIconData.LobbyIconType == 4)
                 {
                     this.lobbyView.SetPassResource(lobbyIconData.PassID, buttonObj);
-                    
+
                     var playerPassInfo = playerStorage.PlayerDto.pass;
                     
                     //해당 아이콘에 대한 패스 정보가 Storage에 있는지 확인
@@ -109,14 +105,16 @@ namespace com.snowballs.SWHJ.client.view
                 buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
                 buttonView.Refresh(buttonViewParams);
 
+                
+
                 // 우편함일경우
                 if (lobbyIconData.LobbyIconType == 2)
                 {
                     buttonView.AddListener();
 
                     if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
-                    {
-                        buttonView.ActiveNewMarkWithNoNumber();
+                    {                        
+                        buttonView.ActiveNewMarkWithNoNumber();                                        
                     }
                     else
                     {
@@ -125,17 +123,17 @@ namespace com.snowballs.SWHJ.client.view
                             var now = SBTime.Instance.ServerTime;
 
                             if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
-                            {
-                                buttonView.ActiveNewMarkWithNoNumber();
+                            {                                
+                                buttonView.ActiveNewMarkWithNoNumber();                                
                             }
                             else
                             {
-                                buttonView.DeActiveNewMark();
+                                buttonView.DeActiveNewMark();                                                                
                             }
                         }
                         else
                         {
-                            buttonView.DeActiveNewMark();
+                            buttonView.DeActiveNewMark();                            
                         }
                     }
                 }

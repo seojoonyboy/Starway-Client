@@ -13,12 +13,18 @@ namespace com.snowballs.SWHJ.client.view
     {
         [SerializeField] private Button profileButton, startButton;
         public GameObject StartButtonObj => this.startButton.gameObject;
-        
+
+        [SerializeField] private Button scoreModeButton;
+        public GameObject ScoreModeButtonObj => this.scoreModeButton.gameObject;
+        public Button ScoreModeButton => this.scoreModeButton;
+
+        [SerializeField] private RawImage scoreModeButtonImage;
+
         [SerializeField] private TMPro.TextMeshProUGUI stageLevelText;
         public InfiniteModeButtonView infiniteModeButtonView;
 
         [SerializeField] private GameObject[] targetToHideUIs;
-        
+
         public LobbySubMenu leftSubMenu;
         public LobbySubMenu rightSubMenu;
 
@@ -26,7 +32,9 @@ namespace com.snowballs.SWHJ.client.view
         public Texture2D passKeyIconTexture;
 
         public List<GameObject> lobbyIconObjs;
-        
+
+        public static LobbyView instance = null;
+
         public enum EVENT
         {
             IngameBtnClicked = 0,
@@ -36,7 +44,13 @@ namespace com.snowballs.SWHJ.client.view
             AttendanceBtnClicked= 4,
             RankingBtnClicked = 5,
             PackageBtnClicked = 6,
-            PassIconInit = 7
+            PassIconInit = 7,
+            ScoreModeBtnClicked = 8,
+            ScoreModeStartBtnClicked = 9
+        }
+        private void Awake()
+        {
+            instance = this;
         }
 
         public GameObject GetLobbyIconObj(int lobbyIconCode)
@@ -62,7 +76,42 @@ namespace com.snowballs.SWHJ.client.view
         {
             var dailyIcons = lobbyIconObjs.FindAll(x =>
                 x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.LobbyIconType == 3);
-            
+
+            var targetDailyIcon =
+                dailyIcons.Find(x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.DaillyBonusID == dailyID);
+
+            return targetDailyIcon;
+        }
+
+        public void SetScoreModeButton(WWWFile.DownloadPath path)
+        {
+            this.scoreModeButtonImage.SetTexture(path);
+        }
+
+        public GameObject GetLobbyIconObj(int lobbyIconCode)
+        {
+            var res = lobbyIconObjs.Find(
+                x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.Code == lobbyIconCode
+            );
+            return res;
+        }
+
+        public GameObject GetPassIconObj(int passID)
+        {
+            var passIcons = lobbyIconObjs.FindAll(x =>
+                x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.LobbyIconType == 4);
+
+            var targetPassIcon =
+                passIcons.Find(x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.PassID == passID);
+
+            return targetPassIcon;
+        }
+
+        public GameObject GetDailyEventObj(int dailyID)
+        {
+            var dailyIcons = lobbyIconObjs.FindAll(x =>
+                x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.LobbyIconType == 3);
+
             var targetDailyIcon =
                 dailyIcons.Find(x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.DaillyBonusID == dailyID);
 
@@ -158,14 +207,28 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.PackageBtnClicked, lobbyIcon);
         }
 
+        public void OnScoreModeBtn()
+        {
+            this.DoEvent(EVENT.ScoreModeBtnClicked, this);
+        }
+
+        public void OnScoreModeStartBtn()
+        {
+            this.DoEvent(EVENT.ScoreModeStartBtnClicked, this);
+        }
+
         public void SetPassResource(int passID, GameObject passIconObj)
         {
             this.passIconObj = passIconObj;
 
             var passInfo = SBDataSheet.Instance.PassInfo[passID];
+            if(passInfo.IconRes==50)
+            {
+                passInfo.IconRes = 69;
+            }
             EventResource iconRes = passInfo.GetEventResourceByIconRes();
             WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(iconRes);
-            
+
             TextureController.GetTexture(downloadPath, false, (isSuccess, newTexture) =>
             {
                 this.passKeyIconTexture = newTexture;

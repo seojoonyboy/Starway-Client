@@ -247,8 +247,66 @@ namespace com.snowballs.SWHJ.presenter
                 //Debug.Log("dataInde = " + dataIndex);
 
                 var data = GameStorage.EventStorage.LobbyBannerDisplayList[dataIndex];
-                CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
+
+                if (data.LobbyBanner.URI.Contains("Pass")) 
+                    ClickEventIcon(data.LobbyBanner.URI, 4);
+                else if (data.LobbyBanner.URI.Contains("DailyBonus")) 
+                    ClickEventIcon(data.LobbyBanner.URI, 3);
+                else if(data.LobbyBanner.URI.Contains("ScoreMode"))
+                    ClickScoreMode();
+                else 
+                    CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
             });
+
+            void ClickEventIcon(string uri, int lobbyIconType)
+            {
+                var lobbyView = this.mainSceneView as LobbyView;
+                string[] subs = uri.Split(":");
+
+                if ((subs != null) && (subs.Length > 1))
+                {
+                    if (lobbyIconType == 3)
+                    {
+                        int dailyBonusID = -1;
+                        int.TryParse(subs[1], out dailyBonusID);
+
+                        if (dailyBonusID != -1)
+                        {
+                            var targetIconObj = lobbyView.GetDailyEventObj(dailyBonusID);
+                            if(targetIconObj == null) return;
+                            
+                            var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                            if (buttonView != null)
+                            {
+                                buttonView.OnClick();
+                            }
+                        }
+                    }
+                    else if (lobbyIconType == 4)
+                    {
+                        int passID = -1;
+                        int.TryParse(subs[1], out passID);
+
+                        if (passID != -1)
+                        {
+                            var targetIconObj = lobbyView.GetPassIconObj(passID);
+                            if(targetIconObj == null) return;
+                            
+                            var buttonView = targetIconObj.GetComponent<LobbySubMenuButtonView>();
+                            if (buttonView != null)
+                            {
+                                buttonView.OnClick();
+                            }
+                        }
+                    }
+                }
+            }
+
+            void ClickScoreMode()
+            {
+                LobbyView lobbyView = this.mainSceneView as LobbyView;
+                if(lobbyView != null) lobbyView.OnScoreModeBtn();
+            }
         }
 
         LobbyBannerItemView.Params GetLobbyBannerParam(int dataIndex)
@@ -809,6 +867,7 @@ namespace com.snowballs.SWHJ.presenter
                     {
                         EventNoticePopup.Params param = new EventNoticePopup.Params();
                         param.Code = 97;
+                        param.lobbyView = this.mainSceneView as LobbyView;
 
                         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
 
