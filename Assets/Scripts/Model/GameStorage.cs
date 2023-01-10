@@ -1015,6 +1015,11 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
         }
+        
+        public StageDto GetStageDto(StageMode stageMode)
+        {
+            return this.PlayerDto.stages.ToList().Find(x => x.mode == stageMode);
+        }
 
         public void UpdatePlayerPassInfo(PassDto passDto)
         {
