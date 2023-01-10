@@ -1,7 +1,4 @@
-using System.Collections;
-
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.view;
 using System.Collections.Generic;
@@ -13,8 +10,6 @@ using com.snowballs.SWHJ.client.model;
 using Snowballs.Util;
 using System;
 using Snowballs.Network.Dto;
-using Snowballs.Network.API;
-using System.Linq;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -170,7 +165,7 @@ namespace com.snowballs.SWHJ.presenter
                 detailPopup.price = item.GoodsPrice.ConvertCommaString();
             }
 
-        //    detailPopup.price = (item.InAppBool && PurchaseController.GetProductInfo(item.Sku) != null) ? PurchaseController.GetProductInfo(item.Sku).CurrencyString : item.GoodsPrice.ConvertCommaString();
+            //detailPopup.price = (item.InAppBool && PurchaseController.GetProductInfo(item.Sku) != null) ? PurchaseController.GetProductInfo(item.Sku).CurrencyString : item.GoodsPrice.ConvertCommaString();
 
             detailPopup.data = item;
 
@@ -344,11 +339,10 @@ namespace com.snowballs.SWHJ.presenter
                     PassBuyPopup.Params passPopup = new PassBuyPopup.Params();
                     passPopup.Code = 76;
 
-                    var passLocaleData = SBDataSheet.Instance.PopupInfo[passPopup.Code].GetPopUpLocale();
-
                     passPopup.isCloseBtnNeed = true;
 
-                    passPopup.imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[passPopup.Code].GetSystemResourceByDesImage());
+                    int passCode = GameStorage.PlayerStorage.PlayerDto.pass.code;
+                    passPopup.imagePath = TextureController.GetPassMainTexturePathByPassCode(passCode);
 
                     passPopup.timeFunc = () =>
                     {
