@@ -97,15 +97,26 @@ public class MyProfileAssist
             this.myProfileView.BindEvent(MyProfileView.EVENT.ClickFilter, (_, _) => { this.OpenProfileFilterPopup(); });
         });
     }
+    
     private void SetData()
     {
-        var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
-
+        var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        
         this.profilePools = profileStorage.GetProfileList();
         this.shareData = new List<Params>();
         this.shareData.Clear();
+
+        SubstituteData(profileStorage, playerStorage);
         
+        if (MyProfileView.instance != null)
+        {
+            MyProfileView.instance._scroller.ReloadData();
+        }
+    }
+
+    private void SubstituteData(ProfileSonStorage profileStorage,PlayerStorage playerStorage)
+    {
         foreach (var allList in profilePools)
         {
             otherPlayerItem = new Params();
@@ -137,10 +148,6 @@ public class MyProfileAssist
                         break;
                 }
             });
-        }
-        if (MyProfileView.instance != null)
-        {
-            MyProfileView.instance._scroller.ReloadData();
         }
     }
     
@@ -223,22 +230,29 @@ public class MyProfileAssist
         Popup.Load(Assist.myCardFilterPopupPath, filterParam, (popup, result) =>
         {
             if (!result.isOnOk) return;
-            var filterPopup = (MyCardFilterPopup)popup;
+            
+            var resultParam = ((MyCardFilterPopup)popup).GetParam();
 
-            var resultParam = filterPopup.GetParam();
-
-            this.profileList = resultParam.selectedList;
-
-            if (resultParam.selectedList.TryGetValue(FilterType.Grade, out var des))
-            {
-                var desCountCheck = des.Count.Equals(0);
-                Assist.profileSortCount = desCountCheck ? Assist.standardData : des[0];
-                this.CheckFilterIcon(desCountCheck);
-                this.ProfileSortSetting(resultParam);
-            }
+            CheckSelectedList(resultParam);
+                
             this.selectMember.Clear();
         });
     }
+
+    private void CheckSelectedList(MyCardFilterPopup.Params filterParams)
+    {
+        this.profileList = filterParams.selectedList;
+    
+        if (filterParams.selectedList.TryGetValue(FilterType.Grade, out var des))
+        {
+            var desCountCheck = des.Count.Equals(0);
+            Assist.profileSortCount = desCountCheck ? Assist.standardData : des[0];
+            this.CheckFilterIcon(desCountCheck);
+            this.ProfileSortSetting(filterParams);
+        }
+        this.selectMember.Clear();
+    }
+    
     private void ProcessTapjoy()
     {
         var networkManager = GameScene.Instance.NetworkManager;
