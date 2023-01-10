@@ -88,36 +88,6 @@ namespace com.snowballs.SWHJ.client.view
             this.scoreModeButtonImage.SetTexture(path);
         }
 
-        public GameObject GetLobbyIconObj(int lobbyIconCode)
-        {
-            var res = lobbyIconObjs.Find(
-                x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.Code == lobbyIconCode
-            );
-            return res;
-        }
-
-        public GameObject GetPassIconObj(int passID)
-        {
-            var passIcons = lobbyIconObjs.FindAll(x =>
-                x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.LobbyIconType == 4);
-
-            var targetPassIcon =
-                passIcons.Find(x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.PassID == passID);
-
-            return targetPassIcon;
-        }
-
-        public GameObject GetDailyEventObj(int dailyID)
-        {
-            var dailyIcons = lobbyIconObjs.FindAll(x =>
-                x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.LobbyIconType == 3);
-
-            var targetDailyIcon =
-                dailyIcons.Find(x => x.GetComponent<LobbySubMenuButtonView>().lobbyIconData.DaillyBonusID == dailyID);
-
-            return targetDailyIcon;
-        }
-
         public override void Refresh() { }
 
         public void OnIngameBtn()
