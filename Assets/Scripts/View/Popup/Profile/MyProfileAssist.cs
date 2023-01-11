@@ -15,28 +15,27 @@ using Snowballs.Sheets.Data;
 
 public class MyProfileAssist 
 {
+    public static Assist instance;
+    
+    private const int standardData = 2;
     private const string myProfileSelectPopupPath = "Profile/ProfileSetting/MyProfileSelectPopup";
     private const string myProfilePopupPath = "Profile/ProfileSetting/MyProfilePopup";
     private const string myCardFilterPopupPath = "MyCardFilterPopup";
-    
-    private const int standardData = 2;
     private readonly List<int> selectMember = new ();
     
-    public static Assist instance;
-
-    private static int profileSortCount = standardData;
-    public delegate void CompleteCallback(bool isOk);
-    private CompleteCallback completeCallback;
-    
     private Params otherPlayerItem;
+    private int profileSortCount = standardData;
     
     private List<ProfileSon> profilePools = new ();
-    public List<Params> shareData { get; private set; }
     
     private Dictionary<FilterType, List<int>> profileList = new ();
 
     private MyProfileView myProfileView;
     private MyProfileSelectView myProfileSelectView;
+    public List<Params> shareData { get; private set; }
+    
+    private CompleteCallback completeCallback;
+    public delegate void CompleteCallback(bool isOk);
     
     public void SetSelectView(MyProfileSelectView selectView)
     {
@@ -62,13 +61,12 @@ public class MyProfileAssist
     public static void Open(CompleteCallback callback = null)
     {
         Assist.instance ??= new Assist();
+        
+        Assist.instance.shareData = new List<Params>();
 
         Assist.instance.Start(callback);
     }
-    private static void Close()
-    {
-        Assist.instance = null;
-    }
+    private static void Close() => Assist.instance = null;
     private void Complete(bool isOk)
     {
         var callback = this.completeCallback;
@@ -86,7 +84,7 @@ public class MyProfileAssist
         
         this.myProfileView = (MyProfileView)Popup.Load(Assist.myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
         {
-            Assist.profileSortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
+            profileSortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
             if (result.isOnOk)
             {
                 ProcessTapjoy();
@@ -104,7 +102,6 @@ public class MyProfileAssist
         var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
         this.profilePools = profileStorage.GetProfileList();
-        this.shareData = new List<Params>();
         this.shareData.Clear();
 
         SubstituteData(profileStorage, playerStorage);
@@ -119,19 +116,21 @@ public class MyProfileAssist
     {
         foreach (var allList in profilePools)
         {
-            otherPlayerItem = new Params();
-            otherPlayerItem.profileCode = allList.Code;
-            otherPlayerItem.profileIndex = allList.OderIndex;
-            otherPlayerItem.desLocale = allList.DesLocale;
-            otherPlayerItem.artistCode = allList.ArtistCode;
-            otherPlayerItem.isExist = allList.GetArtistInfoSonArtistInfoUse();
-            otherPlayerItem.path = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, String.Empty, profileStorage.GetProfileImagePath(allList.Code));
+            otherPlayerItem = new ()
+            {
+                profileCode = allList.Code,
+                profileIndex = allList.OderIndex,
+                desLocale = allList.DesLocale,
+                artistCode = allList.ArtistCode,
+                isExist = allList.GetArtistInfoSonArtistInfoUse(),
+                path = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, String.Empty, profileStorage.GetProfileImagePath(allList.Code))
+            };
 
             otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
 
             if (!otherPlayerItem.isExist) continue;
-            var checkIcon = Assist.profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
+            var checkIcon = profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
             
             this.CheckFilterIcon(checkIcon, (profile)=>
             {
@@ -246,7 +245,7 @@ public class MyProfileAssist
         if (filterParams.selectedList.TryGetValue(FilterType.Grade, out var des))
         {
             var desCountCheck = des.Count.Equals(0);
-            Assist.profileSortCount = desCountCheck ? Assist.standardData : des[0];
+            profileSortCount = desCountCheck ? Assist.standardData : des[0];
             this.CheckFilterIcon(desCountCheck);
             this.ProfileSortSetting(filterParams);
         }

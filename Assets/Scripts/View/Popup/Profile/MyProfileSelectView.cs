@@ -48,8 +48,5 @@ public class MyProfileSelectView : Popup
         this.manageBuffer.isLocked = data.isLocked;
         this.manageBuffer.isEquipped = data.isEquipped;
     }
-    public void OnEquip(GameObject go)
-    {
-        this.DoEvent(EVENT.Equip, go);
-    }
+    public void OnEquip(GameObject go) => this.DoEvent(EVENT.Equip, go);
 }

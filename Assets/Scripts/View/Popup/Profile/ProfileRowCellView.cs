@@ -28,10 +28,7 @@ namespace com.snowballs.SWHJ.client.view
             public WWWFile.DownloadPath path;
             public int artistCode;
         }
-        private void Start()
-        {
-            this.BindEvent(EVENT.Click, (_, _) => { MyProfileAssist.instance.OpenProfileSelectPopup(_data); });
-        }
+        private void Start() => this.BindEvent(EVENT.Click, (_, _) => MyProfileAssist.instance.OpenProfileSelectPopup(_data));
         public void SetData(MyProfileAssist.Params data)
         {
             this._data = data;
@@ -53,9 +50,6 @@ namespace com.snowballs.SWHJ.client.view
             this.viewBuffer.isLocked = data.isLocked;
             this.viewBuffer.isEquipped = data.isEquipped;
         }
-        public void OnClick(GameObject go)
-        {
-            this.DoEvent(EVENT.Click,go);
-        }
+        public void OnClick(GameObject go) => this.DoEvent(EVENT.Click,go);
     }
 }

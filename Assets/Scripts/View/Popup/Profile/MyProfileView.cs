@@ -7,11 +7,12 @@ using Profile = MyProfileView;
 public class MyProfileView : Popup, IEnhancedScrollerDelegate
 {
     public static MyProfileView instance;
+    
+    private const int numberOfCellsPerRow = 4;
 
     [Header("EnhancedScroll")]
     [SerializeField] private EnhancedScroller scroller;
     public EnhancedScroller _scroller => this.scroller;
-    private const int numberOfCellsPerRow = 4;
 
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private float cellHeight = 172.0f;
@@ -64,10 +65,8 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
 
         return cellView;
     }
-    public void OpenProfileFilter(GameObject go)
-    {
-        this.DoEvent(EVENT.ClickFilter, go);
-    }
+    public void OpenProfileFilter(GameObject go) => this.DoEvent(EVENT.ClickFilter, go);
+    
     public override void OnTriggerX()
     {
         base.OnTriggerX();
