@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.type;
 
 public class BusinessManagePopup : Popup
 {
@@ -43,7 +42,7 @@ public class BusinessManagePopup : Popup
         
         this.profileImage.texture = this.param.texture;
         // 버튼 활성화
-        ViewController.ButtonImageSetting(SettingType.Button,this.manageBuffer);
+        ViewController.ButtonImageSetting(this.manageBuffer);
     }
     public void OnEquip()
     {

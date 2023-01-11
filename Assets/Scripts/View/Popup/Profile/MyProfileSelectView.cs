@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-using com.snowballs.SWHJ.type;
 
 public class MyProfileSelectView : Popup
 {
@@ -37,7 +36,7 @@ public class MyProfileSelectView : Popup
         MyProfileAssist.instance.SetSelectView(this);
 
         this.profileImage.SetTexture(this.param.path, true);
-        ViewController.ButtonImageSetting(SettingType.Button,this.manageBuffer);
+        ViewController.ButtonImageSetting(this.manageBuffer);
     }
     private void ParamsToManageParams(Params data)
     {

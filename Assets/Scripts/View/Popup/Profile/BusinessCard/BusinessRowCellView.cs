@@ -11,9 +11,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject mainIcon;
         [SerializeField] private GameObject lockObj;
         [SerializeField] private GameObject equipObj;
-
-        public static BusinessRowCellView instance = null;
-
+        
         private Params _bData;
         
         private class Params : Popup.Params
@@ -60,8 +58,9 @@ namespace com.snowballs.SWHJ.client.view
                 equipObj = equipObj
             };
 
-            this.ParamsToManageParams(data);
-            ViewController.ButtonImageSetting(SettingType.Icon, viewBuffer);
+            this.lockObj.SetActive(data.isLocked);
+            this.equipObj.SetActive(!data.isLocked);
+            
             TextureController.GetTexture(data.path, false, (boolRes, texture) =>
             {
                 p.tex = texture;
@@ -69,18 +68,6 @@ namespace com.snowballs.SWHJ.client.view
             });
             this._bData = p;
         }
-        private void ParamsToManageParams(BusinessPopup.Params data)
-        {
-            this.viewBuffer.equip = this.equipObj;
-            this.viewBuffer.equipLock = this.lockObj;
-            this.viewBuffer.isLocked = data.isLocked;
-            this.viewBuffer.isEquipped = data.isEquipped;
-        }
-        public void OnClick()
-        {
-            var info = GetParams();
-
-            Popup.Load("Profile/BusinessCard/BusinessManagePopup", info, (_, _) => { });
-        }
+        public void OnClick() => Popup.Load("Profile/BusinessCard/BusinessManagePopup", GetParams(), (_, _) => { });
     }
 }

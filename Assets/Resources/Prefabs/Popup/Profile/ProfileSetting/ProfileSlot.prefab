@@ -547,6 +547,8 @@ MonoBehaviour:
   frame: {fileID: 4587948367734653070}
   lockObj: {fileID: 7379897861435806136}
   equipObj: {fileID: 8211889944904872782}
+  mainIconImage: {fileID: 4038217301392947974}
+  button: {fileID: 741894533370308912}
 --- !u!1 &7379897861435806136
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,7 +7,6 @@ using Snowballs.Sheets;
 using Snowballs.Util;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using com.snowballs.SWHJ.Ext.Event;
 using Assist = MyProfileAssist;
@@ -25,7 +24,7 @@ public class MyProfileAssist
     
     private Params otherPlayerItem;
     private int profileSortCount = standardData;
-    
+
     private List<ProfileSon> profilePools = new ();
     
     private Dictionary<FilterType, List<int>> profileList = new ();
@@ -57,6 +56,7 @@ public class MyProfileAssist
         public bool isExist;
         public WWWFile.DownloadPath path;
         public int artistCode;
+        public bool checkIcon;
     }
     public static void Open(CompleteCallback callback = null)
     {
@@ -108,7 +108,7 @@ public class MyProfileAssist
         
         if (MyProfileView.instance != null)
         {
-            MyProfileView.instance._scroller.ReloadData();
+            MyProfileView.instance.Scroller.ReloadData();
         }
     }
 
@@ -126,38 +126,29 @@ public class MyProfileAssist
                 path = new WWWFile.DownloadPath(
                     WWWFile.TYPE.Bytes, String.Empty, profileStorage.GetProfileImagePath(allList.Code))
             };
-
             otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
-
-            if (!otherPlayerItem.isExist) continue;
-            var checkIcon = profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
             
-            this.CheckFilterIcon(checkIcon, (profile)=>
+            if (!otherPlayerItem.isExist) continue;
+            otherPlayerItem.checkIcon = profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
+
+            if (MyProfileView.instance != null)
             {
-                switch (profileSortCount)
-                {
-                    case (int)ProfileSortType.ProfileGet when !profile.isLocked:
-                        this.DataAdd(this.shareData, profile);
-                        break;
-                    case (int)ProfileSortType.ProfileNotGet when profile.isLocked:
-                        this.DataAdd(this.shareData, profile);
-                        break;
-                    case (int)ProfileSortType.ProfileNone:
-                        this.DataAdd(this.shareData, profile);
-                        break;
-                }
-            });
+                MyProfileView.instance.CheckFilterIcon(otherPlayerItem.checkIcon);
+            }
+            
+            switch (profileSortCount)
+            {
+                case (int)ProfileSortType.ProfileGet when !otherPlayerItem.isLocked:
+                    this.DataAdd(this.shareData, otherPlayerItem);
+                    break;
+                case (int)ProfileSortType.ProfileNotGet when otherPlayerItem.isLocked:
+                    this.DataAdd(this.shareData, otherPlayerItem);
+                    break;
+                case (int)ProfileSortType.ProfileNone:
+                    this.DataAdd(this.shareData, otherPlayerItem);
+                    break;
+            }
         }
-    }
-    
-    private void CheckFilterIcon(bool checkIcon,Action<Params> callback=null)
-    {
-        if (MyProfileView.instance != null)
-        {
-            MyProfileView.instance.FilterPlus.SetActive(checkIcon);
-            MyProfileView.instance.FilterCheck.SetActive(!checkIcon);
-        }
-        callback?.Invoke(otherPlayerItem);
     }
     private void DataAdd(List<Params> info, Params p)
     {
@@ -171,7 +162,7 @@ public class MyProfileAssist
 
         if (MyProfileView.instance != null)
         {
-            MyProfileView.instance.ShadowImage.SetActive(info.Count > MyProfileView.instance.ScreenMaxCount);
+            MyProfileView.instance.CheckShadowImage(info);
         }
     }
     private void ProfileSortSetting(MyCardFilterPopup.Params param)
@@ -209,7 +200,7 @@ public class MyProfileAssist
         var dataIndex = this.shareData.FindIndex(target => target.profileCode.Equals(param.profileCode));
         this.shareData[dataIndex].isEquipped = true;
 
-        MyProfileView.instance._scroller.ReloadData();
+        MyProfileView.instance.Scroller.ReloadData();
     }
     public void OpenProfileSelectPopup(Params icon)
     {
@@ -246,7 +237,7 @@ public class MyProfileAssist
         {
             var desCountCheck = des.Count.Equals(0);
             profileSortCount = desCountCheck ? Assist.standardData : des[0];
-            this.CheckFilterIcon(desCountCheck);
+            MyProfileView.instance.CheckFilterIcon(desCountCheck);
             this.ProfileSortSetting(filterParams);
         }
         this.selectMember.Clear();

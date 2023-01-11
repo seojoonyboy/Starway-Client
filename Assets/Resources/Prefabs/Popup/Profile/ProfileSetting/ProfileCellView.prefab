@@ -315,6 +315,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3670541122412009302, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
+      propertyPath: mainIconImage
+      value: 
+      objectReference: {fileID: 8210961236976213740}
     - target: {fileID: 5383316120092928791, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_Name
       value: ProfileSlot
@@ -342,6 +346,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2749863092259431493, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
   m_PrefabInstance: {fileID: 5330450516304782826}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8210961236976213740 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4038217301392947974, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
+  m_PrefabInstance: {fileID: 5330450516304782826}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8865882550249206460 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3670541122412009302, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}

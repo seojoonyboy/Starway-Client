@@ -1,7 +1,7 @@
 ﻿using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
-using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Profile = MyProfileView;
 public class MyProfileView : Popup, IEnhancedScrollerDelegate
@@ -12,29 +12,20 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
 
     [Header("EnhancedScroll")]
     [SerializeField] private EnhancedScroller scroller;
-    public EnhancedScroller _scroller => this.scroller;
+    public EnhancedScroller Scroller => this.scroller;
 
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private float cellHeight = 172.0f;
 
     [SerializeField] private int screenMaxCount;
-    public int ScreenMaxCount => this.screenMaxCount;
+
     [Header("Icon")]
     [SerializeField] private GameObject filterCheck;
-    public GameObject FilterCheck => this.filterCheck;
-
     [SerializeField] private GameObject filterPlus;
-    public GameObject FilterPlus=>this.filterPlus;
-
     [SerializeField] private GameObject shadowImage;
-    public GameObject ShadowImage=>this.shadowImage;
     public enum EVENT
     {
         ClickFilter,
-    }
-    public new class Params : Popup.Params
-    {
-        public Int32 profileCode;
     }
     public override void OnOpen()
     {
@@ -66,7 +57,16 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
         return cellView;
     }
     public void OpenProfileFilter(GameObject go) => this.DoEvent(EVENT.ClickFilter, go);
-    
+
+    public void CheckFilterIcon(bool checkIcon)
+    {
+        this.filterPlus.SetActive(checkIcon);
+        this.filterCheck.SetActive(!checkIcon);
+    }
+    public void CheckShadowImage(List<MyProfileAssist.Params> info)
+    {
+        this.shadowImage.SetActive(info.Count > this.screenMaxCount);
+    }
     public override void OnTriggerX()
     {
         base.OnTriggerX();

@@ -1841,50 +1841,25 @@ public static class ViewController
         });
     }
 
-    public static void ButtonImageSetting(SettingType type, Popup.ManageParams data)
+    public static void ButtonImageSetting(Popup.ManageParams data)
     {
-        if (type.Equals(SettingType.Button))
+        switch (data.isEquipped, data.isLocked)
         {
-            switch (data.isEquipped, data.isLocked)
-            {
-                case (true, true):
-                    break;
-                case (true, false):
-                    data.esc.SetActive(false);
-                    data.equip.SetActive(false);
-                    data.equipLock.SetActive(false);
-                    break;
-                case (false, true):
-                    data.equip.SetActive(false);
-                    data.equipLock.SetActive(true);
-                    data.equipLock.GetComponent<UnityEngine.UI.Button>().interactable = false;
-                    break;
-                case (false, false):
-                    data.equip.SetActive(true);
-                    break;
-            }
-        }
-        else if(type.Equals(SettingType.Icon))
-        {
-            switch (data.isLocked, data.isEquipped)
-            {
-                case (true, true):
-                    data.equipLock.SetActive(true);
-                    data.equip.SetActive(true);
-                    break;
-                case (false, true):
-                    data.equipLock.SetActive(false);
-                    data.equip.SetActive(true);
-                    break;
-                case (true, false):
-                    data.equipLock.SetActive(true);
-                    data.equip.SetActive(false);
-                    break;
-                case (false, false):
-                    data.equipLock.SetActive(false);
-                    data.equip.SetActive(false);
-                    break;
-            }
+            case (true, true):
+                break;
+            case (true, false):
+                data.esc.SetActive(false);
+                data.equip.SetActive(false);
+                data.equipLock.SetActive(false);
+                break;
+            case (false, true):
+                data.equip.SetActive(false);
+                data.equipLock.SetActive(true);
+                data.equipLock.GetComponent<UnityEngine.UI.Button>().interactable = false;
+                break;
+            case (false, false):
+                data.equip.SetActive(true);
+                break;
         }
     }
 
