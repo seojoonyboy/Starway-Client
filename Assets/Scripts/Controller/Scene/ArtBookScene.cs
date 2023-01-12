@@ -246,6 +246,8 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 this.selectedPictureDataIndex = dataIndex;
                                 this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+
+                                GameScene.Instance.RefreshMenuUI(false);
                             });
 
                             this.artBookView.ArtBookEnjoyView.Scroller.JumpToDataIndex(this.selectedPictureDataIndex);
@@ -304,6 +306,8 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 this.selectedPictureDataIndex = dataIndex;
                                 this.artBookView.ArtBookEnjoyView.RefreshSelectPicture(this.GetArtBookEnjoyParam());
+
+                                GameScene.Instance.RefreshMenuUI(false);
                             });
 
                             int jumpIndex = 0;
