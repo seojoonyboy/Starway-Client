@@ -1618,6 +1618,10 @@ namespace com.snowballs.SWHJ.client.model
             PlayerPrefs.SetInt("ChallengePopupAppeared", 1);
             ChallengeModeOpenPopup.Params p = new ChallengeModeOpenPopup.Params();
             p.Code = 69;
+
+            int popupLocale = SBDataSheet.Instance.PopupInfo[p.Code].PopUpLocale;
+            int yesBtnSystemLocaleCode = SBDataSheet.Instance.GetPopupDesListByBundle(popupLocale)[1].DesLocale;
+            p.yesBtnLocaleCode = yesBtnSystemLocaleCode;
             p.isCloseBtnNeed = true;
 
             int desImageCode = SBDataSheet.Instance.PopupInfo[p.Code].DesImage;

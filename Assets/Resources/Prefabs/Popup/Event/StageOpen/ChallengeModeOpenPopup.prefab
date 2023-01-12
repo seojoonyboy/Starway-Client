@@ -102,7 +102,7 @@ MonoBehaviour:
   headerText: {fileID: 0}
   context: {fileID: 0}
   sideContext: {fileID: 0}
-  yesBtnText: {fileID: 0}
+  yesBtnText: {fileID: 8520438734014013370}
   noBtnText: {fileID: 0}
   mainImage: {fileID: 6509812592799405931}
 --- !u!114 &517092615025931967
