@@ -51,11 +51,6 @@ namespace com.snowballs.SWHJ.client.view
     public partial class View : MonoBehaviour
     {
         //새로운 구현 추가...
-        public ManageParams viewBuffer;
-        public void Awake()
-        {
-            this.viewBuffer = new ManageParams();
-        }
         public virtual void Refresh() { }
     }    
 }

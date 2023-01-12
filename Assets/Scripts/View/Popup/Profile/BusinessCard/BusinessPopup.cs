@@ -24,8 +24,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
 
     public List<Params> data => this._data;
     
-    private Dictionary<FilterType, List<int>> BusinessList = new Dictionary<FilterType, List<int>>();
-    public List<IDCardInfoSon> idCardPools = new List<IDCardInfoSon>();
+    private Dictionary<FilterType, List<int>> BusinessList = new ();
+    public List<IDCardInfoSon> idCardPools = new ();
 
     [SerializeField] private GameObject filterCheck;
 
@@ -65,11 +65,13 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
         // 데이터 셋팅
         foreach (var idCardList in idCardPools)
         {
-            var otherPlayerItem = new Params();
-            otherPlayerItem.idCode = idCardList.Code;
-            otherPlayerItem.idIndex = idCardList.OderIndex;
-            otherPlayerItem.imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code);
-            otherPlayerItem.desLocale = idCardList.DesLocale;
+            var otherPlayerItem = new Params
+            {
+                idCode = idCardList.Code,
+                idIndex = idCardList.OderIndex,
+                imagePath = idCardStorage.GetIDCardImagePath(idCardList.Code),
+                desLocale = idCardList.DesLocale
+            };
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, otherPlayerItem.imagePath);
@@ -80,7 +82,8 @@ public class BusinessPopup :Popup,IEnhancedScrollerDelegate
                 otherPlayerItem.tex = texture;
             });
 
-            otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
+            otherPlayerItem.isLocked = false;
+            //otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
 
             this.FilterCheck(otherPlayerItem);
         }

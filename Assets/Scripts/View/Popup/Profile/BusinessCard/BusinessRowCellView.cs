@@ -60,7 +60,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.lockObj.SetActive(data.isLocked);
             this.equipObj.SetActive(!data.isLocked);
-            
+
             TextureController.GetTexture(data.path, false, (boolRes, texture) =>
             {
                 p.tex = texture;
