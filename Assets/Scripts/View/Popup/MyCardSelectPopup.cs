@@ -115,8 +115,6 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
-        GoodsView.Instance.Hide();
-
         this.scroller.Delegate = this;
 
         base.OnOpen();

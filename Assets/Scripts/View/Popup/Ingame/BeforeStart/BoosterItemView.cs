@@ -91,12 +91,7 @@ public class BoosterItemView : MonoBehaviour
         if (!hasItem)
         {
             foreach (var popup in parmBuffer.hideListPopup) { popup.Hide(); }
-            
-            if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
-            {
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
-            }
-            
+
             ViewController.OpenBuyUnlimitedPopup((PaymentItem)this.parmBuffer.code, (isOk) =>
             {
                 foreach (var popup in parmBuffer.hideListPopup) { popup.Show(); }

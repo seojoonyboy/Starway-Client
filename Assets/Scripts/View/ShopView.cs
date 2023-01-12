@@ -71,6 +71,14 @@ namespace com.snowballs.SWHJ.client.view
 
         private ToggleType currentToggleType;
 
+        public ToggleType GetCurrentToggleType
+        {
+            get
+            {
+                return this.currentToggleType;
+            }
+        }
+        
         [SerializeField] private TMP_Text recommendTextOn, recommendTextOff;
         [SerializeField] private TMP_Text resourceTextOn, resourceTextOff;
         [SerializeField] private TMP_Text mileageTextOn, mileageTextOff;

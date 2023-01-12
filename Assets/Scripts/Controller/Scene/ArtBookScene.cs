@@ -1189,15 +1189,7 @@ namespace com.snowballs.SWHJ.presenter
 
             param.confirmCallback = action;
 
-            var popup = Popup.Load("CardMessageInputPopup", param, (popup, result) =>
-            {
-                if (result.isOnOk)
-                {
-                    
-                }
-                
-                GoodsView.Instance.Hide();
-            });
+            Popup.Load("CardMessageInputPopup", param, (popup, result) => { });
         }
 
         //  int currentLobbyPictureCode = 1;

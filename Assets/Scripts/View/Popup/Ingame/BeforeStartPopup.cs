@@ -86,9 +86,9 @@ public class BeforeStartPopup : Popup
 
     public override void OnOpen()
     {
+        this.viewMode = GoodsView.ViewMode.HeartGoldDia;
+        
         Input.multiTouchEnabled = false;
-
-        //this.FooterPanelResizing();
 
         base.OnOpen();
 
@@ -185,8 +185,6 @@ public class BeforeStartPopup : Popup
                 this.BoosterBG.sprite = Boosters[3];
                 break;
         }
-
-        GoodsView.Instance.Show();
     }
 
     public override void OnTriggerOk()
@@ -374,7 +372,6 @@ public class BeforeStartPopup : Popup
             ViewController.OpenBuyHeartPopup(() =>
             {
                 this.Show();
-                GoodsView.Instance.Show();
             });
         }
         else
@@ -479,8 +476,6 @@ public class BeforeStartPopup : Popup
             {
                 this.Show();
                 this.blockPanel.SetActive(false);
-                
-                GoodsView.Instance.Show();
             });
             return;
         }
@@ -501,8 +496,6 @@ public class BeforeStartPopup : Popup
 
         void Enter()
         {
-            GoodsView.Instance.Hide();
-            
             //인게임 진입 시도...
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
 
@@ -825,8 +818,6 @@ public class BeforeStartPopup : Popup
                         {
                             OnTriggerX();
                         }
-                        
-                        GoodsView.Instance.Show();
                     });
                 }
                 else

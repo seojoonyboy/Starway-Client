@@ -82,8 +82,6 @@ namespace com.snowballs.SWHJ.presenter
             this.myCardView.MyCardMainView.MyCardMainCardView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardThemeSortType));
-            
-            GoodsView.Instance.Hide();
         }
 
         private void BindMainViewEvents()
@@ -203,12 +201,10 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.SelectCard:
                     this.OnSelectCardBack(null);
-                    GoodsView.Instance.Hide();
                     break;
 
                 case STATE.CardBook:
                     this.OnCardBookBack(null);
-                    GoodsView.Instance.Hide();
                     break;
 
                 case STATE.Deck:
@@ -231,22 +227,7 @@ namespace com.snowballs.SWHJ.presenter
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
-            var popup = Popup.Load("HelpPopup", param, (popup, result) =>
-            {
-                if (result.isOnOk)
-                {
-
-                }
-
-                if (param.Code == 65)
-                {
-                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                    showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.Gold);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
-                    GoodsView.Instance.Show(showParam);
-                }
-            });
+            Popup.Load("HelpPopup", param, (popup, result) => { });
         }
 
 
@@ -260,21 +241,13 @@ namespace com.snowballs.SWHJ.presenter
         public void OnMainMyCard(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
-            GoodsView.Instance.Hide();
         }
 
         DG.Tweening.Sequence goodsView;
 
         public void OnDecoration(GameObject go)
         {
-            this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
-
-            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.DecoTicket);
-            showParam.AddShowList(PaymentItem.Gold);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
-            GoodsView.Instance.Show(showParam);
-
+            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
 
             if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
             {
@@ -324,8 +297,8 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.MyCardMainView.MyCardMainCardView.RefreshScroll();
                     this.SetState(STATE.Main);
-                    //GameScene.Instance.InActiveGoodsView();
-                    // this.StateChange(STATE.Main);
+                    
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                     break;
 
                 case STATE.CardBook:
@@ -391,11 +364,7 @@ namespace com.snowballs.SWHJ.presenter
                     });
                 }
                 
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
             });
         }
 
@@ -1007,7 +976,6 @@ namespace com.snowballs.SWHJ.presenter
                             ViewController.OpenRewardPopup(response.data, () =>
                             {
                                 GameStorage.ItemStorage.GetReward(response.data);
-                                GoodsView.Instance.ShowWithScale();
                             });
                         }
                         else

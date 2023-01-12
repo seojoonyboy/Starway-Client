@@ -1108,7 +1108,6 @@ namespace com.snowballs.SWHJ.presenter
 
         public void RefreshGameUI(SceneController.Scene scene)
         {
-            this.goodsView.SceneChangeRefresh(scene);
             this.menuView.SceneChangeRefresh(scene);
         }
 

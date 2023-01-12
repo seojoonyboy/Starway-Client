@@ -121,6 +121,5 @@ public class CardLevelUpResultPopup : Popup
 
                 break;
         }
-       
     }
 }

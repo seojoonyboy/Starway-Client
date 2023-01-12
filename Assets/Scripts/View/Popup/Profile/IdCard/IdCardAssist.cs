@@ -82,7 +82,6 @@ namespace com.snowballs.SWHJ.client.view
             {
                 this.businessPopup.BindEvent(IdCardPopup.EVENT.ClickFilter, (_, _) => { this.OpenIdCardFilter(); });
             });
-            GoodsView.Instance.Hide();
         }
         private void ProcessTapjoy()
         {

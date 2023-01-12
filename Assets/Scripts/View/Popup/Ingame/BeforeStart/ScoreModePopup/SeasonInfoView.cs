@@ -267,10 +267,7 @@ public class SeasonInfoView : MonoBehaviour
         p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
         p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
         
-        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
-        {
-            GoodsView.Instance.Show();
-        });
+        Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) => { });
     }
 
     private void SetState()

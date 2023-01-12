@@ -33,6 +33,8 @@ public class Popup : View
     protected Dictionary<Int32, SystemLocale> systemLocDict;
     protected SystemLocale headerLocale;
 
+    //상단 재화 정보 세팅 (어떻게 보여줄 것인가)
+    protected GoodsView.ViewMode viewMode = GoodsView.ViewMode.None;
 
     [SerializeField] protected Button confirmBtn;
     [SerializeField] protected Button cancelBtn;
@@ -45,10 +47,12 @@ public class Popup : View
     [SerializeField] protected TextMeshProUGUI context;
     [SerializeField] protected TextMeshProUGUI sideContext;
     [SerializeField] protected TextMeshProUGUI yesBtnText, noBtnText;
-
     #endregion
 
-    
+    public GoodsView.ViewMode GetViewMode()
+    {
+        return this.viewMode;
+    }
 
     protected virtual void Awake()
     {
@@ -129,12 +133,6 @@ public class Popup : View
             return null;
         }
 
-        if ((SceneController.currentSceneSceneId != SceneController.Scene.Shop) ||
-            (SceneController.currentSceneSceneId != SceneController.Scene.MyCard))
-        {
-            GoodsView.Instance.Hide();
-        }
-
         string path = basePath + popupName;
         Popup prefab = Resources.Load<Popup>(path);
         if (prefab == null)
@@ -183,7 +181,8 @@ public class Popup : View
         PopupRoot.Instance.AddPopup(popup);
         popup.Open(parms, callback, loadedCallback);
         popup.OnOpen();
-
+        PopupRoot.Instance.RefreshGoodsView();
+        
         return popup;
     }
 
@@ -304,8 +303,6 @@ public class Popup : View
 
         if (this.closeBtn)
             this.closeBtn.gameObject.SetActive(param.isCloseBtnNeed);
-        
-        this.CheckIngameBeforePopupGoodsViewCondition();
     }
 
     #region Inspector connect functions
@@ -365,63 +362,6 @@ public class Popup : View
         if (!PopupRoot.Instance.IsPopupExist())
         {
             PopupRoot.Instance.enabled = false;
-        }
-        
-        this.CheckGoodsViewCondition();
-    }
-
-    private void CheckGoodsViewCondition()
-    {
-        if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
-        {
-            if (!PopupRoot.Instance.IsPopupExist())
-            {
-                GoodsView.Instance.Show();
-                GoodsView.Instance.MailBox.SetActive(true);
-            }
-            else
-            {
-                this.CheckIngameBeforePopupGoodsViewCondition();
-            }
-        }
-        else
-        {
-            if(SceneController.currentSceneSceneId == SceneController.Scene.MyCard) return;
-            if(SceneController.currentSceneSceneId == SceneController.Scene.ArtBook) return;
-
-            if (PopupRoot.Instance.FindPopup("SelectEventCardPopup") != null)
-                return;
-            if (PopupRoot.Instance.FindPopup("AlarmEventCardPopup") != null)
-                return;
-
-            GoodsView.Instance.ShowWithScale();
-        }
-    }
-
-    private void CheckIngameBeforePopupGoodsViewCondition()
-    {
-        //시작 직전 팝업이 떠 있는 상태에서는 GoodsView를 강제로 유지시켜 준다.
-        if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
-        {
-            GoodsView.Instance.Show();
-        }
-        
-        else if (PopupRoot.Instance.FindPopup("BeforeStartScoreModePopup") != null)
-        {
-            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.Clover);
-            showParam.AddShowList(PaymentItem.Gold);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
-            GoodsView.Instance.Show(showParam);
-        }
-                
-        else if (PopupRoot.Instance.FindPopup("BeforeStartScoreModeDetailPopup") != null)
-        {
-            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.Clover);
-            showParam.AddShowList(PaymentItem.Gold);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
-            GoodsView.Instance.Show(showParam);
         }
     }
 

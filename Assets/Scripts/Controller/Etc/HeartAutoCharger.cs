@@ -60,6 +60,11 @@ public class HeartAutoCharger : MonoBehaviour
         catch (Exception) { }
     }
 
+    private void OnEnable()
+    {
+        this.CheckCondition();
+    }
+
     private DateTime? focusOutTime;                                 //백그라운드로 빠져나갈 당시 DateTime
     private DateTime? focusOutChargeRefTime;                        //백그라운드로 빠져나갈 당시 서버 충전 시작 시간
     private DateTime? focusOutNextHeartChargeTime;                  //백그라운드로 빠져나갈 당시 하트 1개 충전예정 시간

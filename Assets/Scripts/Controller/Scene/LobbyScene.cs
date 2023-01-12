@@ -532,8 +532,8 @@ namespace com.snowballs.SWHJ.presenter
                 return;
             }
 
-            GameScene.Instance.GoodsView.Hide();
-
+            GameScene.Instance.GoodsView.gameObject.SetActive(false);
+            
             //인게임 진입시작...
             GameScene.Instance.MaskController.OnFadeIn(false, () =>
             {
@@ -581,8 +581,6 @@ namespace com.snowballs.SWHJ.presenter
                     return;
                 }
             }
-
-            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
             
             BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
             if (GameStorage.ScoreModeStorage.NotExpiredSeasons == null || GameStorage.ScoreModeStorage.NotExpiredSeasons.Count == 0)
@@ -616,18 +614,11 @@ namespace com.snowballs.SWHJ.presenter
                         {
                             LoadingIndicator.Hide();
 
-                            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                            showParam.AddShowList(PaymentItem.Clover);
-                            showParam.AddShowList(PaymentItem.Gold);
-                            showParam.AddShowList(PaymentItem.FreeDiamond);
-                            GoodsView.Instance.Show(showParam);
+                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                             
                             Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
                             {
-                                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
-
                                 GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                                GoodsView.Instance.Show();
                             });
                         }
                         else
@@ -635,21 +626,14 @@ namespace com.snowballs.SWHJ.presenter
                             CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
                             {
                                 LoadingIndicator.Hide();
-                                
-                                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                                showParam.AddShowList(PaymentItem.Clover);
-                                showParam.AddShowList(PaymentItem.Gold);
-                                showParam.AddShowList(PaymentItem.FreeDiamond);
-                                GoodsView.Instance.Show(showParam);
+
+                                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
                                 
                                 if (success)
                                 {
                                     Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
                                     {
-                                        GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
-
                                         GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                                        GoodsView.Instance.Show();
                                     });
                                 }
                                 else
@@ -818,7 +802,6 @@ namespace com.snowballs.SWHJ.presenter
             InGameController.isScoreModeSelected = false;
             
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
-            GameScene.Instance.GoodsView.Show();
             
             // 1. 인게임에서 사용할 아이템 선택 팝업
             // 2. FadeIn 연출
@@ -924,7 +907,6 @@ namespace com.snowballs.SWHJ.presenter
             }
             
             GameScene.Instance.LockBackButton();
-            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
             GoodsView.Instance.HideHeartPlusIcon();
             
             Popup.Load("Ingame/BeforeStartPopup", p, (popup, result) =>
@@ -964,8 +946,6 @@ namespace com.snowballs.SWHJ.presenter
                 else
                 {
                     GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                    GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
-                    GoodsView.Instance.Show();
                     GoodsView.Instance.ShowHeartPlusIcon();
                 }
             });
@@ -1206,7 +1186,6 @@ namespace com.snowballs.SWHJ.presenter
                     this.OpenEventNoticePopups(() => 
                     {
                         this.CheckSubscriptionPopup();
-                        GoodsView.Instance.Show();
                     });
 
                     //다가올(예정) 이벤트를 대기한다.

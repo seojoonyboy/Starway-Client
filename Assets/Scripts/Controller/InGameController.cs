@@ -924,7 +924,6 @@ public class InGameController : BaseController
                 if ((ResponseCode)responseDto.code == ResponseCode.GameCurrencyNotEnough)
                 {
                     LoadingIndicator.Hide();
-                    GameScene.Instance.GoodsView.Show();
                     
                     int notEnoughPopupCode = 0;
                     if (itemProductionCode == (int)PaymentItem.Gold)
@@ -1032,8 +1031,6 @@ public class InGameController : BaseController
             //이어하기 진행
             if (result.isOnOk)
             {
-                GameScene.Instance.GoodsView.Hide();
-                
                 int stagePurchaseInfoCode = 1;
                 if (this.stage.retryCount == 0) stagePurchaseInfoCode = 1;
                 else if (this.stage.retryCount == 1) stagePurchaseInfoCode = 2;
@@ -1128,7 +1125,10 @@ public class InGameController : BaseController
                 
                     Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                     {
-                        SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                        SceneController.OpenScene(SceneController.Scene.Lobby, () =>
+                        {
+                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                        });
                             
                         GameScene.Instance.UnLockBackButton();
                         Input.multiTouchEnabled = true;
@@ -1143,9 +1143,6 @@ public class InGameController : BaseController
 
     private void OpenNormalModeFinalFailedPopup()
     {
-        GameScene.Instance.GoodsView.gameObject.SetActive(true);
-        GameScene.Instance.GoodsView.Show();
-        
         //최종 실패
         ResultFailPopup.Params p = new ResultFailPopup.Params();
 
@@ -1194,8 +1191,7 @@ public class InGameController : BaseController
 
         // Tapjoy Custom Event.
         CommonProcessController.TrackEvent("StagePlay", "fail_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), 1);
-
-
+        
         Popup.Load("Ingame/ResultFailPopup", p, (popup, result) =>
         {
             //다시하기 수락한 경우
@@ -1218,8 +1214,6 @@ public class InGameController : BaseController
                 //처음부터 다시 시작
                 Debug.Log("<color=green>Reload Ingame!!!</color>");
                 this.stage.Clear();
-                
-                GameScene.Instance.GoodsView.Hide();
 
                 List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
@@ -1253,8 +1247,6 @@ public class InGameController : BaseController
             else
             {
                 isLocked = true;
-                
-                GameScene.Instance.GoodsView.Hide();
 
                 List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
@@ -1342,13 +1334,9 @@ public class InGameController : BaseController
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ConfirmWithIconPopup.Params p = new ConfirmWithIconPopup.Params();
         
-        GameScene.Instance.GoodsView.Hide();
         //스코어 모드인 경우
         if (InGameController.isScoreModeSelected)
         {
-            GameScene.Instance.GoodsView.gameObject.SetActive(true);
-            GameScene.Instance.GoodsView.Show();
-        
             CommonProcessController.PlayButtonSound();
             
             p.Code = 104;
@@ -1480,9 +1468,6 @@ public class InGameController : BaseController
         BroadcastTunnel<string, int>
             .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
         
-        GameScene.Instance.GoodsView.gameObject.SetActive(true);
-        GameScene.Instance.GoodsView.Show();
-        
         CommonProcessController.PlayButtonSound();
         
         p.Code = 24;
@@ -1521,8 +1506,6 @@ public class InGameController : BaseController
             //자원을 잃게 된다는 팝업
             Popup.Load("System/ConfirmWithIconPopup", p, (obj, res) =>
             {
-                GameScene.Instance.GoodsView.Hide();
-            
                 //그래도 나가기를 원한다면...
                 if (res.isOnOk)
                 {

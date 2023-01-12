@@ -21,7 +21,5 @@ public class HelpPopup : Popup
         Params param = (Params)this.paramBuffer;
 
         this.helpImage.SetTexture(param.helpPath);
-        
-        GoodsView.Instance.Hide();
     }
 }

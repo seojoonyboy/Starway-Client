@@ -55,6 +55,8 @@ public class ResultFailPopup : Popup
 
     public override void OnOpen()
     {
+        this.viewMode = GoodsView.ViewMode.HeartGoldDia;
+        
         base.OnOpen();
         InGameController.isLocked = true;
         
@@ -65,7 +67,6 @@ public class ResultFailPopup : Popup
         missionHeaderText.text = LocaleController.GetSystemLocale(320);
 
         GameScene.Instance.GoodsView.gameObject.SetActive(true);
-        GameScene.Instance.GoodsView.Show();
         
         this.InitMissionIcons();
         // this.LoadStoreData(25);
@@ -81,8 +82,6 @@ public class ResultFailPopup : Popup
         {
             this.packageItem.gameObject.SetActive(false);
         }
-        
-        GoodsView.Instance.Show();
     }
     
     public void OnRefreshUnlimited()

@@ -43,9 +43,6 @@ namespace com.snowballs.SWHJ.presenter
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
-            
-            StartCoroutine(DoAfter(0.25f));
-            
         }
 
         private void Start()
@@ -112,7 +109,6 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Main:
                     LoadingIndicator.Show();
-                    GoodsView.Instance.Show();
                     SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
                     break;
             }
@@ -165,14 +161,13 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
         }
-        
-        IEnumerator DoAfter(float sec)
+
+        public ShopView.ToggleType GetCurrentToggleType()
         {
-            yield return new WaitForEndOfFrame();
-            GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            ShopView shopView = mainSceneView as ShopView;
+            return shopView.GetCurrentToggleType;
         }
-        
-        
+
         void OnRecommendDetailPopup(int dataIndex)
         {
             var item = GameStorage.StoreStorage.RecommendStoreDisplayList[dataIndex];
@@ -449,7 +444,6 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnRecommendView(GameObject go)
         {
-            GameScene.Instance.GoodsView.Show();
             GameStorage.StoreStorage.UpdateRecommendStoreDataList();
 
             var data = GameStorage.StoreStorage.RecommendStoreDisplayList;
@@ -472,23 +466,22 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.OnRecommendDetailPopup(dataIndex);
             });
+            
+            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
         }
 
         void OnResourceView(GameObject go)
         {
-            GameScene.Instance.GoodsView.Show();
             this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
+            
+            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
         }
 
         void OnMileageView(GameObject go)
         {
-            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.Heart);
-            showParam.AddShowList(PaymentItem.Gold);
-            showParam.AddShowList(PaymentItem.Mileage);
-            GoodsView.Instance.Show(showParam);
-            
             this.shopView.MileagePanelView.Refresh(GetMileagePanelViewParam());
+            
+            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldMileage);
         }
 
         void OnRecommend(GameObject go)

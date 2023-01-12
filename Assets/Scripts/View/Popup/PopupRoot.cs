@@ -35,6 +35,22 @@ namespace com.snowballs.SWHJ.client.view
                 canvasBG.enabled = false;
             }
             Destroy(popup.gameObject);
+            
+            this.RefreshGoodsView();
+        }
+
+        public void RefreshGoodsView()
+        {
+            if (this.IsPopupExist())
+            {
+                var viewMode = LastPopup.GetViewMode();
+                GoodsView.Instance.ChangeTopView(viewMode);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+            }
+            else
+            {
+                SceneController.RefreshTopView();
+            }
         }
 
         public bool IsPopupExist()
@@ -90,33 +106,14 @@ namespace com.snowballs.SWHJ.client.view
                 popupList[popupList.Count - 1].ForcedClose();
                 CloseForcedAllPopup();
             }
-            else
-            {
-
-            }
-           /* for (int i = popupList.Count; i >= 0; i--)
-            {
-                popupList[i - 1].ForcedClose();
-
-                this.popupList.Remove(popupList[i - 1]);
-            }*/
             popupList.Clear();
-            /*foreach (Popup popup in popupList)
-            {
-                popup.ForcedClose();
-                this.popupList.Remove(popup);
-            }*/
-            /*foreach (Popup popup in popupList)
-            {
-                popup.ForcedClose();
-            }
-            popupList.Clear();*/
         }
 
         public float GetWidth()
         {
             return this.GetComponent<RectTransform>().rect.width;
         }
+        
         public float GetHeight()
         {
             return this.GetComponent<RectTransform>().rect.height;

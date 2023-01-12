@@ -82,6 +82,8 @@ public class BeforeStartScoreModePopup : Popup
 
     public override void OnOpen()
     {
+        this.viewMode = GoodsView.ViewMode.CloverGoldDia;
+        
         base.OnOpen();
 
         Params pB = this.paramBuffer as Params;
@@ -318,12 +320,7 @@ public class BeforeStartScoreModePopup : Popup
                 Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
                 {
                     this.Show();
-                    GoodsView.Instance.Show();
                 });
-            }
-            else
-            {
-              
             }
         });      
     }

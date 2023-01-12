@@ -24,20 +24,20 @@ using BestHTTP.Extensions;
 public class RenewMyinfoPopup : Popup
 {
     public static RenewMyinfoPopup instance;
-    
+
     [SerializeField] private DOTweenAnimation closeBtnAnim;
     [SerializeField] private DOTweenAnimation configBtnAnim;
 
     [SerializeField] private TMPro.TMP_InputField nickNameInputField;
     [SerializeField] private TMPro.TMP_InputField uidInputField;
-    
+
     [SerializeField] private MyInfoSubPanelView[] subPanelViews;
     [SerializeField] private TextMeshProUGUI userLevel;
 
-    [Header("로컬라이즈 대상 텍스트들")]    
-    [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;    
+    [Header("로컬라이즈 대상 텍스트들")]
+    [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;
     [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;
-    [SerializeField] private TextMeshProUGUI profileText, businesscardText;    
+    [SerializeField] private TextMeshProUGUI profileText, businesscardText;
 
     [SerializeField] private RoundPortraitView portraitView;
 
@@ -85,7 +85,7 @@ public class RenewMyinfoPopup : Popup
         public List<CardGradeType> cardGrade;
         public WWWFile.DownloadPath magazinePath;
     }
-     
+
 
     public enum ToggleType
     {
@@ -97,7 +97,7 @@ public class RenewMyinfoPopup : Popup
     private void Start()
     {
         instance = this;
-        
+
         BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
         BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.IdCardChanged", this.OnIdCardChanged);
 
@@ -112,7 +112,7 @@ public class RenewMyinfoPopup : Popup
             businessCardIDefalut.gameObject.SetActive(true);
             businessCardImage.gameObject.SetActive(false);
         }
-        
+
         MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1f, popup);
     }
 
@@ -165,22 +165,22 @@ public class RenewMyinfoPopup : Popup
         uidInputField.text = playerStorage.PlayerUID;
 
         userLevel.text = playerStorage.GetCurrentNormalStageLevel.ToString();
-        
 
-        this.SetLocales();        
+
+        this.SetLocales();
 
         RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
 
         ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         int equipedProfile = playerStorage.EquipedProfile;
-        
+
         if (equipedProfile != 0)
         {
             var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-            TextureController.GetTexture(downloadPath, false, (boolRes, texture) => 
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
             {
                 if (boolRes)
                     portraitViewParams.mainImage = texture;
@@ -211,14 +211,14 @@ public class RenewMyinfoPopup : Popup
             this.magazineOff.gameObject.SetActive(true);
         }
 
-        int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;        
-        
+        int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;
+
     }
 
     private void SetLocales()
     {
         Params pB = (Params)paramBuffer;
-        
+
         if (pB.uidHeaderLocaleCode.HasValue)
         {
             this.uidHeaderText.text = this.GetSystemLocale(pB.uidHeaderLocaleCode.Value);
@@ -233,8 +233,8 @@ public class RenewMyinfoPopup : Popup
         {
             this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
         }
-        
-        
+
+
         if (pB.magazineHeaderLocaleCode.HasValue)
         {
             this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
@@ -249,7 +249,7 @@ public class RenewMyinfoPopup : Popup
         {
             this.businesscardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
         }
-        
+
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
         if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
         {
@@ -265,7 +265,7 @@ public class RenewMyinfoPopup : Popup
             string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
             Debug.Log(localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString()));
             this.totalValue.text = localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
-        }                
+        }
     }
 
     private void ReOpen()
@@ -545,7 +545,7 @@ public class RenewMyinfoPopup : Popup
                     }
                 }
 
-                
+
 
 
                 CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
@@ -572,7 +572,7 @@ public class RenewMyinfoPopup : Popup
                         LoadingIndicator.Hide();
 
                         GameStorage.MyCardStorage.SetBestLeaderCard(leader);
-                        
+
                         RenewMyinfoPopup.Params P = new RenewMyinfoPopup.Params();
 
                         P.cardParams = this.GetLeaderCardParam();
@@ -580,34 +580,32 @@ public class RenewMyinfoPopup : Popup
                         for (int i = 0; i < GameStorage.MyCardStorage.BestLeaderCards.Count; i++)
                         {
                             this.cards[i].Refresh(P.cardParams[i]);
-                        }                        
+                        }
                     }
                     else
                     {
                         LoadingIndicator.Hide();
-                        // 예외 처리 필요. 
-                        // 팝업을 띄우던가                       
+                        // 예외 처리 필요.
+                        // 팝업을 띄우던가
                     }
                 });
-                
+
                 if (GameStorage.MyCardStorage.GetBestLeaderCardCount() == 0 && isAllNull)
                 {
-                    this.Show();                    
+                    this.Show();
                     return;
                 }
                 else
                 {
                     Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
                 }
-                
+
                 this.Show();
-            }  
+            }
             else
             {
                 this.Show();
             }
-            
-            GoodsView.Instance.Hide();
         });
     }
 

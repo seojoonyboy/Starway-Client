@@ -39,8 +39,6 @@ public class CardMessageInputPopup : Popup
 
         placeholder.text = param.placeholderText;
         inputField.characterLimit = param.LimitCount;
-        
-        GoodsView.Instance.Hide();
     }
 
     public void OnCliCkConfirm()

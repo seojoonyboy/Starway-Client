@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -71,72 +66,31 @@ public class BuyUnlimitedPopup : Popup
 
         if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
         {
-            if (!InGameController.isScoreModeSelected)
-            {
-                GoodsView.Instance.Show();
-            }
-            else
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.Clover);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
-            }
+            this.viewMode = !InGameController.isScoreModeSelected ? 
+                GoodsView.ViewMode.HeartGoldDia : 
+                GoodsView.ViewMode.CloverGoldDia;
         }
         else
         {
-            if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
-            {
-                GoodsView.Instance.Show();
-            }
-            else
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.Clover);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
-            }
+            this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartPopup") != null ? 
+                GoodsView.ViewMode.HeartGoldDia : 
+                GoodsView.ViewMode.CloverGoldDia;
         }
     }
 
-
     public void OnClickBuyUnlimited()
     {
-        SBDebug.Log("OnClickBuyUnlimited!");
-
         if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
         {
-            if (!InGameController.isScoreModeSelected)
-            {
-                GoodsView.Instance.Show();
-            }
-            else
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.Clover);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
-            }
+            this.viewMode = !InGameController.isScoreModeSelected ? 
+                GoodsView.ViewMode.HeartGoldDia : 
+                GoodsView.ViewMode.CloverGoldDia;
         }
         else
         {
-            if (PopupRoot.Instance.FindPopup("BeforeStartPopup") != null)
-            {
-                GoodsView.Instance.Show();
-                GoodsView.Instance.ShowWithScale();
-            }
-            else
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.Clover);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
-                GoodsView.Instance.ShowWithScale();
-            }
+            this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartPopup") != null ? 
+                GoodsView.ViewMode.HeartGoldDia : 
+                GoodsView.ViewMode.CloverGoldDia;
         }
 
         Params param = (Params)this.paramBuffer;

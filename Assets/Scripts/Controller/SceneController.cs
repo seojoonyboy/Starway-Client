@@ -1,14 +1,15 @@
-using com.snowballs.SWHJ.presenter;
 using System;
+
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.type;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Assets.Scripts.Particle;
+
 using DG.Tweening;
+
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
 using Unity.VisualScripting;
 
 public class SceneController : MonoBehaviour
@@ -66,14 +67,8 @@ public class SceneController : MonoBehaviour
     public static IEnumerator LoadScene(Scene scene)
     {
         yield return new WaitForSeconds(0.1f);
-        // yield return null;
+        
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(scene.ToString());
-
-        /* do
-         {
-             yield return null;
-         }
-         while (!asyncLoad.isDone);*/
         SceneController.previousSceneId = SceneController.currentSceneSceneId;
 
         asyncLoad.allowSceneActivation = false;
@@ -96,17 +91,6 @@ public class SceneController : MonoBehaviour
             GameScene.Instance.RefreshAudio(scene);
             
             GoodsView.Instance.MailBox.SetActive(scene == Scene.Lobby);
-            
-            
-            
-            if (scene == Scene.Lobby)
-            {
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
-            }
-            else
-            {
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
-            }
         }
 
         SBDebug.Log("Scene Changed");
@@ -119,10 +103,66 @@ public class SceneController : MonoBehaviour
         
         SceneController.currentSceneSceneId = scene;
 
-        // 일단 씬 바뀌면 클리어하게끔 설정. 추후 확인해보고 수정 필요할수도.
-        //TextureController.ClearTextures();
-
         if (openCallback != null)
             SceneController.openCallback();
+        
+        ChangeTopView(scene);
+    }
+
+    private static void ChangeTopView(Scene scene)
+    {
+        switch (scene)
+        {
+            case Scene.EntryScene:
+            case Scene.Game:    
+            case Scene.Title:
+            case Scene.Login:
+            case Scene.ArtBook:
+            case Scene.InGame:
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                break;
+            
+            case Scene.MyCard:
+                //카드 선택
+                if (SceneController.SceneInstance.State == 4)
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
+                }
+                else
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+                }
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                break;
+
+            case Scene.SelectCard:
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                break;
+            
+            case Scene.Lobby:
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                break;
+            case Scene.Shop:
+                ShopScene shopScene = SceneInstance as ShopScene;
+                var toggleType = shopScene.GetCurrentToggleType();
+                if (toggleType == ShopView.ToggleType.Mileage)
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldMileage);
+                }
+                else
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                }
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                break;
+        }
+    }
+
+    public static void RefreshTopView()
+    {
+        ChangeTopView(SceneController.currentSceneSceneId);
     }
 }

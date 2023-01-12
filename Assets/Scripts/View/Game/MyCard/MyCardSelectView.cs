@@ -715,8 +715,6 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Back, go);
-
-            GoodsView.Instance.Hide();
         }
 
         public void OnClickHelp(GameObject go)

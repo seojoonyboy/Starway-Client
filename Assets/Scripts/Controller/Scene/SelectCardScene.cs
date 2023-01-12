@@ -213,8 +213,6 @@ namespace com.snowballs.SWHJ.presenter
 
                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntrySelectCard);
 
-                    SetGoodsView();
-
                     StartCoroutine(SetMain());
                     break;
             }
@@ -242,8 +240,6 @@ namespace com.snowballs.SWHJ.presenter
             {
                 selectedGachaIndex = dataIndex;
 
-                SetGoodsView();
-
                 this.ScrollViewChanged();
                 this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
                 this.CheckEventState();
@@ -252,28 +248,6 @@ namespace com.snowballs.SWHJ.presenter
             this.ScrollViewChanged();
             this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
     
-        }
-
-        void SetGoodsView()
-        {
-            var type = (GachaType)(GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type);
-
-            if (type == GachaType.Basic)
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.NormalTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Mileage);
-                GoodsView.Instance.Show(showParam);
-            }
-            else
-            {
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.EventTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Mileage);
-                GoodsView.Instance.Show(showParam);
-            }
         }
 
         int ceilingIndex  = 0;
@@ -1226,11 +1200,6 @@ namespace com.snowballs.SWHJ.presenter
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
                     }
-                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                    showParam.AddShowList(PaymentItem.EventTicket);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
-                    showParam.AddShowList(PaymentItem.Mileage);
-                    GoodsView.Instance.Show(showParam);
                 });
             };
 

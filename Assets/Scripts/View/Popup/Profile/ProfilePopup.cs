@@ -67,16 +67,4 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
     {
         this.shadowImage.SetActive(info.Count > this.screenMaxCount);
     }
-    public override void OnTriggerX()
-    {
-        base.OnTriggerX();
-
-        GoodsView.Instance.Hide();
-    }
-    public override void OnTriggerOk()
-    {
-        base.OnTriggerOk();
-
-        GoodsView.Instance.Hide();
-    }
 }

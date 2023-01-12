@@ -76,6 +76,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
 
     public override void OnOpen()
     {
+        this.viewMode = GoodsView.ViewMode.CloverGoldDia;
+        
         base.OnOpen();
         
         Params pB = this.paramBuffer as Params;

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -8,14 +7,8 @@ using TMPro;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
-using DG.Tweening;
 using System.Collections;
 using com.snowballs.SWHJ.presenter;
-using Unity.VisualScripting;
-using System.Web.SessionState;
-using BestHTTP.Extensions;
-//using Newtonsoft.Json.Linq;
-//using static System.Net.Mime.MediaTypeNames;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -27,6 +20,20 @@ namespace com.snowballs.SWHJ.client.view
             Gold,
             Diamond,
             Clover,
+        }
+        
+        public enum ViewMode
+        {
+            None = 0,
+            HeartGoldDia = 1,
+            NormalTicketGoldDia = 2,
+            EventTicketGoldDia = 3,
+            EventTicketDiaMileage = 4,
+            DecoTicketDiaMileage = 5,
+            DecoTicketGoldDia = 6,
+            CloverGoldDia = 7,
+            TicketGoldDia = 8,
+            HeartGoldMileage = 9
         }
 
         [SerializeField] private HorizontalLayoutGroup horizontalLayoutGroup;
@@ -125,31 +132,6 @@ namespace com.snowballs.SWHJ.client.view
         {            
             Instance = this;
             canChangeView = true;
-        }
-        
-        public void SceneChangeRefresh(SceneController.Scene scene)
-        {
-            this.ShowPlusIcon();
-            
-            switch (scene)
-            {
-                case SceneController.Scene.Lobby:
-             //   case SceneController.Scene.SelectCard:
-                case SceneController.Scene.Shop:
-                    this.Show();
-                    break;
-
-                case SceneController.Scene.MyCard:
-                    this.CheckMyCardView();
-                    break;
-                case SceneController.Scene.ArtBook:
-                    this.Hide();
-                    break;
-                
-                case SceneController.Scene.InGame:
-                    this.HidePlusIcon();
-                    break;
-            }
         }
 
         public void HideHeartPlusIcon()
@@ -418,19 +400,73 @@ namespace com.snowballs.SWHJ.client.view
 
         public bool canChangeView = true;
 
-        public void Show(ShowParam p = null)
+        public void ChangeTopView(ViewMode viewMode, bool isActiveMailBox = false)
+        {
+            SBDebug.Log("Test ChangeTopView : {0}", viewMode);
+            
+            ShowParam sP = new ShowParam();
+            sP.showList = new List<PaymentItem>();
+            
+            switch (viewMode)
+            {
+                case ViewMode.None:
+                default:
+                    break;
+                
+                case ViewMode.HeartGoldDia:
+                    sP.showList.Add(PaymentItem.Heart);
+                    sP.showList.Add(PaymentItem.Gold);
+                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    break;
+                
+                case ViewMode.HeartGoldMileage:
+                    sP.showList.Add(PaymentItem.Heart);
+                    sP.showList.Add(PaymentItem.Gold);
+                    sP.showList.Add(PaymentItem.Mileage);
+                    break;
+                
+                case ViewMode.DecoTicketDiaMileage:
+                    sP.showList.Add(PaymentItem.DecoTicket);
+                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    sP.showList.Add(PaymentItem.Mileage);
+                    break;
+                
+                case ViewMode.DecoTicketGoldDia:
+                    sP.showList.Add(PaymentItem.DecoTicket);
+                    sP.showList.Add(PaymentItem.Gold);
+                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    break;
+                
+                case ViewMode.NormalTicketGoldDia:
+                    sP.showList.Add(PaymentItem.NormalTicket);
+                    sP.showList.Add(PaymentItem.Gold);
+                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    break;
+                
+                case ViewMode.EventTicketGoldDia:
+                    sP.showList.Add(PaymentItem.EventTicket);
+                    sP.showList.Add(PaymentItem.Gold);
+                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    break;
+                
+                case ViewMode.CloverGoldDia:
+                    sP.showList.Add(PaymentItem.Clover);
+                    sP.showList.Add(PaymentItem.Gold);
+                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    break;
+            }
+            
+            this.mailBox.SetActive(isActiveMailBox);
+            this.Show(sP);
+        }
+
+        public void Show(ShowParam p)
         {
             if(!canChangeView) return;
             
-            if (p == null)
-            {
-                p = new ShowParam();
-                p.showList = new List<PaymentItem>();
-                
-                p.AddShowList(PaymentItem.Heart);
-                p.AddShowList(PaymentItem.Gold);
-                p.AddShowList(PaymentItem.FreeDiamond);
-            }
+            if(p != null) this.transform.localScale = p.showList.Count > 0 ? 
+                Vector3.one : 
+                Vector3.zero;
             
             this.gold.transform.localScale = Vector3.zero;
             this.heart.transform.localScale = Vector3.zero;
@@ -487,20 +523,6 @@ namespace com.snowballs.SWHJ.client.view
 
                 arrIndex++;
             }
-            
-            this.transform.localScale = Vector3.one;
-        }
-
-        public void Hide()
-        {
-            this.transform.localScale = Vector3.zero;
-        }
-
-        public void ShowWithScale()
-        {
-            if(!canChangeView) return;
-            
-            this.transform.localScale = Vector3.one;
         }
 
         public void ForcedActive(bool isShow)

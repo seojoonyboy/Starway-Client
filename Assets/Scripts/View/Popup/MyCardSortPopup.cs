@@ -21,7 +21,7 @@ public class MyCardSortPopup : Popup
     [SerializeField] private List<ToggleItem> toggleItems;
 
 
-    // ÇöÀç ÆË¾÷¿¡¼­ ¼±ÅÃµÈ SortType.
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½Ë¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ãµï¿½ SortType.
     [HideInInspector]
     public SortType SelectedSortType = SortType.Acquired;
 
@@ -94,18 +94,4 @@ public class MyCardSortPopup : Popup
 
         }
     }
-    public override void OnTriggerX()
-    {
-        base.OnTriggerX();
-
-        GoodsView.Instance.Hide();
-    }
-
-    public override void OnTriggerOk()
-    {
-        base.OnTriggerOk();
-
-        GoodsView.Instance.Hide();
-    }
-
 }

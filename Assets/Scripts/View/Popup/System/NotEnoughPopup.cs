@@ -35,6 +35,22 @@ public class NotEnoughPopup : Popup
         {
             this.packageItem.gameObject.SetActive(false);
         }
+        
+        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
+        {
+            this.viewMode = !InGameController.isScoreModeSelected ? 
+                GoodsView.ViewMode.HeartGoldDia : 
+                GoodsView.ViewMode.CloverGoldDia;
+        }
+        else
+        {
+            if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
+            {
+                this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartPopup") != null ? 
+                    GoodsView.ViewMode.HeartGoldDia : 
+                    GoodsView.ViewMode.CloverGoldDia;
+            }
+        }
     }
     
     public void OnClickBuyRecommend()

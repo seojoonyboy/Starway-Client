@@ -62,13 +62,13 @@ public class ContinueAskPopup : Popup
 
     public override void OnOpen()
     {
+        this.viewMode = GoodsView.ViewMode.HeartGoldDia;
+        
         base.OnOpen();
-
         GameScene.Instance.GoodsView.gameObject.SetActive(true);
 
         Params pB = (Params)this.paramBuffer;
-
-
+        
         this.revokeText.text = pB.revokeText;
 
         this.mainImage.SetTexture(pB.imagePath);
@@ -109,7 +109,6 @@ public class ContinueAskPopup : Popup
 
 
         this.SetMainUI(pB.currentRetryCount);
-        GoodsView.Instance.Show();
     }
 
     public override void OnTriggerOk()
