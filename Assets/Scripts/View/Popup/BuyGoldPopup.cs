@@ -69,6 +69,19 @@ public class BuyGoldPopup : Popup
         {
             this.packageItem.gameObject.SetActive(false);
         }
+        
+        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame)
+        {
+            this.viewMode = !InGameController.isScoreModeSelected ? 
+                GoodsView.ViewMode.HeartGoldDia : 
+                GoodsView.ViewMode.CloverGoldDia;
+        }
+        else
+        {
+            this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartPopup") != null ? 
+                GoodsView.ViewMode.HeartGoldDia : 
+                GoodsView.ViewMode.CloverGoldDia;
+        }
     }
 
 
