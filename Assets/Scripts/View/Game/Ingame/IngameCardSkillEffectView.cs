@@ -53,24 +53,18 @@ namespace com.snowballs.SWHJ.client.view
         
         IEnumerator MoveTask(Vector2 moveTo)
         {
+            SBDebug.Log("moveTo : " + moveTo);
+            
             float duration = 1.0f;
             GameObject tailObj = Instantiate(this.paramBuffer.tailPrefab, this.paramBuffer.parent);
 
             yield return new WaitForSeconds(0.1f);
             tailObj.transform.position = this.paramBuffer.from;
             tailObj.GetComponent<ParticleSystem>().Play();
-            tailObj.transform.DOMove(moveTo, duration, false).SetEase(Ease.InOutQuad);
-            yield return new WaitForSeconds(duration + 0.2f);
+            tailObj.transform.DOLocalMove(moveTo, duration, false).SetEase(Ease.InOutQuad);
+            yield return new WaitForSeconds(duration + 0.3f);
             
             Destroy(tailObj);
-            
-            GameObject endEffect = Resources.Load("GUI/Fx/Prefabs/Ingame/Fx_skillBegin") as GameObject;
-            
-            GameObject endObj = Instantiate(endEffect, this.paramBuffer.parent);
-            endObj.transform.position = this.paramBuffer.moveTo;
-            endObj.name = "Fx_skillBegin";
-            SelfDestroy selfDestroy = endObj.AddComponent<SelfDestroy>();
-            selfDestroy.interval = 0.5f;
         }
 
         //종료 이펙트
