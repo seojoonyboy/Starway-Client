@@ -4434,6 +4434,7 @@ MonoBehaviour:
   mainImages:
   - {fileID: 21300000, guid: 1e0957d0a3fbbf343946e57e4c902466, type: 3}
   - {fileID: 21300000, guid: 70c06c505f843b942a6a8de951e516eb, type: 3}
+  targetImage: {fileID: 518374343}
   animator: {fileID: 1317258386}
   animEventController: {fileID: 1317258384}
 --- !u!95 &1317258386
