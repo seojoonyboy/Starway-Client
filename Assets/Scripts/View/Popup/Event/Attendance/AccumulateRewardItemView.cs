@@ -123,7 +123,8 @@ public class AccumulateRewardItemView : MonoBehaviour
         }
         
         if(this.isReceived) return;
-
+        if(this.descriptionModal.gameObject.activeSelf) return;
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
         AttendanceRewardDescriptionModal.Params modalParam = new AttendanceRewardDescriptionModal.Params();
