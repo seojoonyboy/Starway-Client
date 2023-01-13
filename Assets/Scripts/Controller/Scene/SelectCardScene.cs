@@ -591,36 +591,7 @@ namespace com.snowballs.SWHJ.presenter
                     beforeCurrency = (int)GameStorage.PlayerStorage.Diamond;
                     price = SBDataSheet.Instance.GetCardGachaPriceListByBundle(storeData.N1Price).Find(x => x.PriceItem == (int)PaymentItem.FreeDiamond).Value;
                 }
-            }
-
-            //  this.action = action;
-
-
-            // i++;
-
-            // 테스트 임시용.
-            /*if (this.selectCardView.VideoPlayer.isPrepared)
-            {
-                action(() =>
-                {
-
-                });
-            }
-            else
-            {
-                LoadingIndicator.Show();
-                this.selectCardView.VideoPlayer.Prepare();
-            }*/
-            // return;
-            /* StartCoroutine(PrepareVideo(() =>
-             {
-                 LoadingIndicator.Hide();
-                 action(() =>
-                 {
-
-                 });
-             }));
-             return;*/
+            }     
 
             if (currencyItem == PaymentItem.FreeDiamond)
             {
@@ -647,6 +618,23 @@ namespace com.snowballs.SWHJ.presenter
 
             Action apiAction = () =>
             {
+                var now = SBTime.Instance.ServerTime;
+
+                if (now < GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].SellStartAt ||
+                    now > GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].SellEndAt)
+                {
+                    ViewController.OpenConfirmPopup(44, (isOk) =>
+                    {
+                        LoadingIndicator.Show();
+                        SceneController.OpenScene(SceneController.Scene.SelectCard, () =>
+                        {
+                            LoadingIndicator.Hide();
+                        });
+                    });
+
+                    return;
+                }
+
                 GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItem, beforeCurrency);
 
                 RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
