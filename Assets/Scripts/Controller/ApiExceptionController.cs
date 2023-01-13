@@ -100,7 +100,7 @@ public static class ApiExceptionController
                             {
                                 LoadingIndicator.Hide();
                             }
-                            ViewController.OpenConfirmPopup("알림","광고 보상을 받을 수 없습니다.", (isOk) =>
+                            ViewController.OpenConfirmPopup(128, (isOk) =>
                             {
                                 
                             });
