@@ -49,6 +49,8 @@ public class AttendanceCheckPopup : Popup
     {
         base.OnOpen();
         this.LoadingData();
+        
+        Input.multiTouchEnabled = false;
     }
 
     public new class Params : Popup.Params
@@ -410,6 +412,8 @@ public class AttendanceCheckPopup : Popup
     public override void OnTriggerX()
     {
         base.OnTriggerX();
+
+        Input.multiTouchEnabled = true;
     }
 
     private void OnEndTime()
