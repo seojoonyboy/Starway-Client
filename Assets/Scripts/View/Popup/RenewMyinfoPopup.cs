@@ -99,6 +99,7 @@ public class RenewMyinfoPopup : Popup
         instance = this;
         
         BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
+        BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.IdCardChanged", this.OnIdCardChanged);
 
         if (GameStorage.PlayerStorage.PlayerDto.idCard != 0)
         {
@@ -120,6 +121,7 @@ public class RenewMyinfoPopup : Popup
         base.Close();
 
         BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
+        BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.IdCardChanged", this.OnIdCardChanged);
     }
 
     private void OnProfileChanged(int profileCode)
@@ -135,6 +137,20 @@ public class RenewMyinfoPopup : Popup
         {
             portraitViewParams.mainImage = texture;
             portraitView.Refresh(portraitViewParams);
+        });
+    }
+    private void OnIdCardChanged(int idCode)
+    {
+        IDCardInfoStorage profileStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
+        var profileImagePath = profileStorage.GetIDCardImagePath(idCode);
+
+        WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+        TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+        {
+            businessCardImage.gameObject.SetActive(true);
+            businessCardIDefalut.gameObject.SetActive(false);
+            businessCardImage.GetComponent<RawImage>().texture = texture;
         });
     }
 
@@ -461,49 +477,12 @@ public class RenewMyinfoPopup : Popup
     {
         TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
-        MyProfileAssist.Open();
+        ProfileAssist.Open();
     }
 
-    public void businessCard()
+    public void IdCard()
     {
-        BusinessPopup.Params p = new BusinessPopup.Params();
-        p.Code = 122;
-        p.yesBtnLocaleCode = 622;
-        p.sideContextLocaleCode = 621;
-
-        Popup.Load("Profile/BusinessCard/BusinessPopup", p, (popup, result) => {
-
-            if (result.isOnOk)
-            {
-                BusinessPopup.sortCount = 2;
-
-                var networkManager = GameScene.Instance.NetworkManager;
-
-                CodeIndexDto[] codeValueDtos = new CodeIndexDto[1]
-                {
-                    new CodeIndexDto( GameStorage.PlayerStorage.PlayerDto.idCard, 0)
-                };
-                SonPlayerEquipDto codeDto = new SonPlayerEquipDto(false, EquipType.ID_CARD, EquipKind.NORMAL, codeValueDtos);
-                RequestDto<SonPlayerEquipDto> req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-
-                networkManager.Equip(req, dto =>
-                {
-                    if (GameStorage.PlayerStorage.PlayerDto.idCard != 0)
-                    {
-                        businessCardImage.gameObject.SetActive(true);
-                        businessCardIDefalut.gameObject.SetActive(false);
-                        businessCardImage.GetComponent<RawImage>().SetTexture(
-                        TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));                        
-                    }
-                });
-            }
-            else if (result.isOnX)
-            {
-                BusinessPopup.sortCount = 2;
-            }
-            
-            GoodsView.Instance.Hide();
-        });
+        IdCardAssist.Open();
     }
 
     public void OnNoticeButton()

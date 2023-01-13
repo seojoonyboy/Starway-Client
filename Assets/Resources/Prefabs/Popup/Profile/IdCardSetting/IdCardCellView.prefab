@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7412965174767370904}
   - component: {fileID: -8101432448688650069}
   m_Layer: 5
-  m_Name: BusinessCellView
+  m_Name: IdCardCellView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

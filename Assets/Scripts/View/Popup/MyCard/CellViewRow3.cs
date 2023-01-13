@@ -35,6 +35,17 @@ namespace com.snowballs.SWHJ.client.view
             // cast the data as headerData and store the reference
             this.row3Data = data as Row3Data;
             
+            if (IdCardAssist.sortCount == 0)
+            {
+                toggle1.isOn = true;
+                this.row3Data.isOn1 = toggle1.isOn;
+            }
+            if (IdCardAssist.sortCount == 1)
+            {
+                toggle2.isOn = true;
+                this.row3Data.isOn2 = toggle2.isOn;
+            }
+            
             this.RefreshCellView();
         }
 

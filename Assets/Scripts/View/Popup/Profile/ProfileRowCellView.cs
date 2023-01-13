@@ -12,14 +12,14 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private RawImage mainIconImage;
         [SerializeField] private Button button;
-        private MyProfileAssist.Params _data;
+        private ProfileAssist.Params _data;
 
         private enum EVENT
         {
             Click,
         }
-        private void Start() => this.BindEvent(EVENT.Click, (_, _) => MyProfileAssist.instance.OpenProfileSelectPopup(_data));
-        public void SetData(MyProfileAssist.Params data)
+        private void Start() => this.BindEvent(EVENT.Click, (_, _) => ProfileAssist.instance.OpenProfileSelectPopup(_data));
+        public void SetData(ProfileAssist.Params data)
         {
             this._data = data;
 

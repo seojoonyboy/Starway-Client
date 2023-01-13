@@ -1868,8 +1868,8 @@ public static class ViewController
         switch (Type)
         {
             case myinfoType.Profile:
-                var param = (Data as MyProfileSelectView.Params);
-                var _data = (beforeData as MyProfileAssist.Params);
+                var param = (Data as ProfileManagePopup.Params);
+                var _data = (beforeData as ProfileAssist.Params);
 
                 param.profileCode = _data.profileCode;
                 param.desLocale = _data.desLocale;
@@ -1907,7 +1907,16 @@ public static class ViewController
                 }
                 return param;
             default:
-                var idCardData = (Data as BusinessManagePopup.Params);
+                var idCardData = (Data as IdCardManagePopup.Params);
+                var data = (beforeData as IdCardPopup.Params);
+
+                idCardData.idCode = data.idCode;
+                idCardData.desLocale = data.desLocale;
+                idCardData.idIndex = data.idIndex;
+                idCardData.isLocked = data.isLocked;
+                idCardData.isEquipped = data.isEquipped;
+                idCardData.path = data.path;
+
                 switch (idCardData.isEquipped, idCardData.isLocked)
                 {
                     case (true, true):

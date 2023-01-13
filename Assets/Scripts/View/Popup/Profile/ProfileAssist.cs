@@ -9,16 +9,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using com.snowballs.SWHJ.Ext.Event;
-using Assist = MyProfileAssist;
+using Assist = ProfileAssist;
 using Snowballs.Sheets.Data;
 
-public class MyProfileAssist 
+public class ProfileAssist 
 {
     public static Assist instance;
     
     private const int standardData = 2;
-    private const string myProfileSelectPopupPath = "Profile/ProfileSetting/MyProfileSelectPopup";
-    private const string myProfilePopupPath = "Profile/ProfileSetting/MyProfilePopup";
+    private const string myProfileSelectPopupPath = "Profile/ProfileSetting/ProfileManagePopup";
+    private const string myProfilePopupPath = "Profile/ProfileSetting/ProfilePopup";
     private const string myCardFilterPopupPath = "MyCardFilterPopup";
     private readonly List<int> selectMember = new ();
     
@@ -29,14 +29,14 @@ public class MyProfileAssist
     
     private Dictionary<FilterType, List<int>> profileList = new ();
 
-    private MyProfileView myProfileView;
-    private MyProfileSelectView myProfileSelectView;
+    private ProfilePopup myProfileView;
+    private ProfileManagePopup myProfileSelectView;
     public List<Params> shareData { get; private set; }
     
     private CompleteCallback completeCallback;
     public delegate void CompleteCallback(bool isOk);
     
-    public void SetSelectView(MyProfileSelectView selectView)
+    public void SetSelectView(ProfileManagePopup selectView)
     {
         this.myProfileSelectView = selectView;
     }
@@ -82,7 +82,7 @@ public class MyProfileAssist
         
         this.SetData();
         
-        this.myProfileView = (MyProfileView)Popup.Load(Assist.myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
+        this.myProfileView = (ProfilePopup)Popup.Load(Assist.myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
         {
             profileSortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
             if (result.isOnOk)
@@ -92,7 +92,7 @@ public class MyProfileAssist
             this.Complete(result.isOnOk);
         }, (_) =>
         {
-            this.myProfileView.BindEvent(MyProfileView.EVENT.ClickFilter, (_, _) => { this.OpenProfileFilterPopup(); });
+            this.myProfileView.BindEvent(ProfilePopup.EVENT.ClickFilter, (_, _) => { this.OpenProfileFilterPopup(); });
         });
     }
     
@@ -106,9 +106,9 @@ public class MyProfileAssist
 
         SubstituteData(profileStorage, playerStorage);
         
-        if (MyProfileView.instance != null)
+        if (ProfilePopup.instance != null)
         {
-            MyProfileView.instance.Scroller.ReloadData();
+            ProfilePopup.instance.Scroller.ReloadData();
         }
     }
 
@@ -131,9 +131,9 @@ public class MyProfileAssist
             if (!otherPlayerItem.isExist) continue;
             otherPlayerItem.checkIcon = profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
 
-            if (MyProfileView.instance != null)
+            if (ProfilePopup.instance != null)
             {
-                MyProfileView.instance.CheckFilterIcon(otherPlayerItem.checkIcon);
+                ProfilePopup.instance.CheckFilterIcon(otherPlayerItem.checkIcon);
             }
             
             switch (profileSortCount)
@@ -160,9 +160,9 @@ public class MyProfileAssist
 
         resultingAction();
 
-        if (MyProfileView.instance != null)
+        if (ProfilePopup.instance != null)
         {
-            MyProfileView.instance.CheckShadowImage(info);
+            ProfilePopup.instance.CheckShadowImage(info);
         }
     }
     private void ProfileSortSetting(MyCardFilterPopup.Params param)
@@ -176,9 +176,9 @@ public class MyProfileAssist
         }
         this.SetData();
     }
-    private MyProfileView.Params GetMyMyProfileViewParam()
+    private ProfilePopup.Params GetMyMyProfileViewParam()
     {
-        var param = new MyProfileView.Params
+        var param = new ProfilePopup.Params
         {
             Code = 123,
             yesBtnLocaleCode = 10304,
@@ -186,7 +186,7 @@ public class MyProfileAssist
         };
         return param;
     }
-    private void EquipProfile(MyProfileSelectView.Params param)
+    private void EquipProfile(ProfileManagePopup.Params param)
     {
         foreach (var dataInfo in this.shareData)
         {
@@ -200,17 +200,17 @@ public class MyProfileAssist
         var dataIndex = this.shareData.FindIndex(target => target.profileCode.Equals(param.profileCode));
         this.shareData[dataIndex].isEquipped = true;
 
-        MyProfileView.instance.Scroller.ReloadData();
+        ProfilePopup.instance.Scroller.ReloadData();
     }
     public void OpenProfileSelectPopup(Params icon)
     {
         //popup.Hide();
-        var manageParams = new MyProfileSelectView.Params();
-        manageParams = (MyProfileSelectView.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
+        var manageParams = new ProfileManagePopup.Params();
+        manageParams = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
 
         Popup.Load(Assist.myProfileSelectPopupPath, manageParams,null, (_) =>
         {
-            this.myProfileSelectView.BindEvent(MyProfileSelectView.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
+            this.myProfileSelectView.BindEvent(ProfileManagePopup.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
         });
     }
     private void OpenProfileFilterPopup()
@@ -237,7 +237,7 @@ public class MyProfileAssist
         {
             var desCountCheck = des.Count.Equals(0);
             profileSortCount = desCountCheck ? Assist.standardData : des[0];
-            MyProfileView.instance.CheckFilterIcon(desCountCheck);
+            ProfilePopup.instance.CheckFilterIcon(desCountCheck);
             this.ProfileSortSetting(filterParams);
         }
         this.selectMember.Clear();

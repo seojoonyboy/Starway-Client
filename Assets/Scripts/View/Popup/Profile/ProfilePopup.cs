@@ -3,10 +3,10 @@ using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Profile = MyProfileView;
-public class MyProfileView : Popup, IEnhancedScrollerDelegate
+using Profile = ProfilePopup;
+public class ProfilePopup : Popup, IEnhancedScrollerDelegate
 {
-    public static MyProfileView instance;
+    public static ProfilePopup instance;
     
     private const int numberOfCellsPerRow = 4;
 
@@ -42,7 +42,7 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
         yield return null;
         this.screenMaxCount = this.scroller.EndDataIndex * Profile.numberOfCellsPerRow;
     }
-    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(MyProfileAssist.instance.shareData.Count / (float)Profile.numberOfCellsPerRow);
+    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(ProfileAssist.instance.shareData.Count / (float)Profile.numberOfCellsPerRow);
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => cellHeight;
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
@@ -52,7 +52,7 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
 
         cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + Profile.numberOfCellsPerRow - 1).ToString();
 
-        cellView.SetData(MyProfileAssist.instance.shareData, di);
+        cellView.SetData(ProfileAssist.instance.shareData, di);
 
         return cellView;
     }
@@ -63,7 +63,7 @@ public class MyProfileView : Popup, IEnhancedScrollerDelegate
         this.filterPlus.SetActive(checkIcon);
         this.filterCheck.SetActive(!checkIcon);
     }
-    public void CheckShadowImage(List<MyProfileAssist.Params> info)
+    public void CheckShadowImage(List<ProfileAssist.Params> info)
     {
         this.shadowImage.SetActive(info.Count > this.screenMaxCount);
     }
