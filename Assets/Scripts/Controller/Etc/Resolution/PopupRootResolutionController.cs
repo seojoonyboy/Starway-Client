@@ -57,10 +57,15 @@ public class PopupRootResolutionController : MonoBehaviour
             else
             {
                 //저해상도 대응 [ex. iPhone SE]
-                if (this.screen.width < 1080)
+                /*if (this.screen.width < 1080)
                 {
                     this.canvasScaler.referenceResolution = new Vector2(1080f, 2160f);
                     this.canvasScaler.matchWidthOrHeight = 0;
+                }*/
+                if (this.screen.ratio <= 1.77f)
+                {
+                    this.canvasScaler.referenceResolution = new Vector2(1080f, 2160f);
+                    this.canvasScaler.matchWidthOrHeight = 1;
                 }
                 else
                 {
