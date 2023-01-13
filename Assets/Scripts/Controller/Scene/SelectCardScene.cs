@@ -1308,6 +1308,23 @@ namespace com.snowballs.SWHJ.presenter
 
             Action apiAction = () =>
             {
+                var now = SBTime.Instance.ServerTime;
+
+                if (now < GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].SellStartAt ||
+                    now > GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].SellEndAt)
+                {
+                    ViewController.OpenConfirmPopup(44, (isOk) =>
+                    {
+                        LoadingIndicator.Show();
+                        SceneController.OpenScene(SceneController.Scene.SelectCard, () =>
+                        {
+                            LoadingIndicator.Hide();
+                        });
+                    });
+
+                    return;
+                }
+
                 GachaCardBuyDto dto = new GachaCardBuyDto(storeDataCode, gachaCount, playerGachaTotalCount + 1, (int)currencyItem, beforeCurrency);
 
                 RequestDto<GachaCardBuyDto> requestDto = new RequestDto<GachaCardBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
