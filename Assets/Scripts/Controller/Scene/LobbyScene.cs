@@ -1512,6 +1512,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.DoDummyKeyIconEffect(3);
             }
+
+            if (Input.GetKeyDown(KeyCode.F2))
+            {
+                GameStorage.PlayerStorage.OpenInfiniteModeOpenPopup();
+            }
         }
 
         /// <summary>
