@@ -89,7 +89,7 @@ namespace com.snowballs.SWHJ.view
 
         private void OnClickProfile(ProfileView.Data data)
         {
-            MyProfileSelectView.Params p = new MyProfileSelectView.Params();
+            ProfileManagePopup.Params p = new ProfileManagePopup.Params();
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             
             p.profileCode = data.code;

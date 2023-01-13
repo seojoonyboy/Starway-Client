@@ -1,41 +1,43 @@
 using System;
+using com.snowballs.SWHJ.client.view;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MyProfileSelectView : Popup
+public class IdCardManagePopup : Popup
 {
     public enum EVENT
     {
         Equip,
     }
-
-    [SerializeField] private RawImage profileImage;
     
+    [SerializeField] private RawImage idCardImage;
+
     [SerializeField] private GameObject escButton;  
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject equipLockButton;
 
     private Params param;
+    
     public new class Params : Popup.Params
     {
-        public Int32 profileCode;
+        public Int32 idCode;
         public Int32 desLocale;
-        public int profileIndex;
+        public int idIndex;
         public bool isLocked;
         public bool isEquipped;
-        public bool isExist;
         public WWWFile.DownloadPath path;
-        public int artistCode;
     }
     public override void OnOpen()
     {
         base.OnOpen();
+
         this.param = (Params)this.paramBuffer;
+
         this.ParamsToManageParams(param);
-
-        MyProfileAssist.instance.SetSelectView(this);
-
-        this.profileImage.SetTexture(this.param.path, true);
+        
+        IdCardAssist.instance.SetSelectView(this);
+        
+        this.idCardImage.SetTexture(this.param.path, true);
         ViewController.ButtonImageSetting(this.manageBuffer);
     }
     private void ParamsToManageParams(Params data)
