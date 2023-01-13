@@ -814,6 +814,7 @@ public static class ViewController
                 SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
                 {
                     LoadingIndicator.Hide();
+                    GameScene.Instance.RefreshMenuUI(false);
                 });
             });
         };

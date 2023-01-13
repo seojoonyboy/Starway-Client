@@ -192,9 +192,9 @@ namespace com.snowballs.SWHJ.presenter
                     lobbyView.ShowUIChangeScene();
                     
                     SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
-                    {
-                      
+                    {           
                         LoadingIndicator.Hide();
+                        GameScene.Instance.RefreshMenuUI(false);
                     });
                 });
             };
