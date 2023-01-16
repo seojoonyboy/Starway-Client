@@ -58,8 +58,7 @@ namespace Assets.Scripts.Particle
 
         public static Sequence sceneChangeSequence;
         public static Sequence popupFadeSequence;
-
-        //
+        
         public static Sequence popupSequence;
 
 

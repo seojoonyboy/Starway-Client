@@ -194,7 +194,7 @@ public class GoodsEffects : MonoBehaviour
                                 goldsCount++;
                                 if (effect)
                                 {
-                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position + new Vector3(-0.1f, 0, 0));
+                                    GoodsMove.ShowHitEffect(GameScene.Instance._goldHitEffect, GoodsView.Instance.GoldIconPos.position + new Vector3(-0.1f, 0, 0));
                                 }
 
                                 gold.SetActive(false);
@@ -259,7 +259,7 @@ public class GoodsEffects : MonoBehaviour
                                heartCount++;
                                if (effect)
                                {
-                                   GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+                                   GoodsMove.ShowHitEffect(GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                                }
                                heart.SetActive(false);
 
@@ -314,7 +314,7 @@ public class GoodsEffects : MonoBehaviour
                                 diaCount++;
                                 if (effect)
                                 {
-                                    GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._diaHitEffect, GoodsView.Instance.FreeDiamondIconPos.position + new Vector3(-0.1f, 0, 0));
+                                    GoodsMove.ShowHitEffect(GameScene.Instance._diaHitEffect, GoodsView.Instance.FreeDiamondIconPos.position + new Vector3(-0.1f, 0, 0));
                                 }
                                 diamond.SetActive(false);
 
@@ -369,13 +369,13 @@ public class GoodsEffects : MonoBehaviour
                         if (effect)
                         {
                             GoodsMove.ShowTailEffect(PaymentItem.Heart, GameScene.Instance._heartTailEffect, heart, heart.transform.position);
-                            GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+                            GoodsMove.ShowHitEffect(GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
 
                             heartSequence
                             .Append(heart.transform.DOLocalPath(wayPoints, duration, PathType.CatmullRom).SetEase(EaseType))
                             .OnComplete(() =>
                             {
-                                GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, heart.transform.position);
+                                GoodsMove.ShowHitEffect(GameScene.Instance._heartHitEffect, heart.transform.position);
                                 heart.SetActive(false);
                                 heartSequence.Kill(heart);
                                 
@@ -390,7 +390,7 @@ public class GoodsEffects : MonoBehaviour
                            .Join(heart.transform.DOScale(1.0f, 0.4f).SetEase(EaseType).SetDelay(0.2f))
                            .OnComplete(() =>
                            {
-                               GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
+                               GoodsMove.ShowHitEffect(GameScene.Instance._heartHitEffect, GoodsView.Instance.HeartIconPos.position);
                                heart.SetActive(false);
                                heartSequence.Kill(heart);
                                
@@ -457,7 +457,7 @@ public class GoodsEffects : MonoBehaviour
                     .Join(heart.transform.DOLocalRotate(new Vector3(0, 1440, 0), speed, RotateMode.FastBeyond360).SetEase(Ease.Linear))
                     .OnComplete(() =>
                     {
-                        GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, heart.transform.position);
+                        GoodsMove.ShowHitEffect(GameScene.Instance._goldHitEffect, heart.transform.position);
                         heart.SetActive(false);
                         heartSequence.Kill(heart);
 
@@ -515,7 +515,7 @@ public class GoodsEffects : MonoBehaviour
                     .Join(heart.transform.DOLocalRotate(new Vector3(0, 1440, 0), speed, RotateMode.FastBeyond360).SetEase(Ease.Linear))
                     .OnComplete(() =>
                     {
-                        GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, heart.transform.position);
+                        GoodsMove.ShowHitEffect(GameScene.Instance._goldHitEffect, heart.transform.position);
                         heart.SetActive(false);
                         heartSequence.Kill(heart);
 
