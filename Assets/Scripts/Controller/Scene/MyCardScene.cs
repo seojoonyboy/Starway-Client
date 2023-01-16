@@ -213,6 +213,20 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
+        public bool IsTopGoodsViewOn()
+        {
+            if((STATE)this.State == STATE.Main && this.myCardView.MyCardMainView.State == MyCardMainView.ViewState.Decoration)
+            {
+                return true;
+            }
+            else if((STATE)this.State == STATE.SelectCard)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
         public void OnMainBack(GameObject go)
         {
             LoadingIndicator.Show();
@@ -247,7 +261,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnDecoration(GameObject go)
         {
-            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
+            this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
 
             if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
             {
@@ -258,7 +272,6 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
-
             }
             //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
@@ -310,6 +323,8 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshScroll();
                     this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshScroll();
                     this.SetState(STATE.CardBook);
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                     break;
 
                 case STATE.Deck:
@@ -319,6 +334,9 @@ namespace com.snowballs.SWHJ.presenter
                     this.myCardView.MyCardDeckView.gameObject.SetActive(true);
 
                     this.StateChange(STATE.Deck);
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+
                     break;
             }
 
@@ -363,8 +381,6 @@ namespace com.snowballs.SWHJ.presenter
                         }
                     });
                 }
-                
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
             });
         }
 
@@ -384,12 +400,6 @@ namespace com.snowballs.SWHJ.presenter
                 this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.LevelUp, true);
                 this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
                 this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -540,12 +550,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -564,12 +568,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -585,12 +583,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -900,12 +892,6 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
                                 this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
-                                
-                                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                                showParam.AddShowList(PaymentItem.DecoTicket);
-                                showParam.AddShowList(PaymentItem.Gold);
-                                showParam.AddShowList(PaymentItem.FreeDiamond);
-                                GoodsView.Instance.Show(showParam);
                             });
                         }
                         else
@@ -924,12 +910,6 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
                                 this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
-                                
-                                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                                showParam.AddShowList(PaymentItem.DecoTicket);
-                                showParam.AddShowList(PaymentItem.Gold);
-                                showParam.AddShowList(PaymentItem.FreeDiamond);
-                                GoodsView.Instance.Show(showParam);
                             });
                         }
 
@@ -1012,13 +992,6 @@ namespace com.snowballs.SWHJ.presenter
             this.RefreshFrameGachaValue();
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.JumpToDataIndexImmediate(selectedDecoPackageIndex);
-
-
-            GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-            showParam.AddShowList(PaymentItem.DecoTicket);
-            showParam.AddShowList(PaymentItem.Gold);
-            showParam.AddShowList(PaymentItem.FreeDiamond);
-            GoodsView.Instance.Show(showParam);
 
             //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
 
@@ -1428,13 +1401,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     DotController.RemoveCard(this.selectedCard.cardID);
                     previousState = STATE.Main;
-                    
-                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                    showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.Gold);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
-                    GoodsView.Instance.Show(showParam);
-                    
+                                       
                     this.StateChange(STATE.SelectCard);
 
                     break;
@@ -1611,11 +1578,6 @@ namespace com.snowballs.SWHJ.presenter
 
             var popup = Popup.Load("ThemeRewardPopup", param, (popup, result) =>
             {
-                /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                showParam.AddShowList(PaymentItem.Gold);
-                GoodsView.Instance.Show(showParam);*/
             });
         }
 
@@ -1748,12 +1710,6 @@ namespace com.snowballs.SWHJ.presenter
                     GameStorage.ThemeStorage.SetSortThemeList(ViewController.GetFilterOrderThemeItem(this.themeSelectedList));
                     this.CardBookThemeScrollerSetData();
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -2444,12 +2400,6 @@ namespace com.snowballs.SWHJ.presenter
                     }
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -2600,12 +2550,6 @@ namespace com.snowballs.SWHJ.presenter
 
                         apiAction();
                     }
-                    
-                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                    showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.Gold);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
-                    GoodsView.Instance.Show(showParam);
                 });
             }
         }
@@ -2740,12 +2684,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 
@@ -2795,6 +2733,8 @@ namespace com.snowballs.SWHJ.presenter
                     break;
 
                 case STATE.Main:
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
                     // GameStorage.MyCardStorage.UpdateMyCardDataList();
                     // GameStorage.MyCardStorage.SetMySortCardDataList();
@@ -2863,6 +2803,8 @@ namespace com.snowballs.SWHJ.presenter
 
                 case STATE.SelectCard:
 
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
+
                     this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
 
                     this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
@@ -2889,12 +2831,6 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.myCardView.RefreshTop((STATE)this.State);
                     GameScene.Instance.RefreshMenuUI(false);
-
-                    GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                    showParam.AddShowList(PaymentItem.DecoTicket);
-                    showParam.AddShowList(PaymentItem.Gold);
-                    showParam.AddShowList(PaymentItem.FreeDiamond);
-                    GoodsView.Instance.Show(showParam);
 
                     if (this.myCardView.MyCardSelectView.CardViewState == MyCardSelectView.CardState.Enable)
                     {
@@ -2927,6 +2863,8 @@ namespace com.snowballs.SWHJ.presenter
 
 
                 case STATE.CardBook:
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
                     GameStorage.MyCardStorage.SetCardBookMainCardResource(ViewController.GetFilterOrderCardItem(false, cardBookSelectedList));
                     ViewController.GetCardListSorting(GameStorage.MyCardStorage.CardBookMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
@@ -2964,6 +2902,8 @@ namespace com.snowballs.SWHJ.presenter
 
 
                 case STATE.Deck:
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
                     this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(GetNormalLeaderCardParam());
                     this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
@@ -3794,14 +3734,7 @@ namespace com.snowballs.SWHJ.presenter
                 if (result.isOnOk)
                 {
 
-                }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
-                
+                }                
             }, (pop) =>
             {
 
@@ -3887,12 +3820,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
 
                 }
-                
-                GoodsView.ShowParam showParam = new GoodsView.ShowParam();
-                showParam.AddShowList(PaymentItem.DecoTicket);
-                showParam.AddShowList(PaymentItem.Gold);
-                showParam.AddShowList(PaymentItem.FreeDiamond);
-                GoodsView.Instance.Show(showParam);
             });
         }
 

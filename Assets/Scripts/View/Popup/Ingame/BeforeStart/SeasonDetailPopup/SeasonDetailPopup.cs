@@ -35,10 +35,11 @@ public class SeasonDetailPopup : Popup
 
     public override void OnOpen()
     {
+        this.viewMode = GoodsView.ViewMode.CloverGoldDia;
+
         base.OnOpen();
 
         Params pB = this.paramBuffer as Params;
-
 
         SeasonDetailMainView.Param mainViewParam = new SeasonDetailMainView.Param();
         mainViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;

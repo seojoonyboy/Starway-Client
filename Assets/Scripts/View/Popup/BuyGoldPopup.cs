@@ -44,6 +44,8 @@ public class BuyGoldPopup : Popup
     
     public override void OnOpen()
     {
+        this.viewMode = GoodsView.ViewMode.HeartGoldDia;
+
         base.OnOpen();
 
         Params param = (Params)this.paramBuffer;

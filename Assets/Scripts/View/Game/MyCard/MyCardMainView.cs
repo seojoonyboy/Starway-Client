@@ -87,6 +87,9 @@ namespace com.snowballs.SWHJ.client.view
 
                     this.decoText.gameObject.SetActive(false);
                     this.decoSubText.gameObject.SetActive(true);
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+
                     break;
 
                 case ViewState.Decoration:
@@ -103,6 +106,9 @@ namespace com.snowballs.SWHJ.client.view
 
                     this.decoText.gameObject.SetActive(true);
                     this.decoSubText.gameObject.SetActive(false);
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
+
                     break;
             }
         }

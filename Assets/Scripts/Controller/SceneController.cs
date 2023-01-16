@@ -125,7 +125,7 @@ public class SceneController : MonoBehaviour
             
             case Scene.MyCard:
                 //카드 선택
-                if (SceneController.SceneInstance.State == 4)
+                if (((MyCardScene)SceneController.SceneInstance).IsTopGoodsViewOn())
                 {
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
                 }
