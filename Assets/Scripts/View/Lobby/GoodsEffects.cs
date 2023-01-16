@@ -330,7 +330,7 @@ public class GoodsEffects : MonoBehaviour
                     .Join(heart.transform.DOLocalRotate(new Vector3(0, 1440, 0), speed, RotateMode.FastBeyond360).SetEase(Ease.Linear))
                     .OnComplete(() =>
                     {
-                        GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, heart.transform.position);
+                        GoodsMove.ShowHitEffect(GameScene.Instance._goldHitEffect, heart.transform.position);
                         heart.SetActive(false);
                         heartSequence.Kill(heart);
 
