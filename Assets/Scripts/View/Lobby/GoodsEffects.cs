@@ -256,10 +256,10 @@ public class GoodsEffects : MonoBehaviour
                 sequence
                     .Append(targetObj.transform.DOLocalMoveX(middleRect.transform.localPosition.x, duration).SetEase(Ease.OutQuad))
                     .Join(targetObj.transform.DOLocalMoveY(middleRect.transform.localPosition.y, duration).SetEase(Ease.InQuad))
-                    .Join(targetObj.transform.DOLocalRotate(new Vector3(0, 1440, 0), duration, RotateMode.FastBeyond360).SetEase(Ease.Linear))
+                    //.Join(targetObj.transform.DOLocalRotate(new Vector3(0, 1440, 0), duration, RotateMode.FastBeyond360).SetEase(Ease.Linear))
                     .Append(targetObj.transform.DOLocalMoveX(dummyRectEnd.transform.localPosition.x, 0.5f).SetEase(Ease.InQuad))
                     .Join(targetObj.transform.DOLocalMoveY(dummyRectEnd.transform.localPosition.y, 0.5f).SetEase(Ease.OutQuad))
-                    .Join(targetObj.transform.DOLocalRotate(new Vector3(0, 1440, 0), duration, RotateMode.FastBeyond360).SetEase(Ease.Linear))
+                    //.Join(targetObj.transform.DOLocalRotate(new Vector3(0, 1440, 0), duration, RotateMode.FastBeyond360).SetEase(Ease.Linear))
                     .SetDelay(0.1f * i)
                     .OnComplete(() =>
                     {
