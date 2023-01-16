@@ -401,10 +401,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public void ChangeTopView(ViewMode viewMode, bool isActiveMailBox = false)
         {
-            SBDebug.Log("Test ChangeTopView : {0}", viewMode);
-            
+            // SBDebug.Log("Test ChangeTopView : {0}", viewMode);
             ShowParam sP = new ShowParam();
-            sP.showList = new List<PaymentItem>();
             
             switch (viewMode)
             {
@@ -413,45 +411,45 @@ namespace com.snowballs.SWHJ.client.view
                     break;
                 
                 case ViewMode.HeartGoldDia:
-                    sP.showList.Add(PaymentItem.Heart);
-                    sP.showList.Add(PaymentItem.Gold);
-                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.Heart);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
                 
                 case ViewMode.HeartGoldMileage:
-                    sP.showList.Add(PaymentItem.Heart);
-                    sP.showList.Add(PaymentItem.Gold);
-                    sP.showList.Add(PaymentItem.Mileage);
+                    sP.AddShowList(PaymentItem.Heart);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.Mileage);
                     break;
                 
                 case ViewMode.DecoTicketDiaMileage:
-                    sP.showList.Add(PaymentItem.DecoTicket);
-                    sP.showList.Add(PaymentItem.FreeDiamond);
-                    sP.showList.Add(PaymentItem.Mileage);
+                    sP.AddShowList(PaymentItem.DecoTicket);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.Mileage);
                     break;
                 
                 case ViewMode.DecoTicketGoldDia:
-                    sP.showList.Add(PaymentItem.DecoTicket);
-                    sP.showList.Add(PaymentItem.Gold);
-                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.DecoTicket);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
                 
                 case ViewMode.NormalTicketGoldDia:
-                    sP.showList.Add(PaymentItem.NormalTicket);
-                    sP.showList.Add(PaymentItem.Gold);
-                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.NormalTicket);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
                 
                 case ViewMode.EventTicketGoldDia:
-                    sP.showList.Add(PaymentItem.EventTicket);
-                    sP.showList.Add(PaymentItem.Gold);
-                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.EventTicket);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
                 
                 case ViewMode.CloverGoldDia:
-                    sP.showList.Add(PaymentItem.Clover);
-                    sP.showList.Add(PaymentItem.Gold);
-                    sP.showList.Add(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.Clover);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
             }
             
@@ -462,6 +460,7 @@ namespace com.snowballs.SWHJ.client.view
         public void Show(ShowParam p)
         {
             if(!canChangeView) return;
+            if (p.showList == null) p.showList = new List<PaymentItem>();
             
             if(p != null) this.transform.localScale = p.showList.Count > 0 ? 
                 Vector3.one : 
