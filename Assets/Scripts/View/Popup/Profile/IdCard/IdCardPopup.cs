@@ -13,7 +13,7 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
 
     [Header("EnhancedScroll")]
     [SerializeField] private EnhancedScroller scroller;
-    public EnhancedScroller Scroller => this.scroller;
+    public EnhancedScroller shareScroller => this.scroller;
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     
     private List<Params> dataList;
@@ -60,7 +60,7 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
         this.filterPlus.SetActive(checkFilter);         
         this.filterCheck.SetActive(!checkFilter);
         
-        var checkShadow = IdCardAssist.instance.DataList.Count > this.screenCount;                        
+        var checkShadow = IdCardAssist.instance.shareDataList.Count > this.screenCount;                        
         this.shadowImage.SetActive(checkShadow);                                     
 
         this.scroller.ReloadData();

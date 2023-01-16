@@ -20,22 +20,22 @@ namespace com.snowballs.SWHJ.client.view
         private const string myBusinessPopupPath = "Profile/IdCardSetting/IdCardPopup";
         private const string myCardFilterPopupPath = "MyCardFilterPopup";
         
+        public const int standardData = 2;
+        public const int maxCount = 24;
+        
+        private readonly Dictionary<FilterType, List<int>> selectedIdCardList = new ();
+        
         private List<IDCardInfoSon> idCardPools = new ();
         private List<IdCardPopup.Params> dataList;
-        public List<IdCardPopup.Params> DataList => this.dataList;
+        public List<IdCardPopup.Params> shareDataList => this.dataList;
         
-        private Dictionary<FilterType, List<int>> selectedIdCardList = new ();
         public delegate List<IdCardPopup.Params> DataSettingCallback();
         public DataSettingCallback dataSetCallback { private set; get; }
-        
         private CompleteCallback completeCallback;
         public delegate void CompleteCallback(bool isOk);
         
-        private IdCardPopup businessPopup;
-        private IdCardManagePopup myIdCardSelectView;
-        
-        public const int standardData = 2;
-        public const int maxCount = 24;
+        private IdCardPopup idCardPopup;
+        private IdCardManagePopup idCardManagePopup;
         
         private enum SortType
         {
@@ -70,7 +70,7 @@ namespace com.snowballs.SWHJ.client.view
             
             this.SetData();
 
-            this.businessPopup = (IdCardPopup)Popup.Load(Assist.myBusinessPopupPath, this.GetMyIdCardViewParam(), (_, result) =>
+            this.idCardPopup = (IdCardPopup)Popup.Load(Assist.myBusinessPopupPath, this.GetMyIdCardViewParam(), (_, result) =>
             {
                 Assist.sortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
                 if (result.isOnOk)
@@ -80,7 +80,7 @@ namespace com.snowballs.SWHJ.client.view
                 this.Complete(result.isOnOk);
             }, (_) =>
             {
-                this.businessPopup.BindEvent(IdCardPopup.EVENT.ClickFilter, (_, _) => { this.OpenIdCardFilter(); });
+                this.idCardPopup.BindEvent(IdCardPopup.EVENT.ClickFilter, (_, _) => { this.OpenIdCardFilter(); });
             });
         }
         private void ProcessTapjoy()
@@ -166,7 +166,7 @@ namespace com.snowballs.SWHJ.client.view
             var dataIndex = this.dataList.FindIndex(target => target.idCode.Equals(param.idCode));
             this.dataList[dataIndex].isEquipped = true;
 
-            IdCardPopup.instance.Scroller.ReloadData();
+            IdCardPopup.instance.shareScroller.ReloadData();
         }
         private void OpenIdCardFilter()
         {
@@ -195,12 +195,12 @@ namespace com.snowballs.SWHJ.client.view
             
             Popup.Load(Assist.myIdCardSelectPopupPath,manageParams,null, (_) =>
             {
-                this.myIdCardSelectView.BindEvent(IdCardManagePopup.EVENT.Equip, (_, _) => { this.EquipIdCard(manageParams); });
+                this.idCardManagePopup.BindEvent(IdCardManagePopup.EVENT.Equip, (_, _) => { this.EquipIdCard(manageParams); });
             });
         }
         public void SetSelectView(IdCardManagePopup selectView)
         {
-            this.myIdCardSelectView = selectView;
+            this.idCardManagePopup = selectView;
         }
     }
 }
