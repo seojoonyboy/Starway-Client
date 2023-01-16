@@ -493,7 +493,7 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(LobbyView.EVENT.IngameBtnClicked, this.OnIngameBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.MailBoxBtnClicked, this.OnMailBoxBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PassBtnClicked, this.OnPassBtnClicked);
-            this.mainSceneView.BindEvent(LobbyView.EVENT.AttendanceBtnClicked, this.OnAttendaceBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.AttendanceBtnClicked, this.OnAttendanceBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
@@ -1056,7 +1056,7 @@ namespace com.snowballs.SWHJ.presenter
             return param;
         }
 
-        private void OnAttendaceBtnClicked(int arg1, object data)
+        private void OnAttendanceBtnClicked(int arg1, object data)
         {
             LobbyIcon lobbyIcon = data as LobbyIcon;
             int eventCode = lobbyIcon.DaillyBonusID;
@@ -1086,7 +1086,7 @@ namespace com.snowballs.SWHJ.presenter
                     bool isReOpen = (bool)result.args;
                     if (isReOpen)
                     {
-                        OnAttendaceBtnClicked(arg1, data);
+                        OnAttendanceBtnClicked(arg1, data);
                     }
                 }
             });
