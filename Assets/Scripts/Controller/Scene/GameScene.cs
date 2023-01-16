@@ -472,24 +472,34 @@ namespace com.snowballs.SWHJ.presenter
                     }
                 }
             }
+            
             if (Input.GetKeyDown(KeyCode.F5))
             {
-                this.GoodsEffects.MoveGoods(
-                    PaymentItem.Heart,
-                    3f,
-                    LobbyScene.instance.keyStart.transform,
-                    LobbyScene.instance.keyEnd.transform,
-                    LobbyScene.instance.InfiniteBoxKey.transform
+                //하트 소모 테스트
+                this.goodsEffects.GoodsAnimate(
+                    1,
+                    TailEffectType.Heart, 
+                    CurveDirection.Right,
+                    CurveDegree.Hard,
+                    2,
+                    GoodsView.Instance.HeartIconPos.position,
+                    GoodsView.Instance.NormalButtonPos.transform.position,
+                    () => { }
                 );
             }
+            
             if (Input.GetKeyDown(KeyCode.F6))
             {
-                this.GoodsEffects.MoveGoods(
-                   PaymentItem.FreeDiamond,
-                    3f,
-                    GoodsView.GoldStartPos,
-                    GoodsView.FreeDiamondIconPos
-               );
+                this.goodsEffects.GoodsAnimate(
+                    5,
+                    TailEffectType.FreeDiamond, 
+                    CurveDirection.Right,
+                    CurveDegree.Hard,
+                    2,
+                    GoodsView.Instance.NormalButtonPos.transform.position,
+                    GoodsView.Instance.FreeDiamondIconPos.position,
+                    () => { }
+                );
             }
 
             if (Input.GetKeyDown(KeyCode.F7))
@@ -498,38 +508,45 @@ namespace com.snowballs.SWHJ.presenter
 
                 if (!PopupRoot.Instance.IsPopupExist())
                 {
-                    this.GoodsEffects.MoveGoods(
-                    PaymentItem.Gold,
-                    3f,
-                    GoodsView.GoldStartPos,
-                    GoodsView.GoldIconPos
+                    this.goodsEffects.GoodsAnimate(
+                        10,
+                        TailEffectType.Gold, 
+                        CurveDirection.Right,
+                        CurveDegree.Hard,
+                        4,
+                        GoodsView.GoldStartPos.position,
+                        GoodsView.GoldIconPos.position,
+                        () => { }
                     );
-                }                                
+                }
             }
 
             if (Input.GetKeyDown(KeyCode.F8))
             {
-                //dummyDiaCount = 500;
-
-                //RefreshGoodsView();
-                //this.GoodsEffects.ModelGoods(
-                //    5, 
-                //    PaymentItem.FreeDiamond, 
-                //    250f, Ease.OutFlash, 
-                //    new Vector3(0, -580f, 0.0f), 
-                //    //new Vector3(76f, 222f, 0.0f),
-                //    false
-                //);
-
-                //InfiniteBoxKeyEffect.Instance.ModelGoods(
-                //    3,
-                //    .05f,
-                //    Ease.OutFlash,
-                //    LobbyScene.instance.keyStart.transform.position,
-                //    false);
-                InfiniteBoxKeyEffect.Instance.ShowEffect(
-                    LobbyScene.instance.keyStart.transform.position,
-                    LobbyScene.instance.keyEnd.transform.position);
+                this.goodsEffects.GoodsAnimate(
+                    10,
+                    TailEffectType.PassKey, 
+                    CurveDirection.Right,
+                    CurveDegree.Hard,
+                    3,
+                    GoodsView.GoldStartPos.position,
+                    GoodsView.FreeDiamondIconPos.position,
+                    () => { }
+                );
+            }
+            
+            if (Input.GetKeyDown(KeyCode.F9))
+            {
+                this.goodsEffects.GoodsAnimate(
+                    10,
+                    TailEffectType.Clover, 
+                    CurveDirection.Right,
+                    CurveDegree.Hard,
+                    3,
+                    GoodsView.CloverIconPos.position,
+                    GoodsView.FreeDiamondIconPos.position,
+                    () => { }
+                );
             }
         }
 

@@ -1851,15 +1851,14 @@ namespace com.snowballs.SWHJ.presenter
                 count = 10;
             }
 
-            GameScene.Instance.GoodsEffects.ModelGoods(
+            GameScene.Instance.GoodsEffects.GoodsAnimate(
                 count, 
-                PaymentItem.Gold, 
-                250f, Ease.OutFlash,
+                TailEffectType.Gold,
+                CurveDirection.Left,
+                CurveDegree.Hard,
+                2.0f,
                 GameScene.Instance.GoodsView.NormalButtonPos.position,
                 GameScene.Instance.GoodsView.GoldIconPos.position,
-                //new Vector3(0, -580f, 0.0f), 
-                //new Vector3(76f, 222f, 0.0f),
-                true,
                  () =>
                  {
                      GameStorage.PlayerStorage.StageClearGoldCount = 0;
@@ -1890,14 +1889,14 @@ namespace com.snowballs.SWHJ.presenter
             SBDebug.Log("QQQ 01 PlayerStorage.Heart : " + GameStorage.PlayerStorage.Heart);
             GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
 
-            goodsEffects.ModelGoods(
+            goodsEffects.GoodsAnimate(
                 1,
-                PaymentItem.Heart,
-                0.6f,
-                Ease.OutFlash,
+                TailEffectType.Heart,
+                CurveDirection.Left,
+                CurveDegree.Hard,
+                2.0f,
                 from.position,
                 to.position,
-                true,
                 () =>
                 {
                     GameStorage.PlayerStorage.StageClearHeartCount = 0;

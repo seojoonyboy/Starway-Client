@@ -11,11 +11,11 @@ namespace Assets.Scripts.Particle
     {
         public static GameObject goldTail;
         // 로비 씬 위에 있는 아이콘 클릭 이펙트 + 흔들림
-        public static void ShowHitEffect(PaymentItem itemCode, GoodsView imageLoadedView,GameObject hitEffect,Vector3 hitPosition)
+        public static void ShowHitEffect(TailEffectType itemCode, GoodsView imageLoadedView,GameObject hitEffect,Vector3 hitPosition)
         {
             switch (itemCode)
             {
-                case PaymentItem.Gold:
+                case TailEffectType.Gold:
                     Vector3 goldPosition = hitPosition;
 
                     goldPosition.z = 0;
@@ -23,7 +23,7 @@ namespace Assets.Scripts.Particle
                     hitEffect.transform.position = goldPosition + new Vector3(-0.11f, 0, 0); ;
                     hitEffect.SetActive(true);
                     break;
-                case PaymentItem.Heart:
+                case TailEffectType.Heart:
                     Vector3 heartPosition = hitPosition;
 
                     heartPosition.z = 0;
@@ -31,7 +31,7 @@ namespace Assets.Scripts.Particle
                     hitEffect.transform.position = heartPosition + new Vector3(-0.11f, 0, 0);
                     hitEffect.SetActive(true);
                     break;
-                case PaymentItem.FreeDiamond:
+                case TailEffectType.FreeDiamond:
                     Vector3 diaPosition = hitPosition;
 
                     diaPosition.z = 0;
