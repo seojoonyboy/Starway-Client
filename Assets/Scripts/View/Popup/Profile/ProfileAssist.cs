@@ -87,6 +87,7 @@ public class ProfileAssist
             profileSortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
             if (result.isOnOk)
             {
+                // 서버통신
                 ProcessTapjoy();
             }
             this.Complete(result.isOnOk);
@@ -136,6 +137,7 @@ public class ProfileAssist
                 ProfilePopup.instance.CheckFilterIcon(otherPlayerItem.checkIcon);
             }
             
+            // 데이터 구분
             switch (profileSortCount)
             {
                 case (int)ProfileSortType.ProfileGet when !otherPlayerItem.isLocked:
@@ -204,7 +206,6 @@ public class ProfileAssist
     }
     public void OpenProfileSelectPopup(Params icon)
     {
-        //popup.Hide();
         var manageParams = new ProfileManagePopup.Params();
         manageParams = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
 

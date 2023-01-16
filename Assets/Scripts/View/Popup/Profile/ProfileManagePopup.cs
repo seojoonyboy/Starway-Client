@@ -38,6 +38,7 @@ public class ProfileManagePopup : Popup
         this.profileImage.SetTexture(this.param.path, true);
         ViewController.ButtonImageSetting(this.manageBuffer);
     }
+    // idCard,Profile 공통으로 사용하기 위해
     private void ParamsToManageParams(Params data)
     {
         this.manageBuffer.esc = this.escButton;

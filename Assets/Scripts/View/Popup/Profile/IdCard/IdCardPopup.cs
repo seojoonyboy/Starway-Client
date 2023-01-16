@@ -50,8 +50,10 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
         base.OnOpen();
         this.RefreshData();
     }
+    // 이미지 활성화 여부용
     public void RefreshData()
     {
+        // 그림자 체크용
         this.screenCount = this.screenCount < IdCardAssist.maxCount + 1 ? IdCardAssist.maxCount : this.scroller.EndDataIndex * Id.numberOfCellsPerRow;
         
         this.dataList=IdCardAssist.instance.dataSetCallback?.Invoke();

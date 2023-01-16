@@ -69,17 +69,19 @@ namespace com.snowballs.SWHJ.client.view
             this.dataSetCallback = this.SetData;
             
             this.SetData();
-
+            
             this.idCardPopup = (IdCardPopup)Popup.Load(Assist.myBusinessPopupPath, this.GetMyIdCardViewParam(), (_, result) =>
             {
                 Assist.sortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
                 if (result.isOnOk)
                 {
+                    // 서버 통신
                     this.ProcessTapjoy();
                 }
                 this.Complete(result.isOnOk);
             }, (_) =>
             {
+                // 필터 클릭
                 this.idCardPopup.BindEvent(IdCardPopup.EVENT.ClickFilter, (_, _) => { this.OpenIdCardFilter(); });
             });
         }
@@ -135,6 +137,7 @@ namespace com.snowballs.SWHJ.client.view
                 
                 otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
                 
+                // 데이터 찾아서 추가
                 switch (sortCount)                                                                  
                 {                                                                                   
                     case (int)SortType.IdCardGet when !otherPlayerItem.isLocked:
@@ -158,7 +161,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 dataInfo.isEquipped = false;
             }
-
+            // 장착된 카드 데이터 변경
             var targetIndex = this.idCardPools.FindIndex(target => target.Code.Equals(param.idCode));
             GameStorage.PlayerStorage.PlayerDto.idCard = this.idCardPools[targetIndex].Code;
             param.isEquipped = true;
@@ -180,6 +183,7 @@ namespace com.snowballs.SWHJ.client.view
 
                     var info = filterPopup.GetParam();
 
+                    // 필터창에서 클릭한 Index로 구분
                     if (info.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                     {
                         Assist.sortCount = des.Count.Equals(0) ? 2 : des[0];
