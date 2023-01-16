@@ -212,7 +212,7 @@ public class GoodsEffects : MonoBehaviour
                 var localPosStart = dummyRectStart.transform.localPosition;
                 var localPosEnd = dummyRectEnd.transform.localPosition;
 
-                float offsetXStrength = 500.0f;
+                float offsetXStrength = goods == TailEffectType.Gold ? 100.0f : 500.0f;
                 float offsetYStrength = 100.0f;
                 float offsetX = Random.Range(-offsetXStrength, offsetXStrength);
                 float offsetY = Random.Range(-offsetYStrength, offsetYStrength);
