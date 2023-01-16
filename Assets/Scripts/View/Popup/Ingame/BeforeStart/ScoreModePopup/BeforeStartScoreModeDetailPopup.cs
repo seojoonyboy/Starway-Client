@@ -284,11 +284,14 @@ public class BeforeStartScoreModeDetailPopup : Popup
         GoodsView.Instance.canChangeView = false;
         
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-        goodsEffects.StageCloverUseEffect(
+        goodsEffects.GoodsAnimate(
             1,
-            GoodsView.Instance.CloverIconPos,
-            this.startButton.transform,
-            Ease.OutFlash,
+            TailEffectType.Clover,
+            CurveDirection.Right,
+            CurveDegree.Hard,
+            2.0f,
+            GoodsView.Instance.CloverIconPos.position,
+            this.startButton.transform.position,
             () =>
             {
                 for (int i = 0; i < boosterItemViews.Length; i++)

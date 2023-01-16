@@ -69,6 +69,15 @@ namespace com.snowballs.SWHJ.type
         Hard = 1,
     }
 
+    public enum TailEffectType
+    {
+	    None = 0,
+	    Heart = 1,
+	    Gold = 2,
+	    FreeDiamond = 3,
+	    Clover = 4,
+	    PassKey = 5,
+    }
 
     public enum ActiveItemType
     {

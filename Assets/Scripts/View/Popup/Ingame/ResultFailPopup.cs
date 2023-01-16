@@ -204,14 +204,15 @@ public class ResultFailPopup : Popup
             }
             
             GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-            goodsEffects.StageHeartUseEffect(
+            goodsEffects.GoodsAnimate(
                 1,
-                PaymentItem.Heart,
-                100,
-                Ease.OutFlash,
+                TailEffectType.Heart,
+                CurveDirection.Right,
+                CurveDegree.Hard,
+                2.0f,
                 from.position,
                 to.position,
-                true, () =>
+                () =>
                 {
                     LoadingIndicator.Show();
                     
