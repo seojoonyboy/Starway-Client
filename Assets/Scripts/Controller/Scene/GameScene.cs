@@ -513,9 +513,9 @@ namespace com.snowballs.SWHJ.presenter
                         TailEffectType.Gold, 
                         CurveDirection.Right,
                         CurveDegree.Hard,
-                        4,
+                        2,
                         GoodsView.GoldStartPos.position,
-                        GoodsView.GoldIconPos.position,
+                        GoodsView.GoldIconPos,
                         () => { }
                     );
                 }

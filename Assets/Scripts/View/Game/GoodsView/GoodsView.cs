@@ -104,7 +104,15 @@ namespace com.snowballs.SWHJ.client.view
         
         public Transform GoldTextPos => this.gold.transform.Find("Count");
         public Transform HeartTextPos => this.heart.transform.Find("Time");
-        public Transform GoldIconPos => this.gold.transform.Find("Icon");
+        public Vector3 GoldIconPos
+        {
+            get
+            {
+                Vector3 iconPos = this.gold.transform.Find("Icon").position;
+                return new Vector3(iconPos.x - 0.1f, iconPos.y, 0);
+            }
+        }
+        
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         public Transform CloverIconPos => this.clover.transform.Find("Icon");

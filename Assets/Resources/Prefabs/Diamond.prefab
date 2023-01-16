@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6165327219911167251}
   - component: {fileID: 5181091147514006013}
   - component: {fileID: 2088217938643051327}
+  - component: {fileID: 3740060279822430186}
   m_Layer: 5
   m_Name: Diamond
   m_TagString: Untagged
@@ -76,3 +77,24 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &3740060279822430186
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7578296268532640935}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: -1673274929
+  m_SortingOrder: 1000
+  m_TargetDisplay: 0

@@ -1199,7 +1199,6 @@ namespace com.snowballs.SWHJ.presenter
 
                     if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     {
-
                         StartCoroutine(ShowCoinEffect());                                              
                     }
 
@@ -1858,7 +1857,7 @@ namespace com.snowballs.SWHJ.presenter
                 CurveDegree.Hard,
                 2.0f,
                 GameScene.Instance.GoodsView.NormalButtonPos.position,
-                GameScene.Instance.GoodsView.GoldIconPos.position,
+                GameScene.Instance.GoodsView.GoldIconPos,
                  () =>
                  {
                      GameStorage.PlayerStorage.StageClearGoldCount = 0;
