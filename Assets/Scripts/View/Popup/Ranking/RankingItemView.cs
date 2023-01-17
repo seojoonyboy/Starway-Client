@@ -209,7 +209,7 @@ public class RankingItemView : EnhancedScrollerCellView
                     this.ranking.Show();
                     if(result.isOnX)
                     {
-                        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 0f, ranking.sceneAppear);
+                        MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
                     }
                 });
             }

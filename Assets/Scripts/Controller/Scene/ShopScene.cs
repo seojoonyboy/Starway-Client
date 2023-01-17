@@ -35,7 +35,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            MoveEffect.SceneMoveEffect(SceneController.Scene.Shop, LoadingIndicator.instance.survivalTime);
+            MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
 
             this.shopView = (ShopView)this.mainSceneView;
             

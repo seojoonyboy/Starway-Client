@@ -1,7 +1,6 @@
 ﻿using BestHTTP.Extensions;
 using Coffee.UIEffects;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
 using DG.Tweening;
 using UnityEngine;
 using Sequence = DG.Tweening.Sequence;
@@ -10,262 +9,185 @@ namespace Assets.Scripts.Particle
 {
     public class MoveEffect : MonoBehaviour
     {
+        public delegate void IconComplete();
+        private static IconComplete iconComplete;
+
+        public delegate void PopupFadeComplete();
+        private static PopupFadeComplete popupFadeComplete;
+        
+        public delegate void PopupAppearComplete();
+        private static PopupAppearComplete popupAppearComplete;
+
+        public delegate void SceneEffectComplete();
+        private static SceneEffectComplete sceneEffectComplete;
+        
+        public delegate void ShopEffectComplete();
+        private static ShopEffectComplete shopEffectComplete;
+        
+        public delegate void GoodsAppearComplete();
+        private static GoodsAppearComplete goodsAppearComplete;
+        
         public enum MOVETYPE
         {
-            PROFILE,
-            GOODS,
-            Points,
-            SHOP,
-            GOLDDIA,
-            MILEAGE
+            Profile,
+            Goods,
+            Shop,
+            GoldDia,
+            Mileage,
         }
-        public enum MOVEXTYPE
-        {
-            CATRGORY,
-            ShopParticle,
-            icon,
-        }
-        public enum SCENETYPE
-        {
-            SCENE,
-            POPUPFADE,
-            POPUPAPPEAR
-        }
-
-        // MoveY
-        public delegate void MoveYComplete();
-        public static MoveYComplete moveYCallback { private set; get; }
-
-        public static Sequence[] moveYSequence = new Sequence[6];
-
-        // MoveX
-        public delegate void MoveXComplete();
-        public static MoveXComplete moveXCallback { private set; get; }
-
-        public static Sequence changeEffectSequence;
-        public static Sequence shopParticleEffectSequence;
-        public static Sequence iconSequence;
-
-        // Fade
-        public delegate void SceneMoveComplete();
-        public static SceneMoveComplete sceneMoveCallback { private set; get; }
-
-        public delegate void ScreenEffectComplete();
-        public static ScreenEffectComplete screenEffectCallback { private set; get; }
-
-        public delegate void PopUpComplete();
-        public static PopUpComplete popupCallback { private set; get; }
-
-        public static Sequence sceneChangeSequence;
-        public static Sequence popupFadeSequence;
         
-        public static Sequence popupSequence;
-
-
-        public static void MoveYEffect(MOVETYPE moveType, GameObject icon, float startPos = 0.0f, float returnPos = 0.0f, 
-            string index = "", int GoldDiaNum = 0, MoveYComplete callback = null)
+        public static void ShopEffect(MOVETYPE moveType,GameObject icon,string index,ShopEffectComplete callback = null)
         {
             if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
-
-            moveYCallback = callback;
-
-            switch (moveType)
+            
+            shopEffectComplete = callback;
+            
+            var shopItemAppear= new Sequence[Constant.iThree];
+            var endValue = moveType == MOVETYPE.Shop ? -500.0f : -300.0f;
+            var dur = moveType == MOVETYPE.Shop ? 0.5f : 1.0f;
+            var num = moveType == MOVETYPE.Shop ? Constant.iZero : Constant.iOne;
+            
+            string[] nameArr ={
+                "Shop",
+                "GoldDia",
+                "Mileage"
+            } ; 
+            
+            if (moveType == MOVETYPE.Mileage)
             {
-                case MOVETYPE.SHOP:
-                    int i = index.ToInt32();
-                    moveYSequence[0] = DOTween.Sequence()
-                    .SetAutoKill(false)
-                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 0.5f).From(0))
-                    .Join(icon.transform.DOLocalMoveY(-500 * i,1.0f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                num = Constant.iTwo;
+            }
+            
+            var i = index.ToInt32();
+            shopItemAppear[num] = DOTween.Sequence()
+                .SetAutoKill(false)
+                .Append(icon.GetComponent<CanvasGroup>().DOFade(Constant.one, dur).From(Constant.zero))
+                .Join(icon.transform.DOLocalMoveY(endValue * i, Constant.one).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                {
+                    DOTween.Kill(nameArr[num]);
+                });
+            shopItemAppear[num].SetId(nameArr[num]);
+        }
+        
+        public static void GoodsViewEffect(MOVETYPE moveType,GameObject icon,float startPos,float returnPos,GoodsAppearComplete callback = null)
+        {
+            if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
+            
+            goodsAppearComplete = callback;
+            
+            const float downDuration = 0.1f;
+            const float upDuration = 0.5f;
+            
+            var goodsViewAppear= new Sequence[Constant.iTwo];
+            var num =moveType == MOVETYPE.Goods ? Constant.iZero : Constant.iOne;
+            
+            string[] nameArr ={
+                "Goods",
+                "Profile",
+            }; 
+            
+            if (moveType == MOVETYPE.Goods)
+            {
+                goodsViewAppear[num] = DOTween.Sequence()
+                    .Append(icon.transform.DOLocalMoveY(startPos, downDuration).From(true))
+                    .Join(icon.GetComponent<CanvasGroup>().DOFade(Constant.one, Constant.one).From(Constant.zero).OnComplete(() =>
                     {
-                        DOTween.Kill("Shop");
-                    });
-                    moveYSequence[0].SetId("Shop");
-                    break;
-                case MOVETYPE.GOLDDIA:
-                    i = index.ToInt32();
-                    moveYSequence[1] = DOTween.Sequence()
-                    .SetAutoKill(false)
-                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1.0f).From(0))
-                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1.0f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
-                    {
-                        DOTween.Kill("GoldDia");
-                    });
-                    moveYSequence[1].SetId("GoldDia");
-                    break;
-                case MOVETYPE.MILEAGE:
-                    i = index.ToInt32();
-                    moveYSequence[2] = DOTween.Sequence()
-                    .SetAutoKill(false)
-                    .Append(icon.GetComponent<CanvasGroup>().DOFade(1, 1.0f).From(0))
-                    .Join(icon.transform.DOLocalMoveY(-300 * i, 1.0f).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
-                    {
-                        DOTween.Kill("Mileage");
-                    });
-                    moveYSequence[2].SetId("Mileage");
-                    break;
-                case MOVETYPE.GOODS:
-                    icon.SetActive(true);
-                    moveYSequence[3] = DOTween.Sequence()
-                    .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
-                    .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
-                    {
-                        DOTween.Kill("Goods");
+                    DOTween.Kill(nameArr[num]);
                     }));
-                    moveYSequence[3].SetId("Goods");
-                    break;
-                case MOVETYPE.Points:
-                    //icon.SetActive(true);
-                    moveYSequence[4] = DOTween.Sequence()
-                    .Append(icon.transform.DOLocalMoveY(startPos, 0.1f).From(true))
-                    .Join(icon.GetComponent<CanvasGroup>().DOFade(0, 2).From(1).OnComplete(() =>
+                goodsViewAppear[num].SetId(nameArr[num]);
+            }
+            else
+            {
+                goodsViewAppear[num] = DOTween.Sequence()
+                    .Append(icon.transform.DOLocalMoveY(returnPos, upDuration).From(startPos,false))
+                    .Join(icon.GetComponent<CanvasGroup>().DOFade(Constant.one, Constant.one).From(Constant.zero).OnComplete(() => 
                     {
-                        DOTween.Kill("Points");
-                        GameStorage.PlayerStorage.StageClearGoldCount = 0;
+                        DOTween.Kill(nameArr[num]);
                     }));
-                    moveYSequence[4].SetId("Points");
-                    break;
-                default:
-                    moveYSequence[5] = DOTween.Sequence()
-                    .Append(icon.transform.DOLocalMoveY(returnPos, 0.5f).From(startPos, false))
-                    .Join(icon.GetComponent<CanvasGroup>().DOFade(1, 1).From(0).OnComplete(() =>
-                    {
-                        DOTween.Kill("default");
-                    }));
-                    moveYSequence[5].SetId("default");
-                    break;
+                goodsViewAppear[num].SetId(nameArr[num]);
             }
         }
-
-        public static void MoveXEffect(MOVEXTYPE movexType,GameObject icon, float startPos=0.0f, float returnPos=0.0f,
-                float iconSpeed = 0.5f, float scaleSpeed = 1.0f, float fadeSpeed = 1.0f, MoveXComplete callback = null)
+        
+        public static void IconMoveEffect(GameObject icon, float startPos, float returnPos, IconComplete callback = null)
         {
-            moveXCallback = callback;
-            switch (movexType)
-            {
-                case MOVEXTYPE.CATRGORY:
-                    changeEffectSequence = DOTween.Sequence()
-                            .Append(icon.transform.DOScaleX(1, 0.5f).From(0).SetEase(Ease.OutBounce).OnComplete(() =>
-                            //.Join(icon.transform.DOShakeScale(0.5).OnComplete(()=>
-                            {
-                                DOTween.Kill("Category");
-                            }));
-                    changeEffectSequence.SetId("Category");
-                    break;
-                case MOVEXTYPE.ShopParticle:
-                    icon.SetActive(true);
-                    shopParticleEffectSequence = DOTween.Sequence()
-                            .Append(icon.transform.DOShakeScale(1f).SetEase(Ease.OutBounce))
-                            .Join(icon.GetComponent<CanvasGroup>().DOFade(0, 1).From(1).OnComplete(() =>
-                            //.Join(icon.transform.DOShakeScale(0.5).OnComplete(()=>
-                            {
-                                DOTween.Kill("ShopParticle");
-                                icon.SetActive(false);
-                            }));
-                    shopParticleEffectSequence.SetId("ShopParticle");
-                    break;
-                case MOVEXTYPE.icon:
-                    iconSequence = DOTween.Sequence()
-                        .Append(icon.transform.DOLocalMoveX(returnPos, iconSpeed).From(startPos, false))
-                        .Join(icon.transform.DOScale(1, scaleSpeed).From(0).SetEase(Ease.OutBounce))
-                        .Join(icon.GetComponent<CanvasGroup>().DOFade(1, fadeSpeed).From(0).OnComplete(() =>
-                        {
-                            DOTween.Kill("icon");
-                        }));
-                    iconSequence.SetId("icon");
-                    break;
-            }
+            iconComplete = callback;
+            
+            const float speed = 0.5f;
+
+            var iconSequence = DOTween.Sequence()
+                .Append(icon.transform.DOLocalMoveX(returnPos, speed).From(startPos, false))
+                .Join(icon.transform.DOScale(Constant.one, Constant.one).From(Constant.zero).SetEase(Ease.OutBounce))
+                .Join(icon.GetComponent<CanvasGroup>().DOFade(Constant.one, Constant.one).From(Constant.zero).OnComplete(() =>
+                {
+                    DOTween.Kill("icon");
+                }));
+            iconSequence.SetId("icon");
         }
 
-        public static void ScreenChangeEffect(SCENETYPE sceneType,float duration=1.0f, GameObject image = null,float endValue=0.0f,float surviveTime=0.5f, ScreenEffectComplete callback=null)
+        public static void SceneChangeEffect(float duration,SceneEffectComplete callback=null)
         {
-            screenEffectCallback = callback;
-            switch (sceneType)
-            {
-                case SCENETYPE.SCENE:
-                    
-                    GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = 1.0f;
+            sceneEffectComplete = callback;
+            
+            const float sTime = 0.5f;
+            
+            GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = Constant.one;
 
-                    sceneChangeSequence.Rewind();
-
-                    sceneChangeSequence = DOTween.Sequence()
-                        .Append(DOTween.To(() => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor,
+            var sceneChange = DOTween.Sequence();
+            
+            sceneChange.Rewind();
+            
+            sceneChange = DOTween.Sequence()
+                .Append(DOTween.To(() => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor,
                     x => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = x,
-                    endValue, duration + surviveTime).OnComplete(() =>
-                    { sceneChangeSequence.Kill(); }
-                    ));
-                    sceneChangeSequence.SetId("sceneChange");
-                    break;
-                case SCENETYPE.POPUPFADE:
-                    
-                    image.GetComponent<UITransitionEffect>().effectFactor = 1.0f;
-
-                    popupFadeSequence.Rewind();
-
-                    popupFadeSequence = DOTween.Sequence()
-                        .Append(DOTween.To(() => image.GetComponent<UITransitionEffect>().effectFactor,
-                    x => image.GetComponent<UITransitionEffect>().effectFactor = x,
-                    endValue, duration).OnComplete(() =>
-                    { DOTween.Kill("popupFade"); }
-                    ));
-                    popupFadeSequence.SetId("popupFade");
-                    break;
-                case SCENETYPE.POPUPAPPEAR:
-                    popupSequence = DOTween.Sequence().OnStart(() =>
+                    Constant.zero, duration + sTime).OnComplete(() =>
                     {
-                        image.GetComponent<CanvasGroup>().alpha = 0;
-                        image.transform.localScale = new Vector3(1, 0.4f, 1);
-                        image.transform.localPosition = Vector3.back * 3;
-                    })
-                    .Join(image.transform.DOMoveZ(1, .1f)).SetEase(Ease.InBack)
-                    .Join(image.GetComponent<CanvasGroup>().DOFade(1, .5f))
-                    .Join(image.transform.DOScaleY(1, .3f).SetEase(Ease.InOutQuad))
-                    .SetDelay(.1f).OnComplete(() => { DOTween.Kill("popupAppear"); });
-                    popupSequence.SetId("popupAppear");
-                    break;
-            }
+                        DOTween.Kill("sceneChange");
+                    }
+                ));
+            
+            sceneChange.SetId("sceneChange");
         }
 
-        public static void SceneMoveEffect(SceneController.Scene scene, float duration, SceneMoveComplete callback = null)
+        public static void PopupFadeEffect(GameObject image,float duration,PopupFadeComplete callback =null)
         {
-            switch (scene)
-            {
-                case SceneController.Scene.ArtBook:
-                    sceneMoveCallback = callback;
-                    ScreenChangeEffect(SCENETYPE.SCENE,duration);
-                    break;
-                case SceneController.Scene.MyCard:
-                    sceneMoveCallback = callback;
-                    ScreenChangeEffect(SCENETYPE.SCENE, duration);
-                    break;
-                case SceneController.Scene.Lobby:
-                    sceneMoveCallback = callback;
-                    ScreenChangeEffect(SCENETYPE.SCENE, duration);
-                    break;
-                case SceneController.Scene.Shop:
-                    sceneMoveCallback = callback;
-                    ScreenChangeEffect(SCENETYPE.SCENE, duration);
-                    break;
-                case SceneController.Scene.SelectCard:
-                    sceneMoveCallback = callback;
-                    ScreenChangeEffect(SCENETYPE.SCENE, duration);
-                    break;
-            }
-        }
+            popupFadeComplete = callback;
+            
+            image.GetComponent<UITransitionEffect>().effectFactor = Constant.one;
+            
+            var popupFade = DOTween.Sequence();
 
-        public static void iconEffect(GameObject icon,bool shinyEffect=true,bool rotateEffect=true,bool scaleEffect=true)
+            popupFade.Rewind();
+
+            popupFade = DOTween.Sequence()
+                .Append(DOTween.To(() => image.GetComponent<UITransitionEffect>().effectFactor,
+                    x => image.GetComponent<UITransitionEffect>().effectFactor = x,
+                    Constant.zero, duration).OnComplete(() =>
+                    {
+                        DOTween.Kill("popupFade");
+                    }
+                ));
+            popupFade.SetId("popupFade");
+        }
+        
+        public static void PopupAppearEffect(GameObject image,PopupAppearComplete callback =null)
         {
-            icon.GetComponent<UIShiny>().enabled = shinyEffect;
-            if (rotateEffect)
-            {
-                // 추후에 알맞게 회전비율 조절
-                icon.transform.DORotate(new Vector3(0, 0, -30), 3.0f).SetLoops(-1, LoopType.Yoyo);
-            }
-            if (scaleEffect)
-            {
-                // 추후에 알맞게 스케일 비율 조절
-                icon.transform.DOScale(1.0f, 3.0f).SetLoops(-1, LoopType.Yoyo);
-            }
+            popupAppearComplete = callback;
+            
+            const float zDuration = 0.1f;
+            const float yDuration = 0.3f;
+            const float fadeSpeed = 0.5f;
+            
+            var popupAppear = DOTween.Sequence().OnStart(() =>
+                {
+                    image.GetComponent<CanvasGroup>().alpha = Constant.one;
+                    image.transform.localScale = new Vector3(Constant.one, 0.4f, Constant.one);
+                    image.transform.localPosition = Vector3.back * 3;
+                })
+                .Join(image.transform.DOMoveZ(Constant.zero, zDuration)).SetEase(Ease.InBack)
+                .Join(image.GetComponent<CanvasGroup>().DOFade(Constant.zero, fadeSpeed))
+                .Join(image.transform.DOScaleY(Constant.zero, yDuration).SetEase(Ease.InOutQuad))
+                .SetDelay(zDuration).OnComplete(() => { DOTween.Kill("popupAppear"); });
+            popupAppear.SetId("popupAppear");
         }
     }
 }

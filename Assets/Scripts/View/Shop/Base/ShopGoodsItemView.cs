@@ -102,18 +102,23 @@ namespace com.snowballs.SWHJ.view
             DOTween.Rewind("GoldDia");
             DOTween.Rewind("Mileage");
             yield return null;
+            
             if(p.payment==PaymentItem.None)
             {
                 int i = this.gameObject.name.ToInt32();
                 i = i + 6;
-                MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOLDDIA, this.gameObject, 0, 0, i.ToString());
+                MoveEffect.ShopEffect(MoveEffect.MOVETYPE.GoldDia, this.gameObject, i.ToString());
             }
-            else if(p.payment==PaymentItem.Mileage)
+            else if (p.payment == PaymentItem.Mileage)
             {
-                MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.MILEAGE, this.gameObject, 0, 0, this.gameObject.name);
+                var obj = this.gameObject;
+                MoveEffect.ShopEffect(MoveEffect.MOVETYPE.Mileage, obj, obj.name);
             }
             else
-                MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOLDDIA, this.gameObject, 0, 0, this.gameObject.name);
+            {
+                var obj = this.gameObject;
+                MoveEffect.ShopEffect(MoveEffect.MOVETYPE.GoldDia, obj, obj.name);
+            }
         }
         public virtual void Refresh() { }
     }

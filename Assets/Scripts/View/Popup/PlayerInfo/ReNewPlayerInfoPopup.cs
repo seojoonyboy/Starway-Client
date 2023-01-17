@@ -107,7 +107,7 @@ public class ReNewPlayerInfoPopup : Popup
         var delegateCards = pB.playerDto.bestSonCards;
         
 
-        //ÀåÂøÇÑ Ä«µå°¡ ¾øÀ» ¶§...
+        //ì¥ì°©í•œ ì¹´ë“œê°€ ì—†ì„ ë•Œ...
         if ((delegateCards == null) || (delegateCards.Length == 0))
         {
             foreach (var cardView in smallCardViews)
@@ -116,7 +116,7 @@ public class ReNewPlayerInfoPopup : Popup
                 cardView.Refresh(leaderViewParam);
             }
         }
-        //ÇÏ³ª¶óµµ ÀÖÀ» ¶§...
+        //í•˜ë‚˜ë¼ë„ ìˆì„ ë•Œ...
         else
         {            
             for (int i = 0; i < this.smallCardViews.Length; i++)
@@ -151,7 +151,7 @@ public class ReNewPlayerInfoPopup : Popup
             this.magazineOn.gameObject.SetActive(false);
             this.magazineOff.gameObject.SetActive(true);
         }
-        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPFADE, 1f, SceneAppearEffectImage);
+        MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
     }
 
     private void SetLocales(Int32 playerLevel, Int32 magazineCode, SonCardDto[] delegateCards, UInt32 collectCount)

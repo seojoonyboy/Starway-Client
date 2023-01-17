@@ -31,6 +31,7 @@ namespace com.snowballs.SWHJ.client.view
         
         public delegate List<IdCardPopup.Params> DataSettingCallback();
         public DataSettingCallback dataSetCallback { private set; get; }
+        
         private CompleteCallback completeCallback;
         public delegate void CompleteCallback(bool isOk);
         

@@ -120,8 +120,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             DOTween.Rewind("Shop");
             yield return null;
-            MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.SHOP, this.gameObject, 0, 0, this.gameObject.name);
-
+            var obj = this.gameObject;
+            MoveEffect.ShopEffect(MoveEffect.MOVETYPE.Shop, obj, obj.name);
         }
 
         public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickDelegate onClickDelegate, OnDetailDelegate onDetailDelegate)

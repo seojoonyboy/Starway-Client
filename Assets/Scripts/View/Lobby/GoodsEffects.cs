@@ -267,7 +267,7 @@ public class GoodsEffects : MonoBehaviour
                         Destroy(dummyRectEnd);
                         Destroy(middleRect);
                         
-                        //GoodsMove.ShowHitEffect(goods, GameScene.Instance.GoodsView, GameScene.Instance._goldHitEffect, targetObj.transform.position);
+                        //GoodsMove.ShowHitEffect(GameScene.Instance._goldHitEffect, targetObj.transform.position);
                         targetObj.transform.SetParent(prevParent);
                         targetObj.transform.localPosition = Vector3.zero;
                         targetObj.transform.position = Vector3.zero;

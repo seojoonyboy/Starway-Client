@@ -35,7 +35,7 @@ public class RewardReceivePopup : Popup
         Params param = (Params)this.paramBuffer;
 
         base.OnOpen();
-        MoveEffect.ScreenChangeEffect(MoveEffect.SCENETYPE.POPUPAPPEAR, 1, popup);
+        MoveEffect.PopupAppearEffect(popup);
         //StartCoroutine(DelayAction(value));
 
         switch (param.rewardParams.Count)

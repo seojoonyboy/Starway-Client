@@ -2,7 +2,6 @@
 
 using UnityEngine;
 
-using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 
 namespace Assets.Scripts.Particle
@@ -39,10 +38,6 @@ namespace Assets.Scripts.Particle
                     MoveTail(coin, waypoint);
                     break;
             }
-        }
-        public static void DestroyObj(GameObject Instance)
-        {
-            Instance.SetActive(false);
         }
         // 파티클을 지정된 위치로 이동
         public static IEnumerator MoveTail(GameObject coin, Vector3 waypoint)
