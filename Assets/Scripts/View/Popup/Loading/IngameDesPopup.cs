@@ -33,6 +33,7 @@ public class IngameDesPopup : Popup
         
         bgImage.SetTexture(p.imagePath, true);
 
+        if(p.interval >= 0)
         this._coroutine =
             CoroutineTaskManager.AddTask(this.AutoClickAfter(p.interval));
     }

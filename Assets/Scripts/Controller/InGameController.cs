@@ -290,6 +290,44 @@ public class InGameController : BaseController
         }
         
         this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
+
+#if UNITY_EDITOR
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if (Input.GetKeyUp(KeyCode.Q))
+            {
+                SBDebug.Log("CHEAT!");
+                if (this.stage.mode == Mode.Normal)
+                {
+                    this.playTime += 10000;
+
+                    for (int i = 0; i < this.stage.clears.Count; i++)
+                    {
+                        this.stage.clears[i].current = this.stage.clears[i].total;
+                    }
+
+                    BaseController.stageController.UpdateDashboard();
+
+                    CheckResultModalNeedCondition();
+                }
+            }
+
+            if (Input.GetKeyUp(KeyCode.E))
+            {
+                if (this.stage.mode == Mode.Normal)
+                {
+                    this.playTime += 10000;
+
+                    this.stage.turn = this.stage.totalTurn;
+
+                    BaseController.stageController.UpdateDashboard();
+
+                    CheckResultModalNeedCondition();
+                }
+            }
+
+        }
+#endif
     }
 
     int preSkillValue = -1;
@@ -1434,17 +1472,23 @@ public class InGameController : BaseController
                                 {
                                     //로비로 이동
                                     IngameDesPopup.Params p = new IngameDesPopup.Params();
-                                    p.interval = 2f;
+                                    p.interval = -1f;
                                     p.stageLevel = selectedScoreStageDto.code;
                                     p.imagePath = imagePath;
                                     p.isLockBackButton = true;
             
                                     Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                                     {
-                                        SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
-                        
-                                        GameScene.Instance.UnLockBackButton();
-                                        Input.multiTouchEnabled = true;
+                                       
+                                    }, (popup) =>
+                                    {
+                                        CoroutineTaskManager.AddTask(WaitTask(2f, () =>
+                                        {
+                                            SceneController.OpenScene(SceneController.Scene.Lobby, () => { popup.Close();  });
+
+                                            GameScene.Instance.UnLockBackButton();
+                                            Input.multiTouchEnabled = true;
+                                        }));
                                     });
                                 });
                             }, (popup) =>
@@ -1551,6 +1595,12 @@ public class InGameController : BaseController
         this.RefreshSoundEffectButton();
     }
 
+    IEnumerator WaitTask(float interval, Action cb)
+    {
+        yield return new WaitForSeconds(interval);
+        cb?.Invoke();
+    }
+
     private void InitDashboard()
     {
         this.InitUpperUI();
@@ -1649,17 +1699,23 @@ public class InGameController : BaseController
                         {
                             //로비로 이동
                             IngameDesPopup.Params p = new IngameDesPopup.Params();
-                            p.interval = 2f;
+                            p.interval = -1f;
                             p.stageLevel = selectedStageDto.level;
                             p.imagePath = imagePath;
                             p.isLockBackButton = true;
                 
                             Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                             {
-                                SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
-                            
-                                GameScene.Instance.UnLockBackButton();
-                                Input.multiTouchEnabled = true;
+                              
+                            }, (popup) =>
+                            {
+                                CoroutineTaskManager.AddTask(WaitTask(2f, () =>
+                                {
+                                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { popup.Close(); });
+
+                                    GameScene.Instance.UnLockBackButton();
+                                    Input.multiTouchEnabled = true;
+                                }));
                             });
                         });
                     }, StageState.COMPLETE);
