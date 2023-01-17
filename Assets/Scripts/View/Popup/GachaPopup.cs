@@ -137,8 +137,24 @@ public class GachaPopup : Popup
         this.gachaSkipButton.gameObject.SetActive(false);
 
         StartCoroutine(PrepareVideo(param));
-        //this.OpenTween();
+
+#if UNITY_EDITOR
+        GameScene.Instance.UnLockBackButton();
+#endif
+
     }
+
+#if UNITY_EDITOR
+    public override void OnTriggerX()
+    {
+        this.result.isOnOk = true;
+        this.result.isOnX = true;
+
+        StopCoroutine("PrepareVideo");
+
+        this.Close();
+    }
+#endif
 
     void EndReached(UnityEngine.Video.VideoPlayer vp)
     {
