@@ -478,12 +478,10 @@ namespace com.snowballs.SWHJ.presenter
                 //하트 소모 테스트
                 this.goodsEffects.GoodsAnimate(
                     1,
-                    TailEffectType.Heart, 
-                    CurveDirection.Right,
-                    CurveDegree.Hard,
+                    TailEffectType.Heart,
                     2,
-                    GoodsView.Instance.HeartIconPos.position,
                     GoodsView.Instance.NormalButtonPos.transform.position,
+                    GoodsView.Instance.HeartIconPos.position,
                     () => { }
                 );
             }
@@ -492,9 +490,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.goodsEffects.GoodsAnimate(
                     5,
-                    TailEffectType.FreeDiamond, 
-                    CurveDirection.Right,
-                    CurveDegree.Hard,
+                    TailEffectType.FreeDiamond,
                     2,
                     GoodsView.Instance.NormalButtonPos.transform.position,
                     GoodsView.Instance.FreeDiamondIconPos.position,
@@ -510,9 +506,7 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     this.goodsEffects.GoodsAnimate(
                         10,
-                        TailEffectType.Gold, 
-                        CurveDirection.Right,
-                        CurveDegree.Hard,
+                        TailEffectType.Gold,
                         2,
                         GoodsView.GoldStartPos.position,
                         GoodsView.GoldIconPos,
@@ -525,9 +519,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.goodsEffects.GoodsAnimate(
                     10,
-                    TailEffectType.PassKey, 
-                    CurveDirection.Right,
-                    CurveDegree.Hard,
+                    TailEffectType.PassKey,
                     3,
                     GoodsView.GoldStartPos.position,
                     GoodsView.FreeDiamondIconPos.position,
@@ -539,9 +531,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 this.goodsEffects.GoodsAnimate(
                     10,
-                    TailEffectType.Clover, 
-                    CurveDirection.Right,
-                    CurveDegree.Hard,
+                    TailEffectType.Clover,
                     3,
                     GoodsView.CloverIconPos.position,
                     GoodsView.FreeDiamondIconPos.position,

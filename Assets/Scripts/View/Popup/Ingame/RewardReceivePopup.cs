@@ -23,15 +23,9 @@ public class RewardReceivePopup : Popup
     {
         public List<RewardItemView.Param> rewardParams;
     }
-
-    private void Start()
-    {
-        
-    }
-
+    
     public override void OnOpen()
     {
-        
         Params param = (Params)this.paramBuffer;
 
         base.OnOpen();

@@ -759,8 +759,6 @@ public class BeforeStartPopup : Popup
                     goodsEffects.GoodsAnimate(
                         1,
                         TailEffectType.Heart,
-                        CurveDirection.Right,
-                        CurveDegree.Hard,
                         2.0f,
                         from.position,
                         goal,

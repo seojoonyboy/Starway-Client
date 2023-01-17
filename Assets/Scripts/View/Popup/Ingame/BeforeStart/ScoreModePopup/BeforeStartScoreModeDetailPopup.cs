@@ -287,8 +287,6 @@ public class BeforeStartScoreModeDetailPopup : Popup
         goodsEffects.GoodsAnimate(
             1,
             TailEffectType.Clover,
-            CurveDirection.Right,
-            CurveDegree.Hard,
             2.0f,
             GoodsView.Instance.CloverIconPos.position,
             this.startButton.transform.position,

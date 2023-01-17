@@ -116,7 +116,7 @@ namespace com.snowballs.SWHJ.client.view
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");
         public Transform CloverIconPos => this.clover.transform.Find("Icon");
-        public Transform NormalButtonPos => GoodsEffects.Instance.transform.Find("LocalPosGroup/StartButton");
+        public Transform NormalButtonPos => GoodsEffects.instance.transform.Find("LocalPosGroup/StartButton");
         
 
         public Transform GoldStartPos => this.goldStartPos.transform;

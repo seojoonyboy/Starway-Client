@@ -1847,8 +1847,6 @@ namespace com.snowballs.SWHJ.presenter
             GameScene.Instance.GoodsEffects.GoodsAnimate(
                 count, 
                 TailEffectType.Gold,
-                CurveDirection.Left,
-                CurveDegree.Hard,
                 2.0f,
                 GameScene.Instance.GoodsView.NormalButtonPos.position,
                 GameScene.Instance.GoodsView.GoldIconPos,
@@ -1885,8 +1883,6 @@ namespace com.snowballs.SWHJ.presenter
             goodsEffects.GoodsAnimate(
                 1,
                 TailEffectType.Heart,
-                CurveDirection.Left,
-                CurveDegree.Hard,
                 2.0f,
                 from.position,
                 to.position,

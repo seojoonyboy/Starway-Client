@@ -12,7 +12,7 @@ namespace Assets.Scripts.Particle
         {
             hitPosition.z = 0;
             hitEffect.SetActive(false);
-            hitEffect.transform.position = hitPosition + new Vector3(-0.11f, 0, 0);
+            hitEffect.transform.position = hitPosition;
             hitEffect.SetActive(true);
         }
         

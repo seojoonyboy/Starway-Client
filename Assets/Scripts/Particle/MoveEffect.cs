@@ -179,13 +179,13 @@ namespace Assets.Scripts.Particle
             
             var popupAppear = DOTween.Sequence().OnStart(() =>
                 {
-                    image.GetComponent<CanvasGroup>().alpha = Constant.one;
+                    image.GetComponent<CanvasGroup>().alpha = Constant.zero;
                     image.transform.localScale = new Vector3(Constant.one, 0.4f, Constant.one);
                     image.transform.localPosition = Vector3.back * 3;
                 })
-                .Join(image.transform.DOMoveZ(Constant.zero, zDuration)).SetEase(Ease.InBack)
-                .Join(image.GetComponent<CanvasGroup>().DOFade(Constant.zero, fadeSpeed))
-                .Join(image.transform.DOScaleY(Constant.zero, yDuration).SetEase(Ease.InOutQuad))
+                .Join(image.transform.DOMoveZ(Constant.one, zDuration)).SetEase(Ease.InBack)
+                .Join(image.GetComponent<CanvasGroup>().DOFade(Constant.one, fadeSpeed))
+                .Join(image.transform.DOScaleY(Constant.one, yDuration).SetEase(Ease.InOutQuad))
                 .SetDelay(zDuration).OnComplete(() => { DOTween.Kill("popupAppear"); });
             popupAppear.SetId("popupAppear");
         }
