@@ -4,6 +4,8 @@ using UnityEngine;
 using DG.Tweening;
 using com.snowballs.SWHJ.type;
 using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 
 using Random = UnityEngine.Random;
@@ -236,6 +238,12 @@ public class GoodsEffects : MonoBehaviour
                         targetObj.transform.localScale = new Vector3(1.0f, 1.0f);
                         
                         targetObj.SetActive(false);
+                        
+                        if (goods == TailEffectType.Gold)
+                        {
+                            GoodsView.Instance._goldCount.text = $"{GameStorage.PlayerStorage.Gold:#,0}";
+                            GameStorage.PlayerStorage.changeGoldCount = (int)GameStorage.PlayerStorage.Gold;
+                        }
                         
                         queue?.Enqueue(targetObj);
                         onFinished?.Invoke();
