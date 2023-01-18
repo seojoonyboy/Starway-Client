@@ -72,8 +72,8 @@ namespace com.snowballs.SWHJ.type
     public enum TailEffectType
     {
 	    None = 0,
-	    Heart = 1,
-	    Gold = 2,
+	    Gold = 1,
+	    Heart = 2,
 	    FreeDiamond = 3,
 	    Clover = 4,
 	    PassKey = 5,
