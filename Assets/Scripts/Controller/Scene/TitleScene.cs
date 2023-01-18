@@ -9,7 +9,6 @@ using Newtonsoft.Json.Linq;
 using ICSharpCode.SharpZipLib.Zip;
 using BestHTTP;
 
-using Artistar.Puzzle.Core;
 using Artistar.Puzzle.Network;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
@@ -45,8 +44,31 @@ namespace com.snowballs.SWHJ.presenter
             titleView.SetVersion(Application.version);
 #if ENABLE_SELECT_SERVER
             titleView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
+            this.SetCommitHash();
 #endif
             this.ResizingCanvas();
+        }
+
+        private void SetCommitHash()
+        {
+            TitleView titleView = (TitleView)this.mainSceneView;
+            string hashValueStr = GetCommitHashValueFromFile();
+            Debug.Log("SetCommitHash : " + hashValueStr);
+            titleView.SetCommitHash(hashValueStr);
+        }
+
+        private string GetCommitHashValueFromFile()
+        {
+            try
+            {
+                string result = Commit.Hash;
+                return result;
+            }
+            catch (Exception ex)
+            {
+                Debug.Log("GetCommitHashValueFromFile exception : " + ex.Message);
+                return String.Empty;
+            }
         }
 
         private void ResizingCanvas()
@@ -103,7 +125,6 @@ namespace com.snowballs.SWHJ.presenter
 
             //title 배경 설정
             yield return DownloadTitleImagesAndVideos();
-
             titleView.ActiveBILogo(GameStorage.UserAccountLanguage);
 
             CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GameTitle);

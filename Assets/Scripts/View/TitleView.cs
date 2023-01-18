@@ -27,7 +27,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text version;
 
         [SerializeField] private TMP_Text server;
-
+        [SerializeField] private TMP_Text commitHash;
+        
         public void UpdateLoadingText(string newMsg)
         {
             this.loadingText.text = newMsg;
@@ -41,6 +42,11 @@ namespace com.snowballs.SWHJ.client.view
         public void SetVersion(string text)
         {
             this.version.text = text;
+        }
+
+        public void SetCommitHash(string text)
+        {
+            this.commitHash.text = text;
         }
 
         public void SetServer(string text)
@@ -96,6 +102,7 @@ namespace com.snowballs.SWHJ.client.view
             this.version.gameObject.SetActive(true);
 #if ENABLE_SELECT_SERVER
             this.server.gameObject.SetActive(true);
+            this.commitHash.gameObject.SetActive(true);
 #endif
         }
     }

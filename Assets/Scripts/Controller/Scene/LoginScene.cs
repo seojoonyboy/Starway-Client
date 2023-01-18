@@ -48,6 +48,7 @@ public class LoginScene : Scene
         loginView.ActiveBILogo(GameStorage.UserAccountLanguage);
 #if ENABLE_SELECT_SERVER
         loginView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
+        this.SetCommitHash();
 #endif
         LoginCheck();
         
@@ -158,8 +159,29 @@ public class LoginScene : Scene
             loginView.loginButton.gameObject.SetActive(false);
         });
     }
+    
+    private void SetCommitHash()
+    {
+        LoginView loginView = (LoginView)this.mainSceneView;
+        string hashValueStr = GetCommitHashValueFromFile();
+        Debug.Log("SetCommitHash : " + hashValueStr);
+        loginView.SetCommitHash(hashValueStr);
+    }
 
-
+    private string GetCommitHashValueFromFile()
+    {
+        try
+        {
+            string result = Commit.Hash;
+            return result;
+        }
+        catch (Exception ex)
+        {
+            Debug.Log("GetCommitHashValueFromFile exception : " + ex.Message);
+            return String.Empty;
+        }
+    }
+    
     /*public void GetCardList()
     {
         var networkManager = GameScene.Instance.NetworkManager;

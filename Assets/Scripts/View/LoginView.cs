@@ -22,7 +22,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text version;
 
         [SerializeField] private TMP_Text server;
-
+        [SerializeField] private TMP_Text commitHash;
+        
         public void SetLoginText(string text)
         {
             this.loginText.text = text;
@@ -32,13 +33,21 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.copyright.text = text;
         }
+        
         public void SetVersion(string text)
         {
             this.version.text = text;
         }
+        
         public void SetServer(string text)
         {
             this.server.text = text;
+        }
+        
+        public void SetCommitHash(string text)
+        {
+            this.commitHash.gameObject.SetActive(true);
+            this.commitHash.text = text;
         }
 
         public void HideGameObject()
@@ -48,6 +57,7 @@ namespace com.snowballs.SWHJ.client.view
             this.version.gameObject.SetActive(false);
 #if ENABLE_SELECT_SERVER
             this.server.gameObject.SetActive(false);
+            this.commitHash.gameObject.SetActive(false);
 #endif
         }
 

@@ -153,4 +153,7 @@ public static class AssetPathController
 
     public static readonly StringBuilder PATH_FOLDER_ASSET_THUMBNAILE_IMAGES =
         new StringBuilder(Application.persistentDataPath + "/thumbNails/");
+    
+    public static readonly string commitHashFilePath = "Assets/Scripts/Generated";
+    public static readonly string commitHashFileName = "Commit.txt";
 }
