@@ -1997,6 +1997,11 @@ namespace com.snowballs.SWHJ.presenter
                 GameStorage.PlayerStorage.StageClearHeartCount = 1;
                 StartCoroutine(ShowHeartIngameGainEffect());
             }
+
+            if (Input.GetKeyDown(KeyCode.F2))
+            {
+                GameStorage.PlayerStorage.OpenInfiniteModeOpenPopup();
+            }
         }
 
         /// <summary>
