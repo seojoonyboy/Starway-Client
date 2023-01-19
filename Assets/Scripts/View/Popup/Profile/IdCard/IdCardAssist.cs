@@ -16,10 +16,6 @@ namespace com.snowballs.SWHJ.client.view
         public static Assist instance;
         public static int sortCount=2;
         
-        private const string myIdCardSelectPopupPath = "Profile/IdCardSetting/IdCardManagePopup";
-        private const string myBusinessPopupPath = "Profile/IdCardSetting/IdCardPopup";
-        private const string myCardFilterPopupPath = "MyCardFilterPopup";
-        
         public const int standardData = 2;
         public const int maxCount = 24;
         
@@ -31,9 +27,8 @@ namespace com.snowballs.SWHJ.client.view
         
         public delegate List<IdCardPopup.Params> DataSettingCallback();
         public DataSettingCallback dataSetCallback { private set; get; }
-        
-        private CompleteCallback completeCallback;
         public delegate void CompleteCallback(bool isOk);
+        private CompleteCallback completeCallback;
         
         private IdCardPopup idCardPopup;
         private IdCardManagePopup idCardManagePopup;
@@ -71,7 +66,9 @@ namespace com.snowballs.SWHJ.client.view
             
             this.SetData();
             
-            this.idCardPopup = (IdCardPopup)Popup.Load(Assist.myBusinessPopupPath, this.GetMyIdCardViewParam(), (_, result) =>
+            const string myBusinessPopupPath = "Profile/IdCardSetting/IdCardPopup";
+            
+            this.idCardPopup = (IdCardPopup)Popup.Load(myBusinessPopupPath, this.GetMyIdCardViewParam(), (_, result) =>
             {
                 Assist.sortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
                 if (result.isOnOk)
@@ -176,6 +173,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             var param = ViewController.GetBusinessFilterParam(this.selectedIdCardList);
 
+            const string myCardFilterPopupPath = "MyCardFilterPopup";
+            
             Popup.Load(myCardFilterPopupPath, param, (popup, result) =>
             {
                 if (result.isOnOk)
@@ -198,7 +197,9 @@ namespace com.snowballs.SWHJ.client.view
             var manageParams = new IdCardManagePopup.Params();
             manageParams = (IdCardManagePopup.Params)ViewController.LoadParam(myinfoType.BusinessCard, manageParams, icon);
             
-            Popup.Load(Assist.myIdCardSelectPopupPath,manageParams,null, (_) =>
+            const string myIdCardSelectPopupPath = "Profile/IdCardSetting/IdCardManagePopup";
+            
+            Popup.Load(myIdCardSelectPopupPath,manageParams,null, (_) =>
             {
                 this.idCardManagePopup.BindEvent(IdCardManagePopup.EVENT.Equip, (_, _) => { this.EquipIdCard(manageParams); });
             });

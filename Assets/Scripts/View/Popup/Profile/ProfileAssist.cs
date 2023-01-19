@@ -17,12 +17,8 @@ public class ProfileAssist
     public static Assist instance;
     
     private const int standardData = 2;
-    private const string myProfileSelectPopupPath = "Profile/ProfileSetting/ProfileManagePopup";
-    private const string myProfilePopupPath = "Profile/ProfileSetting/ProfilePopup";
-    private const string myCardFilterPopupPath = "MyCardFilterPopup";
     private readonly List<int> selectMember = new ();
     
-    private Params otherPlayerItem;
     private int profileSortCount = standardData;
 
     private List<ProfileSon> profilePools = new ();
@@ -82,7 +78,9 @@ public class ProfileAssist
         
         this.SetData();
         
-        this.myProfileView = (ProfilePopup)Popup.Load(Assist.myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
+        const string myProfilePopupPath = "Profile/ProfileSetting/ProfilePopup";
+        
+        this.myProfileView = (ProfilePopup)Popup.Load(myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
         {
             profileSortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
             if (result.isOnOk)
@@ -117,7 +115,7 @@ public class ProfileAssist
     {
         foreach (var allList in profilePools)
         {
-            otherPlayerItem = new ()
+            Params otherPlayerItem = new ()
             {
                 profileCode = allList.Code,
                 profileIndex = allList.OderIndex,
@@ -209,7 +207,9 @@ public class ProfileAssist
         var manageParams = new ProfileManagePopup.Params();
         manageParams = (ProfileManagePopup.Params)ViewController.LoadParam(myinfoType.Profile, manageParams, icon);
 
-        Popup.Load(Assist.myProfileSelectPopupPath, manageParams,null, (_) =>
+        const string myProfileSelectPopupPath = "Profile/ProfileSetting/ProfileManagePopup";
+        
+        Popup.Load(myProfileSelectPopupPath, manageParams,null, (_) =>
         {
             this.myProfileSelectView.BindEvent(ProfileManagePopup.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
         });
@@ -218,7 +218,9 @@ public class ProfileAssist
     {
         var filterParam=ViewController.GetMyProfileFilterParam(profileList);
         
-        Popup.Load(Assist.myCardFilterPopupPath, filterParam, (popup, result) =>
+        const string myCardFilterPopupPath = "MyCardFilterPopup";
+        
+        Popup.Load(myCardFilterPopupPath, filterParam, (popup, result) =>
         {
             if (!result.isOnOk) return;
             

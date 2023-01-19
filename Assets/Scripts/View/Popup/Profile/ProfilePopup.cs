@@ -9,20 +9,20 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
     public static ProfilePopup instance;
     
     private const int numberOfCellsPerRow = 4;
+    
+    [Header("Icon")]
+    [SerializeField] private GameObject filterCheck;
+    [SerializeField] private GameObject filterPlus;
+    [SerializeField] private GameObject shadowImage;
 
     [Header("EnhancedScroll")]
     [SerializeField] private EnhancedScroller scroller;
     public EnhancedScroller Scroller => this.scroller;
 
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-    [SerializeField] private float cellHeight = 172.0f;
 
     [SerializeField] private int screenMaxCount;
 
-    [Header("Icon")]
-    [SerializeField] private GameObject filterCheck;
-    [SerializeField] private GameObject filterPlus;
-    [SerializeField] private GameObject shadowImage;
     public enum EVENT
     {
         ClickFilter,
@@ -43,7 +43,12 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
         this.screenMaxCount = this.scroller.EndDataIndex * Profile.numberOfCellsPerRow;
     }
     public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(ProfileAssist.instance.shareData.Count / (float)Profile.numberOfCellsPerRow);
-    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex) => cellHeight;
+
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+    {
+        const float cellHeight = 100.0f;
+        return cellHeight;
+    }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
         var cellView = scroller.GetCellView(cellViewPrefab) as ProfileCellView;

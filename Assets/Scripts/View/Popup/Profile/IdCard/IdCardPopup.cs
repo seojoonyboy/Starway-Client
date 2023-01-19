@@ -18,7 +18,6 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
     
     private List<Params> dataList;
     
-    [SerializeField] private float idCardCellHeight=70.0f;
     [SerializeField] private int screenCount;
     
     [Header("Icon")]
@@ -68,7 +67,13 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
         this.scroller.ReloadData();
     }
     public int GetNumberOfCells(EnhancedScroller scrollerParam) => Mathf.CeilToInt(this.dataList.Count / (float)Id.numberOfCellsPerRow);
-    public float GetCellViewSize(EnhancedScroller scrollerParam, int dataIndex) => this.idCardCellHeight;
+
+    public float GetCellViewSize(EnhancedScroller scrollerParam, int dataIndex)
+    {
+        const float idCardCellHeight = 70.0f;
+
+        return idCardCellHeight;
+    }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scrollerParam, int dataIndex, int cellIndex)
     {
         var cellView = scrollerParam.GetCellView(cellViewPrefab) as IdCardCellView;
@@ -83,4 +88,3 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
     }
     public void OpenFilter(GameObject go) => this.DoEvent(EVENT.ClickFilter, go);
 }
-

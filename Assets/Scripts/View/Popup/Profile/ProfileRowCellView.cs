@@ -18,7 +18,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             Click,
         }
-        private void Start() => this.BindEvent(EVENT.Click, (_, _) => ProfileAssist.instance.OpenProfileSelectPopup(_data));
+        private void Start() => this.BindEvent(EVENT.Click, (_, _) => ProfileAssist.instance.OpenProfileSelectPopup(this._data));
         public void SetData(ProfileAssist.Params data)
         {
             this._data = data;

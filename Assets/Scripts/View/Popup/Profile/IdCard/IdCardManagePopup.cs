@@ -15,8 +15,6 @@ public class IdCardManagePopup : Popup
     [SerializeField] private GameObject escButton;  
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject equipLockButton;
-
-    private Params param;
     
     public new class Params : Popup.Params
     {
@@ -30,14 +28,14 @@ public class IdCardManagePopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-
-        this.param = (Params)this.paramBuffer;
+        
+        var param = (Params)this.paramBuffer;
 
         this.ParamsToManageParams(param);
         
         IdCardAssist.instance.SetSelectView(this);
         
-        this.idCardImage.SetTexture(this.param.path, true);
+        this.idCardImage.SetTexture(param.path, true);
         ViewController.ButtonImageSetting(this.manageBuffer);
     }
     // idCard,Profile 공통으로 사용하기 위해
