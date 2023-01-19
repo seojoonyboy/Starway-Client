@@ -7,7 +7,7 @@ using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
-
+using GameObject = UnityEngine.GameObject;
 using Random = UnityEngine.Random;
 using Sequence = DG.Tweening.Sequence;
 
@@ -36,60 +36,25 @@ public class GoodsEffects : MonoBehaviour
     }
     private void PrepareAll()
     {
-        this.PrepareGold();
-        this.PrepareHeart();
-        this.PrepareDiamond();
-        this.PrepareClover();
-        this.PreparePassKey();
-    }
-    private void PrepareGold()
-    {
-        foreach (var goldObj in this.goldPrefab)
+        List<Tuple<GameObject[],Queue<GameObject>>> goodsList = new ()
         {
-            goldObj.transform.localPosition = Vector3.zero;
-            goldObj.SetActive(false);
-            this.goldsQueue.Enqueue(goldObj);            
+            new (goldPrefab,goldsQueue),
+            new (heartPrefab,heartQueue),
+            new (diamondPrefab,diamondQueue),
+            new (cloverEffectPrefab,cloverEffectQueue),
+            new(passEffectPrefab,passEffectQueue)
+        };
+
+        foreach (var goods in goodsList)
+        {
+            foreach (var goodsObj in goods.Item1)
+            {
+                goodsObj.transform.localPosition = Vector3.zero;
+                goodsObj.SetActive(false);
+                goods.Item2.Enqueue(goodsObj);
+            }
         }
     }
-    private void PrepareHeart()
-    {
-        foreach (var heartObj in this.heartPrefab)
-        {
-            heartObj.transform.localPosition = Vector3.zero;
-            heartObj.SetActive(false);
-            this.heartQueue.Enqueue(heartObj);            
-        }
-    }
-    private void PrepareDiamond()
-    {
-        foreach (var diamondObj in this.diamondPrefab)
-        {
-            diamondObj.transform.localPosition = Vector3.zero;
-            diamondObj.SetActive(false);
-            this.diamondQueue.Enqueue(diamondObj);            
-        }
-    }
-    //패스 획득시 Tail 이펙트 초기화
-    private void PreparePassKey()
-    {
-        foreach (var passEffectObj in this.passEffectPrefab)
-        {
-            passEffectObj.transform.localPosition = Vector3.zero;
-            passEffectObj.SetActive(false);
-            this.passEffectQueue.Enqueue(passEffectObj);
-        }
-    }
-    //클로버 획득시 Tail 이펙트 초기화
-    private void PrepareClover()
-    {
-        foreach (var cloverEffectObj in this.cloverEffectPrefab)
-        {
-            cloverEffectObj.transform.localPosition = Vector3.zero;
-            cloverEffectObj.SetActive(false);
-            this.cloverEffectQueue.Enqueue(cloverEffectObj);
-        }
-    }
-    
     /// <param name="amount"></param>
     /// <param name="goods"></param>
     /// <param name="duration"></param>
@@ -103,35 +68,18 @@ public class GoodsEffects : MonoBehaviour
         
         for (var i = 0; i < amount; i++)
         {
-            GameObject hitEffectObj;
-            Queue<GameObject> queue;
-            switch (goods)
+            List<Tuple<GameObject,Queue<GameObject>>> goodsList = new ()
             {
-                case TailEffectType.Gold:
-                    queue = this.goldsQueue;
-                    hitEffectObj = GameScene.Instance._goldHitEffect;
-                    break;
-                case TailEffectType.Heart:
-                    queue = this.heartQueue;
-                    hitEffectObj = GameScene.Instance._heartHitEffect;
-                    break;
-                case TailEffectType.FreeDiamond:
-                    queue = this.diamondQueue;
-                    hitEffectObj = GameScene.Instance._diaHitEffect;
-                    break;
-                case TailEffectType.Clover:
-                    queue = this.cloverEffectQueue;
-                    hitEffectObj = null;
-                    break;
-                case TailEffectType.PassKey:
-                    queue = this.passEffectQueue;
-                    hitEffectObj = null;
-                    break;
-                default:
-                    queue = this.goldsQueue;
-                    hitEffectObj = GameScene.Instance._goldHitEffect;
-                    break;
-            }
+                new (GameScene.Instance._goldHitEffect,goldsQueue),
+                new (GameScene.Instance._heartHitEffect,heartQueue),
+                new (GameScene.Instance._diaHitEffect,diamondQueue),
+                new (null,cloverEffectQueue),
+                new(null,passEffectQueue)
+            };
+            
+            // boxing..
+            var goodsNum = (int)goods-1;
+            var (hitEffectObj, queue) = goodsList[goodsNum];
 
             if (queue.Count > 0)
             {
