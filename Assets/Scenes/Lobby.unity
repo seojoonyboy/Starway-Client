@@ -781,7 +781,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7a527c87d30c9404386f9c7e7c39752c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c3002314fd7fa7b44b1c816d0aee01e6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3531,7 +3531,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: a2ad68c0c036fee42b54655c8078d342, type: 3}
+  m_Texture: {fileID: 2800000, guid: 165c25fbd0d39f940b11e8f4d421ad31, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -4259,7 +4259,7 @@ PrefabInstance:
     - target: {fileID: 513788293639180505, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 9b9d3847b7fd0c3479f3828598f22d38, type: 3}
+      objectReference: {fileID: 21300000, guid: 1fd14a5915668b74096a7f110e0d491b, type: 3}
     - target: {fileID: 692448967308037093, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -4295,7 +4295,7 @@ PrefabInstance:
     - target: {fileID: 850265366343017138, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 95a4918b7afb7b644a6c6a56c7d0a232, type: 3}
+      objectReference: {fileID: 21300000, guid: e39e661b95b0bdb4c802119bae52825f, type: 3}
     - target: {fileID: 1018383425816225477, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -4875,7 +4875,7 @@ PrefabInstance:
     - target: {fileID: 4091334907548689533, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 83d8614aca173264491d3d0e50a5d328, type: 3}
+      objectReference: {fileID: 21300000, guid: 8a7225b96d251d044b2c47a465be6807, type: 3}
     - target: {fileID: 4091334907548689533, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -5187,7 +5187,7 @@ PrefabInstance:
     - target: {fileID: 6699512651158739057, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 9b9d3847b7fd0c3479f3828598f22d38, type: 3}
+      objectReference: {fileID: 21300000, guid: 1fd14a5915668b74096a7f110e0d491b, type: 3}
     - target: {fileID: 6802253009146817223, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -5383,7 +5383,7 @@ PrefabInstance:
     - target: {fileID: 8870504428223827086, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e948819fe8b99e64ea2efb325dd454bb, type: 3}
+      objectReference: {fileID: 21300000, guid: bf8e58828f9355348b33cd5dc630e2b6, type: 3}
     - target: {fileID: 8908887796556102767, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_text
       value: 10/10
@@ -5498,8 +5498,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 95a4918b7afb7b644a6c6a56c7d0a232, type: 3}
-  - {fileID: 21300000, guid: e948819fe8b99e64ea2efb325dd454bb, type: 3}
+  - {fileID: 21300000, guid: e39e661b95b0bdb4c802119bae52825f, type: 3}
+  - {fileID: 21300000, guid: bf8e58828f9355348b33cd5dc630e2b6, type: 3}
 --- !u!222 &1563708553
 CanvasRenderer:
   m_ObjectHideFlags: 0
