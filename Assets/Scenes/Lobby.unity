@@ -4042,11 +4042,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1022699629, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 2
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 1022699629, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -19
       objectReference: {fileID: 0}
     - target: {fileID: 1022699629, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -4066,15 +4066,15 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: b12f44df9875b754db387166fc0b4522, type: 2}
     - target: {fileID: 1022699630, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_fontColor.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1022699630, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_fontColor.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1022699630, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_fontColor.r
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1022699630, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_fontSizeBase
@@ -4094,7 +4094,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1022699630, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4278190080
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 1022699630, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_HorizontalAlignment
