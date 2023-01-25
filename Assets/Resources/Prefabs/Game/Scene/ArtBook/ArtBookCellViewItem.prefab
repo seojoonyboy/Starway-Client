@@ -425,8 +425,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 902623306e1fbe84cabe3e14ae0d3d13, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 239e1323f74ba22468467140082531a4, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -448,8 +448,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 902623306e1fbe84cabe3e14ae0d3d13, type: 3}
-  - {fileID: 21300000, guid: 4b3af162ecccdc24e8e9a795cec0a9bb, type: 3}
+  - {fileID: 21300000, guid: 239e1323f74ba22468467140082531a4, type: 3}
+  - {fileID: 21300000, guid: cb51498f913719e45abe883fb00154ca, type: 3}
 --- !u!1 &1713646791689986314
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,7 +589,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 54891993b000aca479e1d0b035a5ff3b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ff8ef741592be6346b6515d60aabf0b8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -667,8 +667,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1/10
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
-  m_sharedMaterial: {fileID: -6034115342592615916, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -939,8 +939,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279606248
-  m_fontColor: {r: 0.9098039, g: 0.60784316, b: 0.08235294, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1065,7 +1065,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2e10e0d667ea13347a979bee23eee5e3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 04955001d4919ec49bd8e4c7383b521d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1427,7 +1427,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: adc784b917b484f499db06bbf760851b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4f76813146079944a877bae75d77bfea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

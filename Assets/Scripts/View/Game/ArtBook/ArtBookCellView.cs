@@ -76,7 +76,7 @@ public class ArtBookCellView : EnhancedScrollerCellView
                 {
                     this.topBackground.sprite = this.topBackgroundSprites.GetSprite(0);
                     this.title.color = Color.white;
-                    this.level.color = new Color(232 / 255f, 155 / 255f, 21 / 255f);
+                    this.level.color = Color.white;
                 }
                 else
                 {
