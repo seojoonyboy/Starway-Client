@@ -296,7 +296,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -420, y: 720}
-  m_SizeDelta: {x: 0, y: 185}
+  m_SizeDelta: {x: 486.33, y: 185}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &7024145
 MonoBehaviour:
@@ -920,7 +920,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &160378620
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5376,6 +5376,7 @@ GameObject:
   - component: {fileID: 1302203246}
   - component: {fileID: 1302203245}
   - component: {fileID: 1302203247}
+  - component: {fileID: 1302203248}
   m_Layer: 5
   m_Name: BG
   m_TagString: Untagged
@@ -5398,8 +5399,8 @@ RectTransform:
   m_Father: {fileID: 5244650264420800801}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5456,6 +5457,20 @@ MonoBehaviour:
   sprites:
   - {fileID: 21300000, guid: 893613c294d1a284f889bd1b87b170fb, type: 3}
   - {fileID: 21300000, guid: ac4872f41aebf0146bb4917f9226e64c, type: 3}
+--- !u!114 &1302203248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302203243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AspectMode: 2
+  m_AspectRatio: 0.86510414
 --- !u!1 &1336423847
 GameObject:
   m_ObjectHideFlags: 0
@@ -7559,7 +7574,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2007519312
 RectTransform:
   m_ObjectHideFlags: 0
