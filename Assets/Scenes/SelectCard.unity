@@ -5005,8 +5005,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: a6b4221115c99d444834aa4a645f975f, type: 3}
   - {fileID: 21300000, guid: 5d4583a07844b6441a185b3713c66bbd, type: 3}
+  - {fileID: 21300000, guid: a6b4221115c99d444834aa4a645f975f, type: 3}
 --- !u!1 &1301800254
 GameObject:
   m_ObjectHideFlags: 0
