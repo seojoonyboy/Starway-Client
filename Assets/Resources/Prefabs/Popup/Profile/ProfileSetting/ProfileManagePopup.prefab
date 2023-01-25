@@ -749,7 +749,6 @@ MonoBehaviour:
   yesBtnText: {fileID: 7806235133776725328}
   noBtnText: {fileID: 1918641886708822426}
   profileImage: {fileID: 2162923622473064552}
-  lockObj: {fileID: 1553320828864346865}
   escButton: {fileID: 8485131257866460758}
   equipButton: {fileID: 6705218664364606429}
   equipLockButton: {fileID: 2268820038511000462}
@@ -2185,8 +2184,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 76b609d043d64db469a3adcd4f1f7a9e, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 84c3d97221101b0479eb034089527c8e, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

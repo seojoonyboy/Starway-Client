@@ -4198,7 +4198,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -5050,7 +5050,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -5107,7 +5107,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d14e17dd49e994e4cb344e1bb36a7e20, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2dd1ffa7bd50f8a499c87458a9cbc6e1, type: 3}
   m_Type: 1
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6930,7 +6930,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -7071,8 +7071,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainImages:
-  - {fileID: 21300000, guid: 1e0957d0a3fbbf343946e57e4c902466, type: 3}
-  - {fileID: 21300000, guid: 70c06c505f843b942a6a8de951e516eb, type: 3}
+  - {fileID: 21300000, guid: ad03e64a044e8a047b503139cc9f6e45, type: 3}
+  - {fileID: 21300000, guid: 06ff7a015a9679344bb3900ca6696215, type: 3}
   animator: {fileID: 1317258386}
   animEventController: {fileID: 1317258384}
 --- !u!95 &1317258386
@@ -7521,7 +7521,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -10291,8 +10291,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainImages:
-  - {fileID: 21300000, guid: 91df62754feaedb4fa100f8bb12feffd, type: 3}
-  - {fileID: 21300000, guid: a249de360a3a37745a38b8788802d404, type: 3}
+  - {fileID: 21300000, guid: d6971f189b6b72947b1fe52f7e0e64bb, type: 3}
+  - {fileID: 21300000, guid: a10e99bdfdddfdc4f8f1868c163679cd, type: 3}
   targetImage: {fileID: 1806181322}
   animator: {fileID: 1929241186}
   animEventController: {fileID: 1929241188}
