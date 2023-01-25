@@ -664,7 +664,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -450, y: 942}
+  m_AnchoredPosition: {x: -450, y: 822}
   m_SizeDelta: {x: 900, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2632190511136732081
@@ -1931,7 +1931,7 @@ MonoBehaviour:
   cardInfoItem: {fileID: 1375957741410333842}
   itemInfoItem: {fileID: 7268949562481868817}
   evenColor: {r: 0.854902, g: 0.83921576, b: 0.8352942, a: 1}
-  oddColor: {r: 0.6509804, g: 0.7607844, b: 0.8352942, a: 1}
+  oddColor: {r: 0.74509805, g: 0.6666667, b: 0.53333336, a: 1}
   eventCardTitle: {fileID: 4803968198967533027}
   probabilityTitle: {fileID: 1168933981910944685}
   probabilityDetailText: {fileID: 5948752626735392702}
