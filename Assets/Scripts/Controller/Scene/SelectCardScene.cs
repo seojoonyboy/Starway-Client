@@ -349,6 +349,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if (param.type == GachaType.Basic)
             {
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
                 /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.NormalTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
@@ -383,6 +384,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.EventTicketGoldDia);
                 /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.EventTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
