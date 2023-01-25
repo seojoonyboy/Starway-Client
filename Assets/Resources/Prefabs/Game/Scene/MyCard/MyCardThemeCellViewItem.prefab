@@ -625,6 +625,7 @@ MonoBehaviour:
   fullDecoObj: {fileID: 0}
   selectedDecoObj: {fileID: 0}
   notSelectedText: {fileID: 0}
+  empty: {fileID: 0}
   startPos: 0
   cardNum: 0
   ease: 0
@@ -957,7 +958,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c0636febf9e3ce34cb1452eb3eaf7a1b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 478f10017c55481469e13be52e220f19, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -981,7 +982,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprites:
   - {fileID: 21300000, guid: 5c5ad456d090fc94cbbd48db6c37d6f2, type: 3}
-  - {fileID: 21300000, guid: c0636febf9e3ce34cb1452eb3eaf7a1b, type: 3}
+  - {fileID: 21300000, guid: 478f10017c55481469e13be52e220f19, type: 3}
 --- !u!1 &2423981360632050368
 GameObject:
   m_ObjectHideFlags: 0
