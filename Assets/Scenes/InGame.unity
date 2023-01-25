@@ -7071,8 +7071,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainImages:
-  - {fileID: 21300000, guid: 1e0957d0a3fbbf343946e57e4c902466, type: 3}
-  - {fileID: 21300000, guid: 70c06c505f843b942a6a8de951e516eb, type: 3}
+  - {fileID: 21300000, guid: ad03e64a044e8a047b503139cc9f6e45, type: 3}
+  - {fileID: 21300000, guid: 06ff7a015a9679344bb3900ca6696215, type: 3}
   animator: {fileID: 1317258386}
   animEventController: {fileID: 1317258384}
 --- !u!95 &1317258386
@@ -10291,8 +10291,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainImages:
-  - {fileID: 21300000, guid: 91df62754feaedb4fa100f8bb12feffd, type: 3}
-  - {fileID: 21300000, guid: a249de360a3a37745a38b8788802d404, type: 3}
+  - {fileID: 21300000, guid: d6971f189b6b72947b1fe52f7e0e64bb, type: 3}
+  - {fileID: 21300000, guid: a10e99bdfdddfdc4f8f1868c163679cd, type: 3}
   targetImage: {fileID: 1806181322}
   animator: {fileID: 1929241186}
   animEventController: {fileID: 1929241188}
