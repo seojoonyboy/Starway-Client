@@ -137,7 +137,16 @@ public class SceneController : MonoBehaviour
                 break;
 
             case Scene.SelectCard:
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
+
+                if (((SelectCardScene)SceneController.SceneInstance).IsEventPage())
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.EventTicketGoldDia);
+                }
+                else
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
+                }
+                
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
                 break;
             

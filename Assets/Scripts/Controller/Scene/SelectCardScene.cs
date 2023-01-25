@@ -340,6 +340,13 @@ namespace com.snowballs.SWHJ.presenter
             return param;
         }
 
+        public bool IsEventPage()
+        {
+           var type = (GachaType)GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type;
+
+            return (type == GachaType.Basic) ? false : true;
+        }
+
         SelectCardView.Param GetSelectCardViewParam(int dataIndex)
         {
             SelectCardView.Param param = new SelectCardView.Param();
