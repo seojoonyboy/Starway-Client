@@ -1635,7 +1635,7 @@ PrefabInstance:
     - target: {fileID: 1930997253088775271, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_Texture
       value: 
-      objectReference: {fileID: 2800000, guid: a297734c053f9b946aa85ba398af8c2d, type: 3}
+      objectReference: {fileID: 2800000, guid: fbcfe41d11a71114f8596a5e4d100f27, type: 3}
     - target: {fileID: 2550402967298333575, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_Name
       value: Profile

@@ -340,6 +340,13 @@ namespace com.snowballs.SWHJ.presenter
             return param;
         }
 
+        public bool IsEventPage()
+        {
+           var type = (GachaType)GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData.Type;
+
+            return (type == GachaType.Basic) ? false : true;
+        }
+
         SelectCardView.Param GetSelectCardViewParam(int dataIndex)
         {
             SelectCardView.Param param = new SelectCardView.Param();
@@ -349,6 +356,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if (param.type == GachaType.Basic)
             {
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
                 /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.NormalTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
@@ -383,6 +391,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.EventTicketGoldDia);
                 /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.EventTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
