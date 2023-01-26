@@ -27,6 +27,8 @@ public class SeasonDetailRewardScroller : View, IEnhancedScrollerDelegate
     {
         public ScoreRewardSon rewardData;
         public List<Reward> rewards;
+
+        public bool isMyReward;
     }
     
     public class Reward
@@ -49,9 +51,30 @@ public class SeasonDetailRewardScroller : View, IEnhancedScrollerDelegate
     public void SetData(Param p)
     {
         var totalRewards = GameStorage.ScoreModeStorage.GetTotalRewardInfo(p.scoreModeInfoCode);
+
         this.data = new List<RowData>();
+
         this.totalRewards = totalRewards;
-        
+
+        var rankData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p.scoreModeInfoCode);
+
+        int myRank = 0;
+        float myRate = 0;
+
+        if (rankData != null)
+        {
+            myRank = rankData.rank;
+
+            float rate = 0f;
+
+            if (float.TryParse(rankData.rate, out rate))
+            {
+                myRate = rate;
+            }
+        }
+
+        bool isRewardCheck = false;
+
         for (int i = 0; i < totalRewards.Count; i++)
         {
             RowData rowData = new RowData();
@@ -66,7 +89,21 @@ public class SeasonDetailRewardScroller : View, IEnhancedScrollerDelegate
             
             var item3 = totalRewards[i].GetItemProductionByItem3();
             if(item3 != null) rowData.rewards.Add(new Reward(item3, totalRewards[i].Value3));
-            
+
+            if (!isRewardCheck && myRank > 0 && myRate > 0f)
+            {
+                if (myRank <= rowData.rewardData.MinRank)
+                {
+                    rowData.isMyReward = true;
+                    isRewardCheck = true;
+                }
+                else if(myRate <= (float)rowData.rewardData.RankMaxPer)
+                {
+                    rowData.isMyReward = true;
+                    isRewardCheck = true;
+                }
+            }
+
             this.data.Add(rowData);
         }
         
@@ -136,6 +173,9 @@ public class SeasonDetailRewardScroller : View, IEnhancedScrollerDelegate
                 result.upper = rankMaxPer;
             }
         }
+
+        result.isMyRankReward = targetData.isMyReward;
+
         return result;
     }
 
@@ -146,5 +186,7 @@ public class SeasonDetailRewardScroller : View, IEnhancedScrollerDelegate
         public int? from;           //범위인 경우 범위 시작점
         public int? to;             //범위인 경우 범위 끝점
         public int? upper;          //상위 몇프로 표시인 경우
+
+        public bool isMyRankReward; // 내 보상영역인지.
     }
 }

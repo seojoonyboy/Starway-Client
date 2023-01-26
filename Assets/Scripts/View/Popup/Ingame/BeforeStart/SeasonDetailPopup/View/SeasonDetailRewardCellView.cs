@@ -23,6 +23,14 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Transform rewardIconParent;
 
+        [SerializeField] private Image background;
+        [SerializeField] private GameObject meObj;
+
+        [SerializeField] private Color normalBackgroundColor;
+        [SerializeField] private Color meBackgroundColor;
+
+        [SerializeField] private Color normalRankColor;
+        [SerializeField] private Color meRankColor;
         private int dataIndex;
         
         public void SetData(SeasonDetailRewardScroller.RowData rowData, SeasonDetailRewardScroller scroller, int dataIndex)
@@ -62,6 +70,19 @@ namespace com.snowballs.SWHJ.client.view
                         this.textTypeText.text = string.Format(LocaleController.GetSystemLocale(410), result.upper.Value);//  "상위 " + result.upper.Value + "%";
                     }
                 }
+            }
+
+            if(result.isMyRankReward)
+            {
+                this.meObj.SetActive(true);
+                this.background.color = this.meBackgroundColor;
+                this.textTypeText.color = this.meRankColor;
+            }
+            else
+            {
+                this.meObj.SetActive(false);
+                this.background.color = this.normalBackgroundColor;
+                this.textTypeText.color = this.normalRankColor;
             }
         }
 
