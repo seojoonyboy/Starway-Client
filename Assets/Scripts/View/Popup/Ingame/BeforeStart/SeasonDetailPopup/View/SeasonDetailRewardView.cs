@@ -49,11 +49,7 @@ public class SeasonDetailRewardView : View
     }
 
     public void InitScroller(Param p)
-    {
-        //test code
-        p.scoreModeInfoCode = 1;
-        //end test code
-        
+    {        
         this.InitRewards(p.scoreModeInfoCode);
         this.rewardBannerImage.SetTexture(p.rewardBannerTexture);
     }
