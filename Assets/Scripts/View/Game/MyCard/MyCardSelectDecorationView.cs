@@ -21,16 +21,16 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Button leftDecoButton;
         [SerializeField] private Button rightDecoButton;
 
-        // ±âº» CellÀÇ ³Êºñ °ª.
+        // ï¿½âº» Cellï¿½ï¿½ ï¿½Êºï¿½ ï¿½ï¿½.
         [SerializeField] private float cellWidth;
 
-        // ÃÑ ¾ÆÀÌÅÛ °³¼ö.
+        // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
         private int maxCount;
 
-        // ½ºÅ©·Ñ
+        // ï¿½ï¿½Å©ï¿½ï¿½
         [SerializeField] private EnhancedScroller scroller;
 
-        // ½ºÅ©·Ñ¿¡¼­ »ý¼ºµÇ¾îÁö´Â ÇÁ¸®ÆÕ
+        // ï¿½ï¿½Å©ï¿½Ñ¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
         [SerializeField] private DecoPackageItemFlickSnap flickSnap;
@@ -40,6 +40,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject none;
 
         [SerializeField] private TMP_Text decoText;
+        [SerializeField] private TMP_Text descText;
 
         PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
         PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
@@ -54,6 +55,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.scroller.Delegate = this;
             this.decoText.text = LocaleController.GetSystemLocale(366);
+            this.descText.text = LocaleController.GetSystemLocale(368);
         }
 
 
