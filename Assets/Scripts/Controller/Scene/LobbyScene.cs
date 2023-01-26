@@ -1309,6 +1309,7 @@ namespace com.snowballs.SWHJ.presenter
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             PassOpenNoticePopup.Params popupParam = new PassOpenNoticePopup.Params();
             int openPopupResCode = displayList.passInfo.OpenPopUpRes;
+            popupParam.eventLocaleCode = displayList.passInfo.NameLocale;
 
             if (openPopupResCode == 0) return;
 

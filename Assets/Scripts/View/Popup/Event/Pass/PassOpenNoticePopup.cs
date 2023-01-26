@@ -25,6 +25,8 @@ public class PassOpenNoticePopup : Popup
     public new class Params : Popup.Params
     {
         public Int32? toggleContextLocaleCode;
+        public Int32? eventLocaleCode;
+        
         public Texture2D mainTexture;
         
         public DateTime endTime;
@@ -39,7 +41,7 @@ public class PassOpenNoticePopup : Popup
         Params pB = this.paramBuffer as Params;
         mainImage.texture = pB.mainTexture;
         
-        this.SetLocales(pB.toggleContextLocaleCode);
+        this.SetLocales(pB.toggleContextLocaleCode, pB.eventLocaleCode);
         
         var signal = new CancellableSignal(() =>
         {
@@ -49,7 +51,7 @@ public class PassOpenNoticePopup : Popup
         CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, pB.endTime));
     }
 
-    private void SetLocales(Int32? toggleContextLocaleCode)
+    private void SetLocales(Int32? toggleContextLocaleCode, Int32? eventLocaleCode)
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
@@ -68,6 +70,11 @@ public class PassOpenNoticePopup : Popup
                     .EventLocale[confirmButtonLocaleCode]
                     .EnUS;
             }
+        }
+
+        if (eventLocaleCode.HasValue)
+        {
+            this.headerText.text = LocaleController.GetEventLocale(eventLocaleCode.Value);
         }
     }
     
