@@ -1998,9 +1998,16 @@ namespace com.snowballs.SWHJ.presenter
                 StartCoroutine(ShowHeartIngameGainEffect());
             }
 
-            if (Input.GetKeyDown(KeyCode.F2))
+            if (Input.GetKeyDown(KeyCode.Q))
             {
+                PlayerPrefs.SetInt("InfiniteModePopupAppeared", 0);
                 GameStorage.PlayerStorage.OpenInfiniteModeOpenPopup();
+            }
+            
+            if (Input.GetKeyDown(KeyCode.W))
+            {
+                PlayerPrefs.SetInt("ChallengePopupAppeared", 0);
+                GameStorage.PlayerStorage.OpenChallengeModeOpenPopup();
             }
         }
 
