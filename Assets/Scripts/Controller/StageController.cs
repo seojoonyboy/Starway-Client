@@ -21,7 +21,7 @@ using UnityEngine.SceneManagement;
 
 public class StageController : BaseController
 {
-    [SerializeField] private SpriteRenderer backgroundSpr, defaultBackgroundSpr;
+    [SerializeField] private RawImage backgroundSpr, defaultBackgroundSpr;
 
     [SerializeField] private TMP_Text moveText;
     [SerializeField] private TMP_Text missionText;
@@ -117,7 +117,8 @@ public class StageController : BaseController
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
             TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
                 if (boolRes) {
-                    this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+                    this.backgroundSpr.SetTexture(downloadPath);
+                    this.ResizeBackgroundImage();
                 } else {
                     defaultBackgroundSpr.gameObject.SetActive(true);
                 }
@@ -135,7 +136,8 @@ public class StageController : BaseController
                 WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
                 TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
                     if (boolRes) {
-                        this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+                        this.backgroundSpr.SetTexture(downloadPath);
+                        this.ResizeBackgroundImage();
                     } else {
                         defaultBackgroundSpr.gameObject.SetActive(true);
                     }
@@ -148,13 +150,27 @@ public class StageController : BaseController
                 WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
                 TextureController.GetTexture(downloadPath, false, (boolRes, texture) => {
                     if (boolRes) {
-                        this.backgroundSpr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+                        this.backgroundSpr.SetTexture(downloadPath);
+                        this.ResizeBackgroundImage();
                     } else {
                         defaultBackgroundSpr.gameObject.SetActive(true);
                     }
                 });
             }
         }
+    }
+
+    private void ResizeBackgroundImage()
+    {
+        RectTransform backgroundRect = this.backgroundSpr.GetComponent<RectTransform>();
+        float screenHeight = this.transform
+            .GetComponentInParent<Canvas>()
+            .GetComponent<RectTransform>()
+            .rect.height;
+        float textureRatio = 1920f / 1661f;
+
+        float targetWidth = screenHeight / textureRatio;
+        backgroundRect.sizeDelta = new Vector2(targetWidth, screenHeight);
     }
 
     void Update()
