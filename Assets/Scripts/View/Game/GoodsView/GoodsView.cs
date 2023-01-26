@@ -144,11 +144,13 @@ namespace com.snowballs.SWHJ.client.view
         public void HideHeartPlusIcon()
         {
             this.heart.transform.Find("Plus").gameObject.SetActive(false);
+            this.heart.GetComponent<Button>().interactable = false;
         }
 
         public void ShowHeartPlusIcon()
         {
             this.heart.transform.Find("Plus").gameObject.SetActive(true);
+            this.heart.GetComponent<Button>().interactable = true;
         }
 
         public void HidePlusIcon()
@@ -156,6 +158,10 @@ namespace com.snowballs.SWHJ.client.view
             this.heart.transform.Find("Plus").gameObject.SetActive(false);
             this.gold.transform.Find("Plus").gameObject.SetActive(false);
             this.diamond.transform.Find("Plus").gameObject.SetActive(false);
+            
+            this.heart.GetComponent<Button>().interactable = false;
+            this.gold.GetComponent<Button>().interactable = false;
+            this.diamond.GetComponent<Button>().interactable = false;
         }
 
         public void ShowPlusIcon()
@@ -163,6 +169,10 @@ namespace com.snowballs.SWHJ.client.view
             this.heart.transform.Find("Plus").gameObject.SetActive(true);
             this.gold.transform.Find("Plus").gameObject.SetActive(true);
             this.diamond.transform.Find("Plus").gameObject.SetActive(true);
+            
+            this.heart.GetComponent<Button>().interactable = true;
+            this.gold.GetComponent<Button>().interactable = true;
+            this.diamond.GetComponent<Button>().interactable = true;
         }
 
         public void ShowGetGold(string count)

@@ -121,6 +121,7 @@ public class SceneController : MonoBehaviour
             case Scene.InGame:
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                GoodsView.Instance.HidePlusIcon();
                 break;
             
             case Scene.MyCard:
@@ -153,6 +154,7 @@ public class SceneController : MonoBehaviour
             case Scene.Lobby:
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                GoodsView.Instance.ShowPlusIcon();
                 break;
             case Scene.Shop:
                 ShopScene shopScene = SceneInstance as ShopScene;
