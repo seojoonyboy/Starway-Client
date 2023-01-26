@@ -445,20 +445,8 @@ public class RenewMyinfoPopup : Popup
         GUIUtility.systemCopyBuffer = this.uidInputField.text;
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        string localeText = string.Empty;
-        if (playerStorage.Locale == "ko")
-        {
-            localeText = SBDataSheet.Instance.SystemLocale[12].KoKR;
-        }
-        else if (playerStorage.Locale == "en")
-        {
-            localeText = SBDataSheet.Instance.SystemLocale[12].EnUS;
-        }
-        else
-        {
-            localeText = SBDataSheet.Instance.SystemLocale[12].KoKR;
-        }
-
+        var localeText = LocaleController.GetSystemLocale(12);
+        
 #if SBDebug
         SBDebug.Log("G = " + PlayerPrefs.GetString("GUEST"));
         SBDebug.Log("R = " + PlayerPrefs.GetString("REFRESH_TOKEN"));
