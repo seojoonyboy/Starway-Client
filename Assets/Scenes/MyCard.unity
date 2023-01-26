@@ -65824,6 +65824,7 @@ MonoBehaviour:
   decoButton: {fileID: 1758948337}
   none: {fileID: 1828941713}
   decoText: {fileID: 269534930}
+  descText: {fileID: 1870095317}
 --- !u!1 &1239467163
 GameObject:
   m_ObjectHideFlags: 0
