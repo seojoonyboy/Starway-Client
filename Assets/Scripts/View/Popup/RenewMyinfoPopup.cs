@@ -141,17 +141,21 @@ public class RenewMyinfoPopup : Popup
     }
     private void OnIdCardChanged(int idCode)
     {
-        IDCardInfoStorage profileStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
+        var profileStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
         var profileImagePath = profileStorage.GetIDCardImagePath(idCode);
 
-        WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+        var downloadPath = new WWWFile.DownloadPath(
             WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-        TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+
+        if (idCode != 0)
         {
-            businessCardImage.gameObject.SetActive(true);
-            businessCardIDefalut.gameObject.SetActive(false);
-            businessCardImage.GetComponent<RawImage>().texture = texture;
-        });
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+            {
+                businessCardImage.gameObject.SetActive(true);
+                businessCardIDefalut.gameObject.SetActive(false);
+                businessCardImage.GetComponent<RawImage>().texture = texture;
+            });
+        }
     }
 
     public override void OnOpen()
