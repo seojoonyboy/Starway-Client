@@ -7,7 +7,7 @@ public class IngameResolutionController : ResolutionControllerBase
 {
     protected override void OnOpen()
     {
-        //base.OnOpen();
+        base.OnOpen();
         //this.AdditionalResize();
     }
 
