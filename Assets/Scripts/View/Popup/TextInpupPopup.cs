@@ -92,8 +92,7 @@ public class TextInpupPopup : Popup
                 
             }
         }
-
-        this.confirmButton.interactable = pB.defaultButtonInteractable;
+        this.confirmButton.interactable = !inputField.text.Equals(pB.nickname) && pB.defaultButtonInteractable;
         this.inputField.onValueChanged.AddListener(this.OnInputFieldChanged);        
     }
 
@@ -107,13 +106,12 @@ public class TextInpupPopup : Popup
         }            
 
         if (param.isChangeNickname)
-        {            
-            if (inputField.text.Equals(param.nickname))
+        { if (inputField.text.Equals(param.nickname))
             {                
                 if (this.confirmButton.interactable)
                 {                    
                     this.confirmButton.interactable = false;
-                    this.confirmBtnText.color = Color.black;
+                    //this.confirmBtnText.color = Color.black;
                 }                    
             }
         }
