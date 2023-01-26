@@ -1943,6 +1943,10 @@ namespace com.snowballs.SWHJ.client.model
             ChallengeModeOpenPopup.Params p = new ChallengeModeOpenPopup.Params();
             p.Code = 69;
             p.isCloseBtnNeed = true;
+            
+            int popupLocale = SBDataSheet.Instance.PopupInfo[p.Code].PopUpLocale;
+            int yesBtnSystemLocaleCode = SBDataSheet.Instance.GetPopupDesListByBundle(popupLocale)[1].DesLocale;
+            p.yesBtnLocaleCode = yesBtnSystemLocaleCode;
 
             int desImageCode = SBDataSheet.Instance.PopupInfo[p.Code].DesImage;
             string desImageAddress = String.Empty;
@@ -1983,6 +1987,10 @@ namespace com.snowballs.SWHJ.client.model
             
             InfiniteModeOpenPopup.Params p = new InfiniteModeOpenPopup.Params();
             p.Code = 70;
+            
+            int popupLocale = SBDataSheet.Instance.PopupInfo[p.Code].PopUpLocale;
+            int yesBtnSystemLocaleCode = SBDataSheet.Instance.GetPopupDesListByBundle(popupLocale)[1].DesLocale;
+            p.yesBtnLocaleCode = yesBtnSystemLocaleCode;
             p.isCloseBtnNeed = true;
 
             int desImageCode = SBDataSheet.Instance.PopupInfo[p.Code].DesImage;
