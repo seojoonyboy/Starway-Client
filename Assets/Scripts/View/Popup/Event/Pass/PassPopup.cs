@@ -175,7 +175,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             
             var scrollerRect = this.scroller.GetComponent<RectTransform>();
             float innerBgHeight = Screen.height < 1920 ? 1920 : PopupRoot.Instance.GetHeight();
-            this.innerBg.GetComponent<RectTransform>().sizeDelta = new Vector2(1080, innerBgHeight);
+            this.innerBg.GetComponent<RectTransform>().sizeDelta = new Vector2(1661, innerBgHeight);
             float topBgHeight = this.topBg.GetComponent<RectTransform>().sizeDelta.y;
             float height = innerBgHeight - (topBgHeight + 146.0f + 143.0f);     //배너 영역 + 상단 UI 1 + 상단 UI 2
             if (Screen.width < 1080)
