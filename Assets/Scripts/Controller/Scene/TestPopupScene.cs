@@ -55,16 +55,7 @@ public class TestPopupScene : MonoBehaviour
             
         });
     }
-
-    public void OpenMyInfo()
-    {
-        MyInfoPopup.Params p = new MyInfoPopup.Params();
-        Popup.Load("Profile/MyInfoPopup", p, (popup, result) =>
-        {
-            
-        });
-    }
-
+    
     public void OpenConfirmPopup()
     {
         ConfirmPopup.Params p = new ConfirmPopup.Params();

@@ -30,8 +30,7 @@ public class RenewMyinfoPopup : Popup
 
     [SerializeField] private TMPro.TMP_InputField nickNameInputField;
     [SerializeField] private TMPro.TMP_InputField uidInputField;
-
-    [SerializeField] private MyInfoSubPanelView[] subPanelViews;
+    
     [SerializeField] private TextMeshProUGUI userLevel;
 
     [Header("로컬라이즈 대상 텍스트들")]
