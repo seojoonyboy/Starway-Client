@@ -473,6 +473,7 @@ namespace com.snowballs.SWHJ.presenter
                 }
             }
             
+#if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.F5))
             {
                 //하트 소모 테스트
@@ -538,6 +539,7 @@ namespace com.snowballs.SWHJ.presenter
                     () => { }
                 );
             }
+#endif
         }
 
         private List<WWWFile.DownloadPath> backgroundPaths;

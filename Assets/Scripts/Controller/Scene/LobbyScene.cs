@@ -1891,11 +1891,6 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     GameStorage.PlayerStorage.StageClearHeartCount = 0;
                 });
-
-            //goodsEffects.StageHeartGetEffect(1.0f, from, to, Ease.OutFlash, () =>
-            //{
-            //    GameStorage.PlayerStorage.StageClearHeartCount = 0;
-            //});
         }
 
         IEnumerator InfiniteKey()
@@ -1905,13 +1900,6 @@ namespace com.snowballs.SWHJ.presenter
             infiniteBoxKey.ShowEffect(
                 gameStart.transform.position,
                 box.transform.position);
-
-            //infiniteBoxKey.ModelGoods(
-            //    1,
-            //    50f,
-            //    Ease.OutFlash,
-            //    gameStart.transform.position,
-            //    false);
         }
 
         IEnumerator ShowPassInfoChangeEffect()
@@ -1983,15 +1971,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void FixedUpdate()
         {
-            //if (Input.GetKeyDown(KeyCode.F9))
-            //{
-            //    this.DoDummyKeyIconEffect(5);
-            //}
-            // if(Input.GetKeyDown(KeyCode.F8))
-            // {
-            //     this.coinEffect.AddCoins(20);
-            // }
-            
+#if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.F1))
             {
                 GameStorage.PlayerStorage.StageClearHeartCount = 1;
@@ -2009,6 +1989,7 @@ namespace com.snowballs.SWHJ.presenter
                 PlayerPrefs.SetInt("ChallengePopupAppeared", 0);
                 GameStorage.PlayerStorage.OpenChallengeModeOpenPopup();
             }
+#endif
         }
 
         /// <summary>
