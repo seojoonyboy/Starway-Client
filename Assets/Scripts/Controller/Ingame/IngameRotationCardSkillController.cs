@@ -281,10 +281,12 @@ namespace com.snowballs.Controller
 
         private void Update()
         {
+#if UNITY_EDITOR
             if(Input.GetKeyDown(KeyCode.F10))
             {
                 this.RotateLeft();
             }
+#endif
         }
 
         //왼쪽으로 하나씩 회전하기
