@@ -276,6 +276,15 @@ public class InGameController : BaseController
     
     private void Update()
     {
+#if UNITY_EDITOR
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if(Input.GetKeyUp(KeyCode.A)) this.TestSkill(0);
+            else if(Input.GetKeyDown(KeyCode.S)) this.TestSkill(1);
+            else if(Input.GetKeyDown(KeyCode.D)) this.TestSkill(2);
+        }
+#endif
+        
         playTime += Time.deltaTime;
 
 #if UNITY_ANDROID
@@ -371,6 +380,18 @@ public class InGameController : BaseController
         int remainTurn = this.stage.remainTurn;
         if (this.selectedUpperUIView != null)
             this.selectedUpperUIView.UpdateRemainMoveCount(remainTurn);
+    }
+
+    private void TestSkill(int index = 0)
+    {
+#if !UNITY_EDITOR
+        return;
+#endif
+        if(this.CardViews.Length < index) return;
+        if(this.CardViews[index] == null) return;
+
+        this.CardViews[index].isUsed = false;
+        this.CardViews[index].ButtonComp.onClick.Invoke();
     }
 
 
