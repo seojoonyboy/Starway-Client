@@ -211,6 +211,7 @@ public class ReNewPlayerInfoPopup : Popup
 
     public void OnSelectCardEnjoy(GameObject go)
     {
+        CommonProcessController.PlayButtonSound();
         LoadingIndicator.Show();
 
         Params pB = (Params)paramBuffer;

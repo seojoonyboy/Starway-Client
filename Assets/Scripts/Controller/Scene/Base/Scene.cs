@@ -48,6 +48,7 @@ namespace com.snowballs.SWHJ.presenter
 
         public void Back()
         {
+            CommonProcessController.PlayButtonSound();
             this.OnBack();
         }
 

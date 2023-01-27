@@ -201,6 +201,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         {
             // start the tweening process by telling the controller
             // to prepare all the cells
+            CommonProcessController.PlayButtonSound();
             initializeTween(dataIndex, cellIndex);
         }
     }

@@ -357,6 +357,7 @@ public class Popup : View
         }
 
         this.LoadedCallback = null;
+        CommonProcessController.PlayButtonSound();
 
         PopupRoot.Instance.RemovePopup(this);
         if (!PopupRoot.Instance.IsPopupExist())

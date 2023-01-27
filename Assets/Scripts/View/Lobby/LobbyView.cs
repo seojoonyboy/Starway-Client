@@ -179,11 +179,13 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnScoreModeBtn()
         {
+            CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.ScoreModeBtnClicked, this);
         }
 
         public void OnScoreModeStartBtn()
         {
+            CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.ScoreModeStartBtnClicked, this);
         }
 

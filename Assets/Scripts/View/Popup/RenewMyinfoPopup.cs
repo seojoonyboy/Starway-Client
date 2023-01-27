@@ -332,6 +332,7 @@ public class RenewMyinfoPopup : Popup
 
     public void OnNicknameChangeBtn()
     {
+        CommonProcessController.PlayButtonSound();
         TextInpupPopup.Params p = new TextInpupPopup.Params();
         p.Code = 7;
         p.context1LocaleCode = 10401;
@@ -467,6 +468,7 @@ public class RenewMyinfoPopup : Popup
 
     public void Profile()
     {
+        CommonProcessController.PlayButtonSound();
         TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
         ProfileAssist.Open();
@@ -474,6 +476,7 @@ public class RenewMyinfoPopup : Popup
 
     public void IdCard()
     {
+        CommonProcessController.PlayButtonSound();
         IdCardAssist.Open();
     }
 
@@ -488,6 +491,7 @@ public class RenewMyinfoPopup : Popup
 
     public void onBestCard()
     {
+        CommonProcessController.PlayButtonSound();
         MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
         param.Code = 110;

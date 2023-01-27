@@ -131,7 +131,8 @@ public class RankingItemView : EnhancedScrollerCellView
     public void Onclick()
     {
         LoadingIndicator.Show();
-        
+        CommonProcessController.PlayButtonSound();
+
         CodeDto codeDto = new CodeDto((int)this.Data.no);
         RequestDto<CodeDto> requestDto =
             new RequestDto<CodeDto>(
