@@ -7866,14 +7866,13 @@ MonoBehaviour:
   configBtnAnim: {fileID: 3965575935165730229}
   nickNameInputField: {fileID: 448273916583766685}
   uidInputField: {fileID: 6594361755006984560}
-  subPanelViews: []
   userLevel: {fileID: 3128413491820762392}
   nickNameHeaderText: {fileID: 6820147747879162912}
   uidHeaderText: {fileID: 5838204371179295392}
   leaderCardHeaderText: {fileID: 7999133980898764092}
   magazineHeaderText: {fileID: 6709486173690702786}
   profileText: {fileID: 5772071949774028508}
-  businesscardText: {fileID: 1249064643015026495}
+  businessCardText: {fileID: 1249064643015026495}
   portraitView: {fileID: 4540989915664363190}
   cards:
   - {fileID: 954484169422560601}

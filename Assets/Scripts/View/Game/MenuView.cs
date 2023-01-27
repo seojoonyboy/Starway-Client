@@ -1,9 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using DG.Tweening;
-using com.snowballs.SWHJ.presenter;
 using System;
 
 namespace com.snowballs.SWHJ.client.view
@@ -18,8 +14,7 @@ namespace com.snowballs.SWHJ.client.view
             SelectCard,
             Shop,
         }
-
-
+        
         [SerializeField] private MenuItemView artBookItem;
         [SerializeField] private MenuItemView myCardItem;
         [SerializeField] private MenuItemView lobbyItem;
@@ -27,16 +22,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private MenuItemView shopItem;
 
         [SerializeField] private Canvas canvas;
-
-        // tweenRd 
-        [SerializeField] private GameObject activeObj;
-        public GameObject _activeObj
-        {
-            get
-            {
-                return this.activeObj;
-            }
-        }
+        
         public static MenuView menuViewInstance
         {
             get; private set;

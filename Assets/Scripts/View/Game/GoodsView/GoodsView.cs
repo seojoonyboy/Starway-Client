@@ -7,7 +7,6 @@ using TMPro;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
-using System.Collections;
 using com.snowballs.SWHJ.presenter;
 
 namespace com.snowballs.SWHJ.client.view
@@ -42,7 +41,7 @@ namespace com.snowballs.SWHJ.client.view
         public TextMeshProUGUI RemainTimeText => this.remainTime;
 
         [SerializeField] private GameObject heart;
-        public GameObject _heart => this.heart;
+        
         [SerializeField] private TextMeshProUGUI heartCount;
         [SerializeField] private GoodsItemView heartItemView;
 
@@ -58,7 +57,7 @@ namespace com.snowballs.SWHJ.client.view
         public TextMeshProUGUI RemainHeartCountText => this.heartCount;
 
         [SerializeField] private GameObject gold;
-        public GameObject _gold => this.gold;
+        
         [SerializeField] private TMP_Text goldCount;
         public TMP_Text _goldCount => this.goldCount;
         [SerializeField] private GoodsItemView goldItemView;
@@ -66,7 +65,6 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject diamond;
         [SerializeField] private TMP_Text diamondCount;
         [SerializeField] private GoodsItemView diamondItemView;
-        public GameObject _dia => this.diamond;
 
         [SerializeField] private GameObject decoTicket;
         [SerializeField] private TMP_Text decoTicketCount;
@@ -99,11 +97,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text heartGetCount;
         [SerializeField] private Animation getHeartAnim;
-
-        public Vector3 plus;
         
-        public Transform GoldTextPos => this.gold.transform.Find("Count");
-        public Transform HeartTextPos => this.heart.transform.Find("Time");
         public Vector3 GoldIconPos
         {
             get
@@ -118,7 +112,6 @@ namespace com.snowballs.SWHJ.client.view
         public Transform CloverIconPos => this.clover.transform.Find("Icon");
         public Transform NormalButtonPos => GoodsEffects.instance.transform.Find("LocalPosGroup/StartButton");
         
-
         public Transform GoldStartPos => this.goldStartPos.transform;
 
         [SerializeField] private RectTransform panelBgRect;
@@ -187,16 +180,6 @@ namespace com.snowballs.SWHJ.client.view
             this.getHeartAnim.Play();
         }
         
-        public delegate void completeCallback();
-        public void SetGoldPoint(GameObject copyObj,string count, completeCallback callback=null)
-        {
-            copyObj.GetComponent<TextMeshProUGUI>().text = count;
-        }
-        public void SetDiaPoint(GameObject copyObj, string count, completeCallback callback = null)
-        {
-            copyObj.GetComponent<TextMeshProUGUI>().text = count;
-        }
-
         public void HideGetGold()
         {
             if(getGoldAnim != null && this.getGoldAnim.isPlaying)
@@ -311,8 +294,6 @@ namespace com.snowballs.SWHJ.client.view
         {
             LobbyView.instance.OnMailBoxBtn();
         }
-
-        private void CheckMyCardView() { }
         
         private void Update()
         {            
@@ -326,83 +307,7 @@ namespace com.snowballs.SWHJ.client.view
                 
             }
         }
-
-        public void UpdateGoldText()
-        {
-            StartCoroutine(CountText(PaymentItem.Gold, this.goldCount, (int)totalGoldChangeAmount));
-        }
-
-        public void UpdateText(PaymentItem goods,TMP_Text goodsText,int newValue)
-        {
-            StartCoroutine(CountText(goods,goodsText, newValue));
-            totalGoldChangeAmount = 0;
-        }
-
-
-        public int countFPS = 30;
-        public float duration = 1f;
-        private string NumberFormat = "N0";
-        IEnumerator CountText(PaymentItem goods,TMP_Text goodsText,int newValue)
-        {
-            WaitForSeconds Wait = new WaitForSeconds(1f / countFPS);
-            int previousValue;
-            switch (goods)
-            {
-                case PaymentItem.Gold:
-                    previousValue= (int)GameStorage.PlayerStorage.Gold;
-                    break;
-                case PaymentItem.FreeDiamond:
-                    previousValue = (int)GameStorage.PlayerStorage.Diamond;
-                    break;
-                default:
-                    previousValue = (int)GameStorage.PlayerStorage.Heart;
-                    break;
-            }
-            
-            int stepAmount;
-            if (newValue - previousValue < 0)
-            {
-                stepAmount = Mathf.FloorToInt((newValue - previousValue) / (countFPS * duration));
-            }
-            else
-            {
-                stepAmount = Mathf.CeilToInt((newValue - previousValue) / (countFPS * duration));
-            }
-
-            if (previousValue < newValue)
-            {
-                while (previousValue < newValue)
-                {
-                    previousValue += stepAmount;
-
-                    if (previousValue > newValue)
-                    {
-                        previousValue = newValue;
-                    }
-
-                    goodsText.SetText(previousValue.ToString(NumberFormat));
-
-                    yield return Wait;
-                }
-            }
-            else
-            {
-                while (previousValue > newValue)
-                {
-                    previousValue += stepAmount;
-
-                    if (previousValue > newValue)
-                    {
-                        previousValue = newValue;
-                    }
-
-                    goodsText.SetText(previousValue.ToString(NumberFormat));
-
-                    yield return Wait;
-                }
-            }
-        }
-
+        
         public class ShowParam
         {
             public List<PaymentItem> showList;

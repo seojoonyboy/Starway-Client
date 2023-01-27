@@ -41,8 +41,7 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private LobbyStageButtonView lobbyStageButtonView;
         [SerializeField] private InfiniteBoxKeyEffect infiniteBoxKey;
         public InfiniteBoxKeyEffect InfiniteBoxKey => this.infiniteBoxKey;
-
-        [SerializeField] private GoldEffect coinEffect;
+        
         [SerializeField] private PassEffect passEffect;
 
         [SerializeField] private GameObject leftVerticalGroup;

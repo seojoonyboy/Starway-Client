@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using com.snowballs.SWHJ.client.view;
 using UnityEngine;
 using UnityEngine.UI;
