@@ -6,6 +6,5 @@ using UnityEngine.UI;
 
 public class PassBuyResultPopup : Popup
 {
-   // [SerializeField] private TextMeshProUGUI headerText;
     [SerializeField] private TextMeshProUGUI footerText;
 }

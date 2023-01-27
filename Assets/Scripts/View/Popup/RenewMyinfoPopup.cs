@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,13 +17,9 @@ using TMPro;
 using System.Collections.Generic;
 using Snowballs.Sheets;
 using Assets.Scripts.Particle;
-using Snowballs.Sheets.Data;
-using BestHTTP.Extensions;
 
 public class RenewMyinfoPopup : Popup
 {
-    public static RenewMyinfoPopup instance;
-
     [SerializeField] private DOTweenAnimation closeBtnAnim;
     [SerializeField] private DOTweenAnimation configBtnAnim;
 
@@ -36,7 +31,7 @@ public class RenewMyinfoPopup : Popup
     [Header("로컬라이즈 대상 텍스트들")]
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;
     [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;
-    [SerializeField] private TextMeshProUGUI profileText, businesscardText;
+    [SerializeField] private TextMeshProUGUI profileText, businessCardText;
 
     [SerializeField] private RoundPortraitView portraitView;
 
@@ -48,8 +43,7 @@ public class RenewMyinfoPopup : Popup
 
     [SerializeField] private GameObject profileImage;
     [SerializeField] private GameObject businessCardIDefalut, businessCardImage;
-    public GameObject idCardDefalut => this.businessCardIDefalut;
-    public GameObject idCardImage => this.businessCardImage;
+    
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
     [SerializeField] private GameObject popup;
 
@@ -95,8 +89,6 @@ public class RenewMyinfoPopup : Popup
 
     private void Start()
     {
-        instance = this;
-
         BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
         BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.IdCardChanged", this.OnIdCardChanged);
 
@@ -250,7 +242,7 @@ public class RenewMyinfoPopup : Popup
 
         if(pB.businessCardChange.HasValue)
         {
-            this.businesscardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
+            this.businessCardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
         }
 
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();

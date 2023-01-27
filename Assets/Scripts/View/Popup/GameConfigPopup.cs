@@ -117,9 +117,7 @@ public class GameConfigPopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-
-
-        //Debug.Log("DDD = " +  PlayerPrefs.GetString("GUEST"));
+        
 
         Params pB = (Params)this.paramBuffer;
 
@@ -172,7 +170,6 @@ public class GameConfigPopup : Popup
         if (!string.IsNullOrEmpty(PlayerPrefs.GetString("GUEST")))
         {
             this.logoutBtn.gameObject.SetActive(false);
-            //this.leaveBtn.transform.localPosition = new Vector3(0, -178f, 0);
         }
 
         this.languageText.text = LocaleController.GetLanguageString(GameStorage.PlayerStorage.PlayerLocale);

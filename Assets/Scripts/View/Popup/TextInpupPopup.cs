@@ -72,7 +72,6 @@ public class TextInpupPopup : Popup
         if (pB.needCostIcon)
         {
             this.costIconGroupObj.SetActive(true);
-            //Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_DIAMOND.ToString());
             Sprite spr = Resources.Load<Sprite>(AssetPathController.PATH_RESOURCE_ICON_DIAMOND.ToString());
             confirmBtnIcon.sprite = spr;
         }

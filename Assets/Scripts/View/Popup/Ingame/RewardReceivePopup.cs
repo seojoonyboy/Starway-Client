@@ -30,7 +30,6 @@ public class RewardReceivePopup : Popup
 
         base.OnOpen();
         MoveEffect.PopupAppearEffect(popup);
-        //StartCoroutine(DelayAction(value));
 
         switch (param.rewardParams.Count)
         {
@@ -90,11 +89,5 @@ public class RewardReceivePopup : Popup
     {
         this.context.text = contextMsg;
     }
-
-    IEnumerator DelayAction(float delayTime)
-    {
-        yield return new WaitForSeconds(delayTime);
-        this.particle.Play();
-    }
-
+    
 }

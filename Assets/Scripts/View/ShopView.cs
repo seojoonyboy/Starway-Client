@@ -16,9 +16,6 @@ namespace com.snowballs.SWHJ.client.view
     public class ShopView : View
     {
         [SerializeField] private ShopMileagePanelView mileagePanelView;
-        public ParticleSystem particle;
-        public ParticleSystem particle2;
-        public ParticleSystem particle3;
         [SerializeField] GameObject mileageHelp;
 
         [SerializeField] private ScrollRect resourceScroll;
@@ -83,12 +80,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text resourceTextOn, resourceTextOff;
         [SerializeField] private TMP_Text mileageTextOn, mileageTextOff;
         [SerializeField] private GameObject toggleBar;
-
-        private void Update()
-        {
-            
-        }
-
+        
         public void SetText(string recommendText, string resourceText, string mileageText)
         {
             this.recommendTextOff.text = this.recommendTextOn.text = recommendText;
@@ -198,11 +190,6 @@ namespace com.snowballs.SWHJ.client.view
             Mileage
         }
         
-        public enum EVENT
-        {
-
-        }
-
         public override void Refresh()
         {
          
