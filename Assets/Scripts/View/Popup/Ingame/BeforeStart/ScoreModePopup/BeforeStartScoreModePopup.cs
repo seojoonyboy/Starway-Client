@@ -766,6 +766,7 @@ public class BeforeStartScoreModePopup : Popup
 
     public void OnClickShowReward()
     {
+        CommonProcessController.PlayButtonSound();
         RewardShowPopup.Params popup = new RewardShowPopup.Params();
 
         int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
@@ -848,6 +849,7 @@ public class BeforeStartScoreModePopup : Popup
 
     public void OnClickAllClearReward()
     {
+        CommonProcessController.PlayButtonSound();
         Params param = this.paramBuffer as Params;
 
         LoadingIndicator.Show();
