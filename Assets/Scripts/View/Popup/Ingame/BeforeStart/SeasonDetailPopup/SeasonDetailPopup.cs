@@ -76,6 +76,7 @@ public class SeasonDetailPopup : Popup
 
     public void ToggleMenu(int menuIndex)
     {
+        CommonProcessController.PlayButtonSound();
         this.mainView.ToggleUI(menuIndex == 0);
         this.rankingView.ToggleUI(menuIndex == 1);
         this.rewardView.ToggleUI(menuIndex == 2);
@@ -110,6 +111,7 @@ public class SeasonDetailPopup : Popup
 
     public void OnClickDeck()
     {
+        CommonProcessController.PlayButtonSound();
         MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
         Params pB = this.paramBuffer as Params;
