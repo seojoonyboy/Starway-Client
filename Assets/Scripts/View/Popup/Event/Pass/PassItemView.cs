@@ -179,15 +179,9 @@ public class PassItemView : EnhancedScrollerCellView
                 int normalRewardItemCode = this.passReward.NormalReward;
                 int normalRewardIconImageCode = SBDataSheet.Instance.ItemProduction[normalRewardItemCode].IconImage;
                 string normalRewardIconAddress = String.Empty;
-                if (playerStorage.Locale == "ko")
-                {
-                    normalRewardIconAddress = SBDataSheet.Instance.ItemResource[normalRewardIconImageCode].KoKRAddress;
-                }
-                else
-                {
-                    normalRewardIconAddress = SBDataSheet.Instance.ItemResource[normalRewardIconImageCode].EnUSAddress;
-                }
 
+                normalRewardIconAddress = LocaleController.GetItemAddress(normalRewardIconImageCode);
+                
                 string normalIconFilePath = AssetPathController.PATH_FOLDER_ASSETS + normalRewardIconAddress;
 
 
@@ -211,15 +205,9 @@ public class PassItemView : EnhancedScrollerCellView
                 int premiumRewardItemCode = this.passReward.PremiumReward;
                 int premiumRewardIconImageCode = SBDataSheet.Instance.ItemProduction[premiumRewardItemCode].IconImage;
                 string premiumRewardIconAddress = String.Empty;
-                if (playerStorage.Locale == "ko")
-                {
-                    premiumRewardIconAddress = SBDataSheet.Instance.ItemResource[premiumRewardIconImageCode].KoKRAddress;
-                }
-                else
-                {
-                    premiumRewardIconAddress = SBDataSheet.Instance.ItemResource[premiumRewardIconImageCode].EnUSAddress;
-                }
 
+                premiumRewardIconAddress = LocaleController.GetItemAddress(premiumRewardIconImageCode);
+                
                 string premiumRewardIconFilePath = AssetPathController.PATH_FOLDER_ASSETS + premiumRewardIconAddress;
 
                 WWWFile.DownloadPath downloadPath =
@@ -805,20 +793,10 @@ public class PassItemView : EnhancedScrollerCellView
     {
         if (p.receiveButtonLocale.HasValue)
         {
-            if (p.playerLocale == "ko")
-            {
-                string localeText = SBDataSheet.Instance.SystemLocale[p.receiveButtonLocale.Value].KoKR;
-                this.normalReceiveButtonText.text = localeText;
-                this.premiumReceiveButtonText.text = localeText;
-                this.goldReceiveButtonText.text = localeText;
-            }
-            else
-            {
-                string localeText = SBDataSheet.Instance.SystemLocale[p.receiveButtonLocale.Value].EnUS;
-                this.normalReceiveButtonText.text = localeText;
-                this.premiumReceiveButtonText.text = localeText;
-                this.goldReceiveButtonText.text = localeText;
-            }
+            string localeText = LocaleController.GetSystemLocale(p.receiveButtonLocale.Value);
+            this.normalReceiveButtonText.text = localeText;
+            this.premiumReceiveButtonText.text = localeText;
+            this.goldReceiveButtonText.text = localeText;
         }
     }
 

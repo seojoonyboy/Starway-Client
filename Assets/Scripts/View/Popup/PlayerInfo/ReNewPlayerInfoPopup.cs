@@ -189,14 +189,8 @@ public class ReNewPlayerInfoPopup : Popup
         if (pB.uidHeaderLocaleCode.HasValue)
         {
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            if (playerStorage.Locale == "ko")
-            {
-                this.UIDHeaderText.text = SBDataSheet.Instance.SystemLocale[pB.uidHeaderLocaleCode.Value].KoKR;
-            }
-            else
-            {
-                this.UIDHeaderText.text = SBDataSheet.Instance.SystemLocale[pB.uidHeaderLocaleCode.Value].EnUS;
-            }
+
+            this.UIDHeaderText.text = LocaleController.GetSystemLocale(pB.uidHeaderLocaleCode.Value);
         }
 
         if (pB.starWayHeaderLocaleCode.HasValue)

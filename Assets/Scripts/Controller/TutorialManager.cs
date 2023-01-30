@@ -215,17 +215,10 @@ public class TutorialManager : MonoBehaviour
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
         string videoResAddress = string.Empty;
-        if (playerStorage.Locale == "ko")
-        {
-            videoResAddress = SBDataSheet.Instance.TutorialResource[code].KoKRAddress;
-            this.skipButtonText.text = SBDataSheet.Instance.SystemLocale[103].KoKR;
-        }
-        else
-        {
-            videoResAddress = SBDataSheet.Instance.TutorialResource[code].EnUSAddress;
-            this.skipButtonText.text = SBDataSheet.Instance.SystemLocale[103].EnUS;
-        }
-
+        
+        videoResAddress = LocaleController.GetTutorialLocale(code);
+        this.skipButtonText.text = LocaleController.GetSystemLocale(103);
+        
         string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + videoResAddress;
 #if (UNITY_ANDROID || UNITY_IOS) //&& !UNITY_EDITOR
         //videoFilePath = string.Format("file://{0}", videoFilePath);

@@ -288,9 +288,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             if(!localeCode.HasValue) return String.Empty;
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
-            if (playerStorage.Locale == "ko") return SBDataSheet.Instance.SystemLocale[localeCode.Value].KoKR;
-            return SBDataSheet.Instance.SystemLocale[localeCode.Value].EnUS;
+
+            return LocaleController.GetSystemLocale(localeCode.Value);
         }
     }
 
@@ -300,15 +299,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         string address = string.Empty;
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        if (playerStorage.Locale == "ko")
-        {
-            address = SBDataSheet.Instance.EventResource[eventResourceCode].KoKRAddress;
-        }
-        else
-        {
-            address = SBDataSheet.Instance.EventResource[eventResourceCode].EnUSAddress;
-        }
-
+        
+        address = LocaleController.GetEventResource(eventResourceCode);
+        
         return AssetPathController.PATH_FOLDER_ASSETS + address;
     }
 
@@ -318,15 +311,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         string address = string.Empty;
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        if (playerStorage.Locale == "ko")
-        {
-            address = SBDataSheet.Instance.EventResource[eventResourceCode].KoKRAddress;
-        }
-        else
-        {
-            address = SBDataSheet.Instance.EventResource[eventResourceCode].EnUSAddress;
-        }
 
+        address = LocaleController.GetEventResource(eventResourceCode);
+        
         return AssetPathController.PATH_FOLDER_ASSETS + address;
     }
 
@@ -500,15 +487,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             int itemCode = passInfo.GoldBonusReward;
             int itemImageCode = SBDataSheet.Instance.ItemProduction[itemCode].IconImage;
             string itemImageAddress = String.Empty;
-            if (playerStorage.Locale == "ko")
-            {
-                itemImageAddress = SBDataSheet.Instance.ItemResource[itemImageCode].KoKRAddress;
-            }
-            else
-            {
-                itemImageAddress = SBDataSheet.Instance.ItemResource[itemImageCode].EnUSAddress;
-            }
 
+            itemImageAddress = LocaleController.GetItemAddress(itemImageCode);
+            
             string itemImageFilePath = AssetPathController.PATH_FOLDER_ASSETS + itemImageAddress;
 
             WWWFile.DownloadPath downloadPath =
@@ -533,11 +514,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             int iconResCode = passInfo.IconRes;
             string iconResAddress = string.Empty;
-            if (playerStorage.Locale == "ko")
-                iconResAddress = SBDataSheet.Instance.EventResource[iconResCode].KoKRAddress;
-            else
-                iconResAddress = SBDataSheet.Instance.EventResource[iconResCode].EnUSAddress;
 
+            iconResAddress = LocaleController.GetEventResource(iconResCode);
+            
             string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconResAddress;
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
@@ -560,15 +539,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             int bannerImageCode = passInfo.TopRes;
             string bannerImageAddress = String.Empty;
-            if (playerStorage.Locale == "ko")
-            {
-                bannerImageAddress = SBDataSheet.Instance.EventResource[bannerImageCode].KoKRAddress;
-            }
-            else
-            {
-                bannerImageAddress = SBDataSheet.Instance.EventResource[bannerImageCode].EnUSAddress;
-            }
 
+            bannerImageAddress = LocaleController.GetEventResource(bannerImageCode);
+            
             string bannerImageFilePath = AssetPathController.PATH_FOLDER_ASSETS + bannerImageAddress;
         
             WWWFile.DownloadPath bannerDownloadPath = new WWWFile.DownloadPath(
@@ -593,15 +566,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             int middle1Res = passInfo.Middle1Res;
             string middle1ResAddress = String.Empty;
-            
-            if (playerStorage.Locale == "ko")
-            {
-                middle1ResAddress = SBDataSheet.Instance.EventResource[middle1Res].KoKRAddress;
-            }
-            else
-            {
-                middle1ResAddress = SBDataSheet.Instance.EventResource[middle1Res].EnUSAddress;
-            }
+
+            middle1ResAddress = LocaleController.GetEventResource(middle1Res);
 
             string middle1ResFilePath = AssetPathController.PATH_FOLDER_ASSETS + middle1ResAddress;
             
@@ -627,15 +593,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             int middle2Res = passInfo.Middle2Res;
             string middle2ResAddress = String.Empty;
             
-            if (playerStorage.Locale == "ko")
-            {
-                middle2ResAddress = SBDataSheet.Instance.EventResource[middle2Res].KoKRAddress;
-            }
-            else
-            {
-                middle2ResAddress = SBDataSheet.Instance.EventResource[middle2Res].EnUSAddress;
-            }
-
+            middle2ResAddress = LocaleController.GetEventResource(middle2Res);
+            
             string middle2ResFilePath = AssetPathController.PATH_FOLDER_ASSETS + middle2ResAddress;
             
             WWWFile.DownloadPath middle2ResDownloadPath = new WWWFile.DownloadPath(
@@ -660,16 +619,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             int middle4Res = passInfo.Middle4Res;
             string middle4ResAddress = String.Empty;
-            
-            if (playerStorage.Locale == "ko")
-            {
-                middle4ResAddress = SBDataSheet.Instance.EventResource[middle4Res].KoKRAddress;
-            }
-            else
-            {
-                middle4ResAddress = SBDataSheet.Instance.EventResource[middle4Res].EnUSAddress;
-            }
 
+            middle4ResAddress = LocaleController.GetEventResource(middle4Res);
+            
             string middle4ResFilePath = AssetPathController.PATH_FOLDER_ASSETS + middle4ResAddress;
             
             WWWFile.DownloadPath middle4ResDownloadPath = new WWWFile.DownloadPath(
@@ -762,15 +714,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             int targetLocaleCode = 301;
             string localeStr = string.Empty;
-            if (this.playerLocale == "ko")
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-            }
-            else
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-            }
-            
+            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
+
             localeStr = localeStr.Replace("{0}", time.Days.ToString());
             localeStr = localeStr.Replace("{1}", time.Hours.ToString());
             this.remainTimeValueText.text = localeStr;
@@ -779,14 +724,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             int targetLocaleCode = 302;
             string localeStr = string.Empty;
-            if (this.playerLocale == "ko")
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-            }
-            else
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-            }
+            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
             
             localeStr = localeStr.Replace("{0}", time.Hours.ToString());
             localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
@@ -798,14 +736,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 int targetLocaleCode = 304;
                 string localeStr = string.Empty;
-                if (this.playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
                 localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
@@ -815,14 +746,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 int targetLocaleCode = 305;
                 string localeStr = string.Empty;
-                if (this.playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
                 this.remainTimeValueText.text = localeStr;
@@ -907,15 +831,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 
                 int iconImageCode = SBDataSheet.Instance.ItemProduction[itemBox.ItemProduction].IconImage;
                 string iconImageResAddress = String.Empty;
-                if (playerStorage.Locale == "ko")
-                {
-                    iconImageResAddress = SBDataSheet.Instance.ItemResource[iconImageCode].KoKRAddress;
-                }
-                else
-                {
-                    iconImageResAddress = SBDataSheet.Instance.ItemResource[iconImageCode].EnUSAddress;
-                }
 
+                iconImageResAddress = LocaleController.GetItemAddress(iconImageCode);
+                
                 string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
                 WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                     WWWFile.TYPE.Bytes, 
@@ -952,15 +870,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
             int iconImageCode = SBDataSheet.Instance.ItemProduction[itemCode].IconImage;
             string iconImageResAddress = String.Empty;
-            if (playerStorage.Locale == "ko")
-            {
-                iconImageResAddress = SBDataSheet.Instance.ItemResource[iconImageCode].KoKRAddress;
-            }
-            else
-            {
-                iconImageResAddress = SBDataSheet.Instance.ItemResource[iconImageCode].EnUSAddress;
-            }
 
+            iconImageResAddress = LocaleController.GetItemAddress(iconImageCode);
+            
             string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, 

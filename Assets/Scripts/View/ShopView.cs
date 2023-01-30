@@ -47,14 +47,7 @@ namespace com.snowballs.SWHJ.client.view
         }
 
         [SerializeField] private Button mileageToggleBtn, resourcePanelBtn, recommendPanelBtn;
-        public Button RecommendPanelBtn
-        {
-            get
-            {
-                return this.recommendPanelBtn;
-            }
-        }
-
+        
         private ToggleType currentToggleType;
 
         public ToggleType GetCurrentToggleType

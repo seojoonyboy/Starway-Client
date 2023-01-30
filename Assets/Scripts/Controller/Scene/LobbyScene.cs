@@ -1313,14 +1313,9 @@ namespace com.snowballs.SWHJ.presenter
             if (openPopupResCode == 0) return;
 
             string backgroundResAddress = String.Empty;
-            if (playerStorage.Locale == "ko")
-            {
-                backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].KoKRAddress;
-            }
-            else
-            {
-                backgroundResAddress = SBDataSheet.Instance.EventResource[openPopupResCode].EnUSAddress;
-            }
+
+            backgroundResAddress = LocaleController.GetEventLocale(openPopupResCode);
+            
             string filePath = AssetPathController.PATH_FOLDER_ASSETS + backgroundResAddress;
 
             WWWFile.DownloadPath downloadPath =

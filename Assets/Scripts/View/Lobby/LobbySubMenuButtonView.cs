@@ -36,10 +36,7 @@ namespace com.snowballs.SWHJ.client.view
         private int code;
         private Action<int> callback = null;
         public LobbyIcon lobbyIconData;
-
-        // 아이콘이펙트관련시퀀스
-        DG.Tweening.Sequence showSequence;
-
+        
         private int maxGaugeValue;
         public class Params
         {
@@ -143,6 +140,7 @@ namespace com.snowballs.SWHJ.client.view
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             
             string bgResAddress = String.Empty;
+            
             if (playerStorage.Locale == "ko")
                 bgResAddress = SBDataSheet.Instance.LobbyIconResource[bgResCode].KoKRAddress;
             else 
@@ -391,14 +389,8 @@ namespace com.snowballs.SWHJ.client.view
                     {
                         int targetLocaleCode = 9992;
                         string localeStr = string.Empty;
-                        if (playerStorage.Locale == "ko")
-                        {
-                            localeStr = SBDataSheet.Instance.EventLocale[targetLocaleCode].KoKR;
-                        }
-                        else
-                        {
-                            localeStr = SBDataSheet.Instance.EventLocale[targetLocaleCode].EnUS;
-                        }
+
+                        localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                         
                         this.remainTimeText.text = localeStr;
                     }
@@ -419,14 +411,8 @@ namespace com.snowballs.SWHJ.client.view
             {
                 int targetLocaleCode = 309;
                 string localeStr = string.Empty;
-                if (playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Days.ToString());
                 localeStr = localeStr.Replace("{1}", time.Hours.ToString());
@@ -436,14 +422,8 @@ namespace com.snowballs.SWHJ.client.view
             {
                 int targetLocaleCode = 310;
                 string localeStr = string.Empty;
-                if (playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Hours.ToString());
                 localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
@@ -455,14 +435,8 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     int targetLocaleCode = 312;
                     string localeStr = string.Empty;
-                    if (playerLocale == "ko")
-                    {
-                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                    }
-                    else
-                    {
-                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                    }
+                    
+                    localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                     
                     localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
                     localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
@@ -472,14 +446,8 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     int targetLocaleCode = 313;
                     string localeStr = string.Empty;
-                    if (playerLocale == "ko")
-                    {
-                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                    }
-                    else
-                    {
-                        localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                    }
+                    
+                    localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                     
                     localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
                     this.remainTimeText.text = localeStr;

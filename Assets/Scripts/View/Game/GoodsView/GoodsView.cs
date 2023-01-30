@@ -19,6 +19,7 @@ namespace com.snowballs.SWHJ.client.view
             Gold,
             Diamond,
             Clover,
+            Mail,
         }
         
         public enum ViewMode
@@ -290,9 +291,13 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Diamond, go);
         }
-        public void OnMail()
+        
+        public void OnMail(GameObject go)
         {
-            LobbyView.instance.OnMailBoxBtn();
+            if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
+            
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Mail, go);
         }
         
         private void Update()

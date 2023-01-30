@@ -72,14 +72,8 @@ public class AttendanceItem : MonoBehaviour
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         string iconAddress = String.Empty;
-        if (playerStorage.Locale == "ko")
-        {
-            iconAddress = SBDataSheet.Instance.ItemResource[acquiredItem.code].KoKRAddress;
-        }
-        else
-        {
-            iconAddress = SBDataSheet.Instance.ItemResource[acquiredItem.code].EnUSAddress;
-        }
+        
+        iconAddress = LocaleController.GetItemAddress(acquiredItem.code);
         
         string iconPath = AssetPathController.PATH_FOLDER_ASSETS + iconAddress;
 
@@ -107,15 +101,9 @@ public class AttendanceItem : MonoBehaviour
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         string iconAddress = String.Empty;
-        if (playerStorage.Locale == "ko")
-        {
-            iconAddress = SBDataSheet.Instance.ItemResource[itemCode].KoKRAddress;
-        }
-        else
-        {
-            iconAddress = SBDataSheet.Instance.ItemResource[itemCode].EnUSAddress;
-        }
 
+        iconAddress = LocaleController.GetItemAddress(itemCode);
+        
         string iconPath = AssetPathController.PATH_FOLDER_ASSETS + iconAddress;
 
         WWWFile.DownloadPath downloadPath =

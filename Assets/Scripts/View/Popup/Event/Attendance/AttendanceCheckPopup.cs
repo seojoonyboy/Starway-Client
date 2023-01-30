@@ -104,24 +104,11 @@ public class AttendanceCheckPopup : Popup
         string cardBackImageLocaleAddress = string.Empty;
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        if (playerStorage.Locale == "ko")
-        {
-            bgLocaleAddress = SBDataSheet.Instance.EventResource[bgIndex].KoKRAddress;
-            cardFrontImageLocaleAddress = SBDataSheet.Instance.EventResource[cardFrontImageIndex].KoKRAddress;
-            cardBackImageLocaleAddress = SBDataSheet.Instance.EventResource[cardBackImageIndex].KoKRAddress;
-        }
-        else if (playerStorage.Locale == "en")
-        {
-            bgLocaleAddress = SBDataSheet.Instance.EventResource[bgIndex].EnUSAddress;
-            cardFrontImageLocaleAddress = SBDataSheet.Instance.EventResource[cardFrontImageIndex].EnUSAddress;
-            cardBackImageLocaleAddress = SBDataSheet.Instance.EventResource[cardBackImageIndex].EnUSAddress;
-        }
-        else
-        {
-            bgLocaleAddress = SBDataSheet.Instance.EventResource[bgIndex].KoKRAddress;
-            cardFrontImageLocaleAddress = SBDataSheet.Instance.EventResource[cardFrontImageIndex].KoKRAddress;
-            cardBackImageLocaleAddress = SBDataSheet.Instance.EventResource[cardBackImageIndex].KoKRAddress;
-        }
+
+        bgLocaleAddress = LocaleController.GetEventResource(bgIndex);
+        cardFrontImageLocaleAddress = LocaleController.GetEventResource(cardFrontImageIndex);
+        cardBackImageLocaleAddress = LocaleController.GetEventResource(cardBackImageIndex);
+        
 
         this.InitBackground(bgLocaleAddress);
         this.InitAccumulateRewardImage(pB.dailyCumRewardData, playerStorage.Locale);
@@ -341,14 +328,7 @@ public class AttendanceCheckPopup : Popup
                         EventLocale countLocale = SBDataSheet.Instance.EventLocale[9999];
                         if (countLocale != null)
                         {
-                            if (playerStorage.Locale == "ko")
-                            {
-                                this.totalRewardReceivedCount.text = 0 + countLocale.KoKR;
-                            }
-                            else
-                            {
-                                this.totalRewardReceivedCount.text = 0 + countLocale.EnUS;
-                            }
+                            this.totalRewardReceivedCount.text = 0 + LocaleController.GetEventLocale(9999);
                         }
                         else
                             this.totalRewardReceivedCount.text = 0 + "";
@@ -464,14 +444,8 @@ public class AttendanceCheckPopup : Popup
         {
             int targetLocaleCode = 301;
             string localeStr = string.Empty;
-            if (playerLocale == "ko")
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-            }
-            else
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-            }
+            
+            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
             
             localeStr = localeStr.Replace("{0}", time.Days.ToString());
             localeStr = localeStr.Replace("{1}", time.Hours.ToString());
@@ -481,14 +455,8 @@ public class AttendanceCheckPopup : Popup
         {
             int targetLocaleCode = 302;
             string localeStr = string.Empty;
-            if (playerLocale == "ko")
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-            }
-            else
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-            }
+            
+            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
             
             localeStr = localeStr.Replace("{0}", time.Hours.ToString());
             localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
@@ -500,14 +468,8 @@ public class AttendanceCheckPopup : Popup
             {
                 int targetLocaleCode = 304;
                 string localeStr = string.Empty;
-                if (playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
                 localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
@@ -517,14 +479,8 @@ public class AttendanceCheckPopup : Popup
             {
                 int targetLocaleCode = 305;
                 string localeStr = string.Empty;
-                if (playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
                 this.remainingTime.text = localeStr;
@@ -609,22 +565,7 @@ public class AttendanceCheckPopup : Popup
         
         if (pB.bottomHeaderLocale.HasValue)
         {
-            if (playerStorage.Locale == "ko")
-            {
-                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].KoKR;
-            }
-            else if (playerStorage.Locale == "en")
-            {
-                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].EnUS;
-            }
-            else if(playerStorage.Locale=="jp")
-            {
-                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].JaJP;
-            }
-            else
-            {
-                this.bottomHeaderText.text = SBDataSheet.Instance.EventLocale[pB.bottomHeaderLocale.Value].ThTH;
-            }
+            this.bottomHeaderText.text = LocaleController.GetEventLocale(pB.bottomHeaderLocale.Value);
         }
 
         if (pB.bottomContextLocale.HasValue)
@@ -632,28 +573,10 @@ public class AttendanceCheckPopup : Popup
             this.bottomContext.text = this.GetSystemLocale(pB.bottomContextLocale.Value);
         }
         
-        EventLocale countLocale = SBDataSheet.Instance.EventLocale[9999];
-        if (countLocale != null)
-        {
-            if (playerStorage.Locale == "ko")
-            {
-                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.KoKR;
-            }
-            else if(playerStorage.Locale == "en")
-            {
-                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.EnUS;
-            }
-            else if(playerStorage.Locale == "jp")
-            {
-                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.JaJP;
-            }
-            else
-            {
-                this.totalRewardReceivedCount.text = pB.dailyDto.count + countLocale.ThTH;
-            }
-        }
-        else
-            this.totalRewardReceivedCount.text = pB.dailyDto.count.ToString();
+        var countLocale = SBDataSheet.Instance.EventLocale[9999];
+        
+        this.totalRewardReceivedCount.text = countLocale!=null ? pB.dailyDto.count + LocaleController.GetEventLocale(9999) : pB.dailyDto.count.ToString();
+        
     }
 
     private void InitBackground(string localeAddress)
@@ -682,29 +605,12 @@ public class AttendanceCheckPopup : Popup
             
             string rewardBoxPath = String.Empty;
             string rewardBoxOpenPath = String.Empty;
-            
-            if (playerLocale == "ko")
-            {
-                rewardBoxPath = AssetPathController.PATH_FOLDER_ASSETS + 
-                                SBDataSheet.Instance.EventResource[rewardBoxResCode].KoKRAddress;
-                rewardBoxOpenPath = AssetPathController.PATH_FOLDER_ASSETS + 
-                                    SBDataSheet.Instance.EventResource[rewardBoxOpenResCode].KoKRAddress;
-            }
-            else if (playerLocale == "en")
-            {
-                rewardBoxPath = AssetPathController.PATH_FOLDER_ASSETS + 
-                                SBDataSheet.Instance.EventResource[rewardBoxResCode].EnUSAddress;
-                rewardBoxOpenPath = AssetPathController.PATH_FOLDER_ASSETS + 
-                                    SBDataSheet.Instance.EventResource[rewardBoxOpenResCode].EnUSAddress;
-            }
-            else
-            {
-                rewardBoxPath = AssetPathController.PATH_FOLDER_ASSETS + 
-                                SBDataSheet.Instance.EventResource[rewardBoxResCode].KoKRAddress;
-                rewardBoxOpenPath = AssetPathController.PATH_FOLDER_ASSETS + 
-                                    SBDataSheet.Instance.EventResource[rewardBoxOpenResCode].KoKRAddress;
-            }
 
+            rewardBoxPath = AssetPathController.PATH_FOLDER_ASSETS +
+                            LocaleController.GetEventResource(rewardBoxResCode);
+            rewardBoxOpenPath = AssetPathController.PATH_FOLDER_ASSETS +
+                                LocaleController.GetEventResource(rewardBoxOpenResCode);
+            
             if (File.Exists(rewardBoxPath))
             {
                 var tex = new Texture2D(1, 1);
@@ -936,6 +842,7 @@ public class AttendanceCheckPopup : Popup
 
         string dummyHeaderText = String.Empty;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
         if (playerStorage.Locale == "ko")
         {
             dummyHeaderText = SBDataSheet.Instance.EventLocale[9998].KoKR;

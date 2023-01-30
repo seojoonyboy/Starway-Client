@@ -1952,6 +1952,7 @@ namespace com.snowballs.SWHJ.client.model
             string desImageAddress = String.Empty;
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
             if (playerStorage.Locale == "ko")
             {
                 desImageAddress = SBDataSheet.Instance.SystemResource[desImageCode].KoKRAddress;

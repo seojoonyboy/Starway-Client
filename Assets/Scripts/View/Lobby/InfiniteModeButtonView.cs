@@ -37,16 +37,9 @@ namespace com.snowballs.SWHJ.client.view
             int localeCode = 12000;
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            if (playerStorage.Locale == "ko")
-            {
-                this.levelText.text = SBDataSheet.Instance.SystemLocale[localeCode].KoKR;
-                this.levelText.text = this.levelText.text.Replace("{0}", "").Trim();
-            }
-            else
-            {
-                this.levelText.text = SBDataSheet.Instance.SystemLocale[localeCode].EnUS;
-                this.levelText.text = this.levelText.text.Replace("{0}", "").Trim();
-            }
+
+            this.levelText.text = LocaleController.GetSystemLocale(localeCode);
+            this.levelText.text = this.levelText.text.Replace("{0}", "").Trim();
             
             if (haveAmount > this.gaugeMaxValue)
             {

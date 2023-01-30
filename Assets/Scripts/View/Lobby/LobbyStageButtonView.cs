@@ -63,10 +63,7 @@ namespace com.snowballs.SWHJ.client.view
             //switch (stage)            
             {
                 case StageMode.NORMAL:
-                    if (playerLocale == "en")
-                        this.normalStageHeaderText.text = SBDataSheet.Instance.SystemLocale[1].EnUS;
-                    else if (playerLocale == "ko")
-                        this.normalStageHeaderText.text = SBDataSheet.Instance.SystemLocale[1].KoKR;
+                    this.normalStageHeaderText.text = LocaleController.GetSystemLocale(1);
                     this.normalStageButtonObj.SetActive(true);
                     this.normalStageValueText.text = string.Format(
                         "{0}", 
@@ -81,10 +78,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.infiniteStageBoxObj.SetActive(true);
                     break;
                 case StageMode.CHALLENGE:
-                    if (playerLocale == "en")
-                        this.challengeStageHeaderText.text = SBDataSheet.Instance.SystemLocale[2].EnUS;
-                    else if (playerLocale == "ko")
-                        this.challengeStageHeaderText.text = SBDataSheet.Instance.SystemLocale[2].KoKR;
+                    this.normalStageHeaderText.text = LocaleController.GetSystemLocale(2);
                     this.challengeStageButtonObj.SetActive(true);
                     this.challengeStageValueText.text = string.Format(
                         "{0}", 

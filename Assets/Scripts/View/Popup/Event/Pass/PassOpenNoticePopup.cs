@@ -58,18 +58,7 @@ public class PassOpenNoticePopup : Popup
         Int32 confirmButtonLocaleCode = 3;
         if (toggleContextLocaleCode.HasValue)
         {
-            if (playerStorage.Locale == "ko")
-            {
-                this.confirmButtonText.text = SBDataSheet.Instance
-                    .EventLocale[confirmButtonLocaleCode]
-                    .KoKR;
-            }
-            else
-            {
-                this.confirmButtonText.text = SBDataSheet.Instance
-                    .EventLocale[confirmButtonLocaleCode]
-                    .EnUS;
-            }
+            this.confirmButtonText.text = LocaleController.GetEventLocale(confirmButtonLocaleCode);
         }
 
         if (eventLocaleCode.HasValue)
@@ -116,14 +105,8 @@ public class PassOpenNoticePopup : Popup
         {
             int targetLocaleCode = 301;
             string localeStr = string.Empty;
-            if (playerLocale == "ko")
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-            }
-            else
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-            }
+            
+            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
             
             localeStr = localeStr.Replace("{0}", time.Days.ToString());
             localeStr = localeStr.Replace("{1}", time.Hours.ToString());
@@ -133,14 +116,8 @@ public class PassOpenNoticePopup : Popup
         {
             int targetLocaleCode = 302;
             string localeStr = string.Empty;
-            if (playerLocale == "ko")
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-            }
-            else
-            {
-                localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-            }
+
+            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
             
             localeStr = localeStr.Replace("{0}", time.Hours.ToString());
             localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
@@ -152,14 +129,8 @@ public class PassOpenNoticePopup : Popup
             {
                 int targetLocaleCode = 304;
                 string localeStr = string.Empty;
-                if (playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
                 localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
@@ -169,14 +140,8 @@ public class PassOpenNoticePopup : Popup
             {
                 int targetLocaleCode = 305;
                 string localeStr = string.Empty;
-                if (playerLocale == "ko")
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].KoKR;
-                }
-                else
-                {
-                    localeStr = SBDataSheet.Instance.SystemLocale[targetLocaleCode].EnUS;
-                }
+                
+                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
                 
                 localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
                 this.remainTimeText.text = localeStr;

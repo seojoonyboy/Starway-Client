@@ -543,8 +543,7 @@ public static class ViewController
 
         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
         param.yesBtnLocaleCode = 636;
-
-
+        
         int gradeCount = 2;
         int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
 

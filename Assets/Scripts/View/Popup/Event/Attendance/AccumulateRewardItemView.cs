@@ -68,22 +68,7 @@ public class AccumulateRewardItemView : MonoBehaviour
             else
             {
                 Int32 eventLocaleCode = 9999;
-                if (p.playerLocale == "ko")
-                {
-                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].KoKR;
-                }
-                else if (p.playerLocale == "en")
-                {
-                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].EnUS;
-                }
-                else if (p.playerLocale == "jp")
-                {
-                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].JaJP;
-                }
-                else
-                {
-                    this.numberText.text = p.number + SBDataSheet.Instance.EventLocale[eventLocaleCode].ThTH;
-                }
+                this.numberText.text = p.number + LocaleController.GetEventLocale(eventLocaleCode);
             }
         }
 
@@ -145,15 +130,9 @@ public class AccumulateRewardItemView : MonoBehaviour
                 int itemResourceCode = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].IconImage;
                 
                 string iconImageResAddress = String.Empty;
-                if (playerStorage.Locale == "ko")
-                {
-                    iconImageResAddress = SBDataSheet.Instance.ItemResource[itemResourceCode].KoKRAddress;
-                }
-                else
-                {
-                    iconImageResAddress = SBDataSheet.Instance.ItemResource[itemResourceCode].EnUSAddress;
-                }
 
+                iconImageResAddress = LocaleController.GetItemAddress(itemResourceCode);
+                
                 string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
                 WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                     WWWFile.TYPE.Bytes, 

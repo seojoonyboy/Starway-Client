@@ -38,12 +38,12 @@ namespace com.snowballs.SWHJ.client.view
             if (IdCardAssist.sortCount == 0)
             {
                 toggle1.isOn = true;
-                this.row3Data.isOn1 = toggle1.isOn;
+                this.row3Data!.isOn1 = toggle1.isOn;
             }
             if (IdCardAssist.sortCount == 1)
             {
                 toggle2.isOn = true;
-                this.row3Data.isOn2 = toggle2.isOn;
+                this.row3Data!.isOn2 = toggle2.isOn;
             }
             
             this.RefreshCellView();
@@ -104,35 +104,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1, this.row3Data.toggleGroup1);
         }
-        // ������ ȹ��/��ȹ�� ���� ���� 
-        public void OnProfileChangeToggle1()
-        {
-            SBDebug.Log("toggle1 on!! =" + toggle1.isOn);
-            this.row3Data.isOn1 = toggle1.isOn;
-            if (toggle2.isOn == true)
-            {
-                toggle2.isOn = !toggle1.isOn;
-                this.row3Data.isOn2 = toggle2.isOn;
-            }
-
-            this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1, this.row3Data.toggleGroup1);
-            this.callback(this.row3Data.type2, this.row3Data.index2, this.row3Data.isOn2, this.row3Data.toggleGroup2);
-        }
-        public void OnProfileChangeToggle2()
-        {
-            SBDebug.Log("toggle2 on!! =" + toggle2.isOn);
-            this.row3Data.isOn2 = toggle2.isOn;
-
-            if (toggle1.isOn == true)
-            {
-                toggle1.isOn = !toggle2.isOn;
-                this.row3Data.isOn1 = toggle1.isOn;
-            }
-
-            this.callback(this.row3Data.type1, this.row3Data.index1, this.row3Data.isOn1, this.row3Data.toggleGroup1);
-            this.callback(this.row3Data.type2, this.row3Data.index2, this.row3Data.isOn2, this.row3Data.toggleGroup2);
-        }
-
+        
         public void OnChangeToggle2()
         {
             SBDebug.Log("toggle2");

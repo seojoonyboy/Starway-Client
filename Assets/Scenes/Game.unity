@@ -1674,10 +1674,10 @@ MonoBehaviour:
       - m_Target: {fileID: 1401161130}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.GoodsView, Assembly-CSharp
         m_MethodName: OnMail
-        m_Mode: 1
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 216667325}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5807,7 +5807,6 @@ MonoBehaviour:
   selectCardItem: {fileID: 1782797651}
   shopItem: {fileID: 276455341}
   canvas: {fileID: 8608032407070857770}
-  activeObj: {fileID: 1341796001}
 --- !u!224 &926901965
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8889,15 +8888,12 @@ MonoBehaviour:
   goldStartPos: {fileID: 1920604892}
   heartGetCount: {fileID: 1576643170}
   getHeartAnim: {fileID: 1115239488}
-  plus: {x: 0, y: 0, z: 0}
   panelBgRect: {fileID: 528617252}
   iconPosArray:
   - {fileID: 1470992445}
   - {fileID: 1755693223}
   - {fileID: 147429187}
   totalGoldChangeAmount: 0
-  countFPS: 30
-  duration: 1
   canChangeView: 1
 --- !u!223 &1401161131
 Canvas:

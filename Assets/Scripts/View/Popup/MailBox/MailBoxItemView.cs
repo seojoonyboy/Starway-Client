@@ -80,19 +80,9 @@ public class MailBoxItemView : EnhancedScrollerCellView
             case PostType.ITEM:
                 Int32 iconImageCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
                 string iconLocaleAddress = String.Empty;
-                if (playerStorage.Locale == "ko")
-                {
-                    iconLocaleAddress = SBDataSheet.Instance.ItemResource[iconImageCode].KoKRAddress;
-                }
-                else if (playerStorage.Locale == "en")
-                {
-                    iconLocaleAddress = SBDataSheet.Instance.ItemResource[iconImageCode].EnUSAddress;
-                }
-                else
-                {
-                    iconLocaleAddress = SBDataSheet.Instance.ItemResource[iconImageCode].KoKRAddress;
-                }
 
+                iconLocaleAddress = LocaleController.GetItemAddress(iconImageCode);
+                
                 string filePath = AssetPathController.PATH_FOLDER_ASSETS + iconLocaleAddress;
                 if (File.Exists(filePath))
                 {

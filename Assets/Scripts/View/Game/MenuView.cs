@@ -23,12 +23,6 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private Canvas canvas;
         
-        public static MenuView menuViewInstance
-        {
-            get; private set;
-        }
-        private void Awake() => menuViewInstance = this;
-        
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
             switch (scene)

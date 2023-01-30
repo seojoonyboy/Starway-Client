@@ -21,6 +21,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using Kino;
+using Snowballs.Network.API;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 
@@ -176,6 +177,7 @@ namespace com.snowballs.SWHJ.presenter
             this.goodsView.BindEvent(GoodsView.EVENT.Clover, this.OnCloverBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Gold, this.OnGoldBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Diamond, this.OnDiamondBtnClicked);
+            this.goodsView.BindEvent(GoodsView.EVENT.Mail, this.OnMailBoxBtnClicked);
 
             this.goodsView.gameObject.SetActive(false);
             this.menuView.gameObject.SetActive(false);
@@ -862,7 +864,41 @@ namespace com.snowballs.SWHJ.presenter
                 PopupRoot.Instance.CloseForcedAllPopup();       //상점으로 이동시 모든 팝업을 제거한다.
             });
         }
+        private void OnMailBoxBtnClicked(int arg1, object arg2)
+        {
+            if(SceneController.currentSceneSceneId == SceneController.Scene.Shop)
+            {
+                return;
+            }
+            
+            LoadingIndicator.Show();
 
+            GamePost.GetList((response =>
+            {
+                LoadingIndicator.Hide();
+                if (response.code == (int)ResponseCode.OK)
+                {
+                    MailBoxPopup.Params p = new MailBoxPopup.Params();
+                    p.Code = 1;
+                    p.adRewardHeaderLocaleCode = 10001;
+                    p.adRewardDescLocaleCode = 10002;
+                    p.viewBtnLocaleCode = 10003;
+                    p.receiveBtnLocaleCode = 10004;
+                    p.moveBtnLocaleCode = 10005;
+                    p.footerDescLocaleCode = 10006;
+                    p.posts = response.data.posts;
+                    Popup.Load("MailBox/MailBoxPopup", p, (popup, result) => 
+                    {
+                        GameScene.Instance.NewMarkMailBox();
+                    });
+                }
+                else
+                {
+                    //response error
+                }
+            }));
+        }
+        
 
         private void OnSelectCardPageChanged(int pageIndex) { }
     }
