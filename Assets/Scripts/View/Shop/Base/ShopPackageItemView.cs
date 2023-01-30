@@ -1,9 +1,3 @@
-
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,8 +25,7 @@ namespace com.snowballs.SWHJ.view
             public string soldOutText;
             public string remainingTime;
         }
-
-
+        
         public void Refresh(Params param)
         {
             base.Refresh(param);
@@ -52,9 +45,6 @@ namespace com.snowballs.SWHJ.view
                 this.detailbutton.interactable = this.buybutton.interactable = true;
                 this.soldOutObj.SetActive(false);
             }
-
-
-
         }
     }
 }

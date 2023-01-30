@@ -1,7 +1,3 @@
-using Assets.Scripts.Particle;
-using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;

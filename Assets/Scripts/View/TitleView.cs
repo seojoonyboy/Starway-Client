@@ -1,6 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
-using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -18,8 +17,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject[] logos;
 
         [SerializeField] private GameObject bi_logo;
-
-
+        
         [SerializeField] private Image logo;
         [SerializeField] private SpriteMulti logoSprites;
         [SerializeField] private TMP_Text copyright;

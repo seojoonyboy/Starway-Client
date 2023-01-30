@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;

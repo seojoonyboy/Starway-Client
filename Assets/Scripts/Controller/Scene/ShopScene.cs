@@ -1,7 +1,4 @@
-using System.Collections;
-
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.view;
 using System.Collections.Generic;
@@ -13,18 +10,21 @@ using com.snowballs.SWHJ.client.model;
 using Snowballs.Util;
 using System;
 using Snowballs.Network.Dto;
-using Snowballs.Network.API;
-using System.Linq;
 using Assets.Scripts.Particle;
-using System.ComponentModel.Composition;
 
 namespace com.snowballs.SWHJ.presenter
 {
     public class ShopScene : Scene
     {
-        [SerializeField] private ShopResolutionController resolutionController;
+        public static ShopScene instance;
 
+        private Dictionary<TYPE, bool> duplicateCheck;
+        public Dictionary<TYPE, bool> shareDuplicateCheck => this.duplicateCheck;
+
+        [SerializeField] private ShopResolutionController resolutionController;
+        
         ShopView shopView;
+        
         public enum STATE
         {
             None = 0,
@@ -32,10 +32,29 @@ namespace com.snowballs.SWHJ.presenter
             ResizingCanvasFinished = 2,
             Main = 3,
         }
-
+        public enum TYPE
+        {
+            Recommend = 0,
+            Mileage = 1,  //runtime 캔버스 해상도 대응
+            GoldDia = 2,
+            Effect = 3,
+            Shop = 4,
+        }
+        
         private void Awake()
         {
+            instance = this;
+            
             MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
+            
+            duplicateCheck = new Dictionary<TYPE, bool>()
+            {
+                { TYPE.Recommend, true },
+                { TYPE.Mileage, true },
+                { TYPE.GoldDia, true },
+                { TYPE.Effect, false },
+                { TYPE.Shop, false }
+            };
 
             this.shopView = (ShopView)this.mainSceneView;
             
@@ -47,29 +66,28 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Start()
         {
-            this.BindMainViewEvents();
             ToggleInit();
-
+            this.BindMainViewEvents();
         }
         private void ToggleInit()
         {
             if(shopView.RecommendPanelView.gameObject.activeSelf)
             {
-                ShopView.recommendCheck = false;
-                ShopView.mileageCheck = true;
-                ShopView.goldDiaCheck = true;
+                duplicateCheck[TYPE.Recommend] = false;
+                duplicateCheck[TYPE.Mileage] = true;
+                duplicateCheck[TYPE.GoldDia] = true;
             }
             else if (shopView.ResourcePanelView.gameObject.activeSelf)
             {
-                ShopView.recommendCheck = true;
-                ShopView.mileageCheck = true;
-                ShopView.goldDiaCheck = false;
+                duplicateCheck[TYPE.Recommend] = true;
+                duplicateCheck[TYPE.Mileage] = true;
+                duplicateCheck[TYPE.GoldDia] = false;
             }
             else if (shopView.MileagePanelView.gameObject.activeSelf)
             {
-                ShopView.recommendCheck = true;
-                ShopView.mileageCheck = false;
-                ShopView.goldDiaCheck = true;
+                duplicateCheck[TYPE.Recommend] = true;
+                duplicateCheck[TYPE.Mileage] = false;
+                duplicateCheck[TYPE.GoldDia] = true;
             }
         }
 
@@ -103,8 +121,7 @@ namespace com.snowballs.SWHJ.presenter
 
         protected override void OnBack()
         {
-            ShopView.shopCheck = false;
-            ShopView.effectCheck = false;
+            duplicateCheck[TYPE.Shop] = false;
             switch ((STATE)this.State)
             {
                 case STATE.Main:
@@ -445,6 +462,18 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnRecommendView(GameObject go)
         {
+            CommonProcessController.PlayButtonSound();
+
+            duplicateCheck[TYPE.Mileage] = true;
+            duplicateCheck[TYPE.GoldDia] = true;
+            
+            if (!duplicateCheck[TYPE.Recommend]) return;
+            duplicateCheck[TYPE.Shop] = true;
+            duplicateCheck[TYPE.Effect] = false;
+
+            this.shopView.MileageHelp.SetActive(false);
+            ((ShopView)this.mainSceneView)._Toggle(ShopView.ToggleType.Recommend);
+            
             GameStorage.StoreStorage.UpdateRecommendStoreDataList();
 
             var data = GameStorage.StoreStorage.RecommendStoreDisplayList;
@@ -469,29 +498,58 @@ namespace com.snowballs.SWHJ.presenter
             });
             
             GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+
+            duplicateCheck[TYPE.Recommend] = false;
         }
 
         void OnResourceView(GameObject go)
         {
+            CommonProcessController.PlayButtonSound();
+            
+            duplicateCheck[TYPE.Recommend] = true;
+            duplicateCheck[TYPE.Mileage] = true;
+            
+            if (!duplicateCheck[TYPE.GoldDia]) return;
+            
+            this.shopView.ResourceScroll.verticalNormalizedPosition = 1;
+
+            duplicateCheck[TYPE.Shop] = true;
+
+            this.shopView.MileageHelp.SetActive(false);
+            
+            ((ShopView)this.mainSceneView)._Toggle(ShopView.ToggleType.Resource);
+            
             this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
             
             GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+
+            duplicateCheck[TYPE.GoldDia] = false;
         }
 
         void OnMileageView(GameObject go)
         {
+            CommonProcessController.PlayButtonSound();
+            
+            duplicateCheck[TYPE.Recommend] = true;
+            duplicateCheck[TYPE.GoldDia] = true;
+            
+            if (!duplicateCheck[TYPE.Mileage]) return;
+            
+            this.shopView.MileageScroll.verticalNormalizedPosition = 1;
+
+            duplicateCheck[TYPE.Shop] = true;
+
+            this.shopView.MileageHelp.SetActive(true);
+            
+            ((ShopView)this.mainSceneView)._Toggle(ShopView.ToggleType.Mileage);
+            
             this.shopView.MileagePanelView.Refresh(GetMileagePanelViewParam());
             
             GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldMileage);
+
+            duplicateCheck[TYPE.Mileage] = false;
         }
-
-        void OnRecommend(GameObject go)
-        {
-
-        }
-
-
-
+        
         void OnAd(GameObject go)
         {
             SBDebug.Log("ONAd !!!!");

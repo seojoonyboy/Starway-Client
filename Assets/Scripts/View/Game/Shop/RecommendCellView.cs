@@ -54,14 +54,12 @@ namespace com.snowballs.SWHJ.client.view
 
             public string revoke;
         }
-        DG.Tweening.Sequence shopGoods;
-        
+
         public enum EVENT
         {
             OnPackage,
         }
-
-        public DG.Tweening.Sequence popupSequence;
+        
         public override void RefreshCellView()
         {
             if (this.onGetParamDelegate != null)
@@ -69,12 +67,13 @@ namespace com.snowballs.SWHJ.client.view
                 var param = this.onGetParamDelegate(this, this.dataIndex);
 
                 Int32 name = this.gameObject.name.ToInt32();
-                if(name<5 && !ShopView.effectCheck)
+                
+                if(name<5 && !ShopScene.instance.shareDuplicateCheck[ShopScene.TYPE.Effect])
                     StartCoroutine(WaitEffect());
                 else
                 {
                     DOTween.Init();
-                    ShopView.effectCheck = true;
+                    ShopScene.instance.shareDuplicateCheck[ShopScene.TYPE.Effect] = true;
                 }
 
                 switch (param.productType)
@@ -138,7 +137,6 @@ namespace com.snowballs.SWHJ.client.view
 
             this.isInstantiate = true;
             this.RefreshCellView();
-           
         }
 
 

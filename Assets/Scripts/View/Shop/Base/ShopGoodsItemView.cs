@@ -1,4 +1,3 @@
-
 using System;
 using Assets.Scripts.Particle;
 using BestHTTP.Extensions;
@@ -7,7 +6,7 @@ using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using DG.Tweening;
 using System.Collections;
-using System.Collections.Generic;
+using com.snowballs.SWHJ.presenter;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -48,7 +47,7 @@ namespace com.snowballs.SWHJ.view
         public void Refresh(Param param)
         {
             this.param = param;
-            if(ShopView.shopCheck)
+            if(ShopScene.instance.shareDuplicateCheck[ShopScene.TYPE.Shop])
                 StartCoroutine(WaitEffect(param));
             if (this.background != null)
             {
