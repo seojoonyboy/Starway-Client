@@ -11,6 +11,7 @@ namespace Snowballs.Util
 {
   public static class SBCrypto
   {
+    private static readonly int SIZE = 245; // RSA는 패딩 및 헤더 데이터(11바이트)를 뺀 크기까지만 암호화 가능
     private static readonly string PUBLIC_KEY =
 @"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsoXhfUbNFvXm2nfhyAlS
 UmC01qT/53/7TTyedv4KATw+XVOoxDQoOwVueVZUcyEB3+lSG02cjziRuUETyMtl
@@ -284,6 +285,16 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
       finally { binr.Close(); }
     }
 
+    private static string ByteBlockEncrypt(byte[] byteText)
+    {
+      byte[] pemkey = DecodeOpenSSLPublicKey(PUBLIC_KEY);
+      RSACryptoServiceProvider rsa = DecodeX509PublicKey(pemkey);
+      
+      byte[] byteEntry = rsa.Encrypt(byteText, false);
+
+      return Convert.ToBase64String(byteEntry);
+    }
+
     private static string BlockEncrypt(string strText)
     {
       byte[] pemkey = DecodeOpenSSLPublicKey(PUBLIC_KEY);
@@ -316,13 +327,17 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
 
     public static string Encrypt(string str)
     {
+      byte[] byteText = Encoding.UTF8.GetBytes(str);
       string encoded = "";
-      int len = (int)Math.Ceiling((double) str.Length / 128f);
+      int len = (int) Math.Ceiling((double) byteText.Length / (double) SIZE);
       for (int i = 0; i < len; i++)
       {
         if (i > 0) encoded += ".";
-        int length = Math.Min(str.Length - i * 128, 128);
-        encoded += BlockEncrypt(str.Substring(i * 128, length));
+        int begin = i * SIZE;
+        int length = Math.Min(byteText.Length - begin, SIZE);
+        byte[] arr = new byte[length];
+        Array.Copy(byteText, begin, arr, 0, length);
+        encoded += ByteBlockEncrypt(arr);
       }
       return encoded;
     }
@@ -339,9 +354,8 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
         
     public static byte[] DecryptData(byte[] data)
     {
-      int SIZE = 256;
       List<byte> decodedList = new List<byte>();
-      double count = Math.Ceiling((double)data.Length / 256);
+      double count = Math.Ceiling((double)data.Length / SIZE);
       for (int i = 0; i < count; i++)
       {
         int start = i * SIZE;
