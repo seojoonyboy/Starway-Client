@@ -260,8 +260,6 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
         elems = GetIntegerSize(binr);
         IQ = binr.ReadBytes(elems);
 
-        Console.WriteLine("showing components ..");
-
         // ------- create RSACryptoServiceProvider instance and initialize with public key -----
         RSACryptoServiceProvider RSA = new RSACryptoServiceProvider();
         RSAParameters RSAparams = new RSAParameters
@@ -354,6 +352,7 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
         
     public static byte[] DecryptData(byte[] data)
     {
+      int SIZE = 256;
       List<byte> decodedList = new List<byte>();
       double count = Math.Ceiling((double)data.Length / SIZE);
       for (int i = 0; i < count; i++)
