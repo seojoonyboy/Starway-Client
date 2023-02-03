@@ -47,8 +47,10 @@ namespace com.snowballs.SWHJ.view
         public void Refresh(Param param)
         {
             this.param = param;
-            if(ShopScene.instance.shareDuplicateCheck[ShopScene.TYPE.Shop])
-                StartCoroutine(WaitEffect(param));
+            if(ShopScene.instance != null) 
+                if(ShopScene.instance.shareDuplicateCheck[ShopScene.TYPE.Shop])
+                    
+            StartCoroutine(WaitEffect(param));
             if (this.background != null)
             {
                 this.background.SetTexture(param.background, true);
