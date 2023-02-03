@@ -51,7 +51,14 @@ public class IngameTutorialPopup : Popup
         {
             string videoOrImageResAddress = String.Empty;
             
-            videoOrImageResAddress = LocaleController.GetTutorialLocale(pB.videoLocaleCode.Value);
+            if (pB.playerLocale == "ko")
+            {
+                videoOrImageResAddress = SBDataSheet.Instance.TutorialResource[pB.videoLocaleCode.Value].KoKRAddress;
+            }
+            else
+            {
+                videoOrImageResAddress = SBDataSheet.Instance.TutorialResource[pB.videoLocaleCode.Value].EnUSAddress;
+            }
             
             string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + videoOrImageResAddress;
             
