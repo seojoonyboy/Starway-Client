@@ -16,10 +16,10 @@ namespace com.snowballs.SWHJ.presenter
 {
     public class ShopScene : Scene
     {
-        public static ShopScene instance;
-
         private Dictionary<TYPE, bool> duplicateCheck;
-        public Dictionary<TYPE, bool> shareDuplicateCheck => this.duplicateCheck;
+        
+        public static bool shopCheck;
+        public static bool effectCheck;
 
         [SerializeField] private ShopResolutionController resolutionController;
         
@@ -37,24 +37,20 @@ namespace com.snowballs.SWHJ.presenter
             Recommend = 0,
             Mileage = 1,  //runtime 캔버스 해상도 대응
             GoldDia = 2,
-            Effect = 3,
-            Shop = 4,
         }
         
         private void Awake()
         {
-            instance = this;
-            
             MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
             
-            duplicateCheck = new Dictionary<TYPE, bool>()
+            this.duplicateCheck = new Dictionary<TYPE, bool>()
             {
                 { TYPE.Recommend, true },
                 { TYPE.Mileage, true },
                 { TYPE.GoldDia, true },
-                { TYPE.Effect, false },
-                { TYPE.Shop, false }
             };
+            ShopScene.shopCheck = false;
+            ShopScene.effectCheck = false;
 
             this.shopView = (ShopView)this.mainSceneView;
             
@@ -66,28 +62,28 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Start()
         {
-            ToggleInit();
+            this.ToggleInit();
             this.BindMainViewEvents();
         }
         private void ToggleInit()
         {
             if(shopView.RecommendPanelView.gameObject.activeSelf)
             {
-                duplicateCheck[TYPE.Recommend] = false;
-                duplicateCheck[TYPE.Mileage] = true;
-                duplicateCheck[TYPE.GoldDia] = true;
+                this.duplicateCheck[TYPE.Recommend] = false;
+                this.duplicateCheck[TYPE.Mileage] = true;
+                this.duplicateCheck[TYPE.GoldDia] = true;
             }
             else if (shopView.ResourcePanelView.gameObject.activeSelf)
             {
-                duplicateCheck[TYPE.Recommend] = true;
-                duplicateCheck[TYPE.Mileage] = true;
-                duplicateCheck[TYPE.GoldDia] = false;
+                this.duplicateCheck[TYPE.Recommend] = true;
+                this.duplicateCheck[TYPE.Mileage] = true;
+                this.duplicateCheck[TYPE.GoldDia] = false;
             }
             else if (shopView.MileagePanelView.gameObject.activeSelf)
             {
-                duplicateCheck[TYPE.Recommend] = true;
-                duplicateCheck[TYPE.Mileage] = false;
-                duplicateCheck[TYPE.GoldDia] = true;
+                this.duplicateCheck[TYPE.Recommend] = true;
+                this.duplicateCheck[TYPE.Mileage] = false;
+                this.duplicateCheck[TYPE.GoldDia] = true;
             }
         }
 
@@ -121,7 +117,8 @@ namespace com.snowballs.SWHJ.presenter
 
         protected override void OnBack()
         {
-            duplicateCheck[TYPE.Shop] = false;
+            ShopScene.shopCheck = false;
+            ShopScene.effectCheck = false;
             switch ((STATE)this.State)
             {
                 case STATE.Main:
@@ -464,12 +461,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             CommonProcessController.PlayButtonSound();
 
-            duplicateCheck[TYPE.Mileage] = true;
-            duplicateCheck[TYPE.GoldDia] = true;
+            this.duplicateCheck[TYPE.Mileage] = true;
+            this.duplicateCheck[TYPE.GoldDia] = true;
             
             if (!duplicateCheck[TYPE.Recommend]) return;
-            duplicateCheck[TYPE.Shop] = true;
-            duplicateCheck[TYPE.Effect] = false;
+            ShopScene.shopCheck = true;
+            ShopScene.effectCheck = false;
 
             this.shopView.MileageHelp.SetActive(false);
             ((ShopView)this.mainSceneView)._Toggle(ShopView.ToggleType.Recommend);
@@ -513,7 +510,7 @@ namespace com.snowballs.SWHJ.presenter
             
             this.shopView.ResourceScroll.verticalNormalizedPosition = 1;
 
-            duplicateCheck[TYPE.Shop] = true;
+            ShopScene.shopCheck = true;
 
             this.shopView.MileageHelp.SetActive(false);
             
@@ -537,7 +534,7 @@ namespace com.snowballs.SWHJ.presenter
             
             this.shopView.MileageScroll.verticalNormalizedPosition = 1;
 
-            duplicateCheck[TYPE.Shop] = true;
+            ShopScene.shopCheck = true;
 
             this.shopView.MileageHelp.SetActive(true);
             
