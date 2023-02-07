@@ -64,12 +64,12 @@ namespace com.snowballs.SWHJ.client.view
 
                 Int32 name = this.gameObject.name.ToInt32();
                 
-                if(name<5 && !ShopScene.instance.shareDuplicateCheck[ShopScene.TYPE.Effect])
+                if(name<5 && !ShopScene.effectCheck)
                     StartCoroutine(WaitEffect());
                 else
                 {
                     DOTween.Init();
-                    ShopScene.instance.shareDuplicateCheck[ShopScene.TYPE.Effect] = true;
+                    ShopScene.effectCheck = true;
                 }
 
                 switch (param.productType)
