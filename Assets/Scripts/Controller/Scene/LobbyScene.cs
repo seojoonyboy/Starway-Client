@@ -1312,15 +1312,8 @@ namespace com.snowballs.SWHJ.presenter
 
             if (openPopupResCode == 0) return;
 
-            string backgroundResAddress = String.Empty;
+            WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(displayList.passInfo.GetEventResourceByOpenPopUpRes());
 
-            backgroundResAddress = LocaleController.GetEventLocale(openPopupResCode);
-            
-            string filePath = AssetPathController.PATH_FOLDER_ASSETS + backgroundResAddress;
-
-            WWWFile.DownloadPath downloadPath =
-                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, filePath);
-            
             TextureController.GetTexture(downloadPath, false, (isSuccess, backgroundTexture) =>
             {
                 popupParam.mainTexture = backgroundTexture;
