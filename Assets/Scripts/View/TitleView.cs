@@ -42,16 +42,19 @@ namespace com.snowballs.SWHJ.client.view
             this.version.text = text;
         }
 
-        public void SetCommitHash(string text)
-        {
-            this.commitHash.text = text;
-        }
-
         public void SetServer(string text)
         {
             this.server.text = text;
+            this.SetCommitHashText();
         }
 
+        private void SetCommitHashText()
+        {
+            commitHash.gameObject.SetActive(true);
+            
+            TextAsset buildInfo = Resources.Load("BuildInfo") as TextAsset;
+            if (buildInfo != null) this.commitHash.text = buildInfo.text;
+        }
 
         public IEnumerator ShowLogo()
         {

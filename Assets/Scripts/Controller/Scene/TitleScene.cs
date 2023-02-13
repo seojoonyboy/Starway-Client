@@ -44,31 +44,8 @@ namespace com.snowballs.SWHJ.presenter
             titleView.SetVersion(Application.version);
 #if ENABLE_SELECT_SERVER
             titleView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
-            this.SetCommitHash();
 #endif
             this.ResizingCanvas();
-        }
-
-        private void SetCommitHash()
-        {
-            TitleView titleView = (TitleView)this.mainSceneView;
-            string hashValueStr = GetCommitHashValueFromFile();
-            Debug.Log("SetCommitHash : " + hashValueStr);
-            titleView.SetCommitHash(hashValueStr);
-        }
-
-        private string GetCommitHashValueFromFile()
-        {
-            try
-            {
-                string result = Commit.Hash;
-                return result;
-            }
-            catch (Exception ex)
-            {
-                Debug.Log("GetCommitHashValueFromFile exception : " + ex.Message);
-                return String.Empty;
-            }
         }
 
         private void ResizingCanvas()

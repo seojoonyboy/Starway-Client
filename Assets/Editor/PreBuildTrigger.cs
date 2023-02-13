@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using UnityEditor;
 #if UNITY_EDITOR
@@ -20,7 +21,9 @@ public class PreBuildTrigger : IPreprocessBuildWithReport
     public const string BridgeFileName = "AppGuardClientUnityBridge.mm";
 
     public const string TempFolderPath = "/Editor";
-
+    
+    private static string filePath = "Assets/Resources/BuildInfo.txt";
+    
     public void OnPreprocessBuild(BuildReport report)
     {
         var buildTargetGroup = EditorUserBuildSettings.selectedBuildTargetGroup;
@@ -70,6 +73,26 @@ public class PreBuildTrigger : IPreprocessBuildWithReport
                 File.Delete(BridgeOriginaPath + ".meta");
             }
         }
+        
+        var process = new Process
+        {
+            StartInfo = new ProcessStartInfo
+            {
+                FileName = "git",
+                Arguments = "rev-parse HEAD",
+                RedirectStandardOutput = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardError = true
+            }
+        };
+
+        process.Start();
+        string gitHash = process.StandardOutput.ReadToEnd().Trim();
+        SBDebug.Log("GetGitHash : " + gitHash);
+        process.WaitForExit();
+        File.WriteAllText(filePath, gitHash);
+        AssetDatabase.Refresh();
     }
 
     public void FileMove(string originalPath, string destinationPath)

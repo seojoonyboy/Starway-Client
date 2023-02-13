@@ -149,6 +149,8 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.ResizingCanvas);
             this.ResizingCanvas();
 #endif
+            TextAsset buildInfo = Resources.Load("BuildInfo") as TextAsset;
+            if (buildInfo != null) SBDebug.Log("BuildInfo : " + buildInfo.text);
         }
 
         private void ResizingCanvas()

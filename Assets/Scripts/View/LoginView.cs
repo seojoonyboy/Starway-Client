@@ -1,8 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -42,12 +39,15 @@ namespace com.snowballs.SWHJ.client.view
         public void SetServer(string text)
         {
             this.server.text = text;
+            this.SetCommitHashText();
         }
         
-        public void SetCommitHash(string text)
+        private void SetCommitHashText()
         {
-            this.commitHash.gameObject.SetActive(true);
-            this.commitHash.text = text;
+            commitHash.gameObject.SetActive(true);
+            
+            TextAsset buildInfo = Resources.Load("BuildInfo") as TextAsset;
+            if (buildInfo != null) this.commitHash.text = buildInfo.text;
         }
 
         public void HideGameObject()
