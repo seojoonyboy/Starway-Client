@@ -163,11 +163,6 @@ namespace com.snowballs.SWHJ.client.view
 
         private void SetMainIconImage()
         {
-            if (lobbyIconData.IconImage.Equals(106))
-            {
-                lobbyIconData.IconImage = 113;
-            }
-
             int iconResCode = this.lobbyIconData.IconImage;
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
