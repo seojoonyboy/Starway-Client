@@ -262,7 +262,17 @@ public class ProfileAssist
 
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
 
-            Toast.Active(string.Format(LocaleController.GetSystemLocale(110), LocaleController.GetLocale(SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle())), 0.8f);
+            //note. Toast Message 작성중 SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile]가 null인 경우가 있음
+            try
+            {
+                Toast.Active(string.Format(
+                    LocaleController.GetSystemLocale(110), 
+                    LocaleController.GetLocale(
+                        SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile]
+                            .GetArtistInfoSonByArtistCode()
+                            .GetArtistLocaleSonByNameLocle())), 0.8f);
+            }
+            catch(Exception ex){ }
 
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.ProfileChanged", GameStorage.PlayerStorage.PlayerDto.profile);
         });
