@@ -903,7 +903,7 @@ public class BeforeStartScoreModePopup : Popup
 
     private void InitBg()
     {
-        float screenHeight = PopupRoot.Instance.GetHeight();
+        float screenHeight = GetComponent<RectTransform>().rect.height;
         float textureRatio = bgTextureHeight / bgTextureWidth;
 
         float targetWidth = screenHeight / textureRatio;
