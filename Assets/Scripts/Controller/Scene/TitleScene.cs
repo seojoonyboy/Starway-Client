@@ -149,6 +149,10 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.Instance.OpenSubStorage(new ThemeStorage());
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
+            //Asset으로부터 Lobby, Title BGM 을 세팅한다.
+            yield return GameScene.Instance.AudioController.InitTitleBGM();
+            yield return GameScene.Instance.AudioController.InitLobbyBGM();
+
             //튜토리얼 매니저 설정
             yield return this.TutorialManagerOpen();
             yield return new WaitForSeconds(0.5f);

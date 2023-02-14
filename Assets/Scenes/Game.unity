@@ -2536,8 +2536,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioBGM: {fileID: 563944230}
   audioBGMClips:
-  - {fileID: 8300000, guid: d993608664f49754090b4ccd16057246, type: 3}
-  - {fileID: 8300000, guid: cc2cff55b24c3ff4e8dd211e4632f24c, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 8300000, guid: 449bc211d5e8058448eaa2635ff72909, type: 3}
   audioSoundEffect: {fileID: 677094782}
   audioSoundEffectClips:

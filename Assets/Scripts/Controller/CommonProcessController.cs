@@ -409,7 +409,38 @@ public static class CommonProcessController
         return remaining;
     }
 
+    public static string GetTitleBGMUri
+    {
+        get
+        {
+            string path = String.Empty;
+            int bgmCode = 10000;
 
+            if (SBDataSheet.Instance.VoiceResource == null)
+            {
+                path = AssetPathController.PATH_FOLDER_ASSETS + "Assets/SYSTEM/BGM/title.ogg";
+            }
+            else
+            {
+                path = AssetPathController.PATH_FOLDER_ASSETS +
+                       SBDataSheet.Instance.VoiceResource[bgmCode].Address;
+            }
+
+            return path;
+        }
+    }
+
+    public static string GetLobbyBGMUri
+    {
+        get
+        {
+            int bgmCode = 10001;
+            string path = AssetPathController.PATH_FOLDER_ASSETS +
+                          SBDataSheet.Instance.VoiceResource[bgmCode].Address;
+
+            return path;
+        }
+    }
 
     public static string GetCurrentStageBGMUri
     {

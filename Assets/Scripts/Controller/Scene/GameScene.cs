@@ -55,6 +55,7 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private MenuView menuView;
 
         [SerializeField] private AudioController audioController;
+        public AudioController AudioController => this.audioController;
 
         [SerializeField] private HeartAutoCharger _heartAutoCharger;
         public HeartAutoCharger HeartAutoCharger => this._heartAutoCharger;

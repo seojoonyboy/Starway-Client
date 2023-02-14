@@ -1,9 +1,11 @@
+using System;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
+using Random = UnityEngine.Random;
 
 public class AudioController : MonoBehaviour
 {
@@ -34,6 +36,8 @@ public class AudioController : MonoBehaviour
 
         var game_title = Resources.Load<AudioClip>(string.Format(TitlePath, randomCode));
         this.audioSoundEffectClips[(int)SoundEffect.GameTitle] = game_title;
+
+        StartCoroutine(InitTitleBGM());
     }
 
     public static bool IsSoundBGM
@@ -95,7 +99,6 @@ public class AudioController : MonoBehaviour
             switch (scene)
             {
                 case SceneController.Scene.Title:
-                case SceneController.Scene.Login:
                     if (audioBGM.clip != audioBGMClips[(int)BGM.Title] || !audioBGM.isPlaying)
                     {
                         audioBGM.clip = audioBGMClips[(int)BGM.Title];
@@ -121,6 +124,36 @@ public class AudioController : MonoBehaviour
                         StartCoroutine(LoadIngameBGM());
                     }
                     break;
+            }
+        }
+    }
+
+    public IEnumerator InitTitleBGM()
+    {
+        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetTitleBGMUri, AudioType.OGGVORBIS))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+                
+                audioBGMClips[(int)BGM.Title] = myClip;
+            }
+        }
+    }
+
+    public IEnumerator InitLobbyBGM()
+    {
+        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetLobbyBGMUri, AudioType.OGGVORBIS))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+                
+                audioBGMClips[(int)BGM.Lobby] = myClip;
             }
         }
     }
