@@ -204,6 +204,35 @@ public class InGameController : BaseController
     
     private void Update()
     {
+#if UNITY_EDITOR
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if (Input.GetKeyUp(KeyCode.Q))
+            {
+                this.playTime += 10000;
+
+                for (int i = 0; i < this.stage.clears.Count; i++)
+                {
+                    this.stage.clears[i].current = this.stage.clears[i].total;
+                }
+
+                BaseController.stageController.UpdateDashboard();
+
+                CheckResultModalNeedCondition();
+            }
+
+            if (Input.GetKeyUp(KeyCode.E))
+            {
+                this.playTime += 10000;
+
+                this.stage.turn = this.stage.totalTurn;
+
+                BaseController.stageController.UpdateDashboard();
+
+                CheckResultModalNeedCondition();
+            }
+        }
+#endif
         playTime += Time.deltaTime;
 
 #if UNITY_ANDROID
