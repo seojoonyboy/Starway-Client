@@ -340,12 +340,12 @@ public class ResultFailPopup : Popup
                                 else
                                 {
                                     SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
-                                    playerStorage.Heart -= 1;
-                                    GameScene.Instance.HeartAutoCharger.CheckCondition();
                                 }
                             }
                             
                             LoadingIndicator.Hide();
+                            GameScene.Instance.HeartAutoCharger.CheckCondition();
+                            
                             if (respDto.code == (int)ResponseCode.OK)
                             {
                                 InGameController.selectedStageNo = respDto.data.stageStartNo;
