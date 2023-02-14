@@ -151,12 +151,17 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static string TitleBGMFilePath
+        {
+            get { return PlayerPrefs.GetString("TitleBGMFilePath", String.Empty); }
+            set { PlayerPrefs.SetString("TitleBGMFilePath", value); }
+        }
+
         public static string CardGachaTodayDate
         {
             get { return PlayerPrefs.GetString("CardGachaTodayDate", "0");  }
             set { PlayerPrefs.SetString("CardGachaTodayDate", value); }
         }
-
 
         public static string FrameGachaTodayDate
         {

@@ -3,6 +3,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
@@ -139,6 +140,7 @@ public class AudioController : MonoBehaviour
                 AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
                 
                 audioBGMClips[(int)BGM.Title] = myClip;
+                GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
             }
         }
     }

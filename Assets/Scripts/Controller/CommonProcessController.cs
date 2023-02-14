@@ -418,7 +418,7 @@ public static class CommonProcessController
 
             if (SBDataSheet.Instance.VoiceResource == null)
             {
-                path = AssetPathController.PATH_FOLDER_ASSETS + "Assets/SYSTEM/BGM/title.ogg";
+                path = GameStorage.TitleBGMFilePath;
             }
             else
             {
