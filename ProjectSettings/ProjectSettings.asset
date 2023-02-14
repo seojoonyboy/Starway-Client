@@ -249,7 +249,7 @@ PlayerSettings:
   AndroidTargetDevices: 0
   AndroidSplashScreenScale: 2
   androidSplashScreen: {fileID: 2800000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
-  AndroidKeystoreName: C:/keystore/snowballs.keystore
+  AndroidKeystoreName: D:/snowballs.keystore
   AndroidKeyaliasName: sw.ateez
   AndroidBuildApkPerCpuArchitecture: 0
   AndroidTVCompatibility: 0
@@ -770,7 +770,7 @@ PlayerSettings:
   webGLThreadsSupport: 0
   webGLDecompressionFallback: 0
   scriptingDefineSymbols:
-    Android: UNITY_POST_PROCESSING_STACK_V2;UNDO_MANAGER;SBDebug;ENABLE_SELECT_SERVER
+    Android: UNITY_POST_PROCESSING_STACK_V2;UNDO_MANAGER;ENABLE_SELECT_SERVER;SBDebug
     CloudRendering: UNITY_POST_PROCESSING_STACK_V2
     EmbeddedLinux: UNITY_POST_PROCESSING_STACK_V2
     GameCoreXboxOne: UNITY_POST_PROCESSING_STACK_V2

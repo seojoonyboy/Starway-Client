@@ -1196,7 +1196,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
-      value: DEV
+      value: ALPHA
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: entryView
