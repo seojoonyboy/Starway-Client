@@ -826,43 +826,83 @@ public class AttendanceCheckPopup : Popup
                         for (int i = 0; i < this.dailyCumRewards.Count; i++)
                         {
                             DailyCumReward dailyCumReward = this.dailyCumRewards[i];
-                            var boxItems = SBDataSheet.Instance.ItemProduction[dailyCumReward.Item].GetBoxBundle();
-                            
-                            //누적보상에 도달한 경우
-                            if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
+                            bool isBoxItem = SBDataSheet.Instance.ItemProduction[dailyCumReward.Item].ItemType == 3;
+
+                            //박스 보상인 경우
+                            if (isBoxItem)
                             {
-                                VariationItemDto[] acquiredItems = new VariationItemDto[boxItems.Count];
-                                for (int j = 0; j < boxItems.Count; j++)
-                                {
-                                    acquiredItems[j] = new VariationItemDto(boxItems[j].ItemProduction, boxItems[j].ItemQuantity);
-                                }
-                               
-                                VariationItemDto[] notReceivedItems = new VariationItemDto[0];
-
-                                AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
+                                var boxItems = SBDataSheet.Instance.ItemProduction[dailyCumReward.Item].GetBoxBundle();
                                 
-                                //2단계...누적포상 팝업
-                                var i1 = i;
-                                
-                                var itemProduction = dailyCumReward.GetItemProductionByItem();
-                                bool isCardItem = (ItemDataItemType)itemProduction.ItemType == ItemDataItemType.Card;
-                                if (isCardItem)
+                                //누적보상에 도달한 경우
+                                if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
                                 {
-                                    copiedAcquiredItemDto.cards = acquiredItemDto.cards;
-                                    itemDto.cards = copiedAcquiredItemDto.cards;
-                                }
+                                    VariationItemDto[] acquiredItems = new VariationItemDto[boxItems.Count];
+                                    for (int j = 0; j < boxItems.Count; j++)
+                                    {
+                                        acquiredItems[j] = new VariationItemDto(boxItems[j].ItemProduction, boxItems[j].ItemQuantity);
+                                    }
+                                   
+                                    VariationItemDto[] notReceivedItems = new VariationItemDto[0];
 
-                                isCloseBlack = false;
-                                ViewController.OpenRewardPopup(itemDto, () =>
-                                {
-                                    this.accumulateRewardItemViews[i1].SetStateOpen();
-                                    this.rewardPopupDimmedObj.SetActive(false);
+                                    AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
                                     
-                                    ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
-                                    itemStorage.GetReward(acquiredItemDto);
-                                });
+                                    //2단계...누적포상 팝업
+                                    var i1 = i;
+                                    
+                                    var itemProduction = dailyCumReward.GetItemProductionByItem();
+                                    bool isCardItem = (ItemDataItemType)itemProduction.ItemType == ItemDataItemType.Card;
+                                    if (isCardItem)
+                                    {
+                                        copiedAcquiredItemDto.cards = acquiredItemDto.cards;
+                                        itemDto.cards = copiedAcquiredItemDto.cards;
+                                    }
+
+                                    isCloseBlack = false;
+                                    ViewController.OpenRewardPopup(itemDto, () =>
+                                    {
+                                        this.accumulateRewardItemViews[i1].SetStateOpen();
+                                        this.rewardPopupDimmedObj.SetActive(false);
+                                        
+                                        ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+                                        itemStorage.GetReward(acquiredItemDto);
+                                    });
+                                }
                             }
-                            else { }
+                            //박스 보상이 아닌 경우
+                            else
+                            {
+                                if (dailyCumReward.DailyCumCount == eventData.dailyDto.count)
+                                {
+                                    VariationItemDto[] acquiredItems = new VariationItemDto[1];
+                                    acquiredItems[0] = new VariationItemDto(
+                                        this.dailyCumRewards[0].Item, 
+                                        this.dailyCumRewards[0].Value
+                                    );
+                                    VariationItemDto[] notReceivedItems = new VariationItemDto[0];
+                                    AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
+                                
+                                    //2단계...누적포상 팝업
+                                    var i1 = i;
+                                    
+                                    var itemProduction = dailyCumReward.GetItemProductionByItem();
+                                    bool isCardItem = (ItemDataItemType)itemProduction.ItemType == ItemDataItemType.Card;
+                                    if (isCardItem)
+                                    {
+                                        copiedAcquiredItemDto.cards = acquiredItemDto.cards;
+                                        itemDto.cards = copiedAcquiredItemDto.cards;
+                                    }
+
+                                    isCloseBlack = false;
+                                    ViewController.OpenRewardPopup(itemDto, () =>
+                                    {
+                                        this.accumulateRewardItemViews[i1].SetStateOpen();
+                                        this.rewardPopupDimmedObj.SetActive(false);
+                                        
+                                        ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
+                                        itemStorage.GetReward(acquiredItemDto);
+                                    });
+                                }
+                            }
                         }
 
                         if(isCloseBlack)
