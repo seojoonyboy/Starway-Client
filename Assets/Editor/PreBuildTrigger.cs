@@ -79,7 +79,7 @@ public class PreBuildTrigger : IPreprocessBuildWithReport
             StartInfo = new ProcessStartInfo
             {
                 FileName = "git",
-                Arguments = "rev-parse HEAD",
+                Arguments = "rev-parse HEAD^",
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
                 CreateNoWindow = true,
