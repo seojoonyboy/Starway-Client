@@ -73,6 +73,7 @@ public class DecoPackageProbabilityPopup : Popup
             this.partsTypeText.text = param.partsTypeText;
             this.partsNameText.text = param.partsNameText;
             this.partsProbabilityText.text = param.partsProbabilityText;
+            this.partsProbabilityValue.text = param.partsProbabilityValue;
 
             for (int i = 0; i < param.partItemsParam.Count; i++)
             {
