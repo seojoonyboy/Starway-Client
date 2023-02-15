@@ -358,6 +358,11 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect(effect);
     }
 
+    public static void PlayEffectSound(AudioController.SoundEffect effect, Action onFinished)
+    {
+        GameScene.Instance.PlaySoundEffect(effect, onFinished);
+    }
+
     public static void PlayVoice(AudioController.VoiceBundle voice)
     {
         GameScene.Instance.PlayVoice(voice);

@@ -83,7 +83,6 @@ namespace com.snowballs.SWHJ.presenter
             yield return WaitNetworkAvailableState();
 
             sceneCam.clearFlags = CameraClearFlags.Depth;
-            GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
 
             // yield return new WaitForSeconds(0.5f);
 
@@ -104,8 +103,10 @@ namespace com.snowballs.SWHJ.presenter
             yield return DownloadTitleImagesAndVideos();
             titleView.ActiveBILogo(GameStorage.UserAccountLanguage);
 
-            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GameTitle);
-
+            //Asset으로부터 Lobby, Title BGM 을 세팅한다.
+            yield return GameScene.Instance.AudioController.InitTitleBGM();
+            yield return this.PlayVoiceAndBgm();
+            
             // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (1)
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
 
@@ -149,11 +150,8 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.Instance.OpenSubStorage(new ThemeStorage());
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
-            //Asset으로부터 Lobby, Title BGM 을 세팅한다.
-            yield return GameScene.Instance.AudioController.InitTitleBGM();
             yield return GameScene.Instance.AudioController.InitLobbyBGM();
-            GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
-
+            
             //튜토리얼 매니저 설정
             yield return this.TutorialManagerOpen();
             yield return new WaitForSeconds(0.5f);
@@ -162,6 +160,19 @@ namespace com.snowballs.SWHJ.presenter
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
 
             yield return this.LoadLoginScene();
+        }
+
+        //Voice 이후에 BGM을 재생해야 해서 따로 처리
+        IEnumerator PlayVoiceAndBgm()
+        {
+            bool isFinished = false;
+            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GameTitle, () =>
+            {
+                GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
+                isFinished = true;
+            });
+
+            yield return new WaitUntil(() => isFinished);
         }
 
         private IEnumerator WaitNetworkAvailableState()

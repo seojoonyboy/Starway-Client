@@ -24,6 +24,7 @@ public class AudioController : MonoBehaviour
     const string SnowBallsPath = "Sounds/Entry/{0}/snowballs";
     const string PartnerPath = "Sounds/Entry/{0}/partner";
     const string TitlePath = "Sounds/Entry/{0}/game_title";
+    const string TitleDefaultBGM = "Sounds/ateez_loading_master";
 
     public void Awake()
     {
@@ -129,6 +130,12 @@ public class AudioController : MonoBehaviour
         }
     }
 
+    IEnumerator PlayAfterSec(AudioSource clip, float waitSec)
+    {
+        yield return new WaitForSeconds(waitSec);
+        clip.Play();
+    }
+
     public IEnumerator InitTitleBGM()
     {
         using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetTitleBGMUri, AudioType.OGGVORBIS))
@@ -141,6 +148,12 @@ public class AudioController : MonoBehaviour
                 
                 audioBGMClips[(int)BGM.Title] = myClip;
                 GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
+            }
+            //Asset Title 배경음이 존재하지 않는 경우 (최초) 
+            else
+            {
+                var defaultBGMClip = Resources.Load<AudioClip>(TitleDefaultBGM);
+                audioBGMClips[(int)BGM.Title] = defaultBGMClip;
             }
         }
     }
@@ -225,6 +238,23 @@ public class AudioController : MonoBehaviour
         {
             this.audioSoundEffect.clip = audioSoundEffectClips[(int)se];
             audioSoundEffect.Play();
+        }
+    }
+
+    public void PlaySoundEffect(SoundEffect se, Action onFinished)
+    {
+        if (IsSoundEffect)
+        {
+            this.audioSoundEffect.clip = audioSoundEffectClips[(int)se];
+            audioSoundEffect.Play();
+
+            CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSoundEffect.clip.length));
+        }
+
+        IEnumerator _InvokeAfter(Action cb, float sec)
+        {
+            yield return new WaitForSeconds(sec);
+            cb?.Invoke();
         }
     }
 
