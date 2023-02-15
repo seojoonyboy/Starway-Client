@@ -1186,6 +1186,11 @@ namespace com.snowballs.SWHJ.presenter
             this.audioController.PlaySoundEffect(se);
         }
 
+        public void PlaySoundEffect(AudioController.SoundEffect se, Action onFinished)
+        {
+            this.audioController.PlaySoundEffect(se, onFinished);
+        }
+
 
         public void PlayVoice(AudioController.VoiceBundle voice)
         {

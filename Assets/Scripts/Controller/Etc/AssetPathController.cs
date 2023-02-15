@@ -110,7 +110,6 @@ public static class AssetPathController
         UnityPath.DocumentPath
 #endif
             + "/agitmg/", Control.STRING_BUILDER_CAPACITY);            //Assets 압축풀고 적용
-
     public static readonly StringBuilder PATH_TUTORIAL_RECORD_FILE_PATH =
         new StringBuilder(Application.persistentDataPath + "/tutorialRecord.json");
 
