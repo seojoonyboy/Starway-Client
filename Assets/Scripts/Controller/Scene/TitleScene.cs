@@ -151,6 +151,7 @@ namespace com.snowballs.SWHJ.presenter
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
             yield return GameScene.Instance.AudioController.InitLobbyBGM();
+            GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
             
             //튜토리얼 매니저 설정
             yield return this.TutorialManagerOpen();
