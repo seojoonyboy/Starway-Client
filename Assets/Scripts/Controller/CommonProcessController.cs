@@ -429,8 +429,10 @@ public static class CommonProcessController
             {
                 path = AssetPathController.PATH_FOLDER_ASSETS +
                        SBDataSheet.Instance.VoiceResource[bgmCode].Address;
+                path = string.Format("file://{0}", path);
             }
 
+            SBDebug.Log("GetTitleBGMUri : " + path);
             return path;
         }
     }
@@ -442,7 +444,9 @@ public static class CommonProcessController
             int bgmCode = 10001;
             string path = AssetPathController.PATH_FOLDER_ASSETS +
                           SBDataSheet.Instance.VoiceResource[bgmCode].Address;
-
+            path = string.Format("file://{0}", path);
+            
+            SBDebug.Log("GetLobbyBGMUri : " + path);
             return path;
         }
     }

@@ -142,6 +142,7 @@ public class AudioController : MonoBehaviour
         {
             yield return www.SendWebRequest();
 
+            SBDebug.Log("InitTitleBGM res : " + www.result);
             if (www.result == UnityWebRequest.Result.Success)
             {
                 AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
@@ -164,6 +165,7 @@ public class AudioController : MonoBehaviour
         {
             yield return www.SendWebRequest();
 
+            SBDebug.Log("InitLobbyBGM res : " + www.result);
             if (www.result == UnityWebRequest.Result.Success)
             {
                 AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
