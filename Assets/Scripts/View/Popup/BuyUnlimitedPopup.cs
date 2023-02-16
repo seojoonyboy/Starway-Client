@@ -152,9 +152,6 @@ public class BuyUnlimitedPopup : Popup
                         break;
                 }
 
-                
-
-
                 var nextPlayInfo = GameStorage.PlayerStorage.LoadNextPlayInfo();
 
                 switch (nextPlayInfo.stageMode)
@@ -171,8 +168,6 @@ public class BuyUnlimitedPopup : Popup
                         CommonProcessController.TrackEvent("StageItem", "stage_buyitem", "Infinite", nextPlayInfo.stageLevel.ToString(), 1);
                         break;
                 }
-
-
 
                 CommonProcessController.Ack(CommonProcessController.AckType.StagePurchase, buyNo, dataCode, (ackResponse) =>
                 {

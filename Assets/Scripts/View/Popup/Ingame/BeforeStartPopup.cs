@@ -35,6 +35,14 @@ public class BeforeStartPopup : Popup
     [SerializeField] private Sprite[] backgrounds;
 
     [SerializeField] private GameObject blockPanel; //터치 방지용
+    
+    int[] itemCodes = new int[]
+    {
+        (int)PaymentItem.SlotItem1, 
+        (int)PaymentItem.SlotItem2,
+        (int)PaymentItem.SlotItem3,
+    };
+    
     public new class Params : Popup.Params
     {
         public MissionData[] missionDatas;
@@ -77,7 +85,7 @@ public class BeforeStartPopup : Popup
             autoEquipText.text = this.GetSystemLocale(12007);
         }
 
-        this.GetSlotItems();
+        this.RefreshSlotItemViews();
         this.InitLeaderCards();
 
         var pB = this.paramBuffer as Params;
@@ -151,66 +159,59 @@ public class BeforeStartPopup : Popup
         base.OnTriggerOk();
     }
     
-    public void OnRefreshUnlimited()
+    public void RefreshSlotItemViews()
     {
-        this.GetSlotItems();
+        this.RefreshSlotItemView(0);
+        this.RefreshSlotItemView(1);
+        this.RefreshSlotItemView(2);
     }
 
-    private void GetSlotItems()
+    private void RefreshSlotItemView(int slotIndex)
     {
-        int[] codes = new int[]
+        BoosterItemView.Params p = new BoosterItemView.Params();
+        p.slotIndex = slotIndex;
+        p.code = itemCodes[slotIndex];
+
+        p.amount = 0;
+        switch (slotIndex)
         {
-            (int)PaymentItem.SlotItem1, 
-            (int)PaymentItem.SlotItem2,
-            (int)PaymentItem.SlotItem3,
-        };
+            case 0:
+                p.amount = GameStorage.PlayerStorage.SlotItem1;
+                break;
+            case 1:
+                p.amount = GameStorage.PlayerStorage.SlotItem2;
+                break;
+            case 2:
+                p.amount = GameStorage.PlayerStorage.SlotItem3;
+                break;
+        }
 
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+        p.pop = this;
 
-        int[] amounts = new int[]
+        p.refresh = (slotIndex) => { this.RefreshSlotItemView(slotIndex); };
+            
+        if(GameStorage.PlayerStorage.IsUnlimitedState((PaymentItem)p.code))
         {
-            playerStorage.SlotItem1,
-            playerStorage.SlotItem2,
-            playerStorage.SlotItem3
-        };
-        
-        for (int i = 0; i < this.boosterItemViews.Length; i++)
-        {
-            BoosterItemView.Params p = new BoosterItemView.Params();
-            p.code = codes[i];
-            p.amount = amounts[i];
-
-            p.pop = this;
-
-            p.refresh = () =>
+            p.state = BoosterItemView.State.Unlimited;
+            p.timeFunc = () =>
             {
-                OnRefreshUnlimited();
+                return SBTime.Instance.ServerTime;
             };
-            if(GameStorage.PlayerStorage.IsUnlimitedState((PaymentItem)p.code))
-            {
-                p.state = BoosterItemView.State.Unlimited;
-                p.timeFunc = () =>
-                {
-                    return SBTime.Instance.ServerTime;
-                };
 
-                p.endTime = GameStorage.PlayerStorage.GetUnlimitedDateTime((PaymentItem)p.code);
+            p.endTime = GameStorage.PlayerStorage.GetUnlimitedDateTime((PaymentItem)p.code);
+        }
+        else
+        {
+            if(p.amount > 0)
+            {
+                p.state = BoosterItemView.State.Have;
             }
             else
             {
-                if(p.amount > 0)
-                {
-                    p.state = BoosterItemView.State.Have;
-                }
-                else
-                {
-                    p.state = BoosterItemView.State.NotHave;
-                }
+                p.state = BoosterItemView.State.NotHave;
             }
-            // p.amount = 0;
-            
-            this.boosterItemViews[i].OnRefresh(p);
         }
+        this.boosterItemViews[slotIndex].OnRefresh(p);
     }
 
     private void InitLeaderCards()

@@ -2461,6 +2461,7 @@ MonoBehaviour:
   btnMainImage: {fileID: 8466144602445788167}
   icon: {fileID: 4238462292087030512}
   selectedObj: {fileID: 3642063101305552560}
+  rightBottomImage: {fileID: 3352531524906322291}
   buyObj: {fileID: 489324134180210496}
   numberObj: {fileID: 457778113427761705}
   numberValue: {fileID: 8148202133517811308}
@@ -5174,6 +5175,7 @@ MonoBehaviour:
   btnMainImage: {fileID: 3988719183672338728}
   icon: {fileID: 6482112445526094083}
   selectedObj: {fileID: 1635516315478325931}
+  rightBottomImage: {fileID: 3403567160531973895}
   buyObj: {fileID: 8833524632653053544}
   numberObj: {fileID: 502631628429934916}
   numberValue: {fileID: 6668447970744891107}
@@ -6684,6 +6686,7 @@ MonoBehaviour:
   btnMainImage: {fileID: 6935810519780671671}
   icon: {fileID: 1227487564839478044}
   selectedObj: {fileID: 547540076358681705}
+  rightBottomImage: {fileID: 5434788200426064900}
   buyObj: {fileID: 402362770027119525}
   numberObj: {fileID: 3401784547936583509}
   numberValue: {fileID: 7333321413923790890}

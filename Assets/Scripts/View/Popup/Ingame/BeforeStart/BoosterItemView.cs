@@ -50,6 +50,8 @@ public class BoosterItemView : MonoBehaviour
 
     public class Params
     {
+        public int slotIndex;
+        
         public int code;    //아이템 코드 값
         public int amount;  //현재 보유 수
 
@@ -57,21 +59,14 @@ public class BoosterItemView : MonoBehaviour
         public Func<DateTime> timeFunc;
         public DateTime endTime;
 
-        public Action refresh;
+        public Action<int> refresh;
 
         public Popup pop;
     }
 
     private void Start()
     {
-        if (parmBuffer.state == State.Unlimited)
-        {
-            this.isSelected = true;
-        }
-        else
-        {
-            this.isSelected = false;
-        }
+        this.isSelected = parmBuffer.state == State.Unlimited;
     }
 
     public void OnClick()
@@ -92,51 +87,9 @@ public class BoosterItemView : MonoBehaviour
 
                 if (isOk)
                 {
-                    parmBuffer.refresh();
+                    parmBuffer.refresh(this.parmBuffer.slotIndex);
                 }
             });
-            /*ConfirmWithIconPopup.Params cwP = new ConfirmWithIconPopup.Params();
-            cwP.isCloseBtnNeed = true;
-            //slot1 = 십자가
-            if (this.parmBuffer.code == (int)PaymentItem.SlotItem1)
-            {
-                cwP.Code = 35;
-                cwP.iconImage = Resources.Load<Sprite>("UI/Ingame/Ico_Ingame_Skill_03");
-            }
-            //slot2 = 폭탄
-            else if (this.parmBuffer.code == (int)PaymentItem.SlotItem2)
-            {
-                cwP.Code = 36;
-                cwP.iconImage = Resources.Load<Sprite>("UI/Ingame/Ico_Ingame_Skill_05");
-            }
-            //slot3 = 미러볼
-            else if (this.parmBuffer.code == (int)PaymentItem.SlotItem3)
-            {
-                cwP.Code = 37;
-                cwP.iconImage = Resources.Load<Sprite>("UI/Ingame/Ico_Ingame_Skill_01");
-            }
-            
-            Popup.Load("System/ConfirmWithIconPopup", cwP, (popup, result) =>
-            {
-                //구매 한 경우
-                if (result.isOnOk)
-                {
-                    //구매 처리 요청
-                    this.RequestBoosterItemsTask(this.parmBuffer.code, () =>
-                    {
-                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                        playerStorage.UpdatePlayerInfo(() =>
-                        {
-                            this.ActiveToggle();
-                        });
-                    });
-                }
-                //구매 취소
-                else
-                {
-                    this.DeActiveToggle();
-                }
-            });*/
             return;
         }
         
@@ -149,72 +102,6 @@ public class BoosterItemView : MonoBehaviour
         {
             this.ActiveToggle();
         }
-    }
-    
-    private void RequestBoosterItemsTask(Int32 itemCode, Action cb)
-    {
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-        int stagePurchaseInfoCode = itemCode;
-        int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
-            .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
-        long prevCurrencyAmount = playerStorage.Diamond;
-        
-        StageChanceDto stageChanceDto =
-            new StageChanceDto(
-                stagePurchaseInfoCode, 
-                buyNo, 
-                (Int32)prevCurrencyAmount
-            );
-
-        ushort stageChangeRequestCount = 0;
-        RequestDto<StageChanceDto> stageChanceRequestDto = new RequestDto<StageChanceDto>(
-            stageChangeRequestCount, 
-            stageChanceDto,
-            Guid.NewGuid().ToString(),
-            SBTime.Instance.ISOServerTime
-        );
-        
-        GameStage.BuyChance(stageChanceRequestDto, (responseDto) =>
-        {
-            if ((ResponseCode)responseDto.code == ResponseCode.OK)
-            {
-                var acquiredItems = responseDto.data.acquiredItems;
-                if ((acquiredItems != null) && (acquiredItems.Length > 0))
-                {
-                    CommonProcessController.Ack(
-                        CommonProcessController.AckType.StagePurchase, 
-                        buyNo, 
-                        stagePurchaseInfoCode, 
-                        (ackResponse) =>
-                        {
-                            LoadingIndicator.Hide();
-            
-                            if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
-                            {
-                                Debug.Log(stagePurchaseInfoCode + "<color=blue> 부스터 아이템 구매 완료</color>");
-                                cb?.Invoke();
-                            }
-                            else
-                            {
-                                Debug.Log(stagePurchaseInfoCode + "<color=blue>부스터 아이템 구매 실패</color>");
-                                cb?.Invoke();
-                            }
-                        }
-                    );
-                }
-                else
-                {
-                    LoadingIndicator.Hide();
-                }
-            }
-            else
-            {
-                LoadingIndicator.Hide();
-                Debug.Log("<color=green>부스터 아이템 구매 실패</color>");
-                cb?.Invoke();
-            }
-        });
     }
 
     private void DeActiveToggle()
@@ -260,10 +147,7 @@ public class BoosterItemView : MonoBehaviour
             this.unlimited.gameObject.SetActive(true);
             this.btnMainImage.sprite = onImage;
             this.button.interactable = false;
-
-            var now = p.timeFunc();
-            var remainingTime = p.endTime - now;
-
+            
             var signal = new CancellableSignal(() =>
             {
                 return this == null;

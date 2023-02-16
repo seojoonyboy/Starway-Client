@@ -475,9 +475,7 @@ public static class ViewController
 
         popup.revokeText = LocaleController.GetSystemLocale(26);
 
-        // 수정해야함.
         var recommendData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
-
         if (recommendData != null)
         {
             popup.recommendStoreData = recommendData;
