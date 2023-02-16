@@ -538,50 +538,6 @@ public class ResultFailPopup : Popup
             });
         }
     }
-    
-    private void LoadStoreData(int popupType)
-    {
-        try
-        {
-            List<PackageInfo> targetPackageData = new List<PackageInfo>();
-            int targetBundleID = 1;
-            
-            //Bundle ID가 1로 지정되어 있는 Raw들을 RecommendStore에서 추려낸다.
-            var result1 = SBDataSheet.Instance.RecommendStore
-                .Values.ToList()
-                .Where(x => x.AppearPopUp == targetBundleID)
-                .ToList();
-            
-            foreach (RecommendStore recommendStore in result1)
-            {
-                //PopUpType이 전달받은 인자값과 동일한 값을 가진 Raw를 PackagePopup에서 찾는다.
-                List<PackagePopUp> appearPopups = recommendStore.GetAppearPopUp();
-                var targetPopup = appearPopups
-                    .Find(x => (x.Bundle == targetBundleID) && (x.PopUpType == popupType));
-
-                if (targetPopup != null)
-                {
-                    //대상 패키지 정보들을 묶어 리스트에 추가
-                    PackageInfo packageInfo = new PackageInfo();
-                    packageInfo.packagePopupData = targetPopup;
-                    packageInfo.recommendStoreData = recommendStore;
-                    targetPackageData.Add(packageInfo);
-                }
-            }
-            
-            //대상 패키지 리스트 중 무작위 1개 추출
-            if(targetPackageData.Count == 0) return;
-            int rndIndex = Random.Range(0, targetPackageData.Count - 1);
-            var targetItem = targetPackageData[rndIndex];
-            
-            //UI에 반영하기
-            this.SetPackageUI(targetItem);
-        }
-        catch (Exception ex)
-        {
-            Debug.Log("LoadStoreData Error : " + ex.Message);
-        }
-    }
 
     public class PackageInfo
     {

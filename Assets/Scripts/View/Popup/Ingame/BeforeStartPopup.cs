@@ -189,7 +189,7 @@ public class BeforeStartPopup : Popup
         p.pop = this;
 
         p.refresh = (slotIndex) => { this.RefreshSlotItemView(slotIndex); };
-            
+        
         if(GameStorage.PlayerStorage.IsUnlimitedState((PaymentItem)p.code))
         {
             p.state = BoosterItemView.State.Unlimited;

@@ -1,20 +1,12 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
-using Snowballs.Network.API;
-using Snowballs.Network.Dto;
-using Snowballs.Util;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BoosterItemView : MonoBehaviour
 {
-
-
     [SerializeField] private Image btnMainImage;
     [SerializeField] private RawImage icon;
 
