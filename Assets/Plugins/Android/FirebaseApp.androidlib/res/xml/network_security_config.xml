@@ -12,6 +12,6 @@
         </trust-anchors>
     </debug-overrides>
     <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">http://swat-asset-dev.snowballs.kr</domain>
     </domain-config>
 </network-security-config>
