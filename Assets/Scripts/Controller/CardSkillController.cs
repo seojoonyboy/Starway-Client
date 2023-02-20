@@ -122,27 +122,9 @@ public class CardSkillController : BaseController
         switch (retryCount) {
             case 1:
                 appendTurnCount = 5;
-                //test code
-                // if (0 < normalCells.Count)
-                // {
-                //     types[0] = BlockType.Finale;
-                //     cells[0] = normalCells[Random.Next(0, normalCells.Count)];
-                // }
-                //end test code
-                
-                // if (0 < normalCells.Count) {
-                //     types[0] = BlockType.Target;
-                //     cells[0] = normalCells[Random.Next(0, normalCells.Count)];
-                // }
                 break;
             case 2:
                 appendTurnCount = 5;
-                // if (0 < normalCells.Count) {
-                //     types[0] = BlockType.Target;
-                //     tmpIndex = Random.Next(0, normalCells.Count);
-                //     cells[0] = normalCells[tmpIndex];
-                //     normalCells.RemoveAt(tmpIndex);
-                // }
                 if (0 < normalCells.Count) {
                     types[0] = BlockType.Rocket;
                     cells[0] = normalCells[Random.Next(0, normalCells.Count)];
@@ -150,25 +132,21 @@ public class CardSkillController : BaseController
                 break;
             case 3:
                 appendTurnCount = 5;
-                // if (0 < normalCells.Count) {
-                //     types[0] = BlockType.Target;
-                //     tmpIndex = Random.Next(0, normalCells.Count);
-                //     cells[0] = normalCells[tmpIndex];
-                //     normalCells.RemoveAt(tmpIndex);
-                // }
                 if (0 < normalCells.Count) {
-                    types[0] = BlockType.PaperPlane;
                     tmpIndex = Random.Next(0, normalCells.Count);
+                    types[0] = BlockType.PaperPlane;
                     cells[0] = normalCells[tmpIndex];
                     normalCells.RemoveAt(tmpIndex);
-                }
-                if (0 < normalCells.Count) {
+                    
+                    tmpIndex = Random.Next(0, normalCells.Count);
                     types[1] = BlockType.Bomb;
-                    cells[1] = normalCells[Random.Next(0, normalCells.Count)];
-                }
-                if (0 < normalCells.Count) {
+                    cells[1] = normalCells[tmpIndex];
+                    normalCells.RemoveAt(tmpIndex);
+                    
+                    tmpIndex = Random.Next(0, normalCells.Count);
                     types[2] = BlockType.Mirrorball;
                     cells[2] = normalCells[Random.Next(0, normalCells.Count)];
+                    normalCells.RemoveAt(tmpIndex);
                 }
                 break;
         }
