@@ -1,9 +1,12 @@
+using System;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 using UnityEngine.Networking;
+using Random = UnityEngine.Random;
 
 public class AudioController : MonoBehaviour
 {
@@ -27,6 +30,8 @@ public class AudioController : MonoBehaviour
         get { return (PlayerPrefs.GetInt("SoundEffect", 1) == 1); }
         set { PlayerPrefs.SetInt("SoundEffect", value ? 1 : 0); }
     }
+    
+    const string TitleDefaultBGM = "Sounds/loading_master";
 
     public enum BGM
     {
@@ -68,6 +73,11 @@ public class AudioController : MonoBehaviour
         Exit = 16,                           // 게임 종료 팝업 등장 시
     }
 
+    private void Awake()
+    {
+        StartCoroutine(InitTitleBGM());
+    }
+
     public void SceneChangePlay(SceneController.Scene scene)
     {
         if (IsSoundBGM)
@@ -75,7 +85,6 @@ public class AudioController : MonoBehaviour
             switch (scene)
             {
                 case SceneController.Scene.Title:
-                case SceneController.Scene.Login:
                     if (audioBGM.clip != audioBGMClips[(int)BGM.Title] || !audioBGM.isPlaying)
                     {
                         audioBGM.clip = audioBGMClips[(int)BGM.Title];
@@ -104,7 +113,45 @@ public class AudioController : MonoBehaviour
             }
         }
     }
+    
+    public IEnumerator InitTitleBGM()
+    {
+        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetTitleBGMUri, AudioType.OGGVORBIS))
+        {
+            yield return www.SendWebRequest();
 
+            SBDebug.Log("InitTitleBGM res : " + www.result);
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+                
+                audioBGMClips[(int)BGM.Title] = myClip;
+                GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
+            }
+            //Asset Title 배경음이 존재하지 않는 경우 (최초) 
+            else
+            {
+                var defaultBGMClip = Resources.Load<AudioClip>(TitleDefaultBGM);
+                audioBGMClips[(int)BGM.Title] = defaultBGMClip;
+            }
+        }
+    }
+    
+    public IEnumerator InitLobbyBGM()
+    {
+        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetLobbyBGMUri, AudioType.OGGVORBIS))
+        {
+            yield return www.SendWebRequest();
+
+            SBDebug.Log("InitLobbyBGM res : " + www.result);
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+                
+                audioBGMClips[(int)BGM.Lobby] = myClip;
+            }
+        }
+    }
 
     IEnumerator LoadIngameBGM()
     {    
@@ -170,6 +217,23 @@ public class AudioController : MonoBehaviour
         {
             this.audioSoundEffect.clip = audioSoundEffectClips[(int)se];
             audioSoundEffect.Play();
+        }
+    }
+    
+    public void PlaySoundEffect(SoundEffect se, Action onFinished)
+    {
+        if (IsSoundEffect)
+        {
+            this.audioSoundEffect.clip = audioSoundEffectClips[(int)se];
+            audioSoundEffect.Play();
+
+            CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSoundEffect.clip.length));
+        }
+
+        IEnumerator _InvokeAfter(Action cb, float sec)
+        {
+            yield return new WaitForSeconds(sec);
+            cb?.Invoke();
         }
     }
 

@@ -108,6 +108,12 @@ namespace com.snowballs.SWHJ.client.model
                 return GameStorage.Instance.GetStorage<MailBoxStorage>();
             }
         }
+        
+        public static string TitleBGMFilePath
+        {
+            get { return PlayerPrefs.GetString("TitleBGMFilePath", String.Empty); }
+            set { PlayerPrefs.SetString("TitleBGMFilePath", value); }
+        }
 
         public static string CardGachaTodayDate
         {

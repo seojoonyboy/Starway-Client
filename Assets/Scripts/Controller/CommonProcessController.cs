@@ -321,6 +321,11 @@ public static class CommonProcessController
     {
         GameScene.Instance.PlaySoundEffect(AudioController.SoundEffect.Button);
     }
+    
+    public static void PlayEffectSound(AudioController.SoundEffect effect, Action onFinished)
+    {
+        GameScene.Instance.PlaySoundEffect(effect, onFinished);
+    }
 
     public static void PlayEffectSound(AudioController.SoundEffect effect)
     {
@@ -331,8 +336,6 @@ public static class CommonProcessController
     {
         GameScene.Instance.PlayVoice(voice);
     }
-
-
 
     public enum TimeStringType
     {
@@ -377,8 +380,43 @@ public static class CommonProcessController
 
         return remaining;
     }
+    
+    public static string GetTitleBGMUri
+    {
+        get
+        {
+            string path = String.Empty;
+            int bgmCode = 10000;
 
+            if (SBDataSheet.Instance.VoiceResource == null)
+            {
+                path = GameStorage.TitleBGMFilePath;
+            }
+            else
+            {
+                path = AssetPathController.PATH_FOLDER_ASSETS +
+                       SBDataSheet.Instance.VoiceResource[bgmCode]?.Address;
+                path = string.Format("file://{0}", path);
+            }
 
+            SBDebug.Log("GetTitleBGMUri : " + path);
+            return path;
+        }
+    }
+
+    public static string GetLobbyBGMUri
+    {
+        get
+        {
+            int bgmCode = 10001;
+            string path = AssetPathController.PATH_FOLDER_ASSETS +
+                          SBDataSheet.Instance.VoiceResource[bgmCode]?.Address;
+            path = string.Format("file://{0}", path);
+            
+            SBDebug.Log("GetLobbyBGMUri : " + path);
+            return path;
+        }
+    }
 
     public static string GetCurrentStageBGMUri
     {

@@ -57,6 +57,7 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private MenuView menuView;
 
         [SerializeField] private AudioController audioController;
+        public AudioController AudioController => this.audioController;
 
         [SerializeField] private HeartAutoCharger _heartAutoCharger;
         public HeartAutoCharger HeartAutoCharger => this._heartAutoCharger;
@@ -990,7 +991,11 @@ namespace com.snowballs.SWHJ.presenter
         {
             this.audioController.PlaySoundEffect(se);
         }
-
+        
+        public void PlaySoundEffect(AudioController.SoundEffect se, Action onFinished)
+        {
+            this.audioController.PlaySoundEffect(se, onFinished);
+        }
 
         public void PlayVoice(AudioController.VoiceBundle voice)
         {

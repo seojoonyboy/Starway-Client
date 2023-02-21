@@ -88,7 +88,6 @@ namespace com.snowballs.SWHJ.presenter
             yield return WaitNetworkAvailableState();
 
             sceneCam.clearFlags = CameraClearFlags.Depth;
-            GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
 
             // yield return new WaitForSeconds(0.5f);
 
@@ -107,10 +106,12 @@ namespace com.snowballs.SWHJ.presenter
 
             //title 배경 설정
             yield return DownloadTitleImagesAndVideos();
+            
+            //Asset으로부터 Lobby, Title BGM 을 세팅한다.
+            yield return GameScene.Instance.AudioController.InitTitleBGM();
+            yield return this.PlayVoiceAndBgm();
 
             titleView.ActiveBILogo(GameStorage.UserAccountLanguage);
-
-            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GameTitle);
 
             // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (1)
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -144,9 +145,12 @@ namespace com.snowballs.SWHJ.presenter
             GameStorage.Instance.OpenSubStorage(new StageStorage());
             GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
 
-           GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
+            GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
             //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
+            StartCoroutine(GameScene.Instance.AudioController.InitLobbyBGM());
+            GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
+            
             //튜토리얼 매니저 설정
             yield return TutorialManagerOpen();
 
@@ -239,6 +243,19 @@ namespace com.snowballs.SWHJ.presenter
 
         private AssetsResponse assetList = null;
 
+        //Voice 이후에 BGM을 재생해야 해서 따로 처리
+        private IEnumerator PlayVoiceAndBgm()
+        {
+            bool isFinished = false;
+            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GameTitle, () =>
+            {
+                GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
+                isFinished = true;
+            });
+
+            yield return new WaitUntil(() => isFinished);
+        }
+        
         /// <summary>
         /// 사용자의 빌드 버전과 서버의 최신 버전 대조하고, 다운받아야 할 AssetList 받는다.
         /// </summary>
