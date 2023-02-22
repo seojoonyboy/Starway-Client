@@ -197,10 +197,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
                 {
-                    SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
+                    GameScene.Instance.OnRestart();
+                    /**SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
                     {
                         Destroy(GameScene.Instance.gameObject);
-                    });
+                    });*/
                 }));
             }
             yield return new WaitUntil(() => isNetworkAvailable);
