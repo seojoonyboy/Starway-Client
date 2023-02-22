@@ -372,7 +372,7 @@ namespace com.snowballs.SWHJ.presenter
                             string zipFile = AssetPathController.PATH_FOLDER_TMP + f.name;
 
                             // 1.저장할 파일 핸들을 만들고
-                            var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.Create);
+                            var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.OpenOrCreate);
                             try {
                                 request.Tag = fs;
                                 // 2.다운 요청하고
