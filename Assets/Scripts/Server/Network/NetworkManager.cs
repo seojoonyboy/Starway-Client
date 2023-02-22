@@ -87,7 +87,7 @@ namespace Snowballs.Network
 							(code, data) => {
 								if (data == null)
 								{
-									if (this.assetLoadRetryCount > 5)
+									if (this.assetLoadRetryCount >= 5)
 									{
 										ViewController.OpenRestartGamePopup((isOk) =>
 										{
