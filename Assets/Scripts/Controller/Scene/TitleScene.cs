@@ -121,8 +121,11 @@ namespace com.snowballs.SWHJ.presenter
 #endif
             yield return WaitResourceDataDownload(titleView);
 
+            SBDebug.Log("SDJ 555");
+
             if (!isError)
             {
+                SBDebug.Log("SDJ 666");
                 this.SetState(STATE.ResourceDataDownloadFinished);
 
                 this.SetState(STATE.AssetDataDownload);
@@ -366,12 +369,12 @@ namespace com.snowballs.SWHJ.presenter
                 waitCount++;
             }
         }
+        IEnumerator coroutine;
 
-
-            /// <summary>
-            /// Resource Data 다운로드
-            /// </summary>
-            private IEnumerator WaitResourceDataDownload(TitleView titleView)
+        /// <summary>
+        /// Resource Data 다운로드
+        /// </summary>
+        private IEnumerator WaitResourceDataDownload(TitleView titleView)
         {
             if (this.assetList == null || this.assetList.totalSize == 0)
             {
@@ -411,7 +414,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.position = 0;
                  //   this.prePosition = 0;
 
-                   // isError = false;
+                    isError = false;
                     // 다운 진행바를 위한 값 설정
                     try {
             
@@ -420,13 +423,14 @@ namespace com.snowballs.SWHJ.presenter
                             HTTPRequest request = new HTTPRequest(new Uri(f.url));
                             // request.Tag = f;
                             request.ConnectTimeout = new TimeSpan(0, 0, 60);
+                            
                             request.OnStreamingData += OnData;
                             string zipFile = AssetPathController.PATH_FOLDER_TMP + f.name;
 
                             // 1.저장할 파일 핸들을 만들고
                             var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.Create);
 
-                            IEnumerator coroutine;
+                         
                             CancellationTokenSource tokenSource = new CancellationTokenSource();
                             CancellationTokenSource tokenSource2 = new CancellationTokenSource();
                             try {
@@ -444,22 +448,39 @@ namespace com.snowballs.SWHJ.presenter
                                 StartCoroutine(coroutine);
 
                                 await request.GetAsStringAsync(tokenSource2.Token);
-                            } finally {
-                                // 3.파일 핸들을 닫는다.
+                            }
 
+                            catch(Exception e)
+                            {
+                                isError = true;
+                                SBDebug.Log("SDJ ZZ : " + e.Message);
+
+                                ViewController.OpenApiErrorPopup((isOK) =>
+                                {
+                                    if (coroutine != null)
+                                    {
+                                        StopCoroutine(coroutine);
+                                    }
+                                    OnClickDownloadAssets(titleView);
+                                    return;
+                                }); 
+                            }
+                            finally {
+                                // 3.파일 핸들을 닫는다.
+                                SBDebug.Log("SDJ 00");
                                 fs.Dispose();
 
                                 // 4.HTTP 요청 닫기, delegate 해제
-                                request.OnStreamingData -= OnData;
+                               // request.OnStreamingData -= OnData;
                                 request.Dispose();
-
                             }
-                            
+                            SBDebug.Log("SDJ AA");
                             if (!isError)
                             {
+                                SBDebug.Log("SDJ BB");
                                 // 비동기로 압축을 푼다.
                                 await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true), tokenSource.Token);
-
+                                SBDebug.Log("SDJ CC");
                                 // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
                                 string configFile = AssetPathController.PATH_FOLDER_ASSETS.ToString() + "config.json";
                                 FileInfo info = new FileInfo(configFile);
@@ -482,22 +503,30 @@ namespace com.snowballs.SWHJ.presenter
                             }
                         }
                         // 모두 다운로드 하였다.
-                        PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
 
-                      
+
+                        SBDebug.Log("SDJ 11");
+                        if (!isError)
+                        {
+                            SBDebug.Log("SDJ PPP");
+                            PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
+                            jobFinished = true;
+                        }
+
                     } catch (Exception e)
                     {
+                        SBDebug.Log("SDJ XX : " + e.Message);
                         /*isError = true;
                         ViewController.OpenApiErrorPopup((isOK) =>
                         {
                             OnClickDownloadAssets(titleView);
                             return;
                         });*/
-                       // Debug.LogException(e);
+                        // Debug.LogException(e);
                     } finally {
                         //   if (!isError)
                         //  {
-                        jobFinished = true;
+                        
                         //  }
                     }
 
@@ -508,6 +537,11 @@ namespace com.snowballs.SWHJ.presenter
 
             bool OnData(HTTPRequest req, HTTPResponse res, byte[] dataFragment, int dataFragmentLength)
             {
+                if(res == null)
+                {
+                    return false;
+                }
+
                 if (res.IsSuccess) {
                     // 파일에 저장하고
                     var fs = req.Tag as System.IO.FileStream;
