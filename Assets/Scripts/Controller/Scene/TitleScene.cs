@@ -314,11 +314,41 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         private uint position = 0;
+        private uint prePosition = 0;
 
-        /// <summary>
-        /// Resource Data 다운로드
-        /// </summary>
-        private IEnumerator WaitResourceDataDownload(TitleView titleView)
+        private IEnumerator CheckPosition(Action callback)
+        {
+            int waitCount = 0;
+            while (true)
+            {
+                SBDebug.Log("CheckPosition");
+
+                if(waitCount > 10)
+                {
+                    SBDebug.Log("waitCount : " + waitCount);
+
+                    if (prePosition == position)
+                    {
+                        ViewController.OpenApiErrorPopup((isOk) =>
+                        {
+                            callback();
+                        });
+
+                        yield break;
+                    }
+
+                    waitCount = 0;
+                }
+                yield return new WaitForSeconds(1);
+                waitCount++;
+            }
+        }
+
+
+            /// <summary>
+            /// Resource Data 다운로드
+            /// </summary>
+            private IEnumerator WaitResourceDataDownload(TitleView titleView)
         {
             if (this.assetList == null || this.assetList.totalSize == 0)
             {
@@ -350,29 +380,42 @@ namespace com.snowballs.SWHJ.presenter
                 PlayerPrefs.GetInt("AssetVersion", 0) == 0
             );
 
+            IEnumerator coroutine;
             async void OnClickDownloadAssets(TitleView titleView)
             {
                 // 있으면 다운로드 한다.
                 if (null != this.assetList && 0 < this.assetList.totalSize) {
                     titleView.downloadGaugeBar.gameObject.SetActive(true);
                     this.position = 0;
+                    this.prePosition = 0;
 
                     isError = false;
                     // 다운 진행바를 위한 값 설정
                     try {
+            
                         foreach (Artistar.Puzzle.Network.File f in this.assetList.files) {
+
+                            
                             HTTPRequest request = new HTTPRequest(new Uri(f.url));
                             // request.Tag = f;
                             request.ConnectTimeout = new TimeSpan(0, 0, 60);
                             request.OnStreamingData += OnData;
-
-                            request.EnableTimoutForStreaming = true;
-                            request.Timeout = new TimeSpan(0, 0, 200);
-
                             string zipFile = AssetPathController.PATH_FOLDER_TMP + f.name;
 
                             // 1.저장할 파일 핸들을 만들고
-                            var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.OpenOrCreate);
+                            var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.Create);
+
+                            coroutine = CheckPosition(() =>
+                            {
+                                fs.Dispose();
+                                request.OnStreamingData -= OnData;
+                                request.Dispose();
+                                fs.Close();
+                                OnClickDownloadAssets(titleView);
+                                return;
+                            });
+                            StartCoroutine(coroutine);
+
                             try {
                                 request.Tag = fs;
                                 // 2.다운 요청하고
@@ -384,6 +427,8 @@ namespace com.snowballs.SWHJ.presenter
                                 // 4.HTTP 요청 닫기, delegate 해제
                                 request.OnStreamingData -= OnData;
                                 request.Dispose();
+
+                                StopCoroutine(coroutine);
                             }
 
                             // 비동기로 압축을 푼다.
@@ -435,13 +480,25 @@ namespace com.snowballs.SWHJ.presenter
                 if (res.IsSuccess) {
                     // 파일에 저장하고
                     var fs = req.Tag as System.IO.FileStream;
+
+                    SBDebug.Log("dataFragment : " + dataFragment.Length);
+                    SBDebug.Log("dataFragmentLength : " + dataFragmentLength);
+
                     fs.Write(dataFragment, 0, dataFragmentLength);
 
                     // 진행바를 그리고
                     this.position += (uint)dataFragmentLength;
+
+                    this.prePosition = this.position;
+
                     float ratio = (float)this.position / (float)this.assetList.totalSize;
                     titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
                 }
+                else
+                {
+                    Debug.Log("OnData Fail");
+                }
+
                 return true;
             }
             yield return new WaitUntil(() => jobFinished);
