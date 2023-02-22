@@ -121,47 +121,52 @@ namespace com.snowballs.SWHJ.presenter
 #endif
             yield return WaitResourceDataDownload(titleView);
 
-            this.SetState(STATE.ResourceDataDownloadFinished);
+            if (!isError)
+            {
+                this.SetState(STATE.ResourceDataDownloadFinished);
 
-            this.SetState(STATE.AssetDataDownload);
+                this.SetState(STATE.AssetDataDownload);
 
-            //SBSheet 서버 요청 대기
-            msg = "Checking AssetData";
-            titleView.UpdateLoadingText(msg);
-            GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
-            GameStorage.Instance.OpenSubStorage(new ThumbnailStorage());
+                //SBSheet 서버 요청 대기
+                msg = "Checking AssetData";
+                titleView.UpdateLoadingText(msg);
+                GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
+                GameStorage.Instance.OpenSubStorage(new ThumbnailStorage());
 
-            yield return WaitAssetDataCheck();
+                yield return WaitAssetDataCheck();
 
-            GameStorage.Instance.GetStorage<ThumbnailStorage>().UpdateThumbnailDictionary();
+                GameStorage.Instance.GetStorage<ThumbnailStorage>().UpdateThumbnailDictionary();
 
-            msg = "Opening Storage";
-            titleView.UpdateLoadingText(msg);
+                msg = "Opening Storage";
+                titleView.UpdateLoadingText(msg);
 #if !BUILTIN_RESOURCE
-            GameStorage.Instance.OpenSubStorage(new CardStorage());
+                GameStorage.Instance.OpenSubStorage(new CardStorage());
 #endif
-            GameStorage.Instance.OpenSubStorage(new StageStorage());
-            GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
+                GameStorage.Instance.OpenSubStorage(new StageStorage());
+                GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
 
-            GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
-           // GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
-            GameStorage.Instance.OpenSubStorage(new SeasonBuffStorage());
-            GameStorage.Instance.OpenSubStorage(new ArtistStorage());
-            GameStorage.Instance.OpenSubStorage(new ThemeStorage());
-            //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
+                GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
+                // GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
+                GameStorage.Instance.OpenSubStorage(new SeasonBuffStorage());
+                GameStorage.Instance.OpenSubStorage(new ArtistStorage());
+                GameStorage.Instance.OpenSubStorage(new ThemeStorage());
+                //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
-            StartCoroutine(GameScene.Instance.AudioController.InitLobbyBGM());
-            GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
-            
-            //튜토리얼 매니저 설정
-            yield return this.TutorialManagerOpen();
-            yield return new WaitForSeconds(0.5f);
+                StartCoroutine(GameScene.Instance.AudioController.InitLobbyBGM());
+                GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
 
-            // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
-            PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
+                //튜토리얼 매니저 설정
+                yield return this.TutorialManagerOpen();
+                yield return new WaitForSeconds(0.5f);
 
-            yield return this.LoadLoginScene();
+                // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
+                PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
+
+                yield return this.LoadLoginScene();
+            }
         }
+
+   
 
         //Voice 이후에 BGM을 재생해야 해서 따로 처리
         IEnumerator PlayVoiceAndBgm()
@@ -318,7 +323,7 @@ namespace com.snowballs.SWHJ.presenter
 
 
 
-        private IEnumerator CheckPosition(Action callback)
+        private IEnumerator CheckPosition(FileStream fs, HTTPRequest request, Action callback)
         {
             int waitCount = 0;
             while (this != null && position < this.assetList.totalSize)
@@ -331,6 +336,11 @@ namespace com.snowballs.SWHJ.presenter
 
                     if (prePosition == position)
                     {
+                        isError = true;
+                        fs.Dispose();
+                        request.OnStreamingData = null;
+                        request.Dispose();
+                        fs.Close();
                         ViewController.OpenApiErrorPopup((isOk) =>
                         {
                             callback();
@@ -390,7 +400,7 @@ namespace com.snowballs.SWHJ.presenter
                     this.position = 0;
                     this.prePosition = 0;
 
-                    isError = false;
+                   // isError = false;
                     // 다운 진행바를 위한 값 설정
                     try {
             
@@ -411,15 +421,11 @@ namespace com.snowballs.SWHJ.presenter
                                 request.Tag = fs;
                                 // 2.다운 요청하고
 
-                                coroutine = CheckPosition(() =>
+                                coroutine = CheckPosition(fs, request, () =>
                                 {
-                                    fs.Dispose();
-                                    request.OnStreamingData -= OnData;
-                                    request.Dispose();
-                                    fs.Close();
-
                                     StopAllCoroutines();
-                                    GameScene.Instance.OnRestart();
+                                    PlayerPrefs.DeleteKey("AssetVersion");
+                                   GameScene.Instance.OnRestart();
                                  
                                 });
 
@@ -437,29 +443,36 @@ namespace com.snowballs.SWHJ.presenter
 
                             }
 
-                            // 비동기로 압축을 푼다.
-                            await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true));
+                            if (!isError)
+                            {
+                                // 비동기로 압축을 푼다.
+                                await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true));
 
-                            // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
-                            string configFile = AssetPathController.PATH_FOLDER_ASSETS.ToString() + "config.json";
-                            FileInfo info = new FileInfo(configFile);
-                            if (info.Exists) {
-                                StreamReader reader = new StreamReader(configFile);
-                                string json = reader.ReadToEnd();
-                                reader.Close();
-                                // Debug.Log(json);
-                                JObject obj = JObject.Parse(json);
-                                var config = new Artistar.Puzzle.Core.AssetConfig();
-                                config.FromJObject(obj);
-                                // 파일을 삭제한다.
-                                foreach (string file in config.deleteFiles) {
-                                    System.IO.File.Delete(AssetPathController.PATH_FOLDER_ASSETS.ToString() + file);
-                                    // Debug.Log(file);
+                                // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
+                                string configFile = AssetPathController.PATH_FOLDER_ASSETS.ToString() + "config.json";
+                                FileInfo info = new FileInfo(configFile);
+                                if (info.Exists)
+                                {
+                                    StreamReader reader = new StreamReader(configFile);
+                                    string json = reader.ReadToEnd();
+                                    reader.Close();
+                                    // Debug.Log(json);
+                                    JObject obj = JObject.Parse(json);
+                                    var config = new Artistar.Puzzle.Core.AssetConfig();
+                                    config.FromJObject(obj);
+                                    // 파일을 삭제한다.
+                                    foreach (string file in config.deleteFiles)
+                                    {
+                                        System.IO.File.Delete(AssetPathController.PATH_FOLDER_ASSETS.ToString() + file);
+                                        // Debug.Log(file);
+                                    }
                                 }
                             }
                         }
                         // 모두 다운로드 하였다.
                         PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
+
+                      
                     } catch (Exception e)
                     {
                         /*isError = true;
@@ -470,10 +483,10 @@ namespace com.snowballs.SWHJ.presenter
                         });*/
                         Debug.LogException(e);
                     } finally {
-                     //   if (!isError)
-                     //  {
-                            jobFinished = true;
-                      //  }
+                        //   if (!isError)
+                        //  {
+                        jobFinished = true;
+                        //  }
                     }
 
                 } else {
