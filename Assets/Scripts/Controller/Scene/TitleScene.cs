@@ -329,7 +329,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     if (prePosition == position)
                     {
-                        ViewController.OpenApiErrorPopup((isOk) =>
+                        ViewController.OpenRestartGamePopup((isOk) =>
                         {
                             callback();
                         });
@@ -411,7 +411,7 @@ namespace com.snowballs.SWHJ.presenter
                                 request.OnStreamingData -= OnData;
                                 request.Dispose();
                                 fs.Close();
-                                OnClickDownloadAssets(titleView);
+                                GameScene.Instance.OnRestart();
                                 return;
                             });
                             StartCoroutine(coroutine);
