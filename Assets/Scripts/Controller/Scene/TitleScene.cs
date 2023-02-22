@@ -428,6 +428,8 @@ namespace com.snowballs.SWHJ.presenter
                                 // 4.HTTP 요청 닫기, delegate 해제
                                 request.OnStreamingData -= OnData;
                                 request.Dispose();
+
+                                fs.Close();
                             }
 
                             // 비동기로 압축을 푼다.
