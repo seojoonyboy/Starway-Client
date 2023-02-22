@@ -48,6 +48,7 @@ namespace Snowballs.Network
         }
 
 		private AccessDto accessData;
+		private int assetLoadRetryCount = 0;
 
 		public async void TestAssetLoader(Action<bool> callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
 		{
@@ -83,8 +84,29 @@ namespace Snowballs.Network
 						var reqSrc = new TaskCompletionSource<byte[]>();
 						SBHttp.RequestFile(
 							new Uri(resourcePath + file.filename),
-							(code, data) => { 
+							(code, data) => {
+								if (data == null)
+								{
+									if (this.assetLoadRetryCount > 5)
+									{
+										ViewController.OpenRestartGamePopup((isOk) =>
+										{
+											GameScene.Instance.OnRestart();
+										});
+									}
+									else
+									{
+										ViewController.OpenApiErrorPopup((isOk) =>
+										{
+											//파일 url 다운로드 실패시 재귀호출
+											this.TestAssetLoader(callback, progress, targetToDownload);
+											this.assetLoadRetryCount++;
+										});
+									}
+									return;
+								}
 								reqSrc.TrySetResult(data);
+								this.assetLoadRetryCount = 0;
 							});
 						byte[] data = await reqSrc.Task;
 						if (data != null)
