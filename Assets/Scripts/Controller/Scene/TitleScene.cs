@@ -361,7 +361,7 @@ namespace com.snowballs.SWHJ.presenter
                         foreach (Artistar.Puzzle.Network.File f in this.assetList.files) {
                             HTTPRequest request = new HTTPRequest(new Uri(f.url));
                             // request.Tag = f;
-                            request.ConnectTimeout = new TimeSpan(0, 0, 120);
+                            request.ConnectTimeout = new TimeSpan(0, 0, 60);
                             request.OnStreamingData += OnData;
 
                             string zipFile = AssetPathController.PATH_FOLDER_TMP + f.name;
