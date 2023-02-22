@@ -319,13 +319,15 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         private uint position = 0;
-        private uint prePosition = 0;
+      //  private uint prePosition = 0;
 
 
 
-        private IEnumerator CheckPosition(FileStream fs, HTTPRequest request, Action callback)
+        private IEnumerator CheckPosition(FileStream fs, HTTPRequest request, CancellationTokenSource tokenSource, CancellationTokenSource tokenSource2, Action callback)
         {
             int waitCount = 0;
+
+            uint checkPosision = 0;
             while (this != null && position < this.assetList.totalSize)
             {
                 SBDebug.Log("CheckPosition");
@@ -334,8 +336,13 @@ namespace com.snowballs.SWHJ.presenter
                 {
                     SBDebug.Log("waitCount : " + waitCount);
 
-                    if (prePosition == position)
+                    if (checkPosision == position)
                     {
+                        if (!tokenSource2.IsCancellationRequested)
+                        {
+                            tokenSource2.Cancel();
+                        }
+                        tokenSource.Cancel();
                         isError = true;
                         fs.Dispose();
                         request.OnStreamingData = null;
@@ -349,8 +356,11 @@ namespace com.snowballs.SWHJ.presenter
                         yield break;
                     }
 
+                    checkPosision = position;
                     waitCount = 0;
                 }
+    
+
                 yield return new WaitForSeconds(1);
                 waitCount++;
             }
@@ -398,7 +408,7 @@ namespace com.snowballs.SWHJ.presenter
                 if (null != this.assetList && 0 < this.assetList.totalSize) {
                     titleView.downloadGaugeBar.gameObject.SetActive(true);
                     this.position = 0;
-                    this.prePosition = 0;
+                 //   this.prePosition = 0;
 
                    // isError = false;
                     // 다운 진행바를 위한 값 설정
@@ -417,22 +427,22 @@ namespace com.snowballs.SWHJ.presenter
 
                             IEnumerator coroutine;
                             CancellationTokenSource tokenSource = new CancellationTokenSource();
-                            
+                            CancellationTokenSource tokenSource2 = new CancellationTokenSource();
                             try {
                                 request.Tag = fs;
                                 // 2.다운 요청하고
 
-                                coroutine = CheckPosition(fs, request, () =>
+                                coroutine = CheckPosition(fs, request, tokenSource, tokenSource2,() =>
                                 {
                                     StopAllCoroutines();
                                     PlayerPrefs.DeleteKey("AssetVersion");
                                     GameScene.Instance.OnRestart();
-                                    tokenSource.Cancel();
+                              
                                 });
 
                                 StartCoroutine(coroutine);
 
-                                await request.GetAsStringAsync();
+                                await request.GetAsStringAsync(tokenSource2.Token);
                             } finally {
                                 // 3.파일 핸들을 닫는다.
 
@@ -482,7 +492,7 @@ namespace com.snowballs.SWHJ.presenter
                             OnClickDownloadAssets(titleView);
                             return;
                         });*/
-                        Debug.LogException(e);
+                       // Debug.LogException(e);
                     } finally {
                         //   if (!isError)
                         //  {
@@ -509,7 +519,7 @@ namespace com.snowballs.SWHJ.presenter
                     // 진행바를 그리고
                     this.position += (uint)dataFragmentLength;
 
-                    this.prePosition = this.position;
+                   // this.prePosition = this.position;
 
                     float ratio = (float)this.position / (float)this.assetList.totalSize;
                     titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
