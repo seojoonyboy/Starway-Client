@@ -253,7 +253,7 @@ namespace com.snowballs.SWHJ.presenter
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
                 float ratio = ((float)currentIndex / totalFileCount);
                 titleView.UpdateLoadingText(
-                    string.Format("DOWNLOAD...")
+                    string.Format("DOWNLOAD..")
                 );
                 titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
             },
@@ -332,7 +332,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 SBDebug.Log("CheckPosition");
 
-                if(waitCount > 10)
+                if(waitCount > 300)
                 {
                     SBDebug.Log("waitCount : " + waitCount);
 
