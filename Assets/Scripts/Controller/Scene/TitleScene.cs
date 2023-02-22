@@ -356,6 +356,8 @@ namespace com.snowballs.SWHJ.presenter
                 if (null != this.assetList && 0 < this.assetList.totalSize) {
                     titleView.downloadGaugeBar.gameObject.SetActive(true);
                     this.position = 0;
+
+                    isError = false;
                     // 다운 진행바를 위한 값 설정
                     try {
                         foreach (Artistar.Puzzle.Network.File f in this.assetList.files) {
@@ -406,6 +408,7 @@ namespace com.snowballs.SWHJ.presenter
                         PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
                     } catch (Exception e)
                     {
+                        isError = true;
                         ViewController.OpenApiErrorPopup((isOK) =>
                         {
                             OnClickDownloadAssets(titleView);
@@ -413,7 +416,10 @@ namespace com.snowballs.SWHJ.presenter
                         });
                         Debug.LogException(e);
                     } finally {
-                        jobFinished = true;
+                        if (!isError)
+                        {
+                            jobFinished = true;
+                        }
                     }
 
                 } else {
@@ -437,6 +443,9 @@ namespace com.snowballs.SWHJ.presenter
             }
             yield return new WaitUntil(() => jobFinished);
         }
+
+        bool isError = false;
+
 
         private IEnumerator DummyWaitNetworkAvailableState()
         {
