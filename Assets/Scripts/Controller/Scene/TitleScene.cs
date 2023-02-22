@@ -316,12 +316,12 @@ namespace com.snowballs.SWHJ.presenter
         private uint position = 0;
         private uint prePosition = 0;
 
-        IEnumerator coroutine;
+
 
         private IEnumerator CheckPosition(Action callback)
         {
             int waitCount = 0;
-            while (true)
+            while (this != null && position < this.assetList.totalSize)
             {
                 SBDebug.Log("CheckPosition");
 
@@ -372,18 +372,6 @@ namespace com.snowballs.SWHJ.presenter
             {
                 if (result.isOnOk)
                 {
-                    if (coroutine != null)
-                    {
-                        StopCoroutine(coroutine);
-                    }
-
-                    coroutine = CheckPosition(() =>
-                    {
-                        StopCoroutine(coroutine);
-                        OnClickDownloadAssets(titleView);
-                    });
-                    StartCoroutine(coroutine);
-
                     OnClickDownloadAssets(titleView);
                 }
             });
@@ -417,19 +405,36 @@ namespace com.snowballs.SWHJ.presenter
                             // 1.저장할 파일 핸들을 만들고
                             var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.Create);
 
+                            IEnumerator coroutine;
+
                             try {
                                 request.Tag = fs;
                                 // 2.다운 요청하고
+
+                                coroutine = CheckPosition(() =>
+                                {
+                                    fs.Dispose();
+                                    request.OnStreamingData -= OnData;
+                                    request.Dispose();
+                                    fs.Close();
+
+                                    StopAllCoroutines();
+                                    GameScene.Instance.OnRestart();
+                                 
+                                });
+
+                                StartCoroutine(coroutine);
+
                                 await request.GetAsStringAsync();
                             } finally {
                                 // 3.파일 핸들을 닫는다.
+
                                 fs.Dispose();
 
                                 // 4.HTTP 요청 닫기, delegate 해제
                                 request.OnStreamingData -= OnData;
                                 request.Dispose();
 
-                                fs.Close();
                             }
 
                             // 비동기로 압축을 푼다.
@@ -457,18 +462,18 @@ namespace com.snowballs.SWHJ.presenter
                         PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
                     } catch (Exception e)
                     {
-                        isError = true;
+                        /*isError = true;
                         ViewController.OpenApiErrorPopup((isOK) =>
                         {
                             OnClickDownloadAssets(titleView);
                             return;
-                        });
+                        });*/
                         Debug.LogException(e);
                     } finally {
-                        if (!isError)
-                       {
+                     //   if (!isError)
+                     //  {
                             jobFinished = true;
-                        }
+                      //  }
                     }
 
                 } else {
