@@ -316,6 +316,8 @@ namespace com.snowballs.SWHJ.presenter
         private uint position = 0;
         private uint prePosition = 0;
 
+        IEnumerator coroutine;
+
         private IEnumerator CheckPosition(Action callback)
         {
             int waitCount = 0;
@@ -380,7 +382,6 @@ namespace com.snowballs.SWHJ.presenter
                 PlayerPrefs.GetInt("AssetVersion", 0) == 0
             );
 
-            IEnumerator coroutine;
             async void OnClickDownloadAssets(TitleView titleView)
             {
                 // 있으면 다운로드 한다.
@@ -411,7 +412,9 @@ namespace com.snowballs.SWHJ.presenter
                                 request.OnStreamingData -= OnData;
                                 request.Dispose();
                                 fs.Close();
+                                StopCoroutine(coroutine);
                                 GameScene.Instance.OnRestart();
+
                                 return;
                             });
                             StartCoroutine(coroutine);
