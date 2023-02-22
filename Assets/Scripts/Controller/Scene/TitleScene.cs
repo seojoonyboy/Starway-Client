@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Threading.Tasks;
 using System.IO;
-
+using System.Threading;
 using UnityEngine;
 
 using Newtonsoft.Json.Linq;
@@ -416,7 +416,8 @@ namespace com.snowballs.SWHJ.presenter
                             var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.Create);
 
                             IEnumerator coroutine;
-
+                            CancellationTokenSource tokenSource = new CancellationTokenSource();
+                            
                             try {
                                 request.Tag = fs;
                                 // 2.다운 요청하고
@@ -425,8 +426,8 @@ namespace com.snowballs.SWHJ.presenter
                                 {
                                     StopAllCoroutines();
                                     PlayerPrefs.DeleteKey("AssetVersion");
-                                   GameScene.Instance.OnRestart();
-                                 
+                                    GameScene.Instance.OnRestart();
+                                    tokenSource.Cancel();
                                 });
 
                                 StartCoroutine(coroutine);
@@ -442,11 +443,11 @@ namespace com.snowballs.SWHJ.presenter
                                 request.Dispose();
 
                             }
-
+                            
                             if (!isError)
                             {
                                 // 비동기로 압축을 푼다.
-                                await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true));
+                                await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true), tokenSource.Token);
 
                                 // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
                                 string configFile = AssetPathController.PATH_FOLDER_ASSETS.ToString() + "config.json";
