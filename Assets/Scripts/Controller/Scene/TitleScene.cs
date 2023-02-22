@@ -459,18 +459,18 @@ namespace com.snowballs.SWHJ.presenter
                         PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
                     } catch (Exception e)
                     {
-                        isError = true;
+                        /*isError = true;
                         ViewController.OpenApiErrorPopup((isOK) =>
                         {
                             OnClickDownloadAssets(titleView);
                             return;
-                        });
+                        });*/
                         Debug.LogException(e);
                     } finally {
-                        if (!isError)
-                        {
+                       // if (!isError)
+                        //{
                             jobFinished = true;
-                        }
+                        //}
                     }
 
                 } else {
