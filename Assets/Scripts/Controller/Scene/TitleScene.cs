@@ -366,6 +366,9 @@ namespace com.snowballs.SWHJ.presenter
                             request.ConnectTimeout = new TimeSpan(0, 0, 60);
                             request.OnStreamingData += OnData;
 
+                            request.EnableTimoutForStreaming = true;
+                            request.Timeout = new TimeSpan(0, 0, 200);
+
                             string zipFile = AssetPathController.PATH_FOLDER_TMP + f.name;
 
                             // 1.저장할 파일 핸들을 만들고

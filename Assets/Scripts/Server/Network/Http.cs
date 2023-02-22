@@ -510,6 +510,9 @@ namespace Snowballs.Network
 				cb(resCode, data);
 			});
 
+			request.EnableTimoutForStreaming = true;
+			request.Timeout = new TimeSpan(0, 0, 30);
+
 			request.Send();
 		}
 	}
