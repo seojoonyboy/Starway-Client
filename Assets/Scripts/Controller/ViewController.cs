@@ -1713,6 +1713,36 @@ public static class ViewController
         });
     }
 
+    public static void OpenApiErrorPopup2(Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        if (SBDataSheet.Instance.SystemLocale == null)
+        {
+            popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6) + ".";
+            popup.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(9);
+        }
+        else
+        {
+            popup.Code = 91;
+
+            var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+            popup.contextLocaleCode = data[0].DesLocale;
+            popup.yesBtnLocaleCode = data[1].DesLocale;
+        }
+
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
     public static void OpenRestartGamePopup(Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();

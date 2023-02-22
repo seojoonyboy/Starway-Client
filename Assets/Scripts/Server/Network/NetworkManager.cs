@@ -96,7 +96,7 @@ namespace Snowballs.Network
 									}
 									else
 									{
-										ViewController.OpenApiErrorPopup((isOk) =>
+										ViewController.OpenApiErrorPopup2((isOk) =>
 										{
 											//파일 url 다운로드 실패시 재귀호출
 											this.TestAssetLoader(callback, progress, targetToDownload);
