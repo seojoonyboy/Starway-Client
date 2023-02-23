@@ -49,7 +49,7 @@ namespace Snowballs.Network
 
 		private AccessDto accessData;
 		private int assetLoadRetryCount = 0;
-		
+
 		public async void TestAssetLoader(Action<bool> callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
 		{
 			bool isDownloadOccured = false;
@@ -188,11 +188,11 @@ namespace Snowballs.Network
 
 			// 팝업웹뷰 체크.
 			yield return this.CheckPopupUrl(version);
-			
+
 			yield return this.CheckAllow(version);
 
 			yield return this.CheckResourceServerUrl(version);
-			
+
 			if (version.loginKey != null)
             {
 				LoginKey = version.loginKey;
@@ -270,7 +270,7 @@ namespace Snowballs.Network
                 {
 					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
 					Debug.Log("url = " + url);
-					this.ShowTermsWebView(url, (isSucess) => 
+					this.ShowTermsWebView(url, (isSucess) =>
 					{
 						if (isSucess)
 						{
@@ -410,7 +410,7 @@ namespace Snowballs.Network
 						isFinished = true;
 					}
 					else
-                    {	
+                    {
 					    if (isSkipAllow)
 						{
 							isFinished = true;
@@ -433,7 +433,7 @@ namespace Snowballs.Network
 
 		private string _assetServerName;
 		public string AssetServerName => this._assetServerName;
-		
+
 		private IEnumerator CheckResourceServerUrl(VersionDto versionDto)
 		{
 			this._assetServerName = versionDto.asset;
@@ -647,7 +647,7 @@ namespace Snowballs.Network
 			else
 			{
 				Debug.Log("SJW #4 Not New Account");
-				GetPlayerInfo((response) => 
+				GetPlayerInfo((response) =>
 				{
 					if ((ResponseCode)response.code == ResponseCode.AuthNeedInit)
 					{
@@ -727,7 +727,7 @@ namespace Snowballs.Network
 
 			// 플레이어 정보 가져오기
 			void GetPlayerInfo(Action<ResponseDto<PlayerDto>> callback)
-			{ 
+			{
 				GamePlayer.GetPlayerInfo((response) =>
 				{
 					callback(response);
@@ -773,7 +773,7 @@ namespace Snowballs.Network
 
 
 		public void GetCardList(Action<ResponseDto<CardListDto>> callback)
-		{	
+		{
 			GameCard.GetCardList((response) =>
 			{
 				callback(response);
@@ -800,7 +800,7 @@ namespace Snowballs.Network
 
 
 		public void GetLeaveUrl(Action<ResponseDto<String>> callback)
-		{ 		
+		{
 			Auth.GetSSOLeaveUrl((response) =>
 			{
 				callback(response);
@@ -958,7 +958,7 @@ namespace Snowballs.Network
 							if (GameScene.unreceivedStageReward != null)
                             {
 								var targetItem = GameScene.unreceivedStageReward.Find(x => x.value == requestDto.data.no);
-								if (targetItem != null) 
+								if (targetItem != null)
 									GameScene.unreceivedStageReward.Remove(targetItem);
 							}
 							break;
@@ -1070,8 +1070,23 @@ namespace Snowballs.Network
 			webView.AddUrlScheme("sbauth");
 			webView.Load(termsUrl);
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
-			webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f);
+			webView.Show(false);
+			webView.OnPageErrorReceived += (qwe, asd, d) =>
+			{
+				SBDebug.Log("OnPageErrorReceived !!");
+				webView.Hide();
 
+				ViewController.OpenApiErrorPopup2((isOk) =>
+				{
+					if (webView != null)
+					{
+						Destroy(webView);
+						webView = null;
+					}
+
+					ShowTermsWebView(termsUrl, cb);
+				});
+			};
 			webView.OnMessageReceived += (view, message) =>
 			{
 				if (message.Scheme == "sbauth" && message.Path == "success")
@@ -1128,7 +1143,7 @@ namespace Snowballs.Network
 				Debug.Log("url = " + configs.LoginUrl + query);
 
 				safeBrowsing.Show();
-					
+
 				safeBrowsing.OnSafeBrowsingFinished += (browsing) => {
 					Destroy(safeBrowsing);
 					safeBrowsing = null;
