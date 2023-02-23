@@ -64,7 +64,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        private IEnumerator Initialize()
+        private IEnumerator Initialize(bool isSkipLogo = false)
         {
             this.SetState(STATE.Logo);
             TitleView titleView = (TitleView)this.mainSceneView;
@@ -72,7 +72,7 @@ namespace com.snowballs.SWHJ.presenter
             titleView.UpdateLoadingText(msg);
 
             //CI & BI 재생
-            yield return titleView.ShowLogo();
+            if(!isSkipLogo) yield return titleView.ShowLogo();
 
             GameScene.Instance.ResolutionController.SetBackgroundDark();
 
@@ -313,7 +313,11 @@ namespace com.snowballs.SWHJ.presenter
                 this.assetList = await GetAssetsList.Request(appName, assetServerName, currentVersion);
                 if (null == this.assetList) {
                     Debug.Log("에셋 다운로드 정보를 얻을 수 없습니다.");
-                    isSuccess(false);
+                    ViewController.OpenApiErrorPopup((isOK) => {
+                        StartCoroutine(Initialize(true));
+
+                    });
+                    //isSuccess(false);
                 }
                 else
                 {
@@ -336,7 +340,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 SBDebug.Log("CheckPosition");
 
-                if(waitCount > 300)
+                if(waitCount > 500)
                 {
                     SBDebug.Log("waitCount : " + waitCount);
 

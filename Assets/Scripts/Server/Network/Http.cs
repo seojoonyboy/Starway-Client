@@ -511,7 +511,7 @@ namespace Snowballs.Network
 			});
 
 			request.EnableTimoutForStreaming = true;
-			request.Timeout = new TimeSpan(0, 0, 300);
+			request.Timeout = new TimeSpan(0, 0, 500);
 
 			request.Send();
 		}
