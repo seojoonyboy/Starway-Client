@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -14,38 +15,39 @@ public static class AssetController
         }
     }
 
+    private static Coroutine coroutine;
     private static IEnumerator OnDownloadFile(CancellableSignal signal, WWWFile.DownloadPath downloadPath, GaugeBar gaugeBar)
     {
-        using (var request = UnityWebRequest.Get(downloadPath.GetUrl()))
+        bool isFinished = false;
+        coroutine = CoroutineTaskManager.AddTask(Request());
+        
+        yield return new WaitUntil(() => isFinished);
+        
+        IEnumerator Request()
         {
-            if(gaugeBar)
-                gaugeBar.StartLoadingGauge(downloadPath.GetFilePath());
+            UnityWebRequest request = UnityWebRequest.Get(downloadPath.GetUrl());
             
             string path = downloadPath.GetFilePath();
             request.downloadHandler = new DownloadHandlerFile(path);
-            var async = request.SendWebRequest();
+            request.timeout = 20;
+            
+            yield return request.SendWebRequest();
 
-            while (true)
+            if (request.result != UnityWebRequest.Result.Success)
             {
-                if (request.result == UnityWebRequest.Result.ProtocolError || 
-                    request.result == UnityWebRequest.Result.ConnectionError || 
-                    request.result == UnityWebRequest.Result.DataProcessingError)
+                SBDebug.Log("Download title image error : " + request.result);
+                ViewController.OpenApiErrorPopup((isOk) =>
                 {
-                    Debug.LogError(request.error);
-                    yield break;
-                }
-
-                if (async.isDone)
-                {
-                    Debug.Log("DONE!");
-                    yield break;
-                }
-
-                yield return null;
-
-                if (gaugeBar)
-                    gaugeBar.UpdateLoadingGauge(async.progress);
-                //Debug.Log(async.progress);
+                    request.Dispose();
+                    
+                    if(coroutine != null) CoroutineTaskManager.RemoveTask(coroutine);
+                    CoroutineTaskManager.AddTask(Request());
+                });
+            }
+            else
+            {
+                SBDebug.Log("Download title image done!");
+                isFinished = true;
             }
         }
     }
