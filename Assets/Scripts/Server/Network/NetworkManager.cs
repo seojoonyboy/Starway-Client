@@ -34,18 +34,18 @@ namespace Snowballs.Network
 
 		public void SetAccessInfoURL(string url)
 		{
-			if(string.IsNullOrEmpty(url)) return;
+			if (string.IsNullOrEmpty(url)) return;
 
 			this.AccessInfoURL = url;
 		}
 
 		public string GetAccessInfoURL
-        {
+		{
 			get
-            {
+			{
 				return this.AccessInfoURL;
-            }
-        }
+			}
+		}
 
 		private AccessDto accessData;
 		private int assetLoadRetryCount = 0;
@@ -53,7 +53,7 @@ namespace Snowballs.Network
 		public async void TestAssetLoader(Action<bool> callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
 		{
 			bool isDownloadOccured = false;
-			
+
 			PlayerSheetStorage playerSheetStorage =
 				GameStorage.Instance.GetStorage<PlayerSheetStorage>();
 
@@ -73,13 +73,13 @@ namespace Snowballs.Network
 				foreach (FileDto file in files)
 				{
 					// SBDebug.Log("TestAssetLoader 01 : " + file.filename);
-					
+
 					//내가 갖고있지 않은 파일인 경우
 					if (!playerSheetStorage.IsFileExist(file.filename, file.createdAt))
 					{
 						SBDebug.Log("<color=green>Update file.filename : </color>" + file.filename);
 						SBDebug.Log("<color=green>Update file.name : </color>" + file.name);
-						
+
 						targetToDownload?.Invoke(file);
 						var reqSrc = new TaskCompletionSource<byte[]>();
 						SBHttp.RequestFile(
@@ -188,13 +188,13 @@ namespace Snowballs.Network
 
 			// 팝업웹뷰 체크.
 			yield return this.CheckPopupUrl(version);
-			
+
 			yield return this.CheckAllow(version);
 
 			yield return this.CheckResourceServerUrl(version);
-			
+
 			if (version.loginKey != null)
-            {
+			{
 				LoginKey = version.loginKey;
 			}
 			if (version.resourcePath != null)
@@ -311,7 +311,7 @@ namespace Snowballs.Network
 					isFinished = true;
 				}
 				catch (Exception e)
-                {
+				{
 					isSkipAllow = false;
 					isFinished = true;
 				}
@@ -340,7 +340,7 @@ namespace Snowballs.Network
 				{
 					// 디폴트 영문 세팅
 					if (String.IsNullOrEmpty(message) && popupMessage.region == "en")
-                    {
+					{
 						message = popupMessage.text;
 					}
 					// 설정된 언어 값에 해당하는 메시지가 있다면 세팅
@@ -348,7 +348,7 @@ namespace Snowballs.Network
 					{
 						message = popupMessage.text;
 					}
-                }
+				}
 				ViewController.OpenConfirmPopup(LocaleController.GetBuiltInLocale(6), message, (isOk) =>
 				{
 					if (version.allow)
@@ -433,7 +433,7 @@ namespace Snowballs.Network
 
 		private string _assetServerName;
 		public string AssetServerName => this._assetServerName;
-		
+
 		private IEnumerator CheckResourceServerUrl(VersionDto versionDto)
 		{
 			this._assetServerName = versionDto.asset;
@@ -501,7 +501,7 @@ namespace Snowballs.Network
 		{
 			SBHttp.RequestAccess((access) =>
 			{
-				VersionDto version  = null;
+				VersionDto version = null;
 				string curVersion = Application.version;
 				foreach (VersionDto item in access.versions)
 				{
@@ -526,21 +526,21 @@ namespace Snowballs.Network
 		public void CheckAuth(Action<bool> callback)
 		{
 			AuthDto auth = SBConfigs.Instance.GetAuthDtoByPlayerPrefs();
-			callback(auth != null);		//토큰이 만료되거나, 존재하지 않으면 null임
+			callback(auth != null);     //토큰이 만료되거나, 존재하지 않으면 null임
 		}
 
 		public async void LoginProcess(Action<ResponseDto<SonPlayerDto>, ResponseDto<SonPlayerSubDto>> cb, Action hideCallback)
 		{
 			bool isNewAccount = false;
 			AuthDto auth = SBConfigs.Instance.GetAuthDtoByPlayerPrefs();
-            if (auth == null)
-            {
-                // 저장된 인증 정보가 없을 경우 로그인 팝업을 띄워서 로그인 진행
-                var webViewSrc = new TaskCompletionSource<SSOResultResponse>();
-                //isNewAccount = webViewSrc.isNew;
+			if (auth == null)
+			{
+				// 저장된 인증 정보가 없을 경우 로그인 팝업을 띄워서 로그인 진행
+				var webViewSrc = new TaskCompletionSource<SSOResultResponse>();
+				//isNewAccount = webViewSrc.isNew;
 #if UNITY_EDITOR
-                isNewAccount = true;
-                auth = new AuthDto(AuthKind.GUEST, null, true);
+				isNewAccount = true;
+				auth = new AuthDto(AuthKind.GUEST, null, true);
 #elif UNITY_ANDROID || UNITY_IPHONE || UNITY_IOS
 				ShowLoginWebView((code, res) =>
 				{
@@ -606,7 +606,7 @@ namespace Snowballs.Network
 #endif
 				pushToken
 			);
-			device.push =GameStorage.IsPushNotification;  // 푸시 알림 수신 여부 (기본 TRUE);
+			device.push = GameStorage.IsPushNotification;  // 푸시 알림 수신 여부 (기본 TRUE);
 			device.locale = (Application.systemLanguage == SystemLanguage.Korean) ? "ko" : "en"; // 디바이스 언어 값
 
 			if (device.push)
@@ -635,10 +635,10 @@ namespace Snowballs.Network
 			});
 			bool tokenRes = await tokenSrc.Task;
 
-			if(!tokenRes)
-            {
+			if (!tokenRes)
+			{
 				return;
-            }
+			}
 
 			if (isNewAccount)
 			{
@@ -648,7 +648,7 @@ namespace Snowballs.Network
 			else
 			{
 				Debug.Log("SJW #4 Not New Account");
-				GetPlayerInfo((response) => 
+				GetPlayerInfo((response) =>
 				{
 					if ((ResponseCode)response.code == ResponseCode.AuthNeedInit)
 					{
@@ -666,7 +666,7 @@ namespace Snowballs.Network
 			}
 
 			void OpenNicknamePopup()
-            {
+			{
 				TextInpupPopup.Params p = new TextInpupPopup.Params();
 
 				p.Code = 90;
@@ -722,7 +722,7 @@ namespace Snowballs.Network
 								});
 							}
 							else if ((ResponseCode)response.code == ResponseCode.GamePlayerDuplicateNickname)
-                            {
+							{
 								ViewController.OpenConfirmPopup(11, (isOk) =>
 								{
 									OpenNicknamePopup();
@@ -744,7 +744,7 @@ namespace Snowballs.Network
 
 			// 플레이어 정보 가져오기
 			void GetPlayerInfo(Action<ResponseDto<SonPlayerDto>> callback)
-			{ 
+			{
 				GamePlayer.GetSonPlayerInfo((response) =>
 				{
 					callback(response);
@@ -825,7 +825,7 @@ namespace Snowballs.Network
 
 
 		public void GetLeaveUrl(Action<ResponseDto<String>> callback)
-		{ 		
+		{
 			Auth.GetSSOLeaveUrl((response) =>
 			{
 				callback(response);
@@ -912,12 +912,12 @@ namespace Snowballs.Network
 		}
 
 		public void CardGacha(RequestDto<GachaCardBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
-        {
-            GameGacha.SonCardGacha(requestDto, (response) =>
-            {
+		{
+			GameGacha.SonCardGacha(requestDto, (response) =>
+			{
 				callback(response);
 			});
-        }
+		}
 
 		public void PartsGacha(RequestDto<GachaPartsBuyDto> requestDto, Action<ResponseDto<SonGachaPartsResponseDto>> callback)
 		{
@@ -1005,7 +1005,7 @@ namespace Snowballs.Network
 		}
 
 
-		public void Restore(RequestDto<String> requestDto, Action <ResponseDto<String>> callback)
+		public void Restore(RequestDto<String> requestDto, Action<ResponseDto<String>> callback)
 		{
 			GameSubscription.Restore(requestDto, (response) =>
 			{
@@ -1059,15 +1059,15 @@ namespace Snowballs.Network
 		{
 			GameHistory.Ack(requestDto, (response) =>
 			{
-				if(response != null && (ResponseCode)response.code == ResponseCode.OK)
-                {
-					switch(requestDto.data.resource)
-                    {
+				if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+				{
+					switch (requestDto.data.resource)
+					{
 						case "StageRewardInfo":
 							if (GameScene.unreceivedStageReward != null)
-                            {
+							{
 								var targetItem = GameScene.unreceivedStageReward.Find(x => x.value == requestDto.data.no);
-								if (targetItem != null) 
+								if (targetItem != null)
 									GameScene.unreceivedStageReward.Remove(targetItem);
 							}
 							break;
@@ -1108,17 +1108,17 @@ namespace Snowballs.Network
 							}
 							break;
 
-						// 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
-						/*
-						default:
-							if (GameScene.unreceivedEtcReward != null)
-							{
-								var targetItem = GameScene.unreceivedEtcReward.Find(x => x.resource == requestDto.data.resource && x.value == requestDto.data.no);
-								if (targetItem != null)
-									GameScene.unreceivedEtcReward.Remove(targetItem);
-							}
-							break;
-						*/
+							// 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
+							/*
+							default:
+								if (GameScene.unreceivedEtcReward != null)
+								{
+									var targetItem = GameScene.unreceivedEtcReward.Find(x => x.resource == requestDto.data.resource && x.value == requestDto.data.no);
+									if (targetItem != null)
+										GameScene.unreceivedEtcReward.Remove(targetItem);
+								}
+								break;
+							*/
 					}
 				}
 
@@ -1176,11 +1176,15 @@ namespace Snowballs.Network
         {
 			var webViewGameObject = new GameObject("UniWebView");
 			var webView = webViewGameObject.AddComponent<UniWebView>();
+			webView.SetShowSpinnerWhileLoading(true);
 			webView.AddUrlScheme("sbauth");
 			webView.Load(termsUrl);
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
 			webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f);
-
+			webView.OnPageErrorReceived += (qwe,asd, d) =>
+			{
+				webView.Reload();
+			};
 			webView.OnMessageReceived += (view, message) =>
 			{
 				if (message.Scheme == "sbauth" && message.Path == "success")
