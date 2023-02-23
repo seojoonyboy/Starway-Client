@@ -1180,10 +1180,22 @@ namespace Snowballs.Network
 			webView.AddUrlScheme("sbauth");
 			webView.Load(termsUrl);
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
-			webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f);
-			webView.OnPageErrorReceived += (qwe,asd, d) =>
+			webView.Show(false);
+			webView.OnPageErrorReceived += (qwe, asd, d) =>
 			{
-				webView.Reload();
+				SBDebug.Log("OnPageErrorReceived !!");
+				webView.Hide();
+
+				ViewController.OpenApiErrorPopup2((isOk) =>
+				{
+					if (webView != null)
+					{
+						Destroy(webView);
+						webView = null;
+					}
+
+					ShowTermsWebView(termsUrl, cb);
+				});
 			};
 			webView.OnMessageReceived += (view, message) =>
 			{
