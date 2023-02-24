@@ -245,6 +245,12 @@ namespace com.snowballs.SWHJ.presenter
 
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
+            
+            titleView.downloadGaugeBar.UpdateSubLoadingMsg(
+                GaugeBar.PROGRESSBARLEVEL.ONE, 
+                "Resources"
+            );
+            
             networkManager.TestAssetLoader((isDownloadExist) =>
             {
                 // 리소스 다운로드가 발생한 경우 ScoreMode 썸네일을 초기화한다.
@@ -327,9 +333,6 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         private uint position = 0;
-      //  private uint prePosition = 0;
-
-
 
         private IEnumerator CheckPosition(FileStream fs, HTTPRequest request, CancellationTokenSource tokenSource, CancellationTokenSource tokenSource2, Action callback)
         {
@@ -415,8 +418,11 @@ namespace com.snowballs.SWHJ.presenter
                 // 있으면 다운로드 한다.
                 if (null != this.assetList && 0 < this.assetList.totalSize) {
                     titleView.downloadGaugeBar.gameObject.SetActive(true);
+                    titleView.downloadGaugeBar.UpdateSubLoadingMsg(
+                        GaugeBar.PROGRESSBARLEVEL.TWO, 
+                        "Assets "
+                    );
                     this.position = 0;
-                 //   this.prePosition = 0;
 
                     isError = false;
                     // 다운 진행바를 위한 값 설정
@@ -425,7 +431,6 @@ namespace com.snowballs.SWHJ.presenter
                         foreach (Artistar.Puzzle.Network.File f in this.assetList.files) {
        
                             HTTPRequest request = new HTTPRequest(new Uri(f.url));
-                            // request.Tag = f;
                             request.ConnectTimeout = new TimeSpan(0, 0, 15);
                             
                             request.OnStreamingData += OnData;
@@ -433,8 +438,7 @@ namespace com.snowballs.SWHJ.presenter
 
                             // 1.저장할 파일 핸들을 만들고
                             var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.Create);
-
-                         
+                            
                             CancellationTokenSource tokenSource = new CancellationTokenSource();
                             CancellationTokenSource tokenSource2 = new CancellationTokenSource();
                             try {
@@ -446,7 +450,6 @@ namespace com.snowballs.SWHJ.presenter
                                     StopAllCoroutines();
                                     PlayerPrefs.DeleteKey("AssetVersion");
                                     GameScene.Instance.OnRestart();
-                              
                                 });
 
                                 StartCoroutine(coroutine);

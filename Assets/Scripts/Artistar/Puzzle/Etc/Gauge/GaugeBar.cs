@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,47 +12,55 @@ public class GaugeBar : MonoBehaviour
     [SerializeField] private RectTransform gaugeBarRect;
     
     [SerializeField] private TextMeshProUGUI loadingMsg;
+    [SerializeField] private TextMeshProUGUI subLoadingMsg;
     [SerializeField] private TextMeshProUGUI headerText;
 
+    public enum PROGRESSBARLEVEL
+    {
+        ONE,
+        TWO
+    }
+
+    private string[] progressPool1 = new string[]
+    {
+        "Loading",
+        "Loading.",
+        "Loading..",
+        "Loading..."
+    };
+    
     private float curProgress = 0;
 
-    public float padding = 24.0f;
-    public float innerGaugeWidth = 915;
-    public float innerGaugeHeight = 85.0f;
-    
-    public void StartLoadingGauge(string msg = null)
-    {
-        this.gaugeBarImage.fillAmount = 0;
-        this.curProgress = -1;
-
-        if (!string.IsNullOrEmpty(msg)) loadingMsg.text = msg;
-    }
-
-    public void UpdateLoadingGauge(float progress)
-    {
-        progress = Mathf.Clamp01(progress);
-        if (this.curProgress < progress)
-        {
-            this.curProgress = progress;
-        }
-
-        this.loadingMsg.text = this.curProgress.ToString("0.#%");
-        //this.gaugeBarRect.sizeDelta = new Vector2(progress * innerGaugeWidth, innerGaugeHeight);
-        this.gaugeBarImage.fillAmount = progress;
-    }
-
-    
     public void UpdateLoadingRatioGauge(float ratio)
     {
         this.loadingMsg.text = ratio.ToString("0.#%");
-        //this.gaugeBarRect.GetComponent<Image>().fillAmount = ratio;
-        //this.gaugeBarRect.sizeDelta = new Vector2(ratio * innerGaugeWidth, innerGaugeHeight);
         this.gaugeBarImage.fillAmount = ratio;
+    }
+
+    public void UpdateSubLoadingMsg(PROGRESSBARLEVEL progressLevel, string additionalMsg)
+    {
+        this.subLoadingMsg.gameObject.SetActive(true);
+        this.subLoadingMsg.DOKill();
+        
+        string fullMessage = String.Empty;
+        switch (progressLevel)
+        {
+            case PROGRESSBARLEVEL.ONE:
+                fullMessage = additionalMsg + " Loading...";
+                break;
+            case PROGRESSBARLEVEL.TWO:
+                fullMessage = additionalMsg + " Loading..";
+                break;
+        }
+        
+        this.subLoadingMsg
+            .DOText(fullMessage, 5f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart);
     }
 
     private void OnDisable()
     {
-     //   this.gaugeBarRect.sizeDelta = new Vector2(innerGaugeWidth, innerGaugeHeight);
         this.gaugeBarImage.fillAmount = 0;
+        this.subLoadingMsg.DOKill();
+        this.subLoadingMsg.gameObject.SetActive(false);
     }
 }
