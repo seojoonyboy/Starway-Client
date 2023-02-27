@@ -30,6 +30,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void UpdateLoadingText(string newMsg)
         {
+            this.loadingText.gameObject.SetActive(true);
             this.loadingText.text = newMsg;
         }
 

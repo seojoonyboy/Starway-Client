@@ -1,22 +1,17 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
-using Newtonsoft.Json.Linq;
-
+using System.IO;
+using System.Threading;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-using Artistar.Puzzle.Network;
-
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.client.model;
-
+using Newtonsoft.Json.Linq;
 using ICSharpCode.SharpZipLib.Zip;
 using BestHTTP;
-using Snowballs.Network;
+
+using Artistar.Puzzle.Network;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.client.model;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -69,7 +64,7 @@ namespace com.snowballs.SWHJ.presenter
             });
         }
 
-        private IEnumerator Initialize()
+        private IEnumerator Initialize(bool isSkipLogo = false)
         {
             this.SetState(STATE.Logo);
             TitleView titleView = (TitleView)this.mainSceneView;
@@ -77,13 +72,13 @@ namespace com.snowballs.SWHJ.presenter
             titleView.UpdateLoadingText(msg);
 
             //CI & BI 재생
-            yield return titleView.ShowLogo();
+            if (!isSkipLogo) yield return titleView.ShowLogo();
 
             GameScene.Instance.ResolutionController.SetBackgroundDark();
 
             //네트워크 체크...
             this.SetState(STATE.NetworkCheck);
-            msg = "Network Check...";
+            msg = "Checking Network";
             titleView.UpdateLoadingText(msg);
             yield return WaitNetworkAvailableState();
 
@@ -93,12 +88,12 @@ namespace com.snowballs.SWHJ.presenter
 
             //server 체크
             this.SetState(STATE.ServerCheck);
-            msg = "Server Check...";
+            msg = "Checking Server";
             titleView.UpdateLoadingText(msg);
 
             //빌드 버전 체크
             this.SetState(STATE.BuildVersionCheck);
-            msg = "BuildVersion Check...";
+            msg = "Checking BuildVersion";
             titleView.UpdateLoadingText(msg);
 
             //NetworkManager Open
@@ -106,7 +101,7 @@ namespace com.snowballs.SWHJ.presenter
 
             //title 배경 설정
             yield return DownloadTitleImagesAndVideos();
-            
+
             //Asset으로부터 Lobby, Title BGM 을 세팅한다.
             yield return GameScene.Instance.AudioController.InitTitleBGM();
             yield return this.PlayVoiceAndBgm();
@@ -117,49 +112,53 @@ namespace com.snowballs.SWHJ.presenter
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
 
             this.SetState(STATE.ResourceDataDownload);
-            msg = "Resource Data Check...";
+            msg = "Checking Resource Data";
             titleView.UpdateLoadingText(msg);
             yield return WaitRequestResourceDataList();
 
 #if !BUILTIN_RESOURCE
-            msg = "Loading...";
+            msg = "DOWNLOAD...";
             titleView.UpdateLoadingText(msg);
 #endif
             yield return WaitResourceDataDownload(titleView);
 
-            this.SetState(STATE.ResourceDataDownloadFinished);
+            SBDebug.Log("SDJ 555");
 
-            this.SetState(STATE.AssetDataDownload);
+            if (!isError)
+            {
+                SBDebug.Log("SDJ 666");
+                this.SetState(STATE.ResourceDataDownloadFinished);
 
-            //SBSheet 서버 요청 대기
-            msg = "Wait AssetData Check...";
-            titleView.UpdateLoadingText(msg);
-            GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
-            yield return WaitAssetDataCheck();
+                //SBSheet 서버 요청 대기
+                msg = "Wait AssetData Check...";
+                titleView.UpdateLoadingText(msg);
+                GameStorage.Instance.OpenSubStorage(new PlayerSheetStorage());
+                yield return WaitAssetDataCheck();
 
-            msg = "Open Storage...";
-            titleView.UpdateLoadingText(msg);
+                msg = "Open Storage...";
+                titleView.UpdateLoadingText(msg);
 #if !BUILTIN_RESOURCE
-            GameStorage.Instance.OpenSubStorage(new CardStorage());
+                GameStorage.Instance.OpenSubStorage(new CardStorage());
 #endif
-            GameStorage.Instance.OpenSubStorage(new StageStorage());
-            GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
+                GameStorage.Instance.OpenSubStorage(new StageStorage());
+                GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
 
-            GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
-            //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
+                GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
+                //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
-            StartCoroutine(GameScene.Instance.AudioController.InitLobbyBGM());
-            GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
-            
-            //튜토리얼 매니저 설정
-            yield return TutorialManagerOpen();
+                StartCoroutine(GameScene.Instance.AudioController.InitLobbyBGM());
+                GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
 
-            yield return new WaitForSeconds(0.5f);
+                //튜토리얼 매니저 설정
+                yield return TutorialManagerOpen();
 
-            // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (2)
-            PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
+                yield return new WaitForSeconds(0.5f);
 
-            yield return LoadLoginScene();
+                // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
+                PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
+
+                yield return LoadLoginScene();
+            }
         }
 
         private IEnumerator WaitNetworkAvailableState()
@@ -178,10 +177,11 @@ namespace com.snowballs.SWHJ.presenter
             {
                 Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
                 {
-                    SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
+                    GameScene.Instance.OnRestart();
+                    /**SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
                     {
                         Destroy(GameScene.Instance.gameObject);
-                    });
+                    });*/
                 }));
             }
             yield return new WaitUntil(() => isNetworkAvailable);
@@ -222,7 +222,13 @@ namespace com.snowballs.SWHJ.presenter
 
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
-            networkManager.TestAssetLoader(() =>
+            
+            titleView.downloadGaugeBar.UpdateSubLoadingMsg(
+                GaugeBar.PROGRESSBARLEVEL.ONE, 
+                "Assets"
+            );
+            
+            networkManager.TestAssetLoader((isDownloadExist) =>
             {
                 isFinished = true;
             },
@@ -231,7 +237,7 @@ namespace com.snowballs.SWHJ.presenter
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
                 float ratio = ((float)currentIndex / totalFileCount);
                 titleView.UpdateLoadingText(
-                    string.Format("Loading... {0}/{1}", currentIndex, totalFileCount)
+                    string.Format("DOWNLOAD..")
                 );
                 titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
             },
@@ -294,12 +300,17 @@ namespace com.snowballs.SWHJ.presenter
                 if (string.IsNullOrEmpty(assetServerName)) assetServerName = "LIVE";
 
                 Debug.Log("Select Asset Server Name : " + assetServerName);
+
                 string appName = CommonProcessController.GetResourceAppName();
 
                 this.assetList = await GetAssetsList.Request(appName, assetServerName, currentVersion);
                 if (null == this.assetList) {
                     Debug.Log("에셋 다운로드 정보를 얻을 수 없습니다.");
-                    isSuccess(false);
+                    ViewController.OpenApiErrorPopup((isOK) => {
+                        StartCoroutine(Initialize(true));
+
+                    });
+                    //isSuccess(false);
                 }
                 else
                 {
@@ -309,6 +320,50 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         private uint position = 0;
+
+        private IEnumerator CheckPosition(FileStream fs, HTTPRequest request, CancellationTokenSource tokenSource, CancellationTokenSource tokenSource2, Action callback)
+        {
+            int waitCount = 0;
+
+            uint checkPosision = 0;
+            while (this != null && position < this.assetList.totalSize)
+            {
+                SBDebug.Log("CheckPosition");
+
+                if(waitCount > 500)
+                {
+                    SBDebug.Log("waitCount : " + waitCount);
+
+                    if (checkPosision == position)
+                    {
+                        if (!tokenSource2.IsCancellationRequested)
+                        {
+                            tokenSource2.Cancel();
+                        }
+                        tokenSource.Cancel();
+                        isError = true;
+                        fs.Dispose();
+                        request.OnStreamingData = null;
+                        request.Dispose();
+                        fs.Close();
+                        ViewController.OpenApiErrorPopup((isOk) =>
+                        {
+                            callback();
+                        });
+
+                        yield break;
+                    }
+
+                    checkPosision = position;
+                    waitCount = 0;
+                }
+    
+
+                yield return new WaitForSeconds(1);
+                waitCount++;
+            }
+        }
+        IEnumerator coroutine;
 
         /// <summary>
         /// Resource Data 다운로드
@@ -350,60 +405,123 @@ namespace com.snowballs.SWHJ.presenter
                 // 있으면 다운로드 한다.
                 if (null != this.assetList && 0 < this.assetList.totalSize) {
                     titleView.downloadGaugeBar.gameObject.SetActive(true);
+                    titleView.downloadGaugeBar.UpdateSubLoadingMsg(
+                        GaugeBar.PROGRESSBARLEVEL.TWO, 
+                        "Resources"
+                    );
                     this.position = 0;
+
+                    isError = false;
                     // 다운 진행바를 위한 값 설정
                     try {
+            
                         foreach (Artistar.Puzzle.Network.File f in this.assetList.files) {
+       
                             HTTPRequest request = new HTTPRequest(new Uri(f.url));
-                            // request.Tag = f;
-                            request.ConnectTimeout = new TimeSpan(0, 0, 30);
+                            request.ConnectTimeout = new TimeSpan(0, 0, 15);
+                            
                             request.OnStreamingData += OnData;
-
                             string zipFile = AssetPathController.PATH_FOLDER_TMP + f.name;
 
                             // 1.저장할 파일 핸들을 만들고
                             var fs = new System.IO.FileStream(zipFile, System.IO.FileMode.Create);
+                            
+                            CancellationTokenSource tokenSource = new CancellationTokenSource();
+                            CancellationTokenSource tokenSource2 = new CancellationTokenSource();
                             try {
                                 request.Tag = fs;
                                 // 2.다운 요청하고
-                                await request.GetAsStringAsync();
-                            } finally {
+
+                                coroutine = CheckPosition(fs, request, tokenSource, tokenSource2,() =>
+                                {
+                                    StopAllCoroutines();
+                                    PlayerPrefs.DeleteKey("AssetVersion");
+                                    GameScene.Instance.OnRestart();
+                                });
+
+                                StartCoroutine(coroutine);
+
+                                await request.GetAsStringAsync(tokenSource2.Token);
+                            }
+
+                            catch(Exception e)
+                            {
+                                isError = true;
+                                SBDebug.Log("SDJ ZZ : " + e.Message);
+
+                                ViewController.OpenApiErrorPopup((isOK) =>
+                                {
+                                    if (coroutine != null)
+                                    {
+                                        StopCoroutine(coroutine);
+                                    }
+                                    OnClickDownloadAssets(titleView);
+                                    return;
+                                }); 
+                            }
+                            finally {
                                 // 3.파일 핸들을 닫는다.
+                                SBDebug.Log("SDJ 00");
                                 fs.Dispose();
 
                                 // 4.HTTP 요청 닫기, delegate 해제
-                                request.OnStreamingData -= OnData;
+                               // request.OnStreamingData -= OnData;
                                 request.Dispose();
                             }
-
-                            // 비동기로 압축을 푼다.
-                            await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true));
-
-                            // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
-                            string configFile = AssetPathController.PATH_FOLDER_ASSETS.ToString() + "config.json";
-                            FileInfo info = new FileInfo(configFile);
-                            if (info.Exists) {
-                                StreamReader reader = new StreamReader(configFile);
-                                string json = reader.ReadToEnd();
-                                reader.Close();
-                                // Debug.Log(json);
-                                JObject obj = JObject.Parse(json);
-                                var config = new Artistar.Puzzle.Core.AssetConfig();
-                                config.FromJObject(obj);
-                                // 파일을 삭제한다.
-                                foreach (string file in config.deleteFiles) {
-                                    System.IO.File.Delete(AssetPathController.PATH_FOLDER_ASSETS.ToString() + file);
-                                    // Debug.Log(file);
+                            SBDebug.Log("SDJ AA");
+                            if (!isError)
+                            {
+                                SBDebug.Log("SDJ BB");
+                                // 비동기로 압축을 푼다.
+                                await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true), tokenSource.Token);
+                                SBDebug.Log("SDJ CC");
+                                // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
+                                string configFile = AssetPathController.PATH_FOLDER_ASSETS.ToString() + "config.json";
+                                FileInfo info = new FileInfo(configFile);
+                                if (info.Exists)
+                                {
+                                    StreamReader reader = new StreamReader(configFile);
+                                    string json = reader.ReadToEnd();
+                                    reader.Close();
+                                    // Debug.Log(json);
+                                    JObject obj = JObject.Parse(json);
+                                    var config = new Artistar.Puzzle.Core.AssetConfig();
+                                    config.FromJObject(obj);
+                                    // 파일을 삭제한다.
+                                    foreach (string file in config.deleteFiles)
+                                    {
+                                        System.IO.File.Delete(AssetPathController.PATH_FOLDER_ASSETS.ToString() + file);
+                                        // Debug.Log(file);
+                                    }
                                 }
                             }
                         }
                         // 모두 다운로드 하였다.
-                        PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
+                        titleView.downloadGaugeBar.DisableLoadingMsg();
+                        
+                        SBDebug.Log("SDJ 11");
+                        if (!isError)
+                        {
+                            SBDebug.Log("SDJ PPP");
+                            PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
+                            jobFinished = true;
+                        }
 
-                    } catch (Exception e) {
-                        Debug.LogException(e);
+                    } catch (Exception e)
+                    {
+                        SBDebug.Log("SDJ XX : " + e.Message);
+                        /*isError = true;
+                        ViewController.OpenApiErrorPopup((isOK) =>
+                        {
+                            OnClickDownloadAssets(titleView);
+                            return;
+                        });*/
+                        // Debug.LogException(e);
                     } finally {
-                        jobFinished = true;
+                        //   if (!isError)
+                        //  {
+                        
+                        //  }
                     }
 
                 } else {
@@ -413,20 +531,40 @@ namespace com.snowballs.SWHJ.presenter
 
             bool OnData(HTTPRequest req, HTTPResponse res, byte[] dataFragment, int dataFragmentLength)
             {
+                if(res == null)
+                {
+                    return false;
+                }
+
                 if (res.IsSuccess) {
                     // 파일에 저장하고
                     var fs = req.Tag as System.IO.FileStream;
+
+                    SBDebug.Log("dataFragment : " + dataFragment.Length);
+                    SBDebug.Log("dataFragmentLength : " + dataFragmentLength);
+
                     fs.Write(dataFragment, 0, dataFragmentLength);
 
                     // 진행바를 그리고
                     this.position += (uint)dataFragmentLength;
+
+                   // this.prePosition = this.position;
+
                     float ratio = (float)this.position / (float)this.assetList.totalSize;
                     titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
                 }
+                else
+                {
+                    Debug.Log("OnData Fail");
+                }
+
                 return true;
             }
             yield return new WaitUntil(() => jobFinished);
         }
+
+        bool isError = false;
+
 
         private IEnumerator DummyWaitNetworkAvailableState()
         {
@@ -502,7 +640,6 @@ namespace com.snowballs.SWHJ.presenter
             }
             return retVal;
         }
-
 
         private IEnumerator LoadLoginScene()
         {

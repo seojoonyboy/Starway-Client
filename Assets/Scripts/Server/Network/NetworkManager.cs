@@ -48,9 +48,12 @@ namespace Snowballs.Network
         }
 
 		private AccessDto accessData;
-
-		public async void TestAssetLoader(Action callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
+		private int assetLoadRetryCount = 0;
+		
+		public async void TestAssetLoader(Action<bool> callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
 		{
+			bool isDownloadOccured = false;
+
 			PlayerSheetStorage playerSheetStorage =
 				GameStorage.Instance.GetStorage<PlayerSheetStorage>();
 
@@ -70,19 +73,40 @@ namespace Snowballs.Network
 				foreach (FileDto file in files)
 				{
 					// SBDebug.Log("TestAssetLoader 01 : " + file.filename);
-					
+
 					//내가 갖고있지 않은 파일인 경우
 					if (!playerSheetStorage.IsFileExist(file.filename, file.createdAt))
 					{
 						SBDebug.Log("<color=green>Update file.filename : </color>" + file.filename);
 						SBDebug.Log("<color=green>Update file.name : </color>" + file.name);
-						
+
 						targetToDownload?.Invoke(file);
 						var reqSrc = new TaskCompletionSource<byte[]>();
 						SBHttp.RequestFile(
 							new Uri(resourcePath + file.filename),
-							(code, data) => { 
+							(code, data) => {
+								if (data == null)
+								{
+									if (this.assetLoadRetryCount >= 5)
+									{
+										ViewController.OpenRestartGamePopup((isOk) =>
+										{
+											GameScene.Instance.OnRestart();
+										});
+									}
+									else
+									{
+										ViewController.OpenApiErrorPopup2((isOk) =>
+										{
+											//파일 url 다운로드 실패시 재귀호출
+											this.TestAssetLoader(callback, progress, targetToDownload);
+											this.assetLoadRetryCount++;
+										});
+									}
+									return;
+								}
 								reqSrc.TrySetResult(data);
+								this.assetLoadRetryCount = 0;
 							});
 						byte[] data = await reqSrc.Task;
 						if (data != null)
@@ -100,6 +124,8 @@ namespace Snowballs.Network
 						{
 							SBDebug.LogWarning(string.Format("{0} file not found!", file.name));
 						}
+
+						if (!isDownloadOccured) isDownloadOccured = true;
 					}
 					//내가 갖고 있는 파일인 경우
 					else
@@ -124,10 +150,10 @@ namespace Snowballs.Network
 					Debug.Log("item(Code:" + item.Code + ") - " + JsonUtility.ToJson(item, true));*
 				}*/
 
-				callback?.Invoke();
+				callback?.Invoke(isDownloadOccured);
 			}
 			else
-				callback?.Invoke();
+				callback?.Invoke(isDownloadOccured);
 		}
 
 		public void Open(Action initProcessCallback = null)
