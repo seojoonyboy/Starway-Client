@@ -246,7 +246,6 @@ namespace com.snowballs.SWHJ.presenter
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
             
-            titleView.downloadGaugeBar.UpdateSubLoadingLeftText("Loading");
             titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.TWO);
 
             networkManager.TestAssetLoader((isDownloadExist) =>
@@ -259,6 +258,8 @@ namespace com.snowballs.SWHJ.presenter
             (currentIndex, totalFileCount) =>
             {
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
+                titleView.downloadGaugeBar.UpdateSubLoadingLeftText("Loading");
+                
                 float ratio = ((float)currentIndex / totalFileCount);
                 titleView.UpdateLoadingText(
                     string.Format("")
