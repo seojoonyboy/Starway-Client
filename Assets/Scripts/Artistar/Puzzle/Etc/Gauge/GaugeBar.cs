@@ -20,14 +20,6 @@ public class GaugeBar : MonoBehaviour
         ONE,
         TWO
     }
-
-    private string[] progressPool1 = new string[]
-    {
-        "Loading",
-        "Loading.",
-        "Loading..",
-        "Loading..."
-    };
     
     private float curProgress = 0;
 
