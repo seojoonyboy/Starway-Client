@@ -9,7 +9,11 @@ public class GaugeBar : MonoBehaviour
     [SerializeField] private Image gaugeBarImage;
 
     [SerializeField] private Text loadingMsg;
-    [SerializeField] private Text subLoadingMsg;
+
+    [SerializeField] private GameObject subLoadingMsgGroup;
+    [SerializeField] private Text subLoadingLeftMsg;
+    [SerializeField] private Text subLoadingCenterMsg;
+    [SerializeField] private Text subLoadingRightMsg;
 
     public enum PROGRESSBARLEVEL
     {
@@ -25,25 +29,35 @@ public class GaugeBar : MonoBehaviour
         this.gaugeBarImage.fillAmount = ratio;
     }
 
-    public void UpdateSubLoadingMsg(PROGRESSBARLEVEL progressLevel, string additionalMsg)
+    public void UpdateSubLoadingLeftText(string message)
     {
-        this.subLoadingMsg.gameObject.SetActive(true);
-        this.subLoadingMsg.DOKill();
-        this.subLoadingMsg.text = String.Empty;
+        this.subLoadingLeftMsg.text = message;
+    }
+    
+    public void UpdateSubLoadingRightText(string message)
+    {
+        this.subLoadingRightMsg.text = message;
+    }
+
+    public void UpdateSubLoadingCenterText(PROGRESSBARLEVEL progressLevel)
+    {
+        this.subLoadingMsgGroup.gameObject.SetActive(true);
+        this.subLoadingCenterMsg.DOKill();
+        this.subLoadingCenterMsg.text = String.Empty;
         
         string fullMessage = String.Empty;
         switch (progressLevel)
         {
             case PROGRESSBARLEVEL.ONE:
-                fullMessage = additionalMsg + " Loading...";
+                fullMessage = "....";
                 break;
             case PROGRESSBARLEVEL.TWO:
-                fullMessage = additionalMsg + " Loading..";
+                fullMessage = "...";
                 break;
         }
         
-        this.subLoadingMsg
-            .DOText(fullMessage, 5f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart);
+        this.subLoadingCenterMsg
+            .DOText(fullMessage, 4).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart);
     }
 
     public void DisableLoadingMsg()
@@ -54,8 +68,9 @@ public class GaugeBar : MonoBehaviour
     private void OnDisable()
     {
         this.gaugeBarImage.fillAmount = 0;
-        this.subLoadingMsg.DOKill();
-        this.subLoadingMsg.text = String.Empty;
-        this.subLoadingMsg.gameObject.SetActive(false);
+        this.subLoadingCenterMsg.DOKill();
+        this.subLoadingCenterMsg.text = String.Empty;
+        
+        this.subLoadingMsgGroup.gameObject.SetActive(false);
     }
 }
