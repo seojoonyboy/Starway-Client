@@ -23,7 +23,7 @@ namespace com.snowballs.SWHJ.type
 		BackgroundSub = 7,	//서브배경
 		Effect = 8,             //이펙트
 	}
-	
+
 
 	// 언어.
 	public enum Language
@@ -53,9 +53,9 @@ namespace com.snowballs.SWHJ.type
 
 
 		InfiniteModeTicket = 12,
-		
+
 		SubscriptionGachaTicket = 13, //구독자 무료 뽑기 티켓
-		
+
 		Clover = 14,
 	}
     public enum CurveDirection
@@ -184,7 +184,7 @@ namespace com.snowballs.SWHJ.type
 		Level = 4,
 		BattleModeScore = 5,
 
-		Complete = 6, 
+		Complete = 6,
 	}
 
 	public enum FilterType
@@ -192,7 +192,7 @@ namespace com.snowballs.SWHJ.type
 		Grade,
 		Level,
 		Member,
-		Theme,		
+		Theme,
     }
 
 	public enum FilterListType
@@ -219,4 +219,21 @@ namespace com.snowballs.SWHJ.type
         Button,
         Icon,
     }
+
+	public enum ClientErrorType
+    {
+		TitleDownloadImageError = 50001,
+
+		AssetLoaderError= 50002,
+		AssetLoaderErrorCountOver = 50003,
+
+		AssetListNull = 50004,
+
+		CheckPositionError = 50005,
+
+		TermsWebViewError = 50006,
+
+
+		ResourceDataDownloadException = 50007,
+	}
 }

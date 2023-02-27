@@ -111,17 +111,7 @@ public static class ApiExceptionController
                     // 재시도 가능한 api.
                     if (resData.error.canRetry)
                     {
-                        if (LoadingIndicator.IsShow)
-                        {
-                            LoadingIndicator.Hide();
-                        }
-                        ViewController.OpenApiErrorPopup((isOk) =>
-                        {
-                          //  if (isOk)
-                         //   {
-                                ApiExceptionController.RetryRequest(request, reqData);
-                         //   }
-                        });
+                        ApiExceptionController.OpenApiErrorRetryPopup(resData.code, request, reqData);
                     }
                     // 재시도 가능하지 않은 api라 
                     else
@@ -129,12 +119,9 @@ public static class ApiExceptionController
                         // 재실행 시키는 팝업 띄운다..
                         if (resData.error.needRestart)
                         {
-                            ViewController.OpenRestartGamePopup((isOk) =>
+                            ViewController.OpenRestartGamePopup(resData.code, (isOk) =>
                             {
-                               // if (isOk)
-                               // {
-                                    GameScene.Instance.OnRestart();
-                              //  }
+                                GameScene.Instance.OnRestart();
                             });
                         }
                     }
@@ -144,34 +131,40 @@ public static class ApiExceptionController
             else
             {
                 SBDebug.Log("request.Response.StatusCode = " + request.Response.StatusCode);
+
+                ApiExceptionController.OpenApiErrorRetryPopup(request.Response.StatusCode, request, reqData);
             }
         }
         else if (request.State == HTTPRequestStates.ConnectionTimedOut)
         {
             SBDebug.Log("HTTPRequestStates.ConnectionTimedOut");
-            // 코드 추가 예정.
+
+            ApiExceptionController.OpenApiErrorRetryPopup((int)request.State, request, reqData);
         }
         else if (request.State == HTTPRequestStates.TimedOut)
         {
             SBDebug.Log("HTTPRequestStates.TimedOut");
-            // 코드 추가 예정.
+
+            ApiExceptionController.OpenApiErrorRetryPopup((int)request.State, request, reqData);
         }
         else if (request.State == HTTPRequestStates.Error)
         {
             SBDebug.Log("HTTPRequestStates.Error");
 
-            if (LoadingIndicator.IsShow)
-            {
-                LoadingIndicator.Hide();
-            }
-            ViewController.OpenApiErrorPopup((isOk) =>
-            {
-               // if (isOk)
-             //   {
-                    ApiExceptionController.RetryRequest(request, reqData);
-             //   }
-            });
+            ApiExceptionController.OpenApiErrorRetryPopup((int)request.State, request, reqData);
         }
+    }
+
+    public static void OpenApiErrorRetryPopup<T>(int errorCode, HTTPRequest request, RequestDto<T> reqData)
+    {
+        if (LoadingIndicator.IsShow)
+        {
+            LoadingIndicator.Hide();
+        }
+        ViewController.OpenApiErrorPopup(errorCode, (isOk) =>
+        {
+            ApiExceptionController.RetryRequest(request, reqData);
+        });
     }
 
     public static bool IsCheckExcept(ResponseCode code)

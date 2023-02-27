@@ -32,7 +32,7 @@ public static class ViewController
         {
             return param;
         }*/
-        
+
         param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Small);
 
         param.LTPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Small);
@@ -217,7 +217,7 @@ public static class ViewController
 
                 itemParam.background = (isEvent) ? TextureController.GetTexturePath(eventData.GetStoreResourceByGoodsImage()) : data.ProductImagePath;
                 itemParam.bannerImage = data.GoodsBannerImagePath;
-                
+
                 itemParam.payment = PaymentItem.None;
 
                 string sku = string.Empty;
@@ -227,7 +227,7 @@ public static class ViewController
 #elif UNITY_IOS
                 sku = data.StoreData.AppleSku;
 #endif
-                itemParam.price = (PurchaseController.GetProductInfo(sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + data.InAppPriceKo.ConvertCommaString(); 
+                itemParam.price = (PurchaseController.GetProductInfo(sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + data.InAppPriceKo.ConvertCommaString();
 
                 if (isEvent)
                 {
@@ -543,11 +543,11 @@ public static class ViewController
 
         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
         param.yesBtnLocaleCode = 636;
-        
+
         int gradeCount = 2;
         int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
 
-      
+
         List<string> gradeDataList = new List<string>();
         for (int i = 0; i < gradeCount; i++)
         {
@@ -749,7 +749,7 @@ public static class ViewController
                 {
                     themeItems.Add(themeItem);
                 }
-                
+
             }
             catch (Exception e)
             {
@@ -759,7 +759,7 @@ public static class ViewController
 
         foreach (var list in selectedList)
         {
-            GameStorage.ThemeStorage.ThemeListFilterling(ref themeItems, list.Key, list.Value);        
+            GameStorage.ThemeStorage.ThemeListFilterling(ref themeItems, list.Key, list.Value);
         }
 
         GameStorage.ThemeStorage.ThemeListSorting(ref themeItems, (SortType)GameStorage.MyCardThemeSortType, (OrderType)GameStorage.MyCardThemeOrderType);
@@ -966,8 +966,8 @@ public static class ViewController
     public static void OpenBuyHeartPopup(Action callback = null, bool needMoveToShopScene = false)
     {
         BuyHeartPopup.Params popup = new BuyHeartPopup.Params();
-        
-        //GameScene 상단 하트 + 버튼을 통한 접근시 팝업코드가 다르다. 
+
+        //GameScene 상단 하트 + 버튼을 통한 접근시 팝업코드가 다르다.
         if (!needMoveToShopScene) popup.Code = 31;
         else popup.Code = 16;
 
@@ -979,10 +979,10 @@ public static class ViewController
 
         popup.data = SBDataSheet.Instance.StagePurchaseInfo[4];
         popup.price = SBDataSheet.Instance.StagePurchaseInfo[4].PriceValue.ConvertCommaString();
-        
+
         int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[4].PriceItem;
         int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
-        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode]; 
+        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode];
         popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
 
         var recommendStoreDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(popup.Code);
@@ -991,7 +991,7 @@ public static class ViewController
         {
             int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
             var recommendData = recommendStoreDataPool[rndIndex];
-            
+
             if (recommendData != null)
             {
                 popup.recommendStoreData = recommendData;
@@ -1002,10 +1002,10 @@ public static class ViewController
                 popup.packageParam = null;
             }
         }
-        
+
         popup.revokeText = LocaleController.GetSystemLocale(26);
         popup.needMoveToShopScene = needMoveToShopScene;
-        
+
 
         Popup.Load("BuyHeartPopup", popup, (pop, result) =>
         {
@@ -1028,10 +1028,10 @@ public static class ViewController
 
         popup.data = SBDataSheet.Instance.StagePurchaseInfo[9];
         popup.price = SBDataSheet.Instance.StagePurchaseInfo[9].PriceValue.ConvertCommaString();
-        
+
         int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[9].PriceItem;
         int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
-        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode]; 
+        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode];
         popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
 
         var recommendStoreDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(popup.Code);
@@ -1040,7 +1040,7 @@ public static class ViewController
         {
             int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
             var recommendData = recommendStoreDataPool[rndIndex];
-            
+
             if (recommendData != null)
             {
                 popup.recommendStoreData = recommendData;
@@ -1051,7 +1051,7 @@ public static class ViewController
                 popup.packageParam = null;
             }
         }
-        
+
         popup.revokeText = LocaleController.GetSystemLocale(26);
 
         Popup.Load("BuyCloverPopup", popup, (pop, result) =>
@@ -1100,15 +1100,15 @@ public static class ViewController
     {
         BuyDiamondListPopup.Params popup = new BuyDiamondListPopup.Params();
         popup.Code = 102;
-        
+
         var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-        
+
         popup.diamondStoreDataList = GameStorage.StoreStorage.DiamondStoreDisplayList;
         popup.diamondViewParams = ViewController.GetShopDiamondParam();
-        
+
         popup.revokeText = LocaleController.GetSystemLocale(26);
         popup.packageParam = null;
-        
+
         Popup.Load("BuyDiamondListPopup", popup, (pop, result) =>
         {
             if (callback != null)
@@ -1150,12 +1150,12 @@ public static class ViewController
 
         popup.contextLocaleCode = data[0].DesLocale;
         popup.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
-        
+
         int itemProductionCode = popup.data.PriceItem;
         int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
-        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode]; 
+        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode];
         popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
-        
+
         popup.buyButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
 
         popup.revokeText = LocaleController.GetSystemLocale(26);
@@ -1593,7 +1593,7 @@ public static class ViewController
     }
 
     public static void OpenNotEnoughPopup(
-        int popupCode, 
+        int popupCode,
         RecommendInPopupType recommendInPopupType,
         Action<bool> callback = null)
     {
@@ -1605,11 +1605,11 @@ public static class ViewController
         popup.contextLocaleCode = data[0].DesLocale;
         popup.yesBtnLocaleCode = data[1].DesLocale;
         popup.isCloseBtnNeed = true;
-        
+
         popup.recommendStoreData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
         var recommendData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
         popup.packageParam = ViewController.GetPackageParam(recommendData);
-        
+
         popup.iconPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
 
         Popup.Load("System/NotEnoughPopup", popup, (pop, result) =>
@@ -1683,14 +1683,16 @@ public static class ViewController
     }
 
 
-    public static void OpenApiErrorPopup(Action<bool> callback = null)
+    public static void OpenApiErrorPopup(int errorCode, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
         if (SBDataSheet.Instance.SystemLocale == null)
         {
             popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
-            popup.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            string locale = LocaleController.GetBuiltInLocale(12);
+            popup.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, errorCode) : locale;
 
             popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(9);
         }
@@ -1701,6 +1703,7 @@ public static class ViewController
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
             popup.contextLocaleCode = data[0].DesLocale;
+            popup.contextArgs = new string[] { errorCode.ToString() };
             popup.yesBtnLocaleCode = data[1].DesLocale;
         }
 
@@ -1713,14 +1716,16 @@ public static class ViewController
         });
     }
 
-    public static void OpenApiErrorPopup2(Action<bool> callback = null)
+    public static void OpenApiErrorPopup2(int errorCode, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
         if (SBDataSheet.Instance.SystemLocale == null)
         {
             popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6) + ".";
-            popup.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            string locale = LocaleController.GetBuiltInLocale(12);
+            popup.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, errorCode) : locale;
 
             popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(9);
         }
@@ -1731,6 +1736,7 @@ public static class ViewController
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
             popup.contextLocaleCode = data[0].DesLocale;
+            popup.contextArgs = new string[] { errorCode.ToString() };
             popup.yesBtnLocaleCode = data[1].DesLocale;
         }
 
@@ -1743,14 +1749,15 @@ public static class ViewController
         });
     }
 
-    public static void OpenRestartGamePopup(Action<bool> callback = null)
+    public static void OpenRestartGamePopup(int errorCode, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
         if (SBDataSheet.Instance.SystemLocale == null)
         {
             popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
-            popup.dummyContext = LocaleController.GetBuiltInLocale(13);
+            string locale = LocaleController.GetBuiltInLocale(13);
+            popup.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, errorCode) : locale;
 
             popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
         }
@@ -1761,6 +1768,7 @@ public static class ViewController
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
             popup.contextLocaleCode = data[0].DesLocale;
+            popup.contextArgs = new string[] { errorCode.ToString() };
             popup.yesBtnLocaleCode = data[1].DesLocale;
         }
 
