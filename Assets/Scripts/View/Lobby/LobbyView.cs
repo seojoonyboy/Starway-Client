@@ -194,10 +194,7 @@ namespace com.snowballs.SWHJ.client.view
             this.passIconObj = passIconObj;
 
             var passInfo = SBDataSheet.Instance.PassInfo[passID];
-            if(passInfo.IconRes==50)
-            {
-                passInfo.IconRes = 69;
-            }
+
             EventResource iconRes = passInfo.GetEventResourceByIconRes();
             WWWFile.DownloadPath downloadPath = TextureController.GetTexturePath(iconRes);
 
