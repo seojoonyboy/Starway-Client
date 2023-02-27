@@ -117,7 +117,7 @@ namespace com.snowballs.SWHJ.presenter
             yield return WaitRequestResourceDataList();
 
 #if !BUILTIN_RESOURCE
-            msg = "DOWNLOAD...";
+            msg = "";
             titleView.UpdateLoadingText(msg);
 #endif
             yield return WaitResourceDataDownload(titleView);
@@ -247,11 +247,9 @@ namespace com.snowballs.SWHJ.presenter
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
             
-            titleView.downloadGaugeBar.UpdateSubLoadingMsg(
-                GaugeBar.PROGRESSBARLEVEL.ONE, 
-                "Assets"
-            );
-            
+            titleView.downloadGaugeBar.UpdateSubLoadingLeftText("Loading");
+            titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.TWO);
+
             networkManager.TestAssetLoader((isDownloadExist) =>
             {
                 // 리소스 다운로드가 발생한 경우 ScoreMode 썸네일을 초기화한다.
@@ -264,8 +262,10 @@ namespace com.snowballs.SWHJ.presenter
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
                 float ratio = ((float)currentIndex / totalFileCount);
                 titleView.UpdateLoadingText(
-                    string.Format("DOWNLOAD..")
+                    string.Format("")
                 );
+                
+                titleView.downloadGaugeBar.UpdateSubLoadingRightText(currentIndex + "/" + totalFileCount);
                 titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
             },
             dto => { });
@@ -419,10 +419,11 @@ namespace com.snowballs.SWHJ.presenter
                 // 있으면 다운로드 한다.
                 if (null != this.assetList && 0 < this.assetList.totalSize) {
                     titleView.downloadGaugeBar.gameObject.SetActive(true);
-                    titleView.downloadGaugeBar.UpdateSubLoadingMsg(
-                        GaugeBar.PROGRESSBARLEVEL.TWO, 
-                        "Resources"
-                    );
+                    
+                    titleView.downloadGaugeBar.UpdateSubLoadingLeftText("Loading");
+                    titleView.downloadGaugeBar.UpdateSubLoadingRightText("0/1");
+                    titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.ONE);
+                    
                     this.position = 0;
 
                     isError = false;

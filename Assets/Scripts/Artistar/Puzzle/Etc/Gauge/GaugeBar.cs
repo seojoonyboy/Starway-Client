@@ -9,18 +9,19 @@ using UnityEngine.UI;
 public class GaugeBar : MonoBehaviour
 {
     [SerializeField] private Image gaugeBarImage;
-    [SerializeField] private RectTransform gaugeBarRect;
-    
-    [SerializeField] private TextMeshProUGUI loadingMsg;
-    [SerializeField] private TextMeshProUGUI subLoadingMsg;
-    [SerializeField] private TextMeshProUGUI headerText;
+    [SerializeField] private Text loadingMsg;
+
+    [SerializeField] private GameObject subLoadingMsgGroup;
+    [SerializeField] private Text subLoadingLeftMsg;
+    [SerializeField] private Text subLoadingCenterMsg;
+    [SerializeField] private Text subLoadingRightMsg;
 
     public enum PROGRESSBARLEVEL
     {
         ONE,
         TWO
     }
-    
+
     private float curProgress = 0;
 
     public void UpdateLoadingRatioGauge(float ratio)
@@ -29,30 +30,43 @@ public class GaugeBar : MonoBehaviour
         this.gaugeBarImage.fillAmount = ratio;
     }
 
-    public void UpdateSubLoadingMsg(PROGRESSBARLEVEL progressLevel, string additionalMsg)
+    public void UpdateSubLoadingLeftText(string message)
     {
-        this.subLoadingMsg.gameObject.SetActive(true);
-        this.subLoadingMsg.DOKill();
-        
+        this.subLoadingLeftMsg.text = message;
+    }
+
+    public void UpdateSubLoadingRightText(string message)
+    {
+        this.subLoadingRightMsg.text = message;
+    }
+
+    public void UpdateSubLoadingCenterText(PROGRESSBARLEVEL progressLevel)
+    {
+        this.subLoadingMsgGroup.gameObject.SetActive(true);
+        this.subLoadingCenterMsg.DOKill();
+        this.subLoadingCenterMsg.text = String.Empty;
+
         string fullMessage = String.Empty;
         switch (progressLevel)
         {
             case PROGRESSBARLEVEL.ONE:
-                fullMessage = additionalMsg + " Loading...";
+                fullMessage = "....";
                 break;
             case PROGRESSBARLEVEL.TWO:
-                fullMessage = additionalMsg + " Loading..";
+                fullMessage = "...";
                 break;
         }
-        
-        this.subLoadingMsg
-            .DOText(fullMessage, 5f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart);
+
+        this.subLoadingCenterMsg
+            .DOText(fullMessage, 4).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart);
     }
 
     private void OnDisable()
     {
         this.gaugeBarImage.fillAmount = 0;
-        this.subLoadingMsg.DOKill();
-        this.subLoadingMsg.gameObject.SetActive(false);
+        this.subLoadingCenterMsg.DOKill();
+        this.subLoadingCenterMsg.text = String.Empty;
+
+        this.subLoadingMsgGroup.gameObject.SetActive(false);
     }
 }
