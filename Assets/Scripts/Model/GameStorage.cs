@@ -700,6 +700,8 @@ namespace com.snowballs.SWHJ.client.model
             set
             {
                 this.heart.value = value;
+                if (this.heart.value < 0) this.heart.value = 0;
+                
                 Debug.Log(string.Format("<color=red>하트 변경 {0}개</color>", value));
             }
         }
