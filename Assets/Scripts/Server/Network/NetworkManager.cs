@@ -13,6 +13,7 @@ using com.snowballs.SWHJ.client.view;
 using static Snowballs.Network.SBHttp;
 using com.snowballs.SWHJ.presenter;
 using System.Net;
+using com.snowballs.SWHJ.type;
 
 namespace Snowballs.Network
 {
@@ -89,14 +90,14 @@ namespace Snowballs.Network
 								{
 									if (this.assetLoadRetryCount >= 5)
 									{
-										ViewController.OpenRestartGamePopup((isOk) =>
+										ViewController.OpenRestartGamePopup((int)ClientErrorType.AssetLoaderErrorCountOver, (isOk) =>
 										{
 											GameScene.Instance.OnRestart();
 										});
 									}
 									else
 									{
-										ViewController.OpenApiErrorPopup2((isOk) =>
+										ViewController.OpenApiErrorPopup2((int)ClientErrorType.AssetLoaderError, (isOk) =>
 										{
 											//파일 url 다운로드 실패시 재귀호출
 											this.TestAssetLoader(callback, progress, targetToDownload);
@@ -1076,7 +1077,7 @@ namespace Snowballs.Network
 				SBDebug.Log("OnPageErrorReceived !!");
 				webView.Hide();
 
-				ViewController.OpenApiErrorPopup2((isOk) =>
+				ViewController.OpenApiErrorPopup2((int)ClientErrorType.TermsWebViewError, (isOk) =>
 				{
 					if (webView != null)
 					{

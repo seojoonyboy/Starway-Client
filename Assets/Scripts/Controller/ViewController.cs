@@ -911,14 +911,16 @@ public static class ViewController
     }
 
 
-    public static void OpenApiErrorPopup( Action<bool> callback = null)
+    public static void OpenApiErrorPopup(int errorCode, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
         if (SBDataSheet.Instance.SystemLocale == null)
         {
             popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
-            popup.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            string locale = LocaleController.GetBuiltInLocale(12);
+            popup.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, errorCode) : locale;
 
             popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(9);
         }
@@ -929,6 +931,7 @@ public static class ViewController
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
             popup.contextLocaleCode = data[0].DesLocale;
+            popup.contextArgs = new string[] { errorCode.ToString() };
             popup.yesBtnLocaleCode = data[1].DesLocale;
         }
 
@@ -941,14 +944,16 @@ public static class ViewController
         });
     }
     
-    public static void OpenApiErrorPopup2(Action<bool> callback = null)
+    public static void OpenApiErrorPopup2(int errorCode, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
         if (SBDataSheet.Instance.SystemLocale == null)
         {
             popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6) + ".";
-            popup.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            string locale = LocaleController.GetBuiltInLocale(12);
+            popup.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, errorCode) : locale;
 
             popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(9);
         }
@@ -959,6 +964,7 @@ public static class ViewController
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
             popup.contextLocaleCode = data[0].DesLocale;
+            popup.contextArgs = new string[] { errorCode.ToString() };
             popup.yesBtnLocaleCode = data[1].DesLocale;
         }
 
@@ -971,14 +977,15 @@ public static class ViewController
         });
     }
 
-    public static void OpenRestartGamePopup(Action<bool> callback = null)
+    public static void OpenRestartGamePopup(int errorCode, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
 
         if (SBDataSheet.Instance.SystemLocale == null)
         {
             popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
-            popup.dummyContext = LocaleController.GetBuiltInLocale(13);
+            string locale = LocaleController.GetBuiltInLocale(13);
+            popup.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, errorCode) : locale;
 
             popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
         }
@@ -989,6 +996,7 @@ public static class ViewController
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
             popup.contextLocaleCode = data[0].DesLocale;
+            popup.contextArgs = new string[] { errorCode.ToString() };
             popup.yesBtnLocaleCode = data[1].DesLocale;
         }
 

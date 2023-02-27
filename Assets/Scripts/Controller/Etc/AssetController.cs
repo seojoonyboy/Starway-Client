@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.type;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,7 +37,7 @@ public static class AssetController
             if (request.result != UnityWebRequest.Result.Success)
             {
                 SBDebug.Log("Download title image error : " + request.result);
-                ViewController.OpenApiErrorPopup((isOk) =>
+                ViewController.OpenApiErrorPopup((int)ClientErrorType.TitleDownloadImageError, (isOk) =>
                 {
                     request.Dispose();
                     

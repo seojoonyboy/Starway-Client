@@ -417,14 +417,17 @@ namespace com.snowballs.SWHJ.presenter
             GameRank.GetRank100((rankDto) =>
             {
                 LoadingIndicator.Hide();
-                
-                RankingPopup.Params p = new RankingPopup.Params();
-                p.Code = 71;
-                p.rankDto = rankDto.data;
-                Popup.Load("Ranking/RankingPopup", p, (popup, result) =>
+
+                if (rankDto != null && (ResponseCode)rankDto.code == ResponseCode.OK)
                 {
-                    
-                });
+                    RankingPopup.Params p = new RankingPopup.Params();
+                    p.Code = 71;
+                    p.rankDto = rankDto.data;
+                    Popup.Load("Ranking/RankingPopup", p, (popup, result) =>
+                    {
+
+                    });
+                }
             });
         }
 
