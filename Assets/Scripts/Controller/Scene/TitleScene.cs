@@ -248,7 +248,7 @@ namespace com.snowballs.SWHJ.presenter
             
             titleView.downloadGaugeBar.UpdateSubLoadingMsg(
                 GaugeBar.PROGRESSBARLEVEL.ONE, 
-                "Resources"
+                "Assets"
             );
             
             networkManager.TestAssetLoader((isDownloadExist) =>
@@ -420,7 +420,7 @@ namespace com.snowballs.SWHJ.presenter
                     titleView.downloadGaugeBar.gameObject.SetActive(true);
                     titleView.downloadGaugeBar.UpdateSubLoadingMsg(
                         GaugeBar.PROGRESSBARLEVEL.TWO, 
-                        "Assets "
+                        "Resources"
                     );
                     this.position = 0;
 
