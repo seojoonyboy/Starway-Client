@@ -57,7 +57,7 @@ public class GaugeBar : MonoBehaviour
         }
         
         this.subLoadingCenterMsg
-            .DOText(fullMessage, 4).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart);
+            .DOText(fullMessage, 2).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart);
     }
 
     public void DisableLoadingMsg()
