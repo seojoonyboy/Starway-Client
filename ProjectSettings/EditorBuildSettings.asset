@@ -44,4 +44,6 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/TestNetwork.unity
     guid: 6ecbd99c598764543bd2cc595d37c9e0
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: f178cf7430256ca449e5395cc00bbb92, type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: 6bcb5c1e546dba441860f8f23f7ac8fa, type: 2}

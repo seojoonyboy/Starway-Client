@@ -56,7 +56,7 @@ public static class PostBuildTrigger
 
         plist.root.CreateArray("UIBackgroundModes").AddString("remote-notification");
 
-        plist.root.SetString("NSUserTrackingUsageDescription", "사용자 또는 장치를 추적하기 위해, 앱 관련 데이터에 액세스하기 위해 사용자 권한을 요청합니다.");
+        plist.root.SetString("NSUserTrackingUsageDescription", "Requests for the user permission to access the app-related data in order to track the user or the device.");
 
         plist.WriteToFile(plistPath);
 
