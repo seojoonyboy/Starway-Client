@@ -168,7 +168,10 @@ namespace com.snowballs.SWHJ.presenter
             Popup.Params p = new Popup.Params();
 
             p.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
-            p.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            string locale = LocaleController.GetBuiltInLocale(12);
+            p.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, (int)ClientErrorType.NotNetworkConnection) : locale;
+
             p.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
 
             if (!isNetworkAvailable)

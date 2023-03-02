@@ -145,5 +145,7 @@ namespace com.snowballs.SWHJ.type
 
 
 		ResourceDataDownloadException = 50007,
+
+		NotNetworkConnection = 50008,
 	}
 }

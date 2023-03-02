@@ -1106,5 +1106,22 @@ public static class ViewController
         });
     }
 
+    public static void OpenNetworkUnAvailablePopup()
+    {
+        Popup.Params p = new Popup.Params();
+
+        p.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
+
+        string locale = LocaleController.GetBuiltInLocale(12);
+
+        p.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, (int)ClientErrorType.NotNetworkConnection) : locale;
+        p.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
+
+        Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
+        {
+            GameScene.Instance.OnRestart();
+        }));
+    }
+
 
 }

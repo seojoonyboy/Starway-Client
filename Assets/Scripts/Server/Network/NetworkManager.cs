@@ -502,24 +502,31 @@ namespace Snowballs.Network
 		{
 			SBHttp.RequestAccess((access) =>
 			{
-				VersionDto version  = null;
-				string curVersion = Application.version;
-				foreach (VersionDto item in access.versions)
+				//accessUrl 에 통신 실패.
+				if (access == null)
 				{
-					// 접속 정보에서 현재 버전에 해당 되는 정보를 찾음
-					int minDiff = item.min == null ? 1 : SBString.versionDiff(curVersion, item.min);
-					int maxDiff = item.max == null ? 1 : SBString.versionDiff(item.max, curVersion);
-					if (minDiff + maxDiff > 0)
-					{
-						version = item;
-						break;
-					}
+					ViewController.OpenNetworkUnAvailablePopup();
 				}
+				else
+				{
+					VersionDto version = null;
+					string curVersion = Application.version;
+					foreach (VersionDto item in access.versions)
+					{
+						// 접속 정보에서 현재 버전에 해당 되는 정보를 찾음
+						int minDiff = item.min == null ? 1 : SBString.versionDiff(curVersion, item.min);
+						int maxDiff = item.max == null ? 1 : SBString.versionDiff(item.max, curVersion);
+						if (minDiff + maxDiff > 0)
+						{
+							version = item;
+							break;
+						}
+					}
 
-				accessData = access;
+					accessData = access;
 
-				StartCoroutine(CheckVersionData(access, version, callback));
-
+					StartCoroutine(CheckVersionData(access, version, callback));
+				}
 			});
 		}
 
@@ -566,13 +573,18 @@ namespace Snowballs.Network
 				queueSrc.TrySetResult(response);
 			});
 			QueueDto queue = await queueSrc.Task;
-			if (queue.remainedNo > 0)
+			if (queue != null)
 			{
-				// 반복 시켜야 하지만 테스트 코드이니 패스
+				if (queue.remainedNo > 0)
+				{
+					// 반복 시켜야 하지만 테스트 코드이니 패스
+				}
 			}
 
 			// 서버 정보(타임존, 오프셋 등) 동기화
 			var infoSrc = new TaskCompletionSource<bool>();
+
+			bool infoSrcSuccess = false;
 			Entry.Info((response) =>
 			{
 				if ((ResponseCode)response.code != ResponseCode.OK)
@@ -585,11 +597,15 @@ namespace Snowballs.Network
 					SBTime.Instance.SetTimeOffset(response.data.timeOffset);
 					GameStorage.ADStorage.IsADEnable = response.data.adEnabled;
 					infoSrc.TrySetResult(true);
+					infoSrcSuccess = true;
 				}
 			});
 			bool infoRes = await infoSrc.Task;
-			if (!infoRes)
-				return;
+
+			while(!infoSrcSuccess)
+            {
+				await Task.Yield();
+			}
 
 			// API 서버로 로그인
 			var tokenSrc = new TaskCompletionSource<bool>();
@@ -624,6 +640,9 @@ namespace Snowballs.Network
 			//	GameStorage.UserAccountLanguage = (Application.systemLanguage == SystemLanguage.Korean) ? com.snowballs.SWHJ.type.Language.ko : com.snowballs.SWHJ.type.Language.en;
 
 			authReq.data.device = device;
+
+			bool getTokenSuccess = false;
+
 			Auth.GetToken(authReq, (response) =>
 			{
 				if ((ResponseCode)response.code != ResponseCode.OK)
@@ -631,18 +650,29 @@ namespace Snowballs.Network
 					tokenSrc.TrySetResult(false);
 					return;
 				}
+
 				configs.SetToken(auth, response.data);
 				tokenSrc.TrySetResult(true);
+				getTokenSuccess = true;
+
 			});
 			bool tokenRes = await tokenSrc.Task;
 
-			if(!tokenRes)
-            {
-				return;
-            }
+			while (!getTokenSuccess)
+			{
+				await Task.Yield();
+			}
+			/*	if(!tokenRes)
+				{
+					return;
+				}*/
 
 			if (isNewAccount)
 			{
+				if (LoadingIndicator.IsShow)
+				{
+					LoadingIndicator.Hide();
+				}
 				OpenNicknamePopup();
 			}
 			else
@@ -652,6 +682,10 @@ namespace Snowballs.Network
 				{
 					if ((ResponseCode)response.code == ResponseCode.AuthNeedInit)
 					{
+						if (LoadingIndicator.IsShow)
+						{
+							LoadingIndicator.Hide();
+						}
 						OpenNicknamePopup();
 					}
 					else
