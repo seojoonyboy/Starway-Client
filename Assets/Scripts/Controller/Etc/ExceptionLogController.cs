@@ -41,7 +41,6 @@ namespace com.snowballs.Controller.LogMonitor
         private void Awake()
         {
             Instance = this;
-            this.isAlphaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("alpha");
         }
 
         private void OnDestroy()
@@ -66,6 +65,8 @@ namespace com.snowballs.Controller.LogMonitor
             
             Reset();
             Application.logMessageReceived += HandleLog;
+            
+            this.isAlphaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
         }
 
         public void Close()

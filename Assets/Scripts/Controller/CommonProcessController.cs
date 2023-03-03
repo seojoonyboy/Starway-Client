@@ -427,6 +427,8 @@ public static class CommonProcessController
             }
             else
             {
+                if (!SBDataSheet.Instance.VoiceResource.ContainsCode(bgmCode)) return null;
+                
                 path = AssetPathController.PATH_FOLDER_ASSETS +
                        SBDataSheet.Instance.VoiceResource[bgmCode].Address;
                 path = string.Format("file://{0}", path);
@@ -442,6 +444,9 @@ public static class CommonProcessController
         get
         {
             int bgmCode = 10001;
+            
+            if (!SBDataSheet.Instance.VoiceResource.ContainsCode(bgmCode)) return null;
+            
             string path = AssetPathController.PATH_FOLDER_ASSETS +
                           SBDataSheet.Instance.VoiceResource[bgmCode].Address;
             path = string.Format("file://{0}", path);
