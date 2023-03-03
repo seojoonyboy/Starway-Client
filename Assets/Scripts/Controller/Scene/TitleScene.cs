@@ -10,6 +10,7 @@ using ICSharpCode.SharpZipLib.Zip;
 using BestHTTP;
 
 using Artistar.Puzzle.Network;
+using com.snowballs.Controller.LogMonitor;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
@@ -52,7 +53,6 @@ namespace com.snowballs.SWHJ.presenter
         private void ResizingCanvas()
         {
             this.SetState(STATE.ResizingCanvas);
-
             resolutionController.Open(() =>
             {
                 if (GameStorage.UID != 0)
@@ -159,6 +159,8 @@ namespace com.snowballs.SWHJ.presenter
                 StartCoroutine(GameScene.Instance.AudioController.InitLobbyBGM());
                 GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
 
+                this.OpenExceptionLogger();
+                
                 //튜토리얼 매니저 설정
                 yield return this.TutorialManagerOpen();
                 yield return new WaitForSeconds(0.5f);
@@ -202,10 +204,6 @@ namespace com.snowballs.SWHJ.presenter
                 Popup.Load("Network/NetworkUnAvailablePopup", p, ((popup, result) =>
                 {
                     GameScene.Instance.OnRestart();
-                    /**SceneController.OpenScene(SceneController.Scene.EntryScene, () =>
-                    {
-                        Destroy(GameScene.Instance.gameObject);
-                    });*/
                 }));
             }
             yield return new WaitUntil(() => isNetworkAvailable);
@@ -232,6 +230,11 @@ namespace com.snowballs.SWHJ.presenter
             });
 
             yield return new WaitUntil(() => isFinished);
+        }
+
+        private void OpenExceptionLogger()
+        {
+            ExceptionLogController.Instance.Open();
         }
 
         private IEnumerator DownloadTitleImagesAndVideos()

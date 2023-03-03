@@ -155,4 +155,7 @@ public static class AssetPathController
     
     public static readonly string commitHashFilePath = "Assets/Scripts/Generated";
     public static readonly string commitHashFileName = "Commit.txt";
+
+    public static readonly StringBuilder INGAME_LOG_FILE_PATH = 
+        new StringBuilder(Application.persistentDataPath + "/IngameLog.json");
 }

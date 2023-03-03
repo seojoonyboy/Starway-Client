@@ -12,6 +12,7 @@ using TMPro;
 using Artistar.Puzzle.Core;
 
 using com.snowballs.Controller;
+using com.snowballs.Controller.LogMonitor;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.view.ingame;
@@ -126,6 +127,9 @@ public class InGameController : BaseController
     // Start is called before the first frame update
     void Start()
     {
+        ExceptionLogController.Instance
+            .BeginLog(ExceptionLogController.LogType.INGAME);
+        
         isLocked = false;
         isGameOverPopupAppeared = false;
         isWorkCardSkill = false;
