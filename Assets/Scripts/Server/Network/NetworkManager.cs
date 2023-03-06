@@ -722,6 +722,13 @@ namespace Snowballs.Network
 									OpenNicknamePopup();
 								});
 							}
+							else if((ResponseCode)response.code == ResponseCode.GamePlayerNicknameIsTooShortOrTooLong)
+							{
+								ViewController.OpenConfirmPopup(10, (isOk) =>
+								{
+									OpenNicknamePopup();
+								});
+							}
 							else if ((ResponseCode)response.code == ResponseCode.GamePlayerDuplicateNickname)
 							{
 								ViewController.OpenConfirmPopup(11, (isOk) =>
