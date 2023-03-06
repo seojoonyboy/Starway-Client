@@ -229,6 +229,10 @@ public class AudioController : MonoBehaviour
 
             CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSoundEffect.clip.length));
         }
+        else
+        {
+            onFinished?.Invoke();
+        }
 
         IEnumerator _InvokeAfter(Action cb, float sec)
         {
