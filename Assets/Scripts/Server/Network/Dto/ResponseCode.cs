@@ -240,6 +240,14 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameIsGuest = 1103,
+		
+		/// <summary>
+		/// <para>GamePlayerNicknameIsTooShortOrTooLong</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GamePlayerNicknameIsTooShortOrTooLong = 1104,
 
 		/// <summary>
 		/// <para>GameTimeToReceiveHasPassed</para>
