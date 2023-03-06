@@ -408,6 +408,13 @@ public class RenewMyinfoPopup : Popup
                                         this.Show();
                                     });
                                 }
+                                else if((ResponseCode)_res.code == ResponseCode.GamePlayerNicknameIsTooShortOrTooLong)
+                                {
+                                    ViewController.OpenConfirmPopup(10, (isOk) =>
+                                    {
+                                        this.Show();
+                                    });
+                                }
                                 else if ((ResponseCode)_res.code == ResponseCode.GamePlayerDuplicateNickname)
                                 {
                                     this.Hide();
