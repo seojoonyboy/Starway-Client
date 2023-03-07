@@ -20,7 +20,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
-
+using Snowballs.Network;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -88,6 +88,8 @@ public class InGameController : BaseController
     [SerializeField] private MoveCountZeroEffectView moveCountZeroEffectView;
     [SerializeField] private NoBlockToSwapEffectView noBlockToSwapEffectView;
     public NoBlockToSwapEffectView NoBlockToSwapEffectView => this.noBlockToSwapEffectView;
+
+    [SerializeField] private GameObject testButtonGroup;
     
     private Coroutine skillCoroutine;
     private BlockCounting blockCounting;
@@ -209,6 +211,8 @@ public class InGameController : BaseController
         //GameStorage.PlayerStorage.Diamond = 0;
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
+        bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
+        this.testButtonGroup.SetActive(isBetaServer && isTestStageMode);
         //end test code
     }
 
@@ -300,8 +304,21 @@ public class InGameController : BaseController
             this.skillText.text = string.Format("{0}/{1}", value, this.stage.skillFeverMax);
             preSkillValue = value;
         }
-        
-        this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
+
+        if (!isTestStageMode)
+        {
+            this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
+        }
+        else
+        {
+            this._canSkillActive = true;
+            this.canShowGaugeEffect = true;
+            
+            foreach (IngameCardSmallView cardView in this.CardViews)
+            {
+                cardView.isUsed = false;
+            }
+        }
 
 #if UNITY_EDITOR
         if (Input.GetKey(KeyCode.LeftShift))
@@ -873,27 +890,31 @@ public class InGameController : BaseController
         Popup.Load("Ingame/ResultSuccessPopup", p, (popup, result) =>
         {
             List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-
+                
             int loadingImageIndex = UnityEngine.Random.Range(1, 16);
             var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                
             pathList.Add(imagePath);
-
-            IngameDesPopup.Params ingameDescParams = new IngameDesPopup.Params();
-            ingameDescParams.isLockBackButton = true;
-            ingameDescParams.imagePath = imagePath;
-            ingameDescParams.interval = 4f;
-            ingameDescParams.stageLevel = selectedStageDto.level;
+                
             TextureController.PreloadTexture(pathList, (result) =>
             {
-                Popup.Load("Loading/IngameLoadingPopup", ingameDescParams, (popup, result) =>
+                //로비로 이동
+                IngameDesPopup.Params p = new IngameDesPopup.Params();
+                p.interval = -1f;
+                p.stageLevel = selectedStageDto.level;
+                p.imagePath = imagePath;
+                p.isLockBackButton = true;
+                
+                Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                { }, (popup) =>
                 {
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () =>
+                    CoroutineTaskManager.AddTask(WaitTask(2f, () =>
                     {
-                        GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
-                    });
-                            
-                    GameScene.Instance.UnLockBackButton();
-                    Input.multiTouchEnabled = true;
+                        SceneController.OpenScene(SceneController.Scene.Lobby, () => { popup.Close(); });
+
+                        GameScene.Instance.UnLockBackButton();
+                        Input.multiTouchEnabled = true;
+                    }));
                 });
             });
         });

@@ -60,6 +60,8 @@ public class CardSkillController : BaseController
             case 1: type = BlockType.Rocket; break;
             case 2: type = BlockType.Bomb; break;
             case 3: type = BlockType.Mirrorball; break;
+            case 4: type = BlockType.PaperPlane; break;
+            case 5: type = BlockType.ShootingStar; break;
         }
 
         // TODO: 사용한 아이템 차감 루틴을 넣어주세요.
