@@ -32,8 +32,6 @@ public class InGameController : BaseController
     public GameObject SkillBar;
     public TextMeshProUGUI skillText;
 
-    public GameObject[] turns = new GameObject[2];
-    public Sprite[] numbers = new Sprite[10];
     public TextMeshProUGUI[] clears = new TextMeshProUGUI[3];
 
     public IngameCardSmallView[] CardViews;
@@ -48,6 +46,7 @@ public class InGameController : BaseController
     public static int selectedScoreModeInfoCode;
     public static bool isScoreModeSelected = false;
     public static string prevRecordedScoreStrValue;                        //기록된 이전 스코어 정보
+    public static bool isTestStageMode = false;
 
     // 세팅 메뉴 관련
     [Header("Setting Menu")]
@@ -786,6 +785,12 @@ public class InGameController : BaseController
         if(this.isGameOverPopupAppeared) return;
         this.isGameOverPopupAppeared = true;
 
+        if (isTestStageMode)
+        {
+            this.OnTestStageResult();
+            return;
+        }
+
         if (this.stage.mode == Mode.NormalAndTime)
         {
             this.IngameAnimController.AppearGameOverAnim(() => { OpenPopup(); });
@@ -852,6 +857,46 @@ public class InGameController : BaseController
                 }
             });
         }
+    }
+
+    private void OnTestStageResult()
+    {
+        ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
+        p.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
+        p.stage = this.stage;
+        p.stageMode = this.stage.mode;
+        p.isLockBackButton = true;
+        p.Code = 26;
+        p.resultKind = StageScoreState.COMPLETE;
+        p.ingameController = this;
+
+        Popup.Load("Ingame/ResultSuccessPopup", p, (popup, result) =>
+        {
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+            int loadingImageIndex = UnityEngine.Random.Range(1, 16);
+            var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+            pathList.Add(imagePath);
+
+            IngameDesPopup.Params ingameDescParams = new IngameDesPopup.Params();
+            ingameDescParams.isLockBackButton = true;
+            ingameDescParams.imagePath = imagePath;
+            ingameDescParams.interval = 4f;
+            ingameDescParams.stageLevel = selectedStageDto.level;
+            TextureController.PreloadTexture(pathList, (result) =>
+            {
+                Popup.Load("Loading/IngameLoadingPopup", ingameDescParams, (popup, result) =>
+                {
+                    SceneController.OpenScene(SceneController.Scene.Lobby, () =>
+                    {
+                        GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                    });
+                            
+                    GameScene.Instance.UnLockBackButton();
+                    Input.multiTouchEnabled = true;
+                });
+            });
+        });
     }
     
     public void RequestPaymentItemConsumeProtocol(int stagePurchaseInfoCode, int priceValue, ArrayList textures)
@@ -1391,6 +1436,12 @@ public class InGameController : BaseController
     
     public void OnClickToLobby()
     {
+        if (isTestStageMode)
+        {
+            this.OnTestStageResult();
+            return;
+        }
+        
         //스테이지 클리어 이후로는 로비로 나가기 버튼 클릭을 차단한다.
         if(stage.IsCleared) return;
         
@@ -1664,6 +1715,12 @@ public class InGameController : BaseController
 
     private void OpenStageClearPopup()
     {
+        if (isTestStageMode)
+        {
+            this.OnTestStageResult();
+            return;
+        }
+        
         if(this.isGameOverPopupAppeared) return;
         this.isGameOverPopupAppeared = true;
         

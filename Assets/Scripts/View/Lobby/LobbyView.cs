@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using com.snowballs.SWHJ.presenter;
+using Snowballs.Network;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 
@@ -24,6 +25,7 @@ namespace com.snowballs.SWHJ.client.view
         public InfiniteModeButtonView infiniteModeButtonView;
 
         [SerializeField] private GameObject[] targetToHideUIs;
+        [SerializeField] private GameObject testStageBtn;
         
         public LobbySubMenu leftSubMenu;
         public LobbySubMenu rightSubMenu;
@@ -203,6 +205,12 @@ namespace com.snowballs.SWHJ.client.view
                 this.passKeyIconTexture = newTexture;
                 this.DoEvent(EVENT.PassIconInit);
             });
+        }
+        
+        public void InitTestStageBtn()
+        {
+            var isAlphaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
+            this.testStageBtn.SetActive(isAlphaServer);
         }
     }
 }

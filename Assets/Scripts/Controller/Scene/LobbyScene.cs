@@ -163,6 +163,9 @@ namespace com.snowballs.SWHJ.presenter
             MoveEffect.GoodsViewEffect(MoveEffect.MOVETYPE.Goods,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
             
             this.CheckScoreModeButtonState();
+            
+            LobbyView lobbyView = mainSceneView as LobbyView;
+            if (lobbyView != null) lobbyView.InitTestStageBtn();
         }
 
         public void CheckScoreModeButtonState()
@@ -796,6 +799,7 @@ namespace com.snowballs.SWHJ.presenter
         private void OnIngameBtnClicked(int evt, object go)
         {
             InGameController.isScoreModeSelected = false;
+            InGameController.isTestStageMode = false;
             
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             
@@ -838,20 +842,6 @@ namespace com.snowballs.SWHJ.presenter
                     .CollectionAddress;
                 stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
             }
-            //else if (this._nextPlayInfo.stageMode == StageMode.HARD)
-            //{
-            //    string stageFileLocaleAddress = SBDataSheet.Instance
-            //        .ChallengeStage[this._nextPlayInfo.stageLevel]
-            //        .CollectionAddress;
-            //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
-            //}
-            //else if (this._nextPlayInfo.stageMode == StageMode.STARWAY)
-            //{
-            //    string stageFileLocaleAddress = SBDataSheet.Instance
-            //        .ChallengeStage[this._nextPlayInfo.stageLevel]
-            //        .CollectionAddress;
-            //    stageFilePath = AssetPathController.PATH_FOLDER_ASSETS + stageFileLocaleAddress;
-            //}
 
             try {
                 string json = String.Empty;
@@ -2446,6 +2436,15 @@ namespace com.snowballs.SWHJ.presenter
                 SBDebug.Log("RequestTask finished");
                 cb?.Invoke();
             }
+        }
+        
+        public void OnTestStageBtnClick()
+        {
+            BeforeStartTestStagePopup.Params p = new BeforeStartTestStagePopup.Params();
+            Popup.Load("Ingame/TestStage/BeforeStartTestStagePopup", p, (popup, result) =>
+            {
+                
+            });
         }
     }
 }
