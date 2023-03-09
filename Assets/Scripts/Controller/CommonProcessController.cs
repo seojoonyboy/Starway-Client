@@ -499,13 +499,22 @@ public static class CommonProcessController
         if (Uri == null)
             return;
 
-        if (Uri.Contains("http://") || Uri.Contains("https://"))
+        // 웹뷰로 띄울때.
+        if (Uri.Contains("WebView:"))
         {
-            ViewController.OpenWebView(Uri, () =>
+            ViewController.OpenWebView(Uri.Replace("WebView:", ""), () =>
             {
 
             });
             return;
+        }
+        else
+        {
+            if (Uri.Contains("http://") || Uri.Contains("https://"))
+            {
+                Application.OpenURL(Uri);
+                return;
+            }
         }
 
         string mainUri = string.Empty;
@@ -566,7 +575,7 @@ public static class CommonProcessController
         bool isClose = false;
 
 
-        if (Uri.Contains("http://") || Uri.Contains("https://"))
+        if (Uri.Contains("http://") || Uri.Contains("https://") || Uri.Contains("WebView:"))
         {
             return false;
         }
