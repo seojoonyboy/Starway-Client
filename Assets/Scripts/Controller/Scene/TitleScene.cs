@@ -12,6 +12,7 @@ using BestHTTP;
 using Artistar.Puzzle.Network;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.type;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -190,7 +191,10 @@ namespace com.snowballs.SWHJ.presenter
             Popup.Params p = new Popup.Params();
 
             p.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
-            p.dummyContext = LocaleController.GetBuiltInLocale(12);
+
+            string locale = LocaleController.GetBuiltInLocale(12);
+            p.dummyContext = (locale.Contains("{0}")) ? string.Format(locale, (int)ClientErrorType.NotNetworkConnection) : locale;
+
             p.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
 
             if (!isNetworkAvailable)
@@ -320,7 +324,7 @@ namespace com.snowballs.SWHJ.presenter
                 this.assetList = await GetAssetsList.Request(appName, assetServerName, currentVersion);
                 if (null == this.assetList) {
                     Debug.Log("에셋 다운로드 정보를 얻을 수 없습니다.");
-                    ViewController.OpenApiErrorPopup((isOK) => {
+                    ViewController.OpenApiErrorPopup((int)ClientErrorType.AssetListNull, (isOK) => {
                         StartCoroutine(Initialize(true));
 
                     });
@@ -360,7 +364,7 @@ namespace com.snowballs.SWHJ.presenter
                         request.OnStreamingData = null;
                         request.Dispose();
                         fs.Close();
-                        ViewController.OpenApiErrorPopup((isOk) =>
+                        ViewController.OpenApiErrorPopup((int)ClientErrorType.CheckPositionError, (isOk) =>
                         {
                             callback();
                         });
@@ -464,7 +468,7 @@ namespace com.snowballs.SWHJ.presenter
                                 isError = true;
                                 SBDebug.Log("SDJ ZZ : " + e.Message);
 
-                                ViewController.OpenApiErrorPopup((isOK) =>
+                                ViewController.OpenApiErrorPopup((int)ClientErrorType.ResourceDataDownloadException, (isOK) =>
                                 {
                                     if (coroutine != null)
                                     {

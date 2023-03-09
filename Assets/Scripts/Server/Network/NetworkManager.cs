@@ -13,6 +13,7 @@ using com.snowballs.SWHJ.client.view;
 using static Snowballs.Network.SBHttp;
 using com.snowballs.SWHJ.presenter;
 using System.Net;
+using com.snowballs.SWHJ.type;
 
 namespace Snowballs.Network
 {
@@ -89,14 +90,14 @@ namespace Snowballs.Network
 								{
 									if (this.assetLoadRetryCount >= 5)
 									{
-										ViewController.OpenRestartGamePopup((isOk) =>
+										ViewController.OpenRestartGamePopup((int)ClientErrorType.AssetLoaderErrorCountOver, (isOk) =>
 										{
 											GameScene.Instance.OnRestart();
 										});
 									}
 									else
 									{
-										ViewController.OpenApiErrorPopup2((isOk) =>
+										ViewController.OpenApiErrorPopup2((int)ClientErrorType.AssetLoaderError, (isOk) =>
 										{
 											//파일 url 다운로드 실패시 재귀호출
 											this.TestAssetLoader(callback, progress, targetToDownload);
@@ -501,24 +502,31 @@ namespace Snowballs.Network
 		{
 			SBHttp.RequestAccess((access) =>
 			{
-				VersionDto version = null;
-				string curVersion = Application.version;
-				foreach (VersionDto item in access.versions)
+				//accessUrl 에 통신 실패.
+				if (access == null)
 				{
-					// 접속 정보에서 현재 버전에 해당 되는 정보를 찾음
-					int minDiff = item.min == null ? 1 : SBString.versionDiff(curVersion, item.min);
-					int maxDiff = item.max == null ? 1 : SBString.versionDiff(item.max, curVersion);
-					if (minDiff + maxDiff > 0)
-					{
-						version = item;
-						break;
-					}
+					ViewController.OpenNetworkUnAvailablePopup();
 				}
+				else
+				{
+					VersionDto version = null;
+					string curVersion = Application.version;
+					foreach (VersionDto item in access.versions)
+					{
+						// 접속 정보에서 현재 버전에 해당 되는 정보를 찾음
+						int minDiff = item.min == null ? 1 : SBString.versionDiff(curVersion, item.min);
+						int maxDiff = item.max == null ? 1 : SBString.versionDiff(item.max, curVersion);
+						if (minDiff + maxDiff > 0)
+						{
+							version = item;
+							break;
+						}
+					}
 
-				accessData = access;
+					accessData = access;
 
-				StartCoroutine(CheckVersionData(access, version, callback));
-
+					StartCoroutine(CheckVersionData(access, version, callback));
+				}
 			});
 		}
 
@@ -1193,7 +1201,7 @@ namespace Snowballs.Network
 				SBDebug.Log("OnPageErrorReceived !!");
 				webView.Hide();
 
-				ViewController.OpenApiErrorPopup2((isOk) =>
+				ViewController.OpenApiErrorPopup2((int)ClientErrorType.TermsWebViewError, (isOk) =>
 				{
 					if (webView != null)
 					{

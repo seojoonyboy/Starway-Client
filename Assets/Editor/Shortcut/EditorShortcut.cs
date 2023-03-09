@@ -39,10 +39,19 @@ public class EditorShortcut : EditorWindow
     [MenuItem("Shortcuts/Delete All PlayerPrefs &0", false, 4)]
     static void DeleteAllPlayerPrefs()
     {
-        if(EditorUtility.DisplayDialog("", "모든 PlayerPrefs 삭제를 진행하시겠습니까?", "OK", "CANCEL"))
+        if (EditorUtility.DisplayDialog("", "모든 PlayerPrefs 삭제를 진행하시겠습니까?", "OK", "CANCEL"))
         {
+
+            int currentVersion = 0;
+            if (PlayerPrefs.HasKey("AssetVersion"))
+            {
+                currentVersion = PlayerPrefs.GetInt("AssetVersion");
+            }
+
             PlayerPrefs.DeleteAll();
             EditorUtility.DisplayDialog("성공", "모든 PlayerPrefs 삭제 완료.", "OK");
+
+            PlayerPrefs.SetInt("AssetVersion", currentVersion);
         }
     }
 
@@ -55,8 +64,12 @@ public class EditorShortcut : EditorWindow
             if (Directory.Exists(Application.persistentDataPath))
             {
                 Directory.Delete(Application.persistentDataPath, true);
+                if (PlayerPrefs.HasKey("AssetVersion"))
+                {
+                    PlayerPrefs.DeleteKey("AssetVersion");
+                }
                 EditorUtility.DisplayDialog("성공", "PersistentDataPath 폴더 삭제 완료.", "OK");
-            }         
+            }
         }
     }
 
