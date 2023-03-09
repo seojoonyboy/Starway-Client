@@ -9,12 +9,12 @@ using UnityEngine.UI;
 public class GaugeBar : MonoBehaviour
 {
     [SerializeField] private Image gaugeBarImage;
-    [SerializeField] private Text loadingMsg;
+    [SerializeField] private TextMeshProUGUI loadingMsg;
 
     [SerializeField] private GameObject subLoadingMsgGroup;
-    [SerializeField] private Text subLoadingLeftMsg;
-    [SerializeField] private Text subLoadingCenterMsg;
-    [SerializeField] private Text subLoadingRightMsg;
+    [SerializeField] private TextMeshProUGUI subLoadingLeftMsg;
+    [SerializeField] private TextMeshProUGUI subLoadingCenterMsg;
+    [SerializeField] private TextMeshProUGUI subLoadingRightMsg;
 
     public enum PROGRESSBARLEVEL
     {
