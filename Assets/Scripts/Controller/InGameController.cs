@@ -20,6 +20,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
+using DG.Tweening;
 using Snowballs.Network;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -128,6 +129,8 @@ public class InGameController : BaseController
     // Start is called before the first frame update
     void Start()
     {
+        DOTween.KillAll();
+        
         ExceptionLogController.Instance
             .BeginLog(ExceptionLogController.LogType.INGAME);
         
