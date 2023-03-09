@@ -496,6 +496,8 @@ namespace com.snowballs.SWHJ.presenter
         {
             AcquiredItemDto resultData = null;
 
+            bool isErrorSkip = false;
+
             Action<Action> action = (reward) =>
             {
                 GachaPopup.Params p = GetGachaPopupParam(resultData);
@@ -507,6 +509,8 @@ namespace com.snowballs.SWHJ.presenter
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
                 p.confirmText = LocaleController.GetSystemLocale(105);
                 p.bonusText = LocaleController.GetSystemLocale(106);*/
+
+                p.isErrorSkipVideo = isErrorSkip;
 
                 GameScene.Instance.LockBackButton();
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
@@ -743,9 +747,12 @@ namespace com.snowballs.SWHJ.presenter
                                 }
                                 else
                                 {
-                                    StartCoroutine(PrepareVideo(() =>
+                                    StartCoroutine(PrepareVideo((isSkip) =>
                                     {
                                         LoadingIndicator.Hide();
+
+                                        isErrorSkip = isSkip;
+
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
@@ -834,6 +841,8 @@ namespace com.snowballs.SWHJ.presenter
 
             AcquiredItemDto resultData = null;
 
+            bool isErrorSkip = false;
+
             Action<Action> action = (reward) =>
             {
                 GachaPopup.Params p = GetGachaPopupParam(resultData);
@@ -845,6 +854,8 @@ namespace com.snowballs.SWHJ.presenter
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
                 p.confirmText = LocaleController.GetSystemLocale(105);
                 p.bonusText = LocaleController.GetSystemLocale(106);*/
+
+                p.isErrorSkipVideo = isErrorSkip;
 
                 GameScene.Instance.LockBackButton();
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
@@ -989,9 +1000,12 @@ namespace com.snowballs.SWHJ.presenter
                                 }
                                 else
                                 {
-                                    StartCoroutine(PrepareVideo(() =>
+                                    StartCoroutine(PrepareVideo((isSkip) =>
                                     {
                                         LoadingIndicator.Hide();
+
+                                        isErrorSkip = isSkip;
+
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
@@ -1079,6 +1093,8 @@ namespace com.snowballs.SWHJ.presenter
 
             AcquiredItemDto resultData = null;
 
+            bool isErrorSkip = false;
+
             Action<Action> action = (reward) =>
             {
 
@@ -1093,6 +1109,9 @@ namespace com.snowballs.SWHJ.presenter
                 p.bonusText = LocaleController.GetSystemLocale(106);*/
 
                 //GameScene.Instance.LockBackButton();
+
+                p.isErrorSkipVideo = isErrorSkip;
+
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
                 {
                     if (result.isOnOk)
@@ -1154,9 +1173,12 @@ namespace com.snowballs.SWHJ.presenter
                                     }
                                     else
                                     {
-                                        StartCoroutine(PrepareVideo(() =>
+                                        StartCoroutine(PrepareVideo((isSkip) =>
                                         {
                                             LoadingIndicator.Hide();
+
+                                            isErrorSkip = isSkip;
+
                                             action(() =>
                                             {
                                                 // 얻은 상품을 셋팅한다.
@@ -1188,6 +1210,9 @@ namespace com.snowballs.SWHJ.presenter
         public void OnGachaPremium(GameObject go)
         {
             AcquiredItemDto resultData = null;
+
+            bool isErrorSkip = false;
+
             Action<Action> action = (reward) =>
             {
                 GachaPopup.Params p = GetGachaPopupParam(resultData);
@@ -1199,6 +1224,8 @@ namespace com.snowballs.SWHJ.presenter
                 p.skipGachaText = LocaleController.GetSystemLocale(104);
                 p.confirmText = LocaleController.GetSystemLocale(105);
                 p.bonusText = LocaleController.GetSystemLocale(106);*/
+
+                p.isErrorSkipVideo = isErrorSkip;
 
                 GameScene.Instance.LockBackButton();
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
@@ -1448,9 +1475,12 @@ namespace com.snowballs.SWHJ.presenter
                                 }
                                 else
                                 {
-                                    StartCoroutine(PrepareVideo(() =>
+                                    StartCoroutine(PrepareVideo((isSkip) =>
                                     {
                                         LoadingIndicator.Hide();
+
+                                        isErrorSkip = isSkip;
+
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
@@ -1535,7 +1565,7 @@ namespace com.snowballs.SWHJ.presenter
 
         }
 
-        protected IEnumerator PrepareVideo(Action callback)
+        protected IEnumerator PrepareVideo(Action<bool> callback)
         {
             bool bgVideoError = false;
             bool frontVideoError = false;
@@ -1560,19 +1590,18 @@ namespace com.snowballs.SWHJ.presenter
                 if (frontVideoError || bgVideoError)
                 {
                     SBDebug.Log("Test 004");
-                    callback();
+                    callback(true);
                     yield break;
                 }
                 
                 yield return null;
             }
-
             /*while (!this.selectCardView.VideoPlayerBg.isPrepared)
             {
                 yield return null;
             }*/
 
-            callback();
+            callback(false);
         }
 
         public enum VideoType
