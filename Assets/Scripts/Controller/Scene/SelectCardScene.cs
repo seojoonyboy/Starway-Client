@@ -1535,15 +1535,35 @@ namespace com.snowballs.SWHJ.presenter
 
         }
 
-
-
         protected IEnumerator PrepareVideo(Action callback)
         {
+            bool bgVideoError = false;
+            bool frontVideoError = false;
             this.selectCardView.VideoPlayer.Prepare();
             this.selectCardView.VideoPlayerBg.Prepare();
-
-            while (!this.selectCardView.VideoPlayer.isPrepared || !this.selectCardView.VideoPlayerBg.isPrepared)
+            this.selectCardView.VideoPlayer.errorReceived += (source, message) =>
             {
+                frontVideoError = true;
+                SBDebug.Log("Test 001");
+            };
+            this.selectCardView.VideoPlayerBg.errorReceived += (source, message) =>
+            {
+                bgVideoError = true;
+                SBDebug.Log("Test 002");
+            };
+            
+            SBDebug.Log("Test 003");
+
+            while (!this.selectCardView.VideoPlayer.isPrepared || 
+                   !this.selectCardView.VideoPlayerBg.isPrepared)
+            {
+                if (frontVideoError || bgVideoError)
+                {
+                    SBDebug.Log("Test 004");
+                    callback();
+                    yield break;
+                }
+                
                 yield return null;
             }
 
