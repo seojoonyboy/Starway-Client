@@ -463,8 +463,11 @@ namespace com.snowballs.SWHJ.presenter
 
             this.duplicateCheck[TYPE.Mileage] = true;
             this.duplicateCheck[TYPE.GoldDia] = true;
-            
-            if (!duplicateCheck[TYPE.Recommend]) return;
+
+            if (go != null)
+            {
+                if (!duplicateCheck[TYPE.Recommend]) return;
+            }
             ShopScene.shopCheck = true;
             ShopScene.effectCheck = false;
 

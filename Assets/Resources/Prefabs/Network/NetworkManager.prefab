@@ -42,7 +42,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e308b0a7d3ffc4eb48e126f665f78602, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   AccessInfoURL: https://swat-asset-dev.snowballs.kr/access/sbswateez-beta.json
   LoginKey: d6bc5039b6b37c1f987788f88ec8cc36

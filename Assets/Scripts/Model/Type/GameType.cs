@@ -169,6 +169,25 @@ namespace com.snowballs.SWHJ.type
 		Special = 2,
     }
 
+	public enum ClientErrorType
+	{
+		TitleDownloadImageError = 50001,
+
+		AssetLoaderError = 50002,
+		AssetLoaderErrorCountOver = 50003,
+
+		AssetListNull = 50004,
+
+		CheckPositionError = 50005,
+
+		TermsWebViewError = 50006,
+
+
+		ResourceDataDownloadException = 50007,
+
+		NotNetworkConnection = 50008,
+	}
+
 	public enum EnjoyCardType
     {
 		Mine = 1,

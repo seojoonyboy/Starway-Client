@@ -37,7 +37,7 @@ public class InGameController : BaseController
 
     public IngameCardSmallView[] CardViews;
     public Transform[] cardWorldPos;
-    
+
     // 스테이지 정보
     [HideInInspector]
     public static StageDto selectedStageDto;                    //기존 모드인 경우 [노말, 스타웨이, 무한] 세팅
@@ -66,17 +66,17 @@ public class InGameController : BaseController
     [SerializeField] private IngameNormalAndTimeModeUIView normalAndTimeModeUIView;
     [SerializeField] private IngameNormalModeUIView normalModeUIView;
     [SerializeField] private IngameTimeAttackModeUIView timeAttackModeUIView;
-    
+
     [Header("Skill 발동 관련")]
     [SerializeField] private IngameRotationCardSkillController rotationCardSkillController;
     [SerializeField] private IngameCardSkillController normalCardSkillController;
-    
+
     [SerializeField] private Animator skillActiveAnim;
     [SerializeField] private AnimationEventController skillAnimEventController;
-    
+
     [SerializeField] private CardSkillController cardSkillController;
     [SerializeField] private CardLargeView animCardView;
-    
+
     [SerializeField] private Sprite textImage_kr;
     [SerializeField] private Sprite textImage_en;
     [SerializeField] private Image skillTextImage;
@@ -91,7 +91,7 @@ public class InGameController : BaseController
     public NoBlockToSwapEffectView NoBlockToSwapEffectView => this.noBlockToSwapEffectView;
 
     [SerializeField] private GameObject testButtonGroup;
-    
+
     private Coroutine skillCoroutine;
     private BlockCounting blockCounting;
 
@@ -103,7 +103,7 @@ public class InGameController : BaseController
 
     [SerializeField] private IngameAnimController ingameAnimController;
     public IngameAnimController IngameAnimController => this.ingameAnimController;
-    
+
     // 게임 STATE
     public enum STATE
     {
@@ -113,7 +113,7 @@ public class InGameController : BaseController
         InGame = 2,
         GameOver = 10
     }
-    
+
     void Awake()
     {
         // 프레임 레이트를 설정한다.
@@ -130,14 +130,14 @@ public class InGameController : BaseController
     void Start()
     {
         DOTween.KillAll();
-        
+
         ExceptionLogController.Instance
             .BeginLog(ExceptionLogController.LogType.INGAME);
-        
+
         isLocked = false;
         isGameOverPopupAppeared = false;
         isWorkCardSkill = false;
-        
+
         // this.sceneIndex = SceneManager.GetActiveScene().buildIndex;
 
         // 스테이지 정보 갱신 델리게이트
@@ -146,7 +146,7 @@ public class InGameController : BaseController
         // 스테이지를 로딩 한다.
         if (!InGameController.isScoreModeSelected) this.LoadStage();
         else this.LoadScoreModeStage();
-        
+
         this.UpdateMoveCountUI();
 
         // Swap 이후 모든 블록 처리가 끝난 시점에 대한 Delegate
@@ -172,10 +172,10 @@ public class InGameController : BaseController
             portraitViewParams.mainImage = null;
             portraitView.Refresh(portraitViewParams);
         }
-        
+
 
         CoroutineTaskManager.AddTask(this.InitSkillCards());
-        
+
         this.SetBoosterItems();
 
         this.RefreshBGMButton();
@@ -203,7 +203,7 @@ public class InGameController : BaseController
         else if (this.stage.mode == Mode.TimeAttack)
         {
             this.ingameAnimController.AppearStartAnim(() => { });
-            
+
             var signal = new CancellableSignal(() => { return this == null; });
             CoroutineTaskManager.AddTask(UpdateRemainTimeUITask(signal));
         }
@@ -237,7 +237,7 @@ public class InGameController : BaseController
                 this.selectedUpperUIView = this.normalAndTimeModeUIView;
             }
         }
-        
+
         this.selectedUpperUIView.gameObject.SetActive(true);
     }
 
@@ -260,30 +260,30 @@ public class InGameController : BaseController
 
     void RefreshBGMButton()
     {
-        this.bgmImage.color = (AudioController.IsSoundBGM) ? 
-            new Color32(255, 255, 255, 255) : 
+        this.bgmImage.color = (AudioController.IsSoundBGM) ?
+            new Color32(255, 255, 255, 255) :
             new Color32(90, 90, 90, 255);
-        
-        this.bgmImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundBGM) ? 
-            new Color32(0, 0, 0, 255) : 
+
+        this.bgmImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundBGM) ?
+            new Color32(0, 0, 0, 255) :
             new Color32(255, 255, 255, 255);
     }
 
     void RefreshSoundEffectButton()
     {
-        this.soundEffectImage.color = (AudioController.IsSoundEffect) ? 
-            new Color32(255, 255, 255, 255) : 
+        this.soundEffectImage.color = (AudioController.IsSoundEffect) ?
+            new Color32(255, 255, 255, 255) :
             new Color32(90, 90, 90, 255);
-        
-        this.soundEffectImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundEffect) ? 
-            new Color32(0, 0, 0, 255) : 
+
+        this.soundEffectImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundEffect) ?
+            new Color32(0, 0, 0, 255) :
             new Color32(255, 255, 255, 255);
     }
 
 
     private float playTime = 0;
     public float PlayTime => this.playTime;
-    
+
     private void Update()
     {
 #if UNITY_EDITOR
@@ -294,7 +294,7 @@ public class InGameController : BaseController
             else if(Input.GetKeyDown(KeyCode.D)) this.TestSkill(2);
         }
 #endif
-        
+
         playTime += Time.deltaTime;
 
 #if UNITY_ANDROID
@@ -316,7 +316,7 @@ public class InGameController : BaseController
         {
             this._canSkillActive = true;
             this.canShowGaugeEffect = true;
-            
+
             foreach (IngameCardSmallView cardView in this.CardViews)
             {
                 cardView.isUsed = false;
@@ -365,7 +365,7 @@ public class InGameController : BaseController
     int preSkillValue = -1;
 
     public static bool isLocked = true;
-    
+
     void BackKeyCheck()
     {
         if (Input.GetKeyDown(KeyCode.Escape) && !isLocked)
@@ -381,7 +381,7 @@ public class InGameController : BaseController
                         case STATE.InGame:
                             if (this.settingMenu.activeSelf)
                             {
-                                this.DeactiveSettingMenu(); 
+                                this.DeactiveSettingMenu();
                             }
                             else
                             {
@@ -424,7 +424,7 @@ public class InGameController : BaseController
         while (true)
         {
             if(this == null) yield break;
-            
+
             if (this.CanSkillActive)
             {
                 if (canShowGaugeEffect)
@@ -497,7 +497,7 @@ public class InGameController : BaseController
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var boosterItems = playerStorage.GetIngameSelectedItems();
         if(boosterItems == null) return;
-        
+
         foreach (PaymentItem boosterItem in boosterItems)
         {
             switch (boosterItem)
@@ -517,15 +517,15 @@ public class InGameController : BaseController
             }
         }
     }
-    
+
     private IEnumerator InitSkillCards()
     {
         if(isScoreModeSelected)
             yield return new WaitForSeconds(3.0f);
-        
+
         this.normalCardSkillController.gameObject.SetActive(false);
         this.rotationCardSkillController.gameObject.SetActive(false);
-        
+
         IngameCardSkillController.Params cardSkillControllerParam = new IngameCardSkillController.Params();
 
         BaseIngameCardSkillController skillController;
@@ -539,10 +539,10 @@ public class InGameController : BaseController
             this.rotationCardSkillController.gameObject.SetActive(true);
             skillController = this.rotationCardSkillController;
         }
-        
+
         cardSkillControllerParam.onClickCard = this.OnClickCard;
         cardSkillControllerParam.inGameController = this;
-        
+
         skillController.Init(cardSkillControllerParam);
     }
 
@@ -562,10 +562,10 @@ public class InGameController : BaseController
             stageController.lockInput = false;
             this.isWorkCardSkill = false;
             this.canShowGaugeEffect = true;
-            
+
             return;
         }
-        
+
         if(!isScoreModeSelected) cardParam.skillIcon.material = this.materialGrey;     //사용한 스킬 아이콘은 회색 처리
 
         //Note. 인게임 카드 스킬 발동 연출용 CardView 따로 만들 예정
@@ -590,16 +590,16 @@ public class InGameController : BaseController
         BaseIngameCardSkillController skillController = InGameController.isScoreModeSelected
             ? this.rotationCardSkillController
             : this.normalCardSkillController;
-        
+
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
         this.animCardView.GetBackground().enabled = false;
-        
+
         this.SkillActiveAnim(() =>
         {
             if (cardParam.cardSkillCode.HasValue)
             {
-                skillController.OnClickCard(                
-                    cardParam.cardSkillCode.Value, 
+                skillController.OnClickCard(
+                    cardParam.cardSkillCode.Value,
                     cardParam.cardSkillSet,
                     cardParam.cardTransform,
                     cardParam.skillTailPrefab,
@@ -659,9 +659,9 @@ public class InGameController : BaseController
 
         // 데쉬보드 초기 설정
         this.InitDashboard();
-        
+
         this.ChangeState(STATE.LoadStageFinished);
-        
+
         BaseController.stageController.delegateUpdateSeconds = this.UpdateSeconds;
         BaseController.stageController.delegateTimeout = this.OnTimeOut;
         BaseController.stageController.delegateCalcScore = this.CalcScore;
@@ -679,7 +679,7 @@ public class InGameController : BaseController
     {
         double battleLeaderCardTotalLevelScore = GameStorage.MyCardStorage.BattleLeaderCardTotalLevelScore;
         SBDebug.Log("SJW CALC #01 배틀 카드 추가 점수 : " + battleLeaderCardTotalLevelScore);
-        
+
         this.stage.score += (score + battleLeaderCardTotalLevelScore);      //블록 제거 점수 + 배틀 카드 장착 배율
         this.SelectedUpperUIView.UpdateScoreValue(this.stage.score);
         // SBDebug.Log("SJW #01 CurrentScore : " + this.stage.score);
@@ -745,13 +745,13 @@ public class InGameController : BaseController
             string json = String.Empty;
             if (File.Exists(stageFilePath))
             {
-                json = System.IO.File.ReadAllText(stageFilePath);   
+                json = System.IO.File.ReadAllText(stageFilePath);
             }
             else
             {
                 json = Resources.Load<TextAsset>(stageFilePath).text;
             }
-            
+
             JObject obj = JObject.Parse(json);
             // for UndoManager
             UndoManager.singleton.Clear();
@@ -785,7 +785,7 @@ public class InGameController : BaseController
     public void ChangeState(STATE newState)
     {
         if(this.CurrentState == newState) return;
-        
+
         Debug.Log(
             string.Format("<color=green>GameState Changed to {0}</color>", newState)
         );
@@ -796,10 +796,10 @@ public class InGameController : BaseController
                 this.OpenGameOverPopup();
                 break;
         }
-        
+
         this.currentState = newState;
     }
-    
+
     private void OpenGameOverPopup()
     {
         if(this.isGameOverPopupAppeared) return;
@@ -823,15 +823,15 @@ public class InGameController : BaseController
 
             //인게임 블록 터치 lock
             stageController.lockInput = true;
-    
+
             ArrayList textures = new ArrayList();
             for (int i = 0; i < this.stage.clears.Count; i++)
             {
-                Texture2D texture = 
+                Texture2D texture =
                     Resources.Load("Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type)) as Texture2D;
                 textures.Add(texture);
             }
-    
+
             //일반 스테이지가 아닌 경우
             if (isScoreModeSelected)
             {
@@ -843,11 +843,11 @@ public class InGameController : BaseController
                 }
                 return;
             }
-            
+
             MoveCountZeroEffectView.Params p = new MoveCountZeroEffectView.Params();
             if (playerStorage.Locale == "ko") { p.ImageIndex = 0; }
             else { p.ImageIndex = 1; }
-            
+
             if((selectedStageDto.mode == StageMode.INFINITE) || (selectedStageDto.mode == StageMode.CHALLENGE))
             {
                 //턴수 부족 연출을 먼저 보여주고...
@@ -858,10 +858,10 @@ public class InGameController : BaseController
                 });
                 return;
             }
-    
+
             //노말모드인 경우
             bool isFinalFailed = this.stage.retryCount > 2;
-    
+
             this.moveCountZeroEffectView.Play(p, () =>
             {
                 //이어하기 가능한 상황
@@ -893,12 +893,12 @@ public class InGameController : BaseController
         Popup.Load("Ingame/ResultSuccessPopup", p, (popup, result) =>
         {
             List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-                
+
             int loadingImageIndex = UnityEngine.Random.Range(1, 16);
             var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-                
+
             pathList.Add(imagePath);
-                
+
             TextureController.PreloadTexture(pathList, (result) =>
             {
                 //로비로 이동
@@ -907,7 +907,7 @@ public class InGameController : BaseController
                 p.stageLevel = selectedStageDto.level;
                 p.imagePath = imagePath;
                 p.isLockBackButton = true;
-                
+
                 Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                 { }, (popup) =>
                 {
@@ -922,13 +922,13 @@ public class InGameController : BaseController
             });
         });
     }
-    
+
     public void RequestPaymentItemConsumeProtocol(int stagePurchaseInfoCode, int priceValue, ArrayList textures)
     {
         LoadingIndicator.Show();
-        
+
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
+
         //이어하기에 따른 골드 소모 처리
         int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
             .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
@@ -936,11 +936,11 @@ public class InGameController : BaseController
 
         int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
         int beforeCurrency = GameStorage.PlayerStorage.GetCurrencyItemValue((PaymentItem)itemProductionCode);
-        
+
         StageChanceDto stageChanceDto =
             new StageChanceDto(
-                stagePurchaseInfoCode, 
-                buyNo, 
+                stagePurchaseInfoCode,
+                buyNo,
                 beforeCurrency
             );
 
@@ -954,36 +954,36 @@ public class InGameController : BaseController
         GameStage.BuyChance(stageChanceRequestDto, (responseDto) =>
         {
             LoadingIndicator.Hide();
-            
+
             //test code
             //responseDto.code = 400;
             //end test code
-            
+
             //골드 소모 처리 성공
             if ((ResponseCode)responseDto.code == ResponseCode.OK)
             {
                 LoadingIndicator.Show();
                 var acquiredItems = responseDto.data.acquiredItems;
-                
+
                 //획득하는 보상이 있는 경우 (2단계, 3단계 이어하기)
                 if ((acquiredItems != null) && (acquiredItems.Length > 0))
                 {
                     CommonProcessController.Ack(
-                        CommonProcessController.AckType.StagePurchase, 
-                        buyNo, 
-                        stagePurchaseInfoCode, 
+                        CommonProcessController.AckType.StagePurchase,
+                        buyNo,
+                        stagePurchaseInfoCode,
                         (ackResponse) =>
                         {
                             LoadingIndicator.Hide();
-                        
+
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {
                                 cardSkillController.OnClickContinue(this.stage.retryCount + 1);
                                 this.ChangeState(STATE.InGame);
-            
+
                                 this.stage.retryCount++;
                                 GameScene.Instance.sceneCam.enabled = false;
-                                
+
                                 playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
                                 isGameOverPopupAppeared = false;
                             }
@@ -994,13 +994,13 @@ public class InGameController : BaseController
                                 popup.dummyHeaderText = "Ack 실패!";
                                 popup.dummyContext = string.Format("에러 코드 : {0}", ackResponse.code);
                                 popup.isLockBackButton = true;
-                                
+
                                 Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
                                 {
                                     //로비로 이동
                                     GameScene.Instance.GoodsView.gameObject.SetActive(false);
                                     SceneController.OpenScene(SceneController.Scene.Lobby);
-                                    
+
                                     GameScene.Instance.UnLockBackButton();
                                     Input.multiTouchEnabled = true;
                                 });
@@ -1011,19 +1011,19 @@ public class InGameController : BaseController
                 else
                 {
                     LoadingIndicator.Hide();
-                    
+
                     GameStorage.PlayerStorage
                         .UpdateStagePurchaseCount(stagePurchaseInfoCode);
-                    
+
                     cardSkillController.OnClickContinue(this.stage.retryCount + 1);
                     this.ChangeState(STATE.InGame);
-            
+
                     this.stage.retryCount++;
                     GameScene.Instance.sceneCam.enabled = false;
-                
+
                     playerStorage.ConsumeGoods((PaymentItem)itemProductionCode, priceValue);
                     Debug.Log("After Consume Gold : " + playerStorage.Gold);
-                    
+
                     isGameOverPopupAppeared = false;
                 }
 
@@ -1046,7 +1046,7 @@ public class InGameController : BaseController
                         break;
                 }
 
-             
+
 
             }
             //골드 소모 처리 실패
@@ -1056,7 +1056,7 @@ public class InGameController : BaseController
                 if ((ResponseCode)responseDto.code == ResponseCode.GameCurrencyNotEnough)
                 {
                     LoadingIndicator.Hide();
-                    
+
                     int notEnoughPopupCode = 0;
                     if (itemProductionCode == (int)PaymentItem.Gold)
                     {
@@ -1081,7 +1081,7 @@ public class InGameController : BaseController
                     ConfirmPopup.Params networkErrorPopup = new ConfirmPopup.Params();
                     networkErrorPopup.dummyHeaderText = "Network Error";
                     networkErrorPopup.isLockBackButton = true;
-                    
+
                     if (playerStorage.Locale == "ko")
                     {
                         networkErrorPopup.dummyContext = "'응답 시간이 초과되었습니다. ";
@@ -1092,13 +1092,13 @@ public class InGameController : BaseController
                         networkErrorPopup.dummyContext = "'응답 시간이 초과되었습니다. ";
                         //networkErrorPopup.dummyContext = SBDataSheet.Instance.SystemLocale[27].EnUS;
                     }
-                
+
                     Popup.Load("System/ConfirmPopup", networkErrorPopup, (pop, result) =>
                     {
                         //게임씬 카메라를 다시 활성화 시키고...
                         LoadingIndicator.Hide();
                         GameScene.Instance.sceneCam.enabled = false;
-                
+
                         //이어하기 팝업 다시 띄운다.
                         this.OpenGameOverPopup();
                     });
@@ -1144,7 +1144,7 @@ public class InGameController : BaseController
         {
             int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
             var recommendData = recommendStoreDataPool[rndIndex];
-            
+
             if (recommendData != null)
             {
                 csParams.recommendStoreData = recommendData;
@@ -1168,12 +1168,12 @@ public class InGameController : BaseController
                 else if (this.stage.retryCount == 1) stagePurchaseInfoCode = 2;
                 else if (this.stage.retryCount == 2) stagePurchaseInfoCode = 3;
                 else stagePurchaseInfoCode = 1;
-                
+
                 csParams.currencyItemCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
-                
+
                 int targetPrice = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceValue;
                 this.RequestPaymentItemConsumeProtocol(stagePurchaseInfoCode, targetPrice, textures);
-                
+
                 this.isGameOverPopupAppeared = true;
 
                 stageController.lockInput = false;
@@ -1197,7 +1197,7 @@ public class InGameController : BaseController
         int finalScore = (int)this.stage.score +
                          GameStorage.MyCardStorage.BattleLeaderCardTotalDecoScore +
                          GameStorage.MyCardStorage.BattleLeaderCardTotalThemeScore;
-        
+
         Int64 playTime = 0;
         if (DateTime.MinValue == this.stage.startDate)
         {
@@ -1212,20 +1212,20 @@ public class InGameController : BaseController
             InGameController.selectedStageNo.Value,
             StageScoreState.FAIL,
             0,
-            finalScore, 
+            finalScore,
             playTime
         );
-            
+
         RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
-            0, 
-            stageScoreResultDto, 
-            Guid.NewGuid().ToString(), 
+            0,
+            stageScoreResultDto,
+            Guid.NewGuid().ToString(),
             SBTime.Instance.ISOServerTime
         );
-        
+
         //로딩게이지 시작
         LoadingIndicator.Show();
-        
+
         //종료 프로토콜
         GameStage.ScoreSubmit(requestDto, responseDto =>
         {
@@ -1234,19 +1234,19 @@ public class InGameController : BaseController
             NormalAndTimeModeResultFailPopup.Params resultFailParams = new NormalAndTimeModeResultFailPopup.Params();
             resultFailParams.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
             resultFailParams.resultKind = StageScoreState.FAIL;
-            
+
             if (responseDto.code == (int)ResponseCode.OK) { }
             else { }
 
             List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-            
+
             Popup.Load("Ingame/NormalAndTimeModeResultFailPopup", resultFailParams, (popup, result) =>
             {
                 int loadingImageIndex = UnityEngine.Random.Range(1, 16);
                 var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-                
+
                 pathList.Add(imagePath);
-                
+
                 TextureController.PreloadTexture(pathList, (result) =>
                 {
                     //로비로 이동
@@ -1254,14 +1254,14 @@ public class InGameController : BaseController
                     p.interval = 2f;
                     p.imagePath = imagePath;
                     p.isLockBackButton = true;
-                
+
                     Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                     {
                         SceneController.OpenScene(SceneController.Scene.Lobby, () =>
                         {
                             GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                         });
-                            
+
                         GameScene.Instance.UnLockBackButton();
                         Input.multiTouchEnabled = true;
                     });
@@ -1286,7 +1286,7 @@ public class InGameController : BaseController
         for (int i = 0; i < missionTextures.Length; i++)
         {
             Texture2D missionTexture = Resources.Load(
-                "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type), 
+                "Blocks/MissionIcon/" + this.GetClearIconName(this.stage.clears[i].type),
                 typeof(Texture2D)) as Texture2D;
             missionTextures[i] = missionTexture;
             missionAmounts[i] = this.stage.clears[i].total;
@@ -1294,7 +1294,7 @@ public class InGameController : BaseController
         }
         p.missionIcons = missionTextures;
         p.missionAmounts = missionAmounts;
-        
+
         p.Code = 25;
         p.contextLocaleCode = 12012;
         p.yesBtnLocaleCode = 12013;
@@ -1306,7 +1306,7 @@ public class InGameController : BaseController
         {
             int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
             var recommendData = recommendStoreDataPool[rndIndex];
-            
+
             if (recommendData != null)
             {
                 p.recommendStoreData = recommendData;
@@ -1323,7 +1323,7 @@ public class InGameController : BaseController
 
         // Tapjoy Custom Event.
         CommonProcessController.TrackEvent("StagePlay", "fail_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), 1);
-        
+
         Popup.Load("Ingame/ResultFailPopup", p, (popup, result) =>
         {
             //다시하기 수락한 경우
@@ -1332,7 +1332,7 @@ public class InGameController : BaseController
                 //부스터 아이템 다시 세팅하고..
                 List<PaymentItem> usableItems = new List<PaymentItem>();
                 bool[] toggles = (bool[])result.args;
-                    
+
                 if (toggles[0])
                     usableItems.Add(PaymentItem.SlotItem1);
                 if (toggles[1])
@@ -1342,7 +1342,7 @@ public class InGameController : BaseController
 
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
                 playerStorage.SetIngameSelectedItems(usableItems);
-                
+
                 //처음부터 다시 시작
                 Debug.Log("<color=green>Reload Ingame!!!</color>");
                 this.stage.Clear();
@@ -1352,7 +1352,7 @@ public class InGameController : BaseController
                 int loadingImageIndex = 0;
                 if (InGameController.isScoreModeSelected) { loadingImageIndex = UnityEngine.Random.Range(17, 20); }
                 else { loadingImageIndex = UnityEngine.Random.Range(1, 16); }
-                
+
                 var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
                 pathList.Add(imagePath);
 
@@ -1368,7 +1368,7 @@ public class InGameController : BaseController
                         GameScene.Instance.sceneCam.enabled = false;
                         isGameOverPopupAppeared = false;
                     });
-                    
+
                     SceneController.OpenScene(SceneController.Scene.InGame, () =>
                     {
                         Input.multiTouchEnabled = true;
@@ -1391,7 +1391,7 @@ public class InGameController : BaseController
                 pathList.Add(imagePath);
 
                 TextureController.PreloadTexture(pathList, (result) =>
-                { 
+                {
                     //로비로 이동
                     IngameDesPopup.Params p = new IngameDesPopup.Params();
                     p.isLockBackButton = true;
@@ -1405,11 +1405,11 @@ public class InGameController : BaseController
                         GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
                         GameScene.Instance.GoodsView.gameObject.SetActive(false);
                         SceneController.OpenScene(SceneController.Scene.Lobby);
-                        
+
                         GameScene.Instance.UnLockBackButton();
                         Input.multiTouchEnabled = true;
                     });
-                });         
+                });
             }
 
             stageController.lockInput = false;
@@ -1419,11 +1419,11 @@ public class InGameController : BaseController
     public void ActiveSettingMenu()
     {
         stageController.lockInput = true;
-        
+
         CommonProcessController.PlayButtonSound();
 
         this.settingMenu.SetActive(true);
-        
+
         animEventController.AddBeginEventCallback(() =>
         {
             Button[] buttons = this.settingMenu.GetComponents<Button>();
@@ -1440,24 +1440,24 @@ public class InGameController : BaseController
                 button.interactable = true;
             }
         });
-        
+
         settingMenuAnimator.Play("Open");
     }
 
     public void DeactiveSettingMenu()
     {
         stageController.lockInput = false;
-        
+
         CommonProcessController.PlayButtonSound();
 
         animEventController.AddEndEventCallback(() =>
         {
             this.settingMenu.SetActive(false);
         });
-        
+
         settingMenuAnimator.Play("Close");
     }
-    
+
     public void OnClickToLobby()
     {
         if (isTestStageMode)
@@ -1465,18 +1465,18 @@ public class InGameController : BaseController
             this.OnTestStageResult();
             return;
         }
-        
+
         //스테이지 클리어 이후로는 로비로 나가기 버튼 클릭을 차단한다.
         if(stage.IsCleared) return;
-        
+
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         ConfirmWithIconPopup.Params p = new ConfirmWithIconPopup.Params();
-        
+
         //스코어 모드인 경우
         if (InGameController.isScoreModeSelected)
         {
             CommonProcessController.PlayButtonSound();
-            
+
             p.Code = 104;
             p.contextLocaleCode = 16301;
             p.yesBtnLocaleCode = 16302;
@@ -1494,22 +1494,22 @@ public class InGameController : BaseController
 
             string cloverImageFilePath = AssetPathController.PATH_FOLDER_ASSETS + cloverImageAddress;
             WWWFile.DownloadPath cloverDownloadPath = new WWWFile.DownloadPath(
-                WWWFile.TYPE.Bytes, 
-                String.Empty, 
+                WWWFile.TYPE.Bytes,
+                String.Empty,
                 cloverImageFilePath
             );
-        
+
             TextureController.GetTexture(cloverDownloadPath, false, (isSuccess, texture) =>
             {
                 p.iconImage = Sprite.Create(
-                    texture, 
-                    new Rect(0.0f, 0.0f, texture.width, texture.height), 
-                    new Vector2(0.5f, 0.5f), 
+                    texture,
+                    new Rect(0.0f, 0.0f, texture.width, texture.height),
+                    new Vector2(0.5f, 0.5f),
                     100f
                 );
-            
+
                 p.isCloseBtnNeed = true;
-        
+
                 //자원을 잃게 된다는 팝업
                 Popup.Load("System/ConfirmWithIconPopup", p, (obj, res) =>
                 {
@@ -1537,17 +1537,17 @@ public class InGameController : BaseController
                             0,
                             playTime
                         );
-                        
+
                         RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
-                            0, 
-                            stageScoreResultDto, 
-                            Guid.NewGuid().ToString(), 
+                            0,
+                            stageScoreResultDto,
+                            Guid.NewGuid().ToString(),
                             SBTime.Instance.ISOServerTime
                         );
-            
+
                         //로딩게이지 시작
                         LoadingIndicator.Show();
-                            
+
                         //종료 프로토콜
                         GameStage.ScoreSubmit(requestDto, responseDto =>
                         {
@@ -1558,16 +1558,16 @@ public class InGameController : BaseController
                             NormalAndTimeModeResultFailPopup.Params resultFailParams = new NormalAndTimeModeResultFailPopup.Params();
                             resultFailParams.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
                             resultFailParams.resultKind = StageScoreState.FAIL;
-                    
+
                             List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-        
+
                             Popup.Load("Ingame/NormalAndTimeModeResultFailPopup", resultFailParams, (popup, result) =>
                             {
                                 int loadingImageIndex = UnityEngine.Random.Range(1, 16);
                                 var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-            
+
                                 pathList.Add(imagePath);
-            
+
                                 TextureController.PreloadTexture(pathList, (result) =>
                                 {
                                     //로비로 이동
@@ -1576,10 +1576,10 @@ public class InGameController : BaseController
                                     p.stageLevel = selectedScoreStageDto.code;
                                     p.imagePath = imagePath;
                                     p.isLockBackButton = true;
-            
+
                                     Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                                     {
-                                       
+
                                     }, (popup) =>
                                     {
                                         CoroutineTaskManager.AddTask(WaitTask(2f, () =>
@@ -1606,14 +1606,14 @@ public class InGameController : BaseController
             });
             return;
         }
-        
+
         stageController.lockInput = true;
-        
+
         BroadcastTunnel<string, int>
             .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
-        
+
         CommonProcessController.PlayButtonSound();
-        
+
         p.Code = 24;
         p.contextLocaleCode = 12009;
         p.yesBtnLocaleCode = 12010;
@@ -1631,22 +1631,22 @@ public class InGameController : BaseController
 
         string imageFilePath = AssetPathController.PATH_FOLDER_ASSETS + imageAddress;
         WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-            WWWFile.TYPE.Bytes, 
-            String.Empty, 
+            WWWFile.TYPE.Bytes,
+            String.Empty,
             imageFilePath
         );
-        
+
         TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
         {
             p.iconImage = Sprite.Create(
-                texture, 
-                new Rect(0.0f, 0.0f, texture.width, texture.height), 
-                new Vector2(0.5f, 0.5f), 
+                texture,
+                new Rect(0.0f, 0.0f, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f),
                 100f
             );
-            
+
             p.isCloseBtnNeed = true;
-        
+
             //자원을 잃게 된다는 팝업
             Popup.Load("System/ConfirmWithIconPopup", p, (obj, res) =>
             {
@@ -1713,7 +1713,7 @@ public class InGameController : BaseController
         {
             return String.Empty;
         }
-                
+
         string iconName = ((int)type).ToString();
         SBDebug.Log("Icon Name : " + iconName);
         return iconName;
@@ -1744,12 +1744,12 @@ public class InGameController : BaseController
             this.OnTestStageResult();
             return;
         }
-        
+
         if(this.isGameOverPopupAppeared) return;
         this.isGameOverPopupAppeared = true;
-        
+
         InGameController.isLocked = true;
-        
+
         StartCoroutine(Task(1.0f, () =>
         {
             if (this.stage.mode == Mode.Normal)
@@ -1771,13 +1771,13 @@ public class InGameController : BaseController
             p.yesBtnLocaleCode = data[0].DesLocale;
 
             bool canClick = true;
-            
+
             //결과화면 띄우기
             Popup.Load("Ingame/ResultSuccessPopup", p, (popup, result) =>
             {
                 if(!canClick) return;
                 canClick = false;
-                
+
                 GameScene.Instance.GoodsView.gameObject.SetActive(false);
 
                 //기존 모드인 경우 팝업 닫으면서 결과 요청 프로토콜을 보낸다.
@@ -1793,14 +1793,14 @@ public class InGameController : BaseController
                         {
                             SBDebug.Log("<color=red>클리어 관련 서버 요청 처리 실패</color>");
                         }
-                
+
                         List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-                
+
                         int loadingImageIndex = UnityEngine.Random.Range(1, 16);
                         var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-                
+
                         pathList.Add(imagePath);
-                
+
                         TextureController.PreloadTexture(pathList, (result) =>
                         {
                             //로비로 이동
@@ -1809,10 +1809,10 @@ public class InGameController : BaseController
                             p.stageLevel = selectedStageDto.level;
                             p.imagePath = imagePath;
                             p.isLockBackButton = true;
-                
+
                             Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                             {
-                              
+
                             }, (popup) =>
                             {
                                 CoroutineTaskManager.AddTask(WaitTask(2f, () =>
@@ -1839,7 +1839,7 @@ public class InGameController : BaseController
         {
             yield return new WaitForSeconds(interval);
             yield return EndEffectTask();
-            
+
             cb?.Invoke();
         }
 
@@ -1888,7 +1888,7 @@ public class InGameController : BaseController
                 foreach (KeyValuePair<BlockType, StageBlockDto> keyValuePair in report.generateBlocks)
                 {
                     generateBlocks[innerIndex1] = new StageBlockDto(
-                        keyValuePair.Value.kind, 
+                        keyValuePair.Value.kind,
                         keyValuePair.Value.count
                     );
                     innerIndex1++;
@@ -1899,7 +1899,7 @@ public class InGameController : BaseController
                 foreach (KeyValuePair<BlockType, StageBlockDto> keyValuePair in report.removeBlocks)
                 {
                     removeBlocks[innerIndex2] = new StageBlockDto(
-                        keyValuePair.Value.kind, 
+                        keyValuePair.Value.kind,
                         keyValuePair.Value.count
                     );
                     innerIndex2++;
@@ -1917,29 +1917,29 @@ public class InGameController : BaseController
 
                 index++;
             }
-            
+
             StageResultDto stageResultDto = new StageResultDto(
-                selectedStageNo.Value, 
-                resultKind, 
+                selectedStageNo.Value,
+                resultKind,
                 this.stage.turn,
                 0,
                 this.stage.retryCount,
                 new StageBlockDto[0],
                 (Int64)this.PlayTime * 1000     //ms
             );
-            
+
             RequestDto<StageResultDto> requestDto = new RequestDto<StageResultDto>(
-                0, 
-                stageResultDto, 
-                Guid.NewGuid().ToString(), 
+                0,
+                stageResultDto,
+                Guid.NewGuid().ToString(),
                 SBTime.Instance.ISOServerTime
             );
-            
+
             LoadingIndicator.Show();
             GameStage.Submit(requestDto, responseDto =>
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                
+
                 //최종 Submit 성공
                 if (responseDto.code == (int)ResponseCode.OK)
                 {
@@ -1956,7 +1956,7 @@ public class InGameController : BaseController
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {
                                 playerStorage.prevIngameResult = resultKind;
-                                
+
                                 if (resultKind == StageState.COMPLETE)
                                 {
                                     if (selectedStageDto.mode == StageMode.NORMAL)
@@ -1967,7 +1967,7 @@ public class InGameController : BaseController
                                             GameStorage.Instance.GetStorage<IngameEventStackStorage>();
                                         eventStackStorage.AddEvent(
                                             new IngameEventStackStorage.StageClearEventInfo(
-                                                selectedStageDto.level, 
+                                                selectedStageDto.level,
                                                 selectedStageDto.mode)
                                         );
 
@@ -1979,20 +1979,20 @@ public class InGameController : BaseController
                                             StageDto[] newStageInfo = new StageDto[tmp.Length + 1];
                                             for (int i = 0; i < tmp.Length; i++) { newStageInfo[i] = tmp[i]; }
                                             newStageInfo[tmp.Length] = responseDto.data.newStage;
-                                            
+
                                             playerStorage.PlayerDto.stages = newStageInfo;
-                                            
+
                                             if(playerStorage.GetStageDto(StageMode.NORMAL) != null)
                                                 playerStorage.GetStageDto(StageMode.NORMAL).level += 1;
-                                            
+
                                             playerStorage.newStageInfo = responseDto.data.newStage;
                                             playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
-                                            
+
                                             Debug.Log("<color=red>마지막 스테이지 클리어!!!</color>");
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.CHALLENGE.ToString());
                                             PlayerPrefs.SetInt("NextPlayStage", 1);
                                             PlayerPrefs.SetInt("ChallengePopupAppeared", 0);
-                                            
+
                                             //도전모드 오픈 이벤트 예정
                                             eventStackStorage.AddEvent(
                                                 new IngameEventStackStorage.OpenNewStageModeEventInfo(StageMode.CHALLENGE)
@@ -2003,7 +2003,7 @@ public class InGameController : BaseController
                                         {
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.NORMAL.ToString());
                                             PlayerPrefs.SetInt("NextPlayStage", selectedStageDto.level + 1);
-                                            
+
                                             StageDto nextStage = new StageDto(
                                                 selectedStageDto.mode,
                                                 selectedStageDto.level + 1
@@ -2018,7 +2018,7 @@ public class InGameController : BaseController
                                             GameStorage.Instance.GetStorage<IngameEventStackStorage>();
                                         eventStackStorage.AddEvent(
                                             new IngameEventStackStorage.StageClearEventInfo(
-                                                selectedStageDto.level, 
+                                                selectedStageDto.level,
                                                 selectedStageDto.mode)
                                         );
 
@@ -2030,21 +2030,21 @@ public class InGameController : BaseController
                                             StageDto[] newStageInfo = new StageDto[tmp.Length + 1];
                                             for (int i = 0; i < tmp.Length; i++) { newStageInfo[i] = tmp[i]; }
                                             newStageInfo[tmp.Length] = responseDto.data.newStage;
-                                            
+
                                             playerStorage.PlayerDto.stages = newStageInfo;
-                                            
+
                                             if(playerStorage.GetStageDto(StageMode.CHALLENGE) != null)
                                                 playerStorage.GetStageDto(StageMode.CHALLENGE).level += 1;
-                                            
+
                                             playerStorage.newStageInfo = responseDto.data.newStage;
                                             playerStorage.UpdatePlayerStageInfo(responseDto.data.newStage);
-                                            
+
                                             //무한모드의 첫 시작 level을 newStage 값으로 알려준다.
                                             Debug.Log("<color=red>마지막 스테이지 클리어!!!</color>");
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.INFINITE.ToString());
                                             PlayerPrefs.SetInt("NextInfiniteModeStage", responseDto.data.newStage.level);
                                             PlayerPrefs.SetInt("InfiniteModePopupAppeared", 0);
-                                            
+
                                             //무한모드 오픈 이벤트 예정
                                             eventStackStorage.AddEvent(
                                                 new IngameEventStackStorage.OpenNewStageModeEventInfo(StageMode.INFINITE)
@@ -2054,7 +2054,7 @@ public class InGameController : BaseController
                                         {
                                             PlayerPrefs.SetString("NextWantPlayMode", StageMode.CHALLENGE.ToString());
                                             PlayerPrefs.SetInt("NextWantPlayStage", selectedStageDto.level + 1);
-                                            
+
                                             StageDto nextStage = new StageDto(
                                                 selectedStageDto.mode,
                                                 selectedStageDto.level + 1
@@ -2069,12 +2069,12 @@ public class InGameController : BaseController
                                         //무한모드인 경우 response로 다음에 플레이할 스테이지를 알려준다.
                                         PlayerPrefs.SetString("NextWantPlayMode", StageMode.INFINITE.ToString());
                                         PlayerPrefs.SetInt("NextInfiniteModeStage", responseDto.data.stage.level);
-                                        
+
                                         StageDto nextStage = new StageDto(
                                             selectedStageDto.mode,
                                             responseDto.data.stage.level
                                         );
-                                        
+
                                         playerStorage.newStageInfo = nextStage;
                                         playerStorage.UpdatePlayerStageInfo(nextStage);
                                     }
@@ -2083,7 +2083,7 @@ public class InGameController : BaseController
                                     {
                                         GameStorage.PlayerStorage.UpdateUsableItems(responseDto.data.item.items);
                                         GameStorage.PlayerStorage.UpdateActiveItems(responseDto.data.item.items);
-                                        
+
                                         if(Array.Exists(responseDto.data.item.acquiredItems, x => x.code == 1))
                                         {
                                             for(int i = 0; i < responseDto.data.item.acquiredItems.Length; i++ )
@@ -2104,20 +2104,20 @@ public class InGameController : BaseController
                                             CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
-                                    
+
                                     IngameEventStackStorage ingameEventStackStorage =
                                         GameStorage.Instance.GetStorage<IngameEventStackStorage>();
 
                                     IngameEventStackStorage.PassStateChangeEventInfo newPassInfo =
                                         new IngameEventStackStorage.PassStateChangeEventInfo(responseDto.data.pass);
                                     ingameEventStackStorage.AddEvent(newPassInfo);
-                                    
+
                                     playerStorage.UpdatePlayerPassInfo(responseDto.data.pass);
                                 }
-                                
+
                                 LoadingIndicator.Hide();
                                 GameStorage.ItemStorage.GetReward(responseDto.data.item);
-                                
+
                                 callback?.Invoke(true);
                             }
                             //ack 오류
@@ -2145,9 +2145,9 @@ public class InGameController : BaseController
     IEnumerator UpdatePlayTimeUITask(CancellableSignal signal)
     {
         IngameNormalAndTimeModeUIView uiView = this.selectedUpperUIView as IngameNormalAndTimeModeUIView;
-        
+
         var wfef = new WaitForSeconds(1.0f);
-        
+
         do
         {
             yield return wfef;
@@ -2163,9 +2163,9 @@ public class InGameController : BaseController
     IEnumerator UpdateRemainTimeUITask(CancellableSignal signal)
     {
         IngameTimeAttackModeUIView uiView = this.selectedUpperUIView as IngameTimeAttackModeUIView;
-        
+
         var wfef = new WaitForEndOfFrame();
-        
+
         do
         {
             yield return wfef;
@@ -2198,7 +2198,7 @@ public class InGameController : BaseController
         bool preSkillActive = this._canSkillActive;
 
         this._canSkillActive = Math.Abs(ratio - 1) < 0.01f;
-        
+
         //test code
         // this._canSkillActive = true;
         //end test code

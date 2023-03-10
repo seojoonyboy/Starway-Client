@@ -60,6 +60,8 @@ public class GachaPopup : Popup
     [SerializeField] private GameObject cardMileage;
     [SerializeField] private TMP_Text cardMileageCount;
 
+    [SerializeField] private Texture firstFrame;
+
     int openCount = 0;
 
     bool isGachaResult = false;
@@ -70,6 +72,8 @@ public class GachaPopup : Popup
         public VideoPlayer videoPlayerBg;
 
         public List<GachaItemParam> itemParams;
+
+        public bool isErrorSkipVideo;
 
         public void Dispose()
         {
@@ -136,7 +140,15 @@ public class GachaPopup : Popup
         this.videoSkipButton.gameObject.SetActive(false);
         this.gachaSkipButton.gameObject.SetActive(false);
 
-        StartCoroutine(PrepareVideo(param));
+        if (param.isErrorSkipVideo)
+        {
+            mScreen.texture = firstFrame;
+            this.OpenCard();
+        }
+        else
+        {
+            StartCoroutine(PrepareVideo(param));
+        }
 
 #if UNITY_EDITOR
         GameScene.Instance.UnLockBackButton();

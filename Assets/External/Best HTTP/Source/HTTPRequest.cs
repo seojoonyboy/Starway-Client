@@ -1546,5 +1546,10 @@ namespace BestHTTP
             if (Response != null)
                 Response.Dispose();
         }
+
+        public void SetRequestTime()
+        {
+            this.ProcessingStarted = DateTime.UtcNow;
+        }
     }
 }

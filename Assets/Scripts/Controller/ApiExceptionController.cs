@@ -131,8 +131,18 @@ public static class ApiExceptionController
             else
             {
                 SBDebug.Log("request.Response.StatusCode = " + request.Response.StatusCode);
-
                 ApiExceptionController.OpenApiErrorRetryPopup(request.Response.StatusCode, request, reqData);
+                /*if (resData.error.needRestart)
+                {
+                    ViewController.OpenRestartGamePopup(resData.code, (isOk) =>
+                    {
+                        GameScene.Instance.OnRestart();
+                    });
+                }
+                else
+                {
+                    ApiExceptionController.OpenApiErrorRetryPopup(request.Response.StatusCode, request, reqData);
+                }*/
             }
         }
         else if (request.State == HTTPRequestStates.ConnectionTimedOut)
@@ -208,6 +218,13 @@ public static class ApiExceptionController
 
     public static void RetryRequest<T>(HTTPRequest request, RequestDto<T> reqData)
     {
+        HTTPRequest newReqeust = null;
+
+        newReqeust = request;
+
+        request.Dispose();
+        newReqeust.SetRequestTime();
+
         if (reqData != null)
         {
             reqData.no += 1;
@@ -215,13 +232,12 @@ public static class ApiExceptionController
 
             var rawData = SBCrypto.Encrypt(JsonUtility.ToJson(reqData));
 
-            request.RawData = System.Text.Encoding.UTF8.GetBytes(rawData);
-
-            SBDebug.Log("<color=cyan>[Retry Uri : " + request.Uri.AbsoluteUri.ToString() + "]</color> " + JsonUtility.ToJson(reqData));
+            newReqeust.RawData = System.Text.Encoding.UTF8.GetBytes(rawData);
+          
+            SBDebug.Log("<color=cyan>[Retry Uri : " + newReqeust.Uri.AbsoluteUri.ToString() + "]</color> " + JsonUtility.ToJson(reqData));
         }
 
         LoadingIndicator.Show();
-        request.Send();
-
+        newReqeust.Send();
     }
 }
