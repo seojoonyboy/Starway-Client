@@ -508,11 +508,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467020, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 801816975}
+    - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnSelect
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ServerSelectView, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 578956971317199061, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_text
@@ -541,6 +557,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 578956971118467019, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
   m_PrefabInstance: {fileID: 801816973}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &801816975 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
+  m_PrefabInstance: {fileID: 801816973}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6515763bdf8a8be4b8e5fbb98791b998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &927360943
 GameObject:
   m_ObjectHideFlags: 0
