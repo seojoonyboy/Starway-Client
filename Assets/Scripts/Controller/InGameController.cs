@@ -19,7 +19,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
-
+using DG.Tweening;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -126,6 +126,8 @@ public class InGameController : BaseController
     // Start is called before the first frame update
     void Start()
     {
+        DOTween.KillAll();
+        
         isLocked = false;
         isGameOverPopupAppeared = false;
         isWorkCardSkill = false;
