@@ -306,15 +306,18 @@ public static class CommonProcessController
         {
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
-                //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
-                PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                playerStorage.PlayerSubDto.pass.isPremium = true;
+                if ((RecommendProductType)data.StoreData.GoodsType == RecommendProductType.Pass)
+                {
+                    //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
+                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    playerStorage.PlayerSubDto.pass.isPremium = true;
                 
-                //EventStorage 갱신 [프리미엄 구독 상태로 변경]
-                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
-                targetEventData.passDto.isPremium = true;
-                
+                    //EventStorage 갱신 [프리미엄 구독 상태로 변경]
+                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                    var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
+                    targetEventData.passDto.isPremium = true;
+                }
+
                 // BuyFromRecommend 성공했으니 finishTransaction 처리.
                 cb(response, buyNo, data.Code);
             }
