@@ -149,7 +149,7 @@ public class BlockController : BaseController
                 effectView.OnCreate(() =>
                 {
                     onFinishedCallback?.Invoke();
-                    airplaneObj.AddComponent<SelfDestroy>();
+                    if(airplaneObj != null) airplaneObj.AddComponent<SelfDestroy>();
                 });
                 break;
             case BlockType.Mirrorball:
@@ -161,7 +161,7 @@ public class BlockController : BaseController
                 CoroutineTaskManager.AddTask(WaitForSec(mirrorBallClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    mirrorBallObj.AddComponent<SelfDestroy>();
+                    if(mirrorBallObj != null) mirrorBallObj.AddComponent<SelfDestroy>();
                 }));
                 break;
             case BlockType.Bomb:
@@ -185,7 +185,7 @@ public class BlockController : BaseController
                 CoroutineTaskManager.AddTask(WaitForSec(finaleClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    finaleObj.AddComponent<SelfDestroy>();
+                    if(finaleObj != null) finaleObj.AddComponent<SelfDestroy>();
                 }));
                 break;
         }

@@ -2368,7 +2368,7 @@ public class StageController : BaseController
             if (null != cells[0].block) {
                 BlockController controller = this.FindBlockController(cells[0].block);
                 if (null != controller)
-                    StartCoroutine(controller.MoveTo(cells[0].row, cells[0].col, duration));
+                    yield return StartCoroutine(controller.MoveTo(cells[0].row, cells[0].col, duration));
             }
             if (null != cells[1].block) {
                 BlockController controller = this.FindBlockController(cells[1].block);
@@ -2395,22 +2395,26 @@ public class StageController : BaseController
             _CheckStartDate();
 
             // 일반매칭 진행하고
-            NormalMatch match = new NormalMatch(this.stage);
-            NormalMatchResult result = match.Analyse(youNormal);
-            BlockType targetBlockType = youNormal.block.type;
-            youNormal.block.attr = BlockAttr.Movable;
-            List<Block> excludedBlocks = null;
-            if (null != result) {
-                // 노말블럭을 삭제해주고
-                Block newSpecialBlock = this.AttackNormal(result);
-                excludedBlocks = new List<Block>() { newSpecialBlock };
-                yield return new WaitForSeconds(0.2f);
+            if (youNormal != null)
+            {
+                NormalMatch match = new NormalMatch(this.stage);
+                NormalMatchResult result = match.Analyse(youNormal);
+                BlockType targetBlockType = youNormal.block.type;
+                youNormal.block.attr = BlockAttr.Movable;
+                List<Block> excludedBlocks = null;
+                if (null != result) {
+                    // 노말블럭을 삭제해주고
+                    Block newSpecialBlock = this.AttackNormal(result);
+                    excludedBlocks = new List<Block>() { newSpecialBlock };
+                    yield return new WaitForSeconds(0.2f);
+                }
+                // NOTE: 일반매칭에 의해서 특수블록이 생성되었다면 이 블록은 터지지 않아야 한다. 특수블록을 터트리고 중력효과까지 진행시킨다.
+                if (null != meSpecial.block) {
+                    meSpecial.block.attr = BlockAttr.Movable;
+                    yield return StartCoroutine(this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks));
+                }
             }
-            // NOTE: 일반매칭에 의해서 특수블록이 생성되었다면 이 블록은 터지지 않아야 한다. 특수블록을 터트리고 중력효과까지 진행시킨다.
-            if (null != meSpecial.block) {
-                meSpecial.block.attr = BlockAttr.Movable;
-                yield return StartCoroutine(this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks));
-            }
+            
             this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
         }
 
