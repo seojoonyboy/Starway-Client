@@ -2368,7 +2368,7 @@ public class StageController : BaseController
             if (null != cells[0].block) {
                 BlockController controller = this.FindBlockController(cells[0].block);
                 if (null != controller)
-                    yield return StartCoroutine(controller.MoveTo(cells[0].row, cells[0].col, duration));
+                    StartCoroutine(controller.MoveTo(cells[0].row, cells[0].col, duration));
             }
             if (null != cells[1].block) {
                 BlockController controller = this.FindBlockController(cells[1].block);
