@@ -2395,7 +2395,7 @@ public class StageController : BaseController
             _CheckStartDate();
 
             // 일반매칭 진행하고
-            if (youNormal != null)
+            if ((youNormal != null) && (youNormal.block != null))
             {
                 NormalMatch match = new NormalMatch(this.stage);
                 NormalMatchResult result = match.Analyse(youNormal);
