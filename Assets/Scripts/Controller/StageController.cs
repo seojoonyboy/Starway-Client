@@ -2042,6 +2042,8 @@ public class StageController : BaseController
                                 }
                             int i, ie = this.transform.childCount;
                             for (i = 0; i < ie; i++) {
+                                if(i > this.transform.childCount - 1) continue;
+                                
                                 Transform child = this.transform.GetChild(i);
                                 if (child.gameObject.name.StartsWith("B-")) {
                                     BlockController controller = child.gameObject.GetComponent<BlockController>();
@@ -2055,7 +2057,7 @@ public class StageController : BaseController
                                                 if (! v.Equals(controller.transform.localPosition)) {
                                                     // controller.transform.localPosition = v;
                                                     Debug.Log("SHERIFF: RELOCATION BLOCK . UNIQKEY = " + uniqString);
-                                                    StartCoroutine(controller.MoveTo(cell.row, cell.col, 0.15f));
+                                                    yield return StartCoroutine(controller.MoveTo(cell.row, cell.col, 0.01f));
                                                 }
                                                 srcCells.Remove(uniqString);
                                             }
@@ -2512,7 +2514,7 @@ public class StageController : BaseController
                 if (null != cells[0].block) {
                     BlockController controller = this.FindBlockController(cells[0].block);
                     if (null != controller)
-                        StartCoroutine(this.FindBlockController(cells[0].block)?.MoveTo(cells[0].row, cells[0].col, duration));
+                        StartCoroutine(controller.MoveTo(cells[0].row, cells[0].col, duration));
                 }
                 if (null != cells[1].block) {
                     BlockController controller = this.FindBlockController(cells[1].block);
