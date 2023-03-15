@@ -304,7 +304,7 @@ public class StageController : BaseController
         {
             this.timeOfLastAction += Time.deltaTime;
 
-            if (this.timeOfLastAction > 0.8f)
+            if (this.timeOfLastAction > 0.5f)
             {
                 if (!isTimeOfLastActionCalledOnce)
                 {
