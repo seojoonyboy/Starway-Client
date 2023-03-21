@@ -114,14 +114,16 @@ namespace Assets.Scripts.Particle
             
             const float speed = 0.5f;
 
-            var iconSequence = DOTween.Sequence()
+            Sequence sequence = DOTween.Sequence();
+            
+            sequence
                 .Append(icon.transform.DOLocalMoveX(returnPos, speed).From(startPos, false))
                 .Join(icon.transform.DOScale(Constant.one, Constant.one).From(Constant.zero).SetEase(Ease.OutBounce))
                 .Join(icon.GetComponent<CanvasGroup>().DOFade(Constant.one, Constant.one).From(Constant.zero).OnComplete(() =>
                 {
-                    DOTween.Kill("icon");
+                    sequence.Kill();
                 }));
-            iconSequence.SetId("icon");
+            sequence.SetId("icon");
         }
 
         public static void SceneChangeEffect(float duration,SceneEffectComplete callback=null)
@@ -132,16 +134,14 @@ namespace Assets.Scripts.Particle
             
             GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = Constant.one;
 
-            var sceneChange = DOTween.Sequence();
+            Sequence sceneChange = DOTween.Sequence();
             
-            sceneChange.Rewind();
-            
-            sceneChange = DOTween.Sequence()
+            sceneChange
                 .Append(DOTween.To(() => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor,
                     x => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = x,
                     Constant.zero, duration + sTime).OnComplete(() =>
                     {
-                        DOTween.Kill("sceneChange");
+                        sceneChange.Kill();
                     }
                 ));
             

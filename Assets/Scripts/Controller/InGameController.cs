@@ -129,8 +129,6 @@ public class InGameController : BaseController
     // Start is called before the first frame update
     void Start()
     {
-        DOTween.KillAll();
-
         ExceptionLogController.Instance
             .BeginLog(ExceptionLogController.LogType.INGAME);
 

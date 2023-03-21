@@ -500,12 +500,15 @@ namespace com.snowballs.SWHJ.client.view
 
         private void OnDestroy()
         {
-            DOTween.Kill(this);
-            
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
+        }
+
+        private void OnDisable()
+        {
+            DOTween.Kill(this);
         }
     }
 }
