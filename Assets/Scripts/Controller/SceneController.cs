@@ -50,9 +50,6 @@ public class SceneController : MonoBehaviour
 
     public static void OpenScene(Scene scene, OnOpenComplete callback = null)
     {
-        DOTween.Kill("icon");
-        DOTween.Kill("sceneChange");
-
         SceneController.openCallback = callback;
 
         CoroutineTaskManager.AddTask(LoadScene(scene));

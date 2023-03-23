@@ -126,11 +126,6 @@ public class AutoplayController : BaseController
         this.LoadStage();
     }
 
-    public void OnClickMATCHANDGRAVITY()
-    {
-        StartCoroutine(BaseController.stageController.MatchAndGravity());
-    }
-
     public void OnClickLOG()
     {
         JObject obj = this.stage.ToJObject();
