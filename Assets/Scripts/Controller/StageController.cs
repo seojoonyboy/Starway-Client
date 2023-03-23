@@ -1793,7 +1793,7 @@ public class StageController : BaseController
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
                 } finally {
                     _UnlockAll();
-                    this.lockInput = true;
+                    this.lockInput = false;
                 }
                 break;
 
