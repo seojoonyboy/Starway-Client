@@ -6348,29 +6348,35 @@ namespace com.snowballs.SWHJ.client.model
                     passEventData.playerRewards = passDto.rewards.ToList();
                     
                     SBDebug.Log(string.Format("현재 진행중인 패스 세팅 code : {0}", passInfo.Code));
+                    
+                    this.PassEventDisplayList.Add(passEventData);
                 }
                 //앞으로 진행 예정인 패스
                 else
                 {
-                    PassDto dummyPassDto = new PassDto(
-                        passInfo.Code,
-                        false,
-                        0,
-                        0,
-                        passInfo.ExpPerLev, 
-                        0, 
-                        false, 
-                        false, 
-                        new PassRewardDto[]{}
-                    );
+                    if ((passInfo.DT_EndAt > now) && (passInfo.DT_StartAt < now))
+                    {
+                        PassDto dummyPassDto = new PassDto(
+                            passInfo.Code,
+                            false,
+                            0,
+                            0,
+                            passInfo.ExpPerLev, 
+                            0, 
+                            false, 
+                            false, 
+                            new PassRewardDto[]{}
+                        );
 
-                    passEventData.passDto = dummyPassDto;
-                    passEventData.playerRewards = new List<PassRewardDto>();
+                        passEventData.passDto = dummyPassDto;
+                        passEventData.playerRewards = new List<PassRewardDto>();
                     
-                    SBDebug.Log(string.Format("앞으로 진행예정인 패스 세팅 code : {0}", passInfo.Code));
+                        SBDebug.Log(string.Format("앞으로 진행예정인 패스 세팅 code : {0}", passInfo.Code));
+                        
+                        this.PassEventDisplayList.Add(passEventData);
+                    }
+                    
                 }
-
-                this.PassEventDisplayList.Add(passEventData);
             }
             
             #endregion

@@ -194,6 +194,8 @@ public class GoodsEffects : MonoBehaviour
                         }
                         
                         queue?.Enqueue(targetObj);
+
+                        DOTween.Kill(sequence.id);
                         onFinished?.Invoke();
                     });
             }
