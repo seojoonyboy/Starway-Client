@@ -1905,8 +1905,11 @@ namespace com.snowballs.SWHJ.presenter
                 as IngameEventStackStorage.PassStateChangeEventInfo;
             if (peekEvent != null)
             {
+                if(GameStorage.PlayerStorage.PlayerSubDto.pass == null) yield break;
+                int passCode = GameStorage.PlayerStorage.PlayerSubDto.pass.code;
+                
                 //이벤트 기간이 종료되지 않은 경우 재생
-                var dailyEventData = eventStorage.GetPassEventData(peekEvent.prevPassDto.code);
+                var dailyEventData = eventStorage.GetPassEventData(passCode);
                 if(dailyEventData == null) yield break;
                 
                 if (dailyEventData.IsExpired())

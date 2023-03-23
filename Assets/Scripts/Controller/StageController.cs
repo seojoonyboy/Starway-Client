@@ -1410,6 +1410,8 @@ public class StageController : BaseController
                 break;
             // 가장 많은 개수의 일반 블록 1종을 전부 십자블록으로 바꾸고 한 번에 폭파
             case BlockType.RocketMirrorball:
+                this.lockInput = true;
+                
                 BlockController.AddCombineEffect(
                     BlockType.Rocket,
                     BlockType.Mirrorball,
@@ -1427,7 +1429,8 @@ public class StageController : BaseController
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
                 _beginLock();
-                try {
+                try
+                {
                     var controllers = new List<BlockController>();
                     try {
                         if (null != result.cells1)
@@ -1467,6 +1470,8 @@ public class StageController : BaseController
                 } finally {
                     Destroy(prefabObject);
                     _UnlockAll();
+                    
+                    this.lockInput = false;
                 }
                 break;
             // 3개의 타겟이 날라간다.
@@ -1555,6 +1560,8 @@ public class StageController : BaseController
                 break;
             // 가장 많은 개수의 일반 블록 1종을 전부 티겟블록으로 바꾸고 한 번에 폭파
             case BlockType.PaperPlaneMirrorball:
+                this.lockInput = true;
+                
                 BlockController.AddCombineEffect(
                     BlockType.PaperPlane,
                     BlockType.Mirrorball,
@@ -1644,6 +1651,8 @@ public class StageController : BaseController
                         foreach (var ctr in controllers)
                             StartCoroutine(ctr.Explode());
                         Destroy(prefabObject);
+                        
+                        this.lockInput = true;
                     }
                     // 종이비행기 날리기~~
                     var cors = new List<Coroutine>();
@@ -1697,6 +1706,8 @@ public class StageController : BaseController
                 break;
             // 가장 많은 개수의 일반 블록 1종을 전부 폭탄블록으로 바꾸고 한 번에 폭파
             case BlockType.BombMirrorball:
+                this.lockInput = true;
+                
                 BlockController.AddCombineEffect(
                     BlockType.Bomb,
                     BlockType.Mirrorball,
@@ -1746,6 +1757,8 @@ public class StageController : BaseController
                         // Fake로 넣어줬던 Bomb를 폭파시켜 삭제해준다.
                         foreach (var ctr in controllers)
                             StartCoroutine(ctr.Explode());
+                        
+                        this.lockInput = true;
                     }
                     _AttackWalls(result.walls);
                     // _RemoveBottomBlocks(result.bottoms);
@@ -1757,6 +1770,8 @@ public class StageController : BaseController
                 break;
             // 피날레와 동일하다.
             case BlockType.MirrorballMirrorball:
+                this.lockInput = true;
+                
                 BlockController.AddCombineEffect(
                     BlockType.Mirrorball,
                     BlockType.Mirrorball,
@@ -1778,6 +1793,7 @@ public class StageController : BaseController
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
                 } finally {
                     _UnlockAll();
+                    this.lockInput = true;
                 }
                 break;
 

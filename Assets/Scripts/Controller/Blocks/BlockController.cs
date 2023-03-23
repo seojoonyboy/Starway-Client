@@ -642,7 +642,8 @@ public class BlockController : BaseController
     //     yield return null;
     // }
 
-    public IEnumerator Explode(float duration = 0f)
+    public IEnumerator 
+        Explode(float duration = 0f)
     {
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
