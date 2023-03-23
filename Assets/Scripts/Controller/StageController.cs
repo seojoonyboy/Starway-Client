@@ -1652,7 +1652,7 @@ public class StageController : BaseController
                             StartCoroutine(ctr.Explode());
                         Destroy(prefabObject);
                         
-                        this.lockInput = true;
+                        this.lockInput = false;
                     }
                     // 종이비행기 날리기~~
                     var cors = new List<Coroutine>();
@@ -1758,7 +1758,7 @@ public class StageController : BaseController
                         foreach (var ctr in controllers)
                             StartCoroutine(ctr.Explode());
                         
-                        this.lockInput = true;
+                        this.lockInput = false;
                     }
                     _AttackWalls(result.walls);
                     // _RemoveBottomBlocks(result.bottoms);
