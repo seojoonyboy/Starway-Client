@@ -114,7 +114,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1668735051257098649}
-  - {fileID: 119992894345743804}
+  - {fileID: 4583559667735972923}
   - {fileID: 8691223702520233571}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -144,6 +144,18 @@ PrefabInstance:
     - target: {fileID: 463908749674089319, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1528633625549221616, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1528633625549221616, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 1528633625549221616, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 1903155485603273181, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
       propertyPath: m_Layer
@@ -181,11 +193,24 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 6160851920674164959, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6160851920674164959, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6160851920674164959, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7079009792910958477, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
---- !u!4 &119992894345743804 stripped
+--- !u!4 &4583559667735972923 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 3098639217860636535, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1528633625549221616, guid: 10fce6527cbc04045a1c27c83c054961, type: 3}
   m_PrefabInstance: {fileID: 3074514978408096459}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &7010130574736723454 stripped

@@ -20,11 +20,12 @@ public class Mission
         
         effectParams.mainImage = image.sprite;
         effectParams.from = self.transform.localPosition;
-        effectParams.to = new Vector3(
-            missionObj.transform.position.x, 
-            missionObj.transform.position.y - 45f, 
-            0
-        );
+        
+        RectTransform rectComp = missionObj.GetComponent<RectTransform>();
+        Vector3 center = rectComp.rect.center;
+        Vector3 canvasWorldCenter = missionObj.GetComponent<RectTransform>().TransformPoint(center);
+        
+        effectParams.to = canvasWorldCenter;
         effectParams.isLeftSide = true;
         effectParams.moveDuration = 1.0f;
         effectParams.backStepDuration = 0.3f;
