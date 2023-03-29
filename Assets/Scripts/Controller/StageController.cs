@@ -31,6 +31,8 @@ public class StageController : BaseController
 
     public BackController backController;
     public HintController hintController;
+    
+    public BlockLog blockLog;
 
     // 첫 터치 셀 임시 보관용
     private Cell fromCell = null;
@@ -175,6 +177,15 @@ public class StageController : BaseController
 
     void Update()
     {
+        if (!this.isGraviting && !this.lockInput)
+        {
+            // SBDebug.Log("SJW #001 canClick state");
+        }
+        else
+        {
+            // SBDebug.Log("SJW #001 can not Click state");
+        }
+        
         this.spanTime += Time.deltaTime;
         
         switch (this.stage.mode) {
@@ -445,8 +456,6 @@ public class StageController : BaseController
         // 노말사이드어텍
         this.AttackNormalSide(match);
 
-        this.stage.counting.RemoveBlockCountLog(match.cells);
-
         // 블록을 터트리고
         Cell me = match.cells[0];
         foreach (Cell cell in match.cells) {
@@ -513,6 +522,7 @@ public class StageController : BaseController
             Cell cell = match.cells[0];
             BlockController.Create(specialblock, cell.row, cell.col);
             this.stage.AddBlock(cell, specialblock);
+            this.blockLog.AddBlock(specialblock);
             // 특수블록 생성 효과음
             if (AudioController.IsSoundEffect)
                 this.audioAddSpecialBlock.Play();
@@ -1039,7 +1049,7 @@ public class StageController : BaseController
                                 StartCoroutine(controller.Explode());
                             this.stage.RemoveBlock(cell);
                             // 스코어를 반영한다.
-                            if (null != this.delegateCalcScore)
+                            if (null != this. delegateCalcScore)
                                 this.delegateCalcScore(this, Stage.SCORE_NORMAL);
                             if (this.stage.ClearCountdownForNormalBlock(block))
                                 this.UpdateDashboard();
@@ -2068,6 +2078,14 @@ public class StageController : BaseController
         }
     }
 
+    private void StackRemoveLog(NormalMatchResult result)
+    {
+        foreach (Cell cell in result.cells)
+        {
+            SBDebug.Log("Remove: " + cell.block.type);
+        }
+    }
+
     private IEnumerator Sherif()
     {
         SBDebug.Log("Do Sherif");
@@ -2261,6 +2279,8 @@ public class StageController : BaseController
                 this.lastWeedsCount = 0;
                 // for UndoManager
                 this.Snap();
+                
+                this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
 
                 this.isIdling = false;
                 // 마지막턴이면 인풋락을 걸어준다.
@@ -2348,6 +2368,8 @@ public class StageController : BaseController
             ((cells[0].block.IsSpecial && cells[1].block.IsNormal) ||
              (cells[0].block.IsNormal && cells[1].block.IsSpecial)))
         {
+            this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
+            
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
@@ -2426,6 +2448,8 @@ public class StageController : BaseController
             null != cells[1].block &&
             (cells[0].block.IsSpecial && cells[1].block.IsMission))
         {
+            this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
+            
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
@@ -2485,6 +2509,8 @@ public class StageController : BaseController
                 {
                     this.lastWeedsCount = 0;
 
+                    this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
+                    
                     // 마지막턴이면 인풋락을 걸어준다.
                     if (1 == this.stage.remainTurn)
                         this.lockInput = true;

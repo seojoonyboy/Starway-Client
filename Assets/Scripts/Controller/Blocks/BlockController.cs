@@ -652,6 +652,9 @@ public class BlockController : BaseController
             
             // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
             this.gameObject.name = "Removing_" + this.gameObject.name;
+            
+            BaseController.stageObject.GetComponent<StageController>().blockLog.RemoveBlock(this.block);
+            
             switch (this.block.type) {
                 case BlockType.Red:
                     Play(IngameFxResource.Instance.GetPrefab(

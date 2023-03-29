@@ -902,6 +902,7 @@ GameObject:
   - component: {fileID: 120423322}
   - component: {fileID: 120423323}
   - component: {fileID: 120423324}
+  - component: {fileID: 120423325}
   m_Layer: 0
   m_Name: Stage
   m_TagString: Untagged
@@ -949,6 +950,7 @@ MonoBehaviour:
   adPlusText: {fileID: 373299605}
   backController: {fileID: 120423317}
   hintController: {fileID: 120423318}
+  blockLog: {fileID: 120423325}
   resolutionController: {fileID: 2364241010869170015}
   lockInput: 0
   dirtyCount: 0
@@ -1121,6 +1123,18 @@ MonoBehaviour:
   timeOutAnimObj: {fileID: 520160419}
   gameOverAnimObj: {fileID: 1848341004}
   gameClearAnimObj: {fileID: 2029278176}
+--- !u!114 &120423325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120423311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d084e2a4f367bc488f637bc74b06e0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &143521287
 GameObject:
   m_ObjectHideFlags: 0
