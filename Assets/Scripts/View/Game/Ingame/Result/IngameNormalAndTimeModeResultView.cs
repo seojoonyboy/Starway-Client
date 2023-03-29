@@ -120,20 +120,26 @@ namespace com.snowballs.SWHJ.client.view.ingame
             bool isFinished = false;
             
             Int64 playTime = 0;
-            if (DateTime.MinValue == this.stage.startDate)
-            {
-                playTime = 0;
-            }
-            else
-            {
-                playTime = (long)this.stage.lastSeconds;
-            }
+            if (DateTime.MinValue == this.stage.startDate) { playTime = 0; }
+            else { playTime = (long)this.stage.lastSeconds; }
+
+            var blockLog = this.parm.ingameController.StageController.blockLog;
+            var blockRemovesLog = blockLog.GetBlockRemovesLog();
+            var blockAddsLog = blockLog.GetBlockAddsLog();
+            var swapCount = blockLog.GetBlockSwapCount();
+            var usedTurn = this.stage.turn;
+            var remainTurn = this.stage.remainTurn;
+            var stageRetryCount = this.stage.retryCount;
+            var stageChanceMove = 5 * stageRetryCount;
+            var totalTurn = this.stage.totalTurn - stageChanceMove;
+            
+            //this.parm.ingameController.CardViews
             
             StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
                 stageStartNo: InGameController.selectedStageNo.Value,
                 resultKind : StageScoreState.COMPLETE,
                 score: this.parm.finalScore,
-                move: 0,
+                move: usedTurn,
                 playTime : playTime * 1000      //ms
             );
         
@@ -143,6 +149,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 Guid.NewGuid().ToString(), 
                 SBTime.Instance.ISOServerTime
             );
+            
             GameStage.ScoreSubmit(requestDto, responseDto =>
             {
                 if (responseDto.code == (int)ResponseCode.OK)

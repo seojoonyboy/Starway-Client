@@ -78,6 +78,11 @@ public class IngameCardSmallView : CardView
         this.isUsed = false;
         this.inGameController = p.ingameController;
     }
+
+    public CardSkillSetSon GetCardSkillSetSon()
+    {
+        return this._params?.cardSkillSet;
+    }
     
     public void SetEmptySlot()
     {

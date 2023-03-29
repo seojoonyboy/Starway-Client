@@ -102,7 +102,8 @@ public class InGameController : BaseController
 
     [SerializeField] private IngameAnimController ingameAnimController;
     public IngameAnimController IngameAnimController => this.ingameAnimController;
-
+    public StageController StageController => BaseController.stageController;
+    
     // 게임 STATE
     public enum STATE
     {
@@ -1886,7 +1887,21 @@ public class InGameController : BaseController
             var stageRetryCount = this.stage.retryCount;
             var stageChanceMove = 5 * stageRetryCount;
             var totalTurn = this.stage.totalTurn - stageChanceMove;
-
+            
+            //this.cardViews 로 카드 정보 가져오면 됨
+            foreach (IngameCardSmallView cardSmallView in this.CardViews)
+            {
+                var cardSkillSet = cardSmallView.GetCardSkillSetSon();
+                if (cardSkillSet != null)
+                {
+                    
+                }
+                else
+                {
+                    //비어있는 슬롯임
+                }
+            }
+            
             StageBlockDto[] removeBlocks = new StageBlockDto[blockRemovesLog.Count];
             int index = 0;
             foreach (KeyValuePair<BlockType, int> items in blockRemovesLog)

@@ -184,11 +184,13 @@ public class BaseIngameCardSkillController : BaseController
      
         this.leaderCards = leaderCards;
 
-        var asd = myCardStorage.BattleLeaderCards;
-
-        this.battleCards = asd.ToArray().ToList();
+        var battleLeaderCards = myCardStorage.BattleLeaderCards;
+        this.battleCards = battleLeaderCards.ToArray().ToList();
 
         this.ingameController = p.inGameController;
         this.onClickCard = p.onClickCard;
     }
+    
+    public List<MyCardStorage.CardItem> LeaderCards => this.leaderCards;
+    public List<MyCardStorage.CardItem> BattleCards => this.battleCards;
 }
