@@ -1882,10 +1882,10 @@ public class InGameController : BaseController
             var blockRemovesLog = BaseController.stageController.blockLog.GetBlockRemovesLog();
             var swapCount = BaseController.stageController.blockLog.GetBlockSwapCount();
             var usedTurn = this.stage.turn;
-            var totalTurn = this.stage.totalTurn;
             var remainTurn = this.stage.remainTurn;
             var stageRetryCount = this.stage.retryCount;
             var stageChanceMove = 5 * stageRetryCount;
+            var totalTurn = this.stage.totalTurn - stageChanceMove;
 
             StageBlockDto[] removeBlocks = new StageBlockDto[blockRemovesLog.Count];
             int index = 0;
