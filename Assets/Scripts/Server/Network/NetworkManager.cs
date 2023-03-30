@@ -1465,6 +1465,48 @@ namespace Snowballs.Network
 			};
 		}
 
+		public void ShowCouponWebView(string url, Action<bool> cb)
+		{
+			var webViewGameObject = new GameObject("UniWebView");
+			var webView = webViewGameObject.AddComponent<UniWebView>();
+			webView.SetShowToolbar(true, false, true, true);
+			webView.SetShowToolbarNavigationButtons(true);
+			webView.AddUrlScheme("sbauth");
+			webView.SetHeaderField("x-sb-key", LoginKey);
+			webView.SetHeaderField("x-sb-appid", Application.identifier);
+			webView.SetHeaderField("x-sb-version", Application.version);
+#if UNITY_EDITOR
+			webView.SetHeaderField("x-sb-device", "Unity");
+#elif UNITY_ANDROID
+			webView.SetHeaderField("x-sb-device", "Android");
+#elif UNITY_IOS
+			webView.SetHeaderField("x-sb-device", "iOS");
+#else
+			webView.SetHeaderField("x-sb-device", "UNKNOWN");
+#endif
+
+			url = url + "&lang=" + GameStorage.PlayerStorage.Locale;
+
+			webView.Load(url);
+			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
+			webView.Show(true, UniWebViewTransitionEdge.Bottom, 0.35f);
+
+			webView.OnMessageReceived += (view, message) =>
+			{
+				
+			};
+
+			webView.OnShouldClose += (view) =>
+			{
+				if (webView != null)
+				{
+					Destroy(webView);
+					webView = null;
+				}
+				return true;
+			};
+		}
+
 		public string GetNoticeUrl
         {
 			get

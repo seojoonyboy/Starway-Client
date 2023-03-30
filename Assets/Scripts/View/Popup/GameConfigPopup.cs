@@ -15,6 +15,7 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.type;
 using Snowballs.Sheets;
+using UnityEngine.Serialization;
 
 public class GameConfigPopup : Popup
 {
@@ -57,6 +58,7 @@ public class GameConfigPopup : Popup
 
     [SerializeField] private TextMeshProUGUI policyBtnText;
 
+    [SerializeField] private GameObject couponBtnObjParentRowObj;
     [SerializeField] private TextMeshProUGUI couponBtnText;
 
     [SerializeField] private TextMeshProUGUI accountConnectBtnText;
@@ -191,6 +193,33 @@ public class GameConfigPopup : Popup
         this.RefreshVibeButton();
 
         this.RefreshAccount(pB.isSnowballAccount);
+
+        this.RefreshCouponButton();
+    }
+
+    private void RefreshCouponButton()
+    {
+        bool isEnableCoupon = false;
+#if UNITY_ANDROID || UNITY_EDITOR
+        if ((SBDataSheet.Instance.GameConfig == null) || (SBDataSheet.Instance.GameConfig[19] == null))
+        {
+            isEnableCoupon = false;
+        }
+        else
+        {
+            isEnableCoupon = SBDataSheet.Instance.GameConfig[19].booleanValue;      
+        }
+#elif UNITY_IOS && !UNITY_EDITOR
+        if ((SBDataSheet.Instance.GameConfig == null) || (SBDataSheet.Instance.GameConfig[20] == null))
+        {
+            isEnableCoupon = false;
+        }
+        else
+        {
+            isEnableCoupon = SBDataSheet.Instance.GameConfig[20].booleanValue;      
+        }
+#endif
+        this.couponBtnObjParentRowObj.SetActive(isEnableCoupon);
     }
 
     void RefreshAccount(bool isSnowballAccount)
@@ -451,7 +480,10 @@ public class GameConfigPopup : Popup
 
     public void OnCouponButton()
     {
-        Debug.Log("OnCouponButton");
+        var networkManager = GameScene.Instance.NetworkManager;
+        
+        //TODO : 쿠폰 입력 url 적용
+        this.OnTermButton();
     }
 
     public void OnLogoutButton()
