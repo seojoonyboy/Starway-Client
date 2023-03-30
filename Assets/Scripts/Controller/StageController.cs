@@ -2254,6 +2254,9 @@ public class StageController : BaseController
             // for UndoManager
             this.Snap();
 
+            // 시작 시간 스타트
+            _CheckStartDate();
+            
             this.isIdling = false;
 
             // 마지막턴이고 특수블럭이면 인풋락을 걸어준다.
@@ -2286,6 +2289,9 @@ public class StageController : BaseController
                 // 마지막턴이면 인풋락을 걸어준다.
                 if (1 == this.stage.remainTurn)
                     this.lockInput = true;
+                
+                // 시작 시간 스타트
+                _CheckStartDate();
 
                 // 제거전에 블럭타입목록을 얻어두고
                 BlockType[] blockTypes = new BlockType[] { cells[0].block.type, cells[1].block.type };
@@ -2346,6 +2352,9 @@ public class StageController : BaseController
                 this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
 
             } else {
+                // 시작 시간 스타트
+                _CheckStartDate();
+                
                 // 복구 애니메이션을 넣어준다.
                 if (null != cells[0].block) {
                     BlockController controller = this.FindBlockController(cells[0].block);
@@ -2418,6 +2427,9 @@ public class StageController : BaseController
                 // 턴 감소
                 this.stage.TurnCountDown();
                 this.UpdateDashboard();
+                
+                // 시작 시간 스타트
+                _CheckStartDate();
 
                 // 일반매칭 진행하고
                 if ((youNormal != null) && (youNormal.block != null))
@@ -2469,6 +2481,9 @@ public class StageController : BaseController
             this.UpdateDashboard();
 
             this.isIdling = false;
+            
+            // 시작 시간 스타트
+            _CheckStartDate();
 
             // 두 블럭 교환 에니메이션 넣어주고
             if (null != cells[0].block) {
@@ -2524,6 +2539,9 @@ public class StageController : BaseController
                     // 교환효과음
                     if (AudioController.IsSoundEffect)
                         this.audioChangeBlock.Play();
+                    
+                    // 시작 시간 스타트
+                    _CheckStartDate();
 
                     // 교환 애니매이션
                     if (null != cells[0].block) {
@@ -2541,6 +2559,9 @@ public class StageController : BaseController
                 }
                 else
                 {
+                    // 시작 시간 스타트
+                    _CheckStartDate();
+                    
                     this.stage.ChangeBlocks(cells[0], cells[1]);
 
                     BlockController controller0 = this.FindBlockController(cells[0].block);
@@ -2565,6 +2586,11 @@ public class StageController : BaseController
         }
         
         this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+        
+        void _CheckStartDate() {
+            if (DateTime.MinValue == this.stage.startDate)
+                this.stage.startDate = DateTime.Now;
+        }
     }
 
     private IEnumerator ShootMissile(Cell fromCell, Cell toCell)
