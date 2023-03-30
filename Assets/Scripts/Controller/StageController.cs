@@ -1237,7 +1237,7 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.Mirrorball:
-                this.lockInput = true;
+                // this.lockInput = true;
                 
                 // 미러볼 발사 이팩트
                 prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
@@ -1283,7 +1283,7 @@ public class StageController : BaseController
                     Destroy(prefabObject);
                     _UnlockAll();
 
-                    this.lockInput = false;
+                    // this.lockInput = false;
                 }
                 break;
             case BlockType.ShootingStar:
