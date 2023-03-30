@@ -497,7 +497,10 @@ namespace com.snowballs.SWHJ.presenter
             AcquiredItemDto resultData = null;
 
             bool isErrorSkip = false;
-
+            
+            GameScene.Instance.GoodsView.HidePlusIcon();
+            GameScene.Instance.LockBackButton();
+            
             Action<Action> action = (reward) =>
             {
                 GachaPopup.Params p = GetGachaPopupParam(resultData);
@@ -512,7 +515,6 @@ namespace com.snowballs.SWHJ.presenter
 
                 p.isErrorSkipVideo = isErrorSkip;
 
-                GameScene.Instance.LockBackButton();
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
                 {
                     this.selectCardView.transform.localPosition = Vector3.zero;
@@ -523,6 +525,8 @@ namespace com.snowballs.SWHJ.presenter
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
                     }
+                    
+                    GameScene.Instance.GoodsView.ShowPlusIcon();
                 }, (asd) =>
                 {
                     this.selectCardView.transform.localPosition = new Vector3(0, 100000f, 0);
@@ -1212,7 +1216,10 @@ namespace com.snowballs.SWHJ.presenter
             AcquiredItemDto resultData = null;
 
             bool isErrorSkip = false;
-
+            
+            GameScene.Instance.GoodsView.HidePlusIcon();
+            GameScene.Instance.LockBackButton();
+            
             Action<Action> action = (reward) =>
             {
                 GachaPopup.Params p = GetGachaPopupParam(resultData);
@@ -1227,7 +1234,6 @@ namespace com.snowballs.SWHJ.presenter
 
                 p.isErrorSkipVideo = isErrorSkip;
 
-                GameScene.Instance.LockBackButton();
                 var gachaPopup = Popup.Load("GachaPopup", p, (popup, result) =>
                 {
                     if (result.isOnOk)
@@ -1236,6 +1242,8 @@ namespace com.snowballs.SWHJ.presenter
                         reward();
                         this.selectCardView.Refresh(GetSelectCardViewParam(this.selectCardView.ScrollerView.PageIndex));
                     }
+
+                    GameScene.Instance.GoodsView.ShowPlusIcon();
                 });
             };
 
