@@ -188,6 +188,8 @@ public class Popup : View
 
     private void Open(Params parm, OnResultCallback resultCallback, OnLoadedCallback loadedCallback)
     {
+        this.gameObject.layer = 7;  //GameSceneLayer
+        
         this.paramBuffer = parm;
 
         if ((SBDataSheet.Instance != null) && (SBDataSheet.Instance.PopupInfo != null))

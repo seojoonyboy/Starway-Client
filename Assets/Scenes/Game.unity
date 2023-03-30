@@ -2568,7 +2568,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 418018297}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: UIArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2804,7 +2804,7 @@ GameObject:
   - component: {fileID: 482473394}
   - component: {fileID: 482473396}
   - component: {fileID: 482473395}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3952,7 +3952,7 @@ GameObject:
   - component: {fileID: 593930480}
   - component: {fileID: 593930479}
   - component: {fileID: 593930478}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: SkipButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4515,7 +4515,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 225
+    m_Bits: 192
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -7946,7 +7946,7 @@ GameObject:
   - component: {fileID: 1235043124}
   - component: {fileID: 1235043123}
   - component: {fileID: 1235043122}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: FullSizeTutorial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9880,7 +9880,7 @@ GameObject:
   - component: {fileID: 1524058690}
   - component: {fileID: 1524058688}
   - component: {fileID: 1524058689}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: TutorialManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11178,7 +11178,7 @@ GameObject:
   - component: {fileID: 1658059637}
   - component: {fileID: 1658059639}
   - component: {fileID: 1658059638}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: VideoTexture
   m_TagString: Untagged
   m_Icon: {fileID: 0}

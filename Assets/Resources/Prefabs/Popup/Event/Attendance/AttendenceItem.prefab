@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 532579537945451350}
   - component: {fileID: 532579537945451348}
   - component: {fileID: 532579537945451349}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Card_Glow_Ani
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4895,7 +4895,7 @@ GameObject:
   - component: {fileID: 532579538093661631}
   - component: {fileID: 532579538093661629}
   - component: {fileID: 532579538093661630}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Ray_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9721,7 +9721,7 @@ GameObject:
   - component: {fileID: 532579538254108449}
   - component: {fileID: 532579538254108463}
   - component: {fileID: 532579538254108448}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Card_Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14605,7 +14605,7 @@ GameObject:
   - component: {fileID: 532579538515585773}
   - component: {fileID: 532579538515585771}
   - component: {fileID: 532579538515585772}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Glow_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19496,7 +19496,7 @@ GameObject:
   - component: {fileID: 532579538544811467}
   - component: {fileID: 532579538544811465}
   - component: {fileID: 532579538544811466}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ball_Ray
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24378,7 +24378,7 @@ GameObject:
   - component: {fileID: 532579538581168162}
   - component: {fileID: 532579538581168160}
   - component: {fileID: 532579538581168161}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Ray_Out
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29262,7 +29262,7 @@ GameObject:
   - component: {fileID: 532579538718721346}
   - component: {fileID: 532579538718721344}
   - component: {fileID: 532579538718721345}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Glow_Ball_End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34088,7 +34088,7 @@ GameObject:
   - component: {fileID: 532579539107272204}
   - component: {fileID: 532579539107272202}
   - component: {fileID: 532579539107272203}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Card_Glow_Line_Ani
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38972,7 +38972,7 @@ GameObject:
   - component: {fileID: 532579539239797800}
   - component: {fileID: 532579539239797782}
   - component: {fileID: 532579539239797783}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Glow_Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44030,7 +44030,7 @@ GameObject:
   - component: {fileID: 532579539483714885}
   - component: {fileID: 532579539483714883}
   - component: {fileID: 532579539483714884}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: ParticleEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48813,8 +48813,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 688793803
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -49069,7 +49069,7 @@ GameObject:
   - component: {fileID: 6517177992527721967}
   - component: {fileID: 7949585240231937464}
   - component: {fileID: 3925043150364015773}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Card_Wave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
