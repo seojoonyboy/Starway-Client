@@ -480,9 +480,9 @@ namespace Snowballs.Network
 				foreach (VersionDto item in access.versions)
 				{
 					// 접속 정보에서 현재 버전에 해당 되는 정보를 찾음
-					int minDiff = item.min == null ? 1 : SBString.versionDiff(curVersion, item.min);
-					int maxDiff = item.max == null ? 1 : SBString.versionDiff(item.max, curVersion);
-					if (minDiff + maxDiff > 0)
+					int minDiff = item.min == null ? 0 : SBString.versionDiff(curVersion, item.min);
+					int maxDiff = item.max == null ? 0 : SBString.versionDiff(item.max, curVersion);
+					if (minDiff + maxDiff >= 0)
 					{
 						version = item;
 						break;
