@@ -271,7 +271,7 @@ namespace Snowballs.Network
                 {
 					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
 					Debug.Log("url = " + url);
-					this.ShowTermsWebView(url, (isSucess) => 
+					this.ShowTermsWebView(url, (isSucess) =>
 					{
 						if (isSucess)
 						{
@@ -411,7 +411,7 @@ namespace Snowballs.Network
 						isFinished = true;
 					}
 					else
-                    {	
+                    {
 					    if (isSkipAllow)
 						{
 							isFinished = true;
@@ -506,6 +506,15 @@ namespace Snowballs.Network
 				if (access == null)
 				{
 					ViewController.OpenNetworkUnAvailablePopup();
+					
+					// 접속 정보에서 현재 버전에 해당 되는 정보를 찾음
+					int minDiff = item.min == null ? 0 : SBString.versionDiff(curVersion, item.min);
+					int maxDiff = item.max == null ? 0 : SBString.versionDiff(item.max, curVersion);
+					if (minDiff + maxDiff >= 0)
+					{
+						version = item;
+						break;
+					}
 				}
 				else
 				{
@@ -750,7 +759,7 @@ namespace Snowballs.Network
 
 			// 플레이어 정보 가져오기
 			/*void GetPlayerInfo(Action<ResponseDto<PlayerDto>> callback)
-			{ 
+			{
 				GamePlayer.GetPlayerInfo((response) =>
 				{
 					callback(response);
@@ -813,7 +822,7 @@ namespace Snowballs.Network
 
 
 		/*public void GetCardList(Action<ResponseDto<CardListDto>> callback)
-		{	
+		{
 			GameCard.GetCardList((response) =>
 			{
 				callback(response);
@@ -1268,7 +1277,7 @@ namespace Snowballs.Network
 				Debug.Log("url = " + configs.LoginUrl + query);
 
 				safeBrowsing.Show();
-					
+
 				safeBrowsing.OnSafeBrowsingFinished += (browsing) => {
 					Destroy(safeBrowsing);
 					safeBrowsing = null;
@@ -1493,7 +1502,7 @@ namespace Snowballs.Network
 
 			webView.OnMessageReceived += (view, message) =>
 			{
-				
+
 			};
 
 			webView.OnShouldClose += (view) =>
