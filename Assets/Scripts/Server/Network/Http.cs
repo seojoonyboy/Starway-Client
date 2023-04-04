@@ -166,7 +166,7 @@ namespace Snowballs.Network
 		/// <param name="method">메소드 타입 (Get, Post, Put, Delete...)</param>
 		/// <param name="path">요청 경로</param>
 		/// <param name="cb">요청 후 결과를 callback으로 전달 받음</param>
-		public static void RequestAPI<T>(HTTPMethods method, string path, Action<ResponseDto<T>> cb)
+		public static void RequestAPI<T>(HTTPMethods method, string path, Action<ResponseDto<T>> cb, bool isRetry = true)
 		{
 			Uri url = new Uri(configs.GetAPIServerAddress() + path);
 			Request(method, url, "", (code, text, req) =>
@@ -178,7 +178,7 @@ namespace Snowballs.Network
 				if (code != ResponseCode.OK)
 				{
 					RequestDto<string> empty = null;
-					ApiExceptionController.Except(req, empty, response);
+					ApiExceptionController.Except(req, empty, response, isRetry);
 
 					cb(response);
 					return;
@@ -194,7 +194,7 @@ namespace Snowballs.Network
 				if ((ResponseCode)response.code != ResponseCode.OK)
 				{
 					RequestDto<string> empty = null;
-					ApiExceptionController.Except(req, empty, response);
+					ApiExceptionController.Except(req, empty, response, isRetry);
 				}
 
 
@@ -217,7 +217,7 @@ namespace Snowballs.Network
 		/// <param name="path">요청 경로</param>
 		/// <param name="sendData">서버로 보낼 데이터</param>
 		/// <param name="cb">요청 후 결과를 callback으로 전달 받음</param>
-		public static void RequestAPI<T1, T2>(HTTPMethods method, string path, RequestDto<T1> sendData, Action<ResponseDto<T2>> cb)
+		public static void RequestAPI<T1, T2>(HTTPMethods method, string path, RequestDto<T1> sendData, Action<ResponseDto<T2>> cb, bool isRetry = true)
 		{
 			if (path.StartsWith("/api/auth/token"))
 			{
@@ -237,7 +237,7 @@ namespace Snowballs.Network
 				response.error = new ErrorDto(true, false, true);
 				if (code != ResponseCode.OK)
 				{
-					ApiExceptionController.Except(req, sendData, response);
+					ApiExceptionController.Except(req, sendData, response, isRetry);
 					cb(response);
 					return;
 				}
@@ -253,7 +253,7 @@ namespace Snowballs.Network
 
 				if (response.code != 200)
 				{
-					ApiExceptionController.Except(req, sendData, response);
+					ApiExceptionController.Except(req, sendData, response, isRetry);
 				}
 
 				cb(response);

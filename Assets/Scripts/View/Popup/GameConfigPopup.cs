@@ -482,8 +482,13 @@ public class GameConfigPopup : Popup
     {
         var networkManager = GameScene.Instance.NetworkManager;
         
-        //TODO : 쿠폰 입력 url 적용
-        this.OnTermButton();
+        GameCoupon.GetCouponUrl((response) =>
+        {
+            if (response.code == (int)ResponseCode.OK)
+            {
+                //TODO: 쿠폰 URL로 이동.
+            }
+        });
     }
 
     public void OnLogoutButton()

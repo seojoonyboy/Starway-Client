@@ -1716,6 +1716,27 @@ public static class ViewController
         });
     }
 
+    public static void OpenApiErrorPopup(
+        int errorCode, 
+        int headerCode, 
+        int contextCode, 
+        int buttonCode, 
+        Action<bool> callback = null)
+    {
+        ConfirmPopup.Params popup = new ConfirmPopup.Params();
+
+        popup.dummyHeaderText = "Error Code ";
+        popup.dummyContext = errorCode.ToString();
+        popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
+        popup.isCloseBtnNeed = false;
+
+        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
+
     public static void OpenApiErrorPopup2(int errorCode, Action<bool> callback = null)
     {
         ConfirmPopup.Params popup = new ConfirmPopup.Params();
