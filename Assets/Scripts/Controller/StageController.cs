@@ -2513,7 +2513,9 @@ public class StageController : BaseController
                 cells[1] != null &&
                 cells[1].block != null &&
                 cells[0].block.state != BlockState.Floating &&
-                cells[1].block.state != BlockState.Floating)
+                cells[1].block.state != BlockState.Floating && 
+                cells[0].topBlock == null &&
+                cells[1].topBlock == null)
             {
                 this.stage.ChangeBlocks(cells[0], cells[1]);
             

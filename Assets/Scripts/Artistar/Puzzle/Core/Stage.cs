@@ -300,6 +300,10 @@ namespace Artistar.Puzzle.Core
 
         public bool ClearCountdown(ClearType type, int count = 1)
         {
+            if (type == ClearType.Red)
+            {
+                SBDebug.Log("Red Normal Block Clear Countdown");
+            }
             foreach (Clear c in this.clears)
                 if (c.type == type) {
                     if (c.current + count < 0) {
@@ -315,9 +319,11 @@ namespace Artistar.Puzzle.Core
 
         public bool ClearCountdownForNormalBlock(Block block, int count = 1)
         {
-            if (block.IsNormal) {
-                if (this.ClearCountdown(ClearType.Normal, count))
-                    return true;
+            if (block.IsNormal)
+            {
+                ClearType clearType = (ClearType)((int)block.type);
+                if (this.ClearCountdown(clearType, count)) return true;
+                
                 foreach (Clear c in this.clears)
                     if ((int)c.type == (int)block.type) {
                         if (c.current + count < 0) {
