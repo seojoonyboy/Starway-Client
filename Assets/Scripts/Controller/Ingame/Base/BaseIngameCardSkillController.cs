@@ -163,7 +163,8 @@ public class BaseIngameCardSkillController : BaseController
             if (null != this.stage.cells[r, c].block &&
                 CellType.Alive == this.stage.cells[r, c].type &&
                 this.stage.cells[r, c].block.IsNormal &&
-                BlockState.Fixed == this.stage.cells[r, c].block.state)
+                BlockState.Fixed == this.stage.cells[r, c].block.state &&
+                this.stage.cells[r, c].topBlock == null)
                 cells.Add(this.stage.cells[r, c]);
         return cells;
     }
