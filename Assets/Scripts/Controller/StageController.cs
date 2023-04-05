@@ -2273,7 +2273,9 @@ public class StageController : BaseController
         else if (null != cells[0].block &&
             null != cells[1].block &&
             cells[0].block.IsSpecial &&
-            cells[1].block.IsSpecial)
+            cells[1].block.IsSpecial && 
+            cells[0].topBlock == null &&
+            cells[1].topBlock == null)
         {
             // 합성하고 터트린다.
             BlockType combine = this.stage.GetCombineTypeOfSpecialBlocks(cells[0].block, cells[1].block);
@@ -2375,7 +2377,9 @@ public class StageController : BaseController
             null != cells[0].block &&
             null != cells[1].block &&
             ((cells[0].block.IsSpecial && cells[1].block.IsNormal) ||
-             (cells[0].block.IsNormal && cells[1].block.IsSpecial)))
+             (cells[0].block.IsNormal && cells[1].block.IsSpecial)) &&
+            cells[0].topBlock == null &&
+            cells[1].topBlock == null)
         {
             this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
             
@@ -2458,7 +2462,9 @@ public class StageController : BaseController
         else if (
             null != cells[0].block &&
             null != cells[1].block &&
-            (cells[0].block.IsSpecial && cells[1].block.IsMission))
+            (cells[0].block.IsSpecial && cells[1].block.IsMission) &&
+            cells[0].topBlock == null && 
+            cells[1].topBlock == null)
         {
             this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
             
