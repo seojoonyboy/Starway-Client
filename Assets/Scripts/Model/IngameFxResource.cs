@@ -244,6 +244,10 @@ public class IngameFxResource : MonoBehaviour
                 targetPrefab = this.fxBlockPang_WoodBox;
                 break;
             
+            case BlockType.IceCube:
+                targetPrefab = this.fxBlockPang_7041;
+                break;
+            
             case BlockType.RedWoodbox:
                 targetPrefab = this.fxBlockPang_730;
                 break;
