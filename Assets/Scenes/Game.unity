@@ -1537,7 +1537,6 @@ GameObject:
   - component: {fileID: 216667326}
   - component: {fileID: 216667327}
   - component: {fileID: 216667328}
-  - component: {fileID: 216667331}
   m_Layer: 7
   m_Name: MailBox
   m_TagString: Untagged
@@ -1754,22 +1753,6 @@ MonoBehaviour:
   optionalRotationMode: 0
   optionalScrambleMode: 0
   optionalString: 
---- !u!114 &216667331
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 216667325}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 216667327}
-  plusIcon: {fileID: 0}
 --- !u!1 &222616333
 GameObject:
   m_ObjectHideFlags: 0
@@ -2939,7 +2922,6 @@ GameObject:
   - component: {fileID: 488487195}
   - component: {fileID: 488487199}
   - component: {fileID: 488487198}
-  - component: {fileID: 488487197}
   - component: {fileID: 488487200}
   m_Layer: 7
   m_Name: Clover
@@ -2972,22 +2954,6 @@ RectTransform:
   m_AnchoredPosition: {x: 130, y: -8.5}
   m_SizeDelta: {x: 100, y: 70}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &488487197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 488487194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 488487199}
-  plusIcon: {fileID: 2146218848}
 --- !u!114 &488487198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3501,7 +3467,6 @@ GameObject:
   - component: {fileID: 554811472}
   - component: {fileID: 554811474}
   - component: {fileID: 554811473}
-  - component: {fileID: 554811477}
   m_Layer: 7
   m_Name: Diamond
   m_TagString: Untagged
@@ -3720,22 +3685,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &554811477
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 554811471}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 554811474}
-  plusIcon: {fileID: 841282724}
 --- !u!1 &563944228
 GameObject:
   m_ObjectHideFlags: 0
@@ -5442,7 +5391,6 @@ GameObject:
   - component: {fileID: 879650532}
   - component: {fileID: 879650534}
   - component: {fileID: 879650533}
-  - component: {fileID: 879650537}
   - component: {fileID: 879650538}
   m_Layer: 7
   m_Name: Heart
@@ -5664,22 +5612,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &879650537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 879650531}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 879650534}
-  plusIcon: {fileID: 1237798430}
 --- !u!114 &879650538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7373,7 +7305,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1174559451}
-  - component: {fileID: 1174559455}
   - component: {fileID: 1174559454}
   m_Layer: 7
   m_Name: NormalTicket
@@ -7461,22 +7392,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1174559455
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1174559450}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 1174559454}
-  plusIcon: {fileID: 0}
 --- !u!1 &1191979318
 GameObject:
   m_ObjectHideFlags: 0
@@ -8743,7 +8658,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1369669135}
-  - component: {fileID: 1369669139}
   - component: {fileID: 1369669138}
   m_Layer: 7
   m_Name: Deco
@@ -8831,22 +8745,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1369669139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1369669134}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 1369669138}
-  plusIcon: {fileID: 0}
 --- !u!1 &1401161128
 GameObject:
   m_ObjectHideFlags: 0
@@ -8906,30 +8804,30 @@ MonoBehaviour:
   remainTime: {fileID: 479274385}
   heart: {fileID: 879650531}
   heartCount: {fileID: 55351348}
-  heartItemView: {fileID: 879650537}
+  heartItemView: {fileID: 0}
   clover: {fileID: 488487194}
   cloverCount: {fileID: 688819887}
   cloverRemainTime: {fileID: 1758548021}
   gold: {fileID: 1449839276}
   goldCount: {fileID: 974431432}
-  goldItemView: {fileID: 1449839282}
+  goldItemView: {fileID: 0}
   diamond: {fileID: 554811471}
   diamondCount: {fileID: 1030454777}
-  diamondItemView: {fileID: 554811477}
+  diamondItemView: {fileID: 0}
   decoTicket: {fileID: 1369669134}
   decoTicketCount: {fileID: 222616335}
-  decoTicketItemView: {fileID: 1369669139}
+  decoTicketItemView: {fileID: 0}
   normalTicket: {fileID: 1174559450}
   normalTicketCount: {fileID: 280478433}
-  normalTicketItemView: {fileID: 1174559455}
+  normalTicketItemView: {fileID: 0}
   eventTicket: {fileID: 1743657604}
   eventTicketCount: {fileID: 1754122753}
-  eventTicketItemView: {fileID: 1743657609}
+  eventTicketItemView: {fileID: 0}
   mileage: {fileID: 1618948464}
   mileageCount: {fileID: 5010371}
-  mileageItemView: {fileID: 1618948468}
+  mileageItemView: {fileID: 0}
   mailBox: {fileID: 216667325}
-  mailBoxItemView: {fileID: 216667331}
+  mailBoxItemView: {fileID: 0}
   heartIconImage: {fileID: 57871683}
   getGoldCanvas: {fileID: 188335516}
   getGoldAnim: {fileID: 188335517}
@@ -9405,7 +9303,6 @@ GameObject:
   - component: {fileID: 1449839277}
   - component: {fileID: 1449839279}
   - component: {fileID: 1449839278}
-  - component: {fileID: 1449839282}
   m_Layer: 7
   m_Name: Gold
   m_TagString: Untagged
@@ -9626,22 +9523,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1449839282
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1449839276}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 1449839279}
-  plusIcon: {fileID: 1207143748}
 --- !u!1 &1461033175
 GameObject:
   m_ObjectHideFlags: 0
@@ -10190,7 +10071,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1618948465}
-  - component: {fileID: 1618948468}
   - component: {fileID: 1618948469}
   m_Layer: 7
   m_Name: Mileage
@@ -10223,22 +10103,6 @@ RectTransform:
   m_AnchoredPosition: {x: 130, y: -8.5}
   m_SizeDelta: {x: 100, y: 70}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &1618948468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1618948464}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 1618948469}
-  plusIcon: {fileID: 6519958}
 --- !u!114 &1618948469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11555,7 +11419,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1743657605}
-  - component: {fileID: 1743657609}
   - component: {fileID: 1743657608}
   m_Layer: 7
   m_Name: EventTicket
@@ -11631,22 +11494,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1743657609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1743657604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d9a29ded69e84241bb51c803cd10383, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvas: {fileID: 0}
-  raycaster: {fileID: 0}
-  button: {fileID: 1743657608}
-  plusIcon: {fileID: 0}
 --- !u!1 &1754122751
 GameObject:
   m_ObjectHideFlags: 0
