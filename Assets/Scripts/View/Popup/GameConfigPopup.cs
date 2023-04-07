@@ -490,7 +490,8 @@ public class GameConfigPopup : Popup
                 string webViewUrl = response.data;
                 networkManager.ShowCouponWebView(webViewUrl, (isSuccess) =>
                 {
-                    
+                    if(isSuccess)
+                        GameScene.Instance.NewMark.gameObject.SetActive(true);
                 });
             }
         });

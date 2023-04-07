@@ -1467,10 +1467,68 @@ namespace Snowballs.Network
 
 		public void ShowCouponWebView(string url, Action<bool> cb)
 		{
-			GameScene.Instance.OpenWebView(url, () =>
+			var webViewGameObject = new GameObject("UniWebView");
+			var webView = webViewGameObject.AddComponent<UniWebView>();
+			webView.SetShowSpinnerWhileLoading(true);
+			
+			webView.AddUrlScheme("sbcoupon");
+			webView.Load(url);
+			
+#if UNITY_EDITOR
+			Application.OpenURL(url);
+			return;
+#endif
+			
+#if UNITY_ANDROID
+			webView.Frame = new Rect(0, 120, Screen.width, Screen.height - 120f);
+#elif UNITY_IOS
+            webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
+#endif
+			webView.Show(false);
+			
+			webView.OnPageErrorReceived += (uniWebView, errorCode, errorMessage) =>
 			{
-				cb?.Invoke(true);
-			});
+				SBDebug.Log("OnPageErrorReceived : " + errorMessage);
+			};
+			
+			webView.OnMessageReceived += (view, message) =>
+			{
+				if (message.Scheme == "sbcoupon")
+				{
+					SBDebug.Log("webView OnMessageReceived Path : " + message.Path);
+
+					if (message.Path == "success")
+					{
+						cb(true);
+					}
+					else if (message.Path == "fail")
+					{
+						string code = message.Args["code"];
+						SBDebug.Log("coupon error code = " + code);
+						
+						cb(false);
+					}
+					else
+					{
+						cb(false);
+					}
+
+					// Destroy(webView);
+					// webView = null;
+				}
+			};
+
+			webView.OnShouldClose += (view) =>
+			{
+				SBDebug.Log("webView OnShouldClose");
+				
+				if (webView != null)
+				{
+					Destroy(webView);
+					webView = null;
+				}
+				return true;
+			};
 		}
 
 		public string GetNoticeUrl

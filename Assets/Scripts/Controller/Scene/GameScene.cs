@@ -158,7 +158,7 @@ namespace com.snowballs.SWHJ.presenter
         public static int dummyDiaCount = 0;
 
         [SerializeField] private GameObject newMark;
-        public GameObject _newMark => this.newMark;
+        public GameObject NewMark => this.newMark;
 
 
         public List<GameObject> testPopupList;
@@ -1315,7 +1315,7 @@ namespace com.snowballs.SWHJ.presenter
 
             webView.OnMessageReceived += (view, message) =>
             {
-
+                SBDebug.Log("WebView SJW OnMessageReceived: " + message);
             };
 
             action = () =>
