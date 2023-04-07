@@ -1472,15 +1472,20 @@ namespace Snowballs.Network
 			webView.SetShowSpinnerWhileLoading(true);
 			
 			webView.AddUrlScheme("sbcoupon");
-			webView.Load(url);
-			
+
 #if UNITY_EDITOR
 			Application.OpenURL(url);
 			return;
 #endif
+			webView.SetShowToolbar(true, false, true, true);
+			webView.SetShowToolbarNavigationButtons(true);
+			GameScene.Instance.AddWebViewCloseListener(OnClickClose);
 			
 #if UNITY_ANDROID
-			webView.Frame = new Rect(0, 120, Screen.width, Screen.height - 120f);
+			webView.Frame = new Rect(0, 80, Screen.width, Screen.height - 80f);
+			GameScene.Instance.WebViewTop.gameObject.SetActive(true);
+			
+			webView.Load(url);
 #elif UNITY_IOS
             webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
 #endif
@@ -1499,10 +1504,14 @@ namespace Snowballs.Network
 
 					if (message.Path == "success")
 					{
+						GameScene.Instance.WebViewTop.gameObject.SetActive(false);
+						
 						cb(true);
 					}
 					else if (message.Path == "fail")
 					{
+						GameScene.Instance.WebViewTop.gameObject.SetActive(false);
+						
 						string code = message.Args["code"];
 						SBDebug.Log("coupon error code = " + code);
 						
@@ -1521,14 +1530,22 @@ namespace Snowballs.Network
 			webView.OnShouldClose += (view) =>
 			{
 				SBDebug.Log("webView OnShouldClose");
-				
+
+				OnClickClose();
+				return true;
+			};
+
+			void OnClickClose()
+			{
 				if (webView != null)
 				{
+#if UNITY_ANDROID
+					GameScene.Instance.WebViewTop.gameObject.SetActive(false);
+#endif
 					Destroy(webView);
 					webView = null;
 				}
-				return true;
-			};
+			}
 		}
 
 		public string GetNoticeUrl

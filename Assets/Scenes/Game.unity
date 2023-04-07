@@ -8423,7 +8423,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 180}
+  m_SizeDelta: {x: 0, y: 120}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1338439879
 GameObject:
@@ -8804,30 +8804,22 @@ MonoBehaviour:
   remainTime: {fileID: 479274385}
   heart: {fileID: 879650531}
   heartCount: {fileID: 55351348}
-  heartItemView: {fileID: 0}
   clover: {fileID: 488487194}
   cloverCount: {fileID: 688819887}
   cloverRemainTime: {fileID: 1758548021}
   gold: {fileID: 1449839276}
   goldCount: {fileID: 974431432}
-  goldItemView: {fileID: 0}
   diamond: {fileID: 554811471}
   diamondCount: {fileID: 1030454777}
-  diamondItemView: {fileID: 0}
   decoTicket: {fileID: 1369669134}
   decoTicketCount: {fileID: 222616335}
-  decoTicketItemView: {fileID: 0}
   normalTicket: {fileID: 1174559450}
   normalTicketCount: {fileID: 280478433}
-  normalTicketItemView: {fileID: 0}
   eventTicket: {fileID: 1743657604}
   eventTicketCount: {fileID: 1754122753}
-  eventTicketItemView: {fileID: 0}
   mileage: {fileID: 1618948464}
   mileageCount: {fileID: 5010371}
-  mileageItemView: {fileID: 0}
   mailBox: {fileID: 216667325}
-  mailBoxItemView: {fileID: 0}
   heartIconImage: {fileID: 57871683}
   getGoldCanvas: {fileID: 188335516}
   getGoldAnim: {fileID: 188335517}

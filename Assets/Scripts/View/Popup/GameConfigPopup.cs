@@ -486,10 +486,11 @@ public class GameConfigPopup : Popup
         {
             if (response.code == (int)ResponseCode.OK)
             {
-                //TODO: 쿠폰 URL로 이동.
                 string webViewUrl = response.data;
                 networkManager.ShowCouponWebView(webViewUrl, (isSuccess) =>
                 {
+                    SBDebug.Log("ShowCouponWebView callback : " + isSuccess);
+                    
                     if(isSuccess)
                         GameScene.Instance.NewMark.gameObject.SetActive(true);
                 });

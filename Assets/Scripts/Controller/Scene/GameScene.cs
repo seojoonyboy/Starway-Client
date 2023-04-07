@@ -1295,7 +1295,7 @@ namespace com.snowballs.SWHJ.presenter
 
             webView.Load(url);
 #if UNITY_ANDROID
-            webView.Frame = new Rect(0, 120, Screen.width, Screen.height - 120f);
+            webView.Frame = new Rect(0, 80, Screen.width, Screen.height - 80f);
 #elif UNITY_IOS
             webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
 #endif
@@ -1344,6 +1344,11 @@ namespace com.snowballs.SWHJ.presenter
 
         Action action;
 
+        public void AddWebViewCloseListener(Action action)
+        {
+            this.action = action;
+        }
+        
         public void OnClickWebViewClose()
         {
             action();
