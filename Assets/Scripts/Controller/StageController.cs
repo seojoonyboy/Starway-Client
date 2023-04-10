@@ -1887,6 +1887,7 @@ public class StageController : BaseController
                     excludedBlocks = new List<Block>();
                 excludedBlocks.Add(cell.block);
             }
+            
             // 순차적으로 모두 터트린다.
             var cors = new List<Coroutine>();
             foreach (Cell cell in specialCells)
@@ -1895,6 +1896,8 @@ public class StageController : BaseController
             // 모두 마무리 될 때까지 기다린다.
             foreach (Coroutine cor in cors)
                 yield return cor;
+            
+            yield return MatchAndGravity();
         }
     }
 
