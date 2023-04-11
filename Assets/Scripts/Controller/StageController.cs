@@ -1212,7 +1212,7 @@ public class StageController : BaseController
                         BlockType.Bomb,
                         controllerBomb.transform.position
                     );
-                    yield return StartCoroutine(controllerBomb.Explode(0.25f));
+                    StartCoroutine(controllerBomb.Explode());
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -1233,6 +1233,8 @@ public class StageController : BaseController
                     this.stage.ClearCountdown(ClearType.Bomb);
                 } finally {
                     _UnlockAll();
+                    
+                    StartCoroutine(this.MatchAndGravity());
                 }
                 break;
             case BlockType.Mirrorball:
