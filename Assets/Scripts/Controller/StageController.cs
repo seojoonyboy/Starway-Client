@@ -28,7 +28,6 @@ public class StageController : BaseController
 
     [SerializeField] private DOTweenAnimation adPlusAnim;
     [SerializeField] private TMP_Text adPlusText;
-
     public BackController backController;
     public HintController hintController;
     
@@ -1896,9 +1895,37 @@ public class StageController : BaseController
             // 모두 마무리 될 때까지 기다린다.
             foreach (Coroutine cor in cors)
                 yield return cor;
-            
-            yield return MatchAndGravity();
+
+            if (this.subCo != null)
+            {
+                StopCoroutine(this.subCo);
+                this.subCo = null;
+            }
+            this.subCo = StartCoroutine(subMatchAndGravity());
         }
+        else
+        {
+            if (this.subCo != null)
+            {
+                StopCoroutine(this.subCo);
+                this.subCo = null;
+            }
+            this.subCo = StartCoroutine(subMatchAndGravity());
+        }
+    }
+
+    private Coroutine subCo = null;
+    private IEnumerator subMatchAndGravity()
+    {
+        yield return new WaitForSeconds(2.0f);
+        yield return MatchAndGravity();
+    }
+
+    public void OnClickMatchAndGravity()
+    {
+        BlockController.gravityCount = 0;
+        
+        StartCoroutine(this.MatchAndGravity());
     }
 
     public IEnumerator MatchAndGravity()
@@ -1974,7 +2001,7 @@ public class StageController : BaseController
                                     blockController = this.FindBlockController(block);
                                     if (null != blockController) {
                                         if (null != blockController.coGravity) {
-                                            StopCoroutine(blockController.coGravity);
+                                            // StopCoroutine(blockController.coGravity);
                                             blockController.coGravity = null;
                                         }
                                         block.state = BlockState.Floating;
