@@ -1212,7 +1212,7 @@ public class StageController : BaseController
                         BlockType.Bomb,
                         controllerBomb.transform.position
                     );
-                    yield return StartCoroutine(controllerBomb.Explode());
+                    yield return StartCoroutine(controllerBomb.Explode(0.25f));
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
