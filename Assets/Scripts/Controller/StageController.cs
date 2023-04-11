@@ -1163,12 +1163,12 @@ public class StageController : BaseController
                 try {
                     BlockController controllerPaperPlane = this.FindBlockController(me.block);
                     if (null != controllerPaperPlane)
-                        yield return StartCoroutine(controllerPaperPlane.Explode());
+                        yield return StartCoroutine(controllerPaperPlane.Explode(0.25f));
                     this.stage.RemoveBlock(me);
                     // cells2 : 제자리 4방 셀
                     _AttackBlocks(result.cells2, ref specialCells);
                     if (null != result.cells1 && 0 < result.cells1.Count)
-                        yield return StartCoroutine(this.FlyPaperAirplane(me, result.cells1[0]));
+                        StartCoroutine(this.FlyPaperAirplane(me, result.cells1[0]));
                     // cells1 : 표적 셀 1개
                     _AttackBlocks(result.cells1, ref specialCells);
                     if (AudioController.IsSoundEffect)
@@ -1501,7 +1501,7 @@ public class StageController : BaseController
                 try {
                     BlockController controller8 = this.FindBlockController(me.block);
                     if (null != controller8)
-                        yield return StartCoroutine(controller8.Explode());
+                        yield return StartCoroutine(controller8.Explode(0.25f));
                     _AttackBottomBlock(me);
                     this.stage.RemoveBlock(me);
                     // cells2 : 제자리 4방 셀
