@@ -2000,7 +2000,6 @@ public class StageController : BaseController
                                 case TossType.WrapIn:
                                     blockController = this.FindBlockController(block);
                                     if (null != blockController) {
-                                        if (blockController.coGravity != null) { StopCoroutine(blockController.coGravity); }
                                         block.state = BlockState.Floating;
                                         blockController.coGravity = StartCoroutine(blockController.Gravity(tosses));
                                     }
@@ -2009,7 +2008,6 @@ public class StageController : BaseController
                                 case TossType.WrapOut:
                                     blockController = BlockController.Create(block, tosses[0].toRow, tosses[0].toCol, true);
                                     if (null != blockController) {
-                                        if (blockController.coGravity != null) { StopCoroutine(blockController.coGravity); }
                                         block.state = BlockState.Floating;
                                         blockController.coGravity = StartCoroutine(blockController.Gravity(tosses));
                                     }
