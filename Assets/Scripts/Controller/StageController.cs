@@ -1294,7 +1294,7 @@ public class StageController : BaseController
                         BlockType.ShootingStar,
                         controller2.transform.position
                     );
-                    yield return StartCoroutine(controller2.Explode());
+                    yield return StartCoroutine(controller2.Explode(0.25f));
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
