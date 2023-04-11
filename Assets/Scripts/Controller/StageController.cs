@@ -1282,6 +1282,8 @@ public class StageController : BaseController
                     Destroy(prefabObject);
                     _UnlockAll();
 
+                    StartCoroutine(this.MatchAndGravity());
+
                     // this.lockInput = false;
                 }
                 break;
