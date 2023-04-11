@@ -214,6 +214,11 @@ public class InGameController : BaseController
         //this.stage.skillFever = this.stage.skillFeverMax;
         bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
         this.testButtonGroup.SetActive(isBetaServer && isTestStageMode);
+        if (isBetaServer)
+        {
+            this.testButtonGroup.transform.Find("StageNumberText").GetComponent<TextMeshProUGUI>().text
+                = this.stage.name;
+        }
         //end test code
     }
 
