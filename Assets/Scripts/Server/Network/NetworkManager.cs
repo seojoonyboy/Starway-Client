@@ -1492,6 +1492,7 @@ namespace Snowballs.Network
 			webView.SetUserAgent(userAgent);
             
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
+			webView.Load(url)
 #endif
 			webView.Show(false);
 			
