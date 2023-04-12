@@ -1488,7 +1488,10 @@ namespace Snowballs.Network
 			
 			webView.Load(url);
 #elif UNITY_IOS
-            webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
+			var userAgent = System.Text.RegularExpressions.Regex.Replace(webView.GetUserAgent(), "(Mobile\\/[A-Za-z0-9]+)$", "Version/14.1.2 $1 Safari/604.1");
+			webView.SetUserAgent(userAgent);
+            
+			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
 #endif
 			webView.Show(false);
 			
