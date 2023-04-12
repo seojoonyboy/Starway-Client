@@ -1496,7 +1496,15 @@ namespace Snowballs.Network
 			{
 				SBDebug.Log("OnPageErrorReceived : " + errorMessage);
 			};
-			
+
+			webView.OnPageFinished += (uniWebView, statusCode, url) =>
+			{
+				if ((statusCode == 200) || (statusCode == 201))
+				{
+					SBDebug.Log("coupon on pageFinished response code : " + statusCode);
+				}
+			};
+
 			webView.OnMessageReceived += (view, message) =>
 			{
 				SBDebug.Log("coupon webview message received : " + message.ToString());

@@ -491,6 +491,8 @@ public class GameConfigPopup : Popup
                 
                 networkManager.ShowCouponWebView(webViewUrl, (isSuccess) =>
                 {
+                    if(isSuccess) GameScene.Instance.NewMark.SetActive(true);
+                    
                     SBDebug.Log("ShowCouponWebView callback : " + isSuccess);
                 });
             }
