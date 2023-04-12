@@ -486,13 +486,12 @@ public class GameConfigPopup : Popup
         {
             if (response.code == (int)ResponseCode.OK)
             {
-                string webViewUrl = response.data;
+                string webViewUrl = response.data + "&lang=" + GameStorage.PlayerStorage.Locale;
+                SBDebug.Log("coupon url : " + webViewUrl);
+                
                 networkManager.ShowCouponWebView(webViewUrl, (isSuccess) =>
                 {
                     SBDebug.Log("ShowCouponWebView callback : " + isSuccess);
-                    
-                    if(isSuccess)
-                        GameScene.Instance.NewMark.gameObject.SetActive(true);
                 });
             }
         });

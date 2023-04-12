@@ -1507,26 +1507,25 @@ namespace Snowballs.Network
 
 					if (message.Path == "success")
 					{
-						GameScene.Instance.WebViewTop.gameObject.SetActive(false);
-						
 						cb(true);
+						OnClickClose();
 					}
 					else if (message.Path == "fail")
 					{
-						GameScene.Instance.WebViewTop.gameObject.SetActive(false);
-						
 						string code = message.Args["code"];
 						SBDebug.Log("coupon error code = " + code);
 						
 						cb(false);
+						OnClickClose();
 					}
 					else
 					{
 						cb(false);
+						OnClickClose();
 					}
 
-					// Destroy(webView);
-					// webView = null;
+					Destroy(webView);
+					webView = null;
 				}
 			};
 
