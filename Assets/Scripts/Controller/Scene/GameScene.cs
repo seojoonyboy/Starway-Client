@@ -1295,7 +1295,8 @@ namespace com.snowballs.SWHJ.presenter
 
             webView.Load(url);
 #if UNITY_ANDROID
-            webView.Frame = new Rect(0, 80, Screen.width, Screen.height - 80f);
+            //Note. 화면의 96% [높이 기준] WebView Frame 설정, 상단 영역은 화면의 4% 차지
+            webView.Frame = new Rect(0, Screen.height * 0.04f, Screen.width, Screen.height * 0.96f);
 #elif UNITY_IOS
             webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
 #endif
