@@ -385,7 +385,8 @@ namespace Artistar.Puzzle.Core
             return 
                 CellType.Alive == c.type &&
                 null != c.block &&
-                BlockAttr.Movable == c.block.attr;
+                BlockAttr.Movable == c.block.attr &&
+                c.topBlock == null;
         }
     }
 }

@@ -271,7 +271,7 @@ namespace Snowballs.Network
                 {
 					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
 					Debug.Log("url = " + url);
-					this.ShowTermsWebView(url, (isSucess) => 
+					this.ShowTermsWebView(url, (isSucess) =>
 					{
 						if (isSucess)
 						{
@@ -411,7 +411,7 @@ namespace Snowballs.Network
 						isFinished = true;
 					}
 					else
-                    {	
+                    {
 					    if (isSkipAllow)
 						{
 							isFinished = true;
@@ -750,7 +750,7 @@ namespace Snowballs.Network
 
 			// 플레이어 정보 가져오기
 			/*void GetPlayerInfo(Action<ResponseDto<PlayerDto>> callback)
-			{ 
+			{
 				GamePlayer.GetPlayerInfo((response) =>
 				{
 					callback(response);
@@ -813,7 +813,7 @@ namespace Snowballs.Network
 
 
 		/*public void GetCardList(Action<ResponseDto<CardListDto>> callback)
-		{	
+		{
 			GameCard.GetCardList((response) =>
 			{
 				callback(response);
@@ -1268,7 +1268,7 @@ namespace Snowballs.Network
 				Debug.Log("url = " + configs.LoginUrl + query);
 
 				safeBrowsing.Show();
-					
+
 				safeBrowsing.OnSafeBrowsingFinished += (browsing) => {
 					Destroy(safeBrowsing);
 					safeBrowsing = null;
@@ -1463,6 +1463,103 @@ namespace Snowballs.Network
 				}
 				return true;
 			};
+		}
+
+		public void ShowCouponWebView(string url, Action<bool> cb)
+		{
+			var webViewGameObject = new GameObject("UniWebView");
+			var webView = webViewGameObject.AddComponent<UniWebView>();
+			webView.SetShowSpinnerWhileLoading(true);
+			
+			webView.AddUrlScheme("sbcoupon");
+
+#if UNITY_EDITOR
+			Application.OpenURL(url);
+			return;
+#endif
+			webView.SetShowToolbar(true, false, true, true);
+			webView.SetShowToolbarNavigationButtons(true);
+			GameScene.Instance.AddWebViewCloseListener(OnClickClose);
+			
+#if UNITY_ANDROID
+			//Note. 화면의 96% [높이 기준] WebView Frame 설정, 상단 영역은 화면의 4% 차지
+			webView.Frame = new Rect(0, Screen.height * 0.04f, Screen.width, Screen.height * 0.96f);
+			GameScene.Instance.WebViewTop.gameObject.SetActive(true);
+			
+			webView.Load(url);
+#elif UNITY_IOS
+			var userAgent = System.Text.RegularExpressions.Regex.Replace(webView.GetUserAgent(), "(Mobile\\/[A-Za-z0-9]+)$", "Version/14.1.2 $1 Safari/604.1");
+			webView.SetUserAgent(userAgent);
+            
+			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
+			webView.Load(url)
+#endif
+			webView.Show(false);
+			
+			webView.OnPageErrorReceived += (uniWebView, errorCode, errorMessage) =>
+			{
+				SBDebug.Log("OnPageErrorReceived : " + errorMessage);
+			};
+
+			webView.OnPageFinished += (uniWebView, statusCode, url) =>
+			{
+				if ((statusCode == 200) || (statusCode == 201))
+				{
+					SBDebug.Log("coupon on pageFinished response code : " + statusCode);
+				}
+			};
+
+			webView.OnMessageReceived += (view, message) =>
+			{
+				SBDebug.Log("coupon webview message received : " + message.ToString());
+				
+				if (message.Scheme == "sbcoupon")
+				{
+					SBDebug.Log("webView OnMessageReceived Path : " + message.Path);
+
+					if (message.Path == "success")
+					{
+						cb(true);
+						OnClickClose();
+					}
+					else if (message.Path == "fail")
+					{
+						string code = message.Args["code"];
+						SBDebug.Log("coupon error code = " + code);
+						
+						cb(false);
+						OnClickClose();
+					}
+					else
+					{
+						cb(false);
+						OnClickClose();
+					}
+
+					Destroy(webView);
+					webView = null;
+				}
+			};
+
+			webView.OnShouldClose += (view) =>
+			{
+				SBDebug.Log("webView OnShouldClose");
+
+				OnClickClose();
+				return true;
+			};
+
+			void OnClickClose()
+			{
+				if (webView != null)
+				{
+#if UNITY_ANDROID
+					GameScene.Instance.WebViewTop.gameObject.SetActive(false);
+#endif
+					Destroy(webView);
+					webView = null;
+				}
+			}
 		}
 
 		public string GetNoticeUrl

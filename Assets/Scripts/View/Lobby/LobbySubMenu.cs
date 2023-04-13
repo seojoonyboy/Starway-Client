@@ -112,36 +112,37 @@ namespace com.snowballs.SWHJ.client.view
 
                 
 
+                //Note. SWAT의 경우 우편함이 상단 UI로 빠짐
                 // 우편함일경우
-                if (lobbyIconData.LobbyIconType == 2)
-                {
-                    buttonView.AddListener();
-
-                    if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
-                    {                        
-                        buttonView.ActiveNewMarkWithNoNumber();                                        
-                    }
-                    else
-                    {
-                        if (GameStorage.ADStorage.IsEnable(type.ADType.Message))
-                        {
-                            var now = SBTime.Instance.ServerTime;
-
-                            if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
-                            {                                
-                                buttonView.ActiveNewMarkWithNoNumber();                                
-                            }
-                            else
-                            {
-                                buttonView.DeActiveNewMark();                                                                
-                            }
-                        }
-                        else
-                        {
-                            buttonView.DeActiveNewMark();                            
-                        }
-                    }
-                }
+                // if (lobbyIconData.LobbyIconType == 2)
+                // {
+                //     buttonView.AddListener();
+                //
+                //     if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
+                //     {                        
+                //         buttonView.ActiveNewMarkWithNoNumber();                                        
+                //     }
+                //     else
+                //     {
+                //         if (GameStorage.ADStorage.IsEnable(type.ADType.Message))
+                //         {
+                //             var now = SBTime.Instance.ServerTime;
+                //
+                //             if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
+                //             {                                
+                //                 buttonView.ActiveNewMarkWithNoNumber();                                
+                //             }
+                //             else
+                //             {
+                //                 buttonView.DeActiveNewMark();                                                                
+                //             }
+                //         }
+                //         else
+                //         {
+                //             buttonView.DeActiveNewMark();                            
+                //         }
+                //     }
+                // }
 
                 //일일출석
                 if (lobbyIconData.LobbyIconType == 3)

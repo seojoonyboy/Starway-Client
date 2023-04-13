@@ -11,6 +11,7 @@ namespace Snowballs.Util
 {
   public static class SBCrypto
   {
+    private static readonly int BLOCK_SIZE = 256;
     private static readonly int SIZE = 245; // RSA는 패딩 및 헤더 데이터(11바이트)를 뺀 크기까지만 암호화 가능
     private static readonly string PUBLIC_KEY =
 @"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsoXhfUbNFvXm2nfhyAlS
@@ -49,7 +50,7 @@ bk5NPQKBgEWqwEba9L+U7XdCMeQO0yBUt7HccdYPLRHy2ZPpl49BvCnnRdZ3aOAS
 KmxjskCZnRdMWH7aPAvqTZBya6Pc0jopVjFtuJyWDhcpJjggvgTjoY0QnAwl17W3
 xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
 ";
-    
+
     private static bool CompareBytearrays(byte[] a, byte[] b)
     {
       if (a.Length != b.Length)
@@ -287,7 +288,7 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
     {
       byte[] pemkey = DecodeOpenSSLPublicKey(PUBLIC_KEY);
       RSACryptoServiceProvider rsa = DecodeX509PublicKey(pemkey);
-      
+
       byte[] byteEntry = rsa.Encrypt(byteText, false);
 
       return Convert.ToBase64String(byteEntry);
@@ -304,7 +305,7 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
       return Convert.ToBase64String(byteEntry);
     }
 
-    private static string BlockDecrypt(string strEntryText)
+    private static byte[] BlockDecrypt(string strEntryText)
     {
       byte[] pemkey = DecodeOpenSSLPrivateKey(PRIVATE_KEY);
       RSACryptoServiceProvider rsa = DecodeRSAPrivateKey(pemkey);
@@ -312,7 +313,7 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
       byte[] byteEntry = Convert.FromBase64String(strEntryText);
       byte[] byteText = rsa.Decrypt(byteEntry, false);
 
-      return (new UTF8Encoding()).GetString(byteText, 0, byteText.Length);
+      return byteText;
     }
 
     private static byte[] BlockDecryptData(byte[] byteEntry)
@@ -342,23 +343,23 @@ xVhfa8H7QB4Lw9W6kyfk9s1SEAKE52p5mWKtAupuW8F0XAXaEsGH
 
     public static string Decrypt(string str)
     {
-      string decoded = "";
+      List<byte> decodedList = new List<byte>();
       foreach (string block in str.Split('.'))
       {
-          decoded += BlockDecrypt(block);
+        decodedList.AddRange(BlockDecrypt(block));
       }
-      return decoded;
+      byte[] decodedBytes = decodedList.ToArray();
+      return (new UTF8Encoding()).GetString(decodedBytes, 0, decodedBytes.Length);
     }
-        
+
     public static byte[] DecryptData(byte[] data)
     {
-      int SIZE = 256;
       List<byte> decodedList = new List<byte>();
-      double count = Math.Ceiling((double)data.Length / SIZE);
+      double count = Math.Ceiling((double)data.Length / BLOCK_SIZE);
       for (int i = 0; i < count; i++)
       {
-        int start = i * SIZE;
-        var splitData = data.Skip(start).Take(SIZE).ToArray();
+        int start = i * BLOCK_SIZE;
+        var splitData = data.Skip(start).Take(BLOCK_SIZE).ToArray();
         decodedList.AddRange(BlockDecryptData(splitData));
       }
       return decodedList.ToArray();

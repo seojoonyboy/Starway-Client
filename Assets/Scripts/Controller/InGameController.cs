@@ -214,6 +214,11 @@ public class InGameController : BaseController
         //this.stage.skillFever = this.stage.skillFeverMax;
         bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
         this.testButtonGroup.SetActive(isBetaServer && isTestStageMode);
+        if (isBetaServer)
+        {
+            this.testButtonGroup.transform.Find("StageNumberText").GetComponent<TextMeshProUGUI>().text
+                = this.stage.name;
+        }
         //end test code
     }
 
@@ -879,9 +884,6 @@ public class InGameController : BaseController
 
     private void OnTestStageResult()
     {
-        var blockRemovesLog = BaseController.stageController.blockLog.GetBlockRemovesLog();
-        var blockAddsLog = BaseController.stageController.blockLog.GetBlockAddsLog();
-        
         ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
         p.scoreModeInfoCode = InGameController.selectedScoreModeInfoCode;
         p.stage = this.stage;
@@ -1879,9 +1881,6 @@ public class InGameController : BaseController
     {
         if (selectedStageNo.HasValue)
         {
-            var blockAddsLog = BaseController.stageController.blockLog.GetBlockAddsLog();
-            var blockRemovesLog = BaseController.stageController.blockLog.GetBlockRemovesLog();
-            var swapCount = BaseController.stageController.blockLog.GetBlockSwapCount();
             var usedTurn = this.stage.turn;
             var remainTurn = this.stage.remainTurn;
             var stageRetryCount = this.stage.retryCount;
@@ -1901,22 +1900,13 @@ public class InGameController : BaseController
                     //비어있는 슬롯임
                 }
             }
-            
-            StageBlockDto[] removeBlocks = new StageBlockDto[blockRemovesLog.Count];
-            int index = 0;
-            foreach (KeyValuePair<BlockType, int> items in blockRemovesLog)
-            {
-                removeBlocks[index] = new StageBlockDto((int)items.Key, items.Value);
-                index++;
-            }
-
             StageResultDto stageResultDto = new StageResultDto(
                 stageStartNo: selectedStageNo.Value,
                 resultKind: resultKind,
                 move: usedTurn,
                 stageMove: totalTurn,
                 stageChanceMove: stageChanceMove,
-                removeBlocks: removeBlocks,
+                removeBlocks: null,
                 playTime: (Int64)this.PlayTime * 1000     //ms
             );
             

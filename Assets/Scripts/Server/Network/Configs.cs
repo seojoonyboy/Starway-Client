@@ -192,6 +192,9 @@ namespace Snowballs.Network
 
 		public void SetToken(AuthDto auth, JWTDto _token)
 		{
+			SBDebug.Log("Access Token : " + _token.accessToken);
+			SBDebug.Log("Refresh Token : " + _token.refreshToken);
+
 			string[] idTokens = _token.accessToken.Split('.');
 			string header = Encoding.UTF8.GetString(Convert.FromBase64String(idTokens[0]));
 			JWTHeader jwtHeader = JsonUtility.FromJson<JWTHeader>(header);
@@ -211,6 +214,8 @@ namespace Snowballs.Network
             }
 			PlayerPrefs.SetString("REFRESH_TOKEN", refreshToken);
 			PlayerPrefs.SetString("REFRESH_TOKEN_EXPIRES_IN", this.refreshTokenExpiresIn.ToString("o"));
+
+
 		}
 
 		public AuthDto GetAuthDtoByPlayerPrefs()

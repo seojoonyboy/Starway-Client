@@ -11,7 +11,7 @@ using UnityEngine;
 
 public static class ApiExceptionController
 {
-    public static void Except<T, T2>(HTTPRequest request, RequestDto<T> reqData, ResponseDto<T2> resData)
+    public static void Except<T, T2>(HTTPRequest request, RequestDto<T> reqData, ResponseDto<T2> resData, bool isRetry)
     {
         // 일단 리스요청은 정상적으로 Finished.
         if (request.State == HTTPRequestStates.Finished)
@@ -131,18 +131,17 @@ public static class ApiExceptionController
             else
             {
                 SBDebug.Log("request.Response.StatusCode = " + request.Response.StatusCode);
-                ApiExceptionController.OpenApiErrorRetryPopup(request.Response.StatusCode, request, reqData);
-                /*if (resData.error.needRestart)
-                {
-                    ViewController.OpenRestartGamePopup(resData.code, (isOk) =>
-                    {
-                        GameScene.Instance.OnRestart();
-                    });
-                }
-                else
-                {
+                
+                if(isRetry)
                     ApiExceptionController.OpenApiErrorRetryPopup(request.Response.StatusCode, request, reqData);
-                }*/
+                else
+                    ViewController.OpenApiErrorPopup(
+                        request.Response.StatusCode, 
+                        0, 
+                        0, 
+                        0, 
+                        (isOk) => { }
+                    );
             }
         }
         else if (request.State == HTTPRequestStates.ConnectionTimedOut)

@@ -158,7 +158,7 @@ namespace com.snowballs.SWHJ.presenter
         public static int dummyDiaCount = 0;
 
         [SerializeField] private GameObject newMark;
-        public GameObject _newMark => this.newMark;
+        public GameObject NewMark => this.newMark;
 
 
         public List<GameObject> testPopupList;
@@ -1295,7 +1295,8 @@ namespace com.snowballs.SWHJ.presenter
 
             webView.Load(url);
 #if UNITY_ANDROID
-            webView.Frame = new Rect(0, 120, Screen.width, Screen.height - 120f);
+            //Note. 화면의 96% [높이 기준] WebView Frame 설정, 상단 영역은 화면의 4% 차지
+            webView.Frame = new Rect(0, Screen.height * 0.04f, Screen.width, Screen.height * 0.96f);
 #elif UNITY_IOS
             webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
 #endif
@@ -1315,7 +1316,7 @@ namespace com.snowballs.SWHJ.presenter
 
             webView.OnMessageReceived += (view, message) =>
             {
-
+                SBDebug.Log("WebView SJW OnMessageReceived: " + message);
             };
 
             action = () =>
@@ -1344,6 +1345,11 @@ namespace com.snowballs.SWHJ.presenter
 
         Action action;
 
+        public void AddWebViewCloseListener(Action action)
+        {
+            this.action = action;
+        }
+        
         public void OnClickWebViewClose()
         {
             action();

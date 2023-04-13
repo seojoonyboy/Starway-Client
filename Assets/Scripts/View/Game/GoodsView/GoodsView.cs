@@ -44,7 +44,6 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private GameObject heart;
         
         [SerializeField] private TextMeshProUGUI heartCount;
-        [SerializeField] private GoodsItemView heartItemView;
 
         [SerializeField] private GameObject clover;
         public GameObject Clover => this.clover;
@@ -61,32 +60,24 @@ namespace com.snowballs.SWHJ.client.view
         
         [SerializeField] private TMP_Text goldCount;
         public TMP_Text _goldCount => this.goldCount;
-        [SerializeField] private GoodsItemView goldItemView;
 
         [SerializeField] private GameObject diamond;
         [SerializeField] private TMP_Text diamondCount;
-        [SerializeField] private GoodsItemView diamondItemView;
 
         [SerializeField] private GameObject decoTicket;
         [SerializeField] private TMP_Text decoTicketCount;
-        [SerializeField] private GoodsItemView decoTicketItemView;
 
         [SerializeField] private GameObject normalTicket;
         [SerializeField] private TMP_Text normalTicketCount;
-        [SerializeField] private GoodsItemView normalTicketItemView;
 
         [SerializeField] private GameObject eventTicket;
         [SerializeField] private TMP_Text eventTicketCount;
-        [SerializeField] private GoodsItemView eventTicketItemView;
 
         [SerializeField] private GameObject mileage;
         [SerializeField] private TMP_Text mileageCount;
-        [SerializeField] private GoodsItemView mileageItemView;
 
         [SerializeField] private GameObject mailBox;
         public GameObject MailBox => this.mailBox;
-        
-        [SerializeField] private GoodsItemView mailBoxItemView;
 
         [SerializeField] private Image heartIconImage;
 

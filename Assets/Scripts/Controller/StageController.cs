@@ -31,8 +31,6 @@ public class StageController : BaseController
 
     public BackController backController;
     public HintController hintController;
-    
-    public BlockLog blockLog;
 
     // 첫 터치 셀 임시 보관용
     private Cell fromCell = null;
@@ -86,7 +84,7 @@ public class StageController : BaseController
     // 타임어택용
     private readonly float tickPerSecond = 0.1f;
     private float spanTime = 0f;
-    
+
     void Start()
     {
         this.audioRemoveBlock = this.gameObject.AddComponent<AudioSource>();
@@ -177,17 +175,7 @@ public class StageController : BaseController
 
     void Update()
     {
-        if (!this.isGraviting && !this.lockInput)
-        {
-            // SBDebug.Log("SJW #001 canClick state");
-        }
-        else
-        {
-            // SBDebug.Log("SJW #001 can not Click state");
-        }
-        
         this.spanTime += Time.deltaTime;
-        
         switch (this.stage.mode) {
             case Mode.TimeAttack:
                 // 게임 모드에 따라 시간을 화면에 넣어준다.
@@ -231,8 +219,7 @@ public class StageController : BaseController
                 break;
         }
 
-        if (Input.GetMouseButtonDown(0))
-        {
+        if (Input.GetMouseButtonDown(0)) {
             int row, col;
             bool ok = this.GetMaxtrixByInput(out row, out col);
             Cell cell = this.stage.GetCellSafely(row, col);
@@ -522,7 +509,6 @@ public class StageController : BaseController
             Cell cell = match.cells[0];
             BlockController.Create(specialblock, cell.row, cell.col);
             this.stage.AddBlock(cell, specialblock);
-            this.blockLog.AddBlock(specialblock);
             // 특수블록 생성 효과음
             if (AudioController.IsSoundEffect)
                 this.audioAddSpecialBlock.Play();
@@ -1049,7 +1035,7 @@ public class StageController : BaseController
                                 StartCoroutine(controller.Explode());
                             this.stage.RemoveBlock(cell);
                             // 스코어를 반영한다.
-                            if (null != this. delegateCalcScore)
+                            if (null != this.delegateCalcScore)
                                 this.delegateCalcScore(this, Stage.SCORE_NORMAL);
                             if (this.stage.ClearCountdownForNormalBlock(block))
                                 this.UpdateDashboard();
@@ -1237,8 +1223,6 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.Mirrorball:
-                this.lockInput = true;
-                
                 // 미러볼 발사 이팩트
                 prefabObject = Instantiate(Resources.Load<GameObject>("GUI/Fx/Prefabs/Fx_MirrorBall_Idle"), BaseController.stageObject.transform);
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
@@ -1282,8 +1266,6 @@ public class StageController : BaseController
                 } finally {
                     Destroy(prefabObject);
                     _UnlockAll();
-
-                    this.lockInput = false;
                 }
                 break;
             case BlockType.ShootingStar:
@@ -1420,8 +1402,6 @@ public class StageController : BaseController
                 break;
             // 가장 많은 개수의 일반 블록 1종을 전부 십자블록으로 바꾸고 한 번에 폭파
             case BlockType.RocketMirrorball:
-                this.lockInput = true;
-                
                 BlockController.AddCombineEffect(
                     BlockType.Rocket,
                     BlockType.Mirrorball,
@@ -1439,8 +1419,7 @@ public class StageController : BaseController
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
                 _beginLock();
-                try
-                {
+                try {
                     var controllers = new List<BlockController>();
                     try {
                         if (null != result.cells1)
@@ -1480,8 +1459,6 @@ public class StageController : BaseController
                 } finally {
                     Destroy(prefabObject);
                     _UnlockAll();
-                    
-                    this.lockInput = false;
                 }
                 break;
             // 3개의 타겟이 날라간다.
@@ -1570,8 +1547,6 @@ public class StageController : BaseController
                 break;
             // 가장 많은 개수의 일반 블록 1종을 전부 티겟블록으로 바꾸고 한 번에 폭파
             case BlockType.PaperPlaneMirrorball:
-                this.lockInput = true;
-                
                 BlockController.AddCombineEffect(
                     BlockType.PaperPlane,
                     BlockType.Mirrorball,
@@ -1661,8 +1636,6 @@ public class StageController : BaseController
                         foreach (var ctr in controllers)
                             StartCoroutine(ctr.Explode());
                         Destroy(prefabObject);
-                        
-                        this.lockInput = false;
                     }
                     // 종이비행기 날리기~~
                     var cors = new List<Coroutine>();
@@ -1716,8 +1689,6 @@ public class StageController : BaseController
                 break;
             // 가장 많은 개수의 일반 블록 1종을 전부 폭탄블록으로 바꾸고 한 번에 폭파
             case BlockType.BombMirrorball:
-                this.lockInput = true;
-                
                 BlockController.AddCombineEffect(
                     BlockType.Bomb,
                     BlockType.Mirrorball,
@@ -1767,8 +1738,6 @@ public class StageController : BaseController
                         // Fake로 넣어줬던 Bomb를 폭파시켜 삭제해준다.
                         foreach (var ctr in controllers)
                             StartCoroutine(ctr.Explode());
-                        
-                        this.lockInput = false;
                     }
                     _AttackWalls(result.walls);
                     // _RemoveBottomBlocks(result.bottoms);
@@ -1780,8 +1749,6 @@ public class StageController : BaseController
                 break;
             // 피날레와 동일하다.
             case BlockType.MirrorballMirrorball:
-                this.lockInput = true;
-                
                 BlockController.AddCombineEffect(
                     BlockType.Mirrorball,
                     BlockType.Mirrorball,
@@ -1803,7 +1770,6 @@ public class StageController : BaseController
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
                 } finally {
                     _UnlockAll();
-                    this.lockInput = false;
                 }
                 break;
 
@@ -1903,6 +1869,11 @@ public class StageController : BaseController
         this.dirtyCount++;
         this.gravityStackCount++;
         try {
+
+            //Debug.Log("Gravity Stack Count = " + this.gravityStackCount);
+            // if (2 < this.gravityStackCount)
+            //     yield break;
+
             // 앞서 이동 진행을 마무리 한 후, 재 계산으로 들어간다.
             yield return new WaitUntil(() => 0 == BlockController.gravityCount);
 
@@ -1970,10 +1941,6 @@ public class StageController : BaseController
                                 case TossType.WrapIn:
                                     blockController = this.FindBlockController(block);
                                     if (null != blockController) {
-                                        if (null != blockController.coGravity) {
-                                            StopCoroutine(blockController.coGravity);
-                                            blockController.coGravity = null;
-                                        }
                                         block.state = BlockState.Floating;
                                         blockController.coGravity = StartCoroutine(blockController.Gravity(tosses));
                                     }
@@ -1982,10 +1949,6 @@ public class StageController : BaseController
                                 case TossType.WrapOut:
                                     blockController = BlockController.Create(block, tosses[0].toRow, tosses[0].toCol, true);
                                     if (null != blockController) {
-                                        if (null != blockController.coGravity) {
-                                            StopCoroutine(blockController.coGravity);
-                                            blockController.coGravity = null;
-                                        }
                                         block.state = BlockState.Floating;
                                         blockController.coGravity = StartCoroutine(blockController.Gravity(tosses));
                                     }
@@ -2055,7 +2018,60 @@ public class StageController : BaseController
                             }
                         }
 
-                        yield return Sherif();
+                        // 보안관을 심어준다.
+                        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
+                            var srcCells = new Dictionary<string, Cell>();
+                            for (int r = 0; r < this.stage.rowCount; r++)
+                                for (int c = 0; c < this.stage.colCount; c++) {
+                                    Block block = this.stage.cells[r, c].block;
+                                    if (null != block) { // && BlockAttr.Movable == block.attr)
+                                        srcCells.Add(block.ToString(), this.stage.cells[r, c]);
+                                        // NOTE: 강제로 floating 상태를 벗어나게 해준다.
+                                        block.state = BlockState.Fixed;
+                                    }
+                                }
+                            int i, ie = this.transform.childCount;
+                            for (i = 0; i < ie; i++) {
+                                Transform child = this.transform.GetChild(i);
+                                if (child.gameObject.name.StartsWith("B-")) {
+                                    BlockController controller = child.gameObject.GetComponent<BlockController>();
+                                    if (null != controller) {
+                                        string uniqString = child.gameObject.name.Substring(2);
+                                        Cell cell = null;
+                                        if (srcCells.TryGetValue(uniqString, out cell)) {
+                                            if (BlockAttr.Movable == cell.block.attr) {
+                                                // 정상적 위치에 있는지 확인해서 넣어준다.
+                                                Vector3 v = controller.GetLocalPosition(cell.row, cell.col);
+                                                if (! v.Equals(controller.transform.localPosition)) {
+                                                    // controller.transform.localPosition = v;
+                                                    Debug.Log("SHERIFF: RELOCATION BLOCK . UNIQKEY = " + uniqString);
+                                                    StartCoroutine(controller.MoveTo(cell.row, cell.col, 0.15f));
+                                                }
+                                                srcCells.Remove(uniqString);
+                                            }
+                                        } else {
+                                            // 좀비 블럭이므로 삭제 시켜준다.
+                                            Debug.Log("SHERIFF: REMOVE ZOMBIE BLOCK. UNIQKEY = " + uniqString);
+                                            Destroy(controller.gameObject);
+                                        }
+                                    }
+                                }
+                            }
+                            // 생성이 안된것이 있다면 생성시켜준다.
+                            foreach (KeyValuePair<string, Cell> item in srcCells) {
+                                Cell cell = item.Value;
+                                if (BlockAttr.Movable == cell.block.attr) {
+                                    Debug.Log("SHERIFF: CREATE BLOCK. UNIQKEY = " + item.Key);
+                                    BlockController.Create(cell.block, cell.row, cell.col);
+                                }
+                                // 움직여야 되는 속성이 있는 블럭이 고정되어 있다면 풀어준다.
+                                if (null != cell.block && BlockAttr.Movable != cell.block.attr && cell.block.IsMovable) {
+                                    Debug.Log("SHERIFF: MODITY ATTR.MOVABLE BLOCK. UNIQKEY = " + item.Key);
+                                    cell.block.attr = BlockAttr.Movable;
+                                }
+                            }
+                            srcCells = null;
+                        }
 
                         // 턴 하나를 끝냈다.
                         yield break;
@@ -2075,78 +2091,6 @@ public class StageController : BaseController
             if (0 == this.gravityStackCount)
                 this.coMatchAndGravity = null;
             this.delegateCheckResultModalNeed?.Invoke();
-        }
-    }
-
-    private void StackRemoveLog(NormalMatchResult result)
-    {
-        foreach (Cell cell in result.cells)
-        {
-            SBDebug.Log("Remove: " + cell.block.type);
-        }
-    }
-
-    private IEnumerator Sherif()
-    {
-        SBDebug.Log("Do Sherif");
-        
-        // 보안관을 심어준다.
-        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
-            var srcCells = new Dictionary<string, Cell>();
-            for (int r = 0; r < this.stage.rowCount; r++)
-                for (int c = 0; c < this.stage.colCount; c++) {
-                    Block block = this.stage.cells[r, c].block;
-                    if (null != block) { // && BlockAttr.Movable == block.attr)
-                        srcCells.Add(block.ToString(), this.stage.cells[r, c]);
-                        // NOTE: 강제로 floating 상태를 벗어나게 해준다.
-                        block.state = BlockState.Fixed;
-                    }
-                }
-            int i, ie = this.transform.childCount;
-            for (i = 0; i < ie; i++) {
-                if(i > this.transform.childCount - 1) continue;
-                
-                Transform child = this.transform.GetChild(i);
-                if (child.gameObject.name.StartsWith("B-")) {
-                    BlockController controller = child.gameObject.GetComponent<BlockController>();
-                    if (null != controller) {
-                        string uniqString = child.gameObject.name.Substring(2);
-                        Cell cell = null;
-                        if (srcCells.TryGetValue(uniqString, out cell)) {
-                            if ((BlockAttr.Movable == cell.block.attr) && (cell.block.state == BlockState.Fixed)) {
-                                // 정상적 위치에 있는지 확인해서 넣어준다.
-                                Vector3 v = controller.GetLocalPosition(cell.row, cell.col);
-                                if (! v.Equals(controller.transform.localPosition)) {
-                                    // controller.transform.localPosition = v;
-                                    Debug.Log("SHERIFF: RELOCATION BLOCK . UNIQKEY = " + uniqString);
-                                    yield return StartCoroutine(controller.MoveTo(cell.row, cell.col, 0.01f));
-                                }
-                                srcCells.Remove(uniqString);
-                            }
-                        } else {
-                            // 좀비 블럭이므로 삭제 시켜준다.
-                            Debug.Log("SHERIFF: REMOVE ZOMBIE BLOCK. UNIQKEY = " + uniqString);
-                            Destroy(controller.gameObject);
-                        }
-                    }
-                }
-            }
-            // 생성이 안된것이 있다면 생성시켜준다.
-            foreach (KeyValuePair<string, Cell> item in srcCells) {
-                Cell cell = item.Value;
-                if(cell.block == null) continue;
-                
-                if ((BlockAttr.Movable == cell.block.attr) && (cell.block.state == BlockState.Fixed)) {
-                    Debug.Log("SHERIFF: CREATE BLOCK. UNIQKEY = " + item.Key);
-                    BlockController.Create(cell.block, cell.row, cell.col);
-                }
-                // 움직여야 되는 속성이 있는 블럭이 고정되어 있다면 풀어준다.
-                if ((null != cell.block) && (cell.block.state == BlockState.Fixed) && (BlockAttr.Movable != cell.block.attr) && (cell.block.IsMovable)) {
-                    Debug.Log("SHERIFF: MODITY ATTR.MOVABLE BLOCK. UNIQKEY = " + item.Key);
-                    cell.block.attr = BlockAttr.Movable;
-                }
-            }
-            srcCells = null;
         }
     }
 
@@ -2254,6 +2198,9 @@ public class StageController : BaseController
             // for UndoManager
             this.Snap();
 
+            // 시작 시간 스타트
+            _CheckStartDate();
+            
             this.isIdling = false;
 
             // 마지막턴이고 특수블럭이면 인풋락을 걸어준다.
@@ -2261,7 +2208,8 @@ public class StageController : BaseController
                 this.lockInput = true;
 
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
-            
+
+            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
             this.stage.TurnCountDown();
             this.UpdateDashboard();
         }
@@ -2270,7 +2218,9 @@ public class StageController : BaseController
         else if (null != cells[0].block &&
             null != cells[1].block &&
             cells[0].block.IsSpecial &&
-            cells[1].block.IsSpecial)
+            cells[1].block.IsSpecial && 
+            cells[0].topBlock == null &&
+            cells[1].topBlock == null)
         {
             // 합성하고 터트린다.
             BlockType combine = this.stage.GetCombineTypeOfSpecialBlocks(cells[0].block, cells[1].block);
@@ -2279,13 +2229,14 @@ public class StageController : BaseController
                 this.lastWeedsCount = 0;
                 // for UndoManager
                 this.Snap();
-                
-                this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
 
                 this.isIdling = false;
                 // 마지막턴이면 인풋락을 걸어준다.
                 if (1 == this.stage.remainTurn)
                     this.lockInput = true;
+
+                // 시작 시간 스타트
+                _CheckStartDate();
 
                 // 제거전에 블럭타입목록을 얻어두고
                 BlockType[] blockTypes = new BlockType[] { cells[0].block.type, cells[1].block.type };
@@ -2346,6 +2297,10 @@ public class StageController : BaseController
                 this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
 
             } else {
+
+                // 시작 시간 스타트
+                _CheckStartDate();
+
                 // 복구 애니메이션을 넣어준다.
                 if (null != cells[0].block) {
                     BlockController controller = this.FindBlockController(cells[0].block);
@@ -2366,10 +2321,10 @@ public class StageController : BaseController
             null != cells[0].block &&
             null != cells[1].block &&
             ((cells[0].block.IsSpecial && cells[1].block.IsNormal) ||
-             (cells[0].block.IsNormal && cells[1].block.IsSpecial)))
+             (cells[0].block.IsNormal && cells[1].block.IsSpecial)) &&
+            cells[0].topBlock == null &&
+            cells[1].topBlock == null)
         {
-            this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
-            
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
@@ -2405,51 +2360,49 @@ public class StageController : BaseController
             // CAUTION: 0.1f를 더해주는 매직넘버가 사용되었다. 이 문제 때문에 매우느린 폰의 경우 일반블록이 사라지지 않을 수 있다.
             // yield return new WaitForSeconds(duration + 0.1f);
 
-            if (cells[0].block != null)
-            {
-                Cell meSpecial, youNormal;
-                if (cells[0].block.IsSpecial) {
-                    meSpecial = cells[0];
-                    youNormal = cells[1];
-                } else {
-                    meSpecial = cells[1];
-                    youNormal = cells[0];
-                }
-                // 턴 감소
-                this.stage.TurnCountDown();
-                this.UpdateDashboard();
-
-                // 일반매칭 진행하고
-                if ((youNormal != null) && (youNormal.block != null))
-                {
-                    NormalMatch match = new NormalMatch(this.stage);
-                    NormalMatchResult result = match.Analyse(youNormal);
-                    BlockType targetBlockType = youNormal.block.type;
-                    youNormal.block.attr = BlockAttr.Movable;
-                    List<Block> excludedBlocks = null;
-                    if (null != result) {
-                        // 노말블럭을 삭제해주고
-                        Block newSpecialBlock = this.AttackNormal(result);
-                        excludedBlocks = new List<Block>() { newSpecialBlock };
-                        yield return new WaitForSeconds(0.2f);
-                    }
-                    // NOTE: 일반매칭에 의해서 특수블록이 생성되었다면 이 블록은 터지지 않아야 한다. 특수블록을 터트리고 중력효과까지 진행시킨다.
-                    if (null != meSpecial.block) {
-                        meSpecial.block.attr = BlockAttr.Movable;
-                        yield return StartCoroutine(this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks));
-                    }
-                }
+            Cell meSpecial, youNormal;
+            if (cells[0].block.IsSpecial) {
+                meSpecial = cells[0];
+                youNormal = cells[1];
+            } else {
+                meSpecial = cells[1];
+                youNormal = cells[0];
             }
+            // 턴 감소
+            this.stage.TurnCountDown();
+            this.UpdateDashboard();
+
+            // 시작 시간 스타트
+            _CheckStartDate();
+
+            // 일반매칭 진행하고
+            NormalMatch match = new NormalMatch(this.stage);
+            NormalMatchResult result = match.Analyse(youNormal);
+            BlockType targetBlockType = youNormal.block.type;
+            youNormal.block.attr = BlockAttr.Movable;
+            List<Block> excludedBlocks = null;
+            if (null != result) {
+                // 노말블럭을 삭제해주고
+                Block newSpecialBlock = this.AttackNormal(result);
+                excludedBlocks = new List<Block>() { newSpecialBlock };
+                yield return new WaitForSeconds(0.2f);
+            }
+            // NOTE: 일반매칭에 의해서 특수블록이 생성되었다면 이 블록은 터지지 않아야 한다. 특수블록을 터트리고 중력효과까지 진행시킨다.
+            if (null != meSpecial.block) {
+                meSpecial.block.attr = BlockAttr.Movable;
+                yield return StartCoroutine(this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks));
+            }
+            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
         }
 
         // 특수블록 + 미션블록
         else if (
             null != cells[0].block &&
             null != cells[1].block &&
-            (cells[0].block.IsSpecial && cells[1].block.IsMission))
+            (cells[0].block.IsSpecial && cells[1].block.IsMission) &&
+            cells[0].topBlock == null && 
+            cells[1].topBlock == null)
         {
-            this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
-            
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
@@ -2469,6 +2422,9 @@ public class StageController : BaseController
             this.UpdateDashboard();
 
             this.isIdling = false;
+            
+            // 시작 시간 스타트
+            _CheckStartDate();
 
             // 두 블럭 교환 에니메이션 넣어주고
             if (null != cells[0].block) {
@@ -2487,6 +2443,8 @@ public class StageController : BaseController
 
             // 특수블록을 터트리고 중력효과까지 진행시킨다.
             yield return StartCoroutine(this.AttackSpecial(cells[1]));
+
+            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
         }
 
         // 일반블록 + 일반블록
@@ -2498,7 +2456,9 @@ public class StageController : BaseController
                 cells[1] != null &&
                 cells[1].block != null &&
                 cells[0].block.state != BlockState.Floating &&
-                cells[1].block.state != BlockState.Floating)
+                cells[1].block.state != BlockState.Floating && 
+                cells[0].topBlock == null &&
+                cells[1].topBlock == null)
             {
                 this.stage.ChangeBlocks(cells[0], cells[1]);
             
@@ -2509,8 +2469,6 @@ public class StageController : BaseController
                 {
                     this.lastWeedsCount = 0;
 
-                    this.blockLog.AddSwapBlock(cells[0].block, cells[1].block);
-                    
                     // 마지막턴이면 인풋락을 걸어준다.
                     if (1 == this.stage.remainTurn)
                         this.lockInput = true;
@@ -2524,23 +2482,31 @@ public class StageController : BaseController
                     // 교환효과음
                     if (AudioController.IsSoundEffect)
                         this.audioChangeBlock.Play();
+                    
+                    // 시작 시간 스타트
+                    _CheckStartDate();
 
                     // 교환 애니매이션
                     if (null != cells[0].block) {
                         BlockController controller = this.FindBlockController(cells[0].block);
                         if (null != controller)
-                            StartCoroutine(controller.MoveTo(cells[0].row, cells[0].col, duration));
+                            StartCoroutine(this.FindBlockController(cells[0].block)?.MoveTo(cells[0].row, cells[0].col, duration));
                     }
                     if (null != cells[1].block) {
                         BlockController controller = this.FindBlockController(cells[1].block);
                         if (null != controller)
-                            StartCoroutine(controller.MoveTo(cells[1].row, cells[1].col, duration));
+                            yield return StartCoroutine(controller.MoveTo(cells[1].row, cells[1].col, duration));
                     }
+                    // yield return new WaitForSeconds(duration + 0.1f);
+
+                    // 매칭을 진행한다.
+                    this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+
+                } else {
+
+                    // 시작 시간 스타트
+                    _CheckStartDate();
                     
-                    yield return new WaitForSeconds(duration + 0.1f);
-                }
-                else
-                {
                     this.stage.ChangeBlocks(cells[0], cells[1]);
 
                     BlockController controller0 = this.FindBlockController(cells[0].block);
@@ -2565,6 +2531,11 @@ public class StageController : BaseController
         }
         
         this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+        
+        void _CheckStartDate() {
+            if (DateTime.MinValue == this.stage.startDate)
+                this.stage.startDate = DateTime.Now;
+        }
     }
 
     private IEnumerator ShootMissile(Cell fromCell, Cell toCell)

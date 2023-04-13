@@ -152,10 +152,6 @@ namespace com.snowballs.SWHJ.client.view.ingame
             if (DateTime.MinValue == this.stage.startDate) { playTime = 0; }
             else { playTime = (long)this.stage.lastSeconds; }
             
-            var blockLog = this.parm.ingameController.StageController.blockLog;
-            var blockRemovesLog = blockLog.GetBlockRemovesLog();
-            var blockAddsLog = blockLog.GetBlockAddsLog();
-            var swapCount = blockLog.GetBlockSwapCount();
             var usedTurn = this.stage.turn;
             var remainTurn = this.stage.remainTurn;
             var stageRetryCount = this.stage.retryCount;
