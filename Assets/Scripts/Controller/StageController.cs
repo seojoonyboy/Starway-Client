@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Newtonsoft.Json.Linq;
 
@@ -84,6 +85,9 @@ public class StageController : BaseController
     // 타임어택용
     private readonly float tickPerSecond = 0.1f;
     private float spanTime = 0f;
+    
+    // 합쳐질때 위치 저장
+    private Vector2 movedSavePos;
 
     void Start()
     {
@@ -468,8 +472,11 @@ public class StageController : BaseController
                     if (block.IsDead) {
                         if (null != specialblock) {
                             BlockController controller = this.FindBlockController(block);
-                            if (null != controller)
-                                StartCoroutine(controller.RemoveTo(me.row, me.col, 0.1f));
+                            if (null != controller) {
+                                // 합쳐질때 일반블록 사라지는 연출도 위치 조정
+                                Cell meCell = GetExactPos(match);
+                                StartCoroutine(controller.RemoveTo(meCell.row, meCell.col, 0.1f));
+                            }
                         } else {
                             BlockController controller = this.FindBlockController(block);
                             if (null != controller)
@@ -506,12 +513,14 @@ public class StageController : BaseController
 
         // 특수블록을 넣어준다.
         if (null != specialblock) {
-            Cell cell = match.cells[0];
+            // 넣어줄 위치 설정
+            Cell cell = GetExactPos(match);
             BlockController.Create(specialblock, cell.row, cell.col);
             this.stage.AddBlock(cell, specialblock);
             // 특수블록 생성 효과음
             if (AudioController.IsSoundEffect)
                 this.audioAddSpecialBlock.Play();
+            movedSavePos = Vector2.zero;
         }
 
         // 스킬피버 노말매칭 카운트다운
@@ -528,6 +537,19 @@ public class StageController : BaseController
         this.UpdateDashboard();
 
         return specialblock;
+    }
+    private Cell GetExactPos(NormalMatchResult match)
+    {
+        // 저장된 위치 
+        for (var i = 0; i < match.cells.Count(); i++)
+        {
+            if (Math.Abs(match.cells[i].row - movedSavePos.x) == 0 && Math.Abs(match.cells[i].col - movedSavePos.y) == 0)
+            {
+                var cell = match.cells[i];
+                return cell;
+            }
+        }
+        return match.cells[0];
     }
 
     // 포인트가 차감되었다면 true를 리턴한다.
@@ -2462,9 +2484,11 @@ public class StageController : BaseController
             {
                 this.stage.ChangeBlocks(cells[0], cells[1]);
             
+                movedSavePos = new Vector2(cells[0].row, cells[0].col);
+                
                 NormalMatch match = new NormalMatch(this.stage);
                 List<NormalMatchResult> results = match.Analyse(cells);
-                
+
                 if (null != results)
                 {
                     this.lastWeedsCount = 0;
