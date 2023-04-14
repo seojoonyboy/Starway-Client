@@ -120,6 +120,12 @@ namespace Artistar.Puzzle.Core
                     this.type == BlockType.CardSkill;
             }
         }
+        public bool IsSkill {
+            get {
+                return
+                    this.type == BlockType.CardSkill;
+            }
+        }
 
         public bool IsMission {
             get {

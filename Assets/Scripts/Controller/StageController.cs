@@ -2232,7 +2232,11 @@ public class StageController : BaseController
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
 
             this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
-            this.stage.TurnCountDown();
+            if (null != cells[0].block && !cells[0].block.IsSkill)
+            {
+                this.stage.TurnCountDown();
+            }
+
             this.UpdateDashboard();
         }
 
@@ -2390,8 +2394,12 @@ public class StageController : BaseController
                 meSpecial = cells[1];
                 youNormal = cells[0];
             }
-            // 턴 감소
-            this.stage.TurnCountDown();
+
+            if (!((cells[0].block.IsSkill && cells[1].block.IsNormal) || (cells[0].block.IsNormal && cells[1].block.IsSkill)))
+            {
+                this.stage.TurnCountDown();
+            }
+            
             this.UpdateDashboard();
 
             // 시작 시간 스타트
