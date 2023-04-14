@@ -320,6 +320,16 @@ public class Popup : View
         this.Close();
     }
 
+    public virtual void OnTriggerAllOk()
+    {
+        this.result.isOnOk = true;
+        this.result.isOnX = false;
+
+        CommonProcessController.PlayButtonSound();
+
+        this.AllClose();
+    }
+
     //(취소)팝업 닫기
     //Inspector 상으로 버튼 연결용 함수
     public virtual void OnTriggerX()
@@ -362,6 +372,24 @@ public class Popup : View
         CommonProcessController.PlayButtonSound();
 
         PopupRoot.Instance.RemovePopup(this);
+        if (!PopupRoot.Instance.IsPopupExist())
+        {
+            PopupRoot.Instance.enabled = false;
+        }
+    }
+
+    public virtual void AllClose()
+    {
+        this.ResultCallback?.Invoke(this, this.result);
+        foreach (var tweenAnimation in GetComponents<DOTweenAnimation>())
+        {
+            tweenAnimation.DOKill();
+        }
+
+        this.LoadedCallback = null;
+        CommonProcessController.PlayButtonSound();
+
+        PopupRoot.Instance.RemoveAllPopup(this);
         if (!PopupRoot.Instance.IsPopupExist())
         {
             PopupRoot.Instance.enabled = false;

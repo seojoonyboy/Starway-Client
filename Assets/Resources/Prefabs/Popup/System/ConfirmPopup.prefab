@@ -742,7 +742,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 27462027423639548}
         m_TargetAssemblyTypeName: Popup, Assembly-CSharp
-        m_MethodName: OnTriggerOk
+        m_MethodName: OnTriggerAllOk
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
