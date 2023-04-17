@@ -3303,7 +3303,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
   m_SortingLayerID: 1735210939
-  m_SortingOrder: 1000
+  m_SortingOrder: -1
   m_TargetDisplay: 0
 --- !u!114 &528617257
 MonoBehaviour:
