@@ -39,6 +39,22 @@ namespace com.snowballs.SWHJ.client.view
             this.RefreshGoodsView();
         }
 
+        public void RemoveAllPopup(Popup popup)
+        {
+            this.popupList.Clear();
+            if(this.popupList.Count == 0)
+            {
+                canvasBG.enabled = false;
+            }
+            var count = popupInstantiateRoot.childCount;
+            for (int i = 0; i < count; i++)
+            {
+                Destroy(popupInstantiateRoot.GetChild(i).gameObject);
+            }            
+
+            this.RefreshGoodsView();
+        }
+
         public void RefreshGoodsView()
         {
             if (this.IsPopupExist())
