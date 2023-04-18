@@ -552,13 +552,15 @@ public class InGameController : BaseController
     private bool isWorkCardSkill = false;       //이미 카드 스킬 발동중인가?
     private void OnClickCard(IngameCardSmallView.Params cardParam)
     {
+        // 정지상태
+        BaseController.stageController.isSkillPlaying = true;
+        
         if(this.isWorkCardSkill) return;        //카드 스킬 연속 클릭 방지
 
         this.canShowGaugeEffect = false;        //스킬게이지 이펙트를 비활성화 시킨다.
         this.isWorkCardSkill = true;
         stageController.lockInput = true;
         this.stage.skillFever = 0;
-
         //빈카드 사용에 대한 처리
         if (cardParam == null)
         {
@@ -597,25 +599,22 @@ public class InGameController : BaseController
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
         this.animCardView.GetBackground().enabled = false;
 
-        this.SkillActiveAnim(() =>
+        if (cardParam.cardSkillCode.HasValue)
         {
-            if (cardParam.cardSkillCode.HasValue)
-            {
-                skillController.OnClickCard(
-                    cardParam.cardSkillCode.Value,
-                    cardParam.cardSkillSet,
-                    cardParam.cardTransform,
-                    cardParam.skillTailPrefab,
-                    cardParam.blockGlowPrefab,
-                    cardParam.skillBlockTexture,
-                    cardParam.skillBlockBeforeRemoveEffectTexture,
-                    InGameController.isScoreModeSelected
-                );
-                stageController.lockInput = false;
-                this.isWorkCardSkill = false;
-                this.canShowGaugeEffect = true;
-            }
-        });
+            skillController.OnClickCard(
+                cardParam.cardSkillCode.Value,
+                cardParam.cardSkillSet,
+                cardParam.cardTransform,
+                cardParam.skillTailPrefab,
+                cardParam.blockGlowPrefab,
+                cardParam.skillBlockTexture,
+                cardParam.skillBlockBeforeRemoveEffectTexture,
+                InGameController.isScoreModeSelected
+            );
+            stageController.lockInput = false;
+            this.isWorkCardSkill = false;
+            this.canShowGaugeEffect = true;
+        }
     }
 
     private bool isGameOverPopupAppeared = false;
