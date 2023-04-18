@@ -137,7 +137,8 @@ namespace com.snowballs.Controller
 
         private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            this.onClickCard?.Invoke(obj);
+            if (BaseController.stageController.isIdling)
+                this.onClickCard?.Invoke(obj);
         }
     }
 }

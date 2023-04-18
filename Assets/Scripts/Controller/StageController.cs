@@ -73,8 +73,12 @@ public class StageController : BaseController
     private uint gravityStackCount = 0;
     private bool isGraviting = false;
     private int specialAttackingCount = 0;
+    // 블록이 이동하고있는지 체크용
     [HideInInspector]
     public bool isIdling = true;
+    // 스킬을 쓰고있는 상태 체크용
+    [HideInInspector]
+    public bool isSkillPlaying = false;
 
     // 효과음 오디오소스
     private AudioSource audioRemoveBlock;
@@ -222,8 +226,7 @@ public class StageController : BaseController
                 }
                 break;
         }
-
-        if (Input.GetMouseButtonDown(0)) {
+        if (Input.GetMouseButtonDown(0) && !this.isSkillPlaying) {
             int row, col;
             bool ok = this.GetMaxtrixByInput(out row, out col);
             Cell cell = this.stage.GetCellSafely(row, col);
@@ -252,7 +255,7 @@ public class StageController : BaseController
                         StartCoroutine(controller.Touch());
                 }
             }
-        } else if (null != this.fromCell) {
+        } else if (null != this.fromCell && !this.isSkillPlaying) {
             int row, col;
             bool ok = this.GetMaxtrixByInput(out row, out col);
             Cell toCell = this.stage.GetCellSafely(row, col);
@@ -1998,7 +2001,8 @@ public class StageController : BaseController
                         // NOTE: 턴 하나가 끝나는 지점
                         //Debug.Log("TURN OK");
 
-                        this.isIdling = true;
+                        if(0 == BlockController.gravityCount)
+                            this.isIdling = true;
 
                         // 스테이지가 클리어 되었으면 완료 스프라이트를 올려준다.
                         if (this.isAutoplaying) {
