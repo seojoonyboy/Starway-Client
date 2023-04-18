@@ -137,7 +137,8 @@ namespace Artistar.Puzzle.Core
                     if (CellType.Alive == from.type && 
                         null != from.block && 
                         from.block.IsNormal &&
-                        BlockAttr.Movable == from.block.attr)
+                        BlockAttr.Movable == from.block.attr &&
+                        from.topBlock==null)
                     {
                         // 4방향 움직임으로 부터 매칭 결과를 얻는다.
                         Cell[] cells4 = new Cell[] {
@@ -151,17 +152,20 @@ namespace Artistar.Puzzle.Core
                                 // 벽유무를 검사해서 교환가능한지 체크해야 한다.
                                 if (this.stage.IsDefancedByWall(from, to))
                                     continue;
-                                if (null != to.block && BlockAttr.Movable != to.block.attr)
+                                if (null != to.block && BlockAttr.Movable != to.block.attr && null == to.topBlock)
                                     continue;
                                 // 교환하고
-                                this.stage.ChangeBlocks(from, to);
-                                List<NormalMatchResult> matchResults = match.Analyse(new Cell[] { to });
-                                // 원복한다.
-                                this.stage.ChangeBlocks(from, to);
-                                if (null != matchResults && 0 < matchResults.Count)
-                                    foreach (NormalMatchResult matchResult in matchResults)
-                                        this.hints.Add(new HintResult(from, to, HintType.MoveNormal, matchResult));
-                                match.Clear();
+                                if (to.topBlock == null && to.block!=null)
+                                {
+                                    this.stage.ChangeBlocks(from, to);
+                                    List<NormalMatchResult> matchResults = match.Analyse(new Cell[] { to });
+                                    // 원복한다.
+                                    this.stage.ChangeBlocks(from, to);
+                                    if (null != matchResults && 0 < matchResults.Count)
+                                        foreach (NormalMatchResult matchResult in matchResults)
+                                            this.hints.Add(new HintResult(from, to, HintType.MoveNormal, matchResult));
+                                    match.Clear();
+                                }
                             }
                         }
                     }
