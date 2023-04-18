@@ -2,14 +2,19 @@ using System;
 using Artistar.Puzzle.Core;
 using UnityEngine;
 
-public partial class IngameEffectController : MonoBehaviour
+public partial class IngameEffectPrefabLoader : MonoBehaviour
 {
-    private static IngameEffectController _instance;
-    public static IngameEffectController Instance => IngameEffectController._instance;
+    private static IngameEffectPrefabLoader _instance;
+    public static IngameEffectPrefabLoader Instance => IngameEffectPrefabLoader._instance;
 
     private void Awake()
     {
-        IngameEffectController._instance = this;
+        IngameEffectPrefabLoader._instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        IngameEffectPrefabLoader._instance = null;
     }
 
     //블록 생성 이펙트
@@ -32,19 +37,19 @@ public partial class IngameEffectController : MonoBehaviour
             switch (blockType)
             {
                 case BlockType.PaperPlane:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Airplane_Block";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Airplane_Block";
                     break;
                 case BlockType.Rocket:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Create_Missile";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Create_Missile";
                     break;
                 case BlockType.Bomb:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Create_Bomb";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Create_Bomb";
                     break;
                 case BlockType.Mirrorball:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Create_MirrorBall";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Create_MirrorBall";
                     break;
                 case BlockType.ShootingStar:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Create_StarRay";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Create_StarRay";
                     break;
             }
 
@@ -63,7 +68,7 @@ public partial class IngameEffectController : MonoBehaviour
         {
             //일반 블록
             case 1:
-                string normalBlock = IngameEffectController.NORMAL_BLOCK_EFFECT_ROOT_PATH + (int)blockType +
+                string normalBlock = IngameEffectPrefabLoader.NORMAL_BLOCK_EFFECT_ROOT_PATH + (int)blockType +
                                      "/Explode/Fx_Block_Pang_" + (int)blockType;
                 targetPrefab = Resources.Load<GameObject>(normalBlock);
                 break;
@@ -78,7 +83,7 @@ public partial class IngameEffectController : MonoBehaviour
                 if (blockType == BlockType.BombBomb)
                 {
                     string bombBombPath =
-                        IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "508/Fx_Bomb_Multi_Act";
+                        IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "508/Fx_Bomb_Multi_Act";
                     targetPrefab = Resources.Load<GameObject>(bombBombPath);
                 }
 
@@ -86,7 +91,7 @@ public partial class IngameEffectController : MonoBehaviour
 
             //미션 블록
             default:
-                string missionBlock = IngameEffectController.MISSION_BLOCK_EFFECT_ROOT_PATH + (int)blockType +
+                string missionBlock = IngameEffectPrefabLoader.MISSION_BLOCK_EFFECT_ROOT_PATH + (int)blockType +
                                       "/Explode/Fx_Block_Pang_" + (int)blockType;
 
                 targetPrefab = Resources.Load<GameObject>(missionBlock);
@@ -99,7 +104,7 @@ public partial class IngameEffectController : MonoBehaviour
                     else if (blockType == BlockType.Grass) { targetCode = 704; }
                     else if (blockType == BlockType.TopiarySpring) { targetCode = 704; }
                     
-                    missionBlock = IngameEffectController.MISSION_BLOCK_EFFECT_ROOT_PATH + 
+                    missionBlock = IngameEffectPrefabLoader.MISSION_BLOCK_EFFECT_ROOT_PATH + 
                                    targetCode +
                                    "/Explode/Fx_Block_Pang_" + 
                                    targetCode;
@@ -119,23 +124,23 @@ public partial class IngameEffectController : MonoBehaviour
             switch (blockType)
             {
                 case BlockType.PaperPlane:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/Airplane_Block";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/Airplane_Block";
                     break;
                 
                 case BlockType.Bomb:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/Fx_Bomb_Single_Act";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/Fx_Bomb_Single_Act";
                     break;
                 
                 case BlockType.Rocket:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/Missile_Move";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/Missile_Move";
                     break;
                 
                 case BlockType.Mirrorball:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/Fx_MirrorBall_Idle";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/Fx_MirrorBall_Idle";
                     break;
                 
                 case BlockType.ShootingStar:
-                    targetPath = IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/Fx_StarRay_Act";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/Fx_StarRay_Act";
                     break;
             }
 
@@ -153,7 +158,7 @@ public partial class IngameEffectController : MonoBehaviour
 
     public GameObject GetBlockTouchPrefab(BlockType blockType)
     {
-        string touchPrefabPath = IngameEffectController.NORMAL_BLOCK_EFFECT_ROOT_PATH + (int)blockType + "/Touch/" +
+        string touchPrefabPath = IngameEffectPrefabLoader.NORMAL_BLOCK_EFFECT_ROOT_PATH + (int)blockType + "/Touch/" +
                                  "Fx_Block_Touch_" + (int)blockType;
         GameObject touchPrefab = Resources.Load<GameObject>(touchPrefabPath);
         
@@ -162,7 +167,7 @@ public partial class IngameEffectController : MonoBehaviour
 
     public GameObject GetMissionTailPrefab()
     {
-        string missionTailPrefabPath = IngameEffectController.MISSION_BLOCK_EFFECT_ROOT_PATH + "MissionEffect";
+        string missionTailPrefabPath = IngameEffectPrefabLoader.MISSION_BLOCK_EFFECT_ROOT_PATH + "MissionEffect";
         GameObject missionTailPrefab = Resources.Load<GameObject>(missionTailPrefabPath);
 
         return missionTailPrefab;
@@ -171,7 +176,7 @@ public partial class IngameEffectController : MonoBehaviour
     public GameObject GetMirrorBallIdlePrefab()
     {
         string prefabPath =
-            IngameEffectController.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/Fx_MirrorBall_Idle";
+            IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/Fx_MirrorBall_Idle";
         GameObject prefab =  Resources.Load<GameObject>(prefabPath);
         return prefab;
     }
@@ -208,7 +213,7 @@ public partial class IngameEffectController : MonoBehaviour
     }
 }
 
-public partial class IngameEffectController
+public partial class IngameEffectPrefabLoader
 {
     private const string NORMAL_BLOCK_EFFECT_ROOT_PATH = "GUI/Fx/Prefabs/Block/Normal/";
     private const string MISSION_BLOCK_EFFECT_ROOT_PATH = "GUI/Fx/Prefabs/Block/Mission/";

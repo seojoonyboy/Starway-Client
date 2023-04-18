@@ -11481,7 +11481,7 @@ GameObject:
   - component: {fileID: 1908705558}
   - component: {fileID: 1908705557}
   m_Layer: 0
-  m_Name: IngameEffectController
+  m_Name: PrefabLoader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

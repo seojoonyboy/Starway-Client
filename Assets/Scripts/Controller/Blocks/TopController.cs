@@ -66,7 +66,7 @@ public class TopController : BaseController
 
     public void showBarricadeChangeEffect()
     {
-        GameObject prefab = IngameEffectController.Instance
+        GameObject prefab = IngameEffectPrefabLoader.Instance
             .GetBlockExplosionPrefab(BlockType.Barricade);
         GameObject obj = Instantiate(prefab, this.transform);
         obj.transform.position = this.transform.position;

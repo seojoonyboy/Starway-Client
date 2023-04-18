@@ -56,7 +56,7 @@ public class BottomController : BaseController
 
     public void BottomRemoveEffect(BlockType blockType)
     {
-        var explosionEffectPrefab = IngameEffectController.Instance
+        var explosionEffectPrefab = IngameEffectPrefabLoader.Instance
             .GetBlockExplosionPrefab(blockType);
         GameObject obj = Instantiate(explosionEffectPrefab, this.blockObject.transform);
         obj.AddComponent<SelfDestroy>();
@@ -64,7 +64,7 @@ public class BottomController : BaseController
 
     public IEnumerator RemoveAfterInterval(BlockType blockType, float interval)
     {
-        var explosionEffectPrefab = IngameEffectController.Instance
+        var explosionEffectPrefab = IngameEffectPrefabLoader.Instance
             .GetBlockExplosionPrefab(blockType);
         GameObject obj = Instantiate(explosionEffectPrefab, this.blockObject.transform);
         yield return new WaitForSeconds(interval);
