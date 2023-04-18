@@ -320,7 +320,7 @@ public class Popup : View
         this.Close();
     }
 
-    public virtual void OnTriggerAllOk()
+    public virtual void CloseAll()
     {
         this.result.isOnOk = true;
         this.result.isOnX = false;
@@ -389,7 +389,7 @@ public class Popup : View
         this.LoadedCallback = null;
         CommonProcessController.PlayButtonSound();
 
-        PopupRoot.Instance.RemoveAllPopup(this);
+        PopupRoot.Instance.CloseForcedAllPopup();
         if (!PopupRoot.Instance.IsPopupExist())
         {
             PopupRoot.Instance.enabled = false;
