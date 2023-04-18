@@ -1,9 +1,12 @@
 using UnityEngine;
 using DG.Tweening;
 using System;
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.type;
 
 namespace com.snowballs.SWHJ.client.view
 {
+    
     public class MenuView : View
     {
         public enum EVENT
@@ -156,6 +159,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.DoEvent(EVENT.Shop, go);
 
+            GameStorage.ShopPageType = type.ShopPageType.Recommend;
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_shop", 1);
 
             CommonProcessController.PlayButtonSound();

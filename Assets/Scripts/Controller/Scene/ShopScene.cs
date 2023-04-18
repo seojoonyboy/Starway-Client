@@ -1462,7 +1462,7 @@ namespace com.snowballs.SWHJ.presenter
 
         protected override void OnClose()
         {
-            GameStorage.ShopPageType = ShopPageType.Recommend;
+            //GameStorage.ShopPageType = ShopPageType.Recommend;
             this.RemoveMainViewEvents();
         }
     }

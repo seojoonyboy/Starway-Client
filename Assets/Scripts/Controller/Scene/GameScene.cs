@@ -836,10 +836,14 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnGoldBtnClicked(int evt, object go)
         {
-            if (SceneController.currentSceneSceneId == SceneController.Scene.Shop)
-            {
-                return;
-            }
+            //if (SceneController.currentSceneSceneId == SceneController.Scene.Shop)
+            //{
+            //    //return;
+            //    LoadingIndicator.Show();
+            //    GameStorage.ShopPageType = ShopPageType.Resource;
+            //    LoadingIndicator.Hide();
+            //    return;
+            //}
 
             LoadingIndicator.Show();
             GameStorage.ShopPageType = ShopPageType.Resource;
