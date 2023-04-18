@@ -2506,12 +2506,11 @@ public class StageController : BaseController
                 cells[1].topBlock == null)
             {
                 this.stage.ChangeBlocks(cells[0], cells[1]);
-            
-                movedSavePos = new Vector2(cells[0].row, cells[0].col);
                 
                 NormalMatch match = new NormalMatch(this.stage);
                 List<NormalMatchResult> results = match.Analyse(cells);
-
+                
+                GetFindClickPos(results,cells[0], cells[1]);
                 if (null != results)
                 {
                     this.lastWeedsCount = 0;
@@ -2660,6 +2659,21 @@ public class StageController : BaseController
         {
             Destroy(prefabObject);
         });
+    }
+
+    private void GetFindClickPos(List<NormalMatchResult> results,Cell from, Cell to)
+    {
+        foreach (var result in results)
+        {
+            foreach (var cell in result.cells)
+            {
+                if ((cell.col == from.col && cell.row == from.row) || 
+                    (cell.col == to.col && cell.row == to.row))
+                {
+                    movedSavePos = new Vector2(cell.row,cell.col);
+                }
+            }
+        }
     }
 
     #endregion
