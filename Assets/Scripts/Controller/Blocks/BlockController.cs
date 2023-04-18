@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
-using UnityEditor;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -129,8 +128,8 @@ public class BlockController : BaseController
         switch (block.type) {
             case BlockType.Rocket:
                 // Debug.Log("Create Fx_Create_Missile_01");
-                prefabCreation = IngameFxResource.Instance
-                    .GetPrefab(IngameFxResource.PrefabType.CreateMissile);
+                prefabCreation = IngameEffectController.Instance
+                    .GetBlockCreatePrefab(block.type);
                 GameObject crossObj = CreateEffect(prefabCreation);
                 crossObj.transform.localScale = new Vector3(0.01f, 0.01f, 1);
                 float crossObjClipLength = crossObj.GetComponent<Animation>().clip.length;
@@ -142,8 +141,8 @@ public class BlockController : BaseController
                 break;
             case BlockType.PaperPlane:
                 // Debug.Log("Create Fx_Create_Airplane_01");
-                prefabCreation = IngameFxResource.Instance
-                    .GetPrefab(IngameFxResource.PrefabType.CreateAirplane);
+                prefabCreation = IngameEffectController.Instance
+                    .GetBlockCreatePrefab(block.type);
                 GameObject airplaneObj = CreateEffect(prefabCreation);
                 AirplaneBlockEffect effectView = airplaneObj.GetComponent<AirplaneBlockEffect>();
                 effectView.OnCreate(() =>
@@ -154,8 +153,8 @@ public class BlockController : BaseController
                 break;
             case BlockType.Mirrorball:
                 // Debug.Log("Create Fx_Create_MirrorBall_01");
-                prefabCreation = IngameFxResource.Instance
-                    .GetPrefab(IngameFxResource.PrefabType.CreateMirrorBall);
+                prefabCreation = IngameEffectController.Instance
+                    .GetBlockCreatePrefab(block.type);
                 GameObject mirrorBallObj = CreateEffect(prefabCreation);
                 float mirrorBallClipLength = mirrorBallObj.GetComponent<Animation>().clip.length;
                 CoroutineTaskManager.AddTask(WaitForSec(mirrorBallClipLength, () =>
@@ -166,8 +165,8 @@ public class BlockController : BaseController
                 break;
             case BlockType.Bomb:
                 // Debug.Log("Create Fx_Create_Bomb_01");
-                prefabCreation = IngameFxResource.Instance
-                    .GetPrefab(IngameFxResource.PrefabType.CreateBomb);
+                prefabCreation = IngameEffectController.Instance
+                    .GetBlockCreatePrefab(block.type);
                 GameObject bombObj = CreateEffect(prefabCreation);
                 float bombObjClipLength = bombObj.GetComponent<Animation>().clip.length;
                 CoroutineTaskManager.AddTask(WaitForSec(bombObjClipLength, () =>
@@ -178,8 +177,8 @@ public class BlockController : BaseController
                 break;
             case BlockType.ShootingStar:
                 // Debug.Log("Create Fx_Create_StarRay_01");
-                prefabCreation = IngameFxResource.Instance
-                    .GetPrefab(IngameFxResource.PrefabType.CreateStarRays);
+                prefabCreation = IngameEffectController.Instance
+                    .GetBlockCreatePrefab(block.type);
                 GameObject finaleObj = CreateEffect(prefabCreation);
                 float finaleClipLength = finaleObj.GetComponent<Animation>().clip.length;
                 CoroutineTaskManager.AddTask(WaitForSec(finaleClipLength, () =>
@@ -229,8 +228,8 @@ public class BlockController : BaseController
 
     public static void AddCombineEffect(BlockType blockType1, BlockType blockType2, Transform parent)
     {
-        GameObject combineEffectPrefab = IngameFxResource.Instance
-            .GetPrefab(IngameFxResource.PrefabType.BlockCombine);
+        GameObject combineEffectPrefab = IngameEffectController.Instance
+            .GetBlockCombinePrefab();
         GameObject combineObj = Instantiate(combineEffectPrefab, parent);
         combineObj.transform.localPosition = Vector3.zero;
         SelfDestroy selfDestroy = combineObj.AddComponent<SelfDestroy>();
@@ -316,7 +315,7 @@ public class BlockController : BaseController
                         sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevNormalSidePoint = block.normalSidePoint;
                         Play(
-                            IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.NormalExplosion),
+                            IngameEffectController.Instance.GetBlockExplosionPrefab(block.type),
                             this.transform.localPosition);
                     }
                     break;
@@ -330,7 +329,7 @@ public class BlockController : BaseController
                         sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(this.block), typeof(Sprite)) as Sprite;
                         this.prevNormalSidePoint = block.pieces.Count;
                         Play(
-                            IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.NormalExplosion),
+                            IngameEffectController.Instance.GetBlockExplosionPrefab(block.type),
                             this.transform.localPosition);
                     }
                     break;
@@ -629,19 +628,6 @@ public class BlockController : BaseController
         }
     }
 
-    // public IEnumerator Explode(BlockType blockType, Vector3 pos, bool isSelfDestroy)
-    // {
-    //     GameObject root = GameObject.Find("Stage");
-    //     
-    //     GameObject targetPrefab = IngameFxResource.Instance.GetPrefab(blockType);
-    //     GameObject prefabObject = Instantiate(targetPrefab, root.transform);
-    //     if (isSelfDestroy)
-    //         prefabObject.AddComponent<SelfDestroy>();
-    //     
-    //     prefabObject.transform.localPosition = pos;
-    //     yield return null;
-    // }
-
     public IEnumerator 
         Explode(float duration = 0f)
     {
@@ -655,46 +641,26 @@ public class BlockController : BaseController
             
             switch (this.block.type) {
                 case BlockType.Red:
-                    Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.Explosion_Noraml_Block_Red),
-                        this.transform.localPosition);
-                    break;
                 case BlockType.Blue:
-                    Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.Explosion_Normal_Block_Blue),
-                        this.transform.localPosition);
-                    break;
                 case BlockType.Green:
-                    Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.Explosion_Normal_Block_Green),
-                        this.transform.localPosition);
-                    break;
                 case BlockType.Yellow:
-                    Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.Explosion_Normal_Block_Yellow),
-                        this.transform.localPosition);
-                    break;
                 case BlockType.Purple:
-                    Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.Explosion_Normal_Block_Purple),
-                        this.transform.localPosition);
-                    break;
                 case BlockType.Pink:
-                    Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.Explosion_Normal_Block_Pink),
-                        this.transform.localPosition);
-                    break;
                 case BlockType.Brown:
-                    Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.Explosion_Normal_Block_Brown),
-                        this.transform.localPosition);
+                    var normalPrefab = IngameEffectController.Instance.GetBlockExplosionPrefab(block.type);
+                    Play(
+                        normalPrefab,
+                        this.transform.localPosition
+                    );
+                    //duration = IngameEffectController.GetEffectLifeTime(normalPrefab);
                     break;
                 case BlockType.Rocket:
-                    var crossObj = Play(IngameFxResource.Instance.GetPrefab(
-                        IngameFxResource.PrefabType.RocketExplosion),
+                    var crossObj = Play(
+                        IngameEffectController.Instance.GetBlockExplosionPrefab(block.type),
                         this.transform.localPosition,
                         false);
                     float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
+                    duration = 0.1f;
                     CoroutineTaskManager.AddTask(WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }));
                     break;
                 case BlockType.PaperPlane:
@@ -703,11 +669,17 @@ public class BlockController : BaseController
                     break;
                 case BlockType.BombBomb:
                     var bombBombObj = Play(
-                        IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BombLargeExplosion),
+                        IngameEffectController.Instance.GetBlockExplosionPrefab(block.type),
                         this.transform.localPosition,
                         false);
                     break;
                 case BlockType.Woodbox:
+                    GameObject woodPrefab = IngameEffectController.Instance
+                        .GetBlockExplosionPrefab(block.type);
+                    GameObject instantiatedWoodPrefab = Instantiate(woodPrefab);
+                    instantiatedWoodPrefab.transform.position = transform.position;
+                    instantiatedWoodPrefab.transform.localScale = Vector3.one;
+                    break;
                 case BlockType.IceCube:
                 case BlockType.TopiarySpring:
                 case BlockType.TopiaryWinter:
@@ -719,8 +691,8 @@ public class BlockController : BaseController
                 case BlockType.Fishbowl:
                 case BlockType.Stand:
                     //터지는 효과
-                    GameObject explodePrefab =
-                        IngameFxResource.Instance.GetPrefab(this.block.type);
+                    GameObject explodePrefab = IngameEffectController.Instance
+                        .GetBlockExplosionPrefab(block.type);
                     GameObject explodeObj = Instantiate(explodePrefab);
                     explodeObj.transform.position = transform.position;
                     break;
@@ -745,7 +717,7 @@ public class BlockController : BaseController
     // 십자폭탄 효과를 넣어주고
     public static void CrossEffect(Cell cell) {
         var crossObj = BlockController.Play(
-            IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.RocketExplosion), 
+            IngameEffectController.Instance.GetBlockExplosionPrefab(BlockType.Rocket), 
             GetPositionByMatrix(cell.row, cell.col),
             false);
         float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
@@ -755,7 +727,7 @@ public class BlockController : BaseController
     public static void BombEffect(Cell cell)
     {
         var bombObj = Play(
-            IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BombSmallExplosion),
+            IngameEffectController.Instance.GetBlockExplosionPrefab(BlockType.Bomb), 
             GetPositionByMatrix(cell.row, cell.col),
             false);
         CoroutineTaskManager.AddTask(BlockController.WaitForSec(1.0f, () => { Destroy(bombObj); }));
@@ -765,8 +737,7 @@ public class BlockController : BaseController
     {
         GameObject root = GameObject.Find("Stage");
         GameObject prefabObject = Instantiate(prefab, root.transform);
-        if (selfDestroy)
-            prefabObject.AddComponent<SelfDestroy>();
+        if (selfDestroy) prefabObject.AddComponent<SelfDestroy>();
         prefabObject.transform.localPosition = pos;
         return prefabObject;
     }
@@ -778,13 +749,13 @@ public class BlockController : BaseController
         float tick = 0;
         GameObject prefab = null;
         switch (this.block.type) {
-            case BlockType.Red: prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.TouchRed); break;
-            case BlockType.Yellow : prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.TouchYellow); break;
-            case BlockType.Blue : prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.TouchBlue); break;
-            case BlockType.Green : prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.TouchGreen); break;
-            case BlockType.Purple : prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.TouchPurple); break;
-            case BlockType.Pink : prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.TouchPink); break;
-            case BlockType.Brown : prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.TouchBrown); break;
+            case BlockType.Red: prefab = IngameEffectController.Instance.GetBlockTouchPrefab(BlockType.Red); break;
+            case BlockType.Yellow : prefab = IngameEffectController.Instance.GetBlockTouchPrefab(BlockType.Yellow); break;
+            case BlockType.Blue : prefab = IngameEffectController.Instance.GetBlockTouchPrefab(BlockType.Blue); break;
+            case BlockType.Green : prefab = IngameEffectController.Instance.GetBlockTouchPrefab(BlockType.Green); break;
+            case BlockType.Purple : prefab =IngameEffectController.Instance.GetBlockTouchPrefab(BlockType.Purple); break;
+            case BlockType.Pink : prefab = IngameEffectController.Instance.GetBlockTouchPrefab(BlockType.Pink); break;
+            case BlockType.Brown : prefab = IngameEffectController.Instance.GetBlockTouchPrefab(BlockType.Brown); break;
         }
         if (null != prefab) {
             GameObject root = BaseController.stageObject;
@@ -911,13 +882,6 @@ public class BlockController : BaseController
         this.block = newBlock;
         this.blockObject.GetComponent<SpriteRenderer>().sprite = Resources.Load("Blocks/110/" + (int)block.type, typeof(Sprite)) as Sprite;
         this.name = "B-" + newBlock.ToString();
-    }
-
-    public void showGemstoneChangeEffect()
-    {
-        GameObject prefab = IngameFxResource.Instance.GetPrefab(IngameFxResource.PrefabType.BlockPang_GemStone);
-        GameObject obj = Instantiate(prefab, this.transform);
-        obj.transform.position = this.transform.position;
     }
 
     ////////////////// COORDINATION FUNCITONS //////////////////
