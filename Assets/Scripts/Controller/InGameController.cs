@@ -553,7 +553,8 @@ public class InGameController : BaseController
     private void OnClickCard(IngameCardSmallView.Params cardParam)
     {
         // 정지상태
-        BaseController.stageController.isSkillPlaying = true;
+        if(!InGameController.isScoreModeSelected)
+            BaseController.stageController.isSkillPlaying = true;
         
         if(this.isWorkCardSkill) return;        //카드 스킬 연속 클릭 방지
 
@@ -598,22 +599,47 @@ public class InGameController : BaseController
 
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
         this.animCardView.GetBackground().enabled = false;
-
-        if (cardParam.cardSkillCode.HasValue)
+        
+        if (!isScoreModeSelected)
         {
-            skillController.OnClickCard(
-                cardParam.cardSkillCode.Value,
-                cardParam.cardSkillSet,
-                cardParam.cardTransform,
-                cardParam.skillTailPrefab,
-                cardParam.blockGlowPrefab,
-                cardParam.skillBlockTexture,
-                cardParam.skillBlockBeforeRemoveEffectTexture,
-                InGameController.isScoreModeSelected
-            );
-            stageController.lockInput = false;
-            this.isWorkCardSkill = false;
-            this.canShowGaugeEffect = true;
+            if (cardParam.cardSkillCode.HasValue)
+            {
+                this.normalCardSkillController.OnClick(
+                    cardParam.cardSkillCode.Value,
+                    cardParam.cardSkillSet,
+                    cardParam.cardTransform,
+                    cardParam.skillTailPrefab,
+                    cardParam.blockGlowPrefab,
+                    cardParam.skillBlockTexture,
+                    cardParam.skillBlockBeforeRemoveEffectTexture,
+                    InGameController.isScoreModeSelected
+                );
+                stageController.lockInput = false;
+                this.isWorkCardSkill = false;
+                this.canShowGaugeEffect = true;
+            }
+        }
+        else
+        {
+            this.SkillActiveAnim(() =>
+            {
+                if (cardParam.cardSkillCode.HasValue)
+                {
+                    skillController.OnClickCard(
+                        cardParam.cardSkillCode.Value,
+                        cardParam.cardSkillSet,
+                        cardParam.cardTransform,
+                        cardParam.skillTailPrefab,
+                        cardParam.blockGlowPrefab,
+                        cardParam.skillBlockTexture,
+                        cardParam.skillBlockBeforeRemoveEffectTexture,
+                        InGameController.isScoreModeSelected
+                    );
+                    stageController.lockInput = false;
+                    this.isWorkCardSkill = false;
+                    this.canShowGaugeEffect = true;
+                }
+            });
         }
     }
 

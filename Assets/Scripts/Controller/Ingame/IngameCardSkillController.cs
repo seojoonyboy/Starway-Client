@@ -1,12 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine;
+using CardSkill = Snowballs.Sheets.Data.CardSkill;
 
 namespace com.snowballs.Controller
 {
@@ -14,7 +17,7 @@ namespace com.snowballs.Controller
     {
         [SerializeField] 
         private IngameCardSmallView[] cardSmallViews;
-
+        private Cell selectedCell;
         public override void Init(Params p)
         {
             base.Init(p);
@@ -140,5 +143,143 @@ namespace com.snowballs.Controller
             if (BaseController.stageController.isIdling)
                 this.onClickCard?.Invoke(obj);
         }
+        public void OnClick(int cardSkillCode, 
+            CardSkillSetSon cardSkillSet, 
+            Transform cardPos, 
+            GameObject tailPrefab, 
+            GameObject glowPrefab,
+            Texture2D skillBlockTexture,
+            Texture2D skillBlockBeforeRemoveEffectTexture,
+            bool isScoreModeSelected)
+        {
+            var result = Analyse(cardSkillCode);
+        
+            Params args = new Params();
+            args.match = result;
+            args.cardSkillCode = cardSkillCode;
+            args.cardSkillSet = cardSkillSet;
+        
+            args.skillBlockTexture = skillBlockTexture;
+            args.skillBlockBeforeRemoveEffectTexture = skillBlockBeforeRemoveEffectTexture;
+        
+            args.tf = cardPos;
+            args.glowPrefab = glowPrefab;
+            args.tailPrefab = tailPrefab;
+            args.isScoreModeSelected = isScoreModeSelected;
+            StartCoroutine(this.AttackCardSkill(args));
+        }
+        private IEnumerator AttackCardSkill(Params args)
+        {
+            List<Cell> cells = getNormalCells();
+            this.selectedCell = null;
+            if (0 < cells.Count)
+            {
+                yield return new WaitUntil(() => CheckBlock(cells));
+                this.ingameController.SkillActiveAnim(() =>
+                {
+                    StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
+                });
+            }
+        }
+        private bool CheckBlock(List<Cell> cells)
+        {
+            int row;
+            int col;
+            if (Input.GetMouseButtonDown(0))
+            {
+                var ok = this.GetMaxtrixByInput(out row, out col);
+                this.selectedCell = null;
+                foreach (var normalCells in cells.Where(normalCells => normalCells.row == row && normalCells.col == col))
+                {
+                    this.selectedCell = this.stage.GetCellSafely(row, col);
+                }
+            }
+            return this.selectedCell != null;
+        }
+        
+        private IEnumerator SetCardSkillBlock(BlockType type,Params args,Cell cell)
+        {
+            StageController sc = this.stageController;
+            
+            yield return new WaitUntil( ()=>cell.block!=null);
+            Block oldBlock = cell.block;
+            
+            oldBlock.state = BlockState.Floating;
+            this.selectedCell = null;
+            try
+            {
+                // 기존 블록을 폭파시키고
+                BlockController controller = sc.FindBlockController(oldBlock);
+
+                // TODO: 카드스킬 소요됨을 메모리에 넣는다.
+                if (args != null)
+                {
+                    bool isFinishedMove = false;
+                    IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
+                    skillEffectParams.tailPrefab = args.tailPrefab;
+
+                    Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
+                    skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
+
+                    skillEffectParams.from = args.tf.gameObject.transform.position;
+                    skillEffectParams.parent = sc.transform;
+
+                    GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
+                    GameObject effectObj = Instantiate(effectPrefab);
+                    IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
+
+                    if (args.isScoreModeSelected)
+                    {
+                        isFinishedMove = true;
+                        Destroy(effectObj);
+                    }
+                    else
+                    {
+                        effectView.GetComponent<IngameCardSkillEffectView>()
+                            .OnMove(skillEffectParams, () =>
+                            {
+                                isFinishedMove = true;
+                                Destroy(effectObj);
+                            });
+                    }
+
+                    yield return new WaitUntil(() => isFinishedMove);
+                }
+
+                yield return StartCoroutine(controller.Explode());
+                cell.block = null;
+
+                // 카드 스킬 블록을 생성한 후.
+                Block newBlock = Block.FactorySpecial(type);
+
+                // 셀에 넣어준다.
+                newBlock.skillBlockTexture = args?.skillBlockTexture;
+                newBlock.skillBlockBeforeRemoveEffectTexture = args?.skillBlockBeforeRemoveEffectTexture;
+
+                var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
+                if (args != null)
+                {
+                    GameObject glowEffectObj = Instantiate(args.glowPrefab,
+                        newBlockController.transform.GetChild(0).transform);
+                    glowEffectObj.name = "glowEffectObj";
+                    // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
+                    // selfDestroy.interval = 3.0f;
+
+                    newBlock.cardGrade = args.cardSkillSet.GradeType;
+                    newBlock.cardSkillCode = args.cardSkillCode;
+                }
+
+                this.stage.AddBlock(cell, newBlock);
+
+            }
+            finally
+            {
+                oldBlock.state = BlockState.Fixed;
+            }
+            // 정지상태 해제
+            this.stageController.isSkillPlaying = false;
+        }
+
+        
     }
 }

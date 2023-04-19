@@ -65,17 +65,26 @@ public class IngameCardSmallView : CardView
         buttonComp.onClick.AddListener(() =>
         {
             if(this.isUsed) return;
-            if (inGameController.StageController.isIdling)
+
+            if (InGameController.isScoreModeSelected)
             {
                 this.isUsed = true;
                 this.onClick?.Invoke(this._params);
             }
             else
             {
-                if (this.isBounce) return;
-                this.bounceAnimation.DORewind();
-                this.bounceAnimation.DOPlay();
-                this.isBounce = true;
+                if (inGameController.StageController.isIdling)
+                {
+                    this.isUsed = true;
+                    this.onClick?.Invoke(this._params);
+                }
+                else
+                {
+                    if (this.isBounce) return;
+                    this.bounceAnimation.DORewind();
+                    this.bounceAnimation.DOPlay();
+                    this.isBounce = true;
+                }
             }
         });
         

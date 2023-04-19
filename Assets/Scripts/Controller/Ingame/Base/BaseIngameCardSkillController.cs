@@ -16,7 +16,6 @@ public class BaseIngameCardSkillController : BaseController
     protected List<MyCardStorage.CardItem> battleCards;
     protected Action<IngameCardSmallView.Params> onClickCard;
     private System.Random Random = new System.Random();
-    private Cell selectedCell;
 
     //초기화에 필요한 인자 전달
     public class Params
@@ -66,124 +65,95 @@ public class BaseIngameCardSkillController : BaseController
     }
     private IEnumerator AttackCardSkill(Params args)
     {
-        List<Cell> cells = this.getNormalCells();
-        this.selectedCell = null;
-        if (0 < cells.Count)
-        {
-            yield return new WaitUntil(() => CheckBlock(cells));
-            this.ingameController.SkillActiveAnim(() =>
-            {
-                StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
-            });
-        }
-    }
-
-    private bool CheckBlock(List<Cell> cells)
-    {
-        int row;
-        int col;
-        if (Input.GetMouseButtonDown(0))
-        {
-            var ok = this.GetMaxtrixByInput(out row, out col);
-            this.selectedCell = null;
-            foreach (var normalCells in cells.Where(normalCells => normalCells.row == row && normalCells.col == col))
-            {
-                this.selectedCell = this.stage.GetCellSafely(row, col);
-            }
-        }
-        return this.selectedCell != null;
+        yield return SetCardSkillBlock(BlockType.CardSkill, args);
     }
     
-    private IEnumerator SetCardSkillBlock(BlockType type,Params args,Cell cell)
+    private IEnumerator SetCardSkillBlock(BlockType type, Params args)
     {
-        StageController sc = this.stageController;
-        
-        yield return new WaitUntil( ()=>cell.block!=null);
-        Block oldBlock = cell.block;
-        
-        oldBlock.state = BlockState.Floating;
-        this.selectedCell = null;
-        try
-        {
-            // 기존 블록을 폭파시키고
-            BlockController controller = sc.FindBlockController(oldBlock);
+        List<Cell> cells = this.getNormalCells();
+        StageController sc = stageController;
+        if (0 < cells.Count) {
+            // 랜덤으로 셀을 하나 얻고
+            Cell cell = cells[Random.Next(0, cells.Count)];
+            Block oldBlock = cell.block;
 
-            // TODO: 카드스킬 소요됨을 메모리에 넣는다.
-            if (args != null)
-            {
-                bool isFinishedMove = false;
-                IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
-                skillEffectParams.tailPrefab = args.tailPrefab;
-
-                Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
-                skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
-
-                skillEffectParams.from = args.tf.gameObject.transform.position;
-                skillEffectParams.parent = sc.transform;
-
-                GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
-                GameObject effectObj = Instantiate(effectPrefab);
-                IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
-
-                if (args.isScoreModeSelected)
+            oldBlock.state = BlockState.Floating;
+            try {
+                // 기존 블록을 폭파시키고
+                BlockController controller = sc.FindBlockController(oldBlock);
+                
+                // TODO: 카드스킬 소요됨을 메모리에 넣는다.
+                if (args != null)
                 {
-                    isFinishedMove = true;
-                    Destroy(effectObj);
+                    bool isFinishedMove = false;
+                    IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
+                    skillEffectParams.tailPrefab = args.tailPrefab;
+                    
+                    Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
+                    skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
+                    
+                    skillEffectParams.from = args.tf.gameObject.transform.position;
+                    skillEffectParams.parent = sc.transform;
+                    
+                    GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
+                    GameObject effectObj = Instantiate(effectPrefab);
+                    IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
+
+                    if (args.isScoreModeSelected)
+                    {
+                        isFinishedMove = true;
+                        Destroy(effectObj);
+                    }
+                    else
+                    {
+                        effectView.GetComponent<IngameCardSkillEffectView>()
+                            .OnMove(skillEffectParams, () =>
+                            {
+                                isFinishedMove = true;
+                                Destroy(effectObj);
+                            });
+                    }
+                    
+                    yield return new WaitUntil(() => isFinishedMove);
                 }
-                else
+                
+                yield return StartCoroutine(controller.Explode());
+                cell.block = null;
+
+                // 카드 스킬 블록을 생성한 후.
+                Block newBlock = Block.FactorySpecial(type);
+
+                // 셀에 넣어준다.
+                newBlock.skillBlockTexture = args?.skillBlockTexture;
+                newBlock.skillBlockBeforeRemoveEffectTexture = args?.skillBlockBeforeRemoveEffectTexture;
+
+                var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
+                if (args != null)
                 {
-                    effectView.GetComponent<IngameCardSkillEffectView>()
-                        .OnMove(skillEffectParams, () =>
-                        {
-                            isFinishedMove = true;
-                            Destroy(effectObj);
-                        });
+                    GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
+                    glowEffectObj.name = "glowEffectObj";
+                    // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
+                    // selfDestroy.interval = 3.0f;
+
+                    newBlock.cardGrade = args.cardSkillSet.GradeType;
+                    newBlock.cardSkillCode = args.cardSkillCode;
                 }
+                
+                this.stage.AddBlock(cell, newBlock);
 
-                yield return new WaitUntil(() => isFinishedMove);
+            } finally {
+                oldBlock.state = BlockState.Fixed;
             }
-
-            yield return StartCoroutine(controller.Explode());
-            cell.block = null;
-
-            // 카드 스킬 블록을 생성한 후.
-            Block newBlock = Block.FactorySpecial(type);
-
-            // 셀에 넣어준다.
-            newBlock.skillBlockTexture = args?.skillBlockTexture;
-            newBlock.skillBlockBeforeRemoveEffectTexture = args?.skillBlockBeforeRemoveEffectTexture;
-
-            var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
-            if (args != null)
-            {
-                GameObject glowEffectObj = Instantiate(args.glowPrefab,
-                    newBlockController.transform.GetChild(0).transform);
-                glowEffectObj.name = "glowEffectObj";
-                // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
-                // selfDestroy.interval = 3.0f;
-
-                newBlock.cardGrade = args.cardSkillSet.GradeType;
-                newBlock.cardSkillCode = args.cardSkillCode;
-            }
-
-            this.stage.AddBlock(cell, newBlock);
-
         }
-        finally
-        {
-            oldBlock.state = BlockState.Fixed;
-        }
-        // 정지상태 해제
-        this.stageController.isSkillPlaying = false;
     }
 
     private Stage stage => Stage.singleton;
-    private InGameController ingameController;
+    protected InGameController ingameController;
     
-    StageController stageController { get { return GameObject.Find("Stage").GetComponent<StageController>(); }}
+    protected StageController stageController { get { return GameObject.Find("Stage").GetComponent<StageController>(); }}
     
     // 일반블록을 가진 셀을 모두 얻고
-    private List<Cell> getNormalCells()
+    protected List<Cell> getNormalCells()
     {
         List<Cell> cells = new List<Cell>();
         // 일반블록을 가진 셀을 모두 얻고
@@ -198,7 +168,7 @@ public class BaseIngameCardSkillController : BaseController
         return cells;
     }
     
-    private CardSkillMatchResult Analyse(int type, int method = 2)
+    protected CardSkillMatchResult Analyse(int type, int method = 2)
     {
         CardSkillType cktype = (CardSkillType)type;
         CardSkillMatch match = new CardSkillMatch(this.stage);
