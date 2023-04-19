@@ -2247,10 +2247,15 @@ public class StageController : BaseController
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
 
             this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
-            if (null != cells[0].block && !cells[0].block.IsSkill)
+            if (!InGameController.isScoreModeSelected)
             {
-                this.stage.TurnCountDown();
+                if (null != cells[0].block && !cells[0].block.IsSkill)
+                {
+                    this.stage.TurnCountDown();
+                }
             }
+            else
+                this.stage.TurnCountDown();
 
             this.UpdateDashboard();
         }
@@ -2410,11 +2415,19 @@ public class StageController : BaseController
                 youNormal = cells[0];
             }
 
-            if (!((cells[0].block.IsSkill && cells[1].block.IsNormal) || (cells[0].block.IsNormal && cells[1].block.IsSkill)))
+            if (!InGameController.isScoreModeSelected)
+            {
+                if (!((cells[0].block.IsSkill && cells[1].block.IsNormal) ||
+                      (cells[0].block.IsNormal && cells[1].block.IsSkill)))
+                {
+                    this.stage.TurnCountDown();
+                }
+            }
+            else
             {
                 this.stage.TurnCountDown();
             }
-            
+
             this.UpdateDashboard();
 
             // 시작 시간 스타트
@@ -2663,14 +2676,17 @@ public class StageController : BaseController
 
     private void GetFindClickPos(List<NormalMatchResult> results,Cell from, Cell to)
     {
-        foreach (var result in results)
+        if (results != null)
         {
-            foreach (var cell in result.cells)
+            foreach (var result in results)
             {
-                if ((cell.col == from.col && cell.row == from.row) || 
-                    (cell.col == to.col && cell.row == to.row))
+                foreach (var cell in result.cells)
                 {
-                    movedSavePos = new Vector2(cell.row,cell.col);
+                    if ((cell.col == from.col && cell.row == from.row) ||
+                        (cell.col == to.col && cell.row == to.row))
+                    {
+                        movedSavePos = new Vector2(cell.row, cell.col);
+                    }
                 }
             }
         }

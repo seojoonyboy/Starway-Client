@@ -597,46 +597,23 @@ public class InGameController : BaseController
         this.animCardView.GetBackground().enabled = false;
         
         if (!isScoreModeSelected)
-        {
-            if (cardParam.cardSkillCode.HasValue)
-            {
-                this.normalCardSkillController.OnClick(
-                    cardParam.cardSlotIndex,
-                    cardParam.cardSkillCode.Value,
-                    cardParam.cardSkillSet,
-                    cardParam.cardTransform,
-                    cardParam.skillTailPrefab,
-                    cardParam.blockGlowPrefab,
-                    cardParam.skillBlockTexture,
-                    cardParam.skillBlockBeforeRemoveEffectTexture,
-                    InGameController.isScoreModeSelected
-                );
-                stageController.lockInput = false;
-                this.isWorkCardSkill = false;
-                this.canShowGaugeEffect = true;
-            }
-        }
+            SetCardSkillInfo(cardParam);
         else
         {
             this.SkillActiveAnim(() =>
             {
-                if (cardParam.cardSkillCode.HasValue)
-                {
-                    skillController.OnClickCard(
-                        cardParam.cardSkillCode.Value,
-                        cardParam.cardSkillSet,
-                        cardParam.cardTransform,
-                        cardParam.skillTailPrefab,
-                        cardParam.blockGlowPrefab,
-                        cardParam.skillBlockTexture,
-                        cardParam.skillBlockBeforeRemoveEffectTexture,
-                        InGameController.isScoreModeSelected
-                    );
-                    stageController.lockInput = false;
-                    this.isWorkCardSkill = false;
-                    this.canShowGaugeEffect = true;
-                }
+                SetCardSkillInfo(cardParam);
             });
+        }
+    }
+
+    private void SetCardSkillInfo(IngameCardSmallView.Params cardParam)
+    {
+        if (cardParam.cardSkillCode.HasValue)
+        {
+            stageController.lockInput = false;
+            this.isWorkCardSkill = false;
+            this.canShowGaugeEffect = true;
         }
     }
 
