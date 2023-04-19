@@ -23,8 +23,6 @@ public class IngameCardSmallView : CardView
     //게임중 한번만 사용할 수 있음
     public bool isUsed = false;
     
-    //스킬카드의 중복클릭을 감지하기위해
-    public bool isBounce = false;
     [SerializeField] private DOTweenAnimation bounceAnimation;
     [SerializeField] private Texture2D defaultBg;
     public new class Params : Popup.Params
@@ -80,10 +78,8 @@ public class IngameCardSmallView : CardView
                 }
                 else
                 {
-                    if (this.isBounce) return;
                     this.bounceAnimation.DORewind();
                     this.bounceAnimation.DOPlay();
-                    this.isBounce = true;
                 }
             }
         });
@@ -98,7 +94,6 @@ public class IngameCardSmallView : CardView
         _params.cardTransform = transform;
         _params.skillIcon = this.skillIcon;
         this.isUsed = false;
-        this.isBounce = false;
         this.inGameController = p.ingameController;
     }
 
