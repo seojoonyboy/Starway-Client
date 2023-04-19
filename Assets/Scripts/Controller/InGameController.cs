@@ -2273,6 +2273,10 @@ public class InGameController : BaseController
         }
         
         this.cardGroup.SetParent(this.prevCardGroupParent);
+    }
+
+    public void OnCloseDimmedCanvas()
+    {
         this.onClosed?.Invoke();
     }
 }

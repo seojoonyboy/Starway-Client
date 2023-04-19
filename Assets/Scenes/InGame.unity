@@ -8280,7 +8280,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 120423322}
         m_TargetAssemblyTypeName: InGameController, Assembly-CSharp
-        m_MethodName: SkillFocusModeOff
+        m_MethodName: OnCloseDimmedCanvas
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

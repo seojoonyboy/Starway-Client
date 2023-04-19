@@ -175,6 +175,7 @@ namespace com.snowballs.Controller
             StartCoroutine(this.AttackCardSkill(args));
         }
 
+        private bool isSkillCanceled = false;
         private IEnumerator AttackCardSkill(Params args)
         {
             List<Cell> cells = getNormalCells();
@@ -184,16 +185,23 @@ namespace com.snowballs.Controller
                 this.ingameController.SkillFocusModeOn(args.cardSlotIndex, cells, () =>
                 {
                     SBDebug.Log("Cancel Skill");
-                    this.stageController.isSkillPlaying = false;
+                    isSkillCanceled = true;
                 });
                 
-                yield return new WaitUntil(() => CheckBlock(cells));
+                yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
                 this.ingameController.SkillFocusModeOff();
-                
-                this.ingameController.SkillActiveAnim(() =>
+
+                if (!isSkillCanceled)
                 {
-                    StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
-                });
+                    this.ingameController.SkillActiveAnim(() =>
+                    {
+                        StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
+                    });
+                }
+                else
+                {
+                    this.stageController.isSkillPlaying = false;
+                }
             }
         }
         
