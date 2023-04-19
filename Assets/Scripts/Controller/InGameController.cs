@@ -2208,7 +2208,7 @@ public class InGameController : BaseController
     /// </summary>
     /// <param name="cardIndex">클릭한 카드의 Index</param>
     /// <param name="cells">타겟팅 가능한 Cell 목록</param>
-    public void SkillFocusModeOn(int cardIndex, List<Cell> cells, Action onClosed)
+    public void SkillFocusModeOn(IngameCardSmallView selectedCardView, List<Cell> cells, Action onClosed)
     {
         if(this.dimmedCanvas.gameObject.activeSelf){ return; }
         
@@ -2223,20 +2223,21 @@ public class InGameController : BaseController
 
         this.cardGroup = this.CardViews[0].transform.parent;
         this.prevCardGroupParent = this.cardGroup.parent;
-        this.cardGroup.SetParent(this.highlightCanvas.transform);
+        this.selectedCardView = selectedCardView;
 
-        this.prevSelectedCardIndex = cardIndex;
+        this.selectedCardView.transform.SetParent(this.highlightCanvas.transform);
+
         this.targetCells = cells;
         this.onClosed = onClosed;
     }
-
-    private int prevSelectedCardIndex = 0;
 
     private Transform prevCardGroupParent;
     private Transform cardGroup;
     
     private List<Cell> targetCells;
     private Action onClosed;
+
+    private IngameCardSmallView selectedCardView;
     public void SkillFocusModeOff()
     {
         this.highlightCanvas.gameObject.SetActive(false);
@@ -2250,8 +2251,8 @@ public class InGameController : BaseController
                 stageController.BlockObject.layer = 0;
             }
         }
-        
-        this.cardGroup.SetParent(this.prevCardGroupParent);
+
+        this.selectedCardView.transform.SetParent(this.prevCardGroupParent);
     }
 
     public void OnCloseDimmedCanvas()

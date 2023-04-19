@@ -184,7 +184,10 @@ namespace com.snowballs.Controller
             this.selectedCell = null;
             if (0 < cells.Count)
             {
-                this.ingameController.SkillFocusModeOn(args.cardSlotIndex, cells, () =>
+                this.ingameController.SkillFocusModeOn(
+                    this.ingameController.CardViews[args.cardSlotIndex], 
+                    cells, 
+                    () =>
                 {
                     SBDebug.Log("Cancel Skill");
                     isSkillCanceled = true;
