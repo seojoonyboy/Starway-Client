@@ -81,6 +81,7 @@ public class InGameController : BaseController
     [SerializeField] private Sprite textImage_en;
     [SerializeField] private Image skillTextImage;
     [SerializeField] private Material materialGrey;
+    public Material MaterialGrey => this.materialGrey;
 
     [SerializeField] private GameObject skillGaugeMaxEffect;
     private bool _canSkillActive = false;
@@ -296,9 +297,10 @@ public class InGameController : BaseController
 #if UNITY_EDITOR
         if (Input.GetKey(KeyCode.LeftShift))
         {
-            if(Input.GetKeyUp(KeyCode.A)) this.TestSkill(0);
-            else if(Input.GetKeyDown(KeyCode.S)) this.TestSkill(1);
-            else if(Input.GetKeyDown(KeyCode.D)) this.TestSkill(2);
+            if (Input.GetKeyUp(KeyCode.A))
+            {
+                this.stage.skillFever = this.stage.skillFeverMax;
+            }
         }
 #endif
 
@@ -315,20 +317,13 @@ public class InGameController : BaseController
             preSkillValue = value;
         }
 
-        if (!isTestStageMode)
-        {
-            this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
-        }
+        if (!isTestStageMode) { }
         else
         {
-            this._canSkillActive = true;
             this.canShowGaugeEffect = true;
-
-            foreach (IngameCardSmallView cardView in this.CardViews)
-            {
-                cardView.isUsed = false;
-            }
         }
+        
+        this.SetSkillBar((float)this.stage.skillFever / (float)this.stage.skillFeverMax);
 
 #if UNITY_EDITOR
         if (Input.GetKey(KeyCode.LeftShift))
@@ -411,20 +406,7 @@ public class InGameController : BaseController
         if (this.selectedUpperUIView != null)
             this.selectedUpperUIView.UpdateRemainMoveCount(remainTurn);
     }
-
-    private void TestSkill(int index = 0)
-    {
-#if !UNITY_EDITOR
-        return;
-#endif
-        if(this.CardViews.Length < index) return;
-        if(this.CardViews[index] == null) return;
-
-        this.CardViews[index].isUsed = false;
-        this.CardViews[index].ButtonComp.onClick.Invoke();
-    }
-
-
+    
     private bool canShowGaugeEffect = true;
     IEnumerator UpdateCardSkillState()
     {
@@ -575,10 +557,7 @@ public class InGameController : BaseController
 
             return;
         }
-
-        //TODO. Card를 실제 사용 완료 했을 때 호출이 필요함
-        //if(!isScoreModeSelected) cardParam.skillIcon.material = this.materialGrey;     //사용한 스킬 아이콘은 회색 처리
-
+        
         //Note. 인게임 카드 스킬 발동 연출용 CardView 따로 만들 예정
         cardParam.cardViewBaseParam.backgroundPath = null;
         cardParam.cardViewBaseParam.backgroundSubPath = null;
