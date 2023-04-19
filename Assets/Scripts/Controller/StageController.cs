@@ -2663,14 +2663,17 @@ public class StageController : BaseController
 
     private void GetFindClickPos(List<NormalMatchResult> results,Cell from, Cell to)
     {
-        foreach (var result in results)
+        if (results != null)
         {
-            foreach (var cell in result.cells)
+            foreach (var result in results)
             {
-                if ((cell.col == from.col && cell.row == from.row) || 
-                    (cell.col == to.col && cell.row == to.row))
+                foreach (var cell in result.cells)
                 {
-                    movedSavePos = new Vector2(cell.row,cell.col);
+                    if ((cell.col == from.col && cell.row == from.row) ||
+                        (cell.col == to.col && cell.row == to.row))
+                    {
+                        movedSavePos = new Vector2(cell.row, cell.col);
+                    }
                 }
             }
         }
