@@ -611,6 +611,17 @@ public class InGameController : BaseController
     {
         if (cardParam.cardSkillCode.HasValue)
         {
+            this.normalCardSkillController.OnClick(
+                cardParam.cardSlotIndex,
+                cardParam.cardSkillCode.Value,
+                cardParam.cardSkillSet,
+                cardParam.cardTransform,
+                cardParam.skillTailPrefab,
+                cardParam.blockGlowPrefab,
+                cardParam.skillBlockTexture,
+                cardParam.skillBlockBeforeRemoveEffectTexture,
+                InGameController.isScoreModeSelected
+            );
             stageController.lockInput = false;
             this.isWorkCardSkill = false;
             this.canShowGaugeEffect = true;
@@ -2218,7 +2229,7 @@ public class InGameController : BaseController
     /// </summary>
     /// <param name="cardIndex">클릭한 카드의 Index</param>
     /// <param name="cells">타겟팅 가능한 Cell 목록</param>
-    public void SkillFocusModeOn(int cardIndex, List<Cell> cells)
+    public void SkillFocusModeOn(int cardIndex, List<Cell> cells, Action onClosed)
     {
         if(this.dimmedCanvas.gameObject.activeSelf){ return; }
         
@@ -2237,6 +2248,7 @@ public class InGameController : BaseController
 
         this.prevSelectedCardIndex = cardIndex;
         this.targetCells = cells;
+        this.onClosed = onClosed;
     }
 
     private int prevSelectedCardIndex = 0;
@@ -2245,6 +2257,7 @@ public class InGameController : BaseController
     private Transform cardGroup;
     
     private List<Cell> targetCells;
+    private Action onClosed;
     public void SkillFocusModeOff()
     {
         this.highlightCanvas.gameObject.SetActive(false);
@@ -2260,5 +2273,6 @@ public class InGameController : BaseController
         }
         
         this.cardGroup.SetParent(this.prevCardGroupParent);
+        this.onClosed?.Invoke();
     }
 }
