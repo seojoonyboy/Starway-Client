@@ -143,6 +143,7 @@ namespace com.snowballs.Controller
             if (BaseController.stageController.isIdling)
                 this.onClickCard?.Invoke(obj);
         }
+        
         public void OnClick(int cardSkillCode, 
             CardSkillSetSon cardSkillSet, 
             Transform cardPos, 
@@ -168,6 +169,7 @@ namespace com.snowballs.Controller
             args.isScoreModeSelected = isScoreModeSelected;
             StartCoroutine(this.AttackCardSkill(args));
         }
+        
         private IEnumerator AttackCardSkill(Params args)
         {
             List<Cell> cells = getNormalCells();
@@ -181,6 +183,7 @@ namespace com.snowballs.Controller
                 });
             }
         }
+        
         private bool CheckBlock(List<Cell> cells)
         {
             int row;
@@ -279,7 +282,5 @@ namespace com.snowballs.Controller
             // 정지상태 해제
             this.stageController.isSkillPlaying = false;
         }
-
-        
     }
 }
