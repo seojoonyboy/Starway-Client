@@ -178,6 +178,8 @@ namespace com.snowballs.Controller
         private bool isSkillCanceled = false;
         private IEnumerator AttackCardSkill(Params args)
         {
+            this.isSkillCanceled = false;
+            
             List<Cell> cells = getNormalCells();
             this.selectedCell = null;
             if (0 < cells.Count)
