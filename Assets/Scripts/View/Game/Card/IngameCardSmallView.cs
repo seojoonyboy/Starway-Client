@@ -10,6 +10,8 @@ public class IngameCardSmallView : CardView
 {
     [SerializeField] private RawImage skillIcon;
     [SerializeField] private Button buttonComp;
+
+    public RawImage SkillIcon => this.skillIcon;
     
     private CardView.Params cardViewBaseParam;
     
@@ -73,7 +75,6 @@ public class IngameCardSmallView : CardView
             {
                 if (inGameController.StageController.isIdling)
                 {
-                    this.isUsed = true;
                     this.onClick?.Invoke(this._params);
                 }
                 else
@@ -139,5 +140,12 @@ public class IngameCardSmallView : CardView
         {
             GetComponent<Animator>().Play("Default");
         }
+    }
+
+    //일반 모드인 경우 사용함
+    public void SetUsedState()
+    {
+        this.isUsed = true;
+        this.skillIcon.material = this.inGameController.MaterialGrey;
     }
 }

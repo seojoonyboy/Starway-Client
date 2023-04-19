@@ -184,11 +184,13 @@ namespace com.snowballs.Controller
             this.selectedCell = null;
             if (0 < cells.Count)
             {
-                this.ingameController.SkillFocusModeOn(args.cardSlotIndex, cells, () =>
+                this.ingameController.SkillFocusModeOn(
+                    this.ingameController.CardViews[args.cardSlotIndex], 
+                    cells, 
+                    () =>
                 {
                     SBDebug.Log("Cancel Skill");
                     isSkillCanceled = true;
-                    this.cardSmallViews[args.cardSlotIndex].isUsed = false;
                 });
                 
                 yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
@@ -196,6 +198,7 @@ namespace com.snowballs.Controller
 
                 if (!isSkillCanceled)
                 {
+                    this.cardSmallViews[args.cardSlotIndex].SetUsedState();
                     this.ingameController.SkillActiveAnim(() =>
                     {
                         StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
