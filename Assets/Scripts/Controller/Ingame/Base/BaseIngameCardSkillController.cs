@@ -20,6 +20,8 @@ public class BaseIngameCardSkillController : BaseController
     //초기화에 필요한 인자 전달
     public class Params
     {
+        public int cardSlotIndex;
+        
         public InGameController inGameController;
         public Action<IngameCardSmallView.Params> onClickCard;
         

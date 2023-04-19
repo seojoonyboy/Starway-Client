@@ -31,7 +31,7 @@ public class IngameCardSmallView : CardView
     {
         public InGameController ingameController;
         
-        public int index;
+        public int cardSlotIndex;
         public int? cardSkillCode;                              //CardSkill Table의 Code 값
         public CardSkillSetSon cardSkillSet;                       //CardSkillSet Table의 해당 Raw
         

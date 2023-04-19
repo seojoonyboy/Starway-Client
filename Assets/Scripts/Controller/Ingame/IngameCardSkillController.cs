@@ -60,7 +60,7 @@ namespace com.snowballs.Controller
                     //skill 관련 Param 세팅
                     IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
                     cardSkillViewParam.onClick = this.OnClickCard;
-                    cardSkillViewParam.index = i;
+                    cardSkillViewParam.cardSlotIndex = i;
                     cardSkillViewParam.cardSkillCode = cardSkill.Code;
                     cardSkillViewParam.cardSkillSet = targetSkillSet;
                     cardSkillViewParam.ingameController = p.inGameController;
@@ -144,7 +144,9 @@ namespace com.snowballs.Controller
                 this.onClickCard?.Invoke(obj);
         }
         
-        public void OnClick(int cardSkillCode, 
+        public void OnClick(
+            int cardSlotIndex,
+            int cardSkillCode, 
             CardSkillSetSon cardSkillSet, 
             Transform cardPos, 
             GameObject tailPrefab, 
@@ -156,6 +158,8 @@ namespace com.snowballs.Controller
             var result = Analyse(cardSkillCode);
         
             Params args = new Params();
+            args.cardSlotIndex = cardSlotIndex;
+            
             args.match = result;
             args.cardSkillCode = cardSkillCode;
             args.cardSkillSet = cardSkillSet;
@@ -167,6 +171,7 @@ namespace com.snowballs.Controller
             args.glowPrefab = glowPrefab;
             args.tailPrefab = tailPrefab;
             args.isScoreModeSelected = isScoreModeSelected;
+            
             StartCoroutine(this.AttackCardSkill(args));
         }
         
@@ -176,7 +181,10 @@ namespace com.snowballs.Controller
             this.selectedCell = null;
             if (0 < cells.Count)
             {
+                this.ingameController.SkillFocusModeOn(args.cardSlotIndex, cells);
                 yield return new WaitUntil(() => CheckBlock(cells));
+                this.ingameController.SkillFocusModeOff();
+                
                 this.ingameController.SkillActiveAnim(() =>
                 {
                     StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));

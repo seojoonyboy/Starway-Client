@@ -77,7 +77,7 @@ namespace com.snowballs.Controller
                 //skill 관련 Param 세팅
                 IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
                 cardSkillViewParam.onClick = this.OnClickCard;
-                cardSkillViewParam.index = i;
+                cardSkillViewParam.cardSlotIndex = i;
                 cardSkillViewParam.cardSkillCode = cardSkill.Code;
                 cardSkillViewParam.cardSkillSet = targetSkillSet;
                 // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;

@@ -25,6 +25,7 @@ public class BlockController : BaseController
 
     private Block block = null;
     private GameObject blockObject = null;
+    public GameObject BlockObject => this.blockObject;
 
     [HideInInspector]
     public static int gravityCount = 0;

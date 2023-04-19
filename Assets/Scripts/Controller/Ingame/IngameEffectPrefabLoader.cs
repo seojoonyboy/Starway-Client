@@ -215,6 +215,9 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
 
 public partial class IngameEffectPrefabLoader
 {
+    private const string SKILL_BLOCK_PATH = "Prefabs/cardSkillPrefab";
+    private const string BLOCK_PATH = "Prefabs/blockPrefab";
+    
     private const string NORMAL_BLOCK_EFFECT_ROOT_PATH = "GUI/Fx/Prefabs/Block/Normal/";
     private const string MISSION_BLOCK_EFFECT_ROOT_PATH = "GUI/Fx/Prefabs/Block/Mission/";
     private const string SPECIAL_BLOCK_EFFECT_ROOT_PATH = "GUI/Fx/Prefabs/Block/Special/";

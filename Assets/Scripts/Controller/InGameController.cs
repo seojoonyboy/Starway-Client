@@ -103,6 +103,10 @@ public class InGameController : BaseController
     [SerializeField] private IngameAnimController ingameAnimController;
     public IngameAnimController IngameAnimController => this.ingameAnimController;
     public StageController StageController => BaseController.stageController;
+
+    [Header("Dimmed 처리 관련")]
+    [SerializeField] private Canvas dimmedCanvas;
+    [SerializeField] private Canvas highlightCanvas;
     
     // 게임 STATE
     public enum STATE
@@ -572,7 +576,8 @@ public class InGameController : BaseController
             return;
         }
 
-        if(!isScoreModeSelected) cardParam.skillIcon.material = this.materialGrey;     //사용한 스킬 아이콘은 회색 처리
+        //TODO. Card를 실제 사용 완료 했을 때 호출이 필요함
+        //if(!isScoreModeSelected) cardParam.skillIcon.material = this.materialGrey;     //사용한 스킬 아이콘은 회색 처리
 
         //Note. 인게임 카드 스킬 발동 연출용 CardView 따로 만들 예정
         cardParam.cardViewBaseParam.backgroundPath = null;
@@ -582,15 +587,6 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.LTPath = null;
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
-
-        if (!isScoreModeSelected)
-        {
-            this.CardViews[cardParam.index]
-                .transform
-                .GetComponent<Animator>()
-                .Play("Default");
-        }
-
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
 
         BaseIngameCardSkillController skillController = InGameController.isScoreModeSelected
@@ -605,6 +601,7 @@ public class InGameController : BaseController
             if (cardParam.cardSkillCode.HasValue)
             {
                 this.normalCardSkillController.OnClick(
+                    cardParam.cardSlotIndex,
                     cardParam.cardSkillCode.Value,
                     cardParam.cardSkillSet,
                     cardParam.cardTransform,
@@ -2237,5 +2234,54 @@ public class InGameController : BaseController
                 this.skillActiveAnim.gameObject.SetActive(false);
             });
         }
+    }
+
+    /// <summary>
+    /// 카드 클릭시 인게임 화면 Dimmed 처리
+    /// </summary>
+    /// <param name="cardIndex">클릭한 카드의 Index</param>
+    /// <param name="cells">타겟팅 가능한 Cell 목록</param>
+    public void SkillFocusModeOn(int cardIndex, List<Cell> cells)
+    {
+        if(this.dimmedCanvas.gameObject.activeSelf){ return; }
+        
+        this.highlightCanvas.gameObject.SetActive(true);
+        this.dimmedCanvas.gameObject.SetActive(true);
+
+        foreach (Cell cell in cells)
+        {
+            var stageController = this.StageController.FindBlockController(cell.block);
+            stageController.BlockObject.layer = 8;
+        }
+
+        this.cardGroup = this.CardViews[0].transform.parent;
+        this.prevCardGroupParent = this.cardGroup.parent;
+        this.cardGroup.SetParent(this.highlightCanvas.transform);
+
+        this.prevSelectedCardIndex = cardIndex;
+        this.targetCells = cells;
+    }
+
+    private int prevSelectedCardIndex = 0;
+
+    private Transform prevCardGroupParent;
+    private Transform cardGroup;
+    
+    private List<Cell> targetCells;
+    public void SkillFocusModeOff()
+    {
+        this.highlightCanvas.gameObject.SetActive(false);
+        this.dimmedCanvas.gameObject.SetActive(false);
+
+        if (targetCells != null)
+        {
+            foreach (Cell cell in targetCells)
+            {
+                var stageController = this.StageController.FindBlockController(cell.block);
+                stageController.BlockObject.layer = 0;
+            }
+        }
+        
+        this.cardGroup.SetParent(this.prevCardGroupParent);
     }
 }
