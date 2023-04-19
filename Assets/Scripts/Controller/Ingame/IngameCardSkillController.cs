@@ -189,6 +189,7 @@ namespace com.snowballs.Controller
                     SBDebug.Log("Cancel Skill");
                     isSkillCanceled = true;
                     this.cardSmallViews[args.cardSlotIndex].isUsed = false;
+                    this.stage.skillFever = 70;
                 });
                 
                 yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
