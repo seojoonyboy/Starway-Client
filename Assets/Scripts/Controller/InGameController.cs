@@ -611,7 +611,7 @@ public class InGameController : BaseController
     private void CheckResultModalNeedCondition()
     {
         //클리어 했는가?
-        if (this.stage.IsCleared)
+        if (this.stage.IsCleared && this.StageController.isIdling)
         {
             stageController.lockInput = true;
             this.OpenStageClearPopup();
