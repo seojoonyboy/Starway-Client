@@ -6,6 +6,7 @@ using UnityEngine;
 using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
+using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view.ingame;
 using DG.Tweening;
@@ -2341,6 +2342,8 @@ public class StageController : BaseController
                 // 1번블럭을 터트린다.
                 yield return StartCoroutine(this.AttackSpecial(cells[1]));
                 this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+                
+                BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
 
             } else {
 
@@ -2451,6 +2454,8 @@ public class StageController : BaseController
                 yield return StartCoroutine(this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks));
             }
             this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+            
+            BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
         }
 
         // 특수블록 + 미션블록
@@ -2503,6 +2508,8 @@ public class StageController : BaseController
             yield return StartCoroutine(this.AttackSpecial(cells[1]));
 
             this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+            
+            BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
         }
 
         // 일반블록 + 일반블록
@@ -2561,6 +2568,8 @@ public class StageController : BaseController
                     // 매칭을 진행한다.
                     this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
 
+                    BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
+                    
                 } else {
 
                     // 시작 시간 스타트

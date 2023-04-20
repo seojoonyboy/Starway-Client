@@ -1,75 +1,112 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using Artistar.Puzzle.Core;
+using Newtonsoft.Json;
 using UnityEngine;
 
-public class BlockLog : MonoBehaviour
+namespace com.snowballs.Etc
 {
-    private Dictionary<BlockType, int> blockAddsLog = new Dictionary<BlockType, int>();
-    private Dictionary<BlockType, int> blockRemovesLog = new Dictionary<BlockType, int>();
-    private int swapCount = 0;
-
-    public void RemoveBlock(Cell cell)
+    public class BlockLog : MonoBehaviour
     {
+        private static BlockLog _instance = null;
+        public static BlockLog Instance => BlockLog._instance; 
         
-    }
-    
-    //클릭에 의한 특수블록 제거 횟수 누적
-    public void AddClickedExplodeBlock(Block block)
-    {
+        private Dictionary<BlockType, int> blockAddsLog = new Dictionary<BlockType, int>();
+        private Dictionary<BlockType, int> blockRemovesLog = new Dictionary<BlockType, int>();
+        private int swapCount = 0;
+
+        private bool IsOpened => BlockLog.Instance != null;
         
-    }
+        private void Awake()
+        {
+            BlockLog._instance = this;
+        }
     
-    //블록 Swap 횟수 누적
-    public void AddSwapBlock(Block block1, Block block2)
-    {
-        SBDebug.Log("Block swapped");
-        swapCount++;
-    }
-
-    //블록, 미션 제거 시 호출
-    public void RemoveBlock(Block block)
-    {
-        if(block.type == BlockType.Mirrorball) SBDebug.Log("Mirrorball removed");
-
-        if (blockRemovesLog.ContainsKey(block.type))
+        private void OnDestroy()
         {
-            blockRemovesLog[block.type] += 1;
+            BlockLog._instance = null;
         }
-        else
-        {
-            blockRemovesLog.Add(block.type, 1);
-        }
-    }
-
-    //특수 타일 생성 시 호출
-    //Genesis 를 통한 일반 블록 생성은 해당되지 않음
-    public void AddBlock(Block block)
-    {
-        if(block.type == BlockType.Mirrorball) SBDebug.Log("Mirrorball added");
         
-        if (blockAddsLog.ContainsKey(block.type))
+        //블록 Swap 횟수 누적
+        public void AddSwapBlock(Block block1, Block block2)
         {
-            blockAddsLog[block.type] += 1;
+            if(!this.IsOpened) return;
+            
+            SBDebug.Log("BlockLog Block Swapped");
+            swapCount++;
         }
-        else
+    
+        //블록, 미션 제거 시 호출
+        public void RemoveBlock(Block block)
         {
-            blockAddsLog.Add(block.type, 1);
+            if(!this.IsOpened) return;
+            
+            if (block.IsNormal == false)
+            {
+                SBDebug.Log("BlockLog Block Removed : " + block.type);
+            }
+    
+            if (blockRemovesLog.ContainsKey(block.type))
+            {
+                blockRemovesLog[block.type] += 1;
+            }
+            else
+            {
+                blockRemovesLog.Add(block.type, 1);
+            }
         }
-    }
     
-    public Dictionary<BlockType, int> GetBlockAddsLog()
-    {
-        return this.blockAddsLog;
-    }
+        //특수 타일 생성 시 호출
+        public void CreateBlock(Block block)
+        {
+            if(!this.IsOpened) return;
+            
+            if (block.IsSpecial)
+            {
+                SBDebug.Log("BlockLog Block Created : " + block.type);
+                
+                if (blockAddsLog.ContainsKey(block.type))
+                {
+                    blockAddsLog[block.type] += 1;
+                }
+                else
+                {
+                    blockAddsLog.Add(block.type, 1);
+                }
+            }
+        }
+        
+        public Dictionary<BlockType, int> GetBlockAddsLogDict()
+        {
+            return this.blockAddsLog;
+        }
+        
+        public Dictionary<BlockType, int> GetBlockRemovesLogDict()
+        {
+            return this.blockRemovesLog;
+        }
     
-    public Dictionary<BlockType, int> GetBlockRemovesLog()
-    {
-        return this.blockRemovesLog;
-    }
+        public int GetBlockSwapCount()
+        {
+            return this.swapCount;
+        }
 
-    public int GetBlockSwapCount()
-    {
-        return this.swapCount;
+        public void ExportReportToFile()
+        {
+            if(!this.IsOpened) return;
+            
+            try
+            {
+                string json = JsonConvert.SerializeObject(this.blockRemovesLog);
+                string filePath = AssetPathController.PATH_INGAME_BLOCK_REMOVE_LOG_FILE_PATH.ToString();
+                File.WriteAllText(filePath, json);
+                
+                json = JsonConvert.SerializeObject(this.blockAddsLog);
+                filePath = AssetPathController.PATH_INGAME_BLOCK_ADD_LOG_FILE_PATH.ToString();
+                File.WriteAllText(filePath, json);
+            }
+            catch (Exception ex) { }
+        }
     }
 }

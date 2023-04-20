@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
-using Artistar.Puzzle.Core;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+
+using Artistar.Puzzle.Core;
+using com.snowballs.Etc;
 
 public class BlockController : BaseController
 {
@@ -189,6 +191,8 @@ public class BlockController : BaseController
                 }));
                 break;
         }
+
+        BlockLog.Instance.CreateBlock(block);
         return self;
 
         IEnumerator WaitForSec(float waitTime, Action cb)
@@ -701,6 +705,9 @@ public class BlockController : BaseController
                 case BlockType.Fridge:
                     break;
             }
+
+            BlockLog.Instance.RemoveBlock(block);
+            
             yield return new WaitForSeconds(duration);
         } finally {
             this.block.state = prevState;

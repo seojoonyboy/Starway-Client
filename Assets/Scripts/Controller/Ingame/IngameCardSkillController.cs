@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Artistar.Puzzle.Core;
+using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
@@ -202,6 +203,7 @@ namespace com.snowballs.Controller
                     this.cardSmallViews[args.cardSlotIndex].SetUsedState();
                     this.ingameController.SkillActiveAnim(() =>
                     {
+                        SkillLog.Instance.UseCard(args.cardSkillSet);
                         StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
                     });
                 }

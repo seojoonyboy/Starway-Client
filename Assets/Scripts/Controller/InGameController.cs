@@ -20,7 +20,8 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
-using DG.Tweening;
+using com.snowballs.Etc;
+
 using Snowballs.Network;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -888,6 +889,9 @@ public class InGameController : BaseController
         p.resultKind = StageScoreState.COMPLETE;
         p.ingameController = this;
 
+        bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
+        if (isBetaServer) { BlockLog.Instance.ExportReportToFile(); }
+        
         Popup.Load("Ingame/ResultSuccessPopup", p, (popup, result) =>
         {
             List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
@@ -1224,6 +1228,9 @@ public class InGameController : BaseController
         //로딩게이지 시작
         LoadingIndicator.Show();
 
+        bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
+        if (isBetaServer) { BlockLog.Instance.ExportReportToFile(); }
+        
         //종료 프로토콜
         GameStage.ScoreSubmit(requestDto, responseDto =>
         {
