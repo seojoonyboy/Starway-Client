@@ -574,46 +574,54 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
-
-        BaseIngameCardSkillController skillController = InGameController.isScoreModeSelected
-            ? this.rotationCardSkillController
-            : this.normalCardSkillController;
-
+        
         this.animCardView.Refresh(cardParam.cardViewBaseParam);
         this.animCardView.GetBackground().enabled = false;
-        
+
         if (!isScoreModeSelected)
-            SetCardSkillInfo(cardParam);
+        {
+            if (cardParam.cardSkillCode.HasValue)
+            {
+                this.normalCardSkillController.OnClick(
+                    cardParam.cardSlotIndex,
+                    cardParam.cardSkillCode.Value,
+                    cardParam.cardSkillSet,
+                    cardParam.cardTransform,
+                    cardParam.skillTailPrefab,
+                    cardParam.blockGlowPrefab,
+                    cardParam.skillBlockTexture,
+                    cardParam.skillBlockBeforeRemoveEffectTexture,
+                    InGameController.isScoreModeSelected
+                );
+                stageController.lockInput = false;
+                this.isWorkCardSkill = false;
+                this.canShowGaugeEffect = true;
+            }
+        }
         else
         {
             this.SkillActiveAnim(() =>
             {
-                SetCardSkillInfo(cardParam);
+                if (cardParam.cardSkillCode.HasValue)
+                {
+                    this.rotationCardSkillController.OnClickCard(
+                        cardParam.cardSkillCode.Value,
+                        cardParam.cardSkillSet,
+                        cardParam.cardTransform,
+                        cardParam.skillTailPrefab,
+                        cardParam.blockGlowPrefab,
+                        cardParam.skillBlockTexture,
+                        cardParam.skillBlockBeforeRemoveEffectTexture,
+                        InGameController.isScoreModeSelected
+                    );
+                    stageController.lockInput = false;
+                    this.isWorkCardSkill = false;
+                    this.canShowGaugeEffect = true;
+                }
             });
         }
     }
-
-    private void SetCardSkillInfo(IngameCardSmallView.Params cardParam)
-    {
-        if (cardParam.cardSkillCode.HasValue)
-        {
-            this.normalCardSkillController.OnClick(
-                cardParam.cardSlotIndex,
-                cardParam.cardSkillCode.Value,
-                cardParam.cardSkillSet,
-                cardParam.cardTransform,
-                cardParam.skillTailPrefab,
-                cardParam.blockGlowPrefab,
-                cardParam.skillBlockTexture,
-                cardParam.skillBlockBeforeRemoveEffectTexture,
-                InGameController.isScoreModeSelected
-            );
-            stageController.lockInput = false;
-            this.isWorkCardSkill = false;
-            this.canShowGaugeEffect = true;
-        }
-    }
-
+    
     private bool isGameOverPopupAppeared = false;
     private void CheckResultModalNeedCondition()
     {
