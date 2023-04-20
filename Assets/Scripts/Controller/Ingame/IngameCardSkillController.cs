@@ -84,6 +84,7 @@ namespace com.snowballs.Controller
                     
                     cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
                     cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
+                    cardSkillViewParam.cardSkillDesc = LocaleController.GetCardProfileLocale(cardSkill.DesLocale);
                     
                     //card skill icon 세팅
                     string localeAddress = SBDataSheet.Instance

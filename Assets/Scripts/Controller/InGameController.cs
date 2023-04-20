@@ -2223,6 +2223,10 @@ public class InGameController : BaseController
         this.highlightCanvas.gameObject.SetActive(true);
         this.dimmedCanvas.gameObject.SetActive(true);
 
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/SkillDesc")
+            .GetComponent<TextMeshProUGUI>();
+        descText.text = selectedCardView.GetCardSkillDesc();
+        
         foreach (Cell cell in cells)
         {
             var stageController = this.StageController.FindBlockController(cell.block);
@@ -2246,6 +2250,10 @@ public class InGameController : BaseController
     private IngameCardSmallView selectedCardView;
     public void SkillFocusModeOff()
     {
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/SkillDesc")
+            .GetComponent<TextMeshProUGUI>();
+        descText.text = String.Empty;
+        
         this.highlightCanvas.gameObject.SetActive(false);
         this.dimmedCanvas.gameObject.SetActive(false);
 

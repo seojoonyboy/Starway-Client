@@ -21,6 +21,7 @@ public class IngameCardSmallView : CardView
     public Button ButtonComp => this.buttonComp;
 
     private InGameController inGameController;
+    private string cardSkillDesc;
     
     //게임중 한번만 사용할 수 있음
     public bool isUsed = false;
@@ -34,6 +35,7 @@ public class IngameCardSmallView : CardView
         public int cardSlotIndex;
         public int? cardSkillCode;                              //CardSkill Table의 Code 값
         public CardSkillSetSon cardSkillSet;                       //CardSkillSet Table의 해당 Raw
+        public string cardSkillDesc;
         
         public Texture2D skillBlockTexture;                     //스킬 블록의 텍스쳐
         public Texture2D skillIconTexture;                      //카드 좌측 하단의 스킬 아이콘 텍스쳐
@@ -57,6 +59,7 @@ public class IngameCardSmallView : CardView
 
         this._params = p;
         this.cardViewBaseParam = p.cardViewBaseParam;
+        this.cardSkillDesc = p.cardSkillDesc;
         
         this.onClick = p.onClick;
         
@@ -147,5 +150,10 @@ public class IngameCardSmallView : CardView
     {
         this.isUsed = true;
         this.skillIcon.material = this.inGameController.MaterialGrey;
+    }
+
+    public string GetCardSkillDesc()
+    {
+        return this.cardSkillDesc;
     }
 }
