@@ -372,6 +372,12 @@ public class InGameController : BaseController
     {
         if (Input.GetKeyDown(KeyCode.Escape) && !isLocked)
         {
+            if (this.highlightCanvas.gameObject.activeSelf)
+            {
+                this.DeactiveSettingMenu();
+                return;
+            }
+            
             if (PopupRoot.Instance != null)
             {
                 if (PopupRoot.Instance.IsPopupExist()) { }
@@ -1438,6 +1444,8 @@ public class InGameController : BaseController
 
     public void DeactiveSettingMenu()
     {
+        if(!this.settingMenu.activeSelf) return;
+        
         stageController.lockInput = false;
 
         CommonProcessController.PlayButtonSound();
@@ -2221,8 +2229,7 @@ public class InGameController : BaseController
             stageController.BlockObject.layer = 8;
         }
 
-        this.cardGroup = this.CardViews[0].transform.parent;
-        this.prevCardGroupParent = this.cardGroup.parent;
+        this.prevCardGroupParent = this.CardViews[0].transform.parent;
         this.selectedCardView = selectedCardView;
 
         this.selectedCardView.transform.SetParent(this.highlightCanvas.transform);
@@ -2232,7 +2239,6 @@ public class InGameController : BaseController
     }
 
     private Transform prevCardGroupParent;
-    private Transform cardGroup;
     
     private List<Cell> targetCells;
     private Action onClosed;
