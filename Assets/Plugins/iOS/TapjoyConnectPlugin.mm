@@ -1,10 +1,12 @@
 #import "TapjoyConnectPlugin.h"
 #import "TapjoyPlacementPlugin.h"
+#import "TapjoyOfferwallDiscoverPlugin.h"
 
 UIViewController *UnityGetGLViewController();
 
 static TapjoyConnectPlugin *_sharedInstance = nil; //To make TapjoyConnect Singleton
 static TJPrivacyPolicy *privacyPolicyInstance = nil;
+static TapjoyOfferwallDiscoverPlugin *offerwallDiscoverPlugin = nil;
 
 @implementation TapjoyConnectPlugin
 
@@ -39,6 +41,7 @@ NSCharacterSet *URLFullCharacterSet;
         actionRequestDict_ = [[NSMutableDictionary alloc] init];
         placementDict_ = [[NSMutableDictionary alloc] init];
         placementDelegateDict_ = [[NSMutableDictionary alloc] init];
+        offerwallDiscoverPlugin = [[TapjoyOfferwallDiscoverPlugin alloc] init];
 
         // Set global video delegate (DEPRECATED)
         [Tapjoy setVideoAdDelegate:self];
@@ -393,6 +396,73 @@ NSCharacterSet *URLFullCharacterSet;
 	UnitySendMessage([UNITY_GAME_OBJECT_NAME UTF8String], "OnNativePlacementVideoCallback", [parameters UTF8String]);
 }
 
+#pragma mark Offerwall Discover
+
+// Request
+- (void)requestOfferwallDiscover:(NSString*)placementName height:(CGFloat)height {
+    [offerwallDiscoverPlugin request:placementName height:(CGFloat)height];
+}
+
+// Show
+- (void)showOfferwallDiscover {
+    [offerwallDiscoverPlugin show:UnityGetGLView()];
+}
+
+// Destroy
+- (void)destroyOfferwallDiscover {
+    [offerwallDiscoverPlugin destroy];
+}
+
+- (void)offerwallDiscoverRequestDidSucceed {
+    NSMutableString *parameters = [[NSMutableString alloc] init];
+    [parameters appendString:@"OnOfferwallDiscoverRequestSuccess"];
+
+    UnitySendMessage([UNITY_GAME_OBJECT_NAME UTF8String], "OnNativeOfferwallDiscoverCallback", [parameters UTF8String]);
+}
+
+- (void)offerwallDiscoverRequestDidFail:(NSError *)error {
+    NSMutableString *parameters = [[NSMutableString alloc] init];
+    [parameters appendString:@"OnOfferwallDiscoverRequestFailure"];
+    [parameters appendString:@","];
+
+    [parameters appendString:[NSString stringWithFormat:@"%li", [error code]]];
+    [parameters appendString:@","];
+    
+    NSString *errorString = [error localizedDescription];
+    if (errorString == nil) {
+        errorString = @"";
+    }
+
+    [parameters appendString: errorString];
+
+    UnitySendMessage([UNITY_GAME_OBJECT_NAME UTF8String], "OnNativeOfferwallDiscoverCallback", [parameters UTF8String]);
+}
+
+- (void)offerwallDiscoverContentReady {
+    NSMutableString *parameters = [[NSMutableString alloc] init];
+    [parameters appendString:@"OnOfferwallDiscoverContentReady"];
+
+    UnitySendMessage([UNITY_GAME_OBJECT_NAME UTF8String], "OnNativeOfferwallDiscoverCallback", [parameters UTF8String]);
+}
+
+- (void)offerwallDiscoverContentError:(NSError *)error {
+    NSMutableString *parameters = [[NSMutableString alloc] init];
+    [parameters appendString:@"OnOfferwallDiscoverContentError"];
+    [parameters appendString:@","];
+
+    [parameters appendString:[NSString stringWithFormat:@"%li", [error code]]];
+    [parameters appendString:@","];
+    
+    NSString *errorString = [error localizedDescription];
+    if (errorString == nil) {
+        errorString = @"";
+    }
+
+    [parameters appendString: errorString];
+    
+    UnitySendMessage([UNITY_GAME_OBJECT_NAME UTF8String], "OnNativeOfferwallDiscoverCallback", [parameters UTF8String]);
+}
+
 #pragma mark Bridge methods between C# and Objective-C
 
 // Sets a value to a key in specific dictionary
@@ -532,10 +602,6 @@ extern "C" {
 		// TODO: Set unity version
 	}
 
-	void Tapjoy_SetAppDataVersion(const char* dataVersion) {
-		[Tapjoy setAppDataVersion: tjCreateNSString(dataVersion)];
-	}
-
     void Tapjoy_GetCurrencyBalance(void)
 	{
 		[Tapjoy getCurrencyBalanceWithCompletion:^(NSDictionary *parameters, NSError *error) {
@@ -556,17 +622,6 @@ extern "C" {
 			[[TapjoyConnectPlugin sharedTapjoyConnectPlugin] createCurrencyCallback:@"OnAwardCurrencyResponse" withParameters:parameters andError:error];
 		}];
 	}
-
-	float Tapjoy_GetCurrencyMultiplier()
-    {
-    	return [Tapjoy getCurrencyMultiplier];
-    }
-
-    void Tapjoy_SetCurrencyMultiplier(float multiplier)
-    {
-    	// Sets the currency multiplier, and fires off a network call to notify the server.
-    	[Tapjoy setCurrencyMultiplier:multiplier];
-    }
 
 	const char* Tapjoy_GetSupportURL() {
 		return tjDuplicateString([Tapjoy getSupportURL].UTF8String);
@@ -615,6 +670,21 @@ extern "C" {
 		return [[TapjoyConnectPlugin sharedTapjoyConnectPlugin] isPlacementContentReady:tjCreateNSString(guid)];
 	}
 
+    void Tapjoy_RequestOfferwallDiscover(const char* placementName, float height)
+    {
+        [[TapjoyConnectPlugin sharedTapjoyConnectPlugin] requestOfferwallDiscover:tjCreateNSString(placementName) height:(CGFloat) height];
+    }
+
+    void Tapjoy_ShowOfferwallDiscover()
+    {
+        [[TapjoyConnectPlugin sharedTapjoyConnectPlugin] showOfferwallDiscover];
+    }
+
+    void Tapjoy_DestroyOfferwallDiscover()
+    {
+        [[TapjoyConnectPlugin sharedTapjoyConnectPlugin] destroyOfferwallDiscover];
+    }
+
 	void Tapjoy_ActionRequestCompleted(const char* requestId)
 	{
 		[[TapjoyConnectPlugin sharedTapjoyConnectPlugin] actionRequestCompleted:tjCreateNSString(requestId)];
@@ -633,16 +703,6 @@ extern "C" {
 	void Tapjoy_RemoveActionRequest(const char* requestId)
 	{
 		[[TapjoyConnectPlugin sharedTapjoyConnectPlugin] removeActionRequest:tjCreateNSString(requestId)];
-	}
-
-	void Tapjoy_StartSession()
-	{
-		/* Done automagically on native iOS SDK */
-	}
-
-	void Tapjoy_EndSession()
-	{
-		/* Done automagically on native iOS SDK */
 	}
 
 	/* User */
