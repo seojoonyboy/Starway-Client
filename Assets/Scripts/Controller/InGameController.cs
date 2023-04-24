@@ -554,7 +554,6 @@ public class InGameController : BaseController
         this.canShowGaugeEffect = false;        //스킬게이지 이펙트를 비활성화 시킨다.
         this.isWorkCardSkill = true;
         stageController.lockInput = true;
-        this.stage.skillFever = 0;
         //빈카드 사용에 대한 처리
         if (cardParam == null)
         {
@@ -1459,9 +1458,8 @@ public class InGameController : BaseController
 
     public void DeactiveSettingMenu()
     {
-        if(!this.settingMenu.activeSelf) return;
-        
         stageController.lockInput = false;
+        if(!this.settingMenu.activeSelf) return;
 
         CommonProcessController.PlayButtonSound();
 

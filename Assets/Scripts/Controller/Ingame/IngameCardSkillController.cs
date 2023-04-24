@@ -198,8 +198,10 @@ namespace com.snowballs.Controller
                 yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
                 this.ingameController.SkillFocusModeOff();
 
+                //스킬 실제 사용시
                 if (!isSkillCanceled)
                 {
+                    this.stage.skillFever = 0;
                     this.cardSmallViews[args.cardSlotIndex].SetUsedState();
                     this.ingameController.SkillActiveAnim(() =>
                     {
