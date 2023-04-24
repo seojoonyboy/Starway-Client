@@ -142,7 +142,8 @@ public class BeforeStartTestStagePopup : Popup, IEnhancedScrollerDelegate
         InGameController.selectedStageNo = stageNo;
         InGameController.selectedStageDto = stageDto;
         InGameController.isTestStageMode = true;
-
+        InGameController.isScoreModeSelected = false;
+        
         GameScene.Instance.GoodsView.gameObject.SetActive(false);
         GameScene.Instance.MaskController.OnFadeIn(false, () =>
         {

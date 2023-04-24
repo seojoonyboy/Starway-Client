@@ -603,6 +603,8 @@ public class InGameController : BaseController
             {
                 if (cardParam.cardSkillCode.HasValue)
                 {
+                    this.stage.skillFever = 0;
+                    
                     this.rotationCardSkillController.OnClickCard(
                         cardParam.cardSkillCode.Value,
                         cardParam.cardSkillSet,
