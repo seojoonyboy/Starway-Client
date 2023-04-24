@@ -647,7 +647,7 @@ public class InGameController : BaseController
         void CheckRemainTurn()
         {
             //턴 수가 남았는가?
-            if (this.stage.remainTurn <= 0 && !this.stage.IsCleared)
+            if (this.stage.remainTurn <= 0 && !this.stage.IsCleared && this.StageController.isIdling)
             {
                 stageController.lockInput = true;
                 this.OpenGameOverPopup();
