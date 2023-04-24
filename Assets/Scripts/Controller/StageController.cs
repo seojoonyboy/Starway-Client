@@ -2244,28 +2244,19 @@ public class StageController : BaseController
             // 마지막턴이고 특수블럭이면 인풋락을 걸어준다.
             if ((1 == this.stage.remainTurn) && (null != cells[0].block) && (cells[0].block.IsSpecial))
                 this.lockInput = true;
-
-            Block tempBlock = null;
-            
-            if (cells[0].block != null)
-            {
-                tempBlock = cells[0].block;
-            }
-
-            yield return StartCoroutine(this.AttackSpecial(cells[0]));
             
             if (!InGameController.isScoreModeSelected)
             {
-                if (null != tempBlock && !tempBlock.IsSkill)
-                {
+                if((cells[0].block != null) && (!cells[0].block.IsSkill))
                     this.stage.TurnCountDown();
-                }
             }
             else
                 this.stage.TurnCountDown();
             
+            yield return StartCoroutine(this.AttackSpecial(cells[0]));
+            
             this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
-
+            
             this.UpdateDashboard();
         }
 
