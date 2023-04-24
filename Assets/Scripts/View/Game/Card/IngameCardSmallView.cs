@@ -67,8 +67,12 @@ public class IngameCardSmallView : CardView
 
         buttonComp.onClick.AddListener(() =>
         {
+            this.bounceAnimation.DORewind();
+            this.bounceAnimation.DOPlay();
+            
             if(this.isUsed) return;
-
+            if(!this.inGameController.CanSkillActive) return;
+            
             if (InGameController.isScoreModeSelected)
             {
                 this.isUsed = true;
@@ -79,11 +83,6 @@ public class IngameCardSmallView : CardView
                 if (inGameController.StageController.isIdling)
                 {
                     this.onClick?.Invoke(this._params);
-                }
-                else
-                {
-                    this.bounceAnimation.DORewind();
-                    this.bounceAnimation.DOPlay();
                 }
             }
         });
@@ -123,7 +122,6 @@ public class IngameCardSmallView : CardView
     
     public void SetAvailableState()
     {
-        this.buttonComp.interactable = true;
         var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
         
         if(clipInfo.Length == 0) return;
@@ -135,7 +133,6 @@ public class IngameCardSmallView : CardView
 
     public void SetUnavailableState()
     {
-        this.buttonComp.interactable = false;
         var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
         
         if(clipInfo.Length == 0) return;

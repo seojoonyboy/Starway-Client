@@ -2248,6 +2248,7 @@ public class InGameController : BaseController
             stageController.BlockObject.layer = 8;
         }
 
+        this.prevPos = selectedCardView.transform.localPosition;
         this.prevCardGroupParent = this.CardViews[0].transform.parent;
         this.selectedCardView = selectedCardView;
 
@@ -2257,6 +2258,7 @@ public class InGameController : BaseController
         this.onClosed = onClosed;
     }
 
+    private Vector3 prevPos;
     private Transform prevCardGroupParent;
     
     private List<Cell> targetCells;
@@ -2281,7 +2283,11 @@ public class InGameController : BaseController
             }
         }
 
-        this.selectedCardView.transform.SetParent(this.prevCardGroupParent);
+        Transform cardTf = this.selectedCardView.transform;
+        
+        cardTf.SetParent(this.prevCardGroupParent);
+        cardTf.localScale = Vector3.one;
+        cardTf.localPosition = this.prevPos;
     }
 
     public void OnCloseDimmedCanvas()
