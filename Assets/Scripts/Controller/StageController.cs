@@ -2245,18 +2245,26 @@ public class StageController : BaseController
             if (1 == this.stage.remainTurn && null != cells[0].block && cells[0].block.IsSpecial)
                 this.lockInput = true;
 
-            yield return StartCoroutine(this.AttackSpecial(cells[0]));
+            Block tempBlock = null;
+            
+            if (cells[0].block != null)
+            {
+                tempBlock = cells[0].block;
+            }
 
-            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+            yield return StartCoroutine(this.AttackSpecial(cells[0]));
+            
             if (!InGameController.isScoreModeSelected)
             {
-                if (null != cells[0].block && !cells[0].block.IsSkill)
+                if (null != tempBlock && !tempBlock.IsSkill)
                 {
                     this.stage.TurnCountDown();
                 }
             }
             else
                 this.stage.TurnCountDown();
+            
+            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
 
             this.UpdateDashboard();
         }
