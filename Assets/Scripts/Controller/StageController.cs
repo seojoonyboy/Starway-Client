@@ -2232,6 +2232,9 @@ public class StageController : BaseController
 
         // 셀 하나를 터치 했을 경우, 특수블록의 경우임.
         if (1 == cells.Length) {
+            if ((cells[0].block != null) && (cells[0].block.IsSpecial))
+                if(!_IsAvailable(cells[0].block.type)) yield break;
+            
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
@@ -2268,6 +2271,9 @@ public class StageController : BaseController
             cells[0].topBlock == null &&
             cells[1].topBlock == null)
         {
+            if ((cells[1].block != null) && (cells[1].block.IsSpecial))
+                if(!_IsAvailable(cells[1].block.type)) yield break;
+            
             // 합성하고 터트린다.
             BlockType combine = this.stage.GetCombineTypeOfSpecialBlocks(cells[0].block, cells[1].block);
 
@@ -2373,6 +2379,8 @@ public class StageController : BaseController
             cells[0].topBlock == null &&
             cells[1].topBlock == null)
         {
+            if (!_IsAvailable(cells[0].block.type)) yield break;
+            
             this.lastWeedsCount = 0;
             // for UndoManager
             this.Snap();
@@ -2602,6 +2610,25 @@ public class StageController : BaseController
         void _CheckStartDate() {
             if (DateTime.MinValue == this.stage.startDate)
                 this.stage.startDate = DateTime.Now;
+        }
+
+        bool _IsAvailable(BlockType blockType)
+        {
+            if (!this.isIdling)
+            {
+                if (blockType == BlockType.PaperPlane) return false;
+                if (blockType == BlockType.Mirrorball) return false;
+
+                if (blockType == BlockType.RocketPaperPlane) return false;
+                if (blockType == BlockType.PaperPlaneBomb) return false;
+                if (blockType == BlockType.PaperPlanePaperPlane) return false;
+                if (blockType == BlockType.PaperPlaneMirrorball) return false;
+
+                if (blockType == BlockType.RocketMirrorball) return false;
+                if (blockType == BlockType.BombMirrorball) return false;
+                if (blockType == BlockType.MirrorballMirrorball) return false;
+            }
+            return true;
         }
     }
 
