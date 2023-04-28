@@ -320,16 +320,6 @@ public class Popup : View
         this.Close();
     }
 
-    public virtual void CloseAll()
-    {
-        this.result.isOnOk = true;
-        this.result.isOnX = false;
-
-        CommonProcessController.PlayButtonSound();
-
-        this.AllClose();
-    }
-
     //(취소)팝업 닫기
     //Inspector 상으로 버튼 연결용 함수
     public virtual void OnTriggerX()
@@ -363,6 +353,7 @@ public class Popup : View
     public virtual void Close()
     {
         this.ResultCallback?.Invoke(this, this.result);
+
         foreach (var tweenAnimation in GetComponents<DOTweenAnimation>())
         {
             tweenAnimation.DOKill();
@@ -376,24 +367,7 @@ public class Popup : View
         {
             PopupRoot.Instance.enabled = false;
         }
-    }
-
-    public virtual void AllClose()
-    {
-        this.ResultCallback?.Invoke(this, this.result);
-        foreach (var tweenAnimation in GetComponents<DOTweenAnimation>())
-        {
-            tweenAnimation.DOKill();
-        }
-
-        this.LoadedCallback = null;
-        CommonProcessController.PlayButtonSound();
-
-        PopupRoot.Instance.CloseForcedAllPopup();
-        if (!PopupRoot.Instance.IsPopupExist())
-        {
-            PopupRoot.Instance.enabled = false;
-        }
+        
     }
 
     public void ForcedClose()
@@ -401,6 +375,14 @@ public class Popup : View
         this.LoadedCallback = null;
         this.Close();
     }
+
+
+    public void NoneResultClose()
+    {
+        this.ResultCallback = null;
+        this.Close();
+    }
+
 
     protected bool IsLocaleOpened()
     {
