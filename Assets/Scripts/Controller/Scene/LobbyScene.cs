@@ -2379,7 +2379,7 @@ namespace com.snowballs.SWHJ.presenter
                 SBDebug.Log("On CheckNewEvents. But no upcoming dailyEvent List");
             }
 
-            var upcomingPassEvents = eventStorage.GetNewPassEvents();
+            var upcomingPassEvents = eventStorage.GetUpcomingPassEvents();
 
             if (upcomingPassEvents == null || upcomingPassEvents.Count == 0)
             {
