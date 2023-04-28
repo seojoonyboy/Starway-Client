@@ -328,6 +328,12 @@ public class Popup : View
         this.Close();
     }
 
+    public void NoneResultClose()
+    {
+        this.ResultCallback = null;
+        this.Close();
+    }
+
     protected bool IsLocaleOpened()
     {
         if (this.popupInfo == null) return false;

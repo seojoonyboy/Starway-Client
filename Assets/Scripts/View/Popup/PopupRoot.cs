@@ -102,6 +102,16 @@ namespace com.snowballs.SWHJ.client.view
             popupList.Clear();*/
         }
 
+        public void CloseNoneResultAllPopup()
+        {
+            if (popupList.Count > 0)
+            {
+                popupList[popupList.Count - 1].NoneResultClose();
+                CloseNoneResultAllPopup();
+            }
+            popupList.Clear();
+        }
+
         public float GetWidth()
         {
             return this.GetComponent<RectTransform>().rect.width;

@@ -722,7 +722,8 @@ namespace com.snowballs.SWHJ.presenter
                     bool isReOpen = (bool)result.args;
                     if (isReOpen)
                     {
-                        OnAttendaceBtnClicked(arg1, data);
+                        //OnAttendaceBtnClicked(arg1, data);
+                        PopupRoot.Instance.CloseNoneResultAllPopup();
                     }
                 }
             });
