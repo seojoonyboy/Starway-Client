@@ -1072,7 +1072,8 @@ namespace com.snowballs.SWHJ.presenter
                     bool isReOpen = (bool)result.args;
                     if (isReOpen)
                     {
-                        OnAttendanceBtnClicked(arg1, data);
+                        // OnAttendanceBtnClicked(arg1, data);
+                        PopupRoot.Instance.CloseNoneResultAllPopup();
                     }
                 }
             });
@@ -2378,7 +2379,7 @@ namespace com.snowballs.SWHJ.presenter
                 SBDebug.Log("On CheckNewEvents. But no upcoming dailyEvent List");
             }
 
-            var upcomingPassEvents = eventStorage.GetNewPassEvents();
+            var upcomingPassEvents = eventStorage.GetUpcomingPassEvents();
 
             if (upcomingPassEvents == null || upcomingPassEvents.Count == 0)
             {

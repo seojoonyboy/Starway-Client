@@ -6335,7 +6335,7 @@ namespace com.snowballs.SWHJ.client.model
             int passID = playerStorage.PlayerSubDto.pass.code;
             var passDto = playerStorage.PlayerSubDto.pass;
             var now = SBTime.Instance.ServerTime;
-            var tableList = SBDataSheet.Instance.PassInfo.Values.ToList().FindAll(x => now >= x.DT_StartAt);
+            var tableList = SBDataSheet.Instance.PassInfo.Values.ToList().FindAll(x => now < x.DT_EndAt);
 
             foreach (PassInfo passInfo in tableList)
             {
@@ -6354,7 +6354,7 @@ namespace com.snowballs.SWHJ.client.model
                 //앞으로 진행 예정인 패스
                 else
                 {
-                    if ((passInfo.DT_EndAt > now) && (passInfo.DT_StartAt < now))
+                    if (passInfo.DT_StartAt > now)
                     {
                         PassDto dummyPassDto = new PassDto(
                             passInfo.Code,
@@ -6378,7 +6378,6 @@ namespace com.snowballs.SWHJ.client.model
                     
                 }
             }
-            
             #endregion
         }
 
@@ -6419,23 +6418,6 @@ namespace com.snowballs.SWHJ.client.model
             BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.OnNewMarkAll", 0);
         }
 
-        public List<DailyBonusInfo> GetUpcomingDailyEvents()
-        {
-            var now = SBTime.Instance.ServerTime;
-            
-            //1. asset table에서 아직 시작하지 않은 일일이벤트 목록을 가져온다.
-            var upcomingList = SBDataSheet.Instance.DailyBonusInfo.Values.ToList().FindAll(x => now < x.DT_StartAt);
-            
-            //2. 현재 DailyEventDisplayList에 존재하는 경우라면 제외
-            var duplicates =
-                from storageItem in this.DailyEventDisplayList
-                from upcomingItem in upcomingList
-                where storageItem.dailyDto.code == upcomingItem.Code
-                select upcomingItem;
-
-            return upcomingList.Except(duplicates).ToList();
-        }
-
         /// <summary>
         /// 로그인 이후로 이벤트 오픈 시간에 도달하여 새롭게 오픈된 이벤트 목록 가져오기
         /// </summary>
@@ -6464,22 +6446,23 @@ namespace com.snowballs.SWHJ.client.model
             return query3.ToList();
         }
 
-        public List<PassInfo> GetNewPassEvents()
+        public List<PassInfo> GetUpcomingPassEvents()
         {
             var tableList = SBDataSheet.Instance.PassInfo.Values.ToList();
             var now = SBTime.Instance.ServerTime;
+            var currentPassID = GameStorage.PlayerStorage.PlayerSubDto.pass.code;
 
-            //1. Asset Table에서 시작된 패스 이벤트 목록을 가져온다
-            var query1 = from tableItem in tableList
-                where now >= tableItem.DT_StartAt
-                select tableItem;
+            //1. 현재 PassID가 아니면서..활성화 조건이 된 패스
+            var result = this.PassEventDisplayList
+                    .FindAll(x => 
+                        (x.Code != currentPassID) && 
+                        (x.passInfo.DT_StartAt <= now) && 
+                        (x.passInfo.DT_EndAt > now)
+                    )
+                    .Select(x => x.passInfo)
+                    .ToList();
 
-            //2. 시작된 이벤트 목록 중에서 PassEventDisplayList에 존재하지 않는 이벤트 목록
-            var query2 = from item in query1
-                where !this.PassEventDisplayList.Exists((x => x.Code == item.Code))
-                select item;
-
-            return query2.ToList();
+            return result;
         }
 
         /// <summary>

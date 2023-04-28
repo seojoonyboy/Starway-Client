@@ -380,18 +380,18 @@ public class AttendanceCheckPopup : Popup
         
         Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
         {
-            base.result.args = true;
-            base.OnTriggerX();
+            this.result.args = true;
+            this.OnTriggerX();           
         });
         
         this.rewardPopupDimmedObj.SetActive(false);
     }
 
-    public override void OnTriggerX()
+    /*public override void OnTriggerX()
     {
         base.OnTriggerX();
-    }
-
+    }*/
+   
     private void OnEndTime()
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
