@@ -67,24 +67,7 @@ public class IngameCardSmallView : CardView
 
         buttonComp.onClick.AddListener(() =>
         {
-            this.bounceAnimation.DORewind();
-            this.bounceAnimation.DOPlay();
-            
-            if(this.isUsed) return;
-            if(!this.inGameController.CanSkillActive) return;
-            
-            if (InGameController.isScoreModeSelected)
-            {
-                this.isUsed = true;
-                this.onClick?.Invoke(this._params);
-            }
-            else
-            {
-                if (inGameController.StageController.isIdling)
-                {
-                    this.onClick?.Invoke(this._params);
-                }
-            }
+            ClickButtonEvent(InGameController.isScoreModeSelected);
         });
         
         if ((!this.background.gameObject.activeSelf))
@@ -100,6 +83,23 @@ public class IngameCardSmallView : CardView
         this.inGameController = p.ingameController;
     }
 
+    private void ClickButtonEvent(bool isIngame)
+    {
+        if (!isIngame)
+        {
+            this.bounceAnimation.DORewind();
+            this.bounceAnimation.DOPlay();
+        }
+        if(this.isUsed) return;                              
+        if(!this.inGameController.CanSkillActive) return;
+
+        if ((!isIngame && inGameController.StageController.isIdling) || isIngame)
+        {
+            this.onClick?.Invoke(this._params);
+        }
+        if (isIngame) this.isUsed = true;
+    }
+    
     public CardSkillSetSon GetCardSkillSetSon()
     {
         return this._params?.cardSkillSet;
