@@ -4,7 +4,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using com.snowballs.SWHJ.client.view;
-using SA.CrossPlatform.App;
 using UnityEngine.SceneManagement;
 
 #if UNITY_ANDROID
@@ -176,7 +175,6 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.MobileAccessPermissionCheck);
 
             // 카메라 권한 필요없어서 수정. 나중에 필요한 권한 있으면 여기에 추가.
-            //StartCoroutine(this.WaitPermission());
             SetStateDone();
         }
 
@@ -184,26 +182,6 @@ namespace com.snowballs.SWHJ.presenter
         {
             this.SetState(STATE.Done);
             StartCoroutine(LoadTitleScene());
-        }
-
-        IEnumerator WaitPermission()
-        {
-            bool isPermissionFinished = false;
-            UM_Permissions.Camera.RequestAccess((status) =>
-            {
-                Debug.Log("RequestAccess Callback : " + status.ToString());
-                if (status == UM_AuthorizationStatus.Granted)
-                {
-                    Debug.Log("Camera Access Granted");
-                }
-                else
-                {
-                    Debug.Log("Camera Access Denied");
-                }
-                isPermissionFinished = true;
-            });
-            yield return new WaitUntil(() => isPermissionFinished);
-            this.SetStateDone();
         }
 
         private async void WaitDeviceLanguageCheck(CancellationToken token)
