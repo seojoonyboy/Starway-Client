@@ -7,6 +7,7 @@ using com.snowballs.SWHJ.client.view;
 using UnityEngine.SceneManagement;
 
 #if UNITY_ANDROID
+using Unity.Notifications.Android;
 using UnityEngine.Android;
 #elif UNITY_IOS
 using UnityEngine.iOS;
@@ -174,8 +175,21 @@ namespace com.snowballs.SWHJ.presenter
         {
             this.SetState(STATE.MobileAccessPermissionCheck);
 
-            // 카메라 권한 필요없어서 수정. 나중에 필요한 권한 있으면 여기에 추가.
+#if UNITY_ANDROID
+            StartCoroutine(RequestNotificationPermission(() =>
+            {
+                SetStateDone();
+            }));
+#elif UNITY_IOS
             SetStateDone();
+#endif
+        }
+        
+        private IEnumerator RequestNotificationPermission(Action callback)
+        {
+            var request = new PermissionRequest();
+            while (request.Status == PermissionStatus.RequestPending)
+                yield return null;
         }
 
         private void SetStateDone()
