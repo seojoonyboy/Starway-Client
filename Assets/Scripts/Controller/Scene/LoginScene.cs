@@ -139,6 +139,9 @@ public class LoginScene : Scene
 
                     GameStorage.MagazineStorage.SetMagazineMessageList(response2.data.magazineMessages);
 
+
+                    GameStorage.Instance.OpenSubStorage(new MissionStorage());
+
                     //  this.GetCardList();
                     LoadingIndicator.instance.InitPortraitDict();
 
