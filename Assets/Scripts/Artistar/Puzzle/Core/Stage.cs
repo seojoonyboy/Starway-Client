@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using com.snowballs.Etc;
 using UnityEngine.Assertions;
 using Newtonsoft.Json.Linq;
 
@@ -162,6 +163,7 @@ namespace Artistar.Puzzle.Core
 
         public void RemoveBlock(Cell cell) 
         {
+            BlockLog.Instance.RemoveBlock(cell.block);
             cell.block = null;
         }
 

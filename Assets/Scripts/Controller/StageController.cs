@@ -559,6 +559,8 @@ public class StageController : BaseController
     // 포인트가 차감되었다면 true를 리턴한다.
     public void AttackMission(Cell toCell, int normalSidePoint, int specialPoint, BlockType fromBlockType = BlockType.None, bool isSpecialAttack = false)
     {
+        BlockLog.Instance.RemoveBlock(toCell.block);
+        
         switch (toCell.block.type) {
             // case BlockType.Fireworkbox:
             //     break;

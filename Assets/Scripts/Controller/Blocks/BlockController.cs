@@ -705,8 +705,6 @@ public class BlockController : BaseController
                 case BlockType.Fridge:
                     break;
             }
-
-            BlockLog.Instance.RemoveBlock(block);
             
             yield return new WaitForSeconds(duration);
         } finally {

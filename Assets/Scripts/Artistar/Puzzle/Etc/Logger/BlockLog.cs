@@ -42,10 +42,7 @@ namespace com.snowballs.Etc
         {
             if(!this.IsOpened) return;
             
-            if (block.IsNormal == false)
-            {
-                SBDebug.Log("BlockLog Block Removed : " + block.type);
-            }
+            SBDebug.Log("BlockLog Block Removed : " + block.type);
     
             if (blockRemovesLog.ContainsKey(block.type))
             {
@@ -54,6 +51,14 @@ namespace com.snowballs.Etc
             else
             {
                 blockRemovesLog.Add(block.type, 1);
+            }
+        }
+
+        public void RemoveBlocks(Block[] blocks)
+        {
+            foreach (Block block in blocks)
+            {
+                this.RemoveBlock(block);
             }
         }
     
