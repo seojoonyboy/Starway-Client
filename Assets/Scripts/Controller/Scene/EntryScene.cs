@@ -174,22 +174,7 @@ namespace com.snowballs.SWHJ.presenter
         private void MobileAccessPermission()
         {
             this.SetState(STATE.MobileAccessPermissionCheck);
-
-#if UNITY_ANDROID
-            StartCoroutine(RequestNotificationPermission(() =>
-            {
-                SetStateDone();
-            }));
-#elif UNITY_IOS
             SetStateDone();
-#endif
-        }
-        
-        private IEnumerator RequestNotificationPermission(Action callback)
-        {
-            var request = new PermissionRequest();
-            while (request.Status == PermissionStatus.RequestPending)
-                yield return null;
         }
 
         private void SetStateDone()

@@ -14,6 +14,8 @@ using com.snowballs.Controller.LogMonitor;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
+using Unity.Notifications.Android;
+using UnityEngine.Android;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -99,6 +101,23 @@ namespace com.snowballs.SWHJ.presenter
 
             //NetworkManager Open
             yield return NetworkManagerOpen();
+            
+#if UNITY_ANDROID
+            //게임 설정상 푸시 알림 허용 상태인 경우
+            if (GameStorage.IsPushNotification)
+            {
+                //Note. Android SDK 가 33 이상인 경우, 푸시 알림이 기본적으로 비활성화 되어 있고, 따로 푸시 알림 허용 요청을 받아야 한다.
+                if (GetAndroidSDKVersion() >= 33)
+                {
+                    //시스템 푸시 알림 허용이 안된 상태인 경우
+                    if (!Permission.HasUserAuthorizedPermission("android.permission.POST_NOTIFICATIONS"))
+                    {
+                        yield return RequestAndroidNotificationPermission();
+                    }
+                }
+            }
+            //Note. 이용약관에서 거부한 경우 이미 GameStorage.IsPushNotification는 false, FCM은 Unsubscribe 처리함
+#endif
 
             //title 배경 설정
             yield return DownloadTitleImagesAndVideos();
@@ -172,7 +191,31 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
-   
+        private IEnumerator RequestAndroidNotificationPermission()
+        {
+            PermissionCallbacks pCallbacks = new PermissionCallbacks();
+
+            bool isFinished = false;
+            bool isGranted = false;
+            pCallbacks.PermissionGranted += str =>
+            {
+                isGranted = true;
+                isFinished = true;
+            };
+
+            pCallbacks.PermissionDenied += str =>
+            {
+                isGranted = false;
+                isFinished = true;
+            };
+            
+            // 권한 요청
+            Permission.RequestUserPermission("android.permission.POST_NOTIFICATIONS", pCallbacks);
+            yield return new WaitUntil(() => isFinished);
+
+            SBDebug.Log("RequestUserPermission result : " + isFinished);
+            GameStorage.IsPushNotification = isGranted;
+        }
 
         //Voice 이후에 BGM을 재생해야 해서 따로 처리
         IEnumerator PlayVoiceAndBgm()
@@ -222,6 +265,13 @@ namespace com.snowballs.SWHJ.presenter
             });
 
             yield return new WaitUntil(() => isFinished);
+        }
+
+        private int GetAndroidSDKVersion()
+        {
+            using (var version = new AndroidJavaClass("android.os.Build$VERSION")) {
+                return version.GetStatic<int>("SDK_INT");
+            }
         }
 
         private IEnumerator TutorialManagerOpen()
