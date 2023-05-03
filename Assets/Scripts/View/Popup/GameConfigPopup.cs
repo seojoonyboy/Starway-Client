@@ -347,7 +347,7 @@ public class GameConfigPopup : Popup
                 else
                 {
                     SBDebug.Log("Firebase SubscribeFirebaseCloudMessage");
-#if UNITY_ANDROID
+#if !UNITY_EDITOR && UNITY_ANDROID
                     //Note. Android SDK 가 33 미만인 경우, Permission.HasUserAuthorizedPermission 함수가 호환이 되지 않음
                     //그래서 분기를 나누었음
                     if (GetAndroidSDKVersion() >= 33)

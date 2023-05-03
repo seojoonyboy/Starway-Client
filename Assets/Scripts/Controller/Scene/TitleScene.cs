@@ -102,7 +102,7 @@ namespace com.snowballs.SWHJ.presenter
             //NetworkManager Open
             yield return NetworkManagerOpen();
             
-#if UNITY_ANDROID
+#if !UNITY_EDITOR && UNITY_ANDROID
             //게임 설정상 푸시 알림 허용 상태인 경우
             if (GameStorage.IsPushNotification)
             {
