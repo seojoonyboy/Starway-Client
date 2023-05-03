@@ -8031,5 +8031,42 @@ namespace com.snowballs.SWHJ.client.model
             return true;
         }
 
+
+        // 일반 미션을 완료하여 보상 받을 수 있는 미션 수. (일일 + 주간)
+        public int RewardableNormalMissionCount
+        {
+            get
+            {
+                return this.RewardableDailyMissionCount + this.RewardableWeeklyMissionCount;
+            }
+        }
+
+        // 일일 미션을 완료하여 보상 받을 수 있는 미션 수. 
+        public int RewardableDailyMissionCount
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
+        // 주간 미션을 완료하여 보상 받을 수 있는 미션 수. 
+        public int RewardableWeeklyMissionCount
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
+        // 이벤트 미션을 완료하여 보상 받을 수 있는 미션 수.
+        public int RewardableEventMissionCount
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
     }
 }
