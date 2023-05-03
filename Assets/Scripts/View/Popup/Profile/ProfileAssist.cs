@@ -76,7 +76,7 @@ public class ProfileAssist
     {
         this.completeCallback = callback;
         
-        this.SetData();
+        this.Refresh();
         
         const string myProfilePopupPath = "Profile/ProfileSetting/ProfilePopup";
         
@@ -95,7 +95,7 @@ public class ProfileAssist
         });
     }
     
-    private void SetData()
+    private void Refresh()
     {
         var profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
         var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
@@ -103,7 +103,7 @@ public class ProfileAssist
         this.profilePools = profileStorage.GetProfileList();
         this.shareData.Clear();
 
-        SubstituteData(profileStorage, playerStorage);
+        SetData(profileStorage, playerStorage);
         
         if (ProfilePopup.instance != null)
         {
@@ -111,7 +111,7 @@ public class ProfileAssist
         }
     }
 
-    private void SubstituteData(ProfileSonStorage profileStorage,PlayerStorage playerStorage)
+    private void SetData(ProfileSonStorage profileStorage,PlayerStorage playerStorage)
     {
         foreach (var allList in profilePools)
         {
@@ -132,25 +132,25 @@ public class ProfileAssist
 
             if (ProfilePopup.instance != null)
             {
-                ProfilePopup.instance.CheckFilterIcon(otherPlayerItem.checkIcon);
+                ProfilePopup.instance.SetFilter(otherPlayerItem.checkIcon);
             }
             
             // 데이터 구분
             switch (profileSortCount)
             {
                 case (int)ProfileSortType.ProfileGet when !otherPlayerItem.isLocked:
-                    this.DataAdd(this.shareData, otherPlayerItem);
+                    this.AddData(this.shareData, otherPlayerItem);
                     break;
                 case (int)ProfileSortType.ProfileNotGet when otherPlayerItem.isLocked:
-                    this.DataAdd(this.shareData, otherPlayerItem);
+                    this.AddData(this.shareData, otherPlayerItem);
                     break;
                 case (int)ProfileSortType.ProfileNone:
-                    this.DataAdd(this.shareData, otherPlayerItem);
+                    this.AddData(this.shareData, otherPlayerItem);
                     break;
             }
         }
     }
-    private void DataAdd(List<Params> info, Params p)
+    private void AddData(List<Params> info, Params p)
     {
         var addData = new Action(() => {info.Add(p); });
         var addSelectingData = new Action(() => {info.AddRange(from t in this.selectMember where p.artistCode.Equals(t + 1) select p); });
@@ -162,10 +162,10 @@ public class ProfileAssist
 
         if (ProfilePopup.instance != null)
         {
-            ProfilePopup.instance.CheckShadowImage(info);
+            ProfilePopup.instance.SetShadow(info);
         }
     }
-    private void ProfileSortSetting(MyCardFilterPopup.Params param)
+    private void SortProfile(MyCardFilterPopup.Params param)
     {
         if (param.selectedList.TryGetValue(FilterType.Member, out List<int> selMember) && !selMember.Count.Equals(0))
         {
@@ -174,7 +174,7 @@ public class ProfileAssist
                 this.selectMember.Add(member);
             }
         }
-        this.SetData();
+        this.Refresh();
     }
     private ProfilePopup.Params GetMyMyProfileViewParam()
     {
@@ -240,8 +240,8 @@ public class ProfileAssist
         {
             var desCountCheck = des.Count.Equals(0);
             profileSortCount = desCountCheck ? Assist.standardData : des[0];
-            ProfilePopup.instance.CheckFilterIcon(desCountCheck);
-            this.ProfileSortSetting(filterParams);
+            ProfilePopup.instance.SetFilter(desCountCheck);
+            this.SortProfile(filterParams);
         }
         this.selectMember.Clear();
     }

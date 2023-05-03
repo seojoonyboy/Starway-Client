@@ -495,7 +495,9 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
             this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
-            this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);            
+            this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.NormalMissionBtnClicked, this.OnNormalMissionBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.EventMissionBtnClicked, this.OnEventMissionBtnClicked);
         }
 
         private void OnScoreModeStartBtnClicked(int arg, object selfObj)
@@ -669,7 +671,19 @@ namespace com.snowballs.SWHJ.presenter
                 lobbyView.passKeyIconTexture
             );
         }
-       
+
+        // 노말 미션 버튼 클릭.
+        private void OnNormalMissionBtnClicked(int arg, object selfObj)
+        {
+
+        }
+
+        // 노말 미션 버튼 클릭.
+        private void OnEventMissionBtnClicked(int arg, object selfObj)
+        {
+
+        }
+
         //global event
         private void AddNotify()
         {
@@ -2184,27 +2198,35 @@ namespace com.snowballs.SWHJ.presenter
         private void OnClickSideBtn(int btnCode, LobbyIcon lobbyIconData)
         {
             LobbyView lobbyView = (LobbyView)this.mainSceneView;
-            switch (btnCode)
+            switch ((LobbyIconType)btnCode)
             {
                 //랭킹
-                case 1:
+                case LobbyIconType.Ranking:
                     lobbyView.OnRankingBtn();
                     break;
                 //우편
-                case 2:
+                case LobbyIconType.Mail:
                     lobbyView.OnMailBoxBtn();
                     break;
                 //출석
-                case 3:
+                case LobbyIconType.Attendance:
                     lobbyView.OnAttendanceBtn(lobbyIconData);
                     break;
                 //패스
-                case 4:
+                case LobbyIconType.Pass:
                     lobbyView.OnPassBtn(lobbyIconData);
                     break;
                 //패키지
-                case 6:
+                case LobbyIconType.Package:
                     lobbyView.OnPackageBtn(lobbyIconData);
+                    break;
+                // 상시 미션(일일, 주간)
+                case LobbyIconType.NormalMission:
+                    lobbyView.OnNormalMissionBtn(lobbyIconData);
+                    break;
+                // 이벤트 미션
+                case LobbyIconType.EventMission:
+                    lobbyView.OnEventMissionBtn(lobbyIconData);
                     break;
             }
         }

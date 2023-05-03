@@ -151,6 +151,15 @@ namespace com.snowballs.SWHJ.client.model
             }
         }
 
+        public static MissionStorage MissionStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<MissionStorage>();
+            }
+        }
+
+
         public static string TitleBGMFilePath
         {
             get { return PlayerPrefs.GetString("TitleBGMFilePath", String.Empty); }
@@ -7973,5 +7982,91 @@ namespace com.snowballs.SWHJ.client.model
             var result = this.displayList.FindAll(x => x.ThemeCode == themeInfoSonCode);
             return result;
         }
+    }
+
+
+    public class MissionStorage : Storage
+    {
+        public Dictionary<int, MissionInfoData> MissionInfoMap { get; private set; }
+
+        // 일일 미션 정보.
+        public MissionInfoData DailyMissionData { get; private set; }
+
+        // 주간 미션 정보.
+        public MissionInfoData WeeklyMissionData { get; private set; }
+
+        public MissionStorage()
+        {
+            MissionInfoMap = new Dictionary<int, MissionInfoData>();
+        }
+
+        public class MissionInfoData
+        {
+
+        }
+
+        // 일일 미션 데이터 셋팅.
+        public void SetDailyMissionData()
+        {
+            DailyMissionData = new MissionInfoData();
+        }
+
+        // 주간 미션 데이터 셋팅.
+        public void SetWeeklyMissionData()
+        {
+            WeeklyMissionData = new MissionInfoData();
+        }
+
+        // 현재 Storage에 셋팅 된 데이터가 현재 날짜의 일일 미션 데이터가 맞는지 체크 하는 함수.
+        // true : 현재 데이터 맞음. false : 이전 날짜의 데이터라 데이터 새롭게 갱신 필요.
+        public bool IsCheckDailyMission()
+        {
+            return true;
+        }
+
+        // 현재 Storage에 셋팅 된 데이터가 현재 날짜의 주간 미션 데이터가 맞는지 체크 하는 함수.
+        // true : 현재 데이터 맞음. false : 이전 날짜의 데이터라 데이터 새롭게 갱신 필요.
+        public bool IsCheckWeeklyMission()
+        {
+            return true;
+        }
+
+
+        // 일반 미션을 완료하여 보상 받을 수 있는 미션 수. (일일 + 주간)
+        public int RewardableNormalMissionCount
+        {
+            get
+            {
+                return this.RewardableDailyMissionCount + this.RewardableWeeklyMissionCount;
+            }
+        }
+
+        // 일일 미션을 완료하여 보상 받을 수 있는 미션 수. 
+        public int RewardableDailyMissionCount
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
+        // 주간 미션을 완료하여 보상 받을 수 있는 미션 수. 
+        public int RewardableWeeklyMissionCount
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
+        // 이벤트 미션을 완료하여 보상 받을 수 있는 미션 수.
+        public int RewardableEventMissionCount
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
     }
 }

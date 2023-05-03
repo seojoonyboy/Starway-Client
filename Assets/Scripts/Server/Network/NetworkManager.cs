@@ -1069,6 +1069,11 @@ namespace Snowballs.Network
 			});
 		}
 
+		// 미션 정보 받아오는 API.
+		public void GetMission(Action callback)
+		{
+			callback();
+		}
 
 		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)
 		{

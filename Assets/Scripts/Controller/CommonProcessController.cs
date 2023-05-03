@@ -575,6 +575,14 @@ public static class CommonProcessController
             case "Fullpopup":
                 OnFullPopupUri(subUri, callback);
                 break;
+
+            case "NormalMission":
+                OnNormalMissionUri(subUri);
+                break;
+
+            case "EventMission":
+                OnEventMissionUri(subUri);
+                break;
         }
     }
 
@@ -727,6 +735,16 @@ public static class CommonProcessController
                 //response error
             }
         }));
+    }
+
+    public static void OnNormalMissionUri(string subUri)
+    {
+        // 일일, 주간 미션 팝업 창 오픈.
+    }
+
+    public static void OnEventMissionUri(string subUri)
+    {
+        // subUri (이벤트 코드) 로 이벤트 미션 팝업 창 오픈.
     }
 
     public static void OnNoticeUri(string subUri, Action callback)

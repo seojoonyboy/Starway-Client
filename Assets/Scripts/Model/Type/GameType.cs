@@ -238,4 +238,16 @@ namespace com.snowballs.SWHJ.type
         Button,
         Icon,
     }
+
+	public enum LobbyIconType
+    {
+		Ranking = 1,
+		Mail = 2,
+		Attendance = 3,
+		Pass = 4,
+		Collection =5,
+		Package = 6,
+		NormalMission = 7,
+		EventMission = 8,
+    }
 }

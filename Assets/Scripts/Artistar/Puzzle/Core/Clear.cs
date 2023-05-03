@@ -113,6 +113,7 @@ namespace Artistar.Puzzle.Core
 
         public override void FromJObject(JObject obj)
         {
+            if ((string)obj["type"] == "0") return;
             if (null != obj["type"]) {
                 if (JTokenType.String == obj["type"].Type)
                     this.type = (ClearType)Enum.Parse(typeof(ClearType), (string)obj["type"]);

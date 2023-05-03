@@ -48,7 +48,9 @@ namespace com.snowballs.SWHJ.client.view
             PackageBtnClicked = 6,
             PassIconInit = 7,
             ScoreModeBtnClicked = 8,
-            ScoreModeStartBtnClicked = 9
+            ScoreModeStartBtnClicked = 9,
+            NormalMissionBtnClicked = 10,
+            EventMissionBtnClicked = 11,
         }
         private void Awake()
         {
@@ -189,6 +191,18 @@ namespace com.snowballs.SWHJ.client.view
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.ScoreModeStartBtnClicked, this);
+        }
+
+        public void OnNormalMissionBtn(LobbyIcon lobbyIcon)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.NormalMissionBtnClicked, lobbyIcon);
+        }
+
+        public void OnEventMissionBtn(LobbyIcon lobbyIcon)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.EventMissionBtnClicked, lobbyIcon);
         }
 
         public void SetPassResource(int passID, GameObject passIconObj)
