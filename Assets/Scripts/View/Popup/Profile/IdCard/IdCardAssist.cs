@@ -187,7 +187,7 @@ namespace com.snowballs.SWHJ.client.view
                     if (info.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                     {
                         Assist.sortCount = des.Count.Equals(0) ? 2 : des[0];
-                        IdCardPopup.instance.RefreshData();
+                        IdCardPopup.instance.Refresh();
                     }
                 }
             });

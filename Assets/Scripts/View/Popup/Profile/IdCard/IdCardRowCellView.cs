@@ -25,8 +25,8 @@ namespace com.snowballs.SWHJ.client.view
             
             var checkData = data is not null;
             
-            this.button.interactable=checkData;
             this.mainIcon.SetActive(checkData);
+            this.button.interactable=checkData;
 
             if (!checkData) return;
             

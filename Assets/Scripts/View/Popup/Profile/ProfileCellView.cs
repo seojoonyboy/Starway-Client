@@ -12,7 +12,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 if (data is null) continue;
                 var dataInfo = startingIndex + i;
-                this.rowCellViews[i].SetData(dataInfo < data.Count ? data[dataInfo] : null);
+                this.rowCellViews[i].Refresh(dataInfo < data.Count ? data[dataInfo] : null);
             }
         }
     }

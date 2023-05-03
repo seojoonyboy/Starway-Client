@@ -31,7 +31,7 @@ public class IdCardManagePopup : Popup
         
         var param = (Params)this.paramBuffer;
 
-        this.ParamsToManageParams(param);
+        this.Refresh(param);
         
         IdCardAssist.instance.SetSelectView(this);
         
@@ -39,7 +39,7 @@ public class IdCardManagePopup : Popup
         ViewController.ButtonImageSetting(this.manageBuffer);
     }
     // idCard,Profile 공통으로 사용하기 위해
-    private void ParamsToManageParams(Params data)
+    private void Refresh(Params data)
     {
         this.manageBuffer.esc = this.escButton;
         this.manageBuffer.equip = this.equipButton;

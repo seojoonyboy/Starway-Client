@@ -63,12 +63,12 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
     }
     public void OpenProfileFilter(GameObject go) => this.DoEvent(EVENT.ClickFilter, go);
 
-    public void CheckFilterIcon(bool checkIcon)
+    public void SetFilter(bool checkIcon)
     {
         this.filterPlus.SetActive(checkIcon);
         this.filterCheck.SetActive(!checkIcon);
     }
-    public void CheckShadowImage(List<ProfileAssist.Params> info)
+    public void SetShadow(List<ProfileAssist.Params> info)
     {
         this.shadowImage.SetActive(info.Count > this.screenMaxCount);
     }
