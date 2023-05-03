@@ -120,10 +120,13 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.newMark.SetActive(true);
             this.innerNewMark.SetActive(false);
-            Canvas canvas = this.newMark.GetComponent<Canvas>();
+
+            // Canvas 삭제해서 사용하지 않아도 됨.
+            /*Canvas canvas = this.newMark.GetComponent<Canvas>();
             canvas.overrideSorting = true;
             canvas.sortingLayerName = "ParticleEffect";
-            canvas.sortingOrder = 10000;
+            canvas.sortingOrder = 10000;*/
+
             this.newMarkNumberText.text = amount.ToString();
         }
 
