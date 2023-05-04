@@ -1223,7 +1223,7 @@ public class StageController : BaseController
                     GameObject instantiatedObj = Instantiate(obj, controllerBomb.transform, true);
                     instantiatedObj.transform.position = controllerBomb.transform.position;
                     
-                    yield return StartCoroutine(controllerBomb.Explode(0.5f));
+                    yield return StartCoroutine(controllerBomb.Explode(0.2f));
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
