@@ -106,6 +106,8 @@ namespace com.snowballs.SWHJ.presenter
             //게임 설정상 푸시 알림 허용 상태인 경우
             if (GameStorage.IsPushNotification)
             {
+                SBDebug.Log("SDK Version : " + GetAndroidSDKVersion());
+
                 //Note. Android SDK 가 33 이상인 경우, 푸시 알림이 기본적으로 비활성화 되어 있고, 따로 푸시 알림 허용 요청을 받아야 한다.
                 if (GetAndroidSDKVersion() >= 33)
                 {
@@ -193,27 +195,38 @@ namespace com.snowballs.SWHJ.presenter
 
         private IEnumerator RequestAndroidNotificationPermission()
         {
+            SBDebug.Log("SJW RequestAndroidNotificationPermission");
+            
             PermissionCallbacks pCallbacks = new PermissionCallbacks();
 
             bool isFinished = false;
             bool isGranted = false;
             pCallbacks.PermissionGranted += str =>
             {
+                SBDebug.Log("SJW PermissionGranted");
                 isGranted = true;
                 isFinished = true;
             };
 
             pCallbacks.PermissionDenied += str =>
             {
+                SBDebug.Log("SJW PermissionDenied");
                 isGranted = false;
                 isFinished = true;
             };
-            
+
+            pCallbacks.PermissionDeniedAndDontAskAgain += str =>
+            {
+                SBDebug.Log("SJW PermissionDeniedAndDontAskAgain");
+                isGranted = false;
+                isFinished = true;
+            };
+
             // 권한 요청
             Permission.RequestUserPermission("android.permission.POST_NOTIFICATIONS", pCallbacks);
             yield return new WaitUntil(() => isFinished);
 
-            SBDebug.Log("RequestUserPermission result : " + isFinished);
+            SBDebug.Log("SJW RequestAndroidNotificationPermission result : " + isFinished);
             GameStorage.IsPushNotification = isGranted;
         }
 

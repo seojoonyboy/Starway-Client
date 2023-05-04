@@ -489,6 +489,12 @@ public class GameConfigPopup : Popup
             isGranted = false;
             isFinished = true;
         };
+        
+        pCallbacks.PermissionDeniedAndDontAskAgain += str =>
+        {
+            isGranted = false;
+            isFinished = true;
+        };
             
         // 권한 요청
         Permission.RequestUserPermission("android.permission.POST_NOTIFICATIONS", pCallbacks);
