@@ -40,6 +40,7 @@ namespace com.snowballs.Etc
         //블록, 미션 제거 시 호출
         public void RemoveBlock(Block block)
         {
+            if(block == null) return;
             if(!this.IsOpened) return;
             
             SBDebug.Log("BlockLog Block Removed : " + block.type);
