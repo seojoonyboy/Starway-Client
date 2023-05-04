@@ -2687,7 +2687,7 @@ public class StageController : BaseController
         Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
         Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
         Vector2 v2 = to - from;
-        float duration = 0.65f * 1.3f;
+        float duration = 0.75f;
         float angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
         prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
         float tick = 0f;
