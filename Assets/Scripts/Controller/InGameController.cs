@@ -898,8 +898,8 @@ public class InGameController : BaseController
         p.resultKind = StageScoreState.COMPLETE;
         p.ingameController = this;
 
-        bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
-        if (isBetaServer) { BlockLog.Instance.ExportReportToFile(); }
+        // bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
+        // if (isBetaServer) { BlockLog.Instance.ExportReportToFile(); }
         
         Popup.Load("Ingame/ResultSuccessPopup", p, (popup, result) =>
         {
@@ -1237,8 +1237,8 @@ public class InGameController : BaseController
         //로딩게이지 시작
         LoadingIndicator.Show();
 
-        bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
-        if (isBetaServer) { BlockLog.Instance.ExportReportToFile(); }
+        // bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
+        // if (isBetaServer) { BlockLog.Instance.ExportReportToFile(); }
         
         //종료 프로토콜
         GameStage.ScoreSubmit(requestDto, responseDto =>
