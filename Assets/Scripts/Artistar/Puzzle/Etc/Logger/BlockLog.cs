@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Artistar.Puzzle.Core;
 using Newtonsoft.Json;
+using Snowballs.Network.Dto;
 using UnityEngine;
 
 namespace com.snowballs.Etc
@@ -91,6 +92,20 @@ namespace com.snowballs.Etc
         public Dictionary<BlockType, int> GetBlockRemovesLogDict()
         {
             return this.blockRemovesLog;
+        }
+
+        public StageBlockDto[] GetRemovedBlocks()
+        {
+            StageBlockDto[] blockDtos = new StageBlockDto[this.blockRemovesLog.Count];
+
+            int index = 0;
+            foreach (var keyValuePair in this.blockRemovesLog)
+            {
+                blockDtos[index] = new StageBlockDto((int)keyValuePair.Key, keyValuePair.Value);
+                index++;
+            }
+
+            return blockDtos;
         }
     
         public int GetBlockSwapCount()

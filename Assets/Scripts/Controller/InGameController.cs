@@ -1918,7 +1918,7 @@ public class InGameController : BaseController
                 move: usedTurn,
                 stageMove: totalTurn,
                 stageChanceMove: stageChanceMove,
-                removeBlocks: null,
+                removeBlocks: BlockLog.Instance.GetRemovedBlocks(),
                 playTime: (Int64)this.PlayTime * 1000     //ms
             );
             
