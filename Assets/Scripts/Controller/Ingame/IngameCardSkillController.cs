@@ -186,6 +186,8 @@ namespace com.snowballs.Controller
             this.selectedCell = null;
             if (0 < cells.Count)
             {
+                this.stageController.lockInput = true;
+                
                 this.ingameController.SkillFocusModeOn(
                     this.ingameController.CardViews[args.cardSlotIndex], 
                     cells, 
@@ -310,6 +312,7 @@ namespace com.snowballs.Controller
             finally
             {
                 oldBlock.state = BlockState.Fixed;
+                this.stageController.lockInput = false;
             }
             // 정지상태 해제
             this.stageController.isSkillPlaying = false;

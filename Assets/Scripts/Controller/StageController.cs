@@ -2247,9 +2247,15 @@ public class StageController : BaseController
             this.isIdling = false;
 
             // 마지막턴이고 특수블럭이면 인풋락을 걸어준다.
-            if ((1 == this.stage.remainTurn) && (null != cells[0].block) && (cells[0].block.IsSpecial))
+            // 단, 스킬 블록은 턴 수를 소모하지 않게 변경되므로 예외처리 한다.
+            if ((1 == this.stage.remainTurn) &&
+                (null != cells[0].block) &&
+                (cells[0].block.IsSpecial) &&
+                (cells[0].block.type != BlockType.CardSkill))
+            {
                 this.lockInput = true;
-            
+            }
+
             if (!InGameController.isScoreModeSelected)
             {
                 if((cells[0].block != null) && (!cells[0].block.IsSkill))
