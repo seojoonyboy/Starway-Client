@@ -2052,7 +2052,9 @@ public class StageController : BaseController
                                             this.delegateClearStage(this);
                                     } else {
                                         // 힌트 처리한다.
-                                        StartCoroutine(this.ShowHintOrRefresh());
+                                        // 힌트가 중력효과가 끝나고 나서부터 처리하도록 변경
+                                        if(isIdling)
+                                            StartCoroutine(this.ShowHintOrRefresh());
                                     }
                                     break;
                             }
