@@ -195,6 +195,7 @@ namespace com.snowballs.Controller
                 {
                     SBDebug.Log("Cancel Skill");
                     isSkillCanceled = true;
+                    this.stageController.lockInput = false;
                 });
                 
                 yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
