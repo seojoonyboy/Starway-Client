@@ -553,11 +553,9 @@ public class InGameController : BaseController
 
         this.canShowGaugeEffect = false;        //스킬게이지 이펙트를 비활성화 시킨다.
         this.isWorkCardSkill = true;
-        stageController.lockInput = true;
         //빈카드 사용에 대한 처리
         if (cardParam == null)
         {
-            stageController.lockInput = false;
             this.isWorkCardSkill = false;
             this.canShowGaugeEffect = true;
 
@@ -592,7 +590,6 @@ public class InGameController : BaseController
                     cardParam.skillBlockBeforeRemoveEffectTexture,
                     InGameController.isScoreModeSelected
                 );
-                stageController.lockInput = false;
                 this.isWorkCardSkill = false;
                 this.canShowGaugeEffect = true;
             }
@@ -615,7 +612,6 @@ public class InGameController : BaseController
                         cardParam.skillBlockBeforeRemoveEffectTexture,
                         InGameController.isScoreModeSelected
                     );
-                    stageController.lockInput = false;
                     this.isWorkCardSkill = false;
                     this.canShowGaugeEffect = true;
                 }
