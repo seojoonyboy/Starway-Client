@@ -42,12 +42,21 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: ParticleEffect
-    uniqueID: 688793803
-    locked: 0
   - name: IngameModal
     uniqueID: 1735210939
     locked: 0
   - name: GoodsEffect
     uniqueID: 2621692367
+    locked: 0
+  - name: UIEffect_Back
+    uniqueID: 3063145407
+    locked: 0
+  - name: UI
+    uniqueID: 264412809
+    locked: 0
+  - name: UIEffect_Front
+    uniqueID: 3631868607
+    locked: 0
+  - name: ParticleEffect
+    uniqueID: 688793803
     locked: 0
