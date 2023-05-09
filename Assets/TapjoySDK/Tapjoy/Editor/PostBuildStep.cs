@@ -1,8 +1,10 @@
-using System.IO;
 using UnityEditor;
 using UnityEditor.Callbacks;
-using UnityEditor.iOS.Xcode;
 
+#if UNITY_IOS
+using System.IO;
+using UnityEditor.iOS.Xcode;
+#endif
 
 
 public class PostBuildStep
@@ -22,6 +24,7 @@ public class PostBuildStep
 
     static void AddToPList(string pathToXcode)
     {
+#if UNITY_IOS
         PlistDocument pListObj = new PlistDocument();
         string pListPath = pathToXcode + "/Info.plist";
 
@@ -30,6 +33,6 @@ public class PostBuildStep
 
         pListRoot.SetString("NSUserTrackingUsageDescription", TrackingDescription);
         File.WriteAllText(pListPath, pListObj.WriteToString());
+#endif
     }
-
 }
