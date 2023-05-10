@@ -740,6 +740,8 @@ public static class CommonProcessController
     public static void OnNormalMissionUri(string subUri)
     {
         // 일일, 주간 미션 팝업 창 오픈.
+        LoadingIndicator.Show();
+        Popup.Load("Mission/MissionPopup", null, (popup, result) => { });
     }
 
     public static void OnEventMissionUri(string subUri)
