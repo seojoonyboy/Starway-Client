@@ -127,8 +127,9 @@ namespace com.snowballs.SWHJ.client.view
             
             this.defaultButtonEffect.SetActive(false);
             this.clickedButtonEffect.SetActive(true);
-            this.clickedButtonAnimator.enabled = true;
-            this.clickedButtonAnimator.Play("Animation_Bt_Start", -1, 0);
+            this.clickedButtonAnimator.Play(
+                "Animation_Bt_Start", -1, 0
+            );
             StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
             
             IEnumerator DoAnim(Action onAnimFinished)
@@ -139,10 +140,10 @@ namespace com.snowballs.SWHJ.client.view
                 
                 this.defaultButtonEffect.SetActive(true);
                 this.clickedButtonEffect.SetActive(false);
-                
-                this.clickedButtonAnimator.playbackTime = 0.0f;
-                this.clickedButtonAnimator.enabled = false;
 
+                this.clickedButtonAnimator.Play(
+                    "Default", -1, 0
+                );
                 isAnim = false;
                 onAnimFinished?.Invoke();
             }
