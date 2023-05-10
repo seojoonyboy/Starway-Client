@@ -166,7 +166,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6635730687209206794}
-  - component: {fileID: 285816997839236948}
+  - component: {fileID: 1450815352312892925}
   m_Layer: 5
   m_Name: EventMissionList
   m_TagString: Untagged
@@ -195,7 +195,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -233}
   m_SizeDelta: {x: 840, y: 200}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &285816997839236948
+--- !u!114 &1450815352312892925
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -204,7 +204,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1595066221585026803}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0283023edc5b4a4c87f4c9507856fc4, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e9627956d79ff54e97ba4ecfe2507a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   cellIdentifier: 

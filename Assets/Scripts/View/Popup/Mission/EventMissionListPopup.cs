@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,16 +14,37 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;
 
+    public new class Params : Popup.Params
+    {
+
+    }
+
     // Start is called before the first frame update
     void Start()
     {
         
     }
 
+
     // Update is called once per frame
-    void Update()
+    public override void OnOpen()
     {
-        
+        base.OnOpen();
+
+        scroller.Delegate = this;
+
+        this.LoadData();
+    }
+
+    private void LoadData()
+    {
+        _data = new List<Info>();
+
+        for (int i = 0; i < 8; i++)
+        {
+            Info otherPlayerItem = new Info();
+            _data.Add(otherPlayerItem);
+        }
     }
 
 
@@ -40,7 +62,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
         // in this example, we just pass the data to our cell's view which will update its UI        
 
-        //cellView.SetData(_data[dataIndex], this);
+        cellView.SetData(_data[dataIndex], this);
 
         // return the cell to the scroller
         return cellView;
@@ -58,12 +80,18 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
     public class Info
     {
-        public string Title;
-        public WWWFile.DownloadPath icon;
-        public WWWFile.DownloadPath rewardIcon;
-        public WWWFile.DownloadPath rewardImage;
-        public string rewardinfo;
-        public string progress;
-        public Rewardstatus reward;
+       
+    }
+
+    public void AllClose()
+    {
+        this.result.args = true;
+        this.OnTriggerX();        
+    }
+
+    public void Detail()
+    {
+        EventDetailPopup.Params p = new EventDetailPopup.Params();
+        Popup.Load("Mission/EventDetailPopup", p, (popup, result) => { });
     }
 }
