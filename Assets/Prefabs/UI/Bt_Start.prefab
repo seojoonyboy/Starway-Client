@@ -2132,6 +2132,8 @@ MonoBehaviour:
   StarwayStageValueText: {fileID: 8945906064767280673}
   normalStageButtonImage: {fileID: 0}
   normalSprties: {fileID: 0}
+  defaultButtonEffect: {fileID: 3185998962066254858}
+  clickedButtonEffect: {fileID: 4268738080480213610}
 --- !u!114 &1563708552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3379,6 +3381,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}
+--- !u!1 &3185998962066254858 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 606167106980579458, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}
+  m_PrefabInstance: {fileID: 2620946448843433096}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4268738080480213610 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2261618737945173730, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}
+  m_PrefabInstance: {fileID: 2620946448843433096}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7491838442768000377 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4874904388078862833, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}

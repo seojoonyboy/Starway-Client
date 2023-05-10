@@ -812,6 +812,16 @@ namespace com.snowballs.SWHJ.presenter
 
         private void OnIngameBtnClicked(int evt, object go)
         {
+            LobbyView lobbyView = this.mainSceneView as LobbyView;
+            if (lobbyView != null)
+                lobbyView.StartButtonObj.GetComponent<LobbyStageButtonView>().OnClickStartButton(() =>
+                {
+                    this.OpenBeforeStartPopup();
+                });
+        }
+
+        private void OpenBeforeStartPopup()
+        {
             InGameController.isScoreModeSelected = false;
             InGameController.isTestStageMode = false;
             

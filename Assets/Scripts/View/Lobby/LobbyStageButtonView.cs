@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
@@ -32,6 +33,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image normalStageButtonImage;
         [SerializeField] private SpriteMulti normalSprties;
 
+        [SerializeField] private GameObject defaultButtonEffect;
+        [SerializeField] private GameObject clickedButtonEffect;
         public GameObject infinteBox => this.infiniteStageBoxObj;
 
         //public StageMode stage;
@@ -109,6 +112,25 @@ namespace com.snowballs.SWHJ.client.view
                 //        level
                 //    );
                 //    break;
+            }
+        }
+
+        public void OnClickStartButton(Action callback)
+        {
+            float duration = 1.0f;
+            
+            this.defaultButtonEffect.SetActive(false);
+            this.clickedButtonEffect.SetActive(true);
+            StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
+            
+            IEnumerator DoAnim(Action onAnimFinished)
+            {
+                yield return new WaitForSeconds(duration);
+                
+                this.defaultButtonEffect.SetActive(true);
+                this.clickedButtonEffect.SetActive(false);
+                
+                onAnimFinished?.Invoke();
             }
         }
     }
