@@ -14649,6 +14649,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 300
       objectReference: {fileID: 0}
+    - target: {fileID: 64041145157127866, guid: 302f092c1b8de174dbccd246245d7a5e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 264412809
+      objectReference: {fileID: 0}
     - target: {fileID: 64041145157127883, guid: 302f092c1b8de174dbccd246245d7a5e, type: 3}
       propertyPath: portrait
       value: 
