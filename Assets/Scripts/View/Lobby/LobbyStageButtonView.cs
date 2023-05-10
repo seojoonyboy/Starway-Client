@@ -117,12 +117,18 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
+        private bool isAnim = false;
         public void OnClickStartButton(Action callback)
         {
+            if(isAnim) return;
+            isAnim = true;
+            
             float duration = 1.0f;
             
             this.defaultButtonEffect.SetActive(false);
             this.clickedButtonEffect.SetActive(true);
+            this.clickedButtonAnimator.enabled = true;
+            this.clickedButtonAnimator.Play("Animation_Bt_Start", -1, 0);
             StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
             
             IEnumerator DoAnim(Action onAnimFinished)
@@ -131,10 +137,13 @@ namespace com.snowballs.SWHJ.client.view
                 
                 yield return new WaitForSeconds(duration);
                 
-                this.clickedButtonAnimator.enabled = false;
                 this.defaultButtonEffect.SetActive(true);
                 this.clickedButtonEffect.SetActive(false);
                 
+                this.clickedButtonAnimator.playbackTime = 0.0f;
+                this.clickedButtonAnimator.enabled = false;
+
+                isAnim = false;
                 onAnimFinished?.Invoke();
             }
         }
