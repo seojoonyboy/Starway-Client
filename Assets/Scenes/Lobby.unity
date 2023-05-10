@@ -4553,6 +4553,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1563708547, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: hasOnComplete
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563708547, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: onComplete.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563708547, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: onComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8166202248478891052}
@@ -4566,6 +4574,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1563708547, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: onComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563708548, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563708548, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8166202248478891052}
+    - target: {fileID: 1563708548, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnIngameBtn
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563708548, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563708548, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1563708551, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
@@ -8760,7 +8788,6 @@ GameObject:
   - component: {fileID: 5328844921470087502}
   - component: {fileID: 8166202248478891051}
   - component: {fileID: 8166202248478891052}
-  - component: {fileID: 8166202248478891053}
   - component: {fileID: 8166202248478891055}
   m_Layer: 5
   m_Name: WideStrechedCanvas
@@ -8948,27 +8975,6 @@ MonoBehaviour:
   passIconObj: {fileID: 845623045}
   passKeyIconTexture: {fileID: 0}
   lobbyIconObjs: []
---- !u!114 &8166202248478891053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6209740764159634236}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24afe1e3d0c3c6e46a8b882fea0b1ef1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  coinPrefab: []
-  wayPoints: []
-  wayPoints1: {fileID: 0}
-  wayPoints2: {fileID: 0}
-  wayPoints3: {fileID: 0}
-  minAnimDuration: 0.54
-  maxAnimDuration: 1.3
-  easeType: 8
-  spread: 300
 --- !u!222 &8166202248478891055
 CanvasRenderer:
   m_ObjectHideFlags: 0

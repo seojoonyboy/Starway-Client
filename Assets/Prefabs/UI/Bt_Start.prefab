@@ -807,7 +807,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_EffectFactor: 0.5
+  m_EffectFactor: 0.49568596
   m_Width: 0.25
   m_Rotation: 135
   m_Softness: 1
@@ -2134,6 +2134,7 @@ MonoBehaviour:
   normalSprties: {fileID: 0}
   defaultButtonEffect: {fileID: 3185998962066254858}
   clickedButtonEffect: {fileID: 4268738080480213610}
+  clickedButtonAnimator: {fileID: 3944931649364960516}
 --- !u!114 &1563708552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3291,6 +3292,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 3161759311551464427}
     m_Modifications:
+    - target: {fileID: 1360173432368152972, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4874904388078862833, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3384,6 +3389,11 @@ PrefabInstance:
 --- !u!1 &3185998962066254858 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 606167106980579458, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}
+  m_PrefabInstance: {fileID: 2620946448843433096}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &3944931649364960516 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1360173432368152972, guid: 3eb7c3aa45ea53f4ca96eb501d0e76b4, type: 3}
   m_PrefabInstance: {fileID: 2620946448843433096}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &4268738080480213610 stripped

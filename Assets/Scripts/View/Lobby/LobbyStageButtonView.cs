@@ -35,6 +35,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject defaultButtonEffect;
         [SerializeField] private GameObject clickedButtonEffect;
+        [SerializeField] private Animator clickedButtonAnimator;
+        
         public GameObject infinteBox => this.infiniteStageBoxObj;
 
         //public StageMode stage;
@@ -125,8 +127,11 @@ namespace com.snowballs.SWHJ.client.view
             
             IEnumerator DoAnim(Action onAnimFinished)
             {
+                this.clickedButtonAnimator.enabled = true;
+                
                 yield return new WaitForSeconds(duration);
                 
+                this.clickedButtonAnimator.enabled = false;
                 this.defaultButtonEffect.SetActive(true);
                 this.clickedButtonEffect.SetActive(false);
                 
