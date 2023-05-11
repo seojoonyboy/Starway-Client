@@ -4854,8 +4854,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -9799,8 +9799,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 2
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -14686,8 +14686,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 10
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -19573,8 +19573,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 10
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -24460,8 +24460,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -24510,7 +24510,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5826733429517840805
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24520,7 +24520,7 @@ RectTransform:
   m_GameObject: {fileID: 5826733429517840804}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 65, y: 65, z: 65}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4791788277252728599}
@@ -34290,8 +34290,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 10
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -39238,8 +39238,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 5
   m_RenderMode: 0
   m_MeshDistribution: 0
