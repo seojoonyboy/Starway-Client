@@ -250,6 +250,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7855423113031626782, guid: e9643cea6ee845545b354e4daf3fa8e7, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7855423113031626782, guid: e9643cea6ee845545b354e4daf3fa8e7, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1334478661
+      objectReference: {fileID: 0}
     - target: {fileID: 9175772922452071229, guid: e9643cea6ee845545b354e4daf3fa8e7, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1

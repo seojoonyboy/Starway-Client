@@ -919,70 +919,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 3796466312649781541}
     m_Modifications:
-    - target: {fileID: 2227192506520877763, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2227192506520877763, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2227192506520877763, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2227192506520877763, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -40
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607609327835667861, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607609327835667861, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607609327835667861, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607609327835667861, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -40
-      objectReference: {fileID: 0}
-    - target: {fileID: 3306352573125566961, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3306352573125566961, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3306352573125566961, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 3306352573125566961, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -40
-      objectReference: {fileID: 0}
-    - target: {fileID: 5161483947596686917, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5161483947596686917, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5161483947596686917, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5161483947596686917, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -40
-      objectReference: {fileID: 0}
     - target: {fileID: 5957343539989544241, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1070,46 +1006,6 @@ PrefabInstance:
     - target: {fileID: 5957343539989544246, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_Name
       value: GoodsEffects
-      objectReference: {fileID: 0}
-    - target: {fileID: 7192369060536385999, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7192369060536385999, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7192369060536385999, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7192369060536385999, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -270
-      objectReference: {fileID: 0}
-    - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 540
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
@@ -6207,7 +6103,7 @@ SortingGroup:
   m_GameObject: {fileID: 963458160}
   m_Enabled: 1
   m_SortingLayerID: 1735210939
-  m_SortingLayer: 1
+  m_SortingLayer: 6
   m_SortingOrder: 0
 --- !u!1 &971947891
 GameObject:
@@ -14970,7 +14866,7 @@ PrefabInstance:
       objectReference: {fileID: 686846290}
     - target: {fileID: 4184158891418798394, guid: 163ec49db8c485946b2bbabe4279356a, type: 3}
       propertyPath: m_SortingLayerID
-      value: 264412809
+      value: 1735210939
       objectReference: {fileID: 0}
     - target: {fileID: 4184158891418798394, guid: 163ec49db8c485946b2bbabe4279356a, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
@@ -15079,7 +14975,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 264412809
   m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!1 &5319620287636505246
@@ -15143,8 +15039,8 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 10
+  m_SortingLayerID: 264412809
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!222 &5440415325868514444
 CanvasRenderer:

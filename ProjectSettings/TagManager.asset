@@ -42,9 +42,6 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: IngameModal
-    uniqueID: 1735210939
-    locked: 0
   - name: UIEffect_Back
     uniqueID: 3063145407
     locked: 0
@@ -59,4 +56,10 @@ TagManager:
     locked: 0
   - name: ParticleEffect
     uniqueID: 688793803
+    locked: 0
+  - name: IngameModal
+    uniqueID: 1735210939
+    locked: 0
+  - name: PopupEffect_Front
+    uniqueID: 2960488635
     locked: 0

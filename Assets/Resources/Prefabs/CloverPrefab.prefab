@@ -96,7 +96,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
-  m_SortingLayerID: -1673274929
+  m_SortingLayerID: -1334478661
   m_SortingOrder: 200
   m_TargetDisplay: 0
 --- !u!1001 &1989659312874675972
@@ -106,6 +106,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6165327219911167251}
     m_Modifications:
+    - target: {fileID: 1782692525815427799, guid: 5ef1dd8158c5ced40b2d4c3ba7b1d40f, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1782692525815427799, guid: 5ef1dd8158c5ced40b2d4c3ba7b1d40f, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1334478661
+      objectReference: {fileID: 0}
+    - target: {fileID: 4671499486084094056, guid: 5ef1dd8158c5ced40b2d4c3ba7b1d40f, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4671499486084094056, guid: 5ef1dd8158c5ced40b2d4c3ba7b1d40f, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1334478661
+      objectReference: {fileID: 0}
     - target: {fileID: 5946569414084508491, guid: 5ef1dd8158c5ced40b2d4c3ba7b1d40f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
