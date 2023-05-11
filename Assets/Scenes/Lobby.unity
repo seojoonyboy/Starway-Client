@@ -5002,7 +5002,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2159224453366468334, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_SortingLayerID
-      value: 264412809
+      value: -663098689
       objectReference: {fileID: 0}
     - target: {fileID: 2255637710023597808, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Layer
@@ -5010,7 +5010,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2343263894906815465, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_SortingLayerID
-      value: 264412809
+      value: -663098689
       objectReference: {fileID: 0}
     - target: {fileID: 2710675244403289601, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Sprite
@@ -5430,7 +5430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4526331893790089244, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_SortingLayerID
-      value: 264412809
+      value: -663098689
       objectReference: {fileID: 0}
     - target: {fileID: 4557606079072629805, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_Pivot.x
