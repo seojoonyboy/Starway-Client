@@ -152,7 +152,7 @@ public class GoodsEffects : MonoBehaviour
 
                 // 다이아,하트 위치 조절
                 const float diaGap = 23.0f;
-                const float hitEffectSize = 0.8f;
+                const float hitEffectSize = 100f;
                 
                 var arrivalPos = dummyRectEnd.transform.localPosition;
                 
@@ -178,7 +178,17 @@ public class GoodsEffects : MonoBehaviour
                         Destroy(middleRect);
                         if (hitEffectObj != null)
                         {
-                            GoodsMove.ShowHitEffect(hitEffectObj, targetObj.transform.position);
+                            StartCoroutine(GoodsMove.ShowHitEffect(
+                                hitEffectObj, new Vector3(
+                                    targetObj.transform.position.x, 
+                                    targetObj.transform.position.y, 
+                                    0
+                                ),
+                                () =>
+                                {
+                                    onFinished?.Invoke();
+                                }
+                            ));
                         }
                         targetObj.transform.SetParent(prevParent);
                         targetObj.transform.localPosition = Vector3.zero;
@@ -194,9 +204,9 @@ public class GoodsEffects : MonoBehaviour
                         }
                         
                         queue?.Enqueue(targetObj);
-
                         DOTween.Kill(sequence.id);
-                        onFinished?.Invoke();
+
+                        if (hitEffectObj == null) { onFinished?.Invoke(); }
                     });
             }
         }
