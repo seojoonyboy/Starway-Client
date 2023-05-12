@@ -152,7 +152,7 @@ public class GoodsEffects : MonoBehaviour
 
                 // 다이아,하트 위치 조절
                 const float diaGap = 23.0f;
-                const float hitEffectSize = 65f;
+                const float hitEffectSize = 100f;
                 
                 var arrivalPos = dummyRectEnd.transform.localPosition;
                 
