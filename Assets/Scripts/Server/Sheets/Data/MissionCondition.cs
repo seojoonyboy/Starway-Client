@@ -10,6 +10,7 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 MissionTypeCode;
+		public Boolean CompleteBool;
 		public Int32 TypeConnectCode;
 		public Int32 BundleType;
 		public Int32 MissionBundle;
