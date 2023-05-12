@@ -22,7 +22,6 @@ namespace Snowballs.Sheets.Data
 		public Int32 ProductID;
 		public Int32 DaillyBonusID;
 		public Int32 PassID;
-		public Int32 CollectingEventID;
 
 		public LobbyIconResource GetLobbyIconResourceByIconBgImage()
 		{
@@ -53,11 +52,6 @@ namespace Snowballs.Sheets.Data
 		{
 			if (PassID == default) return null;
 			return SBDataSheet.Instance.PassInfo[PassID];
-		}
-		public CollectingEventInfo GetCollectingEventInfoByCollectingEventID()
-		{
-			if (CollectingEventID == default) return null;
-			return SBDataSheet.Instance.CollectingEventInfo[CollectingEventID];
 		}
 	}
 }
