@@ -136,25 +136,44 @@ namespace com.snowballs.SWHJ.client.view
                         ButtonViewRefresh();
 #endregion
                         break;
-
+#region Mission
                     // 미션 아이콘인 경우.
                     case LobbyIconType.NormalMission:
-                    case LobbyIconType.EventMission:
-#region Mission
-                        ButtonViewRefresh();
+                        if ((GameStorage.MissionStorage.DailyMissionData != null && GameStorage.MissionStorage.DailyMissionData.MissionInfoSheetData != null) ||
+                            (GameStorage.MissionStorage.WeeklyMissionData != null && GameStorage.MissionStorage.WeeklyMissionData.MissionInfoSheetData != null))
+                        {
+                            ButtonViewRefresh();
 
-                        int completeCount = 0;
-                        if (completeCount == 0)
-                        {
-                            buttonView.DeActiveNewMark();
+                            int missionCompleteCount = GameStorage.MissionStorage.RewardableNormalMissionCount;
+                            if (missionCompleteCount == 0)
+                            {
+                                buttonView.DeActiveNewMark();
+                            }
+                            else
+                            {
+                                buttonView.ActiveNewMark(missionCompleteCount);
+                            }
                         }
-                        else
-                        {
-                            buttonView.ActiveNewMark(completeCount);
-                        }
-#endregion
                         break;
 
+                    // 이벤트 미션 아이콘인 경우.
+                    case LobbyIconType.EventMission:
+                        if (GameStorage.MissionStorage.EventMissionDisplayList != null && GameStorage.MissionStorage.EventMissionDisplayList.Count > 0)
+                        {
+                            ButtonViewRefresh();
+
+                            int eventMissionCompleteCount = GameStorage.MissionStorage.RewardableEventMissionCount;
+                            if (eventMissionCompleteCount == 0)
+                            {
+                                buttonView.DeActiveNewMark();
+                            }
+                            else
+                            {
+                                buttonView.ActiveNewMark(eventMissionCompleteCount);
+                            }
+                        }
+                        break;
+#endregion
                     default:
                         ButtonViewRefresh();
                         break;
