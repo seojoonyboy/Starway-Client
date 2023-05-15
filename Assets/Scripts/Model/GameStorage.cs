@@ -7987,21 +7987,17 @@ namespace com.snowballs.SWHJ.client.model
 
     public class MissionStorage : Storage
     {
-        // 일반 미션 정보 Map.
+        // 미션 정보 Map. (일일, 주간, 이벤트)
         public Dictionary<int, MissionInfo> MissionInfoMap { get; private set; }
-
-     //   public List<MissionInfoData> MissionDisplayList;
-
-        // 이벤트 미션 정보 Map.
-        public Dictionary<int, MissionInfoData> EventMissionInfoMap { get; private set; }
-
-        public List<MissionInfoData> EventMissionDisplayList;
 
         // 일일 미션 정보.
         public MissionInfoData DailyMissionData { get; private set; }
 
         // 주간 미션 정보.
         public MissionInfoData WeeklyMissionData { get; private set; }
+
+        // 이벤트 미션 정보
+        public List<EventMissionInfoData> EventMissionDisplayList;
 
         public MissionStorage()
         {
@@ -8017,6 +8013,69 @@ namespace com.snowballs.SWHJ.client.model
             // 임시임.
             SetDailyMissionData();
             SetWeeklyMissionData();
+            UpdateEventMissionDataList();
+        }
+
+        public void UpdateEventMissionDataList()
+        {
+            if (EventMissionDisplayList == null)
+            {
+                EventMissionDisplayList = new List<EventMissionInfoData>();
+            }
+            else
+            {
+                EventMissionDisplayList.Clear();
+            }
+
+            DateTime now = SBTime.Instance.ServerTime;
+
+            var enumerator = MissionInfoMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
+
+                    if (now >= data.DT_StartAt && now < data.DT_EndAt)
+                    {
+                        var eventMissionData = new EventMissionInfoData();
+                        eventMissionData.Missions = new List<MissionBundleData>();
+
+                        //  임시용!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!. (서버통신 추가 되면 수정 예정)
+
+                        eventMissionData.MissionInfoSheetData = MissionInfoMap[data.Code];
+
+                        foreach (MissionBundle bundle in eventMissionData.MissionInfoSheetData.GetBundle())
+                        {
+                            MissionBundleData missionBundleData = new MissionBundleData();
+
+                            missionBundleData.MissionBundle = bundle;
+
+                            eventMissionData.Missions.Add(missionBundleData);
+                        }
+
+                        eventMissionData.Missions.Sort((l, r) =>
+                        {
+                            return (l.MissionBundle.OrderIndex - r.MissionBundle.OrderIndex);
+                        });
+
+                        eventMissionData.SetDataDateTime = now;
+
+                        eventMissionData.MissionEndTime = data.DT_EndAt.AddSeconds(-1);
+
+                        EventMissionDisplayList.Add(eventMissionData);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            EventMissionDisplayList.Sort((l, r) =>
+            {
+                return (l.MissionInfoSheetData.OrderIndex - r.MissionInfoSheetData.OrderIndex);
+            });
         }
 
         public class MissionInfoData
@@ -8078,6 +8137,47 @@ namespace com.snowballs.SWHJ.client.model
             // 미션 종료 되는 시간.
             public DateTime MissionEndTime;
         }
+
+        public class EventMissionInfoData : MissionInfoData
+        {
+            // 배너 이미지.
+            public WWWFile.DownloadPath BannerImage { get { return TextureController.GetTexturePath(MissionInfoSheetData.GetMissionResourceByBannerResource()); } }
+
+            // 해더 이미지.
+            public WWWFile.DownloadPath HeaderImage { get { return TextureController.GetTexturePath(MissionInfoSheetData.GetMissionResourceByHeaderResource()); } }
+
+            // 하단 로케일.
+            public string BottomLocale { get { return LocaleController.GetLocale(MissionInfoSheetData.GetMissionLocaleByBottomLocale()); } }
+
+            // 헬프 로케일.
+            public string HelpLocale
+            {
+                get { return LocaleController.GetLocale(MissionInfoSheetData.GetMissionLocaleByHelpLocale()); }
+            }
+
+            // 올 클리어 보상이 있는지.
+            public bool IsClearReward
+            {
+                get { return (this.MissionInfoSheetData.ClearReward != 0 && this.MissionInfoSheetData.Quantity != 0); }
+            }
+
+            // 이벤트 리스트의 빨간점 표시 여부.
+            public bool IsRedDot
+            {
+                get 
+                {
+                    foreach (MissionBundleData missionBundleData in Missions)
+                    {
+                        if (missionBundleData.status == MissionStatusType.Receivable)
+                        {
+                           return true;
+                        }
+                    }
+                    return false;
+                }
+            }
+        }
+
 
         public class MissionBundleData
         {
@@ -8175,11 +8275,11 @@ namespace com.snowballs.SWHJ.client.model
             });
 
             DateTime now = SBTime.Instance.ServerTime;
-            DailyMissionData.SetDataDateTime = now;
+            WeeklyMissionData.SetDataDateTime = now;
 
             DateTime today = new DateTime(now.Year, now.Month, now.Day);
 
-            DailyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday).AddSeconds(-1);
+            WeeklyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday).AddSeconds(-1);
         }
 
         public static DateTime GetNextWeekday(DateTime today, DayOfWeek day)
