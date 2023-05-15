@@ -10,6 +10,7 @@ using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 using CardSkill = Snowballs.Sheets.Data.CardSkill;
 
 namespace com.snowballs.Controller
@@ -174,12 +175,15 @@ namespace com.snowballs.Controller
             args.tailPrefab = tailPrefab;
             args.isScoreModeSelected = isScoreModeSelected;
             
-            StartCoroutine(this.AttackCardSkill(args));
+            AttackCardSkill(args).Forget();
+            //StartCoroutine(this.AttackCardSkill(args));
         }
 
         private bool isSkillCanceled = false;
-        private IEnumerator AttackCardSkill(Params args)
+        private async UniTaskVoid AttackCardSkill(Params args)
         {
+            if (this.stage.IsCleared) throw new OperationCanceledException();
+            
             this.isSkillCanceled = false;
             
             List<Cell> cells = getNormalCells();
@@ -198,7 +202,8 @@ namespace com.snowballs.Controller
                     this.stageController.lockInput = false;
                 });
                 
-                yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
+                await UniTask.WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
+                //yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
                 this.ingameController.SkillFocusModeOff();
 
                 //스킬 실제 사용시
@@ -209,7 +214,8 @@ namespace com.snowballs.Controller
                     this.ingameController.SkillActiveAnim(() =>
                     {
                         SkillLog.Instance.UseCard(args.cardSkillSet);
-                        StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
+                        SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell).Forget();
+                        //StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
                     });
                 }
                 else
@@ -235,11 +241,12 @@ namespace com.snowballs.Controller
             return this.selectedCell != null;
         }
         
-        private IEnumerator SetCardSkillBlock(BlockType type,Params args,Cell cell)
+        private async UniTaskVoid SetCardSkillBlock(BlockType type,Params args,Cell cell)
         {
             StageController sc = this.stageController;
             
-            yield return new WaitUntil( ()=>cell.block!=null);
+            //yield return new WaitUntil( ()=>cell.block!=null);
+            await UniTask.WaitUntil(()=>cell.block!=null);
             Block oldBlock = cell.block;
             
             oldBlock.state = BlockState.Floating;
@@ -281,10 +288,12 @@ namespace com.snowballs.Controller
                             });
                     }
 
-                    yield return new WaitUntil(() => isFinishedMove);
+                    await UniTask.WaitUntil(() => isFinishedMove);
+                    //yield return new WaitUntil(() => isFinishedMove);
                 }
 
-                yield return StartCoroutine(controller.Explode());
+                await controller.Explode();
+                //yield return StartCoroutine(controller.Explode());
                 cell.block = null;
 
                 // 카드 스킬 블록을 생성한 후.
