@@ -12,10 +12,9 @@ namespace Snowballs.Sheets.Data
 		public Int32 MissionTypeCode;
 		public Boolean CompleteBool;
 		public Int32 TypeConnectCode;
-		public Int32 BundleType;
 		public Int32 MissionBundle;
 		public Int32 MissionLocale;
-		public Int32 Missionicon;
+		public Int32 MissionIcon;
 
 		public MissionType GetMissionTypeByMissionTypeCode()
 		{
@@ -32,10 +31,10 @@ namespace Snowballs.Sheets.Data
 			if (MissionLocale == default) return null;
 			return SBDataSheet.Instance.MissionLocale[MissionLocale];
 		}
-		public MissionResource GetMissionResourceByMissionicon()
+		public MissionResource GetMissionResourceByMissionIcon()
 		{
-			if (Missionicon == default) return null;
-			return SBDataSheet.Instance.MissionResource[Missionicon];
+			if (MissionIcon == default) return null;
+			return SBDataSheet.Instance.MissionResource[MissionIcon];
 		}
 	}
 }
