@@ -675,13 +675,23 @@ namespace com.snowballs.SWHJ.presenter
         // 노말 미션 버튼 클릭.
         private void OnNormalMissionBtnClicked(int arg, object selfObj)
         {
+            SBDebug.LogColor(Color.yellow, "OnNormalMissionBtnClicked");
 
+            // 서버 통신 추가 필요.
+
+            // 서버 통신 완료됐다고 치고, 팝업 오픈!
+            // Todo...
         }
 
-        // 노말 미션 버튼 클릭.
+        // 이벤트 미션 버튼 클릭.
         private void OnEventMissionBtnClicked(int arg, object selfObj)
         {
+            SBDebug.LogColor(Color.green, "OnEventMissionBtnClicked");
 
+            // 서버 통신 추가 필요.
+
+            // 서버 통신 완료됐다고 치고, 팝업 오픈!
+            // Todo...
         }
 
         //global event

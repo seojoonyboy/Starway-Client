@@ -141,6 +141,8 @@ namespace com.snowballs.SWHJ.client.view
                     case LobbyIconType.NormalMission:
                     case LobbyIconType.EventMission:
 #region Mission
+                        ButtonViewRefresh();
+
                         int completeCount = 0;
                         if (completeCount == 0)
                         {
