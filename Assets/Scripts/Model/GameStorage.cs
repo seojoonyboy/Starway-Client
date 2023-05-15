@@ -7990,18 +7990,14 @@ namespace com.snowballs.SWHJ.client.model
         // 미션 정보 Map. (일일, 주간, 이벤트)
         public Dictionary<int, MissionInfo> MissionInfoMap { get; private set; }
 
-     //   public List<MissionInfoData> MissionDisplayList;
-
-        // 이벤트 미션 정보 Map.
-       // public Dictionary<int, Eventm> EventMissionInfoMap { get; private set; }
-
-        public List<EventMissionInfoData> EventMissionDisplayList;
-
         // 일일 미션 정보.
         public MissionInfoData DailyMissionData { get; private set; }
 
         // 주간 미션 정보.
         public MissionInfoData WeeklyMissionData { get; private set; }
+
+        // 이벤트 미션 정보
+        public List<EventMissionInfoData> EventMissionDisplayList;
 
         public MissionStorage()
         {
@@ -8017,6 +8013,7 @@ namespace com.snowballs.SWHJ.client.model
             // 임시임.
             SetDailyMissionData();
             SetWeeklyMissionData();
+            UpdateEventMissionDataList();
         }
 
         public void UpdateEventMissionDataList()
