@@ -129,7 +129,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7913991358621730431}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -254,7 +254,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 509973948101687453, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 509973948101687453, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingOrder
@@ -270,7 +270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4999076550540710308, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4999076550540710308, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingOrder
@@ -286,7 +286,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5233776880458075801, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5233776880458075801, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingOrder
@@ -302,7 +302,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5470938412310293093, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5470938412310293093, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingOrder
@@ -318,7 +318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8093476656420541804, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8093476656420541804, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingOrder
@@ -330,7 +330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8093476656866701640, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8093476656866701640, guid: cc8f036d1c2f6904f9850ea96132a541, type: 3}
       propertyPath: m_SortingOrder
