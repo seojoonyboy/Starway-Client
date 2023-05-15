@@ -680,6 +680,24 @@ namespace com.snowballs.SWHJ.presenter
             // 서버 통신 추가 필요.
 
             // 서버 통신 완료됐다고 치고, 팝업 오픈!
+
+            MissionPopup.Params p = new MissionPopup.Params();
+
+            MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
+
+            p.title = mission.DailyMissionData.TitleLocale;
+            p.titleImage = mission.DailyMissionData.TitleImage;
+            p.timeFunc = () =>
+            {
+                return SBTime.Instance.ServerTime;
+            };
+            p.endTime = mission.DailyMissionData.MissionEndTime;
+            p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
+            p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
+            p.rewardIcon = mission.DailyMissionData.ClearRewardImage;            
+            p.rewardTitleTop = LocaleController.GetMissionLocale(1);
+
+            Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
             // Todo...
         }
 
@@ -691,6 +709,8 @@ namespace com.snowballs.SWHJ.presenter
             // 서버 통신 추가 필요.
 
             // 서버 통신 완료됐다고 치고, 팝업 오픈!
+            EventMissionInfoPopup.Params p = new EventMissionInfoPopup.Params();
+            Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });
             // Todo...
         }
 
@@ -2491,6 +2511,28 @@ namespace com.snowballs.SWHJ.presenter
             {
                 
             });
+        }
+
+        public void onMissionTest()
+        {
+            MissionPopup.Params p = new MissionPopup.Params();
+
+            MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
+
+            p.title = mission.DailyMissionData.TitleLocale;
+            p.titleImage = mission.DailyMissionData.TitleImage;
+            p.timeFunc = () =>
+            {
+                return SBTime.Instance.ServerTime;
+            };
+            p.endTime = mission.DailyMissionData.MissionEndTime;
+            p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
+            p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
+            p.rewardIcon = mission.DailyMissionData.ClearRewardImage;
+            //p.rewardTitleTop = "(누적) 일일 미션 모두 클리어";
+            p.rewardTitleTop = LocaleController.GetMissionLocale(1);
+
+            Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
         }
     }
 }
