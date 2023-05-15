@@ -218,9 +218,9 @@ public class InGameController : BaseController
         //GameStorage.PlayerStorage.Diamond = 0;
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
-        bool isBetaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
-        this.testButtonGroup.SetActive(isBetaServer && isTestStageMode);
-        if (isBetaServer)
+        bool isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
+        this.testButtonGroup.SetActive(!isLiveServer && isTestStageMode);
+        if (!isLiveServer)
         {
             this.testButtonGroup.transform.Find("StageNumberText").GetComponent<TextMeshProUGUI>().text
                 = this.stage.name;

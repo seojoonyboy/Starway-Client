@@ -223,8 +223,8 @@ namespace com.snowballs.SWHJ.client.view
         
         public void InitTestStageBtn()
         {
-            var isAlphaServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("beta");
-            this.testStageBtn.SetActive(isAlphaServer);
+            var isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
+            this.testStageBtn.SetActive(!isLiveServer);
         }
     }
 }
