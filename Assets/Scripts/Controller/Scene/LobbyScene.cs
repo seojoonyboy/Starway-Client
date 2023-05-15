@@ -2528,8 +2528,7 @@ namespace com.snowballs.SWHJ.presenter
             p.endTime = mission.DailyMissionData.MissionEndTime;
             p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
             p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
-            p.rewardIcon = mission.DailyMissionData.ClearRewardImage;
-            //p.rewardTitleTop = "(누적) 일일 미션 모두 클리어";
+            p.rewardIcon = mission.DailyMissionData.ClearRewardImage;            
             p.rewardTitleTop = LocaleController.GetMissionLocale(1);
 
             Popup.Load("Mission/MissionPopup", p, (popup, result) => { });

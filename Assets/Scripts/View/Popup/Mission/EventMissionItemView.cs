@@ -16,6 +16,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
         this._data = info;
     }
 
+    //이벤트 미션 상세 페이지 팝업 Open
     public void Onclick()
     {        
         CommonProcessController.PlayButtonSound();
@@ -37,6 +38,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
         });        
     }
 
+    //이벤트 미션 상세 정보 팝업 창
     public void OnEventDetail()
     {
         EventDetailPopup.Params p = new EventDetailPopup.Params();

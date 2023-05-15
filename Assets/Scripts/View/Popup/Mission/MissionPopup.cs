@@ -3,7 +3,9 @@ using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MissionPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -16,14 +18,36 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private GameObject sceneAppearEffectImage;
 
+    [SerializeField] private TextMeshProUGUI missionTitle;
+    [SerializeField] private RawImage titleImage;
+    [SerializeField] private TextMeshProUGUI missionTime;
+    [SerializeField] private TextMeshProUGUI rewardTitle;
+    [SerializeField] private TextMeshProUGUI rewardQuantity;
+    [SerializeField] private TextMeshProUGUI rewardTopTitle;
+    [SerializeField] private RawImage rewardImage;
+    [SerializeField] private TextMeshProUGUI allCount;
+
+
     public GameObject sceneAppear => sceneAppearEffectImage;
 
     private List<Info> _data;
 
+    
+
 
     public new class Params : Popup.Params
     {
+        public string title;
+        public WWWFile.DownloadPath titleImage;
 
+        public Func<DateTime> timeFunc;
+        public DateTime endTime;
+        public string rewardTopTitle;
+        public string rewardTitle;
+        public string rewardTitleTop;
+        public int rewardQuantity;
+        public WWWFile.DownloadPath rewardIcon;
+        public int allClearCount;
     }
 
     // Start is called before the first frame update
@@ -34,11 +58,84 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+
+        Params pB = this.paramBuffer as MissionPopup.Params;
+
+        missionTitle.text = pB.title;
+        titleImage.SetTexture(pB.titleImage);
+        rewardTitle.text = pB.rewardTitle;
+        rewardQuantity.text = "x" + pB.rewardQuantity.ToString();
+        rewardImage.SetTexture(pB.rewardIcon);
+        rewardTopTitle.text = pB.rewardTitleTop;
+
+        var now = pB.timeFunc();
+        var remainingTime = pB.endTime - now;
+
+        if (remainingTime.TotalDays >= 1)
+        {
+            this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+        }
+        else
+        {
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
+
+            CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, pB));
+        }
+
         base.OnOpen();
 
         scroller.Delegate = this;
 
         this.LoadData();
+    }
+
+    IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)
+    {
+        var wfef = new WaitForEndOfFrame();
+
+        DateTime now;
+        TimeSpan remainingTime;
+        do
+        {
+            now = param.timeFunc();
+
+            if (now <= param.endTime)
+            {
+                remainingTime = param.endTime - now;
+                this.UpdateSeasonRemainingTime(remainingTime);
+            }
+            else
+            {
+                //this.SetEndTime();
+            }
+            yield return wfef;
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (now <= param.endTime);
+
+        // this.SetEndTime();
+    }
+
+    void UpdateSeasonRemainingTime(TimeSpan time)
+    {
+        if (time.Hours >= 1)
+        {
+            this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
+        }
+        else
+        {
+            if (time.Minutes >= 1)
+            {
+                this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), time.Minutes, time.Seconds);
+            }
+            else
+            {
+                this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
+            }
+        }
     }
 
     private void LoadData()

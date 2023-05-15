@@ -297,6 +297,40 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetMissionLocale(int code)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage != null)
+            {
+                if (SBDataSheet.Instance.MissionLocale.ContainsCode(code))
+                {
+                    switch (GameStorage.PlayerStorage.Locale)
+                    {
+                        case "ko":
+                            result = SBDataSheet.Instance.MissionLocale[code].KoKR;
+                            break;
+                        case "en":
+                            result = SBDataSheet.Instance.MissionLocale[code].EnUS;
+                            break;
+                        case "jp":
+                            result = SBDataSheet.Instance.MissionLocale[code].JaJP;
+                            break;
+                        case "th":
+                            result = SBDataSheet.Instance.MissionLocale[code].ThTH;
+                            break;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
+
+
     public static string GetLocale(CardProfileLocale locale)
     {
         string result = string.Empty;
