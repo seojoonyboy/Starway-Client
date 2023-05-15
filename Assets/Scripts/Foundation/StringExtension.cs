@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace com.snowballs.SWHJ.Foundation
@@ -48,6 +49,19 @@ namespace com.snowballs.SWHJ.Foundation
             }
 
             return (value == 0) ? "0" : string.Format(format, value);
+        }
+
+        public static string SetStringFormat<T>(this string str, T y)
+        {
+            return string.Format(str, y);
+        }
+
+        public static void SetStringFormat<T>(this TextMeshProUGUI original, string str, T y)
+        {
+            if (original)
+            {
+                original.text = string.Format(str, y);
+            }
         }
     }
 }

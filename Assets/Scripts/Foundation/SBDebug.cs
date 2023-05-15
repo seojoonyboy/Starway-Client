@@ -24,6 +24,34 @@ public class SBDebug
     {
         Debug.unityLogger.Log(TAG, string.Format(msg, args));
     }
+
+    /// <summary>
+    /// ex) SBDebug.LogColor(Color.red, Log Message);
+    /// </summary>
+    /// <param name="color">UnityEngine.Color</param>
+    /// <param name="msg">Log Message</param>
+    /// <param name="args">Parameter</param>
+    [System.Diagnostics.Conditional("SBDebug")]
+    public static void LogColor(Color color, string msg, params object[] args)
+    {
+        string c = ColorUtility.ToHtmlStringRGBA(color);
+        string log = string.Format("<color=#{0}>{1}</color>", c , string.Format(msg, args));
+
+        Debug.unityLogger.Log(TAG, log);
+    }
+
+    /// <summary>
+    ///  ex) SBDebug.LogColor("#9ED6C0", Log Message);
+    /// </summary>
+    /// <param name="hexColor">Hex Color</param>
+    /// <param name="msg">Log Message</param>
+    /// <param name="args">Parameter</param>
+    [System.Diagnostics.Conditional("SBDebug")]
+    public static void LogColor(string hexColor, string msg, params object[] args)
+    {
+        string log = string.Format("<color={0}>{1}</color>", hexColor, string.Format(msg, args));
+        Debug.unityLogger.Log(TAG, log);
+    }
     #endregion
 
 

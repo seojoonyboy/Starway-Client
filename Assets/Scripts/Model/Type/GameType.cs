@@ -250,4 +250,11 @@ namespace com.snowballs.SWHJ.type
 		NormalMission = 7,
 		EventMission = 8,
     }
+
+	public enum MissionStatusType
+    {
+		NotAchieve = 1,  // 달성하지 못 한 상태.
+		Receivable = 2,   // 달성해서 보상을 받을 수 있는 상태.
+		Complete = 3,    // 달성해서 보상까지 받은 상태.
+	}
 }

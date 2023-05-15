@@ -7987,7 +7987,15 @@ namespace com.snowballs.SWHJ.client.model
 
     public class MissionStorage : Storage
     {
-        public Dictionary<int, MissionInfoData> MissionInfoMap { get; private set; }
+        // 일반 미션 정보 Map.
+        public Dictionary<int, MissionInfo> MissionInfoMap { get; private set; }
+
+     //   public List<MissionInfoData> MissionDisplayList;
+
+        // 이벤트 미션 정보 Map.
+        public Dictionary<int, MissionInfoData> EventMissionInfoMap { get; private set; }
+
+        public List<MissionInfoData> EventMissionDisplayList;
 
         // 일일 미션 정보.
         public MissionInfoData DailyMissionData { get; private set; }
@@ -7997,11 +8005,117 @@ namespace com.snowballs.SWHJ.client.model
 
         public MissionStorage()
         {
-            MissionInfoMap = new Dictionary<int, MissionInfoData>();
+            var missionInfoSheetData = SBDataSheet.Instance.MissionInfo;
+
+            MissionInfoMap = new Dictionary<int, MissionInfo>();
+
+            foreach (MissionInfo data in missionInfoSheetData.Values)
+            {
+                MissionInfoMap.Add(data.Code, data);
+            }
+
+            // 임시임.
+            SetDailyMissionData();
+            SetWeeklyMissionData();
         }
 
         public class MissionInfoData
         {
+            public MissionInfo MissionInfoSheetData; // MissionInfo 시트 데이터.
+
+            public string TitleLocale { get { return LocaleController.GetLocale(MissionInfoSheetData.GetMissionLocaleByTitleLocale()); } }
+
+            public WWWFile.DownloadPath TitleImage { get { return TextureController.GetTexturePath(MissionInfoSheetData.GetMissionResourceByTitleImage()); } }
+
+
+            // 올 클리어 보상 상태.
+            public MissionStatusType ClearStatus; // 추가 수정 해야함.
+
+            // 올 클리어 보상 아이템 이미지.
+            public WWWFile.DownloadPath ClearRewardImage { get { return TextureController.GetTexturePath(MissionInfoSheetData.GetItemProductionByClearReward().GetItemResourceByIconImage());  } }
+
+            // 올 클리어 보상 아이템 수량.
+            public int ClearRewardQuantity {  get { return MissionInfoSheetData.Quantity; } }
+
+            // 올 클리어 보상 아이템 타이틀.
+            public string ClearRewardTitle { get { return LocaleController.GetLocale(MissionInfoSheetData.GetItemProductionByClearReward().GetItemLocaleByNameLocale()); } }
+
+            // 올 클리어 보상 아이템이 박스 아이템인지.
+            public bool IsClearRewardBoxItem { get { return (ItemDataItemType)MissionInfoSheetData.GetItemProductionByClearReward().ItemType == ItemDataItemType.ItemBox ||
+                                                                                   (ItemDataItemType)MissionInfoSheetData.GetItemProductionByClearReward().ItemType == ItemDataItemType.ItemRandomBox; } }
+
+            // 올 클리어 보상 아이템이 박스 아이템이면 아이템 리스트.
+            public List<ItemBox> ClearRewardBoxItems { get { return MissionInfoSheetData.GetItemProductionByClearReward().GetBoxBundle(); } }
+
+
+            // 올 클리어 클리어 총 개수.
+            public int ClearAllCount { get { return Missions.Count; } }
+
+            // 클리어 한 미션 개수.
+            public int ClearCount 
+            { 
+                get 
+                {
+                    int count = 0;
+
+                    foreach(MissionBundleData missionBundleData in Missions)
+                    {
+                        if(missionBundleData.status == MissionStatusType.Complete)
+                        {
+                            count++;
+                        }
+                    }
+                    return count;
+                } 
+            }
+
+            // 하위 미션 정보들.
+            public List<MissionBundleData> Missions; 
+
+            // 정보 받아온(Set 한) 시간.
+            public DateTime SetDataDateTime; 
+
+            // 미션 종료 되는 시간.
+            public DateTime MissionEndTime;
+        }
+
+        public class MissionBundleData
+        {
+            public MissionBundle MissionBundle;   
+
+            public string Title { get { return string.Format(LocaleController.GetLocale(MissionBundle.GetMissionConditionByMissionCondition().GetMissionLocaleByMissionLocale()), MissionBundle.MissionCount);  } }
+
+            // 보상 아이템 이미지.
+            public WWWFile.DownloadPath RewardImage { get { return TextureController.GetTexturePath(MissionBundle.GetItemProductionByReward().GetItemResourceByIconImage()); } }
+
+            // 보상 아이템 수량.
+            public int Quantity { get { return MissionBundle.Quantity; } }
+
+            // 보상 아이템 타이틀.
+            public string RewardTitle { get { return LocaleController.GetLocale(MissionBundle.GetItemProductionByReward().GetItemLocaleByNameLocale()); } }
+
+            // 보상 아이템이 박스 아이템인지.
+            public bool IsRewardBoxItem
+            {
+                get
+                {
+                    return (ItemDataItemType)MissionBundle.GetItemProductionByReward().ItemType == ItemDataItemType.ItemBox ||
+                                                  (ItemDataItemType)MissionBundle.GetItemProductionByReward().ItemType == ItemDataItemType.ItemRandomBox;
+                }
+            }
+
+            // 올 클리어 보상 아이템이 박스 아이템이면 아이템 리스트.
+            public List<ItemBox> RewardBoxItems { get { return MissionBundle.GetItemProductionByReward().GetBoxBundle(); } }
+
+
+            // 미션 달성 카운트.
+            public long MissionCount { get { return MissionBundle.MissionCount; } }
+
+            // 현재 달성 한 카운트(값).
+            public int ProgressValue;
+
+            // 현재 상태.
+            public MissionStatusType status;
 
         }
 
@@ -8009,12 +8123,76 @@ namespace com.snowballs.SWHJ.client.model
         public void SetDailyMissionData()
         {
             DailyMissionData = new MissionInfoData();
+            DailyMissionData.Missions = new List<MissionBundleData>();
+
+            //  임시용!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!. (서버통신 추가 되면 수정 예정)
+
+            DailyMissionData.MissionInfoSheetData = MissionInfoMap[1];
+
+            foreach (MissionBundle bundle in DailyMissionData.MissionInfoSheetData.GetBundle())
+            {
+                MissionBundleData missionBundleData = new MissionBundleData();
+
+                missionBundleData.MissionBundle = bundle;
+
+                DailyMissionData.Missions.Add(missionBundleData);
+            }
+
+            DailyMissionData.Missions.Sort((l, r) =>
+            {
+                return (l.MissionBundle.OrderIndex - r.MissionBundle.OrderIndex);
+            });
+
+            DateTime now = SBTime.Instance.ServerTime;
+            DailyMissionData.SetDataDateTime = now;
+
+            DailyMissionData.MissionEndTime = new DateTime(now.Year, now.Month, now.Day).AddDays(1).AddSeconds(-1);
         }
+
 
         // 주간 미션 데이터 셋팅.
         public void SetWeeklyMissionData()
         {
             WeeklyMissionData = new MissionInfoData();
+            WeeklyMissionData.Missions = new List<MissionBundleData>();
+
+            //  임시용!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!. (서버통신 추가 되면 수정 예정)
+
+            WeeklyMissionData.MissionInfoSheetData = MissionInfoMap[2];
+
+            foreach (MissionBundle bundle in WeeklyMissionData.MissionInfoSheetData.GetBundle())
+            {
+                MissionBundleData missionBundleData = new MissionBundleData();
+
+                missionBundleData.MissionBundle = bundle;
+
+                WeeklyMissionData.Missions.Add(missionBundleData);
+            }
+
+            WeeklyMissionData.Missions.Sort((l, r) =>
+            {
+                return (l.MissionBundle.OrderIndex - r.MissionBundle.OrderIndex);
+            });
+
+            DateTime now = SBTime.Instance.ServerTime;
+            DailyMissionData.SetDataDateTime = now;
+
+            DateTime today = new DateTime(now.Year, now.Month, now.Day);
+
+            DailyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday).AddSeconds(-1);
+        }
+
+        public static DateTime GetNextWeekday(DateTime today, DayOfWeek day)
+        {
+            int daysUntilMonday = ((int)DayOfWeek.Monday - (int)today.DayOfWeek + 7) % 7;
+
+            DateTime nextMonday = today.AddDays(daysUntilMonday);
+
+            if (nextMonday == today)
+            {
+                nextMonday = nextMonday.AddDays(7);
+            }
+            return nextMonday;
         }
 
         // 현재 Storage에 셋팅 된 데이터가 현재 날짜의 일일 미션 데이터가 맞는지 체크 하는 함수.
