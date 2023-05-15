@@ -8183,7 +8183,21 @@ namespace com.snowballs.SWHJ.client.model
         {
             public MissionBundle MissionBundle;   
 
-            public string Title { get { return string.Format(LocaleController.GetLocale(MissionBundle.GetMissionConditionByMissionCondition().GetMissionLocaleByMissionLocale()), MissionBundle.MissionCount);  } }
+            public string Title 
+            {
+                get
+                {
+                    string missionLocale = LocaleController.GetLocale(MissionBundle.GetMissionConditionByMissionCondition().GetMissionLocaleByMissionLocale());
+                    if (missionLocale.Contains("{0}"))
+                    {
+                        return string.Format(LocaleController.GetLocale(MissionBundle.GetMissionConditionByMissionCondition().GetMissionLocaleByMissionLocale()), MissionBundle.MissionCount);
+                    }
+                    else
+                    {
+                        return missionLocale;
+                    }
+                } 
+            }
 
             // 보상 아이템 이미지.
             public WWWFile.DownloadPath RewardImage { get { return TextureController.GetTexturePath(MissionBundle.GetItemProductionByReward().GetItemResourceByIconImage()); } }
