@@ -45,6 +45,16 @@ namespace com.snowballs.SWHJ.client.view
             {
                 var viewMode = LastPopup.GetViewMode();
                 GoodsView.Instance.ChangeTopView(viewMode);
+
+                if(viewMode == GoodsView.ViewMode.None)
+                {
+                    GoodsView.Instance.SetCanvasDefault();
+                }
+                else
+                {
+                    GoodsView.Instance.SetCanvasModal();
+                }
+
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
             }
             else

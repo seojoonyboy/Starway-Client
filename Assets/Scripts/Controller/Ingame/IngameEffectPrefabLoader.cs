@@ -105,9 +105,9 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
                     else if (blockType == BlockType.TopiarySpring) { targetCode = 704; }
                     
                     missionBlock = IngameEffectPrefabLoader.MISSION_BLOCK_EFFECT_ROOT_PATH + 
-                                   targetCode +
+                                   "Default" +
                                    "/Explode/Fx_Block_Pang_" + 
-                                   targetCode;
+                                   "Default";
                     
                     targetPrefab = Resources.Load<GameObject>(missionBlock);
                     if(targetPrefab == null) SBDebug.LogError(missionBlock);

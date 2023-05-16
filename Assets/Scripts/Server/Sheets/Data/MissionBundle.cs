@@ -13,6 +13,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 OrderIndex;
 		public Int32 MissionCondition;
 		public Int64 MissionCount;
+		public Boolean AccumulatedBool;
 		public Int32 Reward;
 		public Int32 Quantity;
 
