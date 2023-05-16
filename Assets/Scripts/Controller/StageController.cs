@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using UnityEngine;
 using Newtonsoft.Json.Linq;
 
@@ -9,6 +10,7 @@ using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view.ingame;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -37,7 +39,7 @@ public class StageController : BaseController
     // 첫 터치 셀 임시 보관용
     private Cell fromCell = null;
     // 매치와 중력효과 코루틴
-    private Coroutine coMatchAndGravity = null;
+    private UniTaskVoid? coMatchAndGravity;
 
     // 데쉬보드 업데이트용 델리게이트
     public delegate void DelegateController(StageController self);
@@ -346,18 +348,21 @@ public class StageController : BaseController
         }
 
         // 중력효과 적용
-        this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+        this.coMatchAndGravity = this.MatchAndGravity();
     }
-
+    
     public void InitStage(JObject obj)
     {
+        var cancel = new CancellationTokenSource();
         // 랜덤용
         System.Random random = new System.Random();
 
         // 중간값 초기화
         this.fromCell = null;
         if (null != this.coMatchAndGravity)
-            StopCoroutine(this.coMatchAndGravity);
+            cancel.Cancel();
+            //this.coMatchAndGravity.
+            //StopCoroutine(this.coMatchAndGravity);
         this.hintController.Unselect();
 
         // BlockController.gravityCount = 0;
@@ -1903,7 +1908,7 @@ public class StageController : BaseController
         }
     }
 
-    public IEnumerator MatchAndGravity()
+    public async UniTaskVoid MatchAndGravity()
     {
         this.dirtyCount++;
         this.gravityStackCount++;
@@ -1914,14 +1919,15 @@ public class StageController : BaseController
             //     yield break;
 
             // 앞서 이동 진행을 마무리 한 후, 재 계산으로 들어간다.
-            yield return new WaitUntil(() => 0 == BlockController.gravityCount);
+            await UniTask.WaitUntil(() => 0 == BlockController.gravityCount);
+            //yield return new WaitUntil(() => 0 == BlockController.gravityCount);
 
             for (;;) {
 
                 this.hintController.Unselect();
 
                 if (this.isGraviting)
-                    yield break;
+                    throw new OperationCanceledException();
 
                 this.isGraviting = true;
                 try {
@@ -1940,12 +1946,14 @@ public class StageController : BaseController
                             Block specialBlock = this.AttackNormal(result);
                             if (null != specialBlock) {
                                 // 생성 후 약간의 지연이 필요하다.
-                                yield return new WaitForSeconds(0.2f);
+                                await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+                                //yield return new WaitForSeconds(0.2f);
                                 this.dirtyCount++;
                             }
                         }
                         // 일반매칭 후 중력효과 발휘까지 대기 시간
-                        yield return new WaitForSeconds(0.2f);
+                        await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+                        //yield return new WaitForSeconds(0.2f);
                     }
 
                     ////////// GRAVITING /////////
@@ -2116,7 +2124,8 @@ public class StageController : BaseController
                         }
 
                         // 턴 하나를 끝냈다.
-                        yield break;
+                        throw new OperationCanceledException();
+                        //yield break;
                     }
 
                 } finally {
@@ -2124,7 +2133,8 @@ public class StageController : BaseController
                 }
 
                 // 중력효과가 완료될 때까지 대기
-                yield return new WaitUntil(() => 0 == BlockController.gravityCount);
+                await UniTask.WaitUntil(() => 0 == BlockController.gravityCount);
+                //yield return new WaitUntil(() => 0 == BlockController.gravityCount);
 
             } // for (;;)
 
@@ -2267,8 +2277,9 @@ public class StageController : BaseController
                 this.stage.TurnCountDown();
             
             yield return StartCoroutine(this.AttackSpecial(cells[0]));
-            
-            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+
+            this.coMatchAndGravity = this.MatchAndGravity();
+                //StartCoroutine(this.MatchAndGravity());
             
             this.UpdateDashboard();
         }
@@ -2356,7 +2367,7 @@ public class StageController : BaseController
 
                 // 1번블럭을 터트린다.
                 yield return StartCoroutine(this.AttackSpecial(cells[1]));
-                this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+                this.coMatchAndGravity = this.MatchAndGravity();
                 
                 BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
 
@@ -2470,7 +2481,7 @@ public class StageController : BaseController
                 meSpecial.block.attr = BlockAttr.Movable;
                 yield return StartCoroutine(this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks));
             }
-            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+            this.coMatchAndGravity = this.MatchAndGravity();
             
             BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
         }
@@ -2524,7 +2535,7 @@ public class StageController : BaseController
             // 특수블록을 터트리고 중력효과까지 진행시킨다.
             yield return StartCoroutine(this.AttackSpecial(cells[1]));
 
-            this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+            this.coMatchAndGravity = this.MatchAndGravity();
             
             BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
         }
@@ -2583,7 +2594,7 @@ public class StageController : BaseController
                     // yield return new WaitForSeconds(duration + 0.1f);
 
                     // 매칭을 진행한다.
-                    this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+                    this.coMatchAndGravity = this.MatchAndGravity();
 
                     BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
                     
@@ -2615,7 +2626,7 @@ public class StageController : BaseController
             }
         }
         
-        this.coMatchAndGravity = StartCoroutine(this.MatchAndGravity());
+        this.coMatchAndGravity = this.MatchAndGravity();
         
         void _CheckStartDate() {
             if (DateTime.MinValue == this.stage.startDate)
