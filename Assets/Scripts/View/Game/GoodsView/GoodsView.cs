@@ -89,7 +89,10 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text heartGetCount;
         [SerializeField] private Animation getHeartAnim;
-        
+
+
+        [SerializeField] private Canvas goodsCanvas;
+
         public Vector3 GoldIconPos
         {
             get
@@ -374,6 +377,18 @@ namespace com.snowballs.SWHJ.client.view
             
             this.mailBox.SetActive(isActiveMailBox);
             this.Show(sP);
+        }
+
+        public void SetCanvasModal()
+        {
+            this.goodsCanvas.sortingLayerName = "IngameModal";
+            this.goodsCanvas.sortingOrder = 201;
+        }
+
+        public void SetCanvasDefault()
+        {
+            this.goodsCanvas.sortingLayerName = "UI";
+            this.goodsCanvas.sortingOrder = 0;
         }
 
         public void Show(ShowParam p)
