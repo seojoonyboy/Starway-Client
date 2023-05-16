@@ -108,7 +108,8 @@ public class WorkerController : BaseController
 
     public void OnClickMATCHANDGRAVITY()
     {
-        StartCoroutine(BaseController.stageController.MatchAndGravity());
+        BaseController.stageController.MatchAndGravity().Forget();
+        //StartCoroutine(BaseController.stageController.MatchAndGravity());
     }
 
     public void OnClickLOG()
