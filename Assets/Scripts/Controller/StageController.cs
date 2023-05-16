@@ -2435,10 +2435,11 @@ public class StageController : BaseController
                 youNormal = cells[0];
             }
 
+            var checkBlock = !((cells[0].block.IsSkill && cells[1].block.IsNormal) || (cells[0].block.IsNormal && cells[1].block.IsSkill));
+            
             if (!InGameController.isScoreModeSelected)
             {
-                if (!((cells[0].block.IsSkill && cells[1].block.IsNormal) ||
-                      (cells[0].block.IsNormal && cells[1].block.IsSkill)))
+                if (checkBlock && cells[0].block!=null && cells[1].block!=null )
                 {
                     this.stage.TurnCountDown();
                 }
