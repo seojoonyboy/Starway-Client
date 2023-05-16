@@ -8201,7 +8201,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 미션 타이틀 이미지.
-            public WWWFile.DownloadPath TitleImage { get { return TextureController.GetTexturePath(MissionBundle.GetMissionConditionByMissionCondition().GetMissionResourceByMissionicon()); } }
+            public WWWFile.DownloadPath TitleImage { get { return TextureController.GetTexturePath(MissionBundle.GetMissionConditionByMissionCondition().GetMissionResourceByMissionIcon()); } }
 
             // 보상 아이템 이미지.
             public WWWFile.DownloadPath RewardImage { get { return TextureController.GetTexturePath(MissionBundle.GetItemProductionByReward().GetItemResourceByIconImage()); } }
