@@ -165,6 +165,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 resultKind : StageScoreState.COMPLETE,
                 score: this.parm.finalScore,
                 move: usedTurn,
+                null, // 임시임.
                 playTime : playTime
             );
         
