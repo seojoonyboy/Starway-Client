@@ -52,6 +52,10 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private GameObject dailyNewMark, weeklyNewMark;
 
+    [SerializeField] private Sprite[] headerImage;
+    [SerializeField] private Image titleHeader;
+
+
 
 
     public GameObject sceneAppear => sceneAppearEffectImage;
@@ -261,6 +265,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         weeklyOff.gameObject.SetActive(false);
         weeklyText.color = Color.black;
 
+        titleHeader.sprite = headerImage[1];
 
 
         MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
@@ -308,6 +313,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         weeklyOn.gameObject.SetActive(false);
         weeklyOff.gameObject.SetActive(true);
         weeklyText.color = Color.white;
+
+        titleHeader.sprite = headerImage[0];
 
         MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
 
