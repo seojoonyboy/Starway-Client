@@ -283,7 +283,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameNotCorrectItemValue</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -291,7 +291,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameNotCorrectBuyNo</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -351,7 +351,15 @@ namespace Snowballs.Network.Dto
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
-		GameAlreadyPremiumPass = 1210,
+		GameAlreadyPremiumPass = 1211,
+
+		/// <summary>
+		/// <para>GameNotPremiumPass</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotPremiumPass = 1212,
 
 		/// <summary>
 		/// <para>GameNotSubscription</para>
@@ -371,8 +379,8 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameVerifyGoogleReceiptRequestFail</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameVerifyGoogleReceiptRequestFail = 1251,
@@ -380,22 +388,22 @@ namespace Snowballs.Network.Dto
 		/// <summary>
 		/// <para>GameGoogleReceiptIsCancel</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameGoogleReceiptIsCancel = 1252,
 
 		/// <summary>
 		/// <para>GameGoogleReceiptIsPending</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameGoogleReceiptIsPending = 1253,
 
 		/// <summary>
 		/// <para>GameGoogleReceiptIsConsumed</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -403,7 +411,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameGoogleReceiptIsAcknowledged</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -411,7 +419,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameGoogleSubscriptionStateUnspecified</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -427,16 +435,16 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameInvalidAppleReceiptRequest</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameInvalidAppleReceiptRequest = 1271,
 
 		/// <summary>
 		/// <para>GameVerifyAppleReceiptRequestFail</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameVerifyAppleReceiptRequestFail = 1272,
@@ -531,7 +539,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameNoCollectingEvent</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -539,7 +547,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameNotCorrectCollectingEventLevel</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -547,7 +555,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameAlreadyReceivedCollectingEventReward</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -555,7 +563,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameAlreadyReceivedPassReward</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -563,7 +571,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameCanNotReceivePassBonus</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -580,8 +588,8 @@ namespace Snowballs.Network.Dto
 		/// <summary>
 		/// <para>GameWaitingResponseADReward</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
-		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: false</para>
 		/// </summary>
 		GameWaitingResponseADReward = 1321,
 
@@ -635,7 +643,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameAlreadyReceivedStageScoreReward</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
