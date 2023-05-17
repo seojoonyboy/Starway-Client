@@ -34,6 +34,8 @@ namespace Snowballs.Network.Dto
 		public CodeValueDto[] ceilings;
 		/// <summary>일일 보상 이벤트 리스트</summary>
 		public DailyDto[] dailyEvents;
+		/// <summary>활성화된 미션 리스트</summary>
+		public MissionDto[] missions;
 		/// <summary>패스 진행 상황</summary>
 		public PassDto pass;
 		/// <summary>구독 정보</summary>
@@ -55,9 +57,10 @@ namespace Snowballs.Network.Dto
 		/// <param name="countings">리소스 카운팅 내역</param>
 		/// <param name="ceilings">소원(천장) 획득 내역</param>
 		/// <param name="dailyEvents">일일 보상 이벤트 리스트</param>
+		/// <param name="missions">활성화된 미션 리스트</param>
 		/// <param name="subscription">구독 정보</param>
 		/// <param name="buffs">활성화된 버프 리스트</param>
-		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreAllClearRewards, Int32[] stageScoreSeasonRewards, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, SubscriptionDto subscription, BuffDto[] buffs)
+		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreAllClearRewards, Int32[] stageScoreSeasonRewards, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, MissionDto[] missions, SubscriptionDto subscription, BuffDto[] buffs)
 		{
 			this.totalPage = totalPage;
 			this.currentPage = currentPage;
@@ -71,6 +74,7 @@ namespace Snowballs.Network.Dto
 			this.countings = countings;
 			this.ceilings = ceilings;
 			this.dailyEvents = dailyEvents;
+			this.missions = missions;
 			this.subscription = subscription;
 			this.buffs = buffs;
 		}
