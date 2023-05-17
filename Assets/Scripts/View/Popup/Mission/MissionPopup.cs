@@ -1,5 +1,9 @@
 using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Sheets;
+using Snowballs.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,7 +17,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     public float cellViewSize;
 
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-    [SerializeField] private EnhancedScroller scroller;
+    [SerializeField] private EnhancedScroller Dailyscroller;
+    [SerializeField] private EnhancedScroller Weeklyscroller;
     [SerializeField] private MissionItemView AllMissionView;
 
     [SerializeField] private GameObject sceneAppearEffectImage;
@@ -25,15 +30,36 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI rewardQuantity;
     [SerializeField] private TextMeshProUGUI rewardTopTitle;
     [SerializeField] private RawImage rewardImage;
-    [SerializeField] private TextMeshProUGUI allCount;
+    [SerializeField] private RawImage rewardTitleImage;
+    [SerializeField] private TextMeshProUGUI allClearCount;
+    [SerializeField] private GameObject newMarkImage;
+
+    [SerializeField] private Image dailyOn;
+    [SerializeField] private Image dailyOff;
+    [SerializeField] private Image weeklyOn;
+    [SerializeField] private Image weeklyOff;
+
+    [SerializeField] private GameObject DailyMission;
+    [SerializeField] private GameObject WeeklyMission;
+
+    [SerializeField] private TextMeshProUGUI dailyText;
+    [SerializeField] private TextMeshProUGUI weeklyText;
+
+    [SerializeField] private Image MissionScroll_Image;
+    [SerializeField] private Sprite[] missionScrollImage;
+
+    [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
+
+    [SerializeField] private GameObject dailyNewMark, weeklyNewMark;
+
 
 
     public GameObject sceneAppear => sceneAppearEffectImage;
 
     private List<Info> _data;
 
-    
 
+    Coroutine co;
 
     public new class Params : Popup.Params
     {
@@ -47,7 +73,13 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public string rewardTitleTop;
         public int rewardQuantity;
         public WWWFile.DownloadPath rewardIcon;
+        public WWWFile.DownloadPath rewardTitleIcon;
         public int allClearCount;
+        public int clearCount;
+        public List<MissionStorage.MissionBundleData> datas;
+        public MissionStatusType rewardstatus;
+        public int dailyCount;
+        public int weeklyCount;
     }
 
     // Start is called before the first frame update
@@ -58,7 +90,18 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     public override void OnOpen()
     {
+        OnpenData();
 
+        base.OnOpen();
+
+        Dailyscroller.Delegate = this;
+        Weeklyscroller.Delegate = this;
+
+        this.LoadData();
+    }
+
+    void OnpenData()
+    {
         Params pB = this.paramBuffer as MissionPopup.Params;
 
         missionTitle.text = pB.title;
@@ -67,6 +110,29 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         rewardQuantity.text = "x" + pB.rewardQuantity.ToString();
         rewardImage.SetTexture(pB.rewardIcon);
         rewardTopTitle.text = pB.rewardTitleTop;
+
+        allClearCount.text = pB.clearCount.ToString() + " / " + pB.allClearCount.ToString();
+        rewardTitleImage.SetTexture(pB.rewardTitleIcon);
+        
+        switch(pB.rewardstatus)
+        {
+            case MissionStatusType.NotAchieve:
+                MissionScroll_Image.sprite = missionScrollImage[1];
+                ToggleButton(notAchieveButton);
+                break;
+            case MissionStatusType.Receivable:
+                MissionScroll_Image.sprite = missionScrollImage[0];
+                ToggleButton(receivableButton);
+                break;
+            case MissionStatusType.Complete:
+                MissionScroll_Image.sprite = missionScrollImage[2];
+                ToggleButton(completButton);
+                break;
+            default:
+                MissionScroll_Image.sprite = missionScrollImage[1];
+                ToggleButton(notAchieveButton);
+                break;
+        }
 
         var now = pB.timeFunc();
         var remainingTime = pB.endTime - now;
@@ -82,14 +148,27 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
                 return this == null;
             });
 
-            CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, pB));
+            co = CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, pB));
         }
 
-        base.OnOpen();
+        if (pB.rewardstatus == MissionStatusType.Receivable)
+        {
+            newMarkImage.SetActive(true);
+        }
+        else
+        {
+            newMarkImage.SetActive(false);
+        }
 
-        scroller.Delegate = this;
+        dailyNewMark.SetActive(pB.dailyCount > 0);
+        weeklyNewMark.SetActive(pB.weeklyCount > 0);
+    }
 
-        this.LoadData();
+    private void ToggleButton(GameObject targetObj)
+    {
+        this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
+        this.receivableButton.SetActive(this.receivableButton == targetObj);
+        this.completButton.SetActive(this.completButton == targetObj);
     }
 
     IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)
@@ -141,12 +220,122 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     private void LoadData()
     {
         _data = new List<Info>();
-        
-        for(int i =0; i < 8; i++)
+        Params pB = this.paramBuffer as MissionPopup.Params;
+
+        for (int i =0; i < pB.datas.Count; i++)
         {
             Info otherPlayerItem = new Info();
+            otherPlayerItem.Title = pB.datas[i].Title;
+            otherPlayerItem.rewardTitle = pB.datas[i].RewardTitle;
+            otherPlayerItem.rewardIcon = pB.datas[i].RewardImage;
+            otherPlayerItem.Quantity = pB.datas[i].Quantity.ToString();
+            otherPlayerItem.progress = pB.datas[i].ProgressValue.ToString() + " / " + pB.datas[i].MissionCount.ToString();
+            otherPlayerItem.rewardTitleImage = pB.datas[i].TitleImage;
+            otherPlayerItem.status = pB.datas[i].status;
             _data.Add(otherPlayerItem);
         }
+
+        if(DailyMission.activeSelf)
+        {
+            Dailyscroller.ReloadData();
+        }
+        else
+        {            
+            Weeklyscroller.ReloadData();
+        }                
+    }
+
+    public void Weekly()
+    {        
+        DailyMission.SetActive(false);
+        WeeklyMission.SetActive(true);
+
+        Dailyscroller.gameObject.SetActive(false);
+        Weeklyscroller.gameObject.SetActive(true);
+
+        dailyOn.gameObject.SetActive(false);
+        dailyOff.gameObject.SetActive(true);
+        dailyText.color = Color.white;
+
+        weeklyOn.gameObject.SetActive(true);
+        weeklyOff.gameObject.SetActive(false);
+        weeklyText.color = Color.black;
+
+
+
+        MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
+
+        MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
+
+        p.title = mission.WeeklyMissionData.TitleLocale;
+        p.titleImage = mission.WeeklyMissionData.TitleImage;
+        p.timeFunc = () =>
+        {
+            return SBTime.Instance.ServerTime;
+        };
+        p.endTime = mission.WeeklyMissionData.MissionEndTime;
+        p.rewardTitle = mission.WeeklyMissionData.ClearRewardTitle;
+        p.rewardQuantity = mission.WeeklyMissionData.ClearRewardQuantity;
+        p.rewardIcon = mission.WeeklyMissionData.ClearRewardImage;
+        p.rewardTitleTop = LocaleController.GetMissionLocale(2);
+        p.allClearCount = mission.WeeklyMissionData.ClearAllCount;
+        p.clearCount = mission.WeeklyMissionData.ClearCount;
+        p.datas = mission.WeeklyMissionData.Missions;
+        p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[3]);
+        p.rewardstatus = mission.WeeklyMissionData.ClearStatus;
+        p.dailyCount = mission.RewardableDailyMissionCount;
+        p.weeklyCount = mission.RewardableWeeklyMissionCount;
+
+        //this.LoadData();
+
+        CoroutineTaskManager.RemoveTask(co);
+        this.OnOpen();
+
+    }
+
+    public void Daily()
+    {
+        DailyMission.SetActive(true);
+        WeeklyMission.SetActive(false);
+
+        Dailyscroller.gameObject.SetActive(true);
+        Weeklyscroller.gameObject.SetActive(false);
+
+        dailyOn.gameObject.SetActive(true);
+        dailyOff.gameObject.SetActive(false);
+        dailyText.color = Color.black;
+
+        weeklyOn.gameObject.SetActive(false);
+        weeklyOff.gameObject.SetActive(true);
+        weeklyText.color = Color.white;
+
+        MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
+
+        MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
+
+        p.title = mission.DailyMissionData.TitleLocale;
+        p.titleImage = mission.DailyMissionData.TitleImage;
+        p.timeFunc = () =>
+        {
+            return SBTime.Instance.ServerTime;
+        };
+        p.endTime = mission.DailyMissionData.MissionEndTime;
+        p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
+        p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
+        p.rewardIcon = mission.DailyMissionData.ClearRewardImage;
+        p.rewardTitleTop = LocaleController.GetMissionLocale(1);
+        p.allClearCount = mission.DailyMissionData.ClearAllCount;
+        p.clearCount = mission.DailyMissionData.ClearCount;
+        p.datas = mission.DailyMissionData.Missions;
+        p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[2]);
+        p.rewardstatus = mission.DailyMissionData.ClearStatus;
+        p.dailyCount = mission.RewardableDailyMissionCount;
+        p.weeklyCount = mission.RewardableWeeklyMissionCount;
+
+
+        CoroutineTaskManager.RemoveTask(co);
+
+        this.OnOpen();
     }
 
 
@@ -183,18 +372,19 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     public class Info
     {
         public string Title;
-        public WWWFile.DownloadPath icon;
+        public string rewardTitle;        
         public WWWFile.DownloadPath rewardIcon;
         public WWWFile.DownloadPath rewardImage;
-        public string rewardinfo;
+        public WWWFile.DownloadPath rewardTitleImage;
+        public string Quantity;
         public string progress;
-        public Rewardstatus reward;
+        public MissionStatusType status;
     }
 
     public enum Rewardstatus
     {
         Non = 1,
-        Complete = 2,
-        receive = 3,
+        receive = 2,
+        Complete = 3,        
     }
 }
