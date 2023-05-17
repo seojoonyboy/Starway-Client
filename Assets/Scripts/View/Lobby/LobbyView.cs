@@ -223,8 +223,12 @@ namespace com.snowballs.SWHJ.client.view
         
         public void InitTestStageBtn()
         {
+#if ENABLE_SELECT_SERVER
             var isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
             this.testStageBtn.SetActive(!isLiveServer);
+#else
+            this.testStageBtn.SetActive(false);
+#endif
         }
     }
 }

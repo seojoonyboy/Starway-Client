@@ -211,20 +211,20 @@ public class InGameController : BaseController
             var signal = new CancellableSignal(() => { return this == null; });
             CoroutineTaskManager.AddTask(UpdateRemainTimeUITask(signal));
         }
-
-        //test code
-        //GameStorage.PlayerStorage.Gold = 0;
-        //GameStorage.PlayerStorage.Heart = 0;
-        //GameStorage.PlayerStorage.Diamond = 0;
+        
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
+#if ENABLE_SELECT_SERVER
         bool isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
-        this.testButtonGroup.SetActive(!isLiveServer && isTestStageMode);
+        this.testButtonGroup.SetActive(!isLiveServer);
         if (!isLiveServer)
         {
             this.testButtonGroup.transform.Find("StageNumberText").GetComponent<TextMeshProUGUI>().text
                 = this.stage.name;
         }
+#else
+        this.testButtonGroup.SetActive(false);
+#endif
         //end test code
     }
 
