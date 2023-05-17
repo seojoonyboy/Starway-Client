@@ -694,8 +694,17 @@ namespace com.snowballs.SWHJ.presenter
             p.endTime = mission.DailyMissionData.MissionEndTime;
             p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
             p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
-            p.rewardIcon = mission.DailyMissionData.ClearRewardImage;            
+            p.rewardIcon = mission.DailyMissionData.ClearRewardImage;
             p.rewardTitleTop = LocaleController.GetMissionLocale(1);
+            p.allClearCount = mission.DailyMissionData.ClearAllCount;
+            p.clearCount = mission.DailyMissionData.ClearCount;
+            p.datas = mission.DailyMissionData.Missions;
+            p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[2]);
+            p.rewardstatus = mission.DailyMissionData.ClearStatus;
+
+            p.dailyCount = mission.RewardableDailyMissionCount;
+            p.weeklyCount = mission.RewardableWeeklyMissionCount;
+
 
             Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
             // Todo...
@@ -2519,17 +2528,23 @@ namespace com.snowballs.SWHJ.presenter
 
             MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
 
-            p.title = mission.DailyMissionData.TitleLocale;
-            p.titleImage = mission.DailyMissionData.TitleImage;
+            p.title = mission.WeeklyMissionData.TitleLocale;
+            p.titleImage = mission.WeeklyMissionData.TitleImage;
             p.timeFunc = () =>
             {
                 return SBTime.Instance.ServerTime;
             };
-            p.endTime = mission.DailyMissionData.MissionEndTime;
-            p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
-            p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
-            p.rewardIcon = mission.DailyMissionData.ClearRewardImage;            
-            p.rewardTitleTop = LocaleController.GetMissionLocale(1);
+            p.endTime = mission.WeeklyMissionData.MissionEndTime;
+            p.rewardTitle = mission.WeeklyMissionData.ClearRewardTitle;
+            p.rewardQuantity = mission.WeeklyMissionData.ClearRewardQuantity;
+            p.rewardIcon = mission.WeeklyMissionData.ClearRewardImage;            
+            p.rewardTitleTop = LocaleController.GetMissionLocale(2);
+            p.allClearCount = mission.WeeklyMissionData.ClearAllCount;
+            p.clearCount = mission.WeeklyMissionData.ClearCount;
+            p.datas = mission.WeeklyMissionData.Missions;            
+            p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[3]);
+            p.rewardstatus = mission.WeeklyMissionData.ClearStatus;
+
 
             Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
         }
