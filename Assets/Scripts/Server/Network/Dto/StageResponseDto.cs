@@ -18,8 +18,6 @@ namespace Snowballs.Network.Dto
 		public StageDto newStage;
 		/// <summary>스테이지 시작으로 변동된 아이템 정보</summary>
 		public AcquiredItemDto item;
-		/// <summary>업데이트된 수집 이벤트 리스트</summary>
-		public CollectingDto collectingEvents;
 		/// <summary>패스 진행 상황</summary>
 		public PassDto pass;
 		/// <summary>

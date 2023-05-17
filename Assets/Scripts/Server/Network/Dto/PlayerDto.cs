@@ -40,8 +40,6 @@ namespace Snowballs.Network.Dto
 		public StageDto[] stages;
 		/// <summary>일일 보상 이벤트 리스트</summary>
 		public DailyDto[] dailyEvents;
-		/// <summary>수집 이벤트 리스트</summary>
-		public CollectingDto[] collectingEvents;
 		/// <summary>패스 진행 상황</summary>
 		public PassDto pass;
 		/// <summary>구독 정보</summary>

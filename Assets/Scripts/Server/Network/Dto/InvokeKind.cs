@@ -24,6 +24,8 @@ namespace Snowballs.Network.Dto
 		UNCONFIRMED = 4,
 		/// <summary>MAILBOX: 5</summary>
 		MAILBOX = 5,
+		/// <summary>MISSION: 6</summary>
+		MISSION = 6,
 		/// <summary>CARD: 10</summary>
 		CARD = 10,
 		/// <summary>USABLE_ITEM: 11</summary>
