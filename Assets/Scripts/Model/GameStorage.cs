@@ -8036,7 +8036,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     var data = enumerator.Current.Value;
 
-                    if (now >= data.DT_StartAt && now < data.DT_EndAt)
+                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (type.MissionType)data.MissionType == type.MissionType.Event)
                     {
                         var eventMissionData = new EventMissionInfoData();
                         eventMissionData.Missions = new List<MissionBundleData>();

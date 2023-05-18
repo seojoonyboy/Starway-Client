@@ -1,7 +1,13 @@
+using com.snowballs.SWHJ.client.model;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Util;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Windows.Forms.DataVisualization.Charting;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using static MissionPopup;
 
 public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
@@ -13,21 +19,39 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;
 
+    [SerializeField] private TextMeshProUGUI Title;
+    [SerializeField] private TextMeshProUGUI bottomTitle;
+    [SerializeField] private RawImage titleImage;
+
+    private List<MissionStorage.EventMissionInfoData> eventBannerList;
 
     public new class Params : Popup.Params
     {
-
+        public string title;
+        public List<MissionStorage.EventMissionInfoData> eventMissionsList;
+        public string bottomTitle;
+        public WWWFile.DownloadPath _titleImage;
     }
+
+
 
     // Start is called before the first frame update
     void Start()
     {
-        
+       
     }
     
     public override void OnOpen()
     {
         base.OnOpen();
+
+        Params pB = this.paramBuffer as EventMissionInfoPopup.Params;
+        Title.text = pB.title;
+        bottomTitle.text = pB.bottomTitle;
+
+        eventBannerList = pB.eventMissionsList;
+
+        titleImage.SetTexture(pB._titleImage);
 
         scroller.Delegate = this;
 
@@ -38,9 +62,19 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
     {
         _data = new List<Info>();
 
-        for (int i = 0; i < 8; i++)
+        //Debug.Log("banner : " + eventBannerList[0].BannerImage);
+
+        for (int i = 0; i < eventBannerList.Count; i++)
         {
             Info otherPlayerItem = new Info();
+            otherPlayerItem.eventBannerImage = eventBannerList[i].BannerImage;
+            otherPlayerItem.timeFunc = () =>
+            {
+                return SBTime.Instance.ServerTime;
+            };
+            otherPlayerItem.endTime = eventBannerList[i].MissionEndTime;
+            otherPlayerItem.helpLocale = eventBannerList[i].HelpLocale;
+            otherPlayerItem.datas = eventBannerList[i].Missions;
             _data.Add(otherPlayerItem);
         }
     }
@@ -77,6 +111,10 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 
     public class Info
     {
-       
+        public WWWFile.DownloadPath eventBannerImage;
+        public Func<DateTime> timeFunc;
+        public DateTime endTime;
+        public string helpLocale;
+        public List<MissionStorage.MissionBundleData> datas;
     }
 }

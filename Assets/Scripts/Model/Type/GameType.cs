@@ -251,6 +251,13 @@ namespace com.snowballs.SWHJ.type
 		EventMission = 8,
     }
 
+	public enum MissionType
+	{
+		Daily = 1,
+		Weekly = 2,
+		Event = 3,
+	}
+
 	public enum MissionStatusType
     {
 		NotAchieve = 1,  // 달성하지 못 한 상태.
