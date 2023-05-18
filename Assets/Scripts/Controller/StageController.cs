@@ -1927,7 +1927,26 @@ public class StageController : BaseController
                 try {
 
                     ////////// MATCHING //////////
-
+                    
+                    // 트로피가 밑에까지 왔는지 검출한다.
+                    foreach (Cell cell in this.stage.throphyTerminalCells) {
+                        if (null != cell.block && BlockType.Trophy == cell.block.type) {
+                            // 사운드 재생
+                            if (AudioController.IsSoundEffect)
+                                this.audioRemoveBlock.Play();
+                            if (this.stage.ClearCountdown(ClearType.Throphy))
+                            {
+                                yield return new WaitForSeconds(0.4f);
+                                BlockController controller = this.FindBlockController(cell.block);
+                                if (null != controller)
+                                    StartCoroutine(controller.Explode());
+                                this.stage.RemoveBlock(cell);
+                            }
+                            this.UpdateDashboard();
+                            // flag = true;
+                        }
+                    }
+                    
                     this.isIdling = false;
 
                     // 매칭 한 후
@@ -1949,24 +1968,6 @@ public class StageController : BaseController
                     }
 
                     ////////// GRAVITING /////////
-
-                    // 트로피가 밑에까지 왔는지 검출한다.
-                    foreach (Cell cell in this.stage.throphyTerminalCells) {
-                        if (null != cell.block && BlockType.Trophy == cell.block.type) {
-                            // 트로피를 제거하고
-                            BlockController controller = this.FindBlockController(cell.block);
-                            if (null != controller)
-                                StartCoroutine(controller.Explode());
-                            // 사운드 재생
-                            if (AudioController.IsSoundEffect)
-                                this.audioRemoveBlock.Play();
-                            // this.RemoveBlock(cell);
-                            this.stage.RemoveBlock(cell);
-                            if (this.stage.ClearCountdown(ClearType.Throphy))
-                                this.UpdateDashboard();
-                            // flag = true;
-                        }
-                    }
 
                     // 중력효과를 반영한다.
                     Dictionary<Block, List<Toss>> movements = Gravity.CalcMovements(this.stage);
@@ -2114,7 +2115,6 @@ public class StageController : BaseController
                             }
                             srcCells = null;
                         }
-
                         // 턴 하나를 끝냈다.
                         yield break;
                     }
