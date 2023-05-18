@@ -26,6 +26,7 @@ public class MissionItemView : EnhancedScrollerCellView
     [SerializeField] GameObject receivableButton, notAchieveButton, completButton;
     [SerializeField] Sprite[] missionScrollImage;
     [SerializeField] Image missionScrollStatusImage;
+    [SerializeField] private TextMeshProUGUI progressValue;
 
     bool missionStatus;
 
@@ -42,6 +43,7 @@ public class MissionItemView : EnhancedScrollerCellView
         rewardTitleIcon.SetTexture(info.rewardTitleImage);
 
         missionStatusType = info.status;
+        progressValue.text = info.progress;
 
         if (info.status == MissionStatusType.Receivable)
         {
