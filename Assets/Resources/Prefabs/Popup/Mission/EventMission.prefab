@@ -233,6 +233,7 @@ MonoBehaviour:
   cellIdentifier: 
   bannber: {fileID: 9216899665788098106}
   missionTime: {fileID: 1711150339303670274}
+  newMark: {fileID: 2807703308897815202}
 --- !u!1 &2807703308897815202
 GameObject:
   m_ObjectHideFlags: 0

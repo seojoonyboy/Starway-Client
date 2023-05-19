@@ -60,7 +60,8 @@ MonoBehaviour:
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
-  HelpText: {fileID: 5395385160727086151}
+  helpText: {fileID: 5395385160727086151}
+  titleText: {fileID: 5877549268920795967}
 --- !u!1 &3082343492944434705
 GameObject:
   m_ObjectHideFlags: 0

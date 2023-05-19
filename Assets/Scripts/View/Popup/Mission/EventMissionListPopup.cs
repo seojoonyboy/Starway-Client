@@ -1,8 +1,12 @@
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Foundation;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using static MissionPopup;
 
 public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
@@ -13,10 +17,18 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;
+    [SerializeField] private RawImage titleImage;
+    [SerializeField] private TextMeshProUGUI bottomText;
+    [SerializeField] private TextMeshProUGUI missionRewardTitle;
+    [SerializeField] private GameObject missionList;
 
     public new class Params : Popup.Params
     {
-
+        public List<MissionStorage.MissionBundleData> datas;
+        public string _helpLocale;
+        public WWWFile.DownloadPath titleImage;
+        public string _bottomLocale;
+        public string _missionRewardTitle;
     }
 
     // Start is called before the first frame update
@@ -32,17 +44,28 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         base.OnOpen();
 
         scroller.Delegate = this;
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+        titleImage.SetTexture(pB.titleImage);
+        bottomText.text = pB._bottomLocale;
+        missionRewardTitle.text = pB._missionRewardTitle;
 
+        if(null == pB._missionRewardTitle)
+        {
+            missionList.SetActive(false);
+            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 50f);
+        }
+
+        Debug.Log("sizeDelta : " + this.scroller.GetComponent<RectTransform>().sizeDelta);
         this.LoadData();
     }
 
     private void LoadData()
     {
         _data = new List<Info>();
-
-        for (int i = 0; i < 8; i++)
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+        for (int i = 0; i < pB.datas.Count; i++)
         {
-            Info otherPlayerItem = new Info();
+            Info otherPlayerItem = new Info();            
             _data.Add(otherPlayerItem);
         }
     }
@@ -92,6 +115,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     public void Detail()
     {
         EventDetailPopup.Params p = new EventDetailPopup.Params();
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+        p._Help = pB._helpLocale;
         Popup.Load("Mission/EventDetailPopup", p, (popup, result) => { });
     }
 }

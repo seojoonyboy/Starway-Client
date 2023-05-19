@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +15,8 @@ public class EventMissionItemView : EnhancedScrollerCellView
     public EventMissionInfoPopup.Info Data => this._data;
     [SerializeField] private RawImage bannber;
     [SerializeField] private TextMeshProUGUI missionTime;
+    [SerializeField] private GameObject newMark;
+
     
 
     Coroutine co;
@@ -38,6 +41,8 @@ public class EventMissionItemView : EnhancedScrollerCellView
 
             co = CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, info));
         }
+
+        newMark.SetActive(info.isMark);
     }
 
     //이벤트 미션 상세 페이지 팝업 Open
@@ -47,6 +52,13 @@ public class EventMissionItemView : EnhancedScrollerCellView
 
         EventMissionListPopup.Params p = new EventMissionListPopup.Params();
         p.datas = this._data.datas;
+        p._helpLocale = this._data.helpLocale;
+        p.titleImage = this._data.titleImage;
+        p._bottomLocale = this._data.bottomLocale;
+        if(this._data.missionRewardTitle != null)
+        {
+            p._missionRewardTitle = this._data.missionRewardTitle;
+        }        
         Popup.Load("Mission/EventMissionListPopup", p, (popup, result) => 
         {
 
