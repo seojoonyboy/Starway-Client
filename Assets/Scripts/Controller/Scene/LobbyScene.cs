@@ -24,6 +24,8 @@ using com.snowballs.SWHJ.Foundation;
 using DG.Tweening;
 using Assets.Scripts.Particle;
 using Unity.VisualScripting;
+using static com.snowballs.SWHJ.client.model.MissionStorage;
+using System.Reflection;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -718,7 +720,16 @@ namespace com.snowballs.SWHJ.presenter
             // 서버 통신 추가 필요.
 
             // 서버 통신 완료됐다고 치고, 팝업 오픈!
+            MissionStorage missionStorage = GameStorage.Instance.GetStorage<MissionStorage>();
+
+            var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;
+
             EventMissionInfoPopup.Params p = new EventMissionInfoPopup.Params();
+
+            p.title = LocaleController.GetMissionLocale(6);
+            p.eventMissionsList = eventMissionInfoDataList;
+            p.bottomTitle = LocaleController.GetMissionLocale(7);
+            p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
             Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });
             // Todo...
         }
@@ -2523,30 +2534,19 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         public void onMissionTest()
-        {
-            MissionPopup.Params p = new MissionPopup.Params();
+        {            
 
-            MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
+            MissionStorage missionStorage = GameStorage.Instance.GetStorage<MissionStorage>();
 
-            p.title = mission.WeeklyMissionData.TitleLocale;
-            p.titleImage = mission.WeeklyMissionData.TitleImage;
-            p.timeFunc = () =>
-            {
-                return SBTime.Instance.ServerTime;
-            };
-            p.endTime = mission.WeeklyMissionData.MissionEndTime;
-            p.rewardTitle = mission.WeeklyMissionData.ClearRewardTitle;
-            p.rewardQuantity = mission.WeeklyMissionData.ClearRewardQuantity;
-            p.rewardIcon = mission.WeeklyMissionData.ClearRewardImage;            
-            p.rewardTitleTop = LocaleController.GetMissionLocale(2);
-            p.allClearCount = mission.WeeklyMissionData.ClearAllCount;
-            p.clearCount = mission.WeeklyMissionData.ClearCount;
-            p.datas = mission.WeeklyMissionData.Missions;            
-            p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[3]);
-            p.rewardstatus = mission.WeeklyMissionData.ClearStatus;
+            var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;
 
-
-            Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
+            EventMissionInfoPopup.Params p = new EventMissionInfoPopup.Params();       
+            
+            p.title = LocaleController.GetMissionLocale(6);
+            p.eventMissionsList = eventMissionInfoDataList;
+            p.bottomTitle = LocaleController.GetMissionLocale(7);     
+            p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
+            Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });            
         }
     }
 }
