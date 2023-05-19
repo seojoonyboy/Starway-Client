@@ -7996,10 +7996,16 @@ namespace com.snowballs.SWHJ.client.model
         // 주간 미션 정보.
         public MissionInfoData WeeklyMissionData { get; private set; }
 
+        // 일일 미션, 주간 미션 유저정보 셋팅한 최근 시간.
+        public DateTime DailyWeeklyMissionUserDataSetTime;
+
         // 이벤트 미션 정보
         public List<EventMissionInfoData> EventMissionDisplayList;
 
-        public MissionStorage()
+        // 이벤트 미션 유저정보 셋팅한 최근 시간.
+        public DateTime EventMissionUserDataSetTime;
+
+        public MissionStorage(MissionDto[] missions)
         {
             var missionInfoSheetData = SBDataSheet.Instance.MissionInfo;
 
@@ -8010,11 +8016,191 @@ namespace com.snowballs.SWHJ.client.model
                 MissionInfoMap.Add(data.Code, data);
             }
 
-            // 임시임.
-            SetDailyMissionData();
-            SetWeeklyMissionData();
+            UpdateDailyMissionData();
+            UpdateWeeklyMissionData();
             UpdateEventMissionDataList();
+
+            List<MissionDto> eventMissions = new List<MissionDto>();
+
+            foreach (MissionDto mission in missions)
+            {
+                type.MissionType missionType = (type.MissionType)MissionInfoMap[mission.code].MissionType;
+
+                if (missionType == type.MissionType.Daily)
+                {
+                    UpdateUserDailyMissionData(mission);
+                }
+                else if(missionType == type.MissionType.Weekly)
+                {
+                    UpdateUserWeeklyMissionData(mission);
+                }
+                else if(missionType == type.MissionType.Event)
+                {
+                    eventMissions.Add(mission);
+                }
+            }
+
+            UpdateUserEventMissionData(eventMissions);
+
+            EventMissionUserDataSetTime = DailyWeeklyMissionUserDataSetTime = SBTime.Instance.ServerTime;
         }
+
+        public void UpdateUserDailyWeeklyMissionData(MissionDto[] missions)
+        {
+            for(int i = 0; i < missions.Length; i++)
+            {
+                var data = MissionInfoMap[missions[i].code];
+                switch ((type.MissionType)data.MissionType)
+                {
+                    case type.MissionType.Daily:
+                        UpdateUserDailyMissionData(missions[i]);
+                        break;
+
+                    case type.MissionType.Weekly:
+                        UpdateUserWeeklyMissionData(missions[i]);
+                        break;
+                }
+            }
+        }
+
+        // 셋팅된 일일미션 데이터에 유저 데이터를 업데이트 한다.
+        public void UpdateUserDailyMissionData(MissionDto mission)
+        {
+            if (DailyMissionData == null || DailyMissionData.MissionInfoSheetData.Code != mission.code)
+            {
+                UpdateDailyMissionData();
+            }
+
+            foreach (MissionElementDto element in mission.elements)
+            {
+                var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == element.code);
+                data.ProgressValue = element.count;
+
+                if (element.isReceived)
+                {
+                    data.status = MissionStatusType.Complete;
+                }
+                else
+                {
+                    if (element.count >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
+                }
+            }
+
+
+        }
+
+        // 셋팅된 주간미션 데이터에 유저 데이터를 업데이트 한다.
+        public void UpdateUserWeeklyMissionData(MissionDto mission)
+        {
+            if (WeeklyMissionData == null || WeeklyMissionData.MissionInfoSheetData.Code != mission.code)
+            {
+                UpdateWeeklyMissionData();
+            }
+
+            foreach (MissionElementDto element in mission.elements)
+            {
+                var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == element.code);
+                data.ProgressValue = element.count;
+
+                if (element.isReceived)
+                {
+                    data.status = MissionStatusType.Complete;
+                }
+                else
+                {
+                    if (element.count >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
+                }
+            }
+        }
+
+        // 셋팅된 주간미션 데이터에 유저 데이터를 업데이트 한다.
+        public void UpdateUserEventMissionData(List<MissionDto> missions)
+        {
+            if (EventMissionDisplayList == null)
+            {
+                UpdateWeeklyMissionData();
+            }
+
+            for(int i = 0; i < EventMissionDisplayList.Count; i++)
+            {
+                if (missions.Exists(x => x.code == EventMissionDisplayList[i].MissionInfoSheetData.Code))
+                {
+                    var missionData = missions.Find(x => x.code == EventMissionDisplayList[i].MissionInfoSheetData.Code);
+
+                    foreach (MissionElementDto element in missionData.elements)
+                    {
+                        var data = EventMissionDisplayList[i].Missions.Find(x => x.MissionBundle.Code == element.code);
+
+                        data.ProgressValue = element.count;
+
+                        if (element.isReceived)
+                        {
+                            data.status = MissionStatusType.Complete;
+                        }
+                        else
+                        {
+                            if (element.count >= data.MissionCount)
+                            {
+                                data.status = MissionStatusType.Receivable;
+                            }
+                            else
+                            {
+                                data.status = MissionStatusType.NotAchieve;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        /*public void UpdateUserEventMissionData(MissionDto mission)
+        {
+            if (EventMissionDisplayList == null)
+            {
+                UpdateWeeklyMissionData();
+            }
+
+            var eventMisson = EventMissionDisplayList.Find(x => x.MissionInfoSheetData.Code == mission.code);
+
+            foreach (MissionElementDto element in mission.elements)
+            {
+            
+                var data = eventMisson.Missions.Find(x => x.MissionBundle.Code == element.code);
+
+                data.ProgressValue = element.count;
+
+                if (element.isReceived)
+                {
+                    data.status = MissionStatusType.Complete;
+                }
+                else
+                {
+                    if (element.count >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
+                }
+            }
+        }*/
+
 
         public void UpdateEventMissionDataList()
         {
@@ -8040,8 +8226,6 @@ namespace com.snowballs.SWHJ.client.model
                     {
                         var eventMissionData = new EventMissionInfoData();
                         eventMissionData.Missions = new List<MissionBundleData>();
-
-                        //  임시용!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!. (서버통신 추가 되면 수정 예정)
 
                         eventMissionData.MissionInfoSheetData = MissionInfoMap[data.Code];
 
@@ -8126,6 +8310,27 @@ namespace com.snowballs.SWHJ.client.model
                     }
                     return count;
                 } 
+            }
+
+            // 보상 받을 수 있는 미션 개수.
+            public int ReceivableCount
+            {
+                get
+                {
+                    int count = 0;
+
+                    foreach (MissionBundleData missionBundleData in Missions)
+                    {
+                        if (missionBundleData.status == MissionStatusType.Receivable)
+                        {
+                            count++;
+                        }
+                    }
+
+                    // 올클리어 보상도 추가해야함. 아직 서버쪽에서 내려주지 않아서. 서버 작업 완료되면 추가해야함.!!!!!!!!!!!!!!!!!!!!!
+
+                    return count;
+                }
             }
 
             // 하위 미션 정보들.
@@ -8238,66 +8443,173 @@ namespace com.snowballs.SWHJ.client.model
         }
 
         // 일일 미션 데이터 셋팅.
-        public void SetDailyMissionData()
+        public void UpdateDailyMissionData()
         {
-            DailyMissionData = new MissionInfoData();
-            DailyMissionData.Missions = new List<MissionBundleData>();
+            DateTime now = SBTime.Instance.ServerTime;
 
-            //  임시용!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!. (서버통신 추가 되면 수정 예정)
+            if(DailyMissionData != null)
+            {
+                if(now > DailyMissionData.MissionEndTime)
+                {
+                    DailyMissionData = new MissionInfoData();
+                    DailyMissionData.Missions = new List<MissionBundleData>();
+                }
+                else
+                {
+                    return;
+                }
+            }
+            else
+            {
+                DailyMissionData = new MissionInfoData();
+                DailyMissionData.Missions = new List<MissionBundleData>();
+            }
 
-            DailyMissionData.MissionInfoSheetData = MissionInfoMap[1];
+            var enumerator = MissionInfoMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
 
-            foreach (MissionBundle bundle in DailyMissionData.MissionInfoSheetData.GetBundle())
+                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (type.MissionType)data.MissionType == type.MissionType.Daily)
+                    {
+                        DailyMissionData.MissionInfoSheetData = MissionInfoMap[data.Code];
+
+                        foreach (MissionBundle bundle in DailyMissionData.MissionInfoSheetData.GetBundle())
+                        {
+                            MissionBundleData missionBundleData = new MissionBundleData();
+
+                            missionBundleData.MissionBundle = bundle;
+
+                            DailyMissionData.Missions.Add(missionBundleData);
+                        }
+
+                        DailyMissionData.Missions.Sort((l, r) =>
+                        {
+                            return (l.MissionBundle.OrderIndex - r.MissionBundle.OrderIndex);
+                        });
+
+                        DailyMissionData.SetDataDateTime = now;
+
+                        DailyMissionData.MissionEndTime = new DateTime(now.Year, now.Month, now.Day).AddDays(1).AddSeconds(-1);
+
+                        break;
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+
+            }                
+
+            /*foreach (MissionElementDto element in mission.elements)
             {
                 MissionBundleData missionBundleData = new MissionBundleData();
 
-                missionBundleData.MissionBundle = bundle;
+                var data = DailyMissionData.MissionInfoSheetData.GetBundle();
+
+                var missionBundle = data.Find(x => x.Code == element.code);
+
+                missionBundleData.MissionBundle = missionBundle;
+                missionBundleData.ProgressValue = element.count;
+                
+                if(element.isReceived)
+                {
+                    missionBundleData.status = MissionStatusType.Complete;
+                }
+                else
+                {
+                    if(element.count >= missionBundle.MissionCount)
+                    {
+                        missionBundleData.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        missionBundleData.status = MissionStatusType.NotAchieve;
+                    }
+                }
 
                 DailyMissionData.Missions.Add(missionBundleData);
-            }
+            }*/
 
-            DailyMissionData.Missions.Sort((l, r) =>
-            {
-                return (l.MissionBundle.OrderIndex - r.MissionBundle.OrderIndex);
-            });
-
-            DateTime now = SBTime.Instance.ServerTime;
-            DailyMissionData.SetDataDateTime = now;
-
-            DailyMissionData.MissionEndTime = new DateTime(now.Year, now.Month, now.Day).AddDays(1).AddSeconds(-1);
+   
         }
 
 
         // 주간 미션 데이터 셋팅.
-        public void SetWeeklyMissionData()
+        public void UpdateWeeklyMissionData()
         {
-            WeeklyMissionData = new MissionInfoData();
-            WeeklyMissionData.Missions = new List<MissionBundleData>();
+            DateTime now = SBTime.Instance.ServerTime;
 
-            //  임시용!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!. (서버통신 추가 되면 수정 예정)
+            if (WeeklyMissionData != null)
+            {
+                if (now > WeeklyMissionData.MissionEndTime)
+                {
+                    WeeklyMissionData = new MissionInfoData();
+                    WeeklyMissionData.Missions = new List<MissionBundleData>();
+                }
+                else
+                {
+                    return;
+                }
+            }
+            else
+            {
+                WeeklyMissionData = new MissionInfoData();
+                WeeklyMissionData.Missions = new List<MissionBundleData>();
+            }
 
-            WeeklyMissionData.MissionInfoSheetData = MissionInfoMap[2];
+            var enumerator = MissionInfoMap.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current.Value;
 
-            foreach (MissionBundle bundle in WeeklyMissionData.MissionInfoSheetData.GetBundle())
+                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (type.MissionType)data.MissionType == type.MissionType.Weekly)
+                    {
+                        WeeklyMissionData.MissionInfoSheetData = MissionInfoMap[data.Code];
+
+                        foreach (MissionBundle bundle in WeeklyMissionData.MissionInfoSheetData.GetBundle())
+                        {
+                            MissionBundleData missionBundleData = new MissionBundleData();
+
+                            missionBundleData.MissionBundle = bundle;
+
+                            WeeklyMissionData.Missions.Add(missionBundleData);
+                        }
+
+                        WeeklyMissionData.Missions.Sort((l, r) =>
+                        {
+                            return (l.MissionBundle.OrderIndex - r.MissionBundle.OrderIndex);
+                        });
+
+                        DateTime today = new DateTime(now.Year, now.Month, now.Day);
+
+                        WeeklyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday).AddSeconds(-1);
+
+                        break;
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+
+            }
+
+
+            /*foreach (MissionBundle bundle in WeeklyMissionData.MissionInfoSheetData.GetBundle())
             {
                 MissionBundleData missionBundleData = new MissionBundleData();
 
                 missionBundleData.MissionBundle = bundle;
 
                 WeeklyMissionData.Missions.Add(missionBundleData);
-            }
+            }*/
 
-            WeeklyMissionData.Missions.Sort((l, r) =>
-            {
-                return (l.MissionBundle.OrderIndex - r.MissionBundle.OrderIndex);
-            });
-
-            DateTime now = SBTime.Instance.ServerTime;
-            WeeklyMissionData.SetDataDateTime = now;
-
-            DateTime today = new DateTime(now.Year, now.Month, now.Day);
-
-            WeeklyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday).AddSeconds(-1);
         }
 
         public static DateTime GetNextWeekday(DateTime today, DayOfWeek day)
@@ -8342,7 +8654,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return 0;
+                return this.DailyMissionData.ReceivableCount;
             }
         }
 
@@ -8351,7 +8663,7 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return 0;
+                return this.WeeklyMissionData.ReceivableCount;
             }
         }
 

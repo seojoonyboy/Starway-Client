@@ -140,7 +140,7 @@ public class LoginScene : Scene
                     GameStorage.MagazineStorage.SetMagazineMessageList(response2.data.magazineMessages);
 
 
-                    GameStorage.Instance.OpenSubStorage(new MissionStorage());
+                    GameStorage.Instance.OpenSubStorage(new MissionStorage(response2.data.missions));
 
                     //  this.GetCardList();
                     LoadingIndicator.instance.InitPortraitDict();

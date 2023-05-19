@@ -52,7 +52,7 @@ public class SceneController : MonoBehaviour
     {
         SceneController.openCallback = callback;
 
-        CoroutineTaskManager.AddTask(LoadScene(scene));
+        CoroutineTaskManager.AddTask(PreRequstAPI(scene));
     }
 
     public static void SetSceneInstance(com.snowballs.SWHJ.presenter.Scene scene)
@@ -60,6 +60,28 @@ public class SceneController : MonoBehaviour
         SceneInstance = scene;
     }
 
+    public static IEnumerator PreRequstAPI(Scene scene)
+    {
+        switch(scene)
+        {
+            case Scene.Lobby:
+
+                CommonProcessController.UpdateDailyWeeklyMissionInfo(() =>
+                {
+                    CoroutineTaskManager.AddTask(CommonProcessController.UpdateEventMissionInfo(() =>
+                    {
+                        CoroutineTaskManager.AddTask(LoadScene(scene));
+                    }));
+                });
+               break;
+
+            default:
+                CoroutineTaskManager.AddTask(LoadScene(scene));
+                break;
+        }
+
+        yield return null;
+    }
 
     public static IEnumerator LoadScene(Scene scene)
     {

@@ -1069,11 +1069,31 @@ namespace Snowballs.Network
 			});
 		}
 
-		// 미션 정보 받아오는 API.
-		public void GetMission(Action callback)
+		public void GetWeekdailyMission(Action<ResponseDto<MissionListDto>> callback)
 		{
-			callback();
+			GameMission.GetWeekdaily((response) =>
+			{
+				callback(response);
+			});
 		}
+
+		public void GetEventMission(RequestDto<CodeDto> requestDto, Action<ResponseDto<MissionDto>> callback)
+		{
+			GameMission.GetEvent(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+		public void ReceiveMission(RequestDto<CodeValueDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameMission.Receive(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
+
 
 		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)
 		{
