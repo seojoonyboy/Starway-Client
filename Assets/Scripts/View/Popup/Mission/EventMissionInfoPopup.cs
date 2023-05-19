@@ -1,5 +1,6 @@
 using com.snowballs.SWHJ.client.model;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Sheets;
 using Snowballs.Util;
 using System;
 using System.Collections;
@@ -20,7 +21,8 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private TextMeshProUGUI Title;
-    [SerializeField] private TextMeshProUGUI bottomTitle;
+    [SerializeField] private TextMeshProUGUI bottomTitle;    
+    
     [SerializeField] private RawImage titleImage;    
 
     private List<MissionStorage.EventMissionInfoData> eventBannerList;
@@ -62,8 +64,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
     private void LoadData()
     {
         _data = new List<Info>();
-
-        //Debug.Log("banner : " + eventBannerList[0].BannerImage);
+        
 
         for (int i = 0; i < eventBannerList.Count; i++)
         {
@@ -82,8 +83,14 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             
             if (eventBannerList[i].IsClearReward)
             {
+                otherPlayerItem.missionTitle = LocaleController.GetMissionLocale(3);
+                otherPlayerItem.missionRewardTitleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[4]);
+                otherPlayerItem.clearCount = eventBannerList[i].ClearCount;
+                otherPlayerItem.allClearCount = eventBannerList[i].ClearAllCount;
+                otherPlayerItem.missionRewardImage = eventBannerList[i].ClearRewardImage;
                 otherPlayerItem.missionRewardTitle = eventBannerList[i].ClearRewardTitle;
-            }
+                otherPlayerItem.missionRewardQuantity = eventBannerList[i].ClearRewardQuantity.ToString();
+            }            
             _data.Add(otherPlayerItem);
         }
     }
@@ -128,6 +135,12 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         public bool isMark;
         public WWWFile.DownloadPath titleImage;
         public string bottomLocale;
+        public string missionTitle;
+        public WWWFile.DownloadPath missionRewardTitleImage;
+        public int clearCount;
+        public int allClearCount;
+        public WWWFile.DownloadPath missionRewardImage;
         public string missionRewardTitle;
+        public string missionRewardQuantity;
     }
 }

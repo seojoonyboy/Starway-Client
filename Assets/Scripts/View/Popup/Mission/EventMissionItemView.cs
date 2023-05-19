@@ -11,8 +11,7 @@ using UnityEngine.UI;
 public class EventMissionItemView : EnhancedScrollerCellView
 {
     // Start is called before the first frame update
-    private EventMissionInfoPopup.Info _data;
-    public EventMissionInfoPopup.Info Data => this._data;
+    private EventMissionInfoPopup.Info _data;    
     [SerializeField] private RawImage bannber;
     [SerializeField] private TextMeshProUGUI missionTime;
     [SerializeField] private GameObject newMark;
@@ -55,10 +54,13 @@ public class EventMissionItemView : EnhancedScrollerCellView
         p._helpLocale = this._data.helpLocale;
         p.titleImage = this._data.titleImage;
         p._bottomLocale = this._data.bottomLocale;
-        if(this._data.missionRewardTitle != null)
-        {
-            p._missionRewardTitle = this._data.missionRewardTitle;
-        }        
+        p._missionTitle = this._data.missionTitle;
+        p._missionRewardTitleImage = this._data.missionRewardTitleImage;
+        p._missionClear = this._data.clearCount.ToString();
+        p._missionAllClear =  this._data.allClearCount.ToString();
+        p._missionRewardImage = this._data.missionRewardImage;
+        p._missionRewardTitle = this._data.missionRewardTitle;
+        p._missionRewardQuantity = this._data.missionRewardQuantity;
         Popup.Load("Mission/EventMissionListPopup", p, (popup, result) => 
         {
 

@@ -1,12 +1,14 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static com.snowballs.SWHJ.Foundation.UIExtention;
 using static MissionPopup;
 
 public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
@@ -18,9 +20,23 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private RawImage titleImage;
+
     [SerializeField] private TextMeshProUGUI bottomText;
+    [SerializeField] private TextMeshProUGUI missionTitle;
+    [SerializeField] private TextMeshProUGUI progress;
     [SerializeField] private TextMeshProUGUI missionRewardTitle;
+    [SerializeField] private TextMeshProUGUI missionRewardQuantity;
+
     [SerializeField] private GameObject missionList;
+
+    [SerializeField] private RawImage rewardTitleImage;
+    [SerializeField] private RawImage rewardImage;
+
+    [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
+
+    [SerializeField] private Image MissionScroll_Image;
+
+    [SerializeField] private Sprite[] missionScrollImage;
 
     public new class Params : Popup.Params
     {
@@ -28,7 +44,15 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public string _helpLocale;
         public WWWFile.DownloadPath titleImage;
         public string _bottomLocale;
+        public string _missionTitle;
+        public WWWFile.DownloadPath _missionRewardTitleImage;
+        public string _missionClear;        
+        public string _missionAllClear;
+        public WWWFile.DownloadPath _missionRewardImage;
         public string _missionRewardTitle;
+        public string _missionRewardQuantity;
+
+        public MissionStatusType rewardstatus;
     }
 
     // Start is called before the first frame update
@@ -47,16 +71,52 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as EventMissionListPopup.Params;
         titleImage.SetTexture(pB.titleImage);
         bottomText.text = pB._bottomLocale;
-        missionRewardTitle.text = pB._missionRewardTitle;
+        missionTitle.text = pB._missionTitle;
 
-        if(null == pB._missionRewardTitle)
+        if(null == pB._missionTitle)
         {
             missionList.SetActive(false);
-            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 50f);
+            this.scroller.GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
+            this.scroller.GetComponent<RectTransform>().offsetMax = new Vector2(0, 200);          
+        }
+        else
+        {
+            rewardTitleImage.SetTexture(pB._missionRewardTitleImage);
+            progress.text = pB._missionClear.ToString() + " / " + pB._missionAllClear.ToString();
+            rewardImage.SetTexture(pB._missionRewardImage);
+            missionRewardTitle.text = pB._missionRewardTitle;
+            missionRewardQuantity.text = "X" + pB._missionRewardQuantity;
         }
 
-        Debug.Log("sizeDelta : " + this.scroller.GetComponent<RectTransform>().sizeDelta);
+        switch (pB.rewardstatus)
+        {
+            case MissionStatusType.NotAchieve:
+                MissionScroll_Image.sprite = missionScrollImage[1];
+                ToggleButton(notAchieveButton);
+                break;
+            case MissionStatusType.Receivable:
+                MissionScroll_Image.sprite = missionScrollImage[0];
+                ToggleButton(receivableButton);
+                break;
+            case MissionStatusType.Complete:
+                MissionScroll_Image.sprite = missionScrollImage[2];
+                ToggleButton(completButton);
+                break;
+            default:
+                MissionScroll_Image.sprite = missionScrollImage[1];
+                ToggleButton(notAchieveButton);
+                break;
+        }
+
+
         this.LoadData();
+    }
+
+    private void ToggleButton(GameObject targetObj)
+    {
+        this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
+        this.receivableButton.SetActive(this.receivableButton == targetObj);
+        this.completButton.SetActive(this.completButton == targetObj);
     }
 
     private void LoadData()
@@ -65,7 +125,15 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as EventMissionListPopup.Params;
         for (int i = 0; i < pB.datas.Count; i++)
         {
-            Info otherPlayerItem = new Info();            
+            Info otherPlayerItem = new Info();
+            otherPlayerItem.Title = pB.datas[i].Title;
+            otherPlayerItem.rewardTitle = pB.datas[i].RewardTitle;
+            otherPlayerItem.rewardIcon = pB.datas[i].RewardImage;
+            otherPlayerItem.Quantity = pB.datas[i].Quantity.ToString();
+            otherPlayerItem.progress = pB.datas[i].ProgressValue.ToString() + " / " + pB.datas[i].MissionCount.ToString();
+            otherPlayerItem.rewardTitleImage = pB.datas[i].TitleImage;
+            otherPlayerItem.status = pB.datas[i].status;
+
             _data.Add(otherPlayerItem);
         }
     }
@@ -103,7 +171,14 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
     public class Info
     {
-       
+        public string Title;
+        public string rewardTitle;
+        public WWWFile.DownloadPath rewardIcon;
+        public WWWFile.DownloadPath rewardImage;
+        public WWWFile.DownloadPath rewardTitleImage;
+        public string Quantity;
+        public string progress;
+        public MissionStatusType status;
     }
 
     public void AllClose()

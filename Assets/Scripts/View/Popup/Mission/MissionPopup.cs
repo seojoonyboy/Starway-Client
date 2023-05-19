@@ -24,14 +24,19 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject sceneAppearEffectImage;
 
     [SerializeField] private TextMeshProUGUI missionTitle;
+
     [SerializeField] private RawImage titleImage;
+
     [SerializeField] private TextMeshProUGUI missionTime;
     [SerializeField] private TextMeshProUGUI rewardTitle;
     [SerializeField] private TextMeshProUGUI rewardQuantity;
     [SerializeField] private TextMeshProUGUI rewardTopTitle;
+
     [SerializeField] private RawImage rewardImage;
     [SerializeField] private RawImage rewardTitleImage;
+
     [SerializeField] private TextMeshProUGUI allClearCount;
+
     [SerializeField] private GameObject newMarkImage;
 
     [SerializeField] private Image dailyOn;
@@ -46,13 +51,14 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI weeklyText;
 
     [SerializeField] private Image MissionScroll_Image;
+
     [SerializeField] private Sprite[] missionScrollImage;
 
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
-
     [SerializeField] private GameObject dailyNewMark, weeklyNewMark;
 
     [SerializeField] private Sprite[] headerImage;
+
     [SerializeField] private Image titleHeader;
 
 
@@ -111,7 +117,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         missionTitle.text = pB.title;
         titleImage.SetTexture(pB.titleImage);
         rewardTitle.text = pB.rewardTitle;
-        rewardQuantity.text = "x" + pB.rewardQuantity.ToString();
+        rewardQuantity.text = "X" + pB.rewardQuantity.ToString();
         rewardImage.SetTexture(pB.rewardIcon);
         rewardTopTitle.text = pB.rewardTitleTop;
 

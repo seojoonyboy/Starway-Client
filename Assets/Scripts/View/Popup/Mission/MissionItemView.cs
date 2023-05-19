@@ -38,7 +38,7 @@ public class MissionItemView : EnhancedScrollerCellView
         this._data = info;
         missionTitle.text = info.Title;
         rewardTitle.text = info.rewardTitle;
-        rewardQuantity.text = info.Quantity;
+        rewardQuantity.text = "X" + info.Quantity;
         rewardIcon.SetTexture(info.rewardIcon);
         rewardTitleIcon.SetTexture(info.rewardTitleImage);
 
