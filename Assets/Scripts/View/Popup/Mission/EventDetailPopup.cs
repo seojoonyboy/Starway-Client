@@ -1,3 +1,4 @@
+using Snowballs.Sheets;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -7,7 +8,8 @@ public class EventDetailPopup : Popup
 {
     // Start is called before the first frame update
 
-    [SerializeField] private TextMeshProUGUI HelpText;
+    [SerializeField] private TextMeshProUGUI helpText;
+    [SerializeField] private TextMeshProUGUI titleText;
 
 
     public new class Params : Popup.Params
@@ -18,7 +20,8 @@ public class EventDetailPopup : Popup
     public override void OnOpen()
     {
         Params pB = this.paramBuffer as EventDetailPopup.Params;
-        HelpText.text = pB._Help;
+        helpText.text = pB._Help;
+        titleText.text = LocaleController.GetMissionLocale(8);
         base.OnOpen();
     }
     void Start()

@@ -21,7 +21,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private TextMeshProUGUI Title;
     [SerializeField] private TextMeshProUGUI bottomTitle;
-    [SerializeField] private RawImage titleImage;
+    [SerializeField] private RawImage titleImage;    
 
     private List<MissionStorage.EventMissionInfoData> eventBannerList;
 
@@ -52,6 +52,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         eventBannerList = pB.eventMissionsList;
 
         titleImage.SetTexture(pB._titleImage);
+        
 
         scroller.Delegate = this;
 
@@ -75,6 +76,14 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.endTime = eventBannerList[i].MissionEndTime;
             otherPlayerItem.helpLocale = eventBannerList[i].HelpLocale;
             otherPlayerItem.datas = eventBannerList[i].Missions;
+            otherPlayerItem.isMark = eventBannerList[i].IsRedDot;
+            otherPlayerItem.titleImage = eventBannerList[i].HeaderImage;
+            otherPlayerItem.bottomLocale = eventBannerList[i].BottomLocale;
+            
+            if (eventBannerList[i].IsClearReward)
+            {
+                otherPlayerItem.missionRewardTitle = eventBannerList[i].ClearRewardTitle;
+            }
             _data.Add(otherPlayerItem);
         }
     }
@@ -116,5 +125,9 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         public DateTime endTime;
         public string helpLocale;
         public List<MissionStorage.MissionBundleData> datas;
+        public bool isMark;
+        public WWWFile.DownloadPath titleImage;
+        public string bottomLocale;
+        public string missionRewardTitle;
     }
 }
