@@ -3,6 +3,7 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -51,6 +52,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public WWWFile.DownloadPath _missionRewardImage;
         public string _missionRewardTitle;
         public string _missionRewardQuantity;
+        public bool IsClearRewardBoxItem;
+        public List<ItemBox> ClearRewardBoxItems;
 
         public MissionStatusType rewardstatus;
     }
@@ -133,6 +136,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.progress = pB.datas[i].ProgressValue.ToString() + " / " + pB.datas[i].MissionCount.ToString();
             otherPlayerItem.rewardTitleImage = pB.datas[i].TitleImage;
             otherPlayerItem.status = pB.datas[i].status;
+            otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
+            otherPlayerItem.ClearRewardBoxItems = pB.datas[i].RewardBoxItems;
 
             _data.Add(otherPlayerItem);
         }
@@ -179,6 +184,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public string Quantity;
         public string progress;
         public MissionStatusType status;
+        public bool IsClearRewardBoxItem;
+        public List<ItemBox> ClearRewardBoxItems;
     }
 
     public void AllClose()
@@ -193,5 +200,37 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as EventMissionListPopup.Params;
         p._Help = pB._helpLocale;
         Popup.Load("Mission/EventDetailPopup", p, (popup, result) => { });
+    }
+
+    public void OnClickShowReward()
+    {
+        CommonProcessController.PlayButtonSound();
+        RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+
+        popup.itemParam = new List<RewardItemView.Param>();
+        
+        if (pB.IsClearRewardBoxItem)
+        {
+
+            for (int i = 0; i < pB.ClearRewardBoxItems.Count; i++)
+            {
+                var item = pB.ClearRewardBoxItems[i].GetItemProductionByItemProduction();
+
+                RewardItemView.Param itemParam = new RewardItemView.Param();
+                itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
+                itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
+                itemParam.count = string.Format("X{0}", pB.ClearRewardBoxItems[i].ItemQuantity);
+
+                popup.itemParam.Add(itemParam);
+            }
+
+            Popup.Load("RewardShowPopup", popup, (pop, result) => { });
+
+        }
     }
 }

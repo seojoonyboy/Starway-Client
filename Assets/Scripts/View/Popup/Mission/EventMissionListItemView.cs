@@ -1,3 +1,5 @@
+using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
@@ -75,5 +77,36 @@ public class EventMissionListItemView : EnhancedScrollerCellView
         this.receivableButton.SetActive(this.receivableButton == targetObj);
         this.completButton.SetActive(this.completButton == targetObj);
 
+    }
+
+    public void OnClickShowReward()
+    {
+        CommonProcessController.PlayButtonSound();
+        RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+
+        popup.itemParam = new List<RewardItemView.Param>();
+        
+        if (this._data.IsClearRewardBoxItem)
+        {
+
+            for (int i = 0; i < this._data.ClearRewardBoxItems.Count; i++)
+            {
+                var item = this._data.ClearRewardBoxItems[i].GetItemProductionByItemProduction();
+
+                RewardItemView.Param itemParam = new RewardItemView.Param();
+                itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
+                itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
+                itemParam.count = string.Format("X{0}", this._data.ClearRewardBoxItems[i].ItemQuantity);
+
+                popup.itemParam.Add(itemParam);
+            }
+
+            Popup.Load("RewardShowPopup", popup, (pop, result) => { });
+
+        }
     }
 }
