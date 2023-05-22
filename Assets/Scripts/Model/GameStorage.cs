@@ -8270,7 +8270,6 @@ namespace com.snowballs.SWHJ.client.model
 
             public WWWFile.DownloadPath TitleImage { get { return TextureController.GetTexturePath(MissionInfoSheetData.GetMissionResourceByTitleImage()); } }
 
-
             // 올 클리어 보상 상태.
             public MissionStatusType ClearStatus; // 추가 수정 해야함.
 
@@ -8637,6 +8636,66 @@ namespace com.snowballs.SWHJ.client.model
         public bool IsCheckWeeklyMission()
         {
             return true;
+        }
+
+        public void SetMissionRewardComplete(type.MissionType type, int missioninfo, int missionBundle)
+        {
+            switch(type)
+            {
+                case SWHJ.type.MissionType.Daily:
+
+                    if(DailyMissionData.MissionInfoSheetData.Code == missioninfo)
+                    {
+                        if (DailyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                        {
+                            var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                            data.status = MissionStatusType.Complete;
+                        }
+                    }
+
+                    break;
+
+
+                case SWHJ.type.MissionType.Weekly:
+
+                    if (WeeklyMissionData.MissionInfoSheetData.Code == missioninfo)
+                    {
+                        if (WeeklyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                        {
+                            var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                            data.status = MissionStatusType.Complete;
+                        }
+                    }
+
+                    break;
+
+
+                case SWHJ.type.MissionType.Event:
+
+                    if (EventMissionDisplayList.Exists(x => x.MissionInfoSheetData.Code == missioninfo))
+                    {
+                        var missionInfo = EventMissionDisplayList.Find(x => x.MissionInfoSheetData.Code == missioninfo);
+
+                        if (missionInfo.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                        {
+                            var data = missionInfo.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                            data.status = MissionStatusType.Complete;
+                        }
+                    }
+                    break;
+            }
+
+            this.CheckMissionAllClear();
+
+        }
+
+        // 필요없을수도.
+        private void CheckMissionAllClear()
+        {
+
         }
 
 
