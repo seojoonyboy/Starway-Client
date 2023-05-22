@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Artistar.Puzzle.Core;
+using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
@@ -165,7 +166,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                 resultKind : StageScoreState.COMPLETE,
                 score: this.parm.finalScore,
                 move: usedTurn,
-                null, // 임시임.
+                BlockLog.Instance.GetRemovedBlocks(),
                 playTime : playTime
             );
         
