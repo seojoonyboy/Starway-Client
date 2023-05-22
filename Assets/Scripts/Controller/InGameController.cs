@@ -1220,7 +1220,7 @@ public class InGameController : BaseController
             StageScoreState.FAIL,
             0,
             finalScore,
-            null, // 임시임.
+            BlockLog.Instance.GetRemovedBlocks(),
             playTime
         );
 
@@ -1547,7 +1547,7 @@ public class InGameController : BaseController
                             StageScoreState.CANCEL,
                             finalScore,
                             0,
-                            null, // 임시임.
+                            BlockLog.Instance.GetRemovedBlocks(),
                             playTime
                         );
 

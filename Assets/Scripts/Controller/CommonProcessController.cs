@@ -351,6 +351,165 @@ public static class CommonProcessController
     }
 
 
+    public static void WeekdailyMission(Action<bool> callback)
+    {
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        networkManager.GetWeekdailyMission((response) =>
+        {
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                GameStorage.MissionStorage.UpdateUserDailyWeeklyMissionData(response.data.list);
+                GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime = SBTime.Instance.ServerTime;
+
+                callback(true);
+            }
+            else
+            {
+                callback(false);
+            }
+        });
+    }
+
+
+    public static void EventMission(int missionInfoCode, Action<bool> callback)
+    {
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        CodeDto dto = new CodeDto(missionInfoCode);
+
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+        networkManager.GetEventMission(requestDto, (response) =>
+        {
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                List<MissionDto> list = new List<MissionDto>();
+                list.Add(response.data);
+
+                GameStorage.MissionStorage.UpdateUserEventMissionData(list);
+
+                GameStorage.MissionStorage.EventMissionUserDataSetTime = SBTime.Instance.ServerTime;
+                callback(true);
+            }
+            else
+            {
+                callback(false);
+            }
+        });
+    }
+
+    /*public static void ReceiveMission(int missionInfoCode, int bundleCode, Action<bool> callback)
+    {
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        CodeValueDto dto = new CodeValueDto(missionInfoCode, bundleCode);
+
+        RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+        networkManager.ReceiveMission(requestDto, (response) =>
+        {
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                //
+                callback(true);
+            }
+            else
+            {
+                callback(false);
+            }
+        });
+    }*/
+
+    const double MissionRefreshTime = 15d;
+
+    public static void UpdateDailyWeeklyMissionInfo(Action callback)
+    {
+        var now = SBTime.Instance.ServerTime;
+
+        TimeSpan diff = now - GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime;
+
+        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != now.Day)
+        {
+            CommonProcessController.WeekdailyMission((response) =>
+            {
+                callback();
+            });
+        }
+        else
+        {
+            callback();
+        }
+    }
+
+    public static IEnumerator UpdateEventMissionInfo(Action callback)
+    {
+        var now = SBTime.Instance.ServerTime;
+
+        TimeSpan diff = now - GameStorage.MissionStorage.EventMissionUserDataSetTime;
+
+        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.EventMissionUserDataSetTime.Day != now.Day)
+        {
+            for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
+            {
+                var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
+
+                bool isResult = false;
+
+                CommonProcessController.EventMission(data.MissionInfoSheetData.Code, (response) =>
+                {
+                    isResult = true;
+
+                    if (!response)
+                    {
+                        return;
+                    }
+                });
+
+                while (!isResult)
+                {
+                    yield return null;
+                }
+            }
+
+            callback();
+        }
+        else
+        {
+            callback();
+        }
+    }
+
+
+    public static IEnumerator RequestUpdateEventMissionInfo(Action<bool> callback)
+    {
+        for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
+        {
+            var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
+
+            bool isResult = false;
+
+            CommonProcessController.EventMission(data.MissionInfoSheetData.Code, (response) =>
+            {
+                isResult = true;
+
+                if (!response)
+                {
+                    callback(false);
+                    return;
+                }
+            });
+
+            while (!isResult)
+            {
+                yield return null;
+            }
+        }
+
+        callback(true);
+    }
+
+
     public static void PlayButtonSound()
     {
         GameScene.Instance.PlaySoundEffect(AudioController.SoundEffect.Button);
