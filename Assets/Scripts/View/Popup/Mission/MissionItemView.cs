@@ -87,4 +87,37 @@ public class MissionItemView : EnhancedScrollerCellView
         this.completButton.SetActive(this.completButton == targetObj);
         
     }
+
+    public void OnClickShowReward()
+    {
+        CommonProcessController.PlayButtonSound();
+        RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+        
+
+        popup.itemParam = new List<RewardItemView.Param>();
+
+        Debug.Log(this._data.IsClearRewardBoxItem);
+
+        if (this._data.IsClearRewardBoxItem)
+        {
+
+            for (int i = 0; i < this._data.itemBoxes.Count; i++)
+            {
+                var item = this._data.itemBoxes[i].GetItemProductionByItemProduction();
+
+                RewardItemView.Param itemParam = new RewardItemView.Param();
+                itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
+                itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
+                itemParam.count = string.Format("X{0}", this._data.itemBoxes[i].ItemQuantity);
+
+                popup.itemParam.Add(itemParam);
+            }
+
+            Popup.Load("RewardShowPopup", popup, (pop, result) => { });
+
+        }
+    }
 }
