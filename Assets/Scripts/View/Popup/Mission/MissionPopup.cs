@@ -1,8 +1,10 @@
 using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using System;
 using System.Collections;
@@ -90,6 +92,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public MissionStatusType rewardstatus;
         public int dailyCount;
         public int weeklyCount;
+        public bool IsClearRewardBoxItem;
+        public List<ItemBox> itemBoxes;
     }
 
     // Start is called before the first frame update
@@ -172,6 +176,11 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
         dailyNewMark.SetActive(pB.dailyCount > 0);
         weeklyNewMark.SetActive(pB.weeklyCount > 0);
+
+        if(pB.IsClearRewardBoxItem)
+        {
+            OnClickShowReward();
+        }
     }
 
     private void ToggleButton(GameObject targetObj)
@@ -242,6 +251,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.progress = pB.datas[i].ProgressValue.ToString() + " / " + pB.datas[i].MissionCount.ToString();
             otherPlayerItem.rewardTitleImage = pB.datas[i].TitleImage;
             otherPlayerItem.status = pB.datas[i].status;
+            otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
+            otherPlayerItem.itemBoxes = pB.datas[i].RewardBoxItems;
             _data.Add(otherPlayerItem);
         }
 
@@ -392,6 +403,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public string Quantity;
         public string progress;
         public MissionStatusType status;
+        public bool IsClearRewardBoxItem;
+        public List<ItemBox> itemBoxes;
     }
 
     public enum Rewardstatus
@@ -399,5 +412,39 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         Non = 1,
         receive = 2,
         Complete = 3,        
+    }
+
+    public void OnClickShowReward()
+    {
+        CommonProcessController.PlayButtonSound();
+        RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        Params pB = this.paramBuffer as MissionPopup.Params;
+
+        popup.itemParam = new List<RewardItemView.Param>();
+
+        Debug.Log(pB.IsClearRewardBoxItem);
+        
+        if (pB.IsClearRewardBoxItem)
+        {            
+
+            for (int i = 0; i < pB.itemBoxes.Count; i++)
+            {
+                var item = pB.itemBoxes[i].GetItemProductionByItemProduction();
+
+                RewardItemView.Param itemParam = new RewardItemView.Param();
+                itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
+                itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
+                itemParam.count = string.Format("X{0}", pB.itemBoxes[i].ItemQuantity);
+
+                popup.itemParam.Add(itemParam);
+            }
+
+            Popup.Load("RewardShowPopup", popup, (pop, result) =>{});
+
+        }        
     }
 }

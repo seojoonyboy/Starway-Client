@@ -688,6 +688,7 @@ namespace com.snowballs.SWHJ.presenter
                     MissionPopup.Params p = new MissionPopup.Params();
 
                     MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
+                    
 
                     p.title = mission.DailyMissionData.TitleLocale;
                     p.titleImage = mission.DailyMissionData.TitleImage;
@@ -708,7 +709,8 @@ namespace com.snowballs.SWHJ.presenter
 
                     p.dailyCount = mission.RewardableDailyMissionCount;
                     p.weeklyCount = mission.RewardableWeeklyMissionCount;
-
+                    p.IsClearRewardBoxItem = mission.DailyMissionData.IsClearRewardBoxItem;
+                    p.itemBoxes = mission.DailyMissionData.ClearRewardBoxItems;
 
                     Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
                 }
