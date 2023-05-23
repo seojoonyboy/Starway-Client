@@ -87,7 +87,7 @@ MonoBehaviour:
   scrollDirection: 0
   spacing: 10
   padding:
-    m_Left: 85
+    m_Left: 82
     m_Right: 24
     m_Top: 4
     m_Bottom: 0
@@ -1566,10 +1566,10 @@ RectTransform:
   m_Father: {fileID: 8168870237772835675}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 28, y: 69}
-  m_SizeDelta: {x: 7, y: 1187}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 26, y: 97.24466}
+  m_SizeDelta: {x: 7, y: 194.4894}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &1843356716518383557
 CanvasRenderer:

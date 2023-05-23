@@ -114,7 +114,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     // Start is called before the first frame update
     void Start()
     {
-        MoveEffect.PopupFadeEffect(sceneAppearEffectImage, 1f);
+        //MoveEffect.PopupFadeEffect(sceneAppearEffectImage, 1f);
     }
 
     public override void OnOpen()
