@@ -216,7 +216,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         Popup.Load("Mission/EventDetailPopup", p, (popup, result) => { });
     }
 
-    public void OnClickShowReward()
+    // ¹Ì¼Ç ¸ðµÎ Å¬¸®¾î º¸»ó È¹µæ
+    public void OnClickReward()
     {
         CommonProcessController.PlayButtonSound();
         RewardShowPopup.Params popup = new RewardShowPopup.Params();
@@ -248,11 +249,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         }
     }
 
+    // º¸»ó È¹µæ Åë½Å
     public void GetReward(MissionStatusType missionStatusType, int missioncode, int bundilecode)
     {
-
-        //Debug.Log("½ºÅ©·Ñ ºä À§Ä¡ °ª : " + Dailyscroller.NormalizedScrollPosition);
-
+        
         scrollPosition = scroller.NormalizedScrollPosition;
 
         Params pB = this.paramBuffer as EventMissionListPopup.Params;

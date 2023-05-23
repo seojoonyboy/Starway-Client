@@ -132,6 +132,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     }
 
+    //받아온 정보 연결하는 부분
     void OnpenData()
     {
         Params pB = this.paramBuffer as MissionPopup.Params;
@@ -204,12 +205,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         
     }
     
-   private void Refresh()
-    {        
-        base.Refresh();
-        this.OnOpen();
-    }
-
+    //상태에 따른 버튼 활성화
     private void ToggleButton(GameObject targetObj)
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
@@ -217,6 +213,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         this.completButton.SetActive(this.completButton == targetObj);
     }
 
+    //미션 남은 시간
     IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)
     {
         var wfef = new WaitForEndOfFrame();
@@ -264,6 +261,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     }
     bool asdw = false;
 
+    //하위 미션
     private void LoadData()
     {
         _data = new List<Info>();
@@ -298,6 +296,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         }                
     }
 
+    // 주간 미션 정보
     public void Weekly()
     {        
         DailyMission.SetActive(false);
@@ -349,6 +348,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     }
 
+    // 일일 미션 정보
     public void Daily()
     {
         DailyMission.SetActive(true);
@@ -450,6 +450,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         Complete = 3,        
     }
 
+
+    //박스 보상 상세 팝업
     public void OnClickShowReward()
     {
         CommonProcessController.PlayButtonSound();
@@ -483,6 +485,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         }        
     }
 
+    // 미션 모두 클리어 보상 획득
     public void GetAllClear()
     {
         Params pB = this.paramBuffer as MissionPopup.Params;
@@ -492,6 +495,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         
     }
 
+    // 미션 클리어 보상 획득
     public void GetReward(MissionStatusType missionStatusType, int missioncode, int bundilecode)
     {
         
@@ -536,10 +540,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
                         this.Daily();
                     }                  
                     else if(pB.missionType == MissionType.Weekly)
-                    {
-                        Debug.Log("sssss");
-                        this.Weekly();
-                        Debug.Log("sssss2");
+                    {                        
+                        this.Weekly();                     
                     }                    
                 }
                 else

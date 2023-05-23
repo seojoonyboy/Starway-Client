@@ -52,7 +52,7 @@ public class MissionItemView : EnhancedScrollerCellView
 
         this.RefreshCellView();
     }
-
+    
     public override void RefreshCellView()
     {
         missionTitle.text = this._data.Title;
@@ -94,11 +94,7 @@ public class MissionItemView : EnhancedScrollerCellView
         }
     }
 
-    public void OnClick()
-    {
-
-    }
-
+    // 상태에 따른 버튼 활성화(MissionStatusType)
     private void ToggleButton(GameObject targetObj)
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
@@ -107,6 +103,7 @@ public class MissionItemView : EnhancedScrollerCellView
         
     }
 
+    // 보상 중 박스 아이템 상세 팝업 창
     public void OnClickShowReward()
     {
         CommonProcessController.PlayButtonSound();
@@ -114,11 +111,11 @@ public class MissionItemView : EnhancedScrollerCellView
 
         int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
         var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
-        
+
 
         popup.itemParam = new List<RewardItemView.Param>();
 
-        Debug.Log(this._data.IsClearRewardBoxItem);        
+        Debug.Log(this._data.IsClearRewardBoxItem);
 
         if (this._data.IsClearRewardBoxItem)
         {
@@ -140,7 +137,8 @@ public class MissionItemView : EnhancedScrollerCellView
         }
     }
 
-    public void OnClickShow()
+    // 미션 클리어 보상 획득
+    public void OnClickReward()
     {        
          _missionPopup.GetReward(this._data.status, this._data.code, this._data.bundileCode);        
     }    

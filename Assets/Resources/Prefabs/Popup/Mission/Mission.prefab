@@ -1098,7 +1098,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 285816997839236948}
         m_TargetAssemblyTypeName: MissionItemView, Assembly-CSharp
-        m_MethodName: OnClickShow
+        m_MethodName: OnClickReward
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
