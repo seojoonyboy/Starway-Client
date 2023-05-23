@@ -8061,6 +8061,8 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                 }
             }
+
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
         }
 
         // 셋팅된 일일미션 데이터에 유저 데이터를 업데이트 한다.
@@ -8184,6 +8186,9 @@ namespace com.snowballs.SWHJ.client.model
                     }
                 }
             }
+
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
+
         }
 
         /*public void UpdateUserEventMissionData(MissionDto mission)
@@ -8279,6 +8284,24 @@ namespace com.snowballs.SWHJ.client.model
             {
                 return (l.MissionInfoSheetData.OrderIndex - r.MissionInfoSheetData.OrderIndex);
             });
+        }
+
+        public bool IsCheckEventMissionEnd()
+        {
+            if (EventMissionDisplayList != null)
+            {
+                DateTime now = SBTime.Instance.ServerTime;
+
+                for (int i = 0; i < EventMissionDisplayList.Count; i++)
+                {
+                    if (now > EventMissionDisplayList[i].MissionEndTime)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         public class MissionInfoData
@@ -8715,6 +8738,8 @@ namespace com.snowballs.SWHJ.client.model
                         }
                     }
 
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
+
                     break;
 
 
@@ -8733,6 +8758,8 @@ namespace com.snowballs.SWHJ.client.model
                             WeeklyMissionData.SetIsReceivedAllClear(true);
                         }
                     }
+
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
 
                     break;
 
@@ -8754,18 +8781,21 @@ namespace com.snowballs.SWHJ.client.model
                             missionInfo.SetIsReceivedAllClear(true);
                         }
                     }
+
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
+
                     break;
             }
 
-            this.CheckMissionAllClear();
+            //this.CheckMissionAllClear();
 
         }
 
         // 필요없을수도.
-        private void CheckMissionAllClear()
+        /*private void CheckMissionAllClear()
         {
 
-        }
+        }*/
 
 
         // 일반 미션을 완료하여 보상 받을 수 있는 미션 수. (일일 + 주간)
@@ -8800,7 +8830,16 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return 0;
+                int count = 0;
+
+                if (this.EventMissionDisplayList != null)
+                {
+                    for (int i = 0; i < this.EventMissionDisplayList.Count; i++)
+                    {
+                        count += this.EventMissionDisplayList[i].ReceivableCount;
+                    }
+                }
+                return count;
             }
         }
 

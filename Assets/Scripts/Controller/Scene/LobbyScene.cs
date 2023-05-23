@@ -679,47 +679,68 @@ namespace com.snowballs.SWHJ.presenter
         {
             SBDebug.LogColor(Color.yellow, "OnNormalMissionBtnClicked");
 
-            LoadingIndicator.Show();
-            CommonProcessController.WeekdailyMission((success) =>
+            if (GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != SBTime.Instance.ServerTime.Day)
             {
-                LoadingIndicator.Hide();
-                if (success)
+                ViewController.OpenConfirmPopup("알림", "날짜가 변경되어 미션정보를 갱신합니다.", (isOk) =>
                 {
-                    MissionPopup.Params p = new MissionPopup.Params();
+                    OpenMissionPopup();
+                });
+            }
+            else
+            {
+                OpenMissionPopup();
+            }
 
-                    MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
-                    
 
-                    p.title = mission.DailyMissionData.TitleLocale;
-                    p.titleImage = mission.DailyMissionData.TitleImage;
-                    p.timeFunc = () =>
+            void OpenMissionPopup()
+            {
+                LoadingIndicator.Show();
+
+                GameStorage.MissionStorage.UpdateDailyMissionData();
+                GameStorage.MissionStorage.UpdateWeeklyMissionData();
+
+                CommonProcessController.WeekdailyMission((success) =>
+                {
+                    LoadingIndicator.Hide();
+                    if (success)
                     {
-                        return SBTime.Instance.ServerTime;
-                    };
-                    p.endTime = mission.DailyMissionData.MissionEndTime;
-                    p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
-                    p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
-                    p.rewardIcon = mission.DailyMissionData.ClearRewardImage;
-                    p.rewardTitleTop = LocaleController.GetMissionLocale(1);
-                    p.allClearCount = mission.DailyMissionData.ClearAllCount;
-                    p.clearCount = mission.DailyMissionData.ClearCount;
-                    p.datas = mission.DailyMissionData.Missions;
-                    p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[2]);
-                    p.rewardstatus = mission.DailyMissionData.ClearStatus;
+                        MissionPopup.Params p = new MissionPopup.Params();
 
-                    p.dailyCount = mission.RewardableDailyMissionCount;
-                    p.weeklyCount = mission.RewardableWeeklyMissionCount;
-                    p.IsClearRewardBoxItem = mission.DailyMissionData.IsClearRewardBoxItem;
-                    p.itemBoxes = mission.DailyMissionData.ClearRewardBoxItems;                    
-                    p.missionCode = mission.DailyMissionData.MissionInfoSheetData.Code;
-                    p.missionType = type.MissionType.Daily;
-                    Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
-                }
-                else
-                {
-                    //통신, 서버 에러. 에러 팝업 추가 필요.
-                }
-            });
+                        MissionStorage mission = GameStorage.Instance.GetStorage<MissionStorage>();
+
+
+                        p.title = mission.DailyMissionData.TitleLocale;
+                        p.titleImage = mission.DailyMissionData.TitleImage;
+                        p.timeFunc = () =>
+                        {
+                            return SBTime.Instance.ServerTime;
+                        };
+                        p.endTime = mission.DailyMissionData.MissionEndTime;
+                        p.rewardTitle = mission.DailyMissionData.ClearRewardTitle;
+                        p.rewardQuantity = mission.DailyMissionData.ClearRewardQuantity;
+                        p.rewardIcon = mission.DailyMissionData.ClearRewardImage;
+                        p.rewardTitleTop = LocaleController.GetMissionLocale(1);
+                        p.allClearCount = mission.DailyMissionData.ClearAllCount;
+                        p.clearCount = mission.DailyMissionData.ClearCount;
+                        p.datas = mission.DailyMissionData.Missions;
+                        p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[2]);
+                        p.rewardstatus = mission.DailyMissionData.ClearStatus;
+
+                        p.dailyCount = mission.RewardableDailyMissionCount;
+                        p.weeklyCount = mission.RewardableWeeklyMissionCount;
+                        p.IsClearRewardBoxItem = mission.DailyMissionData.IsClearRewardBoxItem;
+                        p.itemBoxes = mission.DailyMissionData.ClearRewardBoxItems;
+                        p.missionCode = mission.DailyMissionData.MissionInfoSheetData.Code;
+                        p.missionType = type.MissionType.Daily;
+                        Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
+                    }
+                    else
+                    {
+                        //통신, 서버 에러. 에러 팝업 추가 필요.
+                    }
+
+                });
+            }
         }
 
         // 이벤트 미션 버튼 클릭.
@@ -727,30 +748,48 @@ namespace com.snowballs.SWHJ.presenter
         {
             SBDebug.LogColor(Color.green, "OnEventMissionBtnClicked");
 
-            LoadingIndicator.Show();
-            CoroutineTaskManager.AddTask(CommonProcessController.RequestUpdateEventMissionInfo((success) =>
+            if (GameStorage.MissionStorage.IsCheckEventMissionEnd())
             {
-                LoadingIndicator.Hide();
-                if (success)
+                // 이벤트 미션 데이터 업데이트.
+                ViewController.OpenConfirmPopup("알림", "종료된 이벤트미션이 있어 미션정보를 갱신합니다.", (isOk) =>
                 {
-                    MissionStorage missionStorage = GameStorage.Instance.GetStorage<MissionStorage>();
+                    GameStorage.MissionStorage.UpdateEventMissionDataList();
+                    OpenMissionPopup();
+                });  
+            }
+            else
+            {
+                OpenMissionPopup();
+            }
 
-                    var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;
+            void OpenMissionPopup()
+            {
+                LoadingIndicator.Show();
 
-                    EventMissionInfoPopup.Params p = new EventMissionInfoPopup.Params();
-
-                    p.title = LocaleController.GetMissionLocale(6);
-                    p.eventMissionsList = eventMissionInfoDataList;
-                    p.bottomTitle = LocaleController.GetMissionLocale(7);
-                    p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
-                    p.missionType = type.MissionType.Event;
-                    Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });
-                }
-                else
+                CoroutineTaskManager.AddTask(CommonProcessController.RequestUpdateEventMissionInfo((success) =>
                 {
-                    // 통신, 서버 에러. 에러 팝업 추가 필요.
-                }
-            }));
+                    LoadingIndicator.Hide();
+                    if (success)
+                    {
+                        MissionStorage missionStorage = GameStorage.Instance.GetStorage<MissionStorage>();
+
+                        var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;
+
+                        EventMissionInfoPopup.Params p = new EventMissionInfoPopup.Params();
+
+                        p.title = LocaleController.GetMissionLocale(6);
+                        p.eventMissionsList = eventMissionInfoDataList;
+                        p.bottomTitle = LocaleController.GetMissionLocale(7);
+                        p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
+                        p.missionType = type.MissionType.Event;
+                        Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });
+                    }
+                    else
+                    {
+                        // 통신, 서버 에러. 에러 팝업 추가 필요.
+                    }
+                }));
+            }
         }
 
         //global event
