@@ -1547,7 +1547,7 @@ public class InGameController : BaseController
                             StageScoreState.CANCEL,
                             finalScore,
                             0,
-                            BlockLog.Instance.GetRemovedBlocks(),
+                            null,       //미션 클리어한 경우에만 블록 제거 수를 보낸다.
                             playTime
                         );
 
