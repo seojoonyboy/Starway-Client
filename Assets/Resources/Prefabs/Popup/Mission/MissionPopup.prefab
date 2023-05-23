@@ -3242,11 +3242,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7647697042528088933, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -25
+      value: -20
       objectReference: {fileID: 0}
     - target: {fileID: 7647697042528088933, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 50.5
+      value: -15
       objectReference: {fileID: 0}
     - target: {fileID: 8132109803074041730, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
