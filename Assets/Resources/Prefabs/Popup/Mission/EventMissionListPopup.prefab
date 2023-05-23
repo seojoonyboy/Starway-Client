@@ -1108,6 +1108,7 @@ MonoBehaviour:
   progress: {fileID: 3822956711578870020}
   missionRewardTitle: {fileID: 5905143840273038363}
   missionRewardQuantity: {fileID: 2585285893007869774}
+  missionTime: {fileID: 114472216755216397}
   missionList: {fileID: 7919207023409751324}
   rewardTitleImage: {fileID: 5433703279192598440}
   rewardImage: {fileID: 2107563365309547935}

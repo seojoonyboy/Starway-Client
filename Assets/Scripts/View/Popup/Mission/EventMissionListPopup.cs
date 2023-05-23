@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.client.model;
+Ôªøusing com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
@@ -33,6 +33,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI missionRewardTitle;
     [SerializeField] private TextMeshProUGUI missionRewardQuantity;
 
+    [SerializeField] private TextMeshProUGUI missionTime;
+
     [SerializeField] private GameObject missionList;
 
     [SerializeField] private RawImage rewardTitleImage;
@@ -44,7 +46,11 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private Sprite[] missionScrollImage;
 
+    EventMissionInfoPopup _eventMissionInfoPopup;
+
     float scrollPosition;
+
+    Coroutine co;
 
     public new class Params : Popup.Params
     {
@@ -65,7 +71,12 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public MissionStatusType rewardstatus;
         public int missionCode;
         public int bundileCode;
-        public MissionType missionType;        
+        public MissionType missionType;
+
+        public Func<DateTime> timeFunc;
+        public DateTime endTime;
+
+        public EventMissionInfoPopup eventMissionInfoPopup;
     }
 
     // Start is called before the first frame update
@@ -79,9 +90,12 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     public override void OnOpen()
     {
         base.OnOpen();
-
+        
         scroller.Delegate = this;
         Params pB = this.paramBuffer as EventMissionListPopup.Params;
+
+        _eventMissionInfoPopup = pB.eventMissionInfoPopup;
+
         titleImage.SetTexture(pB.titleImage);
         bottomText.text = pB._bottomLocale;
         missionTitle.text = pB._missionTitle;
@@ -119,7 +133,25 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                 MissionScroll_Image.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
-        }        
+        }
+
+        var now = pB.timeFunc();
+        var remainingTime = pB.endTime - now;
+
+        if (remainingTime.TotalDays >= 1)
+        {
+            this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+        }
+        else
+        {
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
+
+            co = CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, pB));
+        }
+
 
         this.LoadData();
 
@@ -152,6 +184,77 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.code = pB.missionCode;
             otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
             _data.Add(otherPlayerItem);
+        }
+    }
+
+    IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)
+    {
+        var wfef = new WaitForEndOfFrame();
+
+        DateTime now;
+        TimeSpan remainingTime;
+        do
+        {
+            now = param.timeFunc();
+
+            if (now <= param.endTime)
+            {
+                remainingTime = param.endTime - now;
+                this.UpdateSeasonRemainingTime(remainingTime);
+            }
+            else
+            {
+                //this.SetEndTime();
+            }
+            yield return wfef;
+            if (CancellableSignal.IsCanceled(signal)) { yield break; }
+        }
+        while (now <= param.endTime);
+
+        RefreshEventData();
+
+
+    }
+
+    void RefreshEventData()
+    {
+        ViewController.OpenConfirmPopup("ÏïàÎÇ¥", "Ïù¥Î≤§Ìä∏Í∞Ä Ï¢ÖÎ£åÎêòÏñ¥ ÏÉàÎ°ú Í≥†Ïπ® Îê©ÎãàÎã§", (isOk) =>
+        {
+            GameStorage.MissionStorage.UpdateEventMissionDataList();
+
+            if (GameStorage.MissionStorage.EventMissionDisplayList.Count > 0)
+            {
+                this.Close();
+                _eventMissionInfoPopup.OnOpen();
+            }
+            else
+            {
+                this.AllClose();
+            }
+
+            CommonProcessController.UpdateEventMissionInfo(() =>
+            {
+                
+            }, true);           
+        });
+    }
+
+    void UpdateSeasonRemainingTime(TimeSpan time)
+    {
+        if (time.Hours >= 1)
+        {
+            this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
+        }
+        else
+        {
+            if (time.Minutes >= 1)
+            {
+                this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), time.Minutes, time.Seconds);
+            }
+            else
+            {
+                this.missionTime.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
+            }
         }
     }
 
@@ -216,7 +319,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         Popup.Load("Mission/EventDetailPopup", p, (popup, result) => { });
     }
 
-    // πÃº« ∏µŒ ≈¨∏ÆæÓ ∫∏ªÛ »πµÊ
+    // ÎØ∏ÏÖò Î™®Îëê ÌÅ¥Î¶¨Ïñ¥ Î≥¥ÏÉÅ ÌöçÎìù
     public void OnClickReward()
     {
         CommonProcessController.PlayButtonSound();
@@ -249,7 +352,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         }
     }
 
-    // ∫∏ªÛ »πµÊ ≈ÎΩ≈
+    // Î≥¥ÏÉÅ ÌöçÎìù ÌÜµÏã†
     public void GetReward(MissionStatusType missionStatusType, int missioncode, int bundilecode)
     {
         
