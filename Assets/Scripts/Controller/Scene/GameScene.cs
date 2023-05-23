@@ -216,6 +216,8 @@ namespace com.snowballs.SWHJ.presenter
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateUnConfirmedInvokes);
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
+
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MISSION, this.RefreshMissionData);
         }
         
         public static List<InvokeDto> unreceivedStageReward;
@@ -678,6 +680,7 @@ namespace com.snowballs.SWHJ.presenter
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.UNCONFIRMED);
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.DAILY_EVENT);
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.PASS);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.MISSION);
         }
 
         public void OnRestart()
@@ -1275,6 +1278,14 @@ namespace com.snowballs.SWHJ.presenter
             });
          }
 
+        private void RefreshMissionData(InvokeDto invokeDto)
+        {
+            // 데이터가 있으면..
+            if (!string.IsNullOrEmpty(invokeDto.resource))
+            {
+                GameStorage.MissionStorage.UpdateMissionCount(Int32.Parse(invokeDto.resource), invokeDto.value);
+            }
+        }
         //    UniWebView webView;
 
         bool isWebViewOpen = false;

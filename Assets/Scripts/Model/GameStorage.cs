@@ -8786,17 +8786,65 @@ namespace com.snowballs.SWHJ.client.model
 
                     break;
             }
-
-            //this.CheckMissionAllClear();
-
         }
 
-        // 필요없을수도.
-        /*private void CheckMissionAllClear()
+        public void UpdateMissionCount(int missionBundle, int value)
         {
 
-        }*/
+            // 일일미션 체크.
+            if (DailyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+            {
+                var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
 
+                data.ProgressValue = value;
+
+                if (value >= data.MissionCount)
+                {
+                    data.status = MissionStatusType.Receivable;
+                }
+                else
+                {
+                    data.status = MissionStatusType.NotAchieve;
+                }
+            }
+
+            // 주간 미션 체크.
+            if (WeeklyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+            {
+                var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                data.ProgressValue = value;
+
+                if (value >= data.MissionCount)
+                {
+                    data.status = MissionStatusType.Receivable;
+                }
+                else
+                {
+                    data.status = MissionStatusType.NotAchieve;
+                }
+            }
+
+            // 이벤트 미션 체크.
+            for(int i =0; i < EventMissionDisplayList.Count; i++)
+            {
+                if (EventMissionDisplayList[i].Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                {
+                    var data = EventMissionDisplayList[i].Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                    data.ProgressValue = value;
+
+                    if (value >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
+                }
+            }
+        }
 
         // 일반 미션을 완료하여 보상 받을 수 있는 미션 수. (일일 + 주간)
         public int RewardableNormalMissionCount
