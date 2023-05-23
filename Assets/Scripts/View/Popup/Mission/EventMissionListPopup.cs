@@ -1,9 +1,13 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Network.Dto;
 using Snowballs.Sheets.Data;
+using Snowballs.Util;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -11,6 +15,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using static com.snowballs.SWHJ.Foundation.UIExtention;
 using static MissionPopup;
+using MissionType = com.snowballs.SWHJ.type.MissionType;
 
 public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -39,6 +44,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private Sprite[] missionScrollImage;
 
+    float scrollPosition;
+
     public new class Params : Popup.Params
     {
         public List<MissionStorage.MissionBundleData> datas;
@@ -56,6 +63,9 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public List<ItemBox> ClearRewardBoxItems;
 
         public MissionStatusType rewardstatus;
+        public int missionCode;
+        public int bundileCode;
+        public MissionType missionType;        
     }
 
     // Start is called before the first frame update
@@ -109,10 +119,11 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                 MissionScroll_Image.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
-        }
-
+        }        
 
         this.LoadData();
+
+        scroller.ReloadData(scrollPosition);
     }
 
     private void ToggleButton(GameObject targetObj)
@@ -138,7 +149,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.status = pB.datas[i].status;
             otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
             otherPlayerItem.ClearRewardBoxItems = pB.datas[i].RewardBoxItems;
-
+            otherPlayerItem.code = pB.missionCode;
+            otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
             _data.Add(otherPlayerItem);
         }
     }
@@ -186,6 +198,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public MissionStatusType status;
         public bool IsClearRewardBoxItem;
         public List<ItemBox> ClearRewardBoxItems;
+        public int code;
+        public int bundileCode;
     }
 
     public void AllClose()
@@ -231,6 +245,54 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
             Popup.Load("RewardShowPopup", popup, (pop, result) => { });
 
+        }
+    }
+
+    public void GetReward(MissionStatusType missionStatusType, int missioncode, int bundilecode)
+    {
+
+        //Debug.Log("스크롤 뷰 위치 값 : " + Dailyscroller.NormalizedScrollPosition);
+
+        scrollPosition = scroller.NormalizedScrollPosition;
+
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+
+        if (missionStatusType == MissionStatusType.Receivable)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            var gameStorage = GameStorage.Instance.GetStorage<MissionStorage>();
+
+            CodeValueDto codeValue = new CodeValueDto(missioncode, bundilecode);
+            RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, codeValue, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            networkManager.ReceiveMission(requestDto, (response) =>
+            {
+                LoadingIndicator.Hide();
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    //this.Hide();
+                    if (response.data != null)
+                    {
+
+                        /*ViewController.OpenRewardPopup(response.data, () =>
+                        {
+                            //  this.Show();
+                            GameStorage.ItemStorage.GetReward(response.data);
+                        });*/
+                    }
+
+                    // GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+
+                    //  this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
+                    gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);
+                    
+                    this.OnOpen();
+                }
+                else
+                {
+
+                }
+            });
         }
     }
 }

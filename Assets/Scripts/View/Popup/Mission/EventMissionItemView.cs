@@ -61,6 +61,8 @@ public class EventMissionItemView : EnhancedScrollerCellView
         p._missionRewardImage = this._data.missionRewardImage;
         p._missionRewardTitle = this._data.missionRewardTitle;
         p._missionRewardQuantity = this._data.missionRewardQuantity;
+        p.missionType = this._data.missionType;
+        p.missionCode = this._data.missionCode;
         Popup.Load("Mission/EventMissionListPopup", p, (popup, result) => 
         {
 

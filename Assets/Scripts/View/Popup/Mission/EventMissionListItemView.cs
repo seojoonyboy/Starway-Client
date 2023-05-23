@@ -26,10 +26,12 @@ public class EventMissionListItemView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI progressValue;
 
     MissionStatusType missionStatusType;
+    EventMissionListPopup _eventMissionListPopup;
 
     public void SetData(EventMissionListPopup.Info info, EventMissionListPopup eventMissionListPopup)
     {
         this._data = info;
+        _eventMissionListPopup = eventMissionListPopup;
 
         missionTitle.text = info.Title;
         rewardTitle.text = info.rewardTitle;
@@ -108,5 +110,10 @@ public class EventMissionListItemView : EnhancedScrollerCellView
             Popup.Load("RewardShowPopup", popup, (pop, result) => { });
 
         }
+    }
+
+    public void OnClickShow()
+    {
+        _eventMissionListPopup.GetReward(this._data.status, this._data.code, this._data.bundileCode);
     }
 }

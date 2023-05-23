@@ -3074,6 +3074,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3649189027434319047, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1365932923746850811}
+    - target: {fileID: 3649189027434319047, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GetAllClear
+      objectReference: {fileID: 0}
+    - target: {fileID: 3649189027434319047, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MissionPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 3963807252181287226, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
       propertyPath: m_Pivot.x
       value: 0

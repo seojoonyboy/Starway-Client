@@ -9,6 +9,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using Snowballs.Network.API;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+using Snowballs.Sheets.Data;
+using System;
+
+
+public delegate void SelectedDelegate(EnhancedScrollerCellView cellView);
+
 
 public class MissionItemView : EnhancedScrollerCellView
 {
@@ -28,24 +38,33 @@ public class MissionItemView : EnhancedScrollerCellView
     [SerializeField] Image missionScrollStatusImage;
     [SerializeField] private TextMeshProUGUI progressValue;
 
-    bool missionStatus;
+    public SelectedDelegate selected;
 
+    bool missionStatus;
+    private MissionPopup _missionPopup;
 
     MissionStatusType missionStatusType;
 
     public void SetData(MissionPopup.Info info, MissionPopup missionPopup)
     {
+        _missionPopup = missionPopup;
         this._data = info;
-        missionTitle.text = info.Title;
-        rewardTitle.text = info.rewardTitle;
-        rewardQuantity.text = "X" + info.Quantity;
-        rewardIcon.SetTexture(info.rewardIcon);
-        rewardTitleIcon.SetTexture(info.rewardTitleImage);
 
-        missionStatusType = info.status;
-        progressValue.text = info.progress;
+        this.RefreshCellView();
+    }
 
-        if (info.status == MissionStatusType.Receivable)
+    public override void RefreshCellView()
+    {
+        missionTitle.text = this._data.Title;
+        rewardTitle.text = this._data.rewardTitle;
+        rewardQuantity.text = "X" + this._data.Quantity;
+        rewardIcon.SetTexture(this._data.rewardIcon);
+        rewardTitleIcon.SetTexture(this._data.rewardTitleImage);
+
+        missionStatusType = this._data.status;
+        progressValue.text = this._data.progress;
+
+        if (this._data.status == MissionStatusType.Receivable)
         {
             newMark.SetActive(true);
         }
@@ -54,7 +73,7 @@ public class MissionItemView : EnhancedScrollerCellView
             newMark.SetActive(false);
         }
 
-        switch(missionStatusType)
+        switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
                 missionScrollStatusImage.sprite = missionScrollImage[1];
@@ -72,7 +91,7 @@ public class MissionItemView : EnhancedScrollerCellView
                 missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
-        }       
+        }
     }
 
     public void OnClick()
@@ -99,7 +118,7 @@ public class MissionItemView : EnhancedScrollerCellView
 
         popup.itemParam = new List<RewardItemView.Param>();
 
-        Debug.Log(this._data.IsClearRewardBoxItem);
+        Debug.Log(this._data.IsClearRewardBoxItem);        
 
         if (this._data.IsClearRewardBoxItem)
         {
@@ -120,4 +139,9 @@ public class MissionItemView : EnhancedScrollerCellView
 
         }
     }
+
+    public void OnClickShow()
+    {        
+         _missionPopup.GetReward(this._data.status, this._data.code, this._data.bundileCode);        
+    }    
 }

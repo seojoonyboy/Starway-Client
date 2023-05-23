@@ -710,8 +710,9 @@ namespace com.snowballs.SWHJ.presenter
                     p.dailyCount = mission.RewardableDailyMissionCount;
                     p.weeklyCount = mission.RewardableWeeklyMissionCount;
                     p.IsClearRewardBoxItem = mission.DailyMissionData.IsClearRewardBoxItem;
-                    p.itemBoxes = mission.DailyMissionData.ClearRewardBoxItems;
-
+                    p.itemBoxes = mission.DailyMissionData.ClearRewardBoxItems;                    
+                    p.missionCode = mission.DailyMissionData.MissionInfoSheetData.Code;
+                    p.missionType = type.MissionType.Daily;
                     Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
                 }
                 else
@@ -742,6 +743,7 @@ namespace com.snowballs.SWHJ.presenter
                     p.eventMissionsList = eventMissionInfoDataList;
                     p.bottomTitle = LocaleController.GetMissionLocale(7);
                     p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
+                    p.missionType = type.MissionType.Event;
                     Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });
                 }
                 else

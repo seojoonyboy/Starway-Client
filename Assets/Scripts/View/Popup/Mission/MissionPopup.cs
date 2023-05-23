@@ -5,6 +5,7 @@ using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
+using com.snowballs.SWHJ.type;
 using Snowballs.Util;
 using System;
 using System.Collections;
@@ -12,6 +13,11 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MissionType = com.snowballs.SWHJ.type.MissionType;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Network.Dto;
+using com.snowballs.SWHJ.Foundation;
+using EnhancedScrollerDemos.SelectionDemo;
 
 public class MissionPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -70,6 +76,11 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     private List<Info> _data;
 
+    float dailyScrollPosition;
+    float weeklyScrollPosition;
+
+    int celIndex;
+
 
     Coroutine co;
 
@@ -94,8 +105,11 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public int weeklyCount;
         public bool IsClearRewardBoxItem;
         public List<ItemBox> itemBoxes;
+        public int missionCode;        
+        public int bundileCode;
+        public MissionType missionType;
     }
-
+    bool sad = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -103,15 +117,19 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     }
 
     public override void OnOpen()
-    {
+    {        
         OnpenData();
 
         base.OnOpen();
 
+        
         Dailyscroller.Delegate = this;
         Weeklyscroller.Delegate = this;
 
+
         this.LoadData();
+        
+
     }
 
     void OnpenData()
@@ -181,6 +199,15 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         {
             OnClickShowReward();
         }
+
+        Debug.Log("미션 타입 : " + pB.missionType);
+        
+    }
+    
+   private void Refresh()
+    {        
+        base.Refresh();
+        this.OnOpen();
     }
 
     private void ToggleButton(GameObject targetObj)
@@ -235,6 +262,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             }
         }
     }
+    bool asdw = false;
 
     private void LoadData()
     {
@@ -253,16 +281,20 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.status = pB.datas[i].status;
             otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
             otherPlayerItem.itemBoxes = pB.datas[i].RewardBoxItems;
+            otherPlayerItem.code = pB.missionCode;
+            otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
             _data.Add(otherPlayerItem);
         }
 
         if(DailyMission.activeSelf)
         {
-            Dailyscroller.ReloadData();
+
+                Dailyscroller.ReloadData(dailyScrollPosition);
+
         }
         else
         {            
-            Weeklyscroller.ReloadData();
+            Weeklyscroller.ReloadData(weeklyScrollPosition);
         }                
     }
 
@@ -307,6 +339,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         p.rewardstatus = mission.WeeklyMissionData.ClearStatus;
         p.dailyCount = mission.RewardableDailyMissionCount;
         p.weeklyCount = mission.RewardableWeeklyMissionCount;
+        p.missionCode = mission.WeeklyMissionData.MissionInfoSheetData.Code;
+        p.missionType = MissionType.Weekly;
 
         //this.LoadData();
 
@@ -355,13 +389,13 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         p.rewardstatus = mission.DailyMissionData.ClearStatus;
         p.dailyCount = mission.RewardableDailyMissionCount;
         p.weeklyCount = mission.RewardableWeeklyMissionCount;
-
-
+        p.missionCode = mission.DailyMissionData.MissionInfoSheetData.Code;
+        p.missionType = MissionType.Daily;
         CoroutineTaskManager.RemoveTask(co);
 
         this.OnOpen();
     }
-
+    
 
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
@@ -374,9 +408,9 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         // this is optional, but it helps up debug the objects in
         // the scene hierarchy.
         cellView.name = "Cell " + dataIndex.ToString();
+        
 
-        // in this example, we just pass the data to our cell's view which will update its UI        
-
+        // in this example, we just pass the data to our cell's view which will update its UI                
         cellView.SetData(_data[dataIndex], this);
 
         // return the cell to the scroller
@@ -404,7 +438,9 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public string progress;
         public MissionStatusType status;
         public bool IsClearRewardBoxItem;
-        public List<ItemBox> itemBoxes;
+        public List<ItemBox> itemBoxes;        
+        public int code;
+        public int bundileCode;
     }
 
     public enum Rewardstatus
@@ -425,8 +461,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as MissionPopup.Params;
 
         popup.itemParam = new List<RewardItemView.Param>();
-
-        Debug.Log(pB.IsClearRewardBoxItem);
+        
         
         if (pB.IsClearRewardBoxItem)
         {            
@@ -447,4 +482,71 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
         }        
     }
+
+    public void GetAllClear()
+    {
+        Params pB = this.paramBuffer as MissionPopup.Params;
+
+        this.GetReward(MissionStatusType.Receivable, pB.missionCode, 0);
+
+        
+    }
+
+    public void GetReward(MissionStatusType missionStatusType, int missioncode, int bundilecode)
+    {
+        
+        dailyScrollPosition = Dailyscroller.NormalizedScrollPosition;
+        weeklyScrollPosition = Weeklyscroller.NormalizedScrollPosition;
+
+        Params pB = this.paramBuffer as MissionPopup.Params;
+
+        if (missionStatusType == MissionStatusType.Receivable)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            var gameStorage = GameStorage.Instance.GetStorage<MissionStorage>();
+
+            CodeValueDto codeValue = new CodeValueDto(missioncode, bundilecode);
+            RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, codeValue, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            networkManager.ReceiveMission(requestDto, (response) =>
+            {
+                LoadingIndicator.Hide();
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    //this.Hide();
+                    if (response.data != null)
+                    {
+
+                        /*ViewController.OpenRewardPopup(response.data, () =>
+                        {
+                            //  this.Show();
+                            GameStorage.ItemStorage.GetReward(response.data);
+                        });*/
+                    }
+
+                    // GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+
+                    //  this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
+                    gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);
+
+                    CoroutineTaskManager.RemoveTask(co);
+
+                    if(pB.missionType == MissionType.Daily)
+                    {
+                        this.Daily();
+                    }                  
+                    else if(pB.missionType == MissionType.Weekly)
+                    {
+                        Debug.Log("sssss");
+                        this.Weekly();
+                        Debug.Log("sssss2");
+                    }                    
+                }
+                else
+                {
+
+                }
+            });
+        }        
+    }   
 }
