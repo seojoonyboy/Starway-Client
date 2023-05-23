@@ -1,4 +1,4 @@
-using Assets.Scripts.Particle;
+ï»¿using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
@@ -108,6 +108,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public int missionCode;        
         public int bundileCode;
         public MissionType missionType;
+        public DateTime SetDateTime;
     }
     bool sad = false;
     // Start is called before the first frame update
@@ -132,7 +133,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     }
 
-    //¹Ş¾Æ¿Â Á¤º¸ ¿¬°áÇÏ´Â ºÎºĞ
+    //ë°›ì•„ì˜¨ ì •ë³´ ì—°ê²°í•˜ëŠ” ë¶€ë¶„
     void OnpenData()
     {
         Params pB = this.paramBuffer as MissionPopup.Params;
@@ -200,12 +201,10 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         {
             OnClickShowReward();
         }
-
-        Debug.Log("¹Ì¼Ç Å¸ÀÔ : " + pB.missionType);
-        
+                
     }
     
-    //»óÅÂ¿¡ µû¸¥ ¹öÆ° È°¼ºÈ­
+    //ìƒíƒœì— ë”°ë¥¸ ë²„íŠ¼ í™œì„±í™”
     private void ToggleButton(GameObject targetObj)
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
@@ -213,7 +212,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         this.completButton.SetActive(this.completButton == targetObj);
     }
 
-    //¹Ì¼Ç ³²Àº ½Ã°£
+    //ë¯¸ì…˜ ë‚¨ì€ ì‹œê°„
     IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)
     {
         var wfef = new WaitForEndOfFrame();
@@ -238,7 +237,35 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         }
         while (now <= param.endTime);
 
-        // this.SetEndTime();
+        RefreshDailyWeeklyData();
+    }
+
+    void RefreshDailyWeeklyData()
+    {
+        ViewController.OpenConfirmPopup("ì•Œë¦¼", "ë°¤ 12ì‹œê°€ ì§€ë‚˜ í™”ë©´ì´ ìƒˆë¡œê³ ì¹¨ ë©ë‹ˆë‹¤.", (isOk) =>
+        {
+            MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
+            if (p.missionType == MissionType.Daily)
+            {
+                GameStorage.MissionStorage.UpdateDailyMissionData();
+            }
+            else if(p.missionType == MissionType.Weekly)
+            {
+                GameStorage.MissionStorage.UpdateWeeklyMissionData();
+            }
+
+            CommonProcessController.UpdateDailyWeeklyMissionInfo(() =>
+            {
+                if(p.missionType == MissionType.Daily)
+                {
+                    Daily();
+                }
+                else if(p.missionType == MissionType.Weekly)
+                {
+                    Weekly();
+                }
+            }, true);
+        });
     }
 
     void UpdateSeasonRemainingTime(TimeSpan time)
@@ -261,7 +288,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     }
     bool asdw = false;
 
-    //ÇÏÀ§ ¹Ì¼Ç
+    //í•˜ìœ„ ë¯¸ì…˜
     private void LoadData()
     {
         _data = new List<Info>();
@@ -296,7 +323,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         }                
     }
 
-    // ÁÖ°£ ¹Ì¼Ç Á¤º¸
+    // ì£¼ê°„ ë¯¸ì…˜ ì •ë³´
     public void Weekly()
     {        
         DailyMission.SetActive(false);
@@ -348,7 +375,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     }
 
-    // ÀÏÀÏ ¹Ì¼Ç Á¤º¸
+    // ì¼ì¼ ë¯¸ì…˜ ì •ë³´
     public void Daily()
     {
         DailyMission.SetActive(true);
@@ -451,7 +478,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     }
 
 
-    //¹Ú½º º¸»ó »ó¼¼ ÆË¾÷
+    //ë°•ìŠ¤ ë³´ìƒ ìƒì„¸ íŒì—…
     public void OnClickShowReward()
     {
         CommonProcessController.PlayButtonSound();
@@ -485,7 +512,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         }        
     }
 
-    // ¹Ì¼Ç ¸ğµÎ Å¬¸®¾î º¸»ó È¹µæ
+    // ë¯¸ì…˜ ëª¨ë‘ í´ë¦¬ì–´ ë³´ìƒ íšë“
     public void GetAllClear()
     {
         Params pB = this.paramBuffer as MissionPopup.Params;
@@ -495,7 +522,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         
     }
 
-    // ¹Ì¼Ç Å¬¸®¾î º¸»ó È¹µæ
+    // ë¯¸ì…˜ í´ë¦¬ì–´ ë³´ìƒ íšë“
     public void GetReward(MissionStatusType missionStatusType, int missioncode, int bundilecode)
     {
         
@@ -534,7 +561,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
                     gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);
 
                     CoroutineTaskManager.RemoveTask(co);
-
+                    
                     if(pB.missionType == MissionType.Daily)
                     {
                         this.Daily();
