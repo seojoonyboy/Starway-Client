@@ -8709,6 +8709,10 @@ namespace com.snowballs.SWHJ.client.model
 
                             data.status = MissionStatusType.Complete;
                         }
+                        else if(missionBundle == 0)
+                        {
+                            DailyMissionData.SetIsReceivedAllClear(true);
+                        }
                     }
 
                     break;
@@ -8723,6 +8727,10 @@ namespace com.snowballs.SWHJ.client.model
                             var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
 
                             data.status = MissionStatusType.Complete;
+                        }
+                        else if (missionBundle == 0)
+                        {
+                            WeeklyMissionData.SetIsReceivedAllClear(true);
                         }
                     }
 
@@ -8740,6 +8748,10 @@ namespace com.snowballs.SWHJ.client.model
                             var data = missionInfo.Missions.Find(x => x.MissionBundle.Code == missionBundle);
 
                             data.status = MissionStatusType.Complete;
+                        }
+                        else if (missionBundle == 0)
+                        {
+                            missionInfo.SetIsReceivedAllClear(true);
                         }
                     }
                     break;
