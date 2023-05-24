@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 260588023742436008}
   - component: {fileID: 2680403298407872198}
   - component: {fileID: 6181634708492270279}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   - component: {fileID: 4094004973071292394}
   - component: {fileID: 5955359855554445786}
   - component: {fileID: 7278378891824088007}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: HeaderText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -237,7 +237,7 @@ GameObject:
   - component: {fileID: 8440510357767743579}
   - component: {fileID: 7719374802733255464}
   - component: {fileID: 972180297122698128}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: ConfirmBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -499,7 +499,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 713412092257614427}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Card
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -539,7 +539,7 @@ GameObject:
   - component: {fileID: 5587115225984646678}
   - component: {fileID: 1708393779337154329}
   - component: {fileID: 5130418478530552722}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -674,7 +674,7 @@ GameObject:
   - component: {fileID: 4208197613147456707}
   - component: {fileID: 1037174499813679449}
   - component: {fileID: 5854488397553872853}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: DecoTry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -750,7 +750,7 @@ GameObject:
   - component: {fileID: 2115211917660388844}
   - component: {fileID: 908597844295941258}
   - component: {fileID: 2311390468159701521}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: card_light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -826,7 +826,7 @@ GameObject:
   - component: {fileID: 1168469390595149949}
   - component: {fileID: 1365578641510245500}
   - component: {fileID: 4138535629091533778}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -963,7 +963,7 @@ GameObject:
   - component: {fileID: 5341541441701425058}
   - component: {fileID: 7593933443243297204}
   - component: {fileID: 4624934886558465079}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: PictureReceivePopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1173,7 +1173,7 @@ GameObject:
   - component: {fileID: 8317041896648154887}
   - component: {fileID: 2312624010797500940}
   - component: {fileID: 7308345028274452377}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: ContentText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1309,7 +1309,7 @@ GameObject:
   - component: {fileID: 4263578940980288452}
   - component: {fileID: 7996492972762003895}
   - component: {fileID: 3718589421819281836}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Dimmed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1441,7 +1441,7 @@ GameObject:
   - component: {fileID: 7134424312422664384}
   - component: {fileID: 5151342574289493421}
   - component: {fileID: 4009029245313706983}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Mark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1517,7 +1517,7 @@ GameObject:
   - component: {fileID: 6992095224108560007}
   - component: {fileID: 2516424641520848910}
   - component: {fileID: 6593580658945347917}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Bg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1601,7 +1601,7 @@ GameObject:
   - component: {fileID: 4191021239944664601}
   - component: {fileID: 2218665486812408059}
   - component: {fileID: 2989028836151428811}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Enjoy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1876,11 +1876,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 521110405731644969, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Layer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1599610496679105315, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Layer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1599610496679105324, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: playOnAwake
@@ -1900,7 +1900,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1599610498092647970, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Layer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1599610498092647980, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_SortingLayer
@@ -1920,7 +1920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1599610498352380829, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Layer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1599610498352380830, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: playOnAwake
@@ -1956,7 +1956,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5467971966900662069, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Layer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5467971966900662070, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Pivot.x
@@ -2096,11 +2096,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7063770771365802894, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Layer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8413564975223380564, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Layer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9123779727408822950, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: playOnAwake
@@ -2121,8 +2121,8 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4261473465246195829}
   m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
   m_SortingOrder: 201
 --- !u!224 &4261473465246195830 stripped
 RectTransform:
