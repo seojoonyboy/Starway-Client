@@ -55,6 +55,9 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject DailyMission;
     [SerializeField] private GameObject WeeklyMission;
 
+    [SerializeField] private GameObject DailyButton;
+    [SerializeField] private GameObject WeeklyButton;
+
     [SerializeField] private TextMeshProUGUI dailyText;
     [SerializeField] private TextMeshProUGUI weeklyText;
 
@@ -79,7 +82,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     float dailyScrollPosition;
     float weeklyScrollPosition;
 
-    int celIndex;
+    public int celIndex;
 
 
     Coroutine co;
@@ -314,12 +317,15 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         if(DailyMission.activeSelf)
         {
 
-                Dailyscroller.ReloadData(dailyScrollPosition);
-
+            Dailyscroller.ReloadData(dailyScrollPosition);
+            DailyButton.transform.SetSiblingIndex(-1);
+            WeeklyButton.transform.SetSiblingIndex(0);
         }
         else
         {            
             Weeklyscroller.ReloadData(weeklyScrollPosition);
+            DailyButton.transform.SetSiblingIndex(0);
+            WeeklyButton.transform.SetSiblingIndex(-1);
         }                
     }
 
