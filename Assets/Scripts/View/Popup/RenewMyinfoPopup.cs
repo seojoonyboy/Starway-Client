@@ -113,6 +113,8 @@ public class RenewMyinfoPopup : Popup
 
         BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
         BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.IdCardChanged", this.OnIdCardChanged);
+
+        DOTween.Kill("popupFade");
     }
 
     private void OnProfileChanged(int profileCode)

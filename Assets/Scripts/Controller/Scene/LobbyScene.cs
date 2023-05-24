@@ -2245,7 +2245,8 @@ namespace com.snowballs.SWHJ.presenter
             StopAllCoroutines();
 
             DOTween.Kill("icon");
-            //DOTween.Kill("Goods"); // 이건 넣으면 안됨 ㅠㅠ 다른씬에서도 사용하는거라 킬 하면 투명한 상태로 나옴.
+            DOTween.Kill("Goods");
+            GoodsView.Instance.SetCanvasAlpha(1f);
             DOTween.Kill("Profile");
         }
 

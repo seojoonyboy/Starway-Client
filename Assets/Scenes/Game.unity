@@ -9128,6 +9128,7 @@ MonoBehaviour:
   heartGetCount: {fileID: 1576643170}
   getHeartAnim: {fileID: 1115239488}
   goodsCanvas: {fileID: 528617256}
+  goodsCanvasGroup: {fileID: 1401161132}
   panelBgRect: {fileID: 528617252}
   iconPosArray:
   - {fileID: 1470992445}

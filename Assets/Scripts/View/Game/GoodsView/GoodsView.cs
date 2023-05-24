@@ -92,6 +92,7 @@ namespace com.snowballs.SWHJ.client.view
 
 
         [SerializeField] private Canvas goodsCanvas;
+        [SerializeField] private CanvasGroup goodsCanvasGroup;
 
         public Vector3 GoldIconPos
         {
@@ -389,6 +390,11 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.goodsCanvas.sortingLayerName = "UI";
             this.goodsCanvas.sortingOrder = 0;
+        }
+
+        public void SetCanvasAlpha(float value)
+        {
+            this.goodsCanvasGroup.alpha = value;
         }
 
         public void Show(ShowParam p)
