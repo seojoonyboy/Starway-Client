@@ -2496,6 +2496,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a030d1c44ec6e3442abb5bf86c9643e4, type: 3}
   - {fileID: 8300000, guid: db64af7683a27e744a7332580933404c, type: 3}
   - {fileID: 8300000, guid: c1afbc59344a5bd4ea05d9f26547f1f2, type: 3}
+  - {fileID: 8300000, guid: c6f0febedc27de44bb8813656aeb9ff1, type: 3}
   audioVoice: {fileID: 1935744273}
   audioVoiceClips: []
 --- !u!81 &403333034
