@@ -143,11 +143,11 @@ namespace com.snowballs.SWHJ.presenter
 #endif
             yield return WaitResourceDataDownload(titleView);
 
-            SBDebug.Log("SDJ 555");
+            //SBDebug.Log("SDJ 555");
 
             if (!isError)
             {
-                SBDebug.Log("SDJ 666");
+                //SBDebug.Log("SDJ 666");
                 this.SetState(STATE.ResourceDataDownloadFinished);
 
                 this.SetState(STATE.AssetDataDownload);
@@ -532,7 +532,7 @@ namespace com.snowballs.SWHJ.presenter
                             catch(Exception e)
                             {
                                 isError = true;
-                                SBDebug.Log("SDJ ZZ : " + e.Message);
+                                //SBDebug.Log("SDJ ZZ : " + e.Message);
 
                                 ViewController.OpenApiErrorPopup((int)ClientErrorType.ResourceDataDownloadException, (isOK) =>
                                 {
@@ -546,20 +546,20 @@ namespace com.snowballs.SWHJ.presenter
                             }
                             finally {
                                 // 3.파일 핸들을 닫는다.
-                                SBDebug.Log("SDJ 00");
+                                //SBDebug.Log("SDJ 00");
                                 fs.Dispose();
 
                                 // 4.HTTP 요청 닫기, delegate 해제
                                // request.OnStreamingData -= OnData;
                                 request.Dispose();
                             }
-                            SBDebug.Log("SDJ AA");
+                            //SBDebug.Log("SDJ AA");
                             if (!isError)
                             {
-                                SBDebug.Log("SDJ BB");
+                                //SBDebug.Log("SDJ BB");
                                 // 비동기로 압축을 푼다.
                                 await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true), tokenSource.Token);
-                                SBDebug.Log("SDJ CC");
+                                //SBDebug.Log("SDJ CC");
                                 // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
                                 string configFile = AssetPathController.PATH_FOLDER_ASSETS.ToString() + "config.json";
                                 FileInfo info = new FileInfo(configFile);
@@ -584,17 +584,17 @@ namespace com.snowballs.SWHJ.presenter
                         // 모두 다운로드 하였다.
 
 
-                        SBDebug.Log("SDJ 11");
+                        //SBDebug.Log("SDJ 11");
                         if (!isError)
                         {
-                            SBDebug.Log("SDJ PPP");
+                            //SBDebug.Log("SDJ PPP");
                             PlayerPrefs.SetInt("AssetVersion", this.assetList.version);
                             jobFinished = true;
                         }
 
                     } catch (Exception e)
                     {
-                        SBDebug.Log("SDJ XX : " + e.Message);
+                        //SBDebug.Log("SDJ XX : " + e.Message);
                         /*isError = true;
                         ViewController.OpenApiErrorPopup((isOK) =>
                         {

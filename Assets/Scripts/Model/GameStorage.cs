@@ -904,7 +904,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.eventTicket.value;
                 }
-                Debug.LogWarning("Event Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Event Ticket 정보가 없습니다.");
                 return 0;
             }
         }
@@ -917,7 +917,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.normalTicket.value;
                 }
-                Debug.LogWarning("Normal Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Normal Ticket 정보가 없습니다.");
                 return 0;
             }
         }
@@ -930,7 +930,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.decoTicket.value;
                 }
-                Debug.LogWarning("Deco Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Deco Ticket 정보가 없습니다.");
                 return 0;
             }
         }
@@ -967,7 +967,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.moveTicket.value;
                 }
-                Debug.LogWarning("Move Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Move Ticket 정보가 없습니다.");
                 return 0;
             }
         }

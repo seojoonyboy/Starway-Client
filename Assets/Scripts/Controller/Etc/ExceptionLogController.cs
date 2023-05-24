@@ -112,7 +112,7 @@ namespace com.snowballs.Controller.LogMonitor
         {
             if (!this.IsOpen)
             {
-                SBDebug.Log("ExceptionLogController not opened");
+                //SBDebug.Log("ExceptionLogController not opened");
                 return;
             }
             

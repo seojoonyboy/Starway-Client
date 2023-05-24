@@ -2243,6 +2243,10 @@ namespace com.snowballs.SWHJ.presenter
                 CoroutineTaskManager.RemoveTask(_requestUnReceivedRewardsCoroutine);
             
             StopAllCoroutines();
+
+            DOTween.Kill("icon");
+            //DOTween.Kill("Goods"); // 이건 넣으면 안됨 ㅠㅠ 다른씬에서도 사용하는거라 킬 하면 투명한 상태로 나옴.
+            DOTween.Kill("Profile");
         }
 
         //좌측, 우측 사이드 메뉴 세팅
