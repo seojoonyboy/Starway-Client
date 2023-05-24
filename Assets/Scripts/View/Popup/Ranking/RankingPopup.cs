@@ -7,6 +7,7 @@ using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Assets.Scripts.Particle;
+using DG.Tweening;
 
 public class RankingPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -131,6 +132,13 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
 
         // return the cell to the scroller
         return cellView;
+    }
+
+    public override void Close()
+    {
+        base.Close();
+
+        DOTween.Kill("popupFade");
     }
 
     public class Item

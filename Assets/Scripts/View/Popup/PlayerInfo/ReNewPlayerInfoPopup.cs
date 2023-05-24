@@ -8,6 +8,7 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
+using DG.Tweening;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using TMPro;
@@ -151,6 +152,13 @@ public class ReNewPlayerInfoPopup : Popup
             this.magazineOff.gameObject.SetActive(true);
         }
         MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
+    }
+
+    public override void Close()
+    {
+        base.Close();
+
+        DOTween.Kill("popupFade");
     }
 
     private void SetLocales(Int32 playerLevel, Int32 magazineCode, SonCardDto[] delegateCards, UInt32 collectCount)
