@@ -1469,6 +1469,7 @@ namespace com.snowballs.SWHJ.presenter
             DOTween.Kill("Shop");
             DOTween.Kill("GoldDia");
             DOTween.Kill("Mileage");
+            DOTween.Kill("sceneChange");
         }
     }
 }

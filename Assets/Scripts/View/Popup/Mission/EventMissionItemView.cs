@@ -71,6 +71,8 @@ public class EventMissionItemView : EnhancedScrollerCellView
         };
         p.endTime = this._data.endTime;
         p.eventMissionInfoPopup = _eventMissionInfoPopup;
+        p.IsClearRewardBoxItem = this._data.IsClearRewardBoxItem;
+        p.ClearRewardBoxItems = this._data.ClearRewardBoxItems;
         Popup.Load("Mission/EventMissionListPopup", p, (popup, result) => 
         {
 

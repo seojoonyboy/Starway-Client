@@ -8,6 +8,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
+using DG.Tweening;
 using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
@@ -274,6 +275,14 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
         //GoodsView.Instance.Hide();
     }
+
+    public override void Close()
+    {
+        base.Close();
+
+        DOTween.Kill("popupFade");
+    }
+
     public class Item
     {
         public MailBoxPopup parentPopup;
