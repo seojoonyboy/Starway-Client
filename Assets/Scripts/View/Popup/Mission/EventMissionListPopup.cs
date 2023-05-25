@@ -47,8 +47,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private Sprite[] missionScrollImage;
 
     EventMissionInfoPopup _eventMissionInfoPopup;
-
+    
     float scrollPosition;
+
+    int index;
 
     Coroutine co;
 
@@ -77,6 +79,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public DateTime endTime;
 
         public EventMissionInfoPopup eventMissionInfoPopup;
+
+        public int index;
     }
 
     // Start is called before the first frame update
@@ -95,7 +99,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as EventMissionListPopup.Params;
 
         _eventMissionInfoPopup = pB.eventMissionInfoPopup;
-
+        
         titleImage.SetTexture(pB.titleImage);
         bottomText.text = pB._bottomLocale;
         missionTitle.text = pB._missionTitle;
@@ -152,6 +156,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             co = CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, pB));
         }
 
+        index = pB.index;
 
         this.LoadData();
 
@@ -232,10 +237,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                 this.AllClose();
             }
 
-            CommonProcessController.UpdateEventMissionInfo(() =>
+            CoroutineTaskManager.AddTask(CommonProcessController.UpdateEventMissionInfo(() =>
             {
                 
-            }, true);           
+            }, true));           
         });
     }
 
@@ -388,8 +393,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
                     //  this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
                     gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);
-                    
-                    this.OnOpen();
+
+                    this.Refresh();
+                    //this.OnOpen();
+                    //_eventMissionItemView.Onclick();
                 }
                 else
                 {
@@ -427,5 +434,12 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             Popup.Load("RewardShowPopup", popup, (pop, result) => { });
 
         }
+    }
+
+    void Refresh()
+    {
+        _eventMissionInfoPopup.EventMissionListRefresh(index);
+        CoroutineTaskManager.RemoveTask(co);
+        this.OnOpen();
     }
 }
