@@ -2,6 +2,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using System;
 using System.Collections;
@@ -11,6 +12,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MissionPopup;
+using MissionType = com.snowballs.SWHJ.type.MissionType;
 
 public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -93,7 +95,9 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
                 otherPlayerItem.allClearCount = eventBannerList[i].ClearAllCount;
                 otherPlayerItem.missionRewardImage = eventBannerList[i].ClearRewardImage;
                 otherPlayerItem.missionRewardTitle = eventBannerList[i].ClearRewardTitle;
-                otherPlayerItem.missionRewardQuantity = eventBannerList[i].ClearRewardQuantity.ToString();                           
+                otherPlayerItem.missionRewardQuantity = eventBannerList[i].ClearRewardQuantity.ToString();
+                otherPlayerItem.IsClearRewardBoxItem = eventBannerList[i].IsClearRewardBoxItem;
+                otherPlayerItem.ClearRewardBoxItems = eventBannerList[i].ClearRewardBoxItems;
             }            
             _data.Add(otherPlayerItem);
         }
@@ -147,6 +151,8 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         public string missionRewardTitle;
         public string missionRewardQuantity;
         public MissionType missionType;
-        public int missionCode;        
+        public int missionCode;
+        public bool IsClearRewardBoxItem;
+        public List<ItemBox> ClearRewardBoxItems;
     }
 }
