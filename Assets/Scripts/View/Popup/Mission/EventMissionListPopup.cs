@@ -398,4 +398,34 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             });
         }
     }
+
+    public void OnClickShowReward()
+    {
+        CommonProcessController.PlayButtonSound();
+        RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+
+        popup.itemParam = new List<RewardItemView.Param>();
+
+
+        if (pB.IsClearRewardBoxItem)
+        {
+
+            for (int i = 0; i < pB.ClearRewardBoxItems.Count; i++)
+            {
+                var item = pB.ClearRewardBoxItems[i].GetItemProductionByItemProduction();
+
+                RewardItemView.Param itemParam = new RewardItemView.Param();
+                itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
+                itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
+                itemParam.count = string.Format("X{0}", pB.ClearRewardBoxItems[i].ItemQuantity);
+
+                popup.itemParam.Add(itemParam);
+            }
+
+            Popup.Load("RewardShowPopup", popup, (pop, result) => { });
+
+        }
+    }
 }
