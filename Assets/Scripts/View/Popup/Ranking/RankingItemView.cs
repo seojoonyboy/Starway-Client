@@ -210,7 +210,8 @@ public class RankingItemView : EnhancedScrollerCellView
                     this.ranking.Show();
                     if(result.isOnX)
                     {
-                        MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
+                        // kill을 따로 해주고있어서 ..
+                        //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
                     }
                 });
             }
