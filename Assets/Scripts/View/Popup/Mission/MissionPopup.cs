@@ -490,9 +490,6 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         CommonProcessController.PlayButtonSound();
         RewardShowPopup.Params popup = new RewardShowPopup.Params();
 
-        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
-
         Params pB = this.paramBuffer as MissionPopup.Params;
 
         popup.itemParam = new List<RewardItemView.Param>();
