@@ -123,7 +123,7 @@ namespace com.snowballs.SWHJ.client.view
             if(isAnim) return;
             isAnim = true;
             
-            float duration = 0.5f;
+            float duration = 0.66f;
             
             this.defaultButtonEffect.SetActive(false);
             this.clickedButtonEffect.SetActive(true);
