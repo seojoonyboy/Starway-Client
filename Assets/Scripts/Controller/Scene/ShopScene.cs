@@ -11,6 +11,7 @@ using Snowballs.Util;
 using System;
 using Snowballs.Network.Dto;
 using Assets.Scripts.Particle;
+using DG.Tweening;
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -1464,6 +1465,11 @@ namespace com.snowballs.SWHJ.presenter
         {
             //GameStorage.ShopPageType = ShopPageType.Recommend;
             this.RemoveMainViewEvents();
+
+            DOTween.Kill("Shop");
+            DOTween.Kill("GoldDia");
+            DOTween.Kill("Mileage");
+            DOTween.Kill("sceneChange");
         }
     }
 }

@@ -1,10 +1,11 @@
-using Assets.Scripts.Particle;
+﻿using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
+using com.snowballs.SWHJ.type;
 using Snowballs.Util;
 using System;
 using System.Collections;
@@ -12,6 +13,11 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MissionType = com.snowballs.SWHJ.type.MissionType;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Network.Dto;
+using com.snowballs.SWHJ.Foundation;
+using EnhancedScrollerDemos.SelectionDemo;
 
 public class MissionPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -49,6 +55,9 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject DailyMission;
     [SerializeField] private GameObject WeeklyMission;
 
+    [SerializeField] private GameObject DailyButton;
+    [SerializeField] private GameObject WeeklyButton;
+
     [SerializeField] private TextMeshProUGUI dailyText;
     [SerializeField] private TextMeshProUGUI weeklyText;
 
@@ -69,6 +78,11 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     public GameObject sceneAppear => sceneAppearEffectImage;
 
     private List<Info> _data;
+
+    float dailyScrollPosition;
+    float weeklyScrollPosition;
+
+    public int celIndex;
 
 
     Coroutine co;
@@ -94,26 +108,35 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public int weeklyCount;
         public bool IsClearRewardBoxItem;
         public List<ItemBox> itemBoxes;
+        public int missionCode;        
+        public int bundileCode;
+        public MissionType missionType;
+        public DateTime SetDateTime;
     }
-
+    bool sad = false;
     // Start is called before the first frame update
     void Start()
     {
-        MoveEffect.PopupFadeEffect(sceneAppearEffectImage, 1f);
+        //MoveEffect.PopupFadeEffect(sceneAppearEffectImage, 1f);
     }
 
     public override void OnOpen()
-    {
+    {        
         OnpenData();
 
         base.OnOpen();
 
+        
         Dailyscroller.Delegate = this;
         Weeklyscroller.Delegate = this;
 
+
         this.LoadData();
+        
+
     }
 
+    //받아온 정보 연결하는 부분
     void OnpenData()
     {
         Params pB = this.paramBuffer as MissionPopup.Params;
@@ -181,8 +204,10 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         {
             OnClickShowReward();
         }
+                
     }
-
+    
+    //상태에 따른 버튼 활성화
     private void ToggleButton(GameObject targetObj)
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
@@ -190,6 +215,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         this.completButton.SetActive(this.completButton == targetObj);
     }
 
+    //미션 남은 시간
     IEnumerator RemainingTimeTask(CancellableSignal signal, Params param)
     {
         var wfef = new WaitForEndOfFrame();
@@ -214,7 +240,35 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         }
         while (now <= param.endTime);
 
-        // this.SetEndTime();
+        RefreshDailyWeeklyData();
+    }
+
+    void RefreshDailyWeeklyData()
+    {
+        ViewController.OpenConfirmPopup("알림", "밤 12시가 지나 화면이 새로고침 됩니다.", (isOk) =>
+        {
+            MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
+            if (p.missionType == MissionType.Daily)
+            {
+                GameStorage.MissionStorage.UpdateDailyMissionData();
+            }
+            else if(p.missionType == MissionType.Weekly)
+            {
+                GameStorage.MissionStorage.UpdateWeeklyMissionData();
+            }
+
+            CommonProcessController.UpdateDailyWeeklyMissionInfo(() =>
+            {
+                if(p.missionType == MissionType.Daily)
+                {
+                    Daily();
+                }
+                else if(p.missionType == MissionType.Weekly)
+                {
+                    Weekly();
+                }
+            }, true);
+        });
     }
 
     void UpdateSeasonRemainingTime(TimeSpan time)
@@ -235,7 +289,9 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             }
         }
     }
+    bool asdw = false;
 
+    //하위 미션
     private void LoadData()
     {
         _data = new List<Info>();
@@ -253,19 +309,27 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.status = pB.datas[i].status;
             otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
             otherPlayerItem.itemBoxes = pB.datas[i].RewardBoxItems;
+            otherPlayerItem.code = pB.missionCode;
+            otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
             _data.Add(otherPlayerItem);
         }
 
         if(DailyMission.activeSelf)
         {
-            Dailyscroller.ReloadData();
+
+            Dailyscroller.ReloadData(dailyScrollPosition);
+            DailyButton.transform.SetSiblingIndex(-1);
+            WeeklyButton.transform.SetSiblingIndex(0);
         }
         else
         {            
-            Weeklyscroller.ReloadData();
+            Weeklyscroller.ReloadData(weeklyScrollPosition);
+            DailyButton.transform.SetSiblingIndex(0);
+            WeeklyButton.transform.SetSiblingIndex(-1);
         }                
     }
 
+    // 주간 미션 정보
     public void Weekly()
     {        
         DailyMission.SetActive(false);
@@ -307,6 +371,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         p.rewardstatus = mission.WeeklyMissionData.ClearStatus;
         p.dailyCount = mission.RewardableDailyMissionCount;
         p.weeklyCount = mission.RewardableWeeklyMissionCount;
+        p.missionCode = mission.WeeklyMissionData.MissionInfoSheetData.Code;
+        p.missionType = MissionType.Weekly;
 
         //this.LoadData();
 
@@ -315,6 +381,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     }
 
+    // 일일 미션 정보
     public void Daily()
     {
         DailyMission.SetActive(true);
@@ -355,13 +422,13 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         p.rewardstatus = mission.DailyMissionData.ClearStatus;
         p.dailyCount = mission.RewardableDailyMissionCount;
         p.weeklyCount = mission.RewardableWeeklyMissionCount;
-
-
+        p.missionCode = mission.DailyMissionData.MissionInfoSheetData.Code;
+        p.missionType = MissionType.Daily;
         CoroutineTaskManager.RemoveTask(co);
 
         this.OnOpen();
     }
-
+    
 
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
     {
@@ -374,9 +441,9 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         // this is optional, but it helps up debug the objects in
         // the scene hierarchy.
         cellView.name = "Cell " + dataIndex.ToString();
+        
 
-        // in this example, we just pass the data to our cell's view which will update its UI        
-
+        // in this example, we just pass the data to our cell's view which will update its UI                
         cellView.SetData(_data[dataIndex], this);
 
         // return the cell to the scroller
@@ -404,7 +471,9 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public string progress;
         public MissionStatusType status;
         public bool IsClearRewardBoxItem;
-        public List<ItemBox> itemBoxes;
+        public List<ItemBox> itemBoxes;        
+        public int code;
+        public int bundileCode;
     }
 
     public enum Rewardstatus
@@ -414,6 +483,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         Complete = 3,        
     }
 
+
+    //박스 보상 상세 팝업
     public void OnClickShowReward()
     {
         CommonProcessController.PlayButtonSound();
@@ -425,8 +496,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as MissionPopup.Params;
 
         popup.itemParam = new List<RewardItemView.Param>();
-
-        Debug.Log(pB.IsClearRewardBoxItem);
+        
         
         if (pB.IsClearRewardBoxItem)
         {            
@@ -447,4 +517,71 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
         }        
     }
+
+    // 미션 모두 클리어 보상 획득
+    public void GetAllClear()
+    {
+        Params pB = this.paramBuffer as MissionPopup.Params;
+
+        this.GetReward(MissionStatusType.Receivable, pB.missionCode, 0);
+
+        
+    }
+
+    // 미션 클리어 보상 획득
+    public void GetReward(MissionStatusType missionStatusType, int missioncode, int bundilecode)
+    {
+        
+        dailyScrollPosition = Dailyscroller.NormalizedScrollPosition;
+        weeklyScrollPosition = Weeklyscroller.NormalizedScrollPosition;
+
+        Params pB = this.paramBuffer as MissionPopup.Params;
+
+        if (missionStatusType == MissionStatusType.Receivable)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            var gameStorage = GameStorage.Instance.GetStorage<MissionStorage>();
+
+            CodeValueDto codeValue = new CodeValueDto(missioncode, bundilecode);
+            RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, codeValue, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            networkManager.ReceiveMission(requestDto, (response) =>
+            {
+                LoadingIndicator.Hide();
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    //this.Hide();
+                    if (response.data != null)
+                    {
+
+                        /*ViewController.OpenRewardPopup(response.data, () =>
+                        {
+                            //  this.Show();
+                            GameStorage.ItemStorage.GetReward(response.data);
+                        });*/
+                    }
+
+                    // GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+
+                    //  this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
+                    gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);
+
+                    CoroutineTaskManager.RemoveTask(co);
+                    
+                    if(pB.missionType == MissionType.Daily)
+                    {
+                        this.Daily();
+                    }                  
+                    else if(pB.missionType == MissionType.Weekly)
+                    {                        
+                        this.Weekly();                     
+                    }                    
+                }
+                else
+                {
+
+                }
+            });
+        }        
+    }   
 }

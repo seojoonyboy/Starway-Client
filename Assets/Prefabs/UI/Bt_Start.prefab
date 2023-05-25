@@ -626,7 +626,6 @@ GameObject:
   - component: {fileID: 692448967308037093}
   - component: {fileID: 3220302773140656539}
   - component: {fileID: 513788293639180505}
-  - component: {fileID: 6769920728800642654}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -692,32 +691,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6769920728800642654
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1157325186455494453}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_EffectFactor: 0.5
-  m_Width: 0.25
-  m_Rotation: 135
-  m_Softness: 1
-  m_Brightness: 0.2
-  m_Gloss: 1
-  m_EffectArea: 0
-  m_Player:
-    play: 1
-    initialPlayDelay: 0
-    duration: 3
-    loop: 1
-    loopDelay: 0
-    updateMode: 0
 --- !u!1 &1580684712552285874
 GameObject:
   m_ObjectHideFlags: 0
@@ -729,7 +702,6 @@ GameObject:
   - component: {fileID: 6588781912355712544}
   - component: {fileID: 7223301769879469267}
   - component: {fileID: 4091334907548689533}
-  - component: {fileID: 4713894486915984275}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -795,32 +767,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4713894486915984275
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1580684712552285874}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_EffectFactor: 0.49568596
-  m_Width: 0.25
-  m_Rotation: 135
-  m_Softness: 1
-  m_Brightness: 0.2
-  m_Gloss: 1
-  m_EffectArea: 0
-  m_Player:
-    play: 1
-    initialPlayDelay: 0
-    duration: 3
-    loop: 1
-    loopDelay: 0
-    updateMode: 0
 --- !u!1 &1700545307507332718
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237,7 +1183,6 @@ GameObject:
   - component: {fileID: 710781283157559109}
   - component: {fileID: 8062309267584669492}
   - component: {fileID: 8870504428223827086}
-  - component: {fileID: 7057264981682056593}
   m_Layer: 5
   m_Name: Bt_Img
   m_TagString: Untagged
@@ -1303,32 +1248,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7057264981682056593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3674737012093984575}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_EffectFactor: 0.5
-  m_Width: 0.25
-  m_Rotation: 135
-  m_Softness: 1
-  m_Brightness: 0.2
-  m_Gloss: 1
-  m_EffectArea: 0
-  m_Player:
-    play: 1
-    initialPlayDelay: 0
-    duration: 3
-    loop: 1
-    loopDelay: 0
-    updateMode: 0
 --- !u!1 &3737670362081041621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1340,7 +1259,6 @@ GameObject:
   - component: {fileID: 1500881369301283864}
   - component: {fileID: 456172968658414798}
   - component: {fileID: 6699512651158739057}
-  - component: {fileID: 8252466564430302038}
   m_Layer: 5
   m_Name: Bt_Img
   m_TagString: Untagged
@@ -1406,32 +1324,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8252466564430302038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3737670362081041621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_EffectFactor: 0.5
-  m_Width: 0.25
-  m_Rotation: 135
-  m_Softness: 1
-  m_Brightness: 0.2
-  m_Gloss: 1
-  m_EffectArea: 0
-  m_Player:
-    play: 1
-    initialPlayDelay: 0
-    duration: 3
-    loop: 1
-    loopDelay: 0
-    updateMode: 0
 --- !u!1 &3795214249601680257
 GameObject:
   m_ObjectHideFlags: 0
@@ -2330,7 +2222,6 @@ GameObject:
   - component: {fileID: 1598996509344325548}
   - component: {fileID: 2178700649743170671}
   - component: {fileID: 850265366343017138}
-  - component: {fileID: 1934210595819345185}
   m_Layer: 5
   m_Name: Bt_Img
   m_TagString: Untagged
@@ -2397,32 +2288,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1934210595819345185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6149225794610118794}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_EffectFactor: 0.5
-  m_Width: 0.25
-  m_Rotation: 135
-  m_Softness: 1
-  m_Brightness: 0.2
-  m_Gloss: 1
-  m_EffectArea: 0
-  m_Player:
-    play: 1
-    initialPlayDelay: 0
-    duration: 3
-    loop: 1
-    loopDelay: 0
-    updateMode: 0
 --- !u!1 &6257511711300543040
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7312404334984349009}
   - component: {fileID: 3074478399026022274}
   - component: {fileID: 4125775636011751200}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: HeaderText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 5902181545683130322}
   - component: {fileID: 8457656001874912634}
   - component: {fileID: 3449069737167482120}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Mark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -238,7 +238,7 @@ GameObject:
   - component: {fileID: 3929145529048299651}
   - component: {fileID: 5720978448262865909}
   - component: {fileID: 9178146398737650701}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4927369446807261680}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Desc
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -351,7 +351,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1963069844586147014}
   - component: {fileID: 5446664647159157848}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: CardGradeUpResultPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -423,7 +423,7 @@ GameObject:
   - component: {fileID: 4560810034993331116}
   - component: {fileID: 8972749478142017056}
   - component: {fileID: 3608363617987750754}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: CloseBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -687,7 +687,7 @@ GameObject:
   - component: {fileID: 3590082876632458495}
   - component: {fileID: 3436741764960331889}
   - component: {fileID: 1155296262358869302}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -763,7 +763,7 @@ GameObject:
   - component: {fileID: 7266020896145653030}
   - component: {fileID: 1992043025832090747}
   - component: {fileID: 3475210450941005010}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Bg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -843,7 +843,7 @@ GameObject:
   - component: {fileID: 753329984015453388}
   - component: {fileID: 3740359165056592069}
   - component: {fileID: 5558278135420374983}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -920,7 +920,7 @@ GameObject:
   - component: {fileID: 6410091495532401599}
   - component: {fileID: 6834138906530511627}
   - component: {fileID: 2065878852306528799}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1070,7 +1070,7 @@ GameObject:
   - component: {fileID: 9016648606671573122}
   - component: {fileID: 6570787259819018764}
   - component: {fileID: 8497720929924045846}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1219,7 +1219,7 @@ GameObject:
   - component: {fileID: 6312161366014553531}
   - component: {fileID: 3398421948464925792}
   - component: {fileID: 3948161060309556423}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1294,7 +1294,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7525993235054587282}
   - component: {fileID: 5284609648808713106}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Star
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1360,7 +1360,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7947322709794967093}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Card
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1400,7 +1400,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7681099304111190987}
   - component: {fileID: 7243588648514875466}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Desc
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1448,7 +1448,7 @@ GameObject:
   - component: {fileID: 8156849349276776659}
   - component: {fileID: 2234896024076863910}
   - component: {fileID: 3442627053131619355}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1524,7 +1524,7 @@ GameObject:
   - component: {fileID: 6028990816901598304}
   - component: {fileID: 5632540125638078374}
   - component: {fileID: 5967763239353853754}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1596,9 +1596,29 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7947322709794967093}
     m_Modifications:
+    - target: {fileID: 521110405731644969, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1599610496679105315, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1599610498092647970, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1599610498352380829, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5467971966900662069, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Name
       value: Fx_Magazine_gain
+      objectReference: {fileID: 0}
+    - target: {fileID: 5467971966900662069, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5467971966900662070, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
       propertyPath: m_Pivot.x
@@ -1700,8 +1720,32 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7063770771365802894, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8413564975223380564, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+--- !u!1 &8020327368064155812 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5467971966900662069, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+  m_PrefabInstance: {fileID: 2643558795475070865}
+  m_PrefabAsset: {fileID: 0}
+--- !u!210 &6133895527740240700
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8020327368064155812}
+  m_Enabled: 1
+  m_SortingLayerID: -1334478661
+  m_SortingLayer: 7
+  m_SortingOrder: 201
 --- !u!224 &8020327368064155815 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5467971966900662070, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
@@ -1719,6 +1763,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7947322709794967093}
     m_Modifications:
+    - target: {fileID: 4368447012029155310, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_isActive
       value: 1
@@ -1729,11 +1777,47 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 2.3333333
+      value: 3.9441826
+      objectReference: {fileID: 0}
+    - target: {fileID: 5493849529314134509, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358743949202, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807358788574490, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359168748135, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359196952200, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359322785545, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359708768498, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807359823204010, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360483514877, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Name
       value: CardLarge
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360483514877, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6374807360483514878, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Pivot.x
@@ -1830,6 +1914,14 @@ PrefabInstance:
     - target: {fileID: 6374807360483514878, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374807360711806800, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8765563157155577082, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}

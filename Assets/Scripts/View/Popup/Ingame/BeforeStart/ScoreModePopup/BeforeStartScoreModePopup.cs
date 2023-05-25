@@ -901,6 +901,13 @@ public class BeforeStartScoreModePopup : Popup
         base.OnTriggerOk();
     }
 
+    public override void Close()
+    {
+        base.Close();
+
+        DOTween.Kill("popupFade");
+    }
+
     private void InitBg()
     {
         float screenHeight = GetComponent<RectTransform>().rect.height;

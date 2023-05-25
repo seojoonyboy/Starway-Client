@@ -9,6 +9,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using Snowballs.Network.API;
+using com.snowballs.SWHJ.presenter;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+using Snowballs.Sheets.Data;
+using System;
+
+
+public delegate void SelectedDelegate(EnhancedScrollerCellView cellView);
+
 
 public class MissionItemView : EnhancedScrollerCellView
 {
@@ -28,24 +38,33 @@ public class MissionItemView : EnhancedScrollerCellView
     [SerializeField] Image missionScrollStatusImage;
     [SerializeField] private TextMeshProUGUI progressValue;
 
-    bool missionStatus;
+    public SelectedDelegate selected;
 
+    bool missionStatus;
+    private MissionPopup _missionPopup;
 
     MissionStatusType missionStatusType;
 
     public void SetData(MissionPopup.Info info, MissionPopup missionPopup)
     {
+        _missionPopup = missionPopup;
         this._data = info;
-        missionTitle.text = info.Title;
-        rewardTitle.text = info.rewardTitle;
-        rewardQuantity.text = "X" + info.Quantity;
-        rewardIcon.SetTexture(info.rewardIcon);
-        rewardTitleIcon.SetTexture(info.rewardTitleImage);
 
-        missionStatusType = info.status;
-        progressValue.text = info.progress;
+        this.RefreshCellView();
+    }
+    
+    public override void RefreshCellView()
+    {
+        missionTitle.text = this._data.Title;
+        rewardTitle.text = this._data.rewardTitle;
+        rewardQuantity.text = "X" + this._data.Quantity;
+        rewardIcon.SetTexture(this._data.rewardIcon);
+        rewardTitleIcon.SetTexture(this._data.rewardTitleImage);
 
-        if (info.status == MissionStatusType.Receivable)
+        missionStatusType = this._data.status;
+        progressValue.text = this._data.progress;
+
+        if (this._data.status == MissionStatusType.Receivable)
         {
             newMark.SetActive(true);
         }
@@ -54,7 +73,7 @@ public class MissionItemView : EnhancedScrollerCellView
             newMark.SetActive(false);
         }
 
-        switch(missionStatusType)
+        switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
                 missionScrollStatusImage.sprite = missionScrollImage[1];
@@ -72,14 +91,10 @@ public class MissionItemView : EnhancedScrollerCellView
                 missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
-        }       
+        }
     }
 
-    public void OnClick()
-    {
-
-    }
-
+    // 상태에 따른 버튼 활성화(MissionStatusType)
     private void ToggleButton(GameObject targetObj)
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
@@ -88,6 +103,7 @@ public class MissionItemView : EnhancedScrollerCellView
         
     }
 
+    // 보상 중 박스 아이템 상세 팝업 창
     public void OnClickShowReward()
     {
         CommonProcessController.PlayButtonSound();
@@ -95,7 +111,7 @@ public class MissionItemView : EnhancedScrollerCellView
 
         int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
         var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
-        
+
 
         popup.itemParam = new List<RewardItemView.Param>();
 
@@ -120,4 +136,10 @@ public class MissionItemView : EnhancedScrollerCellView
 
         }
     }
+
+    // 미션 클리어 보상 획득
+    public void OnClickReward()
+    {        
+         _missionPopup.GetReward(this._data.status, this._data.code, this._data.bundileCode);        
+    }    
 }

@@ -904,7 +904,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.eventTicket.value;
                 }
-                Debug.LogWarning("Event Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Event Ticket 정보가 없습니다.");
                 return 0;
             }
         }
@@ -917,7 +917,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.normalTicket.value;
                 }
-                Debug.LogWarning("Normal Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Normal Ticket 정보가 없습니다.");
                 return 0;
             }
         }
@@ -930,7 +930,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.decoTicket.value;
                 }
-                Debug.LogWarning("Deco Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Deco Ticket 정보가 없습니다.");
                 return 0;
             }
         }
@@ -967,7 +967,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     return (int)this.moveTicket.value;
                 }
-                Debug.LogWarning("Move Ticket 정보가 없습니다.");
+                //Debug.LogWarning("Move Ticket 정보가 없습니다.");
                 return 0;
             }
         }
@@ -8061,6 +8061,8 @@ namespace com.snowballs.SWHJ.client.model
                         break;
                 }
             }
+
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
         }
 
         // 셋팅된 일일미션 데이터에 유저 데이터를 업데이트 한다.
@@ -8073,27 +8075,32 @@ namespace com.snowballs.SWHJ.client.model
 
             foreach (MissionElementDto element in mission.elements)
             {
-                var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == element.code);
-                data.ProgressValue = element.count;
-
-                if (element.isReceived)
+                if(element.code == 0)
                 {
-                    data.status = MissionStatusType.Complete;
+                    DailyMissionData.SetIsReceivedAllClear(element.isReceived);
                 }
-                else
+                else if (DailyMissionData.Missions.Exists(x => x.MissionBundle.Code == element.code))
                 {
-                    if (element.count >= data.MissionCount)
+                    var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == element.code);
+                    data.ProgressValue = element.count;
+
+                    if (element.isReceived)
                     {
-                        data.status = MissionStatusType.Receivable;
+                        data.status = MissionStatusType.Complete;
                     }
                     else
                     {
-                        data.status = MissionStatusType.NotAchieve;
+                        if (element.count >= data.MissionCount)
+                        {
+                            data.status = MissionStatusType.Receivable;
+                        }
+                        else
+                        {
+                            data.status = MissionStatusType.NotAchieve;
+                        }
                     }
                 }
             }
-
-
         }
 
         // 셋팅된 주간미션 데이터에 유저 데이터를 업데이트 한다.
@@ -8106,22 +8113,29 @@ namespace com.snowballs.SWHJ.client.model
 
             foreach (MissionElementDto element in mission.elements)
             {
-                var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == element.code);
-                data.ProgressValue = element.count;
-
-                if (element.isReceived)
+                if (element.code == 0)
                 {
-                    data.status = MissionStatusType.Complete;
+                    WeeklyMissionData.SetIsReceivedAllClear(element.isReceived);
                 }
-                else
+                else if (WeeklyMissionData.Missions.Exists(x => x.MissionBundle.Code == element.code))
                 {
-                    if (element.count >= data.MissionCount)
+                    var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == element.code);
+                    data.ProgressValue = element.count;
+
+                    if (element.isReceived)
                     {
-                        data.status = MissionStatusType.Receivable;
+                        data.status = MissionStatusType.Complete;
                     }
                     else
                     {
-                        data.status = MissionStatusType.NotAchieve;
+                        if (element.count >= data.MissionCount)
+                        {
+                            data.status = MissionStatusType.Receivable;
+                        }
+                        else
+                        {
+                            data.status = MissionStatusType.NotAchieve;
+                        }
                     }
                 }
             }
@@ -8143,28 +8157,38 @@ namespace com.snowballs.SWHJ.client.model
 
                     foreach (MissionElementDto element in missionData.elements)
                     {
-                        var data = EventMissionDisplayList[i].Missions.Find(x => x.MissionBundle.Code == element.code);
-
-                        data.ProgressValue = element.count;
-
-                        if (element.isReceived)
+                        if (element.code == 0)
                         {
-                            data.status = MissionStatusType.Complete;
+                            EventMissionDisplayList[i].SetIsReceivedAllClear(element.isReceived);
                         }
-                        else
+                        else if (EventMissionDisplayList[i].Missions.Exists(x => x.MissionBundle.Code == element.code))
                         {
-                            if (element.count >= data.MissionCount)
+                            var data = EventMissionDisplayList[i].Missions.Find(x => x.MissionBundle.Code == element.code);
+
+                            data.ProgressValue = element.count;
+
+                            if (element.isReceived)
                             {
-                                data.status = MissionStatusType.Receivable;
+                                data.status = MissionStatusType.Complete;
                             }
                             else
                             {
-                                data.status = MissionStatusType.NotAchieve;
+                                if (element.count >= data.MissionCount)
+                                {
+                                    data.status = MissionStatusType.Receivable;
+                                }
+                                else
+                                {
+                                    data.status = MissionStatusType.NotAchieve;
+                                }
                             }
                         }
                     }
                 }
             }
+
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
+
         }
 
         /*public void UpdateUserEventMissionData(MissionDto mission)
@@ -8262,6 +8286,24 @@ namespace com.snowballs.SWHJ.client.model
             });
         }
 
+        public bool IsCheckEventMissionEnd()
+        {
+            if (EventMissionDisplayList != null)
+            {
+                DateTime now = SBTime.Instance.ServerTime;
+
+                for (int i = 0; i < EventMissionDisplayList.Count; i++)
+                {
+                    if (now > EventMissionDisplayList[i].MissionEndTime)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         public class MissionInfoData
         {
             public MissionInfo MissionInfoSheetData; // MissionInfo 시트 데이터.
@@ -8270,9 +8312,46 @@ namespace com.snowballs.SWHJ.client.model
 
             public WWWFile.DownloadPath TitleImage { get { return TextureController.GetTexturePath(MissionInfoSheetData.GetMissionResourceByTitleImage()); } }
 
-
             // 올 클리어 보상 상태.
-            public MissionStatusType ClearStatus; // 추가 수정 해야함.
+            public MissionStatusType ClearStatus
+            {
+                get
+                {
+                    if (isReceivedAllClear)
+                    {
+                        return MissionStatusType.Complete;
+                    }
+                    else
+                    {
+                        bool isAllClear = true;
+                        foreach (MissionBundleData missionBundleData in Missions)
+                        {
+                            if (missionBundleData.status != MissionStatusType.Complete)
+                            {
+                                isAllClear = false;
+                                break;
+                            }
+                        }
+
+                        if(isAllClear)
+                        {
+                            return MissionStatusType.Receivable;
+                        }
+                        else
+                        {
+                            return MissionStatusType.NotAchieve;
+                        }
+                    }
+                }
+            }
+
+            // 서버에서 받은 올 클리어 보상 상태. 외부에서 쓸일이 없다.
+            private bool isReceivedAllClear;
+
+            public void SetIsReceivedAllClear(bool isReceived)
+            {
+                this.isReceivedAllClear = isReceived;
+            }
 
             // 올 클리어 보상 아이템 이미지.
             public WWWFile.DownloadPath ClearRewardImage { get { return TextureController.GetTexturePath(MissionInfoSheetData.GetItemProductionByClearReward().GetItemResourceByIconImage());  } }
@@ -8639,6 +8718,133 @@ namespace com.snowballs.SWHJ.client.model
             return true;
         }
 
+        public void SetMissionRewardComplete(type.MissionType type, int missioninfo, int missionBundle)
+        {
+            switch(type)
+            {
+                case SWHJ.type.MissionType.Daily:
+
+                    if(DailyMissionData.MissionInfoSheetData.Code == missioninfo)
+                    {
+                        if (DailyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                        {
+                            var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                            data.status = MissionStatusType.Complete;
+                        }
+                        else if(missionBundle == 0)
+                        {
+                            DailyMissionData.SetIsReceivedAllClear(true);
+                        }
+                    }
+
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
+
+                    break;
+
+
+                case SWHJ.type.MissionType.Weekly:
+
+                    if (WeeklyMissionData.MissionInfoSheetData.Code == missioninfo)
+                    {
+                        if (WeeklyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                        {
+                            var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                            data.status = MissionStatusType.Complete;
+                        }
+                        else if (missionBundle == 0)
+                        {
+                            WeeklyMissionData.SetIsReceivedAllClear(true);
+                        }
+                    }
+
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
+
+                    break;
+
+
+                case SWHJ.type.MissionType.Event:
+
+                    if (EventMissionDisplayList.Exists(x => x.MissionInfoSheetData.Code == missioninfo))
+                    {
+                        var missionInfo = EventMissionDisplayList.Find(x => x.MissionInfoSheetData.Code == missioninfo);
+
+                        if (missionInfo.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                        {
+                            var data = missionInfo.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                            data.status = MissionStatusType.Complete;
+                        }
+                        else if (missionBundle == 0)
+                        {
+                            missionInfo.SetIsReceivedAllClear(true);
+                        }
+                    }
+
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
+
+                    break;
+            }
+        }
+
+        public void UpdateMissionCount(int missionBundle, int value)
+        {
+
+            // 일일미션 체크.
+            if (DailyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+            {
+                var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                data.ProgressValue = value;
+
+                if (value >= data.MissionCount)
+                {
+                    data.status = MissionStatusType.Receivable;
+                }
+                else
+                {
+                    data.status = MissionStatusType.NotAchieve;
+                }
+            }
+
+            // 주간 미션 체크.
+            if (WeeklyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+            {
+                var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                data.ProgressValue = value;
+
+                if (value >= data.MissionCount)
+                {
+                    data.status = MissionStatusType.Receivable;
+                }
+                else
+                {
+                    data.status = MissionStatusType.NotAchieve;
+                }
+            }
+
+            // 이벤트 미션 체크.
+            for(int i =0; i < EventMissionDisplayList.Count; i++)
+            {
+                if (EventMissionDisplayList[i].Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                {
+                    var data = EventMissionDisplayList[i].Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                    data.ProgressValue = value;
+
+                    if (value >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
+                }
+            }
+        }
 
         // 일반 미션을 완료하여 보상 받을 수 있는 미션 수. (일일 + 주간)
         public int RewardableNormalMissionCount
@@ -8672,7 +8878,16 @@ namespace com.snowballs.SWHJ.client.model
         {
             get
             {
-                return 0;
+                int count = 0;
+
+                if (this.EventMissionDisplayList != null)
+                {
+                    for (int i = 0; i < this.EventMissionDisplayList.Count; i++)
+                    {
+                        count += this.EventMissionDisplayList[i].ReceivableCount;
+                    }
+                }
+                return count;
             }
         }
 

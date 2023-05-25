@@ -1,4 +1,5 @@
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using Snowballs.Util;
@@ -33,6 +34,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         public List<MissionStorage.EventMissionInfoData> eventMissionsList;
         public string bottomTitle;
         public WWWFile.DownloadPath _titleImage;
+        public MissionType missionType;
     }
 
 
@@ -80,7 +82,9 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.isMark = eventBannerList[i].IsRedDot;
             otherPlayerItem.titleImage = eventBannerList[i].HeaderImage;
             otherPlayerItem.bottomLocale = eventBannerList[i].BottomLocale;
-            
+            otherPlayerItem.missionType = MissionType.Event;
+            otherPlayerItem.missionCode = eventBannerList[i].MissionInfoSheetData.Code;                  
+
             if (eventBannerList[i].IsClearReward)
             {
                 otherPlayerItem.missionTitle = LocaleController.GetMissionLocale(3);
@@ -89,7 +93,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
                 otherPlayerItem.allClearCount = eventBannerList[i].ClearAllCount;
                 otherPlayerItem.missionRewardImage = eventBannerList[i].ClearRewardImage;
                 otherPlayerItem.missionRewardTitle = eventBannerList[i].ClearRewardTitle;
-                otherPlayerItem.missionRewardQuantity = eventBannerList[i].ClearRewardQuantity.ToString();
+                otherPlayerItem.missionRewardQuantity = eventBannerList[i].ClearRewardQuantity.ToString();                           
             }            
             _data.Add(otherPlayerItem);
         }
@@ -142,5 +146,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         public WWWFile.DownloadPath missionRewardImage;
         public string missionRewardTitle;
         public string missionRewardQuantity;
+        public MissionType missionType;
+        public int missionCode;        
     }
 }

@@ -423,13 +423,13 @@ public static class CommonProcessController
 
     const double MissionRefreshTime = 15d;
 
-    public static void UpdateDailyWeeklyMissionInfo(Action callback)
+    public static void UpdateDailyWeeklyMissionInfo(Action callback, bool isFOrced = false)
     {
         var now = SBTime.Instance.ServerTime;
 
         TimeSpan diff = now - GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime;
 
-        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != now.Day)
+        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != now.Day || isFOrced)
         {
             CommonProcessController.WeekdailyMission((response) =>
             {
@@ -442,13 +442,13 @@ public static class CommonProcessController
         }
     }
 
-    public static IEnumerator UpdateEventMissionInfo(Action callback)
+    public static IEnumerator UpdateEventMissionInfo(Action callback, bool isFOrced = false)
     {
         var now = SBTime.Instance.ServerTime;
 
         TimeSpan diff = now - GameStorage.MissionStorage.EventMissionUserDataSetTime;
 
-        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.EventMissionUserDataSetTime.Day != now.Day)
+        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.EventMissionUserDataSetTime.Day != now.Day || isFOrced)
         {
             for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
             {

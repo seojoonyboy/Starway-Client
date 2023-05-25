@@ -78,6 +78,34 @@ namespace com.snowballs.SWHJ.client.view
             this.DeActiveNewMark();
         }
 
+        private void RefreshDailyWeeklyMissionMark(int count)
+        {
+            if (lobbyIconData.LobbyIconType != 7) return;
+            
+            if(count > 0)
+            {
+                this.ActiveNewMark(count);
+            }
+            else
+            {
+                this.DeActiveNewMark();
+            }  
+        }
+
+        private void RefreshEventMissionMark(int count)
+        {
+            if (lobbyIconData.LobbyIconType != 8) return;
+
+            if (count > 0)
+            {
+                this.ActiveNewMark(count);
+            }
+            else
+            {
+                this.DeActiveNewMark();
+            }
+        }
+
 
         public void AddListener()
         {
@@ -86,6 +114,9 @@ namespace com.snowballs.SWHJ.client.view
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
 
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
+
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
         }
 
         public void RemoveListener()
@@ -95,6 +126,9 @@ namespace com.snowballs.SWHJ.client.view
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
 
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
+
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
         }
         public void Refresh(Params p)
         {

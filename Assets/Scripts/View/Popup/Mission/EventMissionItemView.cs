@@ -1,5 +1,6 @@
 using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,12 +17,13 @@ public class EventMissionItemView : EnhancedScrollerCellView
     [SerializeField] private TextMeshProUGUI missionTime;
     [SerializeField] private GameObject newMark;
 
-    
 
+    EventMissionInfoPopup _eventMissionInfoPopup;
     Coroutine co;
 
     public void SetData(EventMissionInfoPopup.Info info, EventMissionInfoPopup EventMissionInfoPopup)
     {
+        _eventMissionInfoPopup = EventMissionInfoPopup;
         this._data = info;
         bannber.SetTexture(info.eventBannerImage);
         var now = info.timeFunc();
@@ -61,6 +63,14 @@ public class EventMissionItemView : EnhancedScrollerCellView
         p._missionRewardImage = this._data.missionRewardImage;
         p._missionRewardTitle = this._data.missionRewardTitle;
         p._missionRewardQuantity = this._data.missionRewardQuantity;
+        p.missionType = this._data.missionType;
+        p.missionCode = this._data.missionCode;
+        p.timeFunc = () =>
+        {
+            return SBTime.Instance.ServerTime;
+        };
+        p.endTime = this._data.endTime;
+        p.eventMissionInfoPopup = _eventMissionInfoPopup;
         Popup.Load("Mission/EventMissionListPopup", p, (popup, result) => 
         {
 
