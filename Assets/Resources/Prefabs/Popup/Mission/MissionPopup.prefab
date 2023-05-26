@@ -3328,11 +3328,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7647697042528088933, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 174.1624
+      value: 174
       objectReference: {fileID: 0}
     - target: {fileID: 7647697042528088933, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 63.5673
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 7647697042528088933, guid: d0cff336d60dd154cb8c69c7e2772582, type: 3}
       propertyPath: m_AnchoredPosition.x

@@ -146,9 +146,22 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         rewardTitle.text = pB.rewardTitle;
         rewardQuantity.text = "X" + pB.rewardQuantity.ToString();
         rewardImage.SetTexture(pB.rewardIcon);
+
         rewardTopTitle.text = pB.rewardTitleTop;
+        rewardTopTitle.ForceMeshUpdate();
+        if (rewardTopTitle.textInfo.lineCount > 1)
+        {
+            rewardTopTitle.lineSpacing = -40f;
+        }
 
         allClearCount.text = pB.clearCount.ToString() + " / " + pB.allClearCount.ToString();
+        allClearCount.ForceMeshUpdate();        
+        if(allClearCount.textInfo.lineCount > 1)
+        {
+            allClearCount.text = pB.clearCount.ToString() + "\n" + "/" + pB.allClearCount.ToString();
+            allClearCount.lineSpacing = -40f;
+        }
+                
         rewardTitleImage.SetTexture(pB.rewardTitleIcon);
         
         switch(pB.rewardstatus)
@@ -311,6 +324,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.itemBoxes = pB.datas[i].RewardBoxItems;
             otherPlayerItem.code = pB.missionCode;
             otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
+            otherPlayerItem.allCount = pB.datas[i].MissionCount.ToString();
+            otherPlayerItem.clearCount = pB.datas[i].ProgressValue.ToString();
             _data.Add(otherPlayerItem);
         }
 
@@ -474,6 +489,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public List<ItemBox> itemBoxes;        
         public int code;
         public int bundileCode;
+        public string allCount;
+        public string clearCount;
     }
 
     public enum Rewardstatus

@@ -103,8 +103,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         _eventMissionInfoPopup = pB.eventMissionInfoPopup;
         
         titleImage.SetTexture(pB.titleImage);
-        bottomText.text = pB._bottomLocale;
-        missionTitle.text = pB._missionTitle;
+        bottomText.text = pB._bottomLocale;        
 
         if(null == pB._missionTitle)
         {
@@ -114,8 +113,23 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         }
         else
         {
+            missionTitle.text = pB._missionTitle;
+            missionTitle.ForceMeshUpdate();
+            if (missionTitle.textInfo.lineCount > 1)
+            {
+                missionTitle.lineSpacing = -40f;
+            }
+            
             rewardTitleImage.SetTexture(pB._missionRewardTitleImage);
+
             progress.text = pB._missionClear.ToString() + " / " + pB._missionAllClear.ToString();
+            progress.ForceMeshUpdate();
+            if (progress.textInfo.lineCount > 1)
+            {
+                progress.text = pB._missionClear.ToString() + "\n" + "/" + pB._missionAllClear.ToString();
+                progress.lineSpacing = -40f;
+            }
+            
             rewardImage.SetTexture(pB._missionRewardImage);
             missionRewardTitle.text = pB._missionRewardTitle;
             missionRewardQuantity.text = "X" + pB._missionRewardQuantity;
@@ -198,7 +212,9 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
             otherPlayerItem.ClearRewardBoxItems = pB.datas[i].RewardBoxItems;
             otherPlayerItem.code = pB.missionCode;
-            otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;            
+            otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
+            otherPlayerItem.allCount = pB.datas[i].MissionCount.ToString();
+            otherPlayerItem.clearCount = pB.datas[i].ProgressValue.ToString();
             _data.Add(otherPlayerItem);
         }
     }
@@ -319,6 +335,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         public List<ItemBox> ClearRewardBoxItems;
         public int code;
         public int bundileCode;
+        public string allCount;
+        public string clearCount;
     }
 
     public void AllClose()

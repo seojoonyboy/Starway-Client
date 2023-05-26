@@ -56,13 +56,28 @@ public class MissionItemView : EnhancedScrollerCellView
     public override void RefreshCellView()
     {
         missionTitle.text = this._data.Title;
+        missionTitle.ForceMeshUpdate();
+        if(missionTitle.textInfo.lineCount > 1)
+        {
+            this.missionTitle.lineSpacing = -40f;
+        }                 
+
         rewardTitle.text = this._data.rewardTitle;
         rewardQuantity.text = "X" + this._data.Quantity;
         rewardIcon.SetTexture(this._data.rewardIcon);
         rewardTitleIcon.SetTexture(this._data.rewardTitleImage);
 
         missionStatusType = this._data.status;
-        progressValue.text = this._data.progress;
+
+        progressValue.text = this._data.clearCount + " / " + this._data.allCount;
+        progressValue.ForceMeshUpdate();
+        if(progressValue.textInfo.lineCount > 1)
+        {
+            this.progressValue.text = this._data.clearCount + "\n" + "/" + this._data.allCount;
+            this.progressValue.lineSpacing = -40f;
+        }        
+        
+        
 
         if (this._data.status == MissionStatusType.Receivable)
         {
@@ -92,8 +107,9 @@ public class MissionItemView : EnhancedScrollerCellView
                 ToggleButton(notAchieveButton);
                 break;
         }
+        
     }
-
+    
     // 상태에 따른 버튼 활성화(MissionStatusType)
     private void ToggleButton(GameObject targetObj)
     {

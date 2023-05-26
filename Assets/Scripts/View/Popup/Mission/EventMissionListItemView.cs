@@ -34,13 +34,27 @@ public class EventMissionListItemView : EnhancedScrollerCellView
         _eventMissionListPopup = eventMissionListPopup;
 
         missionTitle.text = info.Title;
+        missionTitle.ForceMeshUpdate();
+        if (missionTitle.textInfo.lineCount > 1)
+        {
+            missionTitle.lineSpacing = -40f;
+        }        
         rewardTitle.text = info.rewardTitle;
         rewardQuantity.text = "X" + info.Quantity;
         rewardIcon.SetTexture(info.rewardIcon);
         rewardTitleIcon.SetTexture(info.rewardTitleImage);
 
         missionStatusType = info.status;
-        progressValue.text = info.progress;
+
+        progressValue.text = info.clearCount + " / " + info.allCount;
+        progressValue.ForceMeshUpdate();
+
+        if(progressValue.textInfo.lineCount > 1)
+        {
+            progressValue.text = info.clearCount + "\n" + "/" + info.allCount;
+            progressValue.lineSpacing = -40f;
+        }
+        
 
         if (info.status == MissionStatusType.Receivable)
         {
