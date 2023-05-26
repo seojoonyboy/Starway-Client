@@ -234,6 +234,7 @@ MonoBehaviour:
   bannber: {fileID: 9216899665788098106}
   missionTime: {fileID: 1711150339303670274}
   newMark: {fileID: 2807703308897815202}
+  _eventMissionListPopup: {fileID: 6813556354906078775, guid: 4c3bee6d1567af0418b3abb82161a8c1, type: 3}
 --- !u!1 &2807703308897815202
 GameObject:
   m_ObjectHideFlags: 0

@@ -31,6 +31,8 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 
     private List<MissionStorage.EventMissionInfoData> eventBannerList;
 
+    public EventMissionListPopup.Params eventMissionList;
+
     public new class Params : Popup.Params
     {
         public string title;
@@ -137,6 +139,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ToString();
             p.IsClearRewardBoxItem = eventBannerList[index].IsClearRewardBoxItem;
             p.ClearRewardBoxItems = eventBannerList[index].ClearRewardBoxItems;
+            p.rewardstatus = eventBannerList[index].ClearStatus;
         }                                                                
         p.timeFunc = () =>
         {
@@ -162,9 +165,9 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         });
     }
 
-    public void EventMissionListRefresh(int index)
+    public void EventMissionListRefresh(int index, EventMissionListPopup.Params param)
     {
-        EventMissionListPopup.Params p = this.paramBuffer as EventMissionListPopup.Params;
+        EventMissionListPopup.Params p = param as EventMissionListPopup.Params;
         p.datas = eventBannerList[index].Missions;
         p._helpLocale = eventBannerList[index].HelpLocale;
         p.titleImage = eventBannerList[index].HeaderImage;
@@ -183,6 +186,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ToString();
             p.IsClearRewardBoxItem = eventBannerList[index].IsClearRewardBoxItem;
             p.ClearRewardBoxItems = eventBannerList[index].ClearRewardBoxItems;
+            p.rewardstatus = eventBannerList[index].ClearStatus;
         }
         p.timeFunc = () =>
         {

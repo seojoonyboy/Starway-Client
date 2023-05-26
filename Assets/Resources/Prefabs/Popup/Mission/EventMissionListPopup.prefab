@@ -2116,7 +2116,7 @@ PrefabInstance:
       objectReference: {fileID: 6813556354906078775}
     - target: {fileID: 7634078543116005275, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnClickReward
+      value: GetAllClear
       objectReference: {fileID: 0}
     - target: {fileID: 7634078543116005275, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

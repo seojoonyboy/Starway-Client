@@ -438,8 +438,16 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
     void Refresh()
     {
-        _eventMissionInfoPopup.EventMissionListRefresh(index);
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+        _eventMissionInfoPopup.EventMissionListRefresh(index, pB);
         CoroutineTaskManager.RemoveTask(co);
         this.OnOpen();
+    }
+
+    public void GetAllClear()
+    {
+        Params pB = this.paramBuffer as EventMissionListPopup.Params;
+
+        this.GetReward(MissionStatusType.Receivable, pB.missionCode, 0);
     }
 }

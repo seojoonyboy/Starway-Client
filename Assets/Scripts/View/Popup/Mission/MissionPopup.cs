@@ -520,9 +520,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     {
         Params pB = this.paramBuffer as MissionPopup.Params;
 
-        this.GetReward(MissionStatusType.Receivable, pB.missionCode, 0);
-
-        
+        this.GetReward(MissionStatusType.Receivable, pB.missionCode, 0);        
     }
 
     // 미션 클리어 보상 획득
