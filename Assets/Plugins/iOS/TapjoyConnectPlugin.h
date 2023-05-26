@@ -39,6 +39,12 @@
 - (void)placementVideoDidComplete:(NSString*)guid withName:(NSString *)placementName;
 - (void)placementVideoDidFail:(NSString*)guid withName:(NSString *)placementName error:(NSString*)errorMsg;
 
+// Offerwall Discover
+- (void)offerwallDiscoverRequestDidSucceed;
+- (void)offerwallDiscoverRequestDidFail:(NSError *)error;
+- (void)offerwallDiscoverContentReady;
+- (void)offerwallDiscoverContentError:(NSError *)error;
+
 // Bridge methods between Objective-C and C#
 - (void)setKey:(NSString*)key ToValue:(NSString*)value InDictionary:(NSString*)dictionaryToAddTo;
 - (void)setKey:(NSString*)key ToDictionaryRefValue:(NSString*)dictionaryRefToAdd InDictionary:(NSString*)dictionaryToAddTo;

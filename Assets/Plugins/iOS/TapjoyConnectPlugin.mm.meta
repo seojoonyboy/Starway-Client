@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0d4bc246dbf1e4214a8d46a19358ded0
+guid: 10c618571f9ed4c9ba05c2f826564758
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
@@ -26,8 +26,12 @@ PluginImporter:
       iPhone: iOS
     second:
       enabled: 1
-      settings:
-        AddToEmbeddedBinaries: false
+      settings: {}
+  - first:
+      tvOS: tvOS
+    second:
+      enabled: 1
+      settings: {}
   userData: 
   assetBundleName: 
   assetBundleVariant: 
