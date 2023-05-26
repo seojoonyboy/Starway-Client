@@ -36,6 +36,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI missionTime;
 
     [SerializeField] private GameObject missionList;
+    
+    [SerializeField] private GameObject newMark;
 
     [SerializeField] private RawImage rewardTitleImage;
     [SerializeField] private RawImage rewardImage;
@@ -139,6 +141,15 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                 break;
         }
 
+        if(pB.rewardstatus == MissionStatusType.Receivable)
+        {
+            newMark.SetActive(true);
+        }
+        else
+        {
+            newMark.SetActive(false);
+        }
+
         var now = pB.timeFunc();
         var remainingTime = pB.endTime - now;
 
@@ -187,7 +198,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
             otherPlayerItem.ClearRewardBoxItems = pB.datas[i].RewardBoxItems;
             otherPlayerItem.code = pB.missionCode;
-            otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
+            otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;            
             _data.Add(otherPlayerItem);
         }
     }

@@ -1080,6 +1080,7 @@ MonoBehaviour:
   missionRewardQuantity: {fileID: 2585285893007869774}
   missionTime: {fileID: 114472216755216397}
   missionList: {fileID: 7919207023409751324}
+  newMark: {fileID: 8176970619803300289}
   rewardTitleImage: {fileID: 5433703279192598440}
   rewardImage: {fileID: 2107563365309547935}
   receivableButton: {fileID: 4122298433366337701}
@@ -1843,6 +1844,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 8168870237772835675}
     m_Modifications:
     - target: {fileID: 729121823527061146, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
+      propertyPath: m_fontSize
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 729121823527061146, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 729121823527061146, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
@@ -1918,6 +1927,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Title_Text (TMP)
       objectReference: {fileID: 0}
+    - target: {fileID: 3041959010008717300, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
+      propertyPath: m_fontSize
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3041959010008717300, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 35
+      objectReference: {fileID: 0}
     - target: {fileID: 3507205442540883015, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -1964,7 +1981,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5677247255372597995, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_fontSize
-      value: 30
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 5677247255372597995, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_fontAsset
@@ -1972,7 +1989,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
     - target: {fileID: 5677247255372597995, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_fontSizeBase
-      value: 30
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 5677247255372597995, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_sharedMaterial
@@ -2227,6 +2244,14 @@ PrefabInstance:
       value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 8611201608405401771, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
+      propertyPath: m_fontSize
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611201608405401771, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611201608405401771, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
@@ -2393,5 +2418,10 @@ MonoBehaviour:
 --- !u!1 &7919207023409751324 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1595066221585026803, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
+  m_PrefabInstance: {fileID: 8918390134912658415}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8176970619803300289 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 774078073040493102, guid: 14192a670014b544fbbb93ee1d95cc63, type: 3}
   m_PrefabInstance: {fileID: 8918390134912658415}
   m_PrefabAsset: {fileID: 0}
