@@ -3203,7 +3203,8 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6101761283424666017, guid: d6bd0da8fa6d8d944a4ea7e7e2e05357, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: d6bd0da8fa6d8d944a4ea7e7e2e05357, type: 3}
 --- !u!224 &492730185 stripped
 RectTransform:
@@ -5420,7 +5421,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6101761283424666017, guid: d6bd0da8fa6d8d944a4ea7e7e2e05357, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: d6bd0da8fa6d8d944a4ea7e7e2e05357, type: 3}
 --- !u!224 &796957065 stripped
 RectTransform:
@@ -9944,7 +9946,8 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6101761283424666017, guid: d6bd0da8fa6d8d944a4ea7e7e2e05357, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: d6bd0da8fa6d8d944a4ea7e7e2e05357, type: 3}
 --- !u!224 &1515006861 stripped
 RectTransform:
@@ -13924,6 +13927,7 @@ MonoBehaviour:
   paddingBottom: {fileID: 7634641541290388213}
   paddingTop: {fileID: 8977029014711386870}
   dimmedCanvas: {fileID: 435358679}
+  highlightCanvas: {fileID: 587788015}
   dimmedSkillDesc: {fileID: 339375221}
 --- !u!114 &2526250397702587150
 MonoBehaviour:

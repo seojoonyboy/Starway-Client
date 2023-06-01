@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class IngameResolutionController : ResolutionControllerBase
 {
     [SerializeField] private Canvas dimmedCanvas;
+    [SerializeField] private Canvas highlightCanvas;
     [SerializeField] private Transform dimmedSkillDesc;
     
     protected override void OnOpen()
@@ -15,6 +16,7 @@ public class IngameResolutionController : ResolutionControllerBase
         
         //this.AdditionalResize();
         this.InitDimmedCanvas();
+        this.InitHighlightCanvas();
     }
 
     private void AdditionalResize()
@@ -74,6 +76,35 @@ public class IngameResolutionController : ResolutionControllerBase
                 canvasScaler.matchWidthOrHeight = 1.0f;
                 
                 this.dimmedSkillDesc.localPosition = new Vector3(0, 450);
+            }
+        }
+    }
+
+    private void InitHighlightCanvas()
+    {
+        CanvasScaler canvasScaler = this.highlightCanvas.GetComponent<CanvasScaler>();
+        if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
+        {
+            this.dimmedSkillDesc.localPosition = new Vector3(0, 500);
+            this._rootCanvasScaler.matchWidthOrHeight = 0.0f;
+            
+            canvasScaler.referenceResolution = new Vector2(1152, 2048);
+        }
+        else
+        {
+            double standardRatio = Math.Round(this.standardRatio, 2);
+            double currentRatio = Math.Round((float)Screen.width / Screen.height, 2);
+
+            if (standardRatio <= currentRatio)
+            {
+                canvasScaler.matchWidthOrHeight = 0.0f;
+            }
+            else
+            {
+                canvasScaler.referenceResolution = Screen.width < 1080f ? 
+                    new Vector2(1080f, 1920f) : 
+                    new Vector2(Screen.width, Screen.height);
+                canvasScaler.matchWidthOrHeight = 1.0f;
             }
         }
     }

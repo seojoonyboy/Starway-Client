@@ -83,21 +83,25 @@ public class IngameCardSmallView : CardView
         this.inGameController = p.ingameController;
     }
 
-    private void ClickButtonEvent(bool isIngame)
+    private void ClickButtonEvent(bool scoreModeSelected)
     {
-        if (!isIngame)
+        if (!scoreModeSelected)
         {
-            this.bounceAnimation.DORewind();
-            this.bounceAnimation.DOPlay();
+            this.transform.DOPunchScale(
+                new Vector3(0.2f, -0.2f, -0.2f),
+                0.2f,
+                1,
+                0.2f);
         }
+        
         if(this.isUsed) return;                              
         if(!this.inGameController.CanSkillActive) return;
 
-        if ((!isIngame && inGameController.StageController.isIdling) || isIngame)
+        if ((!scoreModeSelected && inGameController.StageController.isIdling) || scoreModeSelected)
         {
             this.onClick?.Invoke(this._params);
         }
-        if (isIngame) this.isUsed = true;
+        if (scoreModeSelected) this.isUsed = true;
     }
     
     public CardSkillSetSon GetCardSkillSetSon()
