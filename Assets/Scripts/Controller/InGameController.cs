@@ -2236,7 +2236,7 @@ public class InGameController : BaseController
         this.highlightCanvas.gameObject.SetActive(true);
         this.dimmedCanvas.gameObject.SetActive(true);
 
-        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/SkillDesc")
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/CardArea/SkillDesc")
             .GetComponent<TextMeshProUGUI>();
         descText.text = selectedCardView.GetCardSkillDesc();
         
@@ -2265,7 +2265,7 @@ public class InGameController : BaseController
     private IngameCardSmallView selectedCardView;
     public void SkillFocusModeOff()
     {
-        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/SkillDesc")
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/CardArea/SkillDesc")
             .GetComponent<TextMeshProUGUI>();
         descText.text = String.Empty;
         
