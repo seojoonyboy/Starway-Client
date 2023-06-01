@@ -10,7 +10,7 @@ Material:
   m_Name: Fx_t_trail_04_01_alp_m
   m_Shader: {fileID: 4800000, guid: 46d201c3f0cf7d74c850bfeab37d8200, type: 3}
   m_ShaderKeywords: 
-  m_LightmapFlags: 4
+  m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
@@ -97,11 +97,11 @@ Material:
     - _Tex_02_power: 1
     - _UVSec: 0
     - _ZWrite: 1
-    - __dirty: 1
+    - __dirty: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Color0: {r: 1, g: 1, b: 1, a: 1}
-    - _Color_3vec: {r: 3, g: 1, b: 3, a: 0}
+    - _Color_3vec: {r: 3, g: 1, b: 2, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Tex_01_Panner_xy: {r: -2, g: 0, b: 0, a: 0}
     - _Tex_01_Tiling: {r: 1, g: 1, b: 0, a: 0}
