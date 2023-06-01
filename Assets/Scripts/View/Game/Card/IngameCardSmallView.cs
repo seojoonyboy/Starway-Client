@@ -87,11 +87,14 @@ public class IngameCardSmallView : CardView
     {
         if (!scoreModeSelected)
         {
-            this.transform.DOPunchScale(
-                new Vector3(0.2f, -0.2f, -0.2f),
-                0.2f,
-                1,
-                0.2f);
+            if (!DOTween.IsTweening(this.transform) && !this.transform.parent.name.Contains("Highlight"))
+            {
+                this.transform.DOPunchScale(
+                    new Vector3(0.2f, -0.2f, -0.2f),
+                    0.2f,
+                    1,
+                    0.2f);
+            }
         }
         
         if(this.isUsed) return;                              
