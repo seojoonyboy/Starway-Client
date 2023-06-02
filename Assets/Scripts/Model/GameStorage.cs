@@ -8792,7 +8792,7 @@ namespace com.snowballs.SWHJ.client.model
         {
 
             // 일일미션 체크.
-            if (DailyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+            if (DailyMissionData != null && DailyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
             {
                 var data = DailyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
 
@@ -8809,7 +8809,7 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 주간 미션 체크.
-            if (WeeklyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+            if (WeeklyMissionData != null && WeeklyMissionData.Missions.Exists(x => x.MissionBundle.Code == missionBundle))
             {
                 var data = WeeklyMissionData.Missions.Find(x => x.MissionBundle.Code == missionBundle);
 
@@ -8826,21 +8826,24 @@ namespace com.snowballs.SWHJ.client.model
             }
 
             // 이벤트 미션 체크.
-            for(int i =0; i < EventMissionDisplayList.Count; i++)
+            if (EventMissionDisplayList != null)
             {
-                if (EventMissionDisplayList[i].Missions.Exists(x => x.MissionBundle.Code == missionBundle))
+                for (int i = 0; i < EventMissionDisplayList.Count; i++)
                 {
-                    var data = EventMissionDisplayList[i].Missions.Find(x => x.MissionBundle.Code == missionBundle);
-
-                    data.ProgressValue = value;
-
-                    if (value >= data.MissionCount)
+                    if (EventMissionDisplayList[i].Missions.Exists(x => x.MissionBundle.Code == missionBundle))
                     {
-                        data.status = MissionStatusType.Receivable;
-                    }
-                    else
-                    {
-                        data.status = MissionStatusType.NotAchieve;
+                        var data = EventMissionDisplayList[i].Missions.Find(x => x.MissionBundle.Code == missionBundle);
+
+                        data.ProgressValue = value;
+
+                        if (value >= data.MissionCount)
+                        {
+                            data.status = MissionStatusType.Receivable;
+                        }
+                        else
+                        {
+                            data.status = MissionStatusType.NotAchieve;
+                        }
                     }
                 }
             }
