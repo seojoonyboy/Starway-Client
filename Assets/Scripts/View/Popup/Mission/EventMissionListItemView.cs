@@ -100,9 +100,8 @@ public class EventMissionListItemView : EnhancedScrollerCellView
         CommonProcessController.PlayButtonSound();
         RewardShowPopup.Params popup = new RewardShowPopup.Params();
 
-        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
-
+        // int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        // var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
 
         popup.itemParam = new List<RewardItemView.Param>();
         
