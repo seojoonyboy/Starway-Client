@@ -11,12 +11,12 @@ namespace Snowballs.Network.API
 	public static class GameMagazine
 	{
 
-		/// 매거진 사진 및 뒷면 메시지 리스트 (<v1.1.100)
+		/// 매거진 사진 및 뒷면 메시지 리스트 (짝수 마이너 버전)
 		/// <summary>
 		/// <para>스페셜 매거진과 스테이지 매거진 사진 뒷면에 기록된 메시지 리스트를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetList_deprecated(Action<ResponseDto<MagazineListDto>> cb)
+		public static void GetList(Action<ResponseDto<MagazineListDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/magazine]</color> ");

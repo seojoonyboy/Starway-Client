@@ -11,12 +11,12 @@ namespace Snowballs.Network.API
 	public static class GamePlayer
 	{
 
-		/// 플레이어 정보 요청 (<v1.1.100)
+		/// 플레이어 정보 요청 (짝수 마이너 버전)
 		/// <summary>
 		/// <para>게임 진입 시 필요한 플레이어 정보를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetPlayerInfo_deprecated(Action<ResponseDto<PlayerDto>> cb)
+		public static void GetPlayerInfo(Action<ResponseDto<PlayerDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/player]</color> ");
@@ -27,13 +27,13 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 계정 조회 (<v1.1.100)
+		/// 플레이어 계정 조회 (짝수 마이너 버전)
 		/// <summary>
 		/// <para>지정한 플레이어의 정보를 조회한다</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void FindPlayerInfo_deprecated(RequestDto<CodeDto> data, Action<ResponseDto<PlayerShortDto>> cb)
+		public static void FindPlayerInfo(RequestDto<CodeDto> data, Action<ResponseDto<PlayerShortDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player]</color> " + JsonUtility.ToJson(data));
@@ -144,13 +144,13 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 대표 화보 사진 변경 (<v1.1.100)
+		/// 플레이어 대표 화보 사진 변경 (짝수 마이너 버전)
 		/// <summary>
 		/// <para>지정한 대표 화보 사진으로 변경</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeDelegatePhoto_deprecated(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
+		public static void ChangeDelegatePhoto(RequestDto<MagazineCodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/delegate/photo]</color> " + JsonUtility.ToJson(data));
@@ -161,13 +161,13 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 프로필 변경 (<v1.1.100)
+		/// 플레이어 프로필 변경 (짝수 마이너 버전)
 		/// <summary>
 		/// <para>지정한 프로필로 변경</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ChangeProfile_deprecated(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
+		public static void ChangeProfile(RequestDto<CodeDto> data, Action<ResponseDto<String>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/player/profile]</color> " + JsonUtility.ToJson(data));
