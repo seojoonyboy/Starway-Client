@@ -1283,6 +1283,9 @@ namespace com.snowballs.SWHJ.presenter
             // 데이터가 있으면..
             if (!string.IsNullOrEmpty(invokeDto.resource))
             {
+                if (GameStorage.MissionStorage == null)
+                    return;
+
                 GameStorage.MissionStorage.UpdateMissionCount(Int32.Parse(invokeDto.resource), invokeDto.value);
             }
         }

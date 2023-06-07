@@ -483,11 +483,19 @@ public static class CommonProcessController
 
     public static IEnumerator RequestUpdateEventMissionInfo(Action<bool> callback)
     {
+        // 하나라도 실패하면 true 로 됨.
+        bool isFailed = false;
+
         for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
         {
             var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
 
             bool isResult = false;
+ 
+            if(isFailed)
+            {
+                break;
+            }
 
             CommonProcessController.EventMission(data.MissionInfoSheetData.Code, (response) =>
             {
@@ -495,7 +503,7 @@ public static class CommonProcessController
 
                 if (!response)
                 {
-                    callback(false);
+                    isFailed = true;
                     return;
                 }
             });
@@ -506,7 +514,14 @@ public static class CommonProcessController
             }
         }
 
-        callback(true);
+        if(isFailed)
+        {
+            callback(false);
+        }
+        else
+        {
+            callback(true);
+        }
     }
 
 
