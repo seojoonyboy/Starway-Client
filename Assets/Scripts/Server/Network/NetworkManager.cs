@@ -53,7 +53,7 @@ namespace Snowballs.Network
 
 		public async void TestAssetLoader(Action<bool> callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
 		{
-			bool isDownloadOccured = false;
+			bool isScoreModeFileUpdated = false;
 
 			PlayerSheetStorage playerSheetStorage =
 				GameStorage.Instance.GetStorage<PlayerSheetStorage>();
@@ -81,6 +81,11 @@ namespace Snowballs.Network
 						SBDebug.Log("<color=green>Update file.filename : </color>" + file.filename);
 						SBDebug.Log("<color=green>Update file.name : </color>" + file.name);
 
+						if (file.name.Equals("ScoreModeStageSon"))
+						{
+							isScoreModeFileUpdated = true;
+						}
+						
 						targetToDownload?.Invoke(file);
 						var reqSrc = new TaskCompletionSource<byte[]>();
 						SBHttp.RequestFile(
@@ -125,8 +130,6 @@ namespace Snowballs.Network
 						{
 							SBDebug.LogWarning(string.Format("{0} file not found!", file.name));
 						}
-
-						if (!isDownloadOccured) isDownloadOccured = true;
 					}
 					//내가 갖고 있는 파일인 경우
 					else
@@ -137,6 +140,11 @@ namespace Snowballs.Network
 						{
 							//바이너리 파일간의 비교
 							SBDataSheet.Instance.SetData(file.name, binData);
+						}
+
+						if (file.name.Equals("ScoreModeStageSon"))
+						{
+							isScoreModeFileUpdated = true;
 						}
 					}
 					fileCount++;
@@ -151,10 +159,10 @@ namespace Snowballs.Network
 					Debug.Log("item(Code:" + item.Code + ") - " + JsonUtility.ToJson(item, true));*
 				}*/
 
-				callback?.Invoke(isDownloadOccured);
+				callback?.Invoke(isScoreModeFileUpdated);
 			}
 			else
-				callback?.Invoke(isDownloadOccured);
+				callback?.Invoke(isScoreModeFileUpdated);
 		}
 
 		public void Open(Action initProcessCallback = null)

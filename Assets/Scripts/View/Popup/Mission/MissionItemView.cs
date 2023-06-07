@@ -110,7 +110,7 @@ public class MissionItemView : EnhancedScrollerCellView
         
     }
     
-    // »óÅÂ¿¡ µû¸¥ ¹öÆ° È°¼ºÈ­(MissionStatusType)
+    // ìƒíƒœì— ë”°ë¥¸ ë²„íŠ¼ í™œì„±í™”(MissionStatusType)
     private void ToggleButton(GameObject targetObj)
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
@@ -119,7 +119,7 @@ public class MissionItemView : EnhancedScrollerCellView
         
     }
 
-    // º¸»ó Áß ¹Ú½º ¾ÆÀÌÅÛ »ó¼¼ ÆË¾÷ Ã¢
+    // ë³´ìƒ ì¤‘ ë°•ìŠ¤ ì•„ì´í…œ ìƒì„¸ íŒì—… ì°½
     public void OnClickShowReward()
     {
         CommonProcessController.PlayButtonSound();
@@ -153,7 +153,7 @@ public class MissionItemView : EnhancedScrollerCellView
         }
     }
 
-    // ¹Ì¼Ç Å¬¸®¾î º¸»ó È¹µæ
+    // ë¯¸ì…˜ í´ë¦¬ì–´ ë³´ìƒ íšë“
     public void OnClickReward()
     {        
          _missionPopup.GetReward(this._data.status, this._data.code, this._data.bundileCode);        

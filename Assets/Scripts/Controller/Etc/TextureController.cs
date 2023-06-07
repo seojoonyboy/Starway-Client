@@ -603,26 +603,10 @@ public static class TextureController
                 var stageFileInfo = new FileInfo(stageFileFullPath);
                 string thumbNailImageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + stageFileName + ".jpg";
 
-                if (!File.Exists(thumbNailImageFullPath))
-                {
-                    SBDebug.Log("WriteThumbNailImages thumbNailImageFullPath not exist " + thumbNailImageFullPath);
-                    SBDebug.Log("create image");
-                    MakeImage(stageFileInfo.CreationTime, stageFileFullPath);
-                }
-                else
-                {
-                    var thumbnailFileInfo = new FileInfo(thumbNailImageFullPath);
-                    var timeSpan = thumbnailFileInfo.CreationTime - stageFileInfo.CreationTime;
-
-                    SBDebug.Log("WriteThumbNailImages timeSpan.TotalMinutes : " + timeSpan.TotalMinutes);
-
-
-                    if (Math.Abs(timeSpan.TotalMinutes) > 1)
-                    {
-                        SBDebug.Log("recreate image : " + thumbNailImageFullPath);
-                        MakeImage(stageFileInfo.CreationTime, stageFileFullPath);
-                    }
-                }
+                if (File.Exists(thumbNailImageFullPath)) File.Delete(thumbNailImageFullPath);
+                
+                SBDebug.Log("create thumbnail image");
+                MakeImage(stageFileInfo.CreationTime, stageFileFullPath);
             }
         }
         

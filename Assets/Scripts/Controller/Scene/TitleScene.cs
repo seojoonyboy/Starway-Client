@@ -318,10 +318,14 @@ namespace com.snowballs.SWHJ.presenter
             
             titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.TWO);
 
-            networkManager.TestAssetLoader((isDownloadExist) =>
+            networkManager.TestAssetLoader((isScoreModeFileUpdated) =>
             {
                 // 리소스 다운로드가 발생한 경우 ScoreMode 썸네일을 초기화한다.
-                if(isDownloadExist) TextureController.InitThumbNailImages();
+                if (isScoreModeFileUpdated)
+                {
+                    SBDebug.Log("ScoreModeStageSon file 갱신 감지됨");
+                    TextureController.InitThumbNailImages();
+                }
 
                 isFinished = true;
             },
