@@ -144,6 +144,8 @@ namespace com.snowballs.SWHJ.client.view
                         {
                             ButtonViewRefresh();
 
+                            buttonView.AddListener();
+
                             int missionCompleteCount = GameStorage.MissionStorage.RewardableNormalMissionCount;
                             if (missionCompleteCount == 0)
                             {
@@ -161,6 +163,8 @@ namespace com.snowballs.SWHJ.client.view
                         if (GameStorage.MissionStorage.EventMissionDisplayList != null && GameStorage.MissionStorage.EventMissionDisplayList.Count > 0)
                         {
                             ButtonViewRefresh();
+
+                            buttonView.AddListener();
 
                             int eventMissionCompleteCount = GameStorage.MissionStorage.RewardableEventMissionCount;
                             if (eventMissionCompleteCount == 0)
