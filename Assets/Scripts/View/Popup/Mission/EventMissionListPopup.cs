@@ -411,14 +411,14 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                     if (response.data != null)
                     {
 
-                        /*ViewController.OpenRewardPopup(response.data, () =>
+                        ViewController.OpenRewardPopup(response.data, () =>
                         {
                             //  this.Show();
                             GameStorage.ItemStorage.GetReward(response.data);
-                        });*/
+                        });
                     }
 
-                    // GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+                    GameStorage.ScoreModeStorage.AddSeasonReward(codeValue.code);
 
                     //  this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
                     gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);
