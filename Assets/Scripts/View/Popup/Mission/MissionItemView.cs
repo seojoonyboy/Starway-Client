@@ -15,6 +15,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Util;
 using Snowballs.Sheets.Data;
 using System;
+using System.Linq;
 
 
 public delegate void SelectedDelegate(EnhancedScrollerCellView cellView);
@@ -63,7 +64,7 @@ public class MissionItemView : EnhancedScrollerCellView
         }                 
 
         rewardTitle.text = this._data.rewardTitle;
-        rewardQuantity.text = "X" + this._data.Quantity;
+        rewardQuantity.text ="X" + this._data.Quantity;        
         rewardIcon.SetTexture(this._data.rewardIcon);
         rewardTitleIcon.SetTexture(this._data.rewardTitleImage);
 
@@ -75,10 +76,11 @@ public class MissionItemView : EnhancedScrollerCellView
         {
             this.progressValue.text = this._data.clearCount + "\n" + "/" + this._data.allCount;
             this.progressValue.lineSpacing = -40f;
-        }        
-        
-        
+            this.progressValue.characterSpacing = -3;
 
+        }  
+        
+        
         if (this._data.status == MissionStatusType.Receivable)
         {
             newMark.SetActive(true);

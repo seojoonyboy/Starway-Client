@@ -144,7 +144,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         missionTitle.text = pB.title;
         titleImage.SetTexture(pB.titleImage);
         rewardTitle.text = pB.rewardTitle;
-        rewardQuantity.text = "X" + pB.rewardQuantity.ToString();
+        rewardQuantity.text = "X" + pB.rewardQuantity.ConvertCommaString();
         rewardImage.SetTexture(pB.rewardIcon);
 
         rewardTopTitle.text = pB.rewardTitleTop;
@@ -154,12 +154,13 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             rewardTopTitle.lineSpacing = -40f;
         }
 
-        allClearCount.text = pB.clearCount.ToString() + " / " + pB.allClearCount.ToString();
+        allClearCount.text = pB.clearCount.ConvertCommaString() + " / " + pB.allClearCount.ConvertCommaString();
         allClearCount.ForceMeshUpdate();        
         if(allClearCount.textInfo.lineCount > 1)
         {
-            allClearCount.text = pB.clearCount.ToString() + "\n" + "/" + pB.allClearCount.ToString();
+            allClearCount.text = pB.clearCount.ConvertCommaString() + "\n" + "/" + pB.allClearCount.ConvertCommaString();
             allClearCount.lineSpacing = -40f;
+            allClearCount.characterSpacing = -3;
         }
                 
         rewardTitleImage.SetTexture(pB.rewardTitleIcon);
@@ -316,16 +317,16 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             otherPlayerItem.Title = pB.datas[i].Title;
             otherPlayerItem.rewardTitle = pB.datas[i].RewardTitle;
             otherPlayerItem.rewardIcon = pB.datas[i].RewardImage;
-            otherPlayerItem.Quantity = pB.datas[i].Quantity.ToString();
-            otherPlayerItem.progress = pB.datas[i].ProgressValue.ToString() + " / " + pB.datas[i].MissionCount.ToString();
+            otherPlayerItem.Quantity = pB.datas[i].Quantity.ConvertCommaString();
+            otherPlayerItem.progress = pB.datas[i].ProgressValue.ConvertCommaString() + " / " + pB.datas[i].MissionCount.ConvertCommaString();
             otherPlayerItem.rewardTitleImage = pB.datas[i].TitleImage;
             otherPlayerItem.status = pB.datas[i].status;
             otherPlayerItem.IsClearRewardBoxItem = pB.datas[i].IsRewardBoxItem;
             otherPlayerItem.itemBoxes = pB.datas[i].RewardBoxItems;
             otherPlayerItem.code = pB.missionCode;
             otherPlayerItem.bundileCode = pB.datas[i].MissionBundle.Code;
-            otherPlayerItem.allCount = pB.datas[i].MissionCount.ToString();
-            otherPlayerItem.clearCount = pB.datas[i].ProgressValue.ToString();
+            otherPlayerItem.allCount = pB.datas[i].MissionCount.ConvertCommaString();
+            otherPlayerItem.clearCount = pB.datas[i].ProgressValue.ConvertCommaString();
             _data.Add(otherPlayerItem);
         }
 

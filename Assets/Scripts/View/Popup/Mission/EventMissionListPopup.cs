@@ -122,11 +122,11 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             
             rewardTitleImage.SetTexture(pB._missionRewardTitleImage);
 
-            progress.text = pB._missionClear.ToString() + " / " + pB._missionAllClear.ToString();
+            progress.text = pB._missionClear + " / " + pB._missionAllClear;
             progress.ForceMeshUpdate();
             if (progress.textInfo.lineCount > 1)
             {
-                progress.text = pB._missionClear.ToString() + "\n" + "/" + pB._missionAllClear.ToString();
+                progress.text = pB._missionClear + "\n" + "/" + pB._missionAllClear;
                 progress.lineSpacing = -40f;
             }
             
