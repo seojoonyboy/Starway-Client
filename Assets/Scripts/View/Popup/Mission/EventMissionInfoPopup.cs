@@ -84,7 +84,8 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             };
             otherPlayerItem.endTime = eventBannerList[i].MissionEndTime;
             otherPlayerItem.helpLocale = eventBannerList[i].HelpLocale;
-            otherPlayerItem.index = i;            
+            otherPlayerItem.index = i;
+            otherPlayerItem.isMark = eventBannerList[i].IsRedDot;
             _data.Add(otherPlayerItem);
         }
     }
