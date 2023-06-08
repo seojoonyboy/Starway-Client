@@ -8571,7 +8571,7 @@ namespace com.snowballs.SWHJ.client.model
 
                         DailyMissionData.SetDataDateTime = now;
 
-                        DailyMissionData.MissionEndTime = new DateTime(now.Year, now.Month, now.Day).AddDays(1).AddSeconds(-1);
+                        DailyMissionData.MissionEndTime = new DateTime(now.Year, now.Month, now.Day).AddDays(1);
 
                         break;
                     }
@@ -8667,7 +8667,7 @@ namespace com.snowballs.SWHJ.client.model
 
                         DateTime today = new DateTime(now.Year, now.Month, now.Day);
 
-                        WeeklyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday).AddSeconds(-1);
+                        WeeklyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday);
 
                         break;
                     }
