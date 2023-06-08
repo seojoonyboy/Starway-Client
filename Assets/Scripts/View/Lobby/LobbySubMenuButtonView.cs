@@ -541,6 +541,8 @@ namespace com.snowballs.SWHJ.client.view
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
         }
 
         private void OnDisable()

@@ -8798,14 +8798,19 @@ namespace com.snowballs.SWHJ.client.model
 
                 data.ProgressValue = value;
 
-                if (value >= data.MissionCount)
+                if (data.status != MissionStatusType.Complete)
                 {
-                    data.status = MissionStatusType.Receivable;
+                    if (value >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
                 }
-                else
-                {
-                    data.status = MissionStatusType.NotAchieve;
-                }
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
             }
 
             // 주간 미션 체크.
@@ -8815,14 +8820,19 @@ namespace com.snowballs.SWHJ.client.model
 
                 data.ProgressValue = value;
 
-                if (value >= data.MissionCount)
+                if (data.status != MissionStatusType.Complete)
                 {
-                    data.status = MissionStatusType.Receivable;
+                    if (value >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
                 }
-                else
-                {
-                    data.status = MissionStatusType.NotAchieve;
-                }
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
             }
 
             // 이벤트 미션 체크.
@@ -8836,16 +8846,22 @@ namespace com.snowballs.SWHJ.client.model
 
                         data.ProgressValue = value;
 
-                        if (value >= data.MissionCount)
+                        if (data.status != MissionStatusType.Complete)
                         {
-                            data.status = MissionStatusType.Receivable;
-                        }
-                        else
-                        {
-                            data.status = MissionStatusType.NotAchieve;
+                            if (value >= data.MissionCount)
+                            {
+                                data.status = MissionStatusType.Receivable;
+                            }
+                            else
+                            {
+                                data.status = MissionStatusType.NotAchieve;
+                            }
                         }
                     }
                 }
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
+
             }
         }
 
