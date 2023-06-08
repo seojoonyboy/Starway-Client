@@ -122,11 +122,11 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             
             rewardTitleImage.SetTexture(pB._missionRewardTitleImage);
 
-            progress.text = pB._missionClear.ToString() + " / " + pB._missionAllClear.ToString();
+            progress.text = pB._missionClear + " / " + pB._missionAllClear;
             progress.ForceMeshUpdate();
             if (progress.textInfo.lineCount > 1)
             {
-                progress.text = pB._missionClear.ToString() + "\n" + "/" + pB._missionAllClear.ToString();
+                progress.text = pB._missionClear + "\n" + "/" + pB._missionAllClear;
                 progress.lineSpacing = -40f;
             }
             
@@ -411,14 +411,14 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                     if (response.data != null)
                     {
 
-                        /*ViewController.OpenRewardPopup(response.data, () =>
+                        ViewController.OpenRewardPopup(response.data, () =>
                         {
                             //  this.Show();
                             GameStorage.ItemStorage.GetReward(response.data);
-                        });*/
+                        });
                     }
 
-                    // GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+                    GameStorage.ScoreModeStorage.AddSeasonReward(codeValue.code);
 
                     //  this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
                     gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);

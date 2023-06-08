@@ -699,10 +699,10 @@ namespace com.snowballs.SWHJ.presenter
                 GameStorage.MissionStorage.UpdateDailyMissionData();
                 GameStorage.MissionStorage.UpdateWeeklyMissionData();
 
-                CommonProcessController.WeekdailyMission((success) =>
+                CommonProcessController.WeekdailyMission((responseCode) =>
                 {
                     LoadingIndicator.Hide();
-                    if (success)
+                    if (responseCode == ResponseCode.OK)
                     {
                         MissionPopup.Params p = new MissionPopup.Params();
 
@@ -734,9 +734,17 @@ namespace com.snowballs.SWHJ.presenter
                         p.missionType = type.MissionType.Daily;
                         Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
                     }
+                    else if(responseCode == ResponseCode.GameCanNotFoundMission)
+                    {
+                        ViewController.OpenConfirmPopup("에러", "미션 기간이 아닙니다.", (isOk) =>
+                        {
+                            GameStorage.MissionStorage.UpdateDailyMissionData();
+                            GameStorage.MissionStorage.UpdateWeeklyMissionData();
+                        });
+                    }
                     else
                     {
-                        //통신, 서버 에러. 에러 팝업 추가 필요.
+                        // 에러코드 팝업 뜰 예정.
                     }
 
                 });

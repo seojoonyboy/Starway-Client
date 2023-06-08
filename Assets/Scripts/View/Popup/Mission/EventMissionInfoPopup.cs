@@ -1,5 +1,6 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
@@ -83,7 +84,8 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             };
             otherPlayerItem.endTime = eventBannerList[i].MissionEndTime;
             otherPlayerItem.helpLocale = eventBannerList[i].HelpLocale;
-            otherPlayerItem.index = i;            
+            otherPlayerItem.index = i;
+            otherPlayerItem.isMark = eventBannerList[i].IsRedDot;
             _data.Add(otherPlayerItem);
         }
     }
@@ -132,11 +134,11 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         {
             p._missionTitle = LocaleController.GetMissionLocale(3);
             p._missionRewardTitleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[4]);
-            p._missionClear = eventBannerList[index].ClearCount.ToString();
-            p._missionAllClear = eventBannerList[index].ClearAllCount.ToString();
+            p._missionClear = eventBannerList[index].ClearCount.ConvertCommaString();
+            p._missionAllClear = eventBannerList[index].ClearAllCount.ConvertCommaString();
             p._missionRewardImage = eventBannerList[index].ClearRewardImage;
             p._missionRewardTitle = eventBannerList[index].ClearRewardTitle;
-            p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ToString();
+            p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ConvertCommaString();
             p.IsClearRewardBoxItem = eventBannerList[index].IsClearRewardBoxItem;
             p.ClearRewardBoxItems = eventBannerList[index].ClearRewardBoxItems;
             p.rewardstatus = eventBannerList[index].ClearStatus;
@@ -179,11 +181,11 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         {
             p._missionTitle = LocaleController.GetMissionLocale(3);
             p._missionRewardTitleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[4]);
-            p._missionClear = eventBannerList[index].ClearCount.ToString();
-            p._missionAllClear = eventBannerList[index].ClearAllCount.ToString();
+            p._missionClear = eventBannerList[index].ClearCount.ConvertCommaString();
+            p._missionAllClear = eventBannerList[index].ClearAllCount.ConvertCommaString();
             p._missionRewardImage = eventBannerList[index].ClearRewardImage;
             p._missionRewardTitle = eventBannerList[index].ClearRewardTitle;
-            p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ToString();
+            p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ConvertCommaString();
             p.IsClearRewardBoxItem = eventBannerList[index].IsClearRewardBoxItem;
             p.ClearRewardBoxItems = eventBannerList[index].ClearRewardBoxItems;
             p.rewardstatus = eventBannerList[index].ClearStatus;

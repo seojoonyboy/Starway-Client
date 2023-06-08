@@ -8571,7 +8571,7 @@ namespace com.snowballs.SWHJ.client.model
 
                         DailyMissionData.SetDataDateTime = now;
 
-                        DailyMissionData.MissionEndTime = new DateTime(now.Year, now.Month, now.Day).AddDays(1).AddSeconds(-1);
+                        DailyMissionData.MissionEndTime = new DateTime(now.Year, now.Month, now.Day).AddDays(1);
 
                         break;
                     }
@@ -8667,7 +8667,7 @@ namespace com.snowballs.SWHJ.client.model
 
                         DateTime today = new DateTime(now.Year, now.Month, now.Day);
 
-                        WeeklyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday).AddSeconds(-1);
+                        WeeklyMissionData.MissionEndTime = GetNextWeekday(today, DayOfWeek.Monday);
 
                         break;
                     }
@@ -8798,14 +8798,19 @@ namespace com.snowballs.SWHJ.client.model
 
                 data.ProgressValue = value;
 
-                if (value >= data.MissionCount)
+                if (data.status != MissionStatusType.Complete)
                 {
-                    data.status = MissionStatusType.Receivable;
+                    if (value >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
                 }
-                else
-                {
-                    data.status = MissionStatusType.NotAchieve;
-                }
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
             }
 
             // 주간 미션 체크.
@@ -8815,14 +8820,19 @@ namespace com.snowballs.SWHJ.client.model
 
                 data.ProgressValue = value;
 
-                if (value >= data.MissionCount)
+                if (data.status != MissionStatusType.Complete)
                 {
-                    data.status = MissionStatusType.Receivable;
+                    if (value >= data.MissionCount)
+                    {
+                        data.status = MissionStatusType.Receivable;
+                    }
+                    else
+                    {
+                        data.status = MissionStatusType.NotAchieve;
+                    }
                 }
-                else
-                {
-                    data.status = MissionStatusType.NotAchieve;
-                }
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
             }
 
             // 이벤트 미션 체크.
@@ -8836,16 +8846,22 @@ namespace com.snowballs.SWHJ.client.model
 
                         data.ProgressValue = value;
 
-                        if (value >= data.MissionCount)
+                        if (data.status != MissionStatusType.Complete)
                         {
-                            data.status = MissionStatusType.Receivable;
-                        }
-                        else
-                        {
-                            data.status = MissionStatusType.NotAchieve;
+                            if (value >= data.MissionCount)
+                            {
+                                data.status = MissionStatusType.Receivable;
+                            }
+                            else
+                            {
+                                data.status = MissionStatusType.NotAchieve;
+                            }
                         }
                     }
                 }
+
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
+
             }
         }
 
