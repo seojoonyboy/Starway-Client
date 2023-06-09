@@ -681,7 +681,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if (GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != SBTime.Instance.ServerTime.Day)
             {
-                ViewController.OpenConfirmPopup("알림", "날짜가 변경되어 미션정보를 갱신합니다.", (isOk) =>
+                ViewController.OpenConfirmPopup(129, (isOk) =>
                 {
                     OpenMissionPopup();
                 });
@@ -736,7 +736,7 @@ namespace com.snowballs.SWHJ.presenter
                     }
                     else if(responseCode == ResponseCode.GameCanNotFoundMission)
                     {
-                        ViewController.OpenConfirmPopup("에러", "미션 기간이 아닙니다.", (isOk) =>
+                        ViewController.OpenConfirmPopup(129, (isOk) =>
                         {
                             GameStorage.MissionStorage.UpdateDailyMissionData();
                             GameStorage.MissionStorage.UpdateWeeklyMissionData();
@@ -759,7 +759,7 @@ namespace com.snowballs.SWHJ.presenter
             if (GameStorage.MissionStorage.IsCheckEventMissionEnd())
             {
                 // 이벤트 미션 데이터 업데이트.
-                ViewController.OpenConfirmPopup("알림", "종료된 이벤트미션이 있어 미션정보를 갱신합니다.", (isOk) =>
+                ViewController.OpenConfirmPopup(129, (isOk) =>
                 {
                     GameStorage.MissionStorage.UpdateEventMissionDataList();
                     OpenMissionPopup();

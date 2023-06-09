@@ -259,7 +259,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
     void RefreshDailyWeeklyData()
     {
-        ViewController.OpenConfirmPopup("알림", "밤 12시가 지나 화면이 새로고침 됩니다.", (isOk) =>
+        ViewController.OpenConfirmPopup(129, (isOk) =>
         {
             MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
             if (p.missionType == MissionType.Daily)

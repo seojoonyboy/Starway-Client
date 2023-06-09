@@ -431,6 +431,12 @@ public static class CommonProcessController
 
         if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != now.Day || isForced)
         {
+            if(now > GameStorage.MissionStorage.DailyMissionData.MissionEndTime || now > GameStorage.MissionStorage.WeeklyMissionData.MissionEndTime)
+            {
+                GameStorage.MissionStorage.UpdateDailyMissionData();
+                GameStorage.MissionStorage.UpdateWeeklyMissionData();
+            }
+
             CommonProcessController.WeekdailyMission((responseCode) =>
             {
                 callback();
@@ -450,6 +456,17 @@ public static class CommonProcessController
 
         if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.EventMissionUserDataSetTime.Day != now.Day || isForced)
         {
+            for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
+            {
+                var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
+
+                if(now > data.MissionEndTime)
+                {
+                    GameStorage.MissionStorage.UpdateEventMissionDataList();
+                    break;
+                }
+            }
+
             for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
             {
                 var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
