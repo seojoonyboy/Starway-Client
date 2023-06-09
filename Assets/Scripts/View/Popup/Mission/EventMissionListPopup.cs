@@ -1,6 +1,6 @@
 ﻿using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
@@ -250,7 +250,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
     void RefreshEventData()
     {
-        ViewController.OpenConfirmPopup("안내", "이벤트가 종료되어 새로 고침 됩니다", (isOk) =>
+        ViewController.OpenConfirmPopup(129, (isOk) =>
         {
             GameStorage.MissionStorage.UpdateEventMissionDataList();
 
@@ -266,9 +266,9 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
             CoroutineTaskManager.AddTask(CommonProcessController.UpdateEventMissionInfo(() =>
             {
-                
-            }, true));           
-        });
+
+            }, true));
+        });        
     }
 
     void UpdateSeasonRemainingTime(TimeSpan time)
@@ -345,6 +345,12 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         this.OnTriggerX();        
     }
 
+    public void RefreshEvent()
+    {
+        EventMissionInfoPopup.Params P = new EventMissionInfoPopup.Params();
+        
+    }
+   
     public void Detail()
     {
         EventDetailPopup.Params p = new EventDetailPopup.Params();
@@ -436,6 +442,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                 }
             });
         }
+        _eventMissionInfoPopup.EventRefresh();
     }
 
     public void OnClickShowReward()

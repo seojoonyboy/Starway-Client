@@ -7,6 +7,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
+using com.snowballs.SWHJ.Ext.Event;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,7 +55,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
         CommonProcessController.PlayButtonSound();
         _eventMissionInfoPopup.EventMissionListData(this._data.index);
     }
-    
+
     IEnumerator RemainingTimeTask(CancellableSignal signal, EventMissionInfoPopup.Info param)
     {
         var wfef = new WaitForEndOfFrame();
@@ -87,7 +88,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
     {
         if (PopupRoot.Instance.GetCount() < 2)
         {
-            ViewController.OpenConfirmPopup("안내", "이벤트가 종료되어 새로 고침 됩니다", (isOk) =>
+            ViewController.OpenConfirmPopup(129, (isOk) =>
             {
                 GameStorage.MissionStorage.UpdateEventMissionDataList();
 
@@ -95,7 +96,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
                 {
                     _eventMissionInfoPopup.EventRefresh();
                 }, true));
-            });
+            });            
         }        
     }
 

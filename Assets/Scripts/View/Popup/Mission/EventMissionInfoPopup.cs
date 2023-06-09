@@ -54,7 +54,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
     public override void OnOpen()
     {
         base.OnOpen();
-
+        
         Params pB = this.paramBuffer as EventMissionInfoPopup.Params;
         Title.text = pB.title;
         bottomTitle.text = pB.bottomTitle;
@@ -68,6 +68,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 
         this.LoadData();
     }
+
 
     private void LoadData()
     {
