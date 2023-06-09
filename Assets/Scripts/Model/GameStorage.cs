@@ -8467,6 +8467,15 @@ namespace com.snowballs.SWHJ.client.model
                            return true;
                         }
                     }
+
+                    if (IsClearReward)
+                    {
+                        if (ClearStatus == MissionStatusType.Receivable)
+                        {
+                            return true;
+                        }
+                    }
+
                     return false;
                 }
             }
