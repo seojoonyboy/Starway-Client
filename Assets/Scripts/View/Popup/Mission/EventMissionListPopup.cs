@@ -397,8 +397,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     {
         
         scrollPosition = scroller.NormalizedScrollPosition;
-
+        
         Params pB = this.paramBuffer as EventMissionListPopup.Params;
+
+        
 
         if (missionStatusType == MissionStatusType.Receivable)
         {
@@ -426,11 +428,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                             GameStorage.ItemStorage.GetReward(response.data);
                         });
                     }
-
-                    GameStorage.ScoreModeStorage.AddSeasonReward(codeValue.code);
-
+                    
                     //  this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
                     gameStorage.SetMissionRewardComplete(pB.missionType, missioncode, bundilecode);
+                    _eventMissionInfoPopup.EventRefresh();
 
                     this.Refresh();
                     //this.OnOpen();
@@ -441,8 +442,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
                 }
             });
-        }
-        _eventMissionInfoPopup.EventRefresh();
+        }        
     }
 
     public void OnClickShowReward()
