@@ -2283,7 +2283,34 @@ namespace com.snowballs.SWHJ.presenter
                     bool isExist = eventStorage.PassEventDisplayList.Exists(x => x.passDto.code == passID);
                     if(!isExist) continue;
                 }
-                
+                else if ((LobbyIconType)lobbyIcon.LobbyIconType == LobbyIconType.EventMission)
+                {
+                    if (GameStorage.MissionStorage.EventMissionDisplayList != null)
+                    {
+                        if (GameStorage.MissionStorage.EventMissionDisplayList.Count == 0)
+                        {
+                            GameStorage.MissionStorage.UpdateEventMissionDataList();
+                        }
+
+                        bool isExist = false;
+
+                        for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
+                        {
+                            if (GameStorage.MissionStorage.EventMissionDisplayList[i].IsEventTime)
+                            {
+                                isExist = true;
+                                break;
+                            }
+                        }
+
+                        if (!isExist)
+                        {
+                            continue;
+                        }
+                    }
+
+                }
+
                 //left side
                 if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
                 //right side

@@ -8269,7 +8269,7 @@ namespace com.snowballs.SWHJ.client.model
 
                         eventMissionData.SetDataDateTime = now;
 
-                        eventMissionData.MissionEndTime = data.DT_EndAt.AddSeconds(-1);
+                        eventMissionData.MissionEndTime = data.DT_EndAt;
 
                         EventMissionDisplayList.Add(eventMissionData);
                     }
@@ -8476,6 +8476,21 @@ namespace com.snowballs.SWHJ.client.model
                         }
                     }
 
+                    return false;
+                }
+            }
+
+            // 이벤트중인지.
+            public bool IsEventTime
+            {
+                get
+                {
+                    var now = SBTime.Instance.ServerTime;
+
+                    if(now >= MissionInfoSheetData.DT_StartAt && now < MissionInfoSheetData.DT_EndAt)
+                    {
+                        return true;
+                    }
                     return false;
                 }
             }
