@@ -8345,6 +8345,12 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
+            // 올 클리어 보상이 있는지.
+            public bool IsClearReward
+            {
+                get { return (this.MissionInfoSheetData.ClearReward != 0 && this.MissionInfoSheetData.Quantity != 0); }
+            }
+
             // 서버에서 받은 올 클리어 보상 상태. 외부에서 쓸일이 없다.
             private bool isReceivedAllClear;
 
@@ -8406,6 +8412,14 @@ namespace com.snowballs.SWHJ.client.model
                         }
                     }
 
+                    if (IsClearReward)
+                    {
+                        if (ClearStatus == MissionStatusType.Receivable)
+                        {
+                            count++;
+                        }
+                    }
+
                     // 올클리어 보상도 추가해야함. 아직 서버쪽에서 내려주지 않아서. 서버 작업 완료되면 추가해야함.!!!!!!!!!!!!!!!!!!!!!
 
                     return count;
@@ -8439,11 +8453,7 @@ namespace com.snowballs.SWHJ.client.model
                 get { return LocaleController.GetLocale(MissionInfoSheetData.GetMissionLocaleByHelpLocale()); }
             }
 
-            // 올 클리어 보상이 있는지.
-            public bool IsClearReward
-            {
-                get { return (this.MissionInfoSheetData.ClearReward != 0 && this.MissionInfoSheetData.Quantity != 0); }
-            }
+
 
             // 이벤트 리스트의 빨간점 표시 여부.
             public bool IsRedDot
