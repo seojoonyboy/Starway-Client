@@ -558,6 +558,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
             CodeValueDto codeValue = new CodeValueDto(missioncode, bundilecode);
             RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, codeValue, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            LoadingIndicator.Show();
             networkManager.ReceiveMission(requestDto, (response) =>
             {
                 LoadingIndicator.Hide();
