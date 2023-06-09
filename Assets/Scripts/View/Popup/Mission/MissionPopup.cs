@@ -394,7 +394,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
         CoroutineTaskManager.RemoveTask(co);
         this.OnOpen();
-
+        weeklyScrollPosition = 0;
     }
 
     // 일일 미션 정보
@@ -443,6 +443,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         CoroutineTaskManager.RemoveTask(co);
 
         this.OnOpen();
+        dailyScrollPosition = 0;
     }
     
 
