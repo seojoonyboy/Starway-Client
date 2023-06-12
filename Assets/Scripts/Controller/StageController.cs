@@ -2046,16 +2046,16 @@ public class StageController : BaseController
                                     // if (this.stage.IsCleared)
                                     //     if (null != this.delegateTimeout)
                                     //         this.delegateTimeout(this);
+                                    
+                                    // 힌트 처리한다.
+                                    // 힌트가 중력효과가 끝나고 나서부터 처리하도록 변경
+                                    if(isIdling)
+                                        StartCoroutine(this.ShowHintOrRefresh());
                                     break;
                                 default:
                                     if (this.stage.IsCleared) {
                                         if (null != this.delegateClearStage)
                                             this.delegateClearStage(this);
-                                    } else {
-                                        // 힌트 처리한다.
-                                        // 힌트가 중력효과가 끝나고 나서부터 처리하도록 변경
-                                        if(isIdling)
-                                            StartCoroutine(this.ShowHintOrRefresh());
                                     }
                                     break;
                             }
