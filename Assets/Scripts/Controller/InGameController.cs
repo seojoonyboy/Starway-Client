@@ -619,7 +619,7 @@ public class InGameController : BaseController
         }
     }
     
-    private bool isGameOverPopupAppeared = false;
+    public bool isGameOverPopupAppeared = false;
     private void CheckResultModalNeedCondition()
     {
         //클리어 했는가?
@@ -806,6 +806,9 @@ public class InGameController : BaseController
 
     private void OpenGameOverPopup()
     {
+        //카드 스킬 창이 활성화 되어 있는 경우 강제로 닫아 준다.
+        this.SkillFocusModeOff();
+        
         if(this.isGameOverPopupAppeared) return;
         this.isGameOverPopupAppeared = true;
 
@@ -2281,11 +2284,14 @@ public class InGameController : BaseController
             }
         }
 
-        Transform cardTf = this.selectedCardView.transform;
+        if (this.selectedCardView != null)
+        {
+            Transform cardTf = this.selectedCardView.transform;
         
-        cardTf.SetParent(this.prevCardGroupParent);
-        cardTf.localScale = Vector3.one;
-        cardTf.localPosition = this.prevPos;
+            cardTf.SetParent(this.prevCardGroupParent);
+            cardTf.localScale = Vector3.one;
+            cardTf.localPosition = this.prevPos;
+        }
     }
 
     public void OnCloseDimmedCanvas()

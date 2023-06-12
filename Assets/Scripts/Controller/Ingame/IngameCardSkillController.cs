@@ -142,7 +142,7 @@ namespace com.snowballs.Controller
 
         private void OnClickCard(IngameCardSmallView.Params obj)
         {
-            if (BaseController.stageController.isIdling)
+            if (BaseController.stageController.isIdling && !this.ingameController.isGameOverPopupAppeared)
                 this.onClickCard?.Invoke(obj);
         }
         
