@@ -2057,6 +2057,11 @@ public class StageController : BaseController
                                         if (null != this.delegateClearStage)
                                             this.delegateClearStage(this);
                                     }
+                                    else
+                                    {
+                                        if(isIdling)
+                                            StartCoroutine(this.ShowHintOrRefresh());
+                                    }
                                     break;
                             }
                         }
