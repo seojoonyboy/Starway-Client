@@ -1,40 +1,40 @@
 {
   "project_info": {
-    "project_number": "59635849425",
-    "project_id": "starway-ateez",
-    "storage_bucket": "starway-ateez.appspot.com"
+    "project_number": "29746644695",
+    "project_id": "starway-kwoneunbi",
+    "storage_bucket": "starway-kwoneunbi.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:59635849425:android:ca259c6b4e9e2b572c8df0",
+        "mobilesdk_app_id": "1:29746644695:android:d7266d5937c567b4a59292",
         "android_client_info": {
-          "package_name": "com.snowballs.sbswateez"
+          "package_name": "com.snowballs.sbkwoneb"
         }
       },
       "oauth_client": [
         {
-          "client_id": "59635849425-lokeulk6nft78t49548341j1bqlctqat.apps.googleusercontent.com",
+          "client_id": "29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAdSPhXKO-zAcsmBeIdrtqX9oekW1RLAYQ"
+          "current_key": "AIzaSyA6kgtLWrZZa3sMpRAlrNcXZzzoaMbCBeg"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "59635849425-lokeulk6nft78t49548341j1bqlctqat.apps.googleusercontent.com",
+              "client_id": "29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "59635849425-kfcevfbqjv4ovrjunvaok1tbsehbd28i.apps.googleusercontent.com",
+              "client_id": "29746644695-at56206clc8ilucnlse403avq3mj4jt4.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.snowballs.sbswateez"
+                "bundle_id": "com.sonwballs.sbkwoneb"
               }
             }
           ]

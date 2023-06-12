@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>59635849425-kfcevfbqjv4ovrjunvaok1tbsehbd28i.apps.googleusercontent.com</string>
+	<string>29746644695-at56206clc8ilucnlse403avq3mj4jt4.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.59635849425-kfcevfbqjv4ovrjunvaok1tbsehbd28i</string>
+	<string>com.googleusercontent.apps.29746644695-at56206clc8ilucnlse403avq3mj4jt4</string>
 	<key>API_KEY</key>
-	<string>AIzaSyAg0w9CvRMX-2eUGcceW1DLy-Z2XWbRHww</string>
+	<string>AIzaSyD_57-STDgda2AKgjc86mfq54zPHtnyJjI</string>
 	<key>GCM_SENDER_ID</key>
-	<string>59635849425</string>
+	<string>29746644695</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.snowballs.sbswateez</string>
+	<string>com.sonwballs.sbkwoneb</string>
 	<key>PROJECT_ID</key>
-	<string>starway-ateez</string>
+	<string>starway-kwoneunbi</string>
 	<key>STORAGE_BUCKET</key>
-	<string>starway-ateez.appspot.com</string>
+	<string>starway-kwoneunbi.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:59635849425:ios:2310b58a13cf1dbb2c8df0</string>
+	<string>1:29746644695:ios:8f9df72c8a77c01ca59292</string>
 </dict>
 </plist>
