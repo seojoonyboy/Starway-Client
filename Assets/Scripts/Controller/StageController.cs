@@ -1223,7 +1223,7 @@ public class StageController : BaseController
                     GameObject instantiatedObj = Instantiate(obj, controllerBomb.transform, true);
                     instantiatedObj.transform.position = controllerBomb.transform.position;
                     
-                    yield return StartCoroutine(controllerBomb.Explode(0.5f));
+                    yield return StartCoroutine(controllerBomb.Explode(0.2f));
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -1307,7 +1307,7 @@ public class StageController : BaseController
                     );
                     instantiatedShootingStarPrefab.transform.position = controller2.transform.position;
                     instantiatedShootingStarPrefab.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
-                    yield return StartCoroutine(controller2.Explode(1.2f));
+                    yield return StartCoroutine(controller2.Explode(0.2f));
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
