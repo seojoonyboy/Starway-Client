@@ -1168,7 +1168,7 @@ public static class CommonProcessController
     public const string KIMHOJOONG = "com.snowballs.sbswkimhj";
     public const string KANGDANIEL = "com.snowballs.sbswkangdaniel";
     public const string ATEEZ = "com.snowballs.sbswateez";
-    public const string KWONEUNBI = "com.sonwballs.sbkwoneb";
+    public const string KWONEUNBI = "com.sonwballs.sbswkwoneb";
 
 
     #region GetStoreURL

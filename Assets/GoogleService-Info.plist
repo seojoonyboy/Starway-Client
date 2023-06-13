@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>29746644695-at56206clc8ilucnlse403avq3mj4jt4.apps.googleusercontent.com</string>
+	<string>29746644695-nh1ac3akg140svt9lcv795k4rjpnrhlg.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.29746644695-at56206clc8ilucnlse403avq3mj4jt4</string>
+	<string>com.googleusercontent.apps.29746644695-nh1ac3akg140svt9lcv795k4rjpnrhlg</string>
 	<key>API_KEY</key>
 	<string>AIzaSyD_57-STDgda2AKgjc86mfq54zPHtnyJjI</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.sonwballs.sbkwoneb</string>
+	<string>com.snowballs.sbswkwoneb</string>
 	<key>PROJECT_ID</key>
 	<string>starway-kwoneunbi</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:29746644695:ios:8f9df72c8a77c01ca59292</string>
+	<string>1:29746644695:ios:6d0943bf8dd16aaba59292</string>
 </dict>
 </plist>

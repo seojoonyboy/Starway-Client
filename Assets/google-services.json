@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:29746644695:android:d7266d5937c567b4a59292",
+        "mobilesdk_app_id": "1:29746644695:android:e90e925bf95f3031a59292",
         "android_client_info": {
-          "package_name": "com.snowballs.sbkwoneb"
+          "package_name": "com.snowballs.sbswkwoneb"
         }
       },
       "oauth_client": [
@@ -31,10 +31,11 @@
               "client_type": 3
             },
             {
-              "client_id": "29746644695-at56206clc8ilucnlse403avq3mj4jt4.apps.googleusercontent.com",
+              "client_id": "29746644695-19tspmoi3m29pthjbj988sibutphqeoh.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.sonwballs.sbkwoneb"
+                "bundle_id": "com.sonwballs.sbskwoneb",
+                "app_store_id": "6450170795"
               }
             }
           ]

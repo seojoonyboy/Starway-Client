@@ -5,6 +5,6 @@
   <string name="project_id" translatable="false">starway-kwoneunbi</string>
   <string name="google_api_key" translatable="false">AIzaSyA6kgtLWrZZa3sMpRAlrNcXZzzoaMbCBeg</string>
   <string name="google_crash_reporting_api_key" translatable="false">AIzaSyA6kgtLWrZZa3sMpRAlrNcXZzzoaMbCBeg</string>
-  <string name="google_app_id" translatable="false">1:29746644695:android:d7266d5937c567b4a59292</string>
+  <string name="google_app_id" translatable="false">1:29746644695:android:e90e925bf95f3031a59292</string>
   <string name="default_web_client_id" translatable="false">29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com</string>
 </resources>
