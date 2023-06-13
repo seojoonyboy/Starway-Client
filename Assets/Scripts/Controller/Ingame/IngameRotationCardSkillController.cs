@@ -157,10 +157,9 @@ namespace com.snowballs.Controller
                 
                 IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
                 cardView.SetEmptySlot();
-                
                 cardView.ButtonComp.onClick.AddListener(() =>
                 {
-                    this.OnClickCard(null);
+                    this.OnClickCard(cardObj, null);
                 });
                 
                 cardView.Refresh();
@@ -173,8 +172,16 @@ namespace com.snowballs.Controller
             }
         }
 
-        private void OnClickCard(IngameCardSmallView.Params obj)
+        private void OnClickCard(GameObject cardObj, IngameCardSmallView.Params obj)
         {
+            int cardIndex = -100;
+            int.TryParse(cardObj.name, out cardIndex);
+            if (cardIndex != this.cardDeck[0])
+            {
+                SBDebug.Log("첫번째 카드 클릭이 아님");
+                return;
+            }
+            
             if (obj != null)
             {
                 if(!obj.ingameController.CanSkillActive) return;
