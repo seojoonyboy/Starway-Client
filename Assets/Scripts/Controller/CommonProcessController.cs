@@ -1168,6 +1168,7 @@ public static class CommonProcessController
     public const string KIMHOJOONG = "com.snowballs.sbswkimhj";
     public const string KANGDANIEL = "com.snowballs.sbswkangdaniel";
     public const string ATEEZ = "com.snowballs.sbswateez";
+    public const string KWONEUNBI = "com.sonwballs.sbkwoneb";
 
 
     #region GetStoreURL
@@ -1203,6 +1204,15 @@ public static class CommonProcessController
 #elif UNITY_ANDROID
                 url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswateez";  // 에이티즈.
 #endif
+                break;
+                
+            //TODO. store 등록 필요    
+            //case KWONEUNBI:
+// #if UNITY_IOS
+// 				url = "https://apps.apple.com/app/id6443592939"; // 에이티즈.
+// #elif UNITY_ANDROID
+//                 url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswateez";  // 권은비.
+// #endif
                 break;
         }
 
@@ -1285,6 +1295,27 @@ public static class CommonProcessController
 #endif
 #endif
                 break;
+            
+            case KWONEUNBI:
+#if !SBDebug && !ENABLE_SELECT_SERVER
+#if UNITY_ANDROID
+        appKey = "1a62ef86d";  // [Live] STARWAY KWONEUNBI
+#elif UNITY_IOS
+        appKey = "1a62f31f5";  // [Live] STARWAY KWONEUNBI
+#else
+        appKey = "unexpected_platform";
+#endif
+
+#else   // 개발.
+#if UNITY_ANDROID
+                appKey = "1a62e855d";  // [Dev] STARWAY KWONEUNBI
+#elif UNITY_IOS
+                appKey = "1a62ebee5";  // [Dev] STARWAY KWONEUNBI
+#else
+                appKey = "unexpected_platform";
+#endif
+#endif
+                break;
         }
 
         return appKey;
@@ -1314,6 +1345,11 @@ public static class CommonProcessController
             case ATEEZ:
                 appName = "SWAT";
                 break;
+            
+            //TODO Resource 서버 세팅 필요
+            // case KWONEUNBI:
+            //     appName = "SWGB";
+            //     break;
         }
 
         return appName;
