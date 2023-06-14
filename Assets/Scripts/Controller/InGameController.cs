@@ -1723,6 +1723,11 @@ public class InGameController : BaseController
         this.selectedUpperUIView.InitMissionIcons(this.stage);
     }
 
+    public void OnClickTestCardSkillBlock()
+    {
+        this.stage.skillFever = this.stage.skillFeverMax;
+    }
+
     private string GetClearIconName(ClearType type)
     {
         if ((int)type == 0)
