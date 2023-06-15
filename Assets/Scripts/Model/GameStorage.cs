@@ -8375,8 +8375,7 @@ namespace com.snowballs.SWHJ.client.model
             public string ClearRewardTitle { get { return LocaleController.GetLocale(MissionInfoSheetData.GetItemProductionByClearReward().GetItemLocaleByNameLocale()); } }
 
             // 올 클리어 보상 아이템이 박스 아이템인지.
-            public bool IsClearRewardBoxItem { get { return (ItemDataItemType)MissionInfoSheetData.GetItemProductionByClearReward().ItemType == ItemDataItemType.ItemBox ||
-                                                                                   (ItemDataItemType)MissionInfoSheetData.GetItemProductionByClearReward().ItemType == ItemDataItemType.ItemRandomBox; } }
+            public bool IsClearRewardBoxItem { get { return (ItemDataItemType)MissionInfoSheetData.GetItemProductionByClearReward().ItemType == ItemDataItemType.ItemBox; } }
 
             // 올 클리어 보상 아이템이 박스 아이템이면 아이템 리스트.
             public List<ItemBox> ClearRewardBoxItems { get { return MissionInfoSheetData.GetItemProductionByClearReward().GetBoxBundle(); } }
@@ -8541,8 +8540,7 @@ namespace com.snowballs.SWHJ.client.model
             {
                 get
                 {
-                    return (ItemDataItemType)MissionBundle.GetItemProductionByReward().ItemType == ItemDataItemType.ItemBox ||
-                                                  (ItemDataItemType)MissionBundle.GetItemProductionByReward().ItemType == ItemDataItemType.ItemRandomBox;
+                    return (ItemDataItemType)MissionBundle.GetItemProductionByReward().ItemType == ItemDataItemType.ItemBox;
                 }
             }
 
