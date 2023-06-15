@@ -43,6 +43,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private RawImage rewardImage;
 
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
+    [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
 
     [SerializeField] private Image MissionScroll_Image;
 
@@ -134,6 +135,9 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             missionRewardTitle.text = pB._missionRewardTitle;
             missionRewardQuantity.text = "X" + pB._missionRewardQuantity;
         }
+
+        receivableText.text = LocaleController.GetMissionLocale(13);
+        notAchieveText.text = LocaleController.GetMissionLocale(13);
 
         switch (pB.rewardstatus)
         {

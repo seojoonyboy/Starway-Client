@@ -35,6 +35,7 @@ public class MissionItemView : EnhancedScrollerCellView
     [SerializeField] private RawImage rewardTitleIcon;
     [SerializeField] private GameObject newMark;
     [SerializeField] GameObject receivableButton, notAchieveButton, completButton;
+    [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] Sprite[] missionScrollImage;
     [SerializeField] Image missionScrollStatusImage;
     [SerializeField] private TextMeshProUGUI progressValue;
@@ -90,15 +91,20 @@ public class MissionItemView : EnhancedScrollerCellView
             newMark.SetActive(false);
         }
 
+        this.notAchieveText.text = LocaleController.GetMissionLocale(13);
+        this.receivableText.text = LocaleController.GetMissionLocale(13);
+
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
                 missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
+                
                 break;
             case MissionStatusType.Receivable:
                 missionScrollStatusImage.sprite = missionScrollImage[0];
                 ToggleButton(receivableButton);
+                
                 break;
             case MissionStatusType.Complete:
                 missionScrollStatusImage.sprite = missionScrollImage[2];
