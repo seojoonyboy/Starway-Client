@@ -142,6 +142,10 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as MissionPopup.Params;
 
         missionTitle.text = pB.title;
+        if(missionTitle.text.Length > 6)
+        {
+            missionTitle.fontSize = 60;
+        }
         titleImage.SetTexture(pB.titleImage);
         rewardTitle.text = pB.rewardTitle;
         rewardQuantity.text = "X" + pB.rewardQuantity.ConvertCommaString();
