@@ -144,7 +144,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         missionTitle.text = pB.title;
         if(missionTitle.text.Length > 6)
         {
-            missionTitle.fontSize = 60;
+            missionTitle.fontSize = 55;
         }
         titleImage.SetTexture(pB.titleImage);
         rewardTitle.text = pB.rewardTitle;
