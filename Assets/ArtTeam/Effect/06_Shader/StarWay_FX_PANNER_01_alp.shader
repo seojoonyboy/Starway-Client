@@ -1,6 +1,6 @@
 // Made with Amplify Shader Editor v1.9.1.5
 // Available at the Unity Asset Store - http://u3d.as/y3X 
-Shader "StarWay_FX/TRAIL_01_alp"
+Shader "StarWay_FX/PANNER_01_alp"
 {
 	Properties
 	{
@@ -16,6 +16,7 @@ Shader "StarWay_FX/TRAIL_01_alp"
 		_Tex_02_Panner_time(" Tex_02_Panner_time", Float) = 0
 		_Tex_02_power(" Tex_02_power", Float) = 1
 		_Tex_02_opacity(" Tex_02_opacity", Float) = 1
+		_Tex_mask("Tex_mask", 2D) = "white" {}
 		_Color0("Color 0", Color) = (0,0,0,0)
 		_Color_3vec("Color_3vec", Vector) = (0,0,0,0)
 		_Main_intensity("Main_intensity", Float) = 0
@@ -30,10 +31,11 @@ Shader "StarWay_FX/TRAIL_01_alp"
 		ZWrite Off
 		Blend SrcAlpha OneMinusSrcAlpha , SrcAlpha OneMinusSrcAlpha
 		BlendOp Add
-		CGPROGRAM
+		CGINCLUDE
 		#include "UnityShaderVariables.cginc"
+		#include "UnityPBSLighting.cginc"
+		#include "Lighting.cginc"
 		#pragma target 3.0
-		#pragma surface surf Unlit keepalpha addshadow fullforwardshadows 
 		struct Input
 		{
 			float2 uv_texcoord;
@@ -55,6 +57,8 @@ Shader "StarWay_FX/TRAIL_01_alp"
 		uniform float2 _Tex_02_Tiling;
 		uniform float _Tex_02_power;
 		uniform float _Tex_02_opacity;
+		uniform sampler2D _Tex_mask;
+		uniform float4 _Tex_mask_ST;
 
 		inline half4 LightingUnlit( SurfaceOutput s, half3 lightDir, half atten )
 		{
@@ -73,10 +77,86 @@ Shader "StarWay_FX/TRAIL_01_alp"
 			float4 temp_cast_2 = (_Tex_02_power).xxxx;
 			float4 temp_output_73_0 = ( ( pow( tex2D( _Tex_01, panner46 ) , temp_cast_1 ) * _Tex_01_opacity ) + ( pow( tex2D( _Tex_02, panner51 ) , temp_cast_2 ) * _Tex_02_opacity ) );
 			o.Emission = ( _Main_intensity * _Color0 * float4( _Color_3vec , 0.0 ) * ( temp_output_73_0 * i.vertexColor ) ).rgb;
-			o.Alpha = 1;
+			float2 uv_Tex_mask = i.uv_texcoord * _Tex_mask_ST.xy + _Tex_mask_ST.zw;
+			o.Alpha = ( i.vertexColor.a * ( temp_output_73_0 * tex2D( _Tex_mask, uv_Tex_mask ).a ) ).r;
 		}
 
 		ENDCG
+		CGPROGRAM
+		#pragma surface surf Unlit keepalpha fullforwardshadows 
+
+		ENDCG
+		Pass
+		{
+			Name "ShadowCaster"
+			Tags{ "LightMode" = "ShadowCaster" }
+			ZWrite On
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			#pragma target 3.0
+			#pragma multi_compile_shadowcaster
+			#pragma multi_compile UNITY_PASS_SHADOWCASTER
+			#pragma skip_variants FOG_LINEAR FOG_EXP FOG_EXP2
+			#include "HLSLSupport.cginc"
+			#if ( SHADER_API_D3D11 || SHADER_API_GLCORE || SHADER_API_GLES || SHADER_API_GLES3 || SHADER_API_METAL || SHADER_API_VULKAN )
+				#define CAN_SKIP_VPOS
+			#endif
+			#include "UnityCG.cginc"
+			#include "Lighting.cginc"
+			#include "UnityPBSLighting.cginc"
+			sampler3D _DitherMaskLOD;
+			struct v2f
+			{
+				V2F_SHADOW_CASTER;
+				float2 customPack1 : TEXCOORD1;
+				float3 worldPos : TEXCOORD2;
+				half4 color : COLOR0;
+				UNITY_VERTEX_INPUT_INSTANCE_ID
+				UNITY_VERTEX_OUTPUT_STEREO
+			};
+			v2f vert( appdata_full v )
+			{
+				v2f o;
+				UNITY_SETUP_INSTANCE_ID( v );
+				UNITY_INITIALIZE_OUTPUT( v2f, o );
+				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO( o );
+				UNITY_TRANSFER_INSTANCE_ID( v, o );
+				Input customInputData;
+				float3 worldPos = mul( unity_ObjectToWorld, v.vertex ).xyz;
+				half3 worldNormal = UnityObjectToWorldNormal( v.normal );
+				o.customPack1.xy = customInputData.uv_texcoord;
+				o.customPack1.xy = v.texcoord;
+				o.worldPos = worldPos;
+				TRANSFER_SHADOW_CASTER_NORMALOFFSET( o )
+				o.color = v.color;
+				return o;
+			}
+			half4 frag( v2f IN
+			#if !defined( CAN_SKIP_VPOS )
+			, UNITY_VPOS_TYPE vpos : VPOS
+			#endif
+			) : SV_Target
+			{
+				UNITY_SETUP_INSTANCE_ID( IN );
+				Input surfIN;
+				UNITY_INITIALIZE_OUTPUT( Input, surfIN );
+				surfIN.uv_texcoord = IN.customPack1.xy;
+				float3 worldPos = IN.worldPos;
+				half3 worldViewDir = normalize( UnityWorldSpaceViewDir( worldPos ) );
+				surfIN.vertexColor = IN.color;
+				SurfaceOutput o;
+				UNITY_INITIALIZE_OUTPUT( SurfaceOutput, o )
+				surf( surfIN, o );
+				#if defined( CAN_SKIP_VPOS )
+				float2 vpos = IN.pos;
+				#endif
+				half alphaRef = tex3D( _DitherMaskLOD, float3( vpos.xy * 0.25, o.Alpha * 0.9375 ) ).a;
+				clip( alphaRef - 0.01 );
+				SHADOW_CASTER_FRAGMENT( IN )
+			}
+			ENDCG
+		}
 	}
 	Fallback "Diffuse"
 	CustomEditor "ASEMaterialInspector"
@@ -115,7 +195,7 @@ Node;AmplifyShaderEditor.RangedFloatNode;70;584.5799,-610.5115;Float;False;Prope
 Node;AmplifyShaderEditor.Vector3Node;69;509.5799,-338.5115;Float;False;Property;_Color_3vec;Color_3vec;15;0;Create;True;0;0;0;False;0;False;0,0,0;0,0,0;0;4;FLOAT3;0;FLOAT;1;FLOAT;2;FLOAT;3
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;72;933.5799,78.48853;Inherit;False;2;2;0;FLOAT;0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;68;917.5799,-413.5115;Inherit;False;4;4;0;FLOAT;0;False;1;COLOR;0,0,0,0;False;2;FLOAT3;0,0,0;False;3;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.StandardSurfaceOutputNode;0;1158.275,-161.4857;Float;False;True;-1;2;ASEMaterialInspector;0;0;Unlit;StarWay_FX/TRAIL_01_alp;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;False;False;False;False;False;False;Off;2;False;;0;False;;False;0;False;;0;False;;False;0;Custom;0.5;True;True;0;True;Transparent;;Transparent;All;12;all;True;True;True;True;0;False;;False;0;False;;255;False;;255;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;False;2;15;10;25;False;0.5;True;2;5;False;;10;False;;2;5;False;;10;False;;1;False;;0;False;;0;False;0;0,0,0,0;VertexOffset;True;False;Cylindrical;False;True;Relative;0;;0;-1;-1;-1;0;False;0;0;False;;-1;0;False;;0;0;0;False;0.1;False;;0;False;;False;15;0;FLOAT3;0,0,0;False;1;FLOAT3;0,0,0;False;2;FLOAT3;0,0,0;False;3;FLOAT;0;False;4;FLOAT;0;False;6;FLOAT3;0,0,0;False;7;FLOAT3;0,0,0;False;8;FLOAT;0;False;9;FLOAT;0;False;10;FLOAT;0;False;13;FLOAT3;0,0,0;False;11;FLOAT3;0,0,0;False;12;FLOAT3;0,0,0;False;14;FLOAT4;0,0,0,0;False;15;FLOAT3;0,0,0;False;0
+Node;AmplifyShaderEditor.StandardSurfaceOutputNode;0;1158.275,-161.4857;Float;False;True;-1;2;ASEMaterialInspector;0;0;Unlit;StarWay_FX/PANNER_01_alp;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;False;False;False;False;False;False;Off;2;False;;0;False;;False;0;False;;0;False;;False;0;Custom;0.5;True;True;0;True;Transparent;;Transparent;All;12;all;True;True;True;True;0;False;;False;0;False;;255;False;;255;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;False;2;15;10;25;False;0.5;True;2;5;False;;10;False;;2;5;False;;10;False;;1;False;;0;False;;0;False;0;0,0,0,0;VertexOffset;True;False;Cylindrical;False;True;Relative;0;;0;-1;-1;-1;0;False;0;0;False;;-1;0;False;;0;0;0;False;0.1;False;;0;False;;False;15;0;FLOAT3;0,0,0;False;1;FLOAT3;0,0,0;False;2;FLOAT3;0,0,0;False;3;FLOAT;0;False;4;FLOAT;0;False;6;FLOAT3;0,0,0;False;7;FLOAT3;0,0,0;False;8;FLOAT;0;False;9;FLOAT;0;False;10;FLOAT;0;False;13;FLOAT3;0,0,0;False;11;FLOAT3;0,0,0;False;12;FLOAT3;0,0,0;False;14;FLOAT4;0,0,0,0;False;15;FLOAT3;0,0,0;False;0
 WireConnection;50;0;75;0
 WireConnection;48;0;49;0
 WireConnection;52;0;53;0
@@ -149,5 +229,6 @@ WireConnection;68;1;71;0
 WireConnection;68;2;69;0
 WireConnection;68;3;66;0
 WireConnection;0;2;68;0
+WireConnection;0;9;72;0
 ASEEND*/
-//CHKSM=396A7BE3ABF41B3BA2CBFC0F1DE28DDE07D48C7E
+//CHKSM=95DB0FD1852243970813C9C851AC3404AA98F4E5

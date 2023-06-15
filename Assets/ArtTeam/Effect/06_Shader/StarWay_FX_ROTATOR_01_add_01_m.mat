@@ -86,7 +86,7 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     - __dirty: 0
-    - _intencity: 25
+    - _intencity: 50
     - _rotator_time: -5
     - _rotator_x: 0.5
     - _rotator_y: 0.5

@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Fx_t_trail_04_01_alp_m
-  m_Shader: {fileID: 4800000, guid: 46d201c3f0cf7d74c850bfeab37d8200, type: 3}
+  m_Shader: {fileID: 4800000, guid: 4dcfb4ec351754c47aa77996d5cb6a02, type: 3}
   m_ShaderKeywords: 
   m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
@@ -67,6 +67,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 47399f08127d93c4a9cbf29d5f74ec4a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Twin_mask:
+        m_Texture: {fileID: 2800000, guid: 47399f08127d93c4a9cbf29d5f74ec4a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _texcoord:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -91,7 +95,7 @@ Material:
     - _SrcBlend: 1
     - _Tex_01_Panner_time: 1
     - _Tex_01_opacity: 1
-    - _Tex_01_power: 1
+    - _Tex_01_power: 0.5
     - _Tex_02_Panner_time: 1
     - _Tex_02_opacity: 1
     - _Tex_02_power: 1

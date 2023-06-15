@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Fx_t_trail_04_02_alp_m
-  m_Shader: {fileID: 4800000, guid: 46d201c3f0cf7d74c850bfeab37d8200, type: 3}
+  m_Shader: {fileID: 4800000, guid: 4dcfb4ec351754c47aa77996d5cb6a02, type: 3}
   m_ShaderKeywords: 
   m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
