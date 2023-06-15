@@ -3183,6 +3183,12 @@ namespace com.snowballs.SWHJ.client.model
                     //배경 카드 프레임.
                   //  var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
                     var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectScriptAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
+                    
+                    if(stringPath == null)
+                    {
+                        return null;
+                    }
+
                     string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
 
                     return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
