@@ -57,13 +57,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         
         Params pB = this.paramBuffer as EventMissionInfoPopup.Params;
         Title.text = pB.title;
-
-        Debug.Log("title : " + Title.text.Length);
-        if(Title.text.Length > 6)
-        {
-            Title.fontSize = 60;
-        }
-
+                
         bottomTitle.text = pB.bottomTitle;
 
         eventBannerList = pB.eventMissionsList;
