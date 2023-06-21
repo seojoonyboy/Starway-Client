@@ -3840,6 +3840,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 1e980c61de5059d4e8442b0810ebb281, type: 2}
     - target: {fileID: 3120159640401800885, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 3120159640401800885, guid: 2cf62fa3873130e469242662be4b46b4, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
       objectReference: {fileID: 0}
@@ -6687,6 +6691,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   profileButton: {fileID: 0}
   startButton: {fileID: 1557951623}
+  scoreModeButton: {fileID: 0}
+  scoreModeButtonImage: {fileID: 0}
   stageLevelText: {fileID: 1022699630}
   infiniteModeButtonView: {fileID: 1879311533}
   targetToHideUIs:
@@ -6698,6 +6704,7 @@ MonoBehaviour:
   rightSubMenu: {fileID: 1861125870}
   passIconObj: {fileID: 845623045}
   passKeyIconTexture: {fileID: 0}
+  lobbyIconObjs: []
 --- !u!114 &8166202248478891053
 MonoBehaviour:
   m_ObjectHideFlags: 0
