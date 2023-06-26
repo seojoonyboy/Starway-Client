@@ -16,7 +16,6 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
-using Unity.Services.Analytics.Internal;
 using Random = UnityEngine.Random;
 
 namespace com.snowballs.SWHJ.client.model

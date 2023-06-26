@@ -313,6 +313,16 @@ public class PurchaseController : IStoreListener
         }
     }
 
+    public void OnInitializeFailed(InitializationFailureReason error, string message)
+    {
+        Debug.Log($"In-App Purchasing initialize failed: {error}");
+        if(PurchaseController.initializeCallback != null)
+        {
+            PurchaseController.initializeCallback(false);
+            PurchaseController.initializeCallback = null;
+        }
+    }
+    
     public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)
     {
         var product = args.purchasedProduct;
