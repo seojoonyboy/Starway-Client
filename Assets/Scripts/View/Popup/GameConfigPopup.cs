@@ -15,6 +15,9 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.type;
 using Snowballs.Sheets;
+using Unity.Notifications.Android;
+using UnityEngine.Android;
+using UnityEngine.Serialization;
 
 public class GameConfigPopup : Popup
 {
@@ -288,13 +291,20 @@ public class GameConfigPopup : Popup
 
         GamePlayer.ChangeSetting(requestDto, dto =>
         {
+            SBDebug.Log("Firebase Change Setting Response Code : " + dto.code);
+            
             bool isSuccess = (ResponseCode)dto.code == ResponseCode.OK;
             if (isSuccess)
             {
+                SBDebug.Log("Firebase GameStorage.IsPushNotification : " + GameStorage.IsPushNotification);
+                
+                //푸시 ON -> OFF 전환
                 if (GameStorage.IsPushNotification)
                 {
                     LoadingIndicator.Show();
                     GameStorage.IsPushNotification = false;
+                    
+                    SBDebug.Log("Firebase UnsubscribeFirebaseCloudMessage");
                     this.UnsubscribeFirebaseCloudMessage(() =>
                     {
                         RefreshVibeButton();
@@ -309,21 +319,119 @@ public class GameConfigPopup : Popup
                     
                     GameScene.Instance.HeartAutoCharger.CancelAllNotifications();
                 }
+                //푸시 OFF -> ON 전환
                 else
                 {
-                    LoadingIndicator.Show();
+                    SBDebug.Log("Firebase SubscribeFirebaseCloudMessage");
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    //Note. Android SDK 가 33 미만인 경우, Permission.HasUserAuthorizedPermission 함수가 호환이 되지 않음
+                    //그래서 분기를 나누었음
+                    if (GetAndroidSDKVersion() >= 33)
+                    {
+                        //Android 권한이 없는 경우
+                        if (!Permission.HasUserAuthorizedPermission("android.permission.POST_NOTIFICATIONS"))
+                        {
+                            SBDebug.Log("Firebase SubscribeFirebaseCloudMessage case 01");
+                            
+                            LoadingIndicator.Show();
+                            
+                            //Android Native 권한 요청 팝업 띄운다.
+                            CoroutineTaskManager.AddTask(
+                                AndroidRequestNotificationPermission((isGranted) =>
+                                {
+                                    GameStorage.IsPushNotification = isGranted;
+                                    
+                                    //Android Native 권한 요청 허용시
+                                    if (isGranted)
+                                    {
+                                        //FCM subscribe 처리
+                                        this.SubscribeFirebaseCloudMessage(() =>
+                                        {
+                                            LoadingIndicator.Hide();
+                                            
+                                            SBDebug.Log("Firebase SubscribeFcm line 02-1");
+                                            RefreshVibeButton();
+
+                                            this.ShowPushNotificationNoticePopup(() =>
+                                            {
+                                                SBDebug.Log("Firebase SubscribeFcm line 02-2");
+                                                this.Show();
+                                            });
+                                        });
+                                    }
+                                    else { LoadingIndicator.Hide(); }
+                                }
+                            ));
+                        }
+                        else
+                        {
+                            //공통
+                            SBDebug.Log("Firebase SubscribeFirebaseCloudMessage case 02");
+                            
+                            LoadingIndicator.Show();
+                            
+                            GameStorage.IsPushNotification = true;
+                            
+                            SBDebug.Log("Firebase SubscribeFcm line 02");
+                            this.SubscribeFirebaseCloudMessage(() =>
+                            {
+                                SBDebug.Log("Firebase SubscribeFcm line 02-1");
+                                RefreshVibeButton();
+
+                                this.ShowPushNotificationNoticePopup(() =>
+                                {
+                                    SBDebug.Log("Firebase SubscribeFcm line 02-2");
+                                    this.Show();
+                                });
+                                LoadingIndicator.Hide();
+                            });
+                        }
+                    }
+                    //Android SDK가 33 미만인 경우, FCM을 활성화 한다. [어차피 앱 알림 차단을 하는 경우 차단되므로..]
+                    else
+                    {
+                        //공통
+                        SBDebug.Log("Firebase SubscribeFirebaseCloudMessage case 02");
+                            
+                        LoadingIndicator.Show();
+                            
+                        GameStorage.IsPushNotification = true;
+                            
+                        SBDebug.Log("Firebase SubscribeFcm line 02");
+                        this.SubscribeFirebaseCloudMessage(() =>
+                        {
+                            SBDebug.Log("Firebase SubscribeFcm line 02-1");
+                            RefreshVibeButton();
+
+                            this.ShowPushNotificationNoticePopup(() =>
+                            {
+                                SBDebug.Log("Firebase SubscribeFcm line 02-2");
+                                this.Show();
+                            });
+                            LoadingIndicator.Hide();
+                        });
+                    }
+#else
+                    //iOS side...
+                    //FCM subscribe 처리
+
+                    SBDebug.Log("Firebase SubscribeFirebaseCloudMessage case 02");
                     GameStorage.IsPushNotification = true;
+
                     this.SubscribeFirebaseCloudMessage(() =>
                     {
+                        LoadingIndicator.Hide();
+                        
+                        SBDebug.Log("Firebase SubscribeFcm line 02-1");
                         RefreshVibeButton();
 
                         this.ShowPushNotificationNoticePopup(() =>
                         {
+                            SBDebug.Log("Firebase SubscribeFcm line 02-2");
                             this.Show();
                         });
-                        
-                        LoadingIndicator.Hide();
                     });
+#endif
                 }
             }
             else
@@ -332,8 +440,66 @@ public class GameConfigPopup : Popup
             }
         });
     }
+    
+    private int GetAndroidSDKVersion()
+    {
+        using (var version = new AndroidJavaClass("android.os.Build$VERSION")) {
+            return version.GetStatic<int>("SDK_INT");
+        }
+    }
 
+    private IEnumerator AndroidRequestNotificationPermission(Action<bool> onFinished)
+    {
+        PermissionCallbacks pCallbacks = new PermissionCallbacks();
 
+        bool isFinished = false;
+        bool isGranted = false;
+        pCallbacks.PermissionGranted += str =>
+        {
+            isGranted = true;
+            isFinished = true;
+        };
+
+        pCallbacks.PermissionDenied += str =>
+        {
+            isGranted = false;
+            isFinished = true;
+        };
+        
+        pCallbacks.PermissionDeniedAndDontAskAgain += str =>
+        {
+            isGranted = false;
+            isFinished = true;
+        };
+            
+        // 권한 요청
+        Permission.RequestUserPermission("android.permission.POST_NOTIFICATIONS", pCallbacks);
+        yield return new WaitUntil(() => isFinished);
+
+        //1. 이미 권한 거부 상태인 경우
+        if (!isGranted)
+        {
+            //Android Native 설정 팝업을 띄운다.
+            try
+            {
+                AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                AndroidJavaObject currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+                string packageName = currentActivity.Call<string>("getPackageName");
+                AndroidJavaObject packageManager = currentActivity.Call<AndroidJavaObject>("getPackageManager");
+                AndroidJavaObject packageInfo = packageManager.Call<AndroidJavaObject>("getPackageInfo", packageName, 0);
+                AndroidJavaObject intent = new AndroidJavaObject("android.content.Intent", "android.settings.APP_NOTIFICATION_SETTINGS");
+                intent.Call<AndroidJavaObject>("putExtra", "android.provider.extra.APP_PACKAGE", packageName);
+                currentActivity.Call("startActivity", intent);
+            }
+            catch (Exception ex)
+            {
+                SBDebug.Log("Native android popup error : " + ex.Message);
+            }
+        }
+        
+        onFinished?.Invoke(isGranted);
+    }
+    
     public void ShowPushNotificationNoticePopup(Action callback)
     {
         Popup.Params popup = new Popup.Params();
@@ -345,10 +511,13 @@ public class GameConfigPopup : Popup
         popup.sideContextLocaleCode = data[1].DesLocale;
         popup.yesBtnLocaleCode = data[2].DesLocale;
 
+        this.Hide();
         Popup.Load("NotificationNoticePopup", popup, (pop, result) =>
         {
             if (callback != null)
                 callback();
+            
+            this.Show();
         });
     }
 
