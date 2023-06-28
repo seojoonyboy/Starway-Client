@@ -19528,7 +19528,7 @@ GameObject:
   - component: {fileID: 3301422182902919691}
   - component: {fileID: 436905947274329078}
   m_Layer: 5
-  m_Name: Fx_StarRay_Act _AT
+  m_Name: Fx_StarRay_Act_AT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
