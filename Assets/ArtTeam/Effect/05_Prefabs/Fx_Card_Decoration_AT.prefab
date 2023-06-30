@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4979899911168276637}
   - component: {fileID: 5138627511623362364}
   - component: {fileID: 3467289521910847519}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_move_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 8
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &5138627511623362364
 ParticleSystem:
@@ -4849,9 +4849,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -4893,7 +4893,7 @@ GameObject:
   - component: {fileID: 6508367403801872382}
   - component: {fileID: 7060921409548623576}
   - component: {fileID: 5247116483900926485}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_point_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4913,7 +4913,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 14
+  m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &7060921409548623576
 ParticleSystem:
@@ -9731,9 +9731,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -9776,7 +9776,7 @@ GameObject:
   - component: {fileID: 3359235650448184044}
   - component: {fileID: 6013307837437858900}
   - component: {fileID: 1942650079396712948}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: dimm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9873,7 +9873,7 @@ GameObject:
   - component: {fileID: 6211142647336928152}
   - component: {fileID: 2603800633081940125}
   - component: {fileID: 1029710955171883544}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_move_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9893,7 +9893,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 10
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &2603800633081940125
 ParticleSystem:
@@ -14711,9 +14711,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -14757,7 +14757,7 @@ GameObject:
   - component: {fileID: 7986142782532106245}
   - component: {fileID: 4189732670287630070}
   - component: {fileID: 395687940202991023}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fx_Card_Decoration_AT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14875,7 +14875,7 @@ GameObject:
   - component: {fileID: 227048578775499145}
   - component: {fileID: 3042462553013638465}
   - component: {fileID: 3766428834597970841}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: glow_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19710,9 +19710,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 10
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -19754,7 +19754,7 @@ GameObject:
   - component: {fileID: 4300243534426221217}
   - component: {fileID: 6496363968325655843}
   - component: {fileID: 8110227839890562514}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: glow_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24598,9 +24598,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -24642,7 +24642,7 @@ GameObject:
   - component: {fileID: 18292100725095413}
   - component: {fileID: 4625806682008903021}
   - component: {fileID: 3992172311877167898}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: glow_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29477,9 +29477,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 10
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -29521,7 +29521,7 @@ GameObject:
   - component: {fileID: 1528201745762120179}
   - component: {fileID: 3177694567152874256}
   - component: {fileID: 6396434101789366255}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_point_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29541,7 +29541,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 12
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &3177694567152874256
 ParticleSystem:
@@ -34359,9 +34359,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -34403,7 +34403,7 @@ GameObject:
   - component: {fileID: 2880766426318595139}
   - component: {fileID: 6240657233400316027}
   - component: {fileID: 759730023782728192}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: prism_impact_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39247,9 +39247,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 10
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -39291,7 +39291,7 @@ GameObject:
   - component: {fileID: 1760763397872992987}
   - component: {fileID: 8154279748828945310}
   - component: {fileID: 1690953511592975725}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: prism_particle_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39309,7 +39309,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8931417922241537761}
   m_Father: {fileID: 9208189535429392262}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -44126,8 +44127,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
   m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -44170,7 +44171,7 @@ GameObject:
   - component: {fileID: 8931417922241537761}
   - component: {fileID: 8779826824472989274}
   - component: {fileID: 6565611801967848457}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: prism_particle_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44189,8 +44190,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 6
+  m_Father: {fileID: 1760763397872992987}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &8779826824472989274
 ParticleSystem:
@@ -49005,8 +49006,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
   m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -49049,7 +49050,7 @@ GameObject:
   - component: {fileID: 7698969916047850333}
   - component: {fileID: 2946752988289986066}
   - component: {fileID: 6361825700973743875}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: prism_impact_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49070,7 +49071,7 @@ Transform:
   m_Children:
   - {fileID: 2880766426318595139}
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &2946752988289986066
 ParticleSystem:
@@ -53894,9 +53895,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 10
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -54024,7 +54025,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5212074767413374972}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Act_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54065,7 +54066,7 @@ GameObject:
   - component: {fileID: 881151661815290270}
   - component: {fileID: 7970731471261804645}
   - component: {fileID: 1448808158192997966}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_move_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54085,7 +54086,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 9
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &7970731471261804645
 ParticleSystem:
@@ -58903,9 +58904,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -58947,7 +58948,7 @@ GameObject:
   - component: {fileID: 8598709436596900246}
   - component: {fileID: 7916093874066631318}
   - component: {fileID: 3376979158868974633}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_move_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58967,7 +58968,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 11
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &7916093874066631318
 ParticleSystem:
@@ -63785,9 +63786,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -63829,7 +63830,7 @@ GameObject:
   - component: {fileID: 9208189535429392262}
   - component: {fileID: 2862508743363852841}
   - component: {fileID: 125967379513692636}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: glow_00
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63854,7 +63855,6 @@ Transform:
   - {fileID: 3790179110790700221}
   - {fileID: 2115487594318191245}
   - {fileID: 1760763397872992987}
-  - {fileID: 8931417922241537761}
   - {fileID: 7698969916047850333}
   - {fileID: 4979899911168276637}
   - {fileID: 881151661815290270}
@@ -68680,8 +68680,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
   m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -68724,7 +68724,7 @@ GameObject:
   - component: {fileID: 3345147201564913680}
   - component: {fileID: 4077095635895870680}
   - component: {fileID: 8866864479123904160}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_point_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68744,7 +68744,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 15
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &4077095635895870680
 ParticleSystem:
@@ -73562,9 +73562,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -73606,7 +73606,7 @@ GameObject:
   - component: {fileID: 3790179110790700221}
   - component: {fileID: 703509868579516442}
   - component: {fileID: 2844661454464995434}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: ray_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78444,8 +78444,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
   m_SortingOrder: 11
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -78488,7 +78488,7 @@ GameObject:
   - component: {fileID: 5804623388100405542}
   - component: {fileID: 6298601414680951234}
   - component: {fileID: 6785512444365768295}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: star_point_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78508,7 +78508,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9208189535429392262}
-  m_RootOrder: 13
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &6298601414680951234
 ParticleSystem:
@@ -83326,9 +83326,9 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
-  m_SortingOrder: 9
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
+  m_SortingOrder: 12
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -83370,7 +83370,7 @@ GameObject:
   - component: {fileID: 2115487594318191245}
   - component: {fileID: 1518688889888871384}
   - component: {fileID: 9112384549507681414}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: distort
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -88205,8 +88205,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 264412809
-  m_SortingLayer: 2
+  m_SortingLayerID: -663098689
+  m_SortingLayer: 3
   m_SortingOrder: 11
   m_RenderMode: 0
   m_MeshDistribution: 0
