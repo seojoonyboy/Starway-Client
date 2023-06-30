@@ -619,7 +619,7 @@ public class InGameController : BaseController
         }
     }
     
-    private bool isGameOverPopupAppeared = false;
+    public bool isGameOverPopupAppeared = false;
     private void CheckResultModalNeedCondition()
     {
         //클리어 했는가?
@@ -806,6 +806,9 @@ public class InGameController : BaseController
 
     private void OpenGameOverPopup()
     {
+        //카드 스킬 창이 활성화 되어 있는 경우 강제로 닫아 준다.
+        this.SkillFocusModeOff();
+        
         if(this.isGameOverPopupAppeared) return;
         this.isGameOverPopupAppeared = true;
 
@@ -1720,6 +1723,11 @@ public class InGameController : BaseController
         this.selectedUpperUIView.InitMissionIcons(this.stage);
     }
 
+    public void OnClickTestCardSkillBlock()
+    {
+        this.stage.skillFever = this.stage.skillFeverMax;
+    }
+
     private string GetClearIconName(ClearType type)
     {
         if ((int)type == 0)
@@ -2236,7 +2244,7 @@ public class InGameController : BaseController
         this.highlightCanvas.gameObject.SetActive(true);
         this.dimmedCanvas.gameObject.SetActive(true);
 
-        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/SkillDesc")
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Dimmed/CardArea/SkillDesc")
             .GetComponent<TextMeshProUGUI>();
         descText.text = selectedCardView.GetCardSkillDesc();
         
@@ -2265,7 +2273,7 @@ public class InGameController : BaseController
     private IngameCardSmallView selectedCardView;
     public void SkillFocusModeOff()
     {
-        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("Dimmed/SkillDesc")
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Dimmed/CardArea/SkillDesc")
             .GetComponent<TextMeshProUGUI>();
         descText.text = String.Empty;
         
@@ -2281,11 +2289,14 @@ public class InGameController : BaseController
             }
         }
 
-        Transform cardTf = this.selectedCardView.transform;
+        if (this.selectedCardView != null)
+        {
+            Transform cardTf = this.selectedCardView.transform;
         
-        cardTf.SetParent(this.prevCardGroupParent);
-        cardTf.localScale = Vector3.one;
-        cardTf.localPosition = this.prevPos;
+            cardTf.SetParent(this.prevCardGroupParent);
+            cardTf.localScale = Vector3.one;
+            cardTf.localPosition = this.prevPos;
+        }
     }
 
     public void OnCloseDimmedCanvas()

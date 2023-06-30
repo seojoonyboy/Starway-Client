@@ -153,6 +153,7 @@ public class PurchaseController : IStoreListener
         public string SkuDetail;
         public string PurchaseData;
         public string DataSignature;
+        public bool isSkipErrorPopup;
 
         public PurchaseResult(string transactionId, string skuDetail, string purchaseData, string dataSignature)
         {
@@ -449,10 +450,64 @@ public class PurchaseController : IStoreListener
             }
 
             yield return ProcessToServerAck(purchaseResult.buyNo, purchaseResult.dataCode);
-        }  
+        }
+        /* 다른 방법으로 추후 수정예정.
+        // 해당 에러코드고, 3번연속 펜딩에 실패..
+        else if((purchaseResult.ResponseCode == ResponseCode.GameNotSellNow ||
+                  purchaseResult.ResponseCode == ResponseCode.GameTryOverDailyBuy ||
+                  purchaseResult.ResponseCode == ResponseCode.GameTryOverTotalBuy ||
+                  purchaseResult.ResponseCode == ResponseCode.GameAlreadyPremiumPass) &&
+                  this.IsConfirmPendingContinueFailed(sku))
+        {
+            StoreController.ConfirmPendingPurchase(StoreController.products.WithID(sku));
+
+            if (PlayerPrefs.HasKey(sku))
+                PlayerPrefs.DeleteKey(sku);
+
+            this.DeleteConfirmPendingPlayerPrefs(sku);
+
+            if (!IsPurchaseStart)
+            {
+                PendingProduct = null;
+            }
+
+            purchaseResult.isSkipErrorPopup = true;
+        }*/
 
         onPurchaseResultCallback(purchaseResult);
     }
+
+    /* 다른 방법으로 추후 수정예정.
+    private bool IsConfirmPendingContinueFailed(string sku)
+    {
+        string key = string.Format("Pending_{0}", sku);
+        if(PlayerPrefs.HasKey(key) && PlayerPrefs.GetInt(key) >= 2)
+        {
+            return true;
+        }
+
+        if(PlayerPrefs.HasKey(key))
+        {
+            int value = PlayerPrefs.GetInt(key);
+            PlayerPrefs.SetInt(key, value + 1);
+        }
+        else
+        {
+            PlayerPrefs.SetInt(key, 1);
+        }
+
+        return false;
+    }
+
+    private void DeleteConfirmPendingPlayerPrefs(string sku)
+    {
+        string key = string.Format("Pending_{0}", sku);
+
+        if (PlayerPrefs.HasKey(key))
+        {
+            PlayerPrefs.DeleteKey(key);
+        }
+    }*/
 
     /*private void ConfirmPendingPurchase()
     {

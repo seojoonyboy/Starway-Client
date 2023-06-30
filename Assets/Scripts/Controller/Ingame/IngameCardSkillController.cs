@@ -140,9 +140,9 @@ namespace com.snowballs.Controller
             }
         }
 
-        private void OnClickCard(IngameCardSmallView.Params obj)
+        private void OnClickCard(GameObject cardObj, IngameCardSmallView.Params obj)
         {
-            if (BaseController.stageController.isIdling)
+            if (BaseController.stageController.isIdling && !this.ingameController.isGameOverPopupAppeared)
                 this.onClickCard?.Invoke(obj);
         }
         
@@ -187,7 +187,7 @@ namespace com.snowballs.Controller
             if (0 < cells.Count)
             {
                 this.stageController.lockInput = true;
-                
+                this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = false;
                 this.ingameController.SkillFocusModeOn(
                     this.ingameController.CardViews[args.cardSlotIndex], 
                     cells, 
@@ -196,6 +196,7 @@ namespace com.snowballs.Controller
                     SBDebug.Log("Cancel Skill");
                     isSkillCanceled = true;
                     this.stageController.lockInput = false;
+                    this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                 });
                 
                 yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
@@ -210,11 +211,16 @@ namespace com.snowballs.Controller
                     {
                         SkillLog.Instance.UseCard(args.cardSkillSet);
                         StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
+                        
+                        this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
+                        this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                     });
                 }
                 else
                 {
                     this.stageController.isSkillPlaying = false;
+                    this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
+                    this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                 }
             }
         }

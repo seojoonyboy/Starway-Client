@@ -351,7 +351,7 @@ public static class CommonProcessController
     }
 
 
-    public static void WeekdailyMission(Action<bool> callback)
+    public static void WeekdailyMission(Action<ResponseCode> callback)
     {
         var networkManager = GameScene.Instance.NetworkManager;
 
@@ -362,11 +362,11 @@ public static class CommonProcessController
                 GameStorage.MissionStorage.UpdateUserDailyWeeklyMissionData(response.data.list);
                 GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime = SBTime.Instance.ServerTime;
 
-                callback(true);
+                callback((ResponseCode)response.code);
             }
             else
             {
-                callback(false);
+                callback((ResponseCode)response.code);
             }
         });
     }
@@ -423,15 +423,21 @@ public static class CommonProcessController
 
     const double MissionRefreshTime = 15d;
 
-    public static void UpdateDailyWeeklyMissionInfo(Action callback, bool isFOrced = false)
+    public static void UpdateDailyWeeklyMissionInfo(Action callback, bool isForced = false)
     {
         var now = SBTime.Instance.ServerTime;
 
         TimeSpan diff = now - GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime;
 
-        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != now.Day || isFOrced)
+        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != now.Day || isForced)
         {
-            CommonProcessController.WeekdailyMission((response) =>
+            if(now > GameStorage.MissionStorage.DailyMissionData.MissionEndTime || now > GameStorage.MissionStorage.WeeklyMissionData.MissionEndTime)
+            {
+                GameStorage.MissionStorage.UpdateDailyMissionData();
+                GameStorage.MissionStorage.UpdateWeeklyMissionData();
+            }
+
+            CommonProcessController.WeekdailyMission((responseCode) =>
             {
                 callback();
             });
@@ -442,14 +448,25 @@ public static class CommonProcessController
         }
     }
 
-    public static IEnumerator UpdateEventMissionInfo(Action callback, bool isFOrced = false)
+    public static IEnumerator UpdateEventMissionInfo(Action callback, bool isForced = false)
     {
         var now = SBTime.Instance.ServerTime;
 
         TimeSpan diff = now - GameStorage.MissionStorage.EventMissionUserDataSetTime;
 
-        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.EventMissionUserDataSetTime.Day != now.Day || isFOrced)
+        if (diff.TotalMinutes >= MissionRefreshTime || GameStorage.MissionStorage.EventMissionUserDataSetTime.Day != now.Day || isForced)
         {
+            for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
+            {
+                var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
+
+                if(now > data.MissionEndTime)
+                {
+                    GameStorage.MissionStorage.UpdateEventMissionDataList();
+                    break;
+                }
+            }
+
             for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
             {
                 var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
@@ -483,11 +500,19 @@ public static class CommonProcessController
 
     public static IEnumerator RequestUpdateEventMissionInfo(Action<bool> callback)
     {
+        // 하나라도 실패하면 true 로 됨.
+        bool isFailed = false;
+
         for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
         {
             var data = GameStorage.MissionStorage.EventMissionDisplayList[i];
 
             bool isResult = false;
+ 
+            if(isFailed)
+            {
+                break;
+            }
 
             CommonProcessController.EventMission(data.MissionInfoSheetData.Code, (response) =>
             {
@@ -495,7 +520,7 @@ public static class CommonProcessController
 
                 if (!response)
                 {
-                    callback(false);
+                    isFailed = true;
                     return;
                 }
             });
@@ -506,7 +531,14 @@ public static class CommonProcessController
             }
         }
 
-        callback(true);
+        if(isFailed)
+        {
+            callback(false);
+        }
+        else
+        {
+            callback(true);
+        }
     }
 
 

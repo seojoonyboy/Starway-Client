@@ -681,7 +681,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if (GameStorage.MissionStorage.DailyWeeklyMissionUserDataSetTime.Day != SBTime.Instance.ServerTime.Day)
             {
-                ViewController.OpenConfirmPopup("알림", "날짜가 변경되어 미션정보를 갱신합니다.", (isOk) =>
+                ViewController.OpenConfirmPopup(129, (isOk) =>
                 {
                     OpenMissionPopup();
                 });
@@ -699,10 +699,10 @@ namespace com.snowballs.SWHJ.presenter
                 GameStorage.MissionStorage.UpdateDailyMissionData();
                 GameStorage.MissionStorage.UpdateWeeklyMissionData();
 
-                CommonProcessController.WeekdailyMission((success) =>
+                CommonProcessController.WeekdailyMission((responseCode) =>
                 {
                     LoadingIndicator.Hide();
-                    if (success)
+                    if (responseCode == ResponseCode.OK)
                     {
                         MissionPopup.Params p = new MissionPopup.Params();
 
@@ -725,6 +725,8 @@ namespace com.snowballs.SWHJ.presenter
                         p.datas = mission.DailyMissionData.Missions;
                         p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[2]);
                         p.rewardstatus = mission.DailyMissionData.ClearStatus;
+                        p.tap_daily = LocaleController.GetMissionLocale(50);
+                        p.tap_weekly = LocaleController.GetMissionLocale(51);
 
                         p.dailyCount = mission.RewardableDailyMissionCount;
                         p.weeklyCount = mission.RewardableWeeklyMissionCount;
@@ -734,9 +736,17 @@ namespace com.snowballs.SWHJ.presenter
                         p.missionType = type.MissionType.Daily;
                         Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
                     }
+                    else if(responseCode == ResponseCode.GameCanNotFoundMission)
+                    {
+                        ViewController.OpenConfirmPopup(129, (isOk) =>
+                        {
+                            GameStorage.MissionStorage.UpdateDailyMissionData();
+                            GameStorage.MissionStorage.UpdateWeeklyMissionData();
+                        });
+                    }
                     else
                     {
-                        //통신, 서버 에러. 에러 팝업 추가 필요.
+                        // 에러코드 팝업 뜰 예정.
                     }
 
                 });
@@ -751,7 +761,7 @@ namespace com.snowballs.SWHJ.presenter
             if (GameStorage.MissionStorage.IsCheckEventMissionEnd())
             {
                 // 이벤트 미션 데이터 업데이트.
-                ViewController.OpenConfirmPopup("알림", "종료된 이벤트미션이 있어 미션정보를 갱신합니다.", (isOk) =>
+                ViewController.OpenConfirmPopup(129, (isOk) =>
                 {
                     GameStorage.MissionStorage.UpdateEventMissionDataList();
                     OpenMissionPopup();
@@ -2275,7 +2285,34 @@ namespace com.snowballs.SWHJ.presenter
                     bool isExist = eventStorage.PassEventDisplayList.Exists(x => x.passDto.code == passID);
                     if(!isExist) continue;
                 }
-                
+                else if ((LobbyIconType)lobbyIcon.LobbyIconType == LobbyIconType.EventMission)
+                {
+                    if (GameStorage.MissionStorage.EventMissionDisplayList != null)
+                    {
+                        if (GameStorage.MissionStorage.EventMissionDisplayList.Count == 0)
+                        {
+                            GameStorage.MissionStorage.UpdateEventMissionDataList();
+                        }
+
+                        bool isExist = false;
+
+                        for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
+                        {
+                            if (GameStorage.MissionStorage.EventMissionDisplayList[i].IsEventTime)
+                            {
+                                isExist = true;
+                                break;
+                            }
+                        }
+
+                        if (!isExist)
+                        {
+                            continue;
+                        }
+                    }
+
+                }
+
                 //left side
                 if (lobbyIcon.SideSelect == 1) leftLobbyIcons.Add(lobbyIcon);
                 //right side

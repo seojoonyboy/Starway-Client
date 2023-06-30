@@ -15,8 +15,9 @@ public class IngameCardSmallView : CardView
     
     private CardView.Params cardViewBaseParam;
     
-    private Action<Params> onClick;
+    private Action<GameObject, Params> onClick;
     private Params _params;
+    private int cardSlotIndex;
 
     public Button ButtonComp => this.buttonComp;
 
@@ -50,7 +51,7 @@ public class IngameCardSmallView : CardView
 
         public Transform cardTransform;
         
-        public Action<Params> onClick;
+        public Action<GameObject, Params> onClick;
     }
 
     public void Refresh(Params p)
@@ -58,11 +59,13 @@ public class IngameCardSmallView : CardView
         base.Refresh();
 
         this._params = p;
+        this.cardSlotIndex = p.cardSlotIndex;
+        
         this.cardViewBaseParam = p.cardViewBaseParam;
         this.cardSkillDesc = p.cardSkillDesc;
         
         this.onClick = p.onClick;
-        
+
         this.skillIcon.texture = p.skillIconTexture;
 
         buttonComp.onClick.AddListener(() =>
@@ -83,21 +86,28 @@ public class IngameCardSmallView : CardView
         this.inGameController = p.ingameController;
     }
 
-    private void ClickButtonEvent(bool isIngame)
+    private void ClickButtonEvent(bool scoreModeSelected)
     {
-        if (!isIngame)
+        if (!scoreModeSelected)
         {
-            this.bounceAnimation.DORewind();
-            this.bounceAnimation.DOPlay();
+            if (!DOTween.IsTweening(this.transform) && !this.transform.parent.name.Contains("Highlight"))
+            {
+                this.transform.DOPunchScale(
+                    new Vector3(0.2f, -0.2f, -0.2f),
+                    0.2f,
+                    1,
+                    0.2f);
+            }
         }
+        
         if(this.isUsed) return;                              
         if(!this.inGameController.CanSkillActive) return;
 
-        if ((!isIngame && inGameController.StageController.isIdling) || isIngame)
+        if ((!scoreModeSelected && inGameController.StageController.isIdling) || scoreModeSelected)
         {
-            this.onClick?.Invoke(this._params);
+            this.onClick?.Invoke(gameObject, this._params);
         }
-        if (isIngame) this.isUsed = true;
+        if (scoreModeSelected) this.isUsed = true;
     }
     
     public CardSkillSetSon GetCardSkillSetSon()

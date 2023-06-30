@@ -11,7 +11,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private List<Popup> popupList = new List<Popup>();
         [SerializeField] private Image canvasBG;
         public Camera cam;
-        
+
         public Transform popupInstantiateRoot;
         private void Awake()
         {
@@ -137,6 +137,11 @@ namespace com.snowballs.SWHJ.client.view
         public float GetHeight()
         {
             return this.GetComponent<RectTransform>().rect.height;
+        }
+
+        public int GetCount()
+        {
+            return popupList.Count;
         }
     }
 }

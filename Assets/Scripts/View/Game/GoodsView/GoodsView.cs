@@ -394,7 +394,10 @@ namespace com.snowballs.SWHJ.client.view
 
         public void SetCanvasAlpha(float value)
         {
-            this.goodsCanvasGroup.alpha = value;
+            if (this.goodsCanvasGroup)
+            {
+                this.goodsCanvasGroup.alpha = value;
+            }
         }
 
         public void Show(ShowParam p)

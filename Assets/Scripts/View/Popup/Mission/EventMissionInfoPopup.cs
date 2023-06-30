@@ -1,4 +1,6 @@
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
@@ -30,6 +32,8 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 
     private List<MissionStorage.EventMissionInfoData> eventBannerList;
 
+    public EventMissionListPopup.Params eventMissionList;
+
     public new class Params : Popup.Params
     {
         public string title;
@@ -50,9 +54,10 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
     public override void OnOpen()
     {
         base.OnOpen();
-
+        
         Params pB = this.paramBuffer as EventMissionInfoPopup.Params;
         Title.text = pB.title;
+                
         bottomTitle.text = pB.bottomTitle;
 
         eventBannerList = pB.eventMissionsList;
@@ -64,6 +69,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 
         this.LoadData();
     }
+
 
     private void LoadData()
     {
@@ -80,25 +86,8 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
             };
             otherPlayerItem.endTime = eventBannerList[i].MissionEndTime;
             otherPlayerItem.helpLocale = eventBannerList[i].HelpLocale;
-            otherPlayerItem.datas = eventBannerList[i].Missions;
+            otherPlayerItem.index = i;
             otherPlayerItem.isMark = eventBannerList[i].IsRedDot;
-            otherPlayerItem.titleImage = eventBannerList[i].HeaderImage;
-            otherPlayerItem.bottomLocale = eventBannerList[i].BottomLocale;
-            otherPlayerItem.missionType = MissionType.Event;
-            otherPlayerItem.missionCode = eventBannerList[i].MissionInfoSheetData.Code;                  
-
-            if (eventBannerList[i].IsClearReward)
-            {
-                otherPlayerItem.missionTitle = LocaleController.GetMissionLocale(3);
-                otherPlayerItem.missionRewardTitleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[4]);
-                otherPlayerItem.clearCount = eventBannerList[i].ClearCount;
-                otherPlayerItem.allClearCount = eventBannerList[i].ClearAllCount;
-                otherPlayerItem.missionRewardImage = eventBannerList[i].ClearRewardImage;
-                otherPlayerItem.missionRewardTitle = eventBannerList[i].ClearRewardTitle;
-                otherPlayerItem.missionRewardQuantity = eventBannerList[i].ClearRewardQuantity.ToString();
-                otherPlayerItem.IsClearRewardBoxItem = eventBannerList[i].IsClearRewardBoxItem;
-                otherPlayerItem.ClearRewardBoxItems = eventBannerList[i].ClearRewardBoxItems;
-            }            
             _data.Add(otherPlayerItem);
         }
     }
@@ -133,26 +122,121 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         return cellViewSize;
     }
 
+    public void EventMissionListData(int index)
+    {
+        EventMissionListPopup.Params p = new EventMissionListPopup.Params();
+        p.datas = eventBannerList[index].Missions;
+        p._helpLocale = eventBannerList[index].HelpLocale;
+        p.titleImage = eventBannerList[index].HeaderImage;
+        p._bottomLocale = eventBannerList[index].BottomLocale;
+        p.missionType = MissionType.Event;
+        p.missionCode = eventBannerList[index].MissionInfoSheetData.Code;
+
+        if (eventBannerList[index].IsClearReward)
+        {
+            p._missionTitle = LocaleController.GetMissionLocale(3);
+            p._missionRewardTitleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[4]);
+            p._missionClear = eventBannerList[index].ClearCount.ConvertCommaString();
+            p._missionAllClear = eventBannerList[index].ClearAllCount.ConvertCommaString();
+            p._missionRewardImage = eventBannerList[index].ClearRewardImage;
+            p._missionRewardTitle = eventBannerList[index].ClearRewardTitle;
+            p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ConvertCommaString();
+            p.IsClearRewardBoxItem = eventBannerList[index].IsClearRewardBoxItem;
+            p.ClearRewardBoxItems = eventBannerList[index].ClearRewardBoxItems;
+            p.rewardstatus = eventBannerList[index].ClearStatus;
+        }                                                                
+        p.timeFunc = () =>
+        {
+            return SBTime.Instance.ServerTime;
+        };
+        p.endTime = eventBannerList[index].MissionEndTime;
+        p.eventMissionInfoPopup = this;
+        p.index = index;
+
+        Popup.Load("Mission/EventMissionListPopup", p, (popup, result) =>
+        {
+
+            //PopupRoot.Instance.CloseNoneResultAllPopup();            
+            if (result.args != null)
+            {
+                bool isOnX = (bool)result.args;
+                if (isOnX)
+                {
+                    PopupRoot.Instance.CloseNoneResultAllPopup();
+                }
+            }
+
+        });
+    }
+
+    public void EventMissionListRefresh(int index, EventMissionListPopup.Params param)
+    {
+        EventMissionListPopup.Params p = param as EventMissionListPopup.Params;
+        p.datas = eventBannerList[index].Missions;
+        p._helpLocale = eventBannerList[index].HelpLocale;
+        p.titleImage = eventBannerList[index].HeaderImage;
+        p._bottomLocale = eventBannerList[index].BottomLocale;
+        p.missionType = MissionType.Event;
+        p.missionCode = eventBannerList[index].MissionInfoSheetData.Code;
+
+        if (eventBannerList[index].IsClearReward)
+        {
+            p._missionTitle = LocaleController.GetMissionLocale(3);
+            p._missionRewardTitleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[4]);
+            p._missionClear = eventBannerList[index].ClearCount.ConvertCommaString();
+            p._missionAllClear = eventBannerList[index].ClearAllCount.ConvertCommaString();
+            p._missionRewardImage = eventBannerList[index].ClearRewardImage;
+            p._missionRewardTitle = eventBannerList[index].ClearRewardTitle;
+            p._missionRewardQuantity = eventBannerList[index].ClearRewardQuantity.ConvertCommaString();
+            p.IsClearRewardBoxItem = eventBannerList[index].IsClearRewardBoxItem;
+            p.ClearRewardBoxItems = eventBannerList[index].ClearRewardBoxItems;
+            p.rewardstatus = eventBannerList[index].ClearStatus;
+        }
+        p.timeFunc = () =>
+        {
+            return SBTime.Instance.ServerTime;
+        };
+        p.endTime = eventBannerList[index].MissionEndTime;
+        p.eventMissionInfoPopup = this;
+        p.index = index;        
+    }
+
+    public void OnEventDetail(int index)
+    {
+        EventDetailPopup.Params p = new EventDetailPopup.Params();
+        p._Help = eventBannerList[index].HelpLocale;
+        Popup.Load("Mission/EventDetailPopup", p, (popup, result) => { });
+    }
+
+    public void EventRefresh()
+    {
+        MissionStorage missionStorage = GameStorage.Instance.GetStorage<MissionStorage>();
+
+        var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;
+
+        EventMissionInfoPopup.Params p = this.paramBuffer as EventMissionInfoPopup.Params;
+
+        p.title = LocaleController.GetMissionLocale(6);
+        p.eventMissionsList = eventMissionInfoDataList;
+        p.bottomTitle = LocaleController.GetMissionLocale(7);
+        p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
+        p.missionType = MissionType.Event;
+
+        this.OnOpen();
+    }
+
     public class Info
     {
         public WWWFile.DownloadPath eventBannerImage;
         public Func<DateTime> timeFunc;
         public DateTime endTime;
-        public string helpLocale;
-        public List<MissionStorage.MissionBundleData> datas;
+        public string helpLocale;       
         public bool isMark;
-        public WWWFile.DownloadPath titleImage;
-        public string bottomLocale;
-        public string missionTitle;
-        public WWWFile.DownloadPath missionRewardTitleImage;
-        public int clearCount;
-        public int allClearCount;
-        public WWWFile.DownloadPath missionRewardImage;
-        public string missionRewardTitle;
-        public string missionRewardQuantity;
-        public MissionType missionType;
-        public int missionCode;
-        public bool IsClearRewardBoxItem;
-        public List<ItemBox> ClearRewardBoxItems;
+        public int index;
+    }
+
+    public void OnClick()
+    {
+        this.OnOpen();
     }
 }

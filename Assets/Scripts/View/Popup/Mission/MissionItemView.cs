@@ -15,6 +15,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Util;
 using Snowballs.Sheets.Data;
 using System;
+using System.Linq;
 
 
 public delegate void SelectedDelegate(EnhancedScrollerCellView cellView);
@@ -34,6 +35,7 @@ public class MissionItemView : EnhancedScrollerCellView
     [SerializeField] private RawImage rewardTitleIcon;
     [SerializeField] private GameObject newMark;
     [SerializeField] GameObject receivableButton, notAchieveButton, completButton;
+    [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] Sprite[] missionScrollImage;
     [SerializeField] Image missionScrollStatusImage;
     [SerializeField] private TextMeshProUGUI progressValue;
@@ -56,14 +58,30 @@ public class MissionItemView : EnhancedScrollerCellView
     public override void RefreshCellView()
     {
         missionTitle.text = this._data.Title;
+        missionTitle.ForceMeshUpdate();
+        if(missionTitle.textInfo.lineCount > 1)
+        {
+            this.missionTitle.lineSpacing = -40f;
+        }                 
+
         rewardTitle.text = this._data.rewardTitle;
-        rewardQuantity.text = "X" + this._data.Quantity;
+        rewardQuantity.text ="X" + this._data.Quantity;        
         rewardIcon.SetTexture(this._data.rewardIcon);
         rewardTitleIcon.SetTexture(this._data.rewardTitleImage);
 
         missionStatusType = this._data.status;
-        progressValue.text = this._data.progress;
 
+        progressValue.text = this._data.clearCount + " / " + this._data.allCount;
+        progressValue.ForceMeshUpdate();
+        if(progressValue.textInfo.lineCount > 1)
+        {
+            this.progressValue.text = this._data.clearCount + "\n" + "/" + this._data.allCount;
+            this.progressValue.lineSpacing = -40f;
+            this.progressValue.characterSpacing = -3;
+
+        }  
+        
+        
         if (this._data.status == MissionStatusType.Receivable)
         {
             newMark.SetActive(true);
@@ -73,15 +91,20 @@ public class MissionItemView : EnhancedScrollerCellView
             newMark.SetActive(false);
         }
 
+        this.notAchieveText.text = LocaleController.GetMissionLocale(13);
+        this.receivableText.text = LocaleController.GetMissionLocale(13);
+
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
                 missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
+                
                 break;
             case MissionStatusType.Receivable:
                 missionScrollStatusImage.sprite = missionScrollImage[0];
                 ToggleButton(receivableButton);
+                
                 break;
             case MissionStatusType.Complete:
                 missionScrollStatusImage.sprite = missionScrollImage[2];
@@ -92,9 +115,10 @@ public class MissionItemView : EnhancedScrollerCellView
                 ToggleButton(notAchieveButton);
                 break;
         }
+        
     }
-
-    // »óÅÂ¿¡ µû¸¥ ¹öÆ° È°¼ºÈ­(MissionStatusType)
+    
+    // ìƒíƒœì— ë”°ë¥¸ ë²„íŠ¼ í™œì„±í™”(MissionStatusType)
     private void ToggleButton(GameObject targetObj)
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
@@ -103,14 +127,14 @@ public class MissionItemView : EnhancedScrollerCellView
         
     }
 
-    // º¸»ó Áß ¹Ú½º ¾ÆÀÌÅÛ »ó¼¼ ÆË¾÷ Ã¢
+    // ë³´ìƒ ì¤‘ ë°•ìŠ¤ ì•„ì´í…œ ìƒì„¸ íŒì—… ì°½
     public void OnClickShowReward()
     {
         CommonProcessController.PlayButtonSound();
         RewardShowPopup.Params popup = new RewardShowPopup.Params();
 
-        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+        //int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        //var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
 
 
         popup.itemParam = new List<RewardItemView.Param>();
@@ -137,7 +161,7 @@ public class MissionItemView : EnhancedScrollerCellView
         }
     }
 
-    // ¹Ì¼Ç Å¬¸®¾î º¸»ó È¹µæ
+    // ë¯¸ì…˜ í´ë¦¬ì–´ ë³´ìƒ íšë“
     public void OnClickReward()
     {        
          _missionPopup.GetReward(this._data.status, this._data.code, this._data.bundileCode);        

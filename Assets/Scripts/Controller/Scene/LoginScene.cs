@@ -282,7 +282,7 @@ public class LoginScene : Scene
                         ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-                            LoadLobbyBackground();
+                            this.LoadLobbyBackground();
                         });
                     }
                     else
@@ -291,6 +291,52 @@ public class LoginScene : Scene
                         // Ack Fail.
                     }
                 }
+                /* 다른 방법으로 추후 수정예정. 
+                else if (result.ResponseCode == ResponseCode.GameTryOverDailyBuy || result.ResponseCode == ResponseCode.GameTryOverTotalBuy)
+                {
+                    if (result.isSkipErrorPopup)
+                    {
+                        this.LoadLobbyBackground();
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        ViewController.OpenConfirmPopup("알림", "상품의 구매 가능 횟수가 초과되었습니다.", (isOk) =>
+                        {
+                            GameScene.Instance.OnRestart();
+                        });
+                    }
+                }
+                else if (result.ResponseCode == ResponseCode.GameNotSellNow)
+                {
+                    if (result.isSkipErrorPopup)
+                    {
+                        this.LoadLobbyBackground();
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        ViewController.OpenConfirmPopup("알림", "상품의 구매 가능한 날짜가 지났습니다.", (isOk) =>
+                        {
+                            GameScene.Instance.OnRestart();
+                        });
+                    }
+                }
+                else if (result.ResponseCode == ResponseCode.GameAlreadyPremiumPass)
+                {
+                    if (result.isSkipErrorPopup)
+                    {
+                        this.LoadLobbyBackground();
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        ViewController.OpenConfirmPopup("알림", "이미 프리미엄 패스를 구입했습니다.", (isOk) =>
+                        {
+                            GameScene.Instance.OnRestart();
+                        });
+                    }
+                }*/
                 else
                 {
                     LoadingIndicator.Hide();
@@ -300,7 +346,7 @@ public class LoginScene : Scene
         }
         else
         {
-            LoadLobbyBackground();
+            this.LoadLobbyBackground();
         }
     }
 

@@ -431,7 +431,7 @@ namespace Snowballs.Network
 		}
 
 		/// <summary>
-		/// 파일 다운로드
+		/// 파일 다운로드
 		/// </summary>
 		/// <param name="url">파일 주소</param>
 		/// <param name="cb">요청 후 결과를 callback으로 전달 받음</param>

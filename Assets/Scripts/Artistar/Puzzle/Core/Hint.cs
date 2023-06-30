@@ -138,6 +138,7 @@ namespace Artistar.Puzzle.Core
                         null != from.block && 
                         from.block.IsNormal &&
                         BlockAttr.Movable == from.block.attr &&
+                        //Note. from.topBlock이 null이 아닌 경우 (예. 일반 블록 위에 울타리 존재) Swap 불가능한 영역으로 처리한다.
                         from.topBlock==null)
                     {
                         // 4방향 움직임으로 부터 매칭 결과를 얻는다.
@@ -152,6 +153,7 @@ namespace Artistar.Puzzle.Core
                                 // 벽유무를 검사해서 교환가능한지 체크해야 한다.
                                 if (this.stage.IsDefancedByWall(from, to))
                                     continue;
+                                // Note. to block이 Movable 상태이지만 to.topBlock이 null인 경우(예. 블록이 비어있는 경우) skip 
                                 if (null != to.block && BlockAttr.Movable != to.block.attr && null == to.topBlock)
                                     continue;
                                 // 교환하고

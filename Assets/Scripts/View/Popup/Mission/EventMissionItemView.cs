@@ -1,3 +1,4 @@
+using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
@@ -6,6 +7,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
+using com.snowballs.SWHJ.Ext.Event;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,6 +18,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
     [SerializeField] private RawImage bannber;
     [SerializeField] private TextMeshProUGUI missionTime;
     [SerializeField] private GameObject newMark;
+    [SerializeField] private EventMissionListPopup _eventMissionListPopup;
 
 
     EventMissionInfoPopup _eventMissionInfoPopup;
@@ -45,48 +48,12 @@ public class EventMissionItemView : EnhancedScrollerCellView
 
         newMark.SetActive(info.isMark);
     }
-
+    
     //이벤트 미션 상세 페이지 팝업 Open
     public void Onclick()
     {        
         CommonProcessController.PlayButtonSound();
-
-        EventMissionListPopup.Params p = new EventMissionListPopup.Params();
-        p.datas = this._data.datas;
-        p._helpLocale = this._data.helpLocale;
-        p.titleImage = this._data.titleImage;
-        p._bottomLocale = this._data.bottomLocale;
-        p._missionTitle = this._data.missionTitle;
-        p._missionRewardTitleImage = this._data.missionRewardTitleImage;
-        p._missionClear = this._data.clearCount.ToString();
-        p._missionAllClear =  this._data.allClearCount.ToString();
-        p._missionRewardImage = this._data.missionRewardImage;
-        p._missionRewardTitle = this._data.missionRewardTitle;
-        p._missionRewardQuantity = this._data.missionRewardQuantity;
-        p.missionType = this._data.missionType;
-        p.missionCode = this._data.missionCode;
-        p.timeFunc = () =>
-        {
-            return SBTime.Instance.ServerTime;
-        };
-        p.endTime = this._data.endTime;
-        p.eventMissionInfoPopup = _eventMissionInfoPopup;
-        p.IsClearRewardBoxItem = this._data.IsClearRewardBoxItem;
-        p.ClearRewardBoxItems = this._data.ClearRewardBoxItems;
-        Popup.Load("Mission/EventMissionListPopup", p, (popup, result) => 
-        {
-
-            //PopupRoot.Instance.CloseNoneResultAllPopup();            
-            if(result.args != null)
-            {
-                bool isOnX = (bool)result.args;
-                if (isOnX)
-                {                    
-                    PopupRoot.Instance.CloseNoneResultAllPopup();
-                }
-            }
-            
-        });        
+        _eventMissionInfoPopup.EventMissionListData(this._data.index);
     }
 
     IEnumerator RemainingTimeTask(CancellableSignal signal, EventMissionInfoPopup.Info param)
@@ -113,8 +80,26 @@ public class EventMissionItemView : EnhancedScrollerCellView
         }
         while (now <= param.endTime);
 
+        RefreshEventData();
         // this.SetEndTime();
     }
+
+    void RefreshEventData()
+    {
+        if (PopupRoot.Instance.GetCount() < 2)
+        {
+            ViewController.OpenConfirmPopup(129, (isOk) =>
+            {
+                GameStorage.MissionStorage.UpdateEventMissionDataList();
+
+                CoroutineTaskManager.AddTask(CommonProcessController.UpdateEventMissionInfo(() =>
+                {
+                    _eventMissionInfoPopup.EventRefresh();
+                }, true));
+            });            
+        }        
+    }
+
 
     void UpdateSeasonRemainingTime(TimeSpan time)
     {
@@ -138,8 +123,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
     //이벤트 미션 상세 정보 팝업 창
     public void OnEventDetail()
     {
-        EventDetailPopup.Params p = new EventDetailPopup.Params();
-        p._Help = _data.helpLocale;
-        Popup.Load("Mission/EventDetailPopup", p, (popup, result) => { });
+        _eventMissionInfoPopup.OnEventDetail(this._data.index);
     }
+    
 }

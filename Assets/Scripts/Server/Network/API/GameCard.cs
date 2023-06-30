@@ -11,12 +11,12 @@ namespace Snowballs.Network.API
 	public static class GameCard
 	{
 
-		/// 카드 리스트 (<v1.1.100)
+		/// 카드 리스트 (짝수 마이너 버전)
 		/// <summary>
 		/// <para>플레이어가 소지한 카드 리스트를 요청한다.</para>
 		/// </summary>
 		/// <param name="cb">응답 결과</param>
-		public static void GetCardList_deprecated(Action<ResponseDto<CardListDto>> cb)
+		public static void GetCardList(Action<ResponseDto<CardListDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Get):/api/card]</color> ");
