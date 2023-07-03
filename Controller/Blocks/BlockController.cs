@@ -259,16 +259,6 @@ public class BlockController : BaseController
 
     private void Update()
     {
-        // Vector2 v = this.transform.localPosition;
-        // int row, col;
-        // this.GetMatrixByPosition(v, out row, out col);
-        // Cell c = this.stage.cells[row, col];
-        // UnityEngine.UI.Text txt = this.transform.Find("DEBUG").Find("LOG").gameObject.GetComponent<UnityEngine.UI.Text>();
-        // if (null != c.block)
-        //     txt.text = ((int)(this.block.type)).ToString() + " " + ((int)(c.block.type)).ToString();
-        // else 
-        //     txt.text = ((int)(this.block.type)).ToString();
-
         // TODO: 미션블럭 등은 HP의 값에 따라 다른 스프라이트를 가지게 되므로 HP값에 따른 스프라이트를 Update에서 교체처리하도록 한다.
         if (null != block) {
             switch (block.type) {
