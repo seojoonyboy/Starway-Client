@@ -57,6 +57,7 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         
         Params pB = this.paramBuffer as EventMissionInfoPopup.Params;
         Title.text = pB.title;
+                
         bottomTitle.text = pB.bottomTitle;
 
         eventBannerList = pB.eventMissionsList;

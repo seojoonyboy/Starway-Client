@@ -291,6 +291,7 @@ public class LoginScene : Scene
                         // Ack Fail.
                     }
                 }
+                /* 다른 방법으로 추후 수정예정. 
                 else if (result.ResponseCode == ResponseCode.GameTryOverDailyBuy || result.ResponseCode == ResponseCode.GameTryOverTotalBuy)
                 {
                     if (result.isSkipErrorPopup)
@@ -335,7 +336,7 @@ public class LoginScene : Scene
                             GameScene.Instance.OnRestart();
                         });
                     }
-                }
+                }*/
                 else
                 {
                     LoadingIndicator.Hide();

@@ -1220,10 +1220,10 @@ public class StageController : BaseController
                 if (null != controllerBomb)
                 {
                     GameObject obj = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Bomb);
-                    GameObject instantiatedObj = Instantiate(obj, controllerBomb.transform, true);
+                    GameObject instantiatedObj = Instantiate(obj, controllerBomb.transform.parent, true);
                     instantiatedObj.transform.position = controllerBomb.transform.position;
                     
-                    yield return StartCoroutine(controllerBomb.Explode(0.5f));
+                    yield return StartCoroutine(controllerBomb.Explode(0.2f));
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
@@ -1303,11 +1303,11 @@ public class StageController : BaseController
                     GameObject shootingStarPrefab = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.ShootingStar);
                     GameObject instantiatedShootingStarPrefab = Instantiate(
                         shootingStarPrefab, 
-                        controller2.transform
+                        controller2.transform.parent
                     );
                     instantiatedShootingStarPrefab.transform.position = controller2.transform.position;
-                    instantiatedShootingStarPrefab.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
-                    yield return StartCoroutine(controller2.Explode(1.2f));
+                    instantiatedShootingStarPrefab.transform.localScale = new Vector3(1f, 1f, 1f);
+                    yield return StartCoroutine(controller2.Explode(0.2f));
                 }
 
                 match = new SpecialMatch(this.stage, excludedBlocks);

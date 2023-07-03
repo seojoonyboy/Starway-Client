@@ -20,9 +20,10 @@ public class EventMissionListItemView : EnhancedScrollerCellView
     [SerializeField] private RawImage rewardIcon;
     [SerializeField] private RawImage rewardTitleIcon;
     [SerializeField] private GameObject newMark;
-    [SerializeField] GameObject receivableButton, notAchieveButton, completButton;
-    [SerializeField] Sprite[] missionScrollImage;
-    [SerializeField] Image missionScrollStatusImage;
+    [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
+    [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;    
+    [SerializeField] private Sprite[] missionScrollImage;
+    [SerializeField] private Image missionScrollStatusImage;
     [SerializeField] private TextMeshProUGUI progressValue;
 
     MissionStatusType missionStatusType;
@@ -54,7 +55,10 @@ public class EventMissionListItemView : EnhancedScrollerCellView
             progressValue.text = info.clearCount + "\n" + "/" + info.allCount;
             progressValue.lineSpacing = -40f;
         }
-        
+
+
+        receivableText.text = LocaleController.GetMissionLocale(13);
+        notAchieveText.text = LocaleController.GetMissionLocale(13);
 
         if (info.status == MissionStatusType.Receivable)
         {

@@ -452,7 +452,8 @@ public class PurchaseController : IStoreListener
             }
 
             yield return ProcessToServerAck(purchaseResult.buyNo, purchaseResult.dataCode);
-        }  
+        }
+        /* 다른 방법으로 추후 수정예정.
         // 해당 에러코드고, 3번연속 펜딩에 실패..
         else if((purchaseResult.ResponseCode == ResponseCode.GameNotSellNow ||
                   purchaseResult.ResponseCode == ResponseCode.GameTryOverDailyBuy ||
@@ -473,12 +474,12 @@ public class PurchaseController : IStoreListener
             }
 
             purchaseResult.isSkipErrorPopup = true;
-        }
+        }*/
 
         onPurchaseResultCallback(purchaseResult);
     }
 
-
+    /* 다른 방법으로 추후 수정예정.
     private bool IsConfirmPendingContinueFailed(string sku)
     {
         string key = string.Format("Pending_{0}", sku);
@@ -508,7 +509,8 @@ public class PurchaseController : IStoreListener
         {
             PlayerPrefs.DeleteKey(key);
         }
-    }
+    }*/
+
     /*private void ConfirmPendingPurchase()
     {
         StoreController.ConfirmPendingPurchase(StoreController.products.WithID(sku));

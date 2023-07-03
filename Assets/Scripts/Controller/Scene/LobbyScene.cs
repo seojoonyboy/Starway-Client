@@ -725,6 +725,8 @@ namespace com.snowballs.SWHJ.presenter
                         p.datas = mission.DailyMissionData.Missions;
                         p.rewardTitleIcon = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[2]);
                         p.rewardstatus = mission.DailyMissionData.ClearStatus;
+                        p.tap_daily = LocaleController.GetMissionLocale(50);
+                        p.tap_weekly = LocaleController.GetMissionLocale(51);
 
                         p.dailyCount = mission.RewardableDailyMissionCount;
                         p.weeklyCount = mission.RewardableWeeklyMissionCount;

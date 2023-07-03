@@ -66,6 +66,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private Sprite[] missionScrollImage;
 
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
+    [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] private GameObject dailyNewMark, weeklyNewMark;
 
     [SerializeField] private Sprite[] headerImage;
@@ -112,6 +113,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public int bundileCode;
         public MissionType missionType;
         public DateTime SetDateTime;
+        public string tap_daily;
+        public string tap_weekly;
     }
     bool sad = false;
     // Start is called before the first frame update
@@ -142,6 +145,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as MissionPopup.Params;
 
         missionTitle.text = pB.title;
+       
         titleImage.SetTexture(pB.titleImage);
         rewardTitle.text = pB.rewardTitle;
         rewardQuantity.text = "X" + pB.rewardQuantity.ConvertCommaString();
@@ -164,8 +168,15 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         }
                 
         rewardTitleImage.SetTexture(pB.rewardTitleIcon);
-        
-        switch(pB.rewardstatus)
+
+        receivableText.text = LocaleController.GetMissionLocale(13);
+        notAchieveText.text = LocaleController.GetMissionLocale(13);
+
+        dailyText.text = pB.tap_daily;
+        weeklyText.text = pB.tap_weekly;
+
+
+        switch (pB.rewardstatus)
         {
             case MissionStatusType.NotAchieve:
                 MissionScroll_Image.sprite = missionScrollImage[1];

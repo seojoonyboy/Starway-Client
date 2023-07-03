@@ -15,8 +15,9 @@ public class IngameCardSmallView : CardView
     
     private CardView.Params cardViewBaseParam;
     
-    private Action<Params> onClick;
+    private Action<GameObject, Params> onClick;
     private Params _params;
+    private int cardSlotIndex;
 
     public Button ButtonComp => this.buttonComp;
 
@@ -50,7 +51,7 @@ public class IngameCardSmallView : CardView
 
         public Transform cardTransform;
         
-        public Action<Params> onClick;
+        public Action<GameObject, Params> onClick;
     }
 
     public void Refresh(Params p)
@@ -58,11 +59,13 @@ public class IngameCardSmallView : CardView
         base.Refresh();
 
         this._params = p;
+        this.cardSlotIndex = p.cardSlotIndex;
+        
         this.cardViewBaseParam = p.cardViewBaseParam;
         this.cardSkillDesc = p.cardSkillDesc;
         
         this.onClick = p.onClick;
-        
+
         this.skillIcon.texture = p.skillIconTexture;
 
         buttonComp.onClick.AddListener(() =>
@@ -102,7 +105,7 @@ public class IngameCardSmallView : CardView
 
         if ((!scoreModeSelected && inGameController.StageController.isIdling) || scoreModeSelected)
         {
-            this.onClick?.Invoke(this._params);
+            this.onClick?.Invoke(gameObject, this._params);
         }
         if (scoreModeSelected) this.isUsed = true;
     }
