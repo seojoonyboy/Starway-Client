@@ -1,0 +1,42 @@
+using TMPro;
+using UnityEngine;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class MenuItemView : View
+    {
+        public enum STATE
+        {
+            Off,
+            On,
+        }
+
+        [SerializeField] private GameObject offObj;
+        [SerializeField] private GameObject onObj;
+
+        [SerializeField] private TMP_Text title;
+
+        public void RefreshState(STATE state)
+        {
+            switch(state)
+            {
+                case STATE.Off:
+                    this.offObj.SetActive(true);
+                    this.onObj.SetActive(false);
+                    break;
+
+                case STATE.On:
+                    this.offObj.SetActive(false);
+                    this.onObj.SetActive(true);
+
+                    break;
+            }
+        }
+
+        public void SetText(string text)
+        {
+            this.title.text = text;
+        }
+    }
+}
+
