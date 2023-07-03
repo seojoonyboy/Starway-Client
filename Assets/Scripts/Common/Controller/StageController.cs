@@ -21,6 +21,7 @@ using UnityEngine.SceneManagement;
 //using UnityEditor.iOS;
 #endif
 
+
 public class StageController : BaseController
 {
     [SerializeField] private RawImage backgroundSpr, defaultBackgroundSpr;
