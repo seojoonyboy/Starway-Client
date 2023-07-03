@@ -1,0 +1,96 @@
+using com.snowballs.SWHJ.Foundation;
+using com.snowballs.SWHJ.type;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class MyCardMainLeaderView : View
+    {
+        public enum EVENT
+        {
+            Equip,
+            Card,
+        }
+
+
+        public class Param
+        {
+            public string index;
+            public bool isEquip;
+            public CardGradeType grade;
+            public CardSmallView.Params cardParam;
+            public WWWFile.DownloadPath skillIcon;
+            public string level;
+        }
+
+        [SerializeField] TMP_Text index;
+
+        [SerializeField] private GameObject on;
+        [SerializeField] private GameObject off;
+
+
+        [SerializeField] Image grade;
+        [SerializeField] SpriteMulti gradeSprites;
+
+        [SerializeField] Image gradeJewel;
+        [SerializeField] SpriteMulti gradeJewelSprites;
+
+        [SerializeField] RawImage skill;
+        [SerializeField] private CardSmallView card;
+
+        [SerializeField] private TMP_Text level;
+
+        public void Refresh(Param param)
+        {
+            if (this.index != null)
+            {
+                this.index.text = param.index;
+            }
+
+            if(param.isEquip)
+            {
+                this.on.SetActive(true);
+                this.off.SetActive(false);
+
+                var gradeIndex = (int)param.grade - 1;
+
+                this.grade.sprite = this.gradeSprites.GetSprite(gradeIndex);
+                this.gradeJewel.sprite = this.gradeJewelSprites.GetSprite(gradeIndex);
+
+                // 스킬은 어쩌지? 빌트인 리소스인가? 아니면 나중에 다운받나?
+                if (this.skill != null)
+                {
+                    this.skill.SetTexture(param.skillIcon, true);
+                }
+
+                if (this.level != null)
+                {
+                    this.level.text = param.level;
+                }
+
+                this.card.Refresh(param.cardParam);
+            }
+            else
+            {
+                this.on.SetActive(false);
+                this.off.SetActive(true);
+            }
+        }
+
+        public void OnClickEquip(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Equip, go);
+        }
+
+        public void OnClickCard(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Card, go);
+        }
+    }
+}

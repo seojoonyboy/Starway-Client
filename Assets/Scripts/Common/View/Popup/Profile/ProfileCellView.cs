@@ -1,0 +1,19 @@
+﻿using EnhancedUI.EnhancedScroller;
+using System.Collections.Generic;
+
+namespace com.snowballs.SWHJ.client.view
+{
+    public class ProfileCellView : EnhancedScrollerCellView
+    {
+        public ProfileRowCellView[] rowCellViews;
+        public void SetData(List <ProfileAssist.Params> data, int startingIndex)
+        {
+            for (var i = 0; i < this.rowCellViews.Length; i++)
+            {
+                if (data is null) continue;
+                var dataInfo = startingIndex + i;
+                this.rowCellViews[i].Refresh(dataInfo < data.Count ? data[dataInfo] : null);
+            }
+        }
+    }
+}
