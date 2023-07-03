@@ -25,6 +25,7 @@ public class BlockController : BaseController
         InJail,
     };
 
+    //Test
     private Block block = null;
     private GameObject blockObject = null;
     public GameObject BlockObject => this.blockObject;
