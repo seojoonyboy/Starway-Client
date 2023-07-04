@@ -27,9 +27,6 @@ namespace Artistar.Puzzle.Core
         public uint rowCount { get; private set; }
         public uint colCount { get; private set; }
 
-        // 게임모드
-        public int mode = 0;
-
         // 클리어 조건
         public List<Clear> clears = new List<Clear>();
         public int totalClearTime {
@@ -77,7 +74,8 @@ namespace Artistar.Puzzle.Core
         public readonly static int SKILLFEVER_USE_SEPCIAL = 5;
         public readonly static int SKILLFEVER_USE_COMBINED_SPECIAL = 10;
 
-        public readonly static int SCORE_NORMAL = 10;
+        public static int SCORE_NORMAL = 10;
+        
         // 재시도 횟수
         public int retryCount = 0;
         
@@ -115,7 +113,6 @@ namespace Artistar.Puzzle.Core
             this.throphyTerminalCells.Clear();
             this.skillFever = 0;
             this.retryCount = 0;
-            this.mode = 0;
             this.startDate = DateTime.MinValue;
             this.endDate = DateTime.MaxValue;
             this.score = 0.0;
@@ -303,6 +300,10 @@ namespace Artistar.Puzzle.Core
 
         public bool ClearCountdown(ClearType type, int count = 1)
         {
+            if (type == ClearType.Red)
+            {
+                SBDebug.Log("Red Normal Block Clear Countdown");
+            }
             foreach (Clear c in this.clears)
                 if (c.type == type) {
                     if (c.current + count < 0) {
@@ -318,9 +319,11 @@ namespace Artistar.Puzzle.Core
 
         public bool ClearCountdownForNormalBlock(Block block, int count = 1)
         {
-            if (block.IsNormal) {
-                if (this.ClearCountdown(ClearType.Normal, count))
-                    return true;
+            if (block.IsNormal)
+            {
+                ClearType clearType = (ClearType)((int)block.type);
+                if (this.ClearCountdown(clearType, count)) return true;
+                
                 foreach (Clear c in this.clears)
                     if ((int)c.type == (int)block.type) {
                         if (c.current + count < 0) {
@@ -352,17 +355,10 @@ namespace Artistar.Puzzle.Core
         // 스테이지가 클리어 되었는가?
         public bool IsCleared {
             get {
-                switch (this.mode) {
-                    case 0: 
-                    case 2:
-                        foreach (Clear c in this.clears)
-                            if (! c.IsCleared && c.type != ClearType.TimeAttack)
-                                return false;
-                        return true;
-                    case 1:
-                        return this.totalClearTime <= this.lastSeconds;
-                }
-                return false;
+                foreach (Clear c in this.clears)
+                    if (! c.IsCleared && c.type != ClearType.TimeAttack)
+                        return false;
+                return true;
             }
         }
 
@@ -449,7 +445,6 @@ namespace Artistar.Puzzle.Core
             header.Add("skillFever", this.skillFever);
             header.Add("skillFeverMax", this.skillFeverMax);
             header.Add("version", this.version);
-            header.Add("mode", this.mode);
             header.Add("score", this.score);
             obj.Add("header", header);
 
@@ -505,12 +500,15 @@ namespace Artistar.Puzzle.Core
             this.rowCount = (uint)header["rowCount"];
             this.colCount = (uint)header["colCount"];
             this.totalTurn = (int)header["totalTurn"];
+
+            //test code
+            //this.totalTurn = 1;
+            //end test code
             
             this.turn = null != header["turn"] ? (int)header["turn"] : 0;
             this.skillFever = null != header["skillFever"] ? (int)header["skillFever"] : 0;
             this.skillFeverMax = null != header["skillFeverMax"] ? (int)header["skillFeverMax"] : 32;
             this.version = null != header["version"] ? (string)header["version"] : "";
-            this.mode = null != header["mode"] ? (int)header["mode"] : 0;
             this.score = null != header["score"] ? (double)header["score"] : 0.0;
 
             Clear clearLunchbox = null;

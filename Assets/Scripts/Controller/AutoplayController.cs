@@ -307,63 +307,63 @@ public class AutoplayController : BaseController
 
     private void UpdateDashboard(StageController controller)
     {
-        if (0 == this.stage.mode) {
-            // 일반 모드
-            string clears = "";
-            foreach (Clear c in this.stage.clears)
-                if (ClearType.None != c.type)
-                    clears += ", " + c.type.ToString() + " " + c.remain;
-            this.dashboardObject.text =
-                BaseController.stageController.isAutoplaying
-                ?
-                    "[" + this.stage.mode + "] " +
-                    this.stage.remainTurn.ToString() + "/" +
-                    this.stage.totalTurn.ToString() + 
-                    clears
-                :
-                    "[" + this.stage.mode + "] " +
-                    this.stage.remainTurn.ToString() + 
-                    clears;
-        } else if (1 == this.stage.mode) {
-            int lastSeconds = Math.Min((int)this.stage.lastSeconds, this.stage.totalClearTime);
-            // 타임어텍 모드
-            this.dashboardObject.text =
-                "[" + this.stage.mode + "] " +
-                "SEC:" +
-                lastSeconds.ToString() + "/" + 
-                this.stage.totalClearTime.ToString() +
-                " SCO:" + 
-                this.stage.score.ToString();
-        } else {
-            // 일반+플레이타임 모드
-            string clears = "";
-            foreach (Clear c in this.stage.clears)
-                if (ClearType.None != c.type && c.type != ClearType.TimeAttack)
-                    clears += ", " + c.type.ToString() + " " + c.remain;
-            this.dashboardObject.text =
-                "[" + this.stage.mode + "] " +
-                this.stage.remainTurn.ToString() + "/" +
-                this.stage.totalTurn.ToString() + 
-                clears +
-                " - SEC:" + (int)this.stage.lastSeconds +
-                " SCO:" + this.stage.score.ToString();
-        }
-        if (1 == this.stage.mode) {
-            if (this.stage.lastSeconds < this.stage.totalClearTime)
-                this.dashboardObject.color = new Color(1f,1f,1f);
-            else
-                this.dashboardObject.color = new Color(0f,1f,0f);
-        } else {
-            if (this.stage.turn < this.stage.totalTurn) {
-                if (this.stage.IsCleared)
-                    this.dashboardObject.color = new Color(0f,1f,0f);
-                else
-                    this.dashboardObject.color = new Color(1f,1f,1f);
-            } else
-                this.dashboardObject.color = new Color(1f,0f,0f);
-        }
-
-        this.UpdateSkillPoint();
+        // if (0 == this.stage.mode) {
+        //     // 일반 모드
+        //     string clears = "";
+        //     foreach (Clear c in this.stage.clears)
+        //         if (ClearType.None != c.type)
+        //             clears += ", " + c.type.ToString() + " " + c.remain;
+        //     this.dashboardObject.text =
+        //         BaseController.stageController.isAutoplaying
+        //         ?
+        //             "[" + this.stage.mode + "] " +
+        //             this.stage.remainTurn.ToString() + "/" +
+        //             this.stage.totalTurn.ToString() + 
+        //             clears
+        //         :
+        //             "[" + this.stage.mode + "] " +
+        //             this.stage.remainTurn.ToString() + 
+        //             clears;
+        // } else if (1 == this.stage.mode) {
+        //     int lastSeconds = Math.Min((int)this.stage.lastSeconds, this.stage.totalClearTime);
+        //     // 타임어텍 모드
+        //     this.dashboardObject.text =
+        //         "[" + this.stage.mode + "] " +
+        //         "SEC:" +
+        //         lastSeconds.ToString() + "/" + 
+        //         this.stage.totalClearTime.ToString() +
+        //         " SCO:" + 
+        //         this.stage.score.ToString();
+        // } else {
+        //     // 일반+플레이타임 모드
+        //     string clears = "";
+        //     foreach (Clear c in this.stage.clears)
+        //         if (ClearType.None != c.type && c.type != ClearType.TimeAttack)
+        //             clears += ", " + c.type.ToString() + " " + c.remain;
+        //     this.dashboardObject.text =
+        //         "[" + this.stage.mode + "] " +
+        //         this.stage.remainTurn.ToString() + "/" +
+        //         this.stage.totalTurn.ToString() + 
+        //         clears +
+        //         " - SEC:" + (int)this.stage.lastSeconds +
+        //         " SCO:" + this.stage.score.ToString();
+        // }
+        // if (1 == this.stage.mode) {
+        //     if (this.stage.lastSeconds < this.stage.totalClearTime)
+        //         this.dashboardObject.color = new Color(1f,1f,1f);
+        //     else
+        //         this.dashboardObject.color = new Color(0f,1f,0f);
+        // } else {
+        //     if (this.stage.turn < this.stage.totalTurn) {
+        //         if (this.stage.IsCleared)
+        //             this.dashboardObject.color = new Color(0f,1f,0f);
+        //         else
+        //             this.dashboardObject.color = new Color(1f,1f,1f);
+        //     } else
+        //         this.dashboardObject.color = new Color(1f,0f,0f);
+        // }
+        //
+        // this.UpdateSkillPoint();
     }
 
     static double standardDeviation(IEnumerable<int> sequence)

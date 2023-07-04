@@ -120,6 +120,20 @@ namespace Artistar.Puzzle.Core
                     this.type == BlockType.CardSkill;
             }
         }
+        // 스킬 카드
+        public bool IsSkill {
+            get {
+                return
+                    this.type == BlockType.CardSkill;
+            }
+        }
+        // 파괴불가능한 오브젝트
+        public bool IsNotDestroyAble {
+            get {
+                return
+                    this.type == BlockType.Trophy;
+            }
+        }
 
         public bool IsMission {
             get {

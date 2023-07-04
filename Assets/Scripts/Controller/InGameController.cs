@@ -14,6 +14,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
+using Snowballs.Network;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -75,6 +76,8 @@ public class InGameController : BaseController
     [SerializeField] private MoveCountZeroEffectView moveCountZeroEffectView;
     [SerializeField] private NoBlockToSwapEffectView noBlockToSwapEffectView;
     public NoBlockToSwapEffectView NoBlockToSwapEffectView => this.noBlockToSwapEffectView;
+    
+    [SerializeField] private GameObject testButtonGroup;
     
     private Coroutine skillCoroutine;
     private BlockCounting blockCounting;
@@ -169,6 +172,13 @@ public class InGameController : BaseController
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
         //end test code
+        
+#if ENABLE_SELECT_SERVER
+        bool isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
+        this.testButtonGroup.SetActive(!isLiveServer);
+#else
+        this.testButtonGroup.SetActive(false);
+#endif
     }
 
     IEnumerator CheckInGameCameraOn()

@@ -784,12 +784,15 @@ namespace Artistar.Puzzle.Core
                                             BlockState.Fixed == cell.block.state && 
                                             BlockType.Trophy == cell.block.type)
                                         {
-                                            // 화분바로 아랫것에 블록이 있다면 수집
-                                            if (m+1 < s.rowCount &&
-                                                this.Check(me, s.cells[m+1, n]) &&
-                                                -1 == cells.IndexOf(s.cells[m+1, n]))
+                                            if (!cell.block.IsNotDestroyAble)
                                             {
-                                                ms.Add(s.cells[m+1, n]);
+                                                // 화분바로 아랫것에 블록이 있다면 수집
+                                                if (m + 1 < s.rowCount &&
+                                                    this.Check(me, s.cells[m + 1, n]) &&
+                                                    -1 == cells.IndexOf(s.cells[m + 1, n]))
+                                                {
+                                                    ms.Add(s.cells[m + 1, n]);
+                                                }
                                             }
                                         }
                                         break;
