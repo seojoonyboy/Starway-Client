@@ -42,7 +42,8 @@ public class InGameController : BaseController
     [HideInInspector]
     public static StageDto selectedStageDto;
     public static Int32? selectedStageNo;
-
+    public static bool isTestStageMode = false;
+    
     private float upperStart = 0f;
     private float lowerStart = 0f;
 
@@ -537,6 +538,12 @@ public class InGameController : BaseController
         //클리어 했는가?
         if (this.stage.IsCleared)
         {
+            if (isTestStageMode)
+            {
+                this.OnTestStageResult();
+                return;
+            }
+            
             this.isPopupAppeared = true;
             stageController.lockInput = true;
             this.OpenStageClearPopup();
@@ -546,6 +553,12 @@ public class InGameController : BaseController
         //턴 수가 남았는가?
         if (this.stage.remainTurn <= 0)
         {
+            if (isTestStageMode)
+            {
+                this.OnTestStageResult();
+                return;
+            }
+            
             this.isPopupAppeared = true;
             stageController.lockInput = true;
             this.OpenGameOverPopup();
@@ -704,6 +717,46 @@ public class InGameController : BaseController
                 //최종 실패 팝업 띄움
                 this.OpenFinalFailedPopup();
             }
+        });
+    }
+    
+    private void OnTestStageResult()
+    {
+        ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
+        p.isLockBackButton = true;
+        p.Code = 26;
+
+        isLocked = true;
+                
+        GameScene.Instance.GoodsView.OffPopupAppearMode();
+
+        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+        int loadingImageIndex = UnityEngine.Random.Range(1, SBDataSheet.Instance.LoadingImageInfo.Values.Count);
+
+        var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+
+        pathList.Add(imagePath);
+
+        TextureController.PreloadTexture(pathList, (result) =>
+        { 
+            //로비로 이동
+            IngameDesPopup.Params p = new IngameDesPopup.Params();
+            p.isLockBackButton = true;
+            p.interval = 2f;
+            p.stageLevel = selectedStageDto.level;
+            p.imagePath = imagePath;
+
+            Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+            {
+                //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
+                GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
+                GameScene.Instance.GoodsView.gameObject.SetActive(false);
+                SceneController.OpenScene(SceneController.Scene.Lobby);
+                        
+                GameScene.Instance.UnLockBackButton();
+                Input.multiTouchEnabled = true;
+            });
         });
     }
     
@@ -1085,7 +1138,7 @@ public class InGameController : BaseController
                         GameScene.Instance.UnLockBackButton();
                         Input.multiTouchEnabled = true;
                     });
-                });         
+                });
             }
 
             stageController.lockInput = false;

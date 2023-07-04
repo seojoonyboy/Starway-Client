@@ -55,6 +55,8 @@ public class BeforeStartTestStagePopup : Popup
 
     public void OnClickStartButton()
     {
+        InGameController.isTestStageMode = true;
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         List<PaymentItem> paymentItems = new List<PaymentItem>();
         playerStorage.SetIngameSelectedItems(paymentItems);
