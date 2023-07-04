@@ -1821,9 +1821,7 @@ public class StageController : BaseController
                 try {
 
                     ////////// MATCHING //////////
-                    
-                    yield return new WaitForSeconds(0.4f);
-                    
+
                     // 트로피가 밑에까지 왔는지 검출한다.
                     foreach (Cell cell in this.stage.throphyTerminalCells) {
                         if (null != cell.block && BlockType.Trophy == cell.block.type) {
@@ -1832,6 +1830,7 @@ public class StageController : BaseController
                                 this.audioRemoveBlock.Play();
                             if (this.stage.ClearCountdown(ClearType.Throphy))
                             {
+                                yield return new WaitForSeconds(0.4f);
                                 BlockController controller = this.FindBlockController(cell.block);
                                 if (null != controller)
                                     StartCoroutine(controller.Explode());
