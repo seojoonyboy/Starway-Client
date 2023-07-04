@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using Artistar.Puzzle.Core;
 using UnityEngine;
 
@@ -83,6 +82,9 @@ namespace com.snowballs.SWHJ.presenter
             //test code
             //OpenChallengeModePopup();
             //end test code
+            
+            LobbyView lobbyView = mainSceneView as LobbyView;
+            if (lobbyView != null) lobbyView.InitTestStageBtn();
         }
 
         protected override void OnBack()
@@ -1968,6 +1970,15 @@ namespace com.snowballs.SWHJ.presenter
                 SBDebug.Log("RequestTask finished");
                 cb?.Invoke();
             }
+        }
+        
+        public void OnTestStageBtnClick()
+        {
+            BeforeStartTestStagePopup.Params p = new BeforeStartTestStagePopup.Params();
+            Popup.Load("Ingame/TestStage/BeforeStartTestStagePopup", p, (popup, result) =>
+            {
+                
+            });
         }
     }
 }
