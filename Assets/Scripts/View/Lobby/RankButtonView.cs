@@ -19,8 +19,11 @@ namespace com.snowballs.SWHJ.client.view
         private Animator bt_rank_rank_2;
 
         [SerializeField] 
-        private GameObject bt_rank_effect_act_02;
+        private GameObject bt_rank_effect_act_01;
 
+        [SerializeField] 
+        private GameObject bt_rank_effect_act_02;
+        
         [SerializeField]
         private float animDuration = 2.0f;
 
@@ -43,7 +46,7 @@ namespace com.snowballs.SWHJ.client.view
             this.SetClickedState();
             this.isClicked = true;
             
-            await UniTask.Delay(TimeSpan.FromSeconds(2.0f));
+            await UniTask.Delay(TimeSpan.FromSeconds(animDuration));
             
             this.SetDefaultState();
             this.lobbyView.OnRankingBtn();
@@ -52,24 +55,20 @@ namespace com.snowballs.SWHJ.client.view
 
         private void SetDefaultState()
         {
-            this.bt_rank_rank_1.enabled = false;
             this.bt_rank_rank_2.enabled = true;
-            
             this.bt_rank_rank_2.Rebind();
             this.bt_rank_rank_2.Update(0);
             
-            this.bt_rank_effect_act_02.SetActive(false);
+            bt_rank_effect_act_01.SetActive(true);
+            bt_rank_effect_act_02.SetActive(false);
         }
 
         private void SetClickedState()
         {
-            this.bt_rank_rank_1.enabled = true;
-            this.bt_rank_rank_2.enabled = false;
-            
             this.bt_rank_rank_1.Rebind();
             this.bt_rank_rank_1.Update(0);
             
-            this.bt_rank_effect_act_02.SetActive(true);
+            bt_rank_effect_act_02.SetActive(true);
         }
     }
 }

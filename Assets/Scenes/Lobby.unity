@@ -839,6 +839,7 @@ MonoBehaviour:
   lobbyView: {fileID: 8166202248478891052}
   bt_rank_rank_1: {fileID: 379076155}
   bt_rank_rank_2: {fileID: 379076156}
+  bt_rank_effect_act_01: {fileID: 379076157}
   bt_rank_effect_act_02: {fileID: 379076154}
   animDuration: 2
 --- !u!225 &289044071
@@ -1416,7 +1417,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &379076154 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 4191193339025465058, guid: 4d584f4c8d330a14d854faee22d73337, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4191193338982490475, guid: 4d584f4c8d330a14d854faee22d73337, type: 3}
   m_PrefabInstance: {fileID: 379076152}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &379076155 stripped
@@ -1427,6 +1428,11 @@ Animator:
 --- !u!95 &379076156 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4191193338629981550, guid: 4d584f4c8d330a14d854faee22d73337, type: 3}
+  m_PrefabInstance: {fileID: 379076152}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &379076157 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4191193339579955282, guid: 4d584f4c8d330a14d854faee22d73337, type: 3}
   m_PrefabInstance: {fileID: 379076152}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &448801119
