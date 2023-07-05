@@ -98,7 +98,7 @@ Material:
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _Progrsess: 0
+    - _Progrsess: 0.363
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -107,8 +107,8 @@ Material:
     - _ZWrite: 1
     - __dirty: 0
     - _lerp: 0.2
-    - _main_wave_high: 0.887
-    - _main_wave_power: 0.144
+    - _main_wave_high: 0.736
+    - _main_wave_power: 0.171
     - _particle_switch: 1
     - _sub_wave_power: 0.01
     m_Colors:
