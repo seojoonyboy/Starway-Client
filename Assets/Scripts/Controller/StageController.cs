@@ -1294,7 +1294,7 @@ public class StageController : BaseController
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
-                result = match.Analyse(me, targetBlockType);
+                result = match.Analyse(me, 0 , targetBlockType);
                 _AddLock(result.cells1);
                 _beginLock();
                 try {
@@ -1335,6 +1335,9 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
+                // 반복할 횟수는 위치값에 따라서 달라지도록 설정
+                var loopCount = (int)Math.Max(Math.Max(stage.rowCount-me.row,stage.colCount-me.col),Math.Max(me.row, me.col));
+                
                 BlockController controller2 = this.FindBlockController(me.block);
 
                 if (null != controller2)
@@ -1348,23 +1351,35 @@ public class StageController : BaseController
                     instantiatedShootingStarPrefab.transform.localScale = new Vector3(1f, 1f, 1f);
                     yield return StartCoroutine(controller2.Explode(0.2f));
                 }
+                // 기모으기 대기시간
+                yield return new WaitForSeconds(1.0f);
 
-                match = new SpecialMatch(this.stage, excludedBlocks);
-                result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
-                _AttackBottomBlock(me);
-                _AddLock(result.cells1);
-                _beginLock();
-                try {
-                    this.stage.RemoveBlock(me);
-                    _AttackBlocks(result.cells1, ref specialCells);
-                    _AttackWalls(result.walls);
-                    // _RemoveBottomBlocks(result.bottoms);
-                    this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
-                    this.stage.ClearCountdown(ClearType.ShootingStar);
-                } finally {
-                    _UnlockAll();
+                for (var i=0; i<=loopCount; i++ )
+                {
+                    match = new SpecialMatch(this.stage, excludedBlocks);
+                    result = match.Analyse(me,i);
+                    if (AudioController.IsSoundEffect)
+                        this.audioUseSpecialBlock.Play();
+                    
+                    _AttackBottomBlock(me);
+                    _AddLock(result.cells1);
+                    _beginLock();
+                    try {
+                        // 마지막일때 사라지게 수정
+                        if (i == loopCount)
+                        {
+                            this.stage.RemoveBlock(me);
+                        }
+                        _AttackBlocks(result.cells1, ref specialCells);
+                        _AttackWalls(result.walls);
+                        // 연쇄폭발 대기시간
+                        yield return new WaitForSeconds(0.2f);
+                        // _RemoveBottomBlocks(result.bottoms);
+                        this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
+                        this.stage.ClearCountdown(ClearType.ShootingStar);
+                    } finally {
+                        _UnlockAll();
+                    }
                 }
                 break;
 
