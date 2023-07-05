@@ -709,7 +709,11 @@ namespace Artistar.Puzzle.Core
                                                 (ClearType.Puddle == ct && BlockType.Puddle == cell.bottomBlock.type)) &&
                                             -1 == cells.IndexOf(cell))
                                         {
-                                            ms.Add(cell);
+                                            // 트로피 타겟 제외
+                                            if (cell.block is { IsNotDestroyAble: false })
+                                            {
+                                                ms.Add(cell);
+                                            }
                                         }
                                         break;
                                     // 탑블록
@@ -719,7 +723,11 @@ namespace Artistar.Puzzle.Core
                                             BlockType.Barricade == cell.topBlock.type &&
                                             -1 == cells.IndexOf(cell))
                                         {
-                                            ms.Add(cell);
+                                            // 트로피 타겟 제외
+                                            if (cell.block is { IsNotDestroyAble: false })
+                                            {
+                                                ms.Add(cell);
+                                            }
                                         }
                                         break;
                                     // 미들블록

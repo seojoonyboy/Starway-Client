@@ -536,7 +536,7 @@ public class InGameController : BaseController
         if(this.isPopupAppeared) return;
         
         //클리어 했는가?
-        if (this.stage.IsCleared)
+        if (this.stage.IsCleared && stageController.isIdling)
         {
             if (isTestStageMode)
             {
@@ -551,7 +551,7 @@ public class InGameController : BaseController
         }
         
         //턴 수가 남았는가?
-        if (this.stage.remainTurn <= 0)
+        if (this.stage.remainTurn <= 0 && !this.stage.IsCleared && stageController.isIdling)
         {
             if (isTestStageMode)
             {

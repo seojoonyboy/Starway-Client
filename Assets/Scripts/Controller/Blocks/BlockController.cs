@@ -149,7 +149,7 @@ public class BlockController : BaseController
                 effectView.OnCreate(() =>
                 {
                     onFinishedCallback?.Invoke();
-                    airplaneObj.AddComponent<SelfDestroy>();
+                    if(airplaneObj != null) airplaneObj.AddComponent<SelfDestroy>();
                 });
                 break;
             case BlockType.Mirrorball:
@@ -161,7 +161,7 @@ public class BlockController : BaseController
                 CoroutineTaskManager.AddTask(WaitForSec(mirrorBallClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    mirrorBallObj.AddComponent<SelfDestroy>();
+                    if(mirrorBallObj != null) mirrorBallObj.AddComponent<SelfDestroy>();
                 }));
                 break;
             case BlockType.Bomb:
@@ -185,7 +185,7 @@ public class BlockController : BaseController
                 CoroutineTaskManager.AddTask(WaitForSec(finaleClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    finaleObj.AddComponent<SelfDestroy>();
+                    if(finaleObj != null) finaleObj.AddComponent<SelfDestroy>();
                 }));
                 break;
         }
@@ -628,20 +628,7 @@ public class BlockController : BaseController
                 Destroy(this.gameObject);
         }
     }
-
-    // public IEnumerator Explode(BlockType blockType, Vector3 pos, bool isSelfDestroy)
-    // {
-    //     GameObject root = GameObject.Find("Stage");
-    //
-    //     GameObject targetPrefab = IngameFxResource.Instance.GetPrefab(blockType);
-    //     GameObject prefabObject = Instantiate(targetPrefab, root.transform);
-    //     if (isSelfDestroy)
-    //         prefabObject.AddComponent<SelfDestroy>();
-    //
-    //     prefabObject.transform.localPosition = pos;
-    //     yield return null;
-    // }
-
+    
     public IEnumerator Explode(float duration = 0f)
     {
         BlockState prevState = this.block.state;
