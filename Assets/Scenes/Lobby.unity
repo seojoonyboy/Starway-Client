@@ -841,7 +841,7 @@ MonoBehaviour:
   bt_rank_rank_2: {fileID: 379076156}
   bt_rank_effect_act_01: {fileID: 379076157}
   bt_rank_effect_act_02: {fileID: 379076154}
-  animDuration: 2
+  animDuration: 0.65
 --- !u!225 &289044071
 CanvasGroup:
   m_ObjectHideFlags: 0

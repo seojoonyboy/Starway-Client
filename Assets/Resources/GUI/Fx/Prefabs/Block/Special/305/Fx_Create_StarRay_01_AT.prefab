@@ -4882,7 +4882,7 @@ GameObject:
   - component: {fileID: 9009067963321591821}
   - component: {fileID: 4366627350839595725}
   m_Layer: 5
-  m_Name: Glow
+  m_Name: Glow_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39028,7 +39028,7 @@ GameObject:
   - component: {fileID: 1477569410743664811}
   - component: {fileID: 4970984856717684716}
   m_Layer: 5
-  m_Name: Glow (1)
+  m_Name: Glow_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48793,7 +48793,7 @@ GameObject:
   - component: {fileID: 7625958432868689521}
   - component: {fileID: 978828399010463257}
   m_Layer: 5
-  m_Name: Dust (1)
+  m_Name: Dust_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58566,7 +58566,7 @@ GameObject:
   - component: {fileID: 8298083240411555016}
   - component: {fileID: 8298083240411555017}
   m_Layer: 5
-  m_Name: Dust
+  m_Name: Dust_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
