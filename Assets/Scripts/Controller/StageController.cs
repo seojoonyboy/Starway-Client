@@ -1868,7 +1868,8 @@ public class StageController : BaseController
                                 this.audioRemoveBlock.Play();
                             if (this.stage.ClearCountdown(ClearType.Throphy))
                             {
-                                yield return new WaitForSeconds(0.4f);
+                                yield return new WaitForSeconds(0.6f);
+                                //yield return new WaitForSeconds(0.4f);
                                 BlockController controller = this.FindBlockController(cell.block);
                                 if (null != controller)
                                     StartCoroutine(controller.Explode());
