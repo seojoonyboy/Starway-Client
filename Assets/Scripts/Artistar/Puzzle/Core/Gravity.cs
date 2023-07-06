@@ -382,10 +382,11 @@ namespace Artistar.Puzzle.Core
 
         private static bool IsMoveableBlock(Cell c)
         {
-            return 
+            return
                 CellType.Alive == c.type &&
                 null != c.block &&
-                BlockAttr.Movable == c.block.attr;
+                BlockAttr.Movable == c.block.attr &&
+                c.topBlock == null;
         }
     }
 }
