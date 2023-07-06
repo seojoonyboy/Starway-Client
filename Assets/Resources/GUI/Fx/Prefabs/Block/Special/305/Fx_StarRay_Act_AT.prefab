@@ -4986,7 +4986,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2.6
+      scalar: 2.4
       minScalar: 0.4
       maxCurve:
         serializedVersion: 2
@@ -5847,7 +5847,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 6
+        scalar: 3
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -6237,7 +6237,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 1}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.3372549, g: 0.6117647, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
@@ -15977,7 +15977,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 1}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.3372549, g: 0.6117647, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
@@ -25719,7 +25719,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 1}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.3372549, g: 0.6117647, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
@@ -29338,7 +29338,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2.6
+      scalar: 2.4
       minScalar: 0.4
       maxCurve:
         serializedVersion: 2
@@ -30199,7 +30199,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 6
+        scalar: 3
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -30589,7 +30589,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 1}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.3372549, g: 0.6117647, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
@@ -35463,7 +35463,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 1}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.33333337, g: 0.6099067, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
@@ -45157,7 +45157,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 0.33333334}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.3372549, g: 0.6117647, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
@@ -79345,7 +79345,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 1}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.3372549, g: 0.6117647, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
@@ -92720,7 +92720,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2.6
+      scalar: 2.4
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -93581,7 +93581,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 6
+        scalar: 3
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -93971,7 +93971,7 @@ ParticleSystem:
         key1: {r: 0.97658867, g: 1, b: 0.39999998, a: 1}
         key2: {r: 0.5235849, g: 1, b: 0.7879517, a: 0}
         key3: {r: 0.49411762, g: 0.74287456, b: 1, a: 0}
-        key4: {r: 0.3372549, g: 0.6117647, b: 1, a: 0}
+        key4: {r: 0.3812605, g: 0.3254717, b: 1, a: 0}
         key5: {r: 1, g: 0.15566039, b: 0.1809807, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
