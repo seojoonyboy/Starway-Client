@@ -20,10 +20,14 @@ public class GachaPopup : Popup
     [SerializeField] private RectTransform contents;
 
     [SerializeField] private GameObject lightObj;
-    [SerializeField] private List<GameObject> cardEffectList;
-
+    
     [SerializeField] private List<GachaResultItemView> resultItems;
-
+    
+    [Header("Effects")]
+    [SerializeField] private List<GameObject> cardEffect;
+    [SerializeField] private List<GameObject> resultCardEffect;
+    [SerializeField] private List<GameObject> resultEventCardEffect;
+    
     [Header("Buttons")]
     [SerializeField] private Button confirmButton;
     [SerializeField] private Button videoSkipButton;
@@ -210,6 +214,8 @@ public class GachaPopup : Popup
     }
     private void OpenCard()
     {
+        TurnOffEffect();
+        
         CommonProcessController.PlayEffectSound(AudioController.SoundEffect.CardLight);
 
         // GameScene.Instance.ShowGlitch();
@@ -303,31 +309,31 @@ public class GachaPopup : Popup
         switch (param.cardEffectType)
         {
             case CardEffectType.Normal:
-                cardEffectList[0].gameObject.SetActive(false);
-                cardEffectList[2].gameObject.SetActive(false);
-                cardEffectList[1].gameObject.SetActive(true);
+                cardEffect[0].gameObject.SetActive(false);
+                cardEffect[2].gameObject.SetActive(false);
+                cardEffect[1].gameObject.SetActive(true);
                 break;
             case CardEffectType.Event:
-                cardEffectList[0].gameObject.SetActive(false);
-                cardEffectList[1].gameObject.SetActive(false);
-                cardEffectList[2].gameObject.SetActive(true);
+                cardEffect[0].gameObject.SetActive(false);
+                cardEffect[1].gameObject.SetActive(false);
+                cardEffect[2].gameObject.SetActive(true);
                 break;
             case CardEffectType.Etc:
-                cardEffectList[1].gameObject.SetActive(false);
-                cardEffectList[2].gameObject.SetActive(false);
-                cardEffectList[0].gameObject.SetActive(true);
+                cardEffect[1].gameObject.SetActive(false);
+                cardEffect[2].gameObject.SetActive(false);
+                cardEffect[0].gameObject.SetActive(true);
                 break;
         }
     }
 
     private void TurnOffEffect()
     {
-        foreach (var cardEffect in cardEffectList)
+        foreach (var cardEffect in cardEffect)
         {
             cardEffect.SetActive(false);
         }
     }
-    
+
     private void SetGachaItem()
     {
         Params param = this.paramBuffer as GachaPopup.Params;
@@ -399,6 +405,15 @@ public class GachaPopup : Popup
         {
             if (i < param.itemParams.Count)
             {
+                switch (param.itemParams[i].cardEffectType)
+                {
+                    case CardEffectType.Normal:
+                        this.resultCardEffect[i].gameObject.SetActive(true);
+                        break;
+                    case CardEffectType.Event:
+                        this.resultEventCardEffect[i].gameObject.SetActive(true);
+                        break;
+                }
                 this.resultItems[i].gameObject.SetActive(true);
                 this.resultItems[i].Refresh(param.itemParams[i]);
             }
