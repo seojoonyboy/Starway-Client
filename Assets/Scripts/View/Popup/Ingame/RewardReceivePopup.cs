@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -17,10 +18,9 @@ public class RewardReceivePopup : Popup
     [SerializeField] private HorizontalLayoutGroup row2;
     [SerializeField] private GameObject popup;
     [SerializeField] private ParticleSystem particle;
-
-    [SerializeField] private GameObject fx_rewardReceive;       //보상 획득 뒤에 깔리는 파티클 이펙트
     [SerializeField] private RewardParticleEffectView rewardParticleEffectView;
-    
+
+    [SerializeField] private float effectAppearAfterMS = 0.9f;      //Glow 효과 지연 시간 [밀리 세컨드]
     public float value;
 
     public new class Params : Popup.Params
@@ -82,9 +82,9 @@ public class RewardReceivePopup : Popup
                 GameObject rewardObj = this.items[i].transform.Find("Fx_RewardReceive").gameObject;
                 rewardObj.SetActive(true);
                 RewardParticleEffectView effectView = rewardObj.GetComponent<RewardParticleEffectView>();
-                
-                if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect();
-                else effectView.PlaySpecialEffect();
+
+                if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect(effectAppearAfterMS);
+                else effectView.PlaySpecialEffect(effectAppearAfterMS);
             }
             else
             {

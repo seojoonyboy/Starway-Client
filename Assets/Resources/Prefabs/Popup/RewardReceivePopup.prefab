@@ -842,8 +842,8 @@ MonoBehaviour:
   row2: {fileID: 8939806051879258463}
   popup: {fileID: 122009195477458106}
   particle: {fileID: 2201809615926056464}
-  fx_rewardReceive: {fileID: 8743424597371040790}
   rewardParticleEffectView: {fileID: 6430943569142457475}
+  effectAppearAfterMS: 0.9
   value: 0.5
 --- !u!114 &517092615025931967
 MonoBehaviour:
@@ -6733,7 +6733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
@@ -6976,7 +6976,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
@@ -7219,7 +7219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
@@ -7462,7 +7462,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
@@ -7705,7 +7705,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
@@ -7948,7 +7948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
@@ -8346,7 +8346,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
@@ -8589,7 +8589,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8338207406778037990, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
       propertyPath: m_Layer
