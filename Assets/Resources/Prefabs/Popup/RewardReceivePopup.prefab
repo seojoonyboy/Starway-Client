@@ -843,7 +843,7 @@ MonoBehaviour:
   popup: {fileID: 122009195477458106}
   particle: {fileID: 2201809615926056464}
   rewardParticleEffectView: {fileID: 6430943569142457475}
-  effectAppearAfterMS: 0.9
+  effectAppearAfterSec: 0.9
   value: 0.5
 --- !u!114 &517092615025931967
 MonoBehaviour:

@@ -20,7 +20,7 @@ public class RewardReceivePopup : Popup
     [SerializeField] private ParticleSystem particle;
     [SerializeField] private RewardParticleEffectView rewardParticleEffectView;
 
-    [SerializeField] private float effectAppearAfterMS = 0.9f;      //Glow 효과 지연 시간 [밀리 세컨드]
+    [SerializeField] private float effectAppearAfterSec = 0.9f;      //Glow 효과 지연 시간 [밀리 세컨드]
     public float value;
 
     public new class Params : Popup.Params
@@ -83,8 +83,8 @@ public class RewardReceivePopup : Popup
                 rewardObj.SetActive(true);
                 RewardParticleEffectView effectView = rewardObj.GetComponent<RewardParticleEffectView>();
 
-                if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect(effectAppearAfterMS);
-                else effectView.PlaySpecialEffect(effectAppearAfterMS);
+                if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect(effectAppearAfterSec);
+                else effectView.PlaySpecialEffect(effectAppearAfterSec);
             }
             else
             {
