@@ -12,7 +12,7 @@ using UnityEngine;
 [RequireComponent(typeof(Canvas))]
 public class CanvasController : MonoBehaviour
 {
-    private const string layerName = "TopImage";
+    [SerializeField] private string layerName = "TopImage";
     private Canvas canvas;
     
     void Start()
