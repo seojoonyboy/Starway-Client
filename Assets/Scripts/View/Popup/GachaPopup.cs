@@ -248,10 +248,16 @@ public class GachaPopup : Popup
                     openInfo.transform.GetComponent<CanvasGroup>().alpha = 0;
 
                     this.openView.gameObject.SetActive(true);
-                }).SetDelay(0.1f).AppendCallback(() => GameScene.Instance.ShowGlitch()).Join(backgroundCanvas.DOFade(0, 0.2f).From().SetEase(Ease.OutSine)).AppendInterval(0.25f).AppendCallback(() => LightEffect(itemParam)).AppendInterval(0.5f).Append(openLevelUpItemCanvas.DOFade(0, 1f).From().SetEase(Ease.InQuad))
-                   .Join(openInfo.transform.GetComponent<CanvasGroup>().DOFade(0, 0.6f).From().SetEase(Ease.OutSine))
-                   .Join(openInfo.transform.DOLocalMoveY(-150f, 0.6f).From(true).SetEase(Ease.OutExpo)).OnComplete(() =>
-                   {
+                })
+                    .SetDelay(0.1f)
+                    .AppendCallback(() => GameScene.Instance.ShowGlitch())
+                    .Join(backgroundCanvas.DOFade(0, 0.2f).From().SetEase(Ease.OutSine))
+                    .AppendInterval(0.25f)
+                    .AppendCallback(() => LightEffect(itemParam))
+                    .AppendInterval(0.5f).Append(openLevelUpItemCanvas.DOFade(0, 1f).From().SetEase(Ease.InQuad))
+                    .Join(openInfo.transform.GetComponent<CanvasGroup>().DOFade(0, 0.6f).From().SetEase(Ease.OutSine))
+                    .Join(openInfo.transform.DOLocalMoveY(-150f, 0.6f).From(true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    {
                        this.confirmButton.gameObject.SetActive(true);
 
                        if (param.itemParams.Count > 1)
@@ -260,7 +266,7 @@ public class GachaPopup : Popup
                                this.gachaSkipButton.gameObject.SetActive(true);
                        }
                        SBDebug.Log("OnComplete");
-                   });
+                    });
 
                 break;
 

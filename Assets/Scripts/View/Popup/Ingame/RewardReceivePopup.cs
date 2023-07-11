@@ -1,11 +1,11 @@
-using Assets.Scripts.Particle;
-using com.snowballs.SWHJ.client.view;
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using TMPro;
+
 using UnityEngine;
 using UnityEngine.UI;
-using static Assets.Scripts.Particle.MoveEffect;
+
+using Assets.Scripts.Particle;
+using com.snowballs.SWHJ.client.view;
 
 public class RewardReceivePopup : Popup
 {
@@ -17,6 +17,10 @@ public class RewardReceivePopup : Popup
     [SerializeField] private HorizontalLayoutGroup row2;
     [SerializeField] private GameObject popup;
     [SerializeField] private ParticleSystem particle;
+
+    [SerializeField] private GameObject fx_rewardReceive;       //보상 획득 뒤에 깔리는 파티클 이펙트
+    [SerializeField] private RewardParticleEffectView rewardParticleEffectView;
+    
     public float value;
 
     public new class Params : Popup.Params
@@ -74,20 +78,28 @@ public class RewardReceivePopup : Popup
             {
                 this.items[i].gameObject.SetActive(true);
                 this.items[i].RefreshItem(param.rewardParams[i]);
+
+                GameObject rewardObj = this.items[i].transform.Find("Fx_RewardReceive").gameObject;
+                rewardObj.SetActive(true);
+                RewardParticleEffectView effectView = rewardObj.GetComponent<RewardParticleEffectView>();
+                
+                if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect();
+                else effectView.PlaySpecialEffect();
             }
             else
             {
                 this.items[i].gameObject.SetActive(false);
             }
         }
-
-        
-
     }
 
     public void UpdateContext(string contextMsg)
     {
         this.context.text = contextMsg;
     }
-    
+
+    private bool IsNormalType(Int32 itemCode)
+    {
+        return itemCode != 2;
+    }
 }

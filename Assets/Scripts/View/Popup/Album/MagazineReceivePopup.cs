@@ -9,6 +9,8 @@ public class MagazineReceivePopup : Popup
     [SerializeField] private RawImage magazineImage;
 
     [SerializeField] private ParticleSystem particle;
+    [SerializeField] private RewardParticleEffectView rewardParticleEffectView;
+    
     new public class Params : Popup.Params
     {
         public WWWFile.DownloadPath imagePath;
@@ -20,6 +22,8 @@ public class MagazineReceivePopup : Popup
         Params param = (Params)this.paramBuffer;
 
         this.magazineImage.SetTexture(param.imagePath);
+        this.rewardParticleEffectView.gameObject.SetActive(true);
+        this.rewardParticleEffectView.PlaySpecialEffect();
 
         StartCoroutine(DelayAction(0.2f));
     }
