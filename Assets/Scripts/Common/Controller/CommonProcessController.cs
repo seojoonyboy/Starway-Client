@@ -1168,7 +1168,7 @@ public static class CommonProcessController
     public const string KIMHOJOONG = "com.snowballs.sbswkimhj";
     public const string KANGDANIEL = "com.snowballs.sbswkangdaniel";
     public const string ATEEZ = "com.snowballs.sbswateez";
-
+    public const string KWONEUNBI = "com.snowballs.sbswkwoneb"; 
 
     #region GetStoreURL
     /// <summary>
@@ -1285,6 +1285,27 @@ public static class CommonProcessController
 #endif
 #endif
                 break;
+            
+            case KWONEUNBI:
+#if !SBDebug && !ENABLE_SELECT_SERVER
+#if UNITY_ANDROID
+        appKey = "1a62ef86d";  // [Live] AOS_STARWAY KWONEUNBI
+#elif UNITY_IOS
+        appKey = "1a62f31f5";  // [Live] iOS_STARWAY KWONEUNBI
+#else
+        appKey = "unexpected_platform";
+#endif
+
+#else   // 개발.
+#if UNITY_ANDROID
+                appKey = "1a62e855d";  // [Dev] AOS_STARWAY KWONEUNBI
+#elif UNITY_IOS
+                appKey = "1a62ebee5";  // [Dev] iOS_STARWAY KWONEUNBI
+#else
+                appKey = "unexpected_platform";
+#endif
+#endif
+                break;
         }
 
         return appKey;
@@ -1313,6 +1334,10 @@ public static class CommonProcessController
 
             case ATEEZ:
                 appName = "SWAT";
+                break;
+            
+            case KWONEUNBI:
+                appName = "SWEB";
                 break;
         }
 
