@@ -557,7 +557,9 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   magazineImage: {fileID: 5059123424817289133}
   particle: {fileID: 7049690453797284820}
-  rewardParticleEffectView: {fileID: 4553421089421101817}
+  fx_rewardReceive: {fileID: 5611138806019943527}
+  fx_magazineGain: {fileID: 2984373407739066921}
+  delayRewardReceiveTime: 0.2
 --- !u!1 &5708667164599568093
 GameObject:
   m_ObjectHideFlags: 0
@@ -1782,33 +1784,9 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8751429830986247360, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
   m_PrefabInstance: {fileID: 6502077934074342517}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3765337692452321409 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7961572222108849396, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
-  m_PrefabInstance: {fileID: 6502077934074342517}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5611138806019943527 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1721149584883990546, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
-  m_PrefabInstance: {fileID: 6502077934074342517}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4553421089421101817
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5611138806019943527}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0bdddc1a5cdc12749b16d70bc9282267, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  reward_Effect_01: {fileID: 3765337692452321409}
-  reward_Effect_02: {fileID: 5835193394364273722}
---- !u!1 &5835193394364273722 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 776519193479739471, guid: 2d232637af15a5240aad4c77b67e695e, type: 3}
   m_PrefabInstance: {fileID: 6502077934074342517}
   m_PrefabAsset: {fileID: 0}
 --- !u!198 &7049690453797284820 stripped
@@ -2013,6 +1991,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+--- !u!1 &2984373407739066921 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5467971966900662069, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+  m_PrefabInstance: {fileID: 7100131820938777884}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &2984373407739066922 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5467971966900662070, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}

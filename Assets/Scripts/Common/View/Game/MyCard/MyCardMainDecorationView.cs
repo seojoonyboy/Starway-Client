@@ -107,7 +107,7 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        [SerializeField] private ParticleSystem particle;
+        [SerializeField] private GameObject particle;
         [SerializeField] private GameObject particleBackground;
 
         [SerializeField] private GameObject noneObj;
@@ -327,7 +327,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             yield return new WaitForSeconds(0.1f);
 
-            this.particle.Play();
+            this.particle.SetActive(true);
 
             yield return new WaitForSeconds(0.4f);
 
@@ -336,6 +336,7 @@ namespace com.snowballs.SWHJ.client.view
             yield return new WaitForSeconds(0.7f);
 
             particleBackground.SetActive(false);
+            this.particle.SetActive(false);
             callback();
         }
 
