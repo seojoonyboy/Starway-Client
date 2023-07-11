@@ -26,6 +26,8 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject[] targetToHideUIs;
         [SerializeField] private GameObject testStageBtn;
+        [SerializeField] private GameObject testRewardBtn;
+        [SerializeField] private GameObject testMagazineRewardBtn;
         
         public LobbySubMenu leftSubMenu;
         public LobbySubMenu rightSubMenu;
@@ -230,6 +232,36 @@ namespace com.snowballs.SWHJ.client.view
 #else
             this.testStageBtn.SetActive(false);
 #endif
+        }
+
+        public void InitTestRewardBtn()
+        {
+#if ENABLE_SELECT_SERVER
+            var isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
+            this.testRewardBtn.SetActive(!isLiveServer);
+#else
+            this.testRewardBtn.SetActive(false);
+#endif
+        }
+        
+        public void InitTestMagazineRewardBtn()
+        {
+#if ENABLE_SELECT_SERVER
+            var isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
+            this.testMagazineRewardBtn.SetActive(!isLiveServer);
+#else
+            this.testMagazineRewardBtn.SetActive(false);
+#endif
+        }
+
+        public void OnClickTestRewardBtn()
+        {
+            ViewController.OpenTestRewardPopup();
+        }
+
+        public void OnClickTestMagazineRewardBtn()
+        {
+            ViewController.OpenTestMagazinePopup();
         }
     }
 }

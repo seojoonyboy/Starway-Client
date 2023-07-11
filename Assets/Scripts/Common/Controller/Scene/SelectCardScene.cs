@@ -440,19 +440,8 @@ namespace com.snowballs.SWHJ.presenter
 
         private void SetVideo(AcquiredItemDto resultData)
         {
-            var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
-            var cardList = storeData.GetPackageCode();
-
-            List<int> eventCardCode = new List<int>();
-
-            for (int i = 0; i < cardList.Count; i++)
-            {
-                if (cardList[i].EventBoolean)
-                {
-                    eventCardCode.Add(cardList[i].CardCode);
-                }
-            }
-
+            List<int> eventCardCode = GetEventCode();
+            
             bool isEventCard = false;
             int cardCount = 0;
 
@@ -492,6 +481,24 @@ namespace com.snowballs.SWHJ.presenter
         }
 
 
+        private List<int> GetEventCode()
+        {
+            var storeData = GameStorage.StoreStorage.CardGachaDisplayList[selectedGachaIndex].StoreData;
+            var cardList = storeData.GetPackageCode();
+
+            List<int> eventCardCode = new List<int>();
+
+            for (int i = 0; i < cardList.Count; i++)
+            {
+                if (cardList[i].EventBoolean)
+                {
+                    eventCardCode.Add(cardList[i].CardCode);
+                }
+            }
+
+            return eventCardCode;
+        }
+        
         public void OnGachaBasic(GameObject go)
         {
             AcquiredItemDto resultData = null;
@@ -1216,7 +1223,7 @@ namespace com.snowballs.SWHJ.presenter
             AcquiredItemDto resultData = null;
 
             bool isErrorSkip = false;
-            
+
             GameScene.Instance.GoodsView.HidePlusIcon();
             GameScene.Instance.LockBackButton();
             
@@ -1448,7 +1455,7 @@ namespace com.snowballs.SWHJ.presenter
                                         chargeExp.Add(info.cardCode, (int)acquiredItems[i].count);
                                     }
                                 }*/
-
+                                
                                 this.SetVideo(resultData);
 
                                 Debug.Log("this.selectCardView.VideoPlayer.isPrepared = " + this.selectCardView.VideoPlayer.isPrepared);
@@ -1623,6 +1630,8 @@ namespace com.snowballs.SWHJ.presenter
         {
             GachaPopup.Params param = new GachaPopup.Params();
 
+            var eventCodeList = GetEventCode();
+            
             param.videoPlayer = this.selectCardView.VideoPlayer;
             param.videoPlayerBg = this.selectCardView.VideoPlayerBg;
 
@@ -1637,11 +1646,14 @@ namespace com.snowballs.SWHJ.presenter
                 switch ((ItemDataItemType)acquiredItem.ItemType)
                 {
                     case ItemDataItemType.CardSon:
-
                         GachaPopup.GachaItemParam cardItem = new GachaPopup.GachaItemParam();
                         cardItem.itemType = ItemDataItemType.CardSon;
 
                         var cardData = SBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
+                        
+                        // 이벤트카드
+                        cardItem.cardEffectType = eventCodeList.Contains(cardData.Code) ? GachaPopup.CardEffectType.Event : GachaPopup.CardEffectType.Normal;
+                        
                         SonCardDto dto = new SonCardDto(cardData.Code, 0, 0, 0, null, null, "", "", "");
                         var card = new MyCardStorage.CardItem(dto);
 
@@ -1689,6 +1701,7 @@ namespace com.snowballs.SWHJ.presenter
                     case ItemDataItemType.LevelUpItem:
 
                         GachaPopup.GachaItemParam item = new GachaPopup.GachaItemParam();
+                        item.cardEffectType = GachaPopup.CardEffectType.Etc;
                         item.itemType = ItemDataItemType.LevelUpItem;
                         item.itemPath = TextureController.GetTexturePath(acquiredItem.GetItemResourceByIconImage());
                         item.artistNamePath = TextureController.GetTexturePath(SBDataSheet.Instance.CardLvUpItemInfoSon[acquiredItem.ConnectCode].GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
@@ -1704,8 +1717,12 @@ namespace com.snowballs.SWHJ.presenter
 
                         GachaPopup.GachaItemParam enhanceItem = new GachaPopup.GachaItemParam();
                         enhanceItem.itemType = ItemDataItemType.CardSon;
-
+                        
                         var enhanceCardData = SBDataSheet.Instance.CardInfoSon[acquiredItem.ConnectCode];
+                        
+                        // 이벤트카드
+                        enhanceItem.cardEffectType = eventCodeList.Contains(enhanceCardData.Code) ? GachaPopup.CardEffectType.Event : GachaPopup.CardEffectType.Normal;
+                        
                         SonCardDto enhanceCardDto = new SonCardDto(enhanceCardData.Code, 0, 0, 0, null, null, "", "", "");
                         var enhanceCardItem = new MyCardStorage.CardItem(enhanceCardDto);
 
