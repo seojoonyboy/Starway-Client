@@ -18072,6 +18072,10 @@ PrefabInstance:
       propertyPath: scalingMode
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3094925049555136621, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8962866102050173225, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -18102,6 +18106,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8962866102292041849, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
       propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8962866102328060343, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8962866102395072027, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
@@ -18278,11 +18286,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
---- !u!198 &359432442 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 8962866102050173228, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
-  m_PrefabInstance: {fileID: 359432441}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &359432443 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8962866102395072028, guid: c5286d0a05ff7fd47a0d8e58e9640487, type: 3}
@@ -72999,7 +73002,7 @@ MonoBehaviour:
   - {fileID: 1531992313}
   - {fileID: 1629273239}
   - {fileID: 1504536964}
-  particle: {fileID: 359432442}
+  particle: {fileID: 0}
   particleBackground: {fileID: 947530870}
 --- !u!1 &1378144556
 GameObject:
@@ -109028,7 +109031,7 @@ MonoBehaviour:
   - {fileID: 1531992313}
   - {fileID: 1629273239}
   - {fileID: 1504536964}
-  particle: {fileID: 359432442}
+  particle: {fileID: 359432444}
   particleBackground: {fileID: 947530870}
   noneObj: {fileID: 1729408777}
   infoObj: {fileID: 2117606750}
