@@ -21,7 +21,6 @@ using UnityEngine.SceneManagement;
 //using UnityEditor.iOS;
 #endif
 
-
 public class StageController : BaseController
 {
     [SerializeField] private RawImage backgroundSpr, defaultBackgroundSpr;
@@ -1336,8 +1335,10 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
-                // 반복할 횟수는 위치값에 따라서 달라지도록 설정
-                var loopCount = (int)Math.Max(Math.Max(stage.rowCount-me.row,stage.colCount-me.col),Math.Max(me.row, me.col));
+                var loopCount = (int)Math.Max(
+                    Math.Max(stage.rowCount - me.row, stage.colCount - me.col),
+                    Math.Max(me.row, me.col)
+                );
                 
                 BlockController controller2 = this.FindBlockController(me.block);
 
