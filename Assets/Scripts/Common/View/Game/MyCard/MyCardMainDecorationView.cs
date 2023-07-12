@@ -173,6 +173,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text releaseButtonText;
         [SerializeField] private TMP_Text decoButtonText;
 
+        [SerializeField] private float decorationEffectWaitSec = 3.0f;
+        
         Action<int> CompleteCallback;
 
         Params paramBuffer = null;
@@ -333,7 +335,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.selectedCard.Refresh(param.selectedDecoCard);
 
-            yield return new WaitForSeconds(0.7f);
+            yield return new WaitForSeconds(this.decorationEffectWaitSec);
 
             particleBackground.SetActive(false);
             this.particle.SetActive(false);
