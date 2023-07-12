@@ -682,56 +682,70 @@ namespace com.snowballs.SWHJ.presenter
 #endif*/
                     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-                    PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
-                     {
-                         // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
-                         CommonProcessController.BuyDiamond(data, sku, purchaseData, appAccountToken, cb);
-                     }, (buyNo, dataCode, cb) =>
-                     {
-                         // Ack 처리.
-                         CommonProcessController.Ack(CommonProcessController.AckType.Diamond, buyNo, dataCode, cb);
-                     }, (result) =>
-                     {
-                         // BuyDiamond, Ack 결과에 따라 처리.
+                    // BuyDiamond와 같은 requestDto 를 세팅
+                    var (requestDto, _) = CommonProcessController.GetDiaRequestDto(data, string.Empty, string.Empty);
+                    
+                    var networkManager = GameScene.Instance.NetworkManager;
 
-                         if (result.ResponseCode == ResponseCode.OK)
-                         {
-                             if (result.AckResponseCode == ResponseCode.OK)
-                             {
-                                 LoadingIndicator.Hide();
+                    networkManager.InAppDiamondCheck(requestDto, response =>
+                    {
+                        if (response == null || (ResponseCode)response.code != ResponseCode.OK) {
+                            LoadingIndicator.Hide();
+                            return;
+                        }
+                        
+                        PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+                        {
+                            // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                            CommonProcessController.BuyDiamond(data, sku, purchaseData, appAccountToken, cb);
+                        }, (buyNo, dataCode, cb) =>
+                        {
+                            // Ack 처리.
+                            CommonProcessController.Ack(CommonProcessController.AckType.Diamond, buyNo, dataCode, cb);
+                        }, (result) =>
+                        {
+                            // BuyDiamond, Ack 결과에 따라 처리.
 
-                                 this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
+                            if (result.ResponseCode == ResponseCode.OK)
+                            {
+                                if (result.AckResponseCode == ResponseCode.OK)
+                                {
+                                    LoadingIndicator.Hide();
 
-                                 ViewController.OpenRewardPopup(result.AcquiredDto, () =>
-                                 {
-                                     GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+                                    this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
 
-                                     // Tapjoy Custom Event.
-                                     if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                                     {
-                                         for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                         {
-                                             var data = result.AcquiredDto.acquiredItems[i];
-                                             if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                             {
-                                                 CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value : data.count);
-                                             }
-                                         }
-                                     }
-                                 });
-                             }
-                             else
-                             {
-                                 LoadingIndicator.Hide();
-                                 // Ack Fail.
-                             }
-                         }
-                         else
-                         {
-                             LoadingIndicator.Hide();
-                             // BuyDiamond Fail.
-                         }
-                     });
+                                    ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                                    {
+                                        GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                                        // Tapjoy Custom Event.
+                                        if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                                        {
+                                            for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                            {
+                                                var data = result.AcquiredDto.acquiredItems[i];
+                                                if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                                {
+                                                    CommonProcessController.TrackEvent("Economy", "earn_dia",
+                                                        "in_app_product", value: data.count);
+                                                }
+                                            }
+                                        }
+                                    });
+                                }
+                                else
+                                {
+                                    LoadingIndicator.Hide();
+                                    // Ack Fail.
+                                }
+                            }
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                                // BuyDiamond Fail.
+                            }
+                        });
+                    });
                 }
             });
         }
@@ -921,66 +935,82 @@ namespace com.snowballs.SWHJ.presenter
 #endif*/
                     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-                    PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+                    // BuyFromRecommend와 같은 requestDto 를 세팅
+                    var (requestDto,_) = CommonProcessController.GetRecommendRequestDto(data, 0, sku, string.Empty, string.Empty);
+
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    networkManager.InAppRecommendCheck(requestDto, (response) =>
                     {
-                        // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
-                        CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
-                    }, (buyNo, dataCode, cb) =>
-                    {
-                        // Ack 처리.
-                        CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
-                    }, (result) =>
-                    {
-                        // BuyDiamond, Ack 결과에 따라 처리.
-                        if (result.ResponseCode == ResponseCode.OK)
+                        if (response == null || (ResponseCode)response.code != ResponseCode.OK) {
+                            LoadingIndicator.Hide();
+                            return;
+                        }
+                        
+                        PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
                         {
-                            if (result.AckResponseCode == ResponseCode.OK)
+                            // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                            CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
+                        }, (buyNo, dataCode, cb) =>
+                        {
+                            // Ack 처리.
+                            CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+                        }, (result) =>
+                        {
+                            // BuyDiamond, Ack 결과에 따라 처리.
+                            if (result.ResponseCode == ResponseCode.OK)
                             {
-                                LoadingIndicator.Hide();
-
-                                if(pop != null)
+                                if (result.AckResponseCode == ResponseCode.OK)
                                 {
-                                    pop.Close();
-                                }
+                                    LoadingIndicator.Hide();
 
-                                ViewController.OpenRewardPopup(result.AcquiredDto, () =>
-                                {
-                                    GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-
-                                    if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                                    if (pop != null)
                                     {
-                                        for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                        {
-                                            var data = result.AcquiredDto.acquiredItems[i];
-                                            if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                            {
-                                                CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
-                                            }
-                                            else if ((PaymentItem)data.code == PaymentItem.Gold)
-                                            {
-                                                CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
-                                            }
-                                            else if ((PaymentItem)data.code == PaymentItem.Heart)
-                                            {
-                                                CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
-                                            }
-                                        }
+                                        pop.Close();
                                     }
 
-                                    OnRecommendView(null);
-                                });
+                                    ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                                    {
+                                        GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                                        if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                                        {
+                                            for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                            {
+                                                var data = result.AcquiredDto.acquiredItems[i];
+                                                if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                                {
+                                                    CommonProcessController.TrackEvent("Economy", "earn_dia",
+                                                        "in_app_product", value: data.count);
+                                                }
+                                                else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                                {
+                                                    CommonProcessController.TrackEvent("Economy", "earn_gold",
+                                                        "in_app_product", value: data.count);
+                                                }
+                                                else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                                {
+                                                    CommonProcessController.TrackEvent("Economy", "earn_heart",
+                                                        "in_app_product", value: data.count);
+                                                }
+                                            }
+                                        }
+
+                                        OnRecommendView(null);
+                                    });
+                                }
+                                else
+                                {
+                                    LoadingIndicator.Hide();
+                                    // Ack Fail.
+                                }
                             }
                             else
                             {
                                 LoadingIndicator.Hide();
-                                // Ack Fail.
+                                // BuyDiamond Fail.
                             }
-                        }
-                        else
-                        {
-                            LoadingIndicator.Hide();
-                            // BuyDiamond Fail.
-                        }
+                        });
                     });
                 }
                 // 일반 상품일때.

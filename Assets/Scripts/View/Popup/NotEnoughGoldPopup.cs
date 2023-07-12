@@ -153,64 +153,80 @@ public class NotEnoughGoldPopup : Popup
         {
             string sku = data.Sku;
 
-            PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+            // BuyFromRecommend와 같은 requestDto 를 세팅
+            var (requestDto,_) = CommonProcessController.GetRecommendRequestDto(data, 0, sku, string.Empty, string.Empty);
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            networkManager.InAppRecommendCheck(requestDto, (response) =>
             {
-                // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
-                CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
-            }, (buyNo, dataCode, cb) =>
-            {
-                // Ack 처리.
-                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
-            }, (result) =>
-            {
-                // BuyDiamond, Ack 결과에 따라 처리.
-                if (result.ResponseCode == ResponseCode.OK)
+                if (response == null || (ResponseCode)response.code != ResponseCode.OK) {
+                    LoadingIndicator.Hide();
+                    return;
+                }
+                
+                PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
                 {
-                    if (result.AckResponseCode == ResponseCode.OK)
+                    // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                    CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
+                }, (buyNo, dataCode, cb) =>
+                {
+                    // Ack 처리.
+                    CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+                }, (result) =>
+                {
+                    // BuyDiamond, Ack 결과에 따라 처리.
+                    if (result.ResponseCode == ResponseCode.OK)
                     {
-                        LoadingIndicator.Hide();
-
-                        this.Hide();
-                        ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                        if (result.AckResponseCode == ResponseCode.OK)
                         {
-                            GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+                            LoadingIndicator.Hide();
 
-                            if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
+                            this.Hide();
+                            ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                             {
-                                for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                                if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
                                 {
-                                    var data = result.AcquiredDto.acquiredItems[i];
-                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                    for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
                                     {
-                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value: data.count);
-                                    }
-                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product", value: data.count);
-                                    }
-                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
-                                    {
-                                        CommonProcessController.TrackEvent("Economy", "earn_heart", "in_app_product", value: data.count);
+                                        var data = result.AcquiredDto.acquiredItems[i];
+                                        if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                        {
+                                            CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product",
+                                                value: data.count);
+                                        }
+                                        else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                        {
+                                            CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product",
+                                                value: data.count);
+                                        }
+                                        else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                        {
+                                            CommonProcessController.TrackEvent("Economy", "earn_heart",
+                                                "in_app_product", value: data.count);
+                                        }
                                     }
                                 }
-                            }
 
-                            this.packageItem.gameObject.SetActive(false);
+                                this.packageItem.gameObject.SetActive(false);
 
-                            this.Show();
-                        });
+                                this.Show();
+                            });
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            // Ack Fail.
+                        }
                     }
                     else
                     {
                         LoadingIndicator.Hide();
-                        // Ack Fail.
+                        // BuyDiamond Fail.
                     }
-                }
-                else
-                {
-                    LoadingIndicator.Hide();
-                    // BuyDiamond Fail.
-                }
+                });
             });
         }
         // 일반 상품일때.

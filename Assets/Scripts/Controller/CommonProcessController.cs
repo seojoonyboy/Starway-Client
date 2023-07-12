@@ -57,19 +57,8 @@ public static class CommonProcessController
         var networkManager = GameScene.Instance.NetworkManager;
 
         // 플레이어의 DiaStore 해당 코드 상품 구매 카운트.
-        int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetDiaStoreCounting(data.Code).total + 1;
-
-        Debug.Log("buyNo = " + buyNo);
-
-        // string appAccountToken = string.Empty;
-
-#if !UNITY_IOS
-        //    appAccountToken = Guid.NewGuid().ToString();
-        //    PurchaseController.SetApplicationUsername(appAccountToken);
-#endif
-        StoreBuyDto dto = new StoreBuyDto(data.Code, 0, buyNo, true, 0, 0, purchaseData, appAccountToken);
-
-        RequestDto<StoreBuyDto> requestDto = new RequestDto<StoreBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        // 서버에게 넘겨줄 RequestDto<StoreBuyDto> 반환
+        var (requestDto, buyNo) = GetDiaRequestDto(data, purchaseData, appAccountToken);
 
         networkManager.BuyDiamond(requestDto, (response) =>
         {
@@ -244,64 +233,9 @@ public static class CommonProcessController
     {
         var networkManager = GameScene.Instance.NetworkManager;
 
-        // 플레이어의 RecommendStore 해당 코드 상품 구매 카운트.
-        int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetRecommendStoreCounting(data.Code).total + 1;
-
-        Debug.Log("buyNo = " + buyNo);
-
-        bool isInApp = false;
-        int currencyItemValue = 0;
-        int beforeCurrencyValue = 0;
-
-        //string appAccountToken = string.Empty;
-
-        // 인앱 상품이다.
-        if (!string.IsNullOrEmpty(sku))
-        {
-            isInApp = true;
-#if UNITY_IOS
-           // appAccountToken = Guid.NewGuid().ToString();
-          //  PurchaseController.SetApplicationUsername(appAccountToken);
-#endif
-        }
-        // 인앱상품이 아니다.
-        else
-        {
-            currencyItemValue = (int)currencyItem;
-            beforeCurrencyValue = GameStorage.PlayerStorage.GetCurrencyItemValue(currencyItem);
-        }
-
-        int membershipCode = 0;
-
-        if ((RecommendProductType)data.StoreData.GoodsType == RecommendProductType.Subscription)
-        {
-            var memberShipList = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.Code);
-
-            foreach (MembershipInfo mebership in memberShipList)
-            {
-                if (Application.platform == RuntimePlatform.Android)
-                {
-                    if (mebership.GoogleSku.Equals(sku))
-                    {
-                        membershipCode = mebership.Code;
-                        break;
-                    }
-                }
-                else if (Application.platform == RuntimePlatform.IPhonePlayer)
-                {
-                    if (mebership.AppleSku.Equals(sku))
-                    {
-                        membershipCode = mebership.Code;
-                        break;
-                    }
-                }
-            }
-        }
-
-        StoreBuyDto dto = new StoreBuyDto(data.Code, membershipCode, buyNo, isInApp, currencyItemValue, beforeCurrencyValue, purchaseData, appAccountToken);
-
-        RequestDto<StoreBuyDto> requestDto = new RequestDto<StoreBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-
+        // 서버에게 넘겨줄 RequestDto<StoreBuyDto> 반환
+        var (requestDto,buyNo) = GetRecommendRequestDto(data, currencyItem, sku, purchaseData, appAccountToken);
+        
         networkManager.BuyFromRecommend(requestDto, (response) =>
         {
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
@@ -315,8 +249,7 @@ public static class CommonProcessController
             }
         });
     }
-
-
+    
     public static void PlayButtonSound()
     {
         GameScene.Instance.PlaySoundEffect(AudioController.SoundEffect.Button);
@@ -379,6 +312,96 @@ public static class CommonProcessController
         }
 
         return remaining;
+    }
+    private static void SetInAppCode(string sku,PaymentItem currencyItem,out bool isInApp, out int currencyItemValue, out int beforeCurrencyValue)
+    {
+        isInApp = false;
+        currencyItemValue = 0;
+        beforeCurrencyValue = 0;
+        
+        // 인앱 상품이다.
+        if (!string.IsNullOrEmpty(sku))
+        {
+            isInApp = true;
+#if UNITY_IOS
+           // appAccountToken = Guid.NewGuid().ToString();
+          //  PurchaseController.SetApplicationUsername(appAccountToken);
+#endif
+        }
+        // 인앱상품이 아니다.
+        else
+        {
+            currencyItemValue = (int)currencyItem;
+            beforeCurrencyValue = GameStorage.PlayerStorage.GetCurrencyItemValue(currencyItem);
+        }
+    }
+    
+    private static int GetMemberShipCode(StoreStorage.RecommendStoreData data,string sku)
+    {
+        int membershipCode = 0;
+        
+        if ((RecommendProductType)data.StoreData.GoodsType == RecommendProductType.Subscription)
+        {
+            var memberShipList = SBDataSheet.Instance.GetMembershipInfoListByBundle(data.Code);
+
+            foreach (MembershipInfo mebership in memberShipList)
+            {
+                if (Application.platform == RuntimePlatform.Android)
+                {
+                    if (mebership.GoogleSku.Equals(sku))
+                    {
+                        membershipCode = mebership.Code;
+                        break;
+                    }
+                }
+                else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                {
+                    if (mebership.AppleSku.Equals(sku))
+                    {
+                        membershipCode = mebership.Code;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return membershipCode;
+    }
+    
+    public static (RequestDto<StoreBuyDto>,int) GetRecommendRequestDto(StoreStorage.RecommendStoreData data, PaymentItem currencyItem, string sku, string purchaseData, string appAccountToken)
+    {
+        var membershipCode = GetMemberShipCode(data, sku);
+        int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetRecommendStoreCounting(data.Code).total + 1;
+        
+        Debug.Log("buyNo = " + buyNo);
+        
+        SetInAppCode(sku, currencyItem, out var isInApp, out var currencyItemValue, out var beforeCurrencyValue);
+            
+        StoreBuyDto dto = new StoreBuyDto(data.Code, membershipCode, buyNo, isInApp, currencyItemValue, beforeCurrencyValue, purchaseData, appAccountToken);
+
+        RequestDto<StoreBuyDto> requestDto = new RequestDto<StoreBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+        return (requestDto,buyNo);
+    }
+    
+    public static (RequestDto<StoreBuyDto>,int) GetDiaRequestDto(StoreStorage.DiamondStoreData data, string purchaseData, string appAccountToken)
+    {
+        // 플레이어의 DiaStore 해당 코드 상품 구매 카운트.
+        int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetDiaStoreCounting(data.Code).total + 1;
+
+        Debug.Log("buyNo = " + buyNo);
+
+        // string appAccountToken = string.Empty;
+
+#if !UNITY_IOS
+        //    appAccountToken = Guid.NewGuid().ToString();
+        //    PurchaseController.SetApplicationUsername(appAccountToken);
+#endif
+        StoreBuyDto dto = new StoreBuyDto(data.Code, 0, buyNo, true, 0, 0, purchaseData, appAccountToken);
+
+        RequestDto<StoreBuyDto> requestDto = new RequestDto<StoreBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+        return (requestDto,buyNo);
     }
     
     public static string GetTitleBGMUri
