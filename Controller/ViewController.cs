@@ -1224,6 +1224,56 @@ public static class ViewController
         ViewController.OpenRewardPopup(rewards, callback, isSkipCard, headerText);
     }
 
+
+    public static void OpenTestRewardPopup()
+    {
+        VariationItemDto[] dummyItemDto = { new(10035, 1) };
+        AcquiredItemDto dummyAcquiredItemDto = new AcquiredItemDto(dummyItemDto, null);
+        dummyAcquiredItemDto.sonCards = new[]
+        {
+            new SonCardDto(
+                34, 
+                0, 
+                1, 
+                1, 
+                new int[0], 
+                new PartDto[0], 
+                String.Empty,
+                "A00000048",
+                "2023-07-11T02:47:30.000Z"
+            )
+        };
+        
+        OpenRewardPopup(dummyAcquiredItemDto);
+    }
+
+    public static void OpenTestMagazinePopup()
+    {
+        // 로비 처음 들어올때 체크해서 있으면 띄우는 형식으로 구현하면 됨.
+        MagazineReceivePopup.Params param = new MagazineReceivePopup.Params();
+        param.Code = 51;
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        var magazineData = SBDataSheet.Instance.SpecialMagazineInfo[1];
+
+        param.dummyContext = string.Format(LocaleController.GetMagazineLocale(9999), LocaleController.GetLocale(magazineData.GetMagazineLocaleByTitleLocale()));
+        param.yesBtnLocaleCode = data[1].DesLocale;
+
+        param.imagePath = TextureController.GetTexturePath(magazineData.GetMagazineResourceByCoverImage());
+
+        CommonProcessController.PlayVoice(AudioController.VoiceBundle.GetMagazine);
+
+        string playerPrefsString = string.Format("SpecialMagazine_{0}", magazineData.Code);
+
+        PlayerPrefs.SetString(playerPrefsString, "1");
+
+        Popup.Load("Album/MagazineReceivePopup", param, (pop, result) =>
+        {
+            if(GameStorage.MagazineStorage.SpecialMagazineRewards.Count > 0)
+                GameStorage.MagazineStorage.SpecialMagazinePopupCodes.RemoveAt(0);
+        });
+    }
+    
     // 추후에 서버에서 어떠한 방식으로 오는지에 따라 수정 필요.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     public static void OpenRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false, string headerText = null)
     {
@@ -1318,6 +1368,7 @@ public static class ViewController
 
                 RewardItemView.Param item = new RewardItemView.Param();
 
+                item.itemCode = items[i].code;
                 item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage());
                 item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemLocaleByNameLocale());
                 item.count = items[i].count.ConvertCommaString();

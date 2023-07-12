@@ -21,7 +21,6 @@ using UnityEngine.SceneManagement;
 //using UnityEditor.iOS;
 #endif
 
-
 public class StageController : BaseController
 {
     [SerializeField] private RawImage backgroundSpr, defaultBackgroundSpr;
@@ -93,10 +92,21 @@ public class StageController : BaseController
     private float spanTime = 0f;
     
     // 합쳐질때 위치 저장
-    private Vector2 movedSavePos;
+    private List<Vector2> specialBlockSpawnPosition;
+
+    enum SavedPosState
+    {
+        Idle=0, // 평소상태 
+        Fix,    // 특수블록의 위치가 고정된 상태    
+        Swap,   // SwapBlock이 진행하고 있을때
+    }
+
+    private SavedPosState specialBlockState = SavedPosState.Idle;
 
     void Start()
     {
+        specialBlockSpawnPosition = new List<Vector2>();
+        
         this.audioRemoveBlock = this.gameObject.AddComponent<AudioSource>();
         this.audioRemoveBlock.clip = Resources.Load<AudioClip>("Sounds/04");
         this.audioChangeBlock = this.gameObject.AddComponent<AudioSource>();
@@ -245,6 +255,10 @@ public class StageController : BaseController
                 !this.stage.IsCleared
                 )
             {
+                if (specialBlockState != SavedPosState.Swap)
+                {
+                    specialBlockSpawnPosition.Clear();
+                }
                 this.fromCell = cell;
                 // 힌트 셀렉트를 없애주고
                 this.hintController.Unselect();
@@ -264,6 +278,10 @@ public class StageController : BaseController
             // 같은 셀을 터치 했다.
             if (ok && this.fromCell == toCell) {
                 if (Input.GetMouseButtonUp(0)) {
+                    if (specialBlockState != SavedPosState.Swap)
+                    {
+                        specialBlockSpawnPosition.Clear();
+                    }
                     // Debug.Log("SELECT SAME CELLS");
                     // 특수블록이면(미러볼은 예외) 터트려야 한다.
                     if (null != this.fromCell.block && this.fromCell.block.IsSpecial && BlockType.Mirrorball != this.fromCell.block.type)
@@ -281,6 +299,10 @@ public class StageController : BaseController
                 // 상하좌우 1칸으로 인접되어 있을 경우만 이동가능하다.
                 1 == (Math.Abs(this.fromCell.row - toCell.row) + Math.Abs(this.fromCell.col - toCell.col)))
             {
+                if (specialBlockState != SavedPosState.Swap)
+                {
+                    specialBlockSpawnPosition.Clear();
+                }
                 if ((null == toCell || null == toCell.block || (BlockAttr.Fixable != toCell.block.attr && BlockState.Floating != toCell.block.state)) &&
                     !this.stage.IsDefancedByWall(this.fromCell, toCell))
                 {
@@ -296,6 +318,10 @@ public class StageController : BaseController
                 CellType.Alive != toCell.type ||
                 (null != toCell.block && BlockAttr.Movable != toCell.block.attr))
             {
+                if (specialBlockState != SavedPosState.Swap)
+                {
+                    specialBlockSpawnPosition.Clear();
+                }
                 // Debug.Log("RELEASE CELLS");
                 this.fromCell = null;
             }
@@ -479,6 +505,7 @@ public class StageController : BaseController
                             BlockController controller = this.FindBlockController(block);
                             if (null != controller) {
                                 // 합쳐질때 일반블록 사라지는 연출도 위치 조정
+                                specialBlockState = SavedPosState.Idle;
                                 Cell meCell = GetExactPos(match);
                                 StartCoroutine(controller.RemoveTo(meCell.row, meCell.col, 0.1f));
                             }
@@ -519,13 +546,19 @@ public class StageController : BaseController
         // 특수블록을 넣어준다.
         if (null != specialblock) {
             // 넣어줄 위치 설정
+            specialBlockState = SavedPosState.Idle;
             Cell cell = GetExactPos(match);
-            BlockController.Create(specialblock, cell.row, cell.col);
+            BlockController.Create(specialblock, cell.row, cell.col,false, () =>
+            {
+                if (specialBlockState == SavedPosState.Fix)
+                {
+                    specialBlockSpawnPosition.Clear();
+                }
+            });
             this.stage.AddBlock(cell, specialblock);
             // 특수블록 생성 효과음
             if (AudioController.IsSoundEffect)
                 this.audioAddSpecialBlock.Play();
-            movedSavePos = Vector2.zero;
         }
 
         // 스킬피버 노말매칭 카운트다운
@@ -548,10 +581,15 @@ public class StageController : BaseController
         // 저장된 위치 
         for (var i = 0; i < match.cells.Count(); i++)
         {
-            if (Math.Abs(match.cells[i].row - movedSavePos.x) == 0 && Math.Abs(match.cells[i].col - movedSavePos.y) == 0)
+            for (var j = 0; j < specialBlockSpawnPosition.Count; j++)
             {
-                var cell = match.cells[i];
-                return cell;
+                if (Math.Abs(match.cells[i].row - specialBlockSpawnPosition[j].x) == 0 &&
+                    Math.Abs(match.cells[i].col - specialBlockSpawnPosition[j].y) == 0)
+                {
+                    var cell = match.cells[i];
+                    specialBlockState = SavedPosState.Fix;
+                    return cell;
+                }
             }
         }
         return match.cells[0];
@@ -1256,7 +1294,7 @@ public class StageController : BaseController
                 prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
-                result = match.Analyse(me, targetBlockType);
+                result = match.Analyse(me, 0 , targetBlockType);
                 _AddLock(result.cells1);
                 _beginLock();
                 try {
@@ -1297,6 +1335,12 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
+                // 반복할 횟수는 위치값에 따라서 달라지도록 설정
+                var loopCount = (int)Math.Max(
+                    Math.Max(stage.rowCount - me.row, stage.colCount - me.col),
+                    Math.Max(me.row, me.col)
+                );
+                
                 BlockController controller2 = this.FindBlockController(me.block);
 
                 if (null != controller2)
@@ -1310,23 +1354,35 @@ public class StageController : BaseController
                     instantiatedShootingStarPrefab.transform.localScale = new Vector3(1f, 1f, 1f);
                     yield return StartCoroutine(controller2.Explode(0.2f));
                 }
+                // 기모으기 대기시간
+                yield return new WaitForSeconds(1.0f);
 
-                match = new SpecialMatch(this.stage, excludedBlocks);
-                result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
-                _AttackBottomBlock(me);
-                _AddLock(result.cells1);
-                _beginLock();
-                try {
-                    this.stage.RemoveBlock(me);
-                    _AttackBlocks(result.cells1, ref specialCells);
-                    _AttackWalls(result.walls);
-                    // _RemoveBottomBlocks(result.bottoms);
-                    this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
-                    this.stage.ClearCountdown(ClearType.ShootingStar);
-                } finally {
-                    _UnlockAll();
+                for (var i=0; i<=loopCount; i++ )
+                {
+                    match = new SpecialMatch(this.stage, excludedBlocks);
+                    result = match.Analyse(me,i);
+                    if (AudioController.IsSoundEffect)
+                        this.audioUseSpecialBlock.Play();
+                    
+                    _AttackBottomBlock(me);
+                    _AddLock(result.cells1);
+                    _beginLock();
+                    try {
+                        // 마지막일때 사라지게 수정
+                        if (i == loopCount)
+                        {
+                            this.stage.RemoveBlock(me);
+                        }
+                        _AttackBlocks(result.cells1, ref specialCells);
+                        _AttackWalls(result.walls);
+                        // 연쇄폭발 대기시간
+                        yield return new WaitForSeconds(0.2f);
+                        // _RemoveBottomBlocks(result.bottoms);
+                        this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
+                        this.stage.ClearCountdown(ClearType.ShootingStar);
+                    } finally {
+                        _UnlockAll();
+                    }
                 }
                 break;
 
@@ -2238,6 +2294,8 @@ public class StageController : BaseController
 
     public IEnumerator SwapBlocks(Cell[] cells)
     {
+        specialBlockState = SavedPosState.Swap;
+        
         const float duration = 0.15f;
 
         // 셀 하나를 터치 했을 경우, 특수블록의 경우임.
@@ -2466,6 +2524,9 @@ public class StageController : BaseController
             BlockType targetBlockType = youNormal.block.type;
             youNormal.block.attr = BlockAttr.Movable;
             List<Block> excludedBlocks = null;
+            
+            GetFindClickPos(cells[0], cells[1],null, result);
+            
             if (null != result) {
                 // 노말블럭을 삭제해주고
                 Block newSpecialBlock = this.AttackNormal(result);
@@ -2554,7 +2615,7 @@ public class StageController : BaseController
                 NormalMatch match = new NormalMatch(this.stage);
                 List<NormalMatchResult> results = match.Analyse(cells);
                 
-                GetFindClickPos(results,cells[0], cells[1]);
+                GetFindClickPos(cells[0], cells[1],results,null);
                 if (null != results)
                 {
                     this.lastWeedsCount = 0;
@@ -2647,6 +2708,7 @@ public class StageController : BaseController
             }
             return true;
         }
+        specialBlockState = SavedPosState.Idle;
     }
 
     private IEnumerator ShootMissile(Cell fromCell, Cell toCell)
@@ -2726,7 +2788,7 @@ public class StageController : BaseController
         });
     }
 
-    private void GetFindClickPos(List<NormalMatchResult> results,Cell from, Cell to)
+    private void GetFindClickPos(Cell from, Cell to, List<NormalMatchResult> results = null, NormalMatchResult specialResult = null)
     {
         if (results != null)
         {
@@ -2737,7 +2799,21 @@ public class StageController : BaseController
                     if ((cell.col == from.col && cell.row == from.row) ||
                         (cell.col == to.col && cell.row == to.row))
                     {
-                        movedSavePos = new Vector2(cell.row, cell.col);
+                        specialBlockSpawnPosition.Add(new Vector2(cell.row, cell.col));
+                    }
+                }
+            }
+        }
+        else
+        {
+            if (specialResult != null)
+            {
+                foreach (var cell in specialResult.cells)
+                {
+                    if ((cell.col == from.col && cell.row == from.row) ||
+                        (cell.col == to.col && cell.row == to.row))
+                    {
+                        specialBlockSpawnPosition.Add(new Vector2(cell.row, cell.col));
                     }
                 }
             }

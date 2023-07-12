@@ -92,7 +92,7 @@ namespace Artistar.Puzzle.Core
 
         // 특수블럭이 터졌을 때 영향받는 셀을 얻는다.
         // targetBlockType는 미롤볼을 이동해서 선택한 셀을 말한다.
-        public SpecialMatchResult Analyse(Cell me, BlockType mirrorballTargetBlockType = BlockType.None)
+        public SpecialMatchResult Analyse(Cell me,int shootingStarLoopCount=0, BlockType mirrorballTargetBlockType = BlockType.None)
         {
             SpecialMatchResult result = new SpecialMatchResult();
             BlockType type = null != me.block ? me.block.type : BlockType.None;
@@ -133,7 +133,7 @@ namespace Artistar.Puzzle.Core
                     break;
                 // 전체 블럭의 모든 블럭을 터트린다.
                 case BlockType.ShootingStar:
-                    result.cells1 = this.GetFinale(me);
+                    result.cells1 = this.GetFinale(me,shootingStarLoopCount);
                     result.walls = this.GetFinaleForWall(me);
                     // result.bottoms = this.GetFinaleForBottom(me);
                     break;
@@ -563,6 +563,7 @@ namespace Artistar.Puzzle.Core
             return cells;
         }
 
+        // 기존 피날레 폭발 버전 ( 전체 한번에 터짐 )
         private List<Cell> GetFinale(Cell me)
         {
             // 살아 있는 모든 셀을 얻는다.
@@ -571,6 +572,22 @@ namespace Artistar.Puzzle.Core
                 for (int n = 0; n<s.colCount; n++)
                     this.CheckAdd(me, cells, s.cells[m, n]);
             return cells;
+        }
+        
+        // 피날레 연쇄 폭발 버전 ( 한줄씩 여러번 터지게 수정 )
+        private List<Cell> GetFinale(Cell me,int width)
+        {
+            var cells = new List<Cell>();
+            //int w = width / 2;
+            int rmin = Math.Max(me.row - width, 0);
+            int rmax = Math.Min(me.row + width, (int)s.rowCount - 1);
+            int cmin = Math.Max(me.col - width, 0);
+            int cmax = Math.Min(me.col + width, (int)s.colCount - 1);
+            for (int m = rmin; m<=rmax; m++)
+            for (int n = cmin; n<=cmax; n++)
+                this.CheckAdd(me, cells, s.cells[m, n]);
+                
+            return 0 < cells.Count ? cells : null;
         }
 
         private List<WallResult> GetFinaleForWall(Cell me)
@@ -709,7 +726,11 @@ namespace Artistar.Puzzle.Core
                                                 (ClearType.Puddle == ct && BlockType.Puddle == cell.bottomBlock.type)) &&
                                             -1 == cells.IndexOf(cell))
                                         {
-                                            ms.Add(cell);
+                                            // 트로피 타겟 제외
+                                            if (cell.block is { IsNotDestroyAble: false })
+                                            {
+                                                ms.Add(cell);
+                                            }
                                         }
                                         break;
                                     // 탑블록
@@ -719,7 +740,11 @@ namespace Artistar.Puzzle.Core
                                             BlockType.Barricade == cell.topBlock.type &&
                                             -1 == cells.IndexOf(cell))
                                         {
-                                            ms.Add(cell);
+                                            // 트로피 타겟 제외
+                                            if (cell.block is { IsNotDestroyAble: false })
+                                            {
+                                                ms.Add(cell);
+                                            }
                                         }
                                         break;
                                     // 미들블록

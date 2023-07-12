@@ -1,20 +1,19 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using com.snowballs.SWHJ.presenter;
 using EnhancedUI.EnhancedScroller;
-using Newtonsoft.Json.Linq;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BeforeStartTestStagePopup : Popup, IEnhancedScrollerDelegate
 {
     private List<BeforeStartTestStageRowGroupView.Params> _data;
     public float cellViewSize;
     
-    [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
     private string NORMAL_STAGE_PATH;
@@ -22,10 +21,19 @@ public class BeforeStartTestStagePopup : Popup, IEnhancedScrollerDelegate
 
     private List<string> normalStagePaths;
     private List<string> starWayStagePaths;
+    
+    [SerializeField] 
+    private TMPro.TMP_Dropdown dropdownMenu;
 
-    [SerializeField] private GameObject step1Modal;
-    [SerializeField] private GameObject step2Modal;
+    [SerializeField] 
+    private TMPro.TMP_InputField inputMenu;
 
+    [SerializeField] 
+    private Button startButton;
+
+    [SerializeField] 
+    private TMPro.TextMeshProUGUI warningText;
+    
     public new class Params : Popup.Params
     {
         
@@ -37,11 +45,6 @@ public class BeforeStartTestStagePopup : Popup, IEnhancedScrollerDelegate
         this.STARWAY_STAGE_PATH = AssetPathController.PATH_FOLDER_ASSETS + "Assets/STAGES/STARWAY/";
         
         base.OnOpen();
-        
-        this.step1Modal.SetActive(true);
-        this.step2Modal.SetActive(false);
-
-        this.scroller.Delegate = this;
     }
 
     public int GetNumberOfCells(EnhancedScroller scroller)
@@ -64,82 +67,46 @@ public class BeforeStartTestStagePopup : Popup, IEnhancedScrollerDelegate
         return cellView;
     }
 
-    public void OnClickCategory(int index = 0)
+    public void OnClickStartButton()
     {
-        this.step2Modal.SetActive(true);
-        this.LoadData((STAGEMODE)index);
-    }
-
-    private void LoadData(STAGEMODE stagemode = STAGEMODE.NORMAL)
-    {
-        var pB = paramBuffer as Params;
-        this._data = new List<BeforeStartTestStageRowGroupView.Params>();
-
-        string[] filePaths;
-        List<List<string>> slicedList;
+        var inputField = this.inputMenu.GetComponent<TMP_InputField>();
+        int stageNumber = -1;
+        var stageType = this.dropdownMenu.value;
         
-        switch (stagemode)
+        int.TryParse(inputField.text, out stageNumber);
+
+        if (stageType == -1)
         {
-            case STAGEMODE.NORMAL:
-                var subDirectories = Directory.GetDirectories(this.NORMAL_STAGE_PATH);
-                foreach (string subDirectory in subDirectories)
-                {
-                    this.normalStagePaths = new List<string>();
-                    
-                    filePaths = Directory.GetFiles(subDirectory);
-                    foreach (string filePath in filePaths)
-                    {
-                        this.normalStagePaths.Add(filePath);
-                    }
-                    slicedList = this.normalStagePaths.Slice(4);
-                    foreach (var subList in slicedList)
-                    {
-                        BeforeStartTestStageRowGroupView.Params rowGroupParam = 
-                            new BeforeStartTestStageRowGroupView.Params();
-                        rowGroupParam.filePaths.AddRange(subList);
-                        rowGroupParam.onClick = this.OnClickStageButton;
-                        rowGroupParam.stageMode = STAGEMODE.NORMAL;
-                        this._data.Add(rowGroupParam);
-                    }
-                }
-                break;
-            case STAGEMODE.STARWAY:
-                this.starWayStagePaths = new List<string>();
-                filePaths = Directory.GetFiles(this.STARWAY_STAGE_PATH);
-                foreach (string filePath in filePaths)
-                {
-                    this.starWayStagePaths.Add(filePath);
-                }
-                
-                slicedList = this.starWayStagePaths.Slice(4);
-                foreach (var subList in slicedList)
-                {
-                    BeforeStartTestStageRowGroupView.Params rowGroupParam = 
-                        new BeforeStartTestStageRowGroupView.Params();
-                    rowGroupParam.filePaths.AddRange(subList);
-                    rowGroupParam.onClick = this.OnClickStageButton;
-                    rowGroupParam.stageMode = STAGEMODE.STARWAY;
-                    this._data.Add(rowGroupParam);
-                }
-                break;
+            warningText.text = "stage 번호를 입력해주세요";
+            return;
         }
-        this.scroller.ReloadData();
+        
+        if(!SBDataSheet.Instance.StageInfo.ContainsCode(stageNumber))
+        {
+            warningText.text = "해당 stage 파일을 찾을 수 없습니다.";
+            return;
+        }
+        
+        string fileFullPath = AssetPathController.PATH_FOLDER_ASSETS + 
+                              SBDataSheet.Instance.StageInfo[stageNumber].CollectionAddress;
+
+        if (!File.Exists(fileFullPath))
+        {
+            warningText.text = "해당 stage 파일을 찾을 수 없습니다.";
+            return;
+        }
+        
+        STAGEMODE selectedMode = (STAGEMODE)stageType;
+        OnClickStageButton(selectedMode, stageNumber);
     }
 
-    private void OnClickStageButton(STAGEMODE stagemode, string path)
+    private void OnClickStageButton(STAGEMODE stagemode, int stageNumber)
     {
         this.OnTriggerOk();
-        
-        SBDebug.Log($"<color=yellow>On Click Stage Button : {path}</color>");
-        string stageNoStr = Path.GetFileNameWithoutExtension(path).Split('_')[1];
-        SBDebug.Log($"fileName : {stageNoStr}");
-
-        Int32 stageNo = -1;
-        Int32.TryParse(stageNoStr, out stageNo);
 
         StageMode stageMode = stagemode == STAGEMODE.NORMAL ? StageMode.NORMAL : StageMode.CHALLENGE;
-        StageDto stageDto = new StageDto(stageMode, stageNo);
-        InGameController.selectedStageNo = stageNo;
+        StageDto stageDto = new StageDto(stageMode, stageNumber);
+        InGameController.selectedStageNo = stageNumber;
         InGameController.selectedStageDto = stageDto;
         InGameController.isTestStageMode = true;
         InGameController.isScoreModeSelected = false;

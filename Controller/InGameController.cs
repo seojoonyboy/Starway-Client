@@ -85,6 +85,10 @@ public class InGameController : BaseController
     public Material MaterialGrey => this.materialGrey;
 
     [SerializeField] private GameObject skillGaugeMaxEffect;
+    [SerializeField] private ParticleSystem skillGaugeUpEffect;
+    
+    // 전 수치 저장용
+    private float skillFeverNum = 0;
     private bool _canSkillActive = false;
     public bool CanSkillActive => this._canSkillActive;
 
@@ -2190,6 +2194,12 @@ public class InGameController : BaseController
         ratio = Mathf.Min(1.0f, ratio);
         Image gaugeImage = SkillBar.GetComponent<Image>();
 
+        // 게이지의 변화가 있거나 게이지가 0이 아닐때 이펙트 발생
+        if (!ratio.Equals(skillFeverNum) && ratio != 0)
+            PlaySkillGaugeEffect();
+        
+        skillFeverNum = ratio;
+        
         gaugeImage.fillAmount = ratio;
       //  var transform1 = gaugeImage.transform;
       //  Vector2 localScale = transform1.localScale;
@@ -2209,6 +2219,16 @@ public class InGameController : BaseController
             {
                 CommonProcessController.PlayVoice(AudioController.VoiceBundle.SkillGaugeMax);
             }
+        }
+    }
+    
+    private void PlaySkillGaugeEffect()
+    {
+        if (skillGaugeUpEffect != null)
+        {
+            skillGaugeUpEffect.transform.localPosition =
+                new Vector3((((float)this.stage.skillFever / (float)this.stage.skillFeverMax) * 2.84f)+0.23f , 0, 0);
+            skillGaugeUpEffect.Play();
         }
     }
 
