@@ -30,6 +30,7 @@ public class BlockController : BaseController
     private GameObject blockObject = null;
     public GameObject BlockObject => this.blockObject;
 
+    //Test
     [HideInInspector]
     public static int gravityCount = 0;
     private bool isGraviting = false;
