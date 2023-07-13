@@ -544,25 +544,23 @@ public static class CommonProcessController
 
     public static void PlayButtonSound()
     {
-        GameScene.Instance.PlaySoundEffect(AudioController.SoundEffect.Button);
+        GameScene.Instance.PlaySoundEffect("Common", 0);
     }
 
-    public static void PlayEffectSound(AudioController.SoundEffect effect)
+    public static void PlayEffectSound(string sheetName, int id)
     {
-        GameScene.Instance.PlaySoundEffect(effect);
+        GameScene.Instance.PlaySoundEffect(sheetName, id);
     }
 
-    public static void PlayEffectSound(AudioController.SoundEffect effect, Action onFinished)
+    public static void PlayEffectSound(string sheetName, int id, Action onFinished)
     {
-        GameScene.Instance.PlaySoundEffect(effect, onFinished);
+        GameScene.Instance.PlaySoundEffect(sheetName, id, onFinished);
     }
 
     public static void PlayVoice(AudioController.VoiceBundle voice)
     {
         GameScene.Instance.PlayVoice(voice);
     }
-
-
 
     public enum TimeStringType
     {

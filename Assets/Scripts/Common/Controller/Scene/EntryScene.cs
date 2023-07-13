@@ -55,7 +55,6 @@ namespace com.snowballs.SWHJ.presenter
             this.mainSceneView.BindEvent(EntryView.EVENT.OnSelectServer, (evt, arg) =>
             {
                 this.SelectServer((string)arg);
-                
                 this.SetState(STATE.ResizingCanvas);
                 this.ResizingCanvas();
             });
@@ -87,6 +86,8 @@ namespace com.snowballs.SWHJ.presenter
                 
                 this.SetState(STATE.SelectServer);
                 this.WaitSelectServer();
+                
+                GameScene.Instance.AudioController.ReadAudioExcelSheetData();
             }
 #endif
         }

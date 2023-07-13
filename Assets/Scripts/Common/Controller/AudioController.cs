@@ -3,7 +3,11 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using AYellowpaper.SerializedCollections;
 using com.snowballs.SWHJ.client.model;
+using ExcelDataReader;
 using UnityEngine;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
@@ -14,30 +18,19 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioClip[] audioBGMClips;
 
     [SerializeField] private AudioSource audioSoundEffect;
-    [SerializeField] private AudioClip[] audioSoundEffectClips;
 
     [SerializeField] private AudioSource audioVoice;
     [SerializeField] private AudioClip[] audioVoiceClips;
 
     List<VoiceResource> voiceList;
-
-    const string SnowBallsPath = "Sounds/Entry/{0}/snowballs";
-    const string PartnerPath = "Sounds/Entry/{0}/partner";
-    const string TitlePath = "Sounds/Entry/{0}/game_title";
     const string TitleDefaultBGM = "Sounds/ateez_loading_master";
 
+    [SerializedDictionary("Sheet Name", "Sheet List")]
+    public SerializedDictionary<string, List<AudioSheetData>> audioDict;
+    
     public void Awake()
     {
         int randomCode = Random.Range(1, 9);
-
-        var snowballs = Resources.Load<AudioClip>(string.Format(SnowBallsPath, randomCode));
-        this.audioSoundEffectClips[(int)SoundEffect.Snowballs] = snowballs;
-
-        var partner = Resources.Load<AudioClip>(string.Format(PartnerPath, randomCode));
-        this.audioSoundEffectClips[(int)SoundEffect.Partner] = partner;
-
-        var game_title = Resources.Load<AudioClip>(string.Format(TitlePath, randomCode));
-        this.audioSoundEffectClips[(int)SoundEffect.GameTitle] = game_title;
 
         StartCoroutine(InitTitleBGM());
     }
@@ -60,20 +53,6 @@ public class AudioController : MonoBehaviour
         Lobby,
         InGame,
     }
-
-    public enum SoundEffect
-    {
-        Button,
-        GachaVideo,
-        Gacha_1,
-        Gacha_2,
-        Partner,
-        Snowballs,
-        GameTitle,
-        CardLight,
-        StartButton,
-    }
-
 
     public enum VoiceBundle
     {
@@ -129,12 +108,6 @@ public class AudioController : MonoBehaviour
                     break;
             }
         }
-    }
-
-    IEnumerator PlayAfterSec(AudioSource clip, float waitSec)
-    {
-        yield return new WaitForSeconds(waitSec);
-        clip.Play();
     }
 
     public IEnumerator InitTitleBGM()
@@ -235,33 +208,49 @@ public class AudioController : MonoBehaviour
         IsSoundEffect = true;
     }
 
-    public void PlaySoundEffect(SoundEffect se)
+    public void PlaySoundEffect(string sheetName, int id)
     {
         if (IsSoundEffect)
         {
-            this.audioSoundEffect.clip = audioSoundEffectClips[(int)se];
-            audioSoundEffect.Play();
+            try
+            {
+                this.audioSoundEffect.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                this.audioSoundEffect.Play();
+            }
+            catch (Exception ex)
+            {
+                SBDebug.Log(
+                    string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
+                );
+            }
         }
     }
 
-    public void PlaySoundEffect(SoundEffect se, Action onFinished)
+    public void PlaySoundEffect(string sheetName, int id, Action onFinished)
     {
         if (IsSoundEffect)
         {
-            this.audioSoundEffect.clip = audioSoundEffectClips[(int)se];
-            audioSoundEffect.Play();
-
-            CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSoundEffect.clip.length));
-        }
-        else
-        {
-            onFinished?.Invoke();
-        }
-
-        IEnumerator _InvokeAfter(Action cb, float sec)
-        {
-            yield return new WaitForSeconds(sec);
-            cb?.Invoke();
+            try
+            {
+                this.audioSoundEffect.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                this.audioSoundEffect.Play();
+                
+                CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSoundEffect.clip.length));
+            }
+            catch (Exception ex)
+            {
+                SBDebug.Log(
+                    string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
+                );
+                
+                onFinished?.Invoke();
+            }
+            
+            IEnumerator _InvokeAfter(Action cb, float sec)
+            {
+                yield return new WaitForSeconds(sec);
+                cb?.Invoke();
+            }
         }
     }
 
@@ -328,7 +317,6 @@ public class AudioController : MonoBehaviour
         Infolist = Infolist.FindAll(x => x.artistVoice.ArtistCode == artistCode);
 
         int index = Random.Range(0, Infolist.Count);
-
         var data = Infolist[index];
 
         string path = AssetPathController.PATH_FOLDER_ASSETS + data.voiceResource.Address;
@@ -471,5 +459,99 @@ public class AudioController : MonoBehaviour
         audioBGM.volume = value;
     }
 
+    public bool ReadAudioExcelSheetData()
+    {
+        try
+        {
+            audioDict = new SerializedDictionary<string, List<AudioSheetData>>();
+        
+            string filePath = Application.streamingAssetsPath + "/AudioSheets.xlsx";
+            var fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            IExcelDataReader reader = ExcelReaderFactory.CreateReader(fileStream, new ExcelReaderConfiguration());
+        
+            var dataSet = reader.AsDataSet();
 
+            foreach (DataTable table in dataSet.Tables)
+            {
+                string sheetName = table.TableName;
+                if(sheetName.ToLower().Contains("asset_")) continue;
+            
+                List<AudioSheetData> dataList = new List<AudioSheetData>();
+
+                for (int i = 0; i < table.Rows.Count; i++)
+                {
+                    if (i == 0) continue;
+
+                    string code = table.Rows[i][0].ToString();
+                    string keyName = table.Rows[i][1].ToString();
+                    string path = table.Rows[i][2].ToString();
+
+                    AudioSheetData sheetData = new AudioSheetData(code, keyName, path);
+                    dataList.Add(sheetData);
+                }
+            
+                this.audioDict.Add(sheetName, dataList);
+            }
+        
+            return true;
+        }
+        catch (Exception ex)
+        {
+            SBDebug.LogWarning("Audio Controller Init Error : " + ex.Message);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// AudioSheets.xlsx 파일 기준으로 해당하는 AudioClip을 찾아 반환
+    /// </summary>
+    /// <param name="key1">시트 이름</param>
+    /// <param name="key2">시트 내부 KeyName 컬럼 값</param>
+    /// <returns>AudioClip 음원 파일</returns>
+    public AudioClip GetTargetAudioClip(string key1, string key2)
+    {
+        if (this.audioDict == null) return null;
+        if (!this.audioDict.ContainsKey(key1)) return null;
+
+        var targetAudioSheet = this.audioDict[key1].Find(x => x.keyName == key2);
+        if (targetAudioSheet == null) return null;
+        
+        return targetAudioSheet.audioClip;
+    }
+
+    /// <summary>
+    /// AudioSheets.xlsx 파일 기준으로 해당하는 AudioClip을 찾아 반환
+    /// </summary>
+    /// <param name="key">시트 이름</param>
+    /// <param name="code">시트 내부 ID 컬럼 값</param>
+    /// <returns>AudioClip 음원 파일</returns>
+    public AudioClip GetTargetAudioClip(string key, int code)
+    {
+        if (this.audioDict == null) return null;
+        if (!this.audioDict.ContainsKey(key)) return null;
+
+        var targetAudioSheet = this.audioDict[key].Find(x => x.ID == code);
+        if (targetAudioSheet == null) return null;
+        
+        return targetAudioSheet.audioClip;
+    }
+}
+
+[System.Serializable]
+public class AudioSheetData
+{
+    public Int32 ID;
+    public string keyName;
+    public string path;
+
+    public AudioClip audioClip;
+    
+    public AudioSheetData(string code, string keyName, string path)
+    {
+        Int32.TryParse(code, out this.ID);
+        this.keyName = keyName;
+        this.path = path;
+            
+        this.audioClip = Resources.Load(this.path) as AudioClip;
+    }
 }

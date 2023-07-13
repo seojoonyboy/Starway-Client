@@ -216,7 +216,7 @@ public class GachaPopup : Popup
     {
         TurnOffEffect();
         
-        CommonProcessController.PlayEffectSound(AudioController.SoundEffect.CardLight);
+        CommonProcessController.PlayEffectSound("Card", 0);
 
         // GameScene.Instance.ShowGlitch();
 
