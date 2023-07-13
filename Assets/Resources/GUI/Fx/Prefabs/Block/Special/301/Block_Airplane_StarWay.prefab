@@ -179,9 +179,6 @@ MonoBehaviour:
   - {fileID: 5495470314917304988}
   - {fileID: 725669767425387793}
   - {fileID: 7969498769597279540}
-  firstObj: {fileID: 0}
-  secondObj: {fileID: 7894724504728516607}
-  thirdObj: {fileID: 4570621671709705356}
   mainImage: {fileID: 1548198414679880010}
 --- !u!1 &1548198414679880010
 GameObject:
@@ -5306,7 +5303,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3024488387326897979
 RectTransform:
   m_ObjectHideFlags: 0

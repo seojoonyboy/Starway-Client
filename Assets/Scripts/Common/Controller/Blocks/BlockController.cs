@@ -68,6 +68,7 @@ public class BlockController : BaseController
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
         sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
         
+        // 스프라이트 렌더러 안보이게 임시 처리
         if (block.IsSpecial)
             sr.enabled = false;
         
@@ -130,6 +131,7 @@ public class BlockController : BaseController
         }
 
         // 생성 이팩트
+        // 애니메이션이 사라지면서 clip.length 대신 임의의 값 으로 수정
         GameObject prefabCreation = null;
         switch (block.type) {
             case BlockType.Rocket:
@@ -209,6 +211,7 @@ public class BlockController : BaseController
             GameObject prefabObjectCreation = Instantiate(prefabOrigin, self.blockObject.transform);
             Canvas canvas = prefabObjectCreation.GetComponent<Canvas>();
             canvas.overrideSorting = true;
+            // Default로 통일
             canvas.sortingLayerName = "Default";
             prefabObjectCreation.transform.localPosition = Vector3.zero;
 
@@ -444,6 +447,7 @@ public class BlockController : BaseController
                 tick += Time.deltaTime;
                 int quotient = (int)Math.Truncate(tick/2f);
                 float remainder = (tick/2f) % 1f;
+                // Unit per 조절하면서 수정
                 float upfloating = 0 == (quotient % 2) ? this.Linear(0f, 10.0f, remainder) : this.Linear(10.0f, 0f, remainder);
                 float scale = 0 == (quotient % 2) ? this.Linear(1f, 1.04f, remainder) : this.Linear(1.04f, 1f, remainder);
                 t.localPosition = new Vector3(0, upfloating, 0);
