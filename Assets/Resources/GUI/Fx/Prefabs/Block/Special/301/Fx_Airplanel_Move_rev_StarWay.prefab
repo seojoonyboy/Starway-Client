@@ -9996,7 +9996,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 40
+      scalar: 90
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -10314,7 +10314,7 @@ ParticleSystem:
     randomizeRotationDirection: 0
     maxNumParticles: 1000
     customEmitterVelocity: {x: 0, y: 0, z: 0}
-    size3D: 1
+    size3D: 0
     rotation3D: 1
     gravityModifier:
       serializedVersion: 2
@@ -10688,7 +10688,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 3
+        scalar: 10
         minScalar: 0
         maxCurve:
           serializedVersion: 2
@@ -13714,7 +13714,7 @@ ParticleSystem:
     lifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.15
+      scalar: 0.175
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -13842,7 +13842,7 @@ ParticleSystem:
     widthOverTrail:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2.5
+      scalar: 4
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -13899,8 +13899,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 0.7606493, b: 0, a: 1}
-        key1: {r: 0.8207547, g: 0.47543716, b: 0, a: 1}
+        key0: {r: 1, g: 0.9363635, b: 0.2783019, a: 1}
+        key1: {r: 0.9150943, g: 0.5388788, b: 0.02158241, a: 1}
         key2: {r: 1, g: 0.03096059, b: 0, a: 0}
         key3: {r: 0.31132078, g: 0.09031888, b: 0, a: 0}
         key4: {r: 0.9198113, g: 0.9881181, b: 1, a: 0}
