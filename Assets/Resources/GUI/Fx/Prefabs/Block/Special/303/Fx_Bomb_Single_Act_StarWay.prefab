@@ -4903,7 +4903,7 @@ GameObject:
   - component: {fileID: 8457311265238167940}
   - component: {fileID: 507865305560654834}
   m_Layer: 5
-  m_Name: flame (1)
+  m_Name: explode_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4920,8 +4920,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5659880232787906746}
+  m_Children: []
   m_Father: {fileID: 8783276408791933297}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -9743,7 +9742,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 12
+  m_SortingOrder: 21
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -24441,7 +24440,7 @@ GameObject:
   - component: {fileID: 7714992570535333623}
   - component: {fileID: 7668475492718094819}
   m_Layer: 5
-  m_Name: flame (3)
+  m_Name: explode_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24459,8 +24458,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3952129973916776289}
-  m_RootOrder: 0
+  m_Father: {fileID: 8783276408791933297}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &7714992570535333623
 ParticleSystem:
@@ -29280,7 +29279,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 13
+  m_SortingOrder: 22
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -29323,7 +29322,7 @@ GameObject:
   - component: {fileID: 6353561695521579402}
   - component: {fileID: 7633085093561823502}
   m_Layer: 5
-  m_Name: flame (2)
+  m_Name: explode_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29342,7 +29341,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8783276408791933297}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &6353561695521579402
 ParticleSystem:
@@ -34205,7 +34204,7 @@ GameObject:
   - component: {fileID: 1862694359431232766}
   - component: {fileID: 8719348668493559826}
   m_Layer: 5
-  m_Name: flame
+  m_Name: explode_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34224,7 +34223,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3952129973916776289}
+  - {fileID: 5659880232787906746}
   - {fileID: 382693760127875939}
+  - {fileID: 455780233786819916}
   m_Father: {fileID: 4914227436166728332}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -39046,7 +39047,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 23
+  m_SortingOrder: 22
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -39089,7 +39090,7 @@ GameObject:
   - component: {fileID: 7683209743115138390}
   - component: {fileID: 5616015314458959035}
   m_Layer: 5
-  m_Name: paticle (1)
+  m_Name: explode_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39107,8 +39108,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4914227436166728332}
-  m_RootOrder: 8
+  m_Father: {fileID: 8783276408791933297}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &7683209743115138390
 ParticleSystem:
@@ -43928,7 +43929,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 12
+  m_SortingOrder: 21
   m_RenderMode: 1
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -53762,7 +53763,6 @@ Transform:
   - {fileID: 3451004912183729545}
   - {fileID: 5360924480534200727}
   - {fileID: 8783276408791933297}
-  - {fileID: 455780233786819916}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -63466,7 +63466,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 22
+  m_SortingOrder: 20
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
