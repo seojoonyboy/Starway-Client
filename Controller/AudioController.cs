@@ -317,7 +317,6 @@ public class AudioController : MonoBehaviour
         Infolist = Infolist.FindAll(x => x.artistVoice.ArtistCode == artistCode);
 
         int index = Random.Range(0, Infolist.Count);
-
         var data = Infolist[index];
 
         string path = AssetPathController.PATH_FOLDER_ASSETS + data.voiceResource.Address;

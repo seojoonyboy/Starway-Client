@@ -297,6 +297,7 @@ namespace com.snowballs.SWHJ.presenter
 
             yield return new WaitUntil(() => isFinished);
         }
+        
 
         private void OpenExceptionLogger()
         {
