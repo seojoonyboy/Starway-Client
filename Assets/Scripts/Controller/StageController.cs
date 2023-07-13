@@ -1836,6 +1836,27 @@ public class StageController : BaseController
         }
     }
 
+    private IEnumerator CheckThrophy()
+    {
+        foreach (Cell cell in this.stage.throphyTerminalCells) {
+            if (null != cell.block && BlockType.Trophy == cell.block.type) {
+                // 사운드 재생
+                if (AudioController.IsSoundEffect)
+                    this.audioRemoveBlock.Play();
+                if (this.stage.ClearCountdown(ClearType.Throphy))
+                {
+                    yield return new WaitForSeconds(0.1f);
+                    BlockController controller = this.FindBlockController(cell.block);
+                    if (null != controller)
+                        StartCoroutine(controller.Explode());
+                    this.stage.RemoveBlock(cell);
+                }
+                this.UpdateDashboard();
+                // flag = true;
+            }
+        }
+    }
+    
     public IEnumerator MatchAndGravity()
     {
         this.dirtyCount++;
@@ -1857,28 +1878,10 @@ public class StageController : BaseController
                     yield break;
 
                 this.isGraviting = true;
-                try {
-
-                    ////////// MATCHING //////////
-                    // 트로피가 밑에까지 왔는지 검출한다.
-                    foreach (Cell cell in this.stage.throphyTerminalCells) {
-                        if (null != cell.block && BlockType.Trophy == cell.block.type) {
-                            // 사운드 재생
-                            if (AudioController.IsSoundEffect)
-                                this.audioRemoveBlock.Play();
-                            if (this.stage.ClearCountdown(ClearType.Throphy))
-                            {
-                                yield return new WaitForSeconds(0.6f);
-                                //yield return new WaitForSeconds(0.4f);
-                                BlockController controller = this.FindBlockController(cell.block);
-                                if (null != controller)
-                                    StartCoroutine(controller.Explode());
-                                this.stage.RemoveBlock(cell);
-                            }
-                            this.UpdateDashboard();
-                            // flag = true;
-                        }
-                    }
+                try
+                {
+                    // 트로피가 빠져나가고 중력이 작용되도록 대기
+                    yield return CheckThrophy();
                     
                     this.isIdling = false;
 
