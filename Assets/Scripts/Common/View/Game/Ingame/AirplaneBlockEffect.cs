@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,10 +9,10 @@ public class AirplaneBlockEffect : MonoBehaviour
     //[SerializeField] private Animation createAnimation;
     [SerializeField] private GameObject explosionObj;
 
-    [SerializeField] private Canvas secondObj;
-    [SerializeField] private Canvas thirdObj;
+    [SerializeField] private List<GameObject> idleImage;
+    
     //[SerializeField] private GameObject createObj;
-    //[SerializeField] private Image mainImage;
+    [SerializeField] private GameObject mainImage;
 
     //public Image MainImage => this.mainImage;
     
@@ -26,8 +27,8 @@ public class AirplaneBlockEffect : MonoBehaviour
     public void OnCreate(Action cb)
     {
         //createAnimation.Stop();
-        SetCanvas();
-        
+        idleImage[3].SetActive(false);
+
         //this.createObj.SetActive(true);
         StartCoroutine(this._create(() =>
         {
@@ -35,10 +36,12 @@ public class AirplaneBlockEffect : MonoBehaviour
         }));
     }
 
-    public void SetCanvas()
+    public void ChangeImage()
     {
-        //secondObj.sortingLayerName = "ParticleEffect";
-        //thirdObj.sortingLayerName = "ParticleEffect";
+        for(int i=0; i<3; i++)
+            idleImage[i].SetActive(false);
+        
+        idleImage[3].SetActive(true);
     }
 
     public void OnExplosion(Action cb)
@@ -46,8 +49,8 @@ public class AirplaneBlockEffect : MonoBehaviour
         //mainImage.enabled = false;
         
         //this.createObj.SetActive(false);
+        mainImage.SetActive(false);
         this.explosionObj.SetActive(true);
-        SetCanvas();
 
         StartCoroutine(this._explode(() =>
         {
@@ -64,7 +67,7 @@ public class AirplaneBlockEffect : MonoBehaviour
 
     IEnumerator _explode(Action animFinished)
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.4f);
         animFinished?.Invoke();
     }
 }

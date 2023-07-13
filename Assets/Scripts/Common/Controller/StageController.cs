@@ -2746,7 +2746,7 @@ public class StageController : BaseController
 
         // 꼬리 이팩트
         AirplaneBlockEffect airplaneBlockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
-        airplaneBlockEffect.SetCanvas();
+        airplaneBlockEffect.ChangeImage();
         airplaneBlockEffect.OffAll();
         //airplaneBlockEffect.MainImage.enabled = true;
         prefabObject.transform.localScale = new Vector3(1f, 1f, 1f);
