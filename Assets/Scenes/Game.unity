@@ -2485,7 +2485,7 @@ MonoBehaviour:
   audioBGMClips:
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 8300000, guid: 449bc211d5e8058448eaa2635ff72909, type: 3}
+  - {fileID: 0}
   audioSoundEffect: {fileID: 677094782}
   audioSoundEffectClips:
   - {fileID: 8300000, guid: 3fae0a933a424fb48b2fcb7becd7e54a, type: 3}
@@ -2499,6 +2499,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c6f0febedc27de44bb8813656aeb9ff1, type: 3}
   audioVoice: {fileID: 1935744273}
   audioVoiceClips: []
+  audioDict:
+    _serializedList: []
+  temp:
+    ID: 0
+    keyName: 
+    path: 
 --- !u!81 &403333034
 AudioListener:
   m_ObjectHideFlags: 0
