@@ -98,8 +98,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnIngameBtn()
         {
-            //CommonProcessController.PlayButtonSound();
-            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.StartButton);
+            CommonProcessController.PlayEffectSound("Lobby", 0);
             this.DoEvent(EVENT.IngameBtnClicked);
         }
 

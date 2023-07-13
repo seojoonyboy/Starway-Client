@@ -234,7 +234,7 @@ namespace com.snowballs.SWHJ.presenter
         IEnumerator PlayVoiceAndBgm()
         {
             bool isFinished = false;
-            CommonProcessController.PlayEffectSound(AudioController.SoundEffect.GameTitle, () =>
+            CommonProcessController.PlayEffectSound("Intro", 2, () =>
             {
                 GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
                 isFinished = true;
