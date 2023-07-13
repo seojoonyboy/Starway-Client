@@ -2740,14 +2740,15 @@ public class StageController : BaseController
         GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
 
         // z-index 정리
-        Canvas canvas = prefabObject.AddComponent<Canvas>();
+        Canvas canvas = prefabObject.GetComponent<Canvas>();
         canvas.overrideSorting = true;
-        canvas.sortingLayerName = "ParticleEffect";
+        canvas.sortingLayerName = "Default";
 
         // 꼬리 이팩트
         AirplaneBlockEffect airplaneBlockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
+        airplaneBlockEffect.SetCanvas();
         airplaneBlockEffect.OffAll();
-        airplaneBlockEffect.MainImage.enabled = true;
+        //airplaneBlockEffect.MainImage.enabled = true;
         prefabObject.transform.localScale = new Vector3(1f, 1f, 1f);
         GameObject tailPrefab = IngameEffectPrefabLoader.Instance.GetPaperPlaneMovePrefab();
         GameObject tailObject = Instantiate(tailPrefab, prefabObject.transform);

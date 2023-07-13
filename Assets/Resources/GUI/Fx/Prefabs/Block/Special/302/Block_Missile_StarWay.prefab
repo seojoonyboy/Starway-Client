@@ -4824,7 +4824,7 @@ GameObject:
   - component: {fileID: 5810842094463884215}
   - component: {fileID: 184935763233491007}
   m_Layer: 0
-  m_Name: Blcok_Missile_StarWay
+  m_Name: Block_Missile_StarWay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -37,19 +37,19 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
             switch (blockType)
             {
                 case BlockType.PaperPlane:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Airplane_Block";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Block_Airplane_StarWay";
                     break;
                 case BlockType.Rocket:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Create_Missile";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Block_Missile_StarWay";
                     break;
                 case BlockType.Bomb:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Create_Bomb";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Block_Bomb_StarWay";
                     break;
                 case BlockType.Mirrorball:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Create_MirrorBall";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Block_MirrorBall_StarWay";
                     break;
                 case BlockType.ShootingStar:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Create_StarRay";
+                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Block_StarRay_StarWay";
                     break;
             }
 
