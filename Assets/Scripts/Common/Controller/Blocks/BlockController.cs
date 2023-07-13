@@ -68,6 +68,10 @@ public class BlockController : BaseController
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
         sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
         
+        // 스프라이트 렌더러 안보이게 임시 처리
+        if (block.IsSpecial)
+            sr.enabled = false;
+        
         if (block.type == BlockType.CardSkill)
         {
             GameObject skillBlock = Resources.Load("Blocks/CardSkill/SkillBlock") as GameObject;
@@ -127,6 +131,7 @@ public class BlockController : BaseController
         }
 
         // 생성 이팩트
+        // 애니메이션이 사라지면서 clip.length 대신 임의의 값 으로 수정
         GameObject prefabCreation = null;
         switch (block.type) {
             case BlockType.Rocket:
@@ -134,9 +139,8 @@ public class BlockController : BaseController
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject crossObj = CreateEffect(prefabCreation);
-                crossObj.transform.localScale = new Vector3(0.01f, 0.01f, 1);
-                float crossObjClipLength = crossObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(crossObjClipLength, () =>
+                //float crossObjClipLength = crossObj.GetComponent<Animation>().clip.length;
+                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
                 {
                     onFinishedCallback?.Invoke();
                     //crossObj.AddComponent<SelfDestroy>();
@@ -147,11 +151,12 @@ public class BlockController : BaseController
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject airplaneObj = CreateEffect(prefabCreation);
+                
                 AirplaneBlockEffect effectView = airplaneObj.GetComponent<AirplaneBlockEffect>();
                 effectView.OnCreate(() =>
                 {
                     onFinishedCallback?.Invoke();
-                    if(airplaneObj != null) airplaneObj.AddComponent<SelfDestroy>();
+                    //if(airplaneObj != null) airplaneObj.AddComponent<SelfDestroy>();
                 });
                 break;
             case BlockType.Mirrorball:
@@ -159,11 +164,11 @@ public class BlockController : BaseController
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject mirrorBallObj = CreateEffect(prefabCreation);
-                float mirrorBallClipLength = mirrorBallObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(mirrorBallClipLength, () =>
+                //float mirrorBallClipLength = mirrorBallObj.GetComponent<Animation>().clip.length;
+                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    if(mirrorBallObj != null) mirrorBallObj.AddComponent<SelfDestroy>();
+                    //if(mirrorBallObj != null) mirrorBallObj.AddComponent<SelfDestroy>();
                 }));
                 break;
             case BlockType.Bomb:
@@ -171,8 +176,8 @@ public class BlockController : BaseController
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject bombObj = CreateEffect(prefabCreation);
-                float bombObjClipLength = bombObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(bombObjClipLength, () =>
+                //float bombObjClipLength = bombObj.GetComponent<Animation>().clip.length;
+                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
                 {
                     onFinishedCallback?.Invoke();
                     // bombObj.AddComponent<SelfDestroy>();
@@ -183,11 +188,11 @@ public class BlockController : BaseController
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject finaleObj = CreateEffect(prefabCreation);
-                float finaleClipLength = finaleObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(finaleClipLength, () =>
+                // float finaleClipLength = finaleChildObj.GetComponent<Animtaor>().clip.length;
+                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    if(finaleObj != null) finaleObj.AddComponent<SelfDestroy>();
+                    //if(finaleObj != null) finaleObj.AddComponent<SelfDestroy>();
                 }));
                 break;
         }
@@ -204,9 +209,10 @@ public class BlockController : BaseController
         GameObject CreateEffect(GameObject prefabOrigin)
         {
             GameObject prefabObjectCreation = Instantiate(prefabOrigin, self.blockObject.transform);
-            Canvas canvas = prefabObjectCreation.AddComponent<Canvas>();
+            Canvas canvas = prefabObjectCreation.GetComponent<Canvas>();
             canvas.overrideSorting = true;
-            canvas.sortingLayerName = "ParticleEffect";
+            // Default로 통일
+            canvas.sortingLayerName = "Default";
             prefabObjectCreation.transform.localPosition = Vector3.zero;
 
             return prefabObjectCreation;
@@ -441,7 +447,8 @@ public class BlockController : BaseController
                 tick += Time.deltaTime;
                 int quotient = (int)Math.Truncate(tick/2f);
                 float remainder = (tick/2f) % 1f;
-                float upfloating = 0 == (quotient % 2) ? this.Linear(0f, 0.1f, remainder) : this.Linear(0.1f, 0f, remainder);
+                // Unit per 조절하면서 수정
+                float upfloating = 0 == (quotient % 2) ? this.Linear(0f, 10.0f, remainder) : this.Linear(10.0f, 0f, remainder);
                 float scale = 0 == (quotient % 2) ? this.Linear(1f, 1.04f, remainder) : this.Linear(1.04f, 1f, remainder);
                 t.localPosition = new Vector3(0, upfloating, 0);
                 t.localScale = new Vector3(scale, scale, 1);
