@@ -12,6 +12,7 @@ public class AirplaneBlockEffect : MonoBehaviour
     [SerializeField] private GameObject explosionObj;
     [SerializeField] private List<GameObject> idleImage;
     [SerializeField] private GameObject mainImage;
+    [SerializeField] private GameObject blockEffect;
     
     public void OffAll()
     {
@@ -32,6 +33,7 @@ public class AirplaneBlockEffect : MonoBehaviour
         for(int i=0; i<3; i++)
             idleImage[i].SetActive(false);
         
+        blockEffect.transform.localScale = new Vector3(75.0f, 75.0f, 75.0f);
         idleImage[3].SetActive(true);
     }
 
