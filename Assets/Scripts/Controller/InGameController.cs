@@ -673,6 +673,12 @@ public class InGameController : BaseController
     
     private void OpenGameOverPopup()
     {
+        if (isTestStageMode)
+        {
+            this.OnTestStageResult();
+            return;
+        }
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         GameScene.Instance.GoodsView.gameObject.SetActive(true);
         GameScene.Instance.GoodsView.OnPopupAppearMode();
@@ -1189,6 +1195,12 @@ public class InGameController : BaseController
     
     public void OnClickToLobby()
     {
+        if (isTestStageMode)
+        {
+            this.OnTestStageResult();
+            return;
+        }
+        
         stageController.lockInput = true;
         
         BroadcastTunnel<string, int>
