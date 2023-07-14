@@ -173,14 +173,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f405b016736ec9143b544d4e5b32ab18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  createAnimation: {fileID: 0}
   explosionObj: {fileID: 4609801743007044600}
   idleImage:
   - {fileID: 6251926157646807616}
   - {fileID: 5495470314917304988}
   - {fileID: 725669767425387793}
   - {fileID: 7969498769597279540}
-  mainImage: {fileID: 1548198414679880010}
+  mainObj: {fileID: 1548198414679880010}
   blockEffect: {fileID: 9128314143446282389}
+  createObj: {fileID: 0}
+  mainImage: {fileID: 1548198414679880010}
 --- !u!1 &1548198414679880010
 GameObject:
   m_ObjectHideFlags: 0
