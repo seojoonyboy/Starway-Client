@@ -9,18 +9,45 @@ public class AirplaneBlockEffect : MonoBehaviour
     // CreateEffect가 Prefab안에 적용 되면서 기존 오브젝트 변수 제거
     // Animation 불필요해지면서 제거
     
+    [SerializeField] private Animation createAnimation;
     [SerializeField] private GameObject explosionObj;
     [SerializeField] private List<GameObject> idleImage;
-    [SerializeField] private GameObject mainImage;
+    [SerializeField] private GameObject mainObj;
     [SerializeField] private GameObject blockEffect;
+    
+    [SerializeField] private GameObject createObj;
+    [SerializeField] private Image mainImage;
+    public Image MainImage => this.mainImage;
     
     public void OffAll()
     {
-        this.explosionObj.SetActive(false);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.explosionObj.SetActive(false);
+                break;
+            default:
+                createAnimation.Stop();
+                createAnimation.enabled = false;
+                this.explosionObj.SetActive(false);
+                this.createObj.SetActive(false);
+                break;
+                
+        }
     }
     
     public void OnCreate(Action cb)
     {
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                break;
+            default:
+                createAnimation.Stop();
+                this.createObj.SetActive(true);
+                break;
+        }
+        
         StartCoroutine(this._create(() =>
         {
             cb?.Invoke();
@@ -39,9 +66,17 @@ public class AirplaneBlockEffect : MonoBehaviour
 
     public void OnExplosion(Action cb)
     {
-        mainImage.SetActive(false);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                mainObj.SetActive(false);
+                break;
+            default:
+                mainImage.enabled = false;
+                this.createObj.SetActive(false);
+                break;
+        }
         this.explosionObj.SetActive(true);
-
         StartCoroutine(this._explode(() =>
         {
             cb?.Invoke();
@@ -50,13 +85,31 @@ public class AirplaneBlockEffect : MonoBehaviour
 
     IEnumerator _create(Action animFinished)
     {
-        yield return new WaitForSeconds(0.5f);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                yield return new WaitForSeconds(0.5f);
+                break;
+            default:
+                yield return new WaitUntil(() => createAnimation.isPlaying);
+                break;
+        }
+        
         animFinished?.Invoke();
     }
 
     IEnumerator _explode(Action animFinished)
     {
-        yield return new WaitForSeconds(0.4f);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                yield return new WaitForSeconds(0.4f);
+                break;
+            default:
+                yield return new WaitForSeconds(1.0f);
+                break;
+        }
+        
         animFinished?.Invoke();
     }
 }

@@ -67,10 +67,18 @@ public class BlockController : BaseController
         self.block = block;
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
         sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
-        
-        // 스프라이트 렌더러 안보이게 임시 처리
-        if (block.IsSpecial)
-            sr.enabled = false;
+
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO :
+                // 스프라이트 렌더러 안보이게 임시 처리
+                if (block.IsSpecial)
+                    sr.enabled = false;
+                break;
+            // 김강장
+            default: 
+                break;
+        }
         
         if (block.type == BlockType.CardSkill)
         {
@@ -139,12 +147,20 @@ public class BlockController : BaseController
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject crossObj = CreateEffect(prefabCreation);
-                //float crossObjClipLength = crossObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                
+                switch (CommonProcessController.GetNameString())
                 {
-                    onFinishedCallback?.Invoke();
-                    //crossObj.AddComponent<SelfDestroy>();
-                }));
+                    case CommonProcessController.KWONEUNBIINFO :
+                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        {
+                            onFinishedCallback?.Invoke();
+                            //crossObj.AddComponent<SelfDestroy>();
+                        }));
+                        break;
+                    default:
+                        SetSpecialAteez(block.type,crossObj, onFinishedCallback);
+                        break;
+                }
                 break;
             case BlockType.PaperPlane:
                 // Debug.Log("Create Fx_Create_Airplane_01");
@@ -156,7 +172,15 @@ public class BlockController : BaseController
                 effectView.OnCreate(() =>
                 {
                     onFinishedCallback?.Invoke();
-                    //if(airplaneObj != null) airplaneObj.AddComponent<SelfDestroy>();
+                    
+                    switch (CommonProcessController.GetNameString())
+                    {
+                        case CommonProcessController.KWONEUNBIINFO :
+                            break;
+                        default:
+                            DestroyAirplaneAteez(airplaneObj);
+                            break;
+                    }
                 });
                 break;
             case BlockType.Mirrorball:
@@ -164,36 +188,58 @@ public class BlockController : BaseController
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject mirrorBallObj = CreateEffect(prefabCreation);
-                //float mirrorBallClipLength = mirrorBallObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                
+                switch (CommonProcessController.GetNameString())
                 {
-                    onFinishedCallback?.Invoke();
-                    //if(mirrorBallObj != null) mirrorBallObj.AddComponent<SelfDestroy>();
-                }));
+                    case CommonProcessController.KWONEUNBIINFO :
+                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        {
+                            onFinishedCallback?.Invoke();
+                        }));
+                        break;
+                    default:
+                        SetSpecialAteez(block.type,mirrorBallObj, onFinishedCallback);
+                        break;
+                }
                 break;
             case BlockType.Bomb:
                 // Debug.Log("Create Fx_Create_Bomb_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject bombObj = CreateEffect(prefabCreation);
-                //float bombObjClipLength = bombObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                
+                switch (CommonProcessController.GetNameString())
                 {
-                    onFinishedCallback?.Invoke();
-                    // bombObj.AddComponent<SelfDestroy>();
-                }));
+                    case CommonProcessController.KWONEUNBIINFO :
+                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        {
+                            onFinishedCallback?.Invoke();
+                        }));
+                        break;
+                    default:
+                        SetSpecialAteez(block.type,bombObj, onFinishedCallback);
+                        break;
+                }
                 break;
             case BlockType.ShootingStar:
                 // Debug.Log("Create Fx_Create_StarRay_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject finaleObj = CreateEffect(prefabCreation);
-                // float finaleClipLength = finaleChildObj.GetComponent<Animtaor>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+
+                switch (CommonProcessController.GetNameString())
                 {
-                    onFinishedCallback?.Invoke();
-                    //if(finaleObj != null) finaleObj.AddComponent<SelfDestroy>();
-                }));
+                    case CommonProcessController.KWONEUNBIINFO :
+                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        {
+                            onFinishedCallback?.Invoke();
+                        }));
+                        break;
+                    default:
+                        finaleObj = CreateEffectAteez(prefabCreation);
+                        SetSpecialAteez(block.type,finaleObj, onFinishedCallback);
+                        break;
+                }
                 break;
         }
 
@@ -213,6 +259,17 @@ public class BlockController : BaseController
             canvas.overrideSorting = true;
             // Default로 통일
             canvas.sortingLayerName = "Default";
+            prefabObjectCreation.transform.localPosition = Vector3.zero;
+
+            return prefabObjectCreation;
+        }
+        
+        GameObject CreateEffectAteez(GameObject prefabOrigin)
+        {
+            GameObject prefabObjectCreation = Instantiate(prefabOrigin, self.blockObject.transform);
+            Canvas canvas = prefabObjectCreation.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingLayerName = "ParticleEffect";
             prefabObjectCreation.transform.localPosition = Vector3.zero;
 
             return prefabObjectCreation;
@@ -896,6 +953,59 @@ public class BlockController : BaseController
         this.blockObject.GetComponent<SpriteRenderer>().sprite = Resources.Load("Blocks/110/" + (int)block.type, typeof(Sprite)) as Sprite;
         this.name = "B-" + newBlock.ToString();
     }
+
+
+    #region ATEEZ
+
+    private static void SetSpecialAteez(BlockType type, GameObject specialObj,Action onFinishedCallback)
+    {
+        switch (type)
+        {
+            case BlockType.Rocket:
+                specialObj.transform.localScale = new Vector3(0.01f, 0.01f, 1);
+                float crossObjClipLength = specialObj.GetComponent<Animation>().clip.length;
+                
+                CoroutineTaskManager.AddTask(WaitForSec(crossObjClipLength, () =>
+                {
+                    onFinishedCallback?.Invoke();
+                    //crossObj.AddComponent<SelfDestroy>();
+                }));
+                break;
+            case BlockType.Mirrorball:
+                float mirrorBallClipLength = specialObj.GetComponent<Animation>().clip.length;
+                CoroutineTaskManager.AddTask(WaitForSec(mirrorBallClipLength, () =>
+                {
+                    onFinishedCallback?.Invoke();
+                    if(specialObj != null) specialObj.AddComponent<SelfDestroy>();
+                }));
+                break;
+            case BlockType.Bomb:
+                float bombObjClipLength = specialObj.GetComponent<Animation>().clip.length;
+                CoroutineTaskManager.AddTask(WaitForSec(bombObjClipLength, () =>
+                {
+                    onFinishedCallback?.Invoke();
+                    // bombObj.AddComponent<SelfDestroy>();
+                }));
+                break;
+            case BlockType.ShootingStar:
+                float finaleClipLength = specialObj.GetComponent<Animation>().clip.length;
+                CoroutineTaskManager.AddTask(WaitForSec(finaleClipLength, () =>
+                {
+                    onFinishedCallback?.Invoke();
+                    if(specialObj != null) specialObj.AddComponent<SelfDestroy>();
+                }));
+                break;
+        }
+    }
+
+    private static void DestroyAirplaneAteez(GameObject airplaneObj)
+    {
+        if(airplaneObj != null) airplaneObj.AddComponent<SelfDestroy>();
+    }
+    
+
+    #endregion
+    
 
     ////////////////// COORDINATION FUNCITONS //////////////////
 

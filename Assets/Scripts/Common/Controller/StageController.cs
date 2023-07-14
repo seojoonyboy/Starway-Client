@@ -2741,17 +2741,33 @@ public class StageController : BaseController
 
         // z-index 정리
         // Add => Get으로 변경
-        Canvas canvas = prefabObject.GetComponent<Canvas>();
-        canvas.overrideSorting = true;
-        // Default로 통일
-        canvas.sortingLayerName = "Default";
 
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                Canvas canvas = prefabObject.GetComponent<Canvas>();
+                canvas.overrideSorting = true;
+                // Default로 통일
+                canvas.sortingLayerName = "Default";
+                break;
+            default:
+                SetCanvasAteez(prefabObject);
+                break;
+        }
+        
         // 꼬리 이팩트
         AirplaneBlockEffect airplaneBlockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
         // 이미지 변경
-        airplaneBlockEffect.ChangeImage();
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                airplaneBlockEffect.ChangeImage();
+                break;
+            default:
+                airplaneBlockEffect.MainImage.enabled = true;
+                break;
+        }
         airplaneBlockEffect.OffAll();
-        //airplaneBlockEffect.MainImage.enabled = true;
         prefabObject.transform.localScale = new Vector3(1f, 1f, 1f);
         GameObject tailPrefab = IngameEffectPrefabLoader.Instance.GetPaperPlaneMovePrefab();
         GameObject tailObject = Instantiate(tailPrefab, prefabObject.transform);
@@ -2790,6 +2806,17 @@ public class StageController : BaseController
             Destroy(prefabObject);
         });
     }
+
+    #region ATEEZ
+
+    private void SetCanvasAteez(GameObject prefabObject)
+    {
+        Canvas canvas = prefabObject.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingLayerName = "ParticleEffect";
+    }
+
+    #endregion
 
     private void GetFindClickPos(Cell from, Cell to, List<NormalMatchResult> results = null, NormalMatchResult specialResult = null)
     {

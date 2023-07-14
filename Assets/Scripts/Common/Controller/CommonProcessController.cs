@@ -1166,8 +1166,26 @@ public static class CommonProcessController
     public const string KIMHOJOONG = "com.snowballs.sbswkimhj";
     public const string KANGDANIEL = "com.snowballs.sbswkangdaniel";
     public const string ATEEZ = "com.snowballs.sbswateez";
-    public const string KWONEUNBI = "com.snowballs.sbswkwoneb"; 
-
+    public const string KWONEUNBI = "com.snowballs.sbswkwoneb";
+    
+    public const string ATEEZINFO = "ATEEZ";
+    public const string KWONEUNBIINFO = "KWONEUNBI";
+    
+    // 패키지 명으로 프로젝트를 구분
+    public static string GetNameString()
+    {
+        string package = Application.identifier;
+        switch (package)
+        {
+            case ATEEZ:
+                return ATEEZINFO;
+            case KWONEUNBI:
+                return KWONEUNBIINFO;
+            default:
+                return ATEEZINFO;
+        }
+    }
+    
     #region GetStoreURL
     /// <summary>
     ///  스토어 URL 을 가져옴.

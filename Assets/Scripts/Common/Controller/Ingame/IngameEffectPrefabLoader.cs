@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using Artistar.Puzzle.Core;
 using UnityEngine;
 
@@ -34,22 +35,50 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
         GameObject GetSpecialBlockCreate(BlockType blockType)
         {
             string targetPath = string.Empty;
-            switch (blockType)
+            
+            // StringBuilder 쓰는게 좋아보인다..
+            
+            switch (CommonProcessController.GetNameString())
             {
-                case BlockType.PaperPlane:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Block_Airplane_StarWay";
+                case CommonProcessController.KWONEUNBIINFO :
+                    switch (blockType)
+                    {
+                        case BlockType.PaperPlane:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Block_Airplane_StarWay";
+                            break;
+                        case BlockType.Rocket:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Block_Missile_StarWay";
+                            break;
+                        case BlockType.Bomb:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Block_Bomb_StarWay";
+                            break;
+                        case BlockType.Mirrorball:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Block_MirrorBall_StarWay";
+                            break;
+                        case BlockType.ShootingStar:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Block_StarRay_StarWay";
+                            break;
+                    }
                     break;
-                case BlockType.Rocket:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Block_Missile_StarWay";
-                    break;
-                case BlockType.Bomb:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Block_Bomb_StarWay";
-                    break;
-                case BlockType.Mirrorball:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Block_MirrorBall_StarWay";
-                    break;
-                case BlockType.ShootingStar:
-                    targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Block_StarRay_StarWay";
+                default :
+                    switch (blockType)
+                    {
+                        case BlockType.PaperPlane:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Airplane_Block";
+                            break;
+                        case BlockType.Rocket:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Create_Missile";
+                            break;
+                        case BlockType.Bomb:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Create_Bomb";
+                            break;
+                        case BlockType.Mirrorball:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Create_MirrorBall";
+                            break;
+                        case BlockType.ShootingStar:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Create_StarRay";
+                            break;
+                    }
                     break;
             }
 
@@ -57,6 +86,11 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
             
             if (string.IsNullOrEmpty(targetPath)) { return null; }
             return Resources.Load<GameObject>(targetPath);
+        }
+
+        void GetPath()
+        {
+            
         }
     }
 
