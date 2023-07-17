@@ -235,6 +235,13 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
         GameObject prefab =  Resources.Load<GameObject>(prefabPath);
         return prefab;
     }
+    
+    public GameObject GetMirrorBallAbsorptionPrefab()
+    {
+        string prefabPath = SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/Fx_MirrorBall_Absorption_StarWay";
+        GameObject prefab =  Resources.Load<GameObject>(prefabPath);
+        return prefab;
+    }
 
     public static float GetEffectLifeTime(GameObject target)
     {
