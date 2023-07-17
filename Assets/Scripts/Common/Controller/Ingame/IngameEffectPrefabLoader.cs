@@ -61,24 +61,7 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
                     }
                     break;
                 default :
-                    switch (blockType)
-                    {
-                        case BlockType.PaperPlane:
-                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Airplane_Block";
-                            break;
-                        case BlockType.Rocket:
-                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Create_Missile";
-                            break;
-                        case BlockType.Bomb:
-                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Create_Bomb";
-                            break;
-                        case BlockType.Mirrorball:
-                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Create_MirrorBall";
-                            break;
-                        case BlockType.ShootingStar:
-                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Create_StarRay";
-                            break;
-                    }
+                    targetPath = SetSpecialBlockPathAteez(blockType);
                     break;
             }
 
@@ -92,6 +75,32 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
         {
             
         }
+    }
+
+    public string SetSpecialBlockPathAteez(BlockType blockType)
+    {
+        string targetPath = string.Empty;
+        
+        switch (blockType)
+        {
+            case BlockType.PaperPlane:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Airplane_Block";
+                break;
+            case BlockType.Rocket:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Create_Missile";
+                break;
+            case BlockType.Bomb:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Create_Bomb";
+                break;
+            case BlockType.Mirrorball:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Create_MirrorBall";
+                break;
+            case BlockType.ShootingStar:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Create_StarRay";
+                break;
+        }
+
+        return targetPath;
     }
 
     public GameObject GetBlockExplosionPrefab(BlockType blockType)
