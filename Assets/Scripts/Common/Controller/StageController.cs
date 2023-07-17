@@ -97,7 +97,7 @@ public class StageController : BaseController
     public float mirrorBallWaitTime = 0.3f;
     public float mirroBallSoulCreateTime = 0.1f;
     public float shootingStarWaitTime = 1.0f;
-    
+
     enum SavedPosState
     {
         Idle=0, // 평소상태 
@@ -1295,74 +1295,75 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        prefabObject = Instantiate(
-                    IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(), 
-                    BaseController.stageObject.transform);
-                prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
-                // 매칭 진행하고
-                match = new SpecialMatch(this.stage, excludedBlocks);
-                result = match.Analyse(me, 0 , targetBlockType);
-                _AddLock(result.cells1);
-                _beginLock();
-                try {
-                    if (null != result.cells1)
-                        foreach (Cell c in result.cells1) {
-                            _AttackBlock(c, ref specialCells);
-                            // _RemoveBottomBlock(c);
-                            if (AudioController.IsSoundEffect)
-                                this.audioRemoveBlock.Play();
+                            prefabObject = Instantiate(
+                        IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(), 
+                        BaseController.stageObject.transform);
+                        prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
+                        // 매칭 진행하고
+                        match = new SpecialMatch(this.stage, excludedBlocks);
+                        result = match.Analyse(me, 0 , targetBlockType);
+                            
+                        _AddLock(result.cells1);
+                        _beginLock();
+                                
+                        try {
+                            if (null != result.cells1)
+                            {
+                                Coroutine[] coroutines = new Coroutine[result.cells1.Count];
+                                for (var index = 0; index < result.cells1.Count; index++)
+                                {
+                                    var c = result.cells1[index];
+                                    _AttackBlock(c, ref specialCells);
+                                    // _RemoveBottomBlock(c);
+                                    if (AudioController.IsSoundEffect)
+                                        this.audioRemoveBlock.Play();
 
-                            // 미러볼 잔재 생성
-                            var soul=Instantiate(IngameEffectPrefabLoader.Instance.GetMirrorBallAbsorptionPrefab(), BaseController.stageObject.transform);
-                            soul.transform.localPosition = GetPositionByMatrix(c.row, c.col);
-                            soulObj.Add(soul);
-                            
-                            yield return new WaitForSeconds(mirroBallSoulCreateTime);
-                            
-                        }
-                    // 볼을 터트리고
-                    yield return new WaitForSeconds(0.2f);
-                    
-                    var soulCors = new List<Coroutine>();
-                    
-                    // 잔재 움직임 처리
-                    for (int i = 0; i < result.cells1.Count; i++)
-                        if (null != result.cells1 && i < result.cells1.Count) {
-                            Cell from = result.cells1[i];
-                            Cell to = me;
-                            soulCors.Add(StartCoroutine(this.VanishBlackHole(to, from,soulObj[i])));
-                        }
-                    foreach (Coroutine cor in soulCors)
-                        yield return cor;
-                    
-                    // 잔재 다 사라지고 잠깐 대기
-                    yield return new WaitForSeconds(mirrorBallWaitTime);
-                    BlockController controller5 = this.FindBlockController(me.block);
-                    if (null != controller5)
-                        yield return StartCoroutine(controller5.Explode());
-                    this.stage.RemoveBlock(me);
-                    if (AudioController.IsSoundEffect)
-                        this.audioRemoveBlock.Play();
-                    _AttackBottomBlock(me);
-                    _AttackWalls(result.walls);
-                    // _RemoveBottomBlocks(result.bottoms);
-                    // 미러볼만 사이드어텍을 넣어준다.
-                    if (null != result.sides)
-                        foreach (var side in result.sides) {
-                            foreach (var cell in side.toCells) {
-                                if (null != cell.block && (null == cell.topBlock || BlockType.Barricade != cell.topBlock.type)) {
-                                    // Debug.Log(cell.block.type);
-                                    this.AttackMission(cell, 1, 0, side.fromBlockType);
+                                    // 미러볼 잔재 생성
+                                    var soul = Instantiate(
+                                        IngameEffectPrefabLoader.Instance.GetMirrorBallAbsorptionPrefab(),
+                                        BaseController.stageObject.transform);
+                                    soul.transform.localPosition = GetPositionByMatrix(c.row, c.col);
+                                    soulObj.Add(soul);
+
+                                    yield return new WaitForSeconds(mirroBallSoulCreateTime);
+
+                                    coroutines[index] = StartCoroutine(this.VanishBlackHole(me, c, soul));
+                                }
+                                foreach (var routine in coroutines)
+                                {
+                                    yield return routine;
                                 }
                             }
-                        }
-                    this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
-                    this.stage.ClearCountdown(ClearType.Mirrorball);
-                } finally {
-                    Destroy(prefabObject);
-                    _UnlockAll();
-                };
-                        break;
+                            
+                            // 볼을 터트리고
+                            yield return new WaitForSeconds(0.2f);
+                            
+                            BlockController controller5 = this.FindBlockController(me.block);
+                            if (null != controller5)
+                                yield return StartCoroutine(controller5.Explode());
+                            this.stage.RemoveBlock(me);
+                            if (AudioController.IsSoundEffect)
+                                this.audioRemoveBlock.Play();
+                            _AttackBottomBlock(me);
+                            _AttackWalls(result.walls);
+                            // _RemoveBottomBlocks(result.bottoms);
+                            // 미러볼만 사이드어텍을 넣어준다.
+                            if (null != result.sides)
+                                foreach (var side in result.sides) {
+                                    foreach (var cell in side.toCells) {
+                                        if (null != cell.block && (null == cell.topBlock || BlockType.Barricade != cell.topBlock.type)) {
+                                            // Debug.Log(cell.block.type);
+                                            this.AttackMission(cell, 1, 0, side.fromBlockType);
+                                        }
+                                    }
+                                }
+                            this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
+                            this.stage.ClearCountdown(ClearType.Mirrorball);
+                        } finally {
+                            Destroy(prefabObject);
+                            _UnlockAll();
+                        };
+                            break;
                     default:
                         yield return ExplodeMirrorBallAteez(me, targetBlockType, excludedBlocks);
                         break;
@@ -2945,7 +2946,7 @@ public class StageController : BaseController
         Destroy(prefabObject);
     }
     
-    private IEnumerator VanishBlackHole(Cell fromCell, Cell toCell , GameObject prefabObject)
+    private IEnumerator VanishBlackHole(Cell fromCell,Cell toCell,GameObject prefabObject)
     {
         Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
         Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
