@@ -1331,7 +1331,7 @@ public class StageController : BaseController
                         try {
                             if (null != result.cells1)
                             {
-                                Coroutine[] coroutines = new Coroutine[result.cells1.Count];
+                                UniTask[] coroutines = new UniTask[result.cells1.Count];
                                 for (var index = 0; index < result.cells1.Count; index++)
                                 {
                                     var c = result.cells1[index];
@@ -1348,8 +1348,7 @@ public class StageController : BaseController
                                     soulObj.Add(soul);
 
                                     await UniTask.Delay(TimeSpan.FromSeconds(mirroBallSoulCreateTime));
-                                    
-                                    coroutines[index] = StartCoroutine(this.VanishBlackHole(me, c, soul));
+                                    coroutines[index] = this.VanishBlackHole(me, c, soul);
                                 }
                                 foreach (var routine in coroutines)
                                 {
@@ -3078,7 +3077,7 @@ public class StageController : BaseController
         Destroy(prefabObject);
     }
     
-    private IEnumerator VanishBlackHole(Cell fromCell,Cell toCell,GameObject prefabObject)
+    private async UniTask VanishBlackHole(Cell fromCell,Cell toCell,GameObject prefabObject)
     {
         Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
         Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
@@ -3100,7 +3099,7 @@ public class StageController : BaseController
             }
             prevV = to2;
             tick += Time.deltaTime;
-            yield return null;
+            await UniTask.NextFrame();
         }
         Destroy(prefabObject);
     }
