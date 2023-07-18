@@ -139,6 +139,8 @@ public class InGameController : BaseController
     // Start is called before the first frame update
     void Start()
     {
+        IngameBlockPoolController.InitPool(300, 20);
+        
         ExceptionLogController.Instance
             .BeginLog(ExceptionLogController.LogType.INGAME);
 

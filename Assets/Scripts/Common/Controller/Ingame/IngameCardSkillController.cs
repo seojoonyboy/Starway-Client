@@ -3,10 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using Cysharp.Threading.Tasks;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine;
@@ -19,9 +21,12 @@ namespace com.snowballs.Controller
         [SerializeField] 
         private IngameCardSmallView[] cardSmallViews;
         private Cell selectedCell;
+        private CancellationTokenSource explodeCts;
         public override void Init(Params p)
         {
             base.Init(p);
+
+            explodeCts = new CancellationTokenSource();
 
             if(this.leaderCards == null || SBDataSheet.Instance.CardSkill == null) return;
 
@@ -174,11 +179,11 @@ namespace com.snowballs.Controller
             args.tailPrefab = tailPrefab;
             args.isScoreModeSelected = isScoreModeSelected;
             
-            StartCoroutine(this.AttackCardSkill(args));
+            this.AttackCardSkill(args).Forget();
         }
 
         private bool isSkillCanceled = false;
-        private IEnumerator AttackCardSkill(Params args)
+        private async UniTask AttackCardSkill(Params args)
         {
             this.isSkillCanceled = false;
             
@@ -198,8 +203,8 @@ namespace com.snowballs.Controller
                     this.stageController.lockInput = false;
                     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                 });
-                
-                yield return new WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
+
+                await UniTask.WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
                 this.ingameController.SkillFocusModeOff();
 
                 //스킬 실제 사용시
@@ -210,8 +215,8 @@ namespace com.snowballs.Controller
                     this.ingameController.SkillActiveAnim(() =>
                     {
                         SkillLog.Instance.UseCard(args.cardSkillSet);
-                        StartCoroutine(SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell));
-                        
+                        SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell).Forget();
+
                         this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
                         this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                     });
@@ -241,11 +246,12 @@ namespace com.snowballs.Controller
             return this.selectedCell != null;
         }
         
-        private IEnumerator SetCardSkillBlock(BlockType type,Params args,Cell cell)
+        private async UniTask SetCardSkillBlock(BlockType type,Params args,Cell cell)
         {
             StageController sc = this.stageController;
-            
-            yield return new WaitUntil( ()=>cell.block!=null);
+
+            await UniTask.WaitUntil(() => cell.block != null);
+            //yield return new WaitUntil( ()=>cell.block!=null);
             Block oldBlock = cell.block;
             
             oldBlock.state = BlockState.Floating;
@@ -287,10 +293,9 @@ namespace com.snowballs.Controller
                             });
                     }
 
-                    yield return new WaitUntil(() => isFinishedMove);
+                    await UniTask.WaitUntil(() => isFinishedMove);
                 }
-
-                yield return StartCoroutine(controller.Explode());
+                await controller.Explode();
                 cell.block = null;
 
                 // 카드 스킬 블록을 생성한 후.

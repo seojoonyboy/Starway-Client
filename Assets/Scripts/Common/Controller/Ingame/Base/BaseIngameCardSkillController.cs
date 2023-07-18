@@ -9,6 +9,8 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets.Data;
 using System.Linq;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 
 public class BaseIngameCardSkillController : BaseController
 {
@@ -16,7 +18,8 @@ public class BaseIngameCardSkillController : BaseController
     protected List<MyCardStorage.CardItem> battleCards;
     protected Action<IngameCardSmallView.Params> onClickCard;
     private System.Random Random = new System.Random();
-
+    private CancellationTokenSource explodeCts;
+    
     //초기화에 필요한 인자 전달
     public class Params
     {
@@ -37,6 +40,11 @@ public class BaseIngameCardSkillController : BaseController
         public CardSkillMatchResult match;
         public GameObject tailPrefab;
         public GameObject glowPrefab;
+    }
+
+    private void Start()
+    {
+        explodeCts = new CancellationTokenSource();
     }
 
     public void OnClickCard(
@@ -63,14 +71,14 @@ public class BaseIngameCardSkillController : BaseController
         args.glowPrefab = glowPrefab;
         args.tailPrefab = tailPrefab;
         args.isScoreModeSelected = isScoreModeSelected;
-        StartCoroutine(this.AttackCardSkill(args));
+        this.AttackCardSkill(args).Forget();
     }
-    private IEnumerator AttackCardSkill(Params args)
+    private async UniTask AttackCardSkill(Params args)
     {
-        yield return SetCardSkillBlock(BlockType.CardSkill, args);
+        await SetCardSkillBlock(BlockType.CardSkill, args);
     }
     
-    private IEnumerator SetCardSkillBlock(BlockType type, Params args)
+    private async UniTask SetCardSkillBlock(BlockType type, Params args)
     {
         List<Cell> cells = this.getNormalCells();
         StageController sc = stageController;
@@ -115,11 +123,11 @@ public class BaseIngameCardSkillController : BaseController
                                 Destroy(effectObj);
                             });
                     }
-                    
-                    yield return new WaitUntil(() => isFinishedMove);
+
+                    await UniTask.WaitUntil(() => isFinishedMove);
                 }
                 
-                yield return StartCoroutine(controller.Explode());
+                await controller.Explode();
                 cell.block = null;
 
                 // 카드 스킬 블록을 생성한 후.

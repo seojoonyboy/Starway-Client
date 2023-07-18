@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
+using Cysharp.Threading.Tasks;
 
 public class TopController : BaseController
 {
@@ -46,10 +47,11 @@ public class TopController : BaseController
         }
     }
 
-    public IEnumerator Remove(float duration)
+    public async UniTask Remove(float duration)
     {
         Destroy(this.gameObject);
-        yield return null;
+        await UniTask.NextFrame();
+        //yield return null;
     }
 
     public static string GetSpriteName(Block block)

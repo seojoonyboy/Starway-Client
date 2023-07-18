@@ -1,17 +1,20 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.view;
+using Cysharp.Threading.Tasks;
 using Snowballs.Sheets.Data;
+using Unity.VisualScripting;
 
 public class CardSkillController : BaseController
 {
     [SerializeField] private Camera UICamera;
     private System.Random Random = new System.Random();
-
+    
     public void OnClickCardSkillForAutoplay(int type)
     {
         var result = this.Analyse(type, 1);
@@ -21,7 +24,8 @@ public class CardSkillController : BaseController
         // 셀내에 있는 블록을 어덱차감 적용한다.
         AttackCardSkillArgs args = new AttackCardSkillArgs();
         args.match = result;
-        StartCoroutine(this.AttackCardSkill(args));
+        AttackCardSkill(args).Forget();
+        //StartCoroutine(this.AttackCardSkill(args));
     }
 
     private CardSkillMatchResult Analyse(int type, int method = 2)
@@ -48,9 +52,9 @@ public class CardSkillController : BaseController
         public GameObject glowPrefab;
     }
     
-    private IEnumerator AttackCardSkill(AttackCardSkillArgs args)
+    private async UniTask AttackCardSkill(AttackCardSkillArgs args)
     {
-        yield return SetCardSkillBlock(BlockType.CardSkill, args);
+        await SetCardSkillBlock(BlockType.CardSkill, args);
     }
 
     public void OnClickBoosterItem(int index)
@@ -96,7 +100,7 @@ public class CardSkillController : BaseController
             try {
                 // 기존 블록을 폭파시키고
                 BlockController controller = sc.FindBlockController(oldBlock);
-                Destroy(controller.gameObject);
+                IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
                 cell.block = null;
 
                 // 새 블록을 하나 메모리에 생성 후
@@ -161,10 +165,10 @@ public class CardSkillController : BaseController
 
         for (int i = 0; i < 3; i++)
             if (BlockType.None != types[i])
-                StartCoroutine(this.SetContinueItem(types[i], cells[i]));
+                this.SetContinueItem(types[i], cells[i]).Forget();
     }
 
-    private IEnumerator SetContinueItem(BlockType type, Cell cell)
+    private async UniTask SetContinueItem(BlockType type, Cell cell)
     {
         StageController sc = stageController;
         Block oldBlock = cell.block;
@@ -172,7 +176,8 @@ public class CardSkillController : BaseController
         try {
             // 기존 블록을 폭파시키고
             BlockController controller = sc.FindBlockController(oldBlock);
-            yield return StartCoroutine(controller.Explode());
+            
+            await controller.Explode();
             cell.block = null;
 
             // 새 블록을 하나 메모리에 생성 후
@@ -191,10 +196,10 @@ public class CardSkillController : BaseController
     public void OnClickTEST()
     {
         BlockType type = BlockType.CardSkill;
-        StartCoroutine(this.SetCardSkillBlock(type, null));
+        this.SetCardSkillBlock(type, null).Forget();
     }
 
-    private IEnumerator SetCardSkillBlock(BlockType type, AttackCardSkillArgs args)
+    private async UniTask SetCardSkillBlock(BlockType type, AttackCardSkillArgs args)
     {
         List<Cell> cells = this.getNormalCells();
         StageController sc = stageController;
@@ -241,11 +246,11 @@ public class CardSkillController : BaseController
                         isFinishedMove = true;
                         Destroy(effectObj);
                     }
-                    
-                    yield return new WaitUntil(() => isFinishedMove);
+
+                    await UniTask.WaitUntil(() => isFinishedMove);
                 }
                 
-                yield return StartCoroutine(controller.Explode());
+                await controller.Explode();
                 cell.block = null;
 
                 // 카드 스킬 블록을 생성한 후.

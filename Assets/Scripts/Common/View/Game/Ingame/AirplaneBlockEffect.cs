@@ -64,6 +64,15 @@ public class AirplaneBlockEffect : MonoBehaviour
         idleImage[3].SetActive(true);
     }
 
+    public void ResetImage()
+    {
+        for(int i=0; i<3; i++)
+            idleImage[i].SetActive(true);
+
+        blockEffect.transform.localScale = new Vector3(100.0f, 100.0f, 100.0f);
+        idleImage[3].SetActive(false);
+    }
+
     public void OnExplosion(Action cb)
     {
         switch (CommonProcessController.GetNameString())

@@ -6504,15 +6504,15 @@ namespace com.snowballs.SWHJ.client.model
                 SBTime.Instance.ISOServerTime
             );
             
-            GameDaily.GetDaily(requestDto, response =>
-            {
-                DailyEventData dailyEventData = new DailyEventData();
-                dailyEventData.dailyDto = response.data;
-                dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[eventCode];
-                dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
-                
-                cb?.Invoke(response.data);
-            });
+            // GameDaily.GetDaily(requestDto, response =>
+            // {
+            //     DailyEventData dailyEventData = new DailyEventData();
+            //     dailyEventData.dailyDto = response.data;
+            //     dailyEventData.dailyBonusInfo = SBDataSheet.Instance.DailyBonusInfo[eventCode];
+            //     dailyEventData.dailyRewards = dailyEventData.dailyBonusInfo.GetDailyReward();
+            //     
+            //     cb?.Invoke(response.data);
+            // });
         }
 
         /// <summary>

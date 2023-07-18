@@ -1,13 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-
+using System.Threading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
+using Unity.VisualScripting;
+using Cysharp.Threading.Tasks;
 
 public class BlockController : BaseController
 {
@@ -46,28 +48,29 @@ public class BlockController : BaseController
     private bool prevIsCleared = false;
 
     [HideInInspector]
-    public Coroutine coGravity = null;
+    public UniTask? coGravity = null;
 
     private static System.Random Random = new System.Random();
 
     public static BlockController Create(Block block, int row, int col, bool isGenesis = false, Action onFinishedCallback = null)
     {
-        GameObject prefab = 
-            block.type == BlockType.CardSkill ?
-            Resources.Load<GameObject>("Prefabs/cardSkillPrefab")
-            :
-            Resources.Load<GameObject>("Prefabs/blockPrefab");
-
-        // 프리팹으로 부터 생성하고
-        GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+// 프리팹으로 부터 생성하고
+        GameObject prefabObject = IngameBlockPoolController.SpawnBlock();
         prefabObject.name = "B-" + block.ToString();
+        SBDebug.Log("SJW : " + prefabObject.name);
+        
         // 블록콘트롤러 설정
         BlockController self = prefabObject.GetComponent<BlockController>();
         self.blockObject = prefabObject.transform.Find("Block").gameObject;
+        block.state = BlockState.Fixed;
         self.block = block;
+        
+        prefabObject.transform.SetParent(stageController.transform);
+        
         SpriteRenderer sr = self.blockObject.GetComponent<SpriteRenderer>();
         sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
-
+        sr.enabled = true;
+        
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO :
@@ -105,6 +108,7 @@ public class BlockController : BaseController
             
         }
         
+        //특수블록인 경우
         if ((int)block.type / 100 == 5) {
             sr.enabled = false;  
         }
@@ -139,63 +143,43 @@ public class BlockController : BaseController
         }
 
         // 생성 이팩트
-        // 애니메이션이 사라지면서 clip.length 대신 임의의 값 으로 수정
         GameObject prefabCreation = null;
         switch (block.type) {
             case BlockType.Rocket:
-                // Debug.Log("Create Fx_Create_Missile_01");
-                prefabCreation = IngameEffectPrefabLoader.Instance
-                    .GetBlockCreatePrefab(block.type);
-                GameObject crossObj = CreateEffect(prefabCreation);
+                GameObject crossObj = CreateEffect("302");
                 
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
-                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
-                            //crossObj.AddComponent<SelfDestroy>();
-                        }));
+                        });
                         break;
                     default:
-                        SetSpecialAteez(block.type,crossObj, onFinishedCallback);
+                        SetSpecialAteez(block.type, crossObj, onFinishedCallback);
                         break;
                 }
                 break;
             case BlockType.PaperPlane:
-                // Debug.Log("Create Fx_Create_Airplane_01");
-                prefabCreation = IngameEffectPrefabLoader.Instance
-                    .GetBlockCreatePrefab(block.type);
-                GameObject airplaneObj = CreateEffect(prefabCreation);
+                GameObject airplaneObj = CreateEffect("301");
                 
                 AirplaneBlockEffect effectView = airplaneObj.GetComponent<AirplaneBlockEffect>();
                 effectView.OnCreate(() =>
                 {
                     onFinishedCallback?.Invoke();
-                    
-                    switch (CommonProcessController.GetNameString())
-                    {
-                        case CommonProcessController.KWONEUNBIINFO :
-                            break;
-                        default:
-                            DestroyAirplaneAteez(airplaneObj);
-                            break;
-                    }
                 });
                 break;
             case BlockType.Mirrorball:
-                // Debug.Log("Create Fx_Create_MirrorBall_01");
-                prefabCreation = IngameEffectPrefabLoader.Instance
-                    .GetBlockCreatePrefab(block.type);
-                GameObject mirrorBallObj = CreateEffect(prefabCreation);
+                GameObject mirrorBallObj = CreateEffect("304");
                 
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
-                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
-                        }));
+                        });
                         break;
                     default:
                         SetSpecialAteez(block.type,mirrorBallObj, onFinishedCallback);
@@ -203,18 +187,15 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.Bomb:
-                // Debug.Log("Create Fx_Create_Bomb_01");
-                prefabCreation = IngameEffectPrefabLoader.Instance
-                    .GetBlockCreatePrefab(block.type);
-                GameObject bombObj = CreateEffect(prefabCreation);
+                GameObject bombObj = CreateEffect("303");
                 
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
-                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
-                        }));
+                        });
                         break;
                     default:
                         SetSpecialAteez(block.type,bombObj, onFinishedCallback);
@@ -222,18 +203,15 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
-                // Debug.Log("Create Fx_Create_StarRay_01");
-                prefabCreation = IngameEffectPrefabLoader.Instance
-                    .GetBlockCreatePrefab(block.type);
-                GameObject finaleObj = CreateEffect(prefabCreation);
+                GameObject finaleObj = CreateEffect("305");
 
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
-                        CoroutineTaskManager.AddTask(WaitForSec(0.5f, () =>
+                        WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
-                        }));
+                        });
                         break;
                     default:
                         finaleObj = CreateEffectAteez(prefabCreation);
@@ -246,21 +224,17 @@ public class BlockController : BaseController
         BlockLog.Instance.CreateBlock(block);
         return self;
 
-        IEnumerator WaitForSec(float waitTime, Action cb)
+        async UniTask WaitForSec(float waitTime, Action cb)
         {
-            yield return new WaitForSeconds(waitTime);
+            await UniTask.Delay(TimeSpan.FromSeconds(waitTime));
             cb?.Invoke();
         }
 
-        GameObject CreateEffect(GameObject prefabOrigin)
+        GameObject CreateEffect(string keyName)
         {
-            GameObject prefabObjectCreation = Instantiate(prefabOrigin, self.blockObject.transform);
-            Canvas canvas = prefabObjectCreation.GetComponent<Canvas>();
-            canvas.overrideSorting = true;
-            // Default로 통일
-            canvas.sortingLayerName = "Default";
+            GameObject prefabObjectCreation = IngameBlockPoolController.SpawnCreateSpecialBlock(keyName);
+            prefabObjectCreation.transform.SetParent(self.blockObject.transform);
             prefabObjectCreation.transform.localPosition = Vector3.zero;
-
             return prefabObjectCreation;
         }
         
@@ -356,7 +330,7 @@ public class BlockController : BaseController
                     if (this.prevState != this.state) {
                         this.prevState = this.state;
                         if (State.Idle == this.state)
-                            StartCoroutine(this.Idle());
+                            this.Idle().Forget();
                     }
                     break;
                 case BlockType.Luckyball:
@@ -491,12 +465,14 @@ public class BlockController : BaseController
         }
     }
 
-    private IEnumerator Idle()
+    private async UniTask Idle()
     {
         // 랜덤으로 기다린다.
-        yield return new WaitForSeconds((float)BlockController.Random.Next(0, 200) / 100f);
+        await UniTask.Delay(TimeSpan.FromSeconds(BlockController.Random.Next(0, 200) / 100f));
+        //yield return new WaitForSeconds((float)BlockController.Random.Next(0, 200) / 100f);
         if (this.IsDestroyed() || State.Idle != this.state)
-            yield break;
+            throw new OperationCanceledException();
+            //yield break;
         Transform t = this.blockObject.transform;
         float tick = 0;
         for (;;) {
@@ -504,21 +480,24 @@ public class BlockController : BaseController
                 tick += Time.deltaTime;
                 int quotient = (int)Math.Truncate(tick/2f);
                 float remainder = (tick/2f) % 1f;
-                // Unit per 조절하면서 수정
-                float upfloating = 0 == (quotient % 2) ? this.Linear(0f, 10.0f, remainder) : this.Linear(10.0f, 0f, remainder);
+                float upfloating = 0 == (quotient % 2) ? this.Linear(0f, 0.1f, remainder) : this.Linear(0.1f, 0f, remainder);
                 float scale = 0 == (quotient % 2) ? this.Linear(1f, 1.04f, remainder) : this.Linear(1.04f, 1f, remainder);
                 t.localPosition = new Vector3(0, upfloating, 0);
                 t.localScale = new Vector3(scale, scale, 1);
                 if (this.IsDestroyed() || State.Idle != this.state)
-                    yield break;
+                    throw new OperationCanceledException();
+                    //yield break;
             }
-            yield return null;
+
+            await UniTask.NextFrame();
+            //yield return null;
             if (this.IsDestroyed() || State.Idle != this.state)
-                yield break;
+                throw new OperationCanceledException();
+                //yield break;
         }
     }
 
-    public IEnumerator Gravity(List<Toss> tosses)
+    public async UniTask Gravity(List<Toss> tosses)
     {
         this.isGraviting = true;
         BlockController.gravityCount++;
@@ -526,9 +505,11 @@ public class BlockController : BaseController
         try {
             const float durationToss = 0.135f;
             if (0 < tosses.Count)
-                yield return new WaitForSeconds(tosses[0].no*durationToss);
+                await UniTask.Delay(TimeSpan.FromSeconds(tosses[0].no * durationToss));
+                //yield return new WaitForSeconds(tosses[0].no*durationToss);
             if (this.IsDestroyed())
-                yield break;
+                throw new OperationCanceledException();
+                //yield break;
             SpriteRenderer sr = null;
             Toss toss = null;
             Vector3 from = new Vector3(0,0,0);
@@ -554,8 +535,9 @@ public class BlockController : BaseController
                     toss = tosses[n];
                     // 워프인이라면 삭제 한다.
                     if (TossType.WrapIn == toss.type) {
-                        StartCoroutine(this.FadeoutTo(toss.toRow, toss.toCol, durationToss));
-                        yield return null;
+                        this.FadeoutTo(toss.toRow, toss.toCol, durationToss).Forget();
+                        await UniTask.NextFrame();
+                        //yield return null;
                     }
                     if (null != toss.from) {
                         from = GetPositionByMatrix(toss.fromRow, toss.fromCol);
@@ -598,9 +580,7 @@ public class BlockController : BaseController
                     sr.color = color;
                 }
                 tick += Time.deltaTime;
-                yield return null;
-                if (this.IsDestroyed())
-                    yield break;
+                await UniTask.NextFrame();
             }
             // 최종값을 한 번 더 넣어서 스키핑에 의한 부정확을 맞춘다.
             // 최종위치값으로 넣어준다.
@@ -624,7 +604,7 @@ public class BlockController : BaseController
 
     // 블럭을 특정 위치로 이동 후 제거
     // 일반매칭으로 제거되는 블럭 효과
-    public IEnumerator RemoveTo(int toRow, int toCol, float duration)
+    public async UniTask RemoveTo(int toRow, int toCol, float duration)
     {
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
@@ -641,24 +621,21 @@ public class BlockController : BaseController
                         from.z
                     );
                 tick += Time.deltaTime;
-                yield return null;
-                if (this.IsDestroyed())
-                    yield break;
+                await UniTask.NextFrame();
             }
             this.transform.localPosition = to;
-            yield return null;
+            await UniTask.NextFrame();
+            //yield return null;
 
         } finally {
-            this.block.state = prevState;
-            // this.stage.RemoveBlock(me);
-            if (!this.IsDestroyed())
-                Destroy(this.gameObject);
+            this.block.state = BlockState.Fixed;
+            IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
     }
 
     // 블럭을 특정 위치로 이동 후 제거
     // 일반매칭으로 제거되는 블럭 효과
-    public IEnumerator FadeoutTo(int toRow, int toCol, float duration)
+    public async UniTask FadeoutTo(int toRow, int toCol, float duration)
     {
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
@@ -682,28 +659,25 @@ public class BlockController : BaseController
                     sr.color = color;
                 }
                 tick += Time.deltaTime;
-                yield return null;
-                if (this.IsDestroyed())
-                    yield break;
+                await UniTask.NextFrame();
             }
             this.transform.localPosition = to;
-            yield return null;
+            await UniTask.NextFrame();
+            //yield return null;
 
         } finally {
-            this.block.state = prevState;
-            // this.stage.RemoveBlock(me);
-            if (!this.IsDestroyed())
-                Destroy(this.gameObject);
+            this.block.state = BlockState.None;
+            IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
     }
 
-    public IEnumerator 
-        Explode(float duration = 0f)
+    public async UniTask Explode(float duration = 0f)
     {
         BlockState prevState = this.block.state;
         this.block.state = BlockState.Floating;
-        try {
-            if(this == null) yield break;
+        try
+        {
+            if (this == null) throw new OperationCanceledException();
             
             // 이름을 미리 바꿔서 삭제 대기중으로 한다 -> 검색이 안되도록 하는 이유
             this.gameObject.name = "Removing_" + this.gameObject.name;
@@ -730,7 +704,7 @@ public class BlockController : BaseController
                         false);
                     float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
                     duration = 0.1f;
-                    CoroutineTaskManager.AddTask(WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }));
+                    WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }).Forget();
                     break;
                 case BlockType.PaperPlane:
                     break;
@@ -769,18 +743,35 @@ public class BlockController : BaseController
                 case BlockType.Fridge:
                     break;
             }
-            
-            yield return new WaitForSeconds(duration);
+
+            await UniTask.Delay(TimeSpan.FromSeconds(duration));
         } finally {
             this.block.state = prevState;
-            if (!this.IsDestroyed())
-                Destroy(this.gameObject);
+            if (block.IsSpecial)
+            {
+                if (block.type == BlockType.Rocket)
+                {
+                    IngameBlockPoolController.ReleaseSpecialBlock(
+                        "302", 
+                        this.gameObject.transform.GetChild(0).GetChild(0).gameObject
+                    );   
+                }
+                else if (block.type == BlockType.PaperPlane)
+                {
+                    IngameBlockPoolController.ReleaseSpecialBlock(
+                        "301", 
+                        this.gameObject.transform.GetChild(0).GetChild(0).gameObject
+                    );
+                }
+            }
+            
+            IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
     }
 
-    public static IEnumerator WaitForSec(float waitTime, Action cb)
+    public static async UniTask WaitForSec(float waitTime, Action cb)
     {
-        yield return new WaitForSeconds(waitTime);
+        await UniTask.Delay(TimeSpan.FromSeconds(waitTime));
         cb?.Invoke();
     }
 
@@ -791,7 +782,7 @@ public class BlockController : BaseController
             GetPositionByMatrix(cell.row, cell.col),
             false);
         float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
-        CoroutineTaskManager.AddTask(BlockController.WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }));
+        WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }).Forget();
     }
 
     public static void BombEffect(Cell cell)
@@ -800,7 +791,7 @@ public class BlockController : BaseController
             IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Bomb), 
             GetPositionByMatrix(cell.row, cell.col),
             false);
-        CoroutineTaskManager.AddTask(BlockController.WaitForSec(1.0f, () => { Destroy(bombObj); }));
+        WaitForSec(1.0f, () => { Destroy(bombObj); }).Forget();
     }
 
     public static GameObject Play(GameObject prefab, Vector3 pos, bool selfDestroy = true)
@@ -812,10 +803,12 @@ public class BlockController : BaseController
         return prefabObject;
     }
 
-    public IEnumerator Touch() 
+    
+    public async UniTask Touch() 
     {
         if (null != BaseController.stageObject.transform.Find("B" + this.block.ToJObject() + "_touch"))
-            yield break;
+            throw new OperationCanceledException();
+            //yield break;
         float tick = 0;
         GameObject prefab = null;
         switch (this.block.type) {
@@ -833,13 +826,13 @@ public class BlockController : BaseController
             prefabObject.name = "B" + this.block.ToJObject() + "_touch";
             try {
                 while (tick < 2.0f) {
+                    if (!stageController.isIdling || stageController.isGraviting) { return; }
+                    
                     Vector3 worldPoint = this.blockObject.transform.TransformPoint(this.blockObject.transform.localPosition);
                     Vector3 localPoint = root.transform.InverseTransformPoint(worldPoint);
                     prefabObject.transform.localPosition = localPoint;
                     tick += Time.deltaTime;
-                    yield return null;
-                    if (this.IsDestroyed())
-                        yield break;
+                    await UniTask.NextFrame();
                 }
             } finally {
                 Destroy(prefabObject);
@@ -847,7 +840,7 @@ public class BlockController : BaseController
         }
     }
 
-    public IEnumerator MoveTo(int row, int col, float duration)
+    public async UniTask MoveTo(int row, int col, float duration,CancellationTokenSource cts)
     {
         this.block.state = BlockState.Floating;
         try {
@@ -861,20 +854,19 @@ public class BlockController : BaseController
                         from.z
                     );
                 tick += Time.deltaTime;
-                yield return null;
-                if (this.IsDestroyed())
-                    yield break;
+                await UniTask.NextFrame();
             }
             this.transform.localPosition = to;
-            yield return null;
-            if (this.IsDestroyed())
-                yield break;
-        } finally {
+            await UniTask.NextFrame();
+        } finally
+        {
             this.block.state = BlockState.Fixed;
+            await UniTask.Delay(1, cancellationToken: cts.Token);
+            if (cts.IsCancellationRequested) throw new OperationCanceledException();
         }
     }
 
-    public IEnumerator MoveToReturnly(int row, int col, float duration)
+    public async UniTask MoveToReturnly(int row, int col, float duration)
     {
         this.block.state = BlockState.Floating;
         try {
@@ -888,14 +880,10 @@ public class BlockController : BaseController
                         from.z
                     );
                 tick += Time.deltaTime;
-                yield return null;
-                if (this.IsDestroyed())
-                    yield break;
+                await UniTask.NextFrame();
             }
             this.transform.localPosition = to;
-            yield return null;
-            if (this.IsDestroyed())
-                yield break;
+            await UniTask.NextFrame();
             tick = 0;
             while (tick <= duration) {
                 this.transform.localPosition = new Vector3(
@@ -904,18 +892,16 @@ public class BlockController : BaseController
                         to.z
                     );
                 tick += Time.deltaTime;
-                yield return null;
-                if (this.IsDestroyed())
-                    yield break;
+                await UniTask.NextFrame();
             }
             this.transform.localPosition = from;
-            yield return null;
+            await UniTask.NextFrame();
         } finally {
             this.block.state = BlockState.Fixed;
         }
     }
 
-    public IEnumerator ThreatedBySideAttack(int row, int col, float duration)
+    public async UniTask ThreatedBySideAttack(int row, int col, float duration)
     {
         float tick = 0;
         Transform t = this.blockObject.transform;
@@ -924,25 +910,18 @@ public class BlockController : BaseController
             float scale = EasingFunction.EaseOutQuint(1f, 1.2f, tick/duration);
             t.localScale = new Vector3(scale, scale, 1);
             tick += Time.deltaTime;
-            yield return null;
-            if (this.IsDestroyed())
-                yield break;
+            await UniTask.Yield();
         }
         t.localScale = new Vector3(1f, 1.2f, 1f);
-        yield return null;
-        if (this.IsDestroyed())
-            yield break;
+        await UniTask.Yield();
 
         while (tick <= duration) {
             float scale = EasingFunction.EaseInQuint(1.2f, 1f, tick/duration);
             t.localScale = new Vector3(scale, scale, 1);
             tick += Time.deltaTime;
-            yield return null;
-            if (this.IsDestroyed())
-                yield break;
+            await UniTask.Yield();
         }
         t.localScale = new Vector3(1f, 1f, 1f);
-        // yield return null;
     }
 
     // 매칭할 블럭이 없어서 블럭이 교체되었을 경우의 애니메이션
@@ -965,35 +944,31 @@ public class BlockController : BaseController
                 specialObj.transform.localScale = new Vector3(0.01f, 0.01f, 1);
                 float crossObjClipLength = specialObj.GetComponent<Animation>().clip.length;
                 
-                CoroutineTaskManager.AddTask(WaitForSec(crossObjClipLength, () =>
+                WaitForSec(crossObjClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    //crossObj.AddComponent<SelfDestroy>();
-                }));
+                });
                 break;
             case BlockType.Mirrorball:
                 float mirrorBallClipLength = specialObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(mirrorBallClipLength, () =>
+                WaitForSec(mirrorBallClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    if(specialObj != null) specialObj.AddComponent<SelfDestroy>();
-                }));
+                });
                 break;
             case BlockType.Bomb:
                 float bombObjClipLength = specialObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(bombObjClipLength, () =>
+                WaitForSec(bombObjClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    // bombObj.AddComponent<SelfDestroy>();
-                }));
+                });
                 break;
             case BlockType.ShootingStar:
                 float finaleClipLength = specialObj.GetComponent<Animation>().clip.length;
-                CoroutineTaskManager.AddTask(WaitForSec(finaleClipLength, () =>
+                WaitForSec(finaleClipLength, () =>
                 {
                     onFinishedCallback?.Invoke();
-                    if(specialObj != null) specialObj.AddComponent<SelfDestroy>();
-                }));
+                });
                 break;
         }
     }

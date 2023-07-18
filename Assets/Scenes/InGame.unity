@@ -1051,6 +1051,7 @@ GameObject:
   - component: {fileID: 120423322}
   - component: {fileID: 120423323}
   - component: {fileID: 120423324}
+  - component: {fileID: 120423325}
   m_Layer: 5
   m_Name: Stage
   m_TagString: Untagged
@@ -1101,6 +1102,7 @@ MonoBehaviour:
   resolutionController: {fileID: 2364241010869170015}
   lockInput: 0
   dirtyCount: 0
+  isGraviting: 0
   isIdling: 1
   isSkillPlaying: 0
 --- !u!114 &120423317
@@ -1275,6 +1277,35 @@ MonoBehaviour:
   timeOutAnimObj: {fileID: 520160419}
   gameOverAnimObj: {fileID: 1848341004}
   gameClearAnimObj: {fileID: 2029278176}
+--- !u!114 &120423325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120423311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 260ac0b64740b6b40bc17d2e3b4277a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blockPrefab: {fileID: 3712678557440009334, guid: ce659344e44d9442eabea1cdb7444897, type: 3}
+  prefab_create_301: {fileID: 870384062733911545, guid: 81a939f1cecd2ac4888a94935d3e9390, type: 3}
+  prefab_create_302: {fileID: 870384062733911545, guid: 6da742f1a059bbe448329a9e90327f60, type: 3}
+  prefab_create_303: {fileID: 870384062733911545, guid: 7ec0076faca7d9844ad6b004f8eb58d8, type: 3}
+  prefab_create_304: {fileID: 870384062733911545, guid: c0513d70c14e63041a7ebe1b65062704, type: 3}
+  prefab_create_305: {fileID: 4843375564172566087, guid: 6e4e65ade1ac58640847ced49194f93f, type: 3}
+  prefab_explode_101: {fileID: 0}
+  prefab_explode_102: {fileID: 0}
+  prefab_explode_103: {fileID: 0}
+  prefab_explode_104: {fileID: 0}
+  prefab_explode_105: {fileID: 0}
+  prefab_move_301: {fileID: 4102848675620165871, guid: 3ab4dd9092628734d8158557ac90ef69, type: 3}
+  prefab_alarm_301: {fileID: 7576725651766376544, guid: 7992f68f6ee540747a19735510355ddd, type: 3}
+  prefab_explode_302: {fileID: 178159794279833219, guid: b067bb099c4e7114da45d36d7bef7ac1, type: 3}
+  prefab_explode_303: {fileID: 7395461825209601517, guid: 50bf28f2eed2259468132d04da24a542, type: 3}
+  prefab_explode_304: {fileID: 6382581382324435250, guid: 3ae18aa196efa0347b8036edc5eca206, type: 3}
+  prefab_explode_305: {fileID: 4659139443945172612, guid: 0325b5e295343904c9fcdde18b948124, type: 3}
 --- !u!1 &143521287
 GameObject:
   m_ObjectHideFlags: 0

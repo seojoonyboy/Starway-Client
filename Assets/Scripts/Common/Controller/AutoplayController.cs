@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
+using Cysharp.Threading.Tasks;
 
 public class AutoplayController : BaseController
 {
@@ -262,12 +263,14 @@ public class AutoplayController : BaseController
         if (HintType.TouchSpecial == hr.type) {
             Cell fromCell = _FindRealCell(hr.from);
             // 한 개의 블럭을 터치하라는 힌트의 경우
-            BaseController.stageController.StartCoroutine(BaseController.stageController.SwapBlocks(new Cell[1] { fromCell }));
+            BaseController.stageController.SwapBlocks(new Cell[1] { fromCell }).Forget();
+            //BaseController.stageController.StartCoroutine(BaseController.stageController.SwapBlocks(new Cell[1] { fromCell }));
         } else if (HintType.MoveNormal == hr.type) {
             // 노말 블럭을 이동하는 힌트의 경우
             Cell fromCell = _FindRealCell(hr.from);
             Cell toCell = _FindRealCell(hr.to);
-            BaseController.stageController.StartCoroutine(BaseController.stageController.SwapBlocks(new Cell[2] { fromCell, toCell }));
+            BaseController.stageController.SwapBlocks(new Cell[2] { fromCell, toCell }).Forget();
+            //BaseController.stageController.StartCoroutine(BaseController.stageController.SwapBlocks(new Cell[2] { fromCell, toCell }));
         }
         hint = null;
     }

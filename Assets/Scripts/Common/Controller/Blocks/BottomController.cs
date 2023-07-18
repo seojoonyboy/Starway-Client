@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
+using Cysharp.Threading.Tasks;
 
 
 // public enum BottomControllerType 
@@ -62,12 +63,12 @@ public class BottomController : BaseController
         obj.AddComponent<SelfDestroy>();
     }
 
-    public IEnumerator RemoveAfterInterval(BlockType blockType, float interval)
+    public async UniTask RemoveAfterInterval(BlockType blockType, float interval)
     {
         var explosionEffectPrefab = IngameEffectPrefabLoader.Instance
             .GetBlockExplosionPrefab(blockType);
         GameObject obj = Instantiate(explosionEffectPrefab, this.blockObject.transform);
-        yield return new WaitForSeconds(interval);
+        await UniTask.Delay(TimeSpan.FromSeconds(interval));
         Destroy(this.gameObject);
     }
 

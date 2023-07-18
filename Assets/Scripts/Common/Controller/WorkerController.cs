@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
+using Cysharp.Threading.Tasks;
 
 public class WorkerController : BaseController
 {
@@ -108,7 +109,7 @@ public class WorkerController : BaseController
 
     public void OnClickMATCHANDGRAVITY()
     {
-        StartCoroutine(BaseController.stageController.MatchAndGravity());
+        BaseController.stageController.MatchAndGravity().Forget();
     }
 
     public void OnClickLOG()
