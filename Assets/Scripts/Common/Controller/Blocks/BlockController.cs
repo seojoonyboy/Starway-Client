@@ -146,7 +146,10 @@ public class BlockController : BaseController
         GameObject prefabCreation = null;
         switch (block.type) {
             case BlockType.Rocket:
-                GameObject crossObj = CreateEffect("302");
+                // Debug.Log("Create Fx_Create_Missile_01");
+                prefabCreation = IngameEffectPrefabLoader.Instance
+                    .GetBlockCreatePrefab(block.type);
+                GameObject crossObj = CreateEffect(prefabCreation);
                 
                 switch (CommonProcessController.GetNameString())
                 {
@@ -162,7 +165,10 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.PaperPlane:
-                GameObject airplaneObj = CreateEffect("301");
+                // Debug.Log("Create Fx_Create_Airplane_01");
+                prefabCreation = IngameEffectPrefabLoader.Instance
+                    .GetBlockCreatePrefab(block.type);
+                GameObject airplaneObj = CreateEffect(prefabCreation);
                 
                 AirplaneBlockEffect effectView = airplaneObj.GetComponent<AirplaneBlockEffect>();
                 effectView.OnCreate(() =>
@@ -171,7 +177,10 @@ public class BlockController : BaseController
                 });
                 break;
             case BlockType.Mirrorball:
-                GameObject mirrorBallObj = CreateEffect("304");
+                // Debug.Log("Create Fx_Create_MirrorBall_01");
+                prefabCreation = IngameEffectPrefabLoader.Instance
+                    .GetBlockCreatePrefab(block.type);
+                GameObject mirrorBallObj = CreateEffect(prefabCreation);
                 
                 switch (CommonProcessController.GetNameString())
                 {
@@ -187,7 +196,10 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.Bomb:
-                GameObject bombObj = CreateEffect("303");
+                // Debug.Log("Create Fx_Create_Bomb_01");
+                prefabCreation = IngameEffectPrefabLoader.Instance
+                    .GetBlockCreatePrefab(block.type);
+                GameObject bombObj = CreateEffect(prefabCreation);
                 
                 switch (CommonProcessController.GetNameString())
                 {
@@ -203,7 +215,10 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
-                GameObject finaleObj = CreateEffect("305");
+                // Debug.Log("Create Fx_Create_StarRay_01");
+                prefabCreation = IngameEffectPrefabLoader.Instance
+                    .GetBlockCreatePrefab(block.type);
+                GameObject finaleObj = CreateEffect(prefabCreation);
 
                 switch (CommonProcessController.GetNameString())
                 {
@@ -230,11 +245,14 @@ public class BlockController : BaseController
             cb?.Invoke();
         }
 
-        GameObject CreateEffect(string keyName)
+        GameObject CreateEffect(GameObject prefabOrigin)
         {
-            GameObject prefabObjectCreation = IngameBlockPoolController.SpawnCreateSpecialBlock(keyName);
-            prefabObjectCreation.transform.SetParent(self.blockObject.transform);
-            prefabObjectCreation.transform.localPosition = Vector3.zero;
+            GameObject prefabObjectCreation = Instantiate(prefabOrigin, self.blockObject.transform);
+            Canvas canvas = prefabObjectCreation.GetComponent<Canvas>();
+            canvas.overrideSorting = true;
+            // Default로 통일
+            canvas.sortingLayerName = "Default";
+
             return prefabObjectCreation;
         }
         
@@ -749,20 +767,20 @@ public class BlockController : BaseController
             this.block.state = prevState;
             if (block.IsSpecial)
             {
-                if (block.type == BlockType.Rocket)
-                {
-                    IngameBlockPoolController.ReleaseSpecialBlock(
-                        "302", 
-                        this.gameObject.transform.GetChild(0).GetChild(0).gameObject
-                    );   
-                }
-                else if (block.type == BlockType.PaperPlane)
-                {
-                    IngameBlockPoolController.ReleaseSpecialBlock(
-                        "301", 
-                        this.gameObject.transform.GetChild(0).GetChild(0).gameObject
-                    );
-                }
+                // if (block.type == BlockType.Rocket)
+                // {
+                //     IngameBlockPoolController.ReleaseSpecialBlock(
+                //         "302", 
+                //         this.gameObject.transform.GetChild(0).GetChild(0).gameObject
+                //     );   
+                // }
+                // else if (block.type == BlockType.PaperPlane)
+                // {
+                //     IngameBlockPoolController.ReleaseSpecialBlock(
+                //         "301", 
+                //         this.gameObject.transform.GetChild(0).GetChild(0).gameObject
+                //     );
+                // }
             }
             
             IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
