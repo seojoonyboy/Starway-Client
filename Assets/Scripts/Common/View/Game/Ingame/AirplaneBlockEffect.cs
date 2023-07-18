@@ -27,13 +27,17 @@ public class AirplaneBlockEffect : MonoBehaviour
                 this.explosionObj.SetActive(false);
                 break;
             default:
-                createAnimation.Stop();
-                createAnimation.enabled = false;
-                this.explosionObj.SetActive(false);
-                this.createObj.SetActive(false);
+                OffAllAteez();
                 break;
-                
         }
+    }
+
+    public void OffAllAteez()
+    {
+        createAnimation.Stop();
+        createAnimation.enabled = false;
+        this.explosionObj.SetActive(false);
+        this.createObj.SetActive(false);
     }
     
     public void OnCreate(Action cb)
@@ -43,8 +47,7 @@ public class AirplaneBlockEffect : MonoBehaviour
             case CommonProcessController.KWONEUNBIINFO:
                 break;
             default:
-                createAnimation.Stop();
-                this.createObj.SetActive(true);
+                OnCreateAteez();
                 break;
         }
         
@@ -52,6 +55,12 @@ public class AirplaneBlockEffect : MonoBehaviour
         {
             cb?.Invoke();
         }));
+    }
+
+    public void OnCreateAteez()
+    {
+        createAnimation.Stop();
+        this.createObj.SetActive(true);
     }
 
     public void ChangeImage()
@@ -81,8 +90,7 @@ public class AirplaneBlockEffect : MonoBehaviour
                 mainObj.SetActive(false);
                 break;
             default:
-                mainImage.enabled = false;
-                this.createObj.SetActive(false);
+                OnExplosionAteez();
                 break;
         }
         this.explosionObj.SetActive(true);
@@ -90,6 +98,12 @@ public class AirplaneBlockEffect : MonoBehaviour
         {
             cb?.Invoke();
         }));
+    }
+
+    public void OnExplosionAteez()
+    {
+        mainImage.enabled = false;
+        this.createObj.SetActive(false);
     }
 
     IEnumerator _create(Action animFinished)
@@ -109,15 +123,18 @@ public class AirplaneBlockEffect : MonoBehaviour
 
     IEnumerator _explode(Action animFinished)
     {
+        float explodeTime;
+        
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-                yield return new WaitForSeconds(0.4f);
+                explodeTime = 0.4f;
                 break;
             default:
-                yield return new WaitForSeconds(1.0f);
+                explodeTime = 1.0f;
                 break;
         }
+        yield return new WaitForSeconds(explodeTime);
         
         animFinished?.Invoke();
     }

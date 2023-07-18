@@ -17,7 +17,92 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
     {
         IngameEffectPrefabLoader._instance = null;
     }
+    
+    //블록 생성 이펙트
+    public GameObject GetBlockCreatePrefab(BlockType blockType)
+    {
+        GameObject targetPrefab = null;
+        int category = (int)blockType / 100;
+        switch (category)
+        {
+            //특수 블록
+            case 3:
+                targetPrefab = GetSpecialBlockCreate(blockType);
+                break;
+        }
+        return targetPrefab;
+        
+        GameObject GetSpecialBlockCreate(BlockType blockType)
+        {
+            string targetPath = string.Empty;
+            
+            // StringBuilder 쓰는게 좋아보인다..
+            
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO :
+                    switch (blockType)
+                    {
+                        case BlockType.PaperPlane:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Block_Airplane_StarWay";
+                            break;
+                        case BlockType.Rocket:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Block_Missile_StarWay";
+                            break;
+                        case BlockType.Bomb:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Block_Bomb_StarWay";
+                            break;
+                        case BlockType.Mirrorball:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Block_MirrorBall_StarWay";
+                            break;
+                        case BlockType.ShootingStar:
+                            targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Block_StarRay_StarWay";
+                            break;
+                    }
+                    break;
+                default :
+                    targetPath = SetSpecialBlockPathAteez(blockType);
+                    break;
+            }
 
+            SBDebug.Log("GetSpecialBlockCreate : " + targetPath);
+            
+            if (string.IsNullOrEmpty(targetPath)) { return null; }
+            return Resources.Load<GameObject>(targetPath);
+        }
+
+        void GetPath()
+        {
+            
+        }
+    }
+
+    public string SetSpecialBlockPathAteez(BlockType blockType)
+    {
+        string targetPath = string.Empty;
+        
+        switch (blockType)
+        {
+            case BlockType.PaperPlane:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/" + "Airplane_Block";
+                break;
+            case BlockType.Rocket:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "302/" + "Create_Missile";
+                break;
+            case BlockType.Bomb:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "303/" + "Create_Bomb";
+                break;
+            case BlockType.Mirrorball:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/" + "Create_MirrorBall";
+                break;
+            case BlockType.ShootingStar:
+                targetPath = IngameEffectPrefabLoader.SPECIAL_BLOCK_EFFECT_ROOT_PATH + "305/" + "Create_StarRay";
+                break;
+        }
+
+        return targetPath;
+    }
+    
     public GameObject GetBlockExplosionPrefab(BlockType blockType)
     {
         GameObject targetPrefab = null;
@@ -156,6 +241,13 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
     public GameObject GetPaperPlaneAlarmPrefab()
     {
         string prefabPath = SPECIAL_BLOCK_EFFECT_ROOT_PATH + "301/Fx_Airplane_Pang_Alram";
+        GameObject prefab =  Resources.Load<GameObject>(prefabPath);
+        return prefab;
+    }
+    
+    public GameObject GetMirrorBallAbsorptionPrefab()
+    {
+        string prefabPath = SPECIAL_BLOCK_EFFECT_ROOT_PATH + "304/Fx_MirrorBall_Absorption_StarWay";
         GameObject prefab =  Resources.Load<GameObject>(prefabPath);
         return prefab;
     }
