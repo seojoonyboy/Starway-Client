@@ -2063,7 +2063,7 @@ public class StageController : BaseController
             // 모두 마무리 될 때까지 기다린다.
             foreach (UniTask cor in cors)
             {
-                await cor.TimeoutWithoutException(new TimeSpan(0, 0, 0, 1));
+                await cor.TimeoutWithoutException(new TimeSpan(0, 0, 0, 2));
             }
         }
     }
@@ -3183,7 +3183,7 @@ public class StageController : BaseController
             var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
             blockEffect.ResetImage();
             
-            IngameBlockPoolController.ReleaseSpecialBlock("301_move", prefabObject);
+            IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
         });
     }
     

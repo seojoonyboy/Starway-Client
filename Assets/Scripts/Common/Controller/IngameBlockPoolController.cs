@@ -200,8 +200,22 @@ public class IngameBlockPoolController : MonoBehaviour
 
     public static void ReleaseSpecialBlock(string keyName, GameObject obj)
     {
+        SBDebug.Log("SJW ReleaseSpecialBlock " + keyName);
+        
         Transform newObjParent = Instance.transform.parent
             .Find("SpecialBlock_Create_Pool")
+            .Find(keyName);
+        
+        obj.transform.SetParent(newObjParent);
+        obj.SetActive(false);
+    }
+
+    public static void ReleaseExplodeSpecialBlock(string keyName, GameObject obj)
+    {
+        SBDebug.Log("SJW ReleaseExplodeSpecialBlock " + keyName);
+        
+        Transform newObjParent = Instance.transform.parent
+            .Find("SpecialBlock_Pang_Pool")
             .Find(keyName);
         
         obj.transform.SetParent(newObjParent);
