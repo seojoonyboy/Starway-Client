@@ -58,7 +58,6 @@ Shader "StarWay_FX/PANNER_01_add"
 		uniform float _Tex_02_power;
 		uniform float _Tex_02_opacity;
 		uniform sampler2D _Tex_mask;
-		uniform float4 _Tex_mask_ST;
 
 		inline half4 LightingUnlit( SurfaceOutput s, half3 lightDir, half atten )
 		{
@@ -77,8 +76,7 @@ Shader "StarWay_FX/PANNER_01_add"
 			float4 temp_cast_2 = (_Tex_02_power).xxxx;
 			float4 temp_output_73_0 = ( ( pow( tex2D( _Tex_01, panner46 ) , temp_cast_1 ) * _Tex_01_opacity ) + ( pow( tex2D( _Tex_02, panner51 ) , temp_cast_2 ) * _Tex_02_opacity ) );
 			o.Emission = ( _Main_intensity * _Color0 * float4( _Color_3vec , 0.0 ) * ( temp_output_73_0 * i.vertexColor ) ).rgb;
-			float2 uv_Tex_mask = i.uv_texcoord * _Tex_mask_ST.xy + _Tex_mask_ST.zw;
-			o.Alpha = ( i.vertexColor.a * ( temp_output_73_0 * tex2D( _Tex_mask, uv_Tex_mask ) ) ).r;
+			o.Alpha = ( i.vertexColor.a * ( temp_output_73_0 * tex2D( _Tex_mask, i.uv_texcoord ) ) ).r;
 		}
 
 		ENDCG
@@ -194,8 +192,9 @@ Node;AmplifyShaderEditor.Vector3Node;69;509.5799,-338.5115;Float;False;Property;
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;72;933.5799,78.48853;Inherit;False;2;2;0;FLOAT;0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;68;917.5799,-413.5115;Inherit;False;4;4;0;FLOAT;0;False;1;COLOR;0,0,0,0;False;2;FLOAT3;0,0,0;False;3;COLOR;0,0,0,0;False;1;COLOR;0
 Node;AmplifyShaderEditor.StandardSurfaceOutputNode;0;1158.275,-161.4857;Float;False;True;-1;2;ASEMaterialInspector;0;0;Unlit;StarWay_FX/PANNER_01_add;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;Off;2;False;;0;False;;False;0;False;;0;False;;False;0;Custom;0.5;True;True;0;True;Transparent;;Transparent;All;12;all;True;True;True;True;0;False;;False;0;False;;255;False;;255;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;False;2;15;10;25;False;0.5;True;8;5;False;;1;False;;8;5;False;;1;False;;0;False;;0;False;;0;False;0;0,0,0,0;VertexOffset;True;False;Cylindrical;False;True;Relative;0;;0;-1;-1;-1;0;False;0;0;False;;-1;0;False;;0;0;0;False;0.1;False;;0;False;;False;15;0;FLOAT3;0,0,0;False;1;FLOAT3;0,0,0;False;2;FLOAT3;0,0,0;False;3;FLOAT;0;False;4;FLOAT;0;False;6;FLOAT3;0,0,0;False;7;FLOAT3;0,0,0;False;8;FLOAT;0;False;9;FLOAT;0;False;10;FLOAT;0;False;13;FLOAT3;0,0,0;False;11;FLOAT3;0,0,0;False;12;FLOAT3;0,0,0;False;14;FLOAT4;0,0,0,0;False;15;FLOAT3;0,0,0;False;0
-Node;AmplifyShaderEditor.SamplerNode;45;467.4877,371.9181;Inherit;True;Property;_Tex_mask;Tex_mask;13;0;Create;True;0;0;0;False;0;False;-1;None;None;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.SimpleAddOpNode;73;399.0614,-95.37;Inherit;True;2;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.TextureCoordinatesNode;76;178.3192,442.9285;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.SamplerNode;45;421.7901,400.2821;Inherit;True;Property;_Tex_mask;Tex_mask;13;0;Create;True;0;0;0;False;0;False;-1;None;None;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 WireConnection;50;0;75;0
 WireConnection;48;0;49;0
 WireConnection;52;0;53;0
@@ -230,5 +229,6 @@ WireConnection;0;2;68;0
 WireConnection;0;9;72;0
 WireConnection;73;0;61;0
 WireConnection;73;1;60;0
+WireConnection;45;1;76;0
 ASEEND*/
-//CHKSM=F0CAADD6D0256D7986024D9E681E4F675BE7A1AA
+//CHKSM=A914ADFF223CAB9B786410E2A4CB054F2EABE630
