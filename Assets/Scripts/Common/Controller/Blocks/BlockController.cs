@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
+using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -30,6 +31,9 @@ public class BlockController : BaseController
     private Block block = null;
     private GameObject blockObject = null;
     public GameObject BlockObject => this.blockObject;
+
+    private GameObject normalBlockObject;
+    public GameObject NormalBlockObject => this.normalBlockObject;
 
     [HideInInspector]
     public static int gravityCount = 0;
@@ -71,11 +75,35 @@ public class BlockController : BaseController
         sr.sprite = Resources.Load("Blocks/110/" + GetSpriteName(block), typeof(Sprite)) as Sprite;
         sr.enabled = true;
         
+        NormalBlockController normalSelf = null;
+        
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO :
-                // 스프라이트 렌더러 안보이게 임시 처리
-                if (block.IsSpecial)
+                if (block.IsNormal)
+                {
+                    // 노멀블록 프리팹 경로
+                    StringBuilder blockAddress = new StringBuilder();
+                    blockAddress.Append("GUI/Fx/Prefabs/Block/Normal/");
+                    blockAddress.Append(GetSpriteName(block));
+                    blockAddress.Append("/Block_");
+                    blockAddress.Append(GetSpriteName(block));
+                    
+                    // 기존 프리팹 Block 밑에 추가로 생성
+                    GameObject blockObj = (GameObject)Resources.Load(blockAddress.ToString());
+                    var animBlock = Instantiate(blockObj, prefabObject.transform);
+                    
+                    self.normalBlockObject = prefabObject.transform.GetChild(1).gameObject;
+                    normalSelf = self.normalBlockObject.GetComponent<NormalBlockController>();
+
+                    if (block.isFirstBlock)
+                    {
+                        normalSelf.WaitRandomTime();
+                    }
+                }
+
+                // 이미지로 처리한 블록들 안보이게 처리
+                if (block.IsSpecial || block.IsNormal)
                     sr.enabled = false;
                 break;
             // 김강장
@@ -117,9 +145,15 @@ public class BlockController : BaseController
 
         // 제네시스 블럭에서 생성된 경우 처음 시작은 투명하게
         if (isGenesis) {
-            Color color = sr.color;
-            color.a = 0f;
-            sr.color = color;
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO :
+                    FadeNormalBlock(normalSelf, 0.0f, false);
+                    break;
+                default:
+                    FadeNormalBlockAteez(sr);
+                    break;
+            }
         }
         // Order In Layer 값 변경
         if (block.IsNormal || block.IsMission)
@@ -511,6 +545,7 @@ public class BlockController : BaseController
                 throw new OperationCanceledException();
                 //yield break;
             SpriteRenderer sr = null;
+            NormalBlockController nc = null;
             Toss toss = null;
             Vector3 from = new Vector3(0,0,0);
             Vector3 to = new Vector3(0,0,0);
@@ -545,6 +580,10 @@ public class BlockController : BaseController
                     } else {
                         from = GetPositionByMatrix(toss.toRow - 1, toss.toCol);
                         sr = this.blockObject.GetComponent<SpriteRenderer>();
+                        if (this.normalBlockObject != null)
+                        {
+                            nc = this.normalBlockObject.GetComponent<NormalBlockController>();
+                        }
                     }
                     to = GetPositionByMatrix(toss.toRow, toss.toCol);
                 }
@@ -575,9 +614,15 @@ public class BlockController : BaseController
                 }
                 // 투명도
                 if (null != sr) {
-                    Color color = sr.color;
-                    color.a = EasingFunction.Linear(0f, 1f, tick/durationToss);
-                    sr.color = color;
+                    switch (CommonProcessController.GetNameString())
+                    {
+                        case CommonProcessController.KWONEUNBIINFO:
+                            FadeNormalBlock(nc, EasingFunction.Linear(0f, 1f, tick/durationToss), true);
+                            break;
+                        default:
+                            FadeNormalBlockAteez(sr);
+                            break;
+                    }
                 }
                 tick += Time.deltaTime;
                 await UniTask.NextFrame();
@@ -588,9 +633,15 @@ public class BlockController : BaseController
             to = GetPositionByMatrix(toss.toRow, toss.toCol);
             this.transform.localPosition = to;
             if (sr) {
-                Color color = sr.color;
-                color.a = 1f;
-                sr.color = color;
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        FadeNormalBlock(nc, 1f, true);
+                        break;
+                    default:
+                        FadeNormalBlockAteez(sr);
+                        break;
+                }
             }
             // 미세 기울어짐 보정
             this.transform.rotation = Quaternion.Euler(0,0,0);
@@ -599,6 +650,48 @@ public class BlockController : BaseController
             BlockController.gravityCount--;
             this.isGraviting = false;
             this.coGravity = null;
+        }
+    }
+
+    private static void FadeNormalBlockAteez(SpriteRenderer sr)
+    {
+        Color color = sr.color;
+        color.a = 1f;
+        sr.color = color;
+    }
+    private static void FadeNormalBlock(NormalBlockController nc ,float alpha ,bool check)
+    {
+        if (nc != null)
+        {
+            // 기존 a값 변경
+            foreach (var t in nc.Obj)
+            {
+                Color normalColor = t.color;
+                normalColor.a = alpha;
+                t.color = normalColor;
+            }
+            // 기존 노멀블록은 sprite 한개만 관리하지만
+            if (nc.Animators != null)
+            {
+                if (alpha.Equals(1.0f))
+                {
+                    nc.Animators.enabled = check;
+                }
+                else if (alpha.Equals(0.0f))
+                {
+                    nc.Animators.enabled = check;
+                }
+            }
+
+            foreach (var effect in nc.Effects)
+            {
+                if(alpha.Equals(1.0f))
+                    effect.SetActive(check);
+                else if (alpha.Equals(0.0f))
+                {
+                    effect.SetActive(check);
+                }
+            }
         }
     }
 
@@ -625,7 +718,6 @@ public class BlockController : BaseController
             }
             this.transform.localPosition = to;
             await UniTask.NextFrame();
-            //yield return null;
 
         } finally {
             this.block.state = BlockState.Fixed;

@@ -45,6 +45,9 @@ namespace Artistar.Puzzle.Core
         public Texture2D skillBlockTexture;
         public Texture2D skillBlockBeforeRemoveEffectTexture;
         public int cardGrade = 1;
+        
+        // 맨 처음 만들어진 블록인가?
+        public bool isFirstBlock = false;
 
         public bool IsDead {
             get {

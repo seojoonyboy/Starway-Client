@@ -432,8 +432,12 @@ public class StageController : BaseController
                         if (BlockRank.Master == block.rank)
                             BlockController.Create(block, r, c);
                         // CAUTION: Slave는 화면에 넣지 않는다.
-                    } else
+                    }
+                    else
+                    {
+                        block.isFirstBlock = true;
                         BlockController.Create(block, r, c);
+                    }
                 }
                 // 측면/하단 벽을 넣어주고
                 if (null != cell.rightBlock)

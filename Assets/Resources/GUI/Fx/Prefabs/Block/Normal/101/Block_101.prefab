@@ -10046,6 +10046,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4929176404266969374}
+  - component: {fileID: 5087633896857903673}
   m_Layer: 0
   m_Name: Block_101
   m_TagString: Untagged
@@ -10075,3 +10076,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5087633896857903673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8719487486301378281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6746ba4a45b3c17409034087dbc69d67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obj:
+  - {fileID: 8028677203246830975}
+  - {fileID: 7680167080942057967}
+  - {fileID: 6976186316823409462}
+  animators: {fileID: 8770700753254266501}
+  effects:
+  - {fileID: 4864940440905698442}
+  particleEffect:
+  - {fileID: 6744917734540175504}
+  waitTime: 0

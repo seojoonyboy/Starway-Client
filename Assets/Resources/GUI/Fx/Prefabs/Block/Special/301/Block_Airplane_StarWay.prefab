@@ -183,7 +183,7 @@ MonoBehaviour:
   mainObj: {fileID: 1548198414679880010}
   blockEffect: {fileID: 9128314143446282389}
   createObj: {fileID: 0}
-  mainImage: {fileID: 1548198414679880010}
+  mainImage: {fileID: 7455982680996084690}
 --- !u!1 &1548198414679880010
 GameObject:
   m_ObjectHideFlags: 0
