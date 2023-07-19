@@ -667,7 +667,7 @@ public class StageController : BaseController
                         //     this.UpdateDashboard();
                         //Tail Effect
                         this.DoMissionTailEffect(
-                            "205",
+                            ((int)ClearType.TicketBox).ToString(),
                             self,
                             () => { this.UpdateDashboard(); }
                         );
@@ -1040,7 +1040,7 @@ public class StageController : BaseController
             foreach (IngameMissionUIView uiView in inGameController.SelectedUpperUIView.GetMissionViews()) {
                 if (!uiView.gameObject.activeSelf) continue;
                 if (uiView.IconImage.sprite == null) continue;
-                if (uiView.IconImage.sprite.name.Contains(targetMissionImageName)) {
+                if (uiView.IconType.Contains(targetMissionImageName)) {
                     GameObject tailPrefab = IngameEffectPrefabLoader.Instance.GetMissionTailPrefab();
                     GameObject tailObj = Instantiate(tailPrefab, self.transform);
                     Mission.OnTweenEffect(tailObj, self.transform, uiView.gameObject, uiView.IconImage, () => { cb?.Invoke(); });

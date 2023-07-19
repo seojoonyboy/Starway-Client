@@ -10,6 +10,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
     {
         [SerializeField] private Image iconImage;
         public Image IconImage => this.iconImage;
+
+        private string iconType;
+        public string IconType => this.iconType;
         
         [SerializeField] private TextMeshProUGUI amountValueText;
 
@@ -25,6 +28,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.gameObject.SetActive(true);
             this.iconImage.sprite = p.iconSpriteImage;
             this.amountValueText.text = p.amount.ToString();
+            this.iconType = p.iconType;
         }
 
         public void UpdateAmount(int amount)
