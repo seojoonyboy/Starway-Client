@@ -475,6 +475,7 @@ public class AudioController : MonoBehaviour
             {
                 string sheetName = table.TableName;
                 if(sheetName.ToLower().Contains("asset_")) continue;
+                if(sheetName.ToLower().Contains("not_included")) continue;
             
                 List<AudioSheetData> dataList = new List<AudioSheetData>();
 
@@ -484,7 +485,7 @@ public class AudioController : MonoBehaviour
 
                     string code = table.Rows[i][0].ToString();
                     string keyName = table.Rows[i][1].ToString();
-                    string path = table.Rows[i][2].ToString();
+                    string path = table.Rows[i][2].ToString().Split('.')[0];
 
                     AudioSheetData sheetData = new AudioSheetData(code, keyName, path);
                     dataList.Add(sheetData);

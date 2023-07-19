@@ -193,7 +193,8 @@ public class IngameBlockPoolController : MonoBehaviour
                 Destroy(child.gameObject);
             }
         }
-        
+
+        blockObj.name = "blockPrefab(Clone)";
         blockObj.transform.SetParent(Instance.transform.parent.Find("NormalBlock_Pool"));
         blockObj.SetActive(false);
     }
