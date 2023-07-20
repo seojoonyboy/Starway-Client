@@ -101,7 +101,7 @@ public class RenewMyinfoPopup : Popup
         else
         {
             businessCardIDefalut.gameObject.SetActive(true);
-            businessCardImage.gameObject.SetActive(false);
+            //businessCardImage.gameObject.SetActive(false);
         }
 
         //MoveEffect.PopupFadeEffect(popup,1f);
@@ -239,12 +239,12 @@ public class RenewMyinfoPopup : Popup
 
         if(pB.profileChange.HasValue)
         {
-            this.profileText.text = this.GetSystemLocale(pB.profileChange.Value);
+            //this.profileText.text = this.GetSystemLocale(pB.profileChange.Value);
         }
 
         if(pB.businessCardChange.HasValue)
         {
-            this.businessCardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
+            //this.businessCardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
         }
 
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
