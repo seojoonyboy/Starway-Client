@@ -17,7 +17,7 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioSource audioBGM;
     [SerializeField] private AudioClip[] audioBGMClips;
 
-    [SerializeField] private AudioSource audioSoundEffect;
+    [SerializeField] private AudioSource[] audioSoundEffects;
 
     [SerializeField] private AudioSource audioVoice;
     [SerializeField] private AudioClip[] audioVoiceClips;
@@ -199,7 +199,11 @@ public class AudioController : MonoBehaviour
     public void StopSoundEffect()
     {
         IsSoundEffect = false;
-        this.audioSoundEffect.Stop();
+
+        foreach (AudioSource audioSource in audioSoundEffects)
+        {
+            audioSource.Stop();
+        }
     }
 
     // 효과음 PLAY.
@@ -214,8 +218,14 @@ public class AudioController : MonoBehaviour
         {
             try
             {
-                this.audioSoundEffect.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
-                this.audioSoundEffect.Play();
+                foreach (AudioSource audioSource in audioSoundEffects)
+                {
+                    if (!audioSource.isPlaying)
+                    {
+                        audioSource.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                        audioSource.Play();   
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -226,16 +236,22 @@ public class AudioController : MonoBehaviour
         }
     }
 
-    public void PlaySoundEffect(string sheetName, int id, Action onFinished)
+    public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
     {
         if (IsSoundEffect)
         {
             try
             {
-                this.audioSoundEffect.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
-                this.audioSoundEffect.Play();
+                foreach (AudioSource audioSource in audioSoundEffects)
+                {
+                    if (!audioSource.isPlaying)
+                    {
+                        audioSource.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                        audioSource.Play();
                 
-                CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSoundEffect.clip.length));
+                        CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length));
+                    }
+                }
             }
             catch (Exception ex)
             {
