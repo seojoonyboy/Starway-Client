@@ -547,6 +547,11 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect("Common", 0);
     }
 
+    public static void MuteEffectSound(string sheetName, int id)
+    {
+        GameScene.Instance.MuteSoundEffect(sheetName, id);
+    }
+
     public static void PlayEffectSound(string sheetName, int id, float volume = 1.0f)
     {
         GameScene.Instance.PlaySoundEffect(sheetName, id, volume);

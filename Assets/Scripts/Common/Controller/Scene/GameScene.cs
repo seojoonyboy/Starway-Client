@@ -1198,6 +1198,11 @@ namespace com.snowballs.SWHJ.presenter
             this.audioController.PlaySoundEffect(sheetName, id, null, volume);
         }
 
+        public void MuteSoundEffect(string sheetName, int id)
+        {
+            this.audioController.MuteSoundEffect(sheetName, id);
+        }
+
 
         public void PlayVoice(AudioController.VoiceBundle voice)
         {

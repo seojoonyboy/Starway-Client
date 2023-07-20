@@ -238,6 +238,23 @@ public class AudioController : MonoBehaviour
         }
     }
 
+    public void MuteSoundEffect(string sheetName, int id)
+    {
+        foreach (AudioSource audioSource in audioSoundEffects)
+        {
+            var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+            if (targetClip != null)
+            {
+                if (audioSource.clip == targetClip)
+                {
+                    audioSource.volume = 1.0f;
+                    audioSource.Stop();
+                    audioSource.clip = null;
+                }
+            }
+        }
+    }
+
     public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
     {
         if (IsSoundEffect)

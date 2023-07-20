@@ -201,6 +201,8 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.PaperPlane:
+                CommonProcessController.PlayEffectSound("Ingame", 8);
+                
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject airplaneObj = null;
@@ -842,7 +844,7 @@ public class BlockController : BaseController
                 case BlockType.Purple:
                 case BlockType.Pink:
                 case BlockType.Brown:
-                    CommonProcessController.PlayEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 0, 0.8f);
                     
                     var normalPrefab = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type);
                     Play(

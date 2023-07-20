@@ -3008,6 +3008,8 @@ public class StageController : BaseController
 
     private async UniTask FlyPaperAirplane(Cell fromCell, Cell toCell)
     {
+        CommonProcessController.PlayEffectSound("Ingame", 10);
+        
         GameObject prefabObject = null;
         switch (CommonProcessController.GetNameString())
         {
@@ -3062,6 +3064,8 @@ public class StageController : BaseController
         GameObject pangAlarmPrefab = IngameEffectPrefabLoader.Instance.GetPaperPlaneAlarmPrefab();
         GameObject pangAlarmObj = Instantiate(pangAlarmPrefab, BaseController.stageObject.transform);
         pangAlarmObj.transform.localPosition = from;
+        
+        CommonProcessController.PlayEffectSound("Ingame", 9);
 
         Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
         Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
