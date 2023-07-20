@@ -82,6 +82,7 @@ public class BlockController : BaseController
             case CommonProcessController.KWONEUNBIINFO :
                 if (block.IsNormal)
                 {
+                    // 스태틱이라 함수 처리 x
                     // 노멀블록 프리팹 경로
                     StringBuilder blockAddress = new StringBuilder();
                     blockAddress.Append("GUI/Fx/Prefabs/Block/Normal/");
@@ -342,8 +343,19 @@ public class BlockController : BaseController
         
         var targetSprite1 = Resources.Load("Blocks/110/" + (int)blockType1, typeof(Sprite)) as Sprite;
         var targetSprite2 = Resources.Load("Blocks/110/" + (int)blockType2, typeof(Sprite)) as Sprite;
-        combineObj.transform.Find("Block_01").GetComponent<SpriteRenderer>().sprite = targetSprite1;
-        combineObj.transform.Find("Block_02").GetComponent<SpriteRenderer>().sprite = targetSprite2;
+        
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO :
+                combineObj.transform.Find("Block_01").GetComponent<SpriteRenderer>().sprite = targetSprite1;
+                combineObj.transform.Find("Block_02").GetComponent<SpriteRenderer>().sprite = targetSprite2;
+                break;
+            // 에이티즈
+            default:
+                combineObj.transform.Find("Block_01").GetComponent<Image>().sprite = targetSprite1;
+                combineObj.transform.Find("Block_02").GetComponent<Image>().sprite = targetSprite2;
+                break;
+        }
     }
 
     private void Start()
@@ -1077,6 +1089,34 @@ public class BlockController : BaseController
         this.block = newBlock;
         this.blockObject.GetComponent<SpriteRenderer>().sprite = Resources.Load("Blocks/110/" + (int)block.type, typeof(Sprite)) as Sprite;
         this.name = "B-" + newBlock.ToString();
+        var prefabObject = this.blockObject.transform.parent;
+
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO :
+                // 매칭되고 나서 다시 해당하는 프리팹 생성
+                CreateNormalBlockPrefab(prefabObject);
+        
+                // 그전에 만들어진 프리팹 반환
+                IngameBlockPoolController.ReleaseNormalBlock(prefabObject.transform.GetChild(1).gameObject);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void CreateNormalBlockPrefab(Transform createPos)
+    {
+        // 노멀블록 프리팹 경로
+        StringBuilder blockAddress = new StringBuilder();
+        blockAddress.Append("GUI/Fx/Prefabs/Block/Normal/");
+        blockAddress.Append(GetSpriteName(block));
+        blockAddress.Append("/Block_");
+        blockAddress.Append(GetSpriteName(block));
+                    
+        // 기존 프리팹 Block 밑에 추가로 생성
+        GameObject blockObj = (GameObject)Resources.Load(blockAddress.ToString());
+        var animBlock = Instantiate(blockObj, createPos);
     }
 
 

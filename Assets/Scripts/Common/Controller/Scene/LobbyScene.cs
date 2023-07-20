@@ -91,7 +91,7 @@ namespace com.snowballs.SWHJ.presenter
         private void Awake()
         {
             instance = this;
-            MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
+            //MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
 
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
 
@@ -146,24 +146,33 @@ namespace com.snowballs.SWHJ.presenter
             GameScene.Instance.HeartAutoCharger.OnOpen();
             GameScene.Instance.CloverAutoCharger.OnOpen();
             
-            // 상단 아이콘 이펙트 추가
-            foreach (Transform rightChild in _rightVerticalGroup.transform)
+            switch (CommonProcessController.GetNameString())
             {
-                MoveEffect.IconMoveEffect(rightChild.gameObject, 300,0);
+                // 권은비 이후 부터는 제거
+                case CommonProcessController.KWONEUNBIINFO :
+                    break;
+                // 에이티즈
+                default:
+                    // 상단 아이콘 이펙트 추가
+                    foreach (Transform rightChild in _rightVerticalGroup.transform)
+                    {
+                        MoveEffect.IconMoveEffect(rightChild.gameObject, 300,0);
+                    }
+                    foreach (Transform leftChild in _leftVerticalGroup.transform)
+                    {
+                        MoveEffect.IconMoveEffect(leftChild.gameObject, -300, 0);
+                    }
+            
+                    MoveEffect.IconMoveEffect(gameStart, 90, 0);
+                    MoveEffect.IconMoveEffect(timeAttack, 90, 0);
+                    MoveEffect.IconMoveEffect(reRank, -100, -80);
+                    MoveEffect.IconMoveEffect(box, -75, 30);
+            
+                    MoveEffect.GoodsViewEffect(MoveEffect.MOVETYPE.Profile,_proFile, 400.0f, -117.0f);
+                    MoveEffect.GoodsViewEffect(MoveEffect.MOVETYPE.Goods,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
+                    break;
             }
-            foreach (Transform leftChild in _leftVerticalGroup.transform)
-            {
-                MoveEffect.IconMoveEffect(leftChild.gameObject, -300, 0);
-            }
-            
-            MoveEffect.IconMoveEffect(gameStart, 90, 0);
-            MoveEffect.IconMoveEffect(timeAttack, 90, 0);
-            MoveEffect.IconMoveEffect(reRank, -100, -80);
-            MoveEffect.IconMoveEffect(box, -75, 30);
-            
-            MoveEffect.GoodsViewEffect(MoveEffect.MOVETYPE.Profile,_proFile, 400.0f, -117.0f);
-            MoveEffect.GoodsViewEffect(MoveEffect.MOVETYPE.Goods,GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
-            
+
             this.CheckScoreModeButtonState();
             
             LobbyView lobbyView = mainSceneView as LobbyView;

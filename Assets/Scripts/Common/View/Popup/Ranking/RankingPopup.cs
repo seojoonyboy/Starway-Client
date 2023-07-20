@@ -31,7 +31,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
 
     private void Start()
     {
-        MoveEffect.PopupFadeEffect(sceneAppearEffectImage,1f);
+        //MoveEffect.PopupFadeEffect(sceneAppearEffectImage,1f);
     }
 
     public override void OnOpen()

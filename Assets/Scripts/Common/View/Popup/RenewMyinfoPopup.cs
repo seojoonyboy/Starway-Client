@@ -104,7 +104,7 @@ public class RenewMyinfoPopup : Popup
             businessCardImage.gameObject.SetActive(false);
         }
 
-        MoveEffect.PopupFadeEffect(popup,1f);
+        //MoveEffect.PopupFadeEffect(popup,1f);
     }
 
     public override void Close()

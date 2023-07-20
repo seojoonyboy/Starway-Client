@@ -900,7 +900,6 @@ MonoBehaviour:
     ProductID: 0
     DaillyBonusID: 0
     PassID: 0
-    CollectingEventID: 0
 --- !u!114 &8725620016835217033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -945,21 +944,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8725620016835217034}
-        m_TargetAssemblyTypeName: DG.Tweening.DOTweenAnimation, Assembly-CSharp-firstpass
-        m_MethodName: DORewind
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 8725620016835217034}
-        m_TargetAssemblyTypeName: DG.Tweening.DOTweenAnimation, Assembly-CSharp-firstpass
-        m_MethodName: DOPlay
+      - m_Target: {fileID: 8725620016835217036}
+        m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbySubMenuButtonView,
+          Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1071,7 +1059,7 @@ MonoBehaviour:
   autoPlay: 0
   useTargetAsV3: 0
   endValueFloat: 0
-  endValueV3: {x: 0.2, y: -0.2, z: -0.2}
+  endValueV3: {x: 1, y: 1, z: 1}
   endValueV2: {x: 0, y: 0}
   endValueColor: {r: 1, g: 1, b: 1, a: 1}
   endValueString: 
@@ -1084,8 +1072,8 @@ MonoBehaviour:
   endValueTransform: {fileID: 0}
   optionalBool0: 0
   optionalBool1: 0
-  optionalFloat0: 0.2
-  optionalInt0: 1
+  optionalFloat0: 1
+  optionalInt0: 10
   optionalRotationMode: 0
   optionalScrambleMode: 0
   optionalString: 
