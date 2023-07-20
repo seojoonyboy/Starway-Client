@@ -223,7 +223,9 @@ public class AudioController : MonoBehaviour
                     if (!audioSource.isPlaying)
                     {
                         audioSource.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
-                        audioSource.Play();   
+                        audioSource.Play();
+                        
+                        break;
                     }
                 }
             }
@@ -249,7 +251,8 @@ public class AudioController : MonoBehaviour
                         audioSource.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
                         audioSource.Play();
                 
-                        CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length));
+                        CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length, audioSource));
+                        break;
                     }
                 }
             }
@@ -262,9 +265,12 @@ public class AudioController : MonoBehaviour
                 onFinished?.Invoke();
             }
             
-            IEnumerator _InvokeAfter(Action cb, float sec)
+            IEnumerator _InvokeAfter(Action cb, float sec, AudioSource audioSource)
             {
                 yield return new WaitForSeconds(sec);
+                audioSource.Stop();
+                audioSource.volume = 1.0f;
+                audioSource.clip = null;
                 cb?.Invoke();
             }
         }

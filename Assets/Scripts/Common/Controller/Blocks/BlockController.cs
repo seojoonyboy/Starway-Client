@@ -1005,6 +1005,8 @@ public class BlockController : BaseController
 
     public async UniTask MoveTo(int row, int col, float duration,CancellationTokenSource cts)
     {
+        CommonProcessController.PlayEffectSound("Ingame", 2);
+
         this.block.state = BlockState.Floating;
         try {
             float tick = 0;

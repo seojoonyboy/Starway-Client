@@ -85,12 +85,6 @@ public class StageController : BaseController
     [HideInInspector]
     public bool isSkillPlaying = false;
 
-    // 효과음 오디오소스
-    private AudioSource audioRemoveBlock;
-    private AudioSource audioChangeBlock;
-    private AudioSource audioAddSpecialBlock;
-    private AudioSource audioUseSpecialBlock;
-
     // 타임어택용
     private readonly float tickPerSecond = 0.1f;
     private float spanTime = 0f;
@@ -122,15 +116,6 @@ public class StageController : BaseController
         gravityCts = new CancellationTokenSource();
         moveCts = new CancellationTokenSource();
         movedSavePos = new List<Vector2>();
-
-        this.audioRemoveBlock = this.gameObject.AddComponent<AudioSource>();
-        this.audioRemoveBlock.clip = Resources.Load<AudioClip>("Sounds/04");
-        this.audioChangeBlock = this.gameObject.AddComponent<AudioSource>();
-        this.audioChangeBlock.clip = Resources.Load<AudioClip>("Sounds/05");
-        this.audioAddSpecialBlock = this.gameObject.AddComponent<AudioSource>();
-        this.audioAddSpecialBlock.clip = Resources.Load<AudioClip>("Sounds/06");
-        this.audioUseSpecialBlock = this.gameObject.AddComponent<AudioSource>();
-        this.audioUseSpecialBlock.clip = Resources.Load<AudioClip>("Sounds/08");
 
         if (null != GameStorage.Instance) {
             this.moveText.text = LocaleController.GetSystemLocale(321);
@@ -523,9 +508,6 @@ public class StageController : BaseController
                             {
                                 controller.Explode().Forget();
                             }
-
-                            if (AudioController.IsSoundEffect)
-                                this.audioRemoveBlock.Play();
                         }
                         this.stage.RemoveBlock(cell);
                         // 스코어를 반영한다.
@@ -563,9 +545,6 @@ public class StageController : BaseController
                 movedSavePos.Clear();
             });
             this.stage.AddBlock(cell, specialblock);
-            // 특수블록 생성 효과음
-            if (AudioController.IsSoundEffect)
-                this.audioAddSpecialBlock.Play();
         }
 
         // 스킬피버 노말매칭 카운트다운
@@ -1226,8 +1205,6 @@ public class StageController : BaseController
             case BlockType.PaperPlane:
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 // cells1 : 표적 셀 1개
                 // cells2 : 제자리 4방 셀
@@ -1250,8 +1227,6 @@ public class StageController : BaseController
                         //await (this.FlyPaperAirplane(me, result.cells1[0]));
                     // cells1 : 표적 셀 1개
                     _AttackBlocks(result.cells1, ref specialCells);
-                    if (AudioController.IsSoundEffect)
-                        this.audioRemoveBlock.Play();
                     _AttackWalls(result.walls);
                     // _RemoveBottomBlocks(result.bottoms);
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
@@ -1269,8 +1244,6 @@ public class StageController : BaseController
                 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
                 _beginLock();
@@ -1299,9 +1272,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                // 특수블록 사용 효과음
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 // 바탕에 깔린 블럭 삭제하고
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
@@ -1340,9 +1310,6 @@ public class StageController : BaseController
                                 {
                                     var c = result.cells1[index];
                                     _AttackBlock(c, ref specialCells);
-                                    // _RemoveBottomBlock(c);
-                                    if (AudioController.IsSoundEffect)
-                                        this.audioRemoveBlock.Play();
 
                                     // 미러볼 잔재 생성
                                     var soul = Instantiate(
@@ -1367,8 +1334,6 @@ public class StageController : BaseController
                             if (null != controller5)
                                 await controller5.Explode();
                             this.stage.RemoveBlock(me);
-                            if (AudioController.IsSoundEffect)
-                                this.audioRemoveBlock.Play();
                             _AttackBottomBlock(me);
                             _AttackWalls(result.walls);
                             // _RemoveBottomBlocks(result.bottoms);
@@ -1421,8 +1386,6 @@ public class StageController : BaseController
                 {
                     match = new SpecialMatch(this.stage, excludedBlocks);
                     result = match.Analyse(me,i);
-                    if (AudioController.IsSoundEffect)
-                        this.audioUseSpecialBlock.Play();
                     
                     _AttackBottomBlock(me);
                     _AddLock(result.cells1);
@@ -1457,8 +1420,6 @@ public class StageController : BaseController
                 await controllerRocketRocket.Explode();
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
                 _beginLock();
@@ -1487,8 +1448,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
@@ -1535,8 +1494,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
                 _beginLock();
@@ -1585,9 +1542,6 @@ public class StageController : BaseController
                                 await (this.ShootMissile(me, c));
                                 // yield return new WaitForSeconds(0.2f);
                                 _AttackBlock(c, ref specialCells);
-                                // _RemoveBottomBlock(c);
-                                if (AudioController.IsSoundEffect)
-                                    this.audioRemoveBlock.Play();
                                 // CAUTION: 여기에 십자 폭탄을 FAKE로 넣어준다.
                                 Block crossBlock = Block.FactorySpecial(BlockType.Rocket);
                                 controllers.Add(BlockController.Create(crossBlock, c.row, c.col));
@@ -1604,8 +1558,6 @@ public class StageController : BaseController
 
                         // Destroy(this.FindBlockController(me.block)?.gameObject);
                         this.stage.RemoveBlock(me);
-                        if (AudioController.IsSoundEffect)
-                            this.audioRemoveBlock.Play();
                         _AttackBottomBlock(me);
                         // 십자폭탄으로 터지는 블록
                         _AttackBlocks(result.cells2, ref specialCells);
@@ -1636,8 +1588,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioAddSpecialBlock.Play();
                 _AddLock(result.cells1);
                 _AddLock(result.cells2);
                 _beginLock();
@@ -1662,8 +1612,6 @@ public class StageController : BaseController
                         if (null != cors)
                             await cor;
                     _AttackBlocks(result.cells1, ref specialCells);
-                    if (AudioController.IsSoundEffect)
-                        this.audioRemoveBlock.Play();
                     _AttackWalls(result.walls);
                     // _RemoveBottomBlocks(result.bottoms);
                     this.stage.skillFever += Stage.SKILLFEVER_USE_COMBINED_SPECIAL;
@@ -1682,8 +1630,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 // cells1 : 표적 셀 1개
                 // cells2 : 제자리 4방 셀
@@ -1709,8 +1655,6 @@ public class StageController : BaseController
                     }
                     _AttackBlocks(result.cells1, ref specialCells);
                     _AttackBlocks(result.cells3, ref specialCells);
-                    if (AudioController.IsSoundEffect)
-                        this.audioRemoveBlock.Play();
                     _AttackWalls(result.walls);
                     // _RemoveBottomBlocks(result.bottoms);
                     this.stage.skillFever += Stage.SKILLFEVER_USE_COMBINED_SPECIAL;
@@ -1729,8 +1673,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioAddSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 // cells1 : 가장 많은 수량의 일반셀들 -> 1차표적셀
                 // cells2 : 제자리 4방 셀
@@ -1789,9 +1731,6 @@ public class StageController : BaseController
                             foreach (Cell c in result.cells1) {
                                 await (this.ShootMissile(me, c));
                                 _AttackBlock(c, ref specialCells);
-                                // _RemoveBottomBlock(c);
-                                if (AudioController.IsSoundEffect)
-                                    this.audioRemoveBlock.Play();
                                 // CAUTION: 여기에 FAKE로 넣어준다.
                                 Block crossTarget = Block.FactorySpecial(BlockType.PaperPlane);
                                 controllers.Add(BlockController.Create(crossTarget, c.row, c.col));
@@ -1808,9 +1747,6 @@ public class StageController : BaseController
 
                         // Destroy(this.FindBlockController(me.block)?.gameObject);
                         this.stage.RemoveBlock(me);
-                        if (AudioController.IsSoundEffect)
-                            this.audioRemoveBlock.Play();
-                        //_AttackBottomBlock(me);
                         _AttackBlocks(result.cells2, ref specialCells);
                     } finally {
                         // Fake로 넣어줬던 블록을 삭제해준다.
@@ -1833,8 +1769,6 @@ public class StageController : BaseController
                         await cor;
                     // 비행기 자리 폭파
                     _AttackBlocks(result.cells3, ref specialCells);
-                    if (AudioController.IsSoundEffect)
-                        this.audioRemoveBlock.Play();
                     // cells5 : cells3위치에서 4방향 블럭이 있는 셀들
                     _AttackBlocks(result.cells5, ref specialCells);
                     // 벽처리
@@ -1859,8 +1793,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
                 _beginLock();
@@ -1892,8 +1824,6 @@ public class StageController : BaseController
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 // cells1 : 가장 많은 수량의 일반셀들 -> 1차표적셀
                 // cells2 : 폭탄으로 제거된 셀들
                 _AddLock(result.cells1);
@@ -1906,9 +1836,6 @@ public class StageController : BaseController
                             foreach (Cell c in result.cells1) {
                                 await (this.ShootMissile(me, c));
                                 _AttackBlock(c, ref specialCells);
-                                // _RemoveBottomBlock(c);
-                                if (AudioController.IsSoundEffect)
-                                    this.audioRemoveBlock.Play();
                                 // CAUTION: 여기에 십자 폭탄을 FAKE로 넣어준다.
                                 Block crossBlock = Block.FactorySpecial(BlockType.Bomb);
                                 controllers.Add(BlockController.Create(crossBlock, c.row, c.col));
@@ -1925,8 +1852,6 @@ public class StageController : BaseController
 
                         // Destroy(this.FindBlockController(me.block)?.gameObject);
                         this.stage.RemoveBlock(me);
-                        if (AudioController.IsSoundEffect)
-                            this.audioRemoveBlock.Play();
                         _AttackBottomBlock(me);
                         _AttackBlocks(result.cells2, ref specialCells);
                     } finally {
@@ -1955,8 +1880,6 @@ public class StageController : BaseController
 
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result.cells1);
                 _beginLock();
@@ -1975,8 +1898,6 @@ public class StageController : BaseController
             case BlockType.CardSkill: {
                 CardSkillMatch match2 = new CardSkillMatch(this.stage, excludedBlocks);
                 CardSkillMatchResult result2 = match2.Analyse3(me);
-                if (AudioController.IsSoundEffect)
-                    this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);
                 _AddLock(result2.cells);
                 _beginLock();
@@ -2216,9 +2137,6 @@ public class StageController : BaseController
                 {
                     await this.ShootMissile(me, c);
                     _AttackBlock(c, ref specialCells);
-                    // _RemoveBottomBlock(c);
-                    if (AudioController.IsSoundEffect)
-                        this.audioRemoveBlock.Play();
                 }
             // 볼을 터트리고
             await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
@@ -2226,8 +2144,6 @@ public class StageController : BaseController
             if (null != controller5)
                 await controller5.Explode();
             this.stage.RemoveBlock(me);
-            if (AudioController.IsSoundEffect)
-                this.audioRemoveBlock.Play();
             _AttackBottomBlock(me);
             _AttackWalls(result.walls);
             // _RemoveBottomBlocks(result.bottoms);
@@ -2279,9 +2195,6 @@ public class StageController : BaseController
                     // 트로피가 밑에까지 왔는지 검출한다.
                     foreach (Cell cell in this.stage.throphyTerminalCells) {
                         if (null != cell.block && BlockType.Trophy == cell.block.type) {
-                            // 사운드 재생
-                            if (AudioController.IsSoundEffect)
-                                this.audioRemoveBlock.Play();
                             if (this.stage.ClearCountdown(ClearType.Throphy))
                             {
                                 await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
@@ -2712,9 +2625,6 @@ public class StageController : BaseController
                 this.stage.AddBlock(cells[1], block);
                 // CAUTION: 중력효과를 받지 않도록 고정해준다.
                 block.attr = BlockAttr.Fixable;
-                // 특수블록 생성 효과음
-                if (AudioController.IsSoundEffect)
-                    this.audioAddSpecialBlock.Play();
 
                 // 생성 후 약간의 지연이 필요하다.
                 // yield return new WaitForSeconds(0.5f);
@@ -2791,9 +2701,6 @@ public class StageController : BaseController
 
             this.isIdling = false;
 
-            // 교환효과음
-            if (AudioController.IsSoundEffect)
-                this.audioChangeBlock.Play();
             // 두 블럭 교환 에니메이션 넣어주고
             if (null != cells[0].block) {
                 BlockController controller = this.FindBlockController(cells[0].block);
@@ -2889,9 +2796,6 @@ public class StageController : BaseController
 
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
-            // 교환효과음
-            if (AudioController.IsSoundEffect)
-                this.audioChangeBlock.Play();
 
             // 턴 감소
             this.stage.TurnCountDown();
@@ -2967,10 +2871,6 @@ public class StageController : BaseController
 
                     this.isIdling = false;
 
-                    // 교환효과음
-                    if (AudioController.IsSoundEffect)
-                        this.audioChangeBlock.Play();
-                    
                     // 시작 시간 스타트
                     _CheckStartDate();
 
@@ -2998,8 +2898,6 @@ public class StageController : BaseController
                     // 매칭을 진행한다.
                     this.coMatchAndGravity = this.MatchAndGravity();
 
-                    CommonProcessController.PlayEffectSound("Ingame", 2);
-                    
                     BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
                     
                 } else {
@@ -3021,9 +2919,6 @@ public class StageController : BaseController
                         if (null != controller1)
                             controller1.MoveToReturnly(cells[0].row, cells[0].col, 0.1f).Forget();
                     }
-                    // 교환효과음
-                    if (AudioController.IsSoundEffect)
-                        this.audioChangeBlock.Play();
 
                     CommonProcessController.PlayEffectSound("Ingame", 1, 0.8f);
                     await UniTask.Delay(TimeSpan.FromSeconds(duration + 0.1f));
@@ -3319,8 +3214,6 @@ public class StageController : BaseController
             Vector3 targetPos = controller.transform.position;
             if (null != controller)
                 controller.Remove(0.1f).Forget();
-            if (AudioController.IsSoundEffect)
-                this.audioRemoveBlock.Play();
             bool regen = false;
             if (BlockType.Barricade == block.type) {
                 // 감옥 클리어 카운트
@@ -3359,8 +3252,6 @@ public class StageController : BaseController
             bool regen = false;
             BottomController controller = this.FindBottomController(block);
             if (controller) {
-                if (AudioController.IsSoundEffect)
-                    this.audioRemoveBlock.Play();
                 switch (block.type) {
                     case BlockType.Grass:
                         regen = this.stage.ClearCountdown(ClearType.Grass);
