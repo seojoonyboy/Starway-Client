@@ -2288,7 +2288,10 @@ public class InGameController : BaseController
         foreach (Cell cell in cells)
         {
             var stageController = this.StageController.FindBlockController(cell.block);
-            stageController.BlockObject.layer = 8;
+            foreach (var t in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
+            {
+                t.gameObject.layer = 8;
+            }
         }
 
         this.prevPos = selectedCardView.transform.localPosition;
@@ -2322,7 +2325,10 @@ public class InGameController : BaseController
             foreach (Cell cell in targetCells)
             {
                 var stageController = this.StageController.FindBlockController(cell.block);
-                stageController.BlockObject.layer = 0;
+                foreach (var obj in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
+                {
+                    obj.gameObject.layer = 0;
+                }
             }
         }
 
