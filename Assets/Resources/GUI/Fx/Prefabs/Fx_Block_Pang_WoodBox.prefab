@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 2269173055594825847}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2269173055793342580}
@@ -48,7 +48,7 @@ ParticleSystem:
   serializedVersion: 8
   lengthInSec: 1
   simulationSpeed: 1
-  stopAction: 2
+  stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
@@ -9642,7 +9642,7 @@ GameObject:
   - component: {fileID: 5268062003955678982}
   - component: {fileID: 1621103587569185749}
   - component: {fileID: 3418899218107842270}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Piece_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14533,7 +14533,7 @@ GameObject:
   - component: {fileID: 4919357055668463059}
   - component: {fileID: 1988904825351495040}
   - component: {fileID: 5405019050957965374}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Lines
   m_TagString: FxTemporaire
   m_Icon: {fileID: 0}
@@ -19307,7 +19307,7 @@ GameObject:
   - component: {fileID: 281143205063972781}
   - component: {fileID: 3869855981094923885}
   - component: {fileID: 6400984327240650460}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Piece_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
