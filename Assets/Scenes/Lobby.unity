@@ -16815,6 +16815,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6891656144834441321, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7349658166856302446, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_Enabled
       value: 1

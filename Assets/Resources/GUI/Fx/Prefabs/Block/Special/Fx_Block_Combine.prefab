@@ -30,7 +30,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6533135000650262215}
+  - {fileID: 2770841606406608351}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4818,7 +4818,7 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!1001 &7538472617751321842
+--- !u!1001 &1459257049840922602
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -4911,12 +4911,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8644479220400334539, guid: 7a6c28014f9660a4ab9bb5acf9499106, type: 3}
       propertyPath: m_Name
-      value: Fx_Block_Combine_AT
+      value: Fx_Block_Combine_StarWay
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a6c28014f9660a4ab9bb5acf9499106, type: 3}
---- !u!224 &6533135000650262215 stripped
+--- !u!224 &2770841606406608351 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3617607988807580213, guid: 7a6c28014f9660a4ab9bb5acf9499106, type: 3}
-  m_PrefabInstance: {fileID: 7538472617751321842}
+  m_PrefabInstance: {fileID: 1459257049840922602}
   m_PrefabAsset: {fileID: 0}
