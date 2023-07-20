@@ -58,7 +58,7 @@ public class BlockController : BaseController
 
     public static BlockController Create(Block block, int row, int col, bool isGenesis = false, Action onFinishedCallback = null)
     {
-// 프리팹으로 부터 생성하고
+        //TODO 에이티즈 분기 작업
         GameObject prefabObject = IngameBlockPoolController.SpawnBlock();
         prefabObject.name = "B-" + block.ToString();
         SBDebug.Log("SJW : " + prefabObject.name);
@@ -180,29 +180,36 @@ public class BlockController : BaseController
         GameObject prefabCreation = null;
         switch (block.type) {
             case BlockType.Rocket:
-                // Debug.Log("Create Fx_Create_Missile_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
-                GameObject crossObj = CreateEffect(prefabCreation);
-                
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
+                        CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
                         });
                         break;
                     default:
+                        GameObject crossObj = CreateEffectAteez(prefabCreation);
                         SetSpecialAteez(block.type, crossObj, onFinishedCallback);
                         break;
                 }
                 break;
             case BlockType.PaperPlane:
-                // Debug.Log("Create Fx_Create_Airplane_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
-                GameObject airplaneObj = CreateEffect(prefabCreation);
+                GameObject airplaneObj = null;
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        airplaneObj = CreateEffect(prefabCreation);
+                        break;
+                    default:
+                        airplaneObj = CreateEffectAteez(prefabCreation);
+                        break;
+                }
                 
                 AirplaneBlockEffect effectView = airplaneObj.GetComponent<AirplaneBlockEffect>();
                 effectView.OnCreate(() =>
@@ -211,21 +218,20 @@ public class BlockController : BaseController
                 });
                 break;
             case BlockType.Mirrorball:
-                // Debug.Log("Create Fx_Create_MirrorBall_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
-                GameObject mirrorBallObj = CreateEffect(prefabCreation);
-                
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
+                        CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
                         });
                         break;
                     default:
-                        SetSpecialAteez(block.type,mirrorBallObj, onFinishedCallback);
+                        GameObject mirrorBallAteezObj = CreateEffectAteez(prefabCreation);
+                        SetSpecialAteez(block.type,mirrorBallAteezObj, onFinishedCallback);
                         break;
                 }
                 break;
@@ -233,17 +239,18 @@ public class BlockController : BaseController
                 // Debug.Log("Create Fx_Create_Bomb_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
-                GameObject bombObj = CreateEffect(prefabCreation);
-                
+
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
+                        CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
                         });
                         break;
                     default:
+                        GameObject bombObj = CreateEffectAteez(prefabCreation);
                         SetSpecialAteez(block.type,bombObj, onFinishedCallback);
                         break;
                 }
@@ -252,17 +259,17 @@ public class BlockController : BaseController
                 // Debug.Log("Create Fx_Create_StarRay_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
-                GameObject finaleObj = CreateEffect(prefabCreation);
-
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
+                        CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
                             onFinishedCallback?.Invoke();
                         });
                         break;
                     default:
+                        GameObject finaleObj = CreateEffect(prefabCreation);
                         finaleObj = CreateEffectAteez(prefabCreation);
                         SetSpecialAteez(block.type,finaleObj, onFinishedCallback);
                         break;
@@ -738,8 +745,19 @@ public class BlockController : BaseController
             await UniTask.NextFrame();
 
         } finally {
-            this.block.state = BlockState.Fixed;
-            IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    this.block.state = BlockState.Fixed;
+                    IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
+                    break;
+                default:
+                    this.block.state = prevState;
+                    // this.stage.RemoveBlock(me);
+                    if (!this.IsDestroyed())
+                        Destroy(this.gameObject);
+                    break;
+            }
         }
     }
 
@@ -776,6 +794,14 @@ public class BlockController : BaseController
             //yield return null;
 
         } finally {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    
+                    break;
+                default:
+                    break;
+            }
             this.block.state = BlockState.None;
             IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }

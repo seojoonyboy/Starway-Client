@@ -139,8 +139,15 @@ public class InGameController : BaseController
     // Start is called before the first frame update
     void Start()
     {
-        IngameBlockPoolController.InitPool(300, 20);
-        
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                IngameBlockPoolController.InitPool(300, 20);
+                break;
+            default:
+                break;
+        }
+
         ExceptionLogController.Instance
             .BeginLog(ExceptionLogController.LogType.INGAME);
 

@@ -3110,9 +3110,19 @@ public class StageController : BaseController
 
     private async UniTask FlyPaperAirplane(Cell fromCell, Cell toCell)
     {
-        GameObject prefabObject = IngameBlockPoolController.SpawnCreateSpecialBlock(
-            ((int)BlockType.PaperPlane).ToString()
-        );
+        GameObject prefabObject = null;
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                prefabObject = IngameBlockPoolController.SpawnCreateSpecialBlock(
+                    ((int)BlockType.PaperPlane).ToString()
+                );
+                break;
+            default:
+                GameObject prefab = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
+                prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+                break;
+        }
 
         // z-index 정리
         // Add => Get으로 변경
@@ -3178,15 +3188,23 @@ public class StageController : BaseController
 
         prefabObject.GetComponent<AirplaneBlockEffect>().OnExplosion(() =>
         {
-            Animator animator = prefabObject.transform.Find("Ani_Conrtoller_Block_302").GetComponent<Animator>();
-            animator.gameObject.SetActive(true);
-            animator.Rebind();
-            animator.Update(0f);
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    Animator animator = prefabObject.transform.Find("Ani_Conrtoller_Block_302").GetComponent<Animator>();
+                    animator.gameObject.SetActive(true);
+                    animator.Rebind();
+                    animator.Update(0f);
 
-            var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
-            blockEffect.ResetImage();
+                    var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
+                    blockEffect.ResetImage();
             
-            IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
+                    IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
+                    break;
+                default:
+                    Destroy(prefabObject);
+                    break;
+            }
         });
     }
     
