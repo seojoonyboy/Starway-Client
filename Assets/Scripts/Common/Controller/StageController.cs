@@ -2998,6 +2998,8 @@ public class StageController : BaseController
                     // 매칭을 진행한다.
                     this.coMatchAndGravity = this.MatchAndGravity();
 
+                    CommonProcessController.PlayEffectSound("Ingame", 2);
+                    
                     BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
                     
                 } else {
@@ -3023,6 +3025,7 @@ public class StageController : BaseController
                     if (AudioController.IsSoundEffect)
                         this.audioChangeBlock.Play();
 
+                    CommonProcessController.PlayEffectSound("Ingame", 1, 0.8f);
                     await UniTask.Delay(TimeSpan.FromSeconds(duration + 0.1f));
                     //yield return new WaitForSeconds(duration + 0.1f);
                 }

@@ -547,9 +547,9 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect("Common", 0);
     }
 
-    public static void PlayEffectSound(string sheetName, int id)
+    public static void PlayEffectSound(string sheetName, int id, float volume = 1.0f)
     {
-        GameScene.Instance.PlaySoundEffect(sheetName, id);
+        GameScene.Instance.PlaySoundEffect(sheetName, id, volume);
     }
 
     public static void PlayEffectSound(string sheetName, int id, Action onFinished)

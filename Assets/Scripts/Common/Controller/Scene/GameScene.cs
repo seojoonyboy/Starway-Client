@@ -1188,14 +1188,14 @@ namespace com.snowballs.SWHJ.presenter
             this.audioController.OnSoundEffect();
         }
 
-        public void PlaySoundEffect(string sheetName, int id, Action onFinished)
+        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
         {
-            this.audioController.PlaySoundEffect(sheetName, id, onFinished);
+            this.audioController.PlaySoundEffect(sheetName, id, onFinished, volume);
         }
 
-        public void PlaySoundEffect(string sheetName, int id)
+        public void PlaySoundEffect(string sheetName, int id, float volume = 1.0f)
         {
-            this.audioController.PlaySoundEffect(sheetName, id);
+            this.audioController.PlaySoundEffect(sheetName, id, null, volume);
         }
 
 

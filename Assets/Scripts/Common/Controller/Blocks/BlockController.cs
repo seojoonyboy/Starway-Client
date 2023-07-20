@@ -185,6 +185,8 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
+                        CommonProcessController.PlayEffectSound("Ingame", 6);
+                        
                         CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
@@ -243,6 +245,8 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
+                        CommonProcessController.PlayEffectSound("Ingame", 3);
+                        
                         CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
@@ -826,14 +830,18 @@ public class BlockController : BaseController
                 case BlockType.Purple:
                 case BlockType.Pink:
                 case BlockType.Brown:
+                    CommonProcessController.PlayEffectSound("Ingame", 0);
+                    
                     var normalPrefab = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type);
                     Play(
                         normalPrefab,
                         this.transform.localPosition
                     );
-                    //duration = IngameEffectController.GetEffectLifeTime(normalPrefab);
+                    
                     break;
                 case BlockType.Rocket:
+                    CommonProcessController.PlayEffectSound("Ingame", 7);
+                    
                     var crossObj = Play(
                         IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type),
                         this.transform.localPosition,
@@ -847,6 +855,8 @@ public class BlockController : BaseController
                 case BlockType.Mirrorball:
                     break;
                 case BlockType.BombBomb:
+                    CommonProcessController.PlayEffectSound("Ingame", 5);
+                    
                     var bombBombObj = Play(
                         IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type),
                         this.transform.localPosition,
