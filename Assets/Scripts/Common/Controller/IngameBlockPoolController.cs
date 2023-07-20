@@ -124,59 +124,6 @@ public class IngameBlockPoolController : MonoBehaviour
         }
     }
 
-    //Pool에서 원하는 Explode 블록 GameObject를 전달 받는다.
-    public static GameObject SpawnExplodeSpecialBlock(string keyName)
-    {
-        if (specialBlockPool == null)
-            specialBlockPool = new Dictionary<string, List<GameObject>>();
-        
-        if (!specialBlockPool.ContainsKey(keyName))
-        {
-            specialBlockPool.Add(keyName, new List<GameObject>());
-        }
-        
-        var targetItem = specialBlockPool[keyName].Find(x => !x.activeSelf);
-        
-        //pool에서 사용되고 있지 않은 object 하나 전달해 준다.
-        if (targetItem != null)
-        {
-            targetItem.SetActive(true);
-            return targetItem;
-        }
-        //pool을 다 사용하고 있는 경우
-        else
-        {
-            GameObject targetPrefab = null;
-            switch (keyName)
-            {
-                case "301_move":
-                    targetPrefab = Instance.prefab_move_301;
-                    break;
-                case "301_alarm":
-                    targetPrefab = Instance.prefab_alarm_301;
-                    break;
-                case "302_pang":
-                    targetPrefab = Instance.prefab_explode_302;
-                    break;
-                case "303_pang":
-                    targetPrefab = Instance.prefab_explode_303;
-                    break;
-                case "304_pang":
-                    targetPrefab = Instance.prefab_explode_304;
-                    break;
-                case "305_pang":
-                    targetPrefab = Instance.prefab_explode_305;
-                    break;
-            }
-
-            Transform newObjParent = Instance.transform.parent.Find(keyName);
-            GameObject newObj = Instantiate(targetPrefab, newObjParent);
-            specialBlockPool[keyName].Add(newObj);
-
-            return newObj;
-        }
-    }
-
     public static void ReleaseNormalBlock(GameObject blockObj)
     {
         foreach (Transform child in blockObj.transform)
@@ -197,18 +144,6 @@ public class IngameBlockPoolController : MonoBehaviour
         blockObj.name = "blockPrefab(Clone)";
         blockObj.transform.SetParent(Instance.transform.parent.Find("NormalBlock_Pool"));
         blockObj.SetActive(false);
-    }
-
-    public static void ReleaseSpecialBlock(string keyName, GameObject obj)
-    {
-        SBDebug.Log("SJW ReleaseSpecialBlock " + keyName);
-        
-        Transform newObjParent = Instance.transform.parent
-            .Find("SpecialBlock_Create_Pool")
-            .Find(keyName);
-        
-        obj.transform.SetParent(newObjParent);
-        obj.SetActive(false);
     }
 
     public static void ReleaseExplodeSpecialBlock(string keyName, GameObject obj)
