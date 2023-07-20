@@ -100,7 +100,16 @@ public class CardSkillController : BaseController
             try {
                 // 기존 블록을 폭파시키고
                 BlockController controller = sc.FindBlockController(oldBlock);
-                IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
+                        break;
+                    default:
+                        Destroy(controller.gameObject);
+                        break;
+                }
+               
                 cell.block = null;
 
                 // 새 블록을 하나 메모리에 생성 후

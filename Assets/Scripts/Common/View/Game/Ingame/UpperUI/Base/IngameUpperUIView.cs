@@ -35,7 +35,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
                         GameStorage.StageStorage.GetClearIconName(stageData.clears[i].type)
                     );
                     missionUIViewParam.amount = stageData.clears[i].total;
-                    missionUIViewParam.iconType = stageData.clears[i].type.ToString();
+                    missionUIViewParam.iconType = ((int)stageData.clears[i].type).ToString();
                 
                     missionViews[i].Refresh(missionUIViewParam);
                 }

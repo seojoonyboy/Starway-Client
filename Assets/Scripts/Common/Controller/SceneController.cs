@@ -153,7 +153,7 @@ public class SceneController : MonoBehaviour
                 {
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                 }
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
                 break;
 
             case Scene.SelectCard:
@@ -167,7 +167,7 @@ public class SceneController : MonoBehaviour
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
                 }
                 
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
                 break;
             
             case Scene.Lobby:
@@ -186,7 +186,7 @@ public class SceneController : MonoBehaviour
                 {
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                 }
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
                 break;
         }
     }

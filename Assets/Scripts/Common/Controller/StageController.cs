@@ -432,8 +432,12 @@ public class StageController : BaseController
                         if (BlockRank.Master == block.rank)
                             BlockController.Create(block, r, c);
                         // CAUTION: Slave는 화면에 넣지 않는다.
-                    } else
+                    }
+                    else
+                    {
+                        block.isFirstBlock = true;
                         BlockController.Create(block, r, c);
+                    }
                 }
                 // 측면/하단 벽을 넣어주고
                 if (null != cell.rightBlock)
@@ -663,7 +667,7 @@ public class StageController : BaseController
                         //     this.UpdateDashboard();
                         //Tail Effect
                         this.DoMissionTailEffect(
-                            "205",
+                            ((int)ClearType.TicketBox).ToString(),
                             self,
                             () => { this.UpdateDashboard(); }
                         );
@@ -1036,7 +1040,7 @@ public class StageController : BaseController
             foreach (IngameMissionUIView uiView in inGameController.SelectedUpperUIView.GetMissionViews()) {
                 if (!uiView.gameObject.activeSelf) continue;
                 if (uiView.IconImage.sprite == null) continue;
-                if (uiView.IconImage.sprite.name.Contains(targetMissionImageName)) {
+                if (uiView.IconType.Contains(targetMissionImageName)) {
                     GameObject tailPrefab = IngameEffectPrefabLoader.Instance.GetMissionTailPrefab();
                     GameObject tailObj = Instantiate(tailPrefab, self.transform);
                     Mission.OnTweenEffect(tailObj, self.transform, uiView.gameObject, uiView.IconImage, () => { cb?.Invoke(); });
@@ -2062,7 +2066,7 @@ public class StageController : BaseController
             // 모두 마무리 될 때까지 기다린다.
             foreach (UniTask cor in cors)
             {
-                await cor.TimeoutWithoutException(new TimeSpan(0, 0, 0, 2));
+                await cor.TimeoutWithoutException(new TimeSpan(0, 0, 0, 10));
             }
         }
     }
@@ -3106,9 +3110,19 @@ public class StageController : BaseController
 
     private async UniTask FlyPaperAirplane(Cell fromCell, Cell toCell)
     {
-        GameObject prefabObject = IngameBlockPoolController.SpawnCreateSpecialBlock(
-            ((int)BlockType.PaperPlane).ToString()
-        );
+        GameObject prefabObject = null;
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                prefabObject = IngameBlockPoolController.SpawnCreateSpecialBlock(
+                    ((int)BlockType.PaperPlane).ToString()
+                );
+                break;
+            default:
+                GameObject prefab = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
+                prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+                break;
+        }
 
         // z-index 정리
         // Add => Get으로 변경
@@ -3174,15 +3188,23 @@ public class StageController : BaseController
 
         prefabObject.GetComponent<AirplaneBlockEffect>().OnExplosion(() =>
         {
-            Animator animator = prefabObject.transform.Find("Ani_Conrtoller_Block_302").GetComponent<Animator>();
-            animator.gameObject.SetActive(true);
-            animator.Rebind();
-            animator.Update(0f);
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    Animator animator = prefabObject.transform.Find("Ani_Conrtoller_Block_302").GetComponent<Animator>();
+                    animator.gameObject.SetActive(true);
+                    animator.Rebind();
+                    animator.Update(0f);
 
-            var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
-            blockEffect.ResetImage();
+                    var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
+                    blockEffect.ResetImage();
             
-            IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
+                    IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
+                    break;
+                default:
+                    Destroy(prefabObject);
+                    break;
+            }
         });
     }
     

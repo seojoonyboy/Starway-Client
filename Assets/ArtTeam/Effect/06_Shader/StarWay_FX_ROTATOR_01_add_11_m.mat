@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: StarWay_FX_SkillBar_01_m
-  m_Shader: {fileID: 4800000, guid: 1ad12bf41cf07c943b6f4d940b413e04, type: 3}
+  m_Name: StarWay_FX_ROTATOR_01_add_11_m
+  m_Shader: {fileID: 4800000, guid: 61d6e2fb1fcaf3642889b665dbc4bd9a, type: 3}
   m_ShaderKeywords: 
   m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
@@ -55,24 +55,12 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _Tex_01:
-        m_Texture: {fileID: 2800000, guid: b87c62bdcc591eb4b9595a41d4542940, type: 3}
+    - _mask_01:
+        m_Texture: {fileID: 2800000, guid: e6867767f67497245844f771513293c9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _Tex_01_distort01:
-        m_Texture: {fileID: 2800000, guid: 9773f5a9df5e4af4ebf5e081e8068dd9, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Tex_01_distort02:
-        m_Texture: {fileID: 2800000, guid: 13e3cc57edbbcc24cb392bd9b896485a, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Tex_02:
-        m_Texture: {fileID: 2800000, guid: 41ddca6fc166ae748bfbcd31eadbee07, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Tex_mask:
-        m_Texture: {fileID: 2800000, guid: ba0c20864f8cfb9449c1d9fb406c85c4, type: 3}
+    - _mask_02:
+        m_Texture: {fileID: 2800000, guid: ddacd0f0aa3d8fb46b226d613ab71673, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _texcoord:
@@ -88,7 +76,6 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _Main_intensity: 1
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
@@ -96,31 +83,16 @@ Material:
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
-    - _Tex_01_Panner_time: 1
-    - _Tex_01_distort01_Panner_time: 1
-    - _Tex_01_distort01_power: 0.3
-    - _Tex_01_distort02_Panner_time: 1
-    - _Tex_01_distort02_power: 0.2
-    - _Tex_01_opacity: 5
-    - _Tex_01_power: 1
-    - _Tex_02_Panner_time: 1
-    - _Tex_02_opacity: 0.2
-    - _Tex_02_power: 1
     - _UVSec: 0
     - _ZWrite: 1
     - __dirty: 0
-    - _add: 1
+    - _intencity: 8
+    - _rotator_time: -4
+    - _rotator_x: 0.5
+    - _rotator_y: 0.5
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Color0: {r: 1, g: 1, b: 1, a: 1}
-    - _Color_3vec: {r: 3, g: 1, b: 1, a: 0}
+    - _Color0: {r: 1, g: 0.8365737, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Tex_01_Panner_xy: {r: -0.2, g: -0.1, b: 0, a: 0}
-    - _Tex_01_Tiling: {r: 1.5, g: 0.45, b: 0, a: 0}
-    - _Tex_01_distort01_Panner_xy: {r: -0.2, g: -0.1, b: 0, a: 0}
-    - _Tex_01_distort01_Tiling: {r: 3, g: 1, b: 0, a: 0}
-    - _Tex_01_distort02_Panner_xy: {r: 0.1, g: 0.1, b: 0, a: 0}
-    - _Tex_01_distort02_Tiling: {r: 3, g: 1, b: 0, a: 0}
-    - _Tex_02_Panner_xy: {r: -0.1, g: -0.05, b: 0, a: 0}
-    - _Tex_02_Tiling: {r: 2, g: 0.5, b: 0, a: 0}
+    - _Vector3: {r: 5, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []

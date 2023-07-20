@@ -151,7 +151,7 @@ public class ReNewPlayerInfoPopup : Popup
             this.magazineOn.gameObject.SetActive(false);
             this.magazineOff.gameObject.SetActive(true);
         }
-        MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
+        //MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
     }
 
     public override void Close()

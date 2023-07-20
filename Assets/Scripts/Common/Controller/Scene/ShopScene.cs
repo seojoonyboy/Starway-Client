@@ -42,7 +42,7 @@ namespace com.snowballs.SWHJ.presenter
         
         private void Awake()
         {
-            MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
+            //MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
             
             this.duplicateCheck = new Dictionary<TYPE, bool>()
             {
