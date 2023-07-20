@@ -2203,12 +2203,20 @@ public class InGameController : BaseController
         ratio = Mathf.Min(1.0f, ratio);
         Image gaugeImage = SkillBar.GetComponent<Image>();
 
-        // 게이지의 변화가 있거나 게이지가 0이 아닐때 이펙트 발생
-        if (!ratio.Equals(skillFeverNum) && ratio != 0)
-            PlaySkillGaugeEffect();
-        
-        skillFeverNum = ratio;
-        
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                gaugeImage.enabled = ratio != 0.0f;
+                gaugeImage.material.SetFloat("_main_wave_high",(ratio*0.7f)+0.3f);
+                break;
+            default:
+                // 게이지의 변화가 있거나 게이지가 0이 아닐때 이펙트 발생
+                if (!ratio.Equals(skillFeverNum) && ratio != 0)
+                    PlaySkillGaugeEffect();
+                
+                skillFeverNum = ratio;
+                break;
+        }
         gaugeImage.fillAmount = ratio;
       //  var transform1 = gaugeImage.transform;
       //  Vector2 localScale = transform1.localScale;

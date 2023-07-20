@@ -338,8 +338,19 @@ public class BlockController : BaseController
         
         var targetSprite1 = Resources.Load("Blocks/110/" + (int)blockType1, typeof(Sprite)) as Sprite;
         var targetSprite2 = Resources.Load("Blocks/110/" + (int)blockType2, typeof(Sprite)) as Sprite;
-        combineObj.transform.Find("Block_01").GetComponent<SpriteRenderer>().sprite = targetSprite1;
-        combineObj.transform.Find("Block_02").GetComponent<SpriteRenderer>().sprite = targetSprite2;
+        
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO :
+                combineObj.transform.Find("Block_01").GetComponent<SpriteRenderer>().sprite = targetSprite1;
+                combineObj.transform.Find("Block_02").GetComponent<SpriteRenderer>().sprite = targetSprite2;
+                break;
+            // 에이티즈
+            default:
+                combineObj.transform.Find("Block_01").GetComponent<Image>().sprite = targetSprite1;
+                combineObj.transform.Find("Block_02").GetComponent<Image>().sprite = targetSprite2;
+                break;
+        }
     }
 
     private void Start()

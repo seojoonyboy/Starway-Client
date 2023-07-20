@@ -46,7 +46,7 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
-            MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
+            //MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
 
             this.artBookView = (ArtBookView)this.mainSceneView;
 

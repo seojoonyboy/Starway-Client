@@ -77,7 +77,7 @@ public class BeforeStartScoreModePopup : Popup
 
     private void Start()
     {
-        MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
+        //MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
     }
 
     public override void OnOpen()
