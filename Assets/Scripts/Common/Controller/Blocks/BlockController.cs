@@ -851,6 +851,11 @@ public class BlockController : BaseController
                     );
                     
                     break;
+                
+                case BlockType.Bomb:
+                    CommonProcessController.PlayEffectSound("Ingame", 4);
+                    break;
+                
                 case BlockType.Rocket:
                     CommonProcessController.PlayEffectSound("Ingame", 7);
                     
