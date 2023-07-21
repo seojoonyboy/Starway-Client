@@ -850,7 +850,7 @@ public class BlockController : BaseController
                 case BlockType.Purple:
                 case BlockType.Pink:
                 case BlockType.Brown:
-                    CommonProcessController.PlayEffectSound("Ingame", 0, 0.8f);
+                    CommonProcessController.PlayEffectSound("Ingame", 0);
                     
                     var normalPrefab = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type);
                     Play(

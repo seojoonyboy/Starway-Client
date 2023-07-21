@@ -1357,7 +1357,7 @@ public class StageController : BaseController
                             Destroy(prefabObject);
                             _UnlockAll();
                         };
-                            break;
+                        break;
                     default:
                         await ExplodeMirrorBallAteez(me, targetBlockType, excludedBlocks);
                         break;
@@ -2926,7 +2926,7 @@ public class StageController : BaseController
                             controller1.MoveToReturnly(cells[0].row, cells[0].col, 0.1f).Forget();
                     }
 
-                    CommonProcessController.PlayEffectSound("Ingame", 1, 0.8f);
+                    CommonProcessController.PlayEffectSound("Ingame", 1);
                     await UniTask.Delay(TimeSpan.FromSeconds(duration + 0.1f));
                     //yield return new WaitForSeconds(duration + 0.1f);
                 }

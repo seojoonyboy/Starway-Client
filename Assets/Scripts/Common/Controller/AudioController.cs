@@ -296,7 +296,7 @@ public class AudioController : MonoBehaviour
                         audioSource.volume = volume;
                         audioSource.Play();
 
-                        CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length, audioSource));
+                        CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length + 1.0f, audioSource));
                         break;
                     }
                 }
