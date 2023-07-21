@@ -238,13 +238,20 @@ public class AudioController : MonoBehaviour
         }
     }
 
-    public void MuteSoundEffect(string sheetName, int id)
+    private List<AudioClip> muteAudioClip = new List<AudioClip>();
+    
+    public void MuteSoundEffect(string sheetName, int id, float duration = 0.8f)
     {
         foreach (AudioSource audioSource in audioSoundEffects)
         {
             var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
             if (targetClip != null)
             {
+                if(!muteAudioClip.Contains(targetClip)) 
+                    muteAudioClip.Add(targetClip);
+                
+                CoroutineTaskManager.AddTask(_InvokeAfter(duration, targetClip));
+                
                 if (audioSource.clip == targetClip)
                 {
                     audioSource.volume = 1.0f;
@@ -252,6 +259,24 @@ public class AudioController : MonoBehaviour
                     audioSource.clip = null;
                 }
             }
+        }
+        
+        IEnumerator _InvokeAfter(float sec, AudioClip clip)
+        {
+            yield return new WaitForSeconds(sec);
+            muteAudioClip.Remove(clip);
+        }
+    }
+
+    public void ResetSoundEffect()
+    {
+        foreach (AudioSource audioSource in audioSoundEffects)
+        {
+            if(audioSource == null) continue;
+            
+            audioSource.Stop();
+            audioSource.volume = 1.0f;
+            audioSource.clip = null;
         }
     }
 
@@ -261,11 +286,15 @@ public class AudioController : MonoBehaviour
         {
             try
             {
+                AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                if (muteAudioClip.Contains(targetClip)) { return; }
+                
                 foreach (AudioSource audioSource in audioSoundEffects)
                 {
                     if (!audioSource.isPlaying)
                     {
-                        audioSource.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                        audioSource.clip = targetClip;
+                        audioSource.volume = volume;
                         audioSource.Play();
                 
                         CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length, audioSource));

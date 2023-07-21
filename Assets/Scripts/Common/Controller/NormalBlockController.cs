@@ -79,7 +79,8 @@ public class NormalBlockController : BaseController
         {
             foreach (var effect in this.Effects)
             {
-                effect.SetActive(check);
+                if(effect != null)
+                    effect.SetActive(check);
             }
         }
     }

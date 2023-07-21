@@ -187,6 +187,7 @@ public class BlockController : BaseController
                 {
                     case CommonProcessController.KWONEUNBIINFO :
                         CommonProcessController.PlayEffectSound("Ingame", 6);
+                        CommonProcessController.MuteEffectSound("Ingame", 0);
                         
                         CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
@@ -201,6 +202,7 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.PaperPlane:
+                CommonProcessController.MuteEffectSound("Ingame", 0);
                 CommonProcessController.PlayEffectSound("Ingame", 8);
                 
                 prefabCreation = IngameEffectPrefabLoader.Instance
@@ -248,6 +250,7 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
+                        CommonProcessController.MuteEffectSound("Ingame", 0);
                         CommonProcessController.PlayEffectSound("Ingame", 3);
                         
                         CreateEffect(prefabCreation);
@@ -855,10 +858,12 @@ public class BlockController : BaseController
                     break;
                 
                 case BlockType.Bomb:
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
                     CommonProcessController.PlayEffectSound("Ingame", 4);
                     break;
                 
                 case BlockType.Rocket:
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
                     CommonProcessController.PlayEffectSound("Ingame", 7);
                     
                     var crossObj = Play(
@@ -874,6 +879,7 @@ public class BlockController : BaseController
                 case BlockType.Mirrorball:
                     break;
                 case BlockType.BombBomb:
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
                     CommonProcessController.PlayEffectSound("Ingame", 5);
                     
                     var bombBombObj = Play(

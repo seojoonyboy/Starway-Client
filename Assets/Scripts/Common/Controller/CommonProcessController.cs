@@ -552,6 +552,11 @@ public static class CommonProcessController
         GameScene.Instance.MuteSoundEffect(sheetName, id);
     }
 
+    public static void ResetEffectSound()
+    {
+        GameScene.Instance.ResetSoundEffect();
+    }
+
     public static void PlayEffectSound(string sheetName, int id, float volume = 1.0f)
     {
         GameScene.Instance.PlaySoundEffect(sheetName, id, volume);

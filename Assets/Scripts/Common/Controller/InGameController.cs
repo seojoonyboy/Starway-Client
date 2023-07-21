@@ -241,6 +241,11 @@ public class InGameController : BaseController
         //end test code
     }
 
+    private void OnDisable()
+    {
+        CommonProcessController.ResetEffectSound();
+    }
+
     //Mode에 따른 상단 UI 세팅
     private void InitUpperUI()
     {
