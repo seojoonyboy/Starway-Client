@@ -225,6 +225,9 @@ public class BlockController : BaseController
                 });
                 break;
             case BlockType.Mirrorball:
+                CommonProcessController.MuteEffectSound("Ingame", 0);
+                CommonProcessController.PlayEffectSound("Ingame", 12);
+                
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 switch (CommonProcessController.GetNameString())

@@ -18,6 +18,7 @@ using UnityEngine.UI;
 using MatchType = Artistar.Puzzle.Core.MatchType;
 using TMPro;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI.Extensions;
 
@@ -1291,7 +1292,10 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                            prefabObject = Instantiate(
+                        CommonProcessController.MuteEffectSound("Ingame", 0);
+                        CommonProcessController.PlayEffectSound("Ingame", 13);
+                        
+                        prefabObject = Instantiate(
                         IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(), 
                         BaseController.stageObject.transform);
                         prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
@@ -1930,6 +1934,8 @@ public class StageController : BaseController
                         }
                         SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
                         selfDestroy.interval = 1.5f;
+                        
+                        EditorApplication.isPaused = true;
                     }
 
                     await UniTask.Delay(TimeSpan.FromSeconds(0.8f));
@@ -3008,9 +3014,6 @@ public class StageController : BaseController
 
     private async UniTask FlyPaperAirplane(Cell fromCell, Cell toCell)
     {
-        CommonProcessController.MuteEffectSound("Ingame", 0);
-        CommonProcessController.PlayEffectSound("Ingame", 10);
-        
         GameObject prefabObject = null;
         switch (CommonProcessController.GetNameString())
         {
@@ -3079,6 +3082,10 @@ public class StageController : BaseController
         prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
         float tick = 0f;
         Vector2 prevV = from;
+        
+        CommonProcessController.MuteEffectSound("Ingame", 0);
+        CommonProcessController.PlayEffectSound("Ingame", 10);
+        
         while (tick <= duration) {
             Vector2 to2 = this.CalcBezier(from, middle, to, tick/duration);
             prefabObject.transform.localPosition = to2;
@@ -3104,7 +3111,6 @@ public class StageController : BaseController
 
                     var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
                     blockEffect.ResetImage();
-            
                     IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
                     break;
                 default:

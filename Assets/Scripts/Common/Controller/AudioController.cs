@@ -247,10 +247,9 @@ public class AudioController : MonoBehaviour
             var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
             if (targetClip != null)
             {
-                if(!muteAudioClip.Contains(targetClip)) 
-                    muteAudioClip.Add(targetClip);
+                muteAudioClip.Add(targetClip);
                 
-                CoroutineTaskManager.AddTask(_InvokeAfter(duration, targetClip));
+                CoroutineTaskManager.AddTask(_InvokeAfter(0.8f, targetClip));
                 
                 if (audioSource.clip == targetClip)
                 {
@@ -291,12 +290,12 @@ public class AudioController : MonoBehaviour
                 
                 foreach (AudioSource audioSource in audioSoundEffects)
                 {
-                    if (!audioSource.isPlaying)
+                    if (!audioSource.isPlaying && audioSource.clip == null)
                     {
                         audioSource.clip = targetClip;
                         audioSource.volume = volume;
                         audioSource.Play();
-                
+
                         CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length, audioSource));
                         break;
                     }

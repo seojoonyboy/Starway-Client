@@ -123,6 +123,7 @@ public class AirplaneBlockEffect : MonoBehaviour
 
     IEnumerator _explode(Action animFinished)
     {
+        CommonProcessController.MuteEffectSound("Ingame", 0);
         CommonProcessController.PlayEffectSound("Ingame", 11);
         
         float explodeTime;
