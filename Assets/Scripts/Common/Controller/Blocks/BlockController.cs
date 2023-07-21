@@ -130,7 +130,7 @@ public class BlockController : BaseController
                 float width = skillBlockTexture.width;
                 float height = skillBlockTexture.height;
 
-                SpriteRenderer skillBlockBackSr = skillBlockObj.transform.Find("Back").GetComponent<SpriteRenderer>();
+                SpriteRenderer skillBlockBackSr = skillBlockObj.transform.Find("Animation_Controller/Back").GetComponent<SpriteRenderer>();
                 skillBlockBackSr.sprite = Sprite.Create(skillBlockTexture, new Rect(0.0f, 0.0f, width, height), new Vector2(0.5f, 0.5f));
                 skillBlockBackSr.transform.localScale = new Vector3(100.0f / width, 100.0f / height, 1.0f);
             }
