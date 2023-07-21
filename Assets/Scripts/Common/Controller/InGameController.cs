@@ -2295,6 +2295,7 @@ public class InGameController : BaseController
             var stageController = this.StageController.FindBlockController(cell.block);
             foreach (var t in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
             {
+                if(t == null) continue;
                 t.gameObject.layer = 8;
             }
         }
