@@ -3015,13 +3015,15 @@ public class StageController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-                prefabObject = IngameBlockPoolController.SpawnCreateSpecialBlock(
-                    ((int)BlockType.PaperPlane).ToString()
-                );
+                // prefabObject = IngameBlockPoolController.SpawnCreateSpecialBlock(
+                //     ((int)BlockType.PaperPlane).ToString()
+                // );
+                GameObject prefab1 = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
+                prefabObject = Instantiate(prefab1, BaseController.stageObject.transform);
                 break;
             default:
-                GameObject prefab = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
-                prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+                GameObject prefab2 = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
+                prefabObject = Instantiate(prefab2, BaseController.stageObject.transform);
                 break;
         }
 
