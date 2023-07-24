@@ -608,7 +608,7 @@ public class StageController : BaseController
                             .GetBlockExplosionPrefab(toCell.block.type);
                         GameObject pangObj = Instantiate(prefab, self.gameObject.transform.root);
                         pangObj.transform.position = self.gameObject.transform.position;
-                        pangObj.transform.localScale = Vector3.one;
+                        // pangObj.transform.localScale = Vector3.one;
                         pangObj.AddComponent<SelfDestroy>();
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
@@ -677,7 +677,7 @@ public class StageController : BaseController
                             .GetBlockExplosionPrefab(toCell.block.type);
                         GameObject pangObj = Instantiate(prefab, controller.gameObject.transform.root);
                         pangObj.transform.position = controller.transform.position;
-                        pangObj.transform.localScale = Vector3.one;
+                        // pangObj.transform.localScale = Vector3.one;
                         
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
