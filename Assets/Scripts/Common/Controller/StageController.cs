@@ -608,7 +608,7 @@ public class StageController : BaseController
                             .GetBlockExplosionPrefab(toCell.block.type);
                         GameObject pangObj = Instantiate(prefab, self.gameObject.transform.root);
                         pangObj.transform.position = self.gameObject.transform.position;
-                        pangObj.transform.localScale = Vector3.one;
+                        // pangObj.transform.localScale = Vector3.one;
                         pangObj.AddComponent<SelfDestroy>();
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
@@ -677,7 +677,7 @@ public class StageController : BaseController
                             .GetBlockExplosionPrefab(toCell.block.type);
                         GameObject pangObj = Instantiate(prefab, controller.gameObject.transform.root);
                         pangObj.transform.position = controller.transform.position;
-                        pangObj.transform.localScale = Vector3.one;
+                        // pangObj.transform.localScale = Vector3.one;
                         
                         ClearType ct = ClearType.None;
                         switch (toCell.block.type) {
@@ -1384,7 +1384,12 @@ public class StageController : BaseController
                     await controller2.Explode(0.2f);
                 }
                 // 기모으기 대기시간
+                CommonProcessController.MuteEffectSound("Ingame", 0);
+                CommonProcessController.PlayEffectSound("Ingame", 15);
                 await UniTask.Delay(TimeSpan.FromSeconds(1.0f));
+                
+                CommonProcessController.MuteEffectSound("Ingame", 0);
+                CommonProcessController.PlayEffectSound("Ingame", 17);
 
                 for (var i=0; i<=loopCount; i++ )
                 {
@@ -1395,6 +1400,8 @@ public class StageController : BaseController
                     _AddLock(result.cells1);
                     _beginLock();
                     try {
+                        CommonProcessController.PlayEffectSound("Ingame", 14);
+                        
                         // 마지막일때 사라지게 수정
                         if (i == loopCount)
                         {

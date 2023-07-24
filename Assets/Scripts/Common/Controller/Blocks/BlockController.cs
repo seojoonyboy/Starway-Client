@@ -269,6 +269,9 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
+                CommonProcessController.MuteEffectSound("Ingame", 0);
+                CommonProcessController.PlayEffectSound("Ingame", 16);
+                
                 // Debug.Log("Create Fx_Create_StarRay_01");
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
@@ -850,7 +853,7 @@ public class BlockController : BaseController
                 case BlockType.Purple:
                 case BlockType.Pink:
                 case BlockType.Brown:
-                    CommonProcessController.PlayEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
                     
                     var normalPrefab = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type);
                     Play(
