@@ -23,14 +23,17 @@ public class GameConfigPopup : Popup
 {
     [SerializeField] private Button bgmToggleBtn;           //배경음 토글
     [SerializeField] private Image bgmToggleBackground;
+    [SerializeField] private Image bgmToggleIconImage;
     [SerializeField] private SpriteMulti bgmToggleSprites;
 
     [SerializeField] private Button masterVolumeToggleBtn;  //마스터볼륨 토글
     [SerializeField] private Image masterVolumeBackground;
+    [SerializeField] private Image masterVolumeIconImage;
     [SerializeField] private SpriteMulti masterVolumeSprites;
 
     [SerializeField] private Button vibeToggleBtn;          //진동 토글
     [SerializeField] private Image vibeBackground;
+    [SerializeField] private Image vibeIconImage;
     [SerializeField] private SpriteMulti vibeSprites;
 
     [SerializeField] private Button languageBtn;            //언어
@@ -241,23 +244,27 @@ public class GameConfigPopup : Popup
 
     void RefreshBGMButton()
     {
-        int value = (AudioController.IsSoundBGM) ? 1 : 0;
-        this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(value);
+        int bgIndex = (AudioController.IsSoundBGM) ? 1 : 0;
+        int iconIndex = (AudioController.IsSoundBGM) ? 3 : 2;
+        this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(bgIndex);
+        this.bgmToggleIconImage.sprite = this.bgmToggleSprites.GetSprite(iconIndex);
     }
 
     void RefreshMasterVolumeButton()
     {
-        int value = (AudioController.IsSoundEffect) ? 1 : 0;
-        this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(value);
+        int bgIndex = (AudioController.IsSoundEffect) ? 1 : 0;
+        int iconIndex = (AudioController.IsSoundEffect) ? 3 : 2;
+        this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(bgIndex);
+        this.masterVolumeIconImage.sprite = this.masterVolumeSprites.GetSprite(iconIndex);
     }
-
 
     void RefreshVibeButton()
     {
-        int value = (GameStorage.IsPushNotification) ? 1 : 0;
-        this.vibeBackground.sprite = this.vibeSprites.GetSprite(value);
+        int bgIndex = (GameStorage.IsPushNotification) ? 1 : 0;
+        int iconIndex = (GameStorage.IsPushNotification) ? 3 : 2;
+        this.vibeBackground.sprite = this.vibeSprites.GetSprite(bgIndex);
+        this.vibeIconImage.sprite = this.vibeSprites.GetSprite(iconIndex);
     }
-
 
     public void OnLanguageSettingsButton()
     {
