@@ -2747,7 +2747,7 @@ namespace com.snowballs.SWHJ.presenter
 
                     var decoCount = GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
 
-                    this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData(decoCount, 1030, (cell, dataIndex) =>
+                    this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData(decoCount, (cell, dataIndex) =>
                     {
                         return this.GetDecorateSetParam(dataIndex);
                     }, (cell, dataIndex) =>

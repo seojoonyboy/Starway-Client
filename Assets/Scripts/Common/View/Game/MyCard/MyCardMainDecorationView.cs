@@ -343,10 +343,8 @@ namespace com.snowballs.SWHJ.client.view
         }
 
 
-        public void SetData(int maxCount, float width, PackageScrollCellView.OnGetParamDelegate onGetParamDelegate, PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate, PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate, Action<int> CompleteCallback)
+        public void SetData(int maxCount, PackageScrollCellView.OnGetParamDelegate onGetParamDelegate, PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate, PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate, Action<int> CompleteCallback)
         {
-            this.cellWidth = width;
-
             this.maxCount = maxCount;
 
             this.onGetParamDelegate = onGetParamDelegate;

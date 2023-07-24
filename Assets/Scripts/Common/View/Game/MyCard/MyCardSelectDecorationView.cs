@@ -54,8 +54,12 @@ namespace com.snowballs.SWHJ.client.view
         public void Start()
         {
             this.scroller.Delegate = this;
-            this.decoText.text = LocaleController.GetSystemLocale(366);
-            this.descText.text = LocaleController.GetSystemLocale(368);
+
+            if(this.decoText != null)
+                this.decoText.text = LocaleController.GetSystemLocale(366);
+
+            if (this.descText != null)
+                this.descText.text = LocaleController.GetSystemLocale(368);
         }
 
 
@@ -122,13 +126,19 @@ namespace com.snowballs.SWHJ.client.view
             if (isOn)
             {
                 this.package.gameObject.SetActive(true);
-                this.decoButton.gameObject.SetActive(true);
+
+                if(this.decoButton != null)
+                    this.decoButton.gameObject.SetActive(true);
+
                 this.none.gameObject.SetActive(false);
             }
             else
             {
                 this.package.gameObject.SetActive(false);
-                this.decoButton.gameObject.SetActive(false);
+
+                if (this.decoButton != null)
+                    this.decoButton.gameObject.SetActive(false);
+
                 this.none.gameObject.SetActive(true);
             }
         }

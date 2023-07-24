@@ -28,9 +28,15 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text mycardText;
         [SerializeField] private TMP_Text decoText;
 
-
         [SerializeField] private TMP_Text mycardSubText;
         [SerializeField] private TMP_Text decoSubText;
+
+
+        [SerializeField] private GameObject mycardButton;
+        [SerializeField] private GameObject decoButton;
+
+        [SerializeField] private GameObject mycardSubButton;
+        [SerializeField] private GameObject decoSubButton;
 
         public ViewState State
         {
@@ -75,18 +81,16 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ViewState.MyCard:
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    if(lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     for(int i = 0; i < this.topButtons.Length; i++)
                     {
                         this.topButtons[i].gameObject.SetActive(true);
                     }
 
-                    this.mycardText.gameObject.SetActive(true);
-                    this.mycardSubText.gameObject.SetActive(false);
-
-                    this.decoText.gameObject.SetActive(false);
-                    this.decoSubText.gameObject.SetActive(true);
+                    SetMainMeneButton(state);
 
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
@@ -94,21 +98,64 @@ namespace com.snowballs.SWHJ.client.view
 
                 case ViewState.Decoration:
                     this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    if (lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     for (int i = 0; i < this.topButtons.Length; i++)
                     {
                         this.topButtons[i].gameObject.SetActive(false);
                     }
 
-                    this.mycardText.gameObject.SetActive(false);
-                    this.mycardSubText.gameObject.SetActive(true);
-
-                    this.decoText.gameObject.SetActive(true);
-                    this.decoSubText.gameObject.SetActive(false);
+                    SetMainMeneButton(state);
 
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
 
+                    break;
+            }
+        }
+
+        public void SetMainMeneButton(ViewState state)
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                // 권은비 이후 부터는 제거
+                case CommonProcessController.KWONEUNBIINFO:
+                    if (state == ViewState.MyCard)
+                    {
+                        this.mycardButton.SetActive(true);
+                        this.mycardSubButton.SetActive(false);
+
+                        this.decoButton.SetActive(false);
+                        this.decoSubButton.SetActive(true);
+                    }
+                    else
+                    {
+                        this.mycardButton.SetActive(false);
+                        this.mycardSubButton.SetActive(true);
+
+                        this.decoButton.SetActive(true);
+                        this.decoSubButton.SetActive(false);
+                    }
+                    break;
+                // 에이티즈
+                default:
+                    if (state == ViewState.MyCard)
+                    {
+                        this.mycardText.gameObject.SetActive(true);
+                        this.mycardSubText.gameObject.SetActive(false);
+
+                        this.decoText.gameObject.SetActive(false);
+                        this.decoSubText.gameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        this.mycardText.gameObject.SetActive(false);
+                        this.mycardSubText.gameObject.SetActive(true);
+
+                        this.decoText.gameObject.SetActive(true);
+                        this.decoSubText.gameObject.SetActive(false);
+                    }
                     break;
             }
         }

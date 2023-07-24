@@ -30,6 +30,9 @@ public class SwitchToggle : MonoBehaviour
     {
         toggle = GetComponent<Toggle>();
 
+        if (uiHandleRectTransform == null)
+            return;
+
         handlePosition = uiHandleRectTransform.anchoredPosition;
 
         backgroundImage = uiHandleRectTransform.parent.GetComponent<Image>();
@@ -59,8 +62,19 @@ public class SwitchToggle : MonoBehaviour
 
     public void SetText(string ascText, string descText)
     {
-        this.asc = this.ascText.text = ascText;
-        this.desc = this.descText.text = descText;
+        this.asc = ascText;
+
+        if (this.ascText != null)
+        {
+            this.ascText.text = ascText;
+        }
+
+        this.desc = descText;
+
+        if (this.descText != null)
+        {
+            this.descText.text = descText;
+        }
     }
 
     void RefreshText()

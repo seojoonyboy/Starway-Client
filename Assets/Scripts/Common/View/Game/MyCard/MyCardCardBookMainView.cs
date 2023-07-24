@@ -172,6 +172,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void RefreshSortText(string text)
         {
+            if(this.sortText !=null)
             this.sortText.text = text;
         }
         public void OnItem(GameObject go)

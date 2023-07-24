@@ -52,8 +52,21 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Refresh(Param param)
         {
-            this.lockPartName.text = this.onPartName.text = param.partName;
-            this.lockText.text = param.partLockText;
+            if(this.lockPartName != null)
+            {
+                this.lockPartName.text = param.partName;
+            }
+
+            if (this.onPartName != null)
+            {
+                this.onPartName.text = param.partName;
+            }
+
+            if(this.lockText != null)
+            {
+                this.lockText.text = param.partLockText;
+            }
+
             this.openGradeText.text = param.openGradeText;
             this.needText.text = param.needText;
 
@@ -62,26 +75,56 @@ namespace com.snowballs.SWHJ.client.view
 
         public void ChangeStatus(PartStatus status)
         {
-            switch (status)
+            switch (CommonProcessController.GetNameString())
             {
-                case PartStatus.On:
-                    this.onObj.SetActive(true);
-                    this.lockObj.SetActive(false);
-                    this.offObj.SetActive(false);
-                    break;
+                // 권은비 이후 부터는 제거
+                case CommonProcessController.KWONEUNBIINFO:
+                    switch (status)
+                    {
+                        case PartStatus.On:
+                            this.onObj.SetActive(true);
+                            this.lockObj.SetActive(false);
+                            this.offObj.SetActive(false);
+                            break;
 
-                case PartStatus.Lock:
-                    this.onObj.SetActive(false);
-                    this.lockObj.SetActive(true);
-                    this.offObj.SetActive(false);
-                    break;
+                        case PartStatus.Lock:
+                            this.onObj.SetActive(true);
+                            this.lockObj.SetActive(true);
+                            this.offObj.SetActive(false);
+                            break;
 
-                case PartStatus.Off:
-                    this.onObj.SetActive(false);
-                    this.lockObj.SetActive(false);
-                    this.offObj.SetActive(true);
+                        case PartStatus.Off:
+                            this.onObj.SetActive(false);
+                            this.lockObj.SetActive(false);
+                            this.offObj.SetActive(true);
+                            break;
+                    }
+                    break;
+                // 에이티즈
+                default:
+                    switch (status)
+                    {
+                        case PartStatus.On:
+                            this.onObj.SetActive(true);
+                            this.lockObj.SetActive(false);
+                            this.offObj.SetActive(false);
+                            break;
+
+                        case PartStatus.Lock:
+                            this.onObj.SetActive(false);
+                            this.lockObj.SetActive(true);
+                            this.offObj.SetActive(false);
+                            break;
+
+                        case PartStatus.Off:
+                            this.onObj.SetActive(false);
+                            this.lockObj.SetActive(false);
+                            this.offObj.SetActive(true);
+                            break;
+                    }
                     break;
             }
+        
         }
 
 

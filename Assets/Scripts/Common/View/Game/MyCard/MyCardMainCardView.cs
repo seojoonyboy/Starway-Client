@@ -80,12 +80,31 @@ namespace com.snowballs.SWHJ.client.view
             this.scroller.Delegate = this;
             this.filterText.text = LocaleController.GetSystemLocale(144);
 
-            this.cardbookText.text = LocaleController.GetSystemLocale(140);
-            this.decoText.text = LocaleController.GetSystemLocale(141);
+            if (this.cardbookText != null)
+            {
+                this.cardbookText.text = LocaleController.GetSystemLocale(140);
+            }
+
+            if (this.decoText != null)
+            {
+                this.decoText.text = LocaleController.GetSystemLocale(141);
+            }
         }
 
+        public void SetAlignGameObject(OrderType type)
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    
+                    break;
+                default:
+                    SetSwitchToggle(type);
+                    break;
+            }
+        }
 
-        public void SetData(int maxCount, OrderType type, MyCardCellView.OnEventListener eventListener)
+        public void SetSwitchToggle(OrderType type)
         {
             if (!this.isToggleInit)
             {
@@ -102,6 +121,12 @@ namespace com.snowballs.SWHJ.client.view
 
                 this.isToggleInit = true;
             }
+        }
+
+
+        public void SetData(int maxCount, OrderType type, MyCardCellView.OnEventListener eventListener)
+        {
+            this.SetAlignGameObject(type);
 
             this.maxCount = maxCount;
 

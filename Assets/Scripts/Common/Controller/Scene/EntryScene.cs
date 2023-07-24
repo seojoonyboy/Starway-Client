@@ -36,6 +36,9 @@ namespace com.snowballs.SWHJ.presenter
 
         private void Awake()
         {
+#if UNITY_EDITOR
+            Application.runInBackground = true;
+#endif
 #if SBDebug
 #else
             Debug.unityLogger.logEnabled = false;
