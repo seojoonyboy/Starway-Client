@@ -319,6 +319,10 @@ public class AudioController : MonoBehaviour
                 cb?.Invoke();
             }
         }
+        else
+        {
+            onFinished?.Invoke();
+        }
     }
 
     public Dictionary<int, List<VoiceInfo>> VoiceMap { get; private set; }
