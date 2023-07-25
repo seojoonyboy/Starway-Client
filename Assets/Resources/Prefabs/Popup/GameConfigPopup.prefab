@@ -208,7 +208,7 @@ MonoBehaviour:
   vibeIconImage: {fileID: 5554977500136273553}
   vibeSprites: {fileID: 2583052710485963015}
   languageBtn: {fileID: 9141012161604615874}
-  notifyBtn: {fileID: 0}
+  notifyBtn: {fileID: 8401464589319379490}
   serviceCenterBtn: {fileID: 6158671183741306915}
   ruleBtn: {fileID: 6055384976713886236}
   couponBtn: {fileID: 3469767388441549790}
@@ -219,7 +219,7 @@ MonoBehaviour:
   snowball: {fileID: 5990085995439792220}
   needUpdate: {fileID: 3737140128778000148}
   languageBtnText: {fileID: 2671386187583120234}
-  notifyBtnText: {fileID: 0}
+  notifyBtnText: {fileID: 5216558564504648751}
   serviceBtnText: {fileID: 3340723223985906372}
   ruleBtnText: {fileID: 2660740471670858858}
   policyBtnText: {fileID: 5216558564504648751}
