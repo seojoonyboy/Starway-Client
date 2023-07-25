@@ -143,9 +143,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         this.popupType = param.type;
 
         this.InitLeader(param);
-
-        this.switchToggle.SetText(LocaleController.GetSystemLocale(146), LocaleController.GetSystemLocale(145));
-
+        
         if (orderType == OrderType.Desc)
         {
             this.switchToggle.RefreshToggle(false, true);

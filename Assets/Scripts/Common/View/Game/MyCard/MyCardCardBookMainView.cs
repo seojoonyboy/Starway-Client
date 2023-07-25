@@ -82,9 +82,9 @@ namespace com.snowballs.SWHJ.client.view
         public void Start()
         {
             this.scroller.Delegate = this;
-            this.filterText.text = LocaleController.GetSystemLocale(144);
+            //this.filterText.text = LocaleController.GetSystemLocale(144);
 
-            this.cardTitleText.text = LocaleController.GetSystemLocale(608);
+            //this.cardTitleText.text = LocaleController.GetSystemLocale(608);
         }
         public void RefreshAllCount(string countText)
         {
@@ -95,9 +95,6 @@ namespace com.snowballs.SWHJ.client.view
         {
             if (!this.isToggleInit)
             {
-
-                this.switchToggle.SetText(LocaleController.GetSystemLocale(146), LocaleController.GetSystemLocale(145));
-
                 if (type == OrderType.Desc)
                 {
                     this.switchToggle.RefreshToggle(false, true);
