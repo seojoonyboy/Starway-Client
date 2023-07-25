@@ -75,6 +75,14 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject noneCard;
 
+
+        [SerializeField] private GameObject switchButtonUpOn;
+        [SerializeField] private GameObject switchButtonDownOn;
+
+        [SerializeField] private GameObject switchButtonUpOff;
+        [SerializeField] private GameObject switchButtonDownOff;
+
+
         public void Start()
         {
             this.scroller.Delegate = this;
@@ -96,7 +104,7 @@ namespace com.snowballs.SWHJ.client.view
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
-                    
+                    SetSwtchButton(type);
                     break;
                 default:
                     SetSwitchToggle(type);
@@ -118,6 +126,26 @@ namespace com.snowballs.SWHJ.client.view
                 }
 
                 this.isToggleInit = true;
+            }
+        }
+
+        public void SetSwtchButton(OrderType type)
+        {
+            if(type == OrderType.Desc)
+            {
+                this.switchButtonUpOn.SetActive(true);
+                this.switchButtonDownOn.SetActive(false);
+
+                this.switchButtonUpOff.SetActive(false);
+                this.switchButtonDownOff.SetActive(true);
+            }
+            else
+            {
+                this.switchButtonUpOn.SetActive(false);
+                this.switchButtonDownOn.SetActive(true);
+
+                this.switchButtonUpOff.SetActive(true);
+                this.switchButtonDownOff.SetActive(false);
             }
         }
 

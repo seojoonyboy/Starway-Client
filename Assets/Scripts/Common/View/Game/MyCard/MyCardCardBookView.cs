@@ -32,6 +32,12 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text cardbookSubText;
         [SerializeField] private TMP_Text themeSubText;
 
+        [SerializeField] private GameObject cardbookButtonOn;
+        [SerializeField] private GameObject themeButtonOn;
+
+        [SerializeField] private GameObject cardbookButtonOff;
+        [SerializeField] private GameObject themeButtonOff;
+
         public enum EVENT
         {
             Back,
@@ -64,7 +70,9 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ViewState.CardBook:
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    if(this.lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     this.cardbookText.gameObject.SetActive(true);
                     this.cardbookSubText.gameObject.SetActive(false);
@@ -76,7 +84,9 @@ namespace com.snowballs.SWHJ.client.view
 
                 case ViewState.Theme:
                     this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    if (this.lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     this.cardbookText.gameObject.SetActive(false);
                     this.cardbookSubText.gameObject.SetActive(true);
@@ -84,6 +94,38 @@ namespace com.snowballs.SWHJ.client.view
                     this.themeText.gameObject.SetActive(true);
                     this.themeSubText.gameObject.SetActive(false);
 
+                    break;
+            }
+
+            SetMainMeneButton(state);
+        }
+
+        public void SetMainMeneButton(ViewState state)
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                // 권은비 이후 부터는 제거
+                case CommonProcessController.KWONEUNBIINFO:
+                    if (state == ViewState.CardBook)
+                    {
+                        this.cardbookButtonOn.SetActive(true);
+                        this.themeButtonOn.SetActive(false);
+
+                        this.cardbookButtonOff.SetActive(false);
+                        this.themeButtonOff.SetActive(true);
+                    }
+                    else
+                    {
+                        this.cardbookButtonOn.SetActive(false);
+                        this.themeButtonOn.SetActive(true);
+
+                        this.cardbookButtonOff.SetActive(true);
+                        this.themeButtonOff.SetActive(false);
+                    }
+                    break;
+
+                // 에이티즈
+                default:
                     break;
             }
         }
