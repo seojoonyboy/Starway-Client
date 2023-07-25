@@ -14,6 +14,7 @@ using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
 using System;
+using com.snowballs.SWHJ.Foundation;
 
 public class LanguageSettingsPopup : Popup
 {
@@ -123,8 +124,13 @@ public class LanguageSettingsPopup : Popup
                 btnComp
                 .transform
                 .Find("Text")
-                .GetComponent<TMP_Text>().color = Color.white;
+                .GetComponent<TMP_Text>().color = Color.black;
                 btnComp.transform.Find("Image").gameObject.SetActive(true);
+                btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(0);
+            }
+            else
+            {
+                btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(1);
             }
         }
     }
