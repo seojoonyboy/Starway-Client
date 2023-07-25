@@ -41,6 +41,12 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text autoText;
         [SerializeField] private TMP_Text releaseText;
 
+        [SerializeField] private GameObject scoreModeButtonOn;
+        [SerializeField] private GameObject blockScoreButtonOn;
+
+        [SerializeField] private GameObject scoreModeButtonOff;
+        [SerializeField] private GameObject blockScoreButtonOff;
+
         ViewState state = ViewState.BonusScore;
 
         public enum ViewState
@@ -135,8 +141,28 @@ namespace com.snowballs.SWHJ.client.view
                 }
             }
 
-            this.scoreModeTitle.text = this.scoreModeSubTitle.text = param.scoreModeTitle;
-            this.blockScoreTitle.text = this.blockScoreSubTitle.text = param.blockScoreTitle;
+            if(this.scoreModeTitle != null)
+            {
+                this.scoreModeTitle.text = param.scoreModeTitle;
+            }
+
+            if (this.scoreModeSubTitle != null)
+            {
+                this.scoreModeSubTitle.text = param.scoreModeTitle;
+            }
+
+            if (this.blockScoreTitle != null)
+            {
+                this.blockScoreTitle.text = param.blockScoreTitle;
+            }
+
+            if (this.blockScoreSubTitle != null)
+            {
+                this.blockScoreSubTitle.text = param.blockScoreTitle;
+            }
+
+            //this.scoreModeTitle.text = this.scoreModeSubTitle.text = param.scoreModeTitle;
+            //this.blockScoreTitle.text = this.blockScoreSubTitle.text = param.blockScoreTitle;
 
             this.cardDecoTitle.text = param.cardDecoTitle;
             this.cardDecoScore.text = param.cardDecoScore;
@@ -161,25 +187,73 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case ViewState.BonusScore:
                     this.viewObj.transform.DOLocalMove(new Vector3(0, -545f, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
-                    this.scoreModeTitle.gameObject.SetActive(true);
-                    this.scoreModeSubTitle.gameObject.SetActive(false);
+                    if(this.lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
-                    this.blockScoreTitle.gameObject.SetActive(false);
-                    this.blockScoreSubTitle.gameObject.SetActive(true);
+                    if(this.scoreModeTitle != null)
+                        this.scoreModeTitle.gameObject.SetActive(true);
+
+                    if (this.scoreModeSubTitle != null)
+                        this.scoreModeSubTitle.gameObject.SetActive(false);
+
+                    if (this.blockScoreTitle != null)
+                        this.blockScoreTitle.gameObject.SetActive(false);
+
+                    if (this.blockScoreSubTitle != null)
+                        this.blockScoreSubTitle.gameObject.SetActive(true);
 
                     break;
 
                 case ViewState.BlockScore:
                     this.viewObj.transform.DOLocalMove(new Vector3(-3000, -545f, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
-                    this.scoreModeTitle.gameObject.SetActive(false);
-                    this.scoreModeSubTitle.gameObject.SetActive(true);
+                    if (this.lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
-                    this.blockScoreTitle.gameObject.SetActive(true);
-                    this.blockScoreSubTitle.gameObject.SetActive(false);
+                    if (this.scoreModeTitle != null)
+                        this.scoreModeTitle.gameObject.SetActive(false);
+
+                    if (this.scoreModeSubTitle != null)
+                        this.scoreModeSubTitle.gameObject.SetActive(true);
+
+                    if (this.blockScoreTitle != null)
+                        this.blockScoreTitle.gameObject.SetActive(true);
+
+                    if (this.blockScoreSubTitle != null)
+                        this.blockScoreSubTitle.gameObject.SetActive(false);
+
+                    break;
+            }
+
+            this.SetScoreButton(state);
+        }
+
+        public void SetScoreButton(ViewState state)
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                // 권은비 이후 부터는 제거
+                case CommonProcessController.KWONEUNBIINFO:
+                    if (state == ViewState.BonusScore)
+                    {
+                        this.scoreModeButtonOn.SetActive(true);
+                        this.blockScoreButtonOn.SetActive(false);
+
+                        this.scoreModeButtonOff.SetActive(false);
+                        this.blockScoreButtonOff.SetActive(true);
+                    }
+                    else
+                    {
+                        this.scoreModeButtonOn.SetActive(false);
+                        this.blockScoreButtonOn.SetActive(true);
+
+                        this.scoreModeButtonOff.SetActive(true);
+                        this.blockScoreButtonOff.SetActive(false);
+                    }
+                    break;
+                // 에이티즈
+                default:
 
                     break;
             }
@@ -189,14 +263,24 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.state = ViewState.BonusScore;
 
-            this.scoreModeTitle.gameObject.SetActive(true);
-            this.scoreModeSubTitle.gameObject.SetActive(false);
+            if (this.scoreModeTitle != null)
+                this.scoreModeTitle.gameObject.SetActive(true);
 
-            this.blockScoreTitle.gameObject.SetActive(false);
-            this.blockScoreSubTitle.gameObject.SetActive(true);
+            if (this.scoreModeSubTitle != null)
+                this.scoreModeSubTitle.gameObject.SetActive(false);
+
+            if (this.blockScoreTitle != null)
+                this.blockScoreTitle.gameObject.SetActive(false);
+
+            if (this.blockScoreSubTitle != null)
+                this.blockScoreSubTitle.gameObject.SetActive(true);
 
             this.viewObj.transform.localPosition = new Vector3(0, -545f, 0);
-            this.lineBarObj.transform.localPosition = new Vector3(-245, 0, 0);
+
+            if (this.lineBarObj != null)
+                this.lineBarObj.transform.localPosition = new Vector3(-245, 0, 0);
+
+            this.SetScoreButton(state);
         }
 
 

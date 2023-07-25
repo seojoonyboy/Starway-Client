@@ -277,6 +277,16 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text bottomRewardSubText;
         [SerializeField] private TMP_Text bottomDecoSubText;
 
+        [SerializeField] private GameObject bottomLevelUpOn;
+        [SerializeField] private GameObject bottomCardSkillOn;
+        [SerializeField] private GameObject bottomRewardOn;
+        [SerializeField] private GameObject bottomDecoOn;
+
+        [SerializeField] private GameObject bottomLevelUpOff;
+        [SerializeField] private GameObject bottomCardSkillOff;
+        [SerializeField] private GameObject bottomRewardOff;
+        [SerializeField] private GameObject bottomDecoOff;
+
         [SerializeField] private TMP_Text bottomFullPartsText;
 
         [SerializeField] private TMP_Text autoText;
@@ -286,6 +296,12 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text bottom2CardSkillSubText;
         [SerializeField] private TMP_Text bottom2RewardText;
         [SerializeField] private TMP_Text bottom2RewardSubText;
+
+        [SerializeField] private GameObject bottom2CardSkillOn;
+        [SerializeField] private GameObject bottom2RewardOn;
+
+        [SerializeField] private GameObject bottom2CardSkillOff;
+        [SerializeField] private GameObject bottom2RewardOff;
 
         bool isSetScrollPosition;
         public enum EVENT
@@ -519,6 +535,98 @@ namespace com.snowballs.SWHJ.client.view
 
                     break;
             }
+
+            this.ButtonCheck();
+        }
+
+        public void ButtonCheck()
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    switch (this.viewState)
+                    {
+                        case ViewState.LevelUp:
+
+                            this.bottomLevelUpOn.SetActive(true);
+                            this.bottomCardSkillOn.SetActive(false);
+                            this.bottomRewardOn.SetActive(false);
+                            this.bottomDecoOn.SetActive(false);
+
+                            this.bottomLevelUpOff.SetActive(false);
+                            this.bottomCardSkillOff.SetActive(true);
+                            this.bottomRewardOff.SetActive(true);
+                            this.bottomDecoOff.SetActive(true);
+
+                            break;
+
+                        case ViewState.Skill:
+                            if (this.cardState == CardState.Enable)
+                            {
+                                this.bottomLevelUpOn.SetActive(false);
+                                this.bottomCardSkillOn.SetActive(true);
+                                this.bottomRewardOn.SetActive(false);
+                                this.bottomDecoOn.SetActive(false);
+
+                                this.bottomLevelUpOff.SetActive(true);
+                                this.bottomCardSkillOff.SetActive(false);
+                                this.bottomRewardOff.SetActive(true);
+                                this.bottomDecoOff.SetActive(true);
+                            }
+                            else
+                            {
+                                this.bottom2CardSkillOn.SetActive(true);
+                                this.bottom2RewardOn.SetActive(false);
+
+                                this.bottom2CardSkillOff.SetActive(false);
+                                this.bottom2RewardOff.SetActive(true);
+                            }
+
+                            break;
+
+                        case ViewState.Reward:
+                            if (this.cardState == CardState.Enable)
+                            {
+                                this.bottomLevelUpOn.SetActive(false);
+                                this.bottomCardSkillOn.SetActive(false);
+                                this.bottomRewardOn.SetActive(true);
+                                this.bottomDecoOn.SetActive(false);
+
+                                this.bottomLevelUpOff.SetActive(true);
+                                this.bottomCardSkillOff.SetActive(true);
+                                this.bottomRewardOff.SetActive(false);
+                                this.bottomDecoOff.SetActive(true);
+                            }
+                            else
+                            {
+                                this.bottom2CardSkillOn.SetActive(false);
+                                this.bottom2RewardOn.SetActive(true);
+
+                                this.bottom2CardSkillOff.SetActive(true);
+                                this.bottom2RewardOff.SetActive(false);
+                            }
+
+                            break;
+
+                        case ViewState.Decorate:
+
+                            this.bottomLevelUpOn.SetActive(false);
+                            this.bottomCardSkillOn.SetActive(false);
+                            this.bottomRewardOn.SetActive(false);
+                            this.bottomDecoOn.SetActive(true);
+
+                            this.bottomLevelUpOff.SetActive(true);
+                            this.bottomCardSkillOff.SetActive(true);
+                            this.bottomRewardOff.SetActive(true);
+                            this.bottomDecoOff.SetActive(false);
+                            break;
+                    }
+                    break;
+                default:
+                    
+                    break;
+            }
+        
         }
 
         public void ChangeCardView(Params param)
@@ -528,7 +636,8 @@ namespace com.snowballs.SWHJ.client.view
             switch (param.cardState)
             {
                 case CardState.Enable:
-                    this.detailButtons.gameObject.SetActive(true);
+                    if (this.detailButtons != null)
+                        this.detailButtons.gameObject.SetActive(true);
                     
                     if(this.levelUpButton != null)
                         this.levelUpButton.gameObject.SetActive(true);
@@ -554,10 +663,14 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case CardState.Disable:
-                    this.detailButtons.gameObject.SetActive(false);
-                    this.levelUpButton.gameObject.SetActive(false);
+                    if (this.detailButtons != null)
+                        this.detailButtons.gameObject.SetActive(false);
 
-                    this.decoButton.gameObject.SetActive(false);
+                    if(this.levelUpButton != null)
+                        this.levelUpButton.gameObject.SetActive(false);
+
+                    if (this.decoButton != null)
+                        this.decoButton.gameObject.SetActive(false);
                     // this.fullPartsDecoAreaButton.gameObject.SetActive(false);
                     this.blind.gameObject.SetActive(true);
 
