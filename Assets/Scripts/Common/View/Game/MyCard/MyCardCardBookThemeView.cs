@@ -65,6 +65,13 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TMP_Text themeTitleText;
         [SerializeField] private TMP_Text allCount;
+
+        [SerializeField] private GameObject switchButtonUpOn;
+        [SerializeField] private GameObject switchButtonDownOn;
+
+        [SerializeField] private GameObject switchButtonUpOff;
+        [SerializeField] private GameObject switchButtonDownOff;
+
         public void Start()
         {
             this.scroller.Delegate = this;
@@ -81,7 +88,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void SetData(int maxCount, OrderType type, MyCardThemeCellView.OnEventListener eventListener)
         {
-            if (!this.isToggleInit)
+            /*if (!this.isToggleInit)
             {
                 if (type == OrderType.Desc)
                 {
@@ -92,13 +99,66 @@ namespace com.snowballs.SWHJ.client.view
                     this.switchToggle.RefreshToggle(true, true);
                 }
                 this.isToggleInit = true;
-            }
+            }*/
+            SetAlignGameObject(type);
 
             this.maxCount = maxCount;
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
 
+        public void SetAlignGameObject(OrderType type)
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    SetSwtchButton(type);
+                    break;
+                default:
+                    SetSwitchToggle(type);
+                    break;
+            }
+        }
+
+        public void SetSwitchToggle(OrderType type)
+        {
+            if (!this.isToggleInit)
+            {
+                this.switchToggle.SetText(LocaleController.GetSystemLocale(146), LocaleController.GetSystemLocale(145));
+
+                if (type == OrderType.Desc)
+                {
+                    this.switchToggle.RefreshToggle(false, true);
+                }
+                else
+                {
+                    this.switchToggle.RefreshToggle(true, true);
+                }
+
+                this.isToggleInit = true;
+            }
+        }
+
+
+        public void SetSwtchButton(OrderType type)
+        {
+            if (type == OrderType.Desc)
+            {
+                this.switchButtonUpOn.SetActive(true);
+                this.switchButtonDownOn.SetActive(false);
+
+                this.switchButtonUpOff.SetActive(false);
+                this.switchButtonDownOff.SetActive(true);
+            }
+            else
+            {
+                this.switchButtonUpOn.SetActive(false);
+                this.switchButtonDownOn.SetActive(true);
+
+                this.switchButtonUpOff.SetActive(true);
+                this.switchButtonDownOff.SetActive(false);
+            }
+        }
 
         public void RefreshScroll()
         {
