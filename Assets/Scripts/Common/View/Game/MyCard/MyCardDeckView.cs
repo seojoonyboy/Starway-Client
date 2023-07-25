@@ -49,9 +49,9 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Start()
         {
-            this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
-            this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);
-            this.deckText.text = LocaleController.GetSystemLocale(141);
+            // this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
+            // this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);
+            // this.deckText.text = LocaleController.GetSystemLocale(141);
         }
         public void ChangeView(ViewState state, bool isImmediate = false)
         {
