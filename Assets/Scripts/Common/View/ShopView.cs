@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using com.snowballs.SWHJ.view;
 using DG.Tweening;
 using TMPro;
@@ -61,8 +62,8 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text recommendTextOn, recommendTextOff;
         [SerializeField] private TMP_Text resourceTextOn, resourceTextOff;
         [SerializeField] private TMP_Text mileageTextOn, mileageTextOff;
-        [SerializeField] private GameObject toggleBar;
-        
+        [SerializeField] private List<GameObject> bar;
+
         public void SetText(string recommendText, string resourceText, string mileageText)
         {
             this.recommendTextOff.text = this.recommendTextOn.text = recommendText;
@@ -84,6 +85,14 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(ToggleType.Mileage, this.mileageToggleBtn.gameObject);
         }
 
+        private void TurnOffList()
+        {
+            foreach (var barObj in bar)
+            {
+                barObj.SetActive(false);
+            }
+        }
+        
         public void _Toggle(ToggleType type)
         {
             if(this.currentToggleType == type) return;
@@ -96,13 +105,16 @@ namespace com.snowballs.SWHJ.client.view
             switch(type)
             {
                 case ToggleType.Mileage:
-                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(390, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    TurnOffList();
+                    bar[0].SetActive(true);
                     break;
                 case ToggleType.Resource:
-                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    TurnOffList();
+                    bar[1].SetActive(true);
                     break;
                 case ToggleType.Recommend:
-                    this.toggleBar.transform.Find("On").transform.DOLocalMove(new Vector3(-390, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                    TurnOffList();
+                    bar[2].SetActive(true);
                     break;
             }
             
