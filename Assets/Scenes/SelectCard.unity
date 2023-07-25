@@ -5949,7 +5949,7 @@ MonoBehaviour:
   goodsTenSprites: {fileID: 132362278}
   valueTenTitle: {fileID: 1401352452}
   valueTenSubTitle: {fileID: 2035500776}
-  valueTen: {fileID: 0}
+  valueTen: {fileID: 846641087}
   addTenImage: {fileID: 0}
   addTenSprites: {fileID: 0}
   addTenObj: {fileID: 203027888}

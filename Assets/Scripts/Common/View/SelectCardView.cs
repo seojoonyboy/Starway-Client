@@ -197,9 +197,6 @@ namespace com.snowballs.SWHJ.client.view
 
             this.valueOne.text = param.valueOne;
             this.valueTen.text = param.valueTen;
-
-            this.addOneValue.text = param.addValueOne;
-            this.addTenValue.text = param.addValueTen;
         }
 
         public void OnClickBack(GameObject go)
