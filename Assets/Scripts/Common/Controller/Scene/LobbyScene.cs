@@ -177,8 +177,8 @@ namespace com.snowballs.SWHJ.presenter
             
             LobbyView lobbyView = mainSceneView as LobbyView;
             if (lobbyView != null) lobbyView.InitTestStageBtn();
-            if (lobbyView != null) lobbyView.InitTestRewardBtn();
-            if (lobbyView != null) lobbyView.InitTestMagazineRewardBtn();
+            // if (lobbyView != null) lobbyView.InitTestRewardBtn();
+            // if (lobbyView != null) lobbyView.InitTestMagazineRewardBtn();
         }
 
         public void CheckScoreModeButtonState()
