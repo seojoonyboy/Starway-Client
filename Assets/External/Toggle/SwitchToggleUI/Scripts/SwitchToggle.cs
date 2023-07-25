@@ -17,14 +17,10 @@ public class SwitchToggle : MonoBehaviour
 
     Vector2 handlePosition;
 
-    string asc;
-    string desc;
-
-    [SerializeField] private TMP_Text descText;
-    [SerializeField] private TMP_Text ascText;
-
     [SerializeField] private TMP_Text selectedText;
 
+    [SerializeField] private GameObject ascendButtonObj;
+    [SerializeField] private GameObject descendButtonObj;
 
     void Awake()
     {
@@ -60,41 +56,6 @@ public class SwitchToggle : MonoBehaviour
         }
     }
 
-    public void SetText(string ascText, string descText)
-    {
-        this.asc = ascText;
-
-        if (this.ascText != null)
-        {
-            this.ascText.text = ascText;
-        }
-
-        this.desc = descText;
-
-        if (this.descText != null)
-        {
-            this.descText.text = descText;
-        }
-    }
-
-    void RefreshText()
-    {
-        if (toggle.isOn)
-        {
-            if (this.selectedText != null)
-                this.selectedText.text = asc;
-            // this.ascText.gameObject.SetActive(false);
-            //  this.descText.gameObject.SetActive(true);
-        }
-        else
-        {
-            if (this.selectedText != null)
-                this.selectedText.text = desc;
-            //this.ascText.gameObject.SetActive(true);
-            // this.descText.gameObject.SetActive(false);
-        }
-    }
-
     public bool ToggleIsOn
     {
         get
@@ -104,30 +65,14 @@ public class SwitchToggle : MonoBehaviour
     }
     void ForcedSwitch(bool on)
     {
-        uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition; // no anim
-        //uiHandleRectTransform.DOAnchorPos(on ? handlePosition * -1 : handlePosition, .4f).SetEase(Ease.InOutBack);
-
-        backgroundImage.color = on ? backgroundActiveColor : backgroundDefaultColor; // no anim
-        //backgroundImage.DOColor(on ? backgroundActiveColor : backgroundDefaultColor, .6f);
-
-        handleImage.color = on ? handleActiveColor : handleDefaultColor; // no anim
-        //handleImage.DOColor(on ? handleActiveColor : handleDefaultColor, .4f);
-
-        this.RefreshText();
+        this.ascendButtonObj.SetActive(on);
+        this.descendButtonObj.SetActive(!on);
     }
 
     void OnSwitch(bool on)
     {
-        //uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition ; // no anim
-        uiHandleRectTransform.DOAnchorPos(on ? handlePosition * -1 : handlePosition, .4f).SetEase(Ease.InOutBack);
-
-        //backgroundImage.color = on ? backgroundActiveColor : backgroundDefaultColor ; // no anim
-        backgroundImage.DOColor(on ? backgroundActiveColor : backgroundDefaultColor, .6f);
-
-        //handleImage.color = on ? handleActiveColor : handleDefaultColor ; // no anim
-        handleImage.DOColor(on ? handleActiveColor : handleDefaultColor, .4f);
-
-        this.RefreshText();
+        this.ascendButtonObj.SetActive(on);
+        this.descendButtonObj.SetActive(!on);
     }
 
     void OnDestroy()
