@@ -46,6 +46,18 @@ public class MyCardSortPopup : Popup
         this.SetItems(param);
     }
 
+    public override void OnTriggerOk()
+    {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        base.OnTriggerOk();
+    }
+
+    public override void OnTriggerX()
+    {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        base.OnTriggerX();
+    }
+
     public void SetItems(Params param)
     {
         for (int i = 0; i < this.toggleItems.Count; i++)
@@ -76,6 +88,8 @@ public class MyCardSortPopup : Popup
 
     public void OnClickToggle(Toggle toggle)
     {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
         int index = int.Parse(toggle.gameObject.name);
 
         Params param = (Params)this.paramBuffer;
