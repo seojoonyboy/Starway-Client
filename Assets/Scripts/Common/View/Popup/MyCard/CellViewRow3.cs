@@ -96,6 +96,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnChangeToggle1()
         {
+            CommonProcessController.PlayEffectSound("Common", 1);
+            
             SBDebug.Log("toggle1");
             SBDebug.Log("toggle1 on =" + toggle1.isOn);
             this.row3Data.isOn1 = toggle1.isOn;
@@ -107,6 +109,8 @@ namespace com.snowballs.SWHJ.client.view
         
         public void OnChangeToggle2()
         {
+            CommonProcessController.PlayEffectSound("Common", 1);
+            
             SBDebug.Log("toggle2");
             this.row3Data.isOn2 = toggle2.isOn;
 
@@ -117,6 +121,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnChangeToggle3()
         {
+            CommonProcessController.PlayEffectSound("Common", 1);
+            
             SBDebug.Log("toggle3");
             this.row3Data.isOn3 = toggle3.isOn;
 

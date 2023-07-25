@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
@@ -185,6 +186,8 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 
     public void OnClickReset()
     {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
         Params param = (Params)this.paramBuffer;
 
         foreach (var list in param.selectedList)
