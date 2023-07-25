@@ -106,7 +106,7 @@ public class SwitchToggle : MonoBehaviour
     }
     void ForcedSwitch(bool on)
     {
-        if (uiHandleRectTransform != null)
+        if (this.descText != null && this.ascText != null)
         {
             uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition; // no anim
             //uiHandleRectTransform.DOAnchorPos(on ? handlePosition * -1 : handlePosition, .4f).SetEase(Ease.InOutBack);
@@ -128,7 +128,7 @@ public class SwitchToggle : MonoBehaviour
 
     void OnSwitch(bool on)
     {
-        if (uiHandleRectTransform != null)
+        if (this.descText != null && this.ascText != null)
         {
             //uiHandleRectTransform.anchoredPosition = on ? handlePosition * -1 : handlePosition ; // no anim
             uiHandleRectTransform.DOAnchorPos(on ? handlePosition * -1 : handlePosition, .4f).SetEase(Ease.InOutBack);

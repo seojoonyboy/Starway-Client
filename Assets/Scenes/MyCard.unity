@@ -11737,6 +11737,8 @@ MonoBehaviour:
   descText: {fileID: 0}
   ascText: {fileID: 0}
   selectedText: {fileID: 0}
+  ascendButtonObj: {fileID: 0}
+  descendButtonObj: {fileID: 0}
 --- !u!114 &257495446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17450,6 +17452,8 @@ MonoBehaviour:
   descText: {fileID: 0}
   ascText: {fileID: 0}
   selectedText: {fileID: 0}
+  ascendButtonObj: {fileID: 0}
+  descendButtonObj: {fileID: 0}
 --- !u!114 &379685969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17874,6 +17878,8 @@ MonoBehaviour:
   descText: {fileID: 0}
   ascText: {fileID: 0}
   selectedText: {fileID: 0}
+  ascendButtonObj: {fileID: 0}
+  descendButtonObj: {fileID: 0}
 --- !u!114 &385725935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43926,6 +43932,8 @@ MonoBehaviour:
   descText: {fileID: 0}
   ascText: {fileID: 0}
   selectedText: {fileID: 0}
+  ascendButtonObj: {fileID: 0}
+  descendButtonObj: {fileID: 0}
 --- !u!114 &839354597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62011,7 +62019,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 817aa75949e353a4db8f431aee84dc3c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 926550798b726ae429dbae059bba9a6e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -90748,6 +90756,8 @@ MonoBehaviour:
   descText: {fileID: 0}
   ascText: {fileID: 0}
   selectedText: {fileID: 0}
+  ascendButtonObj: {fileID: 0}
+  descendButtonObj: {fileID: 0}
 --- !u!114 &1800806194
 MonoBehaviour:
   m_ObjectHideFlags: 0
