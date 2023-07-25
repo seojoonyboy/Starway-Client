@@ -158,6 +158,20 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         this.SetData(param);
     }
 
+    public override void OnTriggerOk()
+    {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
+        base.OnTriggerOk();
+    }
+
+    public override void OnTriggerX()
+    {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
+        base.OnTriggerX();
+    }
+
     public void RefreshFilterIcon(bool isFilterSelected)
     {
         if (isFilterSelected)
@@ -550,6 +564,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public void OnMyCardFilter(GameObject go)
     {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
         MyCardFilterPopup.Params param = new MyCardFilterPopup.Params();
 
         param = ViewController.GetMyCardFilterParam(this.selectedList);
@@ -598,6 +614,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public void OnMyCardSort(GameObject go)
     {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
         MyCardSortPopup.Params param = new MyCardSortPopup.Params();
 
         param.Code = 107;
@@ -699,6 +717,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     public void OnMyCardOrder(SwitchToggle go)
     {
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
         GameStorage.MyCardOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
 
         orderType = (OrderType)GameStorage.MyCardOrderType;

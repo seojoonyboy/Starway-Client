@@ -315,7 +315,7 @@ public class Popup : View
         this.result.isOnOk = true;
         this.result.isOnX = false;
 
-        CommonProcessController.PlayButtonSound();
+        CommonProcessController.PlayEffectSound("Common", 1);
 
         this.Close();
     }
@@ -327,7 +327,8 @@ public class Popup : View
         this.result.isOnOk = false;
         this.result.isOnX = true;
 
-        // CommonProcessController.PlayButtonSound();
+        CommonProcessController.PlayEffectSound("Common", 1);
+        
         this.Close();
     }
 

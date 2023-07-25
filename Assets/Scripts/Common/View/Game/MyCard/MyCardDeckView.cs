@@ -28,6 +28,12 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text normalSubText;
         [SerializeField] private TMP_Text scoreSubText;
 
+        [SerializeField] private GameObject normalButtonOn;
+        [SerializeField] private GameObject scoreButtonOn;
+
+        [SerializeField] private GameObject normalButtonOff;
+        [SerializeField] private GameObject scoreButtonOff;
+
         ViewState state = ViewState.Normal;
 
         public enum EVENT
@@ -49,9 +55,11 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Start()
         {
-            // this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
-            // this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);
-            // this.deckText.text = LocaleController.GetSystemLocale(141);
+            this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
+            this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);
+
+            if(this.deckText != null)
+                this.deckText.text = LocaleController.GetSystemLocale(141);
         }
         public void ChangeView(ViewState state, bool isImmediate = false)
         {
@@ -66,7 +74,9 @@ namespace com.snowballs.SWHJ.client.view
 
                 case ViewState.Normal:
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
+
+                    if(this.lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     sequence.AppendInterval(0.1f).AppendCallback(() =>
                        {
@@ -83,7 +93,9 @@ namespace com.snowballs.SWHJ.client.view
 
                 case ViewState.Battle:
                     this.viewObj.transform.DOLocalMove(new Vector3(-3000, 0, 0), time).SetEase(Ease.OutCubic);
-                    this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
+                    
+                    if (this.lineBarObj != null)
+                        this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
                     sequence.AppendInterval(0.1f).AppendCallback(() =>
                       {
@@ -96,6 +108,38 @@ namespace com.snowballs.SWHJ.client.view
                     this.scoreText.gameObject.SetActive(true);
                     this.scoreSubText.gameObject.SetActive(false);
 
+                    break;
+            }
+
+            SetMainMenuButton(state);
+        }
+
+        public void SetMainMenuButton(ViewState state)
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                // 권은비 이후 부터는 제거
+                case CommonProcessController.KWONEUNBIINFO:
+                    if (state == ViewState.Normal)
+                    {
+                        this.normalButtonOn.SetActive(true);
+                        this.scoreButtonOn.SetActive(false);
+
+                        this.normalButtonOff.SetActive(false);
+                        this.scoreButtonOff.SetActive(true);
+                    }
+                    else
+                    {
+                        this.normalButtonOn.SetActive(false);
+                        this.scoreButtonOn.SetActive(true);
+
+                        this.normalButtonOff.SetActive(true);
+                        this.scoreButtonOff.SetActive(false);
+                    }
+                    break;
+                // 에이티즈
+                default:
+                   
                     break;
             }
         }

@@ -443,7 +443,7 @@ public static class ViewController
 
         List<int> gradeSelectedList = new List<int>();
         List<int> levelSelectedList = new List<int>();
-        List<int> memberSelectedList = new List<int>();
+        // List<int> memberSelectedList = new List<int>();
         List<int> themeSelectedList = new List<int>();
 
         /*if (!isPopup)
@@ -504,7 +504,7 @@ public static class ViewController
 
                 case FilterType.Member:
 
-                    memberSelectedList = list.Value;
+                    // memberSelectedList = list.Value;
 
                     break;
 
@@ -520,14 +520,14 @@ public static class ViewController
         param.datas = new SmallList<Data>();
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(390), FilterType.Grade, gradeDataList, gradeSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(391), FilterType.Level, levelSectionDataList, levelSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(392), FilterType.Member, memberDataList, memberSelectedList);
+        // param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(392), FilterType.Member, memberDataList, memberSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, LocaleController.GetSystemLocale(393), FilterType.Theme, themeDataList, themeSelectedList);
 
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
         param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));
         param.selectedList.Add(FilterType.Level, new List<int>(levelSelectedList.ToArray()));
-        param.selectedList.Add(FilterType.Member, new List<int>(memberSelectedList.ToArray()));
+        // param.selectedList.Add(FilterType.Member, new List<int>(memberSelectedList.ToArray()));
         param.selectedList.Add(FilterType.Theme, new List<int>(themeSelectedList.ToArray()));
 
         return param;
