@@ -156,6 +156,8 @@ public class IngameCardSmallView : CardView
     {
         this.isUsed = true;
         this.skillIcon.material = this.inGameController.MaterialGrey;
+        this.background.material = this.inGameController.MaterialGrey;
+        this.artist.material = this.inGameController.MaterialGrey;
     }
 
     public string GetCardSkillDesc()
