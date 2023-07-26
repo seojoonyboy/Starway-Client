@@ -36,8 +36,6 @@ public class MissionItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject newMark;
     [SerializeField] GameObject receivableButton, notAchieveButton, completButton;
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
-    [SerializeField] Sprite[] missionScrollImage;
-    [SerializeField] Image missionScrollStatusImage;
     [SerializeField] private TextMeshProUGUI progressValue;
 
     public SelectedDelegate selected;
@@ -97,21 +95,17 @@ public class MissionItemView : EnhancedScrollerCellView
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
-                missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 
                 break;
             case MissionStatusType.Receivable:
-                missionScrollStatusImage.sprite = missionScrollImage[0];
                 ToggleButton(receivableButton);
                 
                 break;
             case MissionStatusType.Complete:
-                missionScrollStatusImage.sprite = missionScrollImage[2];
                 ToggleButton(completButton);
                 break;
             default:
-                missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
         }
@@ -123,8 +117,12 @@ public class MissionItemView : EnhancedScrollerCellView
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
         this.receivableButton.SetActive(this.receivableButton == targetObj);
-        this.completButton.SetActive(this.completButton == targetObj);
-        
+        if (this.completButton == targetObj)
+        {
+            this.notAchieveText.text = string.Empty;
+            this.notAchieveButton.SetActive(this.completButton == targetObj);
+            this.completButton.SetActive(this.completButton == targetObj);
+        }
     }
 
     // 보상 중 박스 아이템 상세 팝업 창

@@ -61,10 +61,6 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI dailyText;
     [SerializeField] private TextMeshProUGUI weeklyText;
 
-    [SerializeField] private Image MissionScroll_Image;
-
-    [SerializeField] private Sprite[] missionScrollImage;
-
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] private GameObject dailyNewMark, weeklyNewMark;
@@ -179,19 +175,15 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         switch (pB.rewardstatus)
         {
             case MissionStatusType.NotAchieve:
-                MissionScroll_Image.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
-                MissionScroll_Image.sprite = missionScrollImage[0];
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
-                MissionScroll_Image.sprite = missionScrollImage[2];
                 ToggleButton(completButton);
                 break;
             default:
-                MissionScroll_Image.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
         }
@@ -237,7 +229,12 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
         this.receivableButton.SetActive(this.receivableButton == targetObj);
-        this.completButton.SetActive(this.completButton == targetObj);
+
+        if (this.completButton == targetObj)
+        {
+            this.notAchieveButton.SetActive(true);
+            this.completButton.SetActive(this.completButton == targetObj);
+        }
     }
 
     //미션 남은 시간
