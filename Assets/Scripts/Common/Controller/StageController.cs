@@ -1920,6 +1920,15 @@ public class StageController : BaseController
                         BlockController blockController = this.FindBlockController(cell.block);
                         if (blockController == null)
                             continue;
+
+                        BlockController bc = this.FindBlockController(me.block);
+                        SkillBlockEffectView skillBlockEffectView =
+                            bc.GetComponentInChildren<SkillBlockEffectView>();
+                        
+                        GetComponent<InGameController>()
+                            .CardViews[skillBlockEffectView.cardSlotIndex]
+                            .DeActiveGlowEffect();
+                        
                         GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
                         GameObject effectObj = Instantiate(effect, blockController.transform);
                         effectObj.name = "BeforeRemoveSkillBlock";
@@ -1941,8 +1950,6 @@ public class StageController : BaseController
                         }
                         SelfDestroy selfDestroy = effectObj.AddComponent<SelfDestroy>();
                         selfDestroy.interval = 1.5f;
-                        
-                        EditorApplication.isPaused = true;
                     }
 
                     await UniTask.Delay(TimeSpan.FromSeconds(0.8f));
@@ -1951,6 +1958,14 @@ public class StageController : BaseController
                     BlockController controller13 = this.FindBlockController(me.block);
                     if (null != controller13)
                     {
+                        GameObject skillBlockExplodePrefab = IngameEffectPrefabLoader.Instance.GetSkillBlockExplosionPrefab();
+                        GameObject skillBlockExplodeObj = Instantiate(skillBlockExplodePrefab);
+                        
+                        skillBlockExplodeObj.transform.position = controller13.transform.position;
+                        
+                        SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
+                        selfDestroy.interval = 1.4f;
+                        
                         await controller13.Explode();
                     }
 
@@ -1958,6 +1973,20 @@ public class StageController : BaseController
                     // if (AudioController.IsSoundEffect)
                     //     this.audioRemoveBlock.Play();
                     _AttackBlocks(result2.cells, ref specialCells);
+
+                    foreach (Cell cell in specialCells)
+                    {
+                        BlockController bc = this.FindBlockController(cell.block);
+                        
+                        GameObject skillBlockExplodePrefab = IngameEffectPrefabLoader.Instance.GetSkillBlockExplosionPrefab();
+                        GameObject skillBlockExplodeObj = Instantiate(skillBlockExplodePrefab);
+                        
+                        skillBlockExplodeObj.transform.position = bc.transform.position;
+                        
+                        SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
+                        selfDestroy.interval = 1.4f;
+                    }
+                    
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
                 } finally {
                     _UnlockAll();

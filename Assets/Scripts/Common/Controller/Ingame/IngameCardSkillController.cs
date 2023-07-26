@@ -79,17 +79,9 @@ namespace com.snowballs.Controller
                     effectFileLocaleName = "Fx_SkillBlock";
                     
                     StringBuilder idlePrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Idle");
-                    
-                    StringBuilder tailPrefabPath = new StringBuilder()
-                        .Append("Prefabs/CardSkillEffect/")
-                        .Append(effectFileLocaleName)
-                        .Append("_Tail");
+                        .Append("Prefabs/CardSkillEffect/Fx_SkillBlock_StarWay");
                     
                     cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
-                    cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
                     cardSkillViewParam.cardSkillDesc = LocaleController.GetCardProfileLocale(cardSkill.DesLocale);
                     
                     //card skill icon 세팅
@@ -156,7 +148,6 @@ namespace com.snowballs.Controller
             int cardSkillCode, 
             CardSkillSetSon cardSkillSet, 
             Transform cardPos, 
-            GameObject tailPrefab, 
             GameObject glowPrefab,
             Texture2D skillBlockTexture,
             Texture2D skillBlockBeforeRemoveEffectTexture,
@@ -176,13 +167,14 @@ namespace com.snowballs.Controller
         
             args.tf = cardPos;
             args.glowPrefab = glowPrefab;
-            args.tailPrefab = tailPrefab;
             args.isScoreModeSelected = isScoreModeSelected;
             
             this.AttackCardSkill(args).Forget();
         }
 
         private bool isSkillCanceled = false;
+        
+        //인게임 카드 클릭시 [포커스 시작]
         private async UniTask AttackCardSkill(Params args)
         {
             this.isSkillCanceled = false;
@@ -205,27 +197,38 @@ namespace com.snowballs.Controller
                 });
 
                 await UniTask.WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
-                this.ingameController.SkillFocusModeOff();
 
-                //스킬 실제 사용시
+
+                //카드 스킬 실제 사용
                 if (!isSkillCanceled)
                 {
                     this.stage.skillFever = 0;
                     this.cardSmallViews[args.cardSlotIndex].SetUsedState();
-                    this.ingameController.SkillActiveAnim(() =>
-                    {
-                        SkillLog.Instance.UseCard(args.cardSkillSet);
-                        SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell).Forget();
+                    this.ingameController.SkillActiveAnim(
+                        this.cardSmallViews[args.cardSlotIndex], 
+                        () =>
+                        {
+                            SkillLog.Instance.UseCard(args.cardSkillSet);
+                            SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell).Forget();
 
-                        this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
-                        this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
-                    });
+                            this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
+                            this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
+                            
+                            this.cardSmallViews[args.cardSlotIndex].ActiveGlowEffect();
+                            
+                            //포커스 상태 종료
+                            this.ingameController.SkillFocusModeOff();
+                        }
+                    );
                 }
+                //카드 스킬 취소
                 else
                 {
                     this.stageController.isSkillPlaying = false;
                     this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
                     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
+                    
+                    this.cardSmallViews[args.cardSlotIndex].DeActiveGlowEffect();
                 }
             }
         }
@@ -261,40 +264,6 @@ namespace com.snowballs.Controller
                 // 기존 블록을 폭파시키고
                 BlockController controller = sc.FindBlockController(oldBlock);
 
-                // TODO: 카드스킬 소요됨을 메모리에 넣는다.
-                if (args != null)
-                {
-                    bool isFinishedMove = false;
-                    IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
-                    skillEffectParams.tailPrefab = args.tailPrefab;
-
-                    Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
-                    skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
-
-                    skillEffectParams.from = args.tf.gameObject.transform.position;
-                    skillEffectParams.parent = sc.transform;
-
-                    GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
-                    GameObject effectObj = Instantiate(effectPrefab);
-                    IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
-
-                    if (args.isScoreModeSelected)
-                    {
-                        isFinishedMove = true;
-                        Destroy(effectObj);
-                    }
-                    else
-                    {
-                        effectView.GetComponent<IngameCardSkillEffectView>()
-                            .OnMove(skillEffectParams, () =>
-                            {
-                                isFinishedMove = true;
-                                Destroy(effectObj);
-                            });
-                    }
-
-                    await UniTask.WaitUntil(() => isFinishedMove);
-                }
                 await controller.Explode();
                 cell.block = null;
 
@@ -308,11 +277,9 @@ namespace com.snowballs.Controller
                 var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
                 if (args != null)
                 {
-                    GameObject glowEffectObj = Instantiate(args.glowPrefab,
-                        newBlockController.transform.GetChild(0).transform);
-                    glowEffectObj.name = "glowEffectObj";
-                    // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
-                    // selfDestroy.interval = 3.0f;
+                    SkillBlockEffectView skillBlockEffectView = newBlockController
+                        .GetComponentInChildren<SkillBlockEffectView>();
+                    skillBlockEffectView.ActiveEffect(args.cardSlotIndex);
 
                     newBlock.cardGrade = args.cardSkillSet.GradeType;
                     newBlock.cardSkillCode = args.cardSkillCode;

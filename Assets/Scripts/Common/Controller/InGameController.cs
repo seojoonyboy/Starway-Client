@@ -21,7 +21,7 @@ using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using com.snowballs.Etc;
-
+using Cysharp.Threading.Tasks;
 using Snowballs.Network;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -71,16 +71,9 @@ public class InGameController : BaseController
     [Header("Skill 발동 관련")]
     [SerializeField] private IngameRotationCardSkillController rotationCardSkillController;
     [SerializeField] private IngameCardSkillController normalCardSkillController;
-
-    [SerializeField] private Animator skillActiveAnim;
-    [SerializeField] private AnimationEventController skillAnimEventController;
-
-    [SerializeField] private CardSkillController cardSkillController;
-    [SerializeField] private CardLargeView animCardView;
-
-    [SerializeField] private Sprite textImage_kr;
-    [SerializeField] private Sprite textImage_en;
-    [SerializeField] private Image skillTextImage;
+    
+    [SerializeField] private CardSkillController cardSkillController;       //카드 스킬 사용시 연출 이펙트
+    
     [SerializeField] private Material materialGrey;
     public Material MaterialGrey => this.materialGrey;
 
@@ -199,15 +192,6 @@ public class InGameController : BaseController
         this.RefreshSoundEffectButton();
 
         CoroutineTaskManager.AddTask(this.UpdateCardSkillState());
-
-        if (playerStorage.Locale == "ko")
-        {
-            this.skillTextImage.sprite = this.textImage_kr;
-        }
-        else
-        {
-            this.skillTextImage.sprite = this.textImage_en;
-        }
 
         InGameController.IsInGameCameraOn = false;
         CoroutineTaskManager.AddTask(this.CheckInGameCameraOn());
@@ -589,9 +573,6 @@ public class InGameController : BaseController
         cardParam.cardViewBaseParam.RBPath = null;
         cardParam.cardViewBaseParam.RTPath = null;
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
-        
-        this.animCardView.Refresh(cardParam.cardViewBaseParam);
-        this.animCardView.GetBackground().enabled = false;
 
         if (!isScoreModeSelected)
         {
@@ -602,7 +583,6 @@ public class InGameController : BaseController
                     cardParam.cardSkillCode.Value,
                     cardParam.cardSkillSet,
                     cardParam.cardTransform,
-                    cardParam.skillTailPrefab,
                     cardParam.blockGlowPrefab,
                     cardParam.skillBlockTexture,
                     cardParam.skillBlockBeforeRemoveEffectTexture,
@@ -614,26 +594,28 @@ public class InGameController : BaseController
         }
         else
         {
-            this.SkillActiveAnim(() =>
-            {
-                if (cardParam.cardSkillCode.HasValue)
+            this.SkillActiveAnim(
+                cardParam.ingameController.CardViews[cardParam.cardSlotIndex],
+                () =>
                 {
-                    this.stage.skillFever = 0;
-                    
-                    this.rotationCardSkillController.OnClickCard(
-                        cardParam.cardSkillCode.Value,
-                        cardParam.cardSkillSet,
-                        cardParam.cardTransform,
-                        cardParam.skillTailPrefab,
-                        cardParam.blockGlowPrefab,
-                        cardParam.skillBlockTexture,
-                        cardParam.skillBlockBeforeRemoveEffectTexture,
-                        InGameController.isScoreModeSelected
-                    );
-                    this.isWorkCardSkill = false;
-                    this.canShowGaugeEffect = true;
+                    if (cardParam.cardSkillCode.HasValue)
+                    {
+                        this.stage.skillFever = 0;
+                        
+                        this.rotationCardSkillController.OnClickCard(
+                            cardParam.cardSkillCode.Value,
+                            cardParam.cardSkillSet,
+                            cardParam.cardTransform,
+                            cardParam.blockGlowPrefab,
+                            cardParam.skillBlockTexture,
+                            cardParam.skillBlockBeforeRemoveEffectTexture,
+                            InGameController.isScoreModeSelected
+                        );
+                        this.isWorkCardSkill = false;
+                        this.canShowGaugeEffect = true;
+                    }
                 }
-            });
+            );
         }
     }
     
@@ -2255,23 +2237,9 @@ public class InGameController : BaseController
     }
 
     //스킬 발동 애니메이션 재생
-    public void SkillActiveAnim(Action onComplete)
+    public void SkillActiveAnim(IngameCardSmallView cardSmallView, Action onComplete)
     {
-        if (InGameController.isScoreModeSelected)
-        {
-            onComplete?.Invoke();
-            this.skillActiveAnim.gameObject.SetActive(false);
-        }
-        else
-        {
-            this.skillActiveAnim.gameObject.SetActive(true);
-            this.skillActiveAnim.Play("Open");
-            this.skillAnimEventController.AddEndEventCallback(() =>
-            {
-                onComplete?.Invoke();
-                this.skillActiveAnim.gameObject.SetActive(false);
-            });
-        }
+        onComplete?.Invoke();
     }
 
     /// <summary>

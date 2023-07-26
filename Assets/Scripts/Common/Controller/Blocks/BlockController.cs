@@ -116,6 +116,7 @@ public class BlockController : BaseController
         {
             GameObject skillBlock = Resources.Load("Blocks/CardSkill/SkillBlock") as GameObject;
             GameObject skillBlockObj = Instantiate(skillBlock, self.blockObject.transform);
+            skillBlockObj.name = "SkillBlock";
             
             Scene scene = SceneManager.GetActiveScene();
             if (scene.name.Contains("Test"))
@@ -134,6 +135,7 @@ public class BlockController : BaseController
                 skillBlockBackSr.sprite = Sprite.Create(skillBlockTexture, new Rect(0.0f, 0.0f, width, height), new Vector2(0.5f, 0.5f));
                 skillBlockBackSr.transform.localScale = new Vector3(100.0f / width, 100.0f / height, 1.0f);
             }
+            
             
         }
         

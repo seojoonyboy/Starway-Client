@@ -45,10 +45,6 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
 
-    [SerializeField] private Image MissionScroll_Image;
-
-    [SerializeField] private Sprite[] missionScrollImage;
-
     EventMissionInfoPopup _eventMissionInfoPopup;
     
     float scrollPosition;
@@ -110,7 +106,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         {
             missionList.SetActive(false);
             this.scroller.GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
-            this.scroller.GetComponent<RectTransform>().offsetMax = new Vector2(0, 200);          
+            this.scroller.GetComponent<RectTransform>().offsetMax = new Vector2(0, 120);          
         }
         else
         {
@@ -142,19 +138,15 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         switch (pB.rewardstatus)
         {
             case MissionStatusType.NotAchieve:
-                MissionScroll_Image.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
-                MissionScroll_Image.sprite = missionScrollImage[0];
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
-                MissionScroll_Image.sprite = missionScrollImage[2];
                 ToggleButton(completButton);
                 break;
             default:
-                MissionScroll_Image.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
         }

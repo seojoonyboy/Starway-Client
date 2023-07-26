@@ -21,9 +21,7 @@ public class EventMissionListItemView : EnhancedScrollerCellView
     [SerializeField] private RawImage rewardTitleIcon;
     [SerializeField] private GameObject newMark;
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
-    [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;    
-    [SerializeField] private Sprite[] missionScrollImage;
-    [SerializeField] private Image missionScrollStatusImage;
+    [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] private TextMeshProUGUI progressValue;
 
     MissionStatusType missionStatusType;
@@ -72,19 +70,15 @@ public class EventMissionListItemView : EnhancedScrollerCellView
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
-                missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
-                missionScrollStatusImage.sprite = missionScrollImage[0];
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
-                missionScrollStatusImage.sprite = missionScrollImage[2];
                 ToggleButton(completButton);
                 break;
             default:
-                missionScrollStatusImage.sprite = missionScrollImage[1];
                 ToggleButton(notAchieveButton);
                 break;
         }
