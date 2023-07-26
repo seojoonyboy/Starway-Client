@@ -6,7 +6,6 @@ namespace com.snowballs.SWHJ.client.view
     public class ProfileRowCellView : View
     {
         [SerializeField] private GameObject mainIcon;
-        [SerializeField] private GameObject frame;
         [SerializeField] private GameObject lockObj;
         [SerializeField] private GameObject equipObj;
 
@@ -26,7 +25,6 @@ namespace com.snowballs.SWHJ.client.view
             var checkData = data is not null;
             
             this.mainIcon.SetActive(checkData);
-            this.frame.SetActive(checkData);
             this.button.interactable = checkData;
 
             if (!checkData) return;
