@@ -866,6 +866,7 @@ MonoBehaviour:
   cellIdentifier: 
   background: {fileID: 4356955303463145599}
   title: {fileID: 367568798354285171}
+  titleshadow: {fileID: 28343203458971423}
   desc: {fileID: 3316936901803740340}
   timeObj: {fileID: 7846100777015949537}
   remainingTime: {fileID: 8754259871787672199}
