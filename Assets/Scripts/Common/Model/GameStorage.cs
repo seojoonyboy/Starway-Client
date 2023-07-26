@@ -2816,9 +2816,16 @@ namespace com.snowballs.SWHJ.client.model
 
             public string GetSkillRewardLocale(CardGradeType grade)
             {
-                string locale = LocaleController.GetLocale(CardData.GetGradeRewardBundle().Find(x => x.GradeType == (int)grade).GetItemProductionByItem().GetItemLocaleByNameLocale());
-
-                return locale;
+                try
+                {
+                    string locale = LocaleController.GetLocale(CardData.GetGradeRewardBundle().Find(x => x.GradeType == (int)grade).GetItemProductionByItem().GetItemLocaleByNameLocale());
+                    return locale;
+                }
+                catch (Exception ex)
+                {
+                    Debug.Log("!!!");
+                }
+                return null;
             }
 
             public WWWFile.DownloadPath GetArtistPath(SizeType type)

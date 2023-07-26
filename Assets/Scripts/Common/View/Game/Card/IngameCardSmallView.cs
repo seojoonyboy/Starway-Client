@@ -45,7 +45,6 @@ public class IngameCardSmallView : CardView
         public CardView.Params cardViewBaseParam;
         
         public GameObject blockGlowPrefab;
-        public GameObject skillTailPrefab;
 
         public RawImage skillIcon;
 

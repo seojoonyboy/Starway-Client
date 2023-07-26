@@ -88,19 +88,11 @@ namespace com.snowballs.Controller
                 string effectFileLocaleName = "CardSkillEffect_04";
                 //todo. asset string 값 연동
                 effectFileLocaleName = "Fx_SkillBlock";
-                
+
                 StringBuilder idlePrefabPath = new StringBuilder()
-                    .Append("Prefabs/CardSkillEffect/")
-                    .Append(effectFileLocaleName)
-                    .Append("_Idle");
-                
-                StringBuilder tailPrefabPath = new StringBuilder()
-                    .Append("Prefabs/CardSkillEffect/")
-                    .Append(effectFileLocaleName)
-                    .Append("_Tail");
+                    .Append("Prefabs/CardSkillEffect/Fx_SkillBlock_StarWay");
                 
                 cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
-                cardSkillViewParam.skillTailPrefab = Resources.Load(tailPrefabPath.ToString()) as GameObject;
                 
                 //card skill icon 세팅
                 string localeAddress = SBDataSheet.Instance

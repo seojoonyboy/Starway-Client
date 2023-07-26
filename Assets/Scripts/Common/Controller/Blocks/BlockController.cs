@@ -135,6 +135,7 @@ public class BlockController : BaseController
                 skillBlockBackSr.transform.localScale = new Vector3(100.0f / width, 100.0f / height, 1.0f);
             }
             
+            
         }
         
         //특수블록인 경우

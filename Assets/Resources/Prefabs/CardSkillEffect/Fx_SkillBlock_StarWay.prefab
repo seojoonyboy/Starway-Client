@@ -9637,6 +9637,7 @@ GameObject:
   - component: {fileID: 3515429048714325069}
   - component: {fileID: 1038626934037581608}
   - component: {fileID: 4997519480584069707}
+  - component: {fileID: 6619954391759544714}
   m_Layer: 0
   m_Name: Fx_SkillBlock_StarWay
   m_TagString: Untagged
@@ -9653,8 +9654,8 @@ Transform:
   m_GameObject: {fileID: 2181514618746103723}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 181406415577824141}
   - {fileID: 4639605686871231093}
@@ -14441,6 +14442,21 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &6619954391759544714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2181514618746103723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0962c2805cb0ee544be69c1854912f53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  act_01_Create: {fileID: 8264697828238914899}
+  act_02_Looping: {fileID: 7358742982355485459}
+  act_03_Trail: {fileID: 9176241239111947791}
 --- !u!1 &2801679234551098624
 GameObject:
   m_ObjectHideFlags: 0
@@ -33880,7 +33896,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4639605686871231093
 Transform:
   m_ObjectHideFlags: 0
@@ -48436,7 +48452,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &181406415577824141
 Transform:
   m_ObjectHideFlags: 0
@@ -53250,7 +53266,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &375748237023431171
 Transform:
   m_ObjectHideFlags: 0
