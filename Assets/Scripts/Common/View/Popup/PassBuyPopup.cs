@@ -1,14 +1,9 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
-using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
-using Snowballs.Util;
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

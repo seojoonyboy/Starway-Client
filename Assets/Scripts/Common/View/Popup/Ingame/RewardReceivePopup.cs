@@ -33,7 +33,7 @@ public class RewardReceivePopup : Popup
         Params param = (Params)this.paramBuffer;
 
         base.OnOpen();
-        MoveEffect.PopupAppearEffect(popup);
+        // MoveEffect.PopupAppearEffect(popup);
 
         switch (param.rewardParams.Count)
         {
