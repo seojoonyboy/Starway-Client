@@ -49,6 +49,8 @@ namespace com.snowballs.SWHJ.client.view
 
         MyCardThemeCellView.OnEventListener onEventListener;
 
+        MyCardThemeCellView.GetThemeCardCount getThemeCardCount;
+
         // 스위치 토글
         [SerializeField] private SwitchToggle switchToggle;
 
@@ -86,7 +88,7 @@ namespace com.snowballs.SWHJ.client.view
             this.allCount.text = countText;
         }
 
-        public void SetData(int maxCount, OrderType type, MyCardThemeCellView.OnEventListener eventListener)
+        public void SetData(int maxCount, OrderType type, MyCardThemeCellView.OnEventListener eventListener, MyCardThemeCellView.GetThemeCardCount getThemeCardCount)
         {
             /*if (!this.isToggleInit)
             {
@@ -104,6 +106,7 @@ namespace com.snowballs.SWHJ.client.view
 
             this.maxCount = maxCount;
             this.onEventListener = eventListener;
+            this.getThemeCardCount = getThemeCardCount;
             this.scroller.ReloadData();
         }
 
@@ -186,7 +189,7 @@ namespace com.snowballs.SWHJ.client.view
             cellView.cellIndex = cellIndex;
 
             // pass in a reference to our data set with the offset for this cell
-            cellView.SetData(this.onEventListener, di, 8, (dataIndex) =>
+            cellView.SetData(this.onEventListener, this.getThemeCardCount, di, 8, (dataIndex) =>
             {
                 CommonProcessController.PlayButtonSound();
                 this.DoEvent(EVENT.Reward, dataIndex);

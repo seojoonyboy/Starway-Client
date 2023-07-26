@@ -2984,7 +2984,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1066, y: 0}
+  m_SizeDelta: {x: 954, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8791678810158805746
 MonoBehaviour:
@@ -3003,7 +3003,7 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 4
+  m_ChildAlignment: 3
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 110, y: 200}

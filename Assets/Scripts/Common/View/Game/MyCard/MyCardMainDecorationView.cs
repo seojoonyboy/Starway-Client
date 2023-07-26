@@ -173,6 +173,10 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text releaseButtonText;
         [SerializeField] private TMP_Text decoButtonText;
 
+
+        [SerializeField] private TMP_Text nameText1;
+        [SerializeField] private TMP_Text nameText2;
+
         [SerializeField] private float decorationEffectWaitSec = 3.0f;
         
         Action<int> CompleteCallback;
@@ -189,6 +193,18 @@ namespace com.snowballs.SWHJ.client.view
             this.decoSelectText.text = LocaleController.GetSystemLocale(190);
             this.releaseButtonText.text = LocaleController.GetSystemLocale(191);
             this.decoButtonText.text = LocaleController.GetSystemLocale(192);
+
+            if (this.nameText1 != null)
+            {
+                this.nameText1.text = "KWON";
+                // 나중에 로케일 넣어야함.
+            }
+
+            if (this.nameText2 != null)
+            {
+                this.nameText2.text = "EUN BI";
+                // 나중에 로케일 넣어야함.
+            }
         }
 
         public Params GetParam()

@@ -50,6 +50,9 @@ namespace com.snowballs.SWHJ.client.view
         public delegate MyCardThemeCellView.Params OnEventListener(MyCardThemeCellView cellView, int cellIndex, int dataIndex);
         OnEventListener onEventListener;
 
+        public delegate int GetThemeCardCount(int dataIndex);
+        GetThemeCardCount getThemeCardCount;
+
         Action<int> onClickReward;
         Action<int> onClickReceive;
 
@@ -111,17 +114,28 @@ namespace com.snowballs.SWHJ.client.view
                 for (var i = 0; i < rowCellViews.Count; i++)
                 {
                     rowCellViews[i].gameObject.name = (i).ToString();
-                    rowCellViews[i].refresh(this.onEventListener(this, this.cellIndex, this.dataIndex).items[i]);
+
+                    if( i < getThemeCardCount(dataIndex))
+                    {
+                        rowCellViews[i].gameObject.SetActive(true);
+                        rowCellViews[i].refresh(this.onEventListener(this, this.cellIndex, this.dataIndex).items[i]);
+                    }
+                    else
+                    {
+                        rowCellViews[i].gameObject.SetActive(false);
+                    }
+                  
                 }
             }
         }
 
-        public void SetData(OnEventListener handler, int di, int artistCount, Action<int> onClickReward, Action<int> onClickReceive, Action<MyCardRowCellView> callback = null)
+        public void SetData(OnEventListener handler, GetThemeCardCount getThemeCardCount, int di, int artistCount, Action<int> onClickReward, Action<int> onClickReceive, Action<MyCardRowCellView> callback = null)
         {
             this.di = di;
             this.onEventListener = handler;
+            this.getThemeCardCount = getThemeCardCount;
 
-            if(rowCellViews == null)
+            if (rowCellViews == null)
             {
                 rowCellViews = new List<MyCardRowCellView>();
 

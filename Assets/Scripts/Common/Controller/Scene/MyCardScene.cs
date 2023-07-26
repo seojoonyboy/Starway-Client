@@ -2335,6 +2335,9 @@ namespace com.snowballs.SWHJ.presenter
                 // 해당 리스트, 배열의 아이템 인덱스 값.
                 //  int index = cell.Di + dataIndex;
                 return this.GetMyCardThemeCellViewParam(dataIndex);
+            }, (dataIndex) =>
+            {
+                return GameStorage.ThemeStorage.ThemeSortList[dataIndex].CardItems.Count;
             });
         }
 

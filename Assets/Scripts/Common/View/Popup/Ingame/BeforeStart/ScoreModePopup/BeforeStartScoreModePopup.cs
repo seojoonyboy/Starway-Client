@@ -97,7 +97,29 @@ public class BeforeStartScoreModePopup : Popup
         this.InitBg();
 
         this.SetStageData(pB);
+
+        this.PlayTutorialVideo();
     }
+
+    public void PlayTutorialVideo()
+    {
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(58) && SBDataSheet.Instance.TutorialResource.ContainsCode(58))
+                {
+                    GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(58, () =>
+                    {
+
+                    });
+                }
+                break;
+
+            default:
+                break;
+        }
+    }
+
 
     private void InitLocales(Params p)
     {
