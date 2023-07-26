@@ -1316,8 +1316,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -111}
-  m_SizeDelta: {x: 0, y: 99.083984}
+  m_AnchoredPosition: {x: 0, y: -110}
+  m_SizeDelta: {x: 0, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2206722007574610039
 CanvasRenderer:
@@ -2773,7 +2773,7 @@ RectTransform:
   m_GameObject: {fileID: 4976737139564787674}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 4810651468227519306}
@@ -5877,11 +5877,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_numberOfParticles
-      value: 14
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 88.43067
+      value: 13.265811
       objectReference: {fileID: 0}
     - target: {fileID: 6374807359708768500, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Enabled
