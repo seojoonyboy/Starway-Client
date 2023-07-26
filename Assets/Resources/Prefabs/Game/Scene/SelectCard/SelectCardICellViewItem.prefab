@@ -868,6 +868,7 @@ MonoBehaviour:
   title: {fileID: 367568798354285171}
   titleshadow: {fileID: 28343203458971423}
   desc: {fileID: 3316936901803740340}
+  descShadow: {fileID: 3075262324387145196}
   timeObj: {fileID: 7846100777015949537}
   remainingTime: {fileID: 8754259871787672199}
   eventObj: {fileID: 4431383200902206557}
