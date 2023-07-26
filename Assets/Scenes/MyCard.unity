@@ -47447,8 +47447,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 29abf4f89ef4b0e4589776b78fcc12fa, type: 3}
-  - {fileID: 21300000, guid: 90a92e4b36943144b82188fb228fd7f9, type: 3}
+  - {fileID: 21300000, guid: b026ac9f46e600544b70d1981ca9dc30, type: 3}
+  - {fileID: 21300000, guid: 5345e1652ac3f4442ac30e80aa5be6a8, type: 3}
 --- !u!114 &905865682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66861,8 +66861,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 29abf4f89ef4b0e4589776b78fcc12fa, type: 3}
-  - {fileID: 21300000, guid: 90a92e4b36943144b82188fb228fd7f9, type: 3}
+  - {fileID: 21300000, guid: b026ac9f46e600544b70d1981ca9dc30, type: 3}
+  - {fileID: 21300000, guid: 5345e1652ac3f4442ac30e80aa5be6a8, type: 3}
 --- !u!114 &1354836737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69067,6 +69067,8 @@ MonoBehaviour:
   bottom2RewardOn: {fileID: 0}
   bottom2CardSkillOff: {fileID: 0}
   bottom2RewardOff: {fileID: 0}
+  nameText1: {fileID: 0}
+  nameText2: {fileID: 0}
 --- !u!1 &1378994119
 GameObject:
   m_ObjectHideFlags: 0
@@ -82353,7 +82355,7 @@ MonoBehaviour:
   filterImage: {fileID: 1354836737}
   filterSprites: {fileID: 1354836736}
   filterText: {fileID: 1778853468}
-  sortText: {fileID: 0}
+  sortText: {fileID: 1423482122}
   themeTitleText: {fileID: 1127562807}
   allCount: {fileID: 1452507055}
   switchButtonUpOn: {fileID: 1698334960}
@@ -90259,8 +90261,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 29abf4f89ef4b0e4589776b78fcc12fa, type: 3}
-  - {fileID: 21300000, guid: 90a92e4b36943144b82188fb228fd7f9, type: 3}
+  - {fileID: 21300000, guid: b026ac9f46e600544b70d1981ca9dc30, type: 3}
+  - {fileID: 21300000, guid: 5345e1652ac3f4442ac30e80aa5be6a8, type: 3}
 --- !u!222 &1792894996
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -102557,6 +102559,8 @@ MonoBehaviour:
   bottom2RewardOn: {fileID: 1201546330}
   bottom2CardSkillOff: {fileID: 1957807240}
   bottom2RewardOff: {fileID: 900920664}
+  nameText1: {fileID: 1160948938}
+  nameText2: {fileID: 576645036}
 --- !u!1 &2044819974
 GameObject:
   m_ObjectHideFlags: 0
@@ -104880,6 +104884,8 @@ MonoBehaviour:
   decoSelectText: {fileID: 1640239630}
   releaseButtonText: {fileID: 938219856}
   decoButtonText: {fileID: 1244378935}
+  nameText1: {fileID: 1504095405}
+  nameText2: {fileID: 1250702060}
   decorationEffectWaitSec: 3
 --- !u!1 &2090322593
 GameObject:
