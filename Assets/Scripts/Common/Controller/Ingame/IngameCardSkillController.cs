@@ -214,6 +214,8 @@ namespace com.snowballs.Controller
                             this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
                             this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                             
+                            this.cardSmallViews[args.cardSlotIndex].ActiveGlowEffect();
+                            
                             //포커스 상태 종료
                             this.ingameController.SkillFocusModeOff();
                         }
@@ -225,6 +227,8 @@ namespace com.snowballs.Controller
                     this.stageController.isSkillPlaying = false;
                     this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
                     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
+                    
+                    this.cardSmallViews[args.cardSlotIndex].DeActiveGlowEffect();
                 }
             }
         }
@@ -275,7 +279,7 @@ namespace com.snowballs.Controller
                 {
                     SkillBlockEffectView skillBlockEffectView = newBlockController
                         .GetComponentInChildren<SkillBlockEffectView>();
-                    skillBlockEffectView.ActiveEffect();
+                    skillBlockEffectView.ActiveEffect(args.cardSlotIndex);
 
                     newBlock.cardGrade = args.cardSkillSet.GradeType;
                     newBlock.cardSkillCode = args.cardSkillCode;

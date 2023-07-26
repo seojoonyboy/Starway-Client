@@ -72,8 +72,7 @@ public class InGameController : BaseController
     [SerializeField] private IngameRotationCardSkillController rotationCardSkillController;
     [SerializeField] private IngameCardSkillController normalCardSkillController;
     
-    [SerializeField] private CardSkillController cardSkillController;
-    [SerializeField] private GameObject cardSkillUseFrontEffect;        //카드 스킬 사용시 연출 이펙트
+    [SerializeField] private CardSkillController cardSkillController;       //카드 스킬 사용시 연출 이펙트
     
     [SerializeField] private Material materialGrey;
     public Material MaterialGrey => this.materialGrey;
@@ -2240,25 +2239,7 @@ public class InGameController : BaseController
     //스킬 발동 애니메이션 재생
     public void SkillActiveAnim(IngameCardSmallView cardSmallView, Action onComplete)
     {
-        //스코어 모드인 경우 [스킬 연출 없음]
-        if (InGameController.isScoreModeSelected)
-        {
-            onComplete?.Invoke();
-        }
-        else
-        {
-            this.CardSkillActive(cardSmallView, 0.5f, onComplete).Forget();
-        }
-    }
-
-    private async UniTaskVoid CardSkillActive(IngameCardSmallView cardSmallView, float duration, Action action)
-    {
-        this.cardSkillUseFrontEffect.transform.position = cardSmallView.transform.position;
-        this.cardSkillUseFrontEffect.SetActive(true);
-        await UniTask.Delay(TimeSpan.FromSeconds(duration));
-        
-        this.cardSkillUseFrontEffect.SetActive(false);
-        action?.Invoke();
+        onComplete?.Invoke();
     }
 
     /// <summary>

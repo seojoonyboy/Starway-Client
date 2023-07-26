@@ -1920,6 +1920,15 @@ public class StageController : BaseController
                         BlockController blockController = this.FindBlockController(cell.block);
                         if (blockController == null)
                             continue;
+
+                        BlockController bc = this.FindBlockController(me.block);
+                        SkillBlockEffectView skillBlockEffectView =
+                            bc.GetComponentInChildren<SkillBlockEffectView>();
+                        
+                        GetComponent<InGameController>()
+                            .CardViews[skillBlockEffectView.cardSlotIndex]
+                            .DeActiveGlowEffect();
+                        
                         GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
                         GameObject effectObj = Instantiate(effect, blockController.transform);
                         effectObj.name = "BeforeRemoveSkillBlock";

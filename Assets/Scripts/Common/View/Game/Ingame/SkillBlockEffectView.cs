@@ -7,6 +7,8 @@ public class SkillBlockEffectView : MonoBehaviour
     [SerializeField] private GameObject act_01_Create;
     [SerializeField] private GameObject act_02_Looping;
     [SerializeField] private GameObject act_03_Trail;
+
+    public int cardSlotIndex;
     
     public enum Type
     {
@@ -15,8 +17,9 @@ public class SkillBlockEffectView : MonoBehaviour
         TRRAIL = 2
     }
 
-    public void ActiveEffect()
+    public void ActiveEffect(int cardSlotIndex)
     {
+        this.cardSlotIndex = cardSlotIndex;
         CoroutineTaskManager.AddTask(_Task());
 
         IEnumerator _Task()
