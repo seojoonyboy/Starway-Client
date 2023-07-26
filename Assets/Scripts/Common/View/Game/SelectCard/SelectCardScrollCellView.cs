@@ -15,7 +15,9 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
     [SerializeField] private RawImage background;
 
     [SerializeField] private TMP_Text title;
+    [SerializeField] private TMP_Text titleshadow;
     [SerializeField] private TMP_Text desc;
+    [SerializeField] private TMP_Text descShadow;
 
     [SerializeField] private GameObject timeObj;
 
@@ -71,7 +73,9 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             //  this.background.rectTransform.sizeDelta = p.trans.rect.size ;
 
             this.title.text = p.title;
+            this.titleshadow.text = p.title;
             this.desc.text = p.desc;
+            this.descShadow.text = p.desc;
 
             this.eventObj.gameObject.SetActive(p.isGachaEvent);
             if(p.isGachaEvent)
