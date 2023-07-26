@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 97d19d92dd42d2848ba8ba2fea8461f5
+guid: 914d43a876f31fd48beb8eeb4ffcd315
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,9 +9,8 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Noto Sans JP
-  fallbackFontReferences:
-  - {fileID: 12800000, guid: 63965ddf2b103a748b3aaecaf74decf6, type: 3}
+  - 07AkazukinPop
+  fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1
