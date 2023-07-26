@@ -83,8 +83,9 @@ public class RewardReceivePopup : Popup
                 rewardObj.SetActive(true);
                 RewardParticleEffectView effectView = rewardObj.GetComponent<RewardParticleEffectView>();
 
-                if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect(effectAppearAfterSec);
-                else effectView.PlaySpecialEffect(effectAppearAfterSec);
+                if (this.IsNormalType(param.rewardParams[i].itemCode)) 
+                    effectView.PlayNormalEffect(effectAppearAfterSec).Forget();
+                else effectView.PlaySpecialEffect(effectAppearAfterSec).Forget();
             }
             else
             {
