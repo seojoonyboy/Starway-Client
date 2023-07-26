@@ -12870,7 +12870,6 @@ MonoBehaviour:
   myCardSelectView: {fileID: 2041468756}
   myCardCardBookView: {fileID: 3388461}
   myCardDeckView: {fileID: 1863278077}
-  myCardDecorateView: {fileID: 0}
   mainTop: {fileID: 6559207920751868475}
   mainTopText: {fileID: 6559207921094389122}
   selectLeaderTop: {fileID: 6559207921947360132}

@@ -3441,7 +3441,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
-                param.partParams = this.myCardView.MyCardDecorateView.GetParam().partParams;
+                param.partParams = new List<MyCardPartStatusView.Param>();
             }
 
             param.decoPayValue = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.Gold && x.LockCount == CheckLockCount()).Value.ConvertCommaString();
