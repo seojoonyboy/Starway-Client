@@ -12,15 +12,15 @@ public class RewardParticleEffectView : View
     {
         await UniTask.Delay(TimeSpan.FromSeconds(duration));
         
-        this.reward_Effect_01.SetActive(true);
-        this.reward_Effect_02.SetActive(false);
+        if(this.reward_Effect_01 != null) this.reward_Effect_01.SetActive(true);
+        if(this.reward_Effect_02 != null) this.reward_Effect_02.SetActive(false);
     }
 
     public async UniTaskVoid PlaySpecialEffect(float duration = 0)
     {
         await UniTask.Delay(TimeSpan.FromSeconds(duration));
         
-        this.reward_Effect_01.SetActive(false);
-        this.reward_Effect_02.SetActive(true);
+        if(this.reward_Effect_01 != null) this.reward_Effect_01.SetActive(false);
+        if(this.reward_Effect_02 != null) this.reward_Effect_02.SetActive(true);
     }
 }
