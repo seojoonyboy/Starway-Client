@@ -1,14 +1,9 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 
 using Artistar.Puzzle.Core;
-using com.snowballs.SWHJ.client.view;
 using Cysharp.Threading.Tasks;
 using Snowballs.Sheets.Data;
-using Unity.VisualScripting;
 
 public class CardSkillController : BaseController
 {
@@ -226,18 +221,9 @@ public class CardSkillController : BaseController
                 if (args != null)
                 {
                     bool isFinishedMove = false;
-                    IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
-                    skillEffectParams.tailPrefab = args.tailPrefab;
-                    
-                    Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
-                    skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
-                    
-                    // skillEffectParams.from = args.tf.gameObject.transform.position;
-                    // skillEffectParams.parent = sc.transform;
                     
                     GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
                     GameObject effectObj = Instantiate(effectPrefab);
-                    IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
 
                     if (args.isScoreModeSelected)
                     {
@@ -246,12 +232,6 @@ public class CardSkillController : BaseController
                     }
                     else
                     {
-                        // effectView.GetComponent<IngameCardSkillEffectView>()
-                        //     .OnMove(skillEffectParams, () =>
-                        //     {
-                        //         isFinishedMove = true;
-                        //         Destroy(effectObj);
-                        //     });
                         isFinishedMove = true;
                         Destroy(effectObj);
                     }
@@ -270,16 +250,7 @@ public class CardSkillController : BaseController
                 newBlock.skillBlockBeforeRemoveEffectTexture = args?.skillBlockBeforeRemoveEffectTexture;
 
                 var newBlockController = BlockController.Create(newBlock, cell.row, cell.col);
-                if (args != null)
-                {
-                    // GameObject glowEffectObj = Instantiate(args.glowPrefab, newBlockController.transform.GetChild(0).transform);
-                    // glowEffectObj.name = "glowEffectObj";
-                    // SelfDestroy selfDestroy = glowEffectObj.AddComponent<SelfDestroy>();
-                    // selfDestroy.interval = 3.0f;
-
-                    // newBlock.cardGrade = args.cardSkillSet.GradeType;
-                    // newBlock.cardSkillCode = args.cardSkillCode;
-                }
+                if (args != null) { }
                 
                 this.stage.AddBlock(cell, newBlock);
 

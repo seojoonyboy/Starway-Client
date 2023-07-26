@@ -102,6 +102,14 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
 
         return targetPath;
     }
+
+    public GameObject GetSkillBlockExplosionPrefab()
+    {
+        string path = "Prefabs/CardSkillEffect/Fx_Block_Pang_SkillBlock_StarWay";
+        
+        GameObject prefab = Resources.Load<GameObject>(path);
+        return prefab;
+    }
     
     public GameObject GetBlockExplosionPrefab(BlockType blockType)
     {

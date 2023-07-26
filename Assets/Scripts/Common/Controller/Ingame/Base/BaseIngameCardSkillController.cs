@@ -51,7 +51,6 @@ public class BaseIngameCardSkillController : BaseController
         int cardSkillCode, 
         CardSkillSetSon cardSkillSet, 
         Transform cardPos, 
-        GameObject tailPrefab, 
         GameObject glowPrefab,
         Texture2D skillBlockTexture,
         Texture2D skillBlockBeforeRemoveEffectTexture,
@@ -69,7 +68,6 @@ public class BaseIngameCardSkillController : BaseController
         
         args.tf = cardPos;
         args.glowPrefab = glowPrefab;
-        args.tailPrefab = tailPrefab;
         args.isScoreModeSelected = isScoreModeSelected;
         this.AttackCardSkill(args).Forget();
     }
@@ -96,19 +94,9 @@ public class BaseIngameCardSkillController : BaseController
                 if (args != null)
                 {
                     bool isFinishedMove = false;
-                    IngameCardSkillEffectView.Params skillEffectParams = new IngameCardSkillEffectView.Params();
-                    skillEffectParams.tailPrefab = args.tailPrefab;
                     
-                    Vector2 targetPos = GetPositionByMatrix(cell.row, cell.col);
-                    skillEffectParams.moveTo = new Vector3(targetPos.x, targetPos.y, 0);
-                    
-                    skillEffectParams.from = args.tf.gameObject.transform.position;
-                    skillEffectParams.parent = sc.transform;
-                    
-                    GameObject effectPrefab = Resources.Load("Prefabs/Game/Scene/Ingame/Effect") as GameObject;
+                    GameObject effectPrefab = Resources.Load("Prefabs/CardSkillEffect/Fx_SkillBlock_StarWay") as GameObject;
                     GameObject effectObj = Instantiate(effectPrefab);
-                    IngameCardSkillEffectView effectView = effectObj.GetComponent<IngameCardSkillEffectView>();
-
                     if (args.isScoreModeSelected)
                     {
                         isFinishedMove = true;
@@ -116,12 +104,8 @@ public class BaseIngameCardSkillController : BaseController
                     }
                     else
                     {
-                        effectView.GetComponent<IngameCardSkillEffectView>()
-                            .OnMove(skillEffectParams, () =>
-                            {
-                                isFinishedMove = true;
-                                Destroy(effectObj);
-                            });
+                        isFinishedMove = true;
+                        Destroy(effectObj);
                     }
 
                     await UniTask.WaitUntil(() => isFinishedMove);

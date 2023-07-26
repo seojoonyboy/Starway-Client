@@ -29,6 +29,9 @@ public class IngameCardSmallView : CardView
     
     [SerializeField] private DOTweenAnimation bounceAnimation;
     [SerializeField] private Texture2D defaultBg;
+
+    [SerializeField] private GameObject cardGlowObj;
+    
     public new class Params : Popup.Params
     {
         public InGameController ingameController;
@@ -45,7 +48,6 @@ public class IngameCardSmallView : CardView
         public CardView.Params cardViewBaseParam;
         
         public GameObject blockGlowPrefab;
-        public GameObject skillTailPrefab;
 
         public RawImage skillIcon;
 
@@ -157,10 +159,22 @@ public class IngameCardSmallView : CardView
     {
         this.isUsed = true;
         this.skillIcon.material = this.inGameController.MaterialGrey;
+        this.background.material = this.inGameController.MaterialGrey;
+        this.artist.material = this.inGameController.MaterialGrey;
     }
 
     public string GetCardSkillDesc()
     {
         return this.cardSkillDesc;
+    }
+
+    public void ActiveGlowEffect()
+    {
+        this.cardGlowObj.SetActive(true);
+    }
+
+    public void DeActiveGlowEffect()
+    {
+        this.cardGlowObj.SetActive(false);
     }
 }
