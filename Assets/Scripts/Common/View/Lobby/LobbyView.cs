@@ -173,7 +173,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnRankingBtn()
         {
-            CommonProcessController.PlayButtonSound();
+            CommonProcessController.PlayEffectSound("Lobby",3);
             this.DoEvent(EVENT.RankingBtnClicked);
         }
 

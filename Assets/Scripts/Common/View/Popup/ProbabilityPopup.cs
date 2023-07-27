@@ -46,6 +46,8 @@ public class ProbabilityPopup : Popup
     [SerializeField] private TMP_Text itemText;
     [SerializeField] private TMP_Text itemProbabilityText;
 
+    [SerializeField] private GameObject titleArtist, titleTheme, titleValue;
+    
     public new class Params : Popup.Params
     {
         public List<EventCardParam> eventCardList;
@@ -171,5 +173,16 @@ public class ProbabilityPopup : Popup
             item.gameObject.SetActive(true);
         }*/
 
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.titleArtist.SetActive(false);
+                RectTransform titleRect = this.titleTheme.GetComponent<RectTransform>();
+                titleRect.localPosition = new Vector3(-331.0f, 0.0f, 0.0f);
+                break;
+            default:
+                this.titleArtist.SetActive(true);
+                break;
+        }
     }
 }
