@@ -8,12 +8,12 @@ namespace AppGuard.Security {
 
     public class AppGuardSecureStream : Stream, IDisposable {
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_ANDROID && !UNITY_EDITOR && APP_GUARD
         [DllImport("libcompatible.so")]
         public static extern int IiIiiIiIii(byte[] bytes, int in_bytes_size);
 #endif
 
-#if UNITY_IPHONE && !UNITY_EDITOR
+#if UNITY_IPHONE && !UNITY_EDITOR && APP_GUARD
         [DllImport("__Internal")]
         public static extern int IiIiiIiIii(byte[] bytes,int in_bytes_size);
 #endif
@@ -173,7 +173,7 @@ namespace AppGuard.Security {
                 Buffer.BlockCopy(bytes, 0, _buffer, 0, (int)length);
             }
             
-#if !UNITY_EDITOR   
+#if !UNITY_EDITOR && APP_GUARD
             result = IiIiiIiIii(_buffer, (int)length);
             if (result < 0) {
                 _readable = false;

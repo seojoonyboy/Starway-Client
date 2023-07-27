@@ -135,7 +135,8 @@ PlayerSettings:
     16:9: 1
     Others: 1
   bundleVersion: 1.1.201
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: 11400000, guid: aea00e07c24ab514388edd541e55b1eb, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -155,7 +156,7 @@ PlayerSettings:
   applicationIdentifier:
     Android: com.snowballs.sbswkwoneb
     Standalone: com.DefaultCompany.2DProject
-    iPhone: com.snowballs.sbswateez
+    iPhone: com.snowballs.sbswkwoneb
   buildNumber:
     Standalone: 0
     iPhone: 0
@@ -225,10 +226,10 @@ PlayerSettings:
   metalAPIValidation: 1
   iOSRenderExtraFrameOnPause: 0
   iosCopyPluginsCodeInsteadOfSymlink: 0
-  appleDeveloperTeamID: 
+  appleDeveloperTeamID: 3C2J7ZLGL4
   iOSManualSigningProvisioningProfileID: 
   tvOSManualSigningProvisioningProfileID: 
-  iOSManualSigningProvisioningProfileType: 1
+  iOSManualSigningProvisioningProfileType: 2
   tvOSManualSigningProvisioningProfileType: 0
   appleEnableAutomaticSigning: 0
   iOSRequireARKit: 0
@@ -783,7 +784,7 @@ PlayerSettings:
     WebGL: UNITY_POST_PROCESSING_STACK_V2
     Windows Store Apps: UNITY_POST_PROCESSING_STACK_V2
     XboxOne: UNITY_POST_PROCESSING_STACK_V2
-    iPhone: UNDO_MANAGER;SBDebug;ENABLE_SELECT_SERVER
+    iPhone: SBDebug;ENABLE_SELECT_SERVER;AMPLIFY_SHADER_EDITOR
     tvOS: UNITY_POST_PROCESSING_STACK_V2
   additionalCompilerArguments: {}
   platformArchitecture: {}

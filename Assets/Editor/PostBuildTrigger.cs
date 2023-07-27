@@ -71,7 +71,7 @@ public static class PostBuildTrigger
 
 #if APP_GUARD
         PostBuildTrigger.AddAppGuardFile(target, path);
-        SetUpPlayerSettingIosSdkVersion(pBXProject, targetGuid, path);
+        SetUpPlayerSettingIosSdkVersion(target, projectTarget, path);
 #endif
 #endif
 
@@ -231,25 +231,30 @@ public static class PostBuildTrigger
     /** 
      * set up AppGuard SDK for PlayerSetting.ios.sdkversion
      */
-    private static void SetUpPlayerSettingIosSdkVersion(BuildTarget projPath, string targetGuid, string path)
+    private static void SetUpPlayerSettingIosSdkVersion(BuildTarget target, string targetGuid, string path)
     {
         string projPath = PBXProject.GetPBXProjectPath(path);
 
-        PBXProject proj = new PBXProject();
+        PBXProject pBXProject = new PBXProject();
+
+        pBXProject.ReadFromString(File.ReadAllText(projPath));
 
         string unityProPath = Application.dataPath;
         int isUsedAppGuardSdkType = 0x00;
-        var fileName = "Plugins/iOS/AppGuardCore.framework";
+        var fileName = "Plugins/iOS/AppGuard/AppGuardCore.framework";
+
+        Debug.Log("AA :" + Path.Combine(unityProPath, fileName));
+
         if (Directory.Exists(Path.Combine(unityProPath, fileName)) == true)
         {
             isUsedAppGuardSdkType |= 0x01;
         }
-        fileName = "Plugins/iOS/AppGuardCore.xcframework/ios-arm64_armv7/AppGuardCore.framework";
+        fileName = "Plugins/iOS/AppGuard/AppGuardCore.xcframework/ios-arm64_armv7/AppGuardCore.framework";
         if (Directory.Exists(Path.Combine(unityProPath, fileName)) == true)
         {
             isUsedAppGuardSdkType |= 0x02;
         }
-        fileName = "Plugins/iOS/AppGuardCore.xcframework/ios-arm64/AppGuardCore.framework";
+        fileName = "Plugins/iOS/AppGuard/AppGuardCore.xcframework/ios-arm64/AppGuardCore.framework";
         if (Directory.Exists(Path.Combine(unityProPath, fileName)) == true)
         {
             isUsedAppGuardSdkType |= 0x04;

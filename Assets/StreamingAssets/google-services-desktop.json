@@ -7,38 +7,27 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:29746644695:android:e90e925bf95f3031a59292",
+        "mobilesdk_app_id": "1:29746644695:ios:6d0943bf8dd16aaba59292",
         "android_client_info": {
           "package_name": "com.snowballs.sbswkwoneb"
         }
       },
       "oauth_client": [
         {
-          "client_id": "29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com",
-          "client_type": 3
+          "client_id": "29746644695-nh1ac3akg140svt9lcv795k4rjpnrhlg.apps.googleusercontent.com"
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyA6kgtLWrZZa3sMpRAlrNcXZzzoaMbCBeg"
+          "current_key": "AIzaSyD_57-STDgda2AKgjc86mfq54zPHtnyJjI"
         }
       ],
       "services": {
+        "analytics_service": {
+          "status": 0
+        },
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "29746644695-19tspmoi3m29pthjbj988sibutphqeoh.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.sonwballs.sbskwoneb",
-                "app_store_id": "6450170795"
-              }
-            }
-          ]
+          "status": 1
         }
       }
     }
