@@ -45,7 +45,6 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject businessCardImage;
     
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
-    [SerializeField] private GameObject popup;
 
 
     MyCardStorage.CardItem selectedDecoCard;
@@ -101,8 +100,7 @@ public class RenewMyinfoPopup : Popup
         {
             //businessCardImage.gameObject.SetActive(false);
         }
-
-        //MoveEffect.PopupFadeEffect(popup,1f);
+        
     }
 
     public override void Close()

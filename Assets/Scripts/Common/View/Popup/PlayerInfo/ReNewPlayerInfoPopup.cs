@@ -34,8 +34,7 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private GameObject magazineOn;
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
-
-    [SerializeField] private GameObject SceneAppearEffectImage;
+    
 
     public new class Params : Popup.Params
     {
@@ -149,7 +148,6 @@ public class ReNewPlayerInfoPopup : Popup
             this.magazineOn.gameObject.SetActive(false);
             this.magazineOff.gameObject.SetActive(true);
         }
-        //MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
     }
 
     public override void Close()
