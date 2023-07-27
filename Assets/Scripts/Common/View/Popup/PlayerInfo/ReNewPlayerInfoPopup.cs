@@ -26,7 +26,7 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;
     [SerializeField] private TextMeshProUGUI haveCardNumberText;
 
-    [SerializeField] private GameObject businessCardIDefalut, businessCardImage;
+    [SerializeField] private GameObject businessCardImage;
 
     [SerializeField] private RoundPortraitView portraitView;
     [SerializeField] private MyCardMainLeaderView[] smallCardViews;
@@ -96,12 +96,10 @@ public class ReNewPlayerInfoPopup : Popup
         if(pB.idCard != null)
         {
             this.businessCardImage.GetComponent<RawImage>().SetTexture(pB.idCard);
-            this.businessCardIDefalut.gameObject.SetActive(false);
         }
         else
         {
             this.businessCardImage.gameObject.SetActive(false);
-            this.businessCardIDefalut.gameObject.SetActive(true);
         }
 
         var delegateCards = pB.playerDto.bestSonCards;
