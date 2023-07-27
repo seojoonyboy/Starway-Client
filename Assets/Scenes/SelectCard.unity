@@ -5931,12 +5931,14 @@ MonoBehaviour:
   goodsOne: {fileID: 891351013}
   goodsOneSprites: {fileID: 891351012}
   valueOneTitle: {fileID: 1454581161}
+  valueOneTitle_shadow: {fileID: 128904513}
   valueOne: {fileID: 842824856}
   subscriptionGacha: {fileID: 392554455}
   subscriptionTitle: {fileID: 2041125006}
   subscriptionText: {fileID: 652856077}
   adGacha: {fileID: 470467930}
   adTitle: {fileID: 723731635}
+  adTitle_shadow: {fileID: 1019850025}
   adText: {fileID: 736323138}
   addOneImage: {fileID: 0}
   addOneSprites: {fileID: 0}
@@ -5947,6 +5949,7 @@ MonoBehaviour:
   goodsTen: {fileID: 132362279}
   goodsTenSprites: {fileID: 132362278}
   valueTenTitle: {fileID: 1401352452}
+  valueTenTitle_shadow: {fileID: 1750638312}
   valueTenSubTitle: {fileID: 2035500776}
   valueTen: {fileID: 846641087}
   addTenImage: {fileID: 0}
