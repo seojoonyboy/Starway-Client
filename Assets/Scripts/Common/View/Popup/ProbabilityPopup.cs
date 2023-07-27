@@ -109,7 +109,11 @@ public class ProbabilityPopup : Popup
         for (int i = 0; i < param.cardInfoList.Count; i++)
         {
             var item = Instantiate(cardInfoItem, cardInfoItem.transform.parent);
+            
             param.cardInfoList[i].color = (i % 2 == 0) ? oddColor : evenColor;
+            param.cardInfoList[i].index = i;
+            param.cardInfoList[i].isEnd = i == param.cardInfoList.Count - 1;
+            
             item.GetComponent<ProbabilityCardView>().Refresh(param.cardInfoList[i]);
             item.gameObject.SetActive(true);
         }
@@ -120,6 +124,9 @@ public class ProbabilityPopup : Popup
         {
             var item = Instantiate(itemInfoItem, itemInfoItem.transform.parent);
             param.itemInfoList[i].color = (i % 2 == 0) ? oddColor : evenColor;
+            param.itemInfoList[i].index = i;
+            param.itemInfoList[i].isEnd = i == param.itemInfoList.Count - 1;
+            
             item.GetComponent<ProbabilityItemView>().Refresh(param.itemInfoList[i]);
             item.gameObject.SetActive(true);
         }
