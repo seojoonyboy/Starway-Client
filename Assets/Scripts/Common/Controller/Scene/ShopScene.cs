@@ -18,6 +18,7 @@ namespace com.snowballs.SWHJ.presenter
     public class ShopScene : Scene
     {
         private Dictionary<TYPE, bool> duplicateCheck;
+        private bool soundMute;
         
         public static bool shopCheck;
         public static bool effectCheck;
@@ -25,7 +26,7 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private ShopResolutionController resolutionController;
         
         ShopView shopView;
-        
+
         public enum STATE
         {
             None = 0,
@@ -42,8 +43,6 @@ namespace com.snowballs.SWHJ.presenter
         
         private void Awake()
         {
-            //MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
-            
             this.duplicateCheck = new Dictionary<TYPE, bool>()
             {
                 { TYPE.Recommend, true },
@@ -52,6 +51,7 @@ namespace com.snowballs.SWHJ.presenter
             };
             ShopScene.shopCheck = false;
             ShopScene.effectCheck = false;
+            soundMute = true;
 
             this.shopView = (ShopView)this.mainSceneView;
             
@@ -460,7 +460,10 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnRecommendView(GameObject go)
         {
-            CommonProcessController.PlayButtonSound();
+            if (!soundMute)
+            {
+                CommonProcessController.PlayButtonSound();
+            }
 
             this.duplicateCheck[TYPE.Mileage] = true;
             this.duplicateCheck[TYPE.GoldDia] = true;
@@ -501,11 +504,16 @@ namespace com.snowballs.SWHJ.presenter
             GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
 
             duplicateCheck[TYPE.Recommend] = false;
+
+            soundMute = false;
         }
 
         void OnResourceView(GameObject go)
         {
-            CommonProcessController.PlayButtonSound();
+            if (!soundMute)
+            {
+                CommonProcessController.PlayButtonSound();
+            }
             
             duplicateCheck[TYPE.Recommend] = true;
             duplicateCheck[TYPE.Mileage] = true;
@@ -525,11 +533,16 @@ namespace com.snowballs.SWHJ.presenter
             GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
 
             duplicateCheck[TYPE.GoldDia] = false;
+            
+            soundMute = false;
         }
 
         void OnMileageView(GameObject go)
         {
-            CommonProcessController.PlayButtonSound();
+            if (!soundMute)
+            {
+                CommonProcessController.PlayButtonSound();
+            }
             
             duplicateCheck[TYPE.Recommend] = true;
             duplicateCheck[TYPE.GoldDia] = true;
@@ -549,6 +562,8 @@ namespace com.snowballs.SWHJ.presenter
             GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldMileage);
 
             duplicateCheck[TYPE.Mileage] = false;
+            
+            soundMute = false;
         }
         
         void OnAd(GameObject go)
