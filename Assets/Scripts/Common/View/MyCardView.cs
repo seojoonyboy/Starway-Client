@@ -34,9 +34,9 @@ namespace com.snowballs.SWHJ.client.view
 
         /// /////////////////////
 
-        [SerializeField] private MyCardDecorateView myCardDecorateView;
+        /*[SerializeField] private MyCardDecorateView myCardDecorateView;
 
-        public MyCardDecorateView MyCardDecorateView { get { return this.myCardDecorateView; } }
+        public MyCardDecorateView MyCardDecorateView { get { return this.myCardDecorateView; } }*/
 
 
         [SerializeField] private GameObject mainTop;
