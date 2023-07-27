@@ -11,7 +11,7 @@
 /*
  * AppGuard 버전
  */
-#define APPGUARD_VERSION                                        "1.7.11"
+#define APPGUARD_VERSION                                        "1.9.3"
 
 
 /*

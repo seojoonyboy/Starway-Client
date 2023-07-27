@@ -71,6 +71,7 @@ public static class PostBuildTrigger
 
 #if APP_GUARD
         PostBuildTrigger.AddAppGuardFile(target, path);
+        SetUpPlayerSettingIosSdkVersion(pBXProject, targetGuid, path);
 #endif
 #endif
 
@@ -225,6 +226,138 @@ public static class PostBuildTrigger
         return false;
     }
 
+
+
+    /** 
+     * set up AppGuard SDK for PlayerSetting.ios.sdkversion
+     */
+    private static void SetUpPlayerSettingIosSdkVersion(BuildTarget projPath, string targetGuid, string path)
+    {
+        string projPath = PBXProject.GetPBXProjectPath(path);
+
+        PBXProject proj = new PBXProject();
+
+        string unityProPath = Application.dataPath;
+        int isUsedAppGuardSdkType = 0x00;
+        var fileName = "Plugins/iOS/AppGuardCore.framework";
+        if (Directory.Exists(Path.Combine(unityProPath, fileName)) == true)
+        {
+            isUsedAppGuardSdkType |= 0x01;
+        }
+        fileName = "Plugins/iOS/AppGuardCore.xcframework/ios-arm64_armv7/AppGuardCore.framework";
+        if (Directory.Exists(Path.Combine(unityProPath, fileName)) == true)
+        {
+            isUsedAppGuardSdkType |= 0x02;
+        }
+        fileName = "Plugins/iOS/AppGuardCore.xcframework/ios-arm64/AppGuardCore.framework";
+        if (Directory.Exists(Path.Combine(unityProPath, fileName)) == true)
+        {
+            isUsedAppGuardSdkType |= 0x04;
+        }
+        if (isUsedAppGuardSdkType == 0x00)
+        {
+            Debug.LogError("AppGuard SDK does not exist in your Unity project's Plugins Folder");
+            return;
+        }
+        if (isUsedAppGuardSdkType == 0x03 || isUsedAppGuardSdkType > 0x04)
+        {
+            Debug.LogError("Duplicate AppGuard SDK were found in your Unity project's Plugins Folder");
+            return;
+        }
+
+        if (isUsedAppGuardSdkType == 0x01)
+        {
+            string xcframeworkPath = $"Frameworks/Plugins/iOS/AppGuardCore.xcframework";
+            string removeSdk = $"{xcframeworkPath}/ios-arm64";
+
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+            removeSdk = $"{xcframeworkPath}/ios-arm64_x86_64-simulator";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+            removeSdk = $"{xcframeworkPath}/ios-arm64_armv7";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+            removeSdk = $"{xcframeworkPath}/ios-arm64_i386_x86_64-simulator";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+
+        }
+        else if (isUsedAppGuardSdkType == 0x02)
+        {
+            string xcframeworkPath = $"Frameworks/Plugins/iOS/AppGuardCore.xcframework";
+
+            string usedSimulatorPath = $"{xcframeworkPath}/ios-arm64_i386_x86_64-simulator";
+            string usedDevicePath = $"{xcframeworkPath}/ios-arm64_armv7";
+            string unusedSDKPath = string.Empty;
+            if (PlayerSettings.iOS.sdkVersion == iOSSdkVersion.DeviceSDK)
+            {
+                unusedSDKPath = usedSimulatorPath;
+            }
+            else
+            {
+                unusedSDKPath = usedDevicePath;
+            }
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, unusedSDKPath);
+
+            string removeSdk = $"{xcframeworkPath}/ios-arm64";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+            removeSdk = $"{xcframeworkPath}/ios-arm64_x86_64-simulator";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+            removeSdk = $"Frameworks/Plugins/iOS/AppGuardCore.framework";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+
+        }
+        else if (isUsedAppGuardSdkType == 0x04)
+        {
+            string xcframeworkPath = $"Frameworks/Plugins/iOS/AppGuardCore.xcframework";
+
+            string usedSimulatorPath = $"{xcframeworkPath}/ios-arm64_x86_64-simulator";
+            string usedDevicePath = $"{xcframeworkPath}/ios-arm64";
+            string unusedSDKPath = string.Empty;
+            if (PlayerSettings.iOS.sdkVersion == iOSSdkVersion.DeviceSDK)
+            {
+                unusedSDKPath = usedSimulatorPath;
+            }
+            else
+            {
+                unusedSDKPath = usedDevicePath;
+            }
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, unusedSDKPath);
+
+            string removeSdk = $"{xcframeworkPath}/ios-arm64_armv7";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+            removeSdk = $"{xcframeworkPath}/ios-arm64_i386_x86_64-simulator";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+            removeSdk = $"Frameworks/Plugins/iOS/AppGuardCore.framework";
+            SearchAndRemoveUnUsedAppGuardSDK(pBXProject, targetGuid, path, removeSdk);
+        }
+    }
+
+    /** 
+     * search and remove unused AppGuard Sdk
+     */
+    private static void SearchAndRemoveUnUsedAppGuardSDK(PBXProject pBXProject, string targetGuid, string path, string removeSdk)
+    {
+        if (Directory.Exists($"{path}/{removeSdk}"))
+        {
+            Directory.Delete($"{path}/{removeSdk}", true);
+            var frameworkPath = $@"{removeSdk}/AppGuardCore.framework";
+            var guid = pBXProject.FindFileGuidByProjectPath(frameworkPath);
+
+            pBXProject.RemoveFileFromBuild(targetGuid, guid);
+            pBXProject.RemoveFrameworkFromProject(targetGuid, frameworkPath);
+
+            string removeFrameworkSearchPaths = $@"$(PROJECT_DIR)/{removeSdk}";
+            pBXProject.UpdateBuildProperty(targetGuid, "FRAMEWORK_SEARCH_PATHS", new string[] { "$(inherited)" }, new string[] { removeFrameworkSearchPaths });
+
+#if UNITY_2019_3_OR_NEWER
+            var unityFrameworkGuid = pBXProject.GetUnityFrameworkTargetGuid();
+            if (unityFrameworkGuid != null)
+            {
+                pBXProject.RemoveFileFromBuild(unityFrameworkGuid, guid);
+                pBXProject.RemoveFrameworkFromProject(unityFrameworkGuid, frameworkPath);
+                pBXProject.UpdateBuildProperty(unityFrameworkGuid, "FRAMEWORK_SEARCH_PATHS", new string[] { "$(inherited)" }, new string[] { removeFrameworkSearchPaths });
+            }
+#endif
+        }
+    }
 #endif
 
 

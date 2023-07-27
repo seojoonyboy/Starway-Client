@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 60a95dc233813d047968725f0817119c
+guid: 516481bfdeb3aa348a998c10be42c20e
 folderAsset: yes
 PluginImporter:
   externalObjects: {}
@@ -20,9 +20,15 @@ PluginImporter:
   - first:
       Editor: Editor
     second:
-      enabled: 1
+      enabled: 0
       settings:
         DefaultValueInitialized: true
+  - first:
+      iPhone: iOS
+    second:
+      enabled: 1
+      settings:
+        AddToEmbeddedBinaries: false
   userData: 
   assetBundleName: 
   assetBundleVariant: 
