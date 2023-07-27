@@ -497,7 +497,8 @@ public class BeforeStartPopup : Popup
         void Enter()
         {
             //인게임 진입 시도...
-            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
+            CommonProcessController.PlayEffectSound("Lobby",0);
+            //CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
 
             //터치 막고...
             LoadingIndicator.Show();
