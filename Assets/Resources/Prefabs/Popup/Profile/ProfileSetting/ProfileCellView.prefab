@@ -104,7 +104,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2749863092259431493, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_Pivot.x
@@ -229,15 +229,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 150
+      value: 152
       objectReference: {fileID: 0}
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 98
+      value: 101
       objectReference: {fileID: 0}
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2749863092259431493, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_Pivot.x
@@ -385,7 +385,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2749863092259431493, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_Pivot.x
@@ -510,15 +510,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 98
+      value: 101
       objectReference: {fileID: 0}
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1497723903475423152, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2749863092259431493, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_Pivot.x
