@@ -1183,47 +1183,10 @@ public static class ViewController
         });
     }
 
-
-
-    public static void OpenNotEnoughGoldPopup(NotEnoughGoldPopup.GoGoldType type, Action<bool> callback = null)
-    {
-        NotEnoughGoldPopup.Params popup = new NotEnoughGoldPopup.Params();
-        popup.Code = 33;
-
-        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-
-        popup.contextLocaleCode = data[0].DesLocale;
-        popup.goldPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
-        popup.confirmButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
-
-        popup.goGoldType = type;
-
-        var recommendData = GameStorage.StoreStorage.GetRecommendProductData(RecommendInPopupType.NotEnoughGold);
-
-        popup.revokeText = LocaleController.GetSystemLocale(26);
-
-        if (recommendData != null)
-        {
-            popup.recommendStoreData = recommendData;
-            popup.packageParam = ViewController.GetPackageParam(recommendData);
-        }
-        else
-        {
-            popup.packageParam = null;
-        }
-
-        Popup.Load("NotEnoughGoldPopup", popup, (pop, result) =>
-        {
-            if (callback != null)
-                callback(result.isOnOk);
-        });
-    }
-
     public static void OpenRewardPopup(string headerText, AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false)
     {
         ViewController.OpenRewardPopup(rewards, callback, isSkipCard, headerText);
     }
-
 
     public static void OpenTestRewardPopup()
     {
