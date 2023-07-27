@@ -4,6 +4,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using System;
 using System.Collections;
+using com.snowballs.SWHJ.presenter;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -161,56 +162,68 @@ public class PassBuyPopup : Popup
 
         LoadingIndicator.Show();
 
-        PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+        var (requestDto,_) = CommonProcessController.GetRecommendRequestDto(param.data, 0, sku, string.Empty, string.Empty);
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        networkManager.InAppRecommendCheck(requestDto, (response) =>
         {
-            // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
-            CommonProcessController.BuyFromRecommend(param.data, 0, sku, purchaseData, appAccountToken, cb);
-        }, (buyNo, dataCode, cb) =>
-        {
-            // Ack 처리.
-            CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
-        }, (result) =>
-        {
-            // BuyDiamond, Ack 결과에 따라 처리.
-            if (result.ResponseCode == ResponseCode.OK)
+            if (response == null || (ResponseCode)response.code != ResponseCode.OK) {
+                LoadingIndicator.Hide();
+                return;
+            }
+            
+            PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
             {
-                if (result.AckResponseCode == ResponseCode.OK)
+                // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                CommonProcessController.BuyFromRecommend(param.data, 0, sku, purchaseData, appAccountToken, cb);
+            }, (buyNo, dataCode, cb) =>
+            {
+                // Ack 처리.
+                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+            }, (result) =>
+            {
+                // BuyDiamond, Ack 결과에 따라 처리.
+                if (result.ResponseCode == ResponseCode.OK)
                 {
-                    LoadingIndicator.Hide();
-
-                    this.Hide();
-                    ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                    if (result.AckResponseCode == ResponseCode.OK)
                     {
-                        GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+                        LoadingIndicator.Hide();
 
-                        param.isBuyAvaliable = false;
-                        this.price.text = (param.isBuyAvaliable) ? param.price : param.alreadyActiveText;
-                        this.buyButton.interactable = param.isBuyAvaliable;
+                        this.Hide();
+                        ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                        {
+                            GameStorage.ItemStorage.GetReward(result.AcquiredDto);
 
-                        this.result.isOnOk = true;
-                        this.Close();
-                    });
-                    
-                    //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
-                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    playerStorage.PlayerSubDto.pass.isPremium = true;
-                
-                    //EventStorage 갱신 [프리미엄 구독 상태로 변경]
-                    EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-                    var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
-                    targetEventData.passDto.isPremium = true;
+                            param.isBuyAvaliable = false;
+                            this.price.text = (param.isBuyAvaliable) ? param.price : param.alreadyActiveText;
+                            this.buyButton.interactable = param.isBuyAvaliable;
+
+                            this.result.isOnOk = true;
+                            this.Close();
+                        });
+
+                        //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
+                        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                        playerStorage.PlayerSubDto.pass.isPremium = true;
+
+                        //EventStorage 갱신 [프리미엄 구독 상태로 변경]
+                        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+                        var targetEventData = eventStorage.GetPassEventData(playerStorage.PlayerSubDto.pass.code);
+                        targetEventData.passDto.isPremium = true;
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        // Ack Fail.
+                    }
                 }
                 else
                 {
                     LoadingIndicator.Hide();
-                    // Ack Fail.
+                    // BuyDiamond Fail.
                 }
-            }
-            else
-            {
-                LoadingIndicator.Hide();
-                // BuyDiamond Fail.
-            }
+            });
         });
     }
 

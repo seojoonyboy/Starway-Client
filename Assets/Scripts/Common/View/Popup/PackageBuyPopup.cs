@@ -206,43 +206,56 @@ public class PackageBuyPopup : Popup
 #endif*/
             //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-            PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
+            // BuyFromRecommend와 같은 requestDto 를 세팅
+            var (requestDto,_) = CommonProcessController.GetRecommendRequestDto(data, 0, sku, string.Empty, string.Empty);
+                    
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            networkManager.InAppRecommendCheck(requestDto, (response) =>
             {
-                // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
-                CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
-            }, (buyNo, dataCode, cb) =>
-            {
-                // Ack 처리.
-                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
-            }, (result) =>
-            {
-                // BuyDiamond, Ack 결과에 따라 처리.
-                if (result.ResponseCode == ResponseCode.OK)
+                if (response == null || (ResponseCode)response.code != ResponseCode.OK) {
+                    LoadingIndicator.Hide();
+                    return;
+                }
+                
+                PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
                 {
-                    if (result.AckResponseCode == ResponseCode.OK)
+                    // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                    CommonProcessController.BuyFromRecommend(data, 0, sku, purchaseData, appAccountToken, cb);
+                }, (buyNo, dataCode, cb) =>
+                {
+                    // Ack 처리.
+                    CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+                }, (result) =>
+                {
+                    // BuyDiamond, Ack 결과에 따라 처리.
+                    if (result.ResponseCode == ResponseCode.OK)
                     {
-                        LoadingIndicator.Hide();
-
-                        this.Hide();
-                        ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                        if (result.AckResponseCode == ResponseCode.OK)
                         {
-                            GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+                            LoadingIndicator.Hide();
 
-                            this.result.isOnOk = true;
-                            this.Close();
-                        });
+                            this.Hide();
+                            ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                            {
+                                GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                                this.result.isOnOk = true;
+                                this.Close();
+                            });
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            // Ack Fail.
+                        }
                     }
                     else
                     {
                         LoadingIndicator.Hide();
-                        // Ack Fail.
+                        // BuyDiamond Fail.
                     }
-                }
-                else
-                {
-                    LoadingIndicator.Hide();
-                    // BuyDiamond Fail.
-                }
+                });
             });
         }
         // 일반 상품일때.
