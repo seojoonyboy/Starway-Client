@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
 using Snowballs.Network.Dto;
@@ -101,59 +102,73 @@ public class BuyDiamondListPopup : Popup
 #endif*/
                 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-                PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
-                    {
-                        // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
-                        CommonProcessController.BuyDiamond(data, sku, purchaseData, appAccountToken, cb);
-                    }, (buyNo, dataCode, cb) =>
-                    {
-                        // Ack 처리.
-                        CommonProcessController.Ack(CommonProcessController.AckType.Diamond, buyNo, dataCode, cb);
-                    }, (result) =>
-                    {
-                        // BuyDiamond, Ack 결과에 따라 처리.
+                // BuyDiamond와 같은 requestDto 를 세팅
+                var (requestDto, _) = CommonProcessController.GetDiaRequestDto(data, string.Empty, string.Empty);
+                    
+                var networkManager = GameScene.Instance.NetworkManager;
 
-                        if (result.ResponseCode == ResponseCode.OK)
+                networkManager.InAppDiamondCheck(requestDto, response =>
+                {
+                    if (response == null || (ResponseCode)response.code != ResponseCode.OK) {
+                        LoadingIndicator.Hide();
+                        return;
+                    }
+                    
+                    PurchaseController.BuyProduct(sku, (sku, purchaseData, appAccountToken, cb) =>
                         {
-                            if (result.AckResponseCode == ResponseCode.OK)
+                            // 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                            CommonProcessController.BuyDiamond(data, sku, purchaseData, appAccountToken, cb);
+                        }, (buyNo, dataCode, cb) =>
+                        {
+                            // Ack 처리.
+                            CommonProcessController.Ack(CommonProcessController.AckType.Diamond, buyNo, dataCode, cb);
+                        }, (result) =>
+                        {
+                            // BuyDiamond, Ack 결과에 따라 처리.
+
+                            if (result.ResponseCode == ResponseCode.OK)
                             {
-                                LoadingIndicator.Hide();
-
-                                // this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
-
-                                ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                                if (result.AckResponseCode == ResponseCode.OK)
                                 {
-                                    GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+                                    LoadingIndicator.Hide();
 
-                                    // Tapjoy Custom Event.
-                                    if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                                    { 
-                                        for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                    // this.shopView.ResourcePanelView.Refresh(GetResourcePanelViewParam());
+
+                                    ViewController.OpenRewardPopup(result.AcquiredDto, () =>
+                                    {
+                                        GameStorage.ItemStorage.GetReward(result.AcquiredDto);
+
+                                        // Tapjoy Custom Event.
+                                        if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
                                         {
-                                            var data = result.AcquiredDto.acquiredItems[i];
-                                            if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                            { 
-                                                CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product", value : data.count);
+                                            for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
+                                            {
+                                                var data = result.AcquiredDto.acquiredItems[i];
+                                                if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                                {
+                                                    CommonProcessController.TrackEvent("Economy", "earn_dia",
+                                                        "in_app_product", value: data.count);
+                                                }
                                             }
                                         }
-                                    }
-                                    
-                                    this.OnTriggerOk();
-                                });
+
+                                        this.OnTriggerOk();
+                                    });
+                                }
+                                else
+                                {
+                                    LoadingIndicator.Hide();
+                                    // Ack Fail.
+                                }
                             }
                             else
                             {
                                 LoadingIndicator.Hide();
-                                // Ack Fail.
+                                // BuyDiamond Fail.
                             }
                         }
-                        else
-                        { 
-                            LoadingIndicator.Hide();
-                            // BuyDiamond Fail.
-                        }
-                    }
-                );
+                    );
+                });
             }
         });
     }
