@@ -419,7 +419,7 @@ namespace com.snowballs.SWHJ.client.view
             switch (state)
             {
                 case ViewState.LevelUp:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, -133f, 0), time).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, GetTransformY, 0), time).SetEase(Ease.OutCubic);
 
                     if(this.lineBarObj != null)
                         this.lineBarObj.transform.DOLocalMove(new Vector3(-380, 0, 0), time).SetEase(Ease.OutCubic);
@@ -443,7 +443,7 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case ViewState.Skill:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -133f, 0), time).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, GetTransformY, 0), time).SetEase(Ease.OutCubic);
                     if (this.cardState == CardState.Enable)
                     {
                         if (this.lineBarObj != null)
@@ -484,7 +484,7 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case ViewState.Reward:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-6000, -133f, 0), time).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-6000, GetTransformY, 0), time).SetEase(Ease.OutCubic);
                     if (this.cardState == CardState.Enable)
                     {
                         if (this.lineBarObj != null)
@@ -524,7 +524,7 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case ViewState.Decorate:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-9000, -133f, 0), time).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-9000, GetTransformY, 0), time).SetEase(Ease.OutCubic);
 
                     if (this.lineBarObj != null)
                         this.lineBarObj.transform.DOLocalMove(new Vector3(380, 0, 0), time).SetEase(Ease.OutCubic);
@@ -674,7 +674,7 @@ namespace com.snowballs.SWHJ.client.view
                     this.enableMenu.gameObject.SetActive(true);
                     this.disableMenu.gameObject.SetActive(false);
 
-                    this.viewObj.transform.localPosition = new Vector3(0, -133, 0);
+                    this.viewObj.transform.localPosition = new Vector3(0, GetTransformY, 0);
 
                     break;
 
@@ -693,8 +693,23 @@ namespace com.snowballs.SWHJ.client.view
                     this.enableMenu.gameObject.SetActive(false);
                     this.disableMenu.gameObject.SetActive(true);
 
-                    this.viewObj.transform.localPosition = new Vector3(-3000, -133, 0);
+                    this.viewObj.transform.localPosition = new Vector3(-3000, GetTransformY, 0);
                     break;
+            }
+        }
+
+
+        private float GetTransformY
+        {
+            get
+            {
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        return -95f;
+                    default:
+                        return -133f;
+                }
             }
         }
 

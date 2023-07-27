@@ -137,20 +137,20 @@ public class BeforeStartPopup : Popup
                     this.levelHeaderText.text = LocaleController.GetSystemLocale(normalHardLocaleCode);
                     this.headerIcon.gameObject.SetActive(true);
                     this.infiniteImage.gameObject.SetActive(false);
-                    this.headerIcon.sprite = headerIcons[1];
-                    this.headerImage.sprite = headers[2];
-                    this.missionBG.sprite = missions[2];
-                    this.BoosterBG.sprite = Boosters[2];
+                    //this.headerIcon.sprite = headerIcons[1];
+                    //this.headerImage.sprite = headers[2];
+                    //this.missionBG.sprite = missions[2];
+                    //this.BoosterBG.sprite = Boosters[2];
                 }
                 else
                 {
                     var normalLocaleCode = 11996;
-                    this.levelHeaderText.text = LocaleController.GetSystemLocale(normalLocaleCode);
-                    this.headerIcon.gameObject.SetActive(false);
+                    //this.levelHeaderText.text = LocaleController.GetSystemLocale(normalLocaleCode);
+                    this.headerIcon.gameObject.SetActive(true);
                     this.infiniteImage.gameObject.SetActive(false);
-                    this.headerImage.sprite = headers[0];
-                    this.missionBG.sprite = missions[0];
-                    this.BoosterBG.sprite = Boosters[0];
+                    //this.headerImage.sprite = headers[0];
+                    //this.missionBG.sprite = missions[0];
+                    //this.BoosterBG.sprite = Boosters[0];
                 }
                 break;
             case StageMode.INFINITE:
@@ -159,30 +159,30 @@ public class BeforeStartPopup : Popup
                 this.headerText.text= LocaleController.GetSystemLocale(12000).Replace("{0}", "").Trim();
                 this.headerIcon.gameObject.SetActive(true);
                 this.infiniteImage.gameObject.SetActive(true);
-                this.headerIcon.sprite = headerIcons[0];
-                this.headerImage.sprite = headers[1];
-                this.missionBG.sprite = missions[1];
-                this.BoosterBG.sprite = Boosters[1];
+                //this.headerIcon.sprite = headerIcons[0];
+                //this.headerImage.sprite = headers[1];
+                //this.missionBG.sprite = missions[1];
+                //this.BoosterBG.sprite = Boosters[1];
                 break;
             case StageMode.HARD:
                 var hardLocaleCode = 11997;
                 this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
                 this.headerIcon.gameObject.SetActive(true);
                 this.infiniteImage.gameObject.SetActive(false);
-                this.headerIcon.sprite = headerIcons[1];
-                this.headerImage.sprite = headers[2];
-                this.missionBG.sprite = missions[2];
-                this.BoosterBG.sprite = Boosters[2];
+                //this.headerIcon.sprite = headerIcons[1];
+                //this.headerImage.sprite = headers[2];
+                //this.missionBG.sprite = missions[2];
+                //this.BoosterBG.sprite = Boosters[2];
                 break;
             case StageMode.CHALLENGE:
                 var starwayLocaleCode = 11998;
                 this.levelHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
                 this.headerIcon.gameObject.SetActive(true);
                 this.infiniteImage.gameObject.SetActive(false);
-                this.headerIcon.sprite = headerIcons[2];
-                this.headerImage.sprite = headers[3];
-                this.missionBG.sprite = missions[3];
-                this.BoosterBG.sprite = Boosters[3];
+                //this.headerIcon.sprite = headerIcons[2];
+                //this.headerImage.sprite = headers[3];
+                //this.missionBG.sprite = missions[3];
+                //this.BoosterBG.sprite = Boosters[3];
                 break;
         }
     }

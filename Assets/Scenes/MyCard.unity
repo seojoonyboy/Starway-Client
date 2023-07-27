@@ -3284,7 +3284,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -322, y: 343}
+  m_AnchoredPosition: {x: -322, y: 379}
   m_SizeDelta: {x: 440, y: 792}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &100268138
@@ -12870,7 +12870,6 @@ MonoBehaviour:
   myCardSelectView: {fileID: 2041468756}
   myCardCardBookView: {fileID: 3388461}
   myCardDeckView: {fileID: 1863278077}
-  myCardDecorateView: {fileID: 0}
   mainTop: {fileID: 6559207920751868475}
   mainTopText: {fileID: 6559207921094389122}
   selectLeaderTop: {fileID: 6559207921947360132}
@@ -20797,7 +20796,7 @@ MonoBehaviour:
         m_MethodName: OnClickReceiveReward
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 538871560}
+          m_ObjectArgument: {fileID: 940198284}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -22130,9 +22129,9 @@ RectTransform:
   m_Father: {fileID: 2041468755}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 236.00003, y: -229}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -303.99997, y: -193}
   m_SizeDelta: {x: 440, y: 186}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &573836516
@@ -46201,9 +46200,9 @@ RectTransform:
   m_Father: {fileID: 2041468755}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 426, y: -200}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -114, y: 796}
   m_SizeDelta: {x: 800, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1189188066
@@ -64362,7 +64361,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -354}
+  m_AnchoredPosition: {x: 0, y: -318}
   m_SizeDelta: {x: 980, y: 66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1624546680
@@ -77957,7 +77956,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -354}
+  m_AnchoredPosition: {x: 0, y: -318}
   m_SizeDelta: {x: 980, y: 66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1956384089
@@ -78156,7 +78155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 206, y: 212}
+  m_AnchoredPosition: {x: 206, y: 248}
   m_SizeDelta: {x: 386, y: 575.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1960182658
@@ -82908,7 +82907,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -133}
+  m_AnchoredPosition: {x: 0, y: -97}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2105621208
