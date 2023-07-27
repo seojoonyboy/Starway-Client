@@ -28,6 +28,22 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Refresh(Params param)
         {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    this.artistName.gameObject.SetActive(false);
+                    RectTransform themeRect = this.theme.GetComponent<RectTransform>();
+                    themeRect.pivot = new Vector2(0, 0.5f);
+                    themeRect.localPosition = new Vector3(-388.4f, 0f, 0.0f);
+                    themeRect.sizeDelta = new Vector2(554.28f, 70.0f);
+                    theme.alignment = TextAlignmentOptions.Left;
+                    theme.fontSizeMax = 42;
+                    break;
+                default:
+                    this.artistName.gameObject.SetActive(true);
+                    break;
+            }
+            
             if (param.index == 0)
             {
                 this.background_roundedObj.SetActive(true);
