@@ -188,11 +188,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
         this.receivableButton.SetActive(this.receivableButton == targetObj);
-        if (this.completButton == targetObj)
-        {
-            this.notAchieveButton.SetActive(true);
-            this.completButton.SetActive(this.completButton == targetObj);
-        }
+        this.completButton.SetActive(this.completButton == targetObj);
     }
 
     private void LoadData()
