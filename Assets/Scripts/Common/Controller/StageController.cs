@@ -585,7 +585,6 @@ public class StageController : BaseController
     public void AttackMission(Cell toCell, int normalSidePoint, int specialPoint, BlockType fromBlockType = BlockType.None, bool isSpecialAttack = false)
     {
         BlockLog.Instance.RemoveBlock(toCell.block);
-        
         switch (toCell.block.type) {
             // case BlockType.Fireworkbox:
             //     break;
@@ -595,6 +594,9 @@ public class StageController : BaseController
             case BlockType.Pumpkin:
             case BlockType.Lantern:
                 if (0 < normalSidePoint) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                     // Debug.Log("LOCKYBALL CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (toCell.block.IsDead) {
@@ -638,6 +640,9 @@ public class StageController : BaseController
             case BlockType.TicketBox:
                 // 런치박스는 통합 포인트 개념임
                 if (0 < normalSidePoint) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     BlockController self = this.FindBlockController(toCell.block);
                     if (null != self && null != toCell.block.clear && !toCell.block.clear.IsCleared) {
                         toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
@@ -663,6 +668,9 @@ public class StageController : BaseController
             case BlockType.JewelStash:
             case BlockType.IronBox:
                 if (0 < specialPoint) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     toCell.block.specialPoint = Math.Max(0, toCell.block.specialPoint - specialPoint);
                     // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (toCell.block.IsDead) {
@@ -712,6 +720,9 @@ public class StageController : BaseController
             case BlockType.TopiaryWinter:
             case BlockType.FloorLamp:
                 if (0 < normalSidePoint) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                     // Debug.Log("PAPERBOX CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (toCell.block.IsDead) {
@@ -751,6 +762,9 @@ public class StageController : BaseController
             case BlockType.Fridge:
             case BlockType.Fishbowl:
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     Cell masterCell = toCell.block.masterCell;
                     BlockController self = this.FindBlockController(toCell.block);
                     ClearType ct = ClearType.None;
@@ -809,6 +823,9 @@ public class StageController : BaseController
 
             case BlockType.RainbowBalloonBox:
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
                         break;
@@ -875,6 +892,9 @@ public class StageController : BaseController
             case BlockType.PurpleBalloonBox:
                 // Debug.Log("BOLLOONBOX ENTER "+ toCell.block.type);
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
                         break;
@@ -934,6 +954,9 @@ public class StageController : BaseController
             case BlockType.GreenWoodbox:
             case BlockType.PurpleWoodbox:
                 if (0 < normalSidePoint) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     BlockType targetBlockType = BlockType.None;
                     ClearType targetClearType = ClearType.None;
                     switch (toCell.block.type) {
@@ -971,6 +994,9 @@ public class StageController : BaseController
 
             case BlockType.Vault:
                 if (0 < specialPoint && null != toCell.block.masterCell) {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
                         break;
@@ -2248,6 +2274,8 @@ public class StageController : BaseController
                                 }
 
                                 this.stage.RemoveBlock(cell);
+                                
+                                CommonProcessController.MuteEffectSound("Ingame", 20);
                             }
                             this.UpdateDashboard();
                             // flag = true;

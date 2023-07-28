@@ -8,6 +8,7 @@ using System.IO;
 using AYellowpaper.SerializedCollections;
 using com.snowballs.SWHJ.client.model;
 using ExcelDataReader;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
@@ -534,37 +535,42 @@ public class AudioController : MonoBehaviour
     {
         try
         {
+            string[] filteredSheetNames = new string[] { "BGM", "Card", "Common", "Ingame", "Intro", "Lobby" };
+
             audioDict = new SerializedDictionary<string, List<AudioSheetData>>();
-        
-            string filePath = Application.streamingAssetsPath + "/AudioSheets.xlsx";
-            var fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
-            IExcelDataReader reader = ExcelReaderFactory.CreateReader(fileStream, new ExcelReaderConfiguration());
-        
-            var dataSet = reader.AsDataSet();
-
-            foreach (DataTable table in dataSet.Tables)
+            foreach (var sheetName in filteredSheetNames)
             {
-                string sheetName = table.TableName;
-                if(sheetName.ToLower().Contains("asset_")) continue;
-                if(sheetName.ToLower().Contains("not_included")) continue;
-            
                 List<AudioSheetData> dataList = new List<AudioSheetData>();
-
-                for (int i = 0; i < table.Rows.Count; i++)
+                
+                string fileName = sheetName + ".json";
+                string filePath = Path.Combine(Application.streamingAssetsPath + "/Sounds/", fileName);
+                
+                string data = String.Empty;
+                if (Application.platform == RuntimePlatform.Android)
                 {
-                    if (i == 0) continue;
+                    UnityWebRequest unityWebRequest = UnityWebRequest.Get(filePath);
+                    while (!unityWebRequest.isDone) { }
 
-                    string code = table.Rows[i][0].ToString();
-                    string keyName = table.Rows[i][1].ToString();
-                    string path = table.Rows[i][2].ToString().Split('.')[0];
-
-                    AudioSheetData sheetData = new AudioSheetData(code, keyName, path);
-                    dataList.Add(sheetData);
+                    data = unityWebRequest.downloadHandler.text;
                 }
-            
+                else
+                {
+                    data = File.ReadAllText(filePath);
+                }
+                
+                var jArray = JArray.Parse(data);
+                foreach (JObject item in jArray)
+                {
+                    string id = item.GetValue("id").ToString();
+                    string keyName = item.GetValue("keyName").ToString();
+                    string path = item.GetValue("path").ToString().Split('.')[0];
+
+                    AudioSheetData audioSheetData = new AudioSheetData(id, keyName, path);
+                    dataList.Add(audioSheetData);
+                }
+                    
                 this.audioDict.Add(sheetName, dataList);
             }
-        
             return true;
         }
         catch (Exception ex)

@@ -87,6 +87,8 @@ public class IngameMissionBlockEffectController : MonoBehaviour
 
     IEnumerator MoveTask(float duration, Vector2 to)
     {
+        CommonProcessController.MuteEffectSound("Ingame", 19);
+        
         bool isTweenFinished = false;
         transform
             .DOMove(to, duration)
