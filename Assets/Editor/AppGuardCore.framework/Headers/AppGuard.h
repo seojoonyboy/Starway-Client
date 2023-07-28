@@ -10,6 +10,7 @@
 
 #import <UIKit/UIKit.h>
 typedef void (*PAPPGUARDAPPCALLBACK)(int type, int code,  const char *pData);
+
 @protocol AGFrameworkDelegate;
 
 /*
@@ -53,9 +54,11 @@ __attribute__((visibility("default"))) @interface AGFramework : NSObject
 #define SET_CUSTOMMACRO_DENSITY_CONDITION_COUNT             CGColorSpaceCopyPropertyList
 #define SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT        CGColorSpaceCreateWithPropertyList
 #define SET_RESERVED1                                       CGColorSpaceCreateWithICCProfile
+#define DECRYPT_XSO_BUILDER_FORMAT                          CGColorSpaceCreateCalibratedGray
 /*
  * @private AppGuard 내부에서 사용하는 함수
  */
+
 - (void)INITINT:(BOOL)a B:(PAPPGUARDAPPCALLBACK)b;
 - (void)INITINT_EX:(BOOL)a B:(id<AGFrameworkDelegate>)b;
 - (void)SENDDELEGATE:(int)a B:(int)b C:(const char *)c;
@@ -82,6 +85,7 @@ __attribute__((visibility("default"))) @interface AGFramework : NSObject
 - (void)SET_CUSTOMMACRO_DENSITY_CONDITION_COUNT:(BOOL)a B:(int)b;
 - (void)SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT:(BOOL)a B:(int)b;
 - (void)SET_RESERVED1:(int)a B:(int)b;
+- (int)DECRYPT_XSO_BUILDER_FORMAT:(unsigned char*)a B:(int)b;
 /*
  * #define DISABLE_APPGUARD을 설정하여 AppGuard의 동작을 무시함
  */
@@ -118,6 +122,7 @@ __attribute__((visibility("default"))) @interface AGFramework : NSObject
     #define APPGUARD_SET_CUSTOMMACRO_DENSITY_CONDITION_COUNT            do { } while(false);
     #define APPGUARD_SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT       do { } while(false);
     #define APPGUARD_SET_RESERVED1(a,b)                                 do {} while(false);
+    #define APPGUARD_DECRYPT_XSO_BUILDER_FORMAT(a,b)                    do {} while(false);
 #else
 
 /*
@@ -144,6 +149,7 @@ __attribute__((visibility("default"))) @interface AGFramework : NSObject
         #define APPGUARD_SET_CUSTOMMACRO_DENSITY_CONDITION_COUNT(count)     [[AGFramework getInt] SET_CUSTOMMACRO_DENSITY_CONDITION_COUNT:YES B:count];
         #define APPGUARD_SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT(count)     [[AGFramework getInt] SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT:YES B:count];
         #define APPGUARD_SET_RESERVED1(a, b)                                [[AGFramework getInt] SET_RESERVED1:a B:b];
+        #define APPGUARD_DECRYPT_XSO_BUILDER_FORMAT(a,b)                    [[AGFramework getInt] DECRYPT_XSO_BUILDER_FORMAT:a B:b];
     #else
         #define APPGUARD_INIT(aDelegate)                                    [[AGFramework getInt] INITINT:NO B:aDelegate];
         #define APPGUARD_INIT_EX(aDelegate)                                 [[AGFramework getInt] INITINT_EX:NO B:aDelegate];
@@ -163,6 +169,7 @@ __attribute__((visibility("default"))) @interface AGFramework : NSObject
         #define APPGUARD_SET_CUSTOMMACRO_DENSITY_CONDITION_COUNT(count)     [[AGFramework getInt] SET_CUSTOMMACRO_DENSITY_CONDITION_COUNT:NO B:count];
         #define APPGUARD_SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT(count)     [[AGFramework getInt] SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT:NO B:count];
         #define APPGUARD_SET_RESERVED1(a,b)                                 [[AGFramework getInt] SET_RESERVED1:a B:b];
+        #define APPGUARD_DECRYPT_XSO_BUILDER_FORMAT(a,b)                    [[AGFramework getInt] DECRYPT_XSO_BUILDER_FORMAT:a B:b];
     #endif
 
 

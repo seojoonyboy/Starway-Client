@@ -62,6 +62,8 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private GameObject box;
 
+        public ParticleSystem particle;
+
         public GameObject keyStart => this.gameStart;
         public GameObject keyEnd => this.box;
 
@@ -94,6 +96,11 @@ namespace com.snowballs.SWHJ.presenter
             //MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
 
             this.lobbyBackground.texture = GameScene.Instance.LobbyTexture;
+            
+            if(!GameScene.Instance.isEffect)
+            {
+                particle.Stop();
+            }
 
             SceneController.SetSceneInstance(this);
 

@@ -25,6 +25,7 @@ public class GameGuardEventType {
 }
 
 public class AppGuardUnityManager : MonoBehaviour {
+	public static string APPGUARD_PLUGIN_VERSION = "0.9.3";
 	private static AppGuardUnityManager _instance;
 
 #if APP_GUARD

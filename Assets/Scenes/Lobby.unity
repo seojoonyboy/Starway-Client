@@ -13275,6 +13275,7 @@ MonoBehaviour:
   reRank: {fileID: 289044065}
   buttonimage: {fileID: 1486480280}
   box: {fileID: 1610341116}
+  particle: {fileID: 7361078655253470805}
   plus: {x: 0, y: 700, z: 0}
 --- !u!222 &973389365
 CanvasRenderer:
@@ -14275,7 +14276,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -30, y: -10}
+  m_AnchoredPosition: {x: 0, y: -10}
   m_SizeDelta: {x: 552, y: 169}
   m_Pivot: {x: 1, y: 1}
 --- !u!225 &1486480276
@@ -21585,6 +21586,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
+--- !u!198 &7361078655253470805 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7361078654330296143, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
+  m_PrefabInstance: {fileID: 7361078655253470804}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7401577910283409784
 RectTransform:
   m_ObjectHideFlags: 0

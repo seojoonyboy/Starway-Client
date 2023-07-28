@@ -14,6 +14,7 @@ using static Snowballs.Network.SBHttp;
 using com.snowballs.SWHJ.presenter;
 using System.Net;
 using com.snowballs.SWHJ.type;
+using System.Linq;
 
 namespace Snowballs.Network
 {
@@ -115,44 +116,115 @@ namespace Snowballs.Network
 								this.assetLoadRetryCount = 0;
 							});
 						byte[] data = await reqSrc.Task;
-						if (data != null)
+
+						switch (CommonProcessController.GetNameString())
 						{
-							SBDataSheet.Instance.SetData(file.name, data);
-							playerSheetStorage.WriteFile(
-								file.name,
-								file.filename,
-								file.createdAt,
-								data,
-								file.size
-							);
-						}
-						else
-						{
-							SBDebug.LogWarning(string.Format("{0} file not found!", file.name));
+							case CommonProcessController.KWONEUNBIINFO:
+
+								await Task.Run(() =>
+								{
+									data = SBCrypto.DecryptData(data);
+									data = data.Reverse().ToArray();
+
+									if (data != null)
+									{
+										SBDataSheet.Instance.SetData(file.name, data, false);
+
+										playerSheetStorage.WriteFile(
+											file.name,
+											file.filename,
+											file.createdAt,
+											data,
+											file.size
+										);
+									}
+									else
+									{
+										SBDebug.LogWarning(string.Format("{0} file not found!", file.name));
+									}
+								});
+
+								break;
+
+							default:
+								if (data != null)
+								{
+									SBDataSheet.Instance.SetData(file.name, data);
+									playerSheetStorage.WriteFile(
+										file.name,
+										file.filename,
+										file.createdAt,
+										data,
+										file.size
+									);
+								}
+								else
+								{
+									SBDebug.LogWarning(string.Format("{0} file not found!", file.name));
+								}
+								break;
 						}
 					}
 					//내가 갖고 있는 파일인 경우
 					else
 					{
-						byte[] binData = playerSheetStorage.GetFileData(file.name);
-
-						if (binData != null)
+						switch (CommonProcessController.GetNameString())
 						{
-							//바이너리 파일간의 비교
-							SBDataSheet.Instance.SetData(file.name, binData);
-						}
+							case CommonProcessController.KWONEUNBIINFO:
+								await Task.Run(() =>
+								{
+									byte[] binData = playerSheetStorage.GetFileData(file.name);
 
-						if (file.name.Equals("ScoreModeStageSon"))
-						{
-							isScoreModeFileUpdated = true;
-						}
+									if (binData != null)
+									{
+										//바이너리 파일간의 비교
+										SBDataSheet.Instance.SetData(file.name, binData, false);
+									}
+
+									if (file.name.Equals("ScoreModeStageSon"))
+									{
+										isScoreModeFileUpdated = true;
+									}
+								});
+								break;
+
+							default:
+								byte[] binData = playerSheetStorage.GetFileData(file.name);
+
+								if (binData != null)
+								{
+									//바이너리 파일간의 비교
+									SBDataSheet.Instance.SetData(file.name, binData);
+								}
+
+								if (file.name.Equals("ScoreModeStageSon"))
+								{
+									isScoreModeFileUpdated = true;
+								}
+								break;
+						}		
 					}
+
 					fileCount++;
 					progress?.Invoke(fileCount, files.Length);
 				}
 
-				playerSheetStorage.WritePlayerSheetInfo(files);
 
+				switch (CommonProcessController.GetNameString())
+				{
+					case CommonProcessController.KWONEUNBIINFO:
+						await Task.Run(() =>
+						{
+							playerSheetStorage.WritePlayerSheetInfo(files);
+						});
+						break;
+
+					default:
+							playerSheetStorage.WritePlayerSheetInfo(files);
+						break;
+
+				}
+						
 				/*Debug.Log(JsonUtility.ToJson(SBDataSheet.Instance.ItemProduction[1], true));
 				foreach (var item in SBDataSheet.Instance.ItemProduction.Values)
 				{
@@ -1540,7 +1612,7 @@ namespace Snowballs.Network
 			webView.SetUserAgent(userAgent);
             
 			webView.Frame = new Rect(0, 0, Screen.width, Screen.height);
-			webView.Load(url)
+			webView.Load(url);
 #endif
 			webView.Show(false);
 			

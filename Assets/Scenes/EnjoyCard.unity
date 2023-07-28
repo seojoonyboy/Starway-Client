@@ -705,7 +705,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &85970624
 RectTransform:
   m_ObjectHideFlags: 0
@@ -715,7 +715,7 @@ RectTransform:
   m_GameObject: {fileID: 85970623}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.00030517578}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 69214175}
@@ -17614,6 +17614,7 @@ MeshRenderer:
   - {fileID: 2100000, guid: b1873cfdc06984c2398bf7ab711b09c9, type: 2}
   - {fileID: 2100000, guid: b721a7af4d12a455cbfaf8dfe5f38063, type: 2}
   - {fileID: 2100000, guid: da36fea5c32e14bf4ae98a8b8d749823, type: 2}
+  - {fileID: 2100000, guid: f476efb87a95795438521d09c358bac8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

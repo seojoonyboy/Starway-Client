@@ -68,6 +68,8 @@ public class GachaPopup : Popup
 
     [SerializeField] private Texture firstFrame;
 
+    [SerializeField] private Image cardBG;
+
     int openCount = 0;
 
     bool isGachaResult = false;
@@ -354,7 +356,11 @@ public class GachaPopup : Popup
             case ItemDataItemType.CardSon:
 
                 this.cardLarge.Refresh(itemParam.cardLargeParam);
-
+                if (this.cardBG != null)
+                {
+                    this.cardBG.gameObject.SetActive(true);
+                    this.itemName.gameObject.SetActive(false);
+                }
                 switch (itemParam.openType)
                 {
                     case CardGachaOpenType.Normal:
@@ -384,6 +390,11 @@ public class GachaPopup : Popup
 
             case ItemDataItemType.LevelUpItem:
 
+                if(this.cardBG != null)
+                {
+                    this.cardBG.gameObject.SetActive(false);
+                    this.itemName.gameObject.SetActive(true);
+                }                
                 this.cardDuplication.gameObject.SetActive(false);
                 this.cardMileage.gameObject.SetActive(false);
 

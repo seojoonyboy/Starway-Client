@@ -43,6 +43,7 @@ extern "C"
     void AppGuardSetCustomMacroDensityRatio(int ratio);
     void AppGuardSetCustomMacroDensityConditionCount(int count);
     void AppGuardSetCustomMacroDensityConditionItemCount(int count);
+    int  IiIiiIiIii(unsigned char *in_byte_array, unsigned int in_bytes_size);
     
 }
 void AppGuardInit()
@@ -102,4 +103,8 @@ void AppGuardSetCustomMacroDensityConditionCount(int count)
 void AppGuardSetCustomMacroDensityConditionItemCount(int count)
 {
     APPGUARD_SET_CUSTOMMACRO_DENSITY_CONDITION_ITEM_COUNT(count);   
+}
+int IiIiiIiIii(unsigned char *in_byte_array, unsigned int in_bytes_size)
+{
+    return APPGUARD_DECRYPT_XSO_BUILDER_FORMAT(in_byte_array,in_bytes_size);
 }

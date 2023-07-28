@@ -42,10 +42,9 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private RawImage magazineImage;
 
     [SerializeField] private GameObject profileImage;
-    [SerializeField] private GameObject businessCardIDefalut, businessCardImage;
+    [SerializeField] private GameObject businessCardImage;
     
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
-    [SerializeField] private GameObject popup;
 
 
     MyCardStorage.CardItem selectedDecoCard;
@@ -96,15 +95,12 @@ public class RenewMyinfoPopup : Popup
         {
             businessCardImage.transform.GetComponent<RawImage>().SetTexture(
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));
-            businessCardIDefalut.gameObject.SetActive(false);
         }
         else
         {
-            businessCardIDefalut.gameObject.SetActive(true);
             //businessCardImage.gameObject.SetActive(false);
         }
-
-        //MoveEffect.PopupFadeEffect(popup,1f);
+        
     }
 
     public override void Close()
@@ -145,7 +141,6 @@ public class RenewMyinfoPopup : Popup
             TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
             {
                 businessCardImage.gameObject.SetActive(true);
-                businessCardIDefalut.gameObject.SetActive(false);
                 businessCardImage.GetComponent<RawImage>().texture = texture;
             });
         }

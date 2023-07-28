@@ -947,11 +947,22 @@ namespace Snowballs.Sheets
 		private SheetData<WishPointInfoSon> _WishPointInfoSon;
 		public SheetData<WishPointInfoSon> WishPointInfoSon { get { return _WishPointInfoSon; } }
 
-		public void SetData(String name, byte[] data)
+		public void SetData(String name, byte[] data, bool isDecryptData = true)
 		{
-			byte[] decrypted = SBCrypto.DecryptData(data);
-			string json = DecompressData(decrypted);
-			switch (name) {
+			string json = string.Empty;
+
+            if (isDecryptData)
+            {
+                byte[] decrypted = SBCrypto.DecryptData(data);
+                json = DecompressData(decrypted);
+            }
+            else
+            {
+                data = data.Reverse().ToArray();
+                json = DecompressData(data);
+            }
+
+            switch (name) {
 				case "ActiveItemInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ActiveItemInfo>>(json);
 					_ActiveItemInfo = new SheetData<ActiveItemInfo>(sheet.rows.ToDictionary(m => m.Code));

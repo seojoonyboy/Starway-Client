@@ -96,11 +96,9 @@ public class MissionItemView : EnhancedScrollerCellView
         {
             case MissionStatusType.NotAchieve:
                 ToggleButton(notAchieveButton);
-                
                 break;
             case MissionStatusType.Receivable:
                 ToggleButton(receivableButton);
-                
                 break;
             case MissionStatusType.Complete:
                 ToggleButton(completButton);
@@ -117,12 +115,7 @@ public class MissionItemView : EnhancedScrollerCellView
     {
         this.notAchieveButton.SetActive(this.notAchieveButton == targetObj);
         this.receivableButton.SetActive(this.receivableButton == targetObj);
-        if (this.completButton == targetObj)
-        {
-            this.notAchieveText.text = string.Empty;
-            this.notAchieveButton.SetActive(this.completButton == targetObj);
-            this.completButton.SetActive(this.completButton == targetObj);
-        }
+        this.completButton.SetActive(this.completButton == targetObj);
     }
 
     // 보상 중 박스 아이템 상세 팝업 창
