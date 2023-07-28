@@ -5409,6 +5409,7 @@ MonoBehaviour:
   cardMileage: {fileID: 942645929761331031}
   cardMileageCount: {fileID: 5767265719310205352}
   firstFrame: {fileID: 2800000, guid: a862026fb2fd47045a3259e125f374ec, type: 3}
+  cardBG: {fileID: 1108686871354603485}
 --- !u!1 &3623766375734287627
 GameObject:
   m_ObjectHideFlags: 0
