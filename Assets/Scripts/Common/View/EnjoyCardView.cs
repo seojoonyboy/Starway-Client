@@ -415,6 +415,25 @@ namespace com.snowballs.SWHJ.client.view
                 });
             }
 
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    if (param.cardParam.backgroundSubPath == null)
+                    {
+                        frontPlaneMats[3].SetTexture("_MarkTex", Texture2D.blackTexture);
+                    }
+                    else
+                    {
+                        TextureController.GetTexture(param.cardParam.backgroundSubPath, true, (isSuccess, texture) =>
+                        {
+                            frontPlaneMats[3].SetTexture("_MarkTex", texture);
+                        });
+                    }
+                    break;
+
+                default:
+                    break;
+            }
 
             var backPlaneMats = new List<Material>();
             this.backboardPlaneObj.GetComponent<MeshRenderer>().GetMaterials(backPlaneMats);
