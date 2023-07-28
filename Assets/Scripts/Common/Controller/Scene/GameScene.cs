@@ -76,6 +76,8 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private SystemController systemController;
 
+        public bool isEffect;
+
         #region tweenRd
         // tweenRd
         [SerializeField] private float loadingTime; // 로딩창이 뜨는 총 시간
@@ -652,12 +654,15 @@ namespace com.snowballs.SWHJ.presenter
                     if(callback != null)
                         callback();
                 });
+
+                isEffect = false;
             }
             else
             {
                 this.lobbyTexture = Resources.Load<Texture2D>("New_UI/10.lobby/default_bg");
                 if (callback != null)
                     callback();
+                isEffect = true;
             }
         }
 
