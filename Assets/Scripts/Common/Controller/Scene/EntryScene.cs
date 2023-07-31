@@ -76,6 +76,8 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.SetState(STATE.SelectServer);
                     this.WaitSelectServer();
+
+                    GameScene.Instance.AudioController.ReadAudioExcelSheetData();
                 }
             });
 #else
