@@ -30,8 +30,6 @@ public class ContinueAskPopup : Popup
     [SerializeField] private RawImage mainImage;
     [SerializeField] private RawImage packageBanner;
     [SerializeField] private Image buttonIconImage;
-    
-    [SerializeField] private Sprite[] mainDescImagePools;
 
     [SerializeField] private PackageItemView packageItem;
 

@@ -29,9 +29,7 @@ public class ResultFailPopup : Popup
 
     [SerializeField] private TextMeshProUGUI missionHeaderText;
 
-    [SerializeField] private Image mainImage;
     [SerializeField] private RawImage packageBanner;
-    [SerializeField] private Sprite[] mainDescImagePools;
 
     [SerializeField] private RawImage[] missionIcons;
     [SerializeField] private BoosterItemView[] boosterItemViews;

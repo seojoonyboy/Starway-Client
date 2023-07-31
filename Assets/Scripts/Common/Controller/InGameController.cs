@@ -947,6 +947,32 @@ public class InGameController : BaseController
         int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
         int beforeCurrency = GameStorage.PlayerStorage.GetCurrencyItemValue((PaymentItem)itemProductionCode);
 
+        //프로토콜을 보내기 이전에 전여 재화 검사
+        if (playerStorage.Gold < priceValue)
+        {
+            LoadingIndicator.Hide();
+
+            int notEnoughPopupCode = 0;
+            if (itemProductionCode == (int)PaymentItem.Gold)
+            {
+                notEnoughPopupCode = 40;
+                ViewController.OpenBuyGoldPopup((isOnOk) =>
+                {
+                    this.OpenNormalModeContinueAskPopup(textures);
+                });
+                return;
+            }
+            else if (itemProductionCode == (int)PaymentItem.FreeDiamond)
+            {
+                notEnoughPopupCode = 101;
+                ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                {
+                    this.OpenNormalModeContinueAskPopup(textures);
+                });
+                return;
+            }
+        }
+        
         StageChanceDto stageChanceDto =
             new StageChanceDto(
                 stagePurchaseInfoCode,
