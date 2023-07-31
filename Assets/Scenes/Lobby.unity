@@ -5867,6 +5867,10 @@ MonoBehaviour:
   bt_rank_rank_2: {fileID: 379076156}
   bt_rank_effect_act_01: {fileID: 379076157}
   bt_rank_effect_act_02: {fileID: 379076154}
+  rankImage:
+  - {fileID: 21300000, guid: d9d37ce29afbc344d9c9f7cfb0791dab, type: 3}
+  - {fileID: 21300000, guid: 47d72f9d5f42dd24384f98b69f3e9f54, type: 3}
+  rank_img: {fileID: 2007725616}
   animDuration: 0.65
 --- !u!225 &289044071
 CanvasGroup:
@@ -13276,6 +13280,10 @@ MonoBehaviour:
   buttonimage: {fileID: 1486480280}
   box: {fileID: 1610341116}
   particle: {fileID: 7361078655253470805}
+  rankImage:
+  - {fileID: 21300000, guid: d9d37ce29afbc344d9c9f7cfb0791dab, type: 3}
+  - {fileID: 21300000, guid: 47d72f9d5f42dd24384f98b69f3e9f54, type: 3}
+  rank_img: {fileID: 2007725616}
   plus: {x: 0, y: 700, z: 0}
 --- !u!222 &973389365
 CanvasRenderer:
