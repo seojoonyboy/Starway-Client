@@ -340,6 +340,7 @@ namespace com.snowballs.SWHJ.presenter
                 titleView.downloadGaugeBar.UpdateSubLoadingLeftText("Loading");
                 
                 float ratio = ((float)currentIndex / totalFileCount);
+
                 titleView.UpdateLoadingText(
                     string.Format("")
                 );
@@ -645,11 +646,12 @@ namespace com.snowballs.SWHJ.presenter
                    // this.prePosition = this.position;
 
                     float ratio = (float)this.position / (float)this.assetList.totalSize;
+
                     titleView.downloadGaugeBar.UpdateLoadingRatioGauge(ratio);
                 }
                 else
                 {
-                    Debug.Log("OnData Fail");
+                    SBDebug.Log("OnData Fail");
                 }
 
                 return true;

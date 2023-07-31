@@ -26,7 +26,11 @@ public class GaugeBar : MonoBehaviour
 
     public void UpdateLoadingRatioGauge(float ratio)
     {
-        this.loadingMsg.text = ratio.ToString("0.#%");
+        float value = ratio * 100f;
+
+        value = Mathf.Clamp(value, 0f, 100f);
+
+        this.loadingMsg.text = (value == 0) ? "0%" : string.Format("{0:0.#}%", value);
         this.gaugeBarImage.fillAmount = ratio;
     }
 
