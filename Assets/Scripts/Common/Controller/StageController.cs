@@ -1981,18 +1981,21 @@ public class StageController : BaseController
 
                     await UniTask.Delay(TimeSpan.FromSeconds(0.8f));
 
-                    // 카드스킬블록을 제거하고
-                    BlockController controller13 = this.FindBlockController(me.block);
-                    if (null != controller13)
+                    foreach (Cell cell in result2.cells)
                     {
                         GameObject skillBlockExplodePrefab = IngameEffectPrefabLoader.Instance.GetSkillBlockExplosionPrefab();
                         GameObject skillBlockExplodeObj = Instantiate(skillBlockExplodePrefab);
                         
-                        skillBlockExplodeObj.transform.position = controller13.transform.position;
+                        skillBlockExplodeObj.transform.position = this.FindBlockController(cell.block).transform.position;
                         
                         SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
                         selfDestroy.interval = 1.4f;
-                        
+                    }
+                    
+                    // 카드스킬블록을 제거하고
+                    BlockController controller13 = this.FindBlockController(me.block);
+                    if (null != controller13)
+                    {
                         await controller13.Explode();
                     }
 
