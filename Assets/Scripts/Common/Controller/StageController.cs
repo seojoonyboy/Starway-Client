@@ -1951,9 +1951,10 @@ public class StageController : BaseController
                         SkillBlockEffectView skillBlockEffectView =
                             bc.GetComponentInChildren<SkillBlockEffectView>();
                         
-                        GetComponent<InGameController>()
-                            .CardViews[skillBlockEffectView.cardSlotIndex]
-                            .DeActiveGlowEffect();
+                        IngameCardSmallView smallView = GetComponent<InGameController>()
+                            .CardViews[skillBlockEffectView.cardSlotIndex];
+                        smallView.DeActiveGlowEffect();
+                        smallView.GrayCard();
                         
                         GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
                         GameObject effectObj = Instantiate(effect, blockController.transform);
@@ -2265,6 +2266,9 @@ public class StageController : BaseController
                         if (null != cell.block && BlockType.Trophy == cell.block.type) {
                             if (this.stage.ClearCountdown(ClearType.Throphy))
                             {
+                                CommonProcessController.MuteEffectSound("Ingame", 0);
+                                CommonProcessController.PlayEffectSound("Ingame", 20);
+                                
                                 await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
                                 //yield return new WaitForSeconds(0.4f);
                                 BlockController controller = this.FindBlockController(cell.block);
@@ -2411,7 +2415,7 @@ public class StageController : BaseController
                                     Block block = this.stage.cells[r, c].block;
                                     if (null != block) { // && BlockAttr.Movable == block.attr)
                                         srcCells.Add(block.ToString(), this.stage.cells[r, c]);
-                                        SBDebug.Log("SJW srcCells add : " + block.ToString());
+                                        // SBDebug.Log("SJW srcCells add : " + block.ToString());
                                         // NOTE: 강제로 floating 상태를 벗어나게 해준다.
                                         block.state = BlockState.Fixed;
                                     }

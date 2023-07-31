@@ -158,9 +158,19 @@ public class IngameCardSmallView : CardView
     public void SetUsedState()
     {
         this.isUsed = true;
+    }
+
+    public void GrayCard()
+    {
         this.skillIcon.material = this.inGameController.MaterialGrey;
         this.background.material = this.inGameController.MaterialGrey;
+        this.backgroundSub.material = this.inGameController.MaterialGrey;
         this.artist.material = this.inGameController.MaterialGrey;
+        this.decoration.material = this.inGameController.MaterialGrey;
+        this.LT.material = this.inGameController.MaterialGrey;
+        this.RT.material = this.inGameController.MaterialGrey;
+        this.LB.material = this.inGameController.MaterialGrey;
+        this.RB.material = this.inGameController.MaterialGrey;
     }
 
     public string GetCardSkillDesc()
