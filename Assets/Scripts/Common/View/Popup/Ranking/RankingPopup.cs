@@ -18,22 +18,15 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private RankingItemView myRankView;
-    [SerializeField] private GameObject sceneAppearEffectImage;
     [SerializeField] private GameObject blur;
-
-    public GameObject sceneAppear => sceneAppearEffectImage;
+    
 
     public static RankPlayerDto _player = null;
     public new class Params : Popup.Params
     {
         public RankDto rankDto;
     }
-
-    private void Start()
-    {
-        //MoveEffect.PopupFadeEffect(sceneAppearEffectImage,1f);
-    }
-
+    
     public override void OnOpen()
     {
         base.OnOpen();
