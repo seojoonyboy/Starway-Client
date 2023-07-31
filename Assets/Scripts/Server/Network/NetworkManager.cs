@@ -71,7 +71,7 @@ namespace Snowballs.Network
 					listSrc.TrySetResult(files);
 				});
 				FileDto[] files = await listSrc.Task;
-				int fileCount = 1;
+				int fileCount = 0;
 				foreach (FileDto file in files)
 				{
 					// SBDebug.Log("TestAssetLoader 01 : " + file.filename);
@@ -165,9 +165,10 @@ namespace Snowballs.Network
 								break;
 						}
 
-						// 데이터 업데이트때도 잘 되는지 확인 필요. 
+						// 데이터 업데이트때도 잘 되는지 확인 필요. 		
 						fileCount++;
 						progress?.Invoke(fileCount, files.Length);
+
 					}
 					//내가 갖고 있는 파일인 경우
 					else
