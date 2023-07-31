@@ -46,7 +46,7 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
-        const float cellHeight = 100.0f;
+        const float cellHeight = 140.0f;
         return cellHeight;
     }
     public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
