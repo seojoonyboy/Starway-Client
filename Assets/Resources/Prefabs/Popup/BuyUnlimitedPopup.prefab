@@ -131,11 +131,11 @@ MonoBehaviour:
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
   item: {fileID: 5220318271286672253}
-  buttonIconImage: {fileID: 0}
-  buyButtonText: {fileID: 0}
-  price: {fileID: 0}
-  packageItem: {fileID: 0}
-  revokeText: {fileID: 0}
+  buttonIconImage: {fileID: 8954717732464322833}
+  buyButtonText: {fileID: 4371531666536516782}
+  price: {fileID: 6934790608839540908}
+  packageItem: {fileID: 2005769587221641387}
+  revokeText: {fileID: 6069356326861316407}
 --- !u!1 &209031806393442814
 GameObject:
   m_ObjectHideFlags: 0
