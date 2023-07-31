@@ -1340,12 +1340,7 @@ MonoBehaviour:
   remainTimeText: {fileID: 7056976319934913112}
   goodsPriceText: {fileID: 287153023606473340}
   missionHeaderText: {fileID: 4653833217344323551}
-  mainImage: {fileID: 0}
   packageBanner: {fileID: 9205189690545718061}
-  mainDescImagePools:
-  - {fileID: 21300000, guid: 5e167f2ca7f224d44bd4b19a9a3a84a3, type: 3}
-  - {fileID: 21300000, guid: 9a372bb2302f9a843bb33243e77d4d20, type: 3}
-  - {fileID: 21300000, guid: 99494107469c3ae41bd74d39febc4fc2, type: 3}
   missionIcons:
   - {fileID: 8151747132135105651}
   - {fileID: 1517596827347644140}
@@ -3158,7 +3153,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1647038661352429965
 RectTransform:
   m_ObjectHideFlags: 0
