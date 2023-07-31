@@ -70,7 +70,7 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
 
     public float GetCellViewSize(EnhancedScroller scrollerParam, int dataIndex)
     {
-        const float idCardCellHeight = 70.0f;
+        const float idCardCellHeight = 90.0f;
 
         return idCardCellHeight;
     }
