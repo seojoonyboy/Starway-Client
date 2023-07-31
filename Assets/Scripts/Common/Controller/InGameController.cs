@@ -939,16 +939,11 @@ public class InGameController : BaseController
 
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-        //이어하기에 따른 골드 소모 처리
-        int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
-            .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
-        Debug.Log("GameStage.BuyChance buyNo : " + buyNo);
-
         int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
         int beforeCurrency = GameStorage.PlayerStorage.GetCurrencyItemValue((PaymentItem)itemProductionCode);
 
         //프로토콜을 보내기 이전에 전여 재화 검사
-        if (playerStorage.Gold < priceValue)
+        if (beforeCurrency < priceValue)
         {
             LoadingIndicator.Hide();
 
@@ -972,6 +967,11 @@ public class InGameController : BaseController
                 return;
             }
         }
+        
+        //이어하기에 따른 골드 소모 처리
+        int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>()
+            .GetStagePurchaseCounting(stagePurchaseInfoCode).total + 1;
+        Debug.Log("GameStage.BuyChance buyNo : " + buyNo);
         
         StageChanceDto stageChanceDto =
             new StageChanceDto(
