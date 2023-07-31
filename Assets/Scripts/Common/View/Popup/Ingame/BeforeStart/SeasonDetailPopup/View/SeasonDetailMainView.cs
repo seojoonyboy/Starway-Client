@@ -141,6 +141,10 @@ public class SeasonDetailMainView : View
             // 해당 리스트, 배열의 아이템 인덱스 값.
             //  int index = cell.Di + dataIndex;
             return this.GetMyCardThemeCellViewParam(dataIndex, buffThemeList);
+        }, (dataIndex) =>
+        {
+            return GameStorage.ThemeStorage.ThemeInfoMap[buffThemeList[dataIndex].BuffTheme].CardItems.Count;
+            //GameStorage.ThemeStorage.ThemeSortList[dataIndex].CardItems.Count;
         });
 
 
