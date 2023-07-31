@@ -549,6 +549,7 @@ public class AudioController : MonoBehaviour
                 if (Application.platform == RuntimePlatform.Android)
                 {
                     UnityWebRequest unityWebRequest = UnityWebRequest.Get(filePath);
+                    unityWebRequest.SendWebRequest();
                     while (!unityWebRequest.isDone) { }
 
                     data = unityWebRequest.downloadHandler.text;
@@ -558,6 +559,7 @@ public class AudioController : MonoBehaviour
                     SBDebug.Log("Audio Controller iOS 01");
                     SBDebug.Log("Audio Controller iOS filePath : " + filePath);
                     UnityWebRequest unityWebRequest = UnityWebRequest.Get(filePath);
+                    unityWebRequest.SendWebRequest();
                     while (!unityWebRequest.isDone) { }
                     SBDebug.Log("Audio Controller iOS 02");
                     data = unityWebRequest.downloadHandler.text;
