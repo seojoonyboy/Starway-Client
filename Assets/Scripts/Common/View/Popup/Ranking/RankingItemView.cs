@@ -99,21 +99,26 @@ public class RankingItemView : EnhancedScrollerCellView
 
     public void MyRank()
     {
-        if (this.Data.myRankNum)
+        switch (CommonProcessController.GetNameString())
         {
-           
-           
-            ColorUtility.TryParseHtmlString("#E89B15", out color);
-            starwayHeader.color = color;
-            levelHeader.color = color;
-        }
-        else
-        {
-            
-            ColorUtility.TryParseHtmlString("#EAC955", out color);
-            starwayHeader.color = color;
-            levelHeader.color = color;
+            case CommonProcessController.KWONEUNBIINFO:
 
+                break;
+
+            default:
+                if (this.Data.myRankNum)
+                {
+                    ColorUtility.TryParseHtmlString("#E89B15", out color);
+                    starwayHeader.color = color;
+                    levelHeader.color = color;
+                }
+                else
+                {
+                    ColorUtility.TryParseHtmlString("#EAC955", out color);
+                    starwayHeader.color = color;
+                    levelHeader.color = color;
+                }
+                break;
         }
 
         if(this.Data.myRankBG)

@@ -70,7 +70,8 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         {
             if(players.Length > 10)
             {
-                blur.gameObject.SetActive(true);
+                if(blur != null)
+                    blur.gameObject.SetActive(true);
             }
             for (int i = 0; i < players.Length; i++)
             {
