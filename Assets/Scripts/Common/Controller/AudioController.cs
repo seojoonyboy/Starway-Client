@@ -553,22 +553,37 @@ public class AudioController : MonoBehaviour
 
                     data = unityWebRequest.downloadHandler.text;
                 }
+                else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                {
+                    SBDebug.Log("Audio Controller iOS 01");
+                    SBDebug.Log("Audio Controller iOS filePath : " + filePath);
+                    UnityWebRequest unityWebRequest = UnityWebRequest.Get(filePath);
+                    while (!unityWebRequest.isDone) { }
+                    SBDebug.Log("Audio Controller iOS 02");
+                    data = unityWebRequest.downloadHandler.text;
+                }
                 else
                 {
                     data = File.ReadAllText(filePath);
                 }
                 
+                SBDebug.Log("Audio Controller 03");
                 var jArray = JArray.Parse(data);
+                SBDebug.Log("Audio Controller 04");
                 foreach (JObject item in jArray)
                 {
                     string id = item.GetValue("id").ToString();
                     string keyName = item.GetValue("keyName").ToString();
                     string path = item.GetValue("path").ToString().Split('.')[0];
 
+                    SBDebug.Log("Audio Controller id : " + id);
+                    SBDebug.Log("Audio Controller keyName : " + keyName);
+                    SBDebug.Log("Audio Controller path : " + path);
+                    
                     AudioSheetData audioSheetData = new AudioSheetData(id, keyName, path);
                     dataList.Add(audioSheetData);
                 }
-                    
+                
                 this.audioDict.Add(sheetName, dataList);
             }
             return true;

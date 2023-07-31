@@ -60,9 +60,11 @@ namespace com.snowballs.SWHJ.presenter
         [SerializeField] private GameObject reRank;
         [SerializeField] private RawImage buttonimage;
 
-        [SerializeField] private GameObject box;
+        [SerializeField] private GameObject box;        
 
         public ParticleSystem particle;
+        public Sprite[] rankImage;
+        public Image rank_img;
 
         public GameObject keyStart => this.gameStart;
         public GameObject keyEnd => this.box;
@@ -180,6 +182,8 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
 
+
+            LanguageRank(GameStorage.UserAccountLanguage);
             this.CheckScoreModeButtonState();
             
             LobbyView lobbyView = mainSceneView as LobbyView;
@@ -2665,6 +2669,18 @@ namespace com.snowballs.SWHJ.presenter
             p.bottomTitle = LocaleController.GetMissionLocale(7);     
             p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
             Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });            
+        }
+
+        public void LanguageRank(Language language)
+        {
+            if(language == Language.ko)
+            {
+                rank_img.sprite = rankImage[0];
+            }
+            else
+            {
+                rank_img.sprite = rankImage[1];
+            }
         }
     }
 }
