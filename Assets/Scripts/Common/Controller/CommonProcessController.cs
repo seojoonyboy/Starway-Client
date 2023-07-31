@@ -1245,6 +1245,13 @@ public static class CommonProcessController
                 url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswateez";  // 에이티즈.
 #endif
                 break;
+            case KWONEUNBI:
+#if UNITY_IOS
+				url = "https://apps.apple.com/app/id6450202251"; // 권은비.
+#elif UNITY_ANDROID
+                url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkwoneb";  // 권은비
+#endif
+                break;
         }
 
         return url;

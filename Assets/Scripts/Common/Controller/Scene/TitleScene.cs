@@ -320,8 +320,18 @@ namespace com.snowballs.SWHJ.presenter
 
             TitleView titleView = mainSceneView as TitleView;
             var networkManager = GameScene.Instance.NetworkManager;
-            
-            titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.TWO);
+
+            bool isSetSubLoadingCenterText = false;
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    break;
+
+                default:
+                    titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.TWO);
+                    break;
+            }
 
             networkManager.TestAssetLoader((isScoreModeFileUpdated) =>
             {
@@ -336,6 +346,19 @@ namespace com.snowballs.SWHJ.presenter
             },
             (currentIndex, totalFileCount) =>
             {
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        if (!isSetSubLoadingCenterText)
+                        {
+                            titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.TWO);
+                            isSetSubLoadingCenterText = true;
+                        }
+                        break;
+
+                    default:                 
+                        break;
+                }
                 titleView.downloadGaugeBar.gameObject.SetActive(true);
                 titleView.downloadGaugeBar.UpdateSubLoadingLeftText("Loading");
                 
