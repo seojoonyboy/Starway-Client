@@ -822,7 +822,7 @@ MonoBehaviour:
   padding:
     m_Left: 2
     m_Right: 2
-    m_Top: 4
+    m_Top: 35
     m_Bottom: 4
   loop: 0
   loopWhileDragging: 1
