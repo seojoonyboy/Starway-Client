@@ -1166,8 +1166,29 @@ namespace com.snowballs.SWHJ.presenter
             // 테스트용 
 
             //Popup.Load("Profile/testProfile", p, (popup, result) => { });
-            Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+            ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            int equipedProfile = playerStorage.EquipedProfile;
+
+                var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
+
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+           // var imagePath = TextureController.GetTexturePath();
+            pathList.Add(downloadPath);
+
+            LoadingIndicator.Show();
+            TextureController.PreloadTexture(pathList, (result) =>
+            {
+                LoadingIndicator.Hide();
+                Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
+                });
             });
+
+           
 
         }
 

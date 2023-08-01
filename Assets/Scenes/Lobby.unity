@@ -5867,10 +5867,6 @@ MonoBehaviour:
   bt_rank_rank_2: {fileID: 379076156}
   bt_rank_effect_act_01: {fileID: 379076157}
   bt_rank_effect_act_02: {fileID: 379076154}
-  rankImage:
-  - {fileID: 21300000, guid: d9d37ce29afbc344d9c9f7cfb0791dab, type: 3}
-  - {fileID: 21300000, guid: 47d72f9d5f42dd24384f98b69f3e9f54, type: 3}
-  rank_img: {fileID: 2007725616}
   animDuration: 0.65
 --- !u!225 &289044071
 CanvasGroup:
@@ -16727,7 +16723,7 @@ PrefabInstance:
     - target: {fileID: 5145621456073323016, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_Texture
       value: 
-      objectReference: {fileID: 2800000, guid: c1e98d4fab599434794df0b2d8aaf3c9, type: 3}
+      objectReference: {fileID: 2800000, guid: d77a9ae120c563f4a8275f4de9518e06, type: 3}
     - target: {fileID: 5690429020486307433, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -16754,11 +16750,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5690429020486307433, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 313
+      value: 330
       objectReference: {fileID: 0}
     - target: {fileID: 5690429020486307433, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 207
+      value: 220
       objectReference: {fileID: 0}
     - target: {fileID: 5690429020486307433, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_AnchoredPosition.x
