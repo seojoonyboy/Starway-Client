@@ -591,6 +591,9 @@ namespace com.snowballs.SWHJ.presenter
                             {
                                 //SBDebug.Log("SDJ BB");
                                 // 비동기로 압축을 푼다.
+
+                                titleView.downloadGaugeBar.UpdateSubLoadingRightText("1/1");
+
                                 await Task.Run(() => UnZipFiles(zipFile, AssetPathController.PATH_FOLDER_ASSETS.ToString(), this.zipPassword, true), tokenSource.Token);
                                 //SBDebug.Log("SDJ CC");
                                 // config.json 파일을 읽어서 삭제해야할 파일의 목록을 얻어 삭제해준다.
