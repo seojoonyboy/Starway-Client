@@ -55,7 +55,7 @@ namespace com.snowballs.SWHJ.client.view
                     GoodsView.Instance.SetCanvasModal();
                 }
 
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(670, 83);
             }
             else
             {
