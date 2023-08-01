@@ -32,7 +32,8 @@ public class MailBoxItemView : EnhancedScrollerCellView
     [SerializeField] private Button receiveBtn, moveBtn, viewBtn;
 
     [SerializeField] private TextMeshProUGUI receiveText, moveText, viewText;
-
+    [SerializeField] private FlowTitle flowTitle;
+    
     private bool isPostItem;
     private PostDto postDto;
     private MailBoxPopup _popup;
@@ -184,7 +185,8 @@ public class MailBoxItemView : EnhancedScrollerCellView
 
     private void InitTextUI(PostDto postDto)
     {
-        this.headerText.text = postDto.title;
+        this.flowTitle.SetText(postDto.title);
+        // this.headerText.text = postDto.title;
         this.context.text = postDto.content;
     }
 
