@@ -531,11 +531,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
   - {fileID: 21300000, guid: 34f51f8274e14d74d99aa98443061e1c, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!1 &823845250565430760
 GameObject:
   m_ObjectHideFlags: 0
@@ -1272,7 +1272,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8850f34c93446734f8b2f4a843e31e3c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

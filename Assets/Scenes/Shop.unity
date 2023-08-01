@@ -2577,7 +2577,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -30, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &192150004
 CanvasRenderer:
@@ -2600,10 +2600,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &192150006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3122,7 +3122,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -39.999996, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &215058237
 MonoBehaviour:
@@ -3137,10 +3137,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &215058238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7182,7 +7182,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -30, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &388164877
 CanvasRenderer:
@@ -7205,10 +7205,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &388164879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7276,7 +7276,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -30, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &388759265
 CanvasRenderer:
@@ -7299,10 +7299,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &388759267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10518,7 +10518,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -30, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &621436932
 MonoBehaviour:
@@ -10533,10 +10533,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &621436933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12069,7 +12069,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -39.999996, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &692442144
 MonoBehaviour:
@@ -12084,10 +12084,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &692442145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13701,7 +13701,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -39.999996, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &760101885
 MonoBehaviour:
@@ -13716,10 +13716,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &760101886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18752,7 +18752,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -30, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1015344236
 CanvasRenderer:
@@ -18775,10 +18775,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &1015344238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19231,7 +19231,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -39.999996, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1059551013
 MonoBehaviour:
@@ -19246,10 +19246,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &1059551014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20781,7 +20781,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -39.999996, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1155725563
 MonoBehaviour:
@@ -20796,10 +20796,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &1155725564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21317,7 +21317,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -30, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1170873181
 CanvasRenderer:
@@ -21340,10 +21340,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &1170873183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30707,7 +30707,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 540, y: -0}
+  m_AnchoredPosition: {x: 540, y: 0}
   m_SizeDelta: {x: 1001, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1551050760
@@ -31372,7 +31372,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: -39.999996, y: 1}
-  m_SizeDelta: {x: 85, y: 72}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1603351275
 MonoBehaviour:
@@ -31387,10 +31387,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 295957aa81ab7d944b0d7f1447f8a5a5, type: 3}
-  - {fileID: 21300000, guid: 100a426844025154087d3b427d604e2e, type: 3}
-  - {fileID: 21300000, guid: 2646b7957041da84e890a17931d2e741, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
+  - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
+  - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
 --- !u!114 &1603351276
 MonoBehaviour:
   m_ObjectHideFlags: 0
