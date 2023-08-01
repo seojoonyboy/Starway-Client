@@ -62,7 +62,7 @@ MonoBehaviour:
   cellIdentifier: 
   background: {fileID: 2630529004025067246}
   profile: {fileID: 210499185699685266}
-  baseProfile: {fileID: 2800000, guid: ff53bd10b316c3e42b0b0d76738e6815, type: 3}
+  baseProfile: {fileID: 2800000, guid: d77a9ae120c563f4a8275f4de9518e06, type: 3}
   rankTopImage: {fileID: 4394548662316960730}
   rankTopSprites: {fileID: 5384678098462475863}
   rank: {fileID: 4770248057863197283}
@@ -109,7 +109,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -265, y: 0}
+  m_AnchoredPosition: {x: -245, y: -2.2}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2308770502979233785
@@ -223,8 +223,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 313, y: 207}
+  m_AnchoredPosition: {x: 8, y: -0.2}
+  m_SizeDelta: {x: 443.6, y: 291.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2631081596144345119
 CanvasRenderer:
@@ -705,7 +705,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -6, y: 8}
-  m_SizeDelta: {x: 313, y: 207}
+  m_SizeDelta: {x: 385, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7162555678880234709
 CanvasRenderer:

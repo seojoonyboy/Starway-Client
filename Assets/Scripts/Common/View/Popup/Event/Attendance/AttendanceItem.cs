@@ -163,6 +163,8 @@ public class AttendanceItem : MonoBehaviour
             
             this.openEffect.SetActive(true);
             
+            yield return new WaitForSeconds(1.0f);
+            
             mainImage.sprite = Sprite.Create(
                 this.frontCardImageTexture, 
                 new Rect(0.0f, 0.0f, this.frontCardImageTexture.width, this.frontCardImageTexture.height), 

@@ -32,16 +32,17 @@ public class SwitchToggle : MonoBehaviour
     {
         toggle = GetComponent<Toggle>();
 
-        if (uiHandleRectTransform == null)
-            return;
+        if (uiHandleRectTransform != null)
+        {
 
-        handlePosition = uiHandleRectTransform.anchoredPosition;
+            handlePosition = uiHandleRectTransform.anchoredPosition;
 
-        backgroundImage = uiHandleRectTransform.parent.GetComponent<Image>();
-        handleImage = uiHandleRectTransform.GetComponent<Image>();
+            backgroundImage = uiHandleRectTransform.parent.GetComponent<Image>();
+            handleImage = uiHandleRectTransform.GetComponent<Image>();
 
-        backgroundDefaultColor = backgroundImage.color;
-        handleDefaultColor = handleImage.color;
+            backgroundDefaultColor = backgroundImage.color;
+            handleDefaultColor = handleImage.color;
+        }
 
         toggle.onValueChanged.AddListener(OnSwitch);
 
@@ -121,8 +122,11 @@ public class SwitchToggle : MonoBehaviour
         }
         else
         {
-            this.ascendButtonObj.SetActive(on);
-            this.descendButtonObj.SetActive(!on);
+            if(ascendButtonObj != null)
+                this.ascendButtonObj.SetActive(on);
+
+            if (descendButtonObj != null)
+                this.descendButtonObj.SetActive(!on);
         }
     }
 
@@ -143,8 +147,11 @@ public class SwitchToggle : MonoBehaviour
         }
         else
         {
-            this.ascendButtonObj.SetActive(on);
-            this.descendButtonObj.SetActive(!on);
+            if (ascendButtonObj != null)
+                this.ascendButtonObj.SetActive(on);
+
+            if (descendButtonObj != null)
+                this.descendButtonObj.SetActive(!on);
         }
     }
 

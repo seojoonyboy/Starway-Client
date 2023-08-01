@@ -115,7 +115,8 @@ namespace com.snowballs.SWHJ.client.view
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
-                    SetSwtchButton(type);
+                    //SetSwtchButton(type);
+                    SetSwitchToggle(type);
                     break;
                 default:
                     SetSwitchToggle(type);
