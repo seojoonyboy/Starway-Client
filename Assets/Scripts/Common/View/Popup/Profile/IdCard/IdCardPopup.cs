@@ -9,7 +9,7 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
 {
     public static IdCardPopup instance;
     
-    private const int numberOfCellsPerRow = 3;
+    private const int numberOfCellsPerRow = 2;
 
     [Header("EnhancedScroll")]
     [SerializeField] private EnhancedScroller scroller;
@@ -70,7 +70,7 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
 
     public float GetCellViewSize(EnhancedScroller scrollerParam, int dataIndex)
     {
-        const float idCardCellHeight = 90.0f;
+        const float idCardCellHeight = 120.0f;
 
         return idCardCellHeight;
     }
