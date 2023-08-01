@@ -66,7 +66,7 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   heart: {fileID: 5220318271286672253}
   heartCount: {fileID: 3760743915165719925}
-  buttonResourceIconImage: {fileID: 0}
+  buttonResourceIconImage: {fileID: 7782386864533784444}
   buyButtonText: {fileID: 8811827189512627108}
   price: {fileID: 8215557148599230572}
   packageItem: {fileID: 1679685173923318083}
@@ -1616,6 +1616,14 @@ PrefabInstance:
     - target: {fileID: 6545102745700742912, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_Name
       value: Package
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633425834797473588, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8407712530593530256}
+    - target: {fileID: 6633425834797473588, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickBuyRecommend
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
