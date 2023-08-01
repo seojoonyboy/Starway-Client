@@ -61,7 +61,9 @@ public class BoosterItemView : MonoBehaviour
         public DateTime endTime;
 
         public Action refresh;
-
+        
+        public WWWFile.DownloadPath mainIconPath;
+        
         public List<Popup> hideListPopup;
     }
 
@@ -216,6 +218,7 @@ public class BoosterItemView : MonoBehaviour
 
     public void OnRefresh(Params p)
     {
+        this.icon.SetTexture(p.mainIconPath);
         this.parmBuffer = p;
         
         this.hasItem = p.amount > 0;

@@ -109,6 +109,10 @@ public class ResultFailPopup : Popup
             BoosterItemView.Params p = new BoosterItemView.Params();
             p.code = codes[i];
             p.amount = amounts[i];
+            
+            if(i == 0) p.mainIconPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemResource[5]);
+            else if(i == 1) p.mainIconPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemResource[6]);
+            else if(i == 2) p.mainIconPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemResource[7]);
 
             p.hideListPopup = new List<Popup>();
             p.hideListPopup.Add(this);
