@@ -580,8 +580,8 @@ MonoBehaviour:
   buyObj: {fileID: 9070122607893674548}
   numberObj: {fileID: 121812010013689112}
   numberValue: {fileID: 6611954628926059199}
-  onImage: {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
-  offImage: {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
+  onImage: {fileID: 21300000, guid: 7866ee609c5034d4e97ed86109ec21bd, type: 3}
+  offImage: {fileID: 21300000, guid: 7866ee609c5034d4e97ed86109ec21bd, type: 3}
   unlimited: {fileID: 8232519593092052534}
   remainingTime: {fileID: 7974453057213925981}
   button: {fileID: 1198994969956592659}
@@ -599,8 +599,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
-  - {fileID: 21300000, guid: 9ef7475f6fcdc9847b78cf39928dae0b, type: 3}
+  - {fileID: 21300000, guid: 7866ee609c5034d4e97ed86109ec21bd, type: 3}
+  - {fileID: 21300000, guid: 7866ee609c5034d4e97ed86109ec21bd, type: 3}
 --- !u!1 &6100850667759910856
 GameObject:
   m_ObjectHideFlags: 0
@@ -1112,7 +1112,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -2.3, y: 1.8}
   m_SizeDelta: {x: 47, y: 47}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1708213092545270969
