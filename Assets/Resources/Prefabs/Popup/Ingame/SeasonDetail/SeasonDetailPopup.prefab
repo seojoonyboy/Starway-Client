@@ -8269,11 +8269,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5652779191562652666, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 388.6
+      value: 385
       objectReference: {fileID: 0}
     - target: {fileID: 5652779191562652666, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 251.7
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 5652779191562652666, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
       propertyPath: m_AnchoredPosition.x
