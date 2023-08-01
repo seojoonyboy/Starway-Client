@@ -22,6 +22,7 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
     [SerializeField] private int screenMaxCount;
+    [SerializeField] private double maxCount;
 
     public enum EVENT
     {
@@ -41,6 +42,7 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
         // EnhancedScroller이 만들어 지고 나서 EndDataIndex를 가져오기 위해
         yield return null;
         this.screenMaxCount = this.scroller.EndDataIndex * Profile.numberOfCellsPerRow;
+        this.maxCount = System.Math.Truncate(this.scroller.ScrollRectSize / 180) * Profile.numberOfCellsPerRow;
     }
     public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(ProfileAssist.instance.shareData.Count / (float)Profile.numberOfCellsPerRow);
 
@@ -70,6 +72,6 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
     }
     public void SetShadow(List<ProfileAssist.Params> info)
     {
-        this.shadowImage.SetActive(info.Count > this.screenMaxCount);
+        this.shadowImage.SetActive(info.Count > this.screenMaxCount && (maxCount < this.screenMaxCount));
     }
 }
