@@ -3425,16 +3425,16 @@ RectTransform:
   m_GameObject: {fileID: 5952429412370742042}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 55510682617352061}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 75.9, y: 8.5}
-  m_SizeDelta: {x: 58.3099, y: 57.1437}
+  m_AnchoredPosition: {x: 36, y: -0}
+  m_SizeDelta: {x: 75, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5680428541885342786
 CanvasRenderer:
@@ -3464,7 +3464,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1086728488df21441a7655760abea758, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9faff8fdc6dd01042af0ca370d475bbf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3717,8 +3717,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2913cfd0a60b76f40bca9d6825d2e148, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 38943e203e8439648b5310863d6e3884, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -6809,6 +6809,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BoosterItemView2
       objectReference: {fileID: 0}
+    - target: {fileID: 6826438070459954527, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 73b3f9010083b4672a418c937b0c9f97, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
 --- !u!114 &1622594251669092611 stripped
@@ -7337,6 +7341,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BoosterItemView1
       objectReference: {fileID: 0}
+    - target: {fileID: 6826438070459954527, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 789956b7f7ec645ed972da0efa3b113a, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
 --- !u!224 &3488437133560458907 stripped
@@ -9094,6 +9102,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BoosterItemView3
       objectReference: {fileID: 0}
+    - target: {fileID: 6826438070459954527, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 115a85976b5ad4c3ebb81c1e4092ed82, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f970ae2126a8ad4b8545680dbfe01f0, type: 3}
 --- !u!224 &8250242350995497078 stripped
