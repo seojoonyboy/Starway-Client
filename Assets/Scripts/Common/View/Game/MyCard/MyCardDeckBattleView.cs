@@ -88,8 +88,8 @@ namespace com.snowballs.SWHJ.client.view
         }
         public void Start()
         {
-            // this.autoText.text = LocaleController.GetSystemLocale(152);
-            // this.releaseText.text = LocaleController.GetSystemLocale(153);
+            this.autoText.text = LocaleController.GetSystemLocale(152);
+            this.releaseText.text = LocaleController.GetSystemLocale(153);
         }
 
         public void Refresh(Param param)
