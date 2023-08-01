@@ -15,6 +15,7 @@ using com.snowballs.SWHJ.presenter;
 using System.Net;
 using com.snowballs.SWHJ.type;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace Snowballs.Network
 {
@@ -52,6 +53,8 @@ namespace Snowballs.Network
 		private AccessDto accessData;
 		private int assetLoadRetryCount = 0;
 
+		public Dictionary<FileDto, bool> assetFiles = new Dictionary<FileDto, bool>();
+
 		public async void TestAssetLoader(Action<bool> callback, Action<int, int> progress, Action<FileDto> targetToDownload = null)
 		{
 			bool isScoreModeFileUpdated = false;
@@ -72,12 +75,33 @@ namespace Snowballs.Network
 				});
 				FileDto[] files = await listSrc.Task;
 				int fileCount = 0;
+
+				int newFileCount = 0;
+
+				assetFiles.Clear();
+
+				await Task.Run(() =>
+				{
+					foreach (FileDto file in files)
+					{
+						if (!playerSheetStorage.IsFileExist(file.filename, file.createdAt))
+						{
+							assetFiles.Add(file, false);
+							newFileCount ++;
+						}
+						else
+                        {
+							assetFiles.Add(file, true);
+						}
+					}
+				});
+
 				foreach (FileDto file in files)
 				{
 					// SBDebug.Log("TestAssetLoader 01 : " + file.filename);
 
 					//내가 갖고있지 않은 파일인 경우
-					if (!playerSheetStorage.IsFileExist(file.filename, file.createdAt))
+					if (!assetFiles[file])
 					{
 						SBDebug.Log("<color=green>Update file.filename : </color>" + file.filename);
 						SBDebug.Log("<color=green>Update file.name : </color>" + file.name);
@@ -167,7 +191,7 @@ namespace Snowballs.Network
 
 						// 데이터 업데이트때도 잘 되는지 확인 필요. 		
 						fileCount++;
-						progress?.Invoke(fileCount, files.Length);
+						progress?.Invoke(fileCount, newFileCount);
 
 					}
 					//내가 갖고 있는 파일인 경우
