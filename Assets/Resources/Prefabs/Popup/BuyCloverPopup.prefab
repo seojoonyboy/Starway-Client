@@ -67,11 +67,11 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   cloverImage: {fileID: 5220318271286672253}
   cloverCount: {fileID: 3760743915165719925}
-  buttonResourceIconImage: {fileID: 0}
-  buyButtonText: {fileID: 0}
-  price: {fileID: 0}
-  packageItem: {fileID: 0}
-  revokeText: {fileID: 0}
+  buttonResourceIconImage: {fileID: 6696387338425661021}
+  buyButtonText: {fileID: 2191545868492421464}
+  price: {fileID: 6257223473788221458}
+  packageItem: {fileID: 5597980387544934536}
+  revokeText: {fileID: 170932538356674836}
 --- !u!1 &702377977983542899
 GameObject:
   m_ObjectHideFlags: 0
@@ -1060,7 +1060,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1753,8 +1753,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+--- !u!114 &170932538356674836 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1665182838665563389, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+  m_PrefabInstance: {fileID: 1532539734481632745}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &4983510838130620358 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5795095266057472559, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
   m_PrefabInstance: {fileID: 1532539734481632745}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5597980387544934536 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6409934279291884897, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
+  m_PrefabInstance: {fileID: 1532539734481632745}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f6ae4597acefb94c8cab4994a73b4ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

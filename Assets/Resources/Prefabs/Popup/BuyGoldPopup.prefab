@@ -227,8 +227,8 @@ MonoBehaviour:
   - {fileID: 7183764447196887819}
   - {fileID: 2581260026460466397}
   - {fileID: 677250839664832021}
-  packageItem: {fileID: 0}
-  revokeText: {fileID: 0}
+  packageItem: {fileID: 4144148907285934871}
+  revokeText: {fileID: 8533682225775897227}
 --- !u!1 &529915621623404879
 GameObject:
   m_ObjectHideFlags: 0
@@ -6029,8 +6029,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BuyHeartPopup, Assembly-CSharp
+      - m_Target: {fileID: 5700063160434389035}
+        m_TargetAssemblyTypeName: BuyGoldPopup, Assembly-CSharp
         m_MethodName: OnClickBuyRecommend
         m_Mode: 1
         m_Arguments:
