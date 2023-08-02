@@ -738,6 +738,8 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnSelectCardAutoExp(GameObject go)
         {
+            var myGoldAmount = (int)GameStorage.PlayerStorage.Gold;
+
             SBDebug.Log("OnSelectCardAutoExp");
 
             var data = this.selectedCard.ArtistLevelUpInfoData;
@@ -755,6 +757,10 @@ namespace com.snowballs.SWHJ.presenter
 
             var myItem = GameStorage.PlayerStorage.PlayerItem;
 
+            //이전 선택정보를 날려준다.
+            foreach (VariationItemDto itemDto in useLevelItem) { itemDto.count = 0; }
+            preExp = 0;
+            
             for (int i = 0; i < data.Count; i++)
             {
                 // max 값이면 리턴.
@@ -766,10 +772,15 @@ namespace com.snowballs.SWHJ.presenter
                 if (myItem.ContainsKey(data[i].LevelUpItem))
                 {
                     // var levelItem = levelItems.Find(x => x.code == data[i].LevelUpItem);
+                    
+                    int tokenCost = data[i].UseItemValue;
+                    int maxAvailableTokenAmount = (int)(myGoldAmount / tokenCost);
+                    if (maxAvailableTokenAmount > myItem[data[i].LevelUpItem].value)
+                    {
+                        maxAvailableTokenAmount = (int)myItem[data[i].LevelUpItem].value;
+                    }
 
-                    int CountValue = (int)myItem[data[i].LevelUpItem].value - (int)useLevelItem.Find(x => x.code == data[i].LevelUpItem).count;
-
-                    for (int j = 1; j <= CountValue; j++)
+                    for (int j = 1; j <= maxAvailableTokenAmount; j++)
                     {
                         useLevelItem.Find(x => x.code == data[i].LevelUpItem).count += 1;
 
@@ -792,6 +803,8 @@ namespace com.snowballs.SWHJ.presenter
                             isOverExp = false;
                         }
                     }
+
+                    myGoldAmount -= maxAvailableTokenAmount * tokenCost;
                 }
             }
 

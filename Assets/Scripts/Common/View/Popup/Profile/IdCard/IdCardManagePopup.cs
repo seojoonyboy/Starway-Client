@@ -20,7 +20,7 @@ public class IdCardManagePopup : Popup
     {
         public Int32 idCode;
         public Int32 desLocale;
-        public int idIndex;
+        public int orderIndex;
         public bool isLocked;
         public bool isEquipped;
         public WWWFile.DownloadPath path;
@@ -28,9 +28,7 @@ public class IdCardManagePopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-        
         var param = (Params)this.paramBuffer;
-
         this.Refresh(param);
         
         IdCardAssist.instance.SetSelectView(this);

@@ -1221,8 +1221,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 350, y: 250}
-  m_SizeDelta: {x: 88, y: 89}
+  m_AnchoredPosition: {x: 387.4, y: 356.7}
+  m_SizeDelta: {x: 104, y: 82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3986362626503432173
 CanvasRenderer:
@@ -1252,7 +1252,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 15f250f35ea4a3f45a3fb2ccf6fa326d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ed3efe439fd8814d894b647ee339807, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2758,10 +2758,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5535996838247699931, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7878322403245196471, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: f33787e461489994a8b5b28242e3f6d6, type: 3}
+      objectReference: {fileID: 21300000, guid: 91ee6b5af1ba27f42932ca141366b020, type: 3}
     - target: {fileID: 9115745329585387324, guid: 22d78acda0bfefb4fb4cc4603a11126e, type: 3}
       propertyPath: m_SizeDelta.x
       value: 200

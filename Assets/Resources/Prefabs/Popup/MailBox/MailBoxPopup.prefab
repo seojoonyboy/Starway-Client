@@ -472,7 +472,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 48, y: -409.5999}
+  m_AnchoredPosition: {x: 48, y: -256}
   m_SizeDelta: {x: -96, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4077382157595918168
@@ -1647,7 +1647,7 @@ PrefabInstance:
     - target: {fileID: 304435694175078431, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 4ceb5ca07276c894c9d4a921556c394a, type: 3}
+      objectReference: {fileID: 21300000, guid: c43f2518d1afe6548bcfcd3535409fab, type: 3}
     - target: {fileID: 304435694175078431, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_Color.b
       value: 0

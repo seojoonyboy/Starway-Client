@@ -484,12 +484,13 @@ MonoBehaviour:
   sideContext: {fileID: 2338564542316332480}
   yesBtnText: {fileID: 870584246703800528}
   noBtnText: {fileID: 0}
-  scroller: {fileID: 5387351335407168980}
-  cellViewPrefab: {fileID: -8101432448688650069, guid: 5b68e2ce0fc504b4f90bd9007980e68a, type: 3}
-  screenCount: 0
   filterCheck: {fileID: 3739189819561028968}
   filterPlus: {fileID: 5527616027253305172}
   shadowImage: {fileID: 5602538617780808164}
+  scroller: {fileID: 5387351335407168980}
+  cellViewPrefab: {fileID: -8101432448688650069, guid: 5b68e2ce0fc504b4f90bd9007980e68a, type: 3}
+  screenCount: 0
+  screenMaxCount: 0
 --- !u!1 &2631424614949487058
 GameObject:
   m_ObjectHideFlags: 0
@@ -1273,7 +1274,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4876745640273887613
 RectTransform:
   m_ObjectHideFlags: 0

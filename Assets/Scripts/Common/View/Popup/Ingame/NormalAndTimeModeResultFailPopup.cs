@@ -86,63 +86,7 @@ public class NormalAndTimeModeResultFailPopup : Popup
 
                 this.backgroundImage.mainTexture.wrapMode = TextureWrapMode.Clamp;
                 
-                //small background Image 처리
-                {
-                    int smallTextureCount = GameStorage.ScoreModeStorage.GetResultSmallTextureCount(scoreModeInfoCode);
-                    if (smallTextureCount == 0)
-                    {
-                        cb?.Invoke();
-                    }
-                    else
-                    {
-                        if (smallTextureCount > 0)
-                        {
-                            //test code
-                            scoreModeInfoCode = 1;
-                            //end test code
-                            
-                            int rndIndex = Random.Range(0, smallTextureCount - 1);
-
-                            if (SBDataSheet.Instance.ScoreModeInfoSon != null)
-                            {
-                                var smallImages = SBDataSheet.Instance.ScoreModeInfoSon[scoreModeInfoCode].GetFaleImage();
-                                imagePath = GameStorage.ScoreModeStorage.GetResultSmallTexturePath(scoreModeInfoCode, smallImages[rndIndex].Image);
-
-                                if (imagePath != null)
-                                {
-                                    WWWFile.DownloadPath smallImageDownloadPath = 
-                                        new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, imagePath);
-                            
-                                    TextureController.GetTexture(smallImageDownloadPath, false, (_isSuccess, _texture) =>
-                                    {
-                                        this.backgroundSmallImage.enabled = true;
-                                        this.backgroundSmallImage.sprite = Sprite.Create(
-                                            _texture, 
-                                            new Rect(0, 0, _texture.width, _texture.height), 
-                                            new Vector2(0.5f, 0.5f), 100f);
-                                        
-                                        float canvasHeight = PopupRoot.Instance.GetHeight();
-                                        float screenHeight = canvasHeight;
-                                        float textureRatio = 1920.0f / 1661.0f;
-
-                                        float targetWidth = screenHeight / textureRatio;
-                                        this.backgroundImage.GetComponent<RectTransform>().sizeDelta = new Vector2(targetWidth, screenHeight);
-                                        
-                                        cb?.Invoke();
-                                    });
-                                }
-                                else
-                                {
-                                    cb?.Invoke();
-                                }
-                            }
-                            else
-                            {
-                                cb?.Invoke();
-                            }
-                        }
-                    }
-                }
+                cb?.Invoke();
             });
         }
         else

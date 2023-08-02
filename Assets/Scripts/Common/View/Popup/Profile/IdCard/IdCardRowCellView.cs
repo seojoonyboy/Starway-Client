@@ -19,7 +19,7 @@ namespace com.snowballs.SWHJ.client.view
             Click,
         }
         private void Start() => this.BindEvent(EVENT.Click, (_, _) => IdCardAssist.instance.OpenIdCardSelectPopup(this.dataParams));
-        public void Refresh(IdCardPopup.Params data)
+        public void Refresh(IdCardAssist.Params data)
         {
             this.dataParams = data;
             

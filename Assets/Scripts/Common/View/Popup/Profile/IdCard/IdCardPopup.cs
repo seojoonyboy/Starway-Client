@@ -1,6 +1,7 @@
 ﻿using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Id = IdCardPopup;
@@ -11,30 +12,20 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
     
     private const int numberOfCellsPerRow = 2;
 
-    [Header("EnhancedScroll")]
-    [SerializeField] private EnhancedScroller scroller;
-    public EnhancedScroller shareScroller => this.scroller;
-    [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-    
-    private List<Params> dataList;
-    
-    [SerializeField] private int screenCount;
-    
     [Header("Icon")]
     [SerializeField] private GameObject filterCheck;
     [SerializeField] private GameObject filterPlus;
     [SerializeField] private GameObject shadowImage;
-    
-    public new class Params : Popup.Params
-    {
-        public Int32 idCode;
-        public Int32 desLocale;
-        public int idIndex;
-        public bool isLocked;
-        public bool isEquipped;
-        public WWWFile.DownloadPath path;
-    }
 
+    [Header("EnhancedScroll")]
+    [SerializeField] private EnhancedScroller scroller;
+    public EnhancedScroller Scroller => this.scroller;
+    
+    [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
+    
+    [SerializeField] private int maxCurrentCell;
+    [SerializeField] private double maxRectPerCell;
+    
     public enum EVENT
     {
         ClickFilter,
@@ -47,26 +38,19 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
         this.scroller.Delegate = this;
         
         base.OnOpen();
-        this.Refresh();
+        StartCoroutine(WaitEnhancedScroll());
     }
-    // 이미지 활성화 여부용
-    public override void Refresh()
+    
+    private IEnumerator WaitEnhancedScroll()
     {
-        // 그림자 체크용
-        this.screenCount = this.screenCount < IdCardAssist.maxCount + 1 ? IdCardAssist.maxCount : this.scroller.EndDataIndex * Id.numberOfCellsPerRow;
-        
-        this.dataList=IdCardAssist.instance.dataSetCallback?.Invoke();
-
-        var checkFilter = IdCardAssist.sortCount == IdCardAssist.standardData;
-        this.filterPlus.SetActive(checkFilter);         
-        this.filterCheck.SetActive(!checkFilter);
-        
-        var checkShadow = IdCardAssist.instance.shareDataList.Count > this.screenCount;                        
-        this.shadowImage.SetActive(checkShadow);                                     
-
-        this.scroller.ReloadData();
+        // EnhancedScroller이 만들어 지고 나서 EndDataIndex를 가져오기 위해
+        yield return null;
+        this.maxCurrentCell = (this.scroller.EndDataIndex+1) * Id.numberOfCellsPerRow;
+        this.maxRectPerCell = (System.Math.Truncate(this.scroller.ScrollRectSize / 260)) * Id.numberOfCellsPerRow;
+        SetShadow(IdCardAssist.instance.DataList);
     }
-    public int GetNumberOfCells(EnhancedScroller scrollerParam) => Mathf.CeilToInt(this.dataList.Count / (float)Id.numberOfCellsPerRow);
+    
+    public int GetNumberOfCells(EnhancedScroller scrollerParam) => Mathf.CeilToInt(IdCardAssist.instance.DataList.Count / (float)Id.numberOfCellsPerRow);
 
     public float GetCellViewSize(EnhancedScroller scrollerParam, int dataIndex)
     {
@@ -82,9 +66,19 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
 
         cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + Id.numberOfCellsPerRow - 1).ToString();
 
-        cellView.SetData(this.dataList, di);
+        cellView.SetData(IdCardAssist.instance.DataList, di);
        
         return cellView;
     }
     public void OpenFilter(GameObject go) => this.DoEvent(EVENT.ClickFilter, go);
+    
+    public void SetFilter(bool checkIcon)
+    {
+        this.filterPlus.SetActive(checkIcon);
+        this.filterCheck.SetActive(!checkIcon);
+    }
+    public void SetShadow(List<IdCardAssist.Params> info)
+    {
+        this.shadowImage.SetActive(info.Count > this.maxCurrentCell && (maxCurrentCell > this.maxRectPerCell));
+    }
 }
