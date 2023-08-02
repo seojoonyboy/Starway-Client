@@ -14,8 +14,7 @@ namespace com.snowballs.SWHJ.client.view
 {
     public class LobbyStageButtonView : View
     {
-        [SerializeField] private GameObject normalStageButtonObj;
-        [SerializeField] private GameObject challengeStageButtonObj;
+        [SerializeField] private GameObject normalStageButtonObj;        
         [SerializeField] private GameObject infiniteStageButtonObj;
         [SerializeField] private GameObject infiniteStageBoxObj;
         [SerializeField] private GameObject HardStageButtonObj;
@@ -23,9 +22,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private TextMeshProUGUI normalStageHeaderText;
         [SerializeField] private TextMeshProUGUI normalStageValueText;
-        
-        [SerializeField] private TextMeshProUGUI challengeStageValueText;
-        [SerializeField] private TextMeshProUGUI challengeStageHeaderText;
+                        
         
         [SerializeField] private TextMeshProUGUI HardStageValueText;
         [SerializeField] private TextMeshProUGUI StarwayStageValueText;
@@ -59,10 +56,10 @@ namespace com.snowballs.SWHJ.client.view
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             string playerLocale = playerStorage.Locale;
             
-            this.normalStageButtonObj.SetActive(false);
-            this.challengeStageButtonObj.SetActive(false);
+            this.normalStageButtonObj.SetActive(false);            
             this.infiniteStageButtonObj.SetActive(false);
             this.infiniteStageBoxObj.SetActive(false);
+            this.StarwayStageButtonObj.SetActive(false);
 
             switch (stageMode)
             //switch (stage)            
@@ -83,12 +80,12 @@ namespace com.snowballs.SWHJ.client.view
                     this.infiniteStageBoxObj.SetActive(true);
                     break;
                 case StageMode.CHALLENGE:
-                    this.normalStageHeaderText.text = LocaleController.GetSystemLocale(2);
-                    this.challengeStageButtonObj.SetActive(true);
-                    this.challengeStageValueText.text = string.Format(
-                        "{0}", 
+                    this.normalStageHeaderText.text = LocaleController.GetSystemLocale(2);                    
+                    this.StarwayStageButtonObj.SetActive(true);
+                    this.StarwayStageValueText.text = string.Format(
+                        "{0}",
                         level
-                    );
+                    );                    
                     break;
 
                 //case StageMode.HARD:
