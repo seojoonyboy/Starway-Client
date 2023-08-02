@@ -33,9 +33,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image normalStageButtonImage;
         [SerializeField] private SpriteMulti normalSprties;
 
-        [SerializeField] private GameObject defaultButtonEffect;
-        [SerializeField] private GameObject clickedButtonEffect;
-        [SerializeField] private Animator clickedButtonAnimator;
+        // [SerializeField] private GameObject defaultButtonEffect;
+        // [SerializeField] private GameObject clickedButtonEffect;
+        // [SerializeField] private Animator clickedButtonAnimator;
         
         public GameObject infinteBox => this.infiniteStageBoxObj;
 
@@ -117,36 +117,36 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        private bool isAnim = false;
-        public void OnClickStartButton(Action callback)
-        {
-            if(isAnim) return;
-            isAnim = true;
-            
-            float duration = 0.66f;
-            
-            this.defaultButtonEffect.SetActive(false);
-            this.clickedButtonEffect.SetActive(true);
-            this.clickedButtonAnimator.Play(
-                "Animation_Bt_Start", -1, 0
-            );
-            StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
-            
-            IEnumerator DoAnim(Action onAnimFinished)
-            {
-                this.clickedButtonAnimator.enabled = true;
-                
-                yield return new WaitForSeconds(duration);
-                
-                this.defaultButtonEffect.SetActive(true);
-                this.clickedButtonEffect.SetActive(false);
-
-                this.clickedButtonAnimator.Play(
-                    "Default", -1, 0
-                );
-                isAnim = false;
-                onAnimFinished?.Invoke();
-            }
-        }
+        //private bool isAnim = false;
+        // public void OnClickStartButton(Action callback)
+        // {
+        //     if(isAnim) return;
+        //     isAnim = true;
+        //     
+        //     float duration = 0.66f;
+        //     
+        //     this.defaultButtonEffect.SetActive(false);
+        //     this.clickedButtonEffect.SetActive(true);
+        //     this.clickedButtonAnimator.Play(
+        //         "Animation_Bt_Start", -1, 0
+        //     );
+        //     StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
+        //     
+        //     IEnumerator DoAnim(Action onAnimFinished)
+        //     {
+        //         this.clickedButtonAnimator.enabled = true;
+        //         
+        //         yield return new WaitForSeconds(duration);
+        //         
+        //         this.defaultButtonEffect.SetActive(true);
+        //         this.clickedButtonEffect.SetActive(false);
+        //
+        //         this.clickedButtonAnimator.Play(
+        //             "Default", -1, 0
+        //         );
+        //         isAnim = false;
+        //         onAnimFinished?.Invoke();
+        //     }
+        // }
     }
 }
