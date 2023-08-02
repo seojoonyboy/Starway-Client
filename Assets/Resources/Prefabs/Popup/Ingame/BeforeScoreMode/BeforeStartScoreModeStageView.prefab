@@ -1282,8 +1282,8 @@ MonoBehaviour:
   mainImage: {fileID: 4526592691479715135}
   headerArea: {fileID: 6455601483299608211}
   bodyArea: {fileID: 2975018575009989468}
-  timeAttackIcon: {fileID: 21300000, guid: 1086728488df21441a7655760abea758, type: 3}
-  playIcon: {fileID: 21300000, guid: fc677e6e8d2b73046a90adc148b02f3c, type: 3}
+  timeAttackIcon: {fileID: 21300000, guid: b26ef7e4f3888c94ab65fede626dea72, type: 3}
+  playIcon: {fileID: 21300000, guid: 447db43252236284b9db4965786162cb, type: 3}
   timeAttackHeaderObj: {fileID: 6801067541860786336}
   missionInfoHeaderObj: {fileID: 3632202507180241896}
   missionHeaderText: {fileID: 118508056658235628}

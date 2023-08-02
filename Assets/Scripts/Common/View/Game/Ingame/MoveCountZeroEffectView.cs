@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Sheets.Data;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +13,8 @@ public class MoveCountZeroEffectView : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private AnimationEventController animEventController;
 
+    [SerializeField] private TextMeshProUGUI headerText;
+    
     private bool animFinished = false;
     private void OnAnimEndEvent()
     {
@@ -28,6 +32,8 @@ public class MoveCountZeroEffectView : MonoBehaviour
         this.gameObject.SetActive(true);
         this.animEventController.AddEndEventCallback(this.OnAnimEndEvent);
         this.targetImage.sprite = this.mainImages[p.ImageIndex];
+
+        this.headerText.text = LocaleController.GetSystemLocale(20001);
 
         StartCoroutine(_Play(() =>
         {
