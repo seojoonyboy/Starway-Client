@@ -24,7 +24,7 @@ namespace com.snowballs.SWHJ.client.view
         
         private List<IDCardInfoSon> idCardPools = new ();
         private List<Params> dataList;
-        public List<Params> shareDataList => this.dataList;
+        public List<Params> DataList => this.dataList;
         
         public delegate void CompleteCallback(bool isOk);
         private CompleteCallback completeCallback;

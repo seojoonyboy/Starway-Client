@@ -2001,7 +2001,7 @@ public static class ViewController
 
                 idCardData.idCode = data.idCode;
                 idCardData.desLocale = data.desLocale;
-                idCardData.idIndex = data.idIndex;
+                idCardData.orderIndex = data.idIndex;
                 idCardData.isLocked = data.isLocked;
                 idCardData.isEquipped = data.isEquipped;
                 idCardData.path = data.path;

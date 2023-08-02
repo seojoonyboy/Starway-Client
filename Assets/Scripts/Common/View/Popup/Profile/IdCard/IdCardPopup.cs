@@ -23,8 +23,8 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
     
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     
-    [SerializeField] private int screenCount;
-    [SerializeField] private double screenMaxCount;
+    [SerializeField] private int maxCurrentCell;
+    [SerializeField] private double maxRectPerCell;
     
     public enum EVENT
     {
@@ -45,12 +45,12 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
     {
         // EnhancedScroller이 만들어 지고 나서 EndDataIndex를 가져오기 위해
         yield return null;
-        this.screenCount = (this.scroller.EndDataIndex+1) * Id.numberOfCellsPerRow;
-        this.screenMaxCount = (System.Math.Truncate(this.scroller.ScrollRectSize / 260)) * Id.numberOfCellsPerRow;
-        SetShadow(IdCardAssist.instance.shareDataList);
+        this.maxCurrentCell = (this.scroller.EndDataIndex+1) * Id.numberOfCellsPerRow;
+        this.maxRectPerCell = (System.Math.Truncate(this.scroller.ScrollRectSize / 260)) * Id.numberOfCellsPerRow;
+        SetShadow(IdCardAssist.instance.DataList);
     }
     
-    public int GetNumberOfCells(EnhancedScroller scrollerParam) => Mathf.CeilToInt(IdCardAssist.instance.shareDataList.Count / (float)Id.numberOfCellsPerRow);
+    public int GetNumberOfCells(EnhancedScroller scrollerParam) => Mathf.CeilToInt(IdCardAssist.instance.DataList.Count / (float)Id.numberOfCellsPerRow);
 
     public float GetCellViewSize(EnhancedScroller scrollerParam, int dataIndex)
     {
@@ -66,7 +66,7 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
 
         cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + Id.numberOfCellsPerRow - 1).ToString();
 
-        cellView.SetData(IdCardAssist.instance.shareDataList, di);
+        cellView.SetData(IdCardAssist.instance.DataList, di);
        
         return cellView;
     }
@@ -79,6 +79,6 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
     }
     public void SetShadow(List<IdCardAssist.Params> info)
     {
-        this.shadowImage.SetActive(info.Count > this.screenCount && (screenCount > this.screenMaxCount));
+        this.shadowImage.SetActive(info.Count > this.maxCurrentCell && (maxCurrentCell > this.maxRectPerCell));
     }
 }
