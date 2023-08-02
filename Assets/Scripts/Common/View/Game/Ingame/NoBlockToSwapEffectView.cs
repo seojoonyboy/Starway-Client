@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,8 @@ public class NoBlockToSwapEffectView : MonoBehaviour
     [SerializeField] private Image targetImage;
     [SerializeField] private Animator animator;
     [SerializeField] private AnimationEventController animEventController;
+    
+    [SerializeField] private TextMeshProUGUI headerText;
     
     private bool animFinished = false;
     private void OnAnimEndEvent()
@@ -27,6 +30,8 @@ public class NoBlockToSwapEffectView : MonoBehaviour
         this.gameObject.SetActive(true);
         this.animEventController.AddEndEventCallback(this.OnAnimEndEvent);
         this.targetImage.sprite = this.mainImages[p.ImageIndex];
+        
+        this.headerText.text = LocaleController.GetSystemLocale(20002);
         
         StartCoroutine(_Play(() =>
         {
