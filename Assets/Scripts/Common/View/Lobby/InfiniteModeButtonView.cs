@@ -26,7 +26,7 @@ namespace com.snowballs.SWHJ.client.view
         
         [SerializeField] private GameObject multipleRewardAlarmObj;
         [SerializeField] private GameObject glowParticleObj;
-        [SerializeField] private DOTweenAnimation tweenAnimation;
+        
         private int gaugeMaxValue;
         private int bufferHaveAmount;
 
@@ -72,9 +72,6 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnRequestRewardBtn()
         {
-            this.tweenAnimation.DORewind();
-            this.tweenAnimation.DOPlay();
-
             if (this.bufferHaveAmount < this.gaugeMaxValue) { return; }
             
             LoadingIndicator.Show();
