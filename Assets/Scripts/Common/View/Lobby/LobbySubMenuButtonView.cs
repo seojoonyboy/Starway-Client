@@ -189,7 +189,7 @@ namespace com.snowballs.SWHJ.client.view
                 String.Empty, 
                 filePath
             );
-            TextureController.GetTexture(downloadPath, false, ((isSuccess, texture) =>
+            TextureController.GetTexture(downloadPath, true, ((isSuccess, texture) =>
             {
                 if (isSuccess)
                 {
@@ -215,7 +215,7 @@ namespace com.snowballs.SWHJ.client.view
                 String.Empty,
                 filePath
             );
-            TextureController.GetTexture(downloadPath, false, ((isSuccess, texture) =>
+            TextureController.GetTexture(downloadPath, true, ((isSuccess, texture) =>
             {
                 if (isSuccess)
                 {
@@ -251,7 +251,7 @@ namespace com.snowballs.SWHJ.client.view
                 filePath
             );
             
-            TextureController.GetTexture(downloadPath, false, ((isSuccess, texture) =>
+            TextureController.GetTexture(downloadPath, true, ((isSuccess, texture) =>
             {
                 if (isSuccess)
                 {

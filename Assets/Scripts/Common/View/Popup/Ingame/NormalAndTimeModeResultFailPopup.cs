@@ -26,6 +26,7 @@ public class NormalAndTimeModeResultFailPopup : Popup
     [SerializeField] private Image backgroundSmallImage;
     
     [SerializeField] private TextMeshProUGUI touchToExitText;
+    [SerializeField] private TextMeshProUGUI touchToExitTextShadowText;
     
     [SerializeField] private Button exitButton;
     
@@ -71,7 +72,7 @@ public class NormalAndTimeModeResultFailPopup : Popup
     public void InitTextures(int scoreModeInfoCode, Action cb)
     {
         //Large background Image 처리
-        string imagePath = GameStorage.ScoreModeStorage.GetResultBackgroundTexturePath(scoreModeInfoCode);
+        string imagePath = GameStorage.ScoreModeStorage.GetResultFailBackgroundTexturePath(scoreModeInfoCode);
         if (imagePath != null)
         {
             WWWFile.DownloadPath downloadPath = 
@@ -97,6 +98,6 @@ public class NormalAndTimeModeResultFailPopup : Popup
 
     public void InitLocales()
     {
-        this.touchToExitText.text = LocaleController.GetSystemLocale(477);
+        this.touchToExitTextShadowText.text = this.touchToExitText.text = LocaleController.GetSystemLocale(477);
     }
 }

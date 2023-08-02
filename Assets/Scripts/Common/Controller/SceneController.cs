@@ -70,7 +70,10 @@ public class SceneController : MonoBehaviour
                 {
                     CoroutineTaskManager.AddTask(CommonProcessController.UpdateEventMissionInfo(() =>
                     {
-                        CoroutineTaskManager.AddTask(LoadScene(scene));
+                        CommonProcessController.GetPreloadTextures(scene, () =>
+                        {
+                            CoroutineTaskManager.AddTask(LoadScene(scene));
+                        });
                     }));
                 });
                break;
@@ -82,6 +85,8 @@ public class SceneController : MonoBehaviour
 
         yield return null;
     }
+
+
 
     public static IEnumerator LoadScene(Scene scene)
     {

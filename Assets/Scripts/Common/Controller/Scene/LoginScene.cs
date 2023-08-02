@@ -130,6 +130,10 @@ public class LoginScene : Scene
                     GameStorage.Instance.OpenSubStorage(new StoreStorage());
                     GameStorage.Instance.OpenSubStorage(new EventStorage());
                     GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
+
+                    GameStorage.Instance.OpenSubStorage(new ProfileStorage());
+                    GameStorage.Instance.OpenSubStorage(new ProfileSonStorage());
+
                     GameScene.Instance.SetVoiceAudio();
 
                     GameStorage.PlayerStorage.InitDataSetTime(response.time);
