@@ -6,7 +6,7 @@ namespace com.snowballs.SWHJ.client.view
     public class IdCardCellView : EnhancedScrollerCellView
     {
         public IdCardRowCellView[] rowCellViews;
-        public void SetData(List <IdCardPopup.Params> data, int startingIndex)
+        public void SetData(List <IdCardAssist.Params> data, int startingIndex)
         {
             for (var i = 0; i < this.rowCellViews.Length; i++)
             {

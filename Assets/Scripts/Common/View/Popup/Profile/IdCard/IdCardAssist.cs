@@ -17,16 +17,15 @@ namespace com.snowballs.SWHJ.client.view
         public static int sortCount=2;
         
         public const int standardData = 2;
-        public const int maxCount = 24;
+
+        private int idCardSortCount = standardData;
         
         private readonly Dictionary<FilterType, List<int>> selectedIdCardList = new ();
         
         private List<IDCardInfoSon> idCardPools = new ();
-        private List<IdCardPopup.Params> dataList;
-        public List<IdCardPopup.Params> shareDataList => this.dataList;
+        private List<Params> dataList;
+        public List<Params> shareDataList => this.dataList;
         
-        public delegate List<IdCardPopup.Params> DataSettingCallback();
-        public DataSettingCallback dataSetCallback { private set; get; }
         public delegate void CompleteCallback(bool isOk);
         private CompleteCallback completeCallback;
         
@@ -40,6 +39,16 @@ namespace com.snowballs.SWHJ.client.view
             IdCardNone,
         }
         
+        public class Params : Popup.Params
+        {
+            public Int32 idCode;
+            public Int32 desLocale;
+            public int idIndex;
+            public bool isLocked;
+            public bool isEquipped;
+            public WWWFile.DownloadPath path;
+            public bool checkIcon;
+        }
         public static void Open(CompleteCallback callback = null)
         {
             Assist.instance ??= new Assist();
@@ -62,9 +71,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.completeCallback = callback;
 
-            this.dataSetCallback = this.SetData;
-            
-            this.SetData();
+            this.Refresh();
             
             const string myBusinessPopupPath = "Profile/IdCardSetting/IdCardPopup";
             
@@ -81,8 +88,26 @@ namespace com.snowballs.SWHJ.client.view
             {
                 // 필터 클릭
                 this.idCardPopup.BindEvent(IdCardPopup.EVENT.ClickFilter, (_, _) => { this.OpenIdCardFilter(); });
+                
             });
         }
+
+        private void Refresh()
+        {
+            var idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
+            var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+            this.idCardPools = idCardStorage.GetIDCardist();
+            this.dataList.Clear();
+            
+            SetData(idCardStorage, playerStorage);
+        
+            if (IdCardPopup.instance != null)
+            {
+                IdCardPopup.instance.Scroller.ReloadData();
+            }
+        }
+        
         private void ProcessTapjoy()
         {
             var networkManager = GameScene.Instance.NetworkManager;
@@ -111,30 +136,26 @@ namespace com.snowballs.SWHJ.client.view
             };
             return p;
         }
-        private List<IdCardPopup.Params> SetData()
+        private void SetData(IDCardInfoStorage idCardInfoStorage,PlayerStorage playerStorage)
         {
-            var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            var idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
-
-            this.idCardPools = idCardStorage.GetIDCardist();
-
-            this.dataList = new List<IdCardPopup.Params>();
-            this.dataList.Clear();
-            
-            // 데이터 셋팅
             foreach (var idCardList in idCardPools)
             {
-                var otherPlayerItem = new IdCardPopup.Params
+                Params otherPlayerItem = new ()
                 {
                     idCode = idCardList.Code,
                     idIndex = idCardList.OderIndex,
                     desLocale = idCardList.DesLocale,
                     path = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, String.Empty, idCardStorage.GetIDCardImagePath(idCardList.Code)) 
+                        WWWFile.TYPE.Bytes, String.Empty, idCardInfoStorage.GetIDCardImagePath(idCardList.Code)) 
                 };
                 
                 otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
+                otherPlayerItem.checkIcon = Assist.sortCount.Equals(Assist.standardData);
                 
+                if (IdCardPopup.instance != null)
+                {
+                    IdCardPopup.instance.SetFilter(otherPlayerItem.checkIcon);
+                }
                 // 데이터 찾아서 추가
                 switch (sortCount)                                                                  
                 {                                                                                   
@@ -147,11 +168,14 @@ namespace com.snowballs.SWHJ.client.view
                         break;                                                                      
                     case (int)SortType.IdCardNone:
                         this.dataList.Add(otherPlayerItem);
-                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);  
+                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
                         break;                                                                      
-                }                                                                                   
+                }
+                if (IdCardPopup.instance != null)
+                {
+                    IdCardPopup.instance.SetShadow(this.dataList);
+                }
             }
-            return dataList;
         }
         private void EquipIdCard(IdCardManagePopup.Params param)
         {
@@ -167,7 +191,7 @@ namespace com.snowballs.SWHJ.client.view
             var dataIndex = this.dataList.FindIndex(target => target.idCode.Equals(param.idCode));
             this.dataList[dataIndex].isEquipped = true;
 
-            IdCardPopup.instance.shareScroller.ReloadData();
+            IdCardPopup.instance.Scroller.ReloadData();
         }
         private void OpenIdCardFilter()
         {
@@ -187,7 +211,10 @@ namespace com.snowballs.SWHJ.client.view
                     if (info.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
                     {
                         Assist.sortCount = des.Count.Equals(0) ? 2 : des[0];
-                        IdCardPopup.instance.Refresh();
+                        
+                        var checkFilter = IdCardAssist.sortCount == IdCardAssist.standardData;
+                        IdCardPopup.instance.SetFilter(checkFilter);
+                        this.Refresh();
                     }
                 }
             });

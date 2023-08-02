@@ -28,9 +28,7 @@ public class IdCardManagePopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
-        
         var param = (Params)this.paramBuffer;
-
         this.Refresh(param);
         
         IdCardAssist.instance.SetSelectView(this);

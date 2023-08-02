@@ -1997,7 +1997,7 @@ public static class ViewController
                 return param;
             default:
                 var idCardData = (Data as IdCardManagePopup.Params);
-                var data = (beforeData as IdCardPopup.Params);
+                var data = (beforeData as IdCardAssist.Params);
 
                 idCardData.idCode = data.idCode;
                 idCardData.desLocale = data.desLocale;
