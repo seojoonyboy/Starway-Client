@@ -2182,11 +2182,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7511916906036385293, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 233.2
+      value: 63
       objectReference: {fileID: 0}
     - target: {fileID: 7511916906036385293, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 43.3
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_Colors.m_NormalColor.a
