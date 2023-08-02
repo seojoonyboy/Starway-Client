@@ -40,12 +40,12 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject magazineOn;
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
-
+    [SerializeField] private Sprite nameCardBasicSprite;
+    
     [SerializeField] private GameObject profileImage;
     [SerializeField] private GameObject businessCardImage;
     
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
-
 
     MyCardStorage.CardItem selectedDecoCard;
     MyCardView myCardView;
@@ -98,6 +98,7 @@ public class RenewMyinfoPopup : Popup
         }
         else
         {
+            businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
             //businessCardImage.gameObject.SetActive(false);
         }
         

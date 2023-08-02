@@ -6786,6 +6786,7 @@ MonoBehaviour:
   magazineOn: {fileID: 2529021078672443846}
   magazineOff: {fileID: 7993546177831403364}
   magazineImage: {fileID: 7432523167946265895}
+  nameCardBasicSprite: {fileID: 21300000, guid: 606fb231897df2546a8e66ec5b871883, type: 3}
   profileImage: {fileID: 4675420601043754308}
   businessCardImage: {fileID: 927023979888337621}
   totalHeader: {fileID: 0}
