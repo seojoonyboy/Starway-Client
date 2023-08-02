@@ -659,7 +659,7 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
-                this.lobbyTexture = Resources.Load<Texture2D>("New_UI/10.lobby/default_bg");
+                this.lobbyTexture = Resources.Load<Texture2D>("NewUI_StarWay/06.LobbyUI/default_bg");
                 if (callback != null)
                     callback();
                 isEffect = true;
