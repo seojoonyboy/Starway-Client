@@ -2268,7 +2268,7 @@ namespace com.snowballs.SWHJ.presenter
                 var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
                 WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                     WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-                TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                TextureController.GetTexture(downloadPath, true, (boolRes, texture) =>
                 {
                     portraitViewParams.mainImage = texture;
                     portraitView.Refresh(portraitViewParams);
