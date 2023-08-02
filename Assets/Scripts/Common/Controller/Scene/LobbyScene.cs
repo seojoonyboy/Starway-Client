@@ -1176,12 +1176,14 @@ namespace com.snowballs.SWHJ.presenter
             int equipedProfile = playerStorage.EquipedProfile;
 
                 var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
-
-                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-           // var imagePath = TextureController.GetTexturePath();
-            pathList.Add(downloadPath);
-
+            if (profileImagePath != null)
+            {
+                
+                // var imagePath = TextureController.GetTexturePath();
+                pathList.Add(downloadPath);                
+            }
             LoadingIndicator.Show();
             TextureController.PreloadTexture(pathList, (result) =>
             {
@@ -1189,9 +1191,6 @@ namespace com.snowballs.SWHJ.presenter
                 Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
                 });
             });
-
-           
-
         }
 
         List<MyCardMainLeaderView.Param> GetLeaderCardParam()
