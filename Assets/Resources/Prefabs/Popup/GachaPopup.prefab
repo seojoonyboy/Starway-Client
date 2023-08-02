@@ -16391,7 +16391,7 @@ PrefabInstance:
     - target: {fileID: 8956362093669956964, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: noneBackground
       value: 
-      objectReference: {fileID: 2800000, guid: 7dafac4731ed06140a1aab4d376d5578, type: 3}
+      objectReference: {fileID: 2800000, guid: b144bc63ae17ef94caeb9d9187f392d1, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
 --- !u!224 &6323292310292856713 stripped
