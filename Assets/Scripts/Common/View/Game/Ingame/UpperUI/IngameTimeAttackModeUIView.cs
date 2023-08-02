@@ -20,7 +20,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private TextMeshProUGUI timerValueText;
         [SerializeField] private Image timeValueImage;
 
-        private Color32 greenColor = new Color32(0, 176, 80, 255);
+        private Color32 yellowColor = new Color32(252, 255, 31, 255);
         private Color32 redColor = new Color32(201, 60, 60, 255);
 
         public class Param
@@ -54,8 +54,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
             }
             else
             {
-                this.timerValueText.color = this.greenColor;
-                this.timeValueImage.color = this.greenColor;
+                this.timerValueText.color = this.yellowColor;
+                this.timeValueImage.color = this.yellowColor;
             }
             
             this.timeValueImage.fillAmount = ratio;
