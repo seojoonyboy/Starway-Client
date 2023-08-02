@@ -953,11 +953,13 @@ namespace com.snowballs.SWHJ.presenter
         private void OnIngameBtnClicked(int evt, object go)
         {
             LobbyView lobbyView = this.mainSceneView as LobbyView;
-            if (lobbyView != null)
-                lobbyView.StartButtonObj.GetComponent<LobbyStageButtonView>().OnClickStartButton(() =>
-                {
-                    this.OpenBeforeStartPopup();
-                });
+            this.OpenBeforeStartPopup();
+            
+            // if (lobbyView != null)
+            //     lobbyView.StartButtonObj.GetComponent<LobbyStageButtonView>().OnClickStartButton(() =>
+            //     {
+            //         this.OpenBeforeStartPopup();
+            //     });
         }
 
         private void OpenBeforeStartPopup()
@@ -1174,12 +1176,14 @@ namespace com.snowballs.SWHJ.presenter
             int equipedProfile = playerStorage.EquipedProfile;
 
                 var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
-
-                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-           // var imagePath = TextureController.GetTexturePath();
-            pathList.Add(downloadPath);
-
+            if (profileImagePath != null)
+            {
+                
+                // var imagePath = TextureController.GetTexturePath();
+                pathList.Add(downloadPath);                
+            }
             LoadingIndicator.Show();
             TextureController.PreloadTexture(pathList, (result) =>
             {
@@ -1187,9 +1191,6 @@ namespace com.snowballs.SWHJ.presenter
                 Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
                 });
             });
-
-           
-
         }
 
         List<MyCardMainLeaderView.Param> GetLeaderCardParam()

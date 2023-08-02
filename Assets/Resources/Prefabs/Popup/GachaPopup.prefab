@@ -2723,8 +2723,8 @@ RectTransform:
   m_GameObject: {fileID: 2231017747118127146}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 4780560123679466034}
   m_RootOrder: 0
@@ -2762,7 +2762,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 49296c5fba5a7844ba163a7dbae5c5eb, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b144bc63ae17ef94caeb9d9187f392d1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5821,8 +5821,8 @@ RectTransform:
   m_GameObject: {fileID: 3718818824887985425}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2723767483360833146}
   m_RootOrder: 0
@@ -5860,7 +5860,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 49296c5fba5a7844ba163a7dbae5c5eb, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b144bc63ae17ef94caeb9d9187f392d1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11750,8 +11750,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -16391,7 +16391,7 @@ PrefabInstance:
     - target: {fileID: 8956362093669956964, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: noneBackground
       value: 
-      objectReference: {fileID: 2800000, guid: 7dafac4731ed06140a1aab4d376d5578, type: 3}
+      objectReference: {fileID: 2800000, guid: b144bc63ae17ef94caeb9d9187f392d1, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
 --- !u!224 &6323292310292856713 stripped
