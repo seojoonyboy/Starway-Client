@@ -667,8 +667,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: 6e6cc4d8b217c5845ac59ffe25db1c5b, type: 3}
-  - {fileID: 21300000, guid: b9c5d11f183434c4fbad0fbefff0116b, type: 3}
+  - {fileID: 21300000, guid: 368a1478e3ab2d34e92f3a4bc1cb484e, type: 3}
+  - {fileID: 21300000, guid: f7d2ab66d7e068345a48c2fac74597a0, type: 3}
 --- !u!114 &1264144947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -689,7 +689,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e6cc4d8b217c5845ac59ffe25db1c5b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f7d2ab66d7e068345a48c2fac74597a0, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
