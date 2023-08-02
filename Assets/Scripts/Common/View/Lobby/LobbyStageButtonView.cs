@@ -125,11 +125,11 @@ namespace com.snowballs.SWHJ.client.view
             
             float duration = 0.66f;
             
-            // this.defaultButtonEffect.SetActive(false);
-            // this.clickedButtonEffect.SetActive(true);
-            // this.clickedButtonAnimator.Play(
-            //     "Animation_Bt_Start", -1, 0
-            // );
+            this.defaultButtonEffect.SetActive(false);
+            this.clickedButtonEffect.SetActive(true);
+            this.clickedButtonAnimator.Play(
+                "Animation_Bt_Start", -1, 0
+            );
             StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
             
             IEnumerator DoAnim(Action onAnimFinished)
