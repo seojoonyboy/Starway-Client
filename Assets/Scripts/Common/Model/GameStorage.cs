@@ -7491,6 +7491,7 @@ namespace com.snowballs.SWHJ.client.model
             public int scoreModeInfoCode;
             
             public string resultBackgroundImageFullPath;
+            public string resultFailImageFullPath;
             public string titleImageFullPath;
             public Dictionary<int, string> resultSmallImageFullPath;
 
@@ -7513,6 +7514,14 @@ namespace com.snowballs.SWHJ.client.model
                 this.GetEventResourceFullPath(eventResourceCode, (textureFullPath) =>
                 {
                     this.resultBackgroundImageFullPath = textureFullPath;
+                });
+            }
+
+            public void SetResultFailBackgroundImage(int eventResourceCode, Action cb = null)
+            {
+                this.GetEventResourceFullPath(eventResourceCode, (textureFullPath) =>
+                {
+                    this.resultFailImageFullPath = textureFullPath;
                 });
             }
 
@@ -7575,10 +7584,14 @@ namespace com.snowballs.SWHJ.client.model
                 
                 int tileImageEventResourceCode = scoreModeInfoSon.TitleImage;
                 int resultImageEventResourceCode = scoreModeInfoSon.ResultImage;
+                int resultFailImageEventResourceCode = SBDataSheet.Instance
+                    .ScoreModeFaleImageSon[scoreModeInfoSon.FaleImage]
+                    .Image;
                 
                 TextureData textureData = new TextureData(scoreModeInfoCode);
                 textureData.SetTitleImagePath(tileImageEventResourceCode);
                 textureData.SetResultBackgroundImage(resultImageEventResourceCode);
+                textureData.SetResultFailBackgroundImage(resultFailImageEventResourceCode);
                 textureData.SetResultSmallImagesPath(scoreModeInfoCode);
                 
                 this.scoreModeImageSetDataDict.Add(scoreModeInfoCode, textureData);
@@ -7616,6 +7629,14 @@ namespace com.snowballs.SWHJ.client.model
             if (!this.scoreModeImageSetDataDict.ContainsKey(scoreModeInfoCode)) return null;
 
             return this.scoreModeImageSetDataDict[scoreModeInfoCode].resultBackgroundImageFullPath;
+        }
+
+        public string GetResultFailBackgroundTexturePath(int scoreModeInfoCode)
+        {
+            if (this.scoreModeImageSetDataDict == null) return null;
+            if (!this.scoreModeImageSetDataDict.ContainsKey(scoreModeInfoCode)) return null;
+
+            return this.scoreModeImageSetDataDict[scoreModeInfoCode].resultFailImageFullPath;
         }
     }
 
