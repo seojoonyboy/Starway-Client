@@ -11,6 +11,7 @@ using com.snowballs.SWHJ.presenter;
 using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Sheets.Data;
+using System.Linq;
 #if UNITY_IOS
 using Unity.Advertisement.IosSupport;
 using UnityEngine.iOS;
@@ -950,6 +951,108 @@ public static class CommonProcessController
             }
         }));
     }
+
+    public static void GetPreloadTextures(SceneController.Scene scene, Action callback)
+    {
+        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+        switch (scene)
+        {
+            case SceneController.Scene.Lobby:
+
+                int equipedProfile = GameStorage.PlayerStorage.EquipedProfile;
+                if (equipedProfile != 0)
+                {
+                    var data = TextureController.GetTexturePath(GameStorage.ProfileSonStorage.GetProfileData(equipedProfile).GetProfileResourceByImage());
+                    pathList.Add(data);
+                }
+
+                var lobbyIconValues = SBDataSheet.Instance.LobbyIcon.Values.ToList();
+                EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+
+                foreach (LobbyIcon lobbyIcon in lobbyIconValues)
+                {
+                    //일일 이벤트에 대한 필터링
+                    if (lobbyIcon.LobbyIconType == 3)
+                    {
+                        int dailyEventID = lobbyIcon.DaillyBonusID;
+                        bool isExist = eventStorage.DailyEventDisplayList.Exists(x => x.dailyDto.code == dailyEventID);
+
+                        if (!isExist)
+                            continue;
+                        else
+                        {
+                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconBgImage()));
+                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconImage()));
+                        }
+                    }
+                    else if (lobbyIcon.LobbyIconType == 4)
+                    {
+                        int passID = lobbyIcon.PassID;
+                        bool isExist = eventStorage.PassEventDisplayList.Exists(x => x.passDto.code == passID);
+
+                        if (!isExist) 
+                            continue;
+                        else
+                        {
+                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconBgImage()));
+                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconImage()));
+                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByTimerImage()));
+                        }
+                    }
+                    else if ((LobbyIconType)lobbyIcon.LobbyIconType == LobbyIconType.Package)
+                    {
+                        if (GameStorage.StoreStorage.RecommendStoreMap[lobbyIcon.ProductID].IsDisplayed(SBTime.Instance.ServerTime))
+                        {
+                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconBgImage()));
+                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconImage()));
+                        }
+                    }
+                    else if ((LobbyIconType)lobbyIcon.LobbyIconType == LobbyIconType.NormalMission)
+                    {
+                        pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconBgImage()));
+                        pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconImage()));
+                    }
+                    else if ((LobbyIconType)lobbyIcon.LobbyIconType == LobbyIconType.EventMission)
+                    {
+                        if (GameStorage.MissionStorage.EventMissionDisplayList != null)
+                        {
+                            bool isExist = false;
+
+                            for (int i = 0; i < GameStorage.MissionStorage.EventMissionDisplayList.Count; i++)
+                            {
+                                if (GameStorage.MissionStorage.EventMissionDisplayList[i].IsEventTime)
+                                {
+                                    isExist = true;
+
+                                    pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconBgImage()));
+                                    pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconImage()));
+
+                                    break;
+                                }
+                            }
+
+                            if (!isExist)
+                            {
+                                continue;
+                            }
+                        }
+                    }      
+                }
+
+                TextureController.PreloadTexture(pathList, (isSuccess) =>
+                {
+                    if (callback != null)
+                        callback();
+                });
+
+                break;
+        }
+
+      
+    }
+
+
 
     public static void OnNormalMissionUri(string subUri)
     {
