@@ -32,8 +32,28 @@ public class SeasonDetailRankingView : View
        // public List<SeasonRankingCellView.Params>
     }
     
+    private void InitLocalizeTextSettings()
+    {
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                if (GameStorage.PlayerStorage.Locale == "jp")
+                {
+                    this.activatedHeaderText.enableAutoSizing = true;
+                    this.deActivatedHeaderText.enableAutoSizing = true;
+                }
+                break;
+            
+            default:
+                this.activatedHeaderText.enableAutoSizing = false;
+                this.deActivatedHeaderText.enableAutoSizing = false;
+                break;
+        }
+    }
+    
     public void InitLocales()
     {
+        this.InitLocalizeTextSettings();
         this.deActivatedHeaderText.text = this.activatedHeaderText.text = LocaleController.GetSystemLocale(451);
     }
     
