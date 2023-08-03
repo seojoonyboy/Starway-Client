@@ -6044,6 +6044,7 @@ MonoBehaviour:
   magazineOn: {fileID: 461529324934656501}
   magazineOff: {fileID: 1317274968418147352}
   magazineImage: {fileID: 2654798006262856745}
+  nameCardBasicSprite: {fileID: 21300000, guid: 606fb231897df2546a8e66ec5b871883, type: 3}
 --- !u!1 &6340305820405107098
 GameObject:
   m_ObjectHideFlags: 0
