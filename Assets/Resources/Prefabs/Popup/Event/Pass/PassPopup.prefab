@@ -3854,6 +3854,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 4642779075308492017}
     m_Modifications:
+    - target: {fileID: 1408164139540213925, guid: 43d763b45426c074b8872bf355e435fa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1559189464931581249, guid: 43d763b45426c074b8872bf355e435fa, type: 3}
       propertyPath: m_Name
       value: DescriptionModal
@@ -3870,6 +3874,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 240
       objectReference: {fileID: 0}
+    - target: {fileID: 3606378785590665673, guid: 43d763b45426c074b8872bf355e435fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 91ee6b5af1ba27f42932ca141366b020, type: 3}
     - target: {fileID: 9161916057100273717, guid: 43d763b45426c074b8872bf355e435fa, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
