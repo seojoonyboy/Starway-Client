@@ -18,7 +18,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private RankingItemView myRankView;
-    [SerializeField] private GameObject blur;
+    //[SerializeField] private GameObject blur;
     
 
     public static RankPlayerDto _player = null;
@@ -70,8 +70,8 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         {
             if(players.Length > 10)
             {
-                if(blur != null)
-                    blur.gameObject.SetActive(true);
+                // if(blur != null)
+                //     blur.gameObject.SetActive(true);
             }
             for (int i = 0; i < players.Length; i++)
             {

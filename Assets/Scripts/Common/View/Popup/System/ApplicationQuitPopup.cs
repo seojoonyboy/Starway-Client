@@ -6,8 +6,6 @@ using UnityEngine.UI;
 
 public class ApplicationQuitPopup : Popup
 {
-    [SerializeField] private RawImage image;
-
     public new class Params : Popup.Params
     {
         public WWWFile.DownloadPath imagePath;
@@ -18,7 +16,5 @@ public class ApplicationQuitPopup : Popup
         base.OnOpen();
 
         Params param = (Params)this.paramBuffer;
-
-        this.image.SetTexture(param.imagePath);
     }
 }
