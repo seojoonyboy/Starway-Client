@@ -875,6 +875,7 @@ MonoBehaviour:
   moveText: {fileID: 7364361114871629791}
   viewText: {fileID: 1004601492272643537}
   flowTitle: {fileID: 1431379067671703823}
+  bonusImageText: {fileID: 5346896925573617883}
   value: 80
 --- !u!222 &4409287932429361003
 CanvasRenderer:
@@ -1266,12 +1267,12 @@ GameObject:
   - component: {fileID: 413689498446942020}
   - component: {fileID: 6970615431013289425}
   m_Layer: 5
-  m_Name: Image
+  m_Name: BonusImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2092462221336050831
 RectTransform:
   m_ObjectHideFlags: 0
