@@ -35,6 +35,7 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
     
+    [SerializeField] private Sprite nameCardBasicSprite;
 
     public new class Params : Popup.Params
     {
@@ -98,7 +99,8 @@ public class ReNewPlayerInfoPopup : Popup
         }
         else
         {
-            this.businessCardImage.gameObject.SetActive(false);
+            businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
+            //this.businessCardImage.gameObject.SetActive(false);
         }
 
         var delegateCards = pB.playerDto.bestSonCards;
