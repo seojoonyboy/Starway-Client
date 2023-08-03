@@ -425,7 +425,6 @@ MonoBehaviour:
   magazineImage: {fileID: 5059123424817289133}
   particle: {fileID: 7049690453797284820}
   fx_rewardReceive: {fileID: 5611138806019943527}
-  fx_magazineGain: {fileID: 0}
   delayRewardReceiveTime: 0.2
 --- !u!1 &5708667164599568093
 GameObject:
@@ -692,7 +691,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 200, y: 96.7441}
+  m_SizeDelta: {x: 800, y: 96.7441}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1641609919185431916
 CanvasRenderer:
