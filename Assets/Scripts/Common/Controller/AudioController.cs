@@ -24,7 +24,7 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioClip[] audioVoiceClips;
 
     List<VoiceResource> voiceList;
-    const string TitleDefaultBGM = "Sounds/ateez_loading_master";
+    const string TitleDefaultBGM = "Sounds/download_eunbi_master";
 
     [SerializedDictionary("Sheet Name", "Sheet List")]
     public SerializedDictionary<string, List<AudioSheetData>> audioDict;
