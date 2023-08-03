@@ -8,6 +8,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Assets.Scripts.Particle;
 using DG.Tweening;
+using TMPro;
 
 public class RankingPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -18,8 +19,9 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private RankingItemView myRankView;
+    [SerializeField] private TextMeshProUGUI overallRanking;
     //[SerializeField] private GameObject blur;
-    
+
 
     public static RankPlayerDto _player = null;
     public new class Params : Popup.Params
@@ -61,7 +63,9 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         myItem.myRankNum = false;
         myItem.myRankBG = true;
         
-        this.myRankView.SetData(myItem, this);        
+        this.myRankView.SetData(myItem, this);
+
+        this.overallRanking.text = LocaleController.GetSystemLocale(40001);
         
         //1 ~ 100 랭킹 정보
         _data = new List<Item>();
