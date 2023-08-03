@@ -33,6 +33,8 @@ public class MailBoxItemView : EnhancedScrollerCellView
 
     [SerializeField] private TextMeshProUGUI receiveText, moveText, viewText;
     [SerializeField] private FlowTitle flowTitle;
+
+    [SerializeField] private GameObject bonusImageText;
     
     private bool isPostItem;
     private PostDto postDto;
@@ -98,6 +100,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
                 sprite = Resources.Load<Sprite>("UI/Lobby/Ver3/pop_mail_icon_goods");
                 break;
             case PostType.AD:
+                this.bonusImageText.SetActive(true);
                 sprite = Resources.Load<Sprite>("UI/Lobby/Ver2/pop_mail_icon_ad");
                 break;
         }
