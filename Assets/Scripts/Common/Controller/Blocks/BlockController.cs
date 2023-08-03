@@ -731,20 +731,12 @@ public class BlockController : BaseController
                 {
                     nc.Animators.enabled = check;
                 }
-                else if (alpha.Equals(0.0f))
-                {
-                    nc.Animators.enabled = check;
-                }
             }
 
             foreach (var effect in nc.Effects)
             {
                 if(alpha.Equals(1.0f))
                     effect.SetActive(check);
-                else if (alpha.Equals(0.0f))
-                {
-                    effect.SetActive(check);
-                }
             }
         }
     }
@@ -778,6 +770,7 @@ public class BlockController : BaseController
             {
                 case CommonProcessController.KWONEUNBIINFO:
                     this.block.state = BlockState.Fixed;
+                    this.block.isFirstBlock = false;
                     IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
                     break;
                 default:
@@ -832,6 +825,7 @@ public class BlockController : BaseController
                     break;
             }
             this.block.state = BlockState.None;
+            this.block.isFirstBlock = false;
             IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
     }
@@ -943,7 +937,7 @@ public class BlockController : BaseController
                 //     );
                 // }
             }
-            
+            this.block.isFirstBlock = false;
             IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
     }
@@ -1120,6 +1114,7 @@ public class BlockController : BaseController
                 // 매칭되고 나서 다시 해당하는 프리팹 생성
                 CreateNormalBlockPrefab(prefabObject);
         
+                this.block.isFirstBlock = false;
                 // 그전에 만들어진 프리팹 반환
                 IngameBlockPoolController.ReleaseNormalBlock(prefabObject.transform.GetChild(1).gameObject);
                 break;
