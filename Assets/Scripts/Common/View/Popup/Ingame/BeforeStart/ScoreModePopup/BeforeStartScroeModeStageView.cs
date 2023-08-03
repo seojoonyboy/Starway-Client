@@ -45,6 +45,8 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private Button stageButton;
     [SerializeField] private GameObject lockObj;
 
+    [SerializeField] private TextMeshProUGUI lockText;
+    
     private BeforeStartScroeModeStageScroller.Data data;
     
     public Action<int, int> initializeTween;
@@ -57,6 +59,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         this.layoutElement = GetComponent<LayoutElement>();
 
         this.headerAreaMyScoreHeaderText.text = LocaleController.GetSystemLocale(414);
+        this.lockText.text = LocaleController.GetSystemLocale(30001);
     }
     
     public void SetData(
