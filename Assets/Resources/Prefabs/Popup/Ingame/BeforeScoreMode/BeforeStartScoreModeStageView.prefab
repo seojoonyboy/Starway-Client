@@ -219,7 +219,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC774\uC804 \uB2E8\uACC4\uB97C \uBA3C\uC800 \uD074\uB9AC\uC5B4\uD558\uC138\uC694!"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
   m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
@@ -246,7 +246,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34.5
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1297,6 +1297,7 @@ MonoBehaviour:
   startButton: {fileID: 8633328996846867907}
   stageButton: {fileID: 1781453172053867111}
   lockObj: {fileID: 4405273607280586659}
+  lockText: {fileID: 4354493587389896403}
 --- !u!114 &3907572746856278893
 MonoBehaviour:
   m_ObjectHideFlags: 0

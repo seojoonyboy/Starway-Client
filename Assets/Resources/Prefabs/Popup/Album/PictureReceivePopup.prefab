@@ -69174,7 +69174,7 @@ MonoBehaviour:
   noBtnText: {fileID: 5130418478530552722}
   pictureImage: {fileID: 6181634708492270279}
   enjoyBtn: {fileID: 2218665486812408059}
-  particle: {fileID: 0}
+  particle: {fileID: 673257128046897900}
 --- !u!114 &4624934886558465079
 MonoBehaviour:
   m_ObjectHideFlags: 0
