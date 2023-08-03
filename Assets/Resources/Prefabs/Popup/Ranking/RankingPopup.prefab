@@ -774,6 +774,7 @@ MonoBehaviour:
   cellViewPrefab: {fileID: 2639206733836052207, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
   scroller: {fileID: 1819732464810251142}
   myRankView: {fileID: 2645872139935856163}
+  overallRanking: {fileID: 4571394539624083705}
 --- !u!1 &2117625575546299752
 GameObject:
   m_ObjectHideFlags: 0
