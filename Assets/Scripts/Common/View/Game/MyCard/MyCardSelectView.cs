@@ -5,6 +5,7 @@ using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.client.model;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -335,8 +336,41 @@ namespace com.snowballs.SWHJ.client.view
             Decorate,
         }
 
+        /// <summary>
+        /// 언어별 추가 텍스트 설정 변경
+        /// </summary>
+        private void InitLocalizeTextSettings()
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    if (GameStorage.PlayerStorage.Locale == "jp")
+                    {
+                        this.levelUpTryText.lineSpacing = -35.0f;
+                        this.scoreModeTitle.lineSpacing = -35.0f;
+                        this.bottomLevelUpText.enableAutoSizing = true;
+                        this.bottomLevelUpSubText.lineSpacing = -35.0f;
+                    }
+                    else if (GameStorage.PlayerStorage.Locale == "th")
+                    {
+                        this.scoreModeTitle.enableAutoSizing = true;
+                    }
+                    break;
+                
+                default:
+                    this.levelUpTryText.lineSpacing = 0.0f;
+                    this.bottomLevelUpText.enableAutoSizing = false;
+                    this.scoreModeTitle.enableAutoSizing = false;
+                    this.scoreModeTitle.lineSpacing = 0.0f;
+                    this.bottomLevelUpSubText.lineSpacing = 0.0f;
+                    break;
+            }
+        }
+
         public void Start()
         {
+            this.InitLocalizeTextSettings();
+            
             this.enjoyText.text = LocaleController.GetSystemLocale(398);
             this.messageText.text = LocaleController.GetSystemLocale(358);
             this.decoText.text = LocaleController.GetSystemLocale(359);

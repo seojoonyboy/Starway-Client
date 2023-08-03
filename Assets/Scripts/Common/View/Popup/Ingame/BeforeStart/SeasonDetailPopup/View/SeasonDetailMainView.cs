@@ -37,9 +37,29 @@ public class SeasonDetailMainView : View
 
         public WWWFile.DownloadPath seasonBackgroundTextureDownloadPath;
     }
+
+    private void InitLocalizeTextSettings()
+    {
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                if (GameStorage.PlayerStorage.Locale == "jp")
+                {
+                    this.activatedHeaderText.enableAutoSizing = true;
+                    this.deActivatedHeaderText.enableAutoSizing = true;
+                }
+                break;
+            
+            default:
+                this.activatedHeaderText.enableAutoSizing = false;
+                this.deActivatedHeaderText.enableAutoSizing = false;
+                break;
+        }
+    }
     
     public void InitLocales()
     {
+        this.InitLocalizeTextSettings();
         this.activatedHeaderText.text = this.deActivatedHeaderText.text = LocaleController.GetSystemLocale(450);
     }
 
