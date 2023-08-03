@@ -64,7 +64,7 @@ namespace com.snowballs.SWHJ.client.view
 
         public void Refresh(Params param)
         {
-            this.itemImage.SetTexture(param.itemPath);
+            this.itemImage.SetTexture(param.itemPath, true);
             this.count.text = param.count;
             this.use.text = param.use;
 
