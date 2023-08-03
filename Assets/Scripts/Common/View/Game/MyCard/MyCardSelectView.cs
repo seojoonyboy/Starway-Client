@@ -713,7 +713,7 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        public void RefreshSelectCard(Params param, bool isScroll = true)
+        public void RefreshSelectCard(Params param, bool isScroll = true, bool isCardRefresh = true)
         {
             this.RefreshGauge(param);
 
@@ -813,7 +813,10 @@ namespace com.snowballs.SWHJ.client.view
 
                 this.name.text = param.name;*/
 
-            this.card.Refresh(param.cardParam);
+            if (isCardRefresh)
+            {
+                this.card.Refresh(param.cardParam);
+            }
 
             /*   if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Max)
                {

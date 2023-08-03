@@ -697,7 +697,7 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             // 이것도 임시임. 따로 게이지만 Refresh 하도록 해야 소비가 적음.
-            this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
+            this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam(), isCardRefresh:false);
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
         }
 
@@ -729,7 +729,7 @@ namespace com.snowballs.SWHJ.presenter
             }
 
             // 이것도 임시임. 따로 게이지만 Refresh 하도록 해야 소비가 적음.
-            this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
+            this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam(), isCardRefresh: false);
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
         }
 
