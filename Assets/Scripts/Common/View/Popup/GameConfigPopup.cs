@@ -51,7 +51,8 @@ public class GameConfigPopup : Popup
     [SerializeField] private GameObject guest;
     [SerializeField] private GameObject snowball;
 
-    [SerializeField] private GameObject needUpdate;
+    //[SerializeField] private GameObject needUpdate;
+    //[SerializeField] private GameObject fakeneedUpdate;
 
     // [SerializeField] private Button closeBtn;               //닫기
 
@@ -186,7 +187,8 @@ public class GameConfigPopup : Popup
         this.currentVersionTitle.text = pB.currentVersionTitle;
         this.currentVersionValue.text = pB.currentVersionValue;
         this.neeedUpdateText.text = pB.neeedUpdateText;
-        this.needUpdate.gameObject.SetActive(pB.isNeedUpdate);
+        //this.needUpdate.gameObject.SetActive(pB.isNeedUpdate);
+        //this.fakeneedUpdate.gameObject.SetActive(pB.isNeedUpdate);
 
         this.currentAccountTitleText.text = pB.currentAccountText;
 
