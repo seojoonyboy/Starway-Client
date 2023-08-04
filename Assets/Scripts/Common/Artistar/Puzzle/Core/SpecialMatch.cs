@@ -584,9 +584,12 @@ namespace Artistar.Puzzle.Core
             int cmin = Math.Max(me.col - width, 0);
             int cmax = Math.Min(me.col + width, (int)s.colCount - 1);
             for (int m = rmin; m<=rmax; m++)
-            for (int n = cmin; n<=cmax; n++)
-                this.CheckAdd(me, cells, s.cells[m, n]);
-                
+            for (int n = cmin; n <= cmax; n++)
+            {
+                if (m == me.row-width || m == me.row + width || n == me.col-width || n == me.col +width)
+                    this.CheckAdd(me, cells, s.cells[m, n]);
+            }
+
             return 0 < cells.Count ? cells : null;
         }
 
