@@ -1,6 +1,7 @@
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.client.model;
 using TMPro;
 using UnityEngine;
 using DG.Tweening;
@@ -53,8 +54,35 @@ namespace com.snowballs.SWHJ.client.view
             Battle,
         }
 
+        private void InitLocalizeTextSettings()
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    if (GameStorage.PlayerStorage.Locale == "jp")
+                    {
+                        this.normalText.enableAutoSizing = true;
+                        this.normalSubText.enableAutoSizing = true;
+
+                        this.scoreText.enableAutoSizing = true;
+                        this.scoreSubText.enableAutoSizing = true;
+                    }
+                    break;
+                
+                default:
+                    this.normalText.enableAutoSizing = false;
+                    this.normalSubText.enableAutoSizing = false;
+
+                    this.scoreText.enableAutoSizing = false;
+                    this.scoreSubText.enableAutoSizing = false;
+                    break;
+            }
+        }
+
         public void Start()
         {
+            this.InitLocalizeTextSettings();
+            
             this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
             this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);
 
@@ -118,7 +146,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             switch (CommonProcessController.GetNameString())
             {
-                // ±ÇÀººñ ÀÌÈÄ ºÎÅÍ´Â Á¦°Å
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Í´ï¿½ ï¿½ï¿½ï¿½ï¿½
                 case CommonProcessController.KWONEUNBIINFO:
                     if (state == ViewState.Normal)
                     {
@@ -137,7 +165,7 @@ namespace com.snowballs.SWHJ.client.view
                         this.scoreButtonOff.SetActive(false);
                     }
                     break;
-                // ¿¡ÀÌÆ¼Áî
+                // ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½
                 default:
                    
                     break;
