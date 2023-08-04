@@ -1867,15 +1867,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1504499442675123995}
+  m_Children: []
   m_Father: {fileID: 5609288768155037858}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 80, y: -170}
-  m_SizeDelta: {x: 658, y: 86}
+  m_AnchoredPosition: {x: 80, y: -80}
+  m_SizeDelta: {x: 491, y: 102}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2853198619849405682
 CanvasRenderer:
@@ -1905,7 +1904,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: edb6131ee5b314f4e9657c12be3d88dc, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4b22a183b39c28f47a15b535f11b84de, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5410,6 +5409,7 @@ MonoBehaviour:
   cardMileageCount: {fileID: 5767265719310205352}
   firstFrame: {fileID: 2800000, guid: a862026fb2fd47045a3259e125f374ec, type: 3}
   cardBG: {fileID: 1108686871354603485}
+  titleImage: {fileID: 4075393213950792980}
 --- !u!1 &3623766375734287627
 GameObject:
   m_ObjectHideFlags: 0
@@ -7589,12 +7589,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4899263805645897539}
+  m_Father: {fileID: 8727483978066267017}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 5}
+  m_AnchoredPosition: {x: 0, y: -48}
   m_SizeDelta: {x: 658, y: 86}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7529330244081161504
@@ -9057,14 +9057,15 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1504499442675123995}
   m_Father: {fileID: 5609288768155037858}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 80, y: -80}
-  m_SizeDelta: {x: 648, y: 79}
+  m_SizeDelta: {x: 660, y: 184}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3626401389912604775
 CanvasRenderer:
@@ -9094,7 +9095,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c028117b43996514298d91141e3aac6a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7d47446895bcd49b873ebe335c9633, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
