@@ -1913,8 +1913,12 @@ public class StageController : BaseController
                     BlockType.Mirrorball,
                     FindBlockController(me.block)?.transform);
                 await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
-                //yield return new WaitForSeconds(0.5f);
-
+                // 블랙홀 폭팔 이펙트는 없지만 Combine이미지 삭제용
+                BlockController controller14 = this.FindBlockController(me.block);
+                if (null != controller14)
+                {
+                    await controller14.Explode();
+                }
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
                 _AttackBottomBlock(me);
