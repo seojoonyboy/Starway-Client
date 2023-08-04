@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Artistar.Puzzle.Core;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -124,6 +125,18 @@ public class IngameBlockPoolController : MonoBehaviour
         }
     }
 
+    public static void CheckFirstBlock(Block firstBlock, Block secondBlock = null)
+    {
+        if (firstBlock != null)
+        {
+            firstBlock.isFirstBlock = false;
+        }
+        if (secondBlock != null)
+        {
+            secondBlock.isFirstBlock = false;
+        }
+    }
+    
     public static void ReleaseNormalBlock(GameObject blockObj)
     {
         foreach (Transform child in blockObj.transform)

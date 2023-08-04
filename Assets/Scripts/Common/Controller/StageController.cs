@@ -2450,7 +2450,7 @@ public class StageController : BaseController
                                         } else {
                                             // 좀비 블럭이므로 삭제 시켜준다.
                                             Debug.Log("SJW SHERIFF: REMOVE ZOMBIE BLOCK. UNIQKEY = " + uniqString);
-                                            cell.block.isFirstBlock = false;
+                                            IngameBlockPoolController.CheckFirstBlock(cell.block);
                                             IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
                                         }
                                     }
@@ -2684,8 +2684,7 @@ public class StageController : BaseController
                 // StartCoroutine(this.FindBlockController(cells[0].block)?.Explode());
                 if (null != controller0 && null != controller0.gameObject)
                 {
-                    cells[0].block.isFirstBlock = false;
-                    cells[1].block.isFirstBlock = false;
+                    IngameBlockPoolController.CheckFirstBlock(cells[0].block,cells[1].block);
                     IngameBlockPoolController.ReleaseNormalBlock(controller0.gameObject);
                 }
 
@@ -2694,8 +2693,7 @@ public class StageController : BaseController
                 // StartCoroutine(this.FindBlockController(cells[1].block)?.Explode());
                 if (null != controller1 && null != controller1.gameObject)
                 {
-                    cells[0].block.isFirstBlock = false;
-                    cells[1].block.isFirstBlock = false;
+                    IngameBlockPoolController.CheckFirstBlock(cells[0].block,cells[1].block);
                     IngameBlockPoolController.ReleaseNormalBlock(controller1.gameObject);
                 }
 
