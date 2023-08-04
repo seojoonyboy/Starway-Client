@@ -1687,7 +1687,7 @@ public class StageController : BaseController
                     if (null != result.cells1 && 0 < result.cells1.Count) {
                         await (this.FlyPaperAirplane(me, result.cells1[0]));
                         BlockController.BombEffect(result.cells1[0]);
-                        await UniTask.Delay(TimeSpan.FromSeconds(0.8f));
+                        //await UniTask.Delay(TimeSpan.FromSeconds(0.8f));
                         //yield return new WaitForSeconds(0.8f);
                     }
                     _AttackBlocks(result.cells1, ref specialCells);
