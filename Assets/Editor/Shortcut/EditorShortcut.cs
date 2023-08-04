@@ -99,7 +99,7 @@ public class EditorShortcut : EditorWindow
         }
     }
 
-    // 씬 수정 작업을 할때 빠르게 프로젝트뷰에 Scenes 폴더로 가기위해 설정.
+    // 텍스쳐 셋팅 변경을 위해.
     [MenuItem("Shortcuts/Auto Texture Setting &4", false, 3)]
     private static void AutoTextureSetting()
     {
