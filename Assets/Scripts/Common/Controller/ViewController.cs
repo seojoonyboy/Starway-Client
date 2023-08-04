@@ -545,7 +545,7 @@ public static class ViewController
         param.yesBtnLocaleCode = 636;
 
         int gradeCount = 2;
-        int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
+        //int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
 
 
         List<string> gradeDataList = new List<string>();
@@ -565,15 +565,15 @@ public static class ViewController
         }
 
         // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!.
-        List<string> memberDataList = new List<string>();
-        for (int i = 0; i < memeberCount; i++)
-        {
-            string str = LocaleController.GetLocale(GameStorage.ArtistStorage.ArtistInfoDisplayList[i].ArtisData.GetArtistLocaleSonByNameLocle());
-            memberDataList.Add(str);
-        }
+        // List<string> memberDataList = new List<string>();
+        // for (int i = 0; i < memeberCount; i++)
+        // {
+        //     string str = LocaleController.GetLocale(GameStorage.ArtistStorage.ArtistInfoDisplayList[i].ArtisData.GetArtistLocaleSonByNameLocle());
+        //     memberDataList.Add(str);
+        // }
 
         List<int> gradeSelectedList = new List<int>();
-        List<int> memberSelectedList = new List<int>();
+        //List<int> memberSelectedList = new List<int>();
 
         foreach (var list in selectedList)
         {
@@ -587,7 +587,7 @@ public static class ViewController
 
                 case FilterType.Member:
 
-                    memberSelectedList = list.Value;
+                    //memberSelectedList = list.Value;
 
                     break;
             }
@@ -596,11 +596,11 @@ public static class ViewController
 
         param.datas = new SmallList<Data>();
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, LocaleController.GetSystemLocale(631), FilterType.Grade, gradeDataList, gradeSelectedList,1);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(634), FilterType.Member, memberDataList, memberSelectedList);
+        //param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(634), FilterType.Member, memberDataList, memberSelectedList);
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
         param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));
-        param.selectedList.Add(FilterType.Member, new List<int>(memberSelectedList.ToArray()));
+        //param.selectedList.Add(FilterType.Member, new List<int>(memberSelectedList.ToArray()));
 
         return param;
     }
