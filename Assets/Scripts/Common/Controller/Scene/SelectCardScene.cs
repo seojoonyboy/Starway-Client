@@ -213,19 +213,16 @@ namespace com.snowballs.SWHJ.presenter
 
                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntrySelectCard);
 
-                    StartCoroutine(SetMain());
+                    this.SetMain();
                     break;
             }
         }
-        IEnumerator SetMain()
+        void SetMain()
         {
-            // 한 프레임 이후 시작.
-            yield return new WaitForEndOfFrame();
-
             var displayList = GameStorage.StoreStorage.CardGachaDisplayList;
 
             // 이 값때 문에 한프레임 뒤늦게 시작하게 구현.
-            float width = this.selectCardView.ScrollerView.transform.parent.GetComponent<RectTransform>().rect.width;//resolutionController.FixedBgRect.rect.width;
+            float width = GameScene.Instance.TutorialManager.GetComponent<RectTransform>().rect.width;
 
             this.CheckEventState();
 
