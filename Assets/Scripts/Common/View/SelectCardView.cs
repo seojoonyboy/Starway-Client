@@ -262,21 +262,32 @@ namespace com.snowballs.SWHJ.client.view
 
         public void SetVideoClip(VideoType type)
         {
-            switch(type)
+            switch (CommonProcessController.GetNameString())
             {
-                case VideoType.White:
+                case CommonProcessController.KWONEUNBIINFO:
+
                     this.videoPlayer.clip = this.whiteVideo;
+
                     break;
 
-                case VideoType.Yellow:
-                    this.videoPlayer.clip = this.yellowVideo;
-                    break;
+                default:
+                    switch (type)
+                    {
+                        case VideoType.White:
+                            this.videoPlayer.clip = this.whiteVideo;
+                            break;
 
-                case VideoType.Prism:
-                    this.videoPlayer.clip = this.prismVideo;
+                        case VideoType.Yellow:
+                            this.videoPlayer.clip = this.yellowVideo;
+                            break;
+
+                        case VideoType.Prism:
+                            this.videoPlayer.clip = this.prismVideo;
+                            break;
+                    }
                     break;
             }
-  
+
         }
     }
 }
