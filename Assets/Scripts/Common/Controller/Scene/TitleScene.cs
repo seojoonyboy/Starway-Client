@@ -661,8 +661,8 @@ namespace com.snowballs.SWHJ.presenter
                     // 파일에 저장하고
                     var fs = req.Tag as System.IO.FileStream;
 
-                    SBDebug.Log("dataFragment : " + dataFragment.Length);
-                    SBDebug.Log("dataFragmentLength : " + dataFragmentLength);
+                    //SBDebug.Log("dataFragment : " + dataFragment.Length);
+                    //SBDebug.Log("dataFragmentLength : " + dataFragmentLength);
 
                     fs.Write(dataFragment, 0, dataFragmentLength);
 
