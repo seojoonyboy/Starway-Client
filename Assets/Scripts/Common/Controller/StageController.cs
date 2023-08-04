@@ -2752,7 +2752,7 @@ public class StageController : BaseController
                 if (null != cells[1].block) {
                     BlockController controller = this.FindBlockController(cells[1].block);
                     if (null != controller)
-                        await this.FindBlockController(cells[1].block)?.MoveToReturnly(cells[0].row, cells[0].col, duration);
+                        this.FindBlockController(cells[1].block)?.MoveToReturnly(cells[0].row, cells[0].col, duration).Forget();
                         //await (this.FindBlockController(cells[1].block)?.MoveToReturnly(cells[0].row, cells[0].col, duration));
                 }
                 // yield return new WaitForSeconds(duration + 0.1f);
