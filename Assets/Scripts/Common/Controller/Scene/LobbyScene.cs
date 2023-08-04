@@ -977,7 +977,7 @@ namespace com.snowballs.SWHJ.presenter
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
             p.Code = 20;
             p.playerLocale = playerStorage.Locale;
-            p.headerArgs = new string[] { this._nextPlayInfo.stageLevel.ToString() }; //레벨 넣어야함.
+            p.headerArgs = new string[] { this._nextPlayInfo.stageLevel.ToString() }; //레벨 넣어야함.            
             p.missionDatas = new BeforeStartPopup.MissionData[3];
             p.stageMode = this._nextPlayInfo.stageMode;
             p.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;

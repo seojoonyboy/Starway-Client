@@ -76,7 +76,7 @@ public class BeforeStartPopup : Popup
         public string playerLocale;
         public StageMode stageMode;
 
-        public bool isADAvailable;
+        public bool isADAvailable;        
     }
 
     public class MissionData
@@ -121,7 +121,7 @@ public class BeforeStartPopup : Popup
             this.confirmButton.transform.localPosition = new Vector3(0f, this.confirmButton.transform.localPosition.y, 0f);
         }
 
-        int index = 0;
+        //int index = 0;
         for (int i = 0; i < pB.missionDatas.Length; i++)
         {
             if ((pB.missionDatas[i] == null) || (pB.missionDatas[i].missionIconTexture == null))
@@ -152,10 +152,10 @@ public class BeforeStartPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        EbINFINITE(pB);
+                        EbINFINITE();
                         break;
                     default:
-                        AtINFINITE(pB);
+                        AtINFINITE();
                         break;
                 }
                 break;
@@ -163,10 +163,10 @@ public class BeforeStartPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        EbHARD(pB);
+                        EbHARD();
                         break;
                     default:
-                        AtHARD(pB);
+                        AtHARD();
                         break;
                 }
                 break;
@@ -174,10 +174,10 @@ public class BeforeStartPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        EbCHALLENGE(pB);
+                        EbCHALLENGE();
                         break;
                     default:
-                        AtCHALLENGE(pB);
+                        AtCHALLENGE();
                         break;
                 }
                 break;
@@ -213,10 +213,16 @@ public class BeforeStartPopup : Popup
     {
         if (pB.stageDifficult.Equals(2))
         {
-            var normalHardLocaleCode = 12043;
-            this.levelHeaderText.text = LocaleController.GetSystemLocale(normalHardLocaleCode);
+            var hardLocaleCode = 12043;
+            this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
             this.headerIcon.gameObject.SetActive(false);
-            this.hardHeaderIcon.gameObject.SetActive(true);                      
+            this.hardHeaderIcon.gameObject.SetActive(true);
+            string localeHeaderText = this.GetLocaleHeaderText();
+            this.hardHeaderText.text = !string.IsNullOrEmpty(localeHeaderText)
+                ? (pB.headerArgs != null && pB.headerArgs.Length > 0) ? string.Format(localeHeaderText, pB.headerArgs) : localeHeaderText
+                : pB.dummyHeaderText;
+            this.hardHeaderText.gameObject.SetActive(true);
+            this.headerText.gameObject.SetActive(false);
         }
         else
         {            
@@ -226,7 +232,7 @@ public class BeforeStartPopup : Popup
         }
     }
 
-    void AtHARD(Params pB)
+    void AtHARD()
     {
         var hardLocaleCode = 11997;
         this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
@@ -238,19 +244,19 @@ public class BeforeStartPopup : Popup
         this.BoosterBG.sprite = Boosters[2];
     }
 
-    void EbHARD(Params pB)
+    void EbHARD()
     {
         var hardLocaleCode = 12043;
         this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
         this.headerIcon.gameObject.SetActive(false);
-        this.hardHeaderIcon.gameObject.SetActive(true);               
-        this.headerText.gameObject.SetActive(false);
+        this.hardHeaderIcon.gameObject.SetActive(true);                       
         this.hardHeaderText.text = this.headerText.text;
         this.hardHeaderText.gameObject.SetActive(true);
+        this.headerText.gameObject.SetActive(false);
 
     }
 
-    void AtCHALLENGE(Params pB)
+    void AtCHALLENGE()
     {
         var starwayLocaleCode = 11998;
         this.levelHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
@@ -262,7 +268,7 @@ public class BeforeStartPopup : Popup
         this.BoosterBG.sprite = Boosters[3];
     }
 
-    void EbCHALLENGE(Params pB)
+    void EbCHALLENGE()
     {
         var starwayLocaleCode = 12044;
         this.levelHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
@@ -274,7 +280,7 @@ public class BeforeStartPopup : Popup
 
     }
 
-    void AtINFINITE(Params pB)
+    void AtINFINITE()
     {
         var infiniteLocaleCode = 11999;
         this.levelHeaderText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
@@ -287,7 +293,7 @@ public class BeforeStartPopup : Popup
         //this.BoosterBG.sprite = Boosters[1];
     }
 
-    void EbINFINITE(Params pB)
+    void EbINFINITE()
     {
         var infiniteLocaleCode = 12002;
         this.levelHeaderText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
