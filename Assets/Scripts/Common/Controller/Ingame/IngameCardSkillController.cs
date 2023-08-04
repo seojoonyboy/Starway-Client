@@ -229,6 +229,8 @@ namespace com.snowballs.Controller
                     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                     
                     this.cardSmallViews[args.cardSlotIndex].DeActiveGlowEffect();
+                    
+                    this.ingameController.SkillFocusModeOff();
                 }
             }
         }
