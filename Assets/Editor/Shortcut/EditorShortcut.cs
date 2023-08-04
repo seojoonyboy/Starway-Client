@@ -100,7 +100,7 @@ public class EditorShortcut : EditorWindow
     }
 
     // 씬 수정 작업을 할때 빠르게 프로젝트뷰에 Scenes 폴더로 가기위해 설정.
-    [MenuItem("Shortcuts/Auto Texture Setting &5", false, 5)]
+    [MenuItem("Shortcuts/Auto Texture Setting &4", false, 3)]
     private static void AutoTextureSetting()
     {
         if (EditorUtility.DisplayDialog("", "이미지 설정을 변경하시겠습니까? ", "OK", "CANCEL"))
