@@ -1895,6 +1895,13 @@ public class StageController : BaseController
                         // Fake로 넣어줬던 Bomb를 폭파시켜 삭제해준다.
                         foreach (var ctr in controllers)
                         {
+                            if (null != ctr)
+                            {
+                                GameObject obj = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Bomb);
+                                GameObject instantiatedObj = Instantiate(obj, ctr.transform.parent, true);
+                                instantiatedObj.transform.position = ctr.transform.position;
+                            }
+                            
                             ctr.Explode().Forget();
                         }
                     }
