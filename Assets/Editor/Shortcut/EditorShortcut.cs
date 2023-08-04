@@ -98,5 +98,70 @@ public class EditorShortcut : EditorWindow
 
         }
     }
+
+    // 씬 수정 작업을 할때 빠르게 프로젝트뷰에 Scenes 폴더로 가기위해 설정.
+    [MenuItem("Shortcuts/Auto Texture Setting &5", false, 5)]
+    private static void AutoTextureSetting()
+    {
+        if (EditorUtility.DisplayDialog("", "이미지 설정을 변경하시겠습니까? ", "OK", "CANCEL"))
+        {
+            EditorUtility.FocusProjectWindow();
+
+            for (int i = 0; i < Selection.objects.Length; i++)
+            {
+                if (Selection.objects[i] is Texture2D)
+                {
+                    string sAssetPath = AssetDatabase.GetAssetPath(Selection.objects[i].GetInstanceID());
+                    TextureImporter importer = AssetImporter.GetAtPath(sAssetPath) as TextureImporter;
+
+                    int width = ((Texture2D)Selection.objects[i]).width;
+                    int height = ((Texture2D)Selection.objects[i]).height;
+
+                    int textureSize = 2048;
+
+                    if(IsMaxTextureSize(1024, width, height, ref textureSize)) { }
+                    else if (IsMaxTextureSize(512, width, height, ref textureSize)) { }
+                    else if (IsMaxTextureSize(256, width, height, ref textureSize)) { }
+                    else if (IsMaxTextureSize(128, width, height, ref textureSize)) { }
+                    else if (IsMaxTextureSize(64, width, height, ref textureSize)) { }
+                    else if (IsMaxTextureSize(32, width, height, ref textureSize)) { }
+                    else if (IsMaxTextureSize(16, width, height, ref textureSize)) { }
+                 
+                    importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+                    {
+                        overridden = true,
+                        name = "Android",
+                        maxTextureSize = textureSize,
+                        format = TextureImporterFormat.ASTC_6x6,
+                        textureCompression = TextureImporterCompression.Compressed,
+                        resizeAlgorithm = TextureResizeAlgorithm.Mitchell
+                    });
+
+                    importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+                    {
+                        overridden = true,
+                        name = "iPhone",
+                        maxTextureSize = textureSize,
+                        format = TextureImporterFormat.ASTC_6x6,
+                        textureCompression = TextureImporterCompression.Compressed,
+                        resizeAlgorithm = TextureResizeAlgorithm.Mitchell
+                    });
+
+                    importer.SaveAndReimport();
+                }
+            }
+        }    
+    }
+
+    private static bool IsMaxTextureSize(int size, int width, int height, ref int maxSize)
+    {
+        if (width > size || height > size)
+        {
+            maxSize = size * 2;
+            return true;
+        }
+
+        return false;
+    }
 }
 #endif
