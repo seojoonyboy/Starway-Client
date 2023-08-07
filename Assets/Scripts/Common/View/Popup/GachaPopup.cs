@@ -219,8 +219,6 @@ public class GachaPopup : Popup
     private void OpenCard()
     {
         TurnOffEffect();
-        
-        CommonProcessController.PlayEffectSound("Card", 0);
 
         // GameScene.Instance.ShowGlitch();
 
@@ -313,6 +311,8 @@ public class GachaPopup : Popup
 
     public void LightEffect(GachaItemParam param)
     {
+        CommonProcessController.PlayEffectSound("Card", 0);
+        
         lightObj.gameObject.SetActive(false);
         lightObj.gameObject.SetActive(true);
 
