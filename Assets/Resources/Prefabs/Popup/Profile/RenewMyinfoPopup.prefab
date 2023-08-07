@@ -7633,7 +7633,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fbcfe41d11a71114f8596a5e4d100f27, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 77dcb75d64382d643bdd53e6cd23f0b3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8131,7 +8131,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7bf7829fc5d590745b8654b6234fb510, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c0443ce64e0d2c346a7cc9e0c7119dda, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8877,7 +8877,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: -6.5322266, y: -0.09051514}
-  m_SizeDelta: {x: 518.2694, y: 8}
+  m_SizeDelta: {x: 520, y: 5}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &9048843158885185717
 CanvasRenderer:
@@ -8907,7 +8907,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 342c4ee200ed0d7419105cb16543d75e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 33ab1b8fbe0654f4d878f93e772458e2, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11586,6 +11586,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5145621456073323016, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 10ac2169f017a4140bc675a96b391a9d, type: 3}
     - target: {fileID: 5690429020486307433, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_SizeDelta.x
       value: 282
