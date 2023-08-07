@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 19.pass
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 808bcdbb161f62345ae16fe6d46adb57, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: eeb20621505f7d24da81180f358a3da3, type: 3}
+  - {fileID: 21300000, guid: 9335fac1f7f8dd742acdd4ec41ddd844, type: 3}
+  - {fileID: 21300000, guid: 3faf8fc2ba4dd9243b1453c7f62fbb6d, type: 3}
+  - {fileID: 21300000, guid: 55fe5223761e45044bc81e9e10c78a08, type: 3}
+  - {fileID: 21300000, guid: 5067d8431860efa49b0b5ff1c04fbcf9, type: 3}
+  - {fileID: 21300000, guid: b99d5d04275bf344fa9972c7a6f206a0, type: 3}
+  - {fileID: 21300000, guid: 2ce923a44eb19d341803b48032605703, type: 3}
+  - {fileID: 21300000, guid: 45068e65aa748e443a4b7b6a2613abf3, type: 3}
+  - {fileID: 21300000, guid: f2023a6779775e34aa2fb35546f7a7c5, type: 3}
+  - {fileID: 21300000, guid: 026b0b9739a804a40a404e5e3c66e18e, type: 3}
+  - {fileID: 21300000, guid: be89bf977de06df409838d48d03ae8a6, type: 3}
+  - {fileID: 21300000, guid: 3e4721d7d8903144c8135ca81a268f7e, type: 3}
+  - {fileID: 21300000, guid: 2b7db32934ca8194aaa0d25b6a1cdf59, type: 3}
+  - {fileID: 21300000, guid: a3719459af9ac9d49b0d1db92eba4cb3, type: 3}
+  - {fileID: 21300000, guid: a101c5990975c104faeeb91546181fd7, type: 3}
+  - {fileID: 21300000, guid: a03d310a07668cb45a24e556ebf23a19, type: 3}
+  - {fileID: 21300000, guid: 1c58c43afb3fa7e4e838d387784fda6c, type: 3}
+  - {fileID: 21300000, guid: 522b5b8aa36cc134a86ff97eebf972b4, type: 3}
+  - {fileID: 21300000, guid: 55b2fe5bc6f6a3f49bb082c36b465d06, type: 3}
+  - {fileID: 21300000, guid: 63efe1dbd8894fe46bf5a4b8d6bb1bca, type: 3}
+  - {fileID: 21300000, guid: 0755fdfc0cd633140abba1ceb9b96be8, type: 3}
+  - {fileID: 21300000, guid: b0d504ad27b09f94c87e1124ee08da10, type: 3}
+  - {fileID: 21300000, guid: 9d977fbdec9d0cd45a241d6bd143d736, type: 3}
+  - {fileID: 21300000, guid: 7c75de1ed4fbf4741b0e50151d1f2bad, type: 3}
+  - {fileID: 21300000, guid: ae8cfbae12b85a340bee973bbd99c561, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - bg_select2
+  - icon_item
+  - small_gauge_bar
+  - img_premium_bg
+  - bg_p
+  - img_lock1
+  - btn_Active
+  - bg_back
+  - btn_get2
+  - bg_banner
+  - icon_time
+  - bg_gauge
+  - top_gauge
+  - img_lock2
+  - img_number_bg
+  - img_Info_GoldBous_gauge
+  - small_number_bg
+  - btn_xm
+  - bg_class_en
+  - img_free_bg
+  - btn_x
+  - btn_get1
+  - small_gauge
+  - btn_get3
+  - bg_class_kr
+  m_RenderDataMap: {}
+  m_Tag: 19.pass
+  m_IsVariant: 0
