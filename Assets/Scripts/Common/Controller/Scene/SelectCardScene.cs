@@ -1982,6 +1982,8 @@ namespace com.snowballs.SWHJ.presenter
             List<SelectEventCardRowCellView.Params> cardParams = new List<SelectEventCardRowCellView.Params>();
             var cardList = data.StoreData.GetPackageCode();
 
+            List<CardGachaPackageSon> eventCardList = new List<CardGachaPackageSon>();
+
             for (int i = 0; i < cardList.Count; i++)
             {
                 if (cardList[i].EventBoolean)
@@ -2008,6 +2010,8 @@ namespace com.snowballs.SWHJ.presenter
                         itemParam.isCount = false;
                     }
                     cardParams.Add(itemParam);
+
+                    eventCardList.Add(cardList[i]);
                 }
             }
 
@@ -2030,7 +2034,7 @@ namespace com.snowballs.SWHJ.presenter
 
                         CeilingDto dto = new CeilingDto(data.StoreData.Code, cardGachaEventData.Code, itemCount);
 
-                        dto.cardCode = cardList[selectEventCardPopup.SelectedIndex].CardCode;
+                        dto.cardCode = eventCardList[selectEventCardPopup.SelectedIndex].CardCode;
 
                         RequestDto<CeilingDto> requestDto = new RequestDto<CeilingDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
