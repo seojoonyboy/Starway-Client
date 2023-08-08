@@ -43,9 +43,9 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
         yield return null;
         this.screenCount = (this.scroller.EndDataIndex+1) * Profile.numberOfCellsPerRow;
         this.screenMaxCount = System.Math.Truncate(this.scroller.ScrollRectSize / 180) * Profile.numberOfCellsPerRow;
-        SetShadow(ProfileAssist.instance.shareData);
+        SetShadow(ProfileAssist.instance.data);
     }
-    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(ProfileAssist.instance.shareData.Count / (float)Profile.numberOfCellsPerRow);
+    public int GetNumberOfCells(EnhancedScroller scroller) => Mathf.CeilToInt(ProfileAssist.instance.data.Count / (float)Profile.numberOfCellsPerRow);
 
     public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
     {
@@ -60,16 +60,27 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
 
         cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + Profile.numberOfCellsPerRow - 1).ToString();
 
-        cellView.SetData(ProfileAssist.instance.shareData, di);
+        cellView.SetData(ProfileAssist.instance.data, di);
 
         return cellView;
     }
     public void OpenProfileFilter(GameObject go) => this.DoEvent(EVENT.ClickFilter, go);
 
-    public void SetFilter(bool checkIcon)
+    public void SetFilter(ProfileAssist.ProfileSortType state)
     {
-        this.filterPlus.SetActive(checkIcon);
-        this.filterCheck.SetActive(!checkIcon);
+        switch (state)
+        {
+            case ProfileAssist.ProfileSortType.ProfileNone:
+                this.filterPlus.SetActive(true);
+                this.filterCheck.SetActive(false);
+                break;
+            case ProfileAssist.ProfileSortType.ProfileGet:
+            case ProfileAssist.ProfileSortType.ProfileNotGet:
+            default:
+                this.filterPlus.SetActive(false);
+                this.filterCheck.SetActive(true);
+                break;
+        }
     }
     public void SetShadow(List<ProfileAssist.Params> info)
     {

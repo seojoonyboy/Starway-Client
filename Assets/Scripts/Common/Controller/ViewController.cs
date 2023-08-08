@@ -649,7 +649,7 @@ public static class ViewController
 
 
         param.datas = new SmallList<Data>();
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(641), FilterType.Grade, gradeDataList, gradeSelectedList,1);
+        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, LocaleController.GetSystemLocale(641), FilterType.Grade, gradeDataList, gradeSelectedList,1);
 
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
