@@ -205,7 +205,6 @@ namespace com.snowballs.Controller
                     this.stage.skillFever = 0;
                     this.cardSmallViews[args.cardSlotIndex].SetUsedState();
                     this.ingameController.SkillActiveAnim(
-                        this.cardSmallViews[args.cardSlotIndex], 
                         () =>
                         {
                             SkillLog.Instance.UseCard(args.cardSkillSet);
