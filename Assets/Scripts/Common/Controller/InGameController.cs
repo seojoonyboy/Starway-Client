@@ -2325,9 +2325,15 @@ public class InGameController : BaseController
             foreach (Cell cell in targetCells)
             {
                 var stageController = this.StageController.FindBlockController(cell.block);
-                foreach (var obj in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
+
+                //특수블록이 타겟인 경우 NormalBlockController가 존재하지 않는다.
+                var blockController = stageController.NormalBlockObject.GetComponent<NormalBlockController>();
+                if (blockController != null)
                 {
-                    obj.gameObject.layer = 0;
+                    foreach (var obj in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
+                    {
+                        obj.gameObject.layer = 0;
+                    }
                 }
             }
         }

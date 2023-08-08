@@ -1994,13 +1994,23 @@ public class StageController : BaseController
 
                     foreach (Cell cell in result2.cells)
                     {
+                        if (cell.block == null)
+                        {
+                            // SBDebug.Log(
+                            //     string.Format("row : {0}, col : {1}에 대한 블록 정보를 찾을 수 없음", cell.row, cell.col)
+                            // );
+                            continue;
+                        }
                         GameObject skillBlockExplodePrefab = IngameEffectPrefabLoader.Instance.GetSkillBlockExplosionPrefab();
                         GameObject skillBlockExplodeObj = Instantiate(skillBlockExplodePrefab);
+
+                        if (cell.block != null)
+                        {
+                            skillBlockExplodeObj.transform.position = this.FindBlockController(cell.block).transform.position;
                         
-                        skillBlockExplodeObj.transform.position = this.FindBlockController(cell.block).transform.position;
-                        
-                        SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
-                        selfDestroy.interval = 1.4f;
+                            SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
+                            selfDestroy.interval = 1.4f;
+                        }
                     }
                     
                     // 카드스킬블록을 제거하고
