@@ -151,7 +151,7 @@ public class GoodsEffects : MonoBehaviour
                 DOTween.Init(false, false, LogBehaviour.ErrorsOnly);
 
                 // 다이아,하트 위치 조절
-                const float diaGap = 23.0f;
+                const float diaGap = 0.0f;
                 const float hitEffectSize = 100f;
                 
                 var arrivalPos = dummyRectEnd.transform.localPosition;
