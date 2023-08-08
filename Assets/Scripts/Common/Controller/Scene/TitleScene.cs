@@ -25,6 +25,8 @@ namespace com.snowballs.SWHJ.presenter
     {
         [SerializeField] private TitleSceneResolutionController resolutionController;
         [SerializeField] private Camera sceneCam;
+        [SerializeField] private BuildNumberScriptableObject buildNumber;
+
 
         private readonly string zipPassword = "tmdkshansk";
 
@@ -47,9 +49,18 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.None);
             TitleView titleView = (TitleView)this.mainSceneView;
             titleView.SetCopyright(LocaleController.GetBuiltInLocale(5));
-            titleView.SetVersion(Application.version);
 #if ENABLE_SELECT_SERVER
+            if (this.buildNumber != null)
+            {
+                titleView.SetVersion(Application.version + "_" + this.buildNumber.buildNumber);
+            }
+            else
+            {
+                titleView.SetVersion(Application.version);
+            }
             titleView.SetServer(GameScene.Instance.NetworkManager.GetAccessInfoURL);
+#else
+            titleView.SetVersion(Application.version);
 #endif
             this.ResizingCanvas();
         }

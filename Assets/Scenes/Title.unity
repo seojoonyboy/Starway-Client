@@ -473,6 +473,7 @@ MonoBehaviour:
   mainSceneView: {fileID: 9056697029009002221}
   resolutionController: {fileID: 2557548403855066185}
   sceneCam: {fileID: 383563949}
+  buildNumber: {fileID: 11400000, guid: ddd0c791f6a5a4440a61fa5ff46266ab, type: 2}
 --- !u!1 &383563947
 GameObject:
   m_ObjectHideFlags: 0

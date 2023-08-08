@@ -6,6 +6,15 @@ using UnityEngine;
 
 public class EditorShortcut : EditorWindow
 {
+
+    [MenuItem("Shortcuts/Select BuildNumberAsset &_`", false, 0)]
+    static void SelectBuildNumberAsset()
+    {
+        Object obj = AssetDatabase.LoadAssetAtPath<Object>("Assets/BuildNumber.asset");
+
+        Selection.activeObject = obj;
+    }
+
     // 게임플레이 할때 시작씬인 EntryScene 씬 으로 빠르게 가기위해 설정.
     [MenuItem("Shortcuts/Open EntryScene &1", false, 1)]
     static void OpenScene()
