@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 15.Magazine
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 8a2c52eb32c421b4c9e7ead282172577, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: b2109870ecd69f5478bb941eea45f39d, type: 3}
+  - {fileID: 21300000, guid: 44563da019789a542b91d9b39c81dad8, type: 3}
+  - {fileID: 21300000, guid: c49ddfc034f17b34b8d50960b3eb57e7, type: 3}
+  - {fileID: 21300000, guid: 342d13314e3d73242a76667a9f12f5f6, type: 3}
+  - {fileID: 21300000, guid: e9433d6109a0d804087fd1bdce792f26, type: 3}
+  - {fileID: 21300000, guid: 84d9b24387901994296c1a87c17bfee2, type: 3}
+  - {fileID: 21300000, guid: 3377a9440ba3d79478dfb1438dfffaaa, type: 3}
+  - {fileID: 21300000, guid: 3b2139c46de174e4fbc20d730a9a3ff3, type: 3}
+  - {fileID: 21300000, guid: 7e536035897690447a640e0722ea9097, type: 3}
+  - {fileID: 21300000, guid: da9ab7a5dab335b49bda871e6e0f4c1c, type: 3}
+  - {fileID: 21300000, guid: 216d42d5a28a7ee4fb125e3c55e53e8c, type: 3}
+  - {fileID: 21300000, guid: a2fcdb36fc210d148889c2a364ef606e, type: 3}
+  - {fileID: 21300000, guid: 73021617b29f9154d96cec974825abe7, type: 3}
+  - {fileID: 21300000, guid: 8bc25fb727686e649863b4e70f1965ef, type: 3}
+  - {fileID: 21300000, guid: 322dbb48964a3874d9093c1f64321f56, type: 3}
+  - {fileID: 21300000, guid: 85b9c9e89f8e55f498432753c7f55a05, type: 3}
+  - {fileID: 21300000, guid: 74debbc98ba236943b2e0c0fe898aa18, type: 3}
+  - {fileID: 21300000, guid: 5f1aa93a39968714ea99b7a7096e609d, type: 3}
+  - {fileID: 21300000, guid: 31c0e1ea7a024c1418fd5611748b19d3, type: 3}
+  - {fileID: 21300000, guid: f545ac0b2a1564e47a06c4485c5d8cec, type: 3}
+  - {fileID: 21300000, guid: a183654b7e1f38b4dbfa45d189e994af, type: 3}
+  - {fileID: 21300000, guid: 62444f9b01a3e8043a7d780673dbabf9, type: 3}
+  - {fileID: 21300000, guid: 5bf1efbc77eaedf45a856fa57ea8d6e2, type: 3}
+  - {fileID: 21300000, guid: dac03f9d1bfa0074aac0b9815fbd5355, type: 3}
+  - {fileID: 21300000, guid: 4e18413fbf1cb9048b4aa2c1e023fdd5, type: 3}
+  - {fileID: 21300000, guid: 3fac75af40f91334a8a45b47b9909638, type: 3}
+  - {fileID: 21300000, guid: d505feafe27cff64fba8ed64da5a40a1, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - pictoria_img_home
+  - pop_btn_Check_Pink1
+  - magazine_level_tap
+  - icon_lobby_mou
+  - icon_Right Left
+  - POP_main_bg1
+  - icon_list
+  - icon_back
+  - btn_Card_P
+  - pop_btn_cancel_White
+  - Lock Shadow
+  - icon_sign
+  - pop_btn_Exit
+  - icon_Home
+  - icon bg_1
+  - pictoria_img_bg
+  - magazine_level_Special
+  - icon_Help
+  - pic_magazine_lock
+  - icon_lobby_use
+  - pictoria_img_check
+  - icon bg_2
+  - img_tag_new
+  - img_page
+  - icon_lock
+  - icon_eye
+  - btn_Card_G
+  m_RenderDataMap: {}
+  m_Tag: 15.Magazine
+  m_IsVariant: 0

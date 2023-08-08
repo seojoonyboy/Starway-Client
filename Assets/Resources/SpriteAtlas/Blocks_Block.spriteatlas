@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Blocks_Block
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 0341206da031579458e7612df7073822, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: f7223560d4d18fb4eb8c99fcda06fa5b, type: 3}
+  - {fileID: 21300000, guid: 1ba96a9016f9f2941b954261829591ba, type: 3}
+  - {fileID: 21300000, guid: 9e89c3a046b21bf49a29719016e47708, type: 3}
+  - {fileID: 21300000, guid: 89318851f08f91f4c96537595c71bf89, type: 3}
+  - {fileID: 21300000, guid: 70e42f515a23d414bbfc45a6c19d8ff1, type: 3}
+  - {fileID: 21300000, guid: a30f2f713799d014ba0860d4840158e6, type: 3}
+  - {fileID: 21300000, guid: 3d0b6b91b8b5f2a44bbaea5d583ae77c, type: 3}
+  - {fileID: 21300000, guid: bd4c1fb296b34854da48536becbd9400, type: 3}
+  - {fileID: 21300000, guid: 0fefc5d2b86c30f4c91f57a2dbbd1da1, type: 3}
+  - {fileID: 21300000, guid: 013089f2e124bde47a182e0ff34d5e80, type: 3}
+  - {fileID: 21300000, guid: a8272f33890b0c1468270ccae1a81f02, type: 3}
+  - {fileID: 21300000, guid: 01cd79b3fd6013546868e278d064add3, type: 3}
+  - {fileID: 21300000, guid: 4fead5144191b4e48a7540485449c6cd, type: 3}
+  - {fileID: 21300000, guid: 425fcd25c0f14454e98e55e002f97d62, type: 3}
+  - {fileID: 21300000, guid: 2a916875cd20b7c4bbfab81fbd8b77c6, type: 3}
+  - {fileID: 21300000, guid: 6a4f30169834b104aaba35f8819b1d39, type: 3}
+  - {fileID: 21300000, guid: 14d24756b9916c240bfa8c19480c415e, type: 3}
+  - {fileID: 21300000, guid: e81362965a9e78d429f4a0331f738565, type: 3}
+  - {fileID: 21300000, guid: 31c7f0f6c723eac449004f23396fce7c, type: 3}
+  - {fileID: 21300000, guid: 81fee867688381447a744eaa4b595977, type: 3}
+  - {fileID: 21300000, guid: 916c3a19663478943afaeeee1ccb120c, type: 3}
+  - {fileID: 21300000, guid: e4e3b84962d4e434285087de12af4ac1, type: 3}
+  - {fileID: 21300000, guid: d27ff88989b91d649a26336bf439ca50, type: 3}
+  - {fileID: 21300000, guid: ee7b66e921a4c7e46b3a71924fa291a0, type: 3}
+  - {fileID: 21300000, guid: a4b5689a8bea8b64d83749c35e87739a, type: 3}
+  - {fileID: 21300000, guid: 7b6d9c3bf86a4e44b89a058ee2eba305, type: 3}
+  - {fileID: 21300000, guid: c044c67b5d431a04884fc103f3e060bc, type: 3}
+  - {fileID: 21300000, guid: a4e8b38be31dddc47a6c9a863c552bc9, type: 3}
+  - {fileID: 21300000, guid: 6a36979b750c0a340bc3ebcc6a2fd10f, type: 3}
+  - {fileID: 21300000, guid: 0973c4bc9d8b8104bbad7fda8fbb95a1, type: 3}
+  - {fileID: 21300000, guid: 752e4a6dbbb7ac944bec84d5edc19561, type: 3}
+  - {fileID: 21300000, guid: 93ab4e3e607d2ec4d9ce793e37558d1e, type: 3}
+  - {fileID: 21300000, guid: 6d89d14e9ba9e8449a6960292771409a, type: 3}
+  - {fileID: 21300000, guid: da23ec4e38fef2a45bd45c5a2bb7081b, type: 3}
+  - {fileID: 21300000, guid: 78dfe8debaa230a42ab7a8e38d809cd4, type: 3}
+  - {fileID: 21300000, guid: eb7a850f33c06e248889a309d7a16c71, type: 3}
+  - {fileID: 21300000, guid: 28f7b55fdb4235b4aaa08edef396de56, type: 3}
+  - {fileID: 21300000, guid: 0c8fc18ffb826e64cae97fc0340a3462, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - Special_301
+  - Special_301_03
+  - 105_03
+  - 103_Animation
+  - Special_302_02
+  - Special_303
+  - 102_Animation
+  - 105_01
+  - Special_305_02
+  - 106_Animation
+  - Special_304_03
+  - Special_301_02
+  - 101_03
+  - Special_302_01
+  - 107_02
+  - 103_03
+  - 101_01
+  - 106_01
+  - 104_01
+  - Special_304_01
+  - "\uBB3C\uACE0\uAE30_\uB208"
+  - 105_02
+  - Special_305_01
+  - Special_301_04
+  - 101_02
+  - 103_01
+  - Special_301_01
+  - 106_02
+  - 104_02
+  - Special_304_04
+  - 102_01
+  - Special_304_02
+  - Special_305_03
+  - 102_03
+  - 103_02
+  - 107_01
+  - 102_02
+  - "\uBB3C\uACE0\uAE30_\uC785"
+  m_RenderDataMap: {}
+  m_Tag: Blocks_Block
+  m_IsVariant: 0

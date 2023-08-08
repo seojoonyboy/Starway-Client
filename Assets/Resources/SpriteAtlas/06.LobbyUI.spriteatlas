@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 06.LobbyUI
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: abad6d97e498f1f46ac637f44173ed31, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: fcb9ed2034a3655498c7d2221a2e71db, type: 3}
+  - {fileID: 21300000, guid: 016f50c09e50bc84fa39128dcbbc51c9, type: 3}
+  - {fileID: 21300000, guid: 1bb2a921a97dc8c45ae2e723021c374a, type: 3}
+  - {fileID: 21300000, guid: 861e53e167fc8ca44800a04b940f9e76, type: 3}
+  - {fileID: 21300000, guid: d77a9ae120c563f4a8275f4de9518e06, type: 3}
+  - {fileID: 21300000, guid: bf8e58828f9355348b33cd5dc630e2b6, type: 3}
+  - {fileID: 21300000, guid: b1a2d4a27ee7cf245b94b18c90ae6231, type: 3}
+  - {fileID: 21300000, guid: 97e97fa282de1af44aca59401e584df3, type: 3}
+  - {fileID: 21300000, guid: 3609ead2ba62e454e8fa1bd9a6048bd1, type: 3}
+  - {fileID: 21300000, guid: d9d37ce29afbc344d9c9f7cfb0791dab, type: 3}
+  - {fileID: 21300000, guid: 1922c4a344b69bc4a9fc88dfe80e4ca2, type: 3}
+  - {fileID: 21300000, guid: a3fc7de3b132c124e9930ccd483b4421, type: 3}
+  - {fileID: 21300000, guid: cc7a9b24afd2ed74e90015663e06e047, type: 3}
+  - {fileID: 21300000, guid: 772e5e244a7e3a241a6d53785573ac13, type: 3}
+  - {fileID: 21300000, guid: e5f79d44a31f17e489a042c5ebb45828, type: 3}
+  - {fileID: 21300000, guid: 0bbcfe444e1e3a34ca99e56cbf44395d, type: 3}
+  - {fileID: 21300000, guid: ed6a7f5438899a249966b6d3d0c6bb59, type: 3}
+  - {fileID: 21300000, guid: b5ae1b6417ba1694f88c29f8301d4292, type: 3}
+  - {fileID: 21300000, guid: 1f2f629465c79e440ac07027c939f7fd, type: 3}
+  - {fileID: 21300000, guid: 69746945c27dcf44cb1a2b7b4e892ce4, type: 3}
+  - {fileID: 21300000, guid: 96feb4858b815fa4593a2454ca64911e, type: 3}
+  - {fileID: 21300000, guid: ffa9664605e93ff43bdca2a28aa69dd2, type: 3}
+  - {fileID: 21300000, guid: 42cfde4622ccc22429d4a06927e425ee, type: 3}
+  - {fileID: 21300000, guid: 5bec0bd60186dbd49869c2852d891c54, type: 3}
+  - {fileID: 21300000, guid: 42ae6527e669baa4f974fccca8770485, type: 3}
+  - {fileID: 21300000, guid: 9ada4f37e49283d4da2214f104e8f9aa, type: 3}
+  - {fileID: 21300000, guid: dd31b6773fc6be342b6266e144f95f04, type: 3}
+  - {fileID: 21300000, guid: 8ae06ce7347094341998fdf12efc15df, type: 3}
+  - {fileID: 21300000, guid: 641542181ae35884eadf238ef8f3132b, type: 3}
+  - {fileID: 21300000, guid: f98d37384d5bc5044a40256984c490b3, type: 3}
+  - {fileID: 21300000, guid: b68006488d1e5dd42a6a87022d4f4b77, type: 3}
+  - {fileID: 21300000, guid: 3b2fde78c6218bc478b38e249e20421e, type: 3}
+  - {fileID: 21300000, guid: f2f10fa8417b0484db2c3451129f1fbe, type: 3}
+  - {fileID: 21300000, guid: f09e97d886ed6004db5c9748b22086cc, type: 3}
+  - {fileID: 21300000, guid: 78d72539c38872c46934f1d25f9d2277, type: 3}
+  - {fileID: 21300000, guid: 8a7225b96d251d044b2c47a465be6807, type: 3}
+  - {fileID: 21300000, guid: 99c708e98a80fe84a8f86378b887ff36, type: 3}
+  - {fileID: 21300000, guid: 8f66e30aca8691c4cad8b39b485c4453, type: 3}
+  - {fileID: 21300000, guid: cf394f2a006a5554fa44582cc3363fca, type: 3}
+  - {fileID: 21300000, guid: 37ff816a891d2704387058fd15a0bd82, type: 3}
+  - {fileID: 21300000, guid: e39e661b95b0bdb4c802119bae52825f, type: 3}
+  - {fileID: 21300000, guid: a9031c2bd3b3d5e499d441688c5feac5, type: 3}
+  - {fileID: 21300000, guid: 95aab2fcd6730384c8a647f26a497ef0, type: 3}
+  - {fileID: 21300000, guid: fbcfe41d11a71114f8596a5e4d100f27, type: 3}
+  - {fileID: 21300000, guid: bcfd151d90e7a284a8fe4d9d6b029381, type: 3}
+  - {fileID: 21300000, guid: 77dcb75d64382d643bdd53e6cd23f0b3, type: 3}
+  - {fileID: 21300000, guid: 32887a7d917095f40aab5304dbbd8ff6, type: 3}
+  - {fileID: 21300000, guid: 47d72f9d5f42dd24384f98b69f3e9f54, type: 3}
+  - {fileID: 21300000, guid: 09ace2de5a499d44986e766a461573f1, type: 3}
+  - {fileID: 21300000, guid: 5aa535fedee0e40489c3488cd0583c47, type: 3}
+  - {fileID: 21300000, guid: 4cd4c1ef6c6791444847a5a4f0681298, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - icon_infinite
+  - icon_bottom_Shadow
+  - icon_bottom_MyCard
+  - btn_rank_kr
+  - lobby_profile
+  - btn_start_hard - Copy
+  - btn_start_normal
+  - Event icon bg_2
+  - icon_bottom_CardDraw
+  - btn_rank_kr - Copy
+  - icon_infinite - Copy
+  - icon_infinity
+  - icon_bottom_lobby_Shadow
+  - bottom_bg
+  - lobby_gauge_plus_2
+  - btn_Score mode_bubble
+  - btn_Score mode - Copy
+  - lobby_profile Frame - Copy
+  - lobby_profile bg
+  - lobby_gauge_1
+  - Event icon bg_1
+  - icon_key
+  - default01
+  - btn_rank_en
+  - Event icon_Gauge
+  - lobby_gauge
+  - icon_gauge
+  - btn_Score mode
+  - btn_start_hard
+  - lobby_gauge_3
+  - btn_start_starway
+  - btn_mail
+  - icon_bottom_shop
+  - default_bg
+  - btn_General mode
+  - btn_start_infinite - Copy
+  - lobby_gauge_plus_1
+  - lobby_gauge_plus_3
+  - icon_mail_new
+  - icon_bottom_magazine
+  - btn_start_normal - Copy
+  - icon_bottom_lobby
+  - btn_start_infinite
+  - lobby_profile - Copy
+  - icon_new_x
+  - lobby_profile Frame
+  - btn_start_mask
+  - btn_rank_en - Copy
+  - lobby_gauge_bar
+  - lobby_gauge_2
+  - icon_new
+  m_RenderDataMap: {}
+  m_Tag: 06.LobbyUI
+  m_IsVariant: 0

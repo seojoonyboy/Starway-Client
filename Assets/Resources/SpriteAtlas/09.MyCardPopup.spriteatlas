@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 09.MyCardPopup
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 21dd4e3f7a489b04f9ec4e75407d2d0a, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: c082ba60d9ce70049acef13b94291b46, type: 3}
+  - {fileID: 21300000, guid: bd260a61250c5c6489a17c0da1a272bb, type: 3}
+  - {fileID: 21300000, guid: 81ffcd6155fc3404ebb1dc8a9d78385b, type: 3}
+  - {fileID: 21300000, guid: 68554f618711d734fafcf25c1227a4de, type: 3}
+  - {fileID: 21300000, guid: b448efc2609f776469594bbdb5113fa7, type: 3}
+  - {fileID: 21300000, guid: b6e69d6316209a14fa3dce584010f680, type: 3}
+  - {fileID: 21300000, guid: e559f473b3e353f4ea5e5441e672f40a, type: 3}
+  - {fileID: 21300000, guid: 757d88e383086cc46b15bfd796d30127, type: 3}
+  - {fileID: 21300000, guid: 417b5ad41b5d74f44af5f684c508d0e9, type: 3}
+  - {fileID: 21300000, guid: 0050ea05a68ea4041b794533cc47d0f1, type: 3}
+  - {fileID: 21300000, guid: a0ad9735be0eb8c4ebc654e910c1c51b, type: 3}
+  - {fileID: 21300000, guid: 7e2873965cbbb1f498497feacff5d21a, type: 3}
+  - {fileID: 21300000, guid: a10dc7a6a39bfe845819fc646350ae06, type: 3}
+  - {fileID: 21300000, guid: a6421a07dc5b05242a4737c6048f01e1, type: 3}
+  - {fileID: 21300000, guid: eb0f1557f27c99b4c9ede822866388cc, type: 3}
+  - {fileID: 21300000, guid: 3032cd77ad497f0478fcc5ee0ae2eccf, type: 3}
+  - {fileID: 21300000, guid: 93327597a855ff546865e1e7a7ed9fdf, type: 3}
+  - {fileID: 21300000, guid: 34923808ec5522f40928be28e1731a8f, type: 3}
+  - {fileID: 21300000, guid: 66223628cdddf684197d1caa05ef8078, type: 3}
+  - {fileID: 21300000, guid: 8a7e26b83e4028b428ce9bd6f2949105, type: 3}
+  - {fileID: 21300000, guid: f8e14f09c4e0664459f71f44ee77af85, type: 3}
+  - {fileID: 21300000, guid: 545457391a719c840b149e2633df9896, type: 3}
+  - {fileID: 21300000, guid: 893351a95994b1e4c956ea36af9f74b2, type: 3}
+  - {fileID: 21300000, guid: 6855b52ae46725d4fb0dc20c01d59b11, type: 3}
+  - {fileID: 21300000, guid: fd36686a57b0862409be08774e5c373c, type: 3}
+  - {fileID: 21300000, guid: 0fb97e8a43e928f4496f9a01e538b24e, type: 3}
+  - {fileID: 21300000, guid: 9b66c60b5fe1d134a8c4addad0dc11ad, type: 3}
+  - {fileID: 21300000, guid: cdfd4c9b2f552fa41bffd638f77ba0ce, type: 3}
+  - {fileID: 21300000, guid: d8d2d2bb10d61904ba81d4b0958f5752, type: 3}
+  - {fileID: 21300000, guid: 28a8a3cb99117a243a9c17804a1ac0bf, type: 3}
+  - {fileID: 21300000, guid: 73a7d30c3773e72419e3c047b294c615, type: 3}
+  - {fileID: 21300000, guid: f6ed2a0c0684c704e89a8a1c3e0a0034, type: 3}
+  - {fileID: 21300000, guid: 83b4559c96c0d454bb4dc5b4665bdc1a, type: 3}
+  - {fileID: 21300000, guid: 913d9a5d715dfb14aa0f9f5dc30e7206, type: 3}
+  - {fileID: 21300000, guid: 3a4a887e6cbdd3a4c8c367adf26e9179, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - btn_right
+  - bg_border line1
+  - card select_2
+  - pop_Fade2
+  - btn_inside_White
+  - bg_Product name
+  - pop_main_bg2
+  - pop_rank_Green
+  - btn_inside_Pink
+  - card select_3
+  - icon_Plus
+  - btn_left
+  - pop_rank_bg3
+  - icon_select_B
+  - icon_select_bg
+  - card select_4
+  - pop_main_bg4
+  - pop_btn_cancel_White
+  - btn_Up
+  - icon_select_g
+  - icon_Up  down
+  - btn_Reset
+  - bg_border line2
+  - pop_poing_bg
+  - pop_color chip_Gray1
+  - pop_rank_bg2
+  - pop_main_bg1
+  - pop_btn_Check_Pink1
+  - btn_Up down
+  - Deco probability bg_White
+  - pop_color chip_White
+  - card select_1
+  - card select_5
+  - btn_down
+  - pop_btn_Exit
+  m_RenderDataMap: {}
+  m_Tag: 09.MyCardPopup
+  m_IsVariant: 0
