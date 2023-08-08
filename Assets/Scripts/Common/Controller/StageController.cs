@@ -2006,10 +2006,13 @@ public class StageController : BaseController
 
                         if (cell.block != null)
                         {
-                            skillBlockExplodeObj.transform.position = this.FindBlockController(cell.block).transform.position;
+                            if (this.FindBlockController(cell.block) != null)
+                            {
+                                skillBlockExplodeObj.transform.position = this.FindBlockController(cell.block).transform.position;
                         
-                            SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
-                            selfDestroy.interval = 1.4f;
+                                SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
+                                selfDestroy.interval = 1.4f;
+                            }
                         }
                     }
                     
