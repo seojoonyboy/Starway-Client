@@ -16,27 +16,27 @@ public class ProfileAssist
 {
     public static Assist instance;
     
-    private const int standardData = 2;
-    private readonly List<int> selectMember = new ();
-    
-    private int profileSortCount = standardData;
+    private ProfileSortType state = ProfileSortType.ProfileNone;
 
+    // 전체 데이터 리스트
     private List<ProfileSon> profilePools = new ();
     
+    // 필터에 넘겨줄 저장 리스트
     private Dictionary<FilterType, List<int>> profileList = new ();
-
+    
+    // 표시된 실질적 리스트
+    public List<Params> data { get; private set; }
+    
+    // 필터 리스트 
+    private readonly List<int> selectMember = new ();
+    
     private ProfilePopup myProfileView;
     private ProfileManagePopup myProfileSelectView;
-    public List<Params> shareData { get; private set; }
     
     private CompleteCallback completeCallback;
     public delegate void CompleteCallback(bool isOk);
     
-    public void SetSelectView(ProfileManagePopup selectView)
-    {
-        this.myProfileSelectView = selectView;
-    }
-    private enum ProfileSortType
+    public enum ProfileSortType
     {
         ProfileGet = 0,
         ProfileNotGet,
@@ -52,13 +52,12 @@ public class ProfileAssist
         public bool isExist;
         public WWWFile.DownloadPath path;
         public int artistCode;
-        public bool checkIcon;
     }
     public static void Open(CompleteCallback callback = null)
     {
         Assist.instance ??= new Assist();
         
-        Assist.instance.shareData = new List<Params>();
+        Assist.instance.data = new List<Params>();
 
         Assist.instance.Start(callback);
     }
@@ -82,7 +81,7 @@ public class ProfileAssist
         
         this.myProfileView = (ProfilePopup)Popup.Load(myProfilePopupPath, this.GetMyMyProfileViewParam(), (_, result) =>
         {
-            profileSortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
+            state = result.isOnOk || result.isOnX ? ProfileSortType.ProfileNone : ProfileSortType.ProfileGet;
             if (result.isOnOk)
             {
                 // 서버통신
@@ -101,7 +100,7 @@ public class ProfileAssist
         var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
         this.profilePools = profileStorage.GetProfileList();
-        this.shareData.Clear();
+        this.data.Clear();
 
         SetData(profileStorage, playerStorage);
         
@@ -126,56 +125,37 @@ public class ProfileAssist
                     WWWFile.TYPE.Bytes, String.Empty, profileStorage.GetProfileImagePath(allList.Code))
             };
             otherPlayerItem.isLocked = !playerStorage.CheckMyProfile(otherPlayerItem.profileCode);
-            
-            if (!otherPlayerItem.isExist) continue;
-            otherPlayerItem.checkIcon = profileSortCount.Equals(Assist.standardData) && this.selectMember.Count.Equals(0);
 
-            if (ProfilePopup.instance != null)
-            {
-                ProfilePopup.instance.SetFilter(otherPlayerItem.checkIcon);
-            }
+            if (!otherPlayerItem.isExist) continue;
             
             // 데이터 구분
-            switch (profileSortCount)
+            switch (state)
             {
-                case (int)ProfileSortType.ProfileGet when !otherPlayerItem.isLocked:
-                    this.AddData(this.shareData, otherPlayerItem);
+                case ProfileSortType.ProfileGet when !otherPlayerItem.isLocked:
+                    this.AddData(this.data, otherPlayerItem);
                     break;
-                case (int)ProfileSortType.ProfileNotGet when otherPlayerItem.isLocked:
-                    this.AddData(this.shareData, otherPlayerItem);
+                case ProfileSortType.ProfileNotGet when otherPlayerItem.isLocked:
+                    this.AddData(this.data, otherPlayerItem);
                     break;
-                case (int)ProfileSortType.ProfileNone:
-                    this.AddData(this.shareData, otherPlayerItem);
+                case ProfileSortType.ProfileNone:
+                    this.AddData(this.data, otherPlayerItem);
                     break;
             }
         }
     }
     private void AddData(List<Params> info, Params p)
     {
-        var addData = new Action(() => {info.Add(p); });
-        var addSelectingData = new Action(() => {info.AddRange(from t in this.selectMember where p.artistCode.Equals(t + 1) select p); });
         p.isEquipped = p.profileCode.Equals(GameStorage.PlayerStorage.PlayerDto.profile);
-
-        var resultingAction = this.selectMember.Count.Equals(0) ? addData : addSelectingData;
-
-        resultingAction();
-
-        if (ProfilePopup.instance != null)
+        if (this.selectMember.Count.Equals(0))
         {
-            ProfilePopup.instance.SetShadow(info);
+            info.Add(p);
+        }
+        else
+        {
+            info.AddRange(from t in this.selectMember where p.artistCode.Equals(t + 1) select p);
         }
     }
-    private void SortProfile(MyCardFilterPopup.Params param)
-    {
-        if (param.selectedList.TryGetValue(FilterType.Member, out List<int> selMember) && !selMember.Count.Equals(0))
-        {
-            foreach (var member in selMember)
-            {
-                this.selectMember.Add(member);
-            }
-        }
-        this.Refresh();
-    }
+    
     private ProfilePopup.Params GetMyMyProfileViewParam()
     {
         var param = new ProfilePopup.Params
@@ -186,9 +166,16 @@ public class ProfileAssist
         };
         return param;
     }
+    
+    public void SetSelectView(ProfileManagePopup selectView)
+    {
+        this.myProfileSelectView = selectView;
+    }
+
+    #region Manage
     private void EquipProfile(ProfileManagePopup.Params param)
     {
-        foreach (var dataInfo in this.shareData)
+        foreach (var dataInfo in this.data)
         {
             dataInfo.isEquipped = false;
         }
@@ -197,8 +184,8 @@ public class ProfileAssist
         GameStorage.PlayerStorage.PlayerDto.profile = this.profilePools[targetIndex].Code;
         param.isEquipped = true;
 
-        var dataIndex = this.shareData.FindIndex(target => target.profileCode.Equals(param.profileCode));
-        this.shareData[dataIndex].isEquipped = true;
+        var dataIndex = this.data.FindIndex(target => target.profileCode.Equals(param.profileCode));
+        this.data[dataIndex].isEquipped = true;
 
         ProfilePopup.instance.Scroller.ReloadData();
     }
@@ -214,6 +201,9 @@ public class ProfileAssist
             this.myProfileSelectView.BindEvent(ProfileManagePopup.EVENT.Equip, (_, _) => { this.EquipProfile(manageParams); });
         });
     }
+    #endregion
+    
+    #region Filter
     private void OpenProfileFilterPopup()
     {
         var filterParam=ViewController.GetMyProfileFilterParam(profileList);
@@ -234,18 +224,48 @@ public class ProfileAssist
 
     private void CheckSelectedList(MyCardFilterPopup.Params filterParams)
     {
+        // 필터를 다시킬때 저장된 값을 바탕으로 킬 수 있게 
         this.profileList = filterParams.selectedList;
-    
-        if (filterParams.selectedList.TryGetValue(FilterType.Grade, out var des))
+        
+        foreach (var list in profileList)
         {
-            var desCountCheck = des.Count.Equals(0);
-            profileSortCount = desCountCheck ? Assist.standardData : des[0];
-            ProfilePopup.instance.SetFilter(desCountCheck);
-            this.SortProfile(filterParams);
+            switch (list.Key)
+            {
+                case FilterType.Grade:
+                    state = ProfileSortType.ProfileNone;
+            
+                    if (list.Value.Count != 0)
+                    {
+                        switch (list.Value[0])
+                        {
+                            case (int)ProfileSortType.ProfileGet:
+                                state = ProfileSortType.ProfileGet;
+                                break;
+                            case (int)ProfileSortType.ProfileNotGet:
+                                state = ProfileSortType.ProfileNotGet;
+                                break;
+                        }
+                    }
+                    break;
+                case FilterType.Member:
+                    if (list.Value.Count != 0)
+                    {
+                        foreach (var member in list.Value)
+                        {
+                            this.selectMember.Add(member);
+                        }
+                    }
+                    break;
+            }
         }
+        
+        // 필터 적용 아이콘은 필터 적용할때 바꿔준다.
+        ProfilePopup.instance.SetFilter(state);
+        this.Refresh();
         this.selectMember.Clear();
     }
-    
+    #endregion
+
     private void ProcessTapjoy()
     {
         var networkManager = GameScene.Instance.NetworkManager;

@@ -47,10 +47,10 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
         yield return null;
         this.maxCurrentCell = (this.scroller.EndDataIndex+1) * Id.numberOfCellsPerRow;
         this.maxRectPerCell = (System.Math.Truncate(this.scroller.ScrollRectSize / 260)) * Id.numberOfCellsPerRow;
-        SetShadow(IdCardAssist.instance.DataList);
+        SetShadow(IdCardAssist.instance.data);
     }
     
-    public int GetNumberOfCells(EnhancedScroller scrollerParam) => Mathf.CeilToInt(IdCardAssist.instance.DataList.Count / (float)Id.numberOfCellsPerRow);
+    public int GetNumberOfCells(EnhancedScroller scrollerParam) => Mathf.CeilToInt(IdCardAssist.instance.data.Count / (float)Id.numberOfCellsPerRow);
 
     public float GetCellViewSize(EnhancedScroller scrollerParam, int dataIndex)
     {
@@ -66,16 +66,27 @@ public class IdCardPopup :Popup,IEnhancedScrollerDelegate
 
         cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + Id.numberOfCellsPerRow - 1).ToString();
 
-        cellView.SetData(IdCardAssist.instance.DataList, di);
+        cellView.SetData(IdCardAssist.instance.data, di);
        
         return cellView;
     }
     public void OpenFilter(GameObject go) => this.DoEvent(EVENT.ClickFilter, go);
     
-    public void SetFilter(bool checkIcon)
+    public void SetFilter(IdCardAssist.SortType state)
     {
-        this.filterPlus.SetActive(checkIcon);
-        this.filterCheck.SetActive(!checkIcon);
+        switch (state)
+        {
+            case IdCardAssist.SortType.IdCardNone:
+                this.filterPlus.SetActive(true);
+                this.filterCheck.SetActive(false);
+                break;
+            case IdCardAssist.SortType.IdCardGet:
+            case IdCardAssist.SortType.IdCardNotGet:
+            default:
+                this.filterPlus.SetActive(false);
+                this.filterCheck.SetActive(true);
+                break;
+        }
     }
     public void SetShadow(List<IdCardAssist.Params> info)
     {

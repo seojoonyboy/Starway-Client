@@ -14,31 +14,30 @@ namespace com.snowballs.SWHJ.client.view
     public class IdCardAssist
     {
         public static Assist instance;
-        public static int sortCount=2;
-        
-        public const int standardData = 2;
 
-        private int idCardSortCount = standardData;
+        private SortType state = SortType.IdCardNone;
         
-        private readonly Dictionary<FilterType, List<int>> selectedIdCardList = new ();
-        
+        // 전체 데이터 리스트
         private List<IDCardInfoSon> idCardPools = new ();
-        private List<Params> dataList;
-        public List<Params> DataList => this.dataList;
         
-        public delegate void CompleteCallback(bool isOk);
-        private CompleteCallback completeCallback;
+        // 필터에 넘겨줄 저장 리스트
+        private Dictionary<FilterType, List<int>> idCardList = new ();
+        
+        // 표시된 실질적 리스트
+        public List<Params> data { get; private set; }
         
         private IdCardPopup idCardPopup;
         private IdCardManagePopup idCardManagePopup;
         
-        private enum SortType
+        private CompleteCallback completeCallback;
+        public delegate void CompleteCallback(bool isOk);
+        
+        public enum SortType
         {
             IdCardGet=0,
             IdCardNotGet,
             IdCardNone,
         }
-        
         public class Params : Popup.Params
         {
             public Int32 idCode;
@@ -47,13 +46,12 @@ namespace com.snowballs.SWHJ.client.view
             public bool isLocked;
             public bool isEquipped;
             public WWWFile.DownloadPath path;
-            public bool checkIcon;
         }
         public static void Open(CompleteCallback callback = null)
         {
             Assist.instance ??= new Assist();
             
-            Assist.instance.dataList = new ();
+            Assist.instance.data = new ();
             
             Assist.instance.Start(callback);
         }
@@ -77,7 +75,7 @@ namespace com.snowballs.SWHJ.client.view
             
             this.idCardPopup = (IdCardPopup)Popup.Load(myBusinessPopupPath, this.GetMyIdCardViewParam(), (_, result) =>
             {
-                Assist.sortCount = result.isOnOk || result.isOnX ? Assist.standardData : 0;
+                state = result.isOnOk || result.isOnX ? SortType.IdCardNone : SortType.IdCardGet;
                 if (result.isOnOk)
                 {
                     // 서버 통신
@@ -88,17 +86,16 @@ namespace com.snowballs.SWHJ.client.view
             {
                 // 필터 클릭
                 this.idCardPopup.BindEvent(IdCardPopup.EVENT.ClickFilter, (_, _) => { this.OpenIdCardFilter(); });
-                
             });
         }
-
+        
         private void Refresh()
         {
             var idCardStorage = GameStorage.Instance.GetStorage<IDCardInfoStorage>();
             var playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
             this.idCardPools = idCardStorage.GetIDCardist();
-            this.dataList.Clear();
+            this.data.Clear();
             
             SetData(idCardStorage, playerStorage);
         
@@ -107,6 +104,141 @@ namespace com.snowballs.SWHJ.client.view
                 IdCardPopup.instance.Scroller.ReloadData();
             }
         }
+        
+        private void SetData(IDCardInfoStorage idCardInfoStorage,PlayerStorage playerStorage)
+        {
+            foreach (var idCardList in idCardPools)
+            {
+                Params otherPlayerItem = new ()
+                {
+                    idCode = idCardList.Code,
+                    idIndex = idCardList.OderIndex,
+                    desLocale = idCardList.DesLocale,
+                    path = new WWWFile.DownloadPath(
+                        WWWFile.TYPE.Bytes, String.Empty, idCardInfoStorage.GetIDCardImagePath(idCardList.Code)) 
+                };
+                
+                otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
+                
+                // 데이터 찾아서 추가
+                switch (state)                                                                  
+                {                                                                                   
+                    case SortType.IdCardGet when !otherPlayerItem.isLocked:
+                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
+                        this.data.Add(otherPlayerItem);
+                        break;                                                                      
+                    case SortType.IdCardNotGet when otherPlayerItem.isLocked:
+                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
+                        this.data.Add(otherPlayerItem);
+                        break;                                                                      
+                    case SortType.IdCardNone:
+                        this.data.Add(otherPlayerItem);
+                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
+                        break;                                                                      
+                }
+            }
+        }
+        
+        private IdCardPopup.Params GetMyIdCardViewParam()
+        {
+            var p = new IdCardPopup.Params
+            {
+                Code = 122,
+                yesBtnLocaleCode = 622,
+                sideContextLocaleCode = 621
+            };
+            return p;
+        }
+        
+        public void SetSelectView(IdCardManagePopup selectView)
+        {
+            this.idCardManagePopup = selectView;
+        }
+        
+        #region Manage
+        public void OpenIdCardSelectPopup(IdCardPopup.Params icon)
+        {
+            var manageParams = new IdCardManagePopup.Params();
+            manageParams = (IdCardManagePopup.Params)ViewController.LoadParam(myinfoType.BusinessCard, manageParams, icon);
+            
+            const string myIdCardSelectPopupPath = "Profile/IdCardSetting/IdCardManagePopup";
+            
+            Popup.Load(myIdCardSelectPopupPath,manageParams,null, (_) =>
+            {
+                this.idCardManagePopup.BindEvent(IdCardManagePopup.EVENT.Equip, (_, _) => { this.EquipIdCard(manageParams); });
+            });
+        }
+        private void EquipIdCard(IdCardManagePopup.Params param)
+        {
+            foreach (var dataInfo in this.data)
+            {
+                dataInfo.isEquipped = false;
+            }
+            // 장착된 카드 데이터 변경
+            var targetIndex = this.idCardPools.FindIndex(target => target.Code.Equals(param.idCode));
+            GameStorage.PlayerStorage.PlayerDto.idCard = this.idCardPools[targetIndex].Code;
+            param.isEquipped = true;
+
+            var dataIndex = this.data.FindIndex(target => target.idCode.Equals(param.idCode));
+            this.data[dataIndex].isEquipped = true;
+
+            IdCardPopup.instance.Scroller.ReloadData();
+        }
+        #endregion
+        
+        #region Filter
+        private void OpenIdCardFilter()
+        {
+            var param = ViewController.GetBusinessFilterParam(this.idCardList);
+
+            const string myCardFilterPopupPath = "MyCardFilterPopup";
+            
+            Popup.Load(myCardFilterPopupPath, param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    var filterPopup = (MyCardFilterPopup)popup;
+
+                    var info = filterPopup.GetParam();
+
+                    CheckSelectedList(info);
+                }
+            });
+        }
+        
+        private void CheckSelectedList(MyCardFilterPopup.Params filterParams)
+        {
+            // 필터를 다시킬때 저장된 값을 바탕으로 킬 수 있게 
+            this.idCardList = filterParams.selectedList;
+        
+            foreach (var list in idCardList)
+            {
+                switch (list.Key)
+                {
+                    case FilterType.Grade:
+                        state = SortType.IdCardNone;
+            
+                        if (list.Value.Count != 0)
+                        {
+                            switch (list.Value[0])
+                            {
+                                case (int)SortType.IdCardGet:
+                                    state = SortType.IdCardGet;
+                                    break;
+                                case (int)SortType.IdCardNotGet:
+                                    state = SortType.IdCardNotGet;
+                                    break;
+                            }
+                        }
+                        break;
+                }
+            }
+        
+            // 필터 적용 아이콘은 필터 적용할때 바꿔준다.
+            IdCardPopup.instance.SetFilter(state);
+            this.Refresh();
+        }
+        #endregion
         
         private void ProcessTapjoy()
         {
@@ -125,115 +257,6 @@ namespace com.snowballs.SWHJ.client.view
                 
                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.IdCardChanged", GameStorage.PlayerStorage.PlayerDto.idCard);
             });
-        }
-        private IdCardPopup.Params GetMyIdCardViewParam()
-        {
-            var p = new IdCardPopup.Params
-            {
-                Code = 122,
-                yesBtnLocaleCode = 622,
-                sideContextLocaleCode = 621
-            };
-            return p;
-        }
-        private void SetData(IDCardInfoStorage idCardInfoStorage,PlayerStorage playerStorage)
-        {
-            foreach (var idCardList in idCardPools)
-            {
-                Params otherPlayerItem = new ()
-                {
-                    idCode = idCardList.Code,
-                    idIndex = idCardList.OderIndex,
-                    desLocale = idCardList.DesLocale,
-                    path = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, String.Empty, idCardInfoStorage.GetIDCardImagePath(idCardList.Code)) 
-                };
-                
-                otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
-                otherPlayerItem.checkIcon = Assist.sortCount.Equals(Assist.standardData);
-                
-                if (IdCardPopup.instance != null)
-                {
-                    IdCardPopup.instance.SetFilter(otherPlayerItem.checkIcon);
-                }
-                // 데이터 찾아서 추가
-                switch (sortCount)                                                                  
-                {                                                                                   
-                    case (int)SortType.IdCardGet when !otherPlayerItem.isLocked:
-                        this.dataList.Add(otherPlayerItem);
-                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
-                        break;                                                                      
-                    case (int)SortType.IdCardNotGet when otherPlayerItem.isLocked:                                      
-                        this.dataList.Add(otherPlayerItem);
-                        break;                                                                      
-                    case (int)SortType.IdCardNone:
-                        this.dataList.Add(otherPlayerItem);
-                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
-                        break;                                                                      
-                }
-                if (IdCardPopup.instance != null)
-                {
-                    IdCardPopup.instance.SetShadow(this.dataList);
-                }
-            }
-        }
-        private void EquipIdCard(IdCardManagePopup.Params param)
-        {
-            foreach (var dataInfo in this.dataList)
-            {
-                dataInfo.isEquipped = false;
-            }
-            // 장착된 카드 데이터 변경
-            var targetIndex = this.idCardPools.FindIndex(target => target.Code.Equals(param.idCode));
-            GameStorage.PlayerStorage.PlayerDto.idCard = this.idCardPools[targetIndex].Code;
-            param.isEquipped = true;
-
-            var dataIndex = this.dataList.FindIndex(target => target.idCode.Equals(param.idCode));
-            this.dataList[dataIndex].isEquipped = true;
-
-            IdCardPopup.instance.Scroller.ReloadData();
-        }
-        private void OpenIdCardFilter()
-        {
-            var param = ViewController.GetBusinessFilterParam(this.selectedIdCardList);
-
-            const string myCardFilterPopupPath = "MyCardFilterPopup";
-            
-            Popup.Load(myCardFilterPopupPath, param, (popup, result) =>
-            {
-                if (result.isOnOk)
-                {
-                    var filterPopup = (MyCardFilterPopup)popup;
-
-                    var info = filterPopup.GetParam();
-
-                    // 필터창에서 클릭한 Index로 구분
-                    if (info.selectedList.TryGetValue(FilterType.Grade, out List<int> des))
-                    {
-                        Assist.sortCount = des.Count.Equals(0) ? 2 : des[0];
-                        
-                        var checkFilter = IdCardAssist.sortCount == IdCardAssist.standardData;
-                        IdCardPopup.instance.SetFilter(checkFilter);
-                        this.Refresh();
-                    }
-                }
-            });
-        }
-        public void OpenIdCardSelectPopup(IdCardPopup.Params icon)
-        {
-            var manageParams = new IdCardManagePopup.Params();
-            manageParams = (IdCardManagePopup.Params)ViewController.LoadParam(myinfoType.BusinessCard, manageParams, icon);
-            
-            const string myIdCardSelectPopupPath = "Profile/IdCardSetting/IdCardManagePopup";
-            
-            Popup.Load(myIdCardSelectPopupPath,manageParams,null, (_) =>
-            {
-                this.idCardManagePopup.BindEvent(IdCardManagePopup.EVENT.Equip, (_, _) => { this.EquipIdCard(manageParams); });
-            });
-        }
-        public void SetSelectView(IdCardManagePopup selectView)
-        {
-            this.idCardManagePopup = selectView;
         }
     }
 }
