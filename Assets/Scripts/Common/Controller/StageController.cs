@@ -1965,7 +1965,8 @@ public class StageController : BaseController
                         IngameCardSmallView smallView = GetComponent<InGameController>()
                             .CardViews[skillBlockEffectView.cardSlotIndex];
                         smallView.DeActiveGlowEffect();
-                        smallView.GrayCard();
+                        
+                        if(!InGameController.isScoreModeSelected) smallView.GrayCard();
                         
                         GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
                         GameObject effectObj = Instantiate(effect, blockController.transform);

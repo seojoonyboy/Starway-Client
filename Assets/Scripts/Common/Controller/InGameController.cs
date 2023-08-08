@@ -595,7 +595,6 @@ public class InGameController : BaseController
         else
         {
             this.SkillActiveAnim(
-                cardParam.ingameController.CardViews[cardParam.cardSlotIndex],
                 () =>
                 {
                     if (cardParam.cardSkillCode.HasValue)
@@ -2263,7 +2262,7 @@ public class InGameController : BaseController
     }
 
     //스킬 발동 애니메이션 재생
-    public void SkillActiveAnim(IngameCardSmallView cardSmallView, Action onComplete)
+    public void SkillActiveAnim(Action onComplete)
     {
         onComplete?.Invoke();
     }
