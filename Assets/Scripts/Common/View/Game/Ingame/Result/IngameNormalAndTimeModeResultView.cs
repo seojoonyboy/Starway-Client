@@ -11,6 +11,8 @@ using com.snowballs.SWHJ.type;
 using DG.Tweening;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using TMPro;
 using UnityEngine;
@@ -38,6 +40,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private GameObject buffCardPanelObj;       //버프카드 점수 적용 영역 GameObject
 
         [SerializeField] private GameObject leftTopImage;
+
+        [SerializeField] private RawImage goldIconImage;
         
         private Action onClickToExitCallback;
         private Coroutine scoreCoroutine;
@@ -75,6 +79,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             this.parm = p;
             this.scoreCoroutine = CoroutineTaskManager.AddTask(this.Task(p));
+
+            int itemProductionCode = 1;
+            int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
+            ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode];
+            WWWFile.DownloadPath iconPath = TextureController.GetTexturePath(itemResource);
+            this.goldIconImage.SetTexture(iconPath);
         }
         
         IEnumerator Task(Params p)
