@@ -99,7 +99,7 @@ namespace com.snowballs.SWHJ.client.view
             get
             {
                 Vector3 iconPos = this.gold.transform.Find("Icon").position;
-                return new Vector3(iconPos.x - 0.1f, iconPos.y, 0);
+                return new Vector3(iconPos.x, iconPos.y, 0);
             }
         }
         
