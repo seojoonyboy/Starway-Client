@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
+using System.Linq;
 using AYellowpaper.SerializedCollections;
 using com.snowballs.SWHJ.client.model;
 using ExcelDataReader;
@@ -288,13 +289,34 @@ public class AudioController : MonoBehaviour
             {
                 AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
                 if (muteAudioClip.Contains(targetClip)) { return; }
+
+                int playingCount = audioSoundEffects.ToList().FindAll(x => x.isPlaying).Count;
                 
                 foreach (AudioSource audioSource in audioSoundEffects)
                 {
                     if (!audioSource.isPlaying && audioSource.clip == null)
                     {
                         audioSource.clip = targetClip;
-                        audioSource.volume = volume;
+
+                        if (sheetName == "Ingame")
+                        {
+                            //일반 블록 터지는 소리, 미션 터지는 소리가 중첩되는 경우 볼륨을 줄여준다.
+                            if (audioSource.clip.name.CompareTo("move_master") == 0 || audioSource.clip.name.Contains("mission"))
+                            {
+                                float volumeResult = Mathf.Max(0.3f, 1 - 0.15f * playingCount);
+                                SBDebug.Log("소리가 중첩되어 Volume을 줄여줍니다." + volumeResult);
+                                audioSource.volume = volumeResult;
+                            }
+                            else
+                            {
+                                audioSource.volume = volume;
+                            }
+                        }
+                        else
+                        {
+                            audioSource.volume = volume;
+                        }
+
                         audioSource.Play();
 
                         CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length + 1.0f, audioSource));
