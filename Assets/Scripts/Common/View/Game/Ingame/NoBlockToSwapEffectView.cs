@@ -2,12 +2,9 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class NoBlockToSwapEffectView : MonoBehaviour
 {
-    [SerializeField] private Sprite[] mainImages;
-    [SerializeField] private Image targetImage;
     [SerializeField] private Animator animator;
     [SerializeField] private AnimationEventController animEventController;
     
@@ -29,7 +26,6 @@ public class NoBlockToSwapEffectView : MonoBehaviour
         this.animFinished = false;
         this.gameObject.SetActive(true);
         this.animEventController.AddEndEventCallback(this.OnAnimEndEvent);
-        this.targetImage.sprite = this.mainImages[p.ImageIndex];
         
         this.headerText.text = LocaleController.GetSystemLocale(20002);
         
