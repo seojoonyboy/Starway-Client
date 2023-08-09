@@ -63,7 +63,7 @@ namespace com.snowballs.SWHJ.presenter
             });
 
             AssetPathController.Open();
-#if UNITY_IOS
+#if UNITY_IOS && !UNITY_EDITOR
             this.CheckAppTrackingTransparency(() =>
             {
                 SceneManager.LoadScene("Game", LoadSceneMode.Additive);
@@ -98,7 +98,7 @@ namespace com.snowballs.SWHJ.presenter
         }
 
 
-#if UNITY_IOS
+#if UNITY_IOS && !UNITY_EDITOR
         public Action AppTrackingTransparencyCallback;
 
         public void CheckAppTrackingTransparency(Action callback)

@@ -44,7 +44,7 @@ public static class AssetPathController
         {
             Directory.CreateDirectory(Control.PATH_FOLDER_ASSETS.ToString());
         }
-
+#if !BUILTIN_RESOURCE
         if (!Directory.Exists(Control.PATH_FOLDER_ASSET_GRADES.ToString()))
         {
             Directory.CreateDirectory(Control.PATH_FOLDER_ASSET_GRADES.ToString());
@@ -64,7 +64,7 @@ public static class AssetPathController
         {
             Directory.CreateDirectory(Control.PATH_FOLDER_ASSET_FRAMES_PARTS.ToString());
         }
-
+#endif
         if (!Directory.Exists(Control.PATH_FOLDER_TMP.ToString()))
         {
             Directory.CreateDirectory(Control.PATH_FOLDER_TMP.ToString());
