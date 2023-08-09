@@ -3857,9 +3857,24 @@ namespace com.snowballs.SWHJ.client.model
                     break;
 
                 case FilterType.Theme:
-                    cardList = cardList.FindAll(x => filterList.Contains((int)x.ThemeData.Code - 1));
+
+                   cardList = cardList.FindAll(x => filterList.Contains(this.ConvertThemeCodeToIndex((int)x.ThemeData.Code)));
                     break;
             }
+        }
+
+        public int ConvertThemeCodeToIndex(int code)
+        {
+            int index = -1;
+
+            for (int i = 0; i < GameStorage.ThemeStorage.ThemeInfoDisplayList.Count; i++)
+            {
+                if(GameStorage.ThemeStorage.ThemeInfoDisplayList[i].ThemeData.Code == code)
+                {
+                    return i;             
+                }
+            }
+            return index;
         }
 
 
