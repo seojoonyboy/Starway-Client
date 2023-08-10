@@ -94,28 +94,21 @@ public class StageController : BaseController
     // 합쳐질때 위치 저장
     private List<Vector2> movedSavePos;
     
-    private CancellationTokenSource gravityCts;
+    // 토큰
     private CancellationTokenSource moveCts;
-
-    private List<Vector2> specialBlockSpawnPosition;
-
-    public float mirrorBallWaitTime = 0.3f;
-    public float mirroBallSoulCreateTime = 0.1f;
-    public float shootingStarWaitTime = 1.0f;
-
-    enum SavedPosState
+    
+    // 슈팅스타상태관리용
+    public enum ShootingState
     {
         Idle=0, // 평소상태 
-        Fix,    // 특수블록의 위치가 고정된 상태    
-        Swap,   // SwapBlock이 진행하고 있을때
+        Play,   // 동작하고있는상태
     }
 
-    private SavedPosState specialBlockState = SavedPosState.Idle;
-
+    private ShootingState shootingState = ShootingState.Idle;
+    public ShootingState shootingStarState => shootingState;
 
     void Start()
     {
-        gravityCts = new CancellationTokenSource();
         moveCts = new CancellationTokenSource();
         movedSavePos = new List<Vector2>();
 
@@ -371,6 +364,8 @@ public class StageController : BaseController
     {
         // 랜덤용
         System.Random random = new System.Random();
+
+        CancellationTokenSource gravityCts = new CancellationTokenSource();
         
         // 중간값 초기화
         this.fromCell = null;
@@ -1083,7 +1078,7 @@ public class StageController : BaseController
             }
         }
     }
-
+    
     public async UniTask AttackSpecial(Cell me, BlockType targetBlockType = BlockType.None, List<Block> excludedBlocks = null)
     {
         void _AttackBlock(Cell cell, ref List<Cell> specialCells)
@@ -1108,7 +1103,17 @@ public class StageController : BaseController
                 Block block = cell.block;
                 if (null != block) { // && BlockState.Fixed == block.state) {
                     // if (me != cell) { <- 필요충분조건이다.
-                    if (block.IsSpecial)
+
+                    if (block.IsSpecial && shootingState==ShootingState.Play)
+                    {
+                        BlockController controller = this.FindBlockController(cell.block);
+                        if (null != controller)
+                        {
+                            controller.Explode().Forget();
+                        }
+                        this.stage.RemoveBlock(cell);
+                    }
+                    else if (block.IsSpecial && shootingState==ShootingState.Idle)
                         specialCells.Add(cell);
                     else if (block.IsMission)
                         this.AttackMission(cell, 1, 1, BlockType.None, true);
@@ -1160,7 +1165,7 @@ public class StageController : BaseController
         }
 
         // 연쇄폭발을 리턴하게 된다.
-        void _AttackBlocks(List<Cell> cells, ref List<Cell> specialCells) {
+        void _AttackBlocks(List<Cell> cells,ref List<Cell> specialCells) {
             if (null != cells)
                 foreach (Cell cell in cells)
                     _AttackBlock(cell, ref specialCells);
@@ -1349,7 +1354,7 @@ public class StageController : BaseController
                                     soul.transform.localPosition = GetPositionByMatrix(c.row, c.col);
                                     soulObj.Add(soul);
 
-                                    await UniTask.Delay(TimeSpan.FromSeconds(mirroBallSoulCreateTime));
+                                    await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
                                     coroutines[index] = this.VanishBlackHole(me, c, soul);
                                 }
                                 foreach (var routine in coroutines)
@@ -1391,6 +1396,7 @@ public class StageController : BaseController
                 }
                 break;
             case BlockType.ShootingStar:
+                shootingState = ShootingState.Play;
                 var loopCount = (int)Math.Max(
                     Math.Max(stage.rowCount - me.row, stage.colCount - me.col),
                     Math.Max(me.row, me.col)
@@ -1408,7 +1414,10 @@ public class StageController : BaseController
                     instantiatedShootingStarPrefab.transform.position = controller2.transform.position;
                     instantiatedShootingStarPrefab.transform.localScale = new Vector3(1f, 1f, 1f);
                     
+                    // 자기 자신 폭팔할때 잠깐 제외
+                    shootingState = ShootingState.Idle;
                     await controller2.Explode(0.2f);
+                    shootingState = ShootingState.Play;
                 }
                 // 기모으기 대기시간
                 CommonProcessController.MuteEffectSound("Ingame", 0);
@@ -1441,10 +1450,12 @@ public class StageController : BaseController
                         // _RemoveBottomBlocks(result.bottoms);
                         this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
                         this.stage.ClearCountdown(ClearType.ShootingStar);
-                    } finally {
+                    } finally
+                    {
                         _UnlockAll();
                     }
                 }
+                shootingState = ShootingState.Idle;
                 break;
 
             // 3줄짜리 크로스가 생긴다.
