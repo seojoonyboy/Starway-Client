@@ -206,6 +206,14 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
         
         return blockCombine;
     }
+    
+    public GameObject GetSpecialBlockFromShootingStarPrefab()
+    {
+        string sBEffectFromShootingStarPath = "GUI/Fx/Prefabs/Block/Fx_Block_Pang_SkillBlock_StarWay";
+        GameObject sBEffectFromShootingStar = Resources.Load<GameObject>(sBEffectFromShootingStarPath);
+        
+        return sBEffectFromShootingStar;
+    }
 
     public GameObject GetBlockTouchPrefab(BlockType blockType)
     {

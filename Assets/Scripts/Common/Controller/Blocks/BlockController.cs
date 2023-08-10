@@ -860,26 +860,65 @@ public class BlockController : BaseController
                     break;
                 
                 case BlockType.Bomb:
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 4);
+                    if (stageController.shootingStarState == StageController.ShootingState.Play)
+                    {
+                        CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
+                        
+                        var shootingStarPangPrefab = IngameEffectPrefabLoader.Instance.GetSpecialBlockFromShootingStarPrefab();
+                        Play(
+                            shootingStarPangPrefab,
+                            this.transform.localPosition
+                        );
+                    }
+                    else
+                    {
+                        CommonProcessController.MuteEffectSound("Ingame", 0);
+                        CommonProcessController.PlayEffectSound("Ingame", 4);
+                    }
+                    
                     break;
                 
                 case BlockType.Rocket:
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 7);
-                    
-                    var crossObj = Play(
-                        IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type),
-                        this.transform.localPosition,
-                        false);
-                    float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
-                    duration = 0.1f;
-                    WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }).Forget();
+                    if (stageController.shootingStarState == StageController.ShootingState.Play)
+                    {
+                        CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
+                        
+                        var shootingStarPangPrefab = IngameEffectPrefabLoader.Instance.GetSpecialBlockFromShootingStarPrefab();
+                        Play(
+                            shootingStarPangPrefab,
+                            this.transform.localPosition
+                        );
+                    }
+                    else
+                    {
+                        CommonProcessController.MuteEffectSound("Ingame", 0);
+                        CommonProcessController.PlayEffectSound("Ingame", 7);
+                        
+                        var crossObj = Play(
+                            IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type),
+                            this.transform.localPosition,
+                            false);
+                        float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
+                        duration = 0.1f;
+                        WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }).Forget();
+                    }
                     break;
                 case BlockType.PaperPlane:
-                    break;
                 case BlockType.Mirrorball:
+                case BlockType.ShootingStar:
+                case BlockType.CardSkill:
+                    if (stageController.shootingStarState == StageController.ShootingState.Play)
+                    {
+                        CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
+                        
+                        var shootingStarPangPrefab = IngameEffectPrefabLoader.Instance.GetSpecialBlockFromShootingStarPrefab();
+                        Play(
+                            shootingStarPangPrefab,
+                            this.transform.localPosition
+                        );
+                    }
                     break;
+                    
                 case BlockType.BombBomb:
                     CommonProcessController.MuteEffectSound("Ingame", 0);
                     CommonProcessController.PlayEffectSound("Ingame", 5);
