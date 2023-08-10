@@ -2475,7 +2475,8 @@ public class StageController : BaseController
                                         } else {
                                             // 좀비 블럭이므로 삭제 시켜준다.
                                             Debug.Log("SJW SHERIFF: REMOVE ZOMBIE BLOCK. UNIQKEY = " + uniqString);
-                                            IngameBlockPoolController.CheckFirstBlock(cell.block);
+                                            if(cell != null) IngameBlockPoolController.CheckFirstBlock(cell.block);
+                                            
                                             IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
                                         }
                                     }
