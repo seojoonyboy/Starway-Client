@@ -4087,7 +4087,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4638404529642258908
 CanvasRenderer:
@@ -6612,7 +6612,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &501126253022278075
 CanvasRenderer:
@@ -7021,7 +7021,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7825880509075150994
 CanvasRenderer:
@@ -9295,7 +9295,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4777137588003737892
 CanvasRenderer:
@@ -9526,7 +9526,7 @@ RectTransform:
   m_GameObject: {fileID: 5418271384362252601}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1693775993636780451}
@@ -9534,8 +9534,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 38, y: 0}
-  m_SizeDelta: {x: 807, y: 223}
+  m_AnchoredPosition: {x: 17, y: 31}
+  m_SizeDelta: {x: 491, y: 102}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5243009674641017621
 CanvasRenderer:
@@ -10717,7 +10717,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2230816581022927919
 CanvasRenderer:
@@ -11623,7 +11623,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6557152241042728597
 CanvasRenderer:
@@ -13372,7 +13372,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4946548873647348959
 CanvasRenderer:
@@ -14084,7 +14084,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3503133065926510923
 CanvasRenderer:
@@ -15350,7 +15350,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 352, y: 183}
+  m_SizeDelta: {x: 294, y: 193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3782955164366785978
 CanvasRenderer:
