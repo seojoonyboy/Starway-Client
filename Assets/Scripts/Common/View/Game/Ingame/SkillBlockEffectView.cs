@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.snowballs.SWHJ.Ext.Event;
 using UnityEngine;
 
 public class SkillBlockEffectView : MonoBehaviour
@@ -51,5 +53,15 @@ public class SkillBlockEffectView : MonoBehaviour
                 this.act_03_Trail.SetActive(true);
                 break;
         }
+    }
+
+    private void OnDestroy()
+    {
+        SBDebug.Log("스킬 블록 " + cardSlotIndex + "번째꺼 사용됨");
+        
+        BroadcastTunnel<string, int>.Notify(
+            "com.snowballs.UseSkillCard", 
+            cardSlotIndex
+        );
     }
 }

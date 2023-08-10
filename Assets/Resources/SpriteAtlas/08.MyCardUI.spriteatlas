@@ -120,6 +120,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 398459ad9b4f76b46b51d5dd0b7b9081, type: 3}
   - {fileID: 21300000, guid: a4e2bf2ed8d6e7d489141d16b72fd423, type: 3}
   - {fileID: 21300000, guid: a6557a6eb0addf34bba90e2359857d28, type: 3}
+  - {fileID: 21300000, guid: a5844fae5c1b2bd428cc49a52ef8d8fa, type: 3}
   - {fileID: 21300000, guid: d338d1ce8e1bcf44a807a5331d30b64a, type: 3}
   - {fileID: 21300000, guid: 87e5b3de228fc3746827fadca5274df4, type: 3}
   - {fileID: 21300000, guid: d798a9fe74f8cbe43bcf48306e9f07a4, type: 3}
@@ -214,6 +215,7 @@ SpriteAtlas:
   - mc_btn_icon_008
   - icon_back
   - MyCard_star_inactive
+  - icon_present 2
   - pop_rank_bg2
   - MyCard_img_CardSelec_bg
   - bg_G

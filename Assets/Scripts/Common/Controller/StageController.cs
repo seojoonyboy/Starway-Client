@@ -10,6 +10,7 @@ using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view.ingame;
+using com.snowballs.SWHJ.Ext.Event;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Snowballs.Network.Dto;
@@ -1969,16 +1970,6 @@ public class StageController : BaseController
                         if (blockController == null)
                             continue;
 
-                        BlockController bc = this.FindBlockController(me.block);
-                        SkillBlockEffectView skillBlockEffectView =
-                            bc.GetComponentInChildren<SkillBlockEffectView>();
-                        
-                        IngameCardSmallView smallView = GetComponent<InGameController>()
-                            .CardViews[skillBlockEffectView.cardSlotIndex];
-                        smallView.DeActiveGlowEffect();
-                        
-                        if(!InGameController.isScoreModeSelected) smallView.GrayCard();
-                        
                         GameObject effect = Resources.Load("Blocks/CardSkill/BeforeRemoveSkillBlock") as GameObject;
                         GameObject effectObj = Instantiate(effect, blockController.transform);
                         effectObj.name = "BeforeRemoveSkillBlock";
@@ -2051,17 +2042,6 @@ public class StageController : BaseController
                         
                         SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
                         selfDestroy.interval = 1.4f;
-
-                        if ((cell != null) && (cell.block != null) && (cell.block.IsSkill))
-                        {
-                            BlockController _bc = this.FindBlockController(cell.block);
-                            SkillBlockEffectView skillBlockEffectView =
-                                _bc.GetComponentInChildren<SkillBlockEffectView>();
-                            
-                            IngameCardSmallView smallView = GetComponent<InGameController>()
-                                .CardViews[skillBlockEffectView.cardSlotIndex];
-                            smallView.DeActiveGlowEffect();
-                        }
                     }
                     
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;

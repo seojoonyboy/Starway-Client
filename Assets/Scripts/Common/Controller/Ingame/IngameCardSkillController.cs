@@ -8,6 +8,7 @@ using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
 using Cysharp.Threading.Tasks;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -227,8 +228,7 @@ namespace com.snowballs.Controller
                     this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
                     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                     
-                    this.cardSmallViews[args.cardSlotIndex].DeActiveGlowEffect();
-                    
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.UseSkillCard", args.cardSlotIndex);
                     this.ingameController.SkillFocusModeOff();
                 }
             }

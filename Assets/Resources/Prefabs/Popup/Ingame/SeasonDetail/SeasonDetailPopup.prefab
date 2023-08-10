@@ -2056,7 +2056,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -2, y: -6.5}
+  m_AnchoredPosition: {x: -4, y: -6.5}
   m_SizeDelta: {x: 262, y: 72}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &3899197652696943486
@@ -4205,7 +4205,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -2, y: 0}
   m_SizeDelta: {x: 374, y: 9}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3032255072123861566
@@ -8265,6 +8265,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1592601448769880206, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2970974936376653123, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
+      propertyPath: meBackgroundColor.b
+      value: 0.39607847
+      objectReference: {fileID: 0}
+    - target: {fileID: 2970974936376653123, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
+      propertyPath: meBackgroundColor.g
+      value: 0.6039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 2970974936376653123, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}
+      propertyPath: meBackgroundColor.r
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5652779191562652666, guid: 1bdcde2cf34b72642804a9ff8e02f15e, type: 3}

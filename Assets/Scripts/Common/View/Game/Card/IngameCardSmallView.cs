@@ -1,6 +1,7 @@
 using System;
 
 using com.snowballs.SWHJ.client.view;
+using com.snowballs.SWHJ.Ext.Event;
 using DG.Tweening;
 using Snowballs.Sheets.Data;
 using UnityEngine;
@@ -86,6 +87,21 @@ public class IngameCardSmallView : CardView
         _params.skillIcon = this.skillIcon;
         this.isUsed = false;
         this.inGameController = p.ingameController;
+        
+        BroadcastTunnel<string, int>.Add("com.snowballs.UseSkillCard", this.OnCardSkillUse);
+    }
+
+    private void OnCardSkillUse(int cardSlotIndex)
+    {
+        if (cardSlotIndex == this._params.cardSlotIndex)
+        {
+            DeActiveGlowEffect();
+            
+            if (!InGameController.isScoreModeSelected)
+            {
+                this.GrayCard();
+            }
+        }
     }
 
     private void ClickButtonEvent(bool scoreModeSelected)
@@ -160,7 +176,7 @@ public class IngameCardSmallView : CardView
         this.isUsed = true;
     }
 
-    public void GrayCard()
+    private void GrayCard()
     {
         this.skillIcon.material = this.inGameController.MaterialGrey;
         this.background.material = this.inGameController.MaterialGrey;
@@ -180,11 +196,15 @@ public class IngameCardSmallView : CardView
 
     public void ActiveGlowEffect()
     {
+        if(this.cardGlowObj == null) return;
+        
         this.cardGlowObj.SetActive(true);
     }
 
-    public void DeActiveGlowEffect()
+    private void DeActiveGlowEffect()
     {
+        if(this.cardGlowObj == null) return;
+        
         this.cardGlowObj.SetActive(false);
     }
 }
