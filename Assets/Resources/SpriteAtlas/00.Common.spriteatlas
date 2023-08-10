@@ -39,6 +39,7 @@ SpriteAtlas:
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: dd9d4c115b752a54cae3aaeb90ec75f9, type: 3}
+  - {fileID: 21300000, guid: 038b6b93b155147419874edc23625986, type: 3}
   - {fileID: 21300000, guid: 1111c5a3e73cac740af4f2d86f1fe503, type: 3}
   - {fileID: 21300000, guid: ef77f65486a796e489f65e4d934f5e67, type: 3}
   - {fileID: 21300000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
@@ -50,6 +51,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: c5a8a3bfded991a45974038b36ab94e9, type: 3}
   m_PackedSpriteNamesToIndex:
   - img_top_bg
+  - test_banner
   - toast_msg_bg
   - pop_bg
   - transparentSquare

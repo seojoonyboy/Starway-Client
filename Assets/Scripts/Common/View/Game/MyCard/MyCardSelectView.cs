@@ -439,7 +439,7 @@ namespace com.snowballs.SWHJ.client.view
 
             if (this.nameText2 != null)
             {
-                this.nameText2.text = "EUN BI";
+                this.nameText2.text = "EUNBI";
                 // 나중에 로케일 넣어야함.
             }
         }
