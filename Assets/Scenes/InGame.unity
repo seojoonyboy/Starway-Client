@@ -978,7 +978,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 44.666668, y: -10}
+  m_AnchoredPosition: {x: 44.666656, y: -10}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &104191595
@@ -7228,7 +7228,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 166.8, y: -47.1}
-  m_SizeDelta: {x: 65.7497, y: 78.559}
+  m_SizeDelta: {x: 75, y: 78.559}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &963225072
 MonoBehaviour:
@@ -9392,10 +9392,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4dca6f19b88da51468b7eaa91b02363d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainImages:
-  - {fileID: 21300000, guid: ad03e64a044e8a047b503139cc9f6e45, type: 3}
-  - {fileID: 21300000, guid: 06ff7a015a9679344bb3900ca6696215, type: 3}
-  targetImage: {fileID: 518374343}
   animator: {fileID: 1317258386}
   animEventController: {fileID: 1317258384}
   headerText: {fileID: 431259777}
@@ -13286,10 +13282,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fd905cdc4a58d44bb57d041e1c63bf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainImages:
-  - {fileID: 21300000, guid: d6971f189b6b72947b1fe52f7e0e64bb, type: 3}
-  - {fileID: 21300000, guid: a10e99bdfdddfdc4f8f1868c163679cd, type: 3}
-  targetImage: {fileID: 1806181322}
   animator: {fileID: 1929241186}
   animEventController: {fileID: 1929241188}
   headerText: {fileID: 240653668}
@@ -13955,7 +13947,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 44.666668, y: -10}
+  m_AnchoredPosition: {x: 44.666656, y: -10}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &2112434894

@@ -806,7 +806,7 @@ public class InGameController : BaseController
     private void OpenGameOverPopup()
     {
         //카드 스킬 창이 활성화 되어 있는 경우 강제로 닫아 준다.
-        this.SkillFocusModeOff();
+        this.SkillFocusModeOff(true);
         
         if(this.isGameOverPopupAppeared) return;
         this.isGameOverPopupAppeared = true;
@@ -2310,7 +2310,7 @@ public class InGameController : BaseController
     private Action onClosed;
 
     private IngameCardSmallView selectedCardView;
-    public void SkillFocusModeOff()
+    public void SkillFocusModeOff(bool isForceToClose = false)
     {
         TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Dimmed/CardArea/SkillDesc")
             .GetComponent<TextMeshProUGUI>();
@@ -2325,13 +2325,16 @@ public class InGameController : BaseController
             {
                 var stageController = this.StageController.FindBlockController(cell.block);
 
-                //특수블록이 타겟인 경우 NormalBlockController가 존재하지 않는다.
-                var blockController = stageController.NormalBlockObject.GetComponent<NormalBlockController>();
-                if (blockController != null)
+                if (!isForceToClose)
                 {
-                    foreach (var obj in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
+                    //특수블록이 타겟인 경우 NormalBlockController가 존재하지 않는다.
+                    var blockController = stageController.NormalBlockObject.GetComponent<NormalBlockController>();
+                    if (blockController != null)
                     {
-                        obj.gameObject.layer = 0;
+                        foreach (var obj in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
+                        {
+                            obj.gameObject.layer = 0;
+                        }
                     }
                 }
             }

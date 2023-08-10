@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
+using System.Linq;
 using AYellowpaper.SerializedCollections;
 using com.snowballs.SWHJ.client.model;
 using ExcelDataReader;
@@ -117,7 +118,7 @@ public class AudioController : MonoBehaviour
         {
             yield return www.SendWebRequest();
 
-            SBDebug.Log("InitTitleBGM res : " + www.result);
+            // SBDebug.Log("InitTitleBGM res : " + www.result);
             if (www.result == UnityWebRequest.Result.Success)
             {
                 AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
@@ -140,7 +141,7 @@ public class AudioController : MonoBehaviour
         {
             yield return www.SendWebRequest();
 
-            SBDebug.Log("InitLobbyBGM res : " + www.result);
+            // SBDebug.Log("InitLobbyBGM res : " + www.result);
             if (www.result == UnityWebRequest.Result.Success)
             {
                 AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
@@ -288,13 +289,34 @@ public class AudioController : MonoBehaviour
             {
                 AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
                 if (muteAudioClip.Contains(targetClip)) { return; }
+
+                int playingCount = audioSoundEffects.ToList().FindAll(x => x.isPlaying).Count;
                 
                 foreach (AudioSource audioSource in audioSoundEffects)
                 {
                     if (!audioSource.isPlaying && audioSource.clip == null)
                     {
                         audioSource.clip = targetClip;
-                        audioSource.volume = volume;
+
+                        if (sheetName == "Ingame")
+                        {
+                            //일반 블록 터지는 소리, 미션 터지는 소리가 중첩되는 경우 볼륨을 줄여준다.
+                            if (audioSource.clip.name.CompareTo("move_master") == 0 || audioSource.clip.name.Contains("mission"))
+                            {
+                                float volumeResult = Mathf.Max(0.3f, 1 - 0.15f * playingCount);
+                                //SBDebug.Log("소리가 중첩되어 Volume을 줄여줍니다." + volumeResult);
+                                audioSource.volume = volumeResult;
+                            }
+                            else
+                            {
+                                audioSource.volume = volume;
+                            }
+                        }
+                        else
+                        {
+                            audioSource.volume = volume;
+                        }
+
                         audioSource.Play();
 
                         CoroutineTaskManager.AddTask(_InvokeAfter(onFinished, audioSource.clip.length + 1.0f, audioSource));
@@ -542,20 +564,20 @@ public class AudioController : MonoBehaviour
             {
                 List<AudioSheetData> dataList = new List<AudioSheetData>();
                 var data = Resources.Load("Sounds/Sheets/" + sheetName) as TextAsset;
-                SBDebug.Log("Audio Controller 03");
+                // SBDebug.Log("Audio Controller 03");
                 if (data != null)
                 {
                     var jArray = JArray.Parse(data.text);
-                    SBDebug.Log("Audio Controller 04");
+                    // SBDebug.Log("Audio Controller 04");
                     foreach (JObject item in jArray)
                     {
                         string id = item.GetValue("id").ToString();
                         string keyName = item.GetValue("keyName").ToString();
                         string path = item.GetValue("path").ToString().Split('.')[0];
 
-                        SBDebug.Log("Audio Controller id : " + id);
-                        SBDebug.Log("Audio Controller keyName : " + keyName);
-                        SBDebug.Log("Audio Controller path : " + path);
+                        // SBDebug.Log("Audio Controller id : " + id);
+                        // SBDebug.Log("Audio Controller keyName : " + keyName);
+                        // SBDebug.Log("Audio Controller path : " + path);
                     
                         AudioSheetData audioSheetData = new AudioSheetData(id, keyName, path);
                         dataList.Add(audioSheetData);
