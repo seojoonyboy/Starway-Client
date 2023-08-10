@@ -2780,6 +2780,7 @@ namespace com.snowballs.SWHJ.presenter
                     }, (dataIndex) =>
                     {
                         selectedDecoPackageIndex = dataIndex;
+                        DotController.AddPackage(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].Code);
                         //  this.ScrollViewChanged();
                         //  this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
                     });

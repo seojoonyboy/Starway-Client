@@ -2040,6 +2040,17 @@ public class StageController : BaseController
                         
                         SelfDestroy selfDestroy = skillBlockExplodeObj.AddComponent<SelfDestroy>();
                         selfDestroy.interval = 1.4f;
+
+                        if ((cell != null) && (cell.block != null) && (cell.block.IsSkill))
+                        {
+                            BlockController _bc = this.FindBlockController(cell.block);
+                            SkillBlockEffectView skillBlockEffectView =
+                                _bc.GetComponentInChildren<SkillBlockEffectView>();
+                            
+                            IngameCardSmallView smallView = GetComponent<InGameController>()
+                                .CardViews[skillBlockEffectView.cardSlotIndex];
+                            smallView.DeActiveGlowEffect();
+                        }
                     }
                     
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;
@@ -2475,7 +2486,8 @@ public class StageController : BaseController
                                         } else {
                                             // 좀비 블럭이므로 삭제 시켜준다.
                                             Debug.Log("SJW SHERIFF: REMOVE ZOMBIE BLOCK. UNIQKEY = " + uniqString);
-                                            IngameBlockPoolController.CheckFirstBlock(cell.block);
+                                            if(cell != null) IngameBlockPoolController.CheckFirstBlock(cell.block);
+                                            
                                             IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
                                         }
                                     }
