@@ -147,7 +147,6 @@ GameObject:
   - component: {fileID: 5007062264543116273}
   - component: {fileID: 8632052444071309543}
   - component: {fileID: 4283481194948795039}
-  - component: {fileID: 2033355113226012762}
   m_Layer: 5
   m_Name: img
   m_TagString: Untagged
@@ -213,19 +212,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &2033355113226012762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 186166703668051389}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4210a64d2ce72e9488cf2ad174e9df5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  picker: {fileID: 0}
 --- !u!1 &817705805224096237
 GameObject:
   m_ObjectHideFlags: 0
@@ -2441,7 +2427,6 @@ GameObject:
   - component: {fileID: 512205287170548255}
   - component: {fileID: 5027676520969328280}
   - component: {fileID: 3426178971074069547}
-  - component: {fileID: 8200719428970315880}
   m_Layer: 5
   m_Name: img
   m_TagString: Untagged
@@ -2507,16 +2492,3 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8200719428970315880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9120167527436160164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4210a64d2ce72e9488cf2ad174e9df5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  picker: {fileID: 0}
