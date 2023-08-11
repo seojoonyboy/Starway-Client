@@ -39,6 +39,11 @@ public class TutorialManager : MonoBehaviour
         this.prepareVideoCoroutine = CoroutineTaskManager.AddTask(this.PrepareVideo(cb));
         this.isOpened = true;
 
+        //튜토리얼 강제 비활성화
+        //test code
+        this.isOpened = false;
+        //end test code
+        
         // this.TestCode();
         cb?.Invoke();
     }
