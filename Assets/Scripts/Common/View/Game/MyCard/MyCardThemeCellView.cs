@@ -2,6 +2,7 @@ using com.snowballs.SWHJ.Foundation;
 using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections.Generic;
+using Snowballs.Sheets.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -62,6 +63,8 @@ namespace com.snowballs.SWHJ.client.view
             public List<MyCardRowCellView.Params> items;
             public RewardState state;
 
+            public ThemeInfoSon themeInfoSon;
+
             public void Dispose()
             {
 
@@ -76,7 +79,8 @@ namespace com.snowballs.SWHJ.client.view
             if (this.onEventListener != null)
             {
                 this.themeTitle.text = this.onEventListener(this, this.cellIndex, this.dataIndex).themeTitle;
-
+                var themeInfoSon = this.onEventListener(this, this.cellIndex, this.dataIndex).themeInfoSon;
+                
                 switch(this.onEventListener(this, this.cellIndex, this.dataIndex).state)
                 {
                     case RewardState.None:
@@ -86,9 +90,16 @@ namespace com.snowballs.SWHJ.client.view
                     case RewardState.NotAvaliable:
                         this.rewardObj.gameObject.SetActive(true);
 
-                        this.receiveButton.gameObject.SetActive(true);
-                        this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(0);
-                        this.receiveButton.interactable = false;
+                        if (themeInfoSon.RewardBool)
+                        {
+                            this.receiveButton.gameObject.SetActive(true);
+                            this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(0);
+                            this.receiveButton.interactable = false;
+                        }
+                        else
+                        {
+                            this.receiveButton.gameObject.SetActive(false);
+                        }
 
                         this.alreadyButton.gameObject.SetActive(false);
                         break;
@@ -96,9 +107,16 @@ namespace com.snowballs.SWHJ.client.view
                     case RewardState.Avaliable:
                         this.rewardObj.gameObject.SetActive(true);
 
-                        this.receiveButton.gameObject.SetActive(true);
-                        this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(1);
-                        this.receiveButton.interactable = true;
+                        if (themeInfoSon.RewardBool)
+                        {
+                            this.receiveButton.gameObject.SetActive(true);
+                            this.receiveButtonImgae.sprite = this.receiveButtonSprites.GetSprite(1);
+                            this.receiveButton.interactable = true;
+                        }
+                        else
+                        {
+                            this.receiveButton.gameObject.SetActive(false);
+                        }
 
                         this.alreadyButton.gameObject.SetActive(false);
                         break;

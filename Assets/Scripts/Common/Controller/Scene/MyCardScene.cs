@@ -3597,7 +3597,8 @@ namespace com.snowballs.SWHJ.presenter
             MyCardThemeCellView.Params param = new MyCardThemeCellView.Params();
 
             param.themeTitle = LocaleController.GetLocale(GameStorage.ThemeStorage.ThemeSortList[dataIndex].ThemeData.GetThemeLocaleSonByNameLocle());
-
+            param.themeInfoSon = GameStorage.ThemeStorage.ThemeSortList[dataIndex].ThemeData;
+            
             if (GameStorage.ThemeStorage.ThemeSortList[dataIndex].ThemeData.RewardBool)
             {
                 // 보상 여부에 따른 추가 코드 필요.
