@@ -172,13 +172,13 @@ Node;AmplifyShaderEditor.SimpleMultiplyOpNode;29;62.58668,998.7315;Inherit;True;
 Node;AmplifyShaderEditor.TextureCoordinatesNode;24;-135.0704,731.8979;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.ToggleSwitchNode;37;-1238.8,-456.1437;Float;False;Property;_particle_switch;particle_switch;12;0;Create;True;0;0;0;False;0;False;0;True;2;0;FLOAT;0;False;1;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleAddOpNode;27;173.7708,813.0224;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SamplerNode;22;343.8195,854.8436;Inherit;True;Property;_mian_img_tex;mian_img_tex;7;0;Create;True;0;0;0;False;0;False;-1;None;8bb470287375db242a849dd61ea501a3;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.SamplerNode;22;343.8195,854.8436;Inherit;True;Property;_mian_img_tex;mian_img_tex;7;0;Create;True;0;0;0;False;0;False;-1;None;4ef8ff3725b7e544d89428291b421864;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.PowerNode;26;671.0132,862.4539;Inherit;True;False;2;0;FLOAT;0;False;1;FLOAT;4;False;1;FLOAT;0
 Node;AmplifyShaderEditor.WireNode;45;882.4423,815.5103;Inherit;False;1;0;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.RangedFloatNode;34;104.1016,628.1478;Float;False;Property;_lerp;lerp;11;0;Create;True;0;0;0;False;0;False;0.2;0;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.WireNode;44;285.4423,655.5103;Inherit;False;1;0;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;35;543.2039,167.0974;Inherit;True;2;2;0;FLOAT;0;False;1;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.SamplerNode;20;-30.84256,370.1673;Inherit;True;Property;_main_mask;main_mask;6;0;Create;True;0;0;0;False;0;False;-1;None;17897da4097018043aef32e612fa4c3e;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.SamplerNode;20;-30.84256,370.1673;Inherit;True;Property;_main_mask;main_mask;6;0;Create;True;0;0;0;False;0;False;-1;None;e928834cce55635498a6d43d187a04b5;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.VertexColorNode;16;875.9447,335.0874;Inherit;False;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.StandardSurfaceOutputNode;0;1399.109,238.9516;Float;False;True;-1;2;ASEMaterialInspector;0;0;Unlit;StarWay_FX_Gauge/01;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;Off;2;False;;0;False;;False;0;False;;0;False;;False;0;Custom;0.5;True;True;0;True;Transparent;;Transparent;All;12;all;True;True;True;True;0;False;;False;0;False;;255;False;;255;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;False;2;15;10;25;False;0.5;True;2;5;False;;10;False;;2;5;False;;10;False;;0;False;;0;False;;0;False;0;0,0,0,0;VertexOffset;True;False;Cylindrical;False;True;Relative;0;;0;-1;-1;-1;0;False;0;0;False;;-1;0;False;;0;0;0;False;0.1;False;;0;False;;False;15;0;FLOAT3;0,0,0;False;1;FLOAT3;0,0,0;False;2;FLOAT3;0,0,0;False;3;FLOAT;0;False;4;FLOAT;0;False;6;FLOAT3;0,0,0;False;7;FLOAT3;0,0,0;False;8;FLOAT;0;False;9;FLOAT;0;False;10;FLOAT;0;False;13;FLOAT3;0,0,0;False;11;FLOAT3;0,0,0;False;12;FLOAT3;0,0,0;False;14;FLOAT4;0,0,0,0;False;15;FLOAT3;0,0,0;False;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;21;956.1398,705.0935;Inherit;True;2;2;0;FLOAT;0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
@@ -199,7 +199,7 @@ Node;AmplifyShaderEditor.ConditionalIfNode;4;155.681,119.3437;Inherit;True;False
 Node;AmplifyShaderEditor.RangedFloatNode;6;-273.6862,202.1382;Float;False;Constant;_Float1;Float 1;2;0;Create;True;0;0;0;False;0;False;0;0;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.RangedFloatNode;7;-256.6862,361.1382;Float;False;Constant;_Float2;Float 2;2;0;Create;True;0;0;0;False;0;False;1;0;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.RangedFloatNode;47;-263.3623,282.5071;Inherit;False;Constant;_Float0;Float 0;14;0;Create;True;0;0;0;False;0;False;1;0;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.RangedFloatNode;5;-419.6862,115.1382;Float;False;Property;_main_wave_high;main_wave_high;4;0;Create;True;0;0;0;False;0;False;0.3;0.58;0.3;1;0;1;FLOAT;0
+Node;AmplifyShaderEditor.RangedFloatNode;5;-419.6862,115.1382;Float;False;Property;_main_wave_high;main_wave_high;4;0;Create;True;0;0;0;False;0;False;0.3;1;0.3;1;0;1;FLOAT;0
 WireConnection;32;0;31;0
 WireConnection;32;2;46;0
 WireConnection;28;1;32;0
@@ -242,4 +242,4 @@ WireConnection;4;2;6;0
 WireConnection;4;3;7;0
 WireConnection;4;4;7;0
 ASEEND*/
-//CHKSM=36065C15D9F080FB69259B64823A6B6D61AB97BB
+//CHKSM=82FE9941C72E624C47941EDBA46243901467E143
