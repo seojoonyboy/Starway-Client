@@ -5395,6 +5395,7 @@ MonoBehaviour:
   openInfo: {fileID: 5609288768155037858}
   artistNameImage: {fileID: 0}
   itemName: {fileID: 7600505328427642364}
+  themeTitle: {fileID: 2242687204771149958}
   openLevelUpItemCanvas: {fileID: 5806959470000730587}
   levelItemNew: {fileID: 4276586236067160723}
   levelItemImage: {fileID: 1312608111012556153}
