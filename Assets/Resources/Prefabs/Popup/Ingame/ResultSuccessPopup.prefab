@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5352018629199901739}
   - component: {fileID: 3665589640447776726}
   - component: {fileID: 2307143350115597408}
+  - component: {fileID: 8438661620654320279}
   m_Layer: 7
   m_Name: top_img_G
   m_TagString: Untagged
@@ -76,6 +77,27 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &8438661620654320279
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188887367807969607}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 201
+  m_TargetDisplay: 0
 --- !u!1 &226702703598858937
 GameObject:
   m_ObjectHideFlags: 0
@@ -2472,7 +2494,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 201
   m_TargetDisplay: 0
 --- !u!1 &2477123908460885196
 GameObject:
@@ -3203,7 +3225,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 201
   m_TargetDisplay: 0
 --- !u!1 &3419213393920978498
 GameObject:
@@ -4614,7 +4636,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 201
   m_TargetDisplay: 0
 --- !u!1 &4651208789367963275
 GameObject:
@@ -6145,7 +6167,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 201
   m_TargetDisplay: 0
 --- !u!1 &5546147053097981926
 GameObject:
@@ -6207,6 +6229,14 @@ MonoBehaviour:
   normalClearAnimObj: {fileID: 0}
   normalClearAnimator: {fileID: 0}
   bgRect: {fileID: 182583966947713541}
+  sortingImageCanvasList:
+  - {fileID: 8438661620654320279}
+  - {fileID: 4938391371854971746}
+  - {fileID: 3313908409767087902}
+  - {fileID: 3001299105893167846}
+  - {fileID: 1328765270303825459}
+  - {fileID: 4134762449812445122}
+  - {fileID: 2022399069510299850}
 --- !u!1 &5634767428954819425
 GameObject:
   m_ObjectHideFlags: 0
@@ -6218,6 +6248,7 @@ GameObject:
   - component: {fileID: 8757983414386475641}
   - component: {fileID: 2347791856715145009}
   - component: {fileID: 537141599537074925}
+  - component: {fileID: 3313908409767087902}
   m_Layer: 7
   m_Name: top_img_M
   m_TagString: Untagged
@@ -6283,6 +6314,27 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &3313908409767087902
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5634767428954819425}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 201
+  m_TargetDisplay: 0
 --- !u!1 &5684548143780338050
 GameObject:
   m_ObjectHideFlags: 0
@@ -8609,6 +8661,7 @@ GameObject:
   - component: {fileID: 4647786896515550594}
   - component: {fileID: 4652108389493899384}
   - component: {fileID: 7937779387382764113}
+  - component: {fileID: 4938391371854971746}
   m_Layer: 7
   m_Name: top_img_A
   m_TagString: Untagged
@@ -8674,6 +8727,27 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &4938391371854971746
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197647089387511313}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 201
+  m_TargetDisplay: 0
 --- !u!1 &8274666627792306728
 GameObject:
   m_ObjectHideFlags: 0
