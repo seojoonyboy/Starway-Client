@@ -560,7 +560,7 @@ public static class CommonProcessController
 
     public static void PlayButtonSound()
     {
-        GameScene.Instance.PlaySoundEffect("Common", 0);
+        GameScene.Instance.PlaySoundEffect("Common", 1);
     }
 
     public static void MuteEffectSound(string sheetName, int id)

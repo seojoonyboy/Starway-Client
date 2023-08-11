@@ -269,6 +269,8 @@ public class RenewMyinfoPopup : Popup
 
     public void OnGameSettingsBtn()
     {
+        CommonProcessController.PlayButtonSound();
+        
         GameConfigPopup.Params p = new GameConfigPopup.Params();
         p.Code = 12;
         p.gameConfigBtnLocaleCode = 10500;
@@ -478,6 +480,8 @@ public class RenewMyinfoPopup : Popup
 
     public void OnNoticeButton()
     {
+        CommonProcessController.PlayButtonSound();
+        
         Params param = (Params)this.paramBuffer;
 
         string noticeUrl = GameScene.Instance.NetworkManager.GetNoticeUrl + "?lang=" + GameStorage.PlayerStorage.Locale;
