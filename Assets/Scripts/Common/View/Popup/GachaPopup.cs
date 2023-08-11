@@ -44,7 +44,7 @@ public class GachaPopup : Popup
     [SerializeField] private RectTransform openInfo;
     [SerializeField] private RawImage artistNameImage;
     [SerializeField] private TMP_Text itemName;
-
+    [SerializeField] private TMP_Text themeTitle;
 
     [Header("LevelItem")]
     [SerializeField] private CanvasGroup openLevelUpItemCanvas;
@@ -352,6 +352,11 @@ public class GachaPopup : Popup
 
         this.artistNameImage.SetTexture(itemParam.artistNamePath, true);
         this.itemName.text = itemParam.itemName;
+       
+        if(this.themeTitle != null)
+        {
+            this.themeTitle.text = itemParam.itemName;
+        }
 
         switch (itemParam.itemType)
         {
