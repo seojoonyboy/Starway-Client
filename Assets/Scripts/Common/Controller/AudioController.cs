@@ -245,7 +245,7 @@ public class AudioController : MonoBehaviour
 
     private List<AudioClip> muteAudioClip = new List<AudioClip>();
     
-    public void MuteSoundEffect(string sheetName, int id, float duration = 0.8f)
+    public void MuteSoundEffect(string sheetName, int id, float duration = 0.3f)
     {
         foreach (AudioSource audioSource in audioSoundEffects)
         {
@@ -254,7 +254,7 @@ public class AudioController : MonoBehaviour
             {
                 muteAudioClip.Add(targetClip);
                 
-                CoroutineTaskManager.AddTask(_InvokeAfter(0.8f, targetClip));
+                CoroutineTaskManager.AddTask(_InvokeAfter(duration, targetClip));
                 
                 if (audioSource.clip == targetClip)
                 {
