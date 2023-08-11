@@ -1105,9 +1105,6 @@ MonoBehaviour:
   isGraviting: 0
   isIdling: 1
   isSkillPlaying: 0
-  mirrorBallWaitTime: 0.3
-  mirroBallSoulCreateTime: 0.1
-  shootingStarWaitTime: 1
 --- !u!114 &120423317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11752,7 +11749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ac0c2b360837b3f4588d77414f1cc03b, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
