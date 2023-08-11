@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
 using com.snowballs.SWHJ.client.model;
+using DG.Tweening;
 using ExcelDataReader;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -78,6 +79,7 @@ public class AudioController : MonoBehaviour
 
     public void SceneChangePlay(SceneController.Scene scene)
     {
+        audioBGM.volume = 1.0f;
         if (IsSoundBGM)
         {
             switch (scene)
@@ -100,6 +102,7 @@ public class AudioController : MonoBehaviour
                         audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
                         audioBGM.Play();
                     }
+                    audioBGM.volume = 0.5f;
                     break;
 
                 case SceneController.Scene.InGame:
@@ -278,6 +281,39 @@ public class AudioController : MonoBehaviour
             audioSource.Stop();
             audioSource.volume = 1.0f;
             audioSource.clip = null;
+        }
+    }
+
+
+    private Coroutine fadeInOutCor = null;
+    public void FadeInOutBGM(float duration, float startVolume, float minVolume)
+    {
+        if(fadeInOutCor != null) StopCoroutine(fadeInOutCor);
+        fadeInOutCor = StartCoroutine(_Task(duration));
+        
+        IEnumerator _Task(float duration)
+        {
+            if (audioBGM != null) { audioBGM.volume = minVolume; }
+            yield return new WaitForSeconds(duration);
+            if (audioBGM != null) { audioBGM.volume = startVolume; }
+            
+            // float startVal = startVolume;
+            // float currVal = startVal;
+            // while (currVal > minVolume)
+            // {
+            //     currVal -= startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
+            //     if (audioBGM != null) { audioBGM.volume = currVal; }
+            //     yield return null;
+            // }
+            //
+            // while (currVal < startVal)
+            // {
+            //     currVal += startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
+            //     if (audioBGM != null) { audioBGM.volume = currVal; }
+            //     yield return null;
+            // }
+            //
+            fadeInOutCor = null;
         }
     }
 
