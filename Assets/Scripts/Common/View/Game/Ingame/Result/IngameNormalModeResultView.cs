@@ -16,8 +16,8 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private Animator normalClearAnimator;
         [SerializeField] private RectTransform bgRect;
         
-        private const float bgWidth = 1661.0f;
-        private const float bgHeight = 1920.0f;
+        private const float bgWidth = 1984.0f;
+        private const float bgHeight = 2806.0f;
         
         private Action onClickToExitCallback;
 
