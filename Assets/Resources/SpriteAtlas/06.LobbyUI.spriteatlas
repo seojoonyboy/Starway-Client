@@ -64,6 +64,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 5bec0bd60186dbd49869c2852d891c54, type: 3}
   - {fileID: 21300000, guid: 42ae6527e669baa4f974fccca8770485, type: 3}
   - {fileID: 21300000, guid: 9ada4f37e49283d4da2214f104e8f9aa, type: 3}
+  - {fileID: 21300000, guid: 4ef8ff3725b7e544d89428291b421864, type: 3}
   - {fileID: 21300000, guid: dd31b6773fc6be342b6266e144f95f04, type: 3}
   - {fileID: 21300000, guid: 8ae06ce7347094341998fdf12efc15df, type: 3}
   - {fileID: 21300000, guid: 641542181ae35884eadf238ef8f3132b, type: 3}
@@ -80,6 +81,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 37ff816a891d2704387058fd15a0bd82, type: 3}
   - {fileID: 21300000, guid: e39e661b95b0bdb4c802119bae52825f, type: 3}
   - {fileID: 21300000, guid: a9031c2bd3b3d5e499d441688c5feac5, type: 3}
+  - {fileID: 21300000, guid: e928834cce55635498a6d43d187a04b5, type: 3}
   - {fileID: 21300000, guid: 95aab2fcd6730384c8a647f26a497ef0, type: 3}
   - {fileID: 21300000, guid: fbcfe41d11a71114f8596a5e4d100f27, type: 3}
   - {fileID: 21300000, guid: bcfd151d90e7a284a8fe4d9d6b029381, type: 3}
@@ -116,6 +118,7 @@ SpriteAtlas:
   - btn_rank_en
   - Event icon_Gauge
   - lobby_gauge
+  - LobbyIconMainTex
   - icon_gauge
   - btn_Score mode
   - btn_start_hard
@@ -132,6 +135,7 @@ SpriteAtlas:
   - icon_bottom_magazine
   - btn_start_normal - Copy
   - icon_bottom_lobby
+  - LobbyIconMaskTex
   - btn_start_infinite
   - lobby_profile - Copy
   - icon_new_x
