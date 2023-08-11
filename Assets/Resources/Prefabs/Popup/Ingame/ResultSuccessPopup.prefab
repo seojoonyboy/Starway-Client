@@ -6204,8 +6204,8 @@ MonoBehaviour:
   screenButton: {fileID: 2072943264617647159}
   uiParentObj: {fileID: 0}
   touchToExitText: {fileID: 3751211943363496481}
-  normalClearAnimObj: {fileID: 0}
-  normalClearAnimator: {fileID: 0}
+  normalClearAnimObj: {fileID: 544806932084092276}
+  normalClearAnimator: {fileID: 4132246770701048597}
   bgRect: {fileID: 182583966947713541}
 --- !u!1 &5634767428954819425
 GameObject:
