@@ -923,26 +923,38 @@ public class BlockController : BaseController
     }
 
     // 십자폭탄 효과를 넣어주고
-    public static void CrossEffect(Cell cell) {
+    public static void CrossEffect(Cell cell, BlockController mirrorRocket=null) {
         CommonProcessController.MuteEffectSound("Ingame", 0);
         CommonProcessController.PlayEffectSound("Ingame", 7);
-        
+
+        var pos = GetPositionByMatrix(cell.row, cell.col);
+        if (mirrorRocket != null)
+        {
+            pos = mirrorRocket.transform.position;
+        }
+
         var crossObj = BlockController.Play(
             IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Rocket), 
-            GetPositionByMatrix(cell.row, cell.col),
+            pos,
             false);
         float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
         WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }).Forget();
     }
-
-    public static void BombEffect(Cell cell)
+    
+    public static void BombEffect(Cell cell, BlockController mirrorBomb=null)
     {
         CommonProcessController.MuteEffectSound("Ingame", 0);
         CommonProcessController.PlayEffectSound("Ingame", 4);
         
+        var pos = GetPositionByMatrix(cell.row, cell.col);
+        if (mirrorBomb != null)
+        {
+            pos = mirrorBomb.transform.position;
+        }
+        
         var bombObj = Play(
             IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Bomb), 
-            GetPositionByMatrix(cell.row, cell.col),
+            pos,
             false);
         WaitForSec(1.0f, () => { Destroy(bombObj); }).Forget();
     }

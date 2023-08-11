@@ -1599,7 +1599,11 @@ public class StageController : BaseController
                         // Fake로 넣어줬던 Cross를 폭파시켜 삭제해준다.
                         foreach (var ctr in controllers)
                         {
-                            ctr.Explode().Forget();
+                            if (null != ctr)
+                            {
+                                BlockController.CrossEffect(me,ctr);
+                                ctr.Explode().Forget();
+                            }
                         }
                     }
                     // 기타등등
@@ -1855,12 +1859,9 @@ public class StageController : BaseController
                         {
                             if (null != ctr)
                             {
-                                GameObject obj = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Bomb);
-                                GameObject instantiatedObj = Instantiate(obj, ctr.transform.parent, true);
-                                instantiatedObj.transform.position = ctr.transform.position;
+                                BlockController.BombEffect(me,ctr);
+                                ctr.Explode().Forget();
                             }
-                            
-                            ctr.Explode().Forget();
                         }
                     }
                     _AttackWalls(result.walls);
