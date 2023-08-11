@@ -495,12 +495,16 @@ namespace com.snowballs.SWHJ.client.view
 
         public void UpdateGauge(float currExp)
         {
-            this.gauge.fillAmount = (float)currExp / this.maxGaugeValue;
+            float fillAmount = (float)currExp / this.maxGaugeValue + 0.3f;
+            if (fillAmount > 1) fillAmount = 1;
+            this.gauge.material.SetFloat("_main_wave_high", fillAmount);
         }
 
         public void UpdateGauge(int currExp, int maxExp)
         {
-            this.gauge.fillAmount = (float)currExp / maxExp;
+            float fillAmount = (float)currExp / maxExp + 0.3f;
+            if (fillAmount > 1) fillAmount = 1;
+            this.gauge.material.SetFloat("_main_wave_high", fillAmount);
         }
 
         public void TweenGauge(int fromExp, int toExp, float duration, Action cb)

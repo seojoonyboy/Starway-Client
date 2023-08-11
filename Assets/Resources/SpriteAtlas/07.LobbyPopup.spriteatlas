@@ -62,6 +62,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: ca239ce49de816048b3065bd9e406ec6, type: 3}
   - {fileID: 21300000, guid: 96ed7d355c5c4da44aa7c2cafa63b482, type: 3}
   - {fileID: 21300000, guid: 2874c845966387a40b585b1d505ebc6a, type: 3}
+  - {fileID: 21300000, guid: 5d870955ae462d143b9d3b9c64ae7c38, type: 3}
   - {fileID: 21300000, guid: 22e91d956c07dd849acef571c5489f75, type: 3}
   - {fileID: 21300000, guid: a19490b549bac6a47b49077b494c167e, type: 3}
   - {fileID: 21300000, guid: 84445ed5a45480f4ca415eb957b91c3a, type: 3}
@@ -158,6 +159,7 @@ SpriteAtlas:
   - btn_white
   - pop_name card_Lock
   - icon_select_w
+  - pop_mail_btn 2
   - img_title_bg
   - bronze_medal
   - pop_infor_btn_Change Profile
