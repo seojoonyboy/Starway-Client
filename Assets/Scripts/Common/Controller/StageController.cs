@@ -591,7 +591,7 @@ public class StageController : BaseController
             case BlockType.Lantern:
                 if (0 < normalSidePoint) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                     // Debug.Log("LOCKYBALL CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
@@ -637,7 +637,7 @@ public class StageController : BaseController
                 // 런치박스는 통합 포인트 개념임
                 if (0 < normalSidePoint) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     BlockController self = this.FindBlockController(toCell.block);
                     if (null != self && null != toCell.block.clear && !toCell.block.clear.IsCleared) {
@@ -665,7 +665,7 @@ public class StageController : BaseController
             case BlockType.IronBox:
                 if (0 < specialPoint) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     toCell.block.specialPoint = Math.Max(0, toCell.block.specialPoint - specialPoint);
                     // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
@@ -717,7 +717,7 @@ public class StageController : BaseController
             case BlockType.FloorLamp:
                 if (0 < normalSidePoint) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                     // Debug.Log("PAPERBOX CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
@@ -759,7 +759,7 @@ public class StageController : BaseController
             case BlockType.Fishbowl:
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     Cell masterCell = toCell.block.masterCell;
                     BlockController self = this.FindBlockController(toCell.block);
@@ -820,7 +820,7 @@ public class StageController : BaseController
             case BlockType.RainbowBalloonBox:
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
@@ -889,7 +889,7 @@ public class StageController : BaseController
                 // Debug.Log("BOLLOONBOX ENTER "+ toCell.block.type);
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
@@ -951,7 +951,7 @@ public class StageController : BaseController
             case BlockType.PurpleWoodbox:
                 if (0 < normalSidePoint) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     BlockType targetBlockType = BlockType.None;
                     ClearType targetClearType = ClearType.None;
@@ -991,7 +991,7 @@ public class StageController : BaseController
             case BlockType.Vault:
                 if (0 < specialPoint && null != toCell.block.masterCell) {
                     CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
                     
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))

@@ -41,7 +41,7 @@ public class TutorialManager : MonoBehaviour
 
         //튜토리얼 강제 비활성화
         //test code
-        this.isOpened = false;
+        // this.isOpened = false;
         //end test code
         
         // this.TestCode();

@@ -110,6 +110,7 @@ public class AudioController : MonoBehaviour
                     {
                         StartCoroutine(LoadIngameBGM());
                     }
+                    audioBGM.volume = 0.7f;
                     break;
             }
         }
