@@ -15,6 +15,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private GameObject normalClearAnimObj;
         [SerializeField] private Animator normalClearAnimator;
         [SerializeField] private RectTransform bgRect;
+        [SerializeField] private List<Canvas> sortingImageCanvasList;
         
         private const float bgWidth = 1984.0f;
         private const float bgHeight = 2806.0f;
@@ -35,6 +36,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.InitLocales();
             this.InitScores(p);
             this.InitBg();
+            this.InitSortingLayer();
             
             touchToExitText
                 .DOColor(
@@ -52,6 +54,14 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.bgRect.sizeDelta = new Vector2(targetWidth, screenHeight);
         }
 
+        private void InitSortingLayer()
+        {
+            foreach (var image in sortingImageCanvasList)
+            {
+                image.sortingLayerName = "IngameModal";
+            }
+        }
+
         public override void PlayAnim()
         {
             this.animCoroutine = StartCoroutine(Task());
@@ -61,7 +71,7 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             yield return new WaitForSeconds(2.0f);
             this.EnableScreenButton();
-            normalClearAnimObj.SetActive(true);
+            //normalClearAnimObj.SetActive(true);
         }
         
         public void InitLocales()
