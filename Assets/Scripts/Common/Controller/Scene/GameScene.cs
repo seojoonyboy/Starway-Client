@@ -1203,6 +1203,11 @@ namespace com.snowballs.SWHJ.presenter
             this.audioController.PlaySoundEffect(sheetName, id, null, volume);
         }
 
+        public void FadeInOutBGM(float duration, float startVolume, float minVolume)
+        {
+            this.audioController.FadeInOutBGM(duration, startVolume, minVolume);
+        }
+
         public void ResetSoundEffect()
         {
             this.audioController.ResetSoundEffect();
