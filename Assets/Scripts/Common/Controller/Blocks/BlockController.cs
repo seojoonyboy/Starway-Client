@@ -860,62 +860,14 @@ public class BlockController : BaseController
                     break;
                 
                 case BlockType.Bomb:
-                    if (stageController.shootingStarState == StageController.ShootingState.Play)
-                    {
-                        CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
-                        
-                        var shootingStarPangPrefab = IngameEffectPrefabLoader.Instance.GetSpecialBlockFromShootingStarPrefab();
-                        Play(
-                            shootingStarPangPrefab,
-                            this.transform.localPosition
-                        );
-                    }
-                    else
-                    {
-                        CommonProcessController.MuteEffectSound("Ingame", 0);
-                        CommonProcessController.PlayEffectSound("Ingame", 4);
-                    }
-                    
-                    break;
-                
                 case BlockType.Rocket:
-                    if (stageController.shootingStarState == StageController.ShootingState.Play)
-                    {
-                        CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
-                        
-                        var shootingStarPangPrefab = IngameEffectPrefabLoader.Instance.GetSpecialBlockFromShootingStarPrefab();
-                        Play(
-                            shootingStarPangPrefab,
-                            this.transform.localPosition
-                        );
-                    }
-                    else
-                    {
-                        CommonProcessController.MuteEffectSound("Ingame", 0);
-                        CommonProcessController.PlayEffectSound("Ingame", 7);
-                        
-                        var crossObj = Play(
-                            IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(block.type),
-                            this.transform.localPosition,
-                            false);
-                        float crossObjClipLength = crossObj.transform.Find("Fx_Holder").GetComponent<Animation>().clip.length;
-                        duration = 0.1f;
-                        WaitForSec(crossObjClipLength, () => { Destroy(crossObj); }).Forget();
-                    }
-                    break;
                 case BlockType.PaperPlane:
                 case BlockType.Mirrorball:
                 case BlockType.ShootingStar:
                 case BlockType.CardSkill:
                     if (stageController.shootingStarState == StageController.ShootingState.Play)
                     {
-                        CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
-                        
-                        var shootingStarPangPrefab = IngameEffectPrefabLoader.Instance.GetSpecialBlockFromShootingStarPrefab();
-                        Play(
-                            shootingStarPangPrefab,
-                            this.transform.localPosition
-                        );
+                        ShootingStarFromSpecialBlockEffect();
                     }
                     break;
                     
@@ -959,23 +911,6 @@ public class BlockController : BaseController
             await UniTask.Delay(TimeSpan.FromSeconds(duration));
         } finally {
             this.block.state = prevState;
-            if (block.IsSpecial)
-            {
-                // if (block.type == BlockType.Rocket)
-                // {
-                //     IngameBlockPoolController.ReleaseSpecialBlock(
-                //         "302", 
-                //         this.gameObject.transform.GetChild(0).GetChild(0).gameObject
-                //     );   
-                // }
-                // else if (block.type == BlockType.PaperPlane)
-                // {
-                //     IngameBlockPoolController.ReleaseSpecialBlock(
-                //         "301", 
-                //         this.gameObject.transform.GetChild(0).GetChild(0).gameObject
-                //     );
-                // }
-            }
             IngameBlockPoolController.CheckFirstBlock(this.block);
             IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
@@ -989,6 +924,9 @@ public class BlockController : BaseController
 
     // 십자폭탄 효과를 넣어주고
     public static void CrossEffect(Cell cell) {
+        CommonProcessController.MuteEffectSound("Ingame", 0);
+        CommonProcessController.PlayEffectSound("Ingame", 7);
+        
         var crossObj = BlockController.Play(
             IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Rocket), 
             GetPositionByMatrix(cell.row, cell.col),
@@ -999,6 +937,9 @@ public class BlockController : BaseController
 
     public static void BombEffect(Cell cell)
     {
+        CommonProcessController.MuteEffectSound("Ingame", 0);
+        CommonProcessController.PlayEffectSound("Ingame", 4);
+        
         var bombObj = Play(
             IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Bomb), 
             GetPositionByMatrix(cell.row, cell.col),
@@ -1006,6 +947,51 @@ public class BlockController : BaseController
         WaitForSec(1.0f, () => { Destroy(bombObj); }).Forget();
     }
 
+    public static GameObject MirrorBallIdleEffect(Cell cell)
+    {
+        CommonProcessController.MuteEffectSound("Ingame", 0);
+        CommonProcessController.PlayEffectSound("Ingame", 13);
+        
+        var idleObj =
+            Play(
+                IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(),
+                GetPositionByMatrix(cell.row, cell.col)
+            );
+        
+        return idleObj;
+    }
+    
+    public static GameObject MirrorBallSoulEffect(Cell cell)
+    {
+        var soulObj=
+            Play(
+                IngameEffectPrefabLoader.Instance.GetMirrorBallAbsorptionPrefab(),
+            GetPositionByMatrix(cell.row, cell.col)
+        );
+        
+        return soulObj;
+    }
+
+    public static void ShootingStarEffect(Cell cell)
+    {
+        var shootingStarObj = 
+            Play(
+            IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.ShootingStar), 
+            GetPositionByMatrix(cell.row, cell.col)
+            );
+        shootingStarObj.transform.localScale = new Vector3(1f, 1f, 1f);
+    }
+    
+    public void ShootingStarFromSpecialBlockEffect()
+    {
+        CommonProcessController.PlayEffectSound("Ingame", 0, 0.7f);
+        
+        Play(
+            IngameEffectPrefabLoader.Instance.GetSpecialBlockFromShootingStarPrefab(),
+            this.transform.localPosition
+        );
+    }
+    
     public static GameObject Play(GameObject prefab, Vector3 pos, bool selfDestroy = true)
     {
         GameObject root = GameObject.Find("Stage");

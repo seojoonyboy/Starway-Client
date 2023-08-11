@@ -1112,6 +1112,11 @@ public class StageController : BaseController
                             controller.Explode().Forget();
                         }
                         this.stage.RemoveBlock(cell);
+                        // 스코어를 반영한다.
+                        if (null != this.delegateCalcScore)
+                            this.delegateCalcScore(this, Stage.SCORE_NORMAL);
+                        if (this.stage.ClearCountdownForNormalBlock(block))
+                            this.UpdateDashboard();
                     }
                     else if (block.IsSpecial && shootingState==ShootingState.Idle)
                         specialCells.Add(cell);
@@ -1230,7 +1235,6 @@ public class StageController : BaseController
 
         SpecialMatch match;
         SpecialMatchResult result;
-        GameObject prefabObject;
         // 미러볼 잔재 리스트
         List<GameObject> soulObj = new List<GameObject>();
         List<Cell> specialCells = new List<Cell>();
@@ -1272,6 +1276,7 @@ public class StageController : BaseController
                 BlockController controllerRocket = this.FindBlockController(me.block);
                 if (null != controllerRocket)
                 {
+                    BlockController.CrossEffect(me);
                     await controllerRocket.Explode();
                 }
                 
@@ -1296,10 +1301,7 @@ public class StageController : BaseController
 
                 if (null != controllerBomb)
                 {
-                    GameObject obj = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.Bomb);
-                    GameObject instantiatedObj = Instantiate(obj, controllerBomb.transform.parent, true);
-                    instantiatedObj.transform.position = controllerBomb.transform.position;
-                    
+                    BlockController.BombEffect(me);
                     await controllerBomb.Explode(0.2f);
                 }
 
@@ -1324,13 +1326,8 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        CommonProcessController.MuteEffectSound("Ingame", 0);
-                        CommonProcessController.PlayEffectSound("Ingame", 13);
+                        var prefabObject = BlockController.MirrorBallIdleEffect(me);
                         
-                        prefabObject = Instantiate(
-                        IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(), 
-                        BaseController.stageObject.transform);
-                        prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
                         // 매칭 진행하고
                         match = new SpecialMatch(this.stage, excludedBlocks);
                         result = match.Analyse(me, 0 , targetBlockType);
@@ -1347,11 +1344,8 @@ public class StageController : BaseController
                                     var c = result.cells1[index];
                                     _AttackBlock(c, ref specialCells);
 
-                                    // 미러볼 잔재 생성
-                                    var soul = Instantiate(
-                                        IngameEffectPrefabLoader.Instance.GetMirrorBallAbsorptionPrefab(),
-                                        BaseController.stageObject.transform);
-                                    soul.transform.localPosition = GetPositionByMatrix(c.row, c.col);
+                                    // 미러볼 잔재 이펙트 생성
+                                    var soul = BlockController.MirrorBallSoulEffect(me);
                                     soulObj.Add(soul);
 
                                     await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
@@ -1402,21 +1396,15 @@ public class StageController : BaseController
                     Math.Max(me.row, me.col)
                 );
                 
-                BlockController controller2 = this.FindBlockController(me.block);
+                BlockController controllerShootingStar = this.FindBlockController(me.block);
 
-                if (null != controller2)
+                if (null != controllerShootingStar)
                 {
-                    GameObject shootingStarPrefab = IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.ShootingStar);
-                    GameObject instantiatedShootingStarPrefab = Instantiate(
-                        shootingStarPrefab, 
-                        controller2.transform.parent
-                    );
-                    instantiatedShootingStarPrefab.transform.position = controller2.transform.position;
-                    instantiatedShootingStarPrefab.transform.localScale = new Vector3(1f, 1f, 1f);
+                    BlockController.ShootingStarEffect(me);
                     
                     // 자기 자신 폭팔할때 잠깐 제외
                     shootingState = ShootingState.Idle;
-                    await controller2.Explode(0.2f);
+                    await controllerShootingStar.Explode(0.2f);
                     shootingState = ShootingState.Play;
                 }
                 // 기모으기 대기시간
@@ -1570,11 +1558,8 @@ public class StageController : BaseController
                 //yield return new WaitForSeconds(0.5f);
 
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(
-                    IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(), 
-                    BaseController.stageObject.transform
-                );
-                prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
+                var rocketMirrorballIdle = BlockController.MirrorBallIdleEffect(me);
+                
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
@@ -1622,7 +1607,7 @@ public class StageController : BaseController
                     // _RemoveBottomBlocks(result.bottoms);
                     this.stage.skillFever += Stage.SKILLFEVER_USE_SEPCIAL;;
                 } finally {
-                    Destroy(prefabObject);
+                    Destroy(rocketMirrorballIdle);
                     _UnlockAll();
                 }
                 break;
@@ -1735,44 +1720,8 @@ public class StageController : BaseController
                 _AddLock(result.cells5);
                 _beginLock();
                 try {
-                    /*
-                    BlockController controller = this.FindBlockController(me.block);
-                    if (null != controller)
-                        await (controller.Explode());
-                    this.stage.RemoveBlock(me);
-                    // cells2 : 제자리 4방 셀
-                    _AttackBlocks(result.cells2, ref specialCells);
-                    // cells1 : 가장 수량이 많은 일반블록들로 비행기를 날리고
-                    var cors = new List<Coroutine>();
-                    foreach (Cell c in result.cells1)
-                        cors.Add(StartCoroutine(this.FlyPaperAirplane(me, c)));
-                    foreach (Coroutine cor in cors)
-                        yield return cor;
-                    _AttackBlocks(result.cells1, ref specialCells);
-                    this.audioRemoveBlock.Play();
-                    // cells4 : cells1위치에서 4방향 블럭이 있는 셀들
-                    _AttackBlocks(result.cells4, ref specialCells);
-                    //
-                    var cors2 = new List<Coroutine>();
-                    for (int i = 0; i < result.cells1.Count; i++)
-                        if (null != result.cells3 && i < result.cells3.Count) {
-                            Cell from = result.cells1[i];
-                            Cell to = result.cells3[i];
-                            cors2.Add(StartCoroutine(this.FlyPaperAirplane(from, to)));
-                        }
-                    foreach (Coroutine cor in cors2)
-                        yield return cor;
-                    _AttackBlocks(result.cells3, ref specialCells);
-                    this.audioRemoveBlock.Play();
-                    // cells5 : cells3위치에서 4방향 블럭이 있는 셀들
-                    _AttackBlocks(result.cells5, ref specialCells);
-                    */
-                    // 미러볼 발사 이팩트
-                    prefabObject = Instantiate(
-                        IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(), 
-                        BaseController.stageObject.transform
-                    );
-                    prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
+                    var paperPlaneMirrorballIdle = BlockController.MirrorBallIdleEffect(me);
+                    
                     // 임시 블럭 컨트롤러 리스트
                     var controllers = new List<BlockController>();
                     try {
@@ -1804,7 +1753,7 @@ public class StageController : BaseController
                             ctr.Explode().Forget();
                         }
 
-                        Destroy(prefabObject);
+                        Destroy(paperPlaneMirrorballIdle);
                     }
                     // 종이비행기 날리기~~
                     var cors = new List<UniTask>();
@@ -1865,11 +1814,8 @@ public class StageController : BaseController
                 //yield return new WaitForSeconds(0.5f);
 
                 // 미러볼 발사 이팩트
-                prefabObject = Instantiate(
-                    IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(), 
-                    BaseController.stageObject.transform
-                );
-                prefabObject.transform.localPosition = GetPositionByMatrix(me.row, me.col);
+                var bombMirrorballIdle = BlockController.MirrorBallIdleEffect(me);
+                
                 // 매칭 진행하고
                 match = new SpecialMatch(this.stage, excludedBlocks);
                 result = match.Analyse(me);
@@ -1921,7 +1867,7 @@ public class StageController : BaseController
                     // _RemoveBottomBlocks(result.bottoms);
                     this.stage.skillFever += Stage.SKILLFEVER_USE_COMBINED_SPECIAL;
                 } finally {
-                    Destroy(prefabObject);
+                    Destroy(bombMirrorballIdle);
                     _UnlockAll();
                 }
                 break;
@@ -1932,7 +1878,7 @@ public class StageController : BaseController
                     BlockType.Mirrorball,
                     FindBlockController(me.block)?.transform);
                 await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
-                // 블랙홀 폭팔 이펙트는 없지만 Combine이미지 삭제용
+                // 블랙홀 폭발 이펙트는 없지만 Combine이미지 삭제용
                 BlockController controller14 = this.FindBlockController(me.block);
                 if (null != controller14)
                 {
