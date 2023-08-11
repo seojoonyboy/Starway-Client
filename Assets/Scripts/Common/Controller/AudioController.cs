@@ -301,10 +301,16 @@ public class AudioController : MonoBehaviour
                         if (sheetName == "Ingame")
                         {
                             //일반 블록 터지는 소리, 미션 터지는 소리가 중첩되는 경우 볼륨을 줄여준다.
-                            if (audioSource.clip.name.CompareTo("move_master") == 0 || audioSource.clip.name.Contains("mission"))
+                            if (audioSource.clip.name.Contains("move_master"))
                             {
                                 float volumeResult = Mathf.Max(0.3f, 1 - 0.15f * playingCount);
-                                //SBDebug.Log("소리가 중첩되어 Volume을 줄여줍니다." + volumeResult);
+                                // SBDebug.Log("소리가 중첩되어 Volume을 줄여줍니다." + volumeResult);
+                                audioSource.volume = volumeResult;
+                            }
+                            else if (audioSource.clip.name.Contains("mission"))
+                            {
+                                float volumeResult = Mathf.Max(0.2f, 1 - 0.3f * playingCount);
+                                // SBDebug.Log("미션 소리가 중첩되어 Volume을 줄여줍니다." + volumeResult);
                                 audioSource.volume = volumeResult;
                             }
                             else
