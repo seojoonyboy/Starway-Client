@@ -955,7 +955,8 @@ public class BlockController : BaseController
         var idleObj =
             Play(
                 IngameEffectPrefabLoader.Instance.GetMirrorBallIdlePrefab(),
-                GetPositionByMatrix(cell.row, cell.col)
+                GetPositionByMatrix(cell.row, cell.col),
+                false
             );
         
         return idleObj;
@@ -966,7 +967,8 @@ public class BlockController : BaseController
         var soulObj=
             Play(
                 IngameEffectPrefabLoader.Instance.GetMirrorBallAbsorptionPrefab(),
-            GetPositionByMatrix(cell.row, cell.col)
+            GetPositionByMatrix(cell.row, cell.col),
+                false
         );
         
         return soulObj;
@@ -977,7 +979,8 @@ public class BlockController : BaseController
         var shootingStarObj = 
             Play(
             IngameEffectPrefabLoader.Instance.GetBlockExplosionPrefab(BlockType.ShootingStar), 
-            GetPositionByMatrix(cell.row, cell.col)
+            GetPositionByMatrix(cell.row, cell.col),
+            false
             );
         shootingStarObj.transform.localScale = new Vector3(1f, 1f, 1f);
     }
