@@ -15,6 +15,8 @@ namespace com.snowballs.SWHJ.client.view
 
         public class Params
         {
+            public string cardName;
+            
             public Color color;
             public string itemName;
             public string percentage;

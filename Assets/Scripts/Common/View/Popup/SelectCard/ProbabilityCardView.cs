@@ -12,12 +12,14 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image backgroundImage, backgroundRoundedImage;
 
         [SerializeField] private TMP_Text artistName;
+        [SerializeField] private TMP_Text cardName;
         [SerializeField] private TMP_Text theme;
         [SerializeField] private TMP_Text percentage;
 
         public class Params
         {
             public Color color;
+            public string cardName;
             public string artistName;
             public string theme;
             public string percentage;
@@ -32,11 +34,8 @@ namespace com.snowballs.SWHJ.client.view
             {
                 case CommonProcessController.KWONEUNBIINFO:
                     this.artistName.gameObject.SetActive(false);
-                    RectTransform themeRect = this.theme.GetComponent<RectTransform>();
-                    themeRect.pivot = new Vector2(0, 0.5f);
-                    themeRect.localPosition = new Vector3(-388.4f, 0f, 0.0f);
-                    themeRect.sizeDelta = new Vector2(554.28f, 70.0f);
-                    theme.alignment = TextAlignmentOptions.Left;
+                    this.cardName.gameObject.SetActive(true);
+                    this.cardName.text = param.cardName;
                     theme.fontSizeMax = 42;
                     break;
                 default:

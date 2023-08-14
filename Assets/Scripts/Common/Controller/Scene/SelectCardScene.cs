@@ -2291,7 +2291,18 @@ namespace com.snowballs.SWHJ.presenter
 
             param.probabilityTitle = LocaleController.GetSystemLocale(495);
             param.probabilityDetailText = string.Format(LocaleController.GetSystemLocale(496) , gachaData.StoreData.CardProbability, gachaData.StoreData.LvUpProbability);
-            param.cardArtistText = LocaleController.GetSystemLocale(497);
+            
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    //note. 권은비의 경우 아티스트 system locale을 카드명으로 대체하여 사용함.
+                    param.cardNameText = LocaleController.GetSystemLocale(497);
+                    break;
+                default:
+                    param.cardArtistText = LocaleController.GetSystemLocale(497);
+                    break;
+            }
+
             param.cardThemeText = LocaleController.GetSystemLocale(498);
             param.cardProbabilityText = LocaleController.GetSystemLocale(499);
 
@@ -2338,9 +2349,11 @@ namespace com.snowballs.SWHJ.presenter
                 var myCard = GameStorage.MyCardStorage.MyCardDictionary[cardList[i].GetCardInfoSonByCardCode().Code];
 
                 ProbabilityCardView.Params cardInfo = new ProbabilityCardView.Params();
+                cardInfo.cardName = myCard.CardName;
                 cardInfo.artistName = LocaleController.GetLocale(myCard.ArtistData.GetArtistLocaleSonByNameLocle());
                 cardInfo.theme = LocaleController.GetLocale(myCard.ThemeData.GetThemeLocaleSonByNameLocle());
                 cardInfo.percentage = string.Format("{0:0.##}%", Truncate((((double)gachaData.StoreData.CardProbability) / (double)cardProbability) * (double)cardList[i].Probability));
+                
                 cardInfosList.Add(cardInfo);
 
                 if (cardList[i].EventBoolean)

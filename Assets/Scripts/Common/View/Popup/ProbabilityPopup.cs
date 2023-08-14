@@ -40,6 +40,7 @@ public class ProbabilityPopup : Popup
     [SerializeField] private TMP_Text probabilityTitle;
     [SerializeField] private TMP_Text probabilityDetailText;
     [SerializeField] private TMP_Text cardArtistText;
+    [SerializeField] private TMP_Text cardNameText;
     [SerializeField] private TMP_Text cardThemeText;
     [SerializeField] private TMP_Text cardProbabilityText;
 
@@ -47,6 +48,7 @@ public class ProbabilityPopup : Popup
     [SerializeField] private TMP_Text itemProbabilityText;
 
     [SerializeField] private GameObject titleArtist, titleTheme, titleValue;
+    [SerializeField] private GameObject titleCardName;
     
     public new class Params : Popup.Params
     {
@@ -59,6 +61,7 @@ public class ProbabilityPopup : Popup
         public string probabilityTitle;
         public string probabilityDetailText;
         public string cardArtistText;
+        public string cardNameText;
         public string cardThemeText;
         public string cardProbabilityText;
 
@@ -77,7 +80,17 @@ public class ProbabilityPopup : Popup
 
         this.probabilityTitle.text = param.probabilityTitle;
         this.probabilityDetailText.text = param.probabilityDetailText;
-        this.cardArtistText.text = param.cardArtistText;
+        
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.cardNameText.text = param.cardNameText;
+                break;
+            default:
+                this.cardArtistText.text = param.cardArtistText;
+                break;
+        }
+
         this.cardThemeText.text = param.cardThemeText;
         this.cardProbabilityText.text = param.cardProbabilityText;
 
@@ -177,11 +190,11 @@ public class ProbabilityPopup : Popup
         {
             case CommonProcessController.KWONEUNBIINFO:
                 this.titleArtist.SetActive(false);
-                RectTransform titleRect = this.titleTheme.GetComponent<RectTransform>();
-                titleRect.localPosition = new Vector3(-331.0f, 0.0f, 0.0f);
+                this.titleCardName.SetActive(true);
                 break;
             default:
                 this.titleArtist.SetActive(true);
+                this.titleCardName.SetActive(false);
                 break;
         }
     }
