@@ -4943,7 +4943,7 @@ MonoBehaviour:
   currentScoreHeaderText: {fileID: 1716150292}
   currentScoreValueText: {fileID: 869560377}
   moveCountHeaderText: {fileID: 1880657743}
-  moveCountValueText: {fileID: 387928221}
+  moveCountValueText: {fileID: 1589536124}
   missionIconParent: {fileID: 612054518}
   remainTimeValueText: {fileID: 2118638997}
 --- !u!1 &612054517
