@@ -426,7 +426,7 @@ namespace com.snowballs.SWHJ.presenter
             
             var data = GameStorage.EventStorage.LobbyBannerDisplayList;
 
-            this.lobbyBannerView.SetData(data.Count, 560f, (cell, dataIndex) =>
+            this.lobbyBannerView.SetData(data.Count, 570f, (cell, dataIndex) =>
             {
                 return this.GetLobbyBannerParam(dataIndex);
             }, (cell, dataIndex) =>
