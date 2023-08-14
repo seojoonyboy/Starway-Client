@@ -2,9 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Artistar.Puzzle.Core;
+using com.snowballs.SWHJ.client.model;
 using DG.Tweening;
+using Snowballs.Sheets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace com.snowballs.SWHJ.client.view.ingame
 {
@@ -14,11 +17,13 @@ namespace com.snowballs.SWHJ.client.view.ingame
         
         [SerializeField] private GameObject normalClearAnimObj;
         [SerializeField] private Animator normalClearAnimator;
+
+        [SerializeField] private RawImage bgImage;
         [SerializeField] private RectTransform bgRect;
         [SerializeField] private List<Canvas> sortingImageCanvasList;
         
-        private const float bgWidth = 1984.0f;
-        private const float bgHeight = 2806.0f;
+        private const float bgWidth = 1661.0f;
+        private const float bgHeight = 1920.0f;
         
         private Action onClickToExitCallback;
 
@@ -47,6 +52,12 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         private void InitBg()
         {
+            int systemResourceCode = 50;
+
+            var downloadPath = TextureController
+                .GetTexturePath(SBDataSheet.Instance.SystemResource[systemResourceCode]);
+            
+            this.bgImage.SetTexture(downloadPath);
             float screenHeight = PopupRoot.Instance.GetHeight();
             float textureRatio = bgHeight / bgWidth;
 
