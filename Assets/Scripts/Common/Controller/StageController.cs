@@ -2786,7 +2786,7 @@ public class StageController : BaseController
             // yield return new WaitForSeconds(duration + 0.1f);
 
             Cell meSpecial, youNormal;
-            if (cells[0].block.IsSpecial) {
+            if ((cells[0]!= null) && (cells[0].block.IsSpecial)) {
                 meSpecial = cells[0];
                 youNormal = cells[1];
             } else {
