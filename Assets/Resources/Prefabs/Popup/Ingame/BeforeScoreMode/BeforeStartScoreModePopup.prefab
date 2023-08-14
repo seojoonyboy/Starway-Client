@@ -803,7 +803,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -10}
-  m_SizeDelta: {x: 1040, y: -133.58992}
+  m_SizeDelta: {x: 1080, y: -133.58992}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &6747501401687189248
 MonoBehaviour:
@@ -967,10 +967,10 @@ RectTransform:
   m_Father: {fileID: 2234778065202839164}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 512.96747, y: -4.381901}
-  m_SizeDelta: {x: 980, y: 8.76}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 401, y: 27.6181}
+  m_SizeDelta: {x: 1080, y: 8.76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6899464446018742536
 CanvasRenderer:
@@ -3829,7 +3829,7 @@ RectTransform:
   m_GameObject: {fileID: 6879139288196434005}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.05, y: 1.05, z: 1.05}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6712319886736638966}
@@ -3856,7 +3856,7 @@ MonoBehaviour:
   scroller: {fileID: 8589567336207953538}
   cellViewPrefab: {fileID: 6905876469163642455, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
   flickSnap: {fileID: 3988929892669928397}
-  cellWidth: 1020
+  cellWidth: 1080
 --- !u!1 &6891855724612944071
 GameObject:
   m_ObjectHideFlags: 0
@@ -4842,7 +4842,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -362, y: -121}
+  m_AnchoredPosition: {x: -400, y: -121}
   m_SizeDelta: {x: 283.5426, y: 64.965}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1087129975967592060
@@ -5510,7 +5510,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -581}
-  m_SizeDelta: {x: 1152, y: 239.42004}
+  m_SizeDelta: {x: 1066, y: 239.42004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1175055584207141728
 MonoBehaviour:
