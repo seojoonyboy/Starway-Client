@@ -178,6 +178,8 @@ public class IngameCardSmallView : CardView
 
     private void GrayCard()
     {
+        if(this == null) return;
+        
         this.skillIcon.material = this.inGameController.MaterialGrey;
         this.background.material = this.inGameController.MaterialGrey;
         this.backgroundSub.material = this.inGameController.MaterialGrey;

@@ -912,7 +912,8 @@ public class BlockController : BaseController
         } finally {
             this.block.state = prevState;
             IngameBlockPoolController.CheckFirstBlock(this.block);
-            IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
+            
+            if(this.gameObject != null) IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
     }
 
