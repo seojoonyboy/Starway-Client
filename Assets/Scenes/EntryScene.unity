@@ -674,7 +674,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 30e330820d65d854185961478319a392, type: 3}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: uri
-      value: https://swat-asset-dev.snowballs.kr/access/sbswateez-beta.json
+      value: https://sweb-asset-dev.snowballs.kr/access/sbswkwoneb-beta.json
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467018, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: keyword
@@ -774,7 +774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578956971118467020, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 578956971987648400, guid: 4f24b32fba6757541884cdfba8e20b7c, type: 3}
       propertyPath: m_text
