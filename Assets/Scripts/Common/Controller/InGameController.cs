@@ -2333,7 +2333,7 @@ public class InGameController : BaseController
                     {
                         foreach (var obj in stageController.NormalBlockObject.GetComponent<NormalBlockController>().Obj)
                         {
-                            obj.gameObject.layer = 0;
+                            if(obj != null) obj.gameObject.layer = 0;
                         }
                     }
                 }
