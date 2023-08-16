@@ -989,6 +989,10 @@ public static class CommonProcessController
                         {
                             pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconBgImage()));
                             pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconImage()));
+                            if (lobbyIcon.GetLobbyIconResourceByTimerImage() != null)
+                            {
+                                pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByTimerImage()));
+                            }
                         }
                     }
                     else if (lobbyIcon.LobbyIconType == 4)
@@ -1002,7 +1006,10 @@ public static class CommonProcessController
                         {
                             pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconBgImage()));
                             pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByIconImage()));
-                            pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByTimerImage()));
+                            if (lobbyIcon.GetLobbyIconResourceByTimerImage() != null)
+                            {
+                                pathList.Add(TextureController.GetTexturePath(lobbyIcon.GetLobbyIconResourceByTimerImage()));
+                            }
                         }
                     }
                     else if ((LobbyIconType)lobbyIcon.LobbyIconType == LobbyIconType.Package)

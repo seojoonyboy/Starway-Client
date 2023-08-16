@@ -120,7 +120,7 @@ public class ReNewPlayerInfoPopup : Popup
         {            
             for (int i = 0; i < this.smallCardViews.Length; i++)
             {
-                if (i < delegateCards.Length)
+                if (i < delegateCards.Length && SBDataSheet.Instance.CardInfoSon[delegateCards[i].code] != null)
                 {                    
                     MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(delegateCards[i]);
                     CardSmallView.Params smallCardViewParams = ViewController.GetSmallCardView(cardItem);
