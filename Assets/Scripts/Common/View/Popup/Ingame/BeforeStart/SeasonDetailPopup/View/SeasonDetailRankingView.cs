@@ -185,7 +185,7 @@ public class SeasonDetailRankingView : View
 
         var data = GameStorage.ScoreModeStorage.SeasonRank100.players[dataIndex];
 
-        param.profilePath = (data.profile == 0) ? null : TextureController.GetTexturePath(SBDataSheet.Instance.ProfileSon[data.profile].GetProfileResourceByImage());
+        param.profilePath = (data.profile == 0 || SBDataSheet.Instance.ProfileSon[data.profile] == null) ? null : TextureController.GetTexturePath(SBDataSheet.Instance.ProfileSon[data.profile].GetProfileResourceByImage());
 
         param.rank = data.rank;
         param.nickname = data.name;
