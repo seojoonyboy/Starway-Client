@@ -102,7 +102,7 @@ public class SeasonDetailPopup : Popup
 
     private void InitBg()
     {
-        float screenHeight = PopupRoot.Instance.GetHeight();
+        float screenHeight = GetComponent<RectTransform>().rect.height;
         float textureRatio = bgTextureHeight / bgTextureWidth;
 
         float targetWidth = screenHeight / textureRatio;
@@ -120,7 +120,7 @@ public class SeasonDetailPopup : Popup
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
         param.type = MyCardSelectPopup.PopupType.BattleMode;
-        param.artistCount = 8; // ÀÓ½ÃÀÓ.
+        param.artistCount = 8; // ï¿½Ó½ï¿½ï¿½ï¿½.
 
         param.noneText = LocaleController.GetSystemLocale(511);
         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
@@ -205,8 +205,8 @@ public class SeasonDetailPopup : Popup
                     else
                     {
                         LoadingIndicator.Hide();
-                        // ¿¹¿Ü Ã³¸® ÇÊ¿ä. 
-                        // ÆË¾÷À» ¶ç¿ì´ø°¡
+                        // ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½Ê¿ï¿½. 
+                        // ï¿½Ë¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                     }
                 });
             }
