@@ -2038,6 +2038,988 @@ public class StageController : BaseController
         }
     }
     
+    public async UniTask MatchAndGravity()
+    {
+        this.dirtyCount++;
+        this.gravityStackCount++;
+        try {
+
+            //Debug.Log("Gravity Stack Count = " + this.gravityStackCount);
+            // if (2 < this.gravityStackCount)
+            //     yield break;
+
+            // 앞서 이동 진행을 마무리 한 후, 재 계산으로 들어간다.
+            await UniTask.WaitUntil(() => 0 == BlockController.gravityCount);
+
+            for (;;) {
+
+                this.hintController.Unselect();
+
+                if (this.isGraviting)
+                    throw new OperationCanceledException();
+                    //yield break;
+
+                this.isGraviting = true;
+                try {
+
+                    ////////// MATCHING //////////
+                    
+                    // 트로피가 밑에까지 왔는지 검출한다.
+                    foreach (Cell cell in this.stage.throphyTerminalCells) {
+                        if (null != cell.block && BlockType.Trophy == cell.block.type) {
+                            if (this.stage.ClearCountdown(ClearType.Throphy))
+                            {
+                                CommonProcessController.MuteEffectSound("Ingame", 0);
+                                CommonProcessController.PlayEffectSound("Ingame", 20);
+                                
+                                await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
+                                BlockController controller = this.FindBlockController(cell.block);
+                                if (null != controller)
+                                {
+                                    controller.Explode().Forget();
+                                }
+
+                                this.stage.RemoveBlock(cell);
+                                
+                                CommonProcessController.MuteEffectSound("Ingame", 20);
+                            }
+                            this.UpdateDashboard();
+                            // flag = true;
+                        }
+                    }
+                    
+                    this.isIdling = false;
+
+                    // 매칭 한 후
+                    NormalMatch match = new NormalMatch(this.stage);
+                    List<NormalMatchResult> results = match.AnalyseAll();
+
+                    // 일반매칭결과를 처리한다.
+                    if (null != results) {
+                        foreach (NormalMatchResult result in results) {
+                            Block specialBlock = this.AttackNormal(result);
+                            if (null != specialBlock) {
+                                // 생성 후 약간의 지연이 필요하다.
+                                await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+                                this.dirtyCount++;
+                            }
+                        }
+                        // 일반매칭 후 중력효과 발휘까지 대기 시간
+                        await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+                    }
+
+                    ////////// GRAVITING /////////
+
+                    // 중력효과를 반영한다.
+                    Dictionary<Block, List<Toss>> movements = Gravity.CalcMovements(this.stage);
+                    if (null != movements) {
+                        foreach (KeyValuePair<Block, List<Toss>> m in movements) {
+                            Block block = m.Key;
+                            List<Toss> tosses = m.Value;
+                            BlockController blockController;
+                            switch (tosses[0].type) {
+                                case TossType.Normal:
+                                case TossType.WrapIn:
+                                    blockController = this.FindBlockController(block);
+                                    if (null != blockController) {
+                                        block.state = BlockState.Floating;
+                                        blockController.coGravity = blockController.Gravity(tosses);
+                                    }
+                                    break;
+                                case TossType.Genesis:
+                                case TossType.WrapOut:
+                                    blockController = BlockController.Create(block, tosses[0].toRow, tosses[0].toCol, true);
+                                    if (null != blockController) {
+                                        block.state = BlockState.Floating;
+                                        blockController.coGravity = blockController.Gravity(tosses);
+                                    }
+                                    break;
+                            }
+                        }
+                    } else {
+                        // NOTE: 각 턴 효과가 발휘도고 난 후 마지막 위치가 된다.
+
+                        // 잔디가 있는 스테이지 이고, 지금 스테이지에서 잔디를 제거 못했다면,
+                        // 잔디 하나를 추가해준다.
+                        // 최초턴에는 늘리지 않는다. 시작이니까.
+                        if (this.stage.isWeeding && 0 == this.lastWeedsCount && 1 <= this.stage.turn) {
+                            Cell cell = this.stage.GetNewWeedsCell();
+                            if (null != cell) {
+                                cell.bottomBlock = Block.FactoryWeeds();
+                                BottomController.Create(cell.bottomBlock, cell.row, cell.col);
+                                // 역으로 늘어난다.
+                                if (this.stage.ClearCountdown(ClearType.Puddle, -1))
+                                    this.UpdateDashboard();
+                            }
+                            this.lastWeedsCount = 0;
+                        }
+
+                        // NOTE: 턴 하나가 끝나는 지점
+                        //Debug.Log("TURN OK");
+
+                        if(0 == BlockController.gravityCount)
+                            this.isIdling = true;
+
+                        // 스테이지가 클리어 되었으면 완료 스프라이트를 올려준다.
+                        if (this.isAutoplaying) {
+                            switch (this.stage.mode) {
+                                case Mode.TimeAttack:
+                                    // 타임어텍 모드
+                                    // if (this.stage.IsCleared)
+                                    //     if (null != this.delegateTimeout)
+                                    //         this.delegateTimeout(this);
+                                    break;
+                                default:
+                                    // 일반 모드 or 일반+플레이타임 모드
+                                    if (this.stage.IsCleared) {
+                                        if (null != this.delegateClearStage)
+                                            this.delegateClearStage(this);
+                                    } else {
+                                        if (null != this.delegateAutoplay)
+                                            this.delegateAutoplay(this);
+                                    }
+                                    break;
+                            }
+                        } else {
+                            switch (this.stage.mode) {
+                                case Mode.TimeAttack:
+                                    // 타임어텍 모드
+                                    // if (this.stage.IsCleared)
+                                    //     if (null != this.delegateTimeout)
+                                    //         this.delegateTimeout(this);
+                                    
+                                    // 힌트 처리한다.
+                                    // 힌트가 중력효과가 끝나고 나서부터 처리하도록 변경
+                                    if(isIdling)
+                                        this.ShowHintOrRefresh().Forget();
+                                    break;
+                                default:
+                                    if (this.stage.IsCleared) {
+                                        if (null != this.delegateClearStage)
+                                            this.delegateClearStage(this);
+                                    }
+                                    else
+                                    {
+                                        if(isIdling)
+                                            this.ShowHintOrRefresh().Forget();
+                                    }
+                                    break;
+                            }
+                        }
+
+                        // 보안관을 심어준다.
+                        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
+                            var srcCells = new Dictionary<string, Cell>();
+                            for (int r = 0; r < this.stage.rowCount; r++)
+                                for (int c = 0; c < this.stage.colCount; c++) {
+                                    Block block = this.stage.cells[r, c].block;
+                                    if (null != block) { // && BlockAttr.Movable == block.attr)
+                                        srcCells.Add(block.ToString(), this.stage.cells[r, c]);
+                                        // SBDebug.Log("SJW srcCells add : " + block.ToString());
+                                        // NOTE: 강제로 floating 상태를 벗어나게 해준다.
+                                        block.state = BlockState.Fixed;
+                                    }
+                                }
+                            int i, ie = this.transform.childCount;
+                            for (i = 0; i < ie; i++) {
+                                Transform child = this.transform.GetChild(i);
+                                if (child.gameObject.name.StartsWith("B-")) {
+                                    BlockController controller = child.gameObject.GetComponent<BlockController>();
+                                    if (null != controller) {
+                                        string uniqString = child.gameObject.name.Substring(2);
+                                        Cell cell = null;
+                                        if (srcCells.TryGetValue(uniqString, out cell)) {
+                                            if (BlockAttr.Movable == cell.block.attr) {
+                                                // 정상적 위치에 있는지 확인해서 넣어준다.
+                                                Vector3 v = controller.GetLocalPosition(cell.row, cell.col);
+                                                if (! v.Equals(controller.transform.localPosition)) {
+                                                    // controller.transform.localPosition = v;
+                                                    Debug.Log("SJW SHERIFF: RELOCATION BLOCK . UNIQKEY = " + uniqString);
+
+                                                    if (moveCts is { IsCancellationRequested: true })
+                                                    {
+                                                        moveCts = new CancellationTokenSource();
+                                                    }
+                                                    controller.MoveTo(cell.row, cell.col, 0.15f,moveCts).Forget();
+                                                }
+                                                srcCells.Remove(uniqString);
+                                            }
+                                        } else {
+                                            // 좀비 블럭이므로 삭제 시켜준다.
+                                            Debug.Log("SJW SHERIFF: REMOVE ZOMBIE BLOCK. UNIQKEY = " + uniqString);
+                                            if(cell != null) IngameBlockPoolController.CheckFirstBlock(cell.block);
+                                            
+                                            IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
+                                        }
+                                    }
+                                }
+                            }
+                            //생성이 안된것이 있다면 생성시켜준다.
+                            foreach (KeyValuePair<string, Cell> item in srcCells) {
+                                Cell cell = item.Value;
+                                if (BlockAttr.Movable == cell.block.attr) {
+                                    Debug.Log("SHERIFF: CREATE BLOCK. UNIQKEY = " + item.Key);
+                                    BlockController.Create(cell.block, cell.row, cell.col);
+                                }
+                                // 움직여야 되는 속성이 있는 블럭이 고정되어 있다면 풀어준다.
+                                if (null != cell.block && BlockAttr.Movable != cell.block.attr && cell.block.IsMovable) {
+                                    Debug.Log("SHERIFF: MODITY ATTR.MOVABLE BLOCK. UNIQKEY = " + item.Key);
+                                    cell.block.attr = BlockAttr.Movable;
+                                }
+                            }
+                            srcCells = null;
+                        }
+                        // 턴 하나를 끝냈다.
+                        throw new OperationCanceledException();
+                    }
+
+                } finally {
+                    this.isGraviting = false;
+                }
+
+                // 중력효과가 완료될 때까지 대기
+                await UniTask.WaitUntil(() => 0 == BlockController.gravityCount);
+
+            } // for (;;)
+
+        } finally {
+            this.gravityStackCount--;
+            if (0 == this.gravityStackCount)
+                this.coMatchAndGravity = null;
+            this.delegateCheckResultModalNeed?.Invoke();
+        }
+    }
+
+    private async UniTask ShowHintOrRefresh()
+    {
+        // 인풋락이 있다면 리턴
+        if (true == this.lockHint)
+            throw new OperationCanceledException();
+            //yield break;
+
+        // 문맥용 카운트
+        uint myDirtyCount = this.dirtyCount;
+
+        Hint hint = new Hint(this.stage);
+
+        // 매칭이 있는지 분석하고
+        bool oldLockHint = this.lockHint;
+        this.lockHint = true;
+        try {
+            // 힌트안의 stage는 다른 문맥이므로 참조 비교해서는 안된다.
+            hint.CalcInThread();
+            // 계산 끝 날 때까지 항복하고
+            while (hint.isCalcing)
+                await UniTask.NextFrame();
+
+            // 맞출 것이 하나도 없는 경우,
+            if (0 == hint.hints.Count) {
+                // 쓰레드모드로 계산하고
+                hint.RefreshInThread();
+                // 계산 끝 날 때까지 항복하고
+                while (hint.isRefreshing)
+                    await UniTask.NextFrame();
+
+                // 맞출 것이 없다는 연출을 보여주고...
+                InGameController inGameController = GetComponent<InGameController>();
+                if (inGameController != null) {
+                    NoBlockToSwapEffectView.Params effectParam = new NoBlockToSwapEffectView.Params();
+                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    if (playerStorage.Locale == "ko")
+                        effectParam.ImageIndex = 0;
+                    else
+                        effectParam.ImageIndex = 1;
+
+                    this.lockInput = true;
+                    inGameController.NoBlockToSwapEffectView.Play(effectParam, () =>
+                    {
+                        this.lockInput = false;
+                    });
+                }
+
+                // 새로운 블록으로 넣어준다.
+                List<SwapBlock> swapCells = hint.swaps;
+                if (null != swapCells)
+                    foreach (SwapBlock swap in swapCells) {
+                        // 문맥이 다르므로 row, col로 부터 블럭을 얻어 교체해야 한다.
+                        Cell cell = this.stage.cells[swap.cell.row, swap.cell.col];
+                        Block beforeBlock = cell.block;
+                        cell.block = swap.afterBlock;
+                        this.FindBlockController(beforeBlock)?.SwapNewBlock(swap.afterBlock);
+                    }
+            }
+
+        } finally {
+            this.lockHint = oldLockHint;
+        }
+
+        // 3초 뒤에 힌트를 발동 한다.
+        await UniTask.Delay(TimeSpan.FromSeconds(3f));
+        //yield return new WaitForSeconds(3f);
+        if (this.dirtyCount != myDirtyCount || this.stage.IsCleared)
+            throw new OperationCanceledException();
+
+        HintResult hr = hint.hints[0];
+
+        // 한 개의 블럭을 터치하라는 힌트의 경우
+        if (HintType.TouchSpecial == hr.type) {
+            // Debug.Log("TOUCH " + hr.from.row + "x" + hr.from.col);
+            // CAUTION: hint내 스테이지 정보는 문맥이 다르므로 this.stage에서 찾아서 넣어준다.
+            Cell cell = this.stage.cells[hr.from.row, hr.from.col];
+            this.hintController.Select(cell);
+        }
+
+        // 노말 블럭을 이동하라는 힌트의 경우
+        else if (HintType.MoveNormal == hr.type) {
+            // Debug.Log("MOVE FROM From=" + hr.from.row + "x" + hr.from.col + " -> " + hr.to.row + "x" + hr.to.col);
+            // CAUTION: hint내 스테이지 정보는 문맥이 다르므로 this.stage에서 찾아서 넣어준다.
+            Cell from = this.stage.cells[hr.from.row, hr.from.col];
+            Cell to = this.stage.cells[hr.to.row, hr.to.col];
+            MatchType matchType = hr.matchResult.type;
+            List<Cell> cells = new List<Cell>();
+            foreach (Cell cell in hr.matchResult.cells)
+                cells.Add(this.stage.cells[cell.row, cell.col]);
+            this.hintController.Select(from, to, matchType, cells);
+        }
+    }
+    
+    public async UniTask SwapBlocks(Cell[] cells)
+    {
+        const float duration = 0.15f;
+
+        // 셀 하나를 터치 했을 경우, 특수블록의 경우임.
+        if (1 == cells.Length) {
+            if ((cells[0].block != null) && (cells[0].block.IsSpecial))
+                if (!_IsAvailable(cells[0].block.type))
+                    throw new OperationCanceledException();
+            
+            this.lastWeedsCount = 0;
+            // for UndoManager
+            this.Snap();
+
+            // 시작 시간 스타트
+            _CheckStartDate();
+            
+            this.isIdling = false;
+
+            // 마지막턴이고 특수블럭이면 인풋락을 걸어준다.
+            // 단, 스킬 블록은 턴 수를 소모하지 않게 변경되므로 예외처리 한다.
+            if ((1 == this.stage.remainTurn) &&
+                (null != cells[0].block) &&
+                (cells[0].block.IsSpecial) &&
+                (cells[0].block.type != BlockType.CardSkill))
+            {
+                this.lockInput = true;
+            }
+
+            if (!InGameController.isScoreModeSelected)
+            {
+                if((cells[0].block != null) && (!cells[0].block.IsSkill))
+                    this.stage.TurnCountDown();
+            }
+            else
+                this.stage.TurnCountDown();
+            
+            await this.AttackSpecial(cells[0]);
+
+            this.coMatchAndGravity = this.MatchAndGravity();
+            
+            this.UpdateDashboard();
+        }
+
+        // 특수블록 + 특수블록
+        else if (null != cells[0].block &&
+            null != cells[1].block &&
+            cells[0].block.IsSpecial &&
+            cells[1].block.IsSpecial && 
+            cells[0].topBlock == null &&
+            cells[1].topBlock == null)
+        {
+            if ((cells[1].block != null) && (cells[1].block.IsSpecial))
+                if(!_IsAvailable(cells[1].block.type)) throw new OperationCanceledException();
+            
+            // 합성하고 터트린다.
+            BlockType combine = this.stage.GetCombineTypeOfSpecialBlocks(cells[0].block, cells[1].block);
+
+            if (BlockType.None != combine) {
+                this.lastWeedsCount = 0;
+                // for UndoManager
+                this.Snap();
+
+                this.isIdling = false;
+                // 마지막턴이면 인풋락을 걸어준다.
+                if (1 == this.stage.remainTurn)
+                    this.lockInput = true;
+
+                // 시작 시간 스타트
+                _CheckStartDate();
+
+                // 제거전에 블럭타입목록을 얻어두고
+                BlockType[] blockTypes = new BlockType[] { cells[0].block.type, cells[1].block.type };
+
+                BlockController controller0 = this.FindBlockController(cells[0].block);
+                if (null != controller0)
+                {
+                    if (moveCts is { IsCancellationRequested: true })
+                    {
+                        moveCts = new CancellationTokenSource();
+                    }
+                    await controller0.MoveTo(cells[1].row, cells[1].col, duration,moveCts);
+                }
+
+                BlockController controller1 = this.FindBlockController(cells[1].block);
+
+                // 두 셀의 블럭을 제거하고
+                // StartCoroutine(this.FindBlockController(cells[0].block)?.Explode());
+                if (null != controller0 && null != controller0.gameObject)
+                {
+                    IngameBlockPoolController.CheckFirstBlock(cells[0].block,cells[1].block);
+                    IngameBlockPoolController.ReleaseNormalBlock(controller0.gameObject);
+                }
+                
+                this.stage.RemoveBlock(cells[0]);
+                // StartCoroutine(this.FindBlockController(cells[1].block)?.Explode());
+                if (null != controller1 && null != controller1.gameObject)
+                {
+                    IngameBlockPoolController.CheckFirstBlock(cells[0].block,cells[1].block);
+                    IngameBlockPoolController.ReleaseNormalBlock(controller1.gameObject);
+                }
+                
+                this.stage.RemoveBlock(cells[1]);
+                // 교환효과음
+                //this.audioChangeBlock.Play();
+
+                // TODO: 특수블록 2가지가 합성되는 이팩트를 넣어줘야 한다.
+
+                // 합성된 특수블럭을 넣어준다.
+                // 1번에(2번째 이동 터치 셀) 넣어준다.
+                Block block = Block.FactorySpecial(combine);
+                BlockController.Create(block, cells[1].row, cells[1].col);
+                this.stage.AddBlock(cells[1], block);
+                // CAUTION: 중력효과를 받지 않도록 고정해준다.
+                block.attr = BlockAttr.Fixable;
+
+                // 생성 후 약간의 지연이 필요하다.
+                // yield return new WaitForSeconds(0.5f);
+
+                // 턴 감소 & 특수블럭 클리어 1 차감(합성고려)
+                // 특수블록 미션카운트를 차감해준다.
+                foreach (BlockType blockType in blockTypes) {
+                    switch (blockType) {
+                        case BlockType.PaperPlane: this.stage.ClearCountdown(ClearType.PaperPlane); break;
+                        case BlockType.Rocket: this.stage.ClearCountdown(ClearType.Rocket); break;
+                        case BlockType.Bomb: this.stage.ClearCountdown(ClearType.Bomb); break;
+                        case BlockType.Mirrorball: this.stage.ClearCountdown(ClearType.Mirrorball); break;
+                        case BlockType.ShootingStar: this.stage.ClearCountdown(ClearType.ShootingStar); break;
+                    }
+                }
+
+                this.stage.ClearCountdown(ClearType.Special);
+                this.stage.TurnCountDown();
+                this.UpdateDashboard();
+                
+                // 1번블럭을 터트린다.
+                await this.AttackSpecial(cells[1]);
+                
+                this.coMatchAndGravity = this.MatchAndGravity();
+                
+                BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
+
+            } else {
+
+                // 시작 시간 스타트
+                _CheckStartDate();
+
+                // 복구 애니메이션을 넣어준다.
+                if (null != cells[0].block) {
+                    BlockController controller = this.FindBlockController(cells[0].block);
+                    if (null != controller)
+                        controller.MoveToReturnly(cells[1].row, cells[1].col, duration).Forget();
+                }
+                if (null != cells[1].block) {
+                    BlockController controller = this.FindBlockController(cells[1].block);
+                    if (null != controller)
+                        this.FindBlockController(cells[1].block)?.MoveToReturnly(cells[0].row, cells[0].col, duration).Forget();
+                }
+                // yield return new WaitForSeconds(duration + 0.1f);
+            }
+        }
+
+        // 특수블록 + 일반블록
+        else if (
+            null != cells[0].block &&
+            null != cells[1].block &&
+            ((cells[0].block.IsSpecial && cells[1].block.IsNormal) ||
+             (cells[0].block.IsNormal && cells[1].block.IsSpecial)) &&
+            cells[0].topBlock == null &&
+            cells[1].topBlock == null)
+        {
+            if (!_IsAvailable(cells[0].block.type)) throw new OperationCanceledException();
+            
+            this.lastWeedsCount = 0;
+            // for UndoManager
+            this.Snap();
+
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
+            // 일단 교체한 후 특수블록을 터트려야 한다.
+            this.stage.ChangeBlocks(cells[0], cells[1]);
+
+            // CAUTION: 셀내 블록을 고정상태로 두고, 애니처리 후 해제한다.
+            cells[0].block.attr = BlockAttr.Fixable;
+            cells[1].block.attr = BlockAttr.Fixable;
+
+            this.isIdling = false;
+
+            // 두 블럭 교환 에니메이션 넣어주고
+            if (null != cells[0].block) {
+                BlockController controller = this.FindBlockController(cells[0].block);
+                if (null != controller)
+                {
+                    if (moveCts is { IsCancellationRequested: true })
+                        moveCts = new CancellationTokenSource();
+                    controller.MoveTo(cells[0].row, cells[0].col, duration, moveCts).Forget();
+                }
+            }
+            if (null != cells[1].block) {
+                BlockController controller = this.FindBlockController(cells[1].block);
+                if (null != controller)
+                {
+                    if (moveCts is { IsCancellationRequested: true })
+                        moveCts = new CancellationTokenSource();
+                    await controller.MoveTo(cells[1].row, cells[1].col, duration,moveCts);
+                }
+            }
+
+            // CAUTION: 0.1f를 더해주는 매직넘버가 사용되었다. 이 문제 때문에 매우느린 폰의 경우 일반블록이 사라지지 않을 수 있다.
+            // yield return new WaitForSeconds(duration + 0.1f);
+
+            Cell meSpecial, youNormal;
+            if ((cells[0]!= null) && (cells[0].block.IsSpecial)) {
+                meSpecial = cells[0];
+                youNormal = cells[1];
+            } else {
+                meSpecial = cells[1];
+                youNormal = cells[0];
+            }
+
+            var checkBlock = !((cells[0].block.IsSkill && cells[1].block.IsNormal) || (cells[0].block.IsNormal && cells[1].block.IsSkill));
+            
+            if (!InGameController.isScoreModeSelected)
+            {
+                if (checkBlock && cells[0].block!=null && cells[1].block!=null )
+                {
+                    this.stage.TurnCountDown();
+                }
+            }
+            else
+            {
+                this.stage.TurnCountDown();
+            }
+
+            this.UpdateDashboard();
+
+            // 시작 시간 스타트
+            _CheckStartDate();
+
+            // 일반매칭 진행하고
+            NormalMatch match = new NormalMatch(this.stage);
+            NormalMatchResult result = match.Analyse(youNormal);
+            BlockType targetBlockType = youNormal.block.type;
+            youNormal.block.attr = BlockAttr.Movable;
+            List<Block> excludedBlocks = null;
+            
+            GetFindClickPos(cells[0], cells[1],null, result);
+            
+            if (null != result) {
+                // 노말블럭을 삭제해주고
+                Block newSpecialBlock = this.AttackNormal(result);
+                excludedBlocks = new List<Block>() { newSpecialBlock };
+                await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+            }
+            // NOTE: 일반매칭에 의해서 특수블록이 생성되었다면 이 블록은 터지지 않아야 한다. 특수블록을 터트리고 중력효과까지 진행시킨다.
+            if (null != meSpecial.block) {
+                meSpecial.block.attr = BlockAttr.Movable;
+                await this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks);
+            }
+            this.coMatchAndGravity = this.MatchAndGravity();
+            
+            BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
+        }
+
+        // 특수블록 + 미션블록
+        else if (
+            null != cells[0].block &&
+            null != cells[1].block &&
+            (cells[0].block.IsSpecial && cells[1].block.IsMission) &&
+            cells[0].topBlock == null && 
+            cells[1].topBlock == null)
+        {
+            this.lastWeedsCount = 0;
+            // for UndoManager
+            this.Snap();
+
+            // 마지막턴이면 인풋락을 걸어준다.
+            if (1 == this.stage.remainTurn)
+                this.lockInput = true;
+
+            // 일단 교체한 후 특수블록을 터트려야 한다.
+            this.stage.ChangeBlocks(cells[0], cells[1]);
+
+            // 턴 감소
+            this.stage.TurnCountDown();
+            this.UpdateDashboard();
+
+            this.isIdling = false;
+            
+            // 시작 시간 스타트
+            _CheckStartDate();
+
+            // 두 블럭 교환 에니메이션 넣어주고
+            if (null != cells[0].block) {
+                BlockController controller = this.FindBlockController(cells[0].block);
+                if (null != controller)
+                {
+                    if (moveCts is { IsCancellationRequested: true })
+                        moveCts = new CancellationTokenSource();
+                    controller.MoveTo(cells[0].row, cells[0].col, duration,moveCts).Forget();
+                }
+            }
+            if (null != cells[1].block) {
+                BlockController controller = this.FindBlockController(cells[1].block);
+                if (null != controller)
+                {
+                    if (moveCts is { IsCancellationRequested: true })
+                        moveCts = new CancellationTokenSource();
+                    await controller.MoveTo(cells[1].row, cells[1].col, duration, moveCts);
+                }
+            }
+
+            // CAUTION: 0.1f를 더해주는 매직넘버가 사용되었다. 이 문제 때문에 매우느린 폰의 경우 일반블록이 사라지지 않을 수 있다.
+            // yield return new WaitForSeconds(duration + 0.1f);
+            
+            // 특수블록을 터트리고 중력효과까지 진행시킨다.
+            await this.AttackSpecial(cells[1]);
+
+            this.coMatchAndGravity = this.MatchAndGravity();
+            
+            BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
+        }
+
+        // 일반블록 + 일반블록
+        else
+        {
+            if (
+                cells[0] != null &&
+                cells[0].block != null &&
+                cells[1] != null &&
+                cells[1].block != null &&
+                cells[0].block.state != BlockState.Floating &&
+                cells[1].block.state != BlockState.Floating && 
+                cells[0].topBlock == null &&
+                cells[1].topBlock == null)
+            {
+                this.stage.ChangeBlocks(cells[0], cells[1]);
+                
+                NormalMatch match = new NormalMatch(this.stage);
+                List<NormalMatchResult> results = match.Analyse(cells);
+                
+                GetFindClickPos(cells[0], cells[1],results,null);
+                if (null != results)
+                {
+                    this.lastWeedsCount = 0;
+
+                    // 마지막턴이면 인풋락을 걸어준다.
+                    if (1 == this.stage.remainTurn)
+                        this.lockInput = true;
+
+                    // 턴 감소
+                    this.stage.TurnCountDown();
+                    this.UpdateDashboard();
+
+                    this.isIdling = false;
+
+                    // 시작 시간 스타트
+                    _CheckStartDate();
+
+                    // 교환 애니매이션
+                    if (null != cells[0].block) {
+                        BlockController controller = this.FindBlockController(cells[0].block);
+                        if (null != controller)
+                        {
+                            if (moveCts is { IsCancellationRequested: true })
+                                moveCts = new CancellationTokenSource();
+                            this.FindBlockController(cells[0].block)?.MoveTo(cells[0].row, cells[0].col, duration,moveCts).Forget();
+                        }
+                    }
+                    if (null != cells[1].block) {
+                        BlockController controller = this.FindBlockController(cells[1].block);
+                        if (null != controller)
+                        {
+                            if (moveCts is { IsCancellationRequested: true })
+                                moveCts = new CancellationTokenSource();
+                            await controller.MoveTo(cells[1].row, cells[1].col, duration,moveCts);
+                        }
+                    }
+                    // yield return new WaitForSeconds(duration + 0.1f);
+
+                    // 매칭을 진행한다.
+                    this.coMatchAndGravity = this.MatchAndGravity();
+
+                    BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
+                    
+                } else {
+
+                    // 시작 시간 스타트
+                    _CheckStartDate();
+                    
+                    this.stage.ChangeBlocks(cells[0], cells[1]);
+
+                    BlockController controller0 = this.FindBlockController(cells[0].block);
+                    BlockController controller1 = this.FindBlockController(cells[1].block);
+
+                    // 원복 애니메이션을 넣어준다.
+                    if (null != cells[0].block) {
+                        if (null != controller0)
+                            controller0.MoveToReturnly(cells[1].row, cells[1].col, 0.1f).Forget();
+                    }
+                    if (null != cells[1].block) {
+                        if (null != controller1)
+                            controller1.MoveToReturnly(cells[0].row, cells[0].col, 0.1f).Forget();
+                    }
+
+                    CommonProcessController.PlayEffectSound("Ingame", 1);
+                    await UniTask.Delay(TimeSpan.FromSeconds(duration + 0.1f));
+                }
+            }
+        }
+        
+        this.coMatchAndGravity = this.MatchAndGravity();
+        
+        void _CheckStartDate() {
+            if (DateTime.MinValue == this.stage.startDate)
+                this.stage.startDate = DateTime.Now;
+        }
+
+        bool _IsAvailable(BlockType blockType)
+        {
+            if (!this.isIdling)
+            {
+                if (blockType == BlockType.PaperPlane) return false;
+                if (blockType == BlockType.Mirrorball) return false;
+
+                if (blockType == BlockType.RocketPaperPlane) return false;
+                if (blockType == BlockType.PaperPlaneBomb) return false;
+                if (blockType == BlockType.PaperPlanePaperPlane) return false;
+                if (blockType == BlockType.PaperPlaneMirrorball) return false;
+
+                if (blockType == BlockType.RocketMirrorball) return false;
+                if (blockType == BlockType.BombMirrorball) return false;
+                if (blockType == BlockType.MirrorballMirrorball) return false;
+            }
+            return true;
+        }
+    }
+
+    private async UniTask ShootMissile(Cell fromCell, Cell toCell)
+    {
+        GameObject prefab = IngameEffectPrefabLoader.Instance.GetMirrorBallShootingRayPrefab();
+        GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
+        prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
+        Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
+        Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
+        float duration = 0.08f;
+        float tick = 0f;
+        
+        while (tick <= duration) {
+            prefabObject.transform.localPosition = new Vector3(
+                EasingFunction.EaseInSine(from.x, to.x, tick/duration),
+                EasingFunction.EaseInSine(from.y, to.y, tick/duration),
+                0
+            );
+            tick += Time.deltaTime;
+            await UniTask.NextFrame();
+        }
+        Destroy(prefabObject);
+    }
+    
+    private async UniTask VanishBlackHole(Cell fromCell,Cell toCell,GameObject prefabObject)
+    {
+        Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
+        Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
+        Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
+        Vector2 v2 = to - from;
+        
+        float duration = 0.75f;
+        float angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
+        prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        float tick = 0f;
+        Vector2 prevV = from;
+        while (tick <= duration) {
+            Vector2 to2 = this.CalcBezier(to, middle, from, tick/duration);
+            prefabObject.transform.localPosition = to2;
+            if (0 < tick) {
+                v2 = to2 - prevV;
+                angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
+                prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+            }
+            prevV = to2;
+            tick += Time.deltaTime;
+            await UniTask.NextFrame();
+        }
+        Destroy(prefabObject);
+    }
+
+    private async UniTask FlyPaperAirplane(Cell fromCell, Cell toCell)
+    {
+        GameObject prefabObject = null;
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                GameObject paperPlanePrefab = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
+                prefabObject = Instantiate(paperPlanePrefab, BaseController.stageObject.transform);
+                break;
+            default:
+                GameObject paperPlanePrefabAteez = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
+                prefabObject = Instantiate(paperPlanePrefabAteez, BaseController.stageObject.transform);
+                break;
+        }
+
+        // z-index 정리
+        // Add => Get으로 변경
+
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                Canvas canvas = prefabObject.GetComponent<Canvas>();
+                canvas.overrideSorting = true;
+                // Default로 통일
+                canvas.sortingLayerName = "Default";
+                break;
+            default:
+                SetCanvasAteez(prefabObject);
+                break;
+        }
+        
+        // 꼬리 이팩트
+        AirplaneBlockEffect airplaneBlockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
+        // 이미지 변경
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                airplaneBlockEffect.ChangeImage();
+                break;
+            default:
+                airplaneBlockEffect.MainImage.enabled = true;
+                break;
+        }
+        airplaneBlockEffect.OffAll();
+        prefabObject.transform.localScale = new Vector3(1f, 1f, 1f);
+        GameObject tailPrefab = IngameEffectPrefabLoader.Instance.GetPaperPlaneMovePrefab();
+        GameObject tailObject = Instantiate(tailPrefab, prefabObject.transform);
+        tailObject.transform.localPosition = Vector3.zero;
+        prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
+        Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
+
+        //4방향 효과
+        GameObject pangAlarmPrefab = IngameEffectPrefabLoader.Instance.GetPaperPlaneAlarmPrefab();
+        GameObject pangAlarmObj = Instantiate(pangAlarmPrefab, BaseController.stageObject.transform);
+        pangAlarmObj.transform.localPosition = from;
+        
+        CommonProcessController.MuteEffectSound("Ingame", 0);
+        CommonProcessController.PlayEffectSound("Ingame", 9);
+
+        Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
+        Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
+        Vector2 v2 = to - from;
+        float duration = 0.75f;
+        float angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
+        prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        float tick = 0f;
+        Vector2 prevV = from;
+        
+        CommonProcessController.MuteEffectSound("Ingame", 0);
+        CommonProcessController.PlayEffectSound("Ingame", 10);
+        
+        while (tick <= duration) {
+            Vector2 to2 = this.CalcBezier(from, middle, to, tick/duration);
+            prefabObject.transform.localPosition = to2;
+            if (0 < tick) {
+                v2 = to2 - prevV;
+                angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
+                prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+            }
+            prevV = to2;
+            tick += Time.deltaTime;
+            await UniTask.NextFrame();
+        }
+
+        prefabObject.GetComponent<AirplaneBlockEffect>().OnExplosion(() =>
+        {
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    Animator animator = prefabObject.transform.Find("Ani_Conrtoller_Block_302").GetComponent<Animator>();
+                    animator.gameObject.SetActive(true);
+                    animator.Rebind();
+                    animator.Update(0f);
+
+                    var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
+                    blockEffect.ResetImage();
+                    IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
+                    break;
+                default:
+                    Destroy(prefabObject);
+                    break;
+            }
+        });
+    }
+    
+    private void GetFindClickPos(Cell from, Cell to, List<NormalMatchResult> results = null, NormalMatchResult specialResult = null)
+    {
+        if (results != null)
+        {
+            foreach (var result in results)
+            {
+                foreach (var cell in result.cells)
+                {
+                    if ((cell.col == from.col && cell.row == from.row) ||
+                        (cell.col == to.col && cell.row == to.row))
+                    {
+                        movedSavePos.Add(new Vector2(cell.row, cell.col));
+                    }
+                }
+            }
+        }
+        else 
+        {
+            if (specialResult != null)
+            {
+                foreach (var cell in specialResult.cells)
+                {
+                    if ((cell.col == from.col && cell.row == from.row) ||
+                        (cell.col == to.col && cell.row == to.row))
+                    {
+                        movedSavePos.Add(new Vector2(cell.row, cell.col));
+                    }
+                }
+            }
+        }
+    }
+
+    #endregion
+    
+    #region ATEEZ
+
+    private void SetCanvasAteez(GameObject prefabObject)
+    {
+        Canvas canvas = prefabObject.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingLayerName = "ParticleEffect";
+    }
+    
     private async UniTask ExplodeMirrorBallAteez(Cell me, BlockType targetBlockType = BlockType.None, List<Block> excludedBlocks = null)
     {
         void _AttackBlock(Cell cell, ref List<Cell> specialCells)
@@ -2211,1013 +3193,6 @@ public class StageController : BaseController
         }
     }
     
-    public async UniTask MatchAndGravity()
-    {
-        this.dirtyCount++;
-        this.gravityStackCount++;
-        try {
-
-            //Debug.Log("Gravity Stack Count = " + this.gravityStackCount);
-            // if (2 < this.gravityStackCount)
-            //     yield break;
-
-            // 앞서 이동 진행을 마무리 한 후, 재 계산으로 들어간다.
-            await UniTask.WaitUntil(() => 0 == BlockController.gravityCount);
-            //yield return new WaitUntil(() => 0 == BlockController.gravityCount);
-
-            for (;;) {
-
-                this.hintController.Unselect();
-
-                if (this.isGraviting)
-                    throw new OperationCanceledException();
-                    //yield break;
-
-                this.isGraviting = true;
-                try {
-
-                    ////////// MATCHING //////////
-                    
-                    // 트로피가 밑에까지 왔는지 검출한다.
-                    foreach (Cell cell in this.stage.throphyTerminalCells) {
-                        if (null != cell.block && BlockType.Trophy == cell.block.type) {
-                            if (this.stage.ClearCountdown(ClearType.Throphy))
-                            {
-                                CommonProcessController.MuteEffectSound("Ingame", 0);
-                                CommonProcessController.PlayEffectSound("Ingame", 20);
-                                
-                                await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
-                                //yield return new WaitForSeconds(0.4f);
-                                BlockController controller = this.FindBlockController(cell.block);
-                                if (null != controller)
-                                {
-                                    controller.Explode().Forget();
-                                }
-
-                                this.stage.RemoveBlock(cell);
-                                
-                                CommonProcessController.MuteEffectSound("Ingame", 20);
-                            }
-                            this.UpdateDashboard();
-                            // flag = true;
-                        }
-                    }
-                    
-                    this.isIdling = false;
-
-                    // 매칭 한 후
-                    NormalMatch match = new NormalMatch(this.stage);
-                    List<NormalMatchResult> results = match.AnalyseAll();
-
-                    // 일반매칭결과를 처리한다.
-                    if (null != results) {
-                        foreach (NormalMatchResult result in results) {
-                            Block specialBlock = this.AttackNormal(result);
-                            if (null != specialBlock) {
-                                // 생성 후 약간의 지연이 필요하다.
-                                await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
-                                //yield return new WaitForSeconds(0.2f);
-                                this.dirtyCount++;
-                            }
-                        }
-                        // 일반매칭 후 중력효과 발휘까지 대기 시간
-                        await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
-                        //yield return new WaitForSeconds(0.2f);
-                    }
-
-                    ////////// GRAVITING /////////
-
-                    // 중력효과를 반영한다.
-                    Dictionary<Block, List<Toss>> movements = Gravity.CalcMovements(this.stage);
-                    if (null != movements) {
-                        foreach (KeyValuePair<Block, List<Toss>> m in movements) {
-                            Block block = m.Key;
-                            List<Toss> tosses = m.Value;
-                            BlockController blockController;
-                            switch (tosses[0].type) {
-                                case TossType.Normal:
-                                case TossType.WrapIn:
-                                    blockController = this.FindBlockController(block);
-                                    if (null != blockController) {
-                                        block.state = BlockState.Floating;
-                                        blockController.coGravity = blockController.Gravity(tosses);
-                                    }
-                                    break;
-                                case TossType.Genesis:
-                                case TossType.WrapOut:
-                                    blockController = BlockController.Create(block, tosses[0].toRow, tosses[0].toCol, true);
-                                    if (null != blockController) {
-                                        block.state = BlockState.Floating;
-                                        blockController.coGravity = blockController.Gravity(tosses);
-                                    }
-                                    break;
-                            }
-                        }
-                    } else {
-                        // NOTE: 각 턴 효과가 발휘도고 난 후 마지막 위치가 된다.
-
-                        // 잔디가 있는 스테이지 이고, 지금 스테이지에서 잔디를 제거 못했다면,
-                        // 잔디 하나를 추가해준다.
-                        // 최초턴에는 늘리지 않는다. 시작이니까.
-                        if (this.stage.isWeeding && 0 == this.lastWeedsCount && 1 <= this.stage.turn) {
-                            Cell cell = this.stage.GetNewWeedsCell();
-                            if (null != cell) {
-                                cell.bottomBlock = Block.FactoryWeeds();
-                                BottomController.Create(cell.bottomBlock, cell.row, cell.col);
-                                // 역으로 늘어난다.
-                                if (this.stage.ClearCountdown(ClearType.Puddle, -1))
-                                    this.UpdateDashboard();
-                            }
-                            this.lastWeedsCount = 0;
-                        }
-
-                        // NOTE: 턴 하나가 끝나는 지점
-                        //Debug.Log("TURN OK");
-
-                        if(0 == BlockController.gravityCount)
-                            this.isIdling = true;
-
-                        // 스테이지가 클리어 되었으면 완료 스프라이트를 올려준다.
-                        if (this.isAutoplaying) {
-                            switch (this.stage.mode) {
-                                case Mode.TimeAttack:
-                                    // 타임어텍 모드
-                                    // if (this.stage.IsCleared)
-                                    //     if (null != this.delegateTimeout)
-                                    //         this.delegateTimeout(this);
-                                    break;
-                                default:
-                                    // 일반 모드 or 일반+플레이타임 모드
-                                    if (this.stage.IsCleared) {
-                                        if (null != this.delegateClearStage)
-                                            this.delegateClearStage(this);
-                                    } else {
-                                        if (null != this.delegateAutoplay)
-                                            this.delegateAutoplay(this);
-                                    }
-                                    break;
-                            }
-                        } else {
-                            switch (this.stage.mode) {
-                                case Mode.TimeAttack:
-                                    // 타임어텍 모드
-                                    // if (this.stage.IsCleared)
-                                    //     if (null != this.delegateTimeout)
-                                    //         this.delegateTimeout(this);
-                                    
-                                    // 힌트 처리한다.
-                                    // 힌트가 중력효과가 끝나고 나서부터 처리하도록 변경
-                                    if(isIdling)
-                                        this.ShowHintOrRefresh().Forget();
-                                    break;
-                                default:
-                                    if (this.stage.IsCleared) {
-                                        if (null != this.delegateClearStage)
-                                            this.delegateClearStage(this);
-                                    }
-                                    else
-                                    {
-                                        if(isIdling)
-                                            this.ShowHintOrRefresh().Forget();
-                                    }
-                                    break;
-                            }
-                        }
-
-                        // 보안관을 심어준다.
-                        if (1 == this.gravityStackCount && 0 < this.stage.turn) {
-                            var srcCells = new Dictionary<string, Cell>();
-                            for (int r = 0; r < this.stage.rowCount; r++)
-                                for (int c = 0; c < this.stage.colCount; c++) {
-                                    Block block = this.stage.cells[r, c].block;
-                                    if (null != block) { // && BlockAttr.Movable == block.attr)
-                                        srcCells.Add(block.ToString(), this.stage.cells[r, c]);
-                                        // SBDebug.Log("SJW srcCells add : " + block.ToString());
-                                        // NOTE: 강제로 floating 상태를 벗어나게 해준다.
-                                        block.state = BlockState.Fixed;
-                                    }
-                                }
-                            int i, ie = this.transform.childCount;
-                            for (i = 0; i < ie; i++) {
-                                Transform child = this.transform.GetChild(i);
-                                if (child.gameObject.name.StartsWith("B-")) {
-                                    BlockController controller = child.gameObject.GetComponent<BlockController>();
-                                    if (null != controller) {
-                                        string uniqString = child.gameObject.name.Substring(2);
-                                        Cell cell = null;
-                                        if (srcCells.TryGetValue(uniqString, out cell)) {
-                                            if (BlockAttr.Movable == cell.block.attr) {
-                                                // 정상적 위치에 있는지 확인해서 넣어준다.
-                                                Vector3 v = controller.GetLocalPosition(cell.row, cell.col);
-                                                if (! v.Equals(controller.transform.localPosition)) {
-                                                    // controller.transform.localPosition = v;
-                                                    Debug.Log("SJW SHERIFF: RELOCATION BLOCK . UNIQKEY = " + uniqString);
-
-                                                    if (moveCts is { IsCancellationRequested: true })
-                                                    {
-                                                        moveCts = new CancellationTokenSource();
-                                                    }
-                                                    controller.MoveTo(cell.row, cell.col, 0.15f,moveCts).Forget();
-                                                }
-                                                srcCells.Remove(uniqString);
-                                            }
-                                        } else {
-                                            // 좀비 블럭이므로 삭제 시켜준다.
-                                            Debug.Log("SJW SHERIFF: REMOVE ZOMBIE BLOCK. UNIQKEY = " + uniqString);
-                                            if(cell != null) IngameBlockPoolController.CheckFirstBlock(cell.block);
-                                            
-                                            IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
-                                        }
-                                    }
-                                }
-                            }
-                            //생성이 안된것이 있다면 생성시켜준다.
-                            foreach (KeyValuePair<string, Cell> item in srcCells) {
-                                Cell cell = item.Value;
-                                if (BlockAttr.Movable == cell.block.attr) {
-                                    Debug.Log("SHERIFF: CREATE BLOCK. UNIQKEY = " + item.Key);
-                                    BlockController.Create(cell.block, cell.row, cell.col);
-                                }
-                                // 움직여야 되는 속성이 있는 블럭이 고정되어 있다면 풀어준다.
-                                if (null != cell.block && BlockAttr.Movable != cell.block.attr && cell.block.IsMovable) {
-                                    Debug.Log("SHERIFF: MODITY ATTR.MOVABLE BLOCK. UNIQKEY = " + item.Key);
-                                    cell.block.attr = BlockAttr.Movable;
-                                }
-                            }
-                            srcCells = null;
-                        }
-                        // 턴 하나를 끝냈다.
-                        throw new OperationCanceledException();
-                        //yield break;
-                    }
-
-                } finally {
-                    this.isGraviting = false;
-                }
-
-                // 중력효과가 완료될 때까지 대기
-                await UniTask.WaitUntil(() => 0 == BlockController.gravityCount);
-                //yield return new WaitUntil(() => 0 == BlockController.gravityCount);
-
-            } // for (;;)
-
-        } finally {
-            this.gravityStackCount--;
-            if (0 == this.gravityStackCount)
-                this.coMatchAndGravity = null;
-            this.delegateCheckResultModalNeed?.Invoke();
-        }
-    }
-
-    private async UniTask ShowHintOrRefresh()
-    {
-        // 인풋락이 있다면 리턴
-        if (true == this.lockHint)
-            throw new OperationCanceledException();
-            //yield break;
-
-        // 문맥용 카운트
-        uint myDirtyCount = this.dirtyCount;
-
-        Hint hint = new Hint(this.stage);
-
-        // 매칭이 있는지 분석하고
-        bool oldLockHint = this.lockHint;
-        this.lockHint = true;
-        try {
-            // 힌트안의 stage는 다른 문맥이므로 참조 비교해서는 안된다.
-            hint.CalcInThread();
-            // 계산 끝 날 때까지 항복하고
-            while (hint.isCalcing)
-                await UniTask.NextFrame();
-                //yield return null;
-
-            // 맞출 것이 하나도 없는 경우,
-            if (0 == hint.hints.Count) {
-                // 쓰레드모드로 계산하고
-                hint.RefreshInThread();
-                // 계산 끝 날 때까지 항복하고
-                while (hint.isRefreshing)
-                    await UniTask.NextFrame();
-                    //yield return null;
-
-                // 맞출 것이 없다는 연출을 보여주고...
-                InGameController inGameController = GetComponent<InGameController>();
-                if (inGameController != null) {
-                    NoBlockToSwapEffectView.Params effectParam = new NoBlockToSwapEffectView.Params();
-                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    if (playerStorage.Locale == "ko")
-                        effectParam.ImageIndex = 0;
-                    else
-                        effectParam.ImageIndex = 1;
-
-                    this.lockInput = true;
-                    inGameController.NoBlockToSwapEffectView.Play(effectParam, () =>
-                    {
-                        this.lockInput = false;
-                    });
-                }
-
-                // 새로운 블록으로 넣어준다.
-                List<SwapBlock> swapCells = hint.swaps;
-                if (null != swapCells)
-                    foreach (SwapBlock swap in swapCells) {
-                        // 문맥이 다르므로 row, col로 부터 블럭을 얻어 교체해야 한다.
-                        Cell cell = this.stage.cells[swap.cell.row, swap.cell.col];
-                        Block beforeBlock = cell.block;
-                        cell.block = swap.afterBlock;
-                        this.FindBlockController(beforeBlock)?.SwapNewBlock(swap.afterBlock);
-                    }
-            }
-
-        } finally {
-            this.lockHint = oldLockHint;
-        }
-
-        // 3초 뒤에 힌트를 발동 한다.
-        await UniTask.Delay(TimeSpan.FromSeconds(3f));
-        //yield return new WaitForSeconds(3f);
-        if (this.dirtyCount != myDirtyCount || this.stage.IsCleared)
-            throw new OperationCanceledException();
-            //yield break;
-
-        HintResult hr = hint.hints[0];
-
-        // 한 개의 블럭을 터치하라는 힌트의 경우
-        if (HintType.TouchSpecial == hr.type) {
-            // Debug.Log("TOUCH " + hr.from.row + "x" + hr.from.col);
-            // CAUTION: hint내 스테이지 정보는 문맥이 다르므로 this.stage에서 찾아서 넣어준다.
-            Cell cell = this.stage.cells[hr.from.row, hr.from.col];
-            this.hintController.Select(cell);
-        }
-
-        // 노말 블럭을 이동하라는 힌트의 경우
-        else if (HintType.MoveNormal == hr.type) {
-            // Debug.Log("MOVE FROM From=" + hr.from.row + "x" + hr.from.col + " -> " + hr.to.row + "x" + hr.to.col);
-            // CAUTION: hint내 스테이지 정보는 문맥이 다르므로 this.stage에서 찾아서 넣어준다.
-            Cell from = this.stage.cells[hr.from.row, hr.from.col];
-            Cell to = this.stage.cells[hr.to.row, hr.to.col];
-            MatchType matchType = hr.matchResult.type;
-            List<Cell> cells = new List<Cell>();
-            foreach (Cell cell in hr.matchResult.cells)
-                cells.Add(this.stage.cells[cell.row, cell.col]);
-            this.hintController.Select(from, to, matchType, cells);
-        }
-    }
-
-    private Cell firstSwapCell;
-    private Cell lastSwapCell;
-
-    public async UniTask SwapBlocks(Cell[] cells)
-    {
-        const float duration = 0.15f;
-
-        // 셀 하나를 터치 했을 경우, 특수블록의 경우임.
-        if (1 == cells.Length) {
-            if ((cells[0].block != null) && (cells[0].block.IsSpecial))
-                if (!_IsAvailable(cells[0].block.type))
-                    throw new OperationCanceledException();
-            
-            this.lastWeedsCount = 0;
-            // for UndoManager
-            this.Snap();
-
-            // 시작 시간 스타트
-            _CheckStartDate();
-            
-            this.isIdling = false;
-
-            // 마지막턴이고 특수블럭이면 인풋락을 걸어준다.
-            // 단, 스킬 블록은 턴 수를 소모하지 않게 변경되므로 예외처리 한다.
-            if ((1 == this.stage.remainTurn) &&
-                (null != cells[0].block) &&
-                (cells[0].block.IsSpecial) &&
-                (cells[0].block.type != BlockType.CardSkill))
-            {
-                this.lockInput = true;
-            }
-
-            if (!InGameController.isScoreModeSelected)
-            {
-                if((cells[0].block != null) && (!cells[0].block.IsSkill))
-                    this.stage.TurnCountDown();
-            }
-            else
-                this.stage.TurnCountDown();
-            
-            await this.AttackSpecial(cells[0]);
-            //await (this.AttackSpecial(cells[0]));
-            
-            this.coMatchAndGravity = this.MatchAndGravity();
-            
-            this.UpdateDashboard();
-        }
-
-        // 특수블록 + 특수블록
-        else if (null != cells[0].block &&
-            null != cells[1].block &&
-            cells[0].block.IsSpecial &&
-            cells[1].block.IsSpecial && 
-            cells[0].topBlock == null &&
-            cells[1].topBlock == null)
-        {
-            if ((cells[1].block != null) && (cells[1].block.IsSpecial))
-                if(!_IsAvailable(cells[1].block.type)) throw new OperationCanceledException();
-            
-            // 합성하고 터트린다.
-            BlockType combine = this.stage.GetCombineTypeOfSpecialBlocks(cells[0].block, cells[1].block);
-
-            if (BlockType.None != combine) {
-                this.lastWeedsCount = 0;
-                // for UndoManager
-                this.Snap();
-
-                this.isIdling = false;
-                // 마지막턴이면 인풋락을 걸어준다.
-                if (1 == this.stage.remainTurn)
-                    this.lockInput = true;
-
-                // 시작 시간 스타트
-                _CheckStartDate();
-
-                // 제거전에 블럭타입목록을 얻어두고
-                BlockType[] blockTypes = new BlockType[] { cells[0].block.type, cells[1].block.type };
-
-                BlockController controller0 = this.FindBlockController(cells[0].block);
-                if (null != controller0)
-                {
-                    if (moveCts is { IsCancellationRequested: true })
-                    {
-                        moveCts = new CancellationTokenSource();
-                    }
-                    await controller0.MoveTo(cells[1].row, cells[1].col, duration,moveCts);
-                }
-
-                BlockController controller1 = this.FindBlockController(cells[1].block);
-
-                // 두 셀의 블럭을 제거하고
-                // StartCoroutine(this.FindBlockController(cells[0].block)?.Explode());
-                if (null != controller0 && null != controller0.gameObject)
-                {
-                    IngameBlockPoolController.CheckFirstBlock(cells[0].block,cells[1].block);
-                    IngameBlockPoolController.ReleaseNormalBlock(controller0.gameObject);
-                }
-
-                // this.RemoveBlock(cells[0]);
-                this.stage.RemoveBlock(cells[0]);
-                // StartCoroutine(this.FindBlockController(cells[1].block)?.Explode());
-                if (null != controller1 && null != controller1.gameObject)
-                {
-                    IngameBlockPoolController.CheckFirstBlock(cells[0].block,cells[1].block);
-                    IngameBlockPoolController.ReleaseNormalBlock(controller1.gameObject);
-                }
-
-                // this.RemoveBlock(cells[1]);
-                this.stage.RemoveBlock(cells[1]);
-                // 교환효과음
-                //this.audioChangeBlock.Play();
-
-                // TODO: 특수블록 2가지가 합성되는 이팩트를 넣어줘야 한다.
-
-                // 합성된 특수블럭을 넣어준다.
-                // 1번에(2번째 이동 터치 셀) 넣어준다.
-                Block block = Block.FactorySpecial(combine);
-                BlockController.Create(block, cells[1].row, cells[1].col);
-                this.stage.AddBlock(cells[1], block);
-                // CAUTION: 중력효과를 받지 않도록 고정해준다.
-                block.attr = BlockAttr.Fixable;
-
-                // 생성 후 약간의 지연이 필요하다.
-                // yield return new WaitForSeconds(0.5f);
-
-                // 턴 감소 & 특수블럭 클리어 1 차감(합성고려)
-                // 특수블록 미션카운트를 차감해준다.
-                foreach (BlockType blockType in blockTypes) {
-                    switch (blockType) {
-                        case BlockType.PaperPlane: this.stage.ClearCountdown(ClearType.PaperPlane); break;
-                        case BlockType.Rocket: this.stage.ClearCountdown(ClearType.Rocket); break;
-                        case BlockType.Bomb: this.stage.ClearCountdown(ClearType.Bomb); break;
-                        case BlockType.Mirrorball: this.stage.ClearCountdown(ClearType.Mirrorball); break;
-                        case BlockType.ShootingStar: this.stage.ClearCountdown(ClearType.ShootingStar); break;
-                    }
-                }
-
-                this.stage.ClearCountdown(ClearType.Special);
-                this.stage.TurnCountDown();
-                this.UpdateDashboard();
-                
-                // 1번블럭을 터트린다.
-                await this.AttackSpecial(cells[1]);
-                
-                this.coMatchAndGravity = this.MatchAndGravity();
-                
-                BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
-
-            } else {
-
-                // 시작 시간 스타트
-                _CheckStartDate();
-
-                // 복구 애니메이션을 넣어준다.
-                if (null != cells[0].block) {
-                    BlockController controller = this.FindBlockController(cells[0].block);
-                    if (null != controller)
-                        controller.MoveToReturnly(cells[1].row, cells[1].col, duration).Forget();
-                }
-                if (null != cells[1].block) {
-                    BlockController controller = this.FindBlockController(cells[1].block);
-                    if (null != controller)
-                        this.FindBlockController(cells[1].block)?.MoveToReturnly(cells[0].row, cells[0].col, duration).Forget();
-                        //await (this.FindBlockController(cells[1].block)?.MoveToReturnly(cells[0].row, cells[0].col, duration));
-                }
-                // yield return new WaitForSeconds(duration + 0.1f);
-            }
-        }
-
-        // 특수블록 + 일반블록
-        else if (
-            null != cells[0].block &&
-            null != cells[1].block &&
-            ((cells[0].block.IsSpecial && cells[1].block.IsNormal) ||
-             (cells[0].block.IsNormal && cells[1].block.IsSpecial)) &&
-            cells[0].topBlock == null &&
-            cells[1].topBlock == null)
-        {
-            if (!_IsAvailable(cells[0].block.type)) throw new OperationCanceledException();
-            
-            this.lastWeedsCount = 0;
-            // for UndoManager
-            this.Snap();
-
-            // 마지막턴이면 인풋락을 걸어준다.
-            if (1 == this.stage.remainTurn)
-                this.lockInput = true;
-
-            // 일단 교체한 후 특수블록을 터트려야 한다.
-            this.stage.ChangeBlocks(cells[0], cells[1]);
-
-            // CAUTION: 셀내 블록을 고정상태로 두고, 애니처리 후 해제한다.
-            cells[0].block.attr = BlockAttr.Fixable;
-            cells[1].block.attr = BlockAttr.Fixable;
-
-            this.isIdling = false;
-
-            // 두 블럭 교환 에니메이션 넣어주고
-            if (null != cells[0].block) {
-                BlockController controller = this.FindBlockController(cells[0].block);
-                if (null != controller)
-                {
-                    if (moveCts is { IsCancellationRequested: true })
-                        moveCts = new CancellationTokenSource();
-                    controller.MoveTo(cells[0].row, cells[0].col, duration, moveCts).Forget();
-                }
-            }
-            if (null != cells[1].block) {
-                BlockController controller = this.FindBlockController(cells[1].block);
-                if (null != controller)
-                {
-                    if (moveCts is { IsCancellationRequested: true })
-                        moveCts = new CancellationTokenSource();
-                    await controller.MoveTo(cells[1].row, cells[1].col, duration,moveCts);
-                }
-            }
-
-            // CAUTION: 0.1f를 더해주는 매직넘버가 사용되었다. 이 문제 때문에 매우느린 폰의 경우 일반블록이 사라지지 않을 수 있다.
-            // yield return new WaitForSeconds(duration + 0.1f);
-
-            Cell meSpecial, youNormal;
-            if ((cells[0]!= null) && (cells[0].block.IsSpecial)) {
-                meSpecial = cells[0];
-                youNormal = cells[1];
-            } else {
-                meSpecial = cells[1];
-                youNormal = cells[0];
-            }
-
-            var checkBlock = !((cells[0].block.IsSkill && cells[1].block.IsNormal) || (cells[0].block.IsNormal && cells[1].block.IsSkill));
-            
-            if (!InGameController.isScoreModeSelected)
-            {
-                if (checkBlock && cells[0].block!=null && cells[1].block!=null )
-                {
-                    this.stage.TurnCountDown();
-                }
-            }
-            else
-            {
-                this.stage.TurnCountDown();
-            }
-
-            this.UpdateDashboard();
-
-            // 시작 시간 스타트
-            _CheckStartDate();
-
-            // 일반매칭 진행하고
-            NormalMatch match = new NormalMatch(this.stage);
-            NormalMatchResult result = match.Analyse(youNormal);
-            BlockType targetBlockType = youNormal.block.type;
-            youNormal.block.attr = BlockAttr.Movable;
-            List<Block> excludedBlocks = null;
-            
-            GetFindClickPos(cells[0], cells[1],null, result);
-            
-            if (null != result) {
-                // 노말블럭을 삭제해주고
-                Block newSpecialBlock = this.AttackNormal(result);
-                excludedBlocks = new List<Block>() { newSpecialBlock };
-                await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
-                //yield return new WaitForSeconds(0.2f);
-            }
-            // NOTE: 일반매칭에 의해서 특수블록이 생성되었다면 이 블록은 터지지 않아야 한다. 특수블록을 터트리고 중력효과까지 진행시킨다.
-            if (null != meSpecial.block) {
-                meSpecial.block.attr = BlockAttr.Movable;
-                await this.AttackSpecial(meSpecial, targetBlockType, excludedBlocks);
-            }
-            this.coMatchAndGravity = this.MatchAndGravity();
-            
-            BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
-        }
-
-        // 특수블록 + 미션블록
-        else if (
-            null != cells[0].block &&
-            null != cells[1].block &&
-            (cells[0].block.IsSpecial && cells[1].block.IsMission) &&
-            cells[0].topBlock == null && 
-            cells[1].topBlock == null)
-        {
-            this.lastWeedsCount = 0;
-            // for UndoManager
-            this.Snap();
-
-            // 마지막턴이면 인풋락을 걸어준다.
-            if (1 == this.stage.remainTurn)
-                this.lockInput = true;
-
-            // 일단 교체한 후 특수블록을 터트려야 한다.
-            this.stage.ChangeBlocks(cells[0], cells[1]);
-
-            // 턴 감소
-            this.stage.TurnCountDown();
-            this.UpdateDashboard();
-
-            this.isIdling = false;
-            
-            // 시작 시간 스타트
-            _CheckStartDate();
-
-            // 두 블럭 교환 에니메이션 넣어주고
-            if (null != cells[0].block) {
-                BlockController controller = this.FindBlockController(cells[0].block);
-                if (null != controller)
-                {
-                    if (moveCts is { IsCancellationRequested: true })
-                        moveCts = new CancellationTokenSource();
-                    controller.MoveTo(cells[0].row, cells[0].col, duration,moveCts).Forget();
-                }
-            }
-            if (null != cells[1].block) {
-                BlockController controller = this.FindBlockController(cells[1].block);
-                if (null != controller)
-                {
-                    if (moveCts is { IsCancellationRequested: true })
-                        moveCts = new CancellationTokenSource();
-                    await controller.MoveTo(cells[1].row, cells[1].col, duration, moveCts);
-                }
-            }
-
-            // CAUTION: 0.1f를 더해주는 매직넘버가 사용되었다. 이 문제 때문에 매우느린 폰의 경우 일반블록이 사라지지 않을 수 있다.
-            // yield return new WaitForSeconds(duration + 0.1f);
-            
-            // 특수블록을 터트리고 중력효과까지 진행시킨다.
-            await this.AttackSpecial(cells[1]);
-            //await (this.AttackSpecial(cells[1]));
-
-            this.coMatchAndGravity = this.MatchAndGravity();
-            
-            BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
-        }
-
-        // 일반블록 + 일반블록
-        else
-        {
-            if (
-                cells[0] != null &&
-                cells[0].block != null &&
-                cells[1] != null &&
-                cells[1].block != null &&
-                cells[0].block.state != BlockState.Floating &&
-                cells[1].block.state != BlockState.Floating && 
-                cells[0].topBlock == null &&
-                cells[1].topBlock == null)
-            {
-                this.stage.ChangeBlocks(cells[0], cells[1]);
-                
-                NormalMatch match = new NormalMatch(this.stage);
-                List<NormalMatchResult> results = match.Analyse(cells);
-                
-                GetFindClickPos(cells[0], cells[1],results,null);
-                if (null != results)
-                {
-                    this.lastWeedsCount = 0;
-
-                    // 마지막턴이면 인풋락을 걸어준다.
-                    if (1 == this.stage.remainTurn)
-                        this.lockInput = true;
-
-                    // 턴 감소
-                    this.stage.TurnCountDown();
-                    this.UpdateDashboard();
-
-                    this.isIdling = false;
-
-                    // 시작 시간 스타트
-                    _CheckStartDate();
-
-                    // 교환 애니매이션
-                    if (null != cells[0].block) {
-                        BlockController controller = this.FindBlockController(cells[0].block);
-                        if (null != controller)
-                        {
-                            if (moveCts is { IsCancellationRequested: true })
-                                moveCts = new CancellationTokenSource();
-                            this.FindBlockController(cells[0].block)?.MoveTo(cells[0].row, cells[0].col, duration,moveCts).Forget();
-                        }
-                    }
-                    if (null != cells[1].block) {
-                        BlockController controller = this.FindBlockController(cells[1].block);
-                        if (null != controller)
-                        {
-                            if (moveCts is { IsCancellationRequested: true })
-                                moveCts = new CancellationTokenSource();
-                            await controller.MoveTo(cells[1].row, cells[1].col, duration,moveCts);
-                        }
-                    }
-                    // yield return new WaitForSeconds(duration + 0.1f);
-
-                    // 매칭을 진행한다.
-                    this.coMatchAndGravity = this.MatchAndGravity();
-
-                    BlockLog.Instance.AddSwapBlock(cells[0].block, cells[1].block);
-                    
-                } else {
-
-                    // 시작 시간 스타트
-                    _CheckStartDate();
-                    
-                    this.stage.ChangeBlocks(cells[0], cells[1]);
-
-                    BlockController controller0 = this.FindBlockController(cells[0].block);
-                    BlockController controller1 = this.FindBlockController(cells[1].block);
-
-                    // 원복 애니메이션을 넣어준다.
-                    if (null != cells[0].block) {
-                        if (null != controller0)
-                            controller0.MoveToReturnly(cells[1].row, cells[1].col, 0.1f).Forget();
-                    }
-                    if (null != cells[1].block) {
-                        if (null != controller1)
-                            controller1.MoveToReturnly(cells[0].row, cells[0].col, 0.1f).Forget();
-                    }
-
-                    CommonProcessController.PlayEffectSound("Ingame", 1);
-                    await UniTask.Delay(TimeSpan.FromSeconds(duration + 0.1f));
-                    //yield return new WaitForSeconds(duration + 0.1f);
-                }
-            }
-        }
-        
-        this.coMatchAndGravity = this.MatchAndGravity();
-        
-        void _CheckStartDate() {
-            if (DateTime.MinValue == this.stage.startDate)
-                this.stage.startDate = DateTime.Now;
-        }
-
-        bool _IsAvailable(BlockType blockType)
-        {
-            if (!this.isIdling)
-            {
-                if (blockType == BlockType.PaperPlane) return false;
-                if (blockType == BlockType.Mirrorball) return false;
-
-                if (blockType == BlockType.RocketPaperPlane) return false;
-                if (blockType == BlockType.PaperPlaneBomb) return false;
-                if (blockType == BlockType.PaperPlanePaperPlane) return false;
-                if (blockType == BlockType.PaperPlaneMirrorball) return false;
-
-                if (blockType == BlockType.RocketMirrorball) return false;
-                if (blockType == BlockType.BombMirrorball) return false;
-                if (blockType == BlockType.MirrorballMirrorball) return false;
-            }
-            return true;
-        }
-    }
-
-    private async UniTask ShootMissile(Cell fromCell, Cell toCell)
-    {
-        GameObject prefab = IngameEffectPrefabLoader.Instance.GetMirrorBallShootingRayPrefab();
-        GameObject prefabObject = Instantiate(prefab, BaseController.stageObject.transform);
-        prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
-        Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
-        Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
-        Vector2 v2 = to - from;
-        float duration = 0.08f;
-        float angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
-        // prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-        float tick = 0f;
-        while (tick <= duration) {
-            prefabObject.transform.localPosition = new Vector3(
-                EasingFunction.EaseInSine(from.x, to.x, tick/duration),
-                EasingFunction.EaseInSine(from.y, to.y, tick/duration),
-                0
-            );
-            tick += Time.deltaTime;
-            await UniTask.NextFrame();
-            //yield return null;
-        }
-        Destroy(prefabObject);
-    }
-    
-    private async UniTask VanishBlackHole(Cell fromCell,Cell toCell,GameObject prefabObject)
-    {
-        Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
-        Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
-        Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
-        Vector2 v2 = to - from;
-        
-        float duration = 0.75f;
-        float angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
-        prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-        float tick = 0f;
-        Vector2 prevV = from;
-        while (tick <= duration) {
-            Vector2 to2 = this.CalcBezier(to, middle, from, tick/duration);
-            prefabObject.transform.localPosition = to2;
-            if (0 < tick) {
-                v2 = to2 - prevV;
-                angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
-                prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-            }
-            prevV = to2;
-            tick += Time.deltaTime;
-            await UniTask.NextFrame();
-        }
-        Destroy(prefabObject);
-    }
-
-    private async UniTask FlyPaperAirplane(Cell fromCell, Cell toCell)
-    {
-        GameObject prefabObject = null;
-        switch (CommonProcessController.GetNameString())
-        {
-            case CommonProcessController.KWONEUNBIINFO:
-                // prefabObject = IngameBlockPoolController.SpawnCreateSpecialBlock(
-                //     ((int)BlockType.PaperPlane).ToString()
-                // );
-                GameObject prefab1 = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
-                prefabObject = Instantiate(prefab1, BaseController.stageObject.transform);
-                break;
-            default:
-                GameObject prefab2 = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
-                prefabObject = Instantiate(prefab2, BaseController.stageObject.transform);
-                break;
-        }
-
-        // z-index 정리
-        // Add => Get으로 변경
-
-        switch (CommonProcessController.GetNameString())
-        {
-            case CommonProcessController.KWONEUNBIINFO:
-                Canvas canvas = prefabObject.GetComponent<Canvas>();
-                canvas.overrideSorting = true;
-                // Default로 통일
-                canvas.sortingLayerName = "Default";
-                break;
-            default:
-                SetCanvasAteez(prefabObject);
-                break;
-        }
-        
-        // 꼬리 이팩트
-        AirplaneBlockEffect airplaneBlockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
-        // 이미지 변경
-        switch (CommonProcessController.GetNameString())
-        {
-            case CommonProcessController.KWONEUNBIINFO:
-                airplaneBlockEffect.ChangeImage();
-                break;
-            default:
-                airplaneBlockEffect.MainImage.enabled = true;
-                break;
-        }
-        airplaneBlockEffect.OffAll();
-        prefabObject.transform.localScale = new Vector3(1f, 1f, 1f);
-        GameObject tailPrefab = IngameEffectPrefabLoader.Instance.GetPaperPlaneMovePrefab();
-        GameObject tailObject = Instantiate(tailPrefab, prefabObject.transform);
-        tailObject.transform.localPosition = Vector3.zero;
-        prefabObject.transform.localPosition = GetPositionByMatrix(fromCell.row, fromCell.col);
-        Vector2 from = GetPositionByMatrix(fromCell.row, fromCell.col);
-
-        //4방향 효과
-        GameObject pangAlarmPrefab = IngameEffectPrefabLoader.Instance.GetPaperPlaneAlarmPrefab();
-        GameObject pangAlarmObj = Instantiate(pangAlarmPrefab, BaseController.stageObject.transform);
-        pangAlarmObj.transform.localPosition = from;
-        
-        CommonProcessController.MuteEffectSound("Ingame", 0);
-        CommonProcessController.PlayEffectSound("Ingame", 9);
-
-        Vector2 middle = GetPositionByMatrix((int)this.stage.rowCount/2, (int)this.stage.colCount/2);
-        Vector2 to = GetPositionByMatrix(toCell.row, toCell.col);
-        Vector2 v2 = to - from;
-        float duration = 0.75f;
-        float angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
-        prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-        float tick = 0f;
-        Vector2 prevV = from;
-        
-        CommonProcessController.MuteEffectSound("Ingame", 0);
-        CommonProcessController.PlayEffectSound("Ingame", 10);
-        
-        while (tick <= duration) {
-            Vector2 to2 = this.CalcBezier(from, middle, to, tick/duration);
-            prefabObject.transform.localPosition = to2;
-            if (0 < tick) {
-                v2 = to2 - prevV;
-                angle = Mathf.Atan2(v2.y, v2.x) * Mathf.Rad2Deg - 90f;
-                prefabObject.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-            }
-            prevV = to2;
-            tick += Time.deltaTime;
-            await UniTask.NextFrame();
-        }
-
-        prefabObject.GetComponent<AirplaneBlockEffect>().OnExplosion(() =>
-        {
-            switch (CommonProcessController.GetNameString())
-            {
-                case CommonProcessController.KWONEUNBIINFO:
-                    Animator animator = prefabObject.transform.Find("Ani_Conrtoller_Block_302").GetComponent<Animator>();
-                    animator.gameObject.SetActive(true);
-                    animator.Rebind();
-                    animator.Update(0f);
-
-                    var blockEffect = prefabObject.GetComponent<AirplaneBlockEffect>();
-                    blockEffect.ResetImage();
-                    IngameBlockPoolController.ReleaseExplodeSpecialBlock("301_move", prefabObject);
-                    break;
-                default:
-                    Destroy(prefabObject);
-                    break;
-            }
-        });
-    }
-    
-    #region ATEEZ
-
-    private void SetCanvasAteez(GameObject prefabObject)
-    {
-        Canvas canvas = prefabObject.AddComponent<Canvas>();
-        canvas.overrideSorting = true;
-        canvas.sortingLayerName = "ParticleEffect";
-    }
-
-    #endregion
-
-    private void GetFindClickPos(Cell from, Cell to, List<NormalMatchResult> results = null, NormalMatchResult specialResult = null)
-    {
-        if (results != null)
-        {
-            foreach (var result in results)
-            {
-                foreach (var cell in result.cells)
-                {
-                    if ((cell.col == from.col && cell.row == from.row) ||
-                        (cell.col == to.col && cell.row == to.row))
-                    {
-                        movedSavePos.Add(new Vector2(cell.row, cell.col));
-                    }
-                }
-            }
-        }
-        else 
-        {
-            if (specialResult != null)
-            {
-                foreach (var cell in specialResult.cells)
-                {
-                    if ((cell.col == from.col && cell.row == from.row) ||
-                        (cell.col == to.col && cell.row == to.row))
-                    {
-                        movedSavePos.Add(new Vector2(cell.row, cell.col));
-                    }
-                }
-            }
-        }
-    }
-
     #endregion
 
     public void ShowADPlus(int count)
