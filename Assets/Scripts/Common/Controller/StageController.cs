@@ -590,9 +590,6 @@ public class StageController : BaseController
             case BlockType.Pumpkin:
             case BlockType.Lantern:
                 if (0 < normalSidePoint) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                     // Debug.Log("LOCKYBALL CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (toCell.block.IsDead) {
@@ -636,9 +633,6 @@ public class StageController : BaseController
             case BlockType.TicketBox:
                 // 런치박스는 통합 포인트 개념임
                 if (0 < normalSidePoint) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     BlockController self = this.FindBlockController(toCell.block);
                     if (null != self && null != toCell.block.clear && !toCell.block.clear.IsCleared) {
                         toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
@@ -664,9 +658,6 @@ public class StageController : BaseController
             case BlockType.JewelStash:
             case BlockType.IronBox:
                 if (0 < specialPoint) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     toCell.block.specialPoint = Math.Max(0, toCell.block.specialPoint - specialPoint);
                     // Debug.Log("CAN CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (toCell.block.IsDead) {
@@ -716,9 +707,6 @@ public class StageController : BaseController
             case BlockType.TopiaryWinter:
             case BlockType.FloorLamp:
                 if (0 < normalSidePoint) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     toCell.block.normalSidePoint = Math.Max(0, toCell.block.normalSidePoint - normalSidePoint);
                     // Debug.Log("PAPERBOX CELL " + cell.block.type + " " + cell.row + "x" + cell.col);
                     if (toCell.block.IsDead) {
@@ -758,9 +746,6 @@ public class StageController : BaseController
             case BlockType.Fridge:
             case BlockType.Fishbowl:
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     Cell masterCell = toCell.block.masterCell;
                     BlockController self = this.FindBlockController(toCell.block);
                     ClearType ct = ClearType.None;
@@ -819,9 +804,6 @@ public class StageController : BaseController
 
             case BlockType.RainbowBalloonBox:
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
                         break;
@@ -888,9 +870,6 @@ public class StageController : BaseController
             case BlockType.PurpleBalloonBox:
                 // Debug.Log("BOLLOONBOX ENTER "+ toCell.block.type);
                 if (0 < normalSidePoint && null != toCell.block.masterCell) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
                         break;
@@ -950,9 +929,6 @@ public class StageController : BaseController
             case BlockType.GreenWoodbox:
             case BlockType.PurpleWoodbox:
                 if (0 < normalSidePoint) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     BlockType targetBlockType = BlockType.None;
                     ClearType targetClearType = ClearType.None;
                     switch (toCell.block.type) {
@@ -990,9 +966,6 @@ public class StageController : BaseController
 
             case BlockType.Vault:
                 if (0 < specialPoint && null != toCell.block.masterCell) {
-                    CommonProcessController.MuteEffectSound("Ingame", 0);
-                    CommonProcessController.PlayEffectSound("Ingame", 18, 0.8f);
-                    
                     Cell masterCell = toCell.block.masterCell;
                     if (-1 < masterCell.block.matchNumbers.IndexOf(this.stage.matchCount))
                         break;
@@ -1057,6 +1030,9 @@ public class StageController : BaseController
     {
         NormalMatch match = new NormalMatch(this.stage);
         List<Cell> sideCells;
+
+        bool isNormalBlockExploded = false;
+        
         if (match.AnalyseSide(matchResult, out sideCells)) {
             Cell me = matchResult.cells[0];
             foreach (Cell cell in sideCells) {
@@ -1073,8 +1049,16 @@ public class StageController : BaseController
                         if (null != cell.topBlock && BlockType.Barricade == cell.topBlock.type)
                             continue;
                         this.AttackMission(cell, 1, 0, matchResult.blockType);
+
+                        isNormalBlockExploded = true;
                     }
                 }
+            }
+
+            if (isNormalBlockExploded)
+            {
+                CommonProcessController.MuteEffectSound("Ingame", 0);
+                CommonProcessController.PlayEffectSound("Ingame", 18, 1.0f);
             }
         }
     }
@@ -1172,8 +1156,18 @@ public class StageController : BaseController
         // 연쇄폭발을 리턴하게 된다.
         void _AttackBlocks(List<Cell> cells,ref List<Cell> specialCells) {
             if (null != cells)
+            {
+                bool isMissionBlockExploded = cells.Exists(x => x.block != null && x.block.IsMission);
+                if (isMissionBlockExploded)
+                {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 18, 1.0f);
+                }
+                
                 foreach (Cell cell in cells)
                     _AttackBlock(cell, ref specialCells);
+            }
+                
         }
 
         // 벽공격
@@ -1277,6 +1271,10 @@ public class StageController : BaseController
                 if (null != controllerRocket)
                 {
                     BlockController.CrossEffect(me);
+                    
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 7);
+                    
                     await controllerRocket.Explode();
                 }
                 
@@ -1465,6 +1463,10 @@ public class StageController : BaseController
                         for (int r = me.row-1; r<=me.row+1; r++)
                             if (0<=c && c<this.stage.colCount && 0<=r && r<this.stage.rowCount)
                                 BlockController.CrossEffect(this.stage.cells[r,c]);
+                    
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 7);
+                    
                     this.stage.RemoveBlock(me);
                     _AttackBlocks(result.cells1, ref specialCells);
                     _AttackWalls(result.walls);
@@ -1506,6 +1508,9 @@ public class StageController : BaseController
                         await (this.FlyPaperAirplane(me, result.cells1[0]));
                         // 십자폭탄 효과를 넣어주고
                         BlockController.CrossEffect(result.cells1[0]);
+                        
+                        CommonProcessController.MuteEffectSound("Ingame", 0);
+                        CommonProcessController.PlayEffectSound("Ingame", 7);
                     }
                     _AttackBlocks(result.cells1, ref specialCells);
                     _AttackBlocks(result.cells3, ref specialCells);
@@ -1539,6 +1544,10 @@ public class StageController : BaseController
                         for (int r = me.row-2; r<=me.row+2; r++)
                             if (0<=c && c<this.stage.colCount && 0<=r && r<this.stage.rowCount)
                                 BlockController.CrossEffect(this.stage.cells[r,c]);
+                    
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 7);
+                    
                     this.stage.RemoveBlock(me);
                     _AttackBlocks(result.cells1, ref specialCells);
                     _AttackWalls(result.walls);
@@ -1602,6 +1611,10 @@ public class StageController : BaseController
                             if (null != ctr)
                             {
                                 BlockController.CrossEffect(me,ctr);
+                                
+                                CommonProcessController.MuteEffectSound("Ingame", 0);
+                                CommonProcessController.PlayEffectSound("Ingame", 7);
+                                
                                 ctr.Explode().Forget();
                             }
                         }
@@ -2022,7 +2035,6 @@ public class StageController : BaseController
                     excludedBlocks = new List<Block>();
                 excludedBlocks.Add(cell.block);
             }
-            
             // 순차적으로 모두 터트린다.
             List<UniTask> cors = new();
             foreach (Cell cell in specialCells)

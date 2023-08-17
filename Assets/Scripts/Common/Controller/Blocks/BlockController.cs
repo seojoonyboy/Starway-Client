@@ -925,9 +925,6 @@ public class BlockController : BaseController
 
     // 십자폭탄 효과를 넣어주고
     public static void CrossEffect(Cell cell, BlockController mirrorRocket=null) {
-        CommonProcessController.MuteEffectSound("Ingame", 0);
-        CommonProcessController.PlayEffectSound("Ingame", 7);
-
         var pos = GetPositionByMatrix(cell.row, cell.col);
         if (mirrorRocket != null)
         {
