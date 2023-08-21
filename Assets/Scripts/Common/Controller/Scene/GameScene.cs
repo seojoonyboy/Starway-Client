@@ -864,10 +864,10 @@ namespace com.snowballs.SWHJ.presenter
 
         public void OnDiamondBtnClicked(int evt, object go)
         {
-            if(SceneController.currentSceneSceneId == SceneController.Scene.Shop)
-            {
-                return;
-            }
+            // if(SceneController.currentSceneSceneId == SceneController.Scene.Shop)
+            // {
+            //     return;
+            // }
 
             LoadingIndicator.Show();
             GameStorage.ShopPageType = ShopPageType.Resource;

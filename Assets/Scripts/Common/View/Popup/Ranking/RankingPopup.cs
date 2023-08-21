@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
+using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.Dto;
-using Snowballs.Sheets;
-using Assets.Scripts.Particle;
 using DG.Tweening;
 using TMPro;
 
@@ -31,6 +29,8 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     
     public override void OnOpen()
     {
+        this.InitLocalizeTextSettings();
+        
         base.OnOpen();
         
         scroller.Delegate = this;
@@ -101,6 +101,23 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         }
         
         this.scroller.ReloadData();
+    }
+
+    private void InitLocalizeTextSettings()
+    {
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
+                {
+                    this.overallRanking.fontSize = 30;
+                }
+                else
+                {
+                    this.overallRanking.fontSize = 46;
+                }
+                break;
+        }
     }
 
     public int GetNumberOfCells(EnhancedScroller scroller)
