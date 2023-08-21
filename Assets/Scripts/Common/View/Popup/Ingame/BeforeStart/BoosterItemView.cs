@@ -83,6 +83,8 @@ public class BoosterItemView : MonoBehaviour
 
     public void OnClick()
     {
+        CommonProcessController.PlayButtonSound();
+        
         // 수량이 있는가? (없으면 선택불가)
         // 수량이 없는 경우 클릭시 부스터 아이템 구매 유도 팝업
         if(parmBuffer.state == State.Unlimited)
