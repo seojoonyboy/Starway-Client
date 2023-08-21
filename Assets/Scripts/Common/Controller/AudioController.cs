@@ -49,7 +49,7 @@ public class AudioController : MonoBehaviour
         StartCoroutine(InitTitleBGM());
 
         this.SetMasterMixerVolume(.0f);
-        this.SetBgmMixerVolume(0.0f);
+        this.SetBgmMixerVolume(0);
         this.SetSoundEffectMixerVolume(0.0f);
     }
 
@@ -121,6 +121,9 @@ public class AudioController : MonoBehaviour
     public void SceneChangePlay(SceneController.Scene scene)
     {
         audioBGM.volume = 1.0f;
+        
+        this.SetBgmMixerVolume(0);
+        
         if (IsSoundBGM)
         {
             switch (scene)
@@ -151,6 +154,7 @@ public class AudioController : MonoBehaviour
                     {
                         StartCoroutine(LoadIngameBGM());
                     }
+                    this.SetBgmMixerVolume(-4);
                     audioBGM.volume = 0.7f;
                     break;
             }
@@ -167,7 +171,7 @@ public class AudioController : MonoBehaviour
         this.audioMixer.SetSoundEffectMixerVolume(volume);
     }
 
-    public void SetBgmMixerVolume(float volume)
+    public void SetBgmMixerVolume(int volume)
     {
         this.audioMixer.SetBgmMixerVolume(volume);
     }
