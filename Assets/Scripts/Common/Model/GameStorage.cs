@@ -3599,11 +3599,11 @@ namespace com.snowballs.SWHJ.client.model
 
         public void SetBestLeaderCard()
         {
-            this.BestLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+            this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
 
             if (this.BestLeaderCards == null)
             {
-                this.BestLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+                this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
             }
 
             if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards != null)
@@ -4162,7 +4162,7 @@ namespace com.snowballs.SWHJ.client.model
 
         public void ReleaseAllBestLeader()
         {
-            this.BestLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+            this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
         }
 
 

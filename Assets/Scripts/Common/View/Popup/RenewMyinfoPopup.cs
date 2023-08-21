@@ -499,7 +499,7 @@ public class RenewMyinfoPopup : Popup
 
         param.type = MyCardSelectPopup.PopupType.BestCard;
         param.decoCard = this.selectedDecoCard;
-        param.artistCount = 8;
+        param.artistCount = 9;
         param.noneText = LocaleController.GetSystemLocale(511);
 
         this.Hide();
@@ -609,7 +609,7 @@ public class RenewMyinfoPopup : Popup
     {
         List<MyCardMainLeaderView.Param> param = new List<MyCardMainLeaderView.Param>();
 
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < 9; i++)
         {
             MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
 
