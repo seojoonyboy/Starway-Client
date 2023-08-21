@@ -81078,8 +81078,8 @@ MonoBehaviour:
   levelSection: {fileID: 1439838339}
   levelIcons:
   - {fileID: 1696526926}
-  - {fileID: 188244011}
   - {fileID: 1191438043}
+  - {fileID: 188244011}
   - {fileID: 1294249384}
   levelIconsSprites: {fileID: 1696526925}
   levelHelpButton: {fileID: 668938706}
