@@ -112,13 +112,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public string tap_daily;
         public string tap_weekly;
     }
-    bool sad = false;
-    // Start is called before the first frame update
-    void Start()
-    {
-        //MoveEffect.PopupFadeEffect(sceneAppearEffectImage, 1f);
-    }
-
+    
     public override void OnOpen()
     {        
         OnpenData();
@@ -306,7 +300,6 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
             }
         }
     }
-    bool asdw = false;
 
     //하위 미션
     private void LoadData()

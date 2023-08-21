@@ -49,7 +49,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
         newMark.SetActive(info.isMark);
     }
     
-    //ÀÌº¥Æ® ¹Ì¼Ç »ó¼¼ ÆäÀÌÁö ÆË¾÷ Open
+    //ì´ë²¤íŠ¸ ë¯¸ì…˜ ìƒì„¸ í˜ì´ì§€ íŒì—… Open
     public void Onclick()
     {        
         CommonProcessController.PlayButtonSound();
@@ -120,7 +120,7 @@ public class EventMissionItemView : EnhancedScrollerCellView
         }
     }
 
-    //ÀÌº¥Æ® ¹Ì¼Ç »ó¼¼ Á¤º¸ ÆË¾÷ Ã¢
+    //ì´ë²¤íŠ¸ ë¯¸ì…˜ ìƒì„¸ ì •ë³´ íŒì—… ì°½
     public void OnEventDetail()
     {
         _eventMissionInfoPopup.OnEventDetail(this._data.index);

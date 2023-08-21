@@ -42,13 +42,6 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         public MissionType missionType;
     }
 
-
-
-    // Start is called before the first frame update
-    void Start()
-    {
-       
-    }
     
     public override void OnOpen()
     {

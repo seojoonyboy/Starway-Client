@@ -54,6 +54,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 8bc25fb727686e649863b4e70f1965ef, type: 3}
   - {fileID: 21300000, guid: 322dbb48964a3874d9093c1f64321f56, type: 3}
   - {fileID: 21300000, guid: 85b9c9e89f8e55f498432753c7f55a05, type: 3}
+  - {fileID: 21300000, guid: d1f6274932f77bf4293e88826c2c3709, type: 3}
   - {fileID: 21300000, guid: 74debbc98ba236943b2e0c0fe898aa18, type: 3}
   - {fileID: 21300000, guid: 5f1aa93a39968714ea99b7a7096e609d, type: 3}
   - {fileID: 21300000, guid: 31c0e1ea7a024c1418fd5611748b19d3, type: 3}
@@ -82,6 +83,7 @@ SpriteAtlas:
   - icon_Home
   - icon bg_1
   - pictoria_img_bg
+  - magazine_level_tap 2
   - magazine_level_Special
   - icon_Help
   - pic_magazine_lock
