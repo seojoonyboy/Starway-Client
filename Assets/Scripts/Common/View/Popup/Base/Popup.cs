@@ -99,6 +99,7 @@ public class Popup : View
     {
         public bool isOnOk;
         public bool isOnX;
+        public bool needSound = true;
 
         public object args;
 
@@ -315,7 +316,8 @@ public class Popup : View
         this.result.isOnOk = true;
         this.result.isOnX = false;
 
-        CommonProcessController.PlayEffectSound("Common", 1);
+        if(this.IsSoundExistPopup())
+            CommonProcessController.PlayEffectSound("Common", 1);
 
         this.Close();
     }
@@ -327,7 +329,8 @@ public class Popup : View
         this.result.isOnOk = false;
         this.result.isOnX = true;
 
-        CommonProcessController.PlayEffectSound("Common", 1);
+        if(this.IsSoundExistPopup())
+            CommonProcessController.PlayEffectSound("Common", 1);
         
         this.Close();
     }
@@ -361,7 +364,9 @@ public class Popup : View
         }
 
         this.LoadedCallback = null;
-        CommonProcessController.PlayButtonSound();
+        
+        if(this.IsSoundExistPopup())
+            CommonProcessController.PlayButtonSound();
 
         PopupRoot.Instance.RemovePopup(this);
         if (!PopupRoot.Instance.IsPopupExist())
@@ -369,6 +374,11 @@ public class Popup : View
             PopupRoot.Instance.enabled = false;
         }
         
+    }
+
+    private bool IsSoundExistPopup()
+    {
+        return this.GetType() != typeof(IngameDesPopup);
     }
 
     public void ForcedClose()
