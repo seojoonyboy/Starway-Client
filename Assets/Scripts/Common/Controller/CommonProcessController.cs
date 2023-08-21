@@ -12,6 +12,8 @@ using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Sheets.Data;
 using System.Linq;
+using com.snowballs.SWHJ.Foundation;
+using MissionType = com.snowballs.SWHJ.type.MissionType;
 #if UNITY_IOS
 using Unity.Advertisement.IosSupport;
 using UnityEngine.iOS;
@@ -1076,9 +1078,42 @@ public static class CommonProcessController
     public static void OnEventMissionUri(string subUri)
     {
         // subUri (이벤트 코드) 로 이벤트 미션 팝업 창 오픈.
-        EventMissionInfoPopup.Params p = new EventMissionInfoPopup.Params();
-        Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });
+        EventMissionListPopup.Params p = new EventMissionListPopup.Params();
+        MissionStorage missionStorage = GameStorage.Instance.GetStorage<MissionStorage>();
 
+        int index = -1;
+        int.TryParse(subUri, out index);
+        
+        if(index == -1) return;
+        
+        var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;
+        p.datas = eventMissionInfoDataList[index].Missions;
+        p._helpLocale = eventMissionInfoDataList[index].HelpLocale;
+        p.titleImage = eventMissionInfoDataList[index].HeaderImage;
+        p._bottomLocale = eventMissionInfoDataList[index].BottomLocale;
+        p.missionType = MissionType.Event;
+        p.missionCode = eventMissionInfoDataList[index].MissionInfoSheetData.Code;
+
+        if (eventMissionInfoDataList[index].IsClearReward)
+        {
+            p._missionTitle = LocaleController.GetMissionLocale(3);
+            p._missionRewardTitleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[4]);
+            p._missionClear = eventMissionInfoDataList[index].ClearCount.ConvertCommaString();
+            p._missionAllClear = eventMissionInfoDataList[index].ClearAllCount.ConvertCommaString();
+            p._missionRewardImage = eventMissionInfoDataList[index].ClearRewardImage;
+            p._missionRewardTitle = eventMissionInfoDataList[index].ClearRewardTitle;
+            p._missionRewardQuantity = eventMissionInfoDataList[index].ClearRewardQuantity.ConvertCommaString();
+            p.IsClearRewardBoxItem = eventMissionInfoDataList[index].IsClearRewardBoxItem;
+            p.ClearRewardBoxItems = eventMissionInfoDataList[index].ClearRewardBoxItems;
+            p.rewardstatus = eventMissionInfoDataList[index].ClearStatus;
+        }                                                                
+        p.timeFunc = () =>
+        {
+            return SBTime.Instance.ServerTime;
+        };
+        p.endTime = eventMissionInfoDataList[index].MissionEndTime;
+        p.index = index;
+        Popup.Load("Mission/EventMissionListPopup", p, (popup, result) => { });
     }
 
     public static void OnNoticeUri(string subUri, Action callback)

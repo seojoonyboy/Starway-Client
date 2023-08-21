@@ -15,8 +15,8 @@ public class AudioMixerManager : MonoBehaviour
         this.audioMixer.SetFloat("se", volume);
     }
 
-    public void SetBgmMixerVolume(float volume)
+    public void SetBgmMixerVolume(int volume)
     {
-        this.audioMixer.SetFloat("bgm", volume);
+        this.audioMixer.SetFloat("BGM", volume);
     }
 }

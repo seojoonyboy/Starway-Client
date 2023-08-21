@@ -159,11 +159,11 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: 619a5a94a315659458d36a894227fed3
-    name: bgm
+    name: BGM
   - guid: 75172ceea7249a04b8790041b9fecfcf
-    name: master
+    name: Master
   - guid: 668e5be884dcab74fa6027d23facd89b
-    name: se
+    name: ETC_SE
   m_AudioMixerGroupViews:
   - guids:
     - 4ba91deb4f6fd3c4a98cdf141b619f6b
@@ -233,9 +233,10 @@ AudioMixerSnapshotController:
   m_FloatValues:
     bdca14c10f66a284f8020b5cc32b3c0c: 0
     942329039b7bb4d4d8f419a675ea07fb: 10
-    619a5a94a315659458d36a894227fed3: -19.999998
+    619a5a94a315659458d36a894227fed3: 0
     b43630a62d9605149a0faaf56a9d3304: -63.2
     8d1f2b999d062604480eb85ce9fe8700: -20
+    0a58a6c9a65690148acd23787171334d: 2
     311a846cf8d12c6409a4e82a89bd13db: -20.8
     0e5adfccd708d5346920aa3fb0244119: 0
     203d869eb5c264c4eb176f4d2b116e00: 1
