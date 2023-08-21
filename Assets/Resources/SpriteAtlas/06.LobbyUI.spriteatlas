@@ -47,7 +47,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: b1a2d4a27ee7cf245b94b18c90ae6231, type: 3}
   - {fileID: 21300000, guid: 97e97fa282de1af44aca59401e584df3, type: 3}
   - {fileID: 21300000, guid: 3609ead2ba62e454e8fa1bd9a6048bd1, type: 3}
-  - {fileID: 21300000, guid: d9d37ce29afbc344d9c9f7cfb0791dab, type: 3}
   - {fileID: 21300000, guid: 1922c4a344b69bc4a9fc88dfe80e4ca2, type: 3}
   - {fileID: 21300000, guid: a3fc7de3b132c124e9930ccd483b4421, type: 3}
   - {fileID: 21300000, guid: cc7a9b24afd2ed74e90015663e06e047, type: 3}
@@ -87,7 +86,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: bcfd151d90e7a284a8fe4d9d6b029381, type: 3}
   - {fileID: 21300000, guid: 77dcb75d64382d643bdd53e6cd23f0b3, type: 3}
   - {fileID: 21300000, guid: 32887a7d917095f40aab5304dbbd8ff6, type: 3}
-  - {fileID: 21300000, guid: 47d72f9d5f42dd24384f98b69f3e9f54, type: 3}
   - {fileID: 21300000, guid: 09ace2de5a499d44986e766a461573f1, type: 3}
   - {fileID: 21300000, guid: 5aa535fedee0e40489c3488cd0583c47, type: 3}
   - {fileID: 21300000, guid: 4cd4c1ef6c6791444847a5a4f0681298, type: 3}
@@ -101,7 +99,6 @@ SpriteAtlas:
   - btn_start_normal
   - Event icon bg_2
   - icon_bottom_CardDraw
-  - btn_rank_kr - Copy
   - icon_infinite - Copy
   - icon_infinity
   - icon_bottom_lobby_Shadow
@@ -141,7 +138,6 @@ SpriteAtlas:
   - icon_new_x
   - lobby_profile Frame
   - btn_start_mask
-  - btn_rank_en - Copy
   - lobby_gauge_bar
   - lobby_gauge_2
   - icon_new
