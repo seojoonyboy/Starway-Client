@@ -9,6 +9,7 @@ using UnityEngine.UI;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
+using com.snowballs.SWHJ.client.view;
 using Unity.VisualScripting;
 using Cysharp.Threading.Tasks;
 
@@ -188,9 +189,13 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
-                        CommonProcessController.PlayEffectSound("Ingame", 6);
-                        CommonProcessController.MuteEffectSound("Ingame", 0);
-                        
+                        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame 
+                            && !PopupRoot.Instance.IsPopupExist())
+                        {
+                            CommonProcessController.PlayEffectSound("Ingame", 6);
+                            CommonProcessController.MuteEffectSound("Ingame", 0);
+                        }
+
                         CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
@@ -204,9 +209,13 @@ public class BlockController : BaseController
                 }
                 break;
             case BlockType.PaperPlane:
-                CommonProcessController.MuteEffectSound("Ingame", 0);
-                CommonProcessController.PlayEffectSound("Ingame", 8);
-                
+                if (SceneController.currentSceneSceneId == SceneController.Scene.InGame 
+                    && !PopupRoot.Instance.IsPopupExist())
+                {
+                    CommonProcessController.MuteEffectSound("Ingame", 0);
+                    CommonProcessController.PlayEffectSound("Ingame", 8);
+                }
+
                 prefabCreation = IngameEffectPrefabLoader.Instance
                     .GetBlockCreatePrefab(block.type);
                 GameObject airplaneObj = null;
@@ -255,9 +264,13 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO :
-                        CommonProcessController.MuteEffectSound("Ingame", 0);
-                        CommonProcessController.PlayEffectSound("Ingame", 3);
-                        
+                        if (SceneController.currentSceneSceneId == SceneController.Scene.InGame && 
+                            !PopupRoot.Instance.IsPopupExist())
+                        {
+                            CommonProcessController.MuteEffectSound("Ingame", 0);
+                            CommonProcessController.PlayEffectSound("Ingame", 3);
+                        }
+
                         CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
