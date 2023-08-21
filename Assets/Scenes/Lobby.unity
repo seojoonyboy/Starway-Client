@@ -12971,8 +12971,8 @@ MonoBehaviour:
   box: {fileID: 1610341116}
   particle: {fileID: 7361078655253470805}
   rankImage:
-  - {fileID: 21300000, guid: d9d37ce29afbc344d9c9f7cfb0791dab, type: 3}
-  - {fileID: 21300000, guid: 47d72f9d5f42dd24384f98b69f3e9f54, type: 3}
+  - {fileID: 21300000, guid: 861e53e167fc8ca44800a04b940f9e76, type: 3}
+  - {fileID: 21300000, guid: 5bec0bd60186dbd49869c2852d891c54, type: 3}
   rank_img: {fileID: 2007725616}
   plus: {x: 0, y: 700, z: 0}
 --- !u!222 &973389365
