@@ -24,6 +24,10 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioSource[] shootingStarChannel;
     [SerializeField] private AudioSource[] missionBlockChannel;
     [SerializeField] private AudioSource[] normalBlockChannel;
+    
+    [SerializeField] private AudioSource[] lobbyRankBtnChannel;
+    [SerializeField] private AudioSource[] menuBtnChannel;
+    [SerializeField] private AudioSource[] playBtnChannel;
 
     [SerializeField] private AudioSource audioVoice;
     [SerializeField] private AudioClip[] audioVoiceClips;
@@ -134,12 +138,13 @@ public class AudioController : MonoBehaviour
                 case SceneController.Scene.Lobby:
                 case SceneController.Scene.SelectCard:
                 case SceneController.Scene.Shop:
-
                     if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
                     {
                         audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
                         audioBGM.Play();
                     }
+                    
+                    this.SetBgmMixerVolume(-4);
                     audioBGM.volume = 0.5f;
                     break;
 
@@ -473,7 +478,22 @@ public class AudioController : MonoBehaviour
         }
         else
         {
-            targetChannel = audioSoundEffects;
+            if (sheetName == "Lobby" && id == 1)
+            {
+                targetChannel = this.menuBtnChannel;
+            }
+            else if (sheetName == "Lobby" && id == 2)
+            {
+                targetChannel = this.playBtnChannel;
+            }
+            else if (sheetName == "Lobby" && id == 3)
+            {
+                targetChannel = this.lobbyRankBtnChannel;
+            }
+            else
+            {
+                targetChannel = audioSoundEffects;   
+            }
         }
 
         if (targetChannel != null)
