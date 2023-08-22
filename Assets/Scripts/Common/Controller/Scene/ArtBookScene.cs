@@ -239,7 +239,9 @@ namespace com.snowballs.SWHJ.presenter
                             this.artBookView.Top.gameObject.SetActive(false);
                             this.artBookView.Bottom.gameObject.SetActive(false);
                             this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
-                            this.artBookView.ArtBookAllView.gameObject.SetActive(false);
+                            // Esc 예외처리
+                            InitEnjoyHideObj();
+                            
                             this.artBookView.ArtBookEnjoyView.Refresh();
 
                             var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
@@ -296,6 +298,9 @@ namespace com.snowballs.SWHJ.presenter
                             this.artBookView.Top.gameObject.SetActive(false);
                             this.artBookView.Bottom.gameObject.SetActive(false);
                             this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
+                            // Esc 예외처리
+                            InitEnjoyHideObj();
+                            
                             this.artBookView.ArtBookAllView.gameObject.SetActive(false);
 
                             this.artBookView.ArtBookEnjoyView.Refresh();
@@ -988,6 +993,23 @@ namespace com.snowballs.SWHJ.presenter
             return param;
         }
 
+        void InitEnjoyHideObj()
+        {
+            if (hideList.Count > 0 && hideList != null)
+            {
+                // Esc 예외처리
+                foreach (var initObj in hideList)
+                {
+                    initObj.SetActive(true);
+                }
+            }
+
+            if (this.artBookView.ArtBookEnjoyView != null && this.artBookView.ArtBookEnjoyView.UnHideObj != null)
+            {
+                this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(false);
+            }
+        }
+
         void OnSpecial(GameObject go)
         {
             this.SetMainSpecialMagazine(true);
@@ -1269,15 +1291,16 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         void OnHideUI(GameObject go)
-        {
-            foreach (Transform child in this.artBookView.ArtBookEnjoyView.transform)
+        { 
+            // 0이면 추가 해주고
+            AddHideList();
+            
+            // Add에서 예외를 처리해주니 hideList가 비어 있는 경우는 없다.
+            foreach (var list in this.hideList)
             {
-                if (child.name != "Scroller" && child.gameObject.activeSelf)
-                {
-                    this.hideList.Add(child.gameObject);
-                    child.gameObject.SetActive(false);
-                }
+                list.SetActive(false);
             }
+            
             this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(true);
         }
 
@@ -1288,7 +1311,21 @@ namespace com.snowballs.SWHJ.presenter
                 child.SetActive(true);
             }
             this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(false);
-            this.hideList.Clear();
+        }
+
+        void AddHideList()
+        {
+            if (this.hideList.Count <= 0)
+            {
+                foreach (Transform child in this.artBookView.ArtBookEnjoyView.transform)
+                {
+                    if (child.name != "Scroller" && child.gameObject.activeSelf)
+                    {
+                        // 한번만 추가
+                        this.hideList.Add(child.gameObject);
+                    }
+                }
+            }
         }
 
         void OnPicture(GameObject go)

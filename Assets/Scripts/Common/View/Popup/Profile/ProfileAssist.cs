@@ -17,6 +17,7 @@ public class ProfileAssist
     public static Assist instance;
     
     private ProfileSortType state = ProfileSortType.ProfileNone;
+    private int beforeEquipNum = -1;
 
     // 전체 데이터 리스트
     private List<ProfileSon> profilePools = new ();
@@ -86,6 +87,14 @@ public class ProfileAssist
             {
                 // 서버통신
                 ProcessTapjoy();
+            }
+            else
+            {
+                if (beforeEquipNum != -1)
+                {
+                    // Esc 예외처리
+                    GameStorage.PlayerStorage.PlayerDto.profile = beforeEquipNum;
+                }
             }
             this.Complete(result.isOnOk);
         }, (_) =>
@@ -179,6 +188,7 @@ public class ProfileAssist
         {
             dataInfo.isEquipped = false;
         }
+        beforeEquipNum = GameStorage.PlayerStorage.PlayerDto.profile;
 
         var targetIndex = this.profilePools.FindIndex(target => target.Code.Equals(param.profileCode));
         GameStorage.PlayerStorage.PlayerDto.profile = this.profilePools[targetIndex].Code;

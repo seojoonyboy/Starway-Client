@@ -16,6 +16,8 @@ namespace com.snowballs.SWHJ.client.view
         public static Assist instance;
 
         private SortType state = SortType.IdCardNone;
+
+        private int beforeEquipNum = -1;
         
         // 전체 데이터 리스트
         private List<IDCardInfoSon> idCardPools = new ();
@@ -80,6 +82,14 @@ namespace com.snowballs.SWHJ.client.view
                 {
                     // 서버 통신
                     this.ProcessTapjoy();
+                }
+                else
+                {
+                    if (beforeEquipNum != -1)
+                    {
+                        // Esc 예외처리
+                        GameStorage.PlayerStorage.PlayerDto.idCard = beforeEquipNum;
+                    }
                 }
                 this.Complete(result.isOnOk);
             }, (_) =>
@@ -174,6 +184,7 @@ namespace com.snowballs.SWHJ.client.view
             {
                 dataInfo.isEquipped = false;
             }
+            beforeEquipNum = GameStorage.PlayerStorage.PlayerDto.idCard;
             // 장착된 카드 데이터 변경
             var targetIndex = this.idCardPools.FindIndex(target => target.Code.Equals(param.idCode));
             GameStorage.PlayerStorage.PlayerDto.idCard = this.idCardPools[targetIndex].Code;
