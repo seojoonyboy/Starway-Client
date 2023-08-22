@@ -28,6 +28,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
 using Random = UnityEngine.Random;
+using Scene = UnityEngine.SceneManagement.Scene;
 
 public class InGameController : BaseController
 {
@@ -1290,17 +1291,14 @@ public class InGameController : BaseController
                 {
                     //로비로 이동
                     IngameDesPopup.Params p = new IngameDesPopup.Params();
-                    p.interval = 2f;
+                    p.nextScene = SceneController.Scene.Lobby;
+                    p.interval = 4f;
                     p.imagePath = imagePath;
                     p.isLockBackButton = true;
 
                     Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                     {
-                        SceneController.OpenScene(SceneController.Scene.Lobby, () =>
-                        {
-                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
-                        });
-
+                        GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                         GameScene.Instance.UnLockBackButton();
                         Input.multiTouchEnabled = true;
                     });
@@ -1613,20 +1611,16 @@ public class InGameController : BaseController
                                 {
                                     //로비로 이동
                                     IngameDesPopup.Params p = new IngameDesPopup.Params();
-                                    p.interval = -1f;
+                                    p.nextScene = SceneController.Scene.Lobby;
+                                    p.interval = 4f;
                                     p.stageLevel = selectedScoreStageDto.code;
                                     p.imagePath = imagePath;
                                     p.isLockBackButton = true;
 
-                                    Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
-                                    {
-
-                                    }, (popup) =>
+                                    Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) => { }, (popup) =>
                                     {
                                         CoroutineTaskManager.AddTask(WaitTask(2f, () =>
                                         {
-                                            SceneController.OpenScene(SceneController.Scene.Lobby, () => { popup.Close();  });
-
                                             GameScene.Instance.UnLockBackButton();
                                             Input.multiTouchEnabled = true;
                                         }));
@@ -1875,9 +1869,21 @@ public class InGameController : BaseController
                 }
                 else
                 {
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
-                    GameScene.Instance.UnLockBackButton();
-                    Input.multiTouchEnabled = true;
+                    int loadingImageIndex = UnityEngine.Random.Range(1, 16);
+                    var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                    
+                    IngameDesPopup.Params ingameDescPopup = new IngameDesPopup.Params();
+                    ingameDescPopup.nextScene = SceneController.Scene.Lobby;
+                    ingameDescPopup.interval = 1f;
+                    ingameDescPopup.stageLevel = selectedScoreStageDto.stage;
+                    ingameDescPopup.imagePath = imagePath;
+                    ingameDescPopup.isLockBackButton = true;
+                    
+                    Popup.Load("Loading/IngameLoadingPopup", ingameDescPopup, (popup, result) => { }, (popup) =>
+                    {
+                        GameScene.Instance.UnLockBackButton();
+                        Input.multiTouchEnabled = true;
+                    });
                 }
             });
         }));

@@ -1,12 +1,7 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.IO;
 using com.snowballs.SWHJ.client.view;
-using Snowballs.Sheets;
 using UnityEngine;
 using UnityEngine.UI;
-using Random = UnityEngine.Random;
 
 public class IngameDesPopup : Popup
 {
@@ -18,6 +13,8 @@ public class IngameDesPopup : Popup
     
     public new class Params : Popup.Params
     {
+        public SceneController.Scene nextScene = SceneController.Scene.EntryScene;
+        
         public float interval = 1.0f;
         public int stageLevel = 0;
         public WWWFile.DownloadPath imagePath;
@@ -33,9 +30,18 @@ public class IngameDesPopup : Popup
         
         bgImage.SetTexture(p.imagePath, true);
 
-        if(p.interval >= 0)
-        this._coroutine =
-            CoroutineTaskManager.AddTask(this.AutoClickAfter(p.interval));
+        if (p.nextScene != SceneController.Scene.EntryScene)
+        {
+            SceneController.OpenScene(p.nextScene, () =>
+            {
+                this._coroutine = CoroutineTaskManager.AddTask(this.AutoClickAfter(1));
+            });
+        }
+        else
+        {
+            if(p.interval >= 0)
+                this._coroutine = CoroutineTaskManager.AddTask(this.AutoClickAfter(p.interval));
+        }
     }
 
     IEnumerator AutoClickAfter(float interval)
