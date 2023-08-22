@@ -167,6 +167,8 @@ public class ResultFailPopup : Popup
 
     public override void OnTriggerOk()
     {
+        CommonProcessController.PlayButtonSound();
+        
         bool[] isSelected = new bool[3]{ false, false, false };
         for (int i = 0; i < this.boosterItemViews.Length; i++)
         {
@@ -379,6 +381,7 @@ public class ResultFailPopup : Popup
                                 CommonProcessController.TrackEvent("StagePlay", "try_stage", CommonProcessController.GetModeString(InGameController.selectedStageDto.mode), InGameController.selectedStageDto.level.ToString(), 1);
 
                                 //모달을 닫는다.
+                                this.result.needSound = false;
                                 base.OnTriggerOk();
                             }
                             else
