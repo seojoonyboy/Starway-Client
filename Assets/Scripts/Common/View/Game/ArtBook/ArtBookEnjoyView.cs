@@ -17,6 +17,8 @@ namespace com.snowballs.SWHJ.client.view
             All,
             Message,
             SetOnLobby,
+            HideUI,
+            UnHideUI,
         }
 
         public class Params
@@ -93,6 +95,10 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text allButtonText;
         [SerializeField] private TMP_Text messageButtonText;
 
+        [SerializeField] private GameObject unHideObj;
+
+        public GameObject UnHideObj => this.unHideObj; 
+        
 
         bool isInit = false;
         public override void Refresh()
@@ -283,6 +289,20 @@ namespace com.snowballs.SWHJ.client.view
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.SetLobbyBackground);
 
             this.DoEvent(EVENT.SetOnLobby, go);
+        }
+
+        public void OnClickHideUI(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            
+            this.DoEvent(EVENT.HideUI, go);
+        }
+        
+        public void OnClickUnHideUI(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            
+            this.DoEvent(EVENT.UnHideUI, go);
         }
     }
 }
