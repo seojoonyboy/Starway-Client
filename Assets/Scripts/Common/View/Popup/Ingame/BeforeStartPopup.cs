@@ -91,6 +91,8 @@ public class BeforeStartPopup : Popup
 
     public override void OnOpen()
     {
+        this.InitLocalizeTextSettings();
+        
         this.viewMode = GoodsView.ViewMode.HeartGoldDia;
         
         Input.multiTouchEnabled = false;
@@ -178,6 +180,29 @@ public class BeforeStartPopup : Popup
                         AtCHALLENGE();
                         break;
                 }
+                break;
+        }
+    }
+
+    private void InitLocalizeTextSettings()
+    {
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                if (GameStorage.PlayerStorage.Locale == "kr")
+                {
+                    this.levelHeaderText.GetComponent<RectTransform>().sizeDelta = new Vector2(
+                        218.0f,
+                        70.66f
+                    );
+                }
+                break;
+            
+            default:
+                this.levelHeaderText.GetComponent<RectTransform>().sizeDelta = new Vector2(
+                    214.0f,
+                    70.66f
+                );
                 break;
         }
     }
