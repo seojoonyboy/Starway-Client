@@ -89,6 +89,15 @@ public class IngameCardSmallView : CardView
         this.inGameController = p.ingameController;
         
         BroadcastTunnel<string, int>.Add("com.snowballs.UseSkillCard", this.OnCardSkillUse);
+        BroadcastTunnel<string, int>.Add("com.snowballs.CancelSkillCard", this.OnCancelCardSkill);
+    }
+
+    private void OnCancelCardSkill(int cardSlotIndex)
+    {
+        if (cardSlotIndex == this._params.cardSlotIndex)
+        {
+            this.CancelGrayCard();
+        }
     }
 
     private void OnCardSkillUse(int cardSlotIndex)
@@ -189,6 +198,21 @@ public class IngameCardSmallView : CardView
         this.RT.material = this.inGameController.MaterialGrey;
         this.LB.material = this.inGameController.MaterialGrey;
         this.RB.material = this.inGameController.MaterialGrey;
+    }
+
+    private void CancelGrayCard()
+    {
+        if(this == null) return;
+        
+        this.skillIcon.material = null;
+        this.background.material = null;
+        this.backgroundSub.material = null;
+        this.artist.material = null;
+        this.decoration.material = null;
+        this.LT.material = null;
+        this.RT.material = null;
+        this.LB.material = null;
+        this.RB.material = null;
     }
 
     public string GetCardSkillDesc()
