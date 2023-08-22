@@ -63,6 +63,8 @@ public class GoodsEffects : MonoBehaviour
     /// <param name="onFinished"></param>
     public void GoodsAnimate(int amount, TailEffectType goods,float duration, Vector3 start , Vector3 end , Action onFinished = null)
     {
+        canEffect = true;
+        
         duration /= 2;
         if (duration < 1) duration = 1;
         
@@ -171,6 +173,13 @@ public class GoodsEffects : MonoBehaviour
                     .Append(targetObj.transform.DOLocalMoveX(arrivalPos.x, 0.5f).SetEase(Ease.InQuad))
                     .Join(targetObj.transform.DOLocalMoveY(arrivalPos.y, 0.5f).SetEase(Ease.OutQuad))
                     .SetDelay(0.1f * i)
+                    .OnUpdate(() =>
+                    {
+                        if (!canEffect)
+                        {
+                            sequence.Complete();
+                        }
+                    })
                     .OnComplete(() =>
                     {
                         Destroy(dummyRectStart);
@@ -210,5 +219,11 @@ public class GoodsEffects : MonoBehaviour
                     });
             }
         }
+    }
+
+    private bool canEffect = true;
+    public void StopGoodsEffect()
+    {
+        canEffect = false;
     }
 }

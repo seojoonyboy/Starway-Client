@@ -131,6 +131,8 @@ public class SceneController : MonoBehaviour
             SceneController.openCallback();
         
         ChangeTopView(scene);
+
+        if (scene != Scene.Lobby) { GoodsEffects.instance.StopGoodsEffect(); }
     }
 
     private static void ChangeTopView(Scene scene)

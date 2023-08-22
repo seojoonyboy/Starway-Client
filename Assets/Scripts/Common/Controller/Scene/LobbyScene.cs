@@ -954,16 +954,12 @@ namespace com.snowballs.SWHJ.presenter
         {
             LobbyView lobbyView = this.mainSceneView as LobbyView;
             this.OpenBeforeStartPopup();
-            
-            // if (lobbyView != null)
-            //     lobbyView.StartButtonObj.GetComponent<LobbyStageButtonView>().OnClickStartButton(() =>
-            //     {
-            //         this.OpenBeforeStartPopup();
-            //     });
         }
 
         private void OpenBeforeStartPopup()
         {
+            GoodsEffects.instance.StopGoodsEffect();
+            
             InGameController.isScoreModeSelected = false;
             InGameController.isTestStageMode = false;
             

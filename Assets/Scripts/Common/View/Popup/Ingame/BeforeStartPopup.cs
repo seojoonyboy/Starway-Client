@@ -14,8 +14,6 @@ using Snowballs.Util;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
-using com.snowballs.SWHJ.Foundation;
 
 public class BeforeStartPopup : Popup
 {

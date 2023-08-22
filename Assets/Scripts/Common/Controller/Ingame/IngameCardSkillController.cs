@@ -218,6 +218,8 @@ namespace com.snowballs.Controller
                             
                             //포커스 상태 종료
                             this.ingameController.SkillFocusModeOff();
+                            
+                            BroadcastTunnel<string, int>.Notify("com.snowballs.UseSkillCard", args.cardSlotIndex);
                         }
                     );
                 }
@@ -228,7 +230,7 @@ namespace com.snowballs.Controller
                     this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
                     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
                     
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.UseSkillCard", args.cardSlotIndex);
+                    BroadcastTunnel<string, int>.Notify("com.snowballs.CancelSkillCard", args.cardSlotIndex);
                     this.ingameController.SkillFocusModeOff();
                 }
             }
