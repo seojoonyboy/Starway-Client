@@ -26,6 +26,9 @@ namespace com.snowballs.SWHJ.presenter
 
         List<SpecialMagazinePicture> OpenSpecialPictureList = new List<SpecialMagazinePicture>();
 
+        // UI를 숨기기 전의 상태를 기억하기 위해서
+        private List<GameObject> hideList = new();
+
         public enum STATE
         {
             None = 0,
@@ -81,6 +84,8 @@ namespace com.snowballs.SWHJ.presenter
             this.artBookView.ArtBookEnjoyView.BindEvent(ArtBookEnjoyView.EVENT.All, (evt, arg) => { this.OnEnjoyAll((GameObject)arg); });
             this.artBookView.ArtBookEnjoyView.BindEvent(ArtBookEnjoyView.EVENT.Message, (evt, arg) => { this.OnEnjoyMessage((GameObject)arg); });
             this.artBookView.ArtBookEnjoyView.BindEvent(ArtBookEnjoyView.EVENT.SetOnLobby, (evt, arg) => { this.OnEnjoySetOnLobby((GameObject)arg); });
+            this.artBookView.ArtBookEnjoyView.BindEvent(ArtBookEnjoyView.EVENT.HideUI,(evt,arg)=> { this.OnHideUI((GameObject)arg); });
+            this.artBookView.ArtBookEnjoyView.BindEvent(ArtBookEnjoyView.EVENT.UnHideUI,(evt,arg)=> { this.OnUnHideUI((GameObject)arg); });
 
             this.artBookView.ArtBookAllView.BindEvent(ArtBookAllView.EVENT.Item, (evt, arg) => { this.OnPicture((GameObject)arg); });
             this.artBookView.ArtBookAllView.BindEvent(ArtBookAllView.EVENT.Back, (evt, arg) => { this.OnAllBack((GameObject)arg); });
@@ -235,7 +240,6 @@ namespace com.snowballs.SWHJ.presenter
                             this.artBookView.Bottom.gameObject.SetActive(false);
                             this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
                             this.artBookView.ArtBookAllView.gameObject.SetActive(false);
-
                             this.artBookView.ArtBookEnjoyView.Refresh();
 
                             var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
@@ -1262,6 +1266,29 @@ namespace com.snowballs.SWHJ.presenter
         {
 
             this.StateChange(STATE.All);
+        }
+
+        void OnHideUI(GameObject go)
+        {
+            foreach (Transform child in this.artBookView.ArtBookEnjoyView.transform)
+            {
+                if (child.name != "Scroller" && child.gameObject.activeSelf)
+                {
+                    this.hideList.Add(child.gameObject);
+                    child.gameObject.SetActive(false);
+                }
+            }
+            this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(true);
+        }
+
+        void OnUnHideUI(GameObject go)
+        {
+            foreach (GameObject child in this.hideList)
+            {
+                child.SetActive(true);
+            }
+            this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(false);
+            this.hideList.Clear();
         }
 
         void OnPicture(GameObject go)
