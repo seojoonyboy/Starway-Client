@@ -5,8 +5,6 @@ using System.Linq;
 
 using TMPro;
 using DG.Tweening;
-using Newtonsoft.Json.Linq;
-
 using UnityEngine;
 using UnityEngine.UI.Extensions;
 
@@ -20,7 +18,6 @@ using UnityEngine.UI;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
-using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.presenter;
 
 public class BeforeStartScoreModePopup : Popup
