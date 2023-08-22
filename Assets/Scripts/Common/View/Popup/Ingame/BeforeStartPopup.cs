@@ -600,6 +600,8 @@ public class BeforeStartPopup : Popup
 
     public void OnClickNormalConfirmBtn()
     {
+        CommonProcessController.PlayButtonSound();
+        
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
         Transform from = GameScene.Instance.GoodsView.HeartIconPos;
         Transform to = confirmButton.transform;
@@ -910,6 +912,7 @@ public class BeforeStartPopup : Popup
                         () =>
                         {
                             this.blockPanel.SetActive(false);
+                            this.result.needSound = false;
                             base.OnTriggerOk();
                         }
                     );

@@ -378,6 +378,14 @@ public class Popup : View
 
     private bool IsSoundExistPopup()
     {
+        if (this.GetType() == typeof(BeforeStartPopup))
+        {
+            return this.result.needSound;
+        }
+        else if (this.GetType() == typeof(ResultFailPopup))
+        {
+            return this.result.needSound;
+        }
         return this.GetType() != typeof(IngameDesPopup);
     }
 
