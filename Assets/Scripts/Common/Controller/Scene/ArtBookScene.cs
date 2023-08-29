@@ -1222,6 +1222,9 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnEnjoySetOnLobby(GameObject go)
         {
+            // 초기화
+            hideList.Clear();
+            
             int code = 0;
             MagazineKind kind = MagazineKind.STAGE;
             if (type == MagazineType.Level)
