@@ -240,8 +240,8 @@ namespace com.snowballs.SWHJ.presenter
                             this.artBookView.Bottom.gameObject.SetActive(false);
                             this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
                             // Esc 예외처리
-                            InitEnjoyHideObj();
-                            
+                            this.artBookView.ArtBookEnjoyView.RefreshHideUI(this.GetArtBookEnjoyParam(),this.hideList,false);
+
                             this.artBookView.ArtBookEnjoyView.Refresh();
 
                             var data = SBDataSheet.Instance.StageMagazineInfo[selectedMagazineCode];
@@ -299,8 +299,8 @@ namespace com.snowballs.SWHJ.presenter
                             this.artBookView.Bottom.gameObject.SetActive(false);
                             this.artBookView.ArtBookEnjoyView.gameObject.SetActive(true);
                             // Esc 예외처리
-                            InitEnjoyHideObj();
-                            
+                            this.artBookView.ArtBookEnjoyView.RefreshHideUI(this.GetArtBookEnjoyParam(),this.hideList,false);
+
                             this.artBookView.ArtBookAllView.gameObject.SetActive(false);
 
                             this.artBookView.ArtBookEnjoyView.Refresh();
@@ -991,23 +991,6 @@ namespace com.snowballs.SWHJ.presenter
             // param.trans = resolutionController.FixedBgRect;
 
             return param;
-        }
-
-        void InitEnjoyHideObj()
-        {
-            if (hideList.Count > 0 && hideList != null)
-            {
-                // Esc 예외처리
-                foreach (var initObj in hideList)
-                {
-                    initObj.SetActive(true);
-                }
-            }
-
-            if (this.artBookView.ArtBookEnjoyView != null && this.artBookView.ArtBookEnjoyView.UnHideObj != null)
-            {
-                this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(false);
-            }
         }
 
         void OnSpecial(GameObject go)
