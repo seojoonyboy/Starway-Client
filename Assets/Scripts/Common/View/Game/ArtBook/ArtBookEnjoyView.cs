@@ -119,10 +119,6 @@ namespace com.snowballs.SWHJ.client.view
 
             this.allButtonNew.SetActive(param.isAllButtonNew);
             
-
-            //this.onLobby.gameObject.SetActive(!param.isLobby);
-            //this.offLobby.gameObject.SetActive(param.isLobby);
-
             this.leftButton.interactable = param.isLeft;
             this.rightButton.interactable = param.isRight;
 
@@ -133,6 +129,21 @@ namespace com.snowballs.SWHJ.client.view
 
             this.lobbyBackgoundOnText.text = param.lobbybackgroundText;
             this.lobbyBackgoundIngText.text = param.lobbybackgroundIngText;
+        }
+
+        public void RefreshHideUI(Params param,List<GameObject> hideList,bool click)
+        {
+            foreach (var list in hideList)
+            {
+                list.SetActive(!click);
+            }
+
+            // 각각의 매거진 마다 개인적으로 적용 되는 것들
+            this.offLobby.SetActive(!click && param.isLobby);
+            this.onLobby.SetActive(!click && !param.isLobby);
+            this.newIcon.SetActive(!click && !param.isNew);
+
+            this.unHideObj.SetActive(click);
         }
 
         public void SetText(string allText, string messageText)
