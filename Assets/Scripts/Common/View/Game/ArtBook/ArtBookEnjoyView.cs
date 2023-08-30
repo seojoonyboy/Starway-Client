@@ -141,7 +141,7 @@ namespace com.snowballs.SWHJ.client.view
             // 각각의 매거진 마다 개인적으로 적용 되는 것들
             this.offLobby.SetActive(!click && param.isLobby);
             this.onLobby.SetActive(!click && !param.isLobby);
-            this.newIcon.SetActive(!click && !param.isNew);
+            this.newIcon.SetActive(!click && param.isNew);
 
             this.unHideObj.SetActive(click);
         }
