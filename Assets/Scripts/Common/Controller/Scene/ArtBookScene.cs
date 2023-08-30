@@ -1222,9 +1222,6 @@ namespace com.snowballs.SWHJ.presenter
 
         void OnEnjoySetOnLobby(GameObject go)
         {
-            // 초기화
-            hideList.Clear();
-            
             int code = 0;
             MagazineKind kind = MagazineKind.STAGE;
             if (type == MagazineType.Level)
@@ -1294,26 +1291,15 @@ namespace com.snowballs.SWHJ.presenter
         }
 
         void OnHideUI(GameObject go)
-        { 
-            // 0이면 추가 해주고
+        {
             AddHideList();
             
-            // Add에서 예외를 처리해주니 hideList가 비어 있는 경우는 없다.
-            foreach (var list in this.hideList)
-            {
-                list.SetActive(false);
-            }
-            
-            this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(true);
+            this.artBookView.ArtBookEnjoyView.RefreshHideUI(this.GetArtBookEnjoyParam(),this.hideList,true);
         }
 
         void OnUnHideUI(GameObject go)
         {
-            foreach (GameObject child in this.hideList)
-            {
-                child.SetActive(true);
-            }
-            this.artBookView.ArtBookEnjoyView.UnHideObj.SetActive(false);
+            this.artBookView.ArtBookEnjoyView.RefreshHideUI(this.GetArtBookEnjoyParam(),this.hideList,false);
         }
 
         void AddHideList()
