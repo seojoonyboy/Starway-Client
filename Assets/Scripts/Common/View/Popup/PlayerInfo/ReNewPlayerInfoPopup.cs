@@ -26,6 +26,7 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private TextMeshProUGUI leaderCardHeaderText, magazineHeaderText;
     [SerializeField] private TextMeshProUGUI haveCardNumberText;
 
+    [SerializeField] private GameObject businessCardIDefalut;               //SWAT
     [SerializeField] private GameObject businessCardImage;
 
     [SerializeField] private RoundPortraitView portraitView;
@@ -35,6 +36,7 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
     
+    [SerializeField] private GameObject SceneAppearEffectImage;             //SWAT
     [SerializeField] private Sprite nameCardBasicSprite;
 
     public new class Params : Popup.Params
@@ -96,10 +98,30 @@ public class ReNewPlayerInfoPopup : Popup
         if(pB.idCard != null)
         {
             this.businessCardImage.GetComponent<RawImage>().SetTexture(pB.idCard);
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    break;
+                
+                default:
+                    this.businessCardIDefalut.gameObject.SetActive(false);
+                    break;
+            }
         }
         else
         {
-            businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
+                    break;
+                
+                default:
+                    this.businessCardImage.gameObject.SetActive(false);
+                    this.businessCardIDefalut.gameObject.SetActive(true);
+                    break;
+            }
             //this.businessCardImage.gameObject.SetActive(false);
         }
 
@@ -149,6 +171,16 @@ public class ReNewPlayerInfoPopup : Popup
         {
             this.magazineOn.gameObject.SetActive(false);
             this.magazineOff.gameObject.SetActive(true);
+        }
+
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                break;
+            
+            default:
+                MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
+                break;
         }
     }
 

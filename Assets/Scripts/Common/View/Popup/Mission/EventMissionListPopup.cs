@@ -45,6 +45,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
 
+    [SerializeField] private Image MissionScroll_Image;                     //SWAT
+
+    [SerializeField] private Sprite[] missionScrollImage;                   //SWAT
+
     EventMissionInfoPopup _eventMissionInfoPopup;
     
     float scrollPosition;
@@ -106,7 +110,16 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         {
             missionList.SetActive(false);
             this.scroller.GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
-            this.scroller.GetComponent<RectTransform>().offsetMax = new Vector2(0, 120);          
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    this.scroller.GetComponent<RectTransform>().offsetMax = new Vector2(0, 120);
+                    break;
+                
+                default:
+                    this.scroller.GetComponent<RectTransform>().offsetMax = new Vector2(0, 200);
+                    break;
+            }
         }
         else
         {
@@ -135,18 +148,24 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
         receivableText.text = LocaleController.GetMissionLocale(13);
         notAchieveText.text = LocaleController.GetMissionLocale(13);
 
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        
         switch (pB.rewardstatus)
         {
             case MissionStatusType.NotAchieve:
+                if(!isKwonEunbi){ MissionScroll_Image.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
+                if(!isKwonEunbi){ MissionScroll_Image.sprite = missionScrollImage[0]; }
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
+                if(!isKwonEunbi){ MissionScroll_Image.sprite = missionScrollImage[2]; }
                 ToggleButton(completButton);
                 break;
             default:
+                if(!isKwonEunbi){ MissionScroll_Image.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
         }

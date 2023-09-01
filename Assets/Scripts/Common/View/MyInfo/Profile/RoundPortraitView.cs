@@ -28,7 +28,18 @@ namespace com.snowballs.SWHJ.view
             if (p.mainImage != null)
                 this.mainImage.texture = p.mainImage;
             else
-                this.mainImage.texture = Resources.Load("NewUI_StarWay/06.LobbyUI/lobby_profile") as Texture2D;
+            {
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        this.mainImage.texture = Resources.Load("NewUI_StarWay/06.LobbyUI/lobby_profile") as Texture2D;
+                        break;
+                    
+                    default:
+                        this.mainImage.texture = Resources.Load("New_UI/10.lobby/dummy_profile") as Texture2D;
+                        break;
+                }
+            }
 
             if (p.frameImage != null)
                 this.frameImage.texture = p.frameImage;

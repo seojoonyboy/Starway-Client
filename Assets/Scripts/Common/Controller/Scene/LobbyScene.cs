@@ -182,8 +182,13 @@ namespace com.snowballs.SWHJ.presenter
                     break;
             }
 
-
-            LanguageRank(GameStorage.UserAccountLanguage);
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    LanguageRank(GameStorage.UserAccountLanguage);
+                    break;
+            }
+            
             this.CheckScoreModeButtonState();
             
             LobbyView lobbyView = mainSceneView as LobbyView;

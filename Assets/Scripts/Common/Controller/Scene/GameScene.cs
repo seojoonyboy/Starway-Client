@@ -659,7 +659,17 @@ namespace com.snowballs.SWHJ.presenter
             }
             else
             {
-                this.lobbyTexture = Resources.Load<Texture2D>("NewUI_StarWay/06.LobbyUI/default_bg");
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        this.lobbyTexture = Resources.Load<Texture2D>("NewUI_StarWay/06.LobbyUI/default_bg");
+                        break;
+                    
+                    default:
+                        this.lobbyTexture = Resources.Load<Texture2D>("New_UI/10.lobby/default_bg");
+                        break;
+                }
+                
                 if (callback != null)
                     callback();
                 isEffect = true;

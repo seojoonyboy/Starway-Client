@@ -102,7 +102,6 @@ public class RankingItemView : EnhancedScrollerCellView
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-
                 break;
 
             default:
@@ -215,7 +214,7 @@ public class RankingItemView : EnhancedScrollerCellView
                     this.ranking.Show();
                     if(result.isOnX)
                     {
-                        // kill¿ª µ˚∑Œ «ÿ¡÷∞Ì¿÷æÓº≠ ..
+                        // killÏùÑ Îî∞Î°ú Ìï¥Ï£ºÍ≥†ÏûàÏñ¥ÏÑú ..
                         //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
                     }
                 });

@@ -783,20 +783,9 @@ public class BlockController : BaseController
             await UniTask.NextFrame();
 
         } finally {
-            switch (CommonProcessController.GetNameString())
-            {
-                case CommonProcessController.KWONEUNBIINFO:
-                    this.block.state = BlockState.Fixed;
-                    IngameBlockPoolController.CheckFirstBlock(this.block);
-                    IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
-                    break;
-                default:
-                    this.block.state = prevState;
-                    // this.stage.RemoveBlock(me);
-                    if (!this.IsDestroyed())
-                        Destroy(this.gameObject);
-                    break;
-            }
+            this.block.state = BlockState.Fixed;
+            IngameBlockPoolController.CheckFirstBlock(this.block);
+            IngameBlockPoolController.ReleaseNormalBlock(this.gameObject);
         }
     }
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 
@@ -17,7 +18,9 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
 
     [SerializeField] private RankingItemView myRankView;
-    [SerializeField] private TextMeshProUGUI overallRanking;
+    [SerializeField] private GameObject sceneAppearEffectImage;                 //SWAT
+    [SerializeField] private GameObject blur;                                   //SWAT
+    [SerializeField] private TextMeshProUGUI overallRanking;                    //SWEB
     //[SerializeField] private GameObject blur;
 
 
@@ -27,10 +30,31 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         public RankDto rankDto;
     }
     
+    private void Start()
+    {
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                break;
+            
+            default:
+                MoveEffect.PopupFadeEffect(sceneAppearEffectImage,1f);
+                break;
+        }
+    }
+    
     public override void OnOpen()
     {
-        this.InitLocalizeTextSettings();
-        
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.InitLocalizeTextSettings();
+                break;
+            
+            default:
+                break;
+        }
+
         base.OnOpen();
         
         scroller.Delegate = this;
@@ -65,7 +89,12 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         
         this.myRankView.SetData(myItem, this);
 
-        this.overallRanking.text = LocaleController.GetSystemLocale(40001);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.overallRanking.text = LocaleController.GetSystemLocale(40001);       
+                break;
+        }
         
         //1 ~ 100 랭킹 정보
         _data = new List<Item>();
@@ -74,8 +103,15 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         {
             if(players.Length > 10)
             {
-                // if(blur != null)
-                //     blur.gameObject.SetActive(true);
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        break;
+                    
+                    default:
+                        if(blur != null) blur.gameObject.SetActive(true);
+                        break;
+                }
             }
             for (int i = 0; i < players.Length; i++)
             {

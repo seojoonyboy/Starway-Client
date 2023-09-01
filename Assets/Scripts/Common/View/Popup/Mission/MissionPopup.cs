@@ -61,6 +61,10 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI dailyText;
     [SerializeField] private TextMeshProUGUI weeklyText;
 
+    [SerializeField] private Image MissionScroll_Image;                         //SWAT
+
+    [SerializeField] private Sprite[] missionScrollImage;                       //SWAT
+    
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] private GameObject dailyNewMark, weeklyNewMark;
@@ -112,6 +116,8 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         public string tap_daily;
         public string tap_weekly;
     }
+    
+    bool sad = false;
     
     public override void OnOpen()
     {        
@@ -165,19 +171,24 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         dailyText.text = pB.tap_daily;
         weeklyText.text = pB.tap_weekly;
 
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
 
         switch (pB.rewardstatus)
         {
             case MissionStatusType.NotAchieve:
+                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
+                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[0]; }
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
+                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[2]; }
                 ToggleButton(completButton);
                 break;
             default:
+                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
         }

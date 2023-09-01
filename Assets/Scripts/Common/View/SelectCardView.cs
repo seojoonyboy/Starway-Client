@@ -21,7 +21,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image goodsOne;
         [SerializeField] private SpriteMulti goodsOneSprites;
         [SerializeField] private TMP_Text valueOneTitle;
-        [SerializeField] private TMP_Text valueOneTitle_shadow;
+        [SerializeField] private TMP_Text valueOneTitle_shadow;             //SWEB
         [SerializeField] private TMP_Text valueOne;
 
         [SerializeField] private GameObject subscriptionGacha;
@@ -30,7 +30,7 @@ namespace com.snowballs.SWHJ.client.view
 
         [SerializeField] private GameObject adGacha;
         [SerializeField] private TMP_Text adTitle;
-        [SerializeField] private TMP_Text adTitle_shadow;
+        [SerializeField] private TMP_Text adTitle_shadow;                   //SWEB
         [SerializeField] private TMP_Text adText;
 
         [SerializeField] private Image addOneImage;
@@ -45,7 +45,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private Image goodsTen;
         [SerializeField] private SpriteMulti goodsTenSprites;
         [SerializeField] private TMP_Text valueTenTitle;
-        [SerializeField] private TMP_Text valueTenTitle_shadow;
+        [SerializeField] private TMP_Text valueTenTitle_shadow;             //SWEB
         [SerializeField] private TMP_Text valueTenSubTitle;
         [SerializeField] private TMP_Text valueTen;
 
@@ -186,15 +186,13 @@ namespace com.snowballs.SWHJ.client.view
             }
 
             this.adTitle.text = this.subscriptionTitle.text = param.valueOneTitle;
-            this.adTitle_shadow.text = this.subscriptionTitle.text = param.valueOneTitle;
             this.adText.text = this.subscriptionText.text = param.subscriptionText;
 
             this.tenDesc.text = param.tenDesc;
 
             this.valueOneTitle.text = param.valueOneTitle;
-            this.valueOneTitle_shadow.text = param.valueOneTitle;
             this.valueTenTitle.text = param.valueTenTitle;
-            this.valueTenTitle_shadow.text = param.valueTenTitle;
+            
             this.valueTenSubTitle.text = param.valueTenSubTitle;
             this.detailText.text = param.detailText;
 
@@ -203,6 +201,21 @@ namespace com.snowballs.SWHJ.client.view
 
             this.valueOne.text = param.valueOne;
             this.valueTen.text = param.valueTen;
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    this.adTitle_shadow.text = this.subscriptionTitle.text = param.valueOneTitle;
+                    
+                    this.valueOneTitle_shadow.text = param.valueOneTitle;
+                    this.valueTenTitle_shadow.text = param.valueTenTitle;
+                    break;
+                
+                default:
+                    this.addOneValue.text = param.addValueOne;
+                    this.addTenValue.text = param.addValueTen;
+                    break;
+            }
         }
 
         public void OnClickBack(GameObject go)
@@ -265,9 +278,7 @@ namespace com.snowballs.SWHJ.client.view
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
-
                     this.videoPlayer.clip = this.whiteVideo;
-
                     break;
 
                 default:

@@ -36,6 +36,8 @@ public class MissionItemView : EnhancedScrollerCellView
     [SerializeField] private GameObject newMark;
     [SerializeField] GameObject receivableButton, notAchieveButton, completButton;
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
+    [SerializeField] Sprite[] missionScrollImage;                           //SWAT
+    [SerializeField] Image missionScrollStatusImage;                        //SWAT
     [SerializeField] private TextMeshProUGUI progressValue;
 
     public SelectedDelegate selected;
@@ -92,18 +94,24 @@ public class MissionItemView : EnhancedScrollerCellView
         this.notAchieveText.text = LocaleController.GetMissionLocale(13);
         this.receivableText.text = LocaleController.GetMissionLocale(13);
 
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[0]; }
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[2]; }
                 ToggleButton(completButton);
                 break;
             default:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
         }

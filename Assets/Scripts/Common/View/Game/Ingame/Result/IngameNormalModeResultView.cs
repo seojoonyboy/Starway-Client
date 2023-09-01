@@ -18,9 +18,9 @@ namespace com.snowballs.SWHJ.client.view.ingame
         [SerializeField] private GameObject normalClearAnimObj;
         [SerializeField] private Animator normalClearAnimator;
 
-        [SerializeField] private RawImage bgImage;
+        [SerializeField] private RawImage bgImage;                              //SWEB
         [SerializeField] private RectTransform bgRect;
-        [SerializeField] private List<Canvas> sortingImageCanvasList;
+        [SerializeField] private List<Canvas> sortingImageCanvasList;           //SWEB
         
         private const float bgWidth = 1661.0f;
         private const float bgHeight = 1920.0f;
@@ -41,8 +41,14 @@ namespace com.snowballs.SWHJ.client.view.ingame
             this.InitLocales();
             this.InitScores(p);
             this.InitBg();
-            this.InitSortingLayer();
-            
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    this.InitSortingLayer();
+                    break;
+            }
+
             touchToExitText
                 .DOColor(
                     new Color32(255, 255, 255, 0), 1.0f)
@@ -52,12 +58,20 @@ namespace com.snowballs.SWHJ.client.view.ingame
 
         private void InitBg()
         {
-            int systemResourceCode = 50;
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    int systemResourceCode = 50;
 
-            var downloadPath = TextureController
-                .GetTexturePath(SBDataSheet.Instance.SystemResource[systemResourceCode]);
+                    var downloadPath = TextureController
+                        .GetTexturePath(SBDataSheet.Instance.SystemResource[systemResourceCode]);
             
-            this.bgImage.SetTexture(downloadPath);
+                    this.bgImage.SetTexture(downloadPath);
+                    break;
+                
+                default:
+                    break;
+            }
             float screenHeight = PopupRoot.Instance.GetHeight();
             float textureRatio = bgHeight / bgWidth;
 
@@ -82,7 +96,16 @@ namespace com.snowballs.SWHJ.client.view.ingame
         {
             yield return new WaitForSeconds(2.0f);
             this.EnableScreenButton();
-            //normalClearAnimObj.SetActive(true);
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    break;
+                
+                default:
+                    normalClearAnimObj.SetActive(true);
+                    break;
+            }
         }
         
         public void InitLocales()

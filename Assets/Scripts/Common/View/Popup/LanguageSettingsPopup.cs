@@ -120,17 +120,36 @@ public class LanguageSettingsPopup : Popup
 
             if (language == GameStorage.PlayerStorage.PlayerLocale)
             {
-                btnComp.interactable = false;
-                btnComp
-                .transform
-                .Find("Text")
-                .GetComponent<TMP_Text>().color = Color.black;
-                btnComp.transform.Find("Image").gameObject.SetActive(true);
-                btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(0);
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        btnComp.interactable = false;
+                        btnComp
+                            .transform
+                            .Find("Text")
+                            .GetComponent<TMP_Text>().color = Color.black;
+                        btnComp.transform.Find("Image").gameObject.SetActive(true);
+                        btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(0);
+                        break;
+                    
+                    default:
+                        btnComp.interactable = false;
+                        btnComp
+                            .transform
+                            .Find("Text")
+                            .GetComponent<TMP_Text>().color = Color.white;
+                        btnComp.transform.Find("Image").gameObject.SetActive(true);
+                        break;
+                }
             }
             else
             {
-                btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(1);
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(1);
+                        break;
+                }
             }
         }
     }

@@ -48,7 +48,13 @@ public class SeasonDetailRewardView : View
     
     public void InitLocales()
     {
-        this.InitLocalizeTextSettings();
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.InitLocalizeTextSettings();
+                break;
+        }
+        
         this.activatedHeaderText.text = this.deActivatedHeaderText.text = LocaleController.GetSystemLocale(452);
     }
 
