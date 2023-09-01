@@ -34,7 +34,7 @@ namespace com.snowballs.SWHJ.client.view
 
             // cast the data as headerData and store the reference
             this.row3Data = data as Row3Data;
-            
+
             this.RefreshCellView();
         }
 

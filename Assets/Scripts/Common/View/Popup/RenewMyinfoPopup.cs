@@ -40,13 +40,16 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private GameObject magazineOn;
     [SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
-    [SerializeField] private Sprite nameCardBasicSprite;
+    [SerializeField] private Sprite nameCardBasicSprite;            //SWEB
     
     [SerializeField] private GameObject profileImage;
-    [SerializeField] private GameObject businessCardImage;
+    [SerializeField] private GameObject businessCardIDefalut;
+    [SerializeField] private GameObject businessCardImage;          //SWEB
     
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
 
+    [SerializeField] private GameObject popup;                      //SWAT
+    
     MyCardStorage.CardItem selectedDecoCard;
     MyCardView myCardView;
     bool isBindEvent = false;
@@ -95,11 +98,34 @@ public class RenewMyinfoPopup : Popup
         {
             businessCardImage.transform.GetComponent<RawImage>().SetTexture(
                 TextureController.GetTexturePath(SBDataSheet.Instance.IDCardInfoSon[GameStorage.PlayerStorage.PlayerDto.idCard].GetIDCardResourceSonByImage()));
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    break;
+                
+                default:
+                    businessCardIDefalut.gameObject.SetActive(false);
+                    break;
+            }
         }
         else
         {
             businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
-            //businessCardImage.gameObject.SetActive(false);
+            
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
+                    businessCardImage.gameObject.SetActive(false);
+                    break;
+                
+                default:
+                    businessCardIDefalut.gameObject.SetActive(true);
+                    
+                    MoveEffect.PopupFadeEffect(popup,1f);
+                    break;
+            }
         }
         
     }
@@ -123,11 +149,26 @@ public class RenewMyinfoPopup : Popup
 
         WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
             WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-        TextureController.GetTexture(downloadPath, true, (boolRes, texture) =>
+
+        switch (CommonProcessController.GetNameString())
         {
-            portraitViewParams.mainImage = texture;
-            portraitView.Refresh(portraitViewParams);
-        });
+            case CommonProcessController.KWONEUNBIINFO:
+                TextureController.GetTexture(downloadPath, true, (boolRes, texture) =>
+                {
+                    portraitViewParams.mainImage = texture;
+                    portraitView.Refresh(portraitViewParams);
+                });
+                break;
+            
+            default:
+                TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                {
+                    portraitViewParams.mainImage = texture;
+                    businessCardIDefalut.gameObject.SetActive(false);
+                    portraitView.Refresh(portraitViewParams);
+                });
+                break;
+        }
     }
     private void OnIdCardChanged(int idCode)
     {
@@ -141,6 +182,7 @@ public class RenewMyinfoPopup : Popup
         {
             TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
             {
+                businessCardIDefalut.gameObject.SetActive(false);
                 businessCardImage.gameObject.SetActive(true);
                 businessCardImage.GetComponent<RawImage>().texture = texture;
             });
@@ -173,13 +215,29 @@ public class RenewMyinfoPopup : Popup
 
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
-            TextureController.GetTexture(downloadPath, true, (boolRes, texture) =>
-            {
-                if (boolRes)
-                    portraitViewParams.mainImage = texture;
 
-                portraitView.Refresh(portraitViewParams);
-            });
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    TextureController.GetTexture(downloadPath, true, (boolRes, texture) =>
+                    {
+                        if (boolRes)
+                            portraitViewParams.mainImage = texture;
+
+                        portraitView.Refresh(portraitViewParams);
+                    });
+                    break;
+                
+                default:
+                    TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                    {
+                        if (boolRes)
+                            portraitViewParams.mainImage = texture;
+
+                        portraitView.Refresh(portraitViewParams);
+                    });
+                    break;
+            }
         }
         else
         {
@@ -235,12 +293,28 @@ public class RenewMyinfoPopup : Popup
 
         if(pB.profileChange.HasValue)
         {
-            //this.profileText.text = this.GetSystemLocale(pB.profileChange.Value);
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    break;
+                
+                default:
+                    this.profileText.text = this.GetSystemLocale(pB.profileChange.Value);
+                    break;
+            }
         }
 
         if(pB.businessCardChange.HasValue)
         {
-            //this.businessCardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    break;
+                
+                default:
+                    this.businessCardText.text = this.GetSystemLocale(pB.businessCardChange.Value);
+                    break;
+            }
         }
 
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
@@ -499,7 +573,17 @@ public class RenewMyinfoPopup : Popup
 
         param.type = MyCardSelectPopup.PopupType.BestCard;
         param.decoCard = this.selectedDecoCard;
-        param.artistCount = 9;
+
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                param.artistCount = 9;
+                break;
+            
+            default:
+                param.artistCount = 8;
+                break;
+        }
         param.noneText = LocaleController.GetSystemLocale(511);
 
         this.Hide();
@@ -609,7 +693,8 @@ public class RenewMyinfoPopup : Popup
     {
         List<MyCardMainLeaderView.Param> param = new List<MyCardMainLeaderView.Param>();
 
-        for (int i = 0; i < 9; i++)
+        int slotNumber = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO ? 9 : 8;
+        for (int i = 0; i < slotNumber; i++)
         {
             MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
 

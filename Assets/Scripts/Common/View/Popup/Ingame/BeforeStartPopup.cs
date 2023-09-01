@@ -200,7 +200,7 @@ public class BeforeStartPopup : Popup
             
             default:
                 this.levelHeaderText.GetComponent<RectTransform>().sizeDelta = new Vector2(
-                    214.0f,
+                    260.0f,
                     70.66f
                 );
                 break;
@@ -223,7 +223,7 @@ public class BeforeStartPopup : Popup
         else
         {
             var normalLocaleCode = 11996;
-            //this.levelHeaderText.text = LocaleController.GetSystemLocale(normalLocaleCode);
+            this.levelHeaderText.text = LocaleController.GetSystemLocale(normalLocaleCode);
             this.headerIcon.gameObject.SetActive(true);
             this.infiniteImage.gameObject.SetActive(false);
             this.headerImage.sprite = headers[0];

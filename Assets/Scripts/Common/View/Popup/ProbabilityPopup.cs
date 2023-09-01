@@ -40,15 +40,15 @@ public class ProbabilityPopup : Popup
     [SerializeField] private TMP_Text probabilityTitle;
     [SerializeField] private TMP_Text probabilityDetailText;
     [SerializeField] private TMP_Text cardArtistText;
-    [SerializeField] private TMP_Text cardNameText;
+    [SerializeField] private TMP_Text cardNameText;                                 //SWEB
     [SerializeField] private TMP_Text cardThemeText;
     [SerializeField] private TMP_Text cardProbabilityText;
 
     [SerializeField] private TMP_Text itemText;
     [SerializeField] private TMP_Text itemProbabilityText;
 
-    [SerializeField] private GameObject titleArtist, titleTheme, titleValue;
-    [SerializeField] private GameObject titleCardName;
+    [SerializeField] private GameObject titleArtist, titleTheme, titleValue;        //SWEB
+    [SerializeField] private GameObject titleCardName;                              //SWEB
     
     public new class Params : Popup.Params
     {
@@ -126,9 +126,15 @@ public class ProbabilityPopup : Popup
             var item = Instantiate(cardInfoItem, cardInfoItem.transform.parent);
             
             param.cardInfoList[i].color = (i % 2 == 0) ? oddColor : evenColor;
-            param.cardInfoList[i].index = i;
-            param.cardInfoList[i].isEnd = i == param.cardInfoList.Count - 1;
             
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    param.cardInfoList[i].index = i;
+                    param.cardInfoList[i].isEnd = i == param.cardInfoList.Count - 1;
+                    break;
+            }
+
             item.GetComponent<ProbabilityCardView>().Refresh(param.cardInfoList[i]);
             item.gameObject.SetActive(true);
         }
@@ -139,9 +145,15 @@ public class ProbabilityPopup : Popup
         {
             var item = Instantiate(itemInfoItem, itemInfoItem.transform.parent);
             param.itemInfoList[i].color = (i % 2 == 0) ? oddColor : evenColor;
-            param.itemInfoList[i].index = i;
-            param.itemInfoList[i].isEnd = i == param.itemInfoList.Count - 1;
-            
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    param.itemInfoList[i].index = i;
+                    param.itemInfoList[i].isEnd = i == param.itemInfoList.Count - 1;
+                    break;
+            }
+
             item.GetComponent<ProbabilityItemView>().Refresh(param.itemInfoList[i]);
             item.gameObject.SetActive(true);
         }

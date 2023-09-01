@@ -1,9 +1,6 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using BestHTTP.SignalRCore.Messages;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using UnityEngine;
@@ -32,9 +29,9 @@ public class MailBoxItemView : EnhancedScrollerCellView
     [SerializeField] private Button receiveBtn, moveBtn, viewBtn;
 
     [SerializeField] private TextMeshProUGUI receiveText, moveText, viewText;
-    [SerializeField] private FlowTitle flowTitle;
+    [SerializeField] private FlowTitle flowTitle;                           //SWEB
 
-    [SerializeField] private GameObject bonusImageText;
+    [SerializeField] private GameObject bonusImageText;                     //SWEB
     
     private bool isPostItem;
     private PostDto postDto;
@@ -65,6 +62,8 @@ public class MailBoxItemView : EnhancedScrollerCellView
 
     private void InitPostTypeUI(PostType postType, Int32 itemProductionCode)
     {
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
         Sprite sprite = null;
@@ -100,7 +99,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
                 sprite = Resources.Load<Sprite>("UI/Lobby/Ver3/pop_mail_icon_goods");
                 break;
             case PostType.AD:
-                this.bonusImageText.SetActive(true);
+                if(isKwonEunbi){ this.bonusImageText.SetActive(true); }
                 sprite = Resources.Load<Sprite>("UI/Lobby/Ver2/pop_mail_icon_ad");
                 break;
         }

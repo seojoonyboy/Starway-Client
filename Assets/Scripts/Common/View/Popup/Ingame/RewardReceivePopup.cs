@@ -33,7 +33,15 @@ public class RewardReceivePopup : Popup
         Params param = (Params)this.paramBuffer;
 
         base.OnOpen();
-        // MoveEffect.PopupAppearEffect(popup);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                break;
+            
+            default:
+                MoveEffect.PopupAppearEffect(popup);
+                break;
+        }
 
         switch (param.rewardParams.Count)
         {
@@ -83,9 +91,19 @@ public class RewardReceivePopup : Popup
                 rewardObj.SetActive(true);
                 RewardParticleEffectView effectView = rewardObj.GetComponent<RewardParticleEffectView>();
 
-                if (this.IsNormalType(param.rewardParams[i].itemCode)) 
-                    effectView.PlayNormalEffect(effectAppearAfterSec).Forget();
-                else effectView.PlaySpecialEffect(effectAppearAfterSec).Forget();
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        if (this.IsNormalType(param.rewardParams[i].itemCode)) 
+                            effectView.PlayNormalEffect(effectAppearAfterSec).Forget();
+                        else effectView.PlaySpecialEffect(effectAppearAfterSec).Forget();
+                        break;
+                    
+                    default:
+                        if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect(effectAppearAfterSec);
+                        else effectView.PlaySpecialEffect(effectAppearAfterSec);
+                        break;
+                }
             }
             else
             {

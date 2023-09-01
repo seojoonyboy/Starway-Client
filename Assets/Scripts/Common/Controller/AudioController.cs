@@ -45,10 +45,21 @@ public class AudioController : MonoBehaviour
         int randomCode = Random.Range(1, 9);
 
         StartCoroutine(InitTitleBGM());
-
-        this.SetMasterMixerVolume(.0f);
+        
+        this.SetMasterMixerVolume(0.0f);
         this.SetBgmMixerVolume(0);
         this.SetSoundEffectMixerVolume(0.0f);
+        
+#if UNITY_ANDROID && !UNITY_EDITOR
+        this.oboeAudioSource = new OboeAudioSource(
+            48000, 
+            PerformanceMode.LowLatency, 
+            SharingMode.Shared, 
+            AudioApi.AAudio, 
+            384, 
+            128
+        );
+#endif
     }
 
     public static bool IsSoundBGM
@@ -162,17 +173,32 @@ public class AudioController : MonoBehaviour
     
     public void SetMasterMixerVolume(float volume)
     {
-        this.audioMixer.SetMasterMixerVolume(volume);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.audioMixer.SetMasterMixerVolume(volume);
+                break;
+        }
     }
 
     public void SetSoundEffectMixerVolume(float volume)
     {
-        this.audioMixer.SetSoundEffectMixerVolume(volume);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.audioMixer.SetSoundEffectMixerVolume(volume);
+                break;
+        }
     }
 
     public void SetBgmMixerVolume(int volume)
     {
-        this.audioMixer.SetBgmMixerVolume(volume);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.audioMixer.SetBgmMixerVolume(volume);
+                break;
+        }
     }
 
     public IEnumerator InitTitleBGM()

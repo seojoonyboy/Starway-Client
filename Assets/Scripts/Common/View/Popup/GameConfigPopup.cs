@@ -23,36 +23,35 @@ using UnityEngine.Serialization;
 
 public class GameConfigPopup : Popup
 {
-    [SerializeField] private Button bgmToggleBtn;           //배경음 토글
+    [SerializeField] private Button bgmToggleBtn;                       //배경음 토글
     [SerializeField] private Image bgmToggleBackground;
-    [SerializeField] private Image bgmToggleIconImage;
+    [SerializeField] private Image bgmToggleIconImage;                  //SWEB
     [SerializeField] private SpriteMulti bgmToggleSprites;
 
-    [SerializeField] private Button masterVolumeToggleBtn;  //마스터볼륨 토글
+    [SerializeField] private Button masterVolumeToggleBtn;              //마스터볼륨 토글
     [SerializeField] private Image masterVolumeBackground;
-    [SerializeField] private Image masterVolumeIconImage;
+    [SerializeField] private Image masterVolumeIconImage;               //SWEB
     [SerializeField] private SpriteMulti masterVolumeSprites;
 
-    [SerializeField] private Button vibeToggleBtn;          //진동 토글
+    [SerializeField] private Button vibeToggleBtn;                      //진동 토글
     [SerializeField] private Image vibeBackground;
-    [SerializeField] private Image vibeIconImage;
+    [SerializeField] private Image vibeIconImage;                       //SWEB
     [SerializeField] private SpriteMulti vibeSprites;
 
-    [SerializeField] private Button languageBtn;            //언어
-    [SerializeField] private Button notifyBtn;              //공지사항
-    [SerializeField] private Button serviceCenterBtn;       //고객센터
-    [SerializeField] private Button ruleBtn;                //약관,정책
+    [SerializeField] private Button languageBtn;                        //언어
+    [SerializeField] private Button notifyBtn;                          //공지사항
+    [SerializeField] private Button serviceCenterBtn;                   //고객센터
+    [SerializeField] private Button ruleBtn;                            //약관,정책
     [SerializeField] private Button couponBtn;
 
-    [SerializeField] private Button accountConnectBtn;      //계정연동센터
-    [SerializeField] private Button logoutBtn;              //로그아웃
-    [SerializeField] private Button leaveBtn;               //탈퇴
+    [SerializeField] private Button accountConnectBtn;                  //계정연동센터
+    [SerializeField] private Button logoutBtn;                          //로그아웃
+    [SerializeField] private Button leaveBtn;                           //탈퇴
 
     [SerializeField] private GameObject guest;
     [SerializeField] private GameObject snowball;
 
-    //[SerializeField] private GameObject needUpdate;
-    //[SerializeField] private GameObject fakeneedUpdate;
+    [SerializeField] private GameObject needUpdate;                     //SWAT
 
     // [SerializeField] private Button closeBtn;               //닫기
 
@@ -187,8 +186,16 @@ public class GameConfigPopup : Popup
         this.currentVersionTitle.text = pB.currentVersionTitle;
         this.currentVersionValue.text = pB.currentVersionValue;
         this.neeedUpdateText.text = pB.neeedUpdateText;
-        //this.needUpdate.gameObject.SetActive(pB.isNeedUpdate);
-        //this.fakeneedUpdate.gameObject.SetActive(pB.isNeedUpdate);
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.needUpdate.gameObject.SetActive(pB.isNeedUpdate);
+                break;
+            
+            default:
+                this.needUpdate.gameObject.SetActive(pB.isNeedUpdate);
+                break;
+        }
 
         this.currentAccountTitleText.text = pB.currentAccountText;
 
@@ -248,26 +255,56 @@ public class GameConfigPopup : Popup
 
     void RefreshBGMButton()
     {
-        int bgIndex = (AudioController.IsSoundBGM) ? 1 : 0;
-        int iconIndex = (AudioController.IsSoundBGM) ? 3 : 2;
-        this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(bgIndex);
-        this.bgmToggleIconImage.sprite = this.bgmToggleSprites.GetSprite(iconIndex);
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+
+        if (isKwonEunbi)
+        {
+            int bgIndex = (AudioController.IsSoundBGM) ? 1 : 0;
+            int iconIndex = (AudioController.IsSoundBGM) ? 3 : 2;
+            this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(bgIndex);
+            this.bgmToggleIconImage.sprite = this.bgmToggleSprites.GetSprite(iconIndex);
+        }
+        else
+        {
+            int value = (AudioController.IsSoundBGM) ? 1 : 0;
+            this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(value);
+        }
     }
 
     void RefreshMasterVolumeButton()
     {
-        int bgIndex = (AudioController.IsSoundEffect) ? 1 : 0;
-        int iconIndex = (AudioController.IsSoundEffect) ? 3 : 2;
-        this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(bgIndex);
-        this.masterVolumeIconImage.sprite = this.masterVolumeSprites.GetSprite(iconIndex);
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+
+        if (isKwonEunbi)
+        {
+            int bgIndex = (AudioController.IsSoundEffect) ? 1 : 0;
+            int iconIndex = (AudioController.IsSoundEffect) ? 3 : 2;
+            this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(bgIndex);
+            this.masterVolumeIconImage.sprite = this.masterVolumeSprites.GetSprite(iconIndex);
+        }
+        else
+        {
+            int value = (AudioController.IsSoundEffect) ? 1 : 0;
+            this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(value);
+        }
     }
 
     void RefreshVibeButton()
     {
-        int bgIndex = (GameStorage.IsPushNotification) ? 1 : 0;
-        int iconIndex = (GameStorage.IsPushNotification) ? 3 : 2;
-        this.vibeBackground.sprite = this.vibeSprites.GetSprite(bgIndex);
-        this.vibeIconImage.sprite = this.vibeSprites.GetSprite(iconIndex);
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+
+        if (isKwonEunbi)
+        {
+            int bgIndex = (GameStorage.IsPushNotification) ? 1 : 0;
+            int iconIndex = (GameStorage.IsPushNotification) ? 3 : 2;
+            this.vibeBackground.sprite = this.vibeSprites.GetSprite(bgIndex);
+            this.vibeIconImage.sprite = this.vibeSprites.GetSprite(iconIndex);
+        }
+        else
+        {
+            int value = (GameStorage.IsPushNotification) ? 1 : 0;
+            this.vibeBackground.sprite = this.vibeSprites.GetSprite(value);
+        }
     }
 
     public void OnLanguageSettingsButton()

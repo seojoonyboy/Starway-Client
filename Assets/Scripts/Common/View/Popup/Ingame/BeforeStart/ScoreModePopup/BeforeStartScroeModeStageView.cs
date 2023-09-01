@@ -59,7 +59,13 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         this.layoutElement = GetComponent<LayoutElement>();
 
         this.headerAreaMyScoreHeaderText.text = LocaleController.GetSystemLocale(414);
-        this.lockText.text = LocaleController.GetSystemLocale(30001);
+        
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.lockText.text = LocaleController.GetSystemLocale(30001);
+                break;
+        }
     }
     
     public void SetData(

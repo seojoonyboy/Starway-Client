@@ -77,18 +77,36 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 
         if (_data[dataIndex] is HeaderData)
         {
-            // header views
-            return 100f;
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    return 100f;
+                
+                default:
+                    return 86f;
+            }
         }
         else if (_data[dataIndex] is Row2Data || _data[dataIndex] is Row3Data)
         {
-            // row views
-            return 84f;
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    return 100f;
+                
+                default:
+                    return 84f;
+            }
         }
         else
         {
-            // footer views
-            return 88f;
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    return 90f;
+
+                default:
+                    return 88f;
+            }
         }
     }
 

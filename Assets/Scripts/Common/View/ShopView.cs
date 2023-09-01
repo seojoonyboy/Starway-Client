@@ -62,7 +62,9 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private TMP_Text recommendTextOn, recommendTextOff;
         [SerializeField] private TMP_Text resourceTextOn, resourceTextOff;
         [SerializeField] private TMP_Text mileageTextOn, mileageTextOff;
-        [SerializeField] private List<GameObject> bar;
+        
+        [SerializeField] private GameObject toggleBar;                  //SWAT
+        [SerializeField] private List<GameObject> bar;                  //SWEB
 
         public void SetText(string recommendText, string resourceText, string mileageText)
         {
@@ -105,16 +107,46 @@ namespace com.snowballs.SWHJ.client.view
             switch(type)
             {
                 case ToggleType.Mileage:
-                    TurnOffList();
-                    bar[0].SetActive(true);
+                    switch (CommonProcessController.GetNameString())
+                    {
+                        case CommonProcessController.KWONEUNBIINFO:
+                            TurnOffList();
+                            bar[0].SetActive(true);
+                            break;
+                        
+                        default:
+                            this.toggleBar.transform.Find("On").transform
+                                .DOLocalMove(new Vector3(390, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                            break;
+                    }
                     break;
                 case ToggleType.Resource:
-                    TurnOffList();
-                    bar[1].SetActive(true);
+                    switch (CommonProcessController.GetNameString())
+                    {
+                        case CommonProcessController.KWONEUNBIINFO:
+                            TurnOffList();
+                            bar[1].SetActive(true);
+                            break;
+                        
+                        default:
+                            this.toggleBar.transform.Find("On").transform
+                                .DOLocalMove(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                            break;
+                    }
                     break;
                 case ToggleType.Recommend:
-                    TurnOffList();
-                    bar[2].SetActive(true);
+                    switch (CommonProcessController.GetNameString())
+                    {
+                        case CommonProcessController.KWONEUNBIINFO:
+                            TurnOffList();
+                            bar[2].SetActive(true);
+                            break;
+                        
+                        default:
+                            this.toggleBar.transform.Find("On").transform
+                                .DOLocalMove(new Vector3(-390, 0, 0), 0.5f).SetEase(Ease.OutCubic);
+                            break;
+                    }
                     break;
             }
             

@@ -21,6 +21,8 @@ public class EventMissionListItemView : EnhancedScrollerCellView
     [SerializeField] private RawImage rewardTitleIcon;
     [SerializeField] private GameObject newMark;
     [SerializeField] private GameObject receivableButton, notAchieveButton, completButton;
+    [SerializeField] private Sprite[] missionScrollImage;                                   //SWAT
+    [SerializeField] private Image missionScrollStatusImage;                                //SWAT
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] private TextMeshProUGUI progressValue;
 
@@ -67,18 +69,24 @@ public class EventMissionListItemView : EnhancedScrollerCellView
             newMark.SetActive(false);
         }
 
+        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[0]; }
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[2]; }
                 ToggleButton(completButton);
                 break;
             default:
+                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
         }

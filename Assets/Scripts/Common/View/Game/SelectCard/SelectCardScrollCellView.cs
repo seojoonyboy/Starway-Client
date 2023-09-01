@@ -73,9 +73,15 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             //  this.background.rectTransform.sizeDelta = p.trans.rect.size ;
 
             this.title.text = p.title;
-            this.titleshadow.text = p.title;
             this.desc.text = p.desc;
-            this.descShadow.text = p.desc;
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                    this.titleshadow.text = p.title;
+                    this.descShadow.text = p.desc;
+                    break;
+            }
 
             this.eventObj.gameObject.SetActive(p.isGachaEvent);
             if(p.isGachaEvent)

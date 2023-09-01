@@ -53,7 +53,13 @@ public class SeasonDetailRankingView : View
     
     public void InitLocales()
     {
-        this.InitLocalizeTextSettings();
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.InitLocalizeTextSettings();
+                break;
+        }
+        
         this.deActivatedHeaderText.text = this.activatedHeaderText.text = LocaleController.GetSystemLocale(451);
     }
     
