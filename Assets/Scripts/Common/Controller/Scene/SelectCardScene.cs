@@ -257,16 +257,7 @@ namespace com.snowballs.SWHJ.presenter
 
             if(gachaData.StoreData.EventBool)
             {
-                var ceilingData = GameStorage.PlayerStorage.PlayerSubDto.ceilings.FirstOrDefault(x => x.code == gachaData.StoreData.Code);
-
-                if (ceilingData == null)
-                {
-                    ceilingIndex = 0;
-                }
-                else
-                {
-                    ceilingIndex = ceilingData.value;
-                }
+                this.SetCeilingIndex(gachaData);
 
                 var ceilingEventData = gachaData.StoreData.GetCardGachaEvent()[ceilingIndex];
 
@@ -321,6 +312,9 @@ namespace com.snowballs.SWHJ.presenter
                 var eventData = data.StoreData.GetCardGachaEvent();
 
                 param.isReceiveAvaliable = false;
+
+                this.SetCeilingIndex(data);
+
                 param.eventDescText = string.Format(LocaleController.GetLocale(eventData[ceilingIndex].GetProductLocaleByGachaEventLocale()), eventData[ceilingIndex].Value);
                 param.maxValueText = string.Format("/{0}", eventData[ceilingIndex].Value);
                 param.valueText = GameStorage.PlayerStorage.GetPlayerItemCount(data.StoreData.Countitem).ConvertCommaString();// "0";
@@ -335,6 +329,20 @@ namespace com.snowballs.SWHJ.presenter
             param.timeFunc = () => { return SBTime.Instance.ServerTime; };
 
             return param;
+        }
+
+        private void SetCeilingIndex(StoreStorage.CardGachaData data)
+        {
+            var ceilingData = GameStorage.PlayerStorage.PlayerSubDto.ceilings.FirstOrDefault(x => x.code == data.StoreData.Code);
+
+            if (ceilingData == null)
+            {
+                ceilingIndex = 0;
+            }
+            else
+            {
+                ceilingIndex = ceilingData.value;
+            }
         }
 
         public bool IsEventPage()
