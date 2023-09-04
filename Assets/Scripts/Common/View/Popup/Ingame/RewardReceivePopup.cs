@@ -23,6 +23,9 @@ public class RewardReceivePopup : Popup
     [SerializeField] private float effectAppearAfterSec = 0.9f;      //Glow 효과 지연 시간 [밀리 세컨드]
     public float value;
 
+    private const int NUM_PER_ROW = 4;
+    [SerializeField] private RectTransform bgRect;                  //SWEB
+    
     public new class Params : Popup.Params
     {
         public List<RewardItemView.Param> rewardParams;
@@ -109,6 +112,15 @@ public class RewardReceivePopup : Popup
             {
                 this.items[i].gameObject.SetActive(false);
             }
+        }
+
+        switch (CommonProcessController.GetNameString())
+        {
+            case CommonProcessController.KWONEUNBIINFO:
+                this.bgRect.sizeDelta = param.rewardParams.Count > 4 ? 
+                    new Vector2(0, 1184.0f) : 
+                    new Vector2(0, 1384.0f);
+                break;
         }
     }
 
