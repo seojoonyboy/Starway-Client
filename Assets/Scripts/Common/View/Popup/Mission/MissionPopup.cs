@@ -176,19 +176,19 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         switch (pB.rewardstatus)
         {
             case MissionStatusType.NotAchieve:
-                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[1]; }
+                if (!isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
-                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[0]; }
+                if (!isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[0]; }
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
-                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[2]; }
+                if (!isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[2]; }
                 ToggleButton(completButton);
                 break;
             default:
-                if (isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[1]; }
+                if (!isKwonEunbi) { MissionScroll_Image.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
         }

@@ -49,17 +49,6 @@ public class AudioController : MonoBehaviour
         this.SetMasterMixerVolume(0.0f);
         this.SetBgmMixerVolume(0);
         this.SetSoundEffectMixerVolume(0.0f);
-        
-#if UNITY_ANDROID && !UNITY_EDITOR
-        this.oboeAudioSource = new OboeAudioSource(
-            48000, 
-            PerformanceMode.LowLatency, 
-            SharingMode.Shared, 
-            AudioApi.AAudio, 
-            384, 
-            128
-        );
-#endif
     }
 
     public static bool IsSoundBGM
