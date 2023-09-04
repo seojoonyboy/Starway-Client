@@ -189,7 +189,6 @@ public class GameConfigPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-                this.needUpdate.gameObject.SetActive(pB.isNeedUpdate);
                 break;
             
             default:
