@@ -43,7 +43,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private Sprite nameCardBasicSprite;            //SWEB
     
     [SerializeField] private GameObject profileImage;
-    [SerializeField] private GameObject businessCardIDefalut;
+    [SerializeField] private GameObject businessCardIDefalut;       //SWAT
     [SerializeField] private GameObject businessCardImage;          //SWEB
     
     [SerializeField] private TextMeshProUGUI totalHeader, totalValue;
@@ -182,7 +182,16 @@ public class RenewMyinfoPopup : Popup
         {
             TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
             {
-                businessCardIDefalut.gameObject.SetActive(false);
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        break;
+                    
+                    default:
+                        businessCardIDefalut.gameObject.SetActive(false);
+                        break;
+                }
+                
                 businessCardImage.gameObject.SetActive(true);
                 businessCardImage.GetComponent<RawImage>().texture = texture;
             });
