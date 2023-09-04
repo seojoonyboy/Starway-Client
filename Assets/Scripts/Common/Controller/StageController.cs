@@ -2391,7 +2391,8 @@ public class StageController : BaseController
             List<Cell> cells = new List<Cell>();
             foreach (Cell cell in hr.matchResult.cells)
                 cells.Add(this.stage.cells[cell.row, cell.col]);
-            this.hintController.Select(from, to, matchType, cells);
+            if(this.hintController!=null)
+                this.hintController.Select(from, to, matchType, cells);
         }
     }
     
