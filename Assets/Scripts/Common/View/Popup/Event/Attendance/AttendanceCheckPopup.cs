@@ -777,8 +777,8 @@ public class AttendanceCheckPopup : Popup
                                 {
                                     VariationItemDto[] acquiredItems = new VariationItemDto[1];
                                     acquiredItems[0] = new VariationItemDto(
-                                        this.dailyCumRewards[0].Item, 
-                                        this.dailyCumRewards[0].Value
+                                        this.dailyCumRewards[i].Item, 
+                                        this.dailyCumRewards[i].Value
                                     );
                                     VariationItemDto[] notReceivedItems = new VariationItemDto[0];
                                     AcquiredItemDto itemDto = new AcquiredItemDto(acquiredItems, notReceivedItems);
