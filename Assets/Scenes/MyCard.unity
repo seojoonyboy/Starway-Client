@@ -1317,7 +1317,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 4}
-  m_SizeDelta: {x: 262, y: 52}
+  m_SizeDelta: {x: 287.85, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &41084980
 MonoBehaviour:
@@ -1366,8 +1366,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 41
-  m_fontSizeBase: 41
+  m_fontSize: 44
+  m_fontSizeBase: 44
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 8
@@ -8720,7 +8720,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: -2, y: -6.5}
-  m_SizeDelta: {x: 262, y: 72}
+  m_SizeDelta: {x: 302, y: 72}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &252491105
 MonoBehaviour:
@@ -45755,7 +45755,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 4}
-  m_SizeDelta: {x: 248, y: 52}
+  m_SizeDelta: {x: 287.85, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1176726685
 MonoBehaviour:
@@ -45804,8 +45804,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46
-  m_fontSizeBase: 46
+  m_fontSize: 44
+  m_fontSizeBase: 44
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 8
@@ -73380,8 +73380,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46
-  m_fontSizeBase: 46
+  m_fontSize: 44
+  m_fontSizeBase: 44
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 8
@@ -73466,7 +73466,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 4}
-  m_SizeDelta: {x: 302, y: 52}
+  m_SizeDelta: {x: 287.85, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1851597788
 MonoBehaviour:
@@ -73515,8 +73515,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 41
-  m_fontSizeBase: 41
+  m_fontSize: 44
+  m_fontSizeBase: 44
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 8
@@ -82328,7 +82328,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: -2, y: -6.5}
-  m_SizeDelta: {x: 262, y: 72}
+  m_SizeDelta: {x: 302, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2067168152
 MonoBehaviour:
