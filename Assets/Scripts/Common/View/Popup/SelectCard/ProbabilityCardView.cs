@@ -34,8 +34,8 @@ namespace com.snowballs.SWHJ.client.view
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
-                    this.artistName.gameObject.SetActive(false);
-                    this.cardName.gameObject.SetActive(true);
+                    this.artistName.gameObject.SetActive(true);
+                    this.cardName.gameObject.SetActive(false);
                     this.cardName.text = param.cardName;
                     theme.fontSizeMax = 42;
                     
