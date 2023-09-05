@@ -845,7 +845,7 @@ MonoBehaviour:
   rewardParticleEffectView: {fileID: 6430943569142457475}
   effectAppearAfterSec: 0.9
   value: 0.5
-  bgRect: {fileID: 0}
+  bgRect: {fileID: 1372580014856736853}
 --- !u!1 &1414693753584945911
 GameObject:
   m_ObjectHideFlags: 0
