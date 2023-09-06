@@ -10025,7 +10025,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 119d9e3893540644e8b821bc6fae9e84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  logViewerPref: {fileID: 9144242904094867942, guid: ce8990a49c09b12439f9c241db4f4b1a, type: 3}
+  logViewerPref: {fileID: 209877207376289882, guid: 43b6c0bd8d0d0094aa72c086c94f7d06, type: 3}
 --- !u!4 &866558332
 Transform:
   m_ObjectHideFlags: 0
