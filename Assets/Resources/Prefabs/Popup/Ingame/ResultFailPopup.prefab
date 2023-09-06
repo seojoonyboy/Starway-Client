@@ -4043,8 +4043,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BuyHeartPopup, Assembly-CSharp
+      - m_Target: {fileID: 1842845035845209101}
+        m_TargetAssemblyTypeName: ResultFailPopup, Assembly-CSharp
         m_MethodName: OnClickBuyRecommend
         m_Mode: 1
         m_Arguments:
