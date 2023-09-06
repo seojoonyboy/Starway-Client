@@ -323,8 +323,8 @@ public class BeforeStartPopup : Popup
         this.headerText.text = LocaleController.GetSystemLocale(12000).Replace("{0}", "").Trim();
         this.headerIcon.gameObject.SetActive(false);
         this.hardHeaderIcon.gameObject.SetActive(true);
-        this.hardHeaderText.gameObject.SetActive(true);
-        this.hardHeaderText.text = this.headerText.text;
+        this.hardHeaderText.text = String.Empty;
+        // this.hardHeaderText.text = this.headerText.text;
         this.headerText.gameObject.SetActive(false);
     }
 
