@@ -15,6 +15,6 @@ public class LogViewerController : MonoBehaviour
             GameObject logViewer = Instantiate(this.logViewerPref);
             logViewer.name = "LogViewer";
         }
-    }
 #endif
+    }
 }
