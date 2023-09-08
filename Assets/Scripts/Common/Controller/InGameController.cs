@@ -107,7 +107,9 @@ public class InGameController : BaseController
     [Header("Dimmed 처리 관련")]
     [SerializeField] private Canvas dimmedCanvas;
     [SerializeField] private Canvas highlightCanvas;
-    
+
+    double battleLeaderCardTotalLevelScore = 0;
+
     // 게임 STATE
     public enum STATE
     {
@@ -677,11 +679,12 @@ public class InGameController : BaseController
             Stage.SCORE_NORMAL = SBDataSheet.Instance.GameConfig[normalRemoveBasicScoreConfigCode].integerValue;
             SBDebug.Log("SJW CALC #01 기본 일반블록 제거시 점수 : " + Stage.SCORE_NORMAL);
         }
+
+        this.battleLeaderCardTotalLevelScore = GameStorage.MyCardStorage.BattleLeaderCardTotalLevelScoreWithEventScore(InGameController.selectedScoreModeInfoCode);
     }
 
     private void CalcScore(StageController self, double score)
     {
-        double battleLeaderCardTotalLevelScore = GameStorage.MyCardStorage.BattleLeaderCardTotalLevelScore;
         SBDebug.Log("SJW CALC #01 배틀 카드 추가 점수 : " + battleLeaderCardTotalLevelScore);
 
         this.stage.score += (score + battleLeaderCardTotalLevelScore);      //블록 제거 점수 + 배틀 카드 장착 배율
