@@ -12,6 +12,8 @@ namespace Snowballs.Network.Dto
 	{
 		/// <summary>카드 코드</summary>
 		public Int32 code;
+		/// <summary>베스트 카드 인덱스</summary>
+		public Int32 index;
 		/// <summary>카드 경험치</summary>
 		public Int32 exp;
 		/// <summary>카드 레벨</summary>
