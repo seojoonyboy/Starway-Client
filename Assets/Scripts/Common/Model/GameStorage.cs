@@ -2403,6 +2403,8 @@ namespace com.snowballs.SWHJ.client.model
                 }
             }
 
+            
+            
             public int Exp
             {
                 get
@@ -3608,10 +3610,23 @@ namespace com.snowballs.SWHJ.client.model
 
             if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards != null)
             {
-                for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards.Length; i++)
+                List<CardItem> listInt = new List<CardItem>();
+
+
+                var bestCards = GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards.ToList();
+
+                bestCards.Sort((l, r) =>
                 {
-                    this.BestLeaderCards[i] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards[i].code));
-                }
+                    return (l.index - r.index);
+                });
+
+                if(bestCards != null && bestCards.Count > 0)
+                {
+                    for (int i = 0; i < bestCards.Count; i++)
+                    {
+                        this.BestLeaderCards[bestCards[i].index - 1] = (cardResource.Find(x => x.cardID == bestCards[i].code));
+                    }
+                }               
             }
         }
 
