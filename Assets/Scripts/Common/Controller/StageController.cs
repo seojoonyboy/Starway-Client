@@ -51,7 +51,9 @@ public class StageController : BaseController
     public delegate void DelegateCalcScore(StageController self, double basicScore);
     public DelegateCalcScore delegateCalcScore = null;
     
-    [SerializeField] private TextMeshProUGUI stageLevelText;            //SWEB
+    [SerializeField] private TextMeshProUGUI normalModeStageLevelText;              //SWEB
+    [SerializeField] private TextMeshProUGUI normalAndTimeModeLevelText;            //SWEB
+    [SerializeField] private TextMeshProUGUI timeAttackModeLevelText;               //SWEB
     
     // 오토플래이 중인가?
     public bool isAutoplaying { get {
@@ -159,8 +161,9 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        this.stageLevelText.gameObject.SetActive(true);
-                        this.stageLevelText.text = "Stage " + level.ToString("D2");
+                        this.normalModeStageLevelText.text = LocaleController
+                            .GetSystemLocale(12051)
+                            .Replace("{0}", level.ToString("D2"));
                         break;
                 }
             } else {
@@ -184,13 +187,16 @@ public class StageController : BaseController
 
                         if (InGameController.selectedStageDto.mode == StageMode.CHALLENGE)
                         {
-                            this.stageLevelText.gameObject.SetActive(true);
-                            this.stageLevelText.text = "(★)Stage " + level.ToString("D2");
+                            this.normalModeStageLevelText.text =
+                                LocaleController
+                                    .GetSystemLocale(12052)
+                                    .Replace("{0}", level.ToString("D2"));
                         }
                         else if (InGameController.selectedStageDto.mode == StageMode.INFINITE)
                         {
-                            this.stageLevelText.gameObject.SetActive(true);
-                            this.stageLevelText.text = "(∞)Stage " + level.ToString("D2");
+                            this.normalModeStageLevelText.text = LocaleController
+                                .GetSystemLocale(12053)
+                                .Replace("{0}", level.ToString("D2"));
                         }
                         break;
                 }

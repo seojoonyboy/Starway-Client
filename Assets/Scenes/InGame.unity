@@ -1099,7 +1099,9 @@ MonoBehaviour:
   adPlusText: {fileID: 373299605}
   backController: {fileID: 120423317}
   hintController: {fileID: 120423318}
-  stageLevelText: {fileID: 1474227468}
+  normalModeStageLevelText: {fileID: 1053028163}
+  normalAndTimeModeLevelText: {fileID: 2072445424}
+  timeAttackModeLevelText: {fileID: 283349324}
   resolutionController: {fileID: 2364241010869170015}
   lockInput: 0
   dirtyCount: 0
@@ -1933,7 +1935,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &283349323
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1968,7 +1970,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -7913,7 +7915,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -14637,7 +14639,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2072445423
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14672,7 +14674,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
