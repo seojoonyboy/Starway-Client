@@ -10,7 +10,6 @@ using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view.ingame;
-using com.snowballs.SWHJ.Ext.Event;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Snowballs.Network.Dto;
@@ -18,10 +17,7 @@ using Snowballs.Sheets;
 using UnityEngine.UI;
 using MatchType = Artistar.Puzzle.Core.MatchType;
 using TMPro;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI.Extensions;
 
 #if UNITY_IOS
 //using UnityEditor.iOS;
@@ -54,8 +50,9 @@ public class StageController : BaseController
     public DelegateController delegateTimeout = null;
     public delegate void DelegateCalcScore(StageController self, double basicScore);
     public DelegateCalcScore delegateCalcScore = null;
-
-
+    
+    [SerializeField] private TextMeshProUGUI stageLevelText;            //SWEB
+    
     // 오토플래이 중인가?
     public bool isAutoplaying { get {
         var controller = this.GetComponent<AutoplayController>();
@@ -158,6 +155,14 @@ public class StageController : BaseController
                         defaultBackgroundSpr.gameObject.SetActive(true);
                     }
                 });
+                
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+                        this.stageLevelText.gameObject.SetActive(true);
+                        this.stageLevelText.text = "Stage " + level.ToString("D2");
+                        break;
+                }
             } else {
                 //스타웨이, 무한모드
                 Int32 stageInfoBgIndex = SBDataSheet.Instance.ChallengeStage[level].BGImage;
@@ -172,6 +177,23 @@ public class StageController : BaseController
                         defaultBackgroundSpr.gameObject.SetActive(true);
                     }
                 });
+                
+                switch (CommonProcessController.GetNameString())
+                {
+                    case CommonProcessController.KWONEUNBIINFO:
+
+                        if (InGameController.selectedStageDto.mode == StageMode.CHALLENGE)
+                        {
+                            this.stageLevelText.gameObject.SetActive(true);
+                            this.stageLevelText.text = "(★)Stage " + level.ToString("D2");
+                        }
+                        else if (InGameController.selectedStageDto.mode == StageMode.INFINITE)
+                        {
+                            this.stageLevelText.gameObject.SetActive(true);
+                            this.stageLevelText.text = "(∞)Stage " + level.ToString("D2");
+                        }
+                        break;
+                }
             }
         }
     }

@@ -109,6 +109,7 @@ public class RenewMyinfoPopup : Popup
                     break;
             }
         }
+        //default 장착 상태
         else
         {
             businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
@@ -117,7 +118,7 @@ public class RenewMyinfoPopup : Popup
             {
                 case CommonProcessController.KWONEUNBIINFO:
                     businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
-                    businessCardImage.gameObject.SetActive(false);
+                    businessCardImage.gameObject.SetActive(true);
                     break;
                 
                 default:
