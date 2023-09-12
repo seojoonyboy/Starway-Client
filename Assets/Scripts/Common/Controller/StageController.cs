@@ -159,6 +159,7 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                        this.stageLevelText.gameObject.SetActive(true);
                         this.stageLevelText.text = "Stage " + level.ToString("D2");
                         break;
                 }
@@ -180,7 +181,17 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        this.stageLevelText.text = "StarWay " + level.ToString("D2");
+
+                        if (InGameController.selectedStageDto.mode == StageMode.CHALLENGE)
+                        {
+                            this.stageLevelText.gameObject.SetActive(true);
+                            this.stageLevelText.text = "(★)Stage " + level.ToString("D2");
+                        }
+                        else if (InGameController.selectedStageDto.mode == StageMode.INFINITE)
+                        {
+                            this.stageLevelText.gameObject.SetActive(true);
+                            this.stageLevelText.text = "(∞)Stage " + level.ToString("D2");
+                        }
                         break;
                 }
             }

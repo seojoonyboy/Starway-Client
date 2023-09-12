@@ -10504,7 +10504,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1474227467
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10548,7 +10548,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 3d197a5b3e63d704bba396d99b4267fb, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bef49af8cd2a3ed49a906d9f67f64eec, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
