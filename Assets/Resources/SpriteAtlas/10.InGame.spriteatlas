@@ -89,6 +89,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 4628f9580040ce24eb2dc2980e01bd39, type: 3}
   - {fileID: 21300000, guid: 5359cc588fbad4843909d59aae70161c, type: 3}
   - {fileID: 21300000, guid: 34fc53786490e53478afb3bfc4144d9a, type: 3}
+  - {fileID: 21300000, guid: f1290c39dd324ed4b97c84d29b8aae0b, type: 3}
   - {fileID: 21300000, guid: dcdf22592e9ccd14ab0fedd809e3659f, type: 3}
   - {fileID: 21300000, guid: 7efe1169e0962ad44b2756df1b5c3ba2, type: 3}
   - {fileID: 21300000, guid: 4b385199872718c43ae2c4989432d3d4, type: 3}
@@ -177,6 +178,7 @@ SpriteAtlas:
   - pop_color chip_Green4
   - Title_Image_W
   - pop_item_select
+  - Profile_bg_kr_prev
   - pop_main_bg3
   - icon_bg_1 - Copy
   - pop_btn_Exit
