@@ -161,9 +161,18 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        this.normalModeStageLevelText.text = LocaleController
-                            .GetSystemLocale(12051)
-                            .Replace("{0}", level.ToString("D2"));
+                        string systemLocaleStr = LocaleController.GetSystemLocale(12051);
+                        if (!string.IsNullOrEmpty(systemLocaleStr))
+                        {
+                            this.normalModeStageLevelText.text = LocaleController
+                                .GetSystemLocale(12051)
+                                .Replace("{0}", level.ToString("D2"));
+                        }
+                        //로케일 찾을 수 없는 경우
+                        else
+                        {
+                            this.normalModeStageLevelText.gameObject.SetActive(false);
+                        }
                         break;
                 }
             } else {
@@ -187,16 +196,34 @@ public class StageController : BaseController
 
                         if (InGameController.selectedStageDto.mode == StageMode.CHALLENGE)
                         {
-                            this.normalModeStageLevelText.text =
-                                LocaleController
-                                    .GetSystemLocale(12052)
-                                    .Replace("{0}", level.ToString("D2"));
+                            string systemLocaleStr = LocaleController.GetSystemLocale(12052);
+                            if (!string.IsNullOrEmpty(systemLocaleStr))
+                            {
+                                this.normalModeStageLevelText.text =
+                                    LocaleController
+                                        .GetSystemLocale(12052)
+                                        .Replace("{0}", level.ToString("D2"));
+                            }
+                            //로케일 찾을 수 없는 경우
+                            else
+                            {
+                                this.normalModeStageLevelText.gameObject.SetActive(false);
+                            }
                         }
                         else if (InGameController.selectedStageDto.mode == StageMode.INFINITE)
                         {
-                            this.normalModeStageLevelText.text = LocaleController
-                                .GetSystemLocale(12053)
-                                .Replace("{0}", level.ToString("D2"));
+                            string systemLocaleStr = LocaleController.GetSystemLocale(12053);
+                            if (!string.IsNullOrEmpty(systemLocaleStr))
+                            {
+                                this.normalModeStageLevelText.text = LocaleController
+                                    .GetSystemLocale(12053)
+                                    .Replace("{0}", level.ToString("D2"));
+                            }
+                            //로케일 찾을 수 없는 경우
+                            else
+                            {
+                                this.normalModeStageLevelText.gameObject.SetActive(false);
+                            }
                         }
                         break;
                 }
