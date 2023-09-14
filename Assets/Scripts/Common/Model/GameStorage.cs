@@ -6658,6 +6658,7 @@ namespace com.snowballs.SWHJ.client.model
                 this.PassEventDisplayList[targetIndex].passDto.totalExp = newPassDto.totalExp;
                 this.PassEventDisplayList[targetIndex].passDto.exp = newPassDto.exp;
                 this.PassEventDisplayList[targetIndex].passDto.bonus = newPassDto.bonus;
+                this.PassEventDisplayList[targetIndex].passDto.canReceiveBonus = newPassDto.canReceiveBonus;
             }
         }
 
