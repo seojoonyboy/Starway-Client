@@ -336,20 +336,7 @@ public class InGameController : BaseController
         {
             if (Input.GetKeyUp(KeyCode.Q))
             {
-                SBDebug.Log("CHEAT!");
-                if (this.stage.mode == Mode.Normal)
-                {
-                    this.playTime += 10000;
-
-                    for (int i = 0; i < this.stage.clears.Count; i++)
-                    {
-                        this.stage.clears[i].current = this.stage.clears[i].total;
-                    }
-
-                    BaseController.stageController.UpdateDashboard();
-
-                    CheckResultModalNeedCondition();
-                }
+                this.CheckClear();
             }
 
             if (Input.GetKeyUp(KeyCode.E))
@@ -373,6 +360,24 @@ public class InGameController : BaseController
     int preSkillValue = -1;
 
     public static bool isLocked = true;
+
+    public void CheckClear()
+    {
+        SBDebug.Log("CHEAT!");
+        if (this.stage.mode == Mode.Normal)
+        {
+            this.playTime += 10000;
+
+            for (int i = 0; i < this.stage.clears.Count; i++)
+            {
+                this.stage.clears[i].current = this.stage.clears[i].total;
+            }
+
+            BaseController.stageController.UpdateDashboard();
+
+            CheckResultModalNeedCondition();
+        }
+    }
 
     void BackKeyCheck()
     {
@@ -2147,6 +2152,12 @@ public class InGameController : BaseController
                                         new IngameEventStackStorage.PassStateChangeEventInfo(responseDto.data.pass);
                                     ingameEventStackStorage.AddEvent(newPassInfo);
             
+                                    SBDebug.Log(
+                                        "<color=green>" +
+                                        "Pass Check ingame submit canReceiveBonus : " + responseDto.data.pass.canReceiveBonus
+                                        + "</color>"
+                                    );
+                                    
                                     playerStorage.UpdatePlayerPassInfo(responseDto.data.pass);
                                 }
             
