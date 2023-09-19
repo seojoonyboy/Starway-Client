@@ -21,11 +21,13 @@ ScriptedImporter:
     convertToNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
     isReadable: 0
     streamingMipmaps: 1
     streamingMipmapsPriority: 0
     vTOnly: 0
-    ignoreMasterTextureLimit: 0
+    ignoreMipmapLimit: 0
     nPOTScale: 1
     sRGBTexture: 1
     spriteMode: 2
@@ -47,6 +49,7 @@ ScriptedImporter:
     flipbookRows: 0
     flipbookColumns: 0
     ignorePngGamma: 0
+    cookieMode: 0
     filterMode: 1
     aniso: 1
     mipBias: 0
@@ -87,8 +90,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    parentGroupIndex: -1
     uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
   mosaicSpriteImportData: []
   rigSpriteImportData:
   - name: "\uB808\uC774\uC5B45 \uBCF5\uC0AC"
@@ -462,8 +465,8 @@ ScriptedImporter:
     - {x: 29, y: 30}
     - {x: 30, y: 31}
     tessellationDetail: 0
-    parentGroupIndex: -1
-    uvTransform: {x: -251, y: -156}
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 255, y: 160}
   - name: "\uB808\uC774\uC5B4 1 \uBCF5\uC0AC"
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -2903,8 +2906,8 @@ ScriptedImporter:
     - {x: 211, y: 212}
     - {x: 212, y: 213}
     tessellationDetail: 0
-    parentGroupIndex: -1
-    uvTransform: {x: 344, y: -29}
+    uvTransform: {x: 344, y: 4}
+    spritePosition: {x: 0, y: 33}
   - name: "\uB808\uC774\uC5B46 \uBCF5\uC0AC"
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -5365,8 +5368,8 @@ ScriptedImporter:
     - {x: 212, y: 213}
     - {x: 213, y: 214}
     tessellationDetail: 0
-    parentGroupIndex: -1
-    uvTransform: {x: 173, y: -29}
+    uvTransform: {x: 687, y: 4}
+    spritePosition: {x: 514, y: 33}
   characterData:
     bones:
     - name: bone_1
@@ -5471,6 +5474,7 @@ ScriptedImporter:
       order: 0
     dimension: {x: 0, y: 0}
     characterGroups: []
+    pivot: {x: 0, y: 0}
     boneReadOnly: 0
   sharedRigSpriteImportData: []
   sharedRigCharacterData:
@@ -5478,6 +5482,7 @@ ScriptedImporter:
     parts: []
     dimension: {x: 0, y: 0}
     characterGroups: []
+    pivot: {x: 0, y: 0}
     boneReadOnly: 0
   platformSettings: []
   mosaicLayers: 1
@@ -5490,6 +5495,8 @@ ScriptedImporter:
   paperDollMode: 0
   keepDupilcateSpriteName: 1
   skeletonAssetReferenceID: 
+  padding: 4
+  spriteSizeExpand: 0
   spriteCategoryList:
     categories: []
   spritePackingTag: 
@@ -5558,6 +5565,9 @@ ScriptedImporter:
     isVisible: 0
   sharedRigPSDLayers: []
   pSDLayerImportSetting: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
   generateGOHierarchy: 0
   textureAssetName: wwww Texture
   prefabAssetName: wwww Prefab
