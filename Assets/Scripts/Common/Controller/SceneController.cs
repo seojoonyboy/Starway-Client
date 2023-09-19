@@ -20,12 +20,14 @@ public class SceneController : MonoBehaviour
         Game = 1,
         Title = 2,
         Login = 3,
-        Lobby = 4,
-        ArtBook = 5,
-        MyCard = 6,
-        SelectCard = 7,
-        Shop = 8,
-        InGame = 9,
+        SelectLobby = 4,
+        RhythmLobby = 5,
+        PuzzleLobby = 6,
+        ArtBook = 7,
+        MyCard = 8,
+        SelectCard = 9,
+        Shop = 10,
+        InGame = 11,        
 
     }
 
@@ -64,7 +66,7 @@ public class SceneController : MonoBehaviour
     {
         switch(scene)
         {
-            case Scene.Lobby:
+            case Scene.SelectLobby:
 
                 CommonProcessController.UpdateDailyWeeklyMissionInfo(() =>
                 {
@@ -114,7 +116,7 @@ public class SceneController : MonoBehaviour
             GameScene.Instance.RefreshGameUI(scene);
             GameScene.Instance.RefreshAudio(scene);
             
-            GoodsView.Instance.MailBox.SetActive(scene == Scene.Lobby);
+            GoodsView.Instance.MailBox.SetActive(scene == Scene.SelectLobby);
         }
 
         SBDebug.Log("Scene Changed");
@@ -132,7 +134,7 @@ public class SceneController : MonoBehaviour
         
         ChangeTopView(scene);
 
-        if (scene != Scene.Lobby) { GoodsEffects.instance.StopGoodsEffect(); }
+        if (scene != Scene.SelectLobby) { GoodsEffects.instance.StopGoodsEffect(); }
     }
 
     private static void ChangeTopView(Scene scene)
@@ -177,8 +179,8 @@ public class SceneController : MonoBehaviour
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
                 break;
             
-            case Scene.Lobby:
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
+            case Scene.SelectLobby:
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial, true);
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
                 GoodsView.Instance.ShowPlusIcon();
                 break;
@@ -194,6 +196,11 @@ public class SceneController : MonoBehaviour
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                 }
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
+                break;
+            case Scene.PuzzleLobby:
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                GoodsView.Instance.ShowPlusIcon();
                 break;
         }
     }
