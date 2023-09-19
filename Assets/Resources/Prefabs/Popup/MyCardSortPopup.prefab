@@ -32,7 +32,7 @@ RectTransform:
   m_Children:
   - {fileID: 2599374730419077336}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -63,27 +63,7 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   normalColor: {r: 0, g: 0, b: 0, a: 1}
   selectColor: {r: 1, g: 1, b: 1, a: 1}
-  toggleItems:
-  - toggle: {fileID: 2308406234918912787}
-    text: {fileID: 6066185059177980226}
-  - toggle: {fileID: 3393623345795144967}
-    text: {fileID: 4297009339241244217}
-  - toggle: {fileID: 3343676083441609323}
-    text: {fileID: 6019263804927005460}
-  - toggle: {fileID: 459705666994650628}
-    text: {fileID: 8892935919006715788}
-  - toggle: {fileID: 5070305744324432207}
-    text: {fileID: 9174036286744034988}
-  - toggle: {fileID: 2212107248806817466}
-    text: {fileID: 8133500340542154021}
-  - toggle: {fileID: 5328415879599805635}
-    text: {fileID: 8476483082262817874}
-  - toggle: {fileID: 6332096742893065634}
-    text: {fileID: 8091818089110003909}
-  - toggle: {fileID: 4903398385684187092}
-    text: {fileID: 8972105415542972994}
-  - toggle: {fileID: 444951032006882048}
-    text: {fileID: 2830930995636352913}
+  toggleItems: []
   SelectedSortType: 1
 --- !u!114 &2284575055149375462
 MonoBehaviour:

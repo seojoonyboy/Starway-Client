@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
+using NaughtyAttributes;
 
 public class MyCardSortPopup : Popup
 {
@@ -16,6 +17,16 @@ public class MyCardSortPopup : Popup
     }
 
     [SerializeField] private Color normalColor;
+    
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("내 카드 선택창,관리창에서 정렬 버튼을 클릭했을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private Color selectColor;
 
     [SerializeField] private List<ToggleItem> toggleItems;

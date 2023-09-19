@@ -7,10 +7,23 @@ using UnityEngine.UI;
 
 using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.view;
+using NaughtyAttributes;
 
 public class RewardReceivePopup : Popup
 {
-
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("카드가 아니라 일반 보상을 받았을 때 나타납니다. ")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("내부에 있는 이펙트는 크기가 조절되어있어서 수정하실꺼면 직접 하나씩 수정하셔야 될 것 같습니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private List<RewardItemView> items;
     [SerializeField] private VerticalLayoutGroup parentLayout;
 

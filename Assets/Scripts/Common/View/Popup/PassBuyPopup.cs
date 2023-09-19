@@ -5,12 +5,22 @@ using Snowballs.Sheets;
 using System;
 using System.Collections;
 using com.snowballs.SWHJ.presenter;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PassBuyPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("패스 구매하기 버튼을 눌렀을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage image;
 
 
