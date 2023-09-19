@@ -9,10 +9,23 @@ using com.snowballs.SWHJ.type;
 using UnityEngine.UI;
 using TMPro;
 using com.snowballs.SWHJ.presenter;
+using NaughtyAttributes;
 
 public class AlarmEventCardPopup : Popup, IEnhancedScrollerDelegate
 {
-
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("카드 뽑기씬에서 이벤트 뽑기 횟수를 다 채웠을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("카드 자체는 에셋테이블에서 가져옵니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     // 스크롤
     [SerializeField] private EnhancedScroller scroller;
 

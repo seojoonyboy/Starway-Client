@@ -16,11 +16,24 @@ using TMPro;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
+using NaughtyAttributes;
 using Snowballs.Network.Dto;
 
 public class BuyHeartPopup : Popup
 {
-
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("일반모드 시작 버튼을 눌렀는데 하트가 없는 경우 \n게임 실패하고 다시 시작할때 하트가 없는 경우 \n하트가 없을때 상단 위에 하트 버튼을 눌렀을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("하트 이미지는 에셋테이블에서 가져옵니다.\n" + "이 안에 Package와 프리팹으로 된 Package는 일부가 달라서 이 안에 있는 Package를 수정하시는게 좋습니다. ",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage heart;
     [SerializeField] private TMP_Text heartCount;
     [SerializeField] private RawImage buttonResourceIconImage;

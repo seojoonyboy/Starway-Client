@@ -17,9 +17,23 @@ using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Network.Dto;
 using com.snowballs.SWHJ.view;
+using NaughtyAttributes;
 
 public class BuyGoldPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("인게임 이어하기(김강장?) // 클로버,골드,하트,몇몇 상품 구매할 때 골드가 부족하면 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("버튼 제외 골드 구매이미지 전체를 에셋테이블에서 가져옵니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage image;
 
     [SerializeField] private List<ShopGoodsItemView> goldItemViewList;

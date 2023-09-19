@@ -5,6 +5,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
+using NaughtyAttributes;
 using Snowballs.Sheets.Data;
 using Snowballs.Network.Dto;
 
@@ -13,7 +14,19 @@ using Random = UnityEngine.Random;
 
 public class BuyUnlimitedPopup : Popup
 {
-
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("부스터 아이템(폭탄,로켓 등등)을 눌렀는데 부스터 아이템이 존재하지 않을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("부스터 아이템 이미지는 에셋테이블에서 가져옵니다.\n" + "이 안에 Package와 프리팹으로 된 Package는 일부가 달라서 이 안에 있는 Package를 수정하시는게 좋습니다. ",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage item;
 
     [SerializeField] private RawImage buttonIconImage;
