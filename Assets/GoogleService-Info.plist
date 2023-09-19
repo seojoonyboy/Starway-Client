@@ -2,22 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>29746644695-nh1ac3akg140svt9lcv795k4rjpnrhlg.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.29746644695-nh1ac3akg140svt9lcv795k4rjpnrhlg</string>
 	<key>API_KEY</key>
-	<string>AIzaSyD_57-STDgda2AKgjc86mfq54zPHtnyJjI</string>
+	<string>AIzaSyCqrjqjJjle-wgssA72wAO1QQzndhMhvCg</string>
 	<key>GCM_SENDER_ID</key>
-	<string>29746644695</string>
+	<string>461110387740</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.snowballs.sbswkwoneb</string>
+	<string>com.snowballs.sbswikon</string>
 	<key>PROJECT_ID</key>
-	<string>starway-kwoneunbi</string>
+	<string>starway-ikon</string>
 	<key>STORAGE_BUCKET</key>
-	<string>starway-kwoneunbi.appspot.com</string>
+	<string>starway-ikon.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:29746644695:ios:6d0943bf8dd16aaba59292</string>
+	<string>1:461110387740:ios:b2bd5c43ca464ec0eb6bd9</string>
 </dict>
 </plist>

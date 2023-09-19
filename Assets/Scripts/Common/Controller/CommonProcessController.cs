@@ -1346,7 +1346,8 @@ public static class CommonProcessController
     public const string KANGDANIEL = "com.snowballs.sbswkangdaniel";
     public const string ATEEZ = "com.snowballs.sbswateez";
     public const string KWONEUNBI = "com.snowballs.sbswkwoneb";
-    
+    public const string IKON = "com.snowballs.sbswikon";
+
     public const string ATEEZINFO = "ATEEZ";
     public const string KWONEUNBIINFO = "KWONEUNBI";
     
@@ -1359,6 +1360,7 @@ public static class CommonProcessController
             case ATEEZ:
                 return ATEEZINFO;
             case KWONEUNBI:
+            case IKON:
                 return KWONEUNBIINFO;
             default:
                 return ATEEZINFO;
@@ -1404,6 +1406,14 @@ public static class CommonProcessController
 				url = "https://apps.apple.com/app/id6450202251"; // 권은비.
 #elif UNITY_ANDROID
                 url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswkwoneb";  // 권은비
+#endif
+                break;
+
+            case IKON:
+#if UNITY_IOS
+				url = "https://apps.apple.com/app/id6466980749"; // iKON.
+#elif UNITY_ANDROID
+                url = "https://play.google.com/store/apps/details?id=com.snowballs.sbswikon";  // iKON
 #endif
                 break;
         }
@@ -1508,6 +1518,27 @@ public static class CommonProcessController
 #endif
 #endif
                 break;
+            case IKON:
+                // 아직없어서 권은비로 되어있음.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 생기면 제발 바꿔주셈.
+#if !SBDebug && !ENABLE_SELECT_SERVER
+#if UNITY_ANDROID
+        appKey = "1a62ef86d";  // [Live] AOS_STARWAY KWONEUNBI
+#elif UNITY_IOS
+        appKey = "1a62f31f5";  // [Live] iOS_STARWAY KWONEUNBI
+#else
+        appKey = "unexpected_platform";
+#endif
+
+#else   // 개발.
+#if UNITY_ANDROID
+                appKey = "1a62e855d";  // [Dev] AOS_STARWAY KWONEUNBI
+#elif UNITY_IOS
+                appKey = "1a62ebee5";  // [Dev] iOS_STARWAY KWONEUNBI
+#else
+                appKey = "unexpected_platform";
+#endif
+#endif
+                break;
         }
 
         return appKey;
@@ -1539,6 +1570,11 @@ public static class CommonProcessController
                 break;
             
             case KWONEUNBI:
+                appName = "SWEB";
+                break;
+
+            // 아직없어서 권은비로 되어있음.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 생기면 제발 바꿔주셈.
+            case IKON:
                 appName = "SWEB";
                 break;
         }
