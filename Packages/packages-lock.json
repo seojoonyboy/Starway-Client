@@ -13,6 +13,12 @@
       "dependencies": {},
       "url": "https://package.openupm.com"
     },
+    "com.coffee.unmask": {
+      "version": "file:UnmaskForUGUI-1.4.1",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.2d.animation": {
       "version": "9.0.2",
       "depth": 1,

@@ -1,0 +1,10 @@
+﻿Code,TutorialType,TutorialText,TutorialSkip,NextTutorial,TutorialReward,TutorialRewardBundleCode,TutorialPopupResource,TextXPos,TextYPos,Target,PorofileIMGPOS
+10001,1,100001,1,10002,0,Null,10001001,0,1,Lobby,Left:Top
+10002,1,100002,1,10003,0,Null,10001001,0,1,Lobby,Left:Top
+10003,1,100003,1,10004,0,Null,10001001,0,1,Profile,Left:Top
+10004,1,100004,1,Null,0,Null,10001001,0,1,Heart,Right:Top
+20001,2,100005,1,20002,0,Null,10001001,0,1,Heart,Right:Top
+20002,2,100006,1,20003,0,Null,10001001,0,1,Gold,Right:Top
+20003,2,100007,1,Null,0,Null,10001001,0,1,Gold,Right:Top
+30001,3,100008,1,30002,0,Null,10001001,0,1,Dia,Right:Top
+30002,3,100009,1,30003,0,Null,10001001,0,1,Dia,Right:Top
