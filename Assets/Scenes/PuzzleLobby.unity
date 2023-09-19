@@ -442,67 +442,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5440019619549528496, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
   m_PrefabInstance: {fileID: 38163488}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &40764861
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 40764862}
-  - component: {fileID: 40764863}
-  m_Layer: 5
-  m_Name: Dots
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &40764862
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 40764861}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1333644003}
-  m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -275, y: -330}
-  m_SizeDelta: {x: 586.05005, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &40764863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 40764861}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 5
-  m_StartCorner: 0
-  m_StartAxis: 0
-  m_CellSize: {x: 33, y: 33}
-  m_Spacing: {x: 2, y: 0}
-  m_Constraint: 0
-  m_ConstraintCount: 2
 --- !u!1 &46240268
 GameObject:
   m_ObjectHideFlags: 0
@@ -1076,7 +1015,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 243933712}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
         m_MethodName: OnProfileBtn
         m_Mode: 1
@@ -1708,8 +1647,8 @@ GameObject:
   - component: {fileID: 243933708}
   - component: {fileID: 243933711}
   - component: {fileID: 243933710}
-  - component: {fileID: 243933712}
   - component: {fileID: 243933709}
+  - component: {fileID: 243933712}
   m_Layer: 5
   m_Name: LobbyViewCanvas
   m_TagString: Untagged
@@ -1800,30 +1739,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 243933707}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efcf8db700f1904468357485b745acb6, type: 3}
+  m_Script: {fileID: 11500000, guid: 71bec6f141426fc4a8f376a1ca08263f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  profileButton: {fileID: 0}
-  startButton: {fileID: 1935084054}
-  scoreModeButton: {fileID: 1887880337}
-  scoreModeButtonImage: {fileID: 1887880335}
-  stageLevelText: {fileID: 1544913076}
-  infiniteModeButtonView: {fileID: 229247912}
-  targetToHideUIs:
-  - {fileID: 1935084049}
-  - {fileID: 1724850480}
-  - {fileID: 557016796}
-  - {fileID: 1865998017}
-  - {fileID: 1624255916}
-  - {fileID: 1610096239}
-  testStageBtn: {fileID: 926740320}
-  testRewardBtn: {fileID: 1235303409}
-  testMagazineRewardBtn: {fileID: 1209820039}
-  leftSubMenu: {fileID: 1724850484}
-  rightSubMenu: {fileID: 557016800}
-  passIconObj: {fileID: 1693552007}
-  passKeyIconTexture: {fileID: 0}
-  lobbyIconObjs: []
 --- !u!1001 &268638767
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3159,8 +3077,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 500358143}
-  - component: {fileID: 500358142}
   - component: {fileID: 500358141}
+  - component: {fileID: 500358144}
   m_Layer: 5
   m_Name: LobbyScene
   m_TagString: Untagged
@@ -3176,48 +3094,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 500358140}
   m_CullTransparentMesh: 1
---- !u!114 &500358142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 500358140}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5768a92c524aa4429807a3f5ab8cf6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mainSceneView: {fileID: 243933712}
-  resolutionController: {fileID: 977618837}
-  dummySideBtnTextures:
-  - {fileID: 2800000, guid: 8a5b72f34fa531845a60a90eaa64fb48, type: 3}
-  - {fileID: 2800000, guid: e965a6d8b056a3341abc3a546664a42e, type: 3}
-  - {fileID: 2800000, guid: e264e063b5b74274aa8dfa2dfd970811, type: 3}
-  - {fileID: 2800000, guid: 6a947a4175cc9c2418be37159fb38a0b, type: 3}
-  - {fileID: 2800000, guid: 8a5b72f34fa531845a60a90eaa64fb48, type: 3}
-  - {fileID: 2800000, guid: e965a6d8b056a3341abc3a546664a42e, type: 3}
-  - {fileID: 2800000, guid: e264e063b5b74274aa8dfa2dfd970811, type: 3}
-  - {fileID: 2800000, guid: 6a947a4175cc9c2418be37159fb38a0b, type: 3}
-  - {fileID: 2800000, guid: 8a5b72f34fa531845a60a90eaa64fb48, type: 3}
-  - {fileID: 2800000, guid: e965a6d8b056a3341abc3a546664a42e, type: 3}
-  - {fileID: 2800000, guid: e264e063b5b74274aa8dfa2dfd970811, type: 3}
-  - {fileID: 2800000, guid: 6a947a4175cc9c2418be37159fb38a0b, type: 3}
-  topPanel: {fileID: 1865998020}
-  lobbyBannerView: {fileID: 1975666440}
-  portraitView: {fileID: 1616504696}
-  lobbyBackground: {fileID: 3724228}
-  lobbyStageButtonView: {fileID: 1935084055}
-  infiniteBoxKey: {fileID: 158976087}
-  passEffect: {fileID: 1693552009}
-  proFile: {fileID: 1865998017}
-  box: {fileID: 773503238}
-  particle: {fileID: 2075054414}
-  rankImage:
-  - {fileID: 21300000, guid: 861e53e167fc8ca44800a04b940f9e76, type: 3}
-  - {fileID: 21300000, guid: 5bec0bd60186dbd49869c2852d891c54, type: 3}
-  rank_img: {fileID: 361265164}
-  plus: {x: 0, y: 700, z: 0}
 --- !u!224 &500358143
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3239,6 +3115,22 @@ RectTransform:
   m_AnchoredPosition: {x: 15.210022, y: -2.459961}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &500358144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500358140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180f04ae54a4be246a4ce396acae5f36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainSceneView: {fileID: 243933712}
+  resolutionController: {fileID: 977618837}
+  portraitView: {fileID: 1616504696}
+  lobbyBackground: {fileID: 3724228}
 --- !u!1 &522717599
 GameObject:
   m_ObjectHideFlags: 0
@@ -3702,7 +3594,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &557016797
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3720,7 +3612,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -95, y: -410}
+  m_AnchoredPosition: {x: 2776, y: -410}
   m_SizeDelta: {x: 200, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &557016798
@@ -14624,7 +14516,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 500358142}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.presenter.LobbyScene, Assembly-CSharp
         m_MethodName: OnTestStageBtnClick
         m_Mode: 1
@@ -14848,8 +14740,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 977618835}
-  - component: {fileID: 977618837}
   - component: {fileID: 977618836}
+  - component: {fileID: 977618837}
   m_Layer: 5
   m_Name: LobbyResizedCanvas
   m_TagString: Untagged
@@ -14895,7 +14787,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 977618834}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35535f6468311a940b3c9970b9ee65bf, type: 3}
+  m_Script: {fileID: 11500000, guid: b428fd87026007a4a9e1f80803c001e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   standardRatio: 1.78
@@ -15743,7 +15635,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 243933712}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
         m_MethodName: OnClickTestMagazineRewardBtn
         m_Mode: 1
@@ -15877,7 +15769,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 243933712}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
         m_MethodName: OnClickTestRewardBtn
         m_Mode: 1
@@ -16208,8 +16100,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1865998020}
-  - {fileID: 1975666433}
-  - {fileID: 40764862}
   - {fileID: 557016797}
   - {fileID: 1724850481}
   m_Father: {fileID: 243933708}
@@ -18777,7 +18667,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1724850481
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18795,7 +18685,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 95, y: -410}
+  m_AnchoredPosition: {x: -2776, y: -410}
   m_SizeDelta: {x: 200, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1724850482
@@ -19162,96 +19052,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1774053575}
-  m_CullTransparentMesh: 1
---- !u!1 &1788558786
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1788558787}
-  - component: {fileID: 1788558790}
-  - component: {fileID: 1788558789}
-  - component: {fileID: 1788558788}
-  m_Layer: 5
-  m_Name: placeholder
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1788558787
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1788558786}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1975666433}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 560, y: 190}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1788558788
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1788558786}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ShowMaskGraphic: 0
---- !u!114 &1788558789
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1788558786}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1788558790
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1788558786}
   m_CullTransparentMesh: 1
 --- !u!1 &1806912554
 GameObject:
@@ -20147,7 +19947,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 243933712}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
         m_MethodName: OnScoreModeBtn
         m_Mode: 1
@@ -20233,7 +20033,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85c553c458b2c4941960797a3a1c7aa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lobbyView: {fileID: 243933712}
+  lobbyView: {fileID: 0}
 --- !u!114 &1906385504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20605,7 +20405,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 243933712}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
         m_MethodName: OnIngameBtn
         m_Mode: 1
@@ -20783,200 +20583,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5440019619549528496, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
   m_PrefabInstance: {fileID: 1941084058}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1975666432
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1975666433}
-  - component: {fileID: 1975666439}
-  - component: {fileID: 1975666440}
-  - component: {fileID: 1975666438}
-  - component: {fileID: 1975666437}
-  - component: {fileID: 1975666436}
-  - component: {fileID: 1975666435}
-  - component: {fileID: 1975666434}
-  m_Layer: 5
-  m_Name: BannerScrollView
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &1975666433
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1788558787}
-  m_Father: {fileID: 1333644003}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -308.193, y: -210}
-  m_SizeDelta: {x: 568, y: 208}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1975666434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ShowMaskGraphic: 0
---- !u!114 &1975666435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cc91737619549f41ba62baf52eb0cb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scroller: {fileID: 1975666438}
-  snapTweenType: 3
-  snapTweenTime: 0.3
-  IsTween: 0
---- !u!114 &1975666436
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Content: {fileID: 1788558787}
-  m_Horizontal: 1
-  m_Vertical: 0
-  m_MovementType: 0
-  m_Elasticity: 0.1
-  m_Inertia: 0
-  m_DecelerationRate: 0.135
-  m_ScrollSensitivity: -10
-  m_Viewport: {fileID: 0}
-  m_HorizontalScrollbar: {fileID: 0}
-  m_VerticalScrollbar: {fileID: 0}
-  m_HorizontalScrollbarVisibility: 2
-  m_VerticalScrollbarVisibility: 2
-  m_HorizontalScrollbarSpacing: -3
-  m_VerticalScrollbarSpacing: -3
-  m_OnValueChanged:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &1975666437
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!114 &1975666438
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c1b74f910281224a8cae6d8e4fc1f43, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scrollDirection: 1
-  spacing: 0
-  padding:
-    m_Left: 1
-    m_Right: 1
-    m_Top: 1
-    m_Bottom: 1
-  loop: 1
-  loopWhileDragging: 1
-  maxVelocity: 0
-  scrollbarVisibility: 0
-  snapping: 0
-  snapVelocityThreshold: 0
-  snapWatchOffset: 0
-  snapJumpToOffset: 0
-  snapCellCenterOffset: 0
-  snapUseCellSpacing: 0
-  snapTweenType: 3
-  snapTweenTime: 0.3
-  snapWhileDragging: 0
-  _scrollPosition: 0
---- !u!222 &1975666439
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_CullTransparentMesh: 1
---- !u!114 &1975666440
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975666432}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e5ba1dbba0703a43af036654bfc69b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cellViewPrefab: {fileID: 1469801356518794461, guid: a94f02eb4258eb24eb80efbbe2375313, type: 3}
-  scroller: {fileID: 1975666438}
-  flickSnap: {fileID: 1975666435}
-  dummyTextures:
-  - {fileID: 2800000, guid: e6b9bd3513231f04cab79183d3106b30, type: 3}
-  cellWidth: 0
-  dotParent: {fileID: 40764861}
-  dot: {fileID: 6548477488459779195, guid: 9276b71e9047b6440b70e91429b7b560, type: 3}
 --- !u!1001 &2075054412
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21045,11 +20651,6 @@ PrefabInstance:
 --- !u!4 &2075054413 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7361078654330296141, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
-  m_PrefabInstance: {fileID: 2075054412}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &2075054414 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 7361078654330296143, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
   m_PrefabInstance: {fileID: 2075054412}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2075177133
@@ -21228,7 +20829,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 243933712}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: com.snowballs.SWHJ.client.view.LobbyView, Assembly-CSharp
         m_MethodName: OnTestMaskBtn
         m_Mode: 1
