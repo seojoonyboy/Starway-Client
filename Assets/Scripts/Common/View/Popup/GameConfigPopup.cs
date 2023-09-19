@@ -14,6 +14,7 @@ using com.snowballs.SWHJ.client.model;
 using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.type;
+using NaughtyAttributes;
 using Snowballs.Sheets;
 #if UNITY_ANDROID
 using Unity.Notifications.Android;
@@ -23,6 +24,19 @@ using UnityEngine.Serialization;
 
 public class GameConfigPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("내정보 -> 설정 창 클릭시 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("Rect를 안건드리는게 좋을 것 같습니다. 해상도 대응 때문에 잘못 건드리게 되면 문제가 많이 발생합니다..ㅠ",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private Button bgmToggleBtn;                       //배경음 토글
     [SerializeField] private Image bgmToggleBackground;
     [SerializeField] private Image bgmToggleIconImage;                  //SWEB

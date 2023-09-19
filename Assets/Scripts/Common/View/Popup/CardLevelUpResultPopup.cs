@@ -4,12 +4,21 @@ using com.snowballs.SWHJ.type;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CardLevelUpResultPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("카드관리창에서 카드의 레벨업을 진행 했을 때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    #endregion
+    
     [Header("None Step")]
 
     [SerializeField] private GameObject noneStepObj;

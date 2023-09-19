@@ -15,9 +15,24 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
 using System;
 using com.snowballs.SWHJ.Foundation;
+using NaughtyAttributes;
 
 public class LanguageSettingsPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("내정보에서 언어선택을 누르게 되면 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("Button 부분에 SpriteMulti가 있어서 이부분을 유의해야 합니다.\n" +
+             "Button을 복사해서 여러개가 만들어 집니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     // [SerializeField] private Button closeBtn;
 
     [SerializeField] private GameObject poolButton;

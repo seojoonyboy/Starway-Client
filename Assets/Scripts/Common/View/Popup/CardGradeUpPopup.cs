@@ -4,12 +4,26 @@ using com.snowballs.SWHJ.type;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CardGradeUpPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("카드관리창에서 카드의 등급업을 시도 했을 때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("프로필 이미지는 에셋테이블에서 가져옵니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [Header("Left")]
     [SerializeField] private RawImage leftItemImage;
     [SerializeField] private Image[] leftStars;

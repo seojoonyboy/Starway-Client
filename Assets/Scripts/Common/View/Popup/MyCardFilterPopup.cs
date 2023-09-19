@@ -5,10 +5,24 @@ using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
 using EnhancedUI;
+using NaughtyAttributes;
 using TMPro;
 
 public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("(카드,프로필,명함등등)모든 필터창에서 공통적으로 사용하고 있습니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("CellViewHeader, CellViewRow2, CellViewRow3, CellViewFooter 를 사용해서 함께 바꿔줘야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     public EnhancedScroller scroller;
 
     public EnhancedScrollerCellView headerCellViewPrefab;
