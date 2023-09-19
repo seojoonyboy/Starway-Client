@@ -45,7 +45,7 @@ public class NotEnoughPopup : Popup
         }
         else
         {
-            if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
+            if (SceneController.currentSceneSceneId == SceneController.Scene.SelectLobby)
             {
                 this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartPopup") != null ? 
                     GoodsView.ViewMode.HeartGoldDia : 

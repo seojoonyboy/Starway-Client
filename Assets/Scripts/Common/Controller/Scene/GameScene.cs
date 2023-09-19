@@ -172,9 +172,11 @@ namespace com.snowballs.SWHJ.presenter
 
             this.menuView.BindEvent(MenuView.EVENT.ArtBook, this.OnArtBookBtnClicked);
             this.menuView.BindEvent(MenuView.EVENT.MyCard, this.OnMyCardBtnClicked);
-            this.menuView.BindEvent(MenuView.EVENT.Lobby, this.OnLobbyBtnClicked);
+            this.menuView.BindEvent(MenuView.EVENT.SelectLobby, this.OnLobbyBtnClicked);            
             this.menuView.BindEvent(MenuView.EVENT.SelectCard, this.OnSelectCardBtnClicked);
             this.menuView.BindEvent(MenuView.EVENT.Shop, this.OnShopBtnClicked);
+            this.menuView.BindEvent(MenuView.EVENT.RhythmLobby, this.OnRhythmLobbyBtnClicked);
+            this.menuView.BindEvent(MenuView.EVENT.PuzzleLobby, this.OnPuzzleLobbyBtnClicked);
 
             this.goodsView.BindEvent(GoodsView.EVENT.Heart, this.OnHeartBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Clover, this.OnCloverBtnClicked);
@@ -729,7 +731,9 @@ namespace com.snowballs.SWHJ.presenter
         {
             this.menuView.RemoveEvent(MenuView.EVENT.ArtBook);
             this.menuView.RemoveEvent(MenuView.EVENT.MyCard);
-            this.menuView.RemoveEvent(MenuView.EVENT.Lobby);
+            this.menuView.RemoveEvent(MenuView.EVENT.SelectLobby);
+            this.menuView.RemoveEvent(MenuView.EVENT.RhythmLobby);
+            this.menuView.RemoveEvent(MenuView.EVENT.PuzzleLobby);
             this.menuView.RemoveEvent(MenuView.EVENT.SelectCard);
             this.menuView.RemoveEvent(MenuView.EVENT.Shop);
         }
@@ -771,7 +775,7 @@ namespace com.snowballs.SWHJ.presenter
 
             TextureController.ClearTextures();
 
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => {
+            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => {
             });
         }
 
@@ -805,6 +809,32 @@ namespace com.snowballs.SWHJ.presenter
             {
                 LoadingIndicator.Hide();
                 
+            });
+        }
+
+        public void OnRhythmLobbyBtnClicked(int evt, object go)
+        {
+            LoadingIndicator.Show();
+
+            TextureController.ClearTextures();
+
+            SceneController.OpenScene(SceneController.Scene.RhythmLobby, () =>
+            {
+                LoadingIndicator.Hide();
+
+            });
+        }
+
+        public void OnPuzzleLobbyBtnClicked(int evt, object go)
+        {
+            LoadingIndicator.Show();
+
+            TextureController.ClearTextures();
+
+            SceneController.OpenScene(SceneController.Scene.PuzzleLobby, () =>
+            {
+                LoadingIndicator.Hide();
+
             });
         }
 

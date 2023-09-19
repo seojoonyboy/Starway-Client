@@ -965,7 +965,7 @@ public static class CommonProcessController
 
         switch (scene)
         {
-            case SceneController.Scene.Lobby:
+            case SceneController.Scene.SelectLobby:
 
                 int equipedProfile = GameStorage.PlayerStorage.EquipedProfile;
                 if (equipedProfile != 0)

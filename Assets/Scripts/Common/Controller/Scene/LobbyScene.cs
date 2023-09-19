@@ -46,19 +46,19 @@ namespace com.snowballs.SWHJ.presenter
         
         [SerializeField] private PassEffect passEffect;
 
-        [SerializeField] private GameObject leftVerticalGroup;
-        public GameObject _leftVerticalGroup => this.leftVerticalGroup;
+        //[SerializeField] private GameObject leftVerticalGroup;
+        //public GameObject _leftVerticalGroup => this.leftVerticalGroup;
 
-        [SerializeField] private GameObject rightVerticalGroup;
-        public GameObject _rightVerticalGroup=>this.rightVerticalGroup;
+        //[SerializeField] private GameObject rightVerticalGroup;
+        //public GameObject _rightVerticalGroup=>this.rightVerticalGroup;
 
         [SerializeField] private GameObject proFile;
         public GameObject _proFile => this.proFile;
 
-        [SerializeField] private GameObject gameStart;
-        [SerializeField] private GameObject timeAttack;
-        [SerializeField] private GameObject reRank;
-        [SerializeField] private RawImage buttonimage;
+        //[SerializeField] private GameObject gameStart;
+        //[SerializeField] private GameObject timeAttack;
+        //[SerializeField] private GameObject reRank;
+        //[SerializeField] private RawImage buttonimage;
 
         [SerializeField] private GameObject box;        
 
@@ -66,7 +66,7 @@ namespace com.snowballs.SWHJ.presenter
         public Sprite[] rankImage;
         public Image rank_img;
 
-        public GameObject keyStart => this.gameStart;
+        //public GameObject keyStart => this.gameStart;
         public GameObject keyEnd => this.box;
 
         DG.Tweening.Sequence lobbyProfile;
@@ -163,18 +163,18 @@ namespace com.snowballs.SWHJ.presenter
                 // 에이티즈
                 default:
                     // 상단 아이콘 이펙트 추가
-                    foreach (Transform rightChild in _rightVerticalGroup.transform)
-                    {
-                        MoveEffect.IconMoveEffect(rightChild.gameObject, 300,0);
-                    }
-                    foreach (Transform leftChild in _leftVerticalGroup.transform)
-                    {
-                        MoveEffect.IconMoveEffect(leftChild.gameObject, -300, 0);
-                    }
+                    //foreach (Transform rightChild in _rightVerticalGroup.transform)
+                    //{
+                    //    MoveEffect.IconMoveEffect(rightChild.gameObject, 300,0);
+                    //}
+                    //foreach (Transform leftChild in _leftVerticalGroup.transform)
+                    //{
+                    //    MoveEffect.IconMoveEffect(leftChild.gameObject, -300, 0);
+                    //}
             
-                    MoveEffect.IconMoveEffect(gameStart, 90, 0);
-                    MoveEffect.IconMoveEffect(timeAttack, 90, 0);
-                    MoveEffect.IconMoveEffect(reRank, -100, -80);
+                    //MoveEffect.IconMoveEffect(gameStart, 90, 0);
+                    //MoveEffect.IconMoveEffect(timeAttack, 90, 0);
+                    //MoveEffect.IconMoveEffect(reRank, -100, -80);
                     MoveEffect.IconMoveEffect(box, -75, 30);
             
                     MoveEffect.GoodsViewEffect(MoveEffect.MOVETYPE.Profile,_proFile, 400.0f, -117.0f);
@@ -2065,9 +2065,9 @@ namespace com.snowballs.SWHJ.presenter
         {
             yield return new WaitForSeconds(1.0f);
 
-            infiniteBoxKey.ShowEffect(
-                gameStart.transform.position,
-                box.transform.position);
+            //infiniteBoxKey.ShowEffect(
+            //    gameStart.transform.position,
+            //    box.transform.position);
         }
 
         IEnumerator ShowPassInfoChangeEffect()
