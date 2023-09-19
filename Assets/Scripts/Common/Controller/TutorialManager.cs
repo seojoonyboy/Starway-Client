@@ -3,13 +3,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.presenter;
+using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -27,6 +28,19 @@ public class TutorialManager : MonoBehaviour
     private Coroutine prepareVideoCoroutine = null;
 
     private TutorialRecord _tutorialRecord;
+
+    [Header("Tutorial")]
+    [SerializeField] private GameObject maskCanvas;                     //SWIK : 튜토리얼용 마스크 캔버스
+    [SerializeField] private GameObject textUICanvas;                   //SWIK : 튜토리얼용 텍스트 캔버스
+    [SerializeField] private TextMeshProUGUI textUICanvasText;          //SWIK : 튜토리얼용 텍스트 컴포넌트
+    [SerializeField] private GameObject softMask;                       //SWIK : 튜토리얼용 SoftMask [Punch용 이미지]
+    [SerializeField] private GameObject dimmedObj;                      //SWIK : 튜토리얼용 Dimmed GameObject [화면 Dimmed용]
+    [SerializeField] private RectTransform softMaskRect;                //SWIK : 튜토리얼용 SoftMask Rect [Punch용 이미지]
+    
+    private List<Dictionary<string, object>> tutorialCommonDict;        //SWIK
+    private List<Dictionary<string, object>> tutorialTypeDict;          //SWIK
+    private List<Dictionary<string, object>> tutorialLocaleDict;        //SWIK
+    
     public void Open(Action cb)
     {
         bool res = this.LoadTutorialRecordFile();
@@ -45,7 +59,135 @@ public class TutorialManager : MonoBehaviour
         //end test code
         
         // this.TestCode();
+
+        //TODO : Project 분기 처리
+        bool isIkonProject = true;
+        if (isIkonProject)
+        {
+            this.OpenIkonTutorial();
+        }
+        
         cb?.Invoke();
+    }
+
+    public void OpenIkonTutorial()
+    {
+        MakeDummyTutorials();
+        
+        void MakeDummyTutorials()
+        {
+            this.tutorialCommonDict = CSVReader.Read("Tutorial/TutorialCommon");
+            this.tutorialTypeDict = CSVReader.Read("Tutorial/TutorialType");
+            this.tutorialLocaleDict = CSVReader.Read("Tutorial/TutorialLocale");
+        }
+    }
+
+    public void PlayTutorial(int tutorialType)
+    {
+        //TODO 뒤로가기 기능 차단
+        
+        var tutorialSet = this.GetTutorialCommonDict(tutorialType);
+        this.Run(tutorialSet).Forget();
+    }
+
+    private async UniTask Run(List<Dictionary<string, object>> set)
+    {
+        foreach (Dictionary<string, object> row in set)
+        {
+            await WaitClick(row);
+        }
+    }
+
+    private async UniTask WaitClick(Dictionary<string, object> commonData)
+    {
+        if(!this.maskCanvas.activeSelf) this.maskCanvas.SetActive(true);
+        
+        this.HighlightTarget(commonData);
+        
+        string contextCode = commonData["TutorialText"].ToString();
+        var targetLocale = this.tutorialLocaleDict
+            .Find(x => x["Code"].ToString() == contextCode);
+        
+        CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
+        TextTyping(targetLocale["KoKR"].ToString(), cancelTextAnimToken);
+
+        SBDebug.Log("SJW TutorialManager CommonData : " + commonData["Code"].ToString());
+        
+        //화면 터치 대기 (아무곳이나)
+        await UniTask.WaitUntil(() => Input.anyKeyDown);
+        cancelTextAnimToken.Cancel();
+        this.textUICanvas.gameObject.SetActive(true);
+        SBDebug.Log("화면 터치 1차 발생 !");
+        
+        //Text Animation을 즉시 중단시키고, Text를 모두 보여준다.
+        await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+
+        //한번 더 화면을 터치하면 다음 단계로 넘어간다
+        await UniTask.WaitUntil(() => Input.anyKeyDown);
+        SBDebug.Log("화면 터치 2차 발생 !");
+    }
+
+    private void HighlightTarget(Dictionary<string, object> commonRowData)
+    {
+        string tutorialTypeCode = commonRowData["TutorialType"].ToString();
+        Dictionary<string, object> targetTutorialType = this.GetTargetTutorialType(tutorialTypeCode);
+        
+        if(targetTutorialType == null) return;
+        string targetSceneName = targetTutorialType["ContentLink"].ToString();
+        
+        string gameObjectPath = TutorialPath.GetPath(targetSceneName, commonRowData["Target"].ToString());
+        var targetGameObj = GameObject.Find(gameObjectPath);
+        
+        this.ResizeSoftMaskRect(targetGameObj);
+        
+        SBDebug.Log(gameObjectPath);
+    }
+
+    private async UniTask TextTyping(string context, CancellationTokenSource token)
+    {
+        this.textUICanvas.gameObject.SetActive(true);
+        
+        string subText = string.Empty;
+        for (int i = 0; i < context.Length; i++)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
+            
+            subText += context.Substring(0, i);
+            this.textUICanvasText.text = subText;
+
+            subText = string.Empty;
+            
+            token.Token.ThrowIfCancellationRequested();
+        }
+    }
+    
+    private List<Dictionary<string, object>> GetTutorialCommonDict(int tutorialType)
+    {
+        var result = this.tutorialCommonDict
+            .FindAll(x => x["TutorialType"].ToString() == tutorialType.ToString());
+        return result;
+    }
+
+    private Dictionary<string, object> GetTargetTutorialType(string code)
+    {
+        foreach (Dictionary<string, object> row in this.tutorialTypeDict)
+        {
+            if (row["Code"].ToString() == code)
+            {
+                return row;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// targetObj 크기에 맞추어 Rect Size를 재조정 해준다. [highlight 영역 지정]
+    /// </summary>
+    /// <param name="targetObj"></param>
+    private void ResizeSoftMaskRect(GameObject targetObj)
+    {
+        RectTransform targetObjRect = targetObj.GetComponent<RectTransform>();
+        this.softMaskRect.sizeDelta = targetObjRect.rect.size;
     }
 
     private void TestCode()
@@ -303,4 +445,48 @@ public class TutorialRecord
             this.recordDict.Add(stageInfo.TutorialPopupRes, false);
         }
     }
+}
+
+/// <summary>
+/// DataSheet가 올라가기 이전에 임시로 Dummy DataSheet를 만들기 위한 임시 Class
+/// DataSheet 연동 이후 제거 예정
+/// </summary>
+public class TutorialCommon
+{
+    public Int32 Code;                              //튜토리얼 ID값
+    public Int32 TutorialType;                      //튜토리얼 타입
+    public Int32 TutorialText;                      //튜토리얼 로케일 코드
+    public Int32 TutorialSkip;                       //건너뛰기 여부
+    public Int32 NextTutorial;                      //다음 출력 대사
+    public Int32 TutorialReward;                     //보상 지급 여부
+    public Int32 TutorialRewardBundleCode;          //보상 아이템 번들
+    public Int32 TutorialPopupResource;             //텍스트 팝업 리소스
+    public Int32 TextXPos;                          //대사 출력 위치 X (좌측이 0, 우측이 1)
+    public Int32 TextYPos;                          //대사 출력 위치 Y (하단이 0, 상단이 1)
+    public string Target;                           //투토리얼 대상이 되는 GameObject (해당씬 : 대상)
+    public string ProfileMGPos;                     //아티스트 이미지 위치 (좌우 : 상하)
+}
+
+/// <summary>
+/// DataSheet가 올라가기 이전에 임시로 Dummy DataSheet를 만들기 위한 임시 Class
+/// DataSheet 연동 이후 제거 예정
+/// </summary>
+public class DummyTutorialType
+{
+    public Int32 Code;                              //튜토리얼 타입 ID값
+    public string ContentLink;                      //대상 씬
+}
+
+/// <summary>
+/// DataSheet가 올라가기 이전에 임시로 Dummy DataSheet를 만들기 위한 임시 Class
+/// DataSheet 연동 이후 제거 예정
+/// </summary>
+public class DummyTutorialLocale
+{
+    public Int32 Code;
+    
+    public string KoKR;
+    public string EnUS;
+    public string JaJP;
+    public string ThTH;
 }

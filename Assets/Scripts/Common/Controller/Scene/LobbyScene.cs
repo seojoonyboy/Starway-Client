@@ -195,6 +195,8 @@ namespace com.snowballs.SWHJ.presenter
             if (lobbyView != null) lobbyView.InitTestStageBtn();
             // if (lobbyView != null) lobbyView.InitTestRewardBtn();
             // if (lobbyView != null) lobbyView.InitTestMagazineRewardBtn();
+            
+            this.CheckTutorial();
         }
 
         public void CheckScoreModeButtonState()
@@ -2519,49 +2521,7 @@ namespace com.snowballs.SWHJ.presenter
         
         private void CheckTutorial()
         {
-            //노말모드가 아니면 skip
-            if (InGameController.selectedStageDto.mode != StageMode.NORMAL)
-            {
-                GameScene.Instance.sceneCam.enabled = false;
-                InGameController.IsInGameCameraOn = true;
-                return;
-            }
-
-            //SB_TUTORIAL 인게임 튜토리얼이 필요한 경우 -> 튜토리얼 재생
-            var tutorialManager = GameScene.Instance.TutorialManager;
-            bool isTutorialExist = tutorialManager.IsIngameTutorialExist(InGameController.selectedStageDto.level);
-
-            if (isTutorialExist)
-            {
-                int targetTutorialCode = tutorialManager.GetIngameTutorialCode(InGameController.selectedStageDto.level);
-                if (targetTutorialCode != -1)
-                {
-                    if (!tutorialManager.IsAlreadyWatchedTutorial(targetTutorialCode))
-                    {
-                        tutorialManager.OpenIngameTutorialVideo(InGameController.selectedStageDto.level,
-                            targetTutorialCode, () =>
-                            {
-                                GameScene.Instance.sceneCam.enabled = false;
-                                InGameController.IsInGameCameraOn = true;
-                            });
-                    }
-                    else
-                    {
-                        GameScene.Instance.sceneCam.enabled = false;
-                        InGameController.IsInGameCameraOn = true;
-                    }
-                }
-                else 
-                { 
-                    GameScene.Instance.sceneCam.enabled = false;
-                    InGameController.IsInGameCameraOn = true;
-                }
-            }
-            else 
-            { 
-                GameScene.Instance.sceneCam.enabled = false;
-                InGameController.IsInGameCameraOn = true;
-            }
+            GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         /// <summary>
