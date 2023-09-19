@@ -1,44 +1,26 @@
 {
   "project_info": {
-    "project_number": "29746644695",
-    "project_id": "starway-kwoneunbi",
-    "storage_bucket": "starway-kwoneunbi.appspot.com"
+    "project_number": "461110387740",
+    "project_id": "starway-ikon",
+    "storage_bucket": "starway-ikon.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:29746644695:android:e90e925bf95f3031a59292",
+        "mobilesdk_app_id": "1:461110387740:android:a06daf611b9cde84eb6bd9",
         "android_client_info": {
-          "package_name": "com.snowballs.sbswkwoneb"
+          "package_name": "com.snowballs.sbswikon"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA6kgtLWrZZa3sMpRAlrNcXZzzoaMbCBeg"
+          "current_key": "AIzaSyDMkPUsT3B1zcR-4v_OyOZkawAnfBkOxuY"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "29746644695-19tspmoi3m29pthjbj988sibutphqeoh.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.sonwballs.sbskwoneb",
-                "app_store_id": "6450170795"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

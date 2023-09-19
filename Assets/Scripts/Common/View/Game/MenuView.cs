@@ -13,7 +13,9 @@ namespace com.snowballs.SWHJ.client.view
         {
             ArtBook,
             MyCard,
-            Lobby,
+            SelectLobby,
+            RhythmLobby,
+            PuzzleLobby,
             SelectCard,
             Shop,
         }
@@ -23,10 +25,13 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private MenuItemView lobbyItem;
         [SerializeField] private MenuItemView selectCardItem;
         [SerializeField] private MenuItemView shopItem;
+        [SerializeField] private GameObject selectMode;
 
         [SerializeField] private Canvas canvas;
         
         private const string menuSoundName = "menu_button";
+
+        private bool active = false;
         
         public void SceneChangeRefresh(SceneController.Scene scene)
         {
@@ -54,7 +59,7 @@ namespace com.snowballs.SWHJ.client.view
 
                     break;
 
-                case SceneController.Scene.Lobby:
+                case SceneController.Scene.SelectLobby:
                     this.gameObject.SetActive(true);
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
@@ -129,14 +134,17 @@ namespace com.snowballs.SWHJ.client.view
 
         public void OnLobby(GameObject go)
         {
-            this.DoEvent(EVENT.Lobby, go);
+            this.DoEvent(EVENT.SelectLobby, go);
+
+            this.selectMode.SetActive(false);
+            active = false;
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
             
             CommonProcessController.PlayEffectSound("Lobby", 1);
 
             lobbyItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
-            {
+            {                
 
             });
         }
@@ -170,6 +178,47 @@ namespace com.snowballs.SWHJ.client.view
             {
 
             });
+        }
+
+        public void OnRhythmLobby(GameObject go)
+        {
+            this.DoEvent(EVENT.RhythmLobby, go);
+
+            this.selectMode.SetActive(false);
+            active = false;
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
+
+            CommonProcessController.PlayEffectSound("Lobby", 1);
+
+            lobbyItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
+            {
+
+            });
+        }
+
+        public void OnPuzzleLobby(GameObject go)
+        {
+            this.DoEvent(EVENT.PuzzleLobby, go);
+
+            this.selectMode.SetActive(false);
+            active = false;
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
+
+            CommonProcessController.PlayEffectSound("Lobby", 1);
+
+            lobbyItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
+            {
+
+            });
+        }
+
+        public void OnSelectMode()
+        {
+            this.selectMode.SetActive(!active);
+
+            active = !active;
         }
 
        

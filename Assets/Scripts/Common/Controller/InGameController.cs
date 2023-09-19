@@ -931,7 +931,7 @@ public class InGameController : BaseController
                 {
                     CoroutineTaskManager.AddTask(WaitTask(2f, () =>
                     {
-                        SceneController.OpenScene(SceneController.Scene.Lobby, () => { popup.Close(); });
+                        SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { popup.Close(); });
 
                         GameScene.Instance.UnLockBackButton();
                         Input.multiTouchEnabled = true;
@@ -1043,7 +1043,7 @@ public class InGameController : BaseController
                                 {
                                     //로비로 이동
                                     GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                                    SceneController.OpenScene(SceneController.Scene.Lobby);
+                                    SceneController.OpenScene(SceneController.Scene.SelectLobby);
 
                                     GameScene.Instance.UnLockBackButton();
                                     Input.multiTouchEnabled = true;
@@ -1299,7 +1299,7 @@ public class InGameController : BaseController
                 {
                     //로비로 이동
                     IngameDesPopup.Params p = new IngameDesPopup.Params();
-                    p.nextScene = SceneController.Scene.Lobby;
+                    p.nextScene = SceneController.Scene.SelectLobby;
                     p.interval = 4f;
                     p.imagePath = imagePath;
                     p.isLockBackButton = true;
@@ -1449,7 +1449,7 @@ public class InGameController : BaseController
                         //화면에 잠깐 인게임 잔상 남는 이슈에 대한 임시 수정...
                         GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.SolidColor;
                         GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                        SceneController.OpenScene(SceneController.Scene.Lobby);
+                        SceneController.OpenScene(SceneController.Scene.SelectLobby);
 
                         GameScene.Instance.UnLockBackButton();
                         Input.multiTouchEnabled = true;
@@ -1619,7 +1619,7 @@ public class InGameController : BaseController
                                 {
                                     //로비로 이동
                                     IngameDesPopup.Params p = new IngameDesPopup.Params();
-                                    p.nextScene = SceneController.Scene.Lobby;
+                                    p.nextScene = SceneController.Scene.SelectLobby;
                                     p.interval = 4f;
                                     p.stageLevel = selectedScoreStageDto.code;
                                     p.imagePath = imagePath;
@@ -1866,7 +1866,7 @@ public class InGameController : BaseController
                             {
                                 CoroutineTaskManager.AddTask(WaitTask(2f, () =>
                                 {
-                                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { popup.Close(); });
+                                    SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { popup.Close(); });
 
                                     GameScene.Instance.UnLockBackButton();
                                     Input.multiTouchEnabled = true;
@@ -1881,7 +1881,7 @@ public class InGameController : BaseController
                     var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
                     
                     IngameDesPopup.Params ingameDescPopup = new IngameDesPopup.Params();
-                    ingameDescPopup.nextScene = SceneController.Scene.Lobby;
+                    ingameDescPopup.nextScene = SceneController.Scene.SelectLobby;
                     ingameDescPopup.interval = 1f;
                     ingameDescPopup.stageLevel = selectedScoreStageDto.stage;
                     ingameDescPopup.imagePath = imagePath;

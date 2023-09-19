@@ -33,7 +33,8 @@ namespace com.snowballs.SWHJ.client.view
             DecoTicketGoldDia = 6,
             CloverGoldDia = 7,
             TicketGoldDia = 8,
-            HeartGoldMileage = 9
+            HeartGoldMileage = 9,
+            GoldDial = 10
         }
 
         [SerializeField] private HorizontalLayoutGroup horizontalLayoutGroup;
@@ -371,6 +372,12 @@ namespace com.snowballs.SWHJ.client.view
                 
                 case ViewMode.CloverGoldDia:
                     sP.AddShowList(PaymentItem.Clover);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
+                    break;
+
+                case ViewMode.GoldDial:
+                    sP.AddShowList(PaymentItem.None);
                     sP.AddShowList(PaymentItem.Gold);
                     sP.AddShowList(PaymentItem.FreeDiamond);
                     break;

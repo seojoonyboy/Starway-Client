@@ -73,7 +73,7 @@ public class LanguageSettingsPopup : Popup
 
                 GameScene.Instance.SetMenuViewText();
 
-                SceneController.OpenScene(SceneController.Scene.Lobby);
+                SceneController.OpenScene(SceneController.Scene.SelectLobby);
 
 
             }

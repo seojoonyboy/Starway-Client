@@ -553,7 +553,7 @@ public class BeforeStartPopup : Popup
                             {
                                 if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                                 {
-                                    if (SceneController.currentSceneSceneId == SceneController.Scene.Lobby)
+                                    if (SceneController.currentSceneSceneId == SceneController.Scene.SelectLobby)
                                     {
                                         GameScene.unreceivedADReward.Clear();
                                     }

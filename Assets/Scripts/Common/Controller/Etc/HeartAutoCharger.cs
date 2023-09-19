@@ -295,7 +295,7 @@ public class HeartAutoCharger : MonoBehaviour
     {
         StopAllCoroutines();
 
-        if(SceneController.currentSceneSceneId < SceneController.Scene.Lobby) return;
+        if(SceneController.currentSceneSceneId < SceneController.Scene.SelectLobby) return;
 
         if(!this.isOpened) return;
         if(this.gameObject == null || !this.gameObject.activeInHierarchy) return;

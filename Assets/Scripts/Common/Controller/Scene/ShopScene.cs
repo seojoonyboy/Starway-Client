@@ -125,7 +125,7 @@ namespace com.snowballs.SWHJ.presenter
                 case STATE.Main:
                     LoadingIndicator.Show();
                     CommonProcessController.PlayButtonSound();
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
                     break;
             }
         }

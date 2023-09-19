@@ -196,7 +196,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Main:
                     LoadingIndicator.Show();
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
                     break;
 
                 case STATE.SelectCard:
@@ -230,7 +230,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnMainBack(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
         }
 
         public void OnMainHelp(GameObject go)
@@ -351,7 +351,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnSelectCardLobby(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
         }
 
         public void OnSelectCardGradeUp(GameObject go)
@@ -1244,7 +1244,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnCardBookLobby(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
         }
 
         public void OnCardBookHelp(GameObject go)
@@ -1290,7 +1290,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnDeckLobby(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
         }
         public void OnDeckHelp(GameObject go)
         {

@@ -155,7 +155,7 @@ namespace com.snowballs.SWHJ.presenter
         public void OnMainBack(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
         }
 
         public void OnMainHelp(GameObject go)
@@ -182,7 +182,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Main:
                     LoadingIndicator.Show();
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
                     break;
             }
         }

@@ -371,7 +371,7 @@ public class LoginScene : Scene
     IEnumerator LoadLobbyScene()
     {
         bool isSceneLoaded = false;
-        SceneController.OpenScene(SceneController.Scene.Lobby, () =>
+        SceneController.OpenScene(SceneController.Scene.SelectLobby, () =>
         {
             isSceneLoaded = true;
         });
