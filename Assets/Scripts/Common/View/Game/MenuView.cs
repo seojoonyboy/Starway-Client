@@ -138,6 +138,7 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.SelectLobby, go);
 
             this.selectMode.SetActive(false);
+            this.touchPanel.SetActive(false)
             active = false;
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
