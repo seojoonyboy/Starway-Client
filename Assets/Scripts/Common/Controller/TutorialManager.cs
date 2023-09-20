@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
@@ -36,6 +37,8 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private GameObject softMask;                       //SWIK : 튜토리얼용 SoftMask [Punch용 이미지]
     [SerializeField] private GameObject dimmedObj;                      //SWIK : 튜토리얼용 Dimmed GameObject [화면 Dimmed용]
     [SerializeField] private RectTransform softMaskRect;                //SWIK : 튜토리얼용 SoftMask Rect [Punch용 이미지]
+    [SerializeField] private Camera gameSceneCam;                       //SWIK : GameScene 카메라
+    [SerializeField] private Sprite defaultMaskImage;                   //SWIK : 튜토리얼용 기본 SoftMask 이미지
     
     private List<Dictionary<string, object>> tutorialCommonDict;        //SWIK
     private List<Dictionary<string, object>> tutorialTypeDict;          //SWIK
@@ -70,6 +73,8 @@ public class TutorialManager : MonoBehaviour
         cb?.Invoke();
     }
 
+    private CancellationTokenSource _tutorialCancellationToken;
+    
     public void OpenIkonTutorial()
     {
         MakeDummyTutorials();
@@ -82,9 +87,18 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
+    public void OnClickSkipButton()
+    {
+        if(_tutorialCancellationToken != null) _tutorialCancellationToken.Cancel();
+    }
+    
     public void PlayTutorial(int tutorialType)
     {
         //TODO 뒤로가기 기능 차단
+        
+        _tutorialCancellationToken = new CancellationTokenSource();
+        
+        this.skipButtonObj.SetActive(true);
         
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
         this.Run(tutorialSet).Forget();
@@ -92,10 +106,26 @@ public class TutorialManager : MonoBehaviour
 
     private async UniTask Run(List<Dictionary<string, object>> set)
     {
+        if (PopupRoot.Instance.IsPopupExist())
+        {
+            SBDebug.Log("팝업이 존재하여 튜터리얼 대기");
+            await UniTask.WaitUntil(() => PopupRoot.Instance.IsPopupExist() == false);
+        }
+        
         foreach (Dictionary<string, object> row in set)
         {
-            await WaitClick(row);
+            try
+            {
+                await WaitClick(row);
+            }
+            catch (OperationCanceledException e)
+            {
+                SBDebug.Log("튜토리얼 취소됨");
+                this.CloseTutorial();
+            }
         }
+
+        this.CloseTutorial();
     }
 
     private async UniTask WaitClick(Dictionary<string, object> commonData)
@@ -109,21 +139,31 @@ public class TutorialManager : MonoBehaviour
             .Find(x => x["Code"].ToString() == contextCode);
         
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
-        TextTyping(targetLocale["KoKR"].ToString(), cancelTextAnimToken);
+        this.TextTyping(targetLocale["KoKR"].ToString(), cancelTextAnimToken).Forget();
 
         SBDebug.Log("SJW TutorialManager CommonData : " + commonData["Code"].ToString());
         
-        //화면 터치 대기 (아무곳이나)
-        await UniTask.WaitUntil(() => Input.anyKeyDown);
-        cancelTextAnimToken.Cancel();
-        this.textUICanvas.gameObject.SetActive(true);
-        SBDebug.Log("화면 터치 1차 발생 !");
+        await UniTask.WaitUntil(
+            () => Input.anyKeyDown, 
+            PlayerLoopTiming.Update, 
+            _tutorialCancellationToken.Token
+        );
         
-        //Text Animation을 즉시 중단시키고, Text를 모두 보여준다.
-        await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+        //텍스트 타이핑이 끝나지 않은 상태인 경우 타이핑 효과는 강제 종료하고, 클릭을 대기한다.
+        if (this.IsTypingText)
+        {
+            cancelTextAnimToken.Cancel();
+            this.IsTypingText = false;
 
-        //한번 더 화면을 터치하면 다음 단계로 넘어간다
-        await UniTask.WaitUntil(() => Input.anyKeyDown);
+            await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+            this.SetContextImmediately(targetLocale["KoKR"].ToString());
+            SBDebug.Log("화면 터치 1차 발생 !");
+            
+            //한번 더 화면을 터치하면 다음 단계로 넘어간다
+            await UniTask.WaitUntil(() => Input.anyKeyDown);
+        }
+
+        this.textUICanvas.gameObject.SetActive(false);
         SBDebug.Log("화면 터치 2차 발생 !");
     }
 
@@ -134,31 +174,70 @@ public class TutorialManager : MonoBehaviour
         
         if(targetTutorialType == null) return;
         string targetSceneName = targetTutorialType["ContentLink"].ToString();
+
+        TutorialContentLink tutorialContentLink = this.GetContentLinkComponent(targetSceneName);
+        GameObject targetGameObject = tutorialContentLink.GetTargetGameObject(commonRowData["Target"].ToString());
         
-        string gameObjectPath = TutorialPath.GetPath(targetSceneName, commonRowData["Target"].ToString());
-        var targetGameObj = GameObject.Find(gameObjectPath);
-        
-        this.ResizeSoftMaskRect(targetGameObj);
-        
-        SBDebug.Log(gameObjectPath);
+        if(targetGameObject != null) this.SetMaskTarget(targetGameObject, tutorialContentLink.mainCam);
     }
 
+    private bool isTypingText = false;
+    public bool IsTypingText
+    {
+        get
+        {
+            return this.isTypingText;
+        }
+        set
+        {
+            this.isTypingText = value;
+        }
+    }
+    
     private async UniTask TextTyping(string context, CancellationTokenSource token)
     {
         this.textUICanvas.gameObject.SetActive(true);
+        this.IsTypingText = true;
         
         string subText = string.Empty;
         for (int i = 0; i < context.Length; i++)
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
+            token.Token.ThrowIfCancellationRequested();
+            
+            await UniTask.Delay(TimeSpan.FromSeconds(0.05f));
             
             subText += context.Substring(0, i);
             this.textUICanvasText.text = subText;
 
             subText = string.Empty;
-            
-            token.Token.ThrowIfCancellationRequested();
         }
+        this.IsTypingText = false;
+    }
+
+    private void CloseTutorial()
+    {
+        this.skipButtonObj.SetActive(false);
+        this.maskCanvas.SetActive(false);
+        this.textUICanvas.gameObject.SetActive(false);
+    }
+
+    private void SetContextImmediately(string context)
+    {
+        this.textUICanvasText.text = context;
+    }
+
+    public TutorialContentLink GetContentLinkComponent(string sceneName)
+    {
+        switch (sceneName)
+        {
+            case "Lobby":
+                return GameObject.Find(TutorialPath.LOBBY_VIEW_CANVAS).GetComponent<TutorialContentLink>();
+            
+            case "Game":
+                return GameObject.Find(TutorialPath.GAME_SCENE_CANVAS).GetComponent<TutorialContentLink>();
+        }
+
+        return null;
     }
     
     private List<Dictionary<string, object>> GetTutorialCommonDict(int tutorialType)
@@ -184,10 +263,39 @@ public class TutorialManager : MonoBehaviour
     /// targetObj 크기에 맞추어 Rect Size를 재조정 해준다. [highlight 영역 지정]
     /// </summary>
     /// <param name="targetObj"></param>
-    private void ResizeSoftMaskRect(GameObject targetObj)
+    private void SetMaskTarget(GameObject targetObj, Camera targetCam)
     {
         RectTransform targetObjRect = targetObj.GetComponent<RectTransform>();
+        this.softMaskRect.anchorMin = targetObjRect.anchorMin;
+        this.softMaskRect.anchorMax = targetObjRect.anchorMax;
+        this.softMaskRect.pivot = targetObjRect.pivot;
         this.softMaskRect.sizeDelta = targetObjRect.rect.size;
+
+        if (targetObj.GetComponent<Image>() != null)
+        {
+            this.softMaskRect.GetComponent<Image>().sprite = targetObj.GetComponent<Image>().sprite;
+        }
+        else if (targetObj.GetComponent<RawImage>() != null)
+        {
+            var texture = targetObj.GetComponent<RawImage>().texture as Texture2D;
+            if (texture != null)
+                this.softMaskRect.GetComponent<Image>().sprite = Sprite.Create(texture,
+                    new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100.0f);
+        }
+        else
+        {
+            this.softMaskRect.GetComponent<Image>().sprite = this.defaultMaskImage;
+        }
+
+        Vector3 imageWorldPosition = targetObj.transform.position;
+        Vector3 screenPosition = RectTransformUtility.WorldToScreenPoint(targetCam, imageWorldPosition);
+        
+        Vector3 targetPos = Vector3.zero;
+        RectTransformUtility.ScreenPointToWorldPointInRectangle(this.softMaskRect, screenPosition, gameSceneCam, out targetPos);
+        this.softMaskRect.transform.position = targetPos;
+        
+        Debug.Log("Image World Position: " + imageWorldPosition);
+        Debug.Log("Image Screen Position: " + screenPosition);
     }
 
     private void TestCode()
@@ -445,48 +553,4 @@ public class TutorialRecord
             this.recordDict.Add(stageInfo.TutorialPopupRes, false);
         }
     }
-}
-
-/// <summary>
-/// DataSheet가 올라가기 이전에 임시로 Dummy DataSheet를 만들기 위한 임시 Class
-/// DataSheet 연동 이후 제거 예정
-/// </summary>
-public class TutorialCommon
-{
-    public Int32 Code;                              //튜토리얼 ID값
-    public Int32 TutorialType;                      //튜토리얼 타입
-    public Int32 TutorialText;                      //튜토리얼 로케일 코드
-    public Int32 TutorialSkip;                       //건너뛰기 여부
-    public Int32 NextTutorial;                      //다음 출력 대사
-    public Int32 TutorialReward;                     //보상 지급 여부
-    public Int32 TutorialRewardBundleCode;          //보상 아이템 번들
-    public Int32 TutorialPopupResource;             //텍스트 팝업 리소스
-    public Int32 TextXPos;                          //대사 출력 위치 X (좌측이 0, 우측이 1)
-    public Int32 TextYPos;                          //대사 출력 위치 Y (하단이 0, 상단이 1)
-    public string Target;                           //투토리얼 대상이 되는 GameObject (해당씬 : 대상)
-    public string ProfileMGPos;                     //아티스트 이미지 위치 (좌우 : 상하)
-}
-
-/// <summary>
-/// DataSheet가 올라가기 이전에 임시로 Dummy DataSheet를 만들기 위한 임시 Class
-/// DataSheet 연동 이후 제거 예정
-/// </summary>
-public class DummyTutorialType
-{
-    public Int32 Code;                              //튜토리얼 타입 ID값
-    public string ContentLink;                      //대상 씬
-}
-
-/// <summary>
-/// DataSheet가 올라가기 이전에 임시로 Dummy DataSheet를 만들기 위한 임시 Class
-/// DataSheet 연동 이후 제거 예정
-/// </summary>
-public class DummyTutorialLocale
-{
-    public Int32 Code;
-    
-    public string KoKR;
-    public string EnUS;
-    public string JaJP;
-    public string ThTH;
 }

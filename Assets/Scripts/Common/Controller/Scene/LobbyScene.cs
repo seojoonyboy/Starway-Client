@@ -193,10 +193,6 @@ namespace com.snowballs.SWHJ.presenter
             
             LobbyView lobbyView = mainSceneView as LobbyView;
             if (lobbyView != null) lobbyView.InitTestStageBtn();
-            // if (lobbyView != null) lobbyView.InitTestRewardBtn();
-            // if (lobbyView != null) lobbyView.InitTestMagazineRewardBtn();
-            
-            this.CheckTutorial();
         }
 
         public void CheckScoreModeButtonState()
@@ -1395,6 +1391,9 @@ namespace com.snowballs.SWHJ.presenter
                         }
                     }
                     lobbySceneGoldEffect = true;
+                    
+                    this.CheckTutorial();
+                    
                     break;
             }
         }
@@ -2521,7 +2520,7 @@ namespace com.snowballs.SWHJ.presenter
         
         private void CheckTutorial()
         {
-            GameScene.Instance.TutorialManager.PlayTutorial(1);
+            // GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         /// <summary>

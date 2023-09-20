@@ -8,29 +8,4 @@ public static class TutorialPath
     public static readonly string GAME_SCENE_CANVAS = "/Game/GameSceneCanvas";
     public static readonly string GAME_SCENE_POPUP_CANVAS = "/Game/PopupRootCanvas";
     public static readonly string GAME_SCENE_UIEFFECT = GAME_SCENE_CANVAS + "/RootCanvas/UIEffect";
-    // public static readonly string GAME_SCENE_GOODS_PARENT = GAME_SCENE_CANVAS + "/RootCanvas/W"
-
-    public static string GetPath(string sceneName, string keyName)
-    {
-        switch (sceneName)
-        {
-            case "Lobby":
-                return GetLobbySceneGameObjectPath(keyName);
-        }
-
-        return string.Empty;
-    }
-
-    private static string GetLobbySceneGameObjectPath(string keyName)
-    {
-        switch (keyName)
-        {
-            case "Lobby":
-                return LOBBY_VIEW_CANVAS;
-            
-            case "Profile":
-                return LOBBY_VIEW_PROFILE_FRAME;
-        }
-        return string.Empty;
-    }
 }

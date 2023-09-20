@@ -23,7 +23,6 @@ namespace Snowballs.Network
 	{
 		[SerializeField] String AccessInfoURL;
 		[SerializeField] String LoginKey;
-
 		private static readonly SBConfigs configs = SBConfigs.Instance;
 		private IEnumerator refreshTokenCoroutine;
 		private bool isStarted = false;
