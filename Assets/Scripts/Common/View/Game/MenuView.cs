@@ -26,6 +26,7 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private MenuItemView selectCardItem;
         [SerializeField] private MenuItemView shopItem;
         [SerializeField] private GameObject selectMode;
+        [SerializeField] private GameObject touchPanel;        
 
         [SerializeField] private Canvas canvas;
         
@@ -185,6 +186,7 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.RhythmLobby, go);
 
             this.selectMode.SetActive(false);
+            this.touchPanel.SetActive(false);
             active = false;
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
@@ -202,6 +204,7 @@ namespace com.snowballs.SWHJ.client.view
             this.DoEvent(EVENT.PuzzleLobby, go);
 
             this.selectMode.SetActive(false);
+            this.touchPanel.SetActive(false);
             active = false;
 
             TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
@@ -217,6 +220,7 @@ namespace com.snowballs.SWHJ.client.view
         public void OnSelectMode()
         {
             this.selectMode.SetActive(!active);
+            this.touchPanel.SetActive(!active);
 
             active = !active;
         }
