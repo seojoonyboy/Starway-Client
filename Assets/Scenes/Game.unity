@@ -11032,6 +11032,9 @@ MonoBehaviour:
   shopItem: {fileID: 276455341}
   selectMode: {fileID: 1894466596}
   touchPanel: {fileID: 758413991}
+  puzzleLobby: {fileID: 176000168}
+  selectLobby: {fileID: 1051302450}
+  rhythmLobby: {fileID: 759978532}
   canvas: {fileID: 8608032407070857770}
 --- !u!224 &926901965
 RectTransform:

@@ -3,6 +3,7 @@ using DG.Tweening;
 using System;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
+using UnityEngine.UI;
 
 namespace com.snowballs.SWHJ.client.view
 {
@@ -26,7 +27,10 @@ namespace com.snowballs.SWHJ.client.view
         [SerializeField] private MenuItemView selectCardItem;
         [SerializeField] private MenuItemView shopItem;
         [SerializeField] private GameObject selectMode;
-        [SerializeField] private GameObject touchPanel;        
+        [SerializeField] private GameObject touchPanel;
+        [SerializeField] private Image puzzleLobby;
+        [SerializeField] private Image selectLobby;
+        [SerializeField] private Image rhythmLobby;
 
         [SerializeField] private Canvas canvas;
         
@@ -67,6 +71,9 @@ namespace com.snowballs.SWHJ.client.view
                     this.lobbyItem.RefreshState(MenuItemView.STATE.On);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
+                    this.selectLobby.color = Color.cyan;
+                    this.puzzleLobby.color = Color.white;
+                    this.rhythmLobby.color = Color.white;
                     break;
 
                 case SceneController.Scene.SelectCard:
@@ -87,6 +94,18 @@ namespace com.snowballs.SWHJ.client.view
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.On);
+                    break;
+
+                case SceneController.Scene.PuzzleLobby:
+                    this.selectLobby.color = Color.white;
+                    this.puzzleLobby.color = Color.cyan;
+                    this.rhythmLobby.color = Color.white;
+                    break;
+
+                case SceneController.Scene.RhythmLobby:
+                    this.selectLobby.color = Color.white;
+                    this.puzzleLobby.color = Color.white;
+                    this.rhythmLobby.color = Color.cyan;
                     break;
 
                 case SceneController.Scene.InGame:
@@ -222,6 +241,8 @@ namespace com.snowballs.SWHJ.client.view
         {
             this.selectMode.SetActive(!active);
             this.touchPanel.SetActive(!active);
+
+            
 
             active = !active;
         }
