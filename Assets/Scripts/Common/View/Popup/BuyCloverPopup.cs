@@ -16,10 +16,24 @@ using TMPro;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Ext.Event;
+using NaughtyAttributes;
 using Snowballs.Network.Dto;
 
 public class BuyCloverPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("스코어모드 시작 버튼을 눌렀는데 클로버가 부족할때 or 상단의 클로버를 클릭했을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("클로버 이미지,패키지는 에셋테이블에서 가져옵니다.\n" + "이 안에 Package와 프리팹으로 된 Package는 일부가 달라서 이 안에 있는 Package를 수정하시는게 좋습니다. ",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage cloverImage;
     [SerializeField] private TMP_Text cloverCount;
     [SerializeField] private RawImage buttonResourceIconImage;

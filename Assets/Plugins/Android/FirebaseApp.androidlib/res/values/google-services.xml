@@ -1,10 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id,@string/default_web_client_id">
-  <string name="gcm_defaultSenderId" translatable="false">29746644695</string>
-  <string name="google_storage_bucket" translatable="false">starway-kwoneunbi.appspot.com</string>
-  <string name="project_id" translatable="false">starway-kwoneunbi</string>
-  <string name="google_api_key" translatable="false">AIzaSyA6kgtLWrZZa3sMpRAlrNcXZzzoaMbCBeg</string>
-  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyA6kgtLWrZZa3sMpRAlrNcXZzzoaMbCBeg</string>
-  <string name="google_app_id" translatable="false">1:29746644695:android:e90e925bf95f3031a59292</string>
-  <string name="default_web_client_id" translatable="false">29746644695-s2qp7d8amli2s7sta8d193uultqsc5fl.apps.googleusercontent.com</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+  <string name="gcm_defaultSenderId" translatable="false">461110387740</string>
+  <string name="google_storage_bucket" translatable="false">starway-ikon.appspot.com</string>
+  <string name="project_id" translatable="false">starway-ikon</string>
+  <string name="google_api_key" translatable="false">AIzaSyDMkPUsT3B1zcR-4v_OyOZkawAnfBkOxuY</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDMkPUsT3B1zcR-4v_OyOZkawAnfBkOxuY</string>
+  <string name="google_app_id" translatable="false">1:461110387740:android:a06daf611b9cde84eb6bd9</string>
 </resources>

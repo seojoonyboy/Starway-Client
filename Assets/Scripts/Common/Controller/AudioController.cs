@@ -135,7 +135,7 @@ public class AudioController : MonoBehaviour
                     break;
                 case SceneController.Scene.MyCard:
                 case SceneController.Scene.ArtBook:
-                case SceneController.Scene.Lobby:
+                case SceneController.Scene.SelectLobby:
                 case SceneController.Scene.SelectCard:
                 case SceneController.Scene.Shop:
                     if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
@@ -271,7 +271,7 @@ public class AudioController : MonoBehaviour
         }
         else 
         {
-            this.SceneChangePlay(SceneController.Scene.Lobby);
+            this.SceneChangePlay(SceneController.Scene.SelectLobby);
         }
     }
 

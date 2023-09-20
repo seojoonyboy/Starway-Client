@@ -3,12 +3,24 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.type;
 using Snowballs.Network.Dto;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class RewardShowPopup : Popup
 {  
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("스코어모드에서 보상을 클릭했을때 나타납니다.\n" +
+             "미션에서 보상을 클릭했을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage iconImage;
 
     [SerializeField] private List<RewardItemView> items;

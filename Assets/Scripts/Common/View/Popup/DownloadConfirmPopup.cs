@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class DownloadConfirmPopup : Popup
 {
-   // [SerializeField] private TMP_Text contextText;
+    // [SerializeField] private TMP_Text contextText;
 
     public void SetContext(uint byteSize, bool isFirstDownload)
     {

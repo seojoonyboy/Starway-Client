@@ -6,12 +6,25 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
+using NaughtyAttributes;
 using UnityEngine.UI;
 using TMPro;
 
 public class SelectEventCardPopup : Popup, IEnhancedScrollerDelegate
 {
-
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("뽑기 화면에서 뽑기 횟수를 일정 이상 채우면 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("SelectEventCardCellViewItem를 사용해서 같이 수정 해 주셔야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     // 스크롤
     [SerializeField] private EnhancedScroller scroller;
 

@@ -2,12 +2,26 @@ using com.snowballs.SWHJ.client.view;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ProbabilityPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("카드 뽑기 화면에서 뽑기 확률을 클릭 했을 때 나타납니다. ")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("내부에 있는 CardSmall 하나하나 바꿔줘야 합니다. ",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private GameObject eventCardView;
 
     [Serializable]

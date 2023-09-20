@@ -117,7 +117,7 @@ namespace com.snowballs.SWHJ.presenter
             {
                 case STATE.Main:
                     LoadingIndicator.Show();
-                    SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+                    SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
                     break;
 
                 case STATE.Enjoy:
@@ -132,7 +132,7 @@ namespace com.snowballs.SWHJ.presenter
         public void onLobby()
         {
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.Lobby, () => { });
+            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
         }
 
 

@@ -7223,7 +7223,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &668419364
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12917,7 +12917,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &948415523
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13735,7 +13735,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1370726741
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16629,10 +16629,14 @@ PrefabInstance:
     - {fileID: 4228462200585543876, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
     - {fileID: 374055105621955382, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
     m_RemovedGameObjects: []
+<<<<<<< HEAD:Assets/Scenes/Lobby.unity
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5690429020486307433, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2041216386}
+=======
+    m_AddedGameObjects: []
+>>>>>>> 2b87ef1e20f10c787d9e0b152dc76a0c39e5ab57:Assets/Scenes/SelectLobby.unity
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4288013124602444645, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       insertIndex: -1

@@ -11,6 +11,7 @@ using TMPro;
 using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using System.Linq;
+using NaughtyAttributes;
 
 public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -43,7 +44,20 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         BestCard,   // 내정보 베스트 카드 선택.
     }
 
-
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("스코어모드 덱확인, 내정보 내카드확인, 내카드 관리창에서 나타납니다. ")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("MyCardSelectCellViewItem 프리팹을 사용하고 있어서 같이 수정해야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
+    
     // 스크롤
     [SerializeField] private EnhancedScroller scroller;
 

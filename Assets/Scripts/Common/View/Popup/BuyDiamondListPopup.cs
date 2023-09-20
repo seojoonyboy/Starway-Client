@@ -5,6 +5,7 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using com.snowballs.SWHJ.view;
+using NaughtyAttributes;
 using Snowballs.Network.Dto;
 using TMPro;
 using UnityEngine;
@@ -12,6 +13,19 @@ using UnityEngine.UI;
 
 public class BuyDiamondListPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("인게임 이어하기 // 클로버,골드,하트,몇몇 상품 구매할 때 다이아가 부족하면 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("버튼 제외 다이아 구매이미지 전체를 에셋테이블에서 가져옵니다.\nPackage는 사용하지 않습니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage image;
     
     [SerializeField] private List<ShopGoodsItemView> diamondItemViewList;

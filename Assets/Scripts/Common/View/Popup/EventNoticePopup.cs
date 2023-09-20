@@ -8,12 +8,26 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class EventNoticePopup : Popup, IEnhancedScrollerDelegate
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로그인씬에서 로비씬으로 넘어갈때 이벤트가 존재한다면 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("이벤트 배너 이미지는 에셋에서 가져옵니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     // 스크롤
     [SerializeField] private EnhancedScroller scroller;
 

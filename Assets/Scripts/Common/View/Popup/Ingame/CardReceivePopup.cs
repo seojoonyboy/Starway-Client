@@ -1,12 +1,25 @@
 using com.snowballs.SWHJ.client.view;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CardReceivePopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("보상을 받았는데 보상중에 카드가 있으면 무조건 뜹니다.. 근데 보상을 카드로 주는 경우가 없는거 같습니다.\n결과적으론 카드뽑기창에서 보상으로 카드 받을때 뜨는거 같습니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("카드이미지는 에셋에서 가져옵니다. 이 팝업안의 프리팹도 다 바꿔줘야 합니다... \n< 이게 프리팹을 가져와서 그대로 쓴게 아니라 수치를 바꿔서 쓴거라 전부 적용이 안됩니다 ㅠ >",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
 
     [SerializeField] private List<CardRewardItemView> items;
     [SerializeField] private VerticalLayoutGroup parentLayout;

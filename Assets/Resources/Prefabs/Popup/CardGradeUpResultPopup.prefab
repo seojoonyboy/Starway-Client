@@ -372,7 +372,7 @@ RectTransform:
   m_Children:
   - {fileID: 7266020896145653030}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -1462,6 +1462,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 7947322709794967093}
     m_Modifications:
     - target: {fileID: 521110405731644969, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
@@ -1597,6 +1598,12 @@ PrefabInstance:
       value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5467971966900662069, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6133895527740240700}
   m_SourcePrefab: {fileID: 100100000, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
 --- !u!1 &8020327368064155812 stripped
 GameObject:
@@ -1614,6 +1621,7 @@ SortingGroup:
   m_SortingLayerID: -1334478661
   m_SortingLayer: 7
   m_SortingOrder: 201
+  m_SortAtRoot: 0
 --- !u!224 &8020327368064155815 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5467971966900662070, guid: 79f2947735e30d247b5ec688eb2d4188, type: 3}
@@ -1629,6 +1637,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 7947322709794967093}
     m_Modifications:
     - target: {fileID: 4368447012029155310, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
@@ -1645,7 +1654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5237394623613285978, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_elapsedEmitterTime
-      value: 2.9921615
+      value: 13.490475
       objectReference: {fileID: 0}
     - target: {fileID: 5493849529314134509, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
       propertyPath: m_Layer
@@ -1792,6 +1801,36 @@ PrefabInstance:
       value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6374807359823204010, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8952840247171553558}
+    - targetCorrespondingSourceObject: {fileID: 6374807359708768498, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 327062638375071634}
+    - targetCorrespondingSourceObject: {fileID: 6374807358743949202, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4621686957414155334}
+    - targetCorrespondingSourceObject: {fileID: 6374807359196952200, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5180281706772675146}
+    - targetCorrespondingSourceObject: {fileID: 6374807358788574490, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6038351798721389667}
+    - targetCorrespondingSourceObject: {fileID: 6374807360711806800, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 59818367562817479}
+    - targetCorrespondingSourceObject: {fileID: 6374807359168748135, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3610942097943698600}
+    - targetCorrespondingSourceObject: {fileID: 6374807359322785545, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8656934670878436051}
+    - targetCorrespondingSourceObject: {fileID: 5493849529314134509, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3068878570917921898}
   m_SourcePrefab: {fileID: 100100000, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
 --- !u!114 &5081398792413569949 stripped
 MonoBehaviour:

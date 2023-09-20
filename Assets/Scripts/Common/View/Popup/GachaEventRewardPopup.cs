@@ -6,10 +6,24 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using Snowballs.Sheets;
 using com.snowballs.SWHJ.type;
+using NaughtyAttributes;
 using TMPro;
 
 public class GachaEventRewardPopup : Popup, IEnhancedScrollerDelegate
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("카드 뽑기씬에서 소원 보상을 획득할 때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("GachaEventRewardCellViewItem라는 프리팹을 가져와서 사용합니다.\nGachaEventRewardCellViewItem프리팹도 수정 할 필요가 있으면 해야 할 것 같습니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     // 스크롤
     [SerializeField] private EnhancedScroller scroller;
 
