@@ -36,6 +36,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textUICanvasText;          //SWIK : 튜토리얼용 텍스트 컴포넌트
     [SerializeField] private GameObject softMask;                       //SWIK : 튜토리얼용 SoftMask [Punch용 이미지]
     [SerializeField] private GameObject dimmedObj;                      //SWIK : 튜토리얼용 Dimmed GameObject [화면 Dimmed용]
+    [SerializeField] private GameObject portraitImage;                  //SWIK : 튜토리얼용 텍스트의 초상화 이미지
     [SerializeField] private RectTransform softMaskRect;                //SWIK : 튜토리얼용 SoftMask Rect [Punch용 이미지]
     [SerializeField] private Camera gameSceneCam;                       //SWIK : GameScene 카메라
     [SerializeField] private Sprite defaultMaskImage;                   //SWIK : 튜토리얼용 기본 SoftMask 이미지
@@ -137,6 +138,12 @@ public class TutorialManager : MonoBehaviour
         string contextCode = commonData["TutorialText"].ToString();
         var targetLocale = this.tutorialLocaleDict
             .Find(x => x["Code"].ToString() == contextCode);
+
+        int portraitXPos = 0;
+        int portraitYPos = 1;
+        int.TryParse(commonData["PortraitXPos"].ToString(), out portraitXPos);
+        int.TryParse(commonData["PortraitYPos"].ToString(), out portraitYPos);
+        this.SetPortraitPosition(portraitXPos, portraitYPos);
         
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
         this.TextTyping(targetLocale["KoKR"].ToString(), cancelTextAnimToken).Forget();
@@ -179,6 +186,53 @@ public class TutorialManager : MonoBehaviour
         GameObject targetGameObject = tutorialContentLink.GetTargetGameObject(commonRowData["Target"].ToString());
         
         if(targetGameObject != null) this.SetMaskTarget(targetGameObject, tutorialContentLink.mainCam);
+    }
+
+    private void SetPortraitPosition(int xPos, int yPos)
+    {
+        RectTransform portraitRect = this.portraitImage.GetComponent<RectTransform>();
+        //좌측
+        if (xPos == 0)
+        {
+            portraitRect.pivot = new Vector2(0.0f, 0.5f);
+            //좌측 상단
+            if (yPos == 1)
+            {
+                portraitRect.anchorMin = new Vector2(0.0f, 1.0f);
+                portraitRect.anchorMax = new Vector2(0.0f, 1.0f);
+                
+                portraitRect.anchoredPosition = new Vector3(0.0f, 0.0f);
+            }
+            //좌측 하단
+            else
+            {
+                portraitRect.anchorMin = new Vector2(0.0f, 0.0f);
+                portraitRect.anchorMax = new Vector2(0.0f, 0.0f);
+
+                portraitRect.anchoredPosition = new Vector3(0.0f, 100.0f);
+            }
+        }
+        //우측
+        else
+        {
+            portraitRect.pivot = new Vector2(1.0f, 0.5f);
+            //우측 상단
+            if (yPos == 1)
+            {
+                portraitRect.anchorMin = new Vector2(1.0f, 1.0f);
+                portraitRect.anchorMax = new Vector2(1.0f, 1.0f);
+                
+                portraitRect.anchoredPosition = new Vector3(0.0f, 0.0f);
+            }
+            //우측 상단
+            else
+            {
+                portraitRect.anchorMin = new Vector2(1.0f, 1.0f);
+                portraitRect.anchorMax = new Vector2(1.0f, 1.0f);
+
+                portraitRect.anchoredPosition = new Vector3(0.0f, 100.0f);
+            }
+        }
     }
 
     private bool isTypingText = false;
