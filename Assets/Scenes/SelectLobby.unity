@@ -13031,13 +13031,7 @@ MonoBehaviour:
   lobbyStageButtonView: {fileID: 7}
   infiniteBoxKey: {fileID: 84029081}
   passEffect: {fileID: 845623047}
-  leftVerticalGroup: {fileID: 48907509}
-  rightVerticalGroup: {fileID: 1861125866}
   proFile: {fileID: 1285860198}
-  gameStart: {fileID: 4972197596027627794}
-  timeAttack: {fileID: 1486480274}
-  reRank: {fileID: 289044065}
-  buttonimage: {fileID: 1486480280}
   box: {fileID: 1610341116}
   particle: {fileID: 7361078655253470805}
   rankImage:
