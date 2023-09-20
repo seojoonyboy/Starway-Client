@@ -1,19 +1,22 @@
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
-public class TutorialContentLink : MonoBehaviour
+namespace Snowballs.Client.Foundation.Tutorial
 {
-    [SerializedDictionary("Code", "Target GameObject")]
-    public SerializedDictionary<string, GameObject> contentLink;
-
-    public Camera mainCam;
-    
-    public GameObject GetTargetGameObject(string code)
+    public class TutorialContentLink : MonoBehaviour
     {
-        if (contentLink.ContainsKey(code))
+        [SerializedDictionary("Code", "Target GameObject")]
+        public SerializedDictionary<string, GameObject> contentLink;
+
+        public Camera mainCam;
+    
+        public GameObject GetTargetGameObject(string code)
         {
-            return contentLink[code];
+            if (contentLink.ContainsKey(code))
+            {
+                return contentLink[code];
+            }
+            return null;
         }
-        return null;
     }
 }

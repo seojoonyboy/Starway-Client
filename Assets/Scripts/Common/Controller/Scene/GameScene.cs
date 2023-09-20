@@ -3,17 +3,17 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using com.snowballs.Controller.LogMonitor;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Video;
 
+using Snowballs.Client.Controller.Tutorial;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.type;
-using DG.Tweening;
+
 using Snowballs.Network;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -21,9 +21,9 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using Kino;
+
 using Snowballs.Network.API;
 using UnityEngine.SceneManagement;
-using Unity.VisualScripting;
 
 namespace com.snowballs.SWHJ.presenter
 {

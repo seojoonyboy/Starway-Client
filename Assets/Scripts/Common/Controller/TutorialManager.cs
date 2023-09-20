@@ -9,6 +9,10 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
+
+using Snowballs.Client.Foundation.Tutorial;
+using Snowballs.Client.Etc.Tutorial;
+
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using TMPro;
@@ -16,7 +20,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
-public class TutorialManager : MonoBehaviour
+namespace Snowballs.Client.Controller.Tutorial
+{
+    public class TutorialManager : MonoBehaviour
 {
     [SerializeField] private VideoPlayer tutorialVideoPlayer;
     [SerializeField] private RawImage targetVideoTexture;
@@ -172,6 +178,8 @@ public class TutorialManager : MonoBehaviour
 
         this.textUICanvas.gameObject.SetActive(false);
         SBDebug.Log("화면 터치 2차 발생 !");
+        
+        //TODO : 보상이 존재하면 보상 획득에 대한 토스트 메시지 발생시킴 [그 외에 연출은 없음]
     }
 
     private void HighlightTarget(Dictionary<string, object> commonRowData)
@@ -607,4 +615,5 @@ public class TutorialRecord
             this.recordDict.Add(stageInfo.TutorialPopupRes, false);
         }
     }
+}
 }
