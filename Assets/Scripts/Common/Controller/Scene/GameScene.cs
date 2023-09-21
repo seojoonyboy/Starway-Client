@@ -30,14 +30,14 @@ namespace com.snowballs.SWHJ.presenter
     public partial class GameScene : Scene
     {
         [SerializeField] private NetworkManager networkManager;
-        
+
         [SerializeField] private GameSceneResolutionController resolutionController;
         [SerializeField] private PopupRootResolutionController popupResolutionController;
         [SerializeField] private MaskController maskController;
         [SerializeField] private FirebaseManager firebaseManager;
         [SerializeField] private TutorialManager _tutorialManager;
         public TutorialManager TutorialManager => this._tutorialManager;
-        
+
         [SerializeField] private VideoPlayer _videoPlayer;
         public VideoPlayer VideoPlayer => this._videoPlayer;
 
@@ -46,9 +46,9 @@ namespace com.snowballs.SWHJ.presenter
         public NetworkManager NetworkManager => this.networkManager;
         public MaskController MaskController => this.maskController;
         public GoodsView GoodsView => this.goodsView;
-        
+
         public static GameScene Instance = null;
-        
+
         [SerializeField] private GameObject bgCanvasObj;
 
         [SerializeField] private GoodsView goodsView;
@@ -62,7 +62,7 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private CloverAutoCharger _cloverAutoCharger;
         public CloverAutoCharger CloverAutoCharger => this._cloverAutoCharger;
-        
+
         public GameSceneResolutionController ResolutionController => this.resolutionController;
         public Camera sceneCam;
 
@@ -108,7 +108,8 @@ namespace com.snowballs.SWHJ.presenter
         }
         //=> this.lobbyTexture;
 
-
+        public SceneController.Scene sceneGet;
+       
         [SerializeField] private GameObject webViewTop;
         
         public GameObject WebViewTop
@@ -161,6 +162,7 @@ namespace com.snowballs.SWHJ.presenter
 
         [SerializeField] private GameObject newMark;
         public GameObject NewMark => this.newMark;
+
 
 
         public List<GameObject> testPopupList;
@@ -1207,8 +1209,12 @@ namespace com.snowballs.SWHJ.presenter
         public void RefreshGameUI(SceneController.Scene scene)
         {
             this.menuView.SceneChangeRefresh(scene);
+            if(scene == SceneController.Scene.PuzzleLobby || scene == SceneController.Scene.RhythmLobby || scene == SceneController.Scene.SelectLobby)
+            {
+                sceneGet = scene;
+            }            
         }
-
+       
         public void RefreshAudio(SceneController.Scene scene)
         {
             this.audioController.SceneChangePlay(scene);

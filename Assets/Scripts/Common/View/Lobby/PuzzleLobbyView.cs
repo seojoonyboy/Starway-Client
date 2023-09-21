@@ -26,7 +26,7 @@ public class PuzzleLobbyView : View
         public StageMode stageMode;
 
         public bool isADAvailable;
-    }
+    }    
 
     public class MissionData
     {
@@ -39,6 +39,8 @@ public class PuzzleLobbyView : View
             this.amount = amount;
         }
     }
+
+    public InfiniteModeButtonView infiniteModeButtonView;
 
     // Start is called before the first frame update
     void Start()
@@ -56,5 +58,11 @@ public class PuzzleLobbyView : View
     {
         CommonProcessController.PlayButtonSound();
         this.DoEvent(EVENT.ScoreModeBtnClicked, this);
+    }
+
+    public void OnRankingBtn()
+    {
+        CommonProcessController.PlayEffectSound("Lobby", 3);
+        this.DoEvent(EVENT.RankingBtnClicked);
     }
 }

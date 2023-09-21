@@ -97,12 +97,15 @@ namespace com.snowballs.SWHJ.client.view
                     break;
 
                 case SceneController.Scene.PuzzleLobby:
+                    this.gameObject.SetActive(true);
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                     this.selectLobby.color = Color.white;
                     this.puzzleLobby.color = Color.cyan;
                     this.rhythmLobby.color = Color.white;
                     break;
 
                 case SceneController.Scene.RhythmLobby:
+                    this.gameObject.SetActive(true);
                     this.selectLobby.color = Color.white;
                     this.puzzleLobby.color = Color.white;
                     this.rhythmLobby.color = Color.cyan;

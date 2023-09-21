@@ -1339,7 +1339,7 @@ namespace com.snowballs.SWHJ.presenter
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
 
-                    StartCoroutine(this.ShowPassInfoChangeEffect());
+                    //StartCoroutine(this.ShowPassInfoChangeEffect());
                                         
                     GameScene.Instance.UnLockBackButton();
 
@@ -1362,18 +1362,18 @@ namespace com.snowballs.SWHJ.presenter
 
                     this.WaitUpcomingDailyEvent();
                                  
-                    if(GameStorage.PlayerStorage.StageClearHeartCount > 0)
-                        StartCoroutine(ShowHeartIngameGainEffect());
+                    //if(GameStorage.PlayerStorage.StageClearHeartCount > 0)
+                    //    StartCoroutine(ShowHeartIngameGainEffect());
 
-                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
-                    {
-                        StartCoroutine(ShowCoinEffect());                                              
-                    }
+                    //if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
+                    //{
+                    //    StartCoroutine(ShowCoinEffect());                                              
+                    //}
 
-                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0 &&  box.activeSelf)
-                    {                                               
-                        StartCoroutine(InfiniteKey());
-                    }
+                    //if (GameStorage.PlayerStorage.StageClearGoldCount > 0 &&  box.activeSelf)
+                    //{                                               
+                    //    StartCoroutine(InfiniteKey());
+                    //}
 
 
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
