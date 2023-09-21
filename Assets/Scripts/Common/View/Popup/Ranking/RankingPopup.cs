@@ -7,12 +7,24 @@ using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.Dto;
 using DG.Tweening;
+using NaughtyAttributes;
 using TMPro;
 
 public class RankingPopup : Popup, IEnhancedScrollerDelegate
 {
     private List<Item> _data;
     public float cellViewSize;
+ 
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비->랭킹 버튼 클릭시 // 랭킹 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("RankingItem을 사용 해 같이 수정 해야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
     
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;

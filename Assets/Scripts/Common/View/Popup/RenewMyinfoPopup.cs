@@ -17,9 +17,23 @@ using TMPro;
 using System.Collections.Generic;
 using Snowballs.Sheets;
 using Assets.Scripts.Particle;
+using NaughtyAttributes;
 
 public class RenewMyinfoPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비 -> 프로필 클릭 // 내정보 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("Rect관련 주의해야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private DOTweenAnimation closeBtnAnim;
     [SerializeField] private DOTweenAnimation configBtnAnim;
 

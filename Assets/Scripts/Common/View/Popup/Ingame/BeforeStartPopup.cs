@@ -6,6 +6,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
+using NaughtyAttributes;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -17,6 +18,20 @@ using UnityEngine.UI;
 
 public class BeforeStartPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("일반모드(하드,무한,스타웨이) 시작 전 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("여러가지의 프리팹이 사용되지만 기존 프리팹에서 변경이 되있어 그냥 다 바꾸시는게 괜찮을거 같습니다..\nSpriteMulti가 종종 사용됩니다." +
+             "\n해상도 대응이 되어있어서 Rect 관련 수정 할 때는 물어보시면 좋을 것 같습니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RectTransform stretchedFooterPanel;
     [SerializeField] private TextMeshProUGUI subHeaderText;
     [SerializeField] private TextMeshProUGUI levelHeaderText;

@@ -13,6 +13,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
 using DG.Tweening;
+using NaughtyAttributes;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -24,6 +25,19 @@ using TMPro;
 
 public class ResultFailPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("일반 모드를 실패했을때 나타나는 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("해상도 대응이 되어있어서 Anchor는 물어보고 수정해주시기 바랍니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private TextMeshProUGUI remainTimeText;
     [SerializeField] private TextMeshProUGUI goodsPriceText;
 

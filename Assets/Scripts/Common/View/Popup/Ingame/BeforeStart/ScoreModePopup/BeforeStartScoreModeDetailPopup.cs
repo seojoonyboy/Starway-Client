@@ -15,6 +15,7 @@ using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.presenter;
 using com.snowballs.SWHJ.type;
+using NaughtyAttributes;
 using Newtonsoft.Json.Linq;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -23,6 +24,19 @@ using UnityEngine.UI;
 
 public class BeforeStartScoreModeDetailPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("스코어 모드를 시도했을때 나타나는 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("해상도 대응이 되어있어서 Anchor는 물어보고 수정해주시기 바랍니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private Image thumbnailImage;
 
     [SerializeField] private TextMeshProUGUI battleModeHeaderText;

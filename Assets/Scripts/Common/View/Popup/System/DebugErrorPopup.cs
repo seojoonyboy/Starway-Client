@@ -1,8 +1,18 @@
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 
 public class DebugErrorPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("오류가 발생했을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private TextMeshProUGUI debugHeaderText;
     [SerializeField] private TextMeshProUGUI debugContext;
     

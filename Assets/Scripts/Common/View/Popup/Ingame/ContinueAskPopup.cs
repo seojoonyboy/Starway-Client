@@ -18,9 +18,23 @@ using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Network.Dto;
 using com.snowballs.SWHJ.type;
+using NaughtyAttributes;
 
 public class ContinueAskPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("이어하기 할 때 나타나는 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("Pass폴더의 item 프리팹을 이용합니다. 같이 수정 해 주셔야 됩니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private TextMeshProUGUI resumeButtonHeaderText;
     [SerializeField] private TextMeshProUGUI resumeButtonPriceText;     //이어하기 버튼 가격 텍스트
 

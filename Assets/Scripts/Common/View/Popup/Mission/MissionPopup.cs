@@ -18,12 +18,26 @@ using com.snowballs.SWHJ.presenter;
 using Snowballs.Network.Dto;
 using com.snowballs.SWHJ.Foundation;
 using EnhancedScrollerDemos.SelectionDemo;
+using NaughtyAttributes;
 
 public class MissionPopup : Popup, IEnhancedScrollerDelegate
 {
 
     public float cellViewSize;
 
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비->미션 버튼 클릭시 // 미션 관리 창 입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("Mission를 사용하지만 안에 있는 Mission은 따로 수정 하셔야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller Dailyscroller;
     [SerializeField] private EnhancedScroller Weeklyscroller;

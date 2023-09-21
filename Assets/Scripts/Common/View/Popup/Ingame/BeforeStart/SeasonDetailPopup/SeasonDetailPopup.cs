@@ -10,10 +10,20 @@ using com.snowballs.SWHJ.client.model;
 using Snowballs.Network.Dto;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.presenter;
+using NaughtyAttributes;
 using Snowballs.Util;
 
 public class SeasonDetailPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("스코어 모드 창에서 시즌정보를 클릭했을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private Transform subMenuLineObj;
 
     [SerializeField] private SeasonDetailMainView mainView;

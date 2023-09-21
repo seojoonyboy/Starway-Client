@@ -19,9 +19,23 @@ using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.presenter;
+using NaughtyAttributes;
 
 public class BeforeStartScoreModePopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("스코어 모드 화면으로 진입했을때 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("BeforeScoreMode에서 Popup이 붙어있지않은 3개의 프리팹도 같이 수정 해주셔야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private HorizontalScrollSnap seasonInfoScroller;
     [SerializeField] private BeforeStartScroeModeStageScroller stageViewScroller;
 
