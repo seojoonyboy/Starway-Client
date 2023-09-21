@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Networking;
 using UnityEngine.UI;
 
 namespace Snowballs.Client.view
@@ -133,6 +130,24 @@ namespace Snowballs.Client.view
                     this.RB.gameObject.SetActive(false);
                 }
             }
+        }
+
+        public void SetEmptyCardFormat()
+        {
+            this.artist.enabled = false;
+            this.backgroundSub.enabled = false;
+            this.decoration.enabled = false;
+            this.LT.enabled = false;
+            this.RT.enabled = false;
+            this.LB.enabled = false;
+            this.RB.enabled = false;
+            
+            this.background.gameObject.SetActive(true);
+        }
+
+        public void ChangeBackground(Texture2D texture)
+        {
+            this.background.texture = texture;
         }
     }
 }
