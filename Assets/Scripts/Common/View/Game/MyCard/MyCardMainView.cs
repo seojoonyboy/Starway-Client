@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using DG.Tweening;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class MyCardMainView : View
     {
@@ -119,7 +119,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             switch (CommonProcessController.GetNameString())
             {
-                // ±ÇÀººñ ÀÌÈÄ ºÎÅÍ´Â Á¦°Å
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Í´ï¿½ ï¿½ï¿½ï¿½ï¿½
                 case CommonProcessController.KWONEUNBIINFO:
                     if (state == ViewState.MyCard)
                     {
@@ -138,7 +138,7 @@ namespace com.snowballs.SWHJ.client.view
                         this.decoSubButton.SetActive(false);
                     }
                     break;
-                // ¿¡ÀÌÆ¼Áî
+                // ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½
                 default:
                     if (state == ViewState.MyCard)
                     {

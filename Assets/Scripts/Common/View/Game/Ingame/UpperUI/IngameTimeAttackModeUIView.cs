@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view.ingame
+namespace Snowballs.Client.view.ingame
 {
     public class IngameTimeAttackModeUIView : IngameUpperUIView
     {

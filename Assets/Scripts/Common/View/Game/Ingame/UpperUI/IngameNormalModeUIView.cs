@@ -5,7 +5,7 @@ using UnityEngine;
 using TMPro;
 using Artistar.Puzzle.Core;
 
-namespace com.snowballs.SWHJ.client.view.ingame
+namespace Snowballs.Client.view.ingame
 {
     public class IngameNormalModeUIView : IngameUpperUIView
     {

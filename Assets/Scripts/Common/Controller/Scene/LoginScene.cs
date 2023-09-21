@@ -1,16 +1,16 @@
 using System;
 using UnityEngine;
 
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Snowballs.Network.Dto;
 using System.Collections.Generic;
 using System.Linq;
 using System.Collections;
 using System.Diagnostics;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using Debug = UnityEngine.Debug;
 
 public class LoginScene : Scene

@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using UnityEngine;
 
 public class IconResource : MonoBehaviour

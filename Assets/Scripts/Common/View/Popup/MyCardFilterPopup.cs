@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using EnhancedUI.EnhancedScroller;
 using EnhancedUI;
 using NaughtyAttributes;

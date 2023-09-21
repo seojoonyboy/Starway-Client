@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class CardLargeView : CardView
     {

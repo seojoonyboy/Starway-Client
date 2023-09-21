@@ -4,7 +4,7 @@ using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using TMPro;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class CellViewFooter : CellView
     {

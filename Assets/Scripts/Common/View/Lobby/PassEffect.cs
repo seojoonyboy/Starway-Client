@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using DG.Tweening;
 using Snowballs.Network.Dto;
 using UnityEngine;

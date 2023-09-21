@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.view;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;

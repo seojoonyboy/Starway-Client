@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class SelectEventCardCellView : EnhancedScrollerCellView
     {

@@ -4,7 +4,7 @@ using UnityEngine;
 using TMPro;
 
 using EnhancedUI.EnhancedScroller;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 
 public class SeasonDetailBuffListScroller : View, IEnhancedScrollerDelegate
 {

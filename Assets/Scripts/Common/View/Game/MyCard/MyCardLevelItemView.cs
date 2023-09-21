@@ -1,5 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System;
@@ -11,7 +11,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class MyCardLevelItemView : View, IPointerDownHandler, IPointerUpHandler
     {

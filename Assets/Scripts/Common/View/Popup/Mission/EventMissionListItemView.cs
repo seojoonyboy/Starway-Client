@@ -1,6 +1,6 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.view;
+using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;

@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using Assets.Scripts.Particle;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using NaughtyAttributes;
 
 public class RewardReceivePopup : Popup

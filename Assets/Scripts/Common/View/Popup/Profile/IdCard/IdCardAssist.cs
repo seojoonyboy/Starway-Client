@@ -1,15 +1,15 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using Snowballs.Sheets.Data;
 using System;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
-using Assist = com.snowballs.SWHJ.client.view.IdCardAssist;
+using Assist = Snowballs.Client.view.IdCardAssist;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class IdCardAssist
     {

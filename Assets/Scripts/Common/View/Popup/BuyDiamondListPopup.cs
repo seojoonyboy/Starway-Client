@@ -1,10 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.view;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using NaughtyAttributes;
 using Snowballs.Network.Dto;
 using TMPro;

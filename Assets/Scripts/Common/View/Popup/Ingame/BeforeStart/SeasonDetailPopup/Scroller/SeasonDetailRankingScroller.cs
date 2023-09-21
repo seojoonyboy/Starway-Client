@@ -5,7 +5,7 @@ using UnityEngine;
 using TMPro;
 using EnhancedUI.EnhancedScroller;
 
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Snowballs.Sheets.Data;
 
 public class SeasonDetailRankingScroller : View, IEnhancedScrollerDelegate

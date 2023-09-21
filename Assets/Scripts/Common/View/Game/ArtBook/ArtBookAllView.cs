@@ -1,10 +1,10 @@
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class ArtBookAllView : View, IEnhancedScrollerDelegate
     {

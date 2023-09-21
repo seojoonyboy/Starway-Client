@@ -1,9 +1,9 @@
 using UnityEngine;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.view;
+using Snowballs.Client.view;
 using System.Collections.Generic;
 using Snowballs.Sheets;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
@@ -13,7 +13,7 @@ using Snowballs.Network.Dto;
 using Assets.Scripts.Particle;
 using DG.Tweening;
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class ShopScene : Scene
     {

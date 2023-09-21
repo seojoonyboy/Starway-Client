@@ -7,16 +7,16 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using TMPro;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using Snowballs.Network.Dto;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.view;
 using NaughtyAttributes;
 
 public class BuyGoldPopup : Popup

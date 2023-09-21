@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using UnityEngine;
 
 public class LogViewerController : MonoBehaviour

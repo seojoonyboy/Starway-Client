@@ -1,7 +1,7 @@
 ﻿using EnhancedUI.EnhancedScroller;
 using System.Collections.Generic;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class ProfileCellView : EnhancedScrollerCellView
     {

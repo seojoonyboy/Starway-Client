@@ -2,10 +2,10 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using System;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using Unity.VisualScripting;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class CellViewRow3 : CellView
     {

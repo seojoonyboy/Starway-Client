@@ -9,10 +9,10 @@ using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Video;
 
 using Snowballs.Client.Controller.Tutorial;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 
 using Snowballs.Network;
 using Snowballs.Network.Dto;
@@ -25,7 +25,7 @@ using Kino;
 using Snowballs.Network.API;
 using UnityEngine.SceneManagement;
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public partial class GameScene : Scene
     {

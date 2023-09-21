@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using Snowballs.Sheets;
 using Snowballs.Util;
 using TMPro;

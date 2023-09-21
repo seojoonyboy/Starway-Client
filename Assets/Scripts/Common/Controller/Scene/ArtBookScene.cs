@@ -1,16 +1,16 @@
 using UnityEngine;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Snowballs.Sheets;
 using System;
 using com.snowballs.SWHJ.client.model;
 using System.Collections.Generic;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using Snowballs.Sheets.Data;
 using Assets.Scripts.Particle;
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class ArtBookScene : Scene
     {

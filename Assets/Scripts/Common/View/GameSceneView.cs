@@ -1,4 +1,4 @@
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class GameSceneView : View
     {

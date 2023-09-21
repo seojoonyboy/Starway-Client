@@ -6,8 +6,8 @@ using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -18,7 +18,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view.ingame
+namespace Snowballs.Client.view.ingame
 {
     public class IngameNormalAndTimeModeResultView : IngameResultView
     {

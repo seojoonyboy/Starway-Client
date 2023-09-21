@@ -3,7 +3,7 @@ using System.Collections;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using UnityEngine.SceneManagement;
 
 #if UNITY_ANDROID
@@ -18,7 +18,7 @@ using Unity.Advertisement.IosSupport;
 //2. EntryScene (디바이스 언어 체크, 접근 권한 체크, CI 보여주기)
 //3. TitleScene (네트워크 체크, 서버점검 체크, 빌드 버전 체크, 데이터 체크, 데이터 다운로드)
 //4. LobbyScene
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class EntryScene : Scene
     {

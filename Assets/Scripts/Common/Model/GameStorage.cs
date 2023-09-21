@@ -13,8 +13,8 @@ using Newtonsoft.Json.Linq;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;
@@ -8105,17 +8105,17 @@ namespace com.snowballs.SWHJ.client.model
 
             foreach (MissionDto mission in missions)
             {
-                type.MissionType missionType = (type.MissionType)MissionInfoMap[mission.code].MissionType;
+                Snowballs.Client.Type.MissionType missionType = (Snowballs.Client.Type.MissionType)MissionInfoMap[mission.code].MissionType;
 
-                if (missionType == type.MissionType.Daily)
+                if (missionType == Snowballs.Client.Type.MissionType.Daily)
                 {
                     UpdateUserDailyMissionData(mission);
                 }
-                else if(missionType == type.MissionType.Weekly)
+                else if(missionType == Snowballs.Client.Type.MissionType.Weekly)
                 {
                     UpdateUserWeeklyMissionData(mission);
                 }
-                else if(missionType == type.MissionType.Event)
+                else if(missionType == Snowballs.Client.Type.MissionType.Event)
                 {
                     eventMissions.Add(mission);
                 }
@@ -8131,13 +8131,13 @@ namespace com.snowballs.SWHJ.client.model
             for(int i = 0; i < missions.Length; i++)
             {
                 var data = MissionInfoMap[missions[i].code];
-                switch ((type.MissionType)data.MissionType)
+                switch ((Snowballs.Client.Type.MissionType)data.MissionType)
                 {
-                    case type.MissionType.Daily:
+                    case Snowballs.Client.Type.MissionType.Daily:
                         UpdateUserDailyMissionData(missions[i]);
                         break;
 
-                    case type.MissionType.Weekly:
+                    case Snowballs.Client.Type.MissionType.Weekly:
                         UpdateUserWeeklyMissionData(missions[i]);
                         break;
                 }
@@ -8327,7 +8327,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     var data = enumerator.Current.Value;
 
-                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (type.MissionType)data.MissionType == type.MissionType.Event)
+                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (Snowballs.Client.Type.MissionType)data.MissionType == Snowballs.Client.Type.MissionType.Event)
                     {
                         var eventMissionData = new EventMissionInfoData();
                         eventMissionData.Missions = new List<MissionBundleData>();
@@ -8664,7 +8664,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     var data = enumerator.Current.Value;
 
-                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (type.MissionType)data.MissionType == type.MissionType.Daily)
+                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (Snowballs.Client.Type.MissionType)data.MissionType == Snowballs.Client.Type.MissionType.Daily)
                     {
                         DailyMissionData.MissionInfoSheetData = MissionInfoMap[data.Code];
 
@@ -8760,7 +8760,7 @@ namespace com.snowballs.SWHJ.client.model
                 {
                     var data = enumerator.Current.Value;
 
-                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (type.MissionType)data.MissionType == type.MissionType.Weekly)
+                    if (now >= data.DT_StartAt && now < data.DT_EndAt && (Snowballs.Client.Type.MissionType)data.MissionType == Snowballs.Client.Type.MissionType.Weekly)
                     {
                         WeeklyMissionData.MissionInfoSheetData = MissionInfoMap[data.Code];
 
@@ -8831,11 +8831,11 @@ namespace com.snowballs.SWHJ.client.model
             return true;
         }
 
-        public void SetMissionRewardComplete(type.MissionType type, int missioninfo, int missionBundle)
+        public void SetMissionRewardComplete(Snowballs.Client.Type.MissionType type, int missioninfo, int missionBundle)
         {
             switch(type)
             {
-                case SWHJ.type.MissionType.Daily:
+                case Snowballs.Client.Type.MissionType.Daily:
 
                     if(DailyMissionData.MissionInfoSheetData.Code == missioninfo)
                     {
@@ -8856,7 +8856,7 @@ namespace com.snowballs.SWHJ.client.model
                     break;
 
 
-                case SWHJ.type.MissionType.Weekly:
+                case Snowballs.Client.Type.MissionType.Weekly:
 
                     if (WeeklyMissionData.MissionInfoSheetData.Code == missioninfo)
                     {
@@ -8877,7 +8877,7 @@ namespace com.snowballs.SWHJ.client.model
                     break;
 
 
-                case SWHJ.type.MissionType.Event:
+                case Snowballs.Client.Type.MissionType.Event:
 
                     if (EventMissionDisplayList.Exists(x => x.MissionInfoSheetData.Code == missioninfo))
                     {

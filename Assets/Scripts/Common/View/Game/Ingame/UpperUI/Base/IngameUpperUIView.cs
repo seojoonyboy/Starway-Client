@@ -6,7 +6,7 @@ using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using TMPro;
 
-namespace com.snowballs.SWHJ.client.view.ingame
+namespace Snowballs.Client.view.ingame
 {
     public class IngameUpperUIView : View
     {

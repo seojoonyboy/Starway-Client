@@ -7,7 +7,7 @@ using Snowballs.Sheets.Data;
 using TMPro;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class SeasonDetailRewardCellView : EnhancedScrollerCellView
     {

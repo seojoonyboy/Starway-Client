@@ -1,14 +1,14 @@
 using Assets.Scripts.Particle;
 using BestHTTP.Extensions;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class RecommendCellView : EnhancedScrollerCellView
     {

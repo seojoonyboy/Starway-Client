@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -107,7 +107,7 @@ public class IronSourceManager : MonoBehaviour
 
     void RewardedVideoAdRewardedEvent(IronSourcePlacement ssp)
     {
-        // º¸»ó¹Þ´Â ÇÔ¼ö.
+        // ï¿½ï¿½ï¿½ï¿½Þ´ï¿½ ï¿½Ô¼ï¿½.
 
         SBDebug.Log("unity-script: I got RewardedVideoAdRewardedEvent, amount = " + ssp.getRewardAmount() + " name = " + ssp.getRewardName());
         this.isRewarded = true;

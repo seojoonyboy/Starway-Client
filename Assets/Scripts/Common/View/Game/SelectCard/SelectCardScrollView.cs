@@ -1,11 +1,11 @@
-using com.snowballs.SWHJ.client.view;
 using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Client.view;
 using UnityEngine;
 
-namespace com.snowballs.SWHJ.view
+namespace Snowballs.Client.view
 {
     public class SelectCardScrollView : View, IEnhancedScrollerDelegate
     {

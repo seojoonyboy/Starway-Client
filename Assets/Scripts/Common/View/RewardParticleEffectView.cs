@@ -1,5 +1,5 @@
 using System;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 

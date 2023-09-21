@@ -1,5 +1,5 @@
 using System;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +9,7 @@ using Snowballs.Sheets;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Network.Dto;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using Snowballs.Util;
 
 public class SeasonDetailPopup : Popup

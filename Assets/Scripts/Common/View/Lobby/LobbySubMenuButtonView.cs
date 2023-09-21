@@ -13,10 +13,10 @@ using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using Coffee.UIEffects;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class LobbySubMenuButtonView : View
     {

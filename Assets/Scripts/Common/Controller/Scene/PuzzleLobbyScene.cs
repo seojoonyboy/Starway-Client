@@ -1,10 +1,10 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -46,14 +46,14 @@ public class PuzzleLobbyScene : Scene
     public enum STATE
     {
         None = 0,
-        ResizingCanvas = 1,             //runtime Äµ¹ö½º ÇØ»óµµ ´ëÀÀ
-        ResizingCanvasFinished = 2,     //ÇØ»óµµ ´ëÀÀ ¿Ï·á
-        UpdatePlayerInfo = 3,           //ÇÃ·¹ÀÌ¾î Á¤º¸ ¾÷µ¥ÀÌÆ®        
+        ResizingCanvas = 1,             //runtime Äµï¿½ï¿½ï¿½ï¿½ ï¿½Ø»ï¿½ ï¿½ï¿½ï¿½ï¿½
+        ResizingCanvasFinished = 2,     //ï¿½Ø»ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½
+        UpdatePlayerInfo = 3,           //ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®        
         CheckStageModeChangeEvent = 4,
-        DateCheck = 5,                  //³¯Â¥°¡ ¹Ù²î¾ú´ÂÁö È®ÀÎ
+        DateCheck = 5,                  //ï¿½ï¿½Â¥ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½
         UpdateStageButton = 6,        
-        CheckTutorialVideo = 7,         //Æ©Åä¸®¾ó ¿µ»ó Ã¼Å©
-        Done = 8,                      //¸ðµç Ã³¸® ¿Ï·á
+        CheckTutorialVideo = 7,         //Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã¼Å©
+        Done = 8,                      //ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½Ï·ï¿½
     }
 
     void Awake()
@@ -80,7 +80,7 @@ public class PuzzleLobbyScene : Scene
     }
 
 
-    // ÇÁ·ÎÇÊ Á¤º¸ ÃÊ±âÈ­
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     private void ProfileInit()
     {
         GameStorage.Instance.OpenSubStorage(new ProfileStorage());
@@ -191,7 +191,7 @@ public class PuzzleLobbyScene : Scene
 
 
                 lobbySceneGoldEffect = SceneController.previousSceneId == SceneController.Scene.InGame ? false : true;
-                //GoodsView °»½Å
+                //GoodsView ï¿½ï¿½ï¿½ï¿½
                 this.ResourceChanged();
 
                 GameScene.Instance.GoodsView.gameObject.SetActive(true);
@@ -254,7 +254,7 @@ public class PuzzleLobbyScene : Scene
             box.transform.position);
     }
 
-    //ÇÏÆ® È¹µæ ÀÌÆåÆ®
+    //ï¿½ï¿½Æ® È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
     IEnumerator ShowHeartIngameGainEffect()
     {
         yield return new WaitForSeconds(1.0f);
@@ -289,7 +289,7 @@ public class PuzzleLobbyScene : Scene
             });
     }
 
-    // °ñµå È¹µæ ÀÌÆåÆ®
+    // ï¿½ï¿½ï¿½ È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
     IEnumerator ShowCoinEffect()
     {
         yield return new WaitForSeconds(1.0f);
@@ -343,7 +343,7 @@ public class PuzzleLobbyScene : Scene
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         var targetStageInfo = playerStorage.PlayerDto.stages.ToList().Find(x => x.mode == StageMode.NORMAL);
 
-        //¹«Á¦ÇÑ ÇÏÆ®µµ ¾ø°í ÇÏÆ®µµ ºÎÁ·ÇÑ »óÈ²
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²
         ItemDto heartUnlimitedItem = GameStorage.Instance.GetStorage<PlayerStorage>()
             .GetHeartUnlimitedItems();
         if ((heartUnlimitedItem == null) && (playerStorage.Heart <= 0))
@@ -373,18 +373,18 @@ public class PuzzleLobbyScene : Scene
 
         void Enter()
         {
-            //ÀÎ°ÔÀÓ ÁøÀÔ ½Ãµµ...
+            //ï¿½Î°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ãµï¿½...
             CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
 
-            //ÅÍÄ¡ ¸·°í...
+            //ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½...
             LoadingIndicator.Show();
 
-            //ºí·Ï Ã³¸®
+            //ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½
             this.blockPanel.SetActive(true);
             var nextPlayInfo = playerStorage.LoadNextPlayInfo();
 
             StageStartDto stageStartDto;
-            //¹«Á¦ÇÑ ÇÏÆ®°¡ ÀÖ´Â °æ¿ì...
+            //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½...
             if (heartUnlimitedItem != null)
             {
                 stageStartDto = new StageStartDto(
@@ -394,7 +394,7 @@ public class PuzzleLobbyScene : Scene
                     (Int32)playerStorage.Heart
                 );
             }
-            //¹«Á¦ÇÑ ÇÏÆ®°¡ ¾ø´Â ÀÏ¹ÝÇÏÆ® ¼Ò¸ð
+            //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï¹ï¿½ï¿½ï¿½Æ® ï¿½Ò¸ï¿½
             else
             {
                 stageStartDto = new StageStartDto(
@@ -415,7 +415,7 @@ public class PuzzleLobbyScene : Scene
             List<PaymentItem> paymentItems = new List<PaymentItem>();
             List<StageItemDto> usedItems = new List<StageItemDto>();
 
-            //¼Òºñ ÇÒ ÀçÈ­ ¸®½ºÆ®
+            //ï¿½Òºï¿½ ï¿½ï¿½ ï¿½ï¿½È­ ï¿½ï¿½ï¿½ï¿½Æ®
             List<PaymentItem> consumePayment = new List<PaymentItem>();
 
             for (int i = 0; i < boosterItemViews.Length; i++)
@@ -520,7 +520,7 @@ public class PuzzleLobbyScene : Scene
                 usedItems.Add(dtd);
             }
 
-            //»ç¿ëÇÒ ºÎ½ºÅÍ ¾ÆÀÌÅÛ ¸ñ·ÏÀ» Request Á¤º¸¿¡ Æ÷ÇÔ½ÃÅ²´Ù.
+            //ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Î½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ Request ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô½ï¿½Å²ï¿½ï¿½.
             requestDto.data.items = usedItems.ToArray();
 
             List<Int32> skillCodes = new List<Int32>();
@@ -530,27 +530,27 @@ public class PuzzleLobbyScene : Scene
                 if (cardItem == null) continue;
                 skillCodes.Add(cardItem.cardID);
             }
-            //ÀåÂøÇÒ ½ºÅ³ Ä«µå ¸ñ·ÏÀ» Request Á¤º¸¿¡ Æ÷ÇÔ½ÃÅ²´Ù.
+            //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ Ä«ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ Request ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô½ï¿½Å²ï¿½ï¿½.
             requestDto.data.skillCards = skillCodes.ToArray();
 
-            //½ÃÀÛ ¿äÃ»...
+            //ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»...
             GameStage.Start(requestDto, respDto =>
             {
-                //Á¤»ó ÁøÀÔ
+                //ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 if (respDto.code == (int)ResponseCode.OK)
                 {
-                    //playerStorage¿¡ »ç¿ëÇÒ ½ºÅ³ ¸ñ·Ï ÀúÀåÇÑ´Ù.
+                    //playerStorageï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
                     playerStorage.SetIngameSelectedItems(paymentItems);
 
                     LoadingIndicator.Hide();
 
-                    //IngameController¿¡ ¼±ÅÃÇÑ ½ºÅ×ÀÌÁö Á¤º¸¸¦ Àü´ÞÇÑ´Ù.
+                    //IngameControllerï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
                     InGameController.selectedStageNo = respDto.data.stageStartNo;
                     InGameController.selectedStageDto = respDto.data.stage;
 
                     for (int i = 0; i < consumePayment.Count; i++)
                     {
-                        // ÀçÈ­ ¼Òºñ.
+                        // ï¿½ï¿½È­ ï¿½Òºï¿½.
                         GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
 
                         switch (consumePayment[i])
@@ -596,7 +596,7 @@ public class PuzzleLobbyScene : Scene
 
                     CommonProcessController.TrackEvent("StagePlay", "try_stage", CommonProcessController.GetModeString(stageStartDto.mode), stageStartDto.level.ToString(), 1);
 
-                    //ÇÏÆ® º¸¿©ÁÖ±â¿ë Å¬¶ó Ã³¸®...
+                    //ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½Ö±ï¿½ï¿½ Å¬ï¿½ï¿½ Ã³ï¿½ï¿½...
                     if (playerStorage.Heart == ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value + SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
                     {
                         int heartItemProductionCode = (int)PaymentItem.Heart;
@@ -613,7 +613,7 @@ public class PuzzleLobbyScene : Scene
 
 
                     GameStorage.PlayerStorage.UpdateItem(respDto.data.item.items);
-                    //ÇÁ·ÎÅäÄÝ response °ªÀ¸·Î ÇÏÆ®¸¦ °»½ÅÇÑ´Ù.
+                    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ response ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
                     /*if (respDto.data.item.usableItems != null)
                     {
                         var respDtoUsableItem = respDto.data.item.usableItems.ToList().Find(x => x.code == (int)PaymentItem.Heart);
@@ -628,7 +628,7 @@ public class PuzzleLobbyScene : Scene
                     }
                     else
                     {
-                        SBDebug.LogWarning("GameStage Start ÇÁ·ÎÅäÄÝ Response ¿¡ ÇÏÆ®Á¤º¸°¡ ¾øÀ½!!!");
+                        SBDebug.LogWarning("GameStage Start ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Response ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½!!!");
                     }*/
 
                     Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
@@ -662,7 +662,7 @@ public class PuzzleLobbyScene : Scene
                     }
 
                 }
-                //ÀçÈ­ ºÎÁ· Response Code¸¦ Àü´Þ¹ÞÀº °æ¿ì
+                //ï¿½ï¿½È­ ï¿½ï¿½ï¿½ï¿½ Response Codeï¿½ï¿½ ï¿½ï¿½ï¿½Þ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
                 else if (respDto.code == (int)ResponseCode.GameCurrencyNotEnough)
                 {
                     LoadingIndicator.Hide();

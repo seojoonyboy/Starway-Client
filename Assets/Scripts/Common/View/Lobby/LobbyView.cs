@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using Snowballs.Network;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class LobbyView : View
     {

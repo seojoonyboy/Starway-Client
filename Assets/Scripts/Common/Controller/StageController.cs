@@ -9,7 +9,7 @@ using Newtonsoft.Json.Linq;
 using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view.ingame;
+using Snowballs.Client.view.ingame;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Snowballs.Network.Dto;

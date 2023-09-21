@@ -1,9 +1,9 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using Snowballs.Sheets;
 using System;
 using System.Collections;
@@ -27,14 +27,14 @@ public class RhythmLobbyScene : Scene
     public enum STATE
     {
         None = 0,
-        ResizingCanvas = 1,             //runtime Äµ¹ö½º ÇØ»óµµ ´ëÀÀ
-        ResizingCanvasFinished = 2,     //ÇØ»óµµ ´ëÀÀ ¿Ï·á
-        UpdatePlayerInfo = 3,           //ÇÃ·¹ÀÌ¾î Á¤º¸ ¾÷µ¥ÀÌÆ®        
+        ResizingCanvas = 1,             //runtime Äµï¿½ï¿½ï¿½ï¿½ ï¿½Ø»ï¿½ ï¿½ï¿½ï¿½ï¿½
+        ResizingCanvasFinished = 2,     //ï¿½Ø»ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½
+        UpdatePlayerInfo = 3,           //ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®        
         CheckStageModeChangeEvent = 4,
-        DateCheck = 5,                  //³¯Â¥°¡ ¹Ù²î¾ú´ÂÁö È®ÀÎ
+        DateCheck = 5,                  //ï¿½ï¿½Â¥ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½
         UpdateStageButton = 6,
-        CheckTutorialVideo = 7,         //Æ©Åä¸®¾ó ¿µ»ó Ã¼Å©
-        Done = 8,                      //¸ðµç Ã³¸® ¿Ï·á
+        CheckTutorialVideo = 7,         //Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã¼Å©
+        Done = 8,                      //ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½Ï·ï¿½
     }
 
     void Awake()
@@ -127,7 +127,7 @@ public class RhythmLobbyScene : Scene
 
 
                 lobbySceneGoldEffect = SceneController.previousSceneId == SceneController.Scene.InGame ? false : true;
-                //GoodsView °»½Å
+                //GoodsView ï¿½ï¿½ï¿½ï¿½
                 this.ResourceChanged();
 
                 GameScene.Instance.GoodsView.gameObject.SetActive(true);
@@ -170,7 +170,7 @@ public class RhythmLobbyScene : Scene
         }
     }
 
-    // ÇÁ·ÎÇÊ Á¤º¸ ÃÊ±âÈ­
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     private void ProfileInit()
     {
         GameStorage.Instance.OpenSubStorage(new ProfileStorage());
@@ -215,7 +215,7 @@ public class RhythmLobbyScene : Scene
     }
 
 
-    //ÇÏÆ® È¹µæ ÀÌÆåÆ®
+    //ï¿½ï¿½Æ® È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
     IEnumerator ShowHeartIngameGainEffect()
     {
         yield return new WaitForSeconds(1.0f);
@@ -250,7 +250,7 @@ public class RhythmLobbyScene : Scene
             });
     }
 
-    // °ñµå È¹µæ ÀÌÆåÆ®
+    // ï¿½ï¿½ï¿½ È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
     IEnumerator ShowCoinEffect()
     {
         yield return new WaitForSeconds(1.0f);

@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;

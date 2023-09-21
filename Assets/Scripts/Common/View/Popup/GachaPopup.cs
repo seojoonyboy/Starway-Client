@@ -1,7 +1,7 @@
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using System;
 using System.Collections;

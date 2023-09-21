@@ -5,7 +5,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view.ingame
+namespace Snowballs.Client.view.ingame
 {
     public class IngameResultView : View
     {

@@ -12,13 +12,13 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.view;
+using Snowballs.Client.Type;
 using UnityEngine.UI;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 
 public class BeforeStartScoreModePopup : Popup
 {

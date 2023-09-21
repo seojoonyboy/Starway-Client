@@ -1,8 +1,8 @@
 using UnityEngine;
 using System.Collections;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 { 
     public class Data
     {

@@ -1,4 +1,4 @@
-namespace com.snowballs.SWHJ.type
+namespace Snowballs.Client.Type
 {
 	// 카드 등급.
 	public enum CardGradeType

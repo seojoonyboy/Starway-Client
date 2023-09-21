@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Snowballs.Sheets;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using UnityEngine.UI;
 using TMPro;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using NaughtyAttributes;
 
 public class AlarmEventCardPopup : Popup, IEnhancedScrollerDelegate

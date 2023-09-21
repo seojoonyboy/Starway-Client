@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using NaughtyAttributes;
 
 public class MyCardSortPopup : Popup

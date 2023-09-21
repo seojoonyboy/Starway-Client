@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Sheets;
@@ -11,7 +11,7 @@ using Snowballs.Network.Dto;
 using System;
 using Snowballs.Network.API;
 using Snowballs.Util;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 
 public class SeasonDetailRankingView : View
 {

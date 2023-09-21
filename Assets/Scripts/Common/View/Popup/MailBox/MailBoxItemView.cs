@@ -2,18 +2,18 @@ using System;
 using System.Collections;
 using System.IO;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 #if UNITY_IOS
 //using UnityEditor.iOS;
 #endif

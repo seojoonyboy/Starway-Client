@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using com.snowballs.SWHJ.Foundation;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class CardRewardItemView : View
     {
@@ -46,31 +46,31 @@ namespace com.snowballs.SWHJ.client.view
             public string title;
             public bool isMaxGrade;
 
-            // ÃÖ´ë Ä«¿îÆ®.
+            // ï¿½Ö´ï¿½ Ä«ï¿½ï¿½Æ®.
             public int maxCount;
 
-            // ¾ò±âÀü Ä«¿îÆ®.
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½Æ®.
            // public int firstCount;
 
-            // ¾òÀº Ä«¿îÆ®.
+            // ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½Æ®.
             public int getCount;
 
-            // ¾ò°í³­ ÈÄ Ä«¿îÆ®.
+            // ï¿½ï¿½ï¿½ ï¿½ï¿½ Ä«ï¿½ï¿½Æ®.
             public int currentCount;
 
-            // ¸ðµÎ ¾ò±â Àü Ä«¿îÆ®.
+            // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ Ä«ï¿½ï¿½Æ®.
             public int resultFirstCount;
 
-            // ¸ðµÎ ¾ò°í ³­ ÈÄ Ä«¿îÆ®.
+            // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ Ä«ï¿½ï¿½Æ®.
            // public int resultFinalCount;
 
-            // MAXµî±ÞÀÌ¶ó ¸¶ÀÏ¸®ÁöÀÎÁö.
+            // MAXï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
             public bool isMileage;
 
-            // °æÇèÄ¡¿Í ¸¶ÀÏ¸®Áö¸¦ °°ÀÌ ¹Þ¾ÒÀ»‹š.
+            // ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Þ¾ï¿½ï¿½ï¿½ï¿½ï¿½.
             public bool isMileageUp;
 
-            // ¸¶ÀÏ¸®Áö °³¼ö.
+            // ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
             public int mileageCount;
         }
 

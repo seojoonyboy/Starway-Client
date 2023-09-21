@@ -1,5 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.view;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System;
@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class SeasonRankingCellView : EnhancedScrollerCellView
     {

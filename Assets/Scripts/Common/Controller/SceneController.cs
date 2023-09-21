@@ -8,8 +8,8 @@ using UnityEngine.SceneManagement;
 
 using DG.Tweening;
 
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.view;
+using Snowballs.Client.Scene;
 using Unity.VisualScripting;
 
 public class SceneController : MonoBehaviour
@@ -33,7 +33,7 @@ public class SceneController : MonoBehaviour
 
     public Dictionary<int, Action<int, object>> Events { set; get; }
 
-    public static com.snowballs.SWHJ.presenter.Scene SceneInstance { private set; get; }
+    public static Snowballs.Client.Scene.Scene SceneInstance { private set; get; }
 
     public static AsyncOperation SceneAsync { private set; get; }
 
@@ -57,7 +57,7 @@ public class SceneController : MonoBehaviour
         CoroutineTaskManager.AddTask(PreRequstAPI(scene));
     }
 
-    public static void SetSceneInstance(com.snowballs.SWHJ.presenter.Scene scene)
+    public static void SetSceneInstance(Snowballs.Client.Scene.Scene scene)
     {
         SceneInstance = scene;
     }

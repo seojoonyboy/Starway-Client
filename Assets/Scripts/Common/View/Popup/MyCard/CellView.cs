@@ -2,9 +2,9 @@ using UnityEngine;
 using System.Collections;
 using EnhancedUI.EnhancedScroller;
 using System;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     /// <summary>
     /// This is the base class for the different cell types. We use a base class

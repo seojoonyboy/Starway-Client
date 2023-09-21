@@ -1,6 +1,6 @@
 using BestHTTP;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.view;
+using Snowballs.Client.Scene;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
 using System;
@@ -207,7 +207,7 @@ public static class ApiExceptionController
         {
             ViewController.OpenConfirmPopup(95, (isOk) =>
             {
-                com.snowballs.SWHJ.presenter.GameScene.Instance.OnRestart();
+                Snowballs.Client.Scene.GameScene.Instance.OnRestart();
             });
 
             return;

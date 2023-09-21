@@ -1,12 +1,12 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using System.Collections;
-using System.Collections.Generic;
+using Snowballs.Client.Type;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class EnjoyCardScene : Scene
     {
@@ -76,15 +76,15 @@ namespace com.snowballs.SWHJ.presenter
 
             switch (GameStorage.EnjoyCardType)
             {
-                case type.EnjoyCardType.Mine:
+                case EnjoyCardType.Mine:
                     cardItem = GameStorage.MyCardStorage.selectedCard;
                     break;
 
-                case type.EnjoyCardType.MineDeco:
+                case EnjoyCardType.MineDeco:
                     cardItem = GameStorage.MyCardStorage.selectedDecoCard;
                     break;
 
-                case type.EnjoyCardType.Yours:
+                case EnjoyCardType.Yours:
                     cardItem = GameStorage.MyCardStorage.enjoyCard;
                     break;
             }

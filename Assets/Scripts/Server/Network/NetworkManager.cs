@@ -9,11 +9,11 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using static Snowballs.Network.SBHttp;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using System.Net;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -350,7 +350,7 @@ namespace Snowballs.Network
 #if UNITY_EDITOR
 				callback?.Invoke();
 #elif (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
+					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == Snowballs.Client.Type.Language.ko) ? "ko" : "en");
 					Debug.Log("url = " + url);
 					this.ShowTermsWebView(url, (isSucess) => {
 						if (isSucess)
@@ -374,7 +374,7 @@ namespace Snowballs.Network
 #elif (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
 				if ((GameStorage.TermsVersion < access.termsVersion) || (SBTime.Instance.ServerTime >= GameStorage.TermsAgreeDate.AddYears(2)))
                 {
-					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
+					string url = access.terms + "?lang=" + ((GameStorage.UserAccountLanguage == Snowballs.Client.Type.Language.ko) ? "ko" : "en");
 					Debug.Log("url = " + url);
 					this.ShowTermsWebView(url, (isSucess) =>
 					{
@@ -440,7 +440,7 @@ namespace Snowballs.Network
 			if (version.popupMessage != null && version.popupMessage.Length > 0)
 			{
 				// 팝업 메시지 로케일 구분 했습니다.
-				string lang = ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
+				string lang = ((GameStorage.UserAccountLanguage == Snowballs.Client.Type.Language.ko) ? "ko" : "en");
 				string message = "";
 				foreach (var popupMessage in version.popupMessage)
 				{
@@ -508,7 +508,7 @@ namespace Snowballs.Network
 					}
 				});
 #else
-				string url = version.popupUrl + "?lang=" + ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko) ? "ko" : "en");
+				string url = version.popupUrl + "?lang=" + ((GameStorage.UserAccountLanguage == Snowballs.Client.Type.Language.ko) ? "ko" : "en");
 				ViewController.OpenWebView(url, () =>
 				{
 					if (version.allow)
@@ -733,7 +733,7 @@ namespace Snowballs.Network
 
 			SBHttp.CP = "0";
 
-			//	GameStorage.UserAccountLanguage = (Application.systemLanguage == SystemLanguage.Korean) ? com.snowballs.SWHJ.type.Language.ko : com.snowballs.SWHJ.type.Language.en;
+			//	GameStorage.UserAccountLanguage = (Application.systemLanguage == SystemLanguage.Korean) ? Snowballs.Client.Type.Language.ko : Snowballs.Client.Type.Language.en;
 
 			authReq.data.device = device;
 			Auth.GetToken(authReq, (response) =>
@@ -1389,7 +1389,7 @@ namespace Snowballs.Network
 			{
 				uuid = Guid.NewGuid().ToString(),
 				type = 0,
-				lang = ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko)
+				lang = ((GameStorage.UserAccountLanguage == Snowballs.Client.Type.Language.ko)
 						? "ko" : "en"),
 			};
 			string data = JsonUtility.ToJson(accessReq);
@@ -1443,7 +1443,7 @@ namespace Snowballs.Network
 			{
 				uuid = Guid.NewGuid().ToString(),
 				type = 1,
-				lang = ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko)
+				lang = ((GameStorage.UserAccountLanguage == Snowballs.Client.Type.Language.ko)
 						? "ko" : "en"),
 			};
 			string data = JsonUtility.ToJson(accessReq);
@@ -1498,7 +1498,7 @@ namespace Snowballs.Network
 			{
 				uuid = Guid.NewGuid().ToString(),
 				type = 2,
-				lang = ((GameStorage.UserAccountLanguage == com.snowballs.SWHJ.type.Language.ko)
+				lang = ((GameStorage.UserAccountLanguage == Snowballs.Client.Type.Language.ko)
 						? "ko" : "en"),
 			};
 			string data = JsonUtility.ToJson(accessReq);

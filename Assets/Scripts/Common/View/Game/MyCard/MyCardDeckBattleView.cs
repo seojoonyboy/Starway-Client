@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class MyCardDeckBattleView : View
     {
@@ -233,7 +233,7 @@ namespace com.snowballs.SWHJ.client.view
         {
             switch (CommonProcessController.GetNameString())
             {
-                // ±ÇÀººñ ÀÌÈÄ ºÎÅÍ´Â Á¦°Å
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Í´ï¿½ ï¿½ï¿½ï¿½ï¿½
                 case CommonProcessController.KWONEUNBIINFO:
                     if (state == ViewState.BonusScore)
                     {
@@ -252,7 +252,7 @@ namespace com.snowballs.SWHJ.client.view
                         this.blockScoreButtonOff.SetActive(false);
                     }
                     break;
-                // ¿¡ÀÌÆ¼Áî
+                // ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½
                 default:
 
                     break;

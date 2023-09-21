@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.view;
 using DG.Tweening;
+using Snowballs.Client.view;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine;

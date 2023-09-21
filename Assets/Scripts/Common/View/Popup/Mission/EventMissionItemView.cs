@@ -1,5 +1,5 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Util;
 using System;

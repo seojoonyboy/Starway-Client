@@ -2,9 +2,9 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using System;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class CellViewRow2 : CellView
     {

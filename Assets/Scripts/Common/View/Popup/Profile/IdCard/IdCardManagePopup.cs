@@ -1,5 +1,5 @@
 using System;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using UnityEngine;
 using UnityEngine.UI;
 

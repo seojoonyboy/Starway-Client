@@ -11,15 +11,15 @@ using BestHTTP;
 
 using Artistar.Puzzle.Network;
 using com.snowballs.Controller.LogMonitor;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 #if UNITY_ANDROID
 using Unity.Notifications.Android;
 using UnityEngine.Android;
 #endif
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class TitleScene : Scene
     {

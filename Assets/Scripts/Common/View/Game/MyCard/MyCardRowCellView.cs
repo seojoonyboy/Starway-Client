@@ -1,6 +1,6 @@
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using System.Drawing;
 using TMPro;
@@ -12,7 +12,7 @@ using Image = UnityEngine.UI.Image;
 using System.Runtime.InteropServices;
 using Assets.Scripts.Particle;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class MyCardRowCellView : View
     {

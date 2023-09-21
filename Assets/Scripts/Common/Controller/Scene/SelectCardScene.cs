@@ -1,12 +1,12 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Ext.Event;
 using DG.Tweening;
 using System;
 using Snowballs.Sheets;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.client.model;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Linq;
 using Assets.Scripts.Particle;
 using UnityEngine.Video;
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class SelectCardScene : Scene
     {

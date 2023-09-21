@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using EnhancedScrollerDemos.GridSelection;
 using EnhancedUI;
 using EnhancedUI.EnhancedScroller;
@@ -8,7 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class MyCardView : View
     {

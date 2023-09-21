@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.view;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class ShopView : View
     {

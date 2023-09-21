@@ -1,19 +1,19 @@
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Sheets;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
 using System;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Sheets.Data;
 using System.Linq;
 using com.snowballs.SWHJ.Foundation;
-using MissionType = com.snowballs.SWHJ.type.MissionType;
+using MissionType = Snowballs.Client.Type.MissionType;
 #if UNITY_IOS
 using Unity.Advertisement.IosSupport;
 using UnityEngine.iOS;

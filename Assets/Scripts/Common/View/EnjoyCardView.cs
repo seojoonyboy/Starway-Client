@@ -1,6 +1,6 @@
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class EnjoyCardView : View
     {

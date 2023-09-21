@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;

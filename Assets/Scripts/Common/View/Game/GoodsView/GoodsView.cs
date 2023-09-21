@@ -6,10 +6,11 @@ using TMPro;
 
 using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Type;
+using Snowballs.Client.Scene;
+using Snowballs.Client.view;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class GoodsView : View
     {

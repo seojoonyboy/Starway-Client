@@ -4,16 +4,16 @@ using UnityEngine.UI;
 
 using TMPro;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using System.Collections;
 using Snowballs.Network.Dto;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using System.Threading.Tasks;
 using Snowballs.Network;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Network.API;
 using Snowballs.Util;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using NaughtyAttributes;
 using Snowballs.Sheets;
 #if UNITY_ANDROID

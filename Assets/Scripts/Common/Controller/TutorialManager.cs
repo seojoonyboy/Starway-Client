@@ -5,8 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.view;
+using Snowballs.Client.Scene;
 using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 

@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
 using UnityEngine;

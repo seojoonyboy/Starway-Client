@@ -1,5 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System;
@@ -11,7 +11,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class MyCardRewardItemView : View
     {
@@ -115,7 +115,7 @@ namespace com.snowballs.SWHJ.client.view
 
         }
 
-        // º¸»ó ¹Þ±â ¹öÆ° Å¬¸¯.
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Þ±ï¿½ ï¿½ï¿½Æ° Å¬ï¿½ï¿½.
          public void OnClickReceiveReward(GameObject go)
          {
              CommonProcessController.PlayButtonSound();

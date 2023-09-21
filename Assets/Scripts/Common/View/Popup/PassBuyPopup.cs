@@ -1,10 +1,10 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using System;
 using System.Collections;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using NaughtyAttributes;
 using TMPro;
 using UnityEngine;

@@ -1,9 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
+using Snowballs.Client.view;
 using UnityEngine;
 using TMPro;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class FlowTitle : View
     {

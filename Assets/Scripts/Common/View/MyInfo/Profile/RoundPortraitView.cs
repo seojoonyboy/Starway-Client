@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.view
+namespace Snowballs.Client.view
 {
     public class RoundPortraitView : MonoBehaviour
     {

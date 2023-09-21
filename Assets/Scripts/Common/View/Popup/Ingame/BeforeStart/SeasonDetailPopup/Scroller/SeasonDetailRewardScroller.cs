@@ -6,7 +6,7 @@ using EnhancedUI.EnhancedScroller;
 using TMPro;
 
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Snowballs.Sheets.Data;
 
 public class SeasonDetailRewardScroller : View, IEnhancedScrollerDelegate

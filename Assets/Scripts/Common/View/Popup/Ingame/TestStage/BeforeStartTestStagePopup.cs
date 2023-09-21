@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;

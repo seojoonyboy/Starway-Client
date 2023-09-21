@@ -1,14 +1,12 @@
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using DG.Tweening;
-using System.Collections;
-using System.Collections.Generic;
+using Snowballs.Client.view;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class ArtBookView : View
     {

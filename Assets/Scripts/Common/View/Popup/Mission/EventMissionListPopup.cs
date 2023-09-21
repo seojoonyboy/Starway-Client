@@ -1,8 +1,8 @@
 ﻿using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets.Data;
@@ -15,7 +15,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using static com.snowballs.SWHJ.Foundation.UIExtention;
 using static MissionPopup;
-using MissionType = com.snowballs.SWHJ.type.MissionType;
+using MissionType = Snowballs.Client.Type.MissionType;
 
 public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 {

@@ -1,6 +1,6 @@
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 
-namespace com.snowballs.SWHJ.view
+namespace Snowballs.Client.view
 {
     public class ShopSubView : View
     {

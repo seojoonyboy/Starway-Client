@@ -1,17 +1,16 @@
 using System;
 using Assets.Scripts.Particle;
 using BestHTTP.Extensions;
-using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using System.Collections;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.view
+namespace Snowballs.Client.view
 {
     public class ShopGoodsItemView : View
     {

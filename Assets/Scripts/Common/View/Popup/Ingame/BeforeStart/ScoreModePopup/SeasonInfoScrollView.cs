@@ -1,5 +1,5 @@
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System;
@@ -9,11 +9,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class SeasonInfoScrollView : View, IEnhancedScrollerDelegate
     {
-        // ½ºÅ©·Ñ
+        // ï¿½ï¿½Å©ï¿½ï¿½
         [SerializeField] private EnhancedScroller scroller;
 
         public EnhancedScroller Scroller
@@ -24,7 +24,7 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        // ½ºÅ©·Ñ¿¡¼­ »ý¼ºµÇ¾îÁö´Â ÇÁ¸®ÆÕ
+        // ï¿½ï¿½Å©ï¿½Ñ¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
         [SerializeField] private DecoPackageItemFlickSnap flickSnap;
@@ -37,10 +37,10 @@ namespace com.snowballs.SWHJ.client.view
             }
         }
 
-        // ±âº» CellÀÇ ³Êºñ °ª.
+        // ï¿½âº» Cellï¿½ï¿½ ï¿½Êºï¿½ ï¿½ï¿½.
         [SerializeField] private float cellWidth;
 
-        // ÃÑ ¾ÆÀÌÅÛ °³¼ö.
+        // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
         private int maxCount;
 
         private int pageIndex = 0;

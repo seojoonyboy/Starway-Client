@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.view
+namespace Snowballs.Client.view
 {
     public class ShopResourcePanelView : ShopSubView
     {

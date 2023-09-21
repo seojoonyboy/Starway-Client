@@ -1,6 +1,6 @@
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;

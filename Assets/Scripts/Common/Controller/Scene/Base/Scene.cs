@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class Scene : MonoBehaviour
     {

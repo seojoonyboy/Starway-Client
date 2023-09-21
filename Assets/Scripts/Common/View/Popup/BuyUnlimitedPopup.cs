@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
+using Snowballs.Client.Scene;
 using NaughtyAttributes;
 using Snowballs.Sheets.Data;
 using Snowballs.Network.Dto;

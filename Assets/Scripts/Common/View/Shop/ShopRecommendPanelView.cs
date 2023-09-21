@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.view;
+using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using UnityEngine;
 
-namespace com.snowballs.SWHJ.view
+namespace Snowballs.Client.view
 {
     public class ShopRecommendPanelView : ShopSubView, IEnhancedScrollerDelegate
     {

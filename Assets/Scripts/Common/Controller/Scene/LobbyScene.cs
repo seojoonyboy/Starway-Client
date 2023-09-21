@@ -9,11 +9,10 @@ using UnityEngine;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
 
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.view;
+using Snowballs.Client.Type;
 using Newtonsoft.Json.Linq;
 using Snowballs.Network.API;
 using Snowballs.Sheets;
@@ -22,8 +21,9 @@ using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using DG.Tweening;
 using Assets.Scripts.Particle;
+using MissionType = Snowballs.Client.Type.MissionType;
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class LobbyScene : Scene
     {
@@ -754,7 +754,7 @@ namespace com.snowballs.SWHJ.presenter
                         p.IsClearRewardBoxItem = mission.DailyMissionData.IsClearRewardBoxItem;
                         p.itemBoxes = mission.DailyMissionData.ClearRewardBoxItems;
                         p.missionCode = mission.DailyMissionData.MissionInfoSheetData.Code;
-                        p.missionType = type.MissionType.Daily;
+                        p.missionType = MissionType.Daily;
                         Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
                     }
                     else if(responseCode == ResponseCode.GameCanNotFoundMission)
@@ -812,7 +812,7 @@ namespace com.snowballs.SWHJ.presenter
                         p.eventMissionsList = eventMissionInfoDataList;
                         p.bottomTitle = LocaleController.GetMissionLocale(7);
                         p._titleImage = TextureController.GetTexturePath(SBDataSheet.Instance.MissionResource[1]);
-                        p.missionType = type.MissionType.Event;
+                        p.missionType = MissionType.Event;
                         Popup.Load("Mission/EventMissionInfoPopup", p, (popup, result) => { });
                     }
                     else

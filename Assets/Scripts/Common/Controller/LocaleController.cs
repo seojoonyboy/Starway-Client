@@ -1,6 +1,6 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System;

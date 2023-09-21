@@ -1,7 +1,7 @@
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -13,7 +13,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MissionPopup;
-using MissionType = com.snowballs.SWHJ.type.MissionType;
+using MissionType = Snowballs.Client.Type.MissionType;
 
 public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
 {

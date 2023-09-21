@@ -1,10 +1,7 @@
-using com.snowballs.SWHJ.client.view;
-using System.Collections;
-using System.Collections.Generic;
+using Snowballs.Client.view;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace com.snowballs.SWHJ.view
+namespace Snowballs.Client.view
 {
     public class DotView : View
     {

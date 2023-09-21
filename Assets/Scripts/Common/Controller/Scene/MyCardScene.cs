@@ -1,12 +1,12 @@
 using UnityEngine;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
 using System;
 using com.snowballs.SWHJ.Foundation;
 using System.Collections;
 using Snowballs.Sheets;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -16,7 +16,7 @@ using System.Linq;
 using Assets.Scripts.Particle;
 using EnhancedUI;
 
-namespace com.snowballs.SWHJ.presenter
+namespace Snowballs.Client.Scene
 {
     public class MyCardScene : Scene
     {

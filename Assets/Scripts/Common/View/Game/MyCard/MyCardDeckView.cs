@@ -6,7 +6,7 @@ using TMPro;
 using UnityEngine;
 using DG.Tweening;
 
-namespace com.snowballs.SWHJ.client.view
+namespace Snowballs.Client.view
 {
     public class MyCardDeckView : View
     {

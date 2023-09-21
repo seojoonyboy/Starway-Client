@@ -7,14 +7,14 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.presenter;
+using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using TMPro;
-using com.snowballs.SWHJ.type;
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using com.snowballs.SWHJ.Ext.Event;
 using NaughtyAttributes;
 using Snowballs.Network.Dto;

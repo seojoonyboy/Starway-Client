@@ -6,11 +6,11 @@ using UnityEngine.UI;
 
 using TMPro;
 
-using com.snowballs.SWHJ.client.view;
+using Snowballs.Client.view;
 using Snowballs.Sheets.Data;
 using Snowballs.Sheets;
 using Snowballs.Network.Dto;
-using com.snowballs.SWHJ.type;
+using Snowballs.Client.Type;
 using System;
 using Snowballs.Util;
 
