@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
+using NaughtyAttributes;
 using Snowballs.Sheets;
 using Snowballs.Util;
 using TMPro;
@@ -10,6 +11,15 @@ using UnityEngine.UI;
 
 public class PassOpenNoticePopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("패스 홍보 팝업 입니다. 패스가 있을경우 로비에서만 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private Toggle today;
     
     [SerializeField] private RawImage mainImage;
