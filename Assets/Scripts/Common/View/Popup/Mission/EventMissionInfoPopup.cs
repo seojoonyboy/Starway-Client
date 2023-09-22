@@ -9,6 +9,7 @@ using Snowballs.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +22,19 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
     private List<Info> _data;
     public float cellViewSize;
 
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비 -> 이벤트미션아이콘클릭 // 이벤트 미션 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("EventMission 프리팹을 사용합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;
 

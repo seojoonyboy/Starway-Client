@@ -1,5 +1,6 @@
 using System;
 using Snowballs.Client.view;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,15 @@ public class IdCardManagePopup : Popup
     {
         Equip,
     }
+    
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비-> 내정보 -> 명함 오른쪽 아이콘 클릭 -> 명함 클릭 // 명함 장착 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
     
     [SerializeField] private RawImage idCardImage;
 

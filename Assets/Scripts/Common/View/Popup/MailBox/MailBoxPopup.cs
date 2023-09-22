@@ -11,6 +11,7 @@ using Snowballs.Client.Type;
 using DG.Tweening;
 using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
+using NaughtyAttributes;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -22,6 +23,19 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 {
     private List<Item> _data;
     public float cellViewSize;
+    
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비 상단 UI 우편모양 아이콘 클릭시 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("MailBoxItem도 같이 수정 해주셔야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
     
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;

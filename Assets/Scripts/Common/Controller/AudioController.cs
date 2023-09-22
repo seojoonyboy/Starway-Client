@@ -136,6 +136,8 @@ public class AudioController : MonoBehaviour
                 case SceneController.Scene.MyCard:
                 case SceneController.Scene.ArtBook:
                 case SceneController.Scene.SelectLobby:
+                case SceneController.Scene.PuzzleLobby:
+                case SceneController.Scene.RhythmLobby:
                 case SceneController.Scene.SelectCard:
                 case SceneController.Scene.Shop:
                     if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)

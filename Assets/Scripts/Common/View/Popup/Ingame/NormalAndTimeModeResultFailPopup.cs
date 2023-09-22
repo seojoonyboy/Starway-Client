@@ -13,6 +13,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using DG.Tweening;
+using NaughtyAttributes;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -22,6 +23,15 @@ using TMPro;
 
 public class NormalAndTimeModeResultFailPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("스코어모드를 실패했을때 나타나는 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Image backgroundSmallImage;
     

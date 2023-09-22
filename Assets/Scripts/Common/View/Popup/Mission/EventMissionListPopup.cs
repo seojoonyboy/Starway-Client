@@ -10,6 +10,7 @@ using Snowballs.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,6 +24,19 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     private List<Info> _data;
     public float cellViewSize;
 
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비 -> 이벤트미션아이콘클릭  -> 이벤트 배너 클릭 // 이벤트 미션 관리 창 입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("EventMissionList를 사용하지만 안에 있는 EventMissionList은 따로 수정 하셔야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
     [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private RawImage titleImage;

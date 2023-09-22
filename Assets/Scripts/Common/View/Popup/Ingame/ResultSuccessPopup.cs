@@ -5,11 +5,25 @@ using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using UnityEngine;
 using Snowballs.Client.view.ingame;
+using NaughtyAttributes;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 
 public class ResultSuccessPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("일반모드,스코어모드 클리어시 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("각 모드 마다 활성화되는 오브젝트가 다르게 되어 있습니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private IngameNormalModeResultView normalResultView;
     [SerializeField] private IngameNormalAndTimeModeResultView normalAndTimeResultView;
     [SerializeField] private IngameTimeAttackModeResultView timeAttackResultView;

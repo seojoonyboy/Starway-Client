@@ -9,6 +9,7 @@ using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Client.view;
 using DG.Tweening;
+using NaughtyAttributes;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using TMPro;
@@ -17,7 +18,19 @@ using UnityEngine.UI;
 
 public class ReNewPlayerInfoPopup : Popup
 {
-
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비 -> 랭킹클릭 -> 내 랭킹 or 다른 유저 클릭시 // 공통 유저에 대한 정보(내정보x) 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("Rect관련 주의해야 합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, nickNameValueText;
     [SerializeField] private TextMeshProUGUI levelHeaderText, levelValueText;
     [SerializeField] private TextMeshProUGUI starWayHeaderText, starWayValueText;

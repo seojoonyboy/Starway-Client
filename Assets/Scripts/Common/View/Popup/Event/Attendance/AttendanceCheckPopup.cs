@@ -20,6 +20,19 @@ using Random = System.Random;
 
 public class AttendanceCheckPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("출석아이콘을 누르게되면 나타나는 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("대부분의 중요 이미지를 에셋에서 가져옵니다. Attendance 폴더에 있는 모든 프리팹을 다 사용합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private AttendanceItem[] gridItems;
     [SerializeField] private TextMeshProUGUI remainingTime;
     [SerializeField] private Image background;

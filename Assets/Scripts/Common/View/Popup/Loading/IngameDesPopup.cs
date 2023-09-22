@@ -1,10 +1,24 @@
 using System.Collections;
 using Snowballs.Client.view;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class IngameDesPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("인게임 로딩 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("코드로 크기가 제어됩니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage bgImage;
     
     [SerializeField] private RectTransform bgRect;

@@ -8,6 +8,7 @@ using Snowballs.Client.view;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Scene;
 using EnhancedUI.EnhancedScroller;
+using NaughtyAttributes;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
@@ -34,6 +35,19 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] public TextMeshProUGUI topGaugeValueText;
     [SerializeField] private TextMeshProUGUI topGaugeLevelValueText;
     [SerializeField] private TextMeshProUGUI topGaugeInfiniteValueText;
+    
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비에서 패스 아이콘 클릭시 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("Pass폴더의 item 프리팹을 이용합니다. 같이 수정 해 주셔야 됩니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
     
     //이미지 관련
     [SerializeField] private Image topBg;                   //최상단 헤더 이미지

@@ -1572,7 +1572,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -200
+      value: -540
       objectReference: {fileID: 0}
     - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -8226,6 +8226,7 @@ MonoBehaviour:
   systemController: {fileID: 685822663}
   isEffect: 0
   loadingTime: 0
+  sceneGet: 0
   webViewTop: {fileID: 1311566971}
   analogGlitch: {fileID: 686846293}
   digitalGlitch: {fileID: 686846292}

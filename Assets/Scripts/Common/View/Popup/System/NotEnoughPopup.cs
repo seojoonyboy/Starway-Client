@@ -2,12 +2,22 @@ using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.view;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
+using NaughtyAttributes;
 using Snowballs.Network.Dto;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class NotEnoughPopup : Popup
 {  
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("< 상점구매,인게임이어하기,카드쪽 꾸미기 구매할때 > 상품을 구매할려고 구매 버튼을 눌렀을 때 재화가 부족하다면 나타납니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private RawImage iconImage;
     [SerializeField] private PackageItemView packageItem;
     

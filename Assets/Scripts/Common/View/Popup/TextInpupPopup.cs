@@ -4,9 +4,23 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using com.snowballs.SWHJ.client.model;
+using NaughtyAttributes;
 
 public class TextInpupPopup : Popup
 {
+    #region Info
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비->내정보->설정->닉네임변경 아이콘 클릭시 // 닉네임 변경 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("확인 버튼 이미지를 바꾸는게 아니라 Button 안에서 이미지를 바꿔야 합니다. ",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
+    #endregion
+    
     [SerializeField] private TMP_InputField inputField;
 
     [SerializeField] private GameObject costIconGroupObj;

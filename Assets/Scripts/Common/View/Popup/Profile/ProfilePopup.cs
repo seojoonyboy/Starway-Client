@@ -2,6 +2,7 @@
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using UnityEngine;
 using Profile = ProfilePopup;
 public class ProfilePopup : Popup, IEnhancedScrollerDelegate
@@ -9,6 +10,17 @@ public class ProfilePopup : Popup, IEnhancedScrollerDelegate
     public static ProfilePopup instance;
     
     private const int numberOfCellsPerRow = 4;
+    
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("로비 -> 프로필클릭 -> 내정보창에서 프로필 밑에 버튼 클릭 // 프로필 관리 팝업입니다.")]
+    [HorizontalLine(color: EColor.Red)]
+    [Header("특이 사항")]
+    [Space(10)]
+    [InfoBox("ProfileCellView,ProfileSlot을 사용합니다.",EInfoBoxType.Warning)]
+    [HorizontalLine(color: EColor.Blue)]
+    [Space(20)]
     
     [Header("Icon")]
     [SerializeField] private GameObject filterCheck;

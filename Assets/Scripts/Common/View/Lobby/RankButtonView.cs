@@ -7,7 +7,7 @@ namespace Snowballs.Client.view
     public class RankButtonView : View
     {
         [SerializeField] 
-        private LobbyView lobbyView;
+        private PuzzleLobbyView lobbyView;
         
         private bool isClicked = false;
         
