@@ -1,23 +1,20 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Artistar.Puzzle.Core;
 using TMPro;
-using DG.Tweening;
 
 using UnityEngine;
-using UnityEngine.UI.Extensions;
 
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
-using com.snowballs.SWHJ.type;
 using NaughtyAttributes;
 using Newtonsoft.Json.Linq;
 using Snowballs.Client.Controller;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
+using Snowballs.Client.view;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Util;

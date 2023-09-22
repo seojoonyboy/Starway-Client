@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.view;
 using com.snowballs.SWHJ.Ext.Event;
@@ -13,10 +15,12 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
+
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
+
 using Random = System.Random;
+
+using NaughtyAttributes;
 
 public class AttendanceCheckPopup : Popup
 {

@@ -1,18 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+
 using Snowballs.Client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
-using NaughtyAttributes;
+using Snowballs.Client.Controller;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
+
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
+using NaughtyAttributes;
 
 public class BeforeStartPopup : Popup
 {

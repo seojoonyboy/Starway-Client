@@ -1,3 +1,12 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+using UnityEngine;
+using UnityEngine.UI;
+
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.view;
@@ -5,20 +14,14 @@ using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
+
+using Newtonsoft.Json.Linq;
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 
 public class PuzzleLobbyScene : Scene
 {
@@ -43,7 +46,7 @@ public class PuzzleLobbyScene : Scene
 
     private PlayerStorage.LoadNextPlayInfoResult _nextPlayInfo;
 
-    [Header("°ÔÀÓ ÁøÀÔ µ¥ÀÌÅÍ")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     [SerializeField] private GameObject BeforeStart;
     [SerializeField] private GameObject middle;
     [SerializeField] private GameObject adConfirmButton;
@@ -69,11 +72,11 @@ public class PuzzleLobbyScene : Scene
         ResizingCanvasFinished = 2,     //ï¿½Ø»ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½
         UpdatePlayerInfo = 3,           //ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®        
         CheckStageModeChangeEvent = 4,
-        DateCheck = 5,                  //³¯Â¥°¡ ¹Ù²î¾ú´ÂÁö È®ÀÎ
+        DateCheck = 5,                  //ï¿½ï¿½Â¥ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½
         UpdateStageButton = 6,
-        AckCheck = 7,                   //¹ÌÈ¹µæ º¸»ó Ã³¸®
-        CheckTutorialVideo = 8,         //Æ©Åä¸®¾ó ¿µ»ó Ã¼Å©
-        Done = 9,                      //¸ðµç Ã³¸® ¿Ï·á
+        AckCheck = 7,                   //ï¿½ï¿½È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½
+        CheckTutorialVideo = 8,         //Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã¼Å©
+        Done = 9,                      //ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½Ï·ï¿½
     }
 
     void Awake()
@@ -142,7 +145,7 @@ public class PuzzleLobbyScene : Scene
         });
     }
 
-    // ÇÁ·ÎÇÊ Á¤º¸ ÃÊ±âÈ­
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     private void ProfileInit()
     {
         GameStorage.Instance.OpenSubStorage(new ProfileStorage());
@@ -607,7 +610,7 @@ public class PuzzleLobbyScene : Scene
                 {
                     //playerStorageï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
                     playerStorage.SetIngameSelectedItems(paymentItems);
-                    //IngameController¿¡ ¼±ÅÃÇÑ ½ºÅ×ÀÌÁö Á¤º¸¸¦ Àü´ÞÇÑ´Ù.
+                    //IngameControllerï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
                     InGameController.selectedStageNo = respDto.data.stageStartNo;
                     InGameController.selectedStageDto = respDto.data.stage;
 
@@ -765,7 +768,7 @@ public class PuzzleLobbyScene : Scene
 
                 TextureController.PreloadTexture(pathList, (result) =>
                 {
-                    //·Îºñ·Î ÀÌµ¿
+                    //ï¿½Îºï¿½ï¿½ ï¿½Ìµï¿½
                     IngameDesPopup.Params p = new IngameDesPopup.Params();
                     p.interval = 2f;
                     p.stageLevel = this._nextPlayInfo.stageLevel;
@@ -814,7 +817,7 @@ public class PuzzleLobbyScene : Scene
                 {
                     if (heartUnlimitedItem == null && GameStorage.PlayerStorage.Heart < 1)
                     {
-                        //°ÔÀÓ ÇÏÆ®°¡ ¾ø¾î °ÔÀÓ ÇÃ·¹ÀÌ°¡ ºÒ°¡ ÆË¾÷ ¶ç¿î´Ù.
+                        //ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½Ì°ï¿½ ï¿½Ò°ï¿½ ï¿½Ë¾ï¿½ ï¿½ï¿½ï¿½ï¿½.
                         return;
 
                     }
@@ -845,9 +848,9 @@ public class PuzzleLobbyScene : Scene
                                         GameScene.unreceivedADReward.Clear();
                                     }
 
-                                    SBDebug.Log("±¤°í º¸»ó ¿Ï·á!!!!!!");
+                                    SBDebug.Log("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½!!!!!!");
 
-                                    // ¾òÀº »óÇ°À» ¼ÂÆÃÇÑ´Ù.
+                                    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ç°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
                                     GameStorage.ItemStorage.GetReward(response.data);
 
                                     GameStorage.StageStorage.IsADMoveCount = true;
@@ -855,14 +858,14 @@ public class PuzzleLobbyScene : Scene
                                 }
                                 else
                                 {
-                                    // º¸»ó Ack ½ÇÆÐ.
+                                    // ï¿½ï¿½ï¿½ï¿½ Ack ï¿½ï¿½ï¿½ï¿½.
                                     SBDebug.Log("ADReward Ack Fail.");
                                 }
                             });
                         }
                         else
                         {
-                            // º¸»ó ¿äÃ» ½ÇÆÐ.
+                            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã» ï¿½ï¿½ï¿½ï¿½.
                             SBDebug.Log("ADReward Fail.");
                         }
                     });
@@ -923,7 +926,7 @@ public class PuzzleLobbyScene : Scene
         }
         else if (this._nextPlayInfo.stageMode == StageMode.INFINITE)
         {
-            //¹«ÇÑ¸ðµå´Â µµÀü ¸ðµå Áß ¹«ÀÛÀ§ ½ºÅ×ÀÌÁö ÇÏ³ª¸¦ ÇÃ·¹ÀÌÇÑ´Ù.
+            //ï¿½ï¿½ï¿½Ñ¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï³ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
             string stageFileLocaleAddress = SBDataSheet.Instance
                 .ChallengeStage[this._nextPlayInfo.stageLevel]
                 .CollectionAddress;
@@ -1177,11 +1180,11 @@ public class PuzzleLobbyScene : Scene
 
                     int cardID = leaderCards[i].CardData.Code;
 
-                    //ÇØ´ç CardIDÀÇ SkillSetÀ» Ã£´Â´Ù.
+                    //ï¿½Ø´ï¿½ CardIDï¿½ï¿½ SkillSetï¿½ï¿½ Ã£ï¿½Â´ï¿½.
                     List<CardSkillSetSon> cardSkillSet = SBDataSheet.Instance
                         .CardInfoSon[cardID].GetCardSkillSet();
 
-                    //SkillSet¿¡¼­ ³» µî±Þ¿¡ ÇØ´çÇÏ´Â Skill Á¤º¸¸¦ Ã£´Â´Ù.
+                    //SkillSetï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½Þ¿ï¿½ ï¿½Ø´ï¿½ï¿½Ï´ï¿½ Skill ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½Â´ï¿½.
                     CardSkillSetSon targetSkillSet = cardSkillSet.Find(
                         x => x.GradeType == (int)leaderCards[i].grade
                     );
@@ -1203,7 +1206,7 @@ public class PuzzleLobbyScene : Scene
                         }
                         else
                         {
-                            Debug.Log("Image¸¦ Ã£À» ¼ö ¾øÀ½. path : " + fileAddress);
+                            Debug.Log("Imageï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½. path : " + fileAddress);
                         }
                         cardView.Refresh(cardParam);
                     });
@@ -1224,14 +1227,14 @@ public class PuzzleLobbyScene : Scene
         PlayerStorage.LoadNextPlayInfoResult nextPlayInfo = null;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-        //playerDto.stages = ½ºÅ×ÀÌÁö ÇöÀç ÁøÇà »óÈ²
-        //[Å¸ÀÌÆ² -> ·Îºñ]·Î ÁøÀÔÇÑ »óÈ²ÀÌ¶ó¸é ÇöÀç ÁøÇà »óÈ²À¸·Î ¼¼ÆÃÇÑ´Ù!
-        //[ÀÎ°ÔÀÓ -> ·Îºñ]·Î ÁøÀÔÇÑ »óÈ²ÀÌ¶ó¸é ´ÙÀ½ ½ºÅ×ÀÌÁö¸¦ Ã£´Â´Ù!
+        //playerDto.stages = ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²
+        //[Å¸ï¿½ï¿½Æ² -> ï¿½Îºï¿½]ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²ï¿½Ì¶ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½!
+        //[ï¿½Î°ï¿½ï¿½ï¿½ -> ï¿½Îºï¿½]ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²ï¿½Ì¶ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½Â´ï¿½!
         if (SceneController.previousSceneId == SceneController.Scene.InGame)
         {
-            //[ÀÎ°ÔÀÓ -> ·Îºñ]·Î µ¹¾Æ¿Â »óÈ²
-            //Å¬¸®¾î¸¦ ÇÏ°í µ¹¾Æ¿Â °æ¿ì ´ÙÀ½ ½ºÅ×ÀÌÁö¸¦ Ã£¾Æ ¼¼ÆÃÇÑ´Ù.
-            //Å¬¸®¾î°¡ ¾Æ´Ñ °æ¿ì ÇöÀç ½ºÅ×ÀÌÁö¸¦ Ã£¾Æ ¼¼ÆÃÇÑ´Ù.
+            //[ï¿½Î°ï¿½ï¿½ï¿½ -> ï¿½Îºï¿½]ï¿½ï¿½ ï¿½ï¿½ï¿½Æ¿ï¿½ ï¿½ï¿½È²
+            //Å¬ï¿½ï¿½ï¿½î¸¦ ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½Æ¿ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
+            //Å¬ï¿½ï¿½ï¿½î°¡ ï¿½Æ´ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
             if (playerStorage.prevIngameResult != null)
             {
                 if (playerStorage.newStageInfo != null)
@@ -1251,7 +1254,7 @@ public class PuzzleLobbyScene : Scene
                     );
                 }
             }
-            //·Îºñ·Î Áß°£¿¡ ºüÁ®³ª°£ °æ¿ì
+            //ï¿½Îºï¿½ï¿½ ï¿½ß°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
             else
             {
                 nextPlayInfo = playerStorage.LoadNextPlayInfo();
@@ -1259,7 +1262,7 @@ public class PuzzleLobbyScene : Scene
         }
         else
         {
-            //[Å¸ÀÌÆ² -> ·Îºñ]·Î ÁøÀÔÇÑ »óÈ²
+            //[Å¸ï¿½ï¿½Æ² -> ï¿½Îºï¿½]ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²
             nextPlayInfo = playerStorage.LoadNextPlayInfo();
         }
 
@@ -1311,7 +1314,7 @@ public class PuzzleLobbyScene : Scene
             yield return RequestUnreceivedADRewards();
             yield return RequestUnreceivedCardGachaRewards();
 
-            // »ç¿ë°¡´É ÇÑ ºÎºÐÀÌÁö¸¸ QA°¡ ÇÊ¿äÇÑ ºÎºÐÀÌ¶ó ÀÏ´Ü ÁÖ¼®.
+            // ï¿½ï¿½ë°¡ï¿½ï¿½ ï¿½ï¿½ ï¿½Îºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ QAï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½Ì¶ï¿½ ï¿½Ï´ï¿½ ï¿½Ö¼ï¿½.
             /*
             yield return RequestUnreceivedEtcRewards();
             */
@@ -1350,7 +1353,7 @@ public class PuzzleLobbyScene : Scene
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
                                 isFinished = true;
 
-                                SBDebug.Log("<color=red>[INVOKE] ÀÎ°ÔÀÓ ¹Ì¼ö·É º¸»ó ¼ö·É ¿Ï·á</color>");
+                                SBDebug.Log("<color=red>[INVOKE] ï¿½Î°ï¿½ï¿½ï¿½ ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½</color>");
                             }
                             else
                             {
@@ -1399,7 +1402,7 @@ public class PuzzleLobbyScene : Scene
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
                                 isFinished = true;
 
-                                SBDebug.Log("<color=red>[INVOKE] ÀÏÀÏÃâ¼® ¹Ì¼ö·É º¸»ó ¼ö·É ¿Ï·á</color>");
+                                SBDebug.Log("<color=red>[INVOKE] ï¿½ï¿½ï¿½ï¿½ï¿½â¼® ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½</color>");
                             }
                             else
                             {
@@ -1448,7 +1451,7 @@ public class PuzzleLobbyScene : Scene
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
                                 isFinished = true;
 
-                                SBDebug.Log("<color=red>[INVOKE] ÆÐ½º ¹Ì¼ö·É º¸»ó ¼ö·É ¿Ï·á</color>");
+                                SBDebug.Log("<color=red>[INVOKE] ï¿½Ð½ï¿½ ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½</color>");
                             }
                             else
                             {
@@ -1497,7 +1500,7 @@ public class PuzzleLobbyScene : Scene
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
                                 isFinished = true;
 
-                                SBDebug.Log("<color=red>[INVOKE] ÀÎ°ÔÀÓ ¹Ì¼ö·É º¸»ó ¼ö·É ¿Ï·á</color>");
+                                SBDebug.Log("<color=red>[INVOKE] ï¿½Î°ï¿½ï¿½ï¿½ ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½</color>");
                             }
                             else
                             {
@@ -1544,7 +1547,7 @@ public class PuzzleLobbyScene : Scene
                                 var targetItem = GameScene.unreceivedCardGachaReward.Find(x => x.value == invokeDto.value);
                                 if (targetItem != null) GameScene.unreceivedCardGachaReward.Remove(targetItem);
 
-                                SBDebug.Log("<color=red>[INVOKE] ÀÎ°ÔÀÓ ¹Ì¼ö·É º¸»ó ¼ö·É ¿Ï·á</color>");
+                                SBDebug.Log("<color=red>[INVOKE] ï¿½Î°ï¿½ï¿½ï¿½ ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½</color>");
 
                                 isFinished = true;
                             }
@@ -1593,7 +1596,7 @@ public class PuzzleLobbyScene : Scene
                                 var targetItem = GameScene.unreceivedEtcReward.Find(x => x.resource == invokeDto.resource && x.value == invokeDto.value);
                                 if (targetItem != null) GameScene.unreceivedEtcReward.Remove(targetItem);
 
-                                SBDebug.Log("<color=red>[INVOKE] ÀÎ°ÔÀÓ ¹Ì¼ö·É º¸»ó ¼ö·É ¿Ï·á</color>");
+                                SBDebug.Log("<color=red>[INVOKE] ï¿½Î°ï¿½ï¿½ï¿½ ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½</color>");
 
                                 isFinished = true;
                             }
@@ -1650,8 +1653,8 @@ public class PuzzleLobbyScene : Scene
             else
             {
                 LoadingIndicator.Hide();
-                // ¿¹¿Ü Ã³¸® ÇÊ¿ä.
-                // ÆË¾÷À» ¶ç¿ì´ø°¡
+                // ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½Ê¿ï¿½.
+                // ï¿½Ë¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             }
         });
     }
@@ -1669,7 +1672,7 @@ public class PuzzleLobbyScene : Scene
 
         if (targetStageInfo != null)
         {
-            //SB_TUTORIAL ·¹º§ÀÌ 1ÀÌ°í Code 50ÀÇ Æ©Åä¸®¾ó ¿µ»óÀ» ¾Èº» »óÅÂ -> Æ©Åä¸®¾ó Àç»ý
+            //SB_TUTORIAL ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 1ï¿½Ì°ï¿½ Code 50ï¿½ï¿½ Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Èºï¿½ ï¿½ï¿½ï¿½ï¿½ -> Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½
             if (targetStageInfo.level == 1)
             {
                 if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(50))
@@ -1682,7 +1685,7 @@ public class PuzzleLobbyScene : Scene
                 }
                 else this.StateChange(STATE.Done);
             }
-            //SB_TUTORIAL ·¹º§ÀÌ 2ÀÌ°í Code 51 Æ©Åä¸®¾ó ¿µ»óÀ» ¾Èº» »óÅÂ -> Æ©Åä¸®¾ó Àç»ý
+            //SB_TUTORIAL ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2ï¿½Ì°ï¿½ Code 51 Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Èºï¿½ ï¿½ï¿½ï¿½ï¿½ -> Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½
             else if (targetStageInfo.level == 2)
             {
                 if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(51))
