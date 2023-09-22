@@ -209,7 +209,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 176, y: 260}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8697506627243509576
 MonoBehaviour:
@@ -226,6 +226,7 @@ MonoBehaviour:
   cardSmallView: {fileID: 1820937917445585583}
   skillIconImage: {fileID: 9099333020996745167}
   skillCardParticleObj: {fileID: 8008085833922517384}
+  cardSize: {x: 165, y: 256}
 --- !u!1 &7630564774350012703
 GameObject:
   m_ObjectHideFlags: 0

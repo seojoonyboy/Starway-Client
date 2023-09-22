@@ -16,6 +16,7 @@ using Snowballs.Client.view;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Newtonsoft.Json.Linq;
+using Snowballs.Client.Controller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
@@ -52,7 +53,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
 
     [SerializeField] private BoosterItemView[] boosterItemViews;
 
-    [SerializeField] private CardSmallWithSkillView[] cardSmallViews;
+    [SerializeField] private PuzzleCard[] puzzleCards;
     
     [SerializeField] private GameObject blockPanel; //터치 방지용
     
@@ -162,27 +163,26 @@ public class BeforeStartScoreModeDetailPopup : Popup
         var battleLeaderCards = myCardStorage.BattleLeaderCards;
         if (battleLeaderCards == null) battleLeaderCards = new List<MyCardStorage.CardItem>();
         
-        for (int i = 0; i < cardSmallViews.Length; i++)
+        for (int i = 0; i < puzzleCards.Length; i++)
         {
-            cardSmallViews[i].Reset();
             if (i > battleLeaderCards.Count - 1)
             {
-                cardSmallViews[i].SetEmptySlot();
+                puzzleCards[i].SetEmptyCard();
                 continue;
             }
             
             //카드 장착안됨
             if (battleLeaderCards[i] == null)
             {
-                cardSmallViews[i].SetEmptySlot();
+                puzzleCards[i].SetEmptyCard();
             }
             else
             {
                 var i1 = i;
                 
                 CardSmallView.Params cardViewParam = ViewController.GetSmallCardView(battleLeaderCards[i]);
-                CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
-                this.cardSmallViews[i1].Refresh(cardViewParam);
+                PuzzleCard.Params cardParam = new PuzzleCard.Params();
+                this.puzzleCards[i1].OnRefresh(cardParam);
                 
                 int cardID = battleLeaderCards[i].CardData.Code;
                 
@@ -196,7 +196,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 );
                 
                 var cardSkill = targetSkillSet.GetCardSkillBySkillType();
-                cardParam.skillCode = cardSkill.Code;
+                cardParam.cardSkillCode = cardSkill.Code;
                 string localeAddress = SBDataSheet.Instance
                     .CardExtraResource[cardSkill.IconImage]
                     .Address;
@@ -215,7 +215,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
                     }
                     
-                    this.cardSmallViews[i1].Refresh(cardParam);
+                    this.puzzleCards[i1].OnRefresh(cardParam);
                 });
             }
         }

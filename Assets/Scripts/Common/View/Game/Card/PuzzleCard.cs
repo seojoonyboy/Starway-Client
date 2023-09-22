@@ -32,11 +32,8 @@ namespace Snowballs.Client.Controller
         [Tooltip("인게임 카드 사용 가능 상태가 된 경우 사용되는 Glow Particle Effect")]
         [SerializeField] private GameObject skillCardParticleObj;
         
-        [Tooltip("빈카드 배경 이미지")]
-        [SerializeField] private Texture2D emptyBackground;
-
         public int CardIndex { get; set; } = 0;
-        public CardView CardView => this.cardSmallView;
+        public CardSmallView CardView => this.cardSmallView;
         
         public class Params
         {
@@ -54,14 +51,8 @@ namespace Snowballs.Client.Controller
         public void OnRefresh(Params p)
         {
             this.cardSmallView.OnRefresh(p.cardViewParams);
-            this.ResizeCardScale(Vector3.one);
         }
-
-        public void ResizeCardScale(Vector3 targetSize)
-        {
-            this.cardSmallView.transform.localScale = targetSize;
-        }
-
+        
         public void OnClickCard()
         {
             
@@ -109,7 +100,6 @@ namespace Snowballs.Client.Controller
         public void SetEmptyCard()
         {
             this.cardSmallView.SetEmptyCardFormat();
-            this.cardSmallView.ChangeBackground(emptyBackground);
         }
 
         public void RemoveCardListeners()

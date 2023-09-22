@@ -186,16 +186,16 @@ namespace com.snowballs.Controller
             {
                 this.stageController.lockInput = true;
                 this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = false;
-                this.ingameController.SkillFocusModeOn(
-                    this.ingameController.CardViews[args.cardSlotIndex], 
-                    cells, 
-                    () =>
-                {
-                    SBDebug.Log("Cancel Skill");
-                    isSkillCanceled = true;
-                    this.stageController.lockInput = false;
-                    this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
-                });
+                // this.ingameController.SkillFocusModeOn(
+                //     this.ingameController.CardViews[args.cardSlotIndex], 
+                //     cells, 
+                //     () =>
+                // {
+                //     SBDebug.Log("Cancel Skill");
+                //     isSkillCanceled = true;
+                //     this.stageController.lockInput = false;
+                //     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
+                // });
 
                 await UniTask.WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
 

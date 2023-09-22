@@ -18799,7 +18799,7 @@ MonoBehaviour:
   plusButtonText: {fileID: 0}
   plusButtonSubText: {fileID: 0}
   autoEquipText: {fileID: 0}
-  cardSmallWithSkillViews: []
+  puzzleCards: []
   hardIcon_kr: {fileID: 0}
   hardIcon_en: {fileID: 0}
   headerIcon: {fileID: 0}
@@ -26817,7 +26817,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2075177136}
   - component: {fileID: 2075177135}
-  - component: {fileID: 2075177134}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -26825,14 +26824,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &2075177134
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2075177133}
-  m_Enabled: 1
 --- !u!20 &2075177135
 Camera:
   m_ObjectHideFlags: 0

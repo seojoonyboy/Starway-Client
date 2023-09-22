@@ -66,21 +66,7 @@ public class PuzzleLobbyScene : Scene
         this.StateChange(STATE.ResizingCanvas);
         Application.targetFrameRate = 60;
     }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-
-    // ������ ���� �ʱ�ȭ
+    
     private void ProfileInit()
     {
         GameStorage.Instance.OpenSubStorage(new ProfileStorage());
@@ -118,8 +104,7 @@ public class PuzzleLobbyScene : Scene
         }
 
     }
-
-
+    
     private void StateChange(STATE to)
     {
         this.SetState(to);

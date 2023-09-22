@@ -4,6 +4,7 @@ using System.Linq;
 using Snowballs.Client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Controller;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Network.API;
@@ -28,7 +29,7 @@ public class BeforeStartPopup : Popup
     [SerializeField] private Button confirmButton, adConfirmButton;
     [SerializeField] private TextMeshProUGUI normalButtonText, plusButtonText, plusButtonSubText, autoEquipText;
 
-    [SerializeField] private CardSmallWithSkillView[] cardSmallWithSkillViews;
+    [SerializeField] private PuzzleCard[] puzzleCards;
     [SerializeField] private GameObject hardIcon_kr;
     [SerializeField] private GameObject hardIcon_en;
 
@@ -419,31 +420,29 @@ public class BeforeStartPopup : Popup
         {
             for (int i = 0; i < 3; i++)
             {
-                this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
-                CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
-                cardView.SetEmptySlot();
+                this.puzzleCards[i].gameObject.SetActive(true);
+                CardSmallView cardView =  this.puzzleCards[i].CardView;
+                cardView.SetEmptyCardFormat();
             }
         }
         else
         {
             for (int i = 0; i < leaderCards.Count; i++)
             {
-                this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
-                CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
+                this.puzzleCards[i].gameObject.SetActive(true);
+                CardSmallView cardView =  this.puzzleCards[i].CardView;
                 if (leaderCards[i] == null)
                 {
-                    cardView.SetEmptySlot();
+                    cardView.SetEmptyCardFormat();
                 }
                 else
                 {
-                    cardView.Reset();
-
                     MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
                     var cardViewParam = ViewController.GetSmallCardView(cardItem);
 
                     cardView.Refresh(cardViewParam);
 
-                    CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
+                    PuzzleCard.Params cardParam = new PuzzleCard.Params();
 
                     int cardID = leaderCards[i].CardData.Code;
 
@@ -458,7 +457,7 @@ public class BeforeStartPopup : Popup
 
                     CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
 
-                    cardParam.skillCode = cardSkill.Code;
+                    cardParam.cardSkillCode = cardSkill.Code;
                     string localeAddress = SBDataSheet.Instance
                         .CardExtraResource[cardSkill.IconImage]
                         .Address;
@@ -475,16 +474,16 @@ public class BeforeStartPopup : Popup
                         {
                             Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
                         }
-                        cardView.Refresh(cardParam);
+                        // cardView.Refresh(cardParam);
                     });
                 }
             }
 
             for (int i = leaderCards.Count; i < 3; i++)
             {
-                this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
-                CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
-                cardView.SetEmptySlot();
+                // this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
+                // CardSmallWithSkillView cardView =  this.cardSmallWithSkillViews[i];
+                // cardView.SetEmptySlot();
             }
         }
     }

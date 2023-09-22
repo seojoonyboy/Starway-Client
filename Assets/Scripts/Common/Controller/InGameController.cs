@@ -22,6 +22,7 @@ using Snowballs.Client.Type;
 using Snowballs.Client.view;
 using com.snowballs.Etc;
 using Cysharp.Threading.Tasks;
+using Snowballs.Client.Controller;
 using Snowballs.Network;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -37,7 +38,7 @@ public class InGameController : BaseController
 
     public TextMeshProUGUI[] clears = new TextMeshProUGUI[3];
 
-    public IngameCardSmallView[] CardViews;
+    public PuzzleCard[] puzzleCards;
     public Transform[] cardWorldPos;
 
     // 스테이지 정보
@@ -445,15 +446,15 @@ public class InGameController : BaseController
 
                 if (!isScoreModeSelected)
                 {
-                    foreach (IngameCardSmallView cardView in this.CardViews)
+                    foreach (PuzzleCard cardView in this.puzzleCards)
                     {
-                        if (!cardView.isUsed)
+                        if (!cardView.IsUsed)
                         {
-                            cardView.SetAvailableState();
+                            // cardView.SetAvailableState();
                         }
                         else
                         {
-                            cardView.SetUnavailableState();
+                            // cardView.SetUnavailableState();
                         }
                     }
                 }
@@ -480,10 +481,10 @@ public class InGameController : BaseController
 
                 if (!isScoreModeSelected)
                 {
-                    foreach (IngameCardSmallView cardView in this.CardViews)
-                    {
-                        cardView.SetUnavailableState();
-                    }
+                    // foreach (IngameCardSmallView cardView in this.CardViews)
+                    // {
+                    //     cardView.SetUnavailableState();
+                    // }
                 }
                 else
                 {
@@ -1945,18 +1946,18 @@ public class InGameController : BaseController
             var totalTurn = this.stage.totalTurn - stageChanceMove;
             
             //this.cardViews 로 카드 정보 가져오면 됨
-            foreach (IngameCardSmallView cardSmallView in this.CardViews)
-            {
-                var cardSkillSet = cardSmallView.GetCardSkillSetSon();
-                if (cardSkillSet != null)
-                {
-                    
-                }
-                else
-                {
-                    //비어있는 슬롯임
-                }
-            }
+            // foreach (IngameCardSmallView cardSmallView in this.CardViews)
+            // {
+            //     var cardSkillSet = cardSmallView.GetCardSkillSetSon();
+            //     if (cardSkillSet != null)
+            //     {
+            //         
+            //     }
+            //     else
+            //     {
+            //         //비어있는 슬롯임
+            //     }
+            // }
             StageResultDto stageResultDto = new StageResultDto(
                 stageStartNo: selectedStageNo.Value,
                 resultKind: resultKind,
@@ -2314,7 +2315,7 @@ public class InGameController : BaseController
         }
 
         this.prevPos = selectedCardView.transform.localPosition;
-        this.prevCardGroupParent = this.CardViews[0].transform.parent;
+        // this.prevCardGroupParent = this.CardViews[0].transform.parent;
         this.selectedCardView = selectedCardView;
 
         this.selectedCardView.transform.SetParent(this.highlightCanvas.transform);
