@@ -122,7 +122,7 @@ namespace Snowballs.Client.Scene
         {
             yield return null;
 
-            AsyncOperation asyncLoad = UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(10);
+            AsyncOperation asyncLoad = UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(12);
 
             do
             {

@@ -15,6 +15,7 @@ using System.Linq;
 
 using Assets.Scripts.Particle;
 using EnhancedUI;
+using Snowballs.Client.View.MyCard;
 
 namespace Snowballs.Client.Scene
 {
@@ -176,12 +177,12 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Area, (evt, arg) => { this.OnDecoArea((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Enjoy, (evt, arg) => { this.OnDecoEnjoy((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.SelectCard, (evt, arg) => { this.OnDecoSelectCard((GameObject)arg); });
+            
+            // 추후 함수 내용 추가
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Equip, (evt, arg) => { this.OnEquipBorder((GameObject)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Remove, (evt, arg) => { this.OnRemoveBorder((GameObject)arg); });
 
-            for (int i = 0; i < this.myCardView.MyCardMainView.MyCardMainDecorationView.Parts.Count; i++)
-            {
-                this.myCardView.MyCardMainView.MyCardMainDecorationView.Parts[i].BindEvent(MyCardPartStatusView.EVENT.Lock, (evt, arg) => { this.OnPartLock((GameObject)arg); });
-                this.myCardView.MyCardMainView.MyCardMainDecorationView.Parts[i].BindEvent(MyCardPartStatusView.EVENT.UnLock, (evt, arg) => { this.OnPartUnLock((GameObject)arg); });
-            }
+            // Parts 안써서 삭제
         }
 
 
@@ -262,6 +263,9 @@ namespace Snowballs.Client.Scene
         public void OnDecoration(GameObject go)
         {
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
+            
+            // 임시
+            TestScrollerSetData();
 
             if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
             {
@@ -273,7 +277,6 @@ namespace Snowballs.Client.Scene
             else
             {
             }
-            //MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
         }
 
         public void OnCardBook(GameObject go)
@@ -419,6 +422,10 @@ namespace Snowballs.Client.Scene
             int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem);
 
             param.isAvaliable = itemCount > 0;
+            
+            // <임시> 1.카드 돌파 시스템 변경
+            // var RankUpCount = SBDataSheet.. 
+            // param.isAvaliable = itemCount > RankUpCount
 
             param.leftGrade = (int)this.selectedCard.grade;
             param.rightGrade = param.leftGrade + 1;
@@ -428,6 +435,8 @@ namespace Snowballs.Client.Scene
 
             param.countTitle = LocaleController.GetSystemLocale(612);
             param.countMaxValue = "/1";
+            // <임시> 1.카드 돌파 시스템 변경
+            // param.countMaxValue = RankUpCount;
             param.countValue = itemCount.ToString();
 
             return param;
@@ -472,7 +481,7 @@ namespace Snowballs.Client.Scene
         {
             yield return null;
 
-            AsyncOperation asyncLoad = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(10, UnityEngine.SceneManagement.LoadSceneMode.Additive);
+            AsyncOperation asyncLoad = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(12, UnityEngine.SceneManagement.LoadSceneMode.Additive);
 
             do
             {
@@ -2340,6 +2349,20 @@ namespace Snowballs.Client.Scene
                 return this.GetAllCardParam(index);
             });
         }
+        
+        // 임시
+        public void TestScrollerSetData()
+        {
+            //var cards = GameStorage.MyCardStorage.CardBookMainCardResource;
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
+            {
+                // 해당 리스트, 배열의 아이템 인덱스 값.
+                int index = cell.Num + dataIndex;
+
+                return this.GetAllBorderParam(index);
+            });
+        }
+        
         public void CardBookThemeScrollerSetData()
         {
             var themeList = GameStorage.ThemeStorage.ThemeSortList;
@@ -2572,35 +2595,7 @@ namespace Snowballs.Client.Scene
 
 
 
-        void OnPartLock(GameObject go)
-        {
-            int index = int.Parse(go.name);
-
-            if (CheckUnLockCount() > 1)
-            {
-                this.partStatus[index] = MyCardPartStatusView.PartStatus.Lock;
-                this.myCardView.MyCardMainView.MyCardMainDecorationView.Parts[index].ChangeStatus(MyCardPartStatusView.PartStatus.Lock);
-
-                this.myCardView.MyCardMainView.MyCardMainDecorationView.ShowEffect(index);
-
-                this.RefreshFrameGachaValue();
-            }
-            else
-            {
-                Toast.Active(LocaleController.GetSystemLocale(79), 0.8f);
-            }
-        }
-
-
-        void OnPartUnLock(GameObject go)
-        {
-            int index = int.Parse(go.name);
-
-            this.partStatus[index] = MyCardPartStatusView.PartStatus.On;
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.Parts[index].ChangeStatus(MyCardPartStatusView.PartStatus.On);
-
-            this.RefreshFrameGachaValue();
-        }
+        // Part 삭제
 
 
         void OnDecoItemProbability()
@@ -3054,16 +3049,6 @@ namespace Snowballs.Client.Scene
 
             return param;
         }
-
-
-        /*  List<int> goals = new List<int>()
-          {
-              100,
-              300,
-              600,
-              1000,
-
-          };*/
 
         MyCardSelectView.Params GetSelectCardParam()
         {
@@ -3527,6 +3512,18 @@ namespace Snowballs.Client.Scene
             return param;
         }
 
+        // 임시 Param
+        MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
+        {
+            MyCardBorderRowCellView.Params param = new();
+
+            param.isLock = false;
+            param.isEquip = false;
+            param.count = dataIndex;
+
+            return param;
+        }
+        
         MyCardRowCellView.Params GetAllCardParam(int dataIndex)
         {
             MyCardRowCellView.Params param = new MyCardRowCellView.Params();
@@ -3851,6 +3848,19 @@ namespace Snowballs.Client.Scene
             UnityEngine.SceneManagement.SceneManager.sceneUnloaded += OnSceneUnloaded;
             StartCoroutine(LoadScene());
         }
+        
+        // <임시> 추가 작성 해야함
+        void OnEquipBorder(GameObject go)
+        {
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.SelectedCard.image.texture = 
+                this.myCardView.MyCardMainView.MyCardMainDecorationView.TestTexture;
+        }
+        
+        void OnRemoveBorder(GameObject go)
+        {
+            SBDebug.Log("해제!");
+        }
+        // _임시
 
         void OnDecoSelectCard(GameObject go)
         {

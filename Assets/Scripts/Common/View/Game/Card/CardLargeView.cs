@@ -18,6 +18,9 @@ namespace Snowballs.Client.View
             public List<WWWFile.DownloadPath> texturePaths;
         }
 
+        // 임시
+        public RawImage image;
+        
         //[SerializeField] private Text Index;
 
         protected override void OnRefresh()

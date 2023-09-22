@@ -9,7 +9,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using static Snowballs.Network.SBHttp;
 using Snowballs.Client.Scene;
 using System.Net;

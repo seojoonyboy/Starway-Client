@@ -46,12 +46,7 @@ public class CardGradeUpPopup : Popup
 
     [SerializeField] private Color redColor;
     [SerializeField] private Color blueColor;
-
-    public enum ViewType
-    {
-
-    }
-
+    
     public new class Params : Popup.Params
     {
         public WWWFile.DownloadPath itemPath;

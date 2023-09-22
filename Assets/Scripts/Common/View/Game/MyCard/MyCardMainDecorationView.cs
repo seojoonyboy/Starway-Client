@@ -5,6 +5,7 @@ using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Client.View.MyCard;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -52,7 +53,7 @@ namespace Snowballs.Client.View
 
             public CardGradeType grade;
         }
-
+        
         public enum EVENT
         {
             Back,
@@ -67,14 +68,19 @@ namespace Snowballs.Client.View
             Enjoy,
             SelectCard,
 
-
+            // 임시
+            Click, // Test
+            Equip, // Test
+            Remove, // Test
+            
             Empty,
             Release,
         }
 
-
-
+        
         [SerializeField] private CardLargeView selectedCard;
+        // 임시
+        public CardLargeView SelectedCard => this.selectedCard;
 
         [SerializeField] private List<Animation> partsAnim;
 
@@ -89,23 +95,23 @@ namespace Snowballs.Client.View
         // 총 아이템 개수.
         private int maxCount;
 
+        MyCardBorderCellView.OnEventListener onEventListener;
+
+        // 임시
+        [SerializeField] private Texture testTexture;
+
+        public Texture TestTexture => testTexture;
+        
+        private int selectNum = 30;
+        // __임시
+        
         // 스크롤
         [SerializeField] private EnhancedScroller scroller;
 
         // 스크롤에서 생성되어지는 프리팹
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
-        [SerializeField] private DecoPackageItemFlickSnap flickSnap;
-
-        [SerializeField] private List<MyCardPartStatusView> parts;
-
-        public List<MyCardPartStatusView> Parts
-        {
-            get
-            {
-                return this.parts;
-            }
-        }
+        // parts 삭제
 
         [SerializeField] private GameObject particle;
         [SerializeField] private GameObject particleBackground;
@@ -151,9 +157,7 @@ namespace Snowballs.Client.View
 
         [SerializeField] private Button leftDecoButton;
         [SerializeField] private Button rightDecoButton;
-
-
-
+        
         [SerializeField] private GameObject goldPayButton;
         [SerializeField] private TMP_Text decoGoldPayValue;
 
@@ -163,12 +167,7 @@ namespace Snowballs.Client.View
         [SerializeField] private Button releaseButton;
 
         [SerializeField] private Button decoButton;
-
-        PackageScrollCellView.OnGetParamDelegate onGetParamDelegate;
-
-        PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate;
-        PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate;
-
+        
         [SerializeField] private TMP_Text decoSelectText;
         [SerializeField] private TMP_Text releaseButtonText;
         [SerializeField] private TMP_Text decoButtonText;
@@ -206,26 +205,13 @@ namespace Snowballs.Client.View
                 // 나중에 로케일 넣어야함.
             }
         }
-
-        public Params GetParam()
-        {
-            if (this.paramBuffer == null)
-                return this.paramBuffer = new Params();
-
-            return this.paramBuffer;
-        }
-
+        
         public override void Refresh()
         {
             this.particleBackground.gameObject.SetActive(false);
             scroller.Delegate = this;
         }
-
-        public void RefreshItem()
-        {
-            this.scroller.RefreshActiveCellViews();
-        }
-
+        
         public void OnRefresh(Params param)
         {
             paramBuffer = param;
@@ -281,10 +267,7 @@ namespace Snowballs.Client.View
                 this.decoButton.interactable = false;
             }
 
-            for(int i = 0; i < parts.Count; i ++)
-            {
-                this.parts[i].Refresh(param.partParams[i]);
-            }
+            // parts 삭제
         }
   
         public void ShowFullSetEffect(string setName, string setTitle)
@@ -297,16 +280,7 @@ namespace Snowballs.Client.View
             this.fullSetAnim.DORewind();
             this.fullSetAnim.DOPlay();
         }
-
-        public void ShowEffect(int index)
-        {
-            if (partsAnim[index] != null)
-            {
-                partsAnim[index].Rewind();
-                partsAnim[index].Play();
-            }
-        }
-
+        
         public enum DecoPaymentType
         {
             DecoTicket,
@@ -329,12 +303,7 @@ namespace Snowballs.Client.View
                 this.ticketPayButton.gameObject.SetActive(true);
             }
         }
-
-        public void OnRefreshSelectItem(Params param)
-        {
-            Debug.Log("Will be change.");
-        }
-
+        
         public void OnRefreshDecoCard(Params param, Action callback)
         {
             particleBackground.SetActive(true);
@@ -363,21 +332,9 @@ namespace Snowballs.Client.View
         {
             this.maxCount = maxCount;
 
-            this.onGetParamDelegate = onGetParamDelegate;
-            this.onClickProbablityDelegate = onClickProbablityDelegate;
-            this.onClickInfoDelegate = onClickInfoDelegate;
-
-            this.flickSnap.PageJumpComplete = (index) =>
-            {
-                this.pageIndex = index;
-                CheckArrowButton();
-                CompleteCallback(this.pageIndex);
-            };
-
-
             this.CompleteCallback = CompleteCallback;
 
-            this.flickSnap.MaxDataElements = this.maxCount;
+            //this.flickSnap.MaxDataElements = this.maxCount;
 
             this.scroller.ScrollRect.horizontal = false;
 
@@ -385,15 +342,11 @@ namespace Snowballs.Client.View
 
             this.scroller.ReloadData();
         }
-
-        public void ReSize()
-        {
-            this.scroller.RefreshActiveCellViews();
-        }
-
+        
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
-            return this.maxCount;
+            // 임시
+            return 10;
         }
 
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
@@ -401,66 +354,39 @@ namespace Snowballs.Client.View
             return this.cellWidth;
         }
 
+        public void SetData(MyCardBorderCellView.OnEventListener eventListener)
+        {
+            // 임시
+            this.onEventListener = eventListener;
+            this.scroller.ReloadData();
+        }
+
+        // 임시
         public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
         {
-            PackageScrollCellView cellView = scroller.GetCellView(cellViewPrefab) as PackageScrollCellView;
+            var cellView = scroller.GetCellView(cellViewPrefab) as MyCardBorderCellView;
 
-            cellView.name = dataIndex.ToString();
+            var di = dataIndex * 4;
+            
+            cellView.name = "Cell " + (di).ToString() + " to " + ((di) + 4 - 1).ToString();
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
+            
+            cellView.SetData(this.onEventListener, di,selectNum, (rowCellView) =>
+            {
+                rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
+                {
+                    selectNum = int.Parse(((GameObject)arg).name);
+                    this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
+                    testTexture = rowCellView.myBorder;
 
-            cellView.SetData(this.onGetParamDelegate, onClickProbablityDelegate, onClickInfoDelegate);
+                    CommonProcessController.PlayButtonSound();
+                    this.DoEvent(EVENT.Click, arg);
+                });
+            });
             return cellView;
         }
-
-     
-        public void OnLeft()
-        {
-            if (this.isTween)
-                return;
-
-            if (this.pageIndex <= 0)
-            {
-                return;
-            }
-            this.pageIndex = this.pageIndex - 1;
-
-            this.isTween = true;
-            this.scroller.JumpToDataIndex(this.pageIndex, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.3f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Up, jumpComplete: () =>
-            {
-                StartCoroutine(ScorllEnd());
-            });
-
-            CommonProcessController.PlayButtonSound();
-
-            CompleteCallback(this.pageIndex);
-            this.CheckArrowButton();
-        }
-        public void OnRight()
-        {
-            if (this.isTween)
-                return;
-
-            if (this.pageIndex >= this.maxCount - 1)
-            {
-                return;
-            }
-
-            this.pageIndex = this.pageIndex + 1;
-
-            this.isTween = true;
-            this.scroller.JumpToDataIndex(this.pageIndex, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.3f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Down, jumpComplete: () =>
-            {
-                StartCoroutine(ScorllEnd());
-            });
-
-            CommonProcessController.PlayButtonSound();
-
-            CompleteCallback(this.pageIndex);
-            this.CheckArrowButton();
-        }
-
-
+        
         public void JumpToDataIndexImmediate(int index)
         {
             this.pageIndex = index;
@@ -551,8 +477,19 @@ namespace Snowballs.Client.View
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Decoration, go);
         }
-
-
+        
+        public void OnClickEquip(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Equip, go);
+        }
+        
+        public void OnClickRemove(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Remove, go);
+        }
+        
         public void OnClickCardDecoApply(GameObject go)
         {
             CommonProcessController.PlayButtonSound();

@@ -282,7 +282,7 @@ public class ReNewPlayerInfoPopup : Popup
     {
         yield return null;
 
-        AsyncOperation asyncLoad = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(10, UnityEngine.SceneManagement.LoadSceneMode.Additive);
+        AsyncOperation asyncLoad = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(12, UnityEngine.SceneManagement.LoadSceneMode.Additive);
 
         do
         {
