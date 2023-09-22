@@ -41,7 +41,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/InGame.unity
     guid: 8568d21ba484741dd95299a57f4f4f67
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/EnjoyCard.unity
     guid: 04aad8093e4e2854d9fe4a182511b128
   - enabled: 0

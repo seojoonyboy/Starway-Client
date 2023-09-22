@@ -3395,10 +3395,13 @@ namespace com.snowballs.SWHJ.client.model
             var cardDto = new SonCardDto(1000001, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
             var cardDto2 = new SonCardDto(1000002, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
             var cardDto3= new SonCardDto(1000003, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
-            LeaderCards.Clear();
-            LeaderCards.Add(new CardItem(cardDto));
-            LeaderCards.Add(new CardItem(cardDto2));
-            LeaderCards.Add(new CardItem(cardDto3));
+            //LeaderCards.Clear();
+            LeaderCards[0] = new CardItem(cardDto);
+            LeaderCards[1] = new CardItem(cardDto2);
+
+            //LeaderCards.Add(new CardItem(cardDto));
+            //LeaderCards.Add(new CardItem(cardDto2));
+            //LeaderCards.Add(new CardItem(cardDto3));
 
             //SonCardDto newCard = new SonCardDto((int)cardList[i].GetCardInfoSonByCardCode().Code, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
 
