@@ -1186,7 +1186,7 @@ public class PuzzleLobbyScene : Scene
 
                     //SkillSet���� �� ��޿� �ش��ϴ� Skill ������ ã�´�.
                     CardSkillSetSon targetSkillSet = cardSkillSet.Find(
-                        x => x.GradeType == (int)leaderCards[i].grade
+                        x => x.GradeType == 1
                     );
 
                     Snowballs.Sheets.Data.CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
